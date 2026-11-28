@@ -30,8 +30,11 @@ func TestFreshDatabaseGetsBaselineAndVersion(t *testing.T) {
 	var tables, version int
 	d.W.QueryRowContext(ctx, `SELECT COUNT(*) FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'`).Scan(&tables)
 	d.W.QueryRowContext(ctx, `PRAGMA user_version`).Scan(&version)
-	if tables < 100 || version != BaselineVersion() || version != 4 {
+	if tables < 100 || version != len(Steps()) || BaselineVersion() != 4 {
 		t.Fatalf("tables=%d version=%d", tables, version)
+	}
+	if _, err := d.W.ExecContext(ctx, `SELECT last_totp_step FROM user_two_factor`); err != nil {
+		t.Fatalf("migration 5: %v", err)
 	}
 	// Idempotent on a second start.
 	if err := Ensure(ctx, d.W); err != nil {

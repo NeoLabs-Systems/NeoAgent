@@ -11,6 +11,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/passhash"
 	"github.com/NeoLabs-Systems/neolabs-go/pwpolicy"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 func nullString(s string) sql.NullString { return sql.NullString{String: s, Valid: s != ""} }
@@ -148,7 +149,7 @@ func (a *API) accountPassword(w http.ResponseWriter, r *http.Request) {
 	}
 	// A new password ends every other sign-in of the account: whoever knew the
 	// old one must not stay signed in.
-	if _, err := a.Records.RevokeAll(ctx, uid, a.session(r).ID()); err != nil {
+	if err := a.Records.RevokeAll(ctx, userid.FromInt(uid), a.session(r).ID()); err != nil {
 		a.Log.Warn("revoking other sessions failed", "error", err)
 	}
 	a.async("password changed notice", func(ctx context.Context) error {
@@ -281,38 +282,4 @@ func (a *API) securityKeyDelete(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, 200, map[string]any{"success": true, "credentials": keys})
-}
-
-func (a *API) sessionsList(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	uid := a.sessionUserID(r)
-	sess := a.session(r)
-	_, _ = a.Records.Record(ctx, sess.ID(), r, uid, timeNowPlus(a, r), false)
-	list, err := a.Records.List(ctx, uid, sess.ID())
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 200, map[string]any{"sessions": list})
-}
-
-func (a *API) sessionRevoke(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	uid := a.sessionUserID(r)
-	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
-	if err != nil || id <= 0 {
-		httpx.Error(w, 400, "Invalid session id")
-		return
-	}
-	sess := a.session(r)
-	if err := a.Records.Revoke(ctx, uid, id, sess.ID()); err != nil {
-		a.fail(w, err)
-		return
-	}
-	list, err := a.Records.List(ctx, uid, sess.ID())
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 200, map[string]any{"success": true, "sessions": list})
 }

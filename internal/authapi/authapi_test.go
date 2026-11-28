@@ -25,7 +25,6 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/pairing"
 	"github.com/NeoLabs-Systems/neolabs-go/qrlogin"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
-	"github.com/NeoLabs-Systems/neolabs-go/servicemail"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 	"github.com/NeoLabs-Systems/neolabs-go/testkit"
 	"github.com/NeoLabs-Systems/neolabs-go/totp"
@@ -103,7 +102,6 @@ func newStack(t *testing.T, env map[string]string, mods ...func(*authapi.API)) *
 		Sessions: sessions, Lockout: throttle,
 		Log: slog.New(slog.NewTextHandler(testLog{t}, nil)),
 	}
-	auth.Tokens = servicemail.Tokens{DB: db.W}
 	auth.QR = &qrlogin.Store{DB: db}
 	auth.Pairing = &pairing.Store{DB: db, Scheme: "neoagent"}
 	for _, mod := range mods {
@@ -322,7 +320,8 @@ func TestTwoFactorLifecycle(t *testing.T) {
 	if status, out, _ := c.do("POST", "/api/auth/login/2fa", map[string]any{}); status != 400 {
 		t.Fatalf("missing code: %d %v", status, out)
 	}
-	code, _ = totp.Code(secret, time.Now())
+	// The enrolment code is spent; the next step's code is not.
+	code, _ = totp.Code(secret, time.Now().Add(30*time.Second))
 	if out = c.mustOK("POST", "/api/auth/login/2fa", map[string]any{"code": code}); out["success"] != true {
 		t.Fatalf("2fa login: %v", out)
 	}
@@ -342,8 +341,7 @@ func TestTwoFactorLifecycle(t *testing.T) {
 	// Disable needs password and a code.
 	c.mustOK("POST", "/api/auth/logout", nil)
 	c.mustOK("POST", "/api/auth/login", map[string]any{"username": "neo", "password": goodPassword})
-	code, _ = totp.Code(secret, time.Now())
-	c.mustOK("POST", "/api/auth/login/2fa", map[string]any{"code": code})
+	c.mustOK("POST", "/api/auth/login/2fa", map[string]any{"code": recovery[2]})
 	dis := c.mustOK("POST", "/api/account/2fa/disable", map[string]any{"currentPassword": goodPassword, "code": recovery[1]})
 	if dis["status"].(map[string]any)["enabled"] != false || dis["status"].(map[string]any)["recoveryCodesRemaining"].(float64) != 0 {
 		t.Fatalf("disable: %v", dis)
@@ -505,10 +503,10 @@ func TestSessionListAndRevoke(t *testing.T) {
 			otherID = m["id"].(float64)
 		}
 	}
-	if status, out, _ := a.do("DELETE", "/api/account/sessions/"+itoa(currentID), nil); status != 400 || out["error"] != "Use logout to end the current session" {
+	if status, out, _ := a.do("DELETE", "/api/account/sessions/"+itoa(currentID), nil); status != 400 || out["code"] != "CURRENT_SESSION" {
 		t.Fatalf("revoking the current session: %d %v", status, out)
 	}
-	if status, _, _ := a.do("DELETE", "/api/account/sessions/abc", nil); status != 400 {
+	if status, _, _ := a.do("DELETE", "/api/account/sessions/abc", nil); status != 404 {
 		t.Fatal("bad id")
 	}
 	if status, _, _ := a.do("DELETE", "/api/account/sessions/99999", nil); status != 404 {

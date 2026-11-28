@@ -3,7 +3,12 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:neolabs_flutter/neolabs_flutter.dart'
-    show NeoAuthClient, QrChallengeAction;
+    show
+        NeoAccountApi,
+        NeoAccountTransport,
+        NeoAuthClient,
+        NeoDownload,
+        QrChallengeAction;
 
 import 'diagnostics_logger.dart';
 import 'network/app_http_client.dart';
@@ -422,32 +427,30 @@ class BackendClient {
     return getMap(baseUrl, '/api/account/usage');
   }
 
-  /// GDPR data portability — returns a structured export of the signed-in
-  /// user's own data (credential fields are redacted server-side).
-  Future<Map<String, dynamic>> exportMyData(String baseUrl) async {
-    return getMap(baseUrl, '/api/account/export');
-  }
+  /// The shared account routes on [baseUrl]: data export, account deletion,
+  /// email change and sessions.
+  NeoAccountApi accountApi(String baseUrl) =>
+      NeoAccountApi(_AccountTransport(this, baseUrl));
 
-  /// GDPR right to erasure — permanently deletes the signed-in user's account
-  /// and all associated data. [confirmUsername] must equal the account username.
-  Future<Map<String, dynamic>> deleteMyAccount({
-    required String baseUrl,
-    required String confirmUsername,
-  }) async {
-    return postMap(baseUrl, '/api/account/delete', <String, dynamic>{
-      'confirmUsername': confirmUsername,
-    });
-  }
-
-  Future<Map<String, dynamic>> updateAccountEmail({
-    required String baseUrl,
-    required String email,
-    required String currentPassword,
-  }) async {
-    return putMap(baseUrl, '/api/account/email', <String, dynamic>{
-      'email': email,
-      'currentPassword': currentPassword,
-    });
+  /// An account route. A refused password or 2FA code (a 401 with a code)
+  /// is not a lost session; only a bare 401 is.
+  Future<HttpResponseData> _accountCall(
+    String method,
+    String baseUrl,
+    String path,
+    Map<String, dynamic>? body,
+  ) async {
+    final response = await _request(
+      method,
+      _resolveUri(baseUrl, path),
+      body: body,
+      allowUnauthorized: true,
+    );
+    if (response.statusCode == 401 && _errorCode(response.body) == null) {
+      onSessionExpired?.call();
+    }
+    _throwIfError(response);
+    return response;
   }
 
   Future<Map<String, dynamic>> updateAccountPassword({
@@ -533,10 +536,6 @@ class BackendClient {
     );
   }
 
-  Future<Map<String, dynamic>> fetchAccountSessions(String baseUrl) async {
-    return getMap(baseUrl, '/api/account/sessions');
-  }
-
   Future<Map<String, dynamic>> resolveQrLoginChallenge({
     required String baseUrl,
     required String challengeId,
@@ -568,13 +567,6 @@ class BackendClient {
     required int providerLinkId,
   }) async {
     return deleteMap(baseUrl, '/api/account/providers/$providerLinkId');
-  }
-
-  Future<Map<String, dynamic>> revokeAccountSession(
-    String baseUrl,
-    int sessionId,
-  ) async {
-    return deleteMap(baseUrl, '/api/account/sessions/$sessionId');
   }
 
   // ── Delegation (managed / managing accounts) ─────────────────────────────
@@ -2987,4 +2979,39 @@ class BackendException implements Exception {
 
   @override
   String toString() => message;
+}
+
+/// [NeoAccountTransport] over the app's session and error handling.
+class _AccountTransport implements NeoAccountTransport {
+  const _AccountTransport(this._client, this._baseUrl);
+
+  final BackendClient _client;
+  final String _baseUrl;
+
+  @override
+  Future<Map<String, dynamic>> json(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final response = await _client._accountCall(method, _baseUrl, path, body);
+    return _client._asMap(_client._decodeJson(response.body));
+  }
+
+  @override
+  Future<NeoDownload> download(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final response = await _client._accountCall(method, _baseUrl, path, body);
+    return NeoDownload(
+      bytes: response.bodyBytes,
+      filename: NeoDownload.filenameFrom(
+        response.headers['content-disposition'],
+        'neoagent-data-export.json',
+      ),
+      mimeType: response.headers['content-type'] ?? 'application/json',
+    );
+  }
 }

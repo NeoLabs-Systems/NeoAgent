@@ -1,44 +1,50 @@
 package accounterase
 
 import (
-	"bytes"
-	"database/sql"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
+	"context"
 	"net/http"
 	"strconv"
-	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/ratelimit"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 const sessionCookie = "neoagent.sid"
 
-// API serves the two account routes.
+// API serves the account export and deletion routes and the admin delete.
 type API struct {
-	*Eraser
+	h            account.Handlers
 	limiter      *ratelimit.Limiter
 	secureCookie bool
 }
 
 // Config wires the routes.
 type Config struct {
-	Eraser *Eraser
+	Data *Data
+	// Account carries the shared handlers' identity, re-authentication and
+	// error envelope; the export and deletion are added here.
+	Account account.Handlers
 	// SecureCookie marks the cleared session cookie Secure, like the session
 	// cookie itself.
 	SecureCookie bool
 	TrustProxy   bool
 }
 
-// New builds the API.
-func New(cfg Config) *API {
+// New builds the API. It reads the schema for the export's tables.
+func New(ctx context.Context, cfg Config) (*API, error) {
+	exporter, err := cfg.Data.Exporter(ctx)
+	if err != nil {
+		return nil, err
+	}
+	h := cfg.Account
+	h.Exporter = exporter
+	h.Deleter = cfg.Data.Deleter()
 	return &API{
-		Eraser:       cfg.Eraser,
+		h:            h,
 		secureCookie: cfg.SecureCookie,
 		limiter: ratelimit.New(ratelimit.Config{
 			Window:  15 * time.Minute,
@@ -46,18 +52,35 @@ func New(cfg Config) *API {
 			Message: map[string]string{"error": "Too many account security attempts, try again later"},
 			Key:     func(r *http.Request) string { return httpx.ClientIP(r, cfg.TrustProxy) },
 		}),
-	}
+	}, nil
 }
 
-// Routes registers GET /api/account/export and POST /api/account/delete.
+// Routes registers POST /api/account/export and POST /api/account/delete.
+// Both re-authenticate with the password and, when it is on, the 2FA code.
 func (a *API) Routes(mux *http.ServeMux) {
-	mux.Handle("GET /api/account/export", a.auth(a.limiter.Middleware(http.HandlerFunc(a.export))))
-	mux.Handle("POST /api/account/delete", a.auth(a.limiter.Middleware(http.HandlerFunc(a.delete))))
+	mux.Handle("POST /api/account/export", a.auth(a.limiter.Middleware(a.h.Export(true))))
+	mux.Handle("POST /api/account/delete", a.auth(a.limiter.Middleware(a.h.DeleteAccount(account.DeleteOptions{
+		ConfirmUsername: true, Reauth: true, Done: a.deleted,
+	}))))
+}
+
+// AdminDelete erases the account /api/admin/users/{id} names; the admin
+// routes check the caller is an admin first.
+func (a *API) AdminDelete() http.Handler {
+	return a.h.AdminDeleteAccount(func(r *http.Request) (userid.ID, error) {
+		id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
+		if err != nil || id <= 0 {
+			return "", account.ErrNotFound
+		}
+		return userid.FromInt(id), nil
+	}, func(w http.ResponseWriter, _ *http.Request, _ *account.Deletion) {
+		httpx.WriteJSON(w, http.StatusOK, map[string]any{"success": true})
+	})
 }
 
 func (a *API) auth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if _, ok := sessionUser(r); !ok {
+		if _, ok := a.h.Identify(r); !ok {
 			httpx.Error(w, http.StatusUnauthorized, "Unauthorized")
 			return
 		}
@@ -65,109 +88,16 @@ func (a *API) auth(next http.Handler) http.Handler {
 	})
 }
 
-func sessionUser(r *http.Request) (int64, bool) {
-	sess := sessionx.FromContext(r.Context())
-	if sess == nil {
-		return 0, false
+// deleted ends the request's session with the account and reports how many
+// tables were cleared.
+func (a *API) deleted(w http.ResponseWriter, r *http.Request, d *account.Deletion) {
+	if sess := sessionx.FromContext(r.Context()); sess != nil {
+		sess.Destroy()
 	}
-	return sess.Int64("userId")
-}
-
-func (a *API) fail(w http.ResponseWriter, err error) {
-	if a.Log != nil {
-		a.Log.Error("account route failed", "error", err)
-	}
-	httpx.Error(w, http.StatusInternalServerError, "Something went wrong. Please try again.")
-}
-
-func (a *API) export(w http.ResponseWriter, r *http.Request) {
-	uid, _ := sessionUser(r)
-	payload, err := a.Export(r.Context(), uid)
-	switch {
-	case errors.Is(err, ErrNotFound):
-		httpx.Error(w, http.StatusNotFound, "Account not found.")
-		return
-	case err != nil:
-		a.fail(w, err)
-		return
-	}
-	w.Header().Set("Content-Type", "application/json; charset=utf-8")
-	w.Header().Set("Content-Disposition", `attachment; filename="neoagent-data-export-`+strconv.FormatInt(uid, 10)+`.json"`)
-	_, _ = w.Write(payload)
-}
-
-func (a *API) delete(w http.ResponseWriter, r *http.Request) {
-	uid, _ := sessionUser(r)
-	var username string
-	var admin int64
-	err := a.DB.W.QueryRowContext(r.Context(), `SELECT username, COALESCE(is_admin, 0) FROM users WHERE id = ?`, uid).Scan(&username, &admin)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			httpx.Error(w, http.StatusNotFound, "Account not found.")
-			return
-		}
-		a.fail(w, err)
-		return
-	}
-	// An install's admin deleting themselves could leave nobody able to reach
-	// the admin page; admin is removed from the operator side first.
-	if admin == 1 {
-		httpx.WriteJSON(w, http.StatusForbidden, struct {
-			Error string `json:"error"`
-			Code  string `json:"code"`
-		}{"Admin accounts can’t delete themselves. Ask the operator to run `neoagent admin revoke <username>` first.", "ADMIN_SELF_DELETE"})
-		return
-	}
-	if confirmed(r) != username {
-		httpx.Error(w, http.StatusBadRequest, "Confirmation does not match your username.")
-		return
-	}
-	tables, err := a.Erase(r.Context(), uid)
-	switch {
-	case errors.Is(err, ErrNotFound):
-		httpx.Error(w, http.StatusNotFound, "Account not found.")
-		return
-	case err != nil:
-		a.fail(w, err)
-		return
-	}
-	sessionx.FromContext(r.Context()).Destroy()
 	http.SetCookie(w, &http.Cookie{
 		Name: sessionCookie, Value: "", Path: "/", HttpOnly: true,
 		SameSite: http.SameSiteLaxMode, Secure: a.secureCookie,
 		Expires: time.Unix(0, 0), MaxAge: -1,
 	})
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "tablesCleared": tables})
-}
-
-// confirmed reads the typed username like Node's String(body.confirmUsername ||
-// ”).trim(): a missing or falsy member counts as empty.
-func confirmed(r *http.Request) string {
-	raw, err := io.ReadAll(http.MaxBytesReader(nil, r.Body, 1<<20))
-	if err != nil || !strings.Contains(strings.ToLower(r.Header.Get("Content-Type")), "json") {
-		return ""
-	}
-	var body struct {
-		Confirm any `json:"confirmUsername"`
-	}
-	if json.NewDecoder(bytes.NewReader(raw)).Decode(&body) != nil {
-		return ""
-	}
-	switch v := body.Confirm.(type) {
-	case nil:
-		return ""
-	case bool:
-		if !v {
-			return ""
-		}
-		return "true"
-	case float64:
-		if v == 0 {
-			return ""
-		}
-		return strings.TrimSpace(fmt.Sprint(v))
-	case string:
-		return strings.TrimSpace(v)
-	}
-	return ""
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "tablesCleared": d.Result["tablesCleared"]})
 }

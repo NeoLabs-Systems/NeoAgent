@@ -175,7 +175,6 @@ class NeoAgentController extends ChangeNotifier {
   bool isSavingAccountSettings = false;
   bool isConfiguringTwoFactor = false;
   bool isUsingSecurityKey = false;
-  bool isRevokingSession = false;
   bool isSyncingHealth = false;
   bool isRunningDeviceAction = false;
   bool isLoadingWorkspaceFiles = false;
@@ -230,7 +229,6 @@ class NeoAgentController extends ChangeNotifier {
   SettingsHighlight? settingsHighlight;
   Map<String, dynamic>? user;
   Map<String, dynamic> accountTwoFactor = const <String, dynamic>{};
-  List<AccountSessionItem> accountSessions = const <AccountSessionItem>[];
   AccountUsageAndLimits? usageAndLimits;
   AccessSummary? accessSummary;
   List<AuthProviderCatalogItem> authProviders =
@@ -2076,7 +2074,6 @@ class NeoAgentController extends ChangeNotifier {
     authInfoMessage = null;
     user = null;
     accountTwoFactor = const <String, dynamic>{};
-    accountSessions = const <AccountSessionItem>[];
     usageAndLimits = null;
     accessSummary = null;
     linkedAuthProviders = const <LinkedAuthProviderItem>[];
@@ -5293,13 +5290,6 @@ class NeoAgentController extends ChangeNotifier {
         response['twoFactor'] as Map,
       );
     }
-    final sessions = response['sessions'];
-    if (sessions is List) {
-      accountSessions = sessions
-          .whereType<Map<dynamic, dynamic>>()
-          .map(AccountSessionItem.fromJson)
-          .toList();
-    }
     final securityKeyRows = response['securityKeys'] ?? response['credentials'];
     if (securityKeyRows is List) {
       accountSecurityKeys = securityKeyRows
@@ -5455,10 +5445,6 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
     try {
       _applyAccountResponse(await _backendClient.fetchAccount(backendUrl));
-      final sessionsResponse = await _backendClient.fetchAccountSessions(
-        backendUrl,
-      );
-      _applyAccountResponse(sessionsResponse);
       usageAndLimits = AccountUsageAndLimits.fromJson(
         await _backendClient.fetchAccountUsage(backendUrl),
       );
@@ -5585,9 +5571,13 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
+  /// The shared account routes: export, deletion, email and sessions.
+  NeoAccountApi get accountApi => _backendClient.accountApi(backendUrl);
+
   Future<bool> updateAccountEmail({
     required String email,
     required String currentPassword,
+    String code = '',
   }) async {
     isSavingAccountSettings = true;
     settingsSaveError = null;
@@ -5595,10 +5585,9 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
     try {
       _applyAccountResponse(
-        await _backendClient.updateAccountEmail(
-          baseUrl: backendUrl,
-          email: email,
-          currentPassword: currentPassword,
+        await accountApi.changeEmail(
+          email,
+          NeoIdentity(password: currentPassword, code: code),
         ),
       );
       return true;
@@ -5968,22 +5957,6 @@ class NeoAgentController extends ChangeNotifier {
       return const <String>[];
     } finally {
       isConfiguringTwoFactor = false;
-      notifyListeners();
-    }
-  }
-
-  Future<void> revokeAccountSession(int sessionId) async {
-    isRevokingSession = true;
-    errorMessage = null;
-    notifyListeners();
-    try {
-      _applyAccountResponse(
-        await _backendClient.revokeAccountSession(backendUrl, sessionId),
-      );
-    } catch (error) {
-      errorMessage = _friendlyErrorMessage(error);
-    } finally {
-      isRevokingSession = false;
       notifyListeners();
     }
   }

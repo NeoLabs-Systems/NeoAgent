@@ -18,6 +18,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
 	"github.com/NeoLabs-Systems/neolabs-go/oauthlogin"
@@ -50,7 +51,6 @@ type API struct {
 	Log       *slog.Logger
 
 	Mail             servicemail.Mailer // nil leaves email unsent
-	Tokens           servicemail.Tokens
 	ResetLimiter     *servicemail.AttemptLimiter
 	QR               *qrlogin.Store
 	Pairing          *pairing.Store
@@ -64,6 +64,11 @@ type API struct {
 	qrChallengeLimiter, qrPollLimiter, qrClaimLimiter, pairLimiter *ratelimit.Limiter
 	passwordResetLimiter                                           *ratelimit.Limiter
 	held                                                           heldCallbacks
+
+	// Recovery and Account are the shared account flows (emailed links,
+	// re-authentication, sessions), built by Init.
+	Recovery *account.Recovery
+	Account  *account.Handlers
 }
 
 func (a *API) limiter(max int, message string) *ratelimit.Limiter {
@@ -97,6 +102,7 @@ func (a *API) Init() error {
 	if a.ResetLimiter == nil {
 		a.ResetLimiter = &servicemail.AttemptLimiter{}
 	}
+	a.initAccount()
 	return nil
 }
 
@@ -132,10 +138,12 @@ func (a *API) Routes(mux *http.ServeMux) {
 	}
 	mux.HandleFunc("GET /api/integrations/oauth/callback", a.oauthCallback)
 	mux.HandleFunc("GET /api/integrations/oauth/callback/confirm", a.oauthCallbackConfirm)
-	mux.HandleFunc("GET /api/auth/email/confirm", a.emailConfirm)
-	mux.Handle("POST /api/auth/password/forgot", h(a.authLimiter, a.passwordForgot))
-	mux.HandleFunc("GET /api/auth/password/reset", a.passwordResetPage)
-	mux.Handle("POST /api/auth/password/reset", h(a.passwordResetLimiter, a.passwordResetSubmit))
+	mux.Handle("GET /api/auth/email/confirm", a.Account.ConfirmPage())
+	mux.Handle("POST /api/auth/email/confirm", h(a.authLimiter, a.Account.ConfirmSubmit()))
+	mux.Handle("POST /api/auth/email/resend", h(a.authLimiter, a.Account.ResendSignup()))
+	mux.Handle("POST /api/auth/password/forgot", h(a.authLimiter, a.Account.Forgot()))
+	mux.Handle("GET /api/auth/password/reset", a.Account.ResetPage())
+	mux.Handle("POST /api/auth/password/reset", h(a.passwordResetLimiter, a.Account.ResetSubmit()))
 	mux.Handle("POST /api/auth/qr-login/challenge", h(a.qrChallengeLimiter, a.qrChallenge))
 	mux.Handle("POST /api/auth/qr-login/challenge/{id}/status", h(a.qrPollLimiter, a.qrStatus))
 	mux.Handle("POST /api/auth/qr-login/challenge/{id}/cancel", h(a.qrPollLimiter, a.qrCancel))
@@ -169,7 +177,8 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.Handle("POST /api/account/security-keys/register/verify", acct(a.accountLimiter, a.securityKeyRegisterVerify))
 	mux.Handle("PUT /api/account/security-keys/{id}", acct(a.accountLimiter, a.securityKeyRename))
 	mux.Handle("DELETE /api/account/security-keys/{id}", acct(a.accountLimiter, a.securityKeyDelete))
-	mux.Handle("PUT /api/account/email", acct(a.accountLimiter, a.accountEmail))
+	mux.Handle("PUT /api/account/email", acct(a.accountLimiter, a.Account.ChangeEmail(a.accountEmailDone)))
+	mux.Handle("POST /api/account/email/resend", acct(a.accountLimiter, a.Account.ResendEmail(a.accountEmailDone)))
 	mux.Handle("POST /api/account/qr-login/resolve", acct(a.accountLimiter, a.qrResolve))
 	mux.Handle("POST /api/account/qr-login/decline", acct(a.accountLimiter, a.qrDecline))
 	mux.Handle("POST /api/account/qr-login/approve", acct(a.accountLimiter, a.qrApprove))
@@ -178,8 +187,9 @@ func (a *API) Routes(mux *http.ServeMux) {
 	if a.OAuth != nil {
 		mux.Handle("DELETE /api/account/providers/{id}", acct(a.accountLimiter, a.providerUnlink))
 	}
-	mux.Handle("GET /api/account/sessions", acct(nil, a.sessionsList))
-	mux.Handle("DELETE /api/account/sessions/{id}", acct(a.accountLimiter, a.sessionRevoke))
+	mux.Handle("GET /api/account/sessions", acct(nil, a.recordingSession(a.Account.ListSessions())))
+	mux.Handle("DELETE /api/account/sessions/{id}", acct(a.accountLimiter, a.Account.RevokeSession("id")))
+	mux.Handle("POST /api/account/sessions/revoke-all", acct(a.accountLimiter, a.Account.SignOutEverywhere(true, nil)))
 }
 
 // ---- request and response helpers ------------------------------------------

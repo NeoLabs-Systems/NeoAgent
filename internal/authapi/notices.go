@@ -2,11 +2,11 @@ package authapi
 
 import (
 	"context"
-	"net/url"
 	"strconv"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/servicemail"
 )
 
@@ -38,43 +38,44 @@ func (a *API) ttlText() string {
 
 func now() string { return time.Now().UTC().Format("2006-01-02T15:04:05.000Z") }
 
-func (a *API) mailURL(path, token string) string {
-	base, err := url.Parse(a.Cfg.Mail.PublicURL)
-	if err != nil {
-		return a.Cfg.Mail.PublicURL + path + "?token=" + url.QueryEscape(token)
+// messages word the emails that carry a link, in NeoAgent's voice.
+func (a *API) messages() account.Messages {
+	m := account.Messages{
+		Reset: func(acc account.Account, link string) servicemail.Message {
+			return servicemail.Message{
+				Subject: "Reset your NeoAgent password", Title: "Reset your password",
+				Intro:     "Use this link to set a new password for " + acc.Username + ". Ignore this email if you did not request a reset.",
+				ActionURL: link, ActionLabel: "Reset password",
+				Details: []servicemail.Detail{{Label: "Account", Value: acc.Username}, {Label: "Expires", Value: a.ttlText()}},
+			}
+		},
+		Signup: func(acc account.Account, link string) servicemail.Message {
+			return servicemail.Message{
+				Subject: "Confirm your NeoAgent email", Title: "Confirm your email",
+				Intro:     "Confirm this email address to finish creating the NeoAgent account " + acc.Username + ".",
+				ActionURL: link, ActionLabel: "Confirm email",
+				Details: []servicemail.Detail{{Label: "Account", Value: acc.Username}, {Label: "Expires", Value: a.ttlText()}},
+			}
+		},
+		Change: func(acc account.Account, newEmail, link string) servicemail.Message {
+			return servicemail.Message{
+				Subject: "Confirm your new NeoAgent email", Title: "Confirm your new email",
+				Intro:     "Confirm this address before NeoAgent changes the account email for " + acc.Username + ".",
+				ActionURL: link, ActionLabel: "Confirm new email",
+				Details: []servicemail.Detail{{Label: "Account", Value: acc.Username}, {Label: "New email", Value: newEmail}},
+			}
+		},
 	}
-	u := base.ResolveReference(&url.URL{Path: path})
-	q := url.Values{}
-	q.Set("token", token)
-	u.RawQuery = q.Encode()
-	return u.String()
-}
-
-func (a *API) sendSignupConfirmation(ctx context.Context, username, email, token string) error {
-	return a.sendMail(ctx, email, servicemail.Message{
-		Subject: "Confirm your NeoAgent email", Title: "Confirm your email",
-		Intro:     "Confirm this email address to finish creating the NeoAgent account " + username + ".",
-		ActionURL: a.mailURL("/api/auth/email/confirm", token), ActionLabel: "Confirm email",
-		Details: []servicemail.Detail{{Label: "Account", Value: username}, {Label: "Expires", Value: a.ttlText()}},
-	})
-}
-
-func (a *API) sendEmailChangeConfirmation(ctx context.Context, username, newEmail, token string) error {
-	return a.sendMail(ctx, newEmail, servicemail.Message{
-		Subject: "Confirm your new NeoAgent email", Title: "Confirm your new email",
-		Intro:     "Confirm this address before NeoAgent changes the account email for " + username + ".",
-		ActionURL: a.mailURL("/api/auth/email/confirm", token), ActionLabel: "Confirm new email",
-		Details: []servicemail.Detail{{Label: "Account", Value: username}, {Label: "New email", Value: newEmail}},
-	})
-}
-
-func (a *API) sendPasswordResetEmail(ctx context.Context, username, email, token string) error {
-	return a.sendMail(ctx, email, servicemail.Message{
-		Subject: "Reset your NeoAgent password", Title: "Reset your password",
-		Intro:     "Use this link to set a new password for " + username + ". Ignore this email if you did not request a reset.",
-		ActionURL: a.mailURL("/api/auth/password/reset", token), ActionLabel: "Reset password",
-		Details: []servicemail.Detail{{Label: "Account", Value: username}, {Label: "Expires", Value: a.ttlText()}},
-	})
+	if a.Cfg.Mail.NotifyAccountChanges {
+		m.ChangeRequested = func(acc account.Account, requested string) servicemail.Message {
+			return servicemail.Message{
+				Subject: "NeoAgent email change requested", Title: "Email change requested",
+				Intro:   "A request was made to change the email for " + acc.Username + ". The change will not apply until the new address is confirmed.",
+				Details: []servicemail.Detail{{Label: "Account", Value: acc.Username}, {Label: "Requested email", Value: requested}, {Label: "Time", Value: now()}},
+			}
+		}
+	}
+	return m
 }
 
 func orUnknown(s string) string {
@@ -130,15 +131,4 @@ func (a *API) sendEmailChangedNotice(ctx context.Context, username, previous, ne
 		})
 	}
 	return nil
-}
-
-func (a *API) sendEmailChangeRequestedNotice(ctx context.Context, username, current, requested string) error {
-	if !a.Cfg.Mail.Enabled || !a.Cfg.Mail.NotifyAccountChanges || current == "" {
-		return nil
-	}
-	return a.sendMail(ctx, current, servicemail.Message{
-		Subject: "NeoAgent email change requested", Title: "Email change requested",
-		Intro:   "A request was made to change the email for " + username + ". The change will not apply until the new address is confirmed.",
-		Details: []servicemail.Detail{{Label: "Account", Value: username}, {Label: "Requested email", Value: requested}, {Label: "Time", Value: now()}},
-	})
 }

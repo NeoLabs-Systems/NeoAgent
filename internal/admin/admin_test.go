@@ -43,6 +43,7 @@ var allRoutes = []struct{ method, path, body string }{
 	{"GET", "/api/admin/config/general", ""},
 	{"PUT", "/api/admin/config/general", `{"secureCookies":false}`},
 	{"GET", "/api/admin/config/email", ""},
+	{"DELETE", "/api/admin/users/2", ""},
 }
 
 func raw(body string) any {
@@ -97,6 +98,9 @@ func TestEveryRouteNeedsAnAdmin(t *testing.T) {
 		if status, body := admin.do(r.method, r.path, raw(r.body)); status >= 400 && !(r.method == "DELETE" && strings.HasSuffix(r.path, "/999")) {
 			t.Errorf("%s as admin: %d %s", r.method+" "+r.path, status, body)
 		}
+	}
+	if n := s.deletes.Load(); n != 1 {
+		t.Errorf("only the admin may reach the account deletion, it ran %d times", n)
 	}
 	// only the admin pass wrote anything: the refused calls left no trace
 	if rows := s.auditRows(); len(rows) != 2 || rows[0].Action != "account.password_reset" || rows[1].Action != "signup_keys.create" {

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Loodud {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [kohalik uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "QR-koodi sidumist ei saanud heaks kiita.",
   "couldNotConnect": "Ühendust ei õnnestunud luua.",
   "couldNotCreateBinding": "Köitmist ei saanud luua.",
-  "couldNotDeleteYourAccountArg1": "Teie kontot ei saanud kustutada: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwardeni ühendust ei saanud lahti ühendada.",
   "couldNotDisconnectHomeAssistant": "Koduabilist ei saanud lahti ühendada.",
   "couldNotDisconnectNeorecall": "NeoRecalli ühendust ei saanud lahti ühendada.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Kohalikud ja privaatvõrgu URL-id töötavad, kui NeoAgenti server neile ligi pääseb. Krüptitud hoidlate faile NeoAgentile kunagi ei näidata.",
   "couldNotDisconnectNextcloud": "Nextcloudiga ei saanud ühendust katkestada.",
   "couldNotDisconnectTrello": "Trellot ei saanud lahti ühendada.",
-  "couldNotExportYourDataArg1": "Teie andmeid ei saanud eksportida: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Otsuseid ei saanud laadida",
   "couldNotLoadUsageData": "Kasutusandmeid ei saanud laadida.",
   "couldNotOpenLinuxSettingsAutomatically": "Linuxi seadeid ei saanud automaatselt avada.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Kustuta sidumine",
   "deleteCoreMemoryEntry": "Kas kustutada põhimälu kirje?",
-  "deleteForever": "Kustuta igaveseks",
   "deleteMcpServer": "Kas kustutada MCP-server?",
   "deleteMemory": "Kas kustutada mälu?",
   "deletePermanentlyErasesAnAccountAnd": "Kustuta kustutab jäädavalt konto ja kõik selle andmed ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Kustutamine eemaldab kõik teie vestlused, mälestused, failid, ülesanded ja ",
   "deliverableArtifactProduced": "Toodetud tarnitav artefakt",
   "deliverableCompleted": "Tarnitav lõpetatud",
   "deliverableExecutionStarted": "Algas tarnitav täitmine",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Kuvanimi salvestatud.",
   "doNotIncludeYourUsernameOr": "Ärge lisage oma kasutajanime ega e-posti aadressi.",
   "done": "Valmis",
-  "downloadACopyOfYourData": "Laadige alla oma andmete koopia. Administraatorikontosid ei saa kustutada ",
-  "downloadACopyOfYourData2": "Laadige alla oma andmete koopia või kustutage oma konto jäädavalt. ",
   "downloadArg1": "Laadige alla {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Seadistage või ühendage NeoAgent",
   "setUrl": "Määra URL",
   "settings": "Seaded",
-  "settingsAndCannotBeUndone": "seadeid ja seda ei saa tagasi võtta.",
   "settingsArea": "Seadete ala",
   "settingsAreas": "Seadete alad",
   "setup": "Seadistamine",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "ise; serveri operaator eemaldab kõigepealt administraatori ",
   "theseChannelsStaySilentToHear": "Need kanalid vaikivad. Nendest uuesti kuulmiseks lisage nad jaotisesse Kes saavad selle platvormi jaoks sõnumeid saata.",
   "theseListsAreOptionalUnlessA": "Need loendid on valikulised, välja arvatud juhul, kui ülaltoodud jaotis on määratud ainult heakskiidetuks.",
   "thesePeopleAnywhere": "Need inimesed kõikjal",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Teie arvuti on valmis",
   "yourCurrentPasswordIsIncorrect": "Teie praegune parool on vale.",
   "yourData": "Teie andmed",
-  "yourDataExportWasCopiedTo": "Teie andmete eksport kopeeriti lõikelauale.",
   "yourDesktopIsReady": "Teie töölaud on valmis",
   "yourLinuxComputer": "Teie Linuxi arvuti",
   "yourLocationIsNeverTrackedContinuously": "Teie asukohta ei jälgita kunagi pidevalt ega salvestata meie serveritesse. Kasutame seda ainult kohapeal teie aktiivsete ülesannete kontrollimiseks.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Kandja märk",
   "bearerToken2": "Kandja märk",
   "notRecorded": "Ei salvestatud",
-  "sessionCookie": "Seansi küpsis",
   "neverUsed": "Pole kordagi kasutatud",
   "linkedRecently": "Lingitud hiljuti",
   "notUsedYet": "Pole veel kasutatud",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Turvavõti {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Praegune seanss",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Käige uuesti läbi esmakordse seadistuse. Midagi, mille olete seadistanud, ei lähe kaotsi.",
   "settingsUsernameDescription": "Kasutati sisselogimiseks. Seda ei saa muuta.",
   "settingsExport": "Ekspordi",
-  "settingsLeave": "Logi välja ja kustuta",
   "settingsSignOutDescription": "Logib teid välja ainult sellest seadmest.",
   "settingsDeleteAccountDescription": "Kustutab teie konto, agendid, mälu ja seaded. Seda ei saa tagasi võtta.",
   "settingsTokenUsage": "Märgi kasutamine",

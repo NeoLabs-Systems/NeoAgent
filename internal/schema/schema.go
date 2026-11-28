@@ -42,7 +42,14 @@ func Steps() []dbx.Step {
 	for i := range steps {
 		steps[i] = func(context.Context, *sql.Tx) error { return nil }
 	}
-	return steps
+	return append(steps,
+		// 5: the last authenticator time step an account used, so an accepted
+		// code is refused when it comes again.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE user_two_factor ADD COLUMN last_totp_step INTEGER NOT NULL DEFAULT 0`)
+			return err
+		},
+	)
 }
 
 // Ensure prepares db for use: a new database receives the baseline, an

@@ -15,6 +15,7 @@ import (
 	"reflect"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -178,6 +179,8 @@ type stack struct {
 	records *accounts.SessionRecords
 	envFile string
 	catalog []string
+	// deletes counts the requests that reached the account deletion.
+	deletes atomic.Int32
 }
 
 func newStack(t *testing.T, seed ...string) *stack {
@@ -219,6 +222,10 @@ func newStack(t *testing.T, seed ...string) *stack {
 		DB: db, Records: records, EnvFile: s.envFile,
 		Log:          slog.New(slog.NewTextHandler(testLog{t}, nil)),
 		ModelCatalog: func(context.Context) ([]string, error) { return s.catalog, nil },
+		Extra: ExtraDeps{DeleteUser: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			s.deletes.Add(1)
+			w.WriteHeader(http.StatusOK)
+		})},
 	})
 	mux := http.NewServeMux()
 	s.api.Routes(mux)

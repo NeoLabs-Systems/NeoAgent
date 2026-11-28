@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
 	"github.com/NeoLabs-Systems/neolabs-go/passhash"
@@ -115,7 +116,7 @@ func (a *API) register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	confirmationRequired := a.Cfg.Mail.RequireSignupConfirmation
-	if confirmationRequired && !a.Cfg.Mail.Enabled {
+	if confirmationRequired && !a.Recovery.Enabled() {
 		httpx.Error(w, 503, "Service email is not configured for account confirmation")
 		return
 	}
@@ -132,10 +133,7 @@ func (a *API) register(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if confirmationRequired {
-		token, _, err := a.Tokens.Create(ctx, userid.FromInt(id), accounts.TokenSignupConfirmation, email, a.tokenTTL())
-		if err == nil {
-			err = a.sendSignupConfirmation(ctx, username, email, token)
-		}
+		err := a.Recovery.SendSignupConfirmation(ctx, account.Account{ID: userid.FromInt(id), Username: username, Email: email})
 		if err != nil {
 			// An account nobody can confirm is removed and its key given back.
 			if derr := a.Users.Discard(ctx, id); derr != nil {

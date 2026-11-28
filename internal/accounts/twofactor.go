@@ -8,11 +8,13 @@ import (
 	"sync"
 	"time"
 
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
 	"github.com/NeoLabs-Systems/neolabs-go/passhash"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/totp"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 const recoveryCodeCount = 10
@@ -242,7 +244,8 @@ func (t *TwoFactor) Enable(ctx context.Context, userID int64, code string) (*Ena
 		return nil, fail(400, "No 2FA setup is pending", "")
 	}
 	secret, err := box.Open(row.pending.String)
-	if err != nil || !totp.Verify(secret, code, t.now()) {
+	step, ok := totp.MatchStep(secret, code, t.now())
+	if err != nil || !ok {
 		return nil, fail(401, "Invalid 2FA code", "")
 	}
 	tx, err := t.DB.W.BeginTx(ctx, nil)
@@ -256,9 +259,9 @@ func (t *TwoFactor) Enable(ctx context.Context, userID int64, code string) (*Ena
 	}
 	if _, err := tx.ExecContext(ctx, `
 		UPDATE user_two_factor
-		SET secret = pending_secret, pending_secret = NULL, enabled = 1,
+		SET secret = pending_secret, pending_secret = NULL, enabled = 1, last_totp_step = ?,
 		    enabled_at = datetime('now'), updated_at = datetime('now')
-		WHERE user_id = ?`, userID); err != nil {
+		WHERE user_id = ?`, step, userID); err != nil {
 		return nil, err
 	}
 	if err := tx.Commit(); err != nil {
@@ -308,9 +311,11 @@ func (t *TwoFactor) consumeRecoveryCode(ctx context.Context, userID int64, code 
 	return false, nil
 }
 
-// VerifyLoginCode accepts a current TOTP code or an unused recovery code. An
-// account without an enabled factor passes, as in the Node server: callers
-// only reach this for accounts that started a two-factor challenge.
+// VerifyLoginCode accepts a current TOTP code or an unused recovery code,
+// and spends what it accepts: an authenticator code works once, as does every
+// code of an earlier time step. An account without an enabled factor passes,
+// as in the Node server: callers only reach this for accounts that started a
+// two-factor challenge.
 func (t *TwoFactor) VerifyLoginCode(ctx context.Context, userID int64, code string) (bool, error) {
 	row, err := t.row(ctx, userID)
 	if err != nil {
@@ -327,10 +332,22 @@ func (t *TwoFactor) VerifyLoginCode(ctx context.Context, userID int64, code stri
 	if err != nil {
 		return false, nil
 	}
-	if totp.Verify(secret, code, t.now()) {
-		return true, nil
+	if step, ok := totp.MatchStep(secret, code, t.now()); ok {
+		return t.useStep(ctx, userID, step)
 	}
 	return t.consumeRecoveryCode(ctx, userID, code)
+}
+
+// useStep records an accepted authenticator time step; one at or before the
+// last recorded step is a replay. The conditional write settles concurrent
+// tries with the same code.
+func (t *TwoFactor) useStep(ctx context.Context, userID, step int64) (bool, error) {
+	res, err := t.DB.W.ExecContext(ctx, `UPDATE user_two_factor SET last_totp_step = ? WHERE user_id = ? AND last_totp_step < ?`, step, userID, step)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n == 1, err
 }
 
 // StatusResult is the plain success-with-status answer.
@@ -398,4 +415,46 @@ func (t *TwoFactor) RegenerateRecoveryCodes(ctx context.Context, userID int64, c
 	}
 	st, err := t.Status(ctx, userID)
 	return &EnableResult{Success: true, RecoveryCodes: codes, Status: st}, err
+}
+
+// Factors implements account.Verifier: the password counts while password
+// sign-in is on, the code while 2FA is on.
+func (t *TwoFactor) Factors(ctx context.Context, id userid.ID) (account.Factors, error) {
+	n, err := id.Int64()
+	if err != nil {
+		return account.Factors{}, account.ErrNotFound
+	}
+	var password, second sql.NullInt64
+	err = t.DB.R.QueryRowContext(ctx, `SELECT u.password_login_enabled,
+		(SELECT f.enabled = 1 AND COALESCE(f.secret, '') <> '' FROM user_two_factor f WHERE f.user_id = u.id)
+		FROM users u WHERE u.id = ?`, n).Scan(&password, &second)
+	if errors.Is(err, sql.ErrNoRows) {
+		return account.Factors{}, account.ErrNotFound
+	}
+	return account.Factors{Password: password.Int64 == 1, TwoFactor: second.Int64 == 1}, err
+}
+
+// CheckPassword implements account.Verifier with the bare hash comparison;
+// account.Reauth does the throttling.
+func (t *TwoFactor) CheckPassword(ctx context.Context, id userid.ID, password string) (bool, error) {
+	n, err := id.Int64()
+	if err != nil {
+		return false, nil
+	}
+	var hash string
+	err = t.DB.R.QueryRowContext(ctx, `SELECT password FROM users WHERE id = ?`, n).Scan(&hash)
+	if errors.Is(err, sql.ErrNoRows) {
+		return false, nil
+	}
+	return err == nil && passhash.Verify(hash, password), err
+}
+
+// CheckCode implements account.Verifier: a current TOTP code or an unused
+// recovery code, which it spends.
+func (t *TwoFactor) CheckCode(ctx context.Context, id userid.ID, code string) (bool, error) {
+	n, err := id.Int64()
+	if err != nil {
+		return false, nil
+	}
+	return t.VerifyLoginCode(ctx, n, code)
 }

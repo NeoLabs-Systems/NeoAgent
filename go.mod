@@ -3,7 +3,7 @@ module github.com/NeoLabs-Systems/neoagent
 go 1.27
 
 require (
-	github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261126160922-341f2eb7e11e
+	github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261128175225-7aa006887a67
 	github.com/andybalholm/brotli v1.2.7
 	github.com/bwmarrin/discordgo v0.29.0
 	github.com/coder/websocket v1.8.15

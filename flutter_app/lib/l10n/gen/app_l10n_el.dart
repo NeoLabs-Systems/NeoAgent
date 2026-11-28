@@ -1017,11 +1017,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Δημιουργήθηκε το $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [τοπική διεύθυνση: $arg3]';
   }
@@ -2465,11 +2460,6 @@ class AppL10nEl extends AppL10n {
   String get couldNotCreateBinding => 'Δεν ήταν δυνατή η δημιουργία δέσμευσης.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Δεν ήταν δυνατή η διαγραφή του λογαριασμού σας: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden =>
       'Δεν ήταν δυνατή η αποσύνδεση του Bitwarden.';
 
@@ -2528,11 +2518,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get couldNotDisconnectTrello =>
       'Δεν ήταν δυνατή η αποσύνδεση του Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Δεν ήταν δυνατή η εξαγωγή των δεδομένων σας: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Δεν ήταν δυνατή η φόρτωση των αποφάσεων';
@@ -2847,9 +2832,6 @@ class AppL10nEl extends AppL10n {
   String get deleteCoreMemoryEntry => 'Διαγραφή καταχώρισης βασικής μνήμης;';
 
   @override
-  String get deleteForever => 'Διαγραφή για πάντα';
-
-  @override
   String get deleteMcpServer => 'Διαγραφή διακομιστή MCP;';
 
   @override
@@ -2886,10 +2868,6 @@ class AppL10nEl extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Διαγράφηκε το @$arg1 και όλα τα δεδομένα του.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Η διαγραφή αφαιρεί όλες τις συνομιλίες, τις αναμνήσεις, τα αρχεία, τις εργασίες και ';
 
   @override
   String get deliverableArtifactProduced => 'Παράγεται παραδοτέο τεχνούργημα';
@@ -3072,14 +3050,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get done => 'Έγινε';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Κατεβάστε ένα αντίγραφο των δεδομένων σας. Δεν είναι δυνατή η διαγραφή λογαριασμών διαχειριστή ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Κατεβάστε ένα αντίγραφο των δεδομένων σας ή διαγράψτε οριστικά τον λογαριασμό σας. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -7017,10 +6987,6 @@ class AppL10nEl extends AppL10n {
   String get settings => 'Ρυθμίσεις';
 
   @override
-  String get settingsAndCannotBeUndone =>
-      'ρυθμίσεις και δεν μπορεί να αναιρεθεί.';
-
-  @override
   String get settingsArea => 'Περιοχή ρυθμίσεων';
 
   @override
@@ -7882,10 +7848,6 @@ class AppL10nEl extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Η εφαρμογή ιστού δεν μπόρεσε να φτάσει στο backend του NeoAgent στο $arg1. Ελέγξτε την κονσόλα του προγράμματος περιήγησης και τη διαμόρφωση αντίστροφου διακομιστή μεσολάβησης/δικτύου.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'εαυτούς; ο χειριστής του διακομιστή αφαιρεί πρώτα τον διαχειριστή με ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -9055,10 +9017,6 @@ class AppL10nEl extends AppL10n {
   String get yourData => 'Τα δεδομένα σας';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Η εξαγωγή των δεδομένων σας αντιγράφηκε στο πρόχειρο.';
-
-  @override
   String get yourDesktopIsReady => 'Η επιφάνεια εργασίας σας είναι έτοιμη';
 
   @override
@@ -9449,9 +9407,6 @@ class AppL10nEl extends AppL10n {
   String get notRecorded => 'Δεν έχει καταγραφεί';
 
   @override
-  String get sessionCookie => 'Cookie συνεδρίας';
-
-  @override
   String get neverUsed => 'Δεν χρησιμοποιήθηκε ποτέ';
 
   @override
@@ -9714,11 +9669,6 @@ class AppL10nEl extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Κλειδί ασφαλείας $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Τρέχουσα συνεδρία';
   }
 
   @override
@@ -10306,9 +10256,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get settingsExport => 'Εξαγωγή';
-
-  @override
-  String get settingsLeave => 'Αποσυνδεθείτε και διαγράψτε';
 
   @override
   String get settingsSignOutDescription =>
@@ -13121,4 +13068,20 @@ class AppL10nEl extends AppL10n {
   @override
   String get scanFailedBody =>
       'Κλείστε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και δοκιμάστε ξανά.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

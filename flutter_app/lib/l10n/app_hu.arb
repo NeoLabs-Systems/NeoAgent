@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Létrehozva: {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [helyi uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Nem sikerült jóváhagyni a QR-párosítást.",
   "couldNotConnect": "Nem sikerült csatlakozni.",
   "couldNotCreateBinding": "Nem sikerült kötést létrehozni.",
-  "couldNotDeleteYourAccountArg1": "Nem sikerült törölni fiókját: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Nem sikerült leválasztani a Bitwardent.",
   "couldNotDisconnectHomeAssistant": "Nem sikerült leválasztani az Otthoni asszisztenst.",
   "couldNotDisconnectNeorecall": "Nem sikerült leválasztani a NeoRecallt.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "A helyi és magánhálózati URL-ek működnek, ha a NeoAgent-szerver eléri őket. A titkosított széfekben lévő fájlok soha nem láthatók a NeoAgent számára.",
   "couldNotDisconnectNextcloud": "Nem sikerült leválasztani a Nextcloudot.",
   "couldNotDisconnectTrello": "Nem sikerült leválasztani a Trellót.",
-  "couldNotExportYourDataArg1": "Nem sikerült exportálni az adatokat: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Nem sikerült betölteni a döntéseket",
   "couldNotLoadUsageData": "Nem sikerült betölteni a használati adatokat.",
   "couldNotOpenLinuxSettingsAutomatically": "Nem sikerült automatikusan megnyitni a Linux beállításait.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Kötés törlése",
   "deleteCoreMemoryEntry": "Törli az alapmemória bejegyzést?",
-  "deleteForever": "Törölje örökre",
   "deleteMcpServer": "Törli az MCP-kiszolgálót?",
   "deleteMemory": "Törli a memóriát?",
   "deletePermanentlyErasesAnAccountAnd": "A törlés véglegesen törli a fiókot és minden adatát ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "A törlés eltávolítja az összes beszélgetést, emléket, fájlt, feladatot és ",
   "deliverableArtifactProduced": "Szállítandó műtárgy készült",
   "deliverableCompleted": "A leszállítás kész",
   "deliverableExecutionStarted": "A szállítható végrehajtás megkezdődött",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Megjelenítési név mentve.",
   "doNotIncludeYourUsernameOr": "Ne adja meg felhasználónevét vagy e-mail címét.",
   "done": "Kész",
-  "downloadACopyOfYourData": "Töltse le adatainak másolatát. A rendszergazdai fiókok nem törölhetők ",
-  "downloadACopyOfYourData2": "Töltse le adatainak másolatát, vagy véglegesen törölje fiókját. ",
   "downloadArg1": "Töltse le a {arg1}-t",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Állítsa be vagy csatlakoztassa a NeoAgentet",
   "setUrl": "Állítsa be az URL-t",
   "settings": "Beállítások elemre",
-  "settingsAndCannotBeUndone": "beállításokat, és nem vonható vissza.",
   "settingsArea": "Beállítások terület",
   "settingsAreas": "Beállítási területek",
   "setup": "Beállítás",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "maguk; a szerver üzemeltetője először eltávolítja az admin-t ",
   "theseChannelsStaySilentToHear": "Ezek a csatornák csendben maradnak. Ha újra szeretne hallani róluk, adja hozzá őket a Ki tud üzenetet küldeni az adott platformhoz.",
   "theseListsAreOptionalUnlessA": "Ezek a listák nem kötelezőek, kivéve, ha a fenti szakasz csak jóváhagyásra van beállítva.",
   "thesePeopleAnywhere": "Ezek az emberek, bárhol",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "A számítógép készen áll",
   "yourCurrentPasswordIsIncorrect": "A jelenlegi jelszava helytelen.",
   "yourData": "Az Ön adatai",
-  "yourDataExportWasCopiedTo": "Az exportált adatot a vágólapra másolta.",
   "yourDesktopIsReady": "Az asztal készen áll",
   "yourLinuxComputer": "Az Ön Linux számítógépe",
   "yourLocationIsNeverTrackedContinuously": "Az Ön tartózkodási helyét soha nem követjük folyamatosan, és soha nem tároljuk a szervereinken. Csak helyileg használjuk, hogy ellenőrizzük az aktív feladatokat.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Bemutató jelző",
   "bearerToken2": "Tartó zseton",
   "notRecorded": "Nem rögzítették",
-  "sessionCookie": "Munkamenet süti",
   "neverUsed": "Soha nem használt",
   "linkedRecently": "Nemrég linkelve",
   "notUsedYet": "Még nem használt",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "{arg1} biztonsági kulcs",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Aktuális munkamenet",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Végezze el újra az első futási beállítást. Semmi sem veszett el, amit beállítottál.",
   "settingsUsernameDescription": "Bejelentkezéshez használt. Nem módosítható.",
   "settingsExport": "Exportálás",
-  "settingsLeave": "Jelentkezzen ki és törölje",
   "settingsSignOutDescription": "Csak ezen az eszközön jelentkezik ki.",
   "settingsDeleteAccountDescription": "Törli fiókját, ügynökeit, memóriáját és beállításait. Ezt nem lehet visszavonni.",
   "settingsTokenUsage": "Token használat",

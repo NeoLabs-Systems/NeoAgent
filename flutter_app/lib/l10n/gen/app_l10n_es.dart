@@ -1019,11 +1019,6 @@ class AppL10nEs extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Creado $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [uri local: $arg3]';
   }
@@ -2470,11 +2465,6 @@ class AppL10nEs extends AppL10n {
   String get couldNotCreateBinding => 'No se pudo crear el enlace.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'No se pudo eliminar tu cuenta: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'No se pudo desconectar Bitwarden.';
 
   @override
@@ -2528,11 +2518,6 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'No se pudo desconectar Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'No se pudieron exportar sus datos: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'No se pudieron cargar decisiones';
@@ -2848,9 +2833,6 @@ class AppL10nEs extends AppL10n {
       '¿Eliminar la entrada de la memoria central?';
 
   @override
-  String get deleteForever => 'Eliminar para siempre';
-
-  @override
   String get deleteMcpServer => '¿Eliminar el servidor MCP?';
 
   @override
@@ -2887,10 +2869,6 @@ class AppL10nEs extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Se eliminó @$arg1 y todos sus datos.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'La eliminación elimina todas sus conversaciones, recuerdos, archivos, tareas y ';
 
   @override
   String get deliverableArtifactProduced => 'Artefacto entregable producido';
@@ -3071,14 +3049,6 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get done => 'hecho';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Descargue una copia de sus datos. Las cuentas de administrador no se pueden eliminar ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Descargue una copia de sus datos o elimine permanentemente su cuenta. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -7027,10 +6997,6 @@ class AppL10nEs extends AppL10n {
   String get settings => 'Configuración';
 
   @override
-  String get settingsAndCannotBeUndone =>
-      'configuración y no se puede deshacer.';
-
-  @override
   String get settingsArea => 'Área de configuración';
 
   @override
@@ -7891,10 +7857,6 @@ class AppL10nEs extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'La aplicación web no pudo acceder al backend de NeoAgent en $arg1. Verifique la consola del navegador y la configuración de red/proxy inverso.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'ellos mismos; el operador del servidor elimina al administrador primero con ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -9062,10 +9024,6 @@ class AppL10nEs extends AppL10n {
   String get yourData => 'Tus datos';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Su exportación de datos se copió al portapapeles.';
-
-  @override
   String get yourDesktopIsReady => 'Tu escritorio está listo';
 
   @override
@@ -9457,9 +9415,6 @@ class AppL10nEs extends AppL10n {
   String get notRecorded => 'No grabado';
 
   @override
-  String get sessionCookie => 'cookie de sesión';
-
-  @override
   String get neverUsed => 'Nunca usado';
 
   @override
@@ -9719,11 +9674,6 @@ class AppL10nEs extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Clave de seguridad $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Sesión actual';
   }
 
   @override
@@ -10312,9 +10262,6 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get settingsExport => 'Exportar';
-
-  @override
-  String get settingsLeave => 'Cerrar sesión y eliminar';
 
   @override
   String get settingsSignOutDescription =>
@@ -13141,4 +13088,20 @@ class AppL10nEs extends AppL10n {
   @override
   String get scanFailedBody =>
       'Cierre otras apps que usen la cámara e inténtelo de nuevo.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

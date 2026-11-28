@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Creado {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri local: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "No se pudo aprobar el emparejamiento QR.",
   "couldNotConnect": "No se pudo conectar.",
   "couldNotCreateBinding": "No se pudo crear el enlace.",
-  "couldNotDeleteYourAccountArg1": "No se pudo eliminar tu cuenta: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "No se pudo desconectar Bitwarden.",
   "couldNotDisconnectHomeAssistant": "No se pudo desconectar Home Assistant.",
   "couldNotDisconnectNeorecall": "No se pudo desconectar NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Se admiten URL locales y de red privada si el servidor de NeoAgent puede acceder a ellas. Los archivos de las bóvedas cifradas nunca se exponen a NeoAgent.",
   "couldNotDisconnectNextcloud": "No se pudo desconectar Nextcloud.",
   "couldNotDisconnectTrello": "No se pudo desconectar Trello.",
-  "couldNotExportYourDataArg1": "No se pudieron exportar sus datos: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "No se pudieron cargar decisiones",
   "couldNotLoadUsageData": "No se pudieron cargar los datos de uso.",
   "couldNotOpenLinuxSettingsAutomatically": "No se pudo abrir la configuración de Linux automáticamente.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Eliminar enlace",
   "deleteCoreMemoryEntry": "¿Eliminar la entrada de la memoria central?",
-  "deleteForever": "Eliminar para siempre",
   "deleteMcpServer": "¿Eliminar el servidor MCP?",
   "deleteMemory": "¿Eliminar memoria?",
   "deletePermanentlyErasesAnAccountAnd": "Eliminar borra permanentemente una cuenta y todos sus datos ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "La eliminación elimina todas sus conversaciones, recuerdos, archivos, tareas y ",
   "deliverableArtifactProduced": "Artefacto entregable producido",
   "deliverableCompleted": "Entregable completado",
   "deliverableExecutionStarted": "Se inició la ejecución del entregable",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Nombre para mostrar guardado.",
   "doNotIncludeYourUsernameOr": "No incluya su nombre de usuario o correo electrónico.",
   "done": "hecho",
-  "downloadACopyOfYourData": "Descargue una copia de sus datos. Las cuentas de administrador no se pueden eliminar ",
-  "downloadACopyOfYourData2": "Descargue una copia de sus datos o elimine permanentemente su cuenta. ",
   "downloadArg1": "Descargar {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Configurar o conectar NeoAgent",
   "setUrl": "Establecer URL",
   "settings": "Configuración",
-  "settingsAndCannotBeUndone": "configuración y no se puede deshacer.",
   "settingsArea": "Área de configuración",
   "settingsAreas": "Áreas de configuración",
   "setup": "Configuración",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "ellos mismos; el operador del servidor elimina al administrador primero con ",
   "theseChannelsStaySilentToHear": "Estos canales permanecen en silencio. Para volver a saber de ellos, agréguelos en Quién puede enviar mensajes para esa plataforma.",
   "theseListsAreOptionalUnlessA": "Estas listas son opcionales a menos que una sección anterior esté configurada como aprobada únicamente.",
   "thesePeopleAnywhere": "Estas personas, en cualquier lugar",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Tu computadora está lista",
   "yourCurrentPasswordIsIncorrect": "Su contraseña actual es incorrecta.",
   "yourData": "Tus datos",
-  "yourDataExportWasCopiedTo": "Su exportación de datos se copió al portapapeles.",
   "yourDesktopIsReady": "Tu escritorio está listo",
   "yourLinuxComputer": "Tu computadora Linux",
   "yourLocationIsNeverTrackedContinuously": "Su ubicación nunca se rastrea continuamente ni se almacena en nuestros servidores. Solo lo usamos localmente para comparar sus tareas activas.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "ficha al portador",
   "bearerToken2": "Ficha al portador",
   "notRecorded": "No grabado",
-  "sessionCookie": "cookie de sesión",
   "neverUsed": "Nunca usado",
   "linkedRecently": "Vinculado recientemente",
   "notUsedYet": "Aún no usado",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Clave de seguridad {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Sesión actual",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Vuelva a realizar la configuración de primera ejecución. Nada de lo que configures se pierde.",
   "settingsUsernameDescription": "Se utiliza para iniciar sesión. No se puede cambiar.",
   "settingsExport": "Exportar",
-  "settingsLeave": "Cerrar sesión y eliminar",
   "settingsSignOutDescription": "Cierra tu sesión únicamente en este dispositivo.",
   "settingsDeleteAccountDescription": "Borra su cuenta, agentes, memoria y configuración. Esto no se puede deshacer.",
   "settingsTokenUsage": "Uso de tokens",

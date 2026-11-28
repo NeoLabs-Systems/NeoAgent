@@ -1008,11 +1008,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Luotu $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [paikallinen uri: $arg3]';
   }
@@ -2453,11 +2448,6 @@ class AppL10nFi extends AppL10n {
   String get couldNotCreateBinding => 'Sidontaa ei voitu luoda.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Tiliäsi ei voitu poistaa: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Bitwardenia ei voitu katkaista.';
 
   @override
@@ -2514,11 +2504,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Trellon yhteyttä ei voitu katkaista.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Tietojasi ei voitu viedä: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Päätöksiä ei voitu ladata';
@@ -2827,9 +2812,6 @@ class AppL10nFi extends AppL10n {
   String get deleteCoreMemoryEntry => 'Poistetaanko ydinmuistimerkintä?';
 
   @override
-  String get deleteForever => 'Poista ikuisesti';
-
-  @override
   String get deleteMcpServer => 'Poistetaanko MCP-palvelin?';
 
   @override
@@ -2866,10 +2848,6 @@ class AppL10nFi extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Poistettu @$arg1 ja kaikki heidän tiedot.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Poistaminen poistaa kaikki keskustelusi, muistosi, tiedostosi, tehtäväsi ja ';
 
   @override
   String get deliverableArtifactProduced =>
@@ -3052,14 +3030,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get done => 'Valmis';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Lataa kopio tiedoistasi. Järjestelmänvalvojan tilejä ei voi poistaa ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Lataa kopio tiedoistasi tai poista tilisi pysyvästi. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6968,9 +6938,6 @@ class AppL10nFi extends AppL10n {
   String get settings => 'Asetukset';
 
   @override
-  String get settingsAndCannotBeUndone => 'asetuksia, eikä niitä voi kumota.';
-
-  @override
   String get settingsArea => 'Asetukset-alue';
 
   @override
@@ -7827,10 +7794,6 @@ class AppL10nFi extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Verkkosovellus ei saanut yhteyttä NeoAgent-taustajärjestelmään osoitteessa $arg1. Tarkista selainkonsoli ja käänteisen välityspalvelimen/verkkoasetukset.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'itse; palvelimen operaattori poistaa admin ensin ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8993,10 +8956,6 @@ class AppL10nFi extends AppL10n {
   String get yourData => 'Tietosi';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Tietojen vienti kopioitiin leikepöydälle.';
-
-  @override
   String get yourDesktopIsReady => 'Työpöytäsi on valmis';
 
   @override
@@ -9382,9 +9341,6 @@ class AppL10nFi extends AppL10n {
   String get notRecorded => 'Ei tallennettu';
 
   @override
-  String get sessionCookie => 'Istuntoeväste';
-
-  @override
   String get neverUsed => 'Ei koskaan käytetty';
 
   @override
@@ -9640,11 +9596,6 @@ class AppL10nFi extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Suojausavain $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Nykyinen istunto';
   }
 
   @override
@@ -10232,9 +10183,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get settingsExport => 'Vie';
-
-  @override
-  String get settingsLeave => 'Kirjaudu ulos ja poista';
 
   @override
   String get settingsSignOutDescription =>
@@ -13025,4 +12973,20 @@ class AppL10nFi extends AppL10n {
   @override
   String get scanFailedBody =>
       'Sulje muut kameraa käyttävät sovellukset ja yritä uudelleen.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

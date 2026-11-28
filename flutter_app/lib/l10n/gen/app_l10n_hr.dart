@@ -1010,11 +1010,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Stvoren $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [lokalni uri: $arg3]';
   }
@@ -2453,11 +2448,6 @@ class AppL10nHr extends AppL10n {
   String get couldNotCreateBinding => 'Nije moguće stvoriti obvezujuće.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Could not delete your account: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Nije moguće odspojiti Bitwarden.';
 
   @override
@@ -2512,11 +2502,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Could not disconnect Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Nije moguće izvesti vaše podatke: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Nije moguće učitati odluke';
@@ -2823,9 +2808,6 @@ class AppL10nHr extends AppL10n {
   String get deleteCoreMemoryEntry => 'Izbrisati unos osnovne memorije?';
 
   @override
-  String get deleteForever => 'Izbriši zauvijek';
-
-  @override
   String get deleteMcpServer => 'Izbrisati MCP poslužitelj?';
 
   @override
@@ -2862,10 +2844,6 @@ class AppL10nHr extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Deleted @$arg1 and all of their data.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Deletion removes all your conversations, memories, files, tasks and ';
 
   @override
   String get deliverableArtifactProduced =>
@@ -3044,14 +3022,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get done => 'Gotovo';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Download a copy of your data. Admin accounts can’t delete ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Preuzmite kopiju svojih podataka ili trajno izbrišite svoj račun. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6958,9 +6928,6 @@ class AppL10nHr extends AppL10n {
   String get settings => 'postavke';
 
   @override
-  String get settingsAndCannotBeUndone => 'postavke i ne može se poništiti.';
-
-  @override
   String get settingsArea => 'Područje postavki';
 
   @override
@@ -7816,10 +7783,6 @@ class AppL10nHr extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Web-aplikacija nije mogla doći do NeoAgent pozadine na $arg1. Provjerite konzolu preglednika i konfiguraciju obrnutog proxyja/mreže.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'se; operater poslužitelja prvo uklanja administratora sa ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8984,10 +8947,6 @@ class AppL10nHr extends AppL10n {
   String get yourData => 'Vaši podaci';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Vaš izvoz podataka je kopiran u međuspremnik.';
-
-  @override
   String get yourDesktopIsReady => 'Vaša radna površina je spremna';
 
   @override
@@ -9372,9 +9331,6 @@ class AppL10nHr extends AppL10n {
   String get notRecorded => 'Nije snimljeno';
 
   @override
-  String get sessionCookie => 'Sesijski kolačić';
-
-  @override
   String get neverUsed => 'Nikad korišten';
 
   @override
@@ -9632,11 +9588,6 @@ class AppL10nHr extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Sigurnosni ključ $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Trenutačna sesija';
   }
 
   @override
@@ -10222,9 +10173,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get settingsExport => 'Izvoz';
-
-  @override
-  String get settingsLeave => 'Odjavi se i izbriši';
 
   @override
   String get settingsSignOutDescription =>
@@ -13016,4 +12964,20 @@ class AppL10nHr extends AppL10n {
   @override
   String get scanFailedBody =>
       'Zatvorite druge aplikacije koje koriste kameru i pokušajte ponovno.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

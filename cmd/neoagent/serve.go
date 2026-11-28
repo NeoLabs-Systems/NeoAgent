@@ -131,7 +131,6 @@ func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stac
 		Lockout:  throttle,
 		Log:      log,
 	}
-	auth.Tokens = servicemail.Tokens{DB: mainDB.W}
 	auth.Mail = servicemail.Sender{Cfg: cfg.Mail}
 	auth.QR = &qrlogin.Store{DB: mainDB}
 	auth.Pairing = &pairing.Store{DB: mainDB, Scheme: "neoagent"}
@@ -155,6 +154,7 @@ func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stac
 		Users:          users,
 		Records:        auth.Records,
 		BindOAuthState: authapi.BindOAuthState,
+		Account:        *auth.Account,
 		Version:        buildinfo.Version,
 		Log:            log,
 	})

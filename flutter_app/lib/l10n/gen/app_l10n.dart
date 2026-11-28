@@ -1735,12 +1735,6 @@ abstract class AppL10n {
   /// **'{arg1} · {arg2} chars'**
   String arg1Arg2Chars(Object? arg1, Object? arg2);
 
-  /// No description provided for @arg1Arg2CreatedArg3.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} · {arg2} · Created {arg3}'**
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3);
-
   /// No description provided for @arg1Arg2LocalUriArg3.
   ///
   /// In en, this message translates to:
@@ -3955,12 +3949,6 @@ abstract class AppL10n {
   /// **'Could not create binding.'**
   String get couldNotCreateBinding;
 
-  /// No description provided for @couldNotDeleteYourAccountArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not delete your account: {arg1}'**
-  String couldNotDeleteYourAccountArg1(Object? arg1);
-
   /// No description provided for @couldNotDisconnectBitwarden.
   ///
   /// In en, this message translates to:
@@ -4056,12 +4044,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Could not disconnect Trello.'**
   String get couldNotDisconnectTrello;
-
-  /// No description provided for @couldNotExportYourDataArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not export your data: {arg1}'**
-  String couldNotExportYourDataArg1(Object? arg1);
 
   /// No description provided for @couldNotLoadDecisions.
   ///
@@ -4591,12 +4573,6 @@ abstract class AppL10n {
   /// **'Delete core memory entry?'**
   String get deleteCoreMemoryEntry;
 
-  /// No description provided for @deleteForever.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete forever'**
-  String get deleteForever;
-
   /// No description provided for @deleteMcpServer.
   ///
   /// In en, this message translates to:
@@ -4662,12 +4638,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Deleted @{arg1} and all of their data.'**
   String deletedArg1AndAllOfTheir(Object? arg1);
-
-  /// No description provided for @deletionRemovesAllYourConversationsMemories.
-  ///
-  /// In en, this message translates to:
-  /// **'Deletion removes all your conversations, memories, files, tasks and '**
-  String get deletionRemovesAllYourConversationsMemories;
 
   /// No description provided for @deliverableArtifactProduced.
   ///
@@ -4980,18 +4950,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
-
-  /// No description provided for @downloadACopyOfYourData.
-  ///
-  /// In en, this message translates to:
-  /// **'Download a copy of your data. Admin accounts can’t delete '**
-  String get downloadACopyOfYourData;
-
-  /// No description provided for @downloadACopyOfYourData2.
-  ///
-  /// In en, this message translates to:
-  /// **'Download a copy of your data, or permanently delete your account. '**
-  String get downloadACopyOfYourData2;
 
   /// No description provided for @downloadArg1.
   ///
@@ -11647,12 +11605,6 @@ abstract class AppL10n {
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @settingsAndCannotBeUndone.
-  ///
-  /// In en, this message translates to:
-  /// **'settings and cannot be undone.'**
-  String get settingsAndCannotBeUndone;
-
   /// No description provided for @settingsArea.
   ///
   /// In en, this message translates to:
@@ -13068,12 +13020,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The web app could not reach the NeoAgent backend at {arg1}. Check the browser console and reverse-proxy/network configuration.'**
   String theWebAppCouldNotReach2(Object? arg1);
-
-  /// No description provided for @themselvesTheServerOperatorRemovesAdmin.
-  ///
-  /// In en, this message translates to:
-  /// **'themselves; the server operator removes admin first with '**
-  String get themselvesTheServerOperatorRemovesAdmin;
 
   /// No description provided for @theseChannelsStaySilentToHear.
   ///
@@ -14977,12 +14923,6 @@ abstract class AppL10n {
   /// **'Your data'**
   String get yourData;
 
-  /// No description provided for @yourDataExportWasCopiedTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Your data export was copied to the clipboard.'**
-  String get yourDataExportWasCopiedTo;
-
   /// No description provided for @yourDesktopIsReady.
   ///
   /// In en, this message translates to:
@@ -15667,12 +15607,6 @@ abstract class AppL10n {
   /// **'Not recorded'**
   String get notRecorded;
 
-  /// No description provided for @sessionCookie.
-  ///
-  /// In en, this message translates to:
-  /// **'Session cookie'**
-  String get sessionCookie;
-
   /// No description provided for @neverUsed.
   ///
   /// In en, this message translates to:
@@ -16110,12 +16044,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Security key {arg1}'**
   String securityKeyArg1(Object? arg1);
-
-  /// No description provided for @arg1CurrentSession.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} · Current session'**
-  String arg1CurrentSession(Object? arg1);
 
   /// No description provided for @arg1LastUsedArg2.
   ///
@@ -17034,12 +16962,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Export'**
   String get settingsExport;
-
-  /// No description provided for @settingsLeave.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign out and delete'**
-  String get settingsLeave;
 
   /// No description provided for @settingsSignOutDescription.
   ///
@@ -21666,6 +21588,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Close other apps that use the camera and try again.'**
   String get scanFailedBody;
+
+  /// No description provided for @accountExportDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a copy of your account data as a JSON file.'**
+  String get accountExportDescription;
+
+  /// No description provided for @accountExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data export was saved.'**
+  String get accountExportSaved;
+
+  /// No description provided for @accountDeleteAdminBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.'**
+  String get accountDeleteAdminBlocked;
+
+  /// No description provided for @accountTypeToConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Type {arg1} to confirm'**
+  String accountTypeToConfirm(String arg1);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

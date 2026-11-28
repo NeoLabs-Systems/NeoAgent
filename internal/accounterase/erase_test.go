@@ -16,9 +16,15 @@ import (
 	"testing"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
+	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neolabs-go/lockout"
+	"github.com/NeoLabs-Systems/neolabs-go/passhash"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 type vectors struct {
@@ -26,12 +32,8 @@ type vectors struct {
 	Export        string   `json:"export"`
 	TablesCleared int      `json:"tablesCleared"`
 	After         struct {
-		Users, Conversations, Messages []json.RawMessage
-		Delegations                    []map[string]any `json:"delegations"`
-		Invites                        []map[string]any `json:"invites"`
-		Audit                          []map[string]any `json:"audit"`
+		Audit []map[string]any `json:"audit"`
 	} `json:"after"`
-	Errors struct{ Invalid, Missing string } `json:"errors"`
 }
 
 func loadVectors(t *testing.T) vectors {
@@ -48,7 +50,8 @@ func loadVectors(t *testing.T) vectors {
 }
 
 type env struct {
-	eraser   *Eraser
+	data     *Data
+	users    *accounts.Repo
 	dir      string
 	sessions *sessionx.Store
 	mgr      *sessionx.Manager
@@ -84,18 +87,37 @@ func newEnv(t *testing.T, seed []string) *env {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return &env{dir: dir, sessions: store, mgr: mgr, eraser: &Eraser{
+	return &env{dir: dir, sessions: store, mgr: mgr, users: &accounts.Repo{DB: db}, data: &Data{
 		DB: db, DataDir: filepath.Join(dir, "data"), AgentDataDir: filepath.Join(dir, "agent"), Sessions: store,
 	}}
+}
+
+func (e *env) account(t *testing.T, id int64) account.Account {
+	t.Helper()
+	a, err := e.users.Account(context.Background(), userid.FromInt(id))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return a
+}
+
+func (e *env) export(t *testing.T, id int64) []byte {
+	t.Helper()
+	x, err := e.data.Exporter(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var buf bytes.Buffer
+	if err := x.WriteTo(context.Background(), &buf, e.account(t, id), time.Now()); err != nil {
+		t.Fatal(err)
+	}
+	return buf.Bytes()
 }
 
 func TestExportMatchesNode(t *testing.T) {
 	v := loadVectors(t)
 	e := newEnv(t, v.Seed)
-	got, err := e.eraser.Export(context.Background(), 1)
-	if err != nil {
-		t.Fatal(err)
-	}
+	got := e.export(t, 1)
 	var g, w map[string]any
 	if err := json.Unmarshal(got, &g); err != nil {
 		t.Fatalf("not JSON: %v\n%s", err, got)
@@ -108,29 +130,37 @@ func TestExportMatchesNode(t *testing.T) {
 	}
 	delete(g, "exportedAt")
 	delete(w, "exportedAt")
-	// The table order is the schema's creation order, which differs between a
-	// migrated and a fresh database; the content of every table must match.
+	// Every user-scoped table is listed, empty ones as []; Node left those
+	// out.
+	data := g["data"].(map[string]any)
+	for k, rows := range data {
+		if list, ok := rows.([]any); ok && len(list) == 0 {
+			delete(data, k)
+		}
+	}
+	// password_login_enabled says whether password sign-in is on; it is not a
+	// secret, which Node's redaction missed.
+	acc := w["data"].(map[string]any)["account"].(map[string]any)
+	acc["password_login_enabled"] = float64(1)
 	if !reflect.DeepEqual(g, w) {
 		t.Errorf("export differs:\n got  %v\n want %v", g, w)
 	}
-	// Layout: identical to JSON.stringify(x, null, 2), which json.Indent
-	// reproduces. Compare the Node text and ours after normalising exportedAt.
-	var compact bytes.Buffer
-	if err := json.Compact(&compact, got); err != nil {
-		t.Fatal(err)
+	if !strings.Contains(string(got), `"password":"[redacted]"`) || !strings.Contains(string(got), "<&>") {
+		t.Errorf("credentials must be redacted and HTML left unescaped:\n%s", got)
 	}
-	var indented bytes.Buffer
-	if err := json.Indent(&indented, compact.Bytes(), "", "  "); err != nil {
-		t.Fatal(err)
+}
+
+func TestExportHoldsOnlyTheAccountsData(t *testing.T) {
+	v := loadVectors(t)
+	e := newEnv(t, v.Seed)
+	got := string(e.export(t, 2))
+	for _, theirs := range []string{"alice", "c1", "carol", "hi\\nthere"} {
+		if strings.Contains(got, theirs) {
+			t.Errorf("bob's export carries %q:\n%s", theirs, got)
+		}
 	}
-	if indented.String() != string(got) {
-		t.Errorf("layout differs from JSON.stringify(..., null, 2):\n%s", got)
-	}
-	if !strings.Contains(string(got), `"password": "[redacted]"`) || strings.Contains(string(got), "hash") && !strings.Contains(string(got), "redacted") {
-		t.Error("credential columns must be redacted")
-	}
-	if !strings.Contains(string(got), "<&>") {
-		t.Error("HTML characters must not be escaped")
+	if !strings.Contains(got, `"userId":2`) || !strings.Contains(got, `"c2"`) {
+		t.Errorf("bob's export misses his data:\n%s", got)
 	}
 }
 
@@ -149,24 +179,19 @@ func TestEraseMatchesNode(t *testing.T) {
 	}
 	outside := filepath.Join(e.dir, "outside.txt")
 	os.WriteFile(outside, []byte("keep"), 0o600)
-	e.eraser.DB.W.Exec(`UPDATE artifacts SET storage_path = ? WHERE id = 'a1'`, outside)
+	e.data.DB.W.Exec(`UPDATE artifacts SET storage_path = ? WHERE id = 'a1'`, outside)
+	e.data.DB.W.Exec(`INSERT INTO login_failures (account_key, kind, failed_at_ms) VALUES ('confirm:user:1', 'password', 1), ('confirm:user:12', 'password', 1)`)
 
-	if _, err := e.eraser.Erase(ctx, 0); err == nil || err.Error() != v.Errors.Invalid {
-		t.Errorf("invalid id: %v want %q", err, v.Errors.Invalid)
-	}
-	if _, err := e.eraser.Erase(ctx, 99); err == nil || err.Error() != v.Errors.Missing {
-		t.Errorf("missing id: %v want %q", err, v.Errors.Missing)
-	}
-	n, err := e.eraser.Erase(ctx, 1)
+	d, err := e.data.Deleter().Delete(ctx, e.account(t, 1))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n != v.TablesCleared {
-		t.Errorf("tables cleared %d, node %d", n, v.TablesCleared)
+	if n := d.Result["tablesCleared"]; n != v.TablesCleared {
+		t.Errorf("tables cleared %v, node %d", n, v.TablesCleared)
 	}
 
 	col := func(q string) []string {
-		rows, err := e.eraser.DB.W.Query(q)
+		rows, err := e.data.DB.W.Query(q)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -185,11 +210,14 @@ func TestEraseMatchesNode(t *testing.T) {
 	if got := col(`SELECT conversation_id FROM conversation_messages`); !reflect.DeepEqual(got, []string{"c2"}) {
 		t.Errorf("messages left: %v", got)
 	}
+	if got := col(`SELECT account_key FROM login_failures`); !reflect.DeepEqual(got, []string{"confirm:user:12"}) {
+		t.Errorf("throttle rows left: %v", got)
+	}
 	// Bob moved under Carol, the invite is revoked, and the audit log matches.
 	if got := col(`SELECT managed_user_id || '>' || manager_user_id FROM user_delegations`); !reflect.DeepEqual(got, []string{"2>3"}) {
 		t.Errorf("delegations: %v", got)
 	}
-	rows, _ := e.eraser.DB.W.Query(`SELECT action, actor_user_id, subject_user_id, detail_json FROM access_audit_log ORDER BY id`)
+	rows, _ := e.data.DB.W.Query(`SELECT action, actor_user_id, subject_user_id, detail_json FROM access_audit_log ORDER BY id`)
 	defer rows.Close()
 	var audit []map[string]any
 	for rows.Next() {
@@ -205,8 +233,6 @@ func TestEraseMatchesNode(t *testing.T) {
 		}
 		audit = append(audit, m)
 	}
-	// Erasing alice sets her id to NULL in earlier audit rows: Node saw the
-	// same, so compare the whole log.
 	if !reflect.DeepEqual(audit, v.After.Audit) {
 		t.Errorf("audit log:\n got  %v\n want %v", audit, v.After.Audit)
 	}
@@ -225,12 +251,13 @@ func TestEraseMatchesNode(t *testing.T) {
 func TestEraseKeepsPathsInside(t *testing.T) {
 	e := newEnv(t, []string{
 		`INSERT INTO users (id, username, password) VALUES (1, 'a', 'x')`,
-		`INSERT INTO artifacts (id, user_id, kind, backend, storage_path) VALUES ('a', 1, 'f', 'l', '../../victim.txt')`,
+		`INSERT INTO users (id, username, password) VALUES (2, 'b', 'x')`,
+		`INSERT INTO artifacts (id, user_id, kind, backend, storage_path) VALUES ('a', 2, 'f', 'l', '../../victim.txt')`,
 	})
 	victim := filepath.Join(e.dir, "victim.txt")
 	os.WriteFile(victim, []byte("x"), 0o600)
 	os.MkdirAll(filepath.Join(e.dir, "data", "artifacts"), 0o700)
-	if _, err := e.eraser.Erase(context.Background(), 1); err != nil {
+	if _, err := e.data.Deleter().Delete(context.Background(), e.account(t, 2)); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := os.Stat(victim); err != nil {
@@ -240,9 +267,22 @@ func TestEraseKeepsPathsInside(t *testing.T) {
 
 // ---- routes -----------------------------------------------------------------
 
+const password = "correct horse battery"
+
 func routeServer(t *testing.T, e *env) *httptest.Server {
+	t.Helper()
+	api, err := New(context.Background(), Config{Data: e.data, Account: account.Handlers{
+		Directory: e.users, Identify: authapi.Identify, CurrentSession: authapi.CurrentSession,
+		WriteError: authapi.WriteAccountError,
+		Reauth: &account.Reauth{Lockout: lockout.Store{DB: e.data.DB.W},
+			Verifier: &accounts.TwoFactor{DB: e.data.DB, Lockout: lockout.Store{DB: e.data.DB.W}}},
+	}})
+	if err != nil {
+		t.Fatal(err)
+	}
 	mux := http.NewServeMux()
-	New(Config{Eraser: e.eraser}).Routes(mux)
+	api.Routes(mux)
+	mux.Handle("DELETE /api/admin/users/{id}", api.AdminDelete())
 	mux.HandleFunc("POST /test/login/{id}", func(w http.ResponseWriter, r *http.Request) {
 		id, _ := strconv.ParseInt(r.PathValue("id"), 10, 64)
 		sess := sessionx.FromContext(r.Context())
@@ -269,46 +309,117 @@ func do(t *testing.T, c *http.Client, method, url, body string) (int, http.Heade
 	return resp.StatusCode, resp.Header, string(raw)
 }
 
-func TestRoutes(t *testing.T) {
-	e := newEnv(t, []string{
-		`INSERT INTO users (id, username, password, is_admin) VALUES (1, 'admin', 'x', 1)`,
-		`INSERT INTO users (id, username, password, is_admin) VALUES (2, 'bob', 'x', 0)`,
-	})
-	srv := routeServer(t, e)
+func signedIn(t *testing.T, srv *httptest.Server, id int) *http.Client {
+	t.Helper()
 	jar, _ := cookiejar.New(nil)
 	c := &http.Client{Jar: jar}
+	do(t, c, "POST", srv.URL+"/test/login/"+strconv.Itoa(id), "")
+	return c
+}
 
-	if code, _, body := do(t, c, "GET", srv.URL+"/api/account/export", ""); code != 401 || body != `{"error":"Unauthorized"}` {
+func seedAccounts(t *testing.T) []string {
+	t.Helper()
+	hash, err := passhash.Hash(password, 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return []string{
+		`INSERT INTO users (id, username, password, is_admin) VALUES (1, 'admin', '` + hash + `', 1)`,
+		`INSERT INTO users (id, username, password, is_admin) VALUES (2, 'bob', '` + hash + `', 0)`,
+		`INSERT INTO users (id, username, password, is_admin) VALUES (3, 'carol', '` + hash + `', 0)`,
+		`INSERT INTO users (id, username, password, is_admin) VALUES (4, 'root', '` + hash + `', 1)`,
+		`INSERT INTO conversations (id, user_id, title) VALUES ('cb', 2, 'bob chat'), ('cc', 3, 'carol chat')`,
+	}
+}
+
+func TestExportRoute(t *testing.T) {
+	e := newEnv(t, seedAccounts(t))
+	srv := routeServer(t, e)
+
+	if code, _, body := do(t, http.DefaultClient, "POST", srv.URL+"/api/account/export", `{"currentPassword":"`+password+`"}`); code != 401 || body != `{"error":"Unauthorized"}` {
 		t.Fatalf("anonymous export: %d %s", code, body)
 	}
-	do(t, c, "POST", srv.URL+"/test/login/1", "")
-	if code, _, body := do(t, c, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":"admin"}`); code != 403 ||
-		!strings.HasSuffix(body, `first.","code":"ADMIN_SELF_DELETE"}`) {
+	bob := signedIn(t, srv, 2)
+	if code, _, _ := do(t, bob, "GET", srv.URL+"/api/account/export", ""); code != http.StatusMethodNotAllowed {
+		t.Fatalf("the export is a POST now: %d", code)
+	}
+	if code, _, body := do(t, bob, "POST", srv.URL+"/api/account/export", `{}`); code != 401 || !strings.Contains(body, `"code":"WRONG_PASSWORD"`) {
+		t.Fatalf("export without the password: %d %s", code, body)
+	}
+	code, h, body := do(t, bob, "POST", srv.URL+"/api/account/export", `{"currentPassword":"`+password+`"}`)
+	if code != 200 || h.Get("Content-Disposition") != `attachment; filename="neoagent-data-export-2.json"` ||
+		h.Get("Content-Type") != "application/json; charset=utf-8" || !strings.Contains(body, `"userId":2`) {
+		t.Fatalf("export: %d %v %s", code, h, body)
+	}
+	if !strings.Contains(body, "bob chat") || strings.Contains(body, "carol chat") || strings.Contains(body, "$2") {
+		t.Fatalf("the export must hold bob's data only, without the password hash:\n%s", body)
+	}
+}
+
+func TestDeleteRoute(t *testing.T) {
+	e := newEnv(t, seedAccounts(t))
+	srv := routeServer(t, e)
+
+	admin := signedIn(t, srv, 1)
+	if code, _, body := do(t, admin, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":"admin","currentPassword":"`+password+`"}`); code != 403 ||
+		!strings.Contains(body, "neoagent admin revoke") || !strings.Contains(body, `"code":"ADMIN_SELF_DELETE"`) {
 		t.Fatalf("admin delete: %d %s", code, body)
 	}
 
-	jar2, _ := cookiejar.New(nil)
-	c2 := &http.Client{Jar: jar2}
-	do(t, c2, "POST", srv.URL+"/test/login/2", "")
-	code, h, body := do(t, c2, "GET", srv.URL+"/api/account/export", "")
-	if code != 200 || h.Get("Content-Disposition") != `attachment; filename="neoagent-data-export-2.json"` ||
-		h.Get("Content-Type") != "application/json; charset=utf-8" || !strings.Contains(body, `"userId": 2`) {
-		t.Fatalf("export: %d %v %s", code, h, body)
-	}
-	if code, _, body := do(t, c2, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":"nope"}`); code != 400 ||
-		body != `{"error":"Confirmation does not match your username."}` {
+	bob := signedIn(t, srv, 2)
+	other := signedIn(t, srv, 2)
+	if code, _, body := do(t, bob, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":"nope","currentPassword":"`+password+`"}`); code != 400 ||
+		!strings.Contains(body, `"code":"CONFIRMATION_MISMATCH"`) {
 		t.Fatalf("wrong confirmation: %d %s", code, body)
 	}
-	if code, _, body := do(t, c2, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":" bob "}`); code != 200 ||
-		!strings.HasPrefix(body, `{"ok":true,"tablesCleared":`) {
-		t.Fatalf("delete: %d %s", code, body)
+	if code, _, body := do(t, bob, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":"bob","currentPassword":"wrong"}`); code != 401 ||
+		!strings.Contains(body, `"code":"WRONG_PASSWORD"`) {
+		t.Fatalf("wrong password: %d %s", code, body)
 	}
-	if code, _, _ := do(t, c2, "GET", srv.URL+"/api/account/export", ""); code != 401 {
-		t.Errorf("the session must end with the account, got %d", code)
+	code, h, body := do(t, bob, "POST", srv.URL+"/api/account/delete", `{"confirmUsername":" Bob ","currentPassword":"`+password+`"}`)
+	if code != 200 || !strings.HasPrefix(body, `{"ok":true,"tablesCleared":`) || !strings.Contains(h.Get("Set-Cookie"), "neoagent.sid=;") {
+		t.Fatalf("delete: %d %v %s", code, h, body)
+	}
+	for _, c := range []*http.Client{bob, other} {
+		if code, _, _ := do(t, c, "POST", srv.URL+"/api/account/export", `{"currentPassword":"`+password+`"}`); code != 401 {
+			t.Errorf("every session must end with the account, got %d", code)
+		}
+	}
+	var users, chats int
+	e.data.DB.W.QueryRow(`SELECT COUNT(*) FROM users WHERE id = 2`).Scan(&users)
+	e.data.DB.W.QueryRow(`SELECT COUNT(*) FROM conversations WHERE user_id = 3`).Scan(&chats)
+	if users != 0 || chats != 1 {
+		t.Errorf("bob's row must go and carol's data stay: users=%d carol chats=%d", users, chats)
+	}
+}
+
+func TestAdminDeleteGuards(t *testing.T) {
+	e := newEnv(t, seedAccounts(t))
+	srv := routeServer(t, e)
+	admin := signedIn(t, srv, 1)
+	for _, tc := range []struct {
+		path, code string
+		status     int
+	}{
+		{"/api/admin/users/1", "CANNOT_DELETE_SELF", 400},
+		{"/api/admin/users/4", "ADMIN_ACCOUNT", 403},
+		{"/api/admin/users/99", "NOT_FOUND", 404},
+		{"/api/admin/users/abc", "NOT_FOUND", 404},
+	} {
+		if code, _, body := do(t, admin, "DELETE", srv.URL+tc.path, ""); code != tc.status || !strings.Contains(body, `"code":"`+tc.code+`"`) {
+			t.Errorf("%s: %d %s", tc.path, code, body)
+		}
+	}
+	carol := signedIn(t, srv, 3)
+	if code, _, body := do(t, admin, "DELETE", srv.URL+"/api/admin/users/3", ""); code != 200 || body != `{"success":true}` {
+		t.Fatalf("admin delete: %d %s", code, body)
+	}
+	if code, _, _ := do(t, carol, "POST", srv.URL+"/api/account/export", `{"currentPassword":"`+password+`"}`); code != 401 {
+		t.Errorf("the deleted account's sessions must end, got %d", code)
 	}
 	var n int
-	e.eraser.DB.W.QueryRow(`SELECT COUNT(*) FROM users WHERE id = 2`).Scan(&n)
-	if n != 0 {
-		t.Error("account row still there")
+	e.data.DB.W.QueryRow(`SELECT COUNT(*) FROM users`).Scan(&n)
+	if n != 3 {
+		t.Errorf("only carol may be gone: %d accounts left", n)
 	}
 }

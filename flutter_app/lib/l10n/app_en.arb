@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Created {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [local uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Could not approve QR pairing.",
   "couldNotConnect": "Could not connect.",
   "couldNotCreateBinding": "Could not create binding.",
-  "couldNotDeleteYourAccountArg1": "Could not delete your account: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Could not disconnect Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Could not disconnect Home Assistant.",
   "couldNotDisconnectNeorecall": "Could not disconnect NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Local and private-network URLs are supported when the NeoAgent server can reach them. Files in encrypted vaults are never exposed to NeoAgent.",
   "couldNotDisconnectNextcloud": "Could not disconnect Nextcloud.",
   "couldNotDisconnectTrello": "Could not disconnect Trello.",
-  "couldNotExportYourDataArg1": "Could not export your data: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Could not load decisions",
   "couldNotLoadUsageData": "Could not load usage data.",
   "couldNotOpenLinuxSettingsAutomatically": "Could not open Linux settings automatically.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Delete binding",
   "deleteCoreMemoryEntry": "Delete core memory entry?",
-  "deleteForever": "Delete forever",
   "deleteMcpServer": "Delete MCP server?",
   "deleteMemory": "Delete memory?",
   "deletePermanentlyErasesAnAccountAnd": "Delete permanently erases an account and all of its data ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Deletion removes all your conversations, memories, files, tasks and ",
   "deliverableArtifactProduced": "Deliverable artifact produced",
   "deliverableCompleted": "Deliverable completed",
   "deliverableExecutionStarted": "Deliverable execution started",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Display name saved.",
   "doNotIncludeYourUsernameOr": "Do not include your username or email.",
   "done": "Done",
-  "downloadACopyOfYourData": "Download a copy of your data. Admin accounts can’t delete ",
-  "downloadACopyOfYourData2": "Download a copy of your data, or permanently delete your account. ",
   "downloadArg1": "Download {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4675,7 +4641,6 @@
   "setUpOrConnectNeoagent": "Set up or connect NeoAgent",
   "setUrl": "Set URL",
   "settings": "Settings",
-  "settingsAndCannotBeUndone": "settings and cannot be undone.",
   "settingsArea": "Settings area",
   "settingsAreas": "Settings areas",
   "setup": "Setup",
@@ -5111,7 +5076,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "themselves; the server operator removes admin first with ",
   "theseChannelsStaySilentToHear": "These channels stay silent. To hear from them again, add them under Who can message for that platform.",
   "theseListsAreOptionalUnlessA": "These lists are optional unless a section above is set to approved only.",
   "thesePeopleAnywhere": "These people, anywhere",
@@ -5781,7 +5745,6 @@
   "yourComputerIsReady": "Your computer is ready",
   "yourCurrentPasswordIsIncorrect": "Your current password is incorrect.",
   "yourData": "Your data",
-  "yourDataExportWasCopiedTo": "Your data export was copied to the clipboard.",
   "yourDesktopIsReady": "Your desktop is ready",
   "yourLinuxComputer": "Your Linux computer",
   "yourLocationIsNeverTrackedContinuously": "Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active tasks.",
@@ -5896,7 +5859,6 @@
   "bearerToken": "Bearer token",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Not recorded",
-  "sessionCookie": "Session cookie",
   "neverUsed": "Never used",
   "linkedRecently": "Linked recently",
   "notUsedYet": "Not used yet",
@@ -6058,14 +6020,6 @@
   },
   "securityKeyArg1": "Security key {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Current session",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6507,7 +6461,6 @@
   "settingsOnboardingDescription": "Walk through first-run setup again. Nothing you set up is lost.",
   "settingsUsernameDescription": "Used to sign in. It can't be changed.",
   "settingsExport": "Export",
-  "settingsLeave": "Sign out and delete",
   "settingsSignOutDescription": "Signs you out on this device only.",
   "settingsDeleteAccountDescription": "Erases your account, agents, memory and settings. This can't be undone.",
   "settingsTokenUsage": "Token usage",
@@ -8119,5 +8072,16 @@
   "scanDeniedBodyAndroid": "Allow the camera when asked, or turn it on under Settings › Apps › NeoAgent › Permissions. You can also sign in with your password.",
   "scanOpenSettings": "Open Settings",
   "scanFailedTitle": "The camera didn't start",
-  "scanFailedBody": "Close other apps that use the camera and try again."
+  "scanFailedBody": "Close other apps that use the camera and try again.",
+  "accountExportDescription": "Download a copy of your account data as a JSON file.",
+  "accountExportSaved": "Your data export was saved.",
+  "accountDeleteAdminBlocked": "Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Type {arg1} to confirm",
+  "@accountTypeToConfirm": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

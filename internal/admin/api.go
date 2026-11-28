@@ -18,6 +18,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/ratelimit"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 const (
@@ -126,7 +127,9 @@ func (a *API) Routes(mux *http.ServeMux) {
 	route("GET /api/admin/health", a.getHealth)
 	route("GET /api/admin/logs", a.getLogs)
 	route("GET /api/admin/analytics", a.getAnalytics)
-	route("DELETE /api/admin/users/{id}", a.deleteUser)
+	if a.extra.DeleteUser != nil {
+		mux.Handle("DELETE /api/admin/users/{id}", a.guard(a.extra.DeleteUser))
+	}
 	route("GET /api/admin/messaging", a.getMessaging)
 	settings("PUT /api/admin/messaging/{platform}", a.putMessaging)
 	settings("DELETE /api/admin/messaging/{platform}", a.deleteMessaging)
@@ -262,7 +265,7 @@ func (a *API) listUsers(r *http.Request) (any, error) {
 
 func (a *API) revokeSessions(r *http.Request) (any, error) {
 	return withUser(r, func(id int64) (any, error) {
-		if _, err := a.records.RevokeAll(r.Context(), id, ""); err != nil {
+		if err := a.records.RevokeAll(r.Context(), userid.FromInt(id), ""); err != nil {
 			return nil, err
 		}
 		return map[string]any{"ok": true}, nil
@@ -297,7 +300,7 @@ func (a *API) resetPassword(r *http.Request) (any, error) {
 		if err := a.Store.ResetPassword(r.Context(), id, password, actor(r)); err != nil {
 			return nil, err
 		}
-		if _, err := a.records.RevokeAll(r.Context(), id, ""); err != nil {
+		if err := a.records.RevokeAll(r.Context(), userid.FromInt(id), ""); err != nil {
 			return nil, err
 		}
 		a.log.Info("admin reset an account password", "admin", actor(r), "account", id)

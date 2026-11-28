@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Ustvarjeno {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokalni uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Seznanjanja QR ni bilo mogoče odobriti.",
   "couldNotConnect": "Ni bilo mogoče vzpostaviti povezave.",
   "couldNotCreateBinding": "Ni bilo mogoče ustvariti vezave.",
-  "couldNotDeleteYourAccountArg1": "Vašega računa ni bilo mogoče izbrisati: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwardena ni bilo mogoče prekiniti.",
   "couldNotDisconnectHomeAssistant": "Domačega pomočnika ni bilo mogoče prekiniti.",
   "couldNotDisconnectNeorecall": "Povezave z NeoRecall ni bilo mogoče prekiniti.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokalni URL-ji in URL-ji zasebnih omrežij delujejo, če jih strežnik NeoAgent doseže. Datoteke v šifriranih trezorjih NeoAgentu nikoli niso izpostavljene.",
   "couldNotDisconnectNextcloud": "Povezave z Nextcloudom ni bilo mogoče prekiniti.",
   "couldNotDisconnectTrello": "Povezave s Trellom ni bilo mogoče prekiniti.",
-  "couldNotExportYourDataArg1": "Vaših podatkov ni bilo mogoče izvoziti: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Odločitev ni bilo mogoče naložiti",
   "couldNotLoadUsageData": "Podatkov o uporabi ni bilo mogoče naložiti.",
   "couldNotOpenLinuxSettingsAutomatically": "Ni bilo mogoče samodejno odpreti nastavitev Linuxa.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Izbriši vezavo",
   "deleteCoreMemoryEntry": "Želite izbrisati vnos v osnovni pomnilnik?",
-  "deleteForever": "Izbriši za vedno",
   "deleteMcpServer": "Želite izbrisati strežnik MCP?",
   "deleteMemory": "Izbriši pomnilnik?",
   "deletePermanentlyErasesAnAccountAnd": "Z brisanjem trajno izbrišete račun in vse njegove podatke ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Brisanje odstrani vse vaše pogovore, spomine, datoteke, opravila in ",
   "deliverableArtifactProduced": "Izdelan artefakt, ki ga je mogoče dostaviti",
   "deliverableCompleted": "Dobava končana",
   "deliverableExecutionStarted": "Začela se je dobavljiva izvedba",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Prikazno ime je shranjeno.",
   "doNotIncludeYourUsernameOr": "Ne vključujte svojega uporabniškega imena ali e-pošte.",
   "done": "Končano",
-  "downloadACopyOfYourData": "Prenesite kopijo svojih podatkov. Skrbniških računov ni mogoče izbrisati ",
-  "downloadACopyOfYourData2": "Prenesite kopijo svojih podatkov ali trajno izbrišite svoj račun. ",
   "downloadArg1": "Prenesite {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Nastavite ali povežite NeoAgent",
   "setUrl": "Nastavite URL",
   "settings": "nastavitve",
-  "settingsAndCannotBeUndone": "nastavitve in jih ni mogoče razveljaviti.",
   "settingsArea": "Območje z nastavitvami",
   "settingsAreas": "Območja nastavitev",
   "setup": "Nastavitev",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "sami; operater strežnika najprej odstrani skrbnika z ",
   "theseChannelsStaySilentToHear": "Ti kanali ostanejo tihi. Če jih želite znova slišati, jih dodajte pod Kdo lahko pošilja sporočila za to platformo.",
   "theseListsAreOptionalUnlessA": "Ti seznami niso obvezni, razen če je zgornji razdelek nastavljen na samo odobreno.",
   "thesePeopleAnywhere": "Ti ljudje kjer koli",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Vaš računalnik je pripravljen",
   "yourCurrentPasswordIsIncorrect": "Vaše trenutno geslo ni pravilno.",
   "yourData": "Vaši podatki",
-  "yourDataExportWasCopiedTo": "Vaš izvoz podatkov je bil kopiran v odložišče.",
   "yourDesktopIsReady": "Vaše namizje je pripravljeno",
   "yourLinuxComputer": "Vaš računalnik z Linuxom",
   "yourLocationIsNeverTrackedContinuously": "Vaša lokacija se nikoli ne spremlja neprekinjeno ali shranjuje na naših strežnikih. Uporabljamo ga samo lokalno za preverjanje vaših aktivnih nalog.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Prinosniški žeton",
   "bearerToken2": "Žeton nosilca",
   "notRecorded": "Ni zabeleženo",
-  "sessionCookie": "Sejni piškotek",
   "neverUsed": "Nikoli uporabljen",
   "linkedRecently": "Nedavno povezano",
   "notUsedYet": "Še ni uporabljen",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Varnostni ključ {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Trenutna seja",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Ponovno pojdite skozi nastavitev prvega zagona. Nič, kar ste nastavili, ni izgubljeno.",
   "settingsUsernameDescription": "Uporablja se za prijavo. Ni ga mogoče spremeniti.",
   "settingsExport": "Izvozi",
-  "settingsLeave": "Odjavi se in izbriši",
   "settingsSignOutDescription": "Odjavi vas samo v tej napravi.",
   "settingsDeleteAccountDescription": "Izbriše vaš račun, agente, pomnilnik in nastavitve. Tega ni mogoče razveljaviti.",
   "settingsTokenUsage": "Uporaba žetona",

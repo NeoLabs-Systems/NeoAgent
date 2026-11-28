@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Oprettet {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokal uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Kunne ikke godkende QR-parring.",
   "couldNotConnect": "Kunne ikke oprette forbindelse.",
   "couldNotCreateBinding": "Kunne ikke oprette binding.",
-  "couldNotDeleteYourAccountArg1": "Kunne ikke slette din konto: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Kunne ikke afbryde Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Hjemmeassistenten kunne ikke afbrydes.",
   "couldNotDisconnectNeorecall": "Kunne ikke afbryde NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokale URL''er og URL''er på private netværk virker, når NeoAgent-serveren kan nå dem. Filer i krypterede bokse vises aldrig for NeoAgent.",
   "couldNotDisconnectNextcloud": "Kunne ikke afbryde Nextcloud.",
   "couldNotDisconnectTrello": "Kunne ikke afbryde Trello.",
-  "couldNotExportYourDataArg1": "Kunne ikke eksportere dine data: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Kunne ikke indlæse beslutninger",
   "couldNotLoadUsageData": "Kunne ikke indlæse brugsdata.",
   "couldNotOpenLinuxSettingsAutomatically": "Kunne ikke åbne Linux-indstillinger automatisk.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Slet binding",
   "deleteCoreMemoryEntry": "Vil du slette kernehukommelsen?",
-  "deleteForever": "Slet for altid",
   "deleteMcpServer": "Vil du slette MCP-serveren?",
   "deleteMemory": "Vil du slette hukommelsen?",
   "deletePermanentlyErasesAnAccountAnd": "Slet sletter permanent en konto og alle dens data ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Sletning fjerner alle dine samtaler, minder, filer, opgaver og ",
   "deliverableArtifactProduced": "Leverbar artefakt produceret",
   "deliverableCompleted": "Levering gennemført",
   "deliverableExecutionStarted": "Leverbar udførelse startet",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Vist navn gemt.",
   "doNotIncludeYourUsernameOr": "Inkluder ikke dit brugernavn eller e-mail.",
   "done": "Færdig",
-  "downloadACopyOfYourData": "Download en kopi af dine data. Administratorkonti kan ikke slettes ",
-  "downloadACopyOfYourData2": "Download en kopi af dine data, eller slet din konto permanent. ",
   "downloadArg1": "Download {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Konfigurer eller tilslut NeoAgent",
   "setUrl": "Indstil URL",
   "settings": "Indstillinger",
-  "settingsAndCannotBeUndone": "indstillinger og kan ikke fortrydes.",
   "settingsArea": "Indstillingsområde",
   "settingsAreas": "Indstillingsområder",
   "setup": "Opsætning",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "sig selv; serveroperatøren fjerner admin først med ",
   "theseChannelsStaySilentToHear": "Disse kanaler forbliver tavse. Hvis du vil høre fra dem igen, skal du tilføje dem under Hvem kan sende beskeder til den pågældende platform.",
   "theseListsAreOptionalUnlessA": "Disse lister er valgfrie, medmindre et afsnit ovenfor er indstillet til kun godkendt.",
   "thesePeopleAnywhere": "Disse mennesker, hvor som helst",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Din computer er klar",
   "yourCurrentPasswordIsIncorrect": "Din nuværende adgangskode er forkert.",
   "yourData": "Dine data",
-  "yourDataExportWasCopiedTo": "Din dataeksport blev kopieret til udklipsholderen.",
   "yourDesktopIsReady": "Dit skrivebord er klar",
   "yourLinuxComputer": "Din Linux-computer",
   "yourLocationIsNeverTrackedContinuously": "Din placering bliver aldrig sporet kontinuerligt eller gemt på vores servere. Vi bruger det kun lokalt til at kontrollere dine aktive opgaver.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Bærertegn",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Ikke optaget",
-  "sessionCookie": "Session cookie",
   "neverUsed": "Aldrig brugt",
   "linkedRecently": "Linket for nylig",
   "notUsedYet": "Ikke brugt endnu",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Sikkerhedsnøgle {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Aktuel session",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Gå gennem opsætningen for første kørsel igen. Intet, du konfigurerer, går tabt.",
   "settingsUsernameDescription": "Bruges til at logge ind. Det kan ikke ændres.",
   "settingsExport": "Eksporter",
-  "settingsLeave": "Log ud og slet",
   "settingsSignOutDescription": "Du logger kun ud på denne enhed.",
   "settingsDeleteAccountDescription": "Sletter din konto, agenter, hukommelse og indstillinger. Dette kan ikke fortrydes.",
   "settingsTokenUsage": "Tokenbrug",

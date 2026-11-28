@@ -324,7 +324,7 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   _SettingsEntry(SettingsPage.profile, 'email', () => appStrings.email),
   _SettingsEntry(
     SettingsPage.profile,
-    'exportData',
+    'accountData',
     () => appStrings.exportMyData,
     keywords: const <String>['download', 'gdpr'],
   ),
@@ -342,7 +342,7 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   ),
   _SettingsEntry(
     SettingsPage.profile,
-    'deleteAccount',
+    'accountData',
     () => appStrings.deleteAccount,
   ),
   _SettingsEntry(

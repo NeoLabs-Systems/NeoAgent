@@ -1012,11 +1012,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Izveidots $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [vietējais uri: $arg3]';
   }
@@ -2460,11 +2455,6 @@ class AppL10nLv extends AppL10n {
   String get couldNotCreateBinding => 'Nevarēja izveidot iesiešanu.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Nevarēja izdzēst jūsu kontu: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Nevarēja atvienot Bitwarden.';
 
   @override
@@ -2517,11 +2507,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Nevarēja atvienot Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Nevarēja eksportēt jūsu datus: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Nevarēja ielādēt lēmumus';
@@ -2832,9 +2817,6 @@ class AppL10nLv extends AppL10n {
   String get deleteCoreMemoryEntry => 'Vai dzēst pamata atmiņas ierakstu?';
 
   @override
-  String get deleteForever => 'Dzēst uz visiem laikiem';
-
-  @override
   String get deleteMcpServer => 'Vai dzēst MCP serveri?';
 
   @override
@@ -2871,10 +2853,6 @@ class AppL10nLv extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Izdzēsts @$arg1 un visi viņu dati.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Dzēšana noņem visas jūsu sarunas, atmiņas, failus, uzdevumus un ';
 
   @override
   String get deliverableArtifactProduced => 'Izgatavots piegādājams artefakts';
@@ -3052,14 +3030,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get done => 'Gatavs';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Lejupielādējiet savu datu kopiju. Administratora kontus nevar izdzēst ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Lejupielādējiet savu datu kopiju vai neatgriezeniski dzēsiet savu kontu. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6974,9 +6944,6 @@ class AppL10nLv extends AppL10n {
   String get settings => 'Iestatījumi';
 
   @override
-  String get settingsAndCannotBeUndone => 'iestatījumus, un to nevar atsaukt.';
-
-  @override
   String get settingsArea => 'Iestatījumu apgabals';
 
   @override
@@ -7831,10 +7798,6 @@ class AppL10nLv extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Tīmekļa lietotne nevarēja sasniegt NeoAgent aizmugursistēmu vietnē $arg1. Pārbaudiet pārlūkprogrammas konsoli un apgrieztā starpniekservera/tīkla konfigurāciju.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'paši; servera operators vispirms noņem administratoru ar ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8999,10 +8962,6 @@ class AppL10nLv extends AppL10n {
   String get yourData => 'Jūsu dati';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Jūsu datu eksportēšana tika kopēta starpliktuvē.';
-
-  @override
   String get yourDesktopIsReady => 'Jūsu darbvirsma ir gatava';
 
   @override
@@ -9390,9 +9349,6 @@ class AppL10nLv extends AppL10n {
   String get notRecorded => 'Nav ierakstīts';
 
   @override
-  String get sessionCookie => 'Sesijas sīkfails';
-
-  @override
   String get neverUsed => 'Nekad nav lietots';
 
   @override
@@ -9651,11 +9607,6 @@ class AppL10nLv extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Drošības atslēga $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Pašreizējā sesija';
   }
 
   @override
@@ -10242,9 +10193,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsExport => 'Eksportēt';
-
-  @override
-  String get settingsLeave => 'Izrakstieties un dzēsiet';
 
   @override
   String get settingsSignOutDescription => 'Izraksta jūs tikai šajā ierīcē.';
@@ -13034,4 +12982,20 @@ class AppL10nLv extends AppL10n {
   @override
   String get scanFailedBody =>
       'Aizveriet citas lietotnes, kas izmanto kameru, un mēģiniet vēlreiz.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

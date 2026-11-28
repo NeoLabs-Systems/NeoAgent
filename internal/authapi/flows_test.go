@@ -154,15 +154,23 @@ func TestSignupConfirmationFlow(t *testing.T) {
 	}
 
 	token := tokenOf(t, m)
+	// Opening the link only shows the button; a mail scanner fetching it
+	// spends nothing.
 	st2, page, _ := c.raw("GET", "/api/auth/email/confirm?token="+token, "", "")
-	if st2 != 200 || !strings.Contains(page, "Email confirmed") {
+	if st2 != 200 || !strings.Contains(page, `name="token" value="`+token+`"`) || !strings.Contains(page, `action="/api/auth/email/confirm"`) {
 		t.Fatalf("%d %s", st2, page)
 	}
-	if st2, page, _ = c.raw("GET", "/api/auth/email/confirm?token="+token, "", ""); st2 != 400 || !strings.Contains(page, "Could not confirm email") {
+	if status, _, _ := c.do("POST", "/api/auth/login", map[string]any{"username": "neo", "password": goodPassword}); status != 403 {
+		t.Fatal("opening the link must not confirm the address")
+	}
+	if st2, page = c.postForm("/api/auth/email/confirm", url.Values{"token": {token}}); st2 != 200 || !strings.Contains(page, "Email confirmed") {
+		t.Fatalf("%d %s", st2, page)
+	}
+	if st2, page = c.postForm("/api/auth/email/confirm", url.Values{"token": {token}}); st2 != 400 || !strings.Contains(page, "Could not confirm email") {
 		t.Fatalf("a link works once: %d", st2)
 	}
-	if st2, page, _ = c.raw("GET", "/api/auth/email/confirm", "", ""); st2 != 400 || !strings.Contains(page, "Confirmation link missing") {
-		t.Fatalf("%d", st2)
+	if st2, page, _ = c.raw("GET", "/api/auth/email/confirm", "", ""); st2 != 400 || !strings.Contains(page, "Confirmation link is invalid or expired.") {
+		t.Fatalf("%d %s", st2, page)
 	}
 	c.mustOK("POST", "/api/auth/login", map[string]any{"username": "neo", "password": goodPassword})
 }
@@ -231,7 +239,7 @@ func TestPasswordResetFlow(t *testing.T) {
 	if st, page, _ := anon.raw("GET", "/api/auth/password/reset?token="+token, "", ""); st != 200 || !strings.Contains(page, `name="token" value="`+token+`"`) {
 		t.Fatalf("%d", st)
 	}
-	if st, page, _ := anon.raw("GET", "/api/auth/password/reset", "", ""); st != 400 || !strings.Contains(page, "Open the full password reset link") {
+	if st, page, _ := anon.raw("GET", "/api/auth/password/reset", "", ""); st != 400 || !strings.Contains(page, "Password reset link is invalid or expired.") {
 		t.Fatalf("%d", st)
 	}
 	if st, page := anon.postForm("/api/auth/password/reset", url.Values{"token": {token}, "password": {"An0ther&Strong-pass"}, "confirmPassword": {"different"}}); st != 400 || !strings.Contains(page, "Passwords do not match.") {
@@ -296,13 +304,13 @@ func TestEmailChange(t *testing.T) {
 	register2 := s.client(t)
 	register(t, register2, "other")
 
-	if status, out, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "nope", "currentPassword": goodPassword}); status != 400 || out["error"] != "A valid email is required" {
+	if status, out, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "nope", "currentPassword": goodPassword}); status != 400 || out["code"] != "INVALID_EMAIL" {
 		t.Fatalf("%d %v", status, out)
 	}
-	if status, _, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "new@example.com", "currentPassword": "wrong"}); status != 401 {
-		t.Fatalf("wrong password: %d", status)
+	if status, out, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "new@example.com", "currentPassword": "wrong"}); status != 401 || out["code"] != "WRONG_PASSWORD" {
+		t.Fatalf("wrong password: %d %v", status, out)
 	}
-	if status, out, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "OTHER@example.com", "currentPassword": goodPassword}); status != 409 || out["error"] != "Email is already in use" {
+	if status, out, _ := c.do("PUT", "/api/account/email", map[string]any{"email": "OTHER@example.com", "currentPassword": goodPassword}); status != 409 || out["code"] != "EMAIL_TAKEN" {
 		t.Fatalf("%d %v", status, out)
 	}
 	// Same address: nothing to do.
@@ -325,8 +333,21 @@ func TestEmailChange(t *testing.T) {
 	if confirm.to != "new@example.com" {
 		t.Fatalf("confirmation goes to the new address: %+v", sent)
 	}
-	if st, page, _ := c.raw("GET", "/api/auth/email/confirm?token="+tokenOf(t, confirm), "", ""); st != 200 || !strings.Contains(page, "Email confirmed") {
-		t.Fatalf("%d", st)
+	// Asking again mails a fresh link to the pending address and retires the
+	// first one.
+	resent := c.mustOK("POST", "/api/account/email/resend", nil)
+	if resent["pendingEmail"] != "new@example.com" || resent["emailChangePending"] != true {
+		t.Fatalf("%v", resent)
+	}
+	again := mail.last(t)
+	if again.to != "new@example.com" || again.msg.Subject != "Confirm your new NeoAgent email" {
+		t.Fatalf("%+v", again)
+	}
+	if st, _ := c.postForm("/api/auth/email/confirm", url.Values{"token": {tokenOf(t, confirm)}}); st != 400 {
+		t.Fatalf("the first link must be retired: %d", st)
+	}
+	if st, page := c.postForm("/api/auth/email/confirm", url.Values{"token": {tokenOf(t, again)}}); st != 200 || !strings.Contains(page, "Email changed") {
+		t.Fatalf("%d %s", st, page)
 	}
 	if me := c.mustOK("GET", "/api/auth/me", nil); me["user"].(map[string]any)["email"] != "new@example.com" {
 		t.Fatalf("%v", me)

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Stvoren {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokalni uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Nije moguće odobriti QR uparivanje.",
   "couldNotConnect": "Povezivanje nije uspjelo.",
   "couldNotCreateBinding": "Nije moguće stvoriti obvezujuće.",
-  "couldNotDeleteYourAccountArg1": "Could not delete your account: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Nije moguće odspojiti Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Could not disconnect Home Assistant.",
   "couldNotDisconnectNeorecall": "Nije moguće odspojiti NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokalni URL-ovi i URL-ovi privatne mreže rade ako ih poslužitelj NeoAgent može dosegnuti. Datoteke u šifriranim trezorima nikad nisu izložene NeoAgentu.",
   "couldNotDisconnectNextcloud": "Could not disconnect Nextcloud.",
   "couldNotDisconnectTrello": "Could not disconnect Trello.",
-  "couldNotExportYourDataArg1": "Nije moguće izvesti vaše podatke: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Nije moguće učitati odluke",
   "couldNotLoadUsageData": "Could not load usage data.",
   "couldNotOpenLinuxSettingsAutomatically": "Nije moguće automatski otvoriti postavke Linuxa.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Izbriši vezanje",
   "deleteCoreMemoryEntry": "Izbrisati unos osnovne memorije?",
-  "deleteForever": "Izbriši zauvijek",
   "deleteMcpServer": "Izbrisati MCP poslužitelj?",
   "deleteMemory": "Izbrisati memoriju?",
   "deletePermanentlyErasesAnAccountAnd": "Brisanje trajno briše račun i sve njegove podatke ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Deletion removes all your conversations, memories, files, tasks and ",
   "deliverableArtifactProduced": "Proizveden artefakt koji se može isporučiti",
   "deliverableCompleted": "Isporuka završena",
   "deliverableExecutionStarted": "Započelo je izvršenje isporuke",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Ime za prikaz spremljeno.",
   "doNotIncludeYourUsernameOr": "Nemojte uključivati ​​svoje korisničko ime ili e-poštu.",
   "done": "Gotovo",
-  "downloadACopyOfYourData": "Download a copy of your data. Admin accounts can’t delete ",
-  "downloadACopyOfYourData2": "Preuzmite kopiju svojih podataka ili trajno izbrišite svoj račun. ",
   "downloadArg1": "Download {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Postavite ili povežite NeoAgent",
   "setUrl": "Postavite URL",
   "settings": "postavke",
-  "settingsAndCannotBeUndone": "postavke i ne može se poništiti.",
   "settingsArea": "Područje postavki",
   "settingsAreas": "Područja postavki",
   "setup": "Postavljanje",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "se; operater poslužitelja prvo uklanja administratora sa ",
   "theseChannelsStaySilentToHear": "Ovi kanali ostaju tihi. Da biste se ponovno čuli s njima, dodajte ih pod Tko može slati poruke za tu platformu.",
   "theseListsAreOptionalUnlessA": "Ovi popisi nisu obavezni osim ako gornji odjeljak nije postavljen samo na odobreno.",
   "thesePeopleAnywhere": "Ovi ljudi, bilo gdje",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Vaše računalo je spremno",
   "yourCurrentPasswordIsIncorrect": "Vaša trenutna lozinka je netočna.",
   "yourData": "Vaši podaci",
-  "yourDataExportWasCopiedTo": "Vaš izvoz podataka je kopiran u međuspremnik.",
   "yourDesktopIsReady": "Vaša radna površina je spremna",
   "yourLinuxComputer": "Vaše Linux računalo",
   "yourLocationIsNeverTrackedContinuously": "Vaša se lokacija nikada ne prati kontinuirano niti se pohranjuje na našim poslužiteljima. Koristimo ga samo lokalno za provjeru vaših aktivnih zadataka.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Token na nositelja",
   "bearerToken2": "Token nositelja",
   "notRecorded": "Nije snimljeno",
-  "sessionCookie": "Sesijski kolačić",
   "neverUsed": "Nikad korišten",
   "linkedRecently": "Povezano nedavno",
   "notUsedYet": "Još nije korišten",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Sigurnosni ključ {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Trenutačna sesija",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Ponovno prođite kroz postavljanje prvog pokretanja. Ništa što ste postavili nije izgubljeno.",
   "settingsUsernameDescription": "Koristi se za prijavu. Ne može se promijeniti.",
   "settingsExport": "Izvoz",
-  "settingsLeave": "Odjavi se i izbriši",
   "settingsSignOutDescription": "Odjavljuje vas samo na ovom uređaju.",
   "settingsDeleteAccountDescription": "Briše vaš račun, agente, memoriju i postavke. Ovo se ne može poništiti.",
   "settingsTokenUsage": "Upotreba tokena",

@@ -1009,11 +1009,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Loodud $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [kohalik uri: $arg3]';
   }
@@ -2457,11 +2452,6 @@ class AppL10nEt extends AppL10n {
   String get couldNotCreateBinding => 'Köitmist ei saanud luua.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Teie kontot ei saanud kustutada: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden =>
       'Bitwardeni ühendust ei saanud lahti ühendada.';
 
@@ -2519,11 +2509,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Trellot ei saanud lahti ühendada.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Teie andmeid ei saanud eksportida: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Otsuseid ei saanud laadida';
@@ -2834,9 +2819,6 @@ class AppL10nEt extends AppL10n {
   String get deleteCoreMemoryEntry => 'Kas kustutada põhimälu kirje?';
 
   @override
-  String get deleteForever => 'Kustuta igaveseks';
-
-  @override
   String get deleteMcpServer => 'Kas kustutada MCP-server?';
 
   @override
@@ -2873,10 +2855,6 @@ class AppL10nEt extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Kustutatud @$arg1 ja kõik nende andmed.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Kustutamine eemaldab kõik teie vestlused, mälestused, failid, ülesanded ja ';
 
   @override
   String get deliverableArtifactProduced => 'Toodetud tarnitav artefakt';
@@ -3055,14 +3033,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get done => 'Valmis';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Laadige alla oma andmete koopia. Administraatorikontosid ei saa kustutada ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Laadige alla oma andmete koopia või kustutage oma konto jäädavalt. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6967,10 +6937,6 @@ class AppL10nEt extends AppL10n {
   String get settings => 'Seaded';
 
   @override
-  String get settingsAndCannotBeUndone =>
-      'seadeid ja seda ei saa tagasi võtta.';
-
-  @override
   String get settingsArea => 'Seadete ala';
 
   @override
@@ -7822,10 +7788,6 @@ class AppL10nEt extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Veebirakendus ei pääsenud NeoAgenti taustaprogrammi aadressil $arg1. Kontrollige brauseri konsooli ja pöördpuhverserveri/võrgu konfiguratsiooni.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'ise; serveri operaator eemaldab kõigepealt administraatori ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8986,10 +8948,6 @@ class AppL10nEt extends AppL10n {
   String get yourData => 'Teie andmed';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Teie andmete eksport kopeeriti lõikelauale.';
-
-  @override
   String get yourDesktopIsReady => 'Teie töölaud on valmis';
 
   @override
@@ -9376,9 +9334,6 @@ class AppL10nEt extends AppL10n {
   String get notRecorded => 'Ei salvestatud';
 
   @override
-  String get sessionCookie => 'Seansi küpsis';
-
-  @override
   String get neverUsed => 'Pole kordagi kasutatud';
 
   @override
@@ -9636,11 +9591,6 @@ class AppL10nEt extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Turvavõti $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Praegune seanss';
   }
 
   @override
@@ -10226,9 +10176,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get settingsExport => 'Ekspordi';
-
-  @override
-  String get settingsLeave => 'Logi välja ja kustuta';
 
   @override
   String get settingsSignOutDescription =>
@@ -13013,4 +12960,20 @@ class AppL10nEt extends AppL10n {
   @override
   String get scanFailedBody =>
       'Sulgege teised kaamerat kasutavad rakendused ja proovige uuesti.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
 }

@@ -9,9 +9,11 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
 
 // SessionRecords keep a human-readable list of where an account is signed in
@@ -128,19 +130,6 @@ func (s *SessionRecords) looksUnusual(ctx context.Context, userID int64, hash, i
 	return any, rows.Err()
 }
 
-// Listed is one entry of the sessions page.
-type Listed struct {
-	ID           int64          `json:"id"`
-	Current      bool           `json:"current"`
-	IPAddress    *string        `json:"ipAddress"`
-	UserAgent    string         `json:"userAgent"`
-	Location     string         `json:"location"`
-	LocationData map[string]any `json:"locationData"`
-	CreatedAt    *string        `json:"createdAt"`
-	LastSeenAt   *string        `json:"lastSeenAt"`
-	ExpiresAt    *string        `json:"expiresAt"`
-}
-
 func (s *SessionRecords) prune(ctx context.Context) {
 	// Session metadata must never block the account page.
 	_, _ = s.DB.W.ExecContext(ctx, `
@@ -148,8 +137,23 @@ func (s *SessionRecords) prune(ctx context.Context) {
 		WHERE expires_at IS NOT NULL AND datetime(expires_at) <= datetime('now') AND revoked_at IS NULL`)
 }
 
-// List returns the account's live sessions, newest first.
-func (s *SessionRecords) List(ctx context.Context, userID int64, currentSID string) ([]Listed, error) {
+// numericUser is the user_sessions.user_id of an account id.
+func numericUser(user userid.ID) (int64, error) {
+	n, err := user.Int64()
+	if err != nil {
+		return 0, account.ErrNotFound
+	}
+	return n, nil
+}
+
+// List implements account.Sessions: the account's live sessions, newest
+// first, with "location" and "locationData" beside the shared fields.
+// currentSID is the request's session id.
+func (s *SessionRecords) List(ctx context.Context, user userid.ID, currentSID string) ([]account.Session, error) {
+	userID, err := numericUser(user)
+	if err != nil {
+		return nil, err
+	}
 	s.prune(ctx)
 	current := ""
 	if currentSID != "" {
@@ -163,110 +167,100 @@ func (s *SessionRecords) List(ctx context.Context, userID int64, currentSID stri
 		return nil, err
 	}
 	defer rows.Close()
-	out := []Listed{}
+	out := []account.Session{}
 	for rows.Next() {
-		var l Listed
+		var id int64
 		var hash string
 		var ip, ua, label, dataJSON, created, seen, expires sql.NullString
-		if err := rows.Scan(&l.ID, &hash, &ip, &ua, &label, &dataJSON, &created, &seen, &expires); err != nil {
+		if err := rows.Scan(&id, &hash, &ip, &ua, &label, &dataJSON, &created, &seen, &expires); err != nil {
 			return nil, err
 		}
-		l.Current = current != "" && current == hash
-		l.IPAddress = strPtr(ip)
-		l.UserAgent = ua.String
-		l.Location = label.String
-		if l.Location == "" {
-			l.Location = "Unknown"
+		location := label.String
+		if location == "" {
+			location = "Unknown"
 		}
-		l.LocationData = map[string]any{}
-		_ = json.Unmarshal([]byte(dataJSON.String), &l.LocationData)
-		if l.LocationData == nil {
-			l.LocationData = map[string]any{}
+		data := map[string]any{}
+		_ = json.Unmarshal([]byte(dataJSON.String), &data)
+		if data == nil {
+			data = map[string]any{}
 		}
-		l.CreatedAt, l.LastSeenAt, l.ExpiresAt = strPtr(created), strPtr(seen), strPtr(expires)
-		out = append(out, l)
+		out = append(out, account.Session{
+			ID: strconv.FormatInt(id, 10), Current: current != "" && current == hash,
+			IPAddress: ip.String, UserAgent: ua.String,
+			CreatedAt: created.String, LastSeenAt: seen.String, ExpiresAt: expires.String,
+			Extra: map[string]any{"location": location, "locationData": data},
+		})
 	}
 	return out, rows.Err()
 }
 
-func strPtr(s sql.NullString) *string {
-	if !s.Valid || s.String == "" {
-		return nil
+// Revoke implements account.Sessions: it ends one of the account's other
+// sessions, named by its record id.
+func (s *SessionRecords) Revoke(ctx context.Context, user userid.ID, id, currentSID string) error {
+	userID, err := numericUser(user)
+	if err != nil {
+		return err
 	}
-	return &s.String
-}
-
-// Revoke ends one of the account's other sessions.
-func (s *SessionRecords) Revoke(ctx context.Context, userID int64, recordID int64, currentSID string) error {
+	recordID, err := strconv.ParseInt(id, 10, 64)
+	if err != nil || recordID <= 0 {
+		return account.ErrSessionNotFound
+	}
 	var hash string
-	err := s.DB.R.QueryRowContext(ctx, `SELECT session_hash FROM user_sessions WHERE id = ? AND user_id = ? AND revoked_at IS NULL`, recordID, userID).Scan(&hash)
+	err = s.DB.R.QueryRowContext(ctx, `SELECT session_hash FROM user_sessions WHERE id = ? AND user_id = ? AND revoked_at IS NULL`, recordID, userID).Scan(&hash)
 	if err == sql.ErrNoRows {
-		return fail(404, "Session not found", "")
+		return account.ErrSessionNotFound
 	}
 	if err != nil {
 		return err
 	}
 	if currentSID != "" && hash == sessionx.HashID(s.Secret, currentSID) {
-		return fail(400, "Use logout to end the current session", "")
+		return account.ErrCurrentSession
 	}
-	if err := s.destroySessionsWithHashes(ctx, userID, map[string]bool{hash: true}); err != nil {
-		return err
-	}
-	_, err = s.DB.W.ExecContext(ctx, `UPDATE user_sessions SET revoked_at = datetime('now') WHERE id = ? AND user_id = ?`, recordID, userID)
-	return err
-}
-
-// RevokeAll ends every session of the account except exceptSID (use "" for all).
-func (s *SessionRecords) RevokeAll(ctx context.Context, userID int64, exceptSID string) (int, error) {
-	keep := ""
-	if exceptSID != "" {
-		keep = sessionx.HashID(s.Secret, exceptSID)
-	}
-	rows, err := s.DB.R.QueryContext(ctx, `SELECT session_hash FROM user_sessions WHERE user_id = ? AND revoked_at IS NULL`, userID)
-	if err != nil {
-		return 0, err
-	}
-	hashes := map[string]bool{}
-	for rows.Next() {
-		var h string
-		if err := rows.Scan(&h); err != nil {
-			rows.Close()
-			return 0, err
-		}
-		if h != keep {
-			hashes[h] = true
-		}
-	}
-	rows.Close()
-	if err := s.destroySessionsWithHashes(ctx, userID, hashes); err != nil {
-		return 0, err
-	}
-	for h := range hashes {
-		if _, err := s.DB.W.ExecContext(ctx, `UPDATE user_sessions SET revoked_at = datetime('now') WHERE session_hash = ? AND user_id = ?`, h, userID); err != nil {
-			return 0, err
-		}
-	}
-	return len(hashes), nil
-}
-
-// destroySessionsWithHashes deletes the session rows whose id hashes are in the
-// set. Only this account's sessions are looked at.
-func (s *SessionRecords) destroySessionsWithHashes(ctx context.Context, userID int64, hashes map[string]bool) error {
-	if len(hashes) == 0 {
-		return nil
-	}
-	ids, err := s.Store.IDsForUser(ctx, strconv.FormatInt(userID, 10))
+	sids, err := s.Store.IDsForUser(ctx, strconv.FormatInt(userID, 10))
 	if err != nil {
 		return err
 	}
-	for _, sid := range ids {
-		if hashes[sessionx.HashID(s.Secret, sid)] {
+	for _, sid := range sids {
+		if sessionx.HashID(s.Secret, sid) == hash {
 			if err := s.Store.Destroy(ctx, sid); err != nil {
 				return err
 			}
 		}
 	}
-	return nil
+	_, err = s.DB.W.ExecContext(ctx, `UPDATE user_sessions SET revoked_at = datetime('now') WHERE id = ? AND user_id = ?`, recordID, userID)
+	return err
+}
+
+// RevokeAll implements account.Sessions: it ends every session of the
+// account except keepSID ("" ends all), recorded or not.
+func (s *SessionRecords) RevokeAll(ctx context.Context, user userid.ID, keepSID string) error {
+	userID, err := numericUser(user)
+	if err != nil {
+		return err
+	}
+	sids, err := s.Store.IDsForUser(ctx, strconv.FormatInt(userID, 10))
+	if err != nil {
+		return err
+	}
+	for _, sid := range sids {
+		if sid != keepSID {
+			if err := s.Store.Destroy(ctx, sid); err != nil {
+				return err
+			}
+		}
+	}
+	keep := ""
+	if keepSID != "" {
+		keep = sessionx.HashID(s.Secret, keepSID)
+	}
+	_, err = s.DB.W.ExecContext(ctx, `UPDATE user_sessions SET revoked_at = datetime('now')
+		WHERE user_id = ? AND revoked_at IS NULL AND session_hash <> ?`, userID, keep)
+	return err
+}
+
+// DestroyForUser ends every session of the account (account.Revoker).
+func (s *SessionRecords) DestroyForUser(ctx context.Context, userID string) error {
+	return s.RevokeAll(ctx, userid.ID(userID), "")
 }
 
 // Locate describes where an address is: a label and a JSON object of details.

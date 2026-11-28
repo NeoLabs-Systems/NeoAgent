@@ -66,6 +66,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/wearable"
 	"github.com/NeoLabs-Systems/neoagent/internal/webshares"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/embedding"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
@@ -86,6 +87,10 @@ type Deps struct {
 	Version        string
 	Log            *slog.Logger
 	BindOAuthState func(*sessionx.Session, string)
+	// Account is the shared account flows' identity, re-authentication and
+	// error envelope (authapi.API.Account); export and deletion are added to
+	// it here.
+	Account account.Handlers
 }
 
 // App holds the wired domain services, route mounts, and lifecycle hooks.
@@ -357,12 +362,18 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	})
 	settingsAPI.Store.Hooks.VoiceCapabilities = voiceCapabilities
 
-	eraser := &accounterase.Eraser{
+	accountData := &accounterase.Data{
 		DB:           d.DB,
 		DataDir:      d.Cfg.Paths.DataDir,
 		AgentDataDir: agentDataDir,
 		Sessions:     d.Store,
 		Log:          d.Log,
+	}
+	accountAPI, err := accounterase.New(ctx, accounterase.Config{
+		Data: accountData, Account: d.Account, SecureCookie: d.Cfg.SecureCookie, TrustProxy: d.Cfg.TrustProxy,
+	})
+	if err != nil {
+		return nil, err
 	}
 
 	adminAPI := admin.New(admin.Deps{
@@ -388,10 +399,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			MessagingDelete:  sharedAdm.remove,
 			Updates:          adminUpdates(d.Cfg),
 			MarkSetupSection: func(section string) error { return setupapi.MarkSectionComplete(section, os.Getenv, envStore.Persist) },
-			DeleteUser: func(ctx context.Context, targetID, _ int64) error {
-				_, err := eraser.Erase(ctx, targetID)
-				return err
-			},
+			DeleteUser:       accountAPI.AdminDelete(),
 			HealthCheck: func(ctx context.Context, uid int64) (any, error) {
 				return adminHealth{
 					db: d.DB, version: d.Version, dataDir: d.Cfg.Paths.DataDir, computer: app.computer, agents: agents,
@@ -416,7 +424,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	app.computer = newComputer(d, emitter, &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces, runPauser{link})
 	batch2.bindComputer(app.computer.Manager)
 	batch1.broker.SetBrowsers(credentialBrowsers{app.computer.Manager})
-	eraser.Runtime = app.computer.Manager
+	accountData.Runtime = app.computer.Manager
 	reschedule := func(userID int64) error { return taskRt.RescheduleUserTasks(context.Background(), userID) }
 	baseSettings.Store.Hooks.RescheduleTasks, settingsAPI.Store.Hooks.RescheduleTasks = reschedule, reschedule
 	skillRunner := skills.NewRunner(skills.RunnerConfig{DB: d.DB, Dir: skillsDir, Log: d.Log, Commands: skillCommands{app.computer.Manager}})
@@ -512,7 +520,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		skills.New(skills.Config{DB: d.DB, Runner: skillRunner, Log: d.Log, Audit: skillRunner, SkillsSh: newSkillsSh()}),
 		androidAPI,
 		mobilesync.New(mobilesync.Config{DB: d.DB, Box: localBox, Agents: agentScopeAdapter{r: agents}, Events: mobileSyncEventsAdapter{rt: taskRt}, Log: d.Log}),
-		accounterase.New(accounterase.Config{Eraser: eraser, SecureCookie: d.Cfg.SecureCookie, TrustProxy: d.Cfg.TrustProxy}),
+		accountAPI,
 		gitProxy,
 		app.importer,
 		socialvideo.NewAPI(socialvideo.APIConfig{Extractor: svSvc, Log: d.Log, AgentID: func(r *http.Request, userID int64, body map[string]json.RawMessage) (string, error) {

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Δημιουργήθηκε το {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [τοπική διεύθυνση: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Δεν ήταν δυνατή η έγκριση της σύζευξης QR.",
   "couldNotConnect": "Δεν ήταν δυνατή η σύνδεση.",
   "couldNotCreateBinding": "Δεν ήταν δυνατή η δημιουργία δέσμευσης.",
-  "couldNotDeleteYourAccountArg1": "Δεν ήταν δυνατή η διαγραφή του λογαριασμού σας: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Δεν ήταν δυνατή η αποσύνδεση του Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Δεν ήταν δυνατή η αποσύνδεση του Home Assistant.",
   "couldNotDisconnectNeorecall": "Δεν ήταν δυνατή η αποσύνδεση του NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Τοπικά URL και URL ιδιωτικού δικτύου λειτουργούν όταν ο διακομιστής του NeoAgent μπορεί να τα φτάσει. Τα αρχεία σε κρυπτογραφημένα θησαυροφυλάκια δεν εκτίθενται ποτέ στο NeoAgent.",
   "couldNotDisconnectNextcloud": "Δεν ήταν δυνατή η αποσύνδεση του Nextcloud.",
   "couldNotDisconnectTrello": "Δεν ήταν δυνατή η αποσύνδεση του Trello.",
-  "couldNotExportYourDataArg1": "Δεν ήταν δυνατή η εξαγωγή των δεδομένων σας: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Δεν ήταν δυνατή η φόρτωση των αποφάσεων",
   "couldNotLoadUsageData": "Δεν ήταν δυνατή η φόρτωση δεδομένων χρήσης.",
   "couldNotOpenLinuxSettingsAutomatically": "Δεν ήταν δυνατό το αυτόματα άνοιγμα των ρυθμίσεων Linux.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Διαγραφή δέσμευσης",
   "deleteCoreMemoryEntry": "Διαγραφή καταχώρισης βασικής μνήμης;",
-  "deleteForever": "Διαγραφή για πάντα",
   "deleteMcpServer": "Διαγραφή διακομιστή MCP;",
   "deleteMemory": "Διαγραφή μνήμης;",
   "deletePermanentlyErasesAnAccountAnd": "Η διαγραφή διαγράφει οριστικά έναν λογαριασμό και όλα τα δεδομένα του ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Η διαγραφή αφαιρεί όλες τις συνομιλίες, τις αναμνήσεις, τα αρχεία, τις εργασίες και ",
   "deliverableArtifactProduced": "Παράγεται παραδοτέο τεχνούργημα",
   "deliverableCompleted": "Ολοκληρώθηκε η παράδοση",
   "deliverableExecutionStarted": "Ξεκίνησε η παραδοτέα εκτέλεση",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Το εμφανιζόμενο όνομα αποθηκεύτηκε.",
   "doNotIncludeYourUsernameOr": "Μην συμπεριλάβετε το όνομα χρήστη ή το email σας.",
   "done": "Έγινε",
-  "downloadACopyOfYourData": "Κατεβάστε ένα αντίγραφο των δεδομένων σας. Δεν είναι δυνατή η διαγραφή λογαριασμών διαχειριστή ",
-  "downloadACopyOfYourData2": "Κατεβάστε ένα αντίγραφο των δεδομένων σας ή διαγράψτε οριστικά τον λογαριασμό σας. ",
   "downloadArg1": "Κατεβάστε το {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Ρυθμίστε ή συνδέστε το NeoAgent",
   "setUrl": "Ορισμός διεύθυνσης URL",
   "settings": "Ρυθμίσεις",
-  "settingsAndCannotBeUndone": "ρυθμίσεις και δεν μπορεί να αναιρεθεί.",
   "settingsArea": "Περιοχή ρυθμίσεων",
   "settingsAreas": "Περιοχές ρυθμίσεων",
   "setup": "Ρύθμιση",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "εαυτούς; ο χειριστής του διακομιστή αφαιρεί πρώτα τον διαχειριστή με ",
   "theseChannelsStaySilentToHear": "Αυτά τα κανάλια παραμένουν αθόρυβα. Για να ακούσετε ξανά νέα, προσθέστε τους στην ενότητα Ποιος μπορεί να στείλει μήνυμα για αυτήν την πλατφόρμα.",
   "theseListsAreOptionalUnlessA": "Αυτές οι λίστες είναι προαιρετικές, εκτός εάν μια ενότητα παραπάνω έχει οριστεί ως μόνο εγκεκριμένη.",
   "thesePeopleAnywhere": "Αυτοί οι άνθρωποι, οπουδήποτε",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Ο υπολογιστής σας είναι έτοιμος",
   "yourCurrentPasswordIsIncorrect": "Ο τρέχων κωδικός πρόσβασής σας είναι λανθασμένος.",
   "yourData": "Τα δεδομένα σας",
-  "yourDataExportWasCopiedTo": "Η εξαγωγή των δεδομένων σας αντιγράφηκε στο πρόχειρο.",
   "yourDesktopIsReady": "Η επιφάνεια εργασίας σας είναι έτοιμη",
   "yourLinuxComputer": "Ο υπολογιστής σας Linux",
   "yourLocationIsNeverTrackedContinuously": "Η τοποθεσία σας δεν παρακολουθείται ποτέ συνεχώς ούτε αποθηκεύεται στους διακομιστές μας. Το χρησιμοποιούμε μόνο τοπικά για να ελέγξουμε τις ενεργές εργασίες σας.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Κουπόνι φορέα",
   "bearerToken2": "Διακριτικό Φορέα",
   "notRecorded": "Δεν έχει καταγραφεί",
-  "sessionCookie": "Cookie συνεδρίας",
   "neverUsed": "Δεν χρησιμοποιήθηκε ποτέ",
   "linkedRecently": "Συνδέθηκε πρόσφατα",
   "notUsedYet": "Δεν έχει χρησιμοποιηθεί ακόμα",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Κλειδί ασφαλείας {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Τρέχουσα συνεδρία",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Περάστε ξανά στη ρύθμιση πρώτης εκτέλεσης. Τίποτα που ρυθμίσατε δεν πάει χαμένο.",
   "settingsUsernameDescription": "Χρησιμοποιείται για τη σύνδεση. Δεν μπορεί να αλλάξει.",
   "settingsExport": "Εξαγωγή",
-  "settingsLeave": "Αποσυνδεθείτε και διαγράψτε",
   "settingsSignOutDescription": "Σας αποσυνδέει μόνο σε αυτήν τη συσκευή.",
   "settingsDeleteAccountDescription": "Διαγράφει τον λογαριασμό, τους πράκτορες, τη μνήμη και τις ρυθμίσεις σας. Αυτό δεν μπορεί να αναιρεθεί.",
   "settingsTokenUsage": "Χρήση διακριτικών",

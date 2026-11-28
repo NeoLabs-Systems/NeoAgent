@@ -15,14 +15,16 @@ import (
 type ExtraDeps struct {
 	MarkSetupSection func(string) error
 	Version          string
-	DeleteUser       func(ctx context.Context, targetID, actorID int64) error
-	ListModels       func(ctx context.Context, userID int64) (any, error)
-	HealthCheck      func(ctx context.Context, userID int64) (any, error)
-	Logs             func(ctx context.Context) any
-	Analytics        func(ctx context.Context, rangeStr string) (any, error)
-	MessagingList    func(ctx context.Context) (any, error)
-	MessagingUpdate  func(ctx context.Context, platform string, body map[string]any) (any, error)
-	MessagingDelete  func(ctx context.Context, platform string) (any, error)
+	// DeleteUser serves DELETE /api/admin/users/{id} (the shared account
+	// deletion); without it the route is not registered.
+	DeleteUser      http.Handler
+	ListModels      func(ctx context.Context, userID int64) (any, error)
+	HealthCheck     func(ctx context.Context, userID int64) (any, error)
+	Logs            func(ctx context.Context) any
+	Analytics       func(ctx context.Context, rangeStr string) (any, error)
+	MessagingList   func(ctx context.Context) (any, error)
+	MessagingUpdate func(ctx context.Context, platform string, body map[string]any) (any, error)
+	MessagingDelete func(ctx context.Context, platform string) (any, error)
 	// Updates from the admin UI; nil leaves this server unable to update itself.
 	Updates *UpdateDeps
 }
@@ -47,28 +49,6 @@ func (a *API) getAnalytics(r *http.Request) (any, error) {
 		return a.extra.Analytics(r.Context(), r.URL.Query().Get("range"))
 	}
 	return map[string]any{"range": r.URL.Query().Get("range"), "series": []any{}}, nil
-}
-
-func (a *API) deleteUser(r *http.Request) (any, error) {
-	targetID, err := userID(r)
-	if err != nil {
-		return nil, err
-	}
-	actorID, _ := sessionUser(r)
-	if a.extra.DeleteUser != nil {
-		if err := a.extra.DeleteUser(r.Context(), targetID, actorID); err != nil {
-			return nil, err
-		}
-		return map[string]any{"success": true}, nil
-	}
-	if targetID == actorID {
-		return nil, fail(http.StatusBadRequest, "Cannot delete your own account from admin.", "")
-	}
-	_, err = a.Store.DB.W.ExecContext(r.Context(), `DELETE FROM users WHERE id = ?`, targetID)
-	if err != nil {
-		return nil, err
-	}
-	return map[string]any{"success": true}, nil
 }
 
 func (a *API) getMessaging(r *http.Request) (any, error) {
