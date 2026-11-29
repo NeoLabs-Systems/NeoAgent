@@ -1008,11 +1008,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Skapad $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [lokal uri: $arg3]';
   }
@@ -2450,11 +2445,6 @@ class AppL10nSv extends AppL10n {
   String get couldNotCreateBinding => 'Det gick inte att skapa bindning.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Kunde inte ta bort ditt konto: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Kunde inte koppla bort Bitwarden.';
 
   @override
@@ -2509,11 +2499,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get couldNotDisconnectTrello =>
       'Det gick inte att koppla från Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Kunde inte exportera dina data: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Det gick inte att ladda beslut';
@@ -2823,9 +2808,6 @@ class AppL10nSv extends AppL10n {
   String get deleteCoreMemoryEntry => 'Ta bort kärnminnespost?';
 
   @override
-  String get deleteForever => 'Ta bort för alltid';
-
-  @override
   String get deleteMcpServer => 'Ta bort MCP-server?';
 
   @override
@@ -2862,10 +2844,6 @@ class AppL10nSv extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Raderade @$arg1 och alla deras data.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Radering tar bort alla dina konversationer, minnen, filer, uppgifter och ';
 
   @override
   String get deliverableArtifactProduced => 'Leveransbar artefakt producerad';
@@ -3045,14 +3023,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get done => 'Klart';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Ladda ner en kopia av dina uppgifter. Det går inte att radera administratörskonton ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Ladda ner en kopia av dina uppgifter eller ta bort ditt konto permanent. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6958,9 +6928,6 @@ class AppL10nSv extends AppL10n {
   String get settings => 'Inställningar';
 
   @override
-  String get settingsAndCannotBeUndone => 'inställningar och kan inte ångras.';
-
-  @override
   String get settingsArea => 'Inställningsområde';
 
   @override
@@ -7817,10 +7784,6 @@ class AppL10nSv extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Webbappen kunde inte nå NeoAgent-backend på $arg1. Kontrollera webbläsarkonsolen och omvänd proxy/nätverkskonfiguration.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'själva; serveroperatören tar bort admin först med ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8980,10 +8943,6 @@ class AppL10nSv extends AppL10n {
   String get yourData => 'Dina data';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Din dataexport kopierades till urklipp.';
-
-  @override
   String get yourDesktopIsReady => 'Ditt skrivbord är klart';
 
   @override
@@ -9369,9 +9328,6 @@ class AppL10nSv extends AppL10n {
   String get notRecorded => 'Ej inspelat';
 
   @override
-  String get sessionCookie => 'Sessionskaka';
-
-  @override
   String get neverUsed => 'Aldrig använd';
 
   @override
@@ -9629,11 +9585,6 @@ class AppL10nSv extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Säkerhetsnyckel $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Aktuell session';
   }
 
   @override
@@ -10220,9 +10171,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsExport => 'Exportera';
-
-  @override
-  String get settingsLeave => 'Logga ut och ta bort';
 
   @override
   String get settingsSignOutDescription =>
@@ -13036,4 +12984,34 @@ class AppL10nSv extends AppL10n {
   @override
   String get scanFailedBody =>
       'Stäng andra appar som använder kameran och försök igen.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
+
+  @override
+  String get adminEmailSendWith => 'Send with';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
 }

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Създаден {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [локален uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Could not approve QR pairing.",
   "couldNotConnect": "Не може да се свърже.",
   "couldNotCreateBinding": "Не можа да се създаде обвързване.",
-  "couldNotDeleteYourAccountArg1": "Не можах да изтрия вашия акаунт: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Не можа да се прекъсне връзката с Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Could not disconnect Home Assistant.",
   "couldNotDisconnectNeorecall": "Не можа да се прекъсне връзката с NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Локални URL адреси и такива в частна мрежа работят, ако сървърът на NeoAgent ги достига. Файловете в криптирани трезори никога не са достъпни за NeoAgent.",
   "couldNotDisconnectNextcloud": "Не можа да се прекъсне връзката с Nextcloud.",
   "couldNotDisconnectTrello": "Could not disconnect Trello.",
-  "couldNotExportYourDataArg1": "Не можах да експортирам вашите данни: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Решенията не можаха да се заредят",
   "couldNotLoadUsageData": "Данните за употребата не можаха да се заредят.",
   "couldNotOpenLinuxSettingsAutomatically": "Настройките на Linux не могат да се отворят автоматично.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Изтриване на обвързването",
   "deleteCoreMemoryEntry": "Delete core memory entry?",
-  "deleteForever": "Изтрий завинаги",
   "deleteMcpServer": "Изтриване на MCP сървър?",
   "deleteMemory": "Изтриване на паметта?",
   "deletePermanentlyErasesAnAccountAnd": "Изтриването изтрива за постоянно акаунт и всички данни в него ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Изтриването премахва всички ваши разговори, спомени, файлове, задачи и ",
   "deliverableArtifactProduced": "Произведен артефакт за доставка",
   "deliverableCompleted": "Доставката е завършена",
   "deliverableExecutionStarted": "Изпълнението за доставка започна",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Екранното име е запазено.",
   "doNotIncludeYourUsernameOr": "Do not include your username or email.",
   "done": "Готово",
-  "downloadACopyOfYourData": "Download a copy of your data. Admin accounts can’t delete ",
-  "downloadACopyOfYourData2": "Изтеглете копие на данните си или изтрийте завинаги акаунта си. ",
   "downloadArg1": "Изтеглете {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Настройте или свържете NeoAgent",
   "setUrl": "Задаване на URL",
   "settings": "Настройки",
-  "settingsAndCannotBeUndone": "настройки и не може да бъде отменено.",
   "settingsArea": "Област за настройки",
   "settingsAreas": "Области за настройки",
   "setup": "Настройка",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "себе си; операторът на сървъра първо премахва администратора с ",
   "theseChannelsStaySilentToHear": "Тези канали мълчат. За да ги чуете отново, добавете ги под Кой може да изпраща съобщения за тази платформа.",
   "theseListsAreOptionalUnlessA": "Тези списъци не са задължителни, освен ако раздел по-горе не е зададен само като одобрен.",
   "thesePeopleAnywhere": "Тези хора навсякъде",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Вашият компютър е готов",
   "yourCurrentPasswordIsIncorrect": "Текущата ви парола е неправилна.",
   "yourData": "Вашите данни",
-  "yourDataExportWasCopiedTo": "Експортираните ви данни бяха копирани в клипборда.",
   "yourDesktopIsReady": "Вашият работен плот е готов",
   "yourLinuxComputer": "Вашият Linux компютър",
   "yourLocationIsNeverTrackedContinuously": "Вашето местоположение никога не се проследява непрекъснато или се съхранява на нашите сървъри. Използваме го само локално, за да проверяваме вашите активни задачи.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Токен на носител",
   "bearerToken2": "Токен на носител",
   "notRecorded": "Не е записано",
-  "sessionCookie": "Сесийна бисквитка",
   "neverUsed": "Никога не е използван",
   "linkedRecently": "Свързан наскоро",
   "notUsedYet": "Все още не е използван",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Ключ за сигурност {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Текуща сесия",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Преминете отново през първоначалната настройка. Нищо, което сте настроили, не се губи.",
   "settingsUsernameDescription": "Използва се за влизане. Не може да се променя.",
   "settingsExport": "Експортиране",
-  "settingsLeave": "Излезте и изтрийте",
   "settingsSignOutDescription": "Излиза ви само на това устройство.",
   "settingsDeleteAccountDescription": "Изтрива вашия акаунт, агенти, памет и настройки. Това не може да бъде отменено.",
   "settingsTokenUsage": "Използване на токени",

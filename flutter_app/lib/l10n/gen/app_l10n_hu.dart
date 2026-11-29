@@ -1012,11 +1012,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Létrehozva: $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [helyi uri: $arg3]';
   }
@@ -2461,11 +2456,6 @@ class AppL10nHu extends AppL10n {
   String get couldNotCreateBinding => 'Nem sikerült kötést létrehozni.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Nem sikerült törölni fiókját: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden =>
       'Nem sikerült leválasztani a Bitwardent.';
 
@@ -2523,11 +2513,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Nem sikerült leválasztani a Trellót.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Nem sikerült exportálni az adatokat: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Nem sikerült betölteni a döntéseket';
@@ -2842,9 +2827,6 @@ class AppL10nHu extends AppL10n {
   String get deleteCoreMemoryEntry => 'Törli az alapmemória bejegyzést?';
 
   @override
-  String get deleteForever => 'Törölje örökre';
-
-  @override
   String get deleteMcpServer => 'Törli az MCP-kiszolgálót?';
 
   @override
@@ -2881,10 +2863,6 @@ class AppL10nHu extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'A @$arg1 és az összes adatuk törölve.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'A törlés eltávolítja az összes beszélgetést, emléket, fájlt, feladatot és ';
 
   @override
   String get deliverableArtifactProduced => 'Szállítandó műtárgy készült';
@@ -3066,14 +3044,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get done => 'Kész';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Töltse le adatainak másolatát. A rendszergazdai fiókok nem törölhetők ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Töltse le adatainak másolatát, vagy véglegesen törölje fiókját. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -7004,10 +6974,6 @@ class AppL10nHu extends AppL10n {
   String get settings => 'Beállítások elemre';
 
   @override
-  String get settingsAndCannotBeUndone =>
-      'beállításokat, és nem vonható vissza.';
-
-  @override
   String get settingsArea => 'Beállítások terület';
 
   @override
@@ -7864,10 +7830,6 @@ class AppL10nHu extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'A webalkalmazás nem tudta elérni a NeoAgent háttérrendszert a $arg1 címen. Ellenőrizze a böngészőkonzolt és a fordított proxy/hálózat konfigurációját.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'maguk; a szerver üzemeltetője először eltávolítja az admin-t ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -9035,10 +8997,6 @@ class AppL10nHu extends AppL10n {
   String get yourData => 'Az Ön adatai';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Az exportált adatot a vágólapra másolta.';
-
-  @override
   String get yourDesktopIsReady => 'Az asztal készen áll';
 
   @override
@@ -9425,9 +9383,6 @@ class AppL10nHu extends AppL10n {
   String get notRecorded => 'Nem rögzítették';
 
   @override
-  String get sessionCookie => 'Munkamenet süti';
-
-  @override
   String get neverUsed => 'Soha nem használt';
 
   @override
@@ -9687,11 +9642,6 @@ class AppL10nHu extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return '$arg1 biztonsági kulcs';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Aktuális munkamenet';
   }
 
   @override
@@ -10280,9 +10230,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get settingsExport => 'Exportálás';
-
-  @override
-  String get settingsLeave => 'Jelentkezzen ki és törölje';
 
   @override
   String get settingsSignOutDescription =>
@@ -13075,4 +13022,34 @@ class AppL10nHu extends AppL10n {
   @override
   String get scanFailedBody =>
       'Zárja be a kamerát használó többi alkalmazást, és próbálja újra.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
+
+  @override
+  String get adminEmailSendWith => 'Send with';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
 }

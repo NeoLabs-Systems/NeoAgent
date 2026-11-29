@@ -97,8 +97,7 @@ class DesktopCompanionSnapshot {
 }
 
 class DesktopCompanionActions {
-  DesktopCompanionActions({required DesktopScreenCapture screenCapture})
-    : _screenCapture = screenCapture;
+  DesktopCompanionActions({required this._screenCapture});
 
   final DesktopScreenCapture _screenCapture;
   final DesktopNativeBridge _nativeBridge = DesktopNativeBridge();

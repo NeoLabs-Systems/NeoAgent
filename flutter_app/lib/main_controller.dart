@@ -22,13 +22,11 @@ const Set<String> _runActivityEvents = <String>{
 class NeoAgentController extends ChangeNotifier {
   NeoAgentController({
     this.appMode = NeoAgentAppMode.standard,
-    required BackendClient backendClient,
-    required HealthBridge healthBridge,
+    required this._backendClient,
+    required this._healthBridge,
     OAuthLauncher? oauthLauncher,
     WebAuthnClient? webAuthnClient,
-  }) : _backendClient = backendClient,
-       _healthBridge = healthBridge,
-       _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
+  }) : _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
        _webAuthnClient = webAuthnClient ?? createWebAuthnClient() {
     _backendClient.onSessionExpired = handleSessionExpired;
     ErrorAudience.isAdmin = () => isAdmin;
@@ -60,6 +58,7 @@ class NeoAgentController extends ChangeNotifier {
     leaveLaunchLocation();
     notifyListeners();
   }
+
   final BackendClient _backendClient;
   final HealthBridge _healthBridge;
   late final PhoneSync phoneSync = PhoneSync(this);
@@ -89,12 +88,11 @@ class NeoAgentController extends ChangeNotifier {
   SharedPreferences? _prefs;
   final FlutterSecureStorage _secureStorage = const FlutterSecureStorage();
   io.Socket? _socket;
-  Timer? _qrLoginPollTimer;
-  static const Duration _qrLoginPollInterval = Duration(seconds: 5);
-  static const Duration _qrLoginHeldPollGap = Duration(milliseconds: 300);
-  static const Duration _qrLoginPollMaxInterval = Duration(seconds: 60);
-  Duration _qrLoginPollDelay = _qrLoginPollInterval;
-  bool _qrLoginPollingActive = false;
+  late final NeoQrPolling _qrPolling = NeoQrPolling(
+    poll: _pollQrLoginChallenge,
+    serverHoldsPolls: () => _qrLoginServerHoldsPolls,
+    canPoll: () => qrLoginChallenge?.isUsable == true && !isAuthenticated,
+  );
 
   /// The account whose session expired while a chat draft was being typed;
   /// the draft is restored only if that same account signs back in.
@@ -175,7 +173,6 @@ class NeoAgentController extends ChangeNotifier {
   bool isSavingAccountSettings = false;
   bool isConfiguringTwoFactor = false;
   bool isUsingSecurityKey = false;
-  bool isRevokingSession = false;
   bool isSyncingHealth = false;
   bool isRunningDeviceAction = false;
   bool isLoadingWorkspaceFiles = false;
@@ -230,7 +227,6 @@ class NeoAgentController extends ChangeNotifier {
   SettingsHighlight? settingsHighlight;
   Map<String, dynamic>? user;
   Map<String, dynamic> accountTwoFactor = const <String, dynamic>{};
-  List<AccountSessionItem> accountSessions = const <AccountSessionItem>[];
   AccountUsageAndLimits? usageAndLimits;
   AccessSummary? accessSummary;
   List<AuthProviderCatalogItem> authProviders =
@@ -544,7 +540,7 @@ class NeoAgentController extends ChangeNotifier {
     _AppNotificationService.onApprovalAction = null;
     _AppNotificationService.stopListeningForActions();
     unawaited(CallBridge.dismiss());
-    _qrLoginPollTimer?.cancel();
+    _qrPolling.dispose();
     _backendClient.onSessionExpired = null;
     _manualRunCooldownTimer?.cancel();
     _incomingCallExpiryTimer?.cancel();
@@ -1372,59 +1368,22 @@ class NeoAgentController extends ChangeNotifier {
     };
   }
 
-  void _stopQrLoginPolling() {
-    _qrLoginPollTimer?.cancel();
-    _qrLoginPollTimer = null;
-    _qrLoginPollingActive = false;
-  }
-
-  /// Stops checking the QR challenge while nobody can see the code (the
-  /// pane is off screen or the app is in the background). The challenge is
-  /// kept, and [prepareQrLoginChallenge] resumes polling.
-  void pauseQrLoginPolling() => _stopQrLoginPolling();
+  /// Pauses status checks while the QR code is hidden.
+  void pauseQrLoginPolling() => _qrPolling.pause();
 
   void _clearQrLoginChallenge() {
-    _stopQrLoginPolling();
+    _qrPolling.pause();
     qrLoginChallenge = null;
     qrLoginScan = null;
     qrLoginErrorMessage = null;
   }
 
-  void _ensureQrLoginPolling() {
-    _stopQrLoginPolling();
-    final challenge = qrLoginChallenge;
-    if (challenge == null || !challenge.isUsable || isAuthenticated) {
-      return;
+  void _ensureQrLoginPolling({bool fresh = false}) {
+    if (qrLoginChallenge?.isUsable == true && !isAuthenticated) {
+      _qrPolling.start(fresh: fresh);
+    } else {
+      _qrPolling.pause();
     }
-    _qrLoginPollingActive = true;
-    _scheduleQrLoginPoll();
-  }
-
-  /// Polls right after each held check returns, or every
-  /// [_qrLoginPollInterval] against servers that answer at once; failures
-  /// (including rate limits) double the wait up to [_qrLoginPollMaxInterval].
-  void _scheduleQrLoginPoll() {
-    _qrLoginPollTimer = Timer(_qrLoginPollDelay, () async {
-      _qrLoginPollTimer = null;
-      final succeeded = await _pollQrLoginChallenge();
-      // Skipped or outdated: another chain owns the polling.
-      if (succeeded == null) return;
-      final doubled = _qrLoginPollDelay * 2;
-      _qrLoginPollDelay = succeeded
-          ? (_qrLoginServerHoldsPolls
-                ? _qrLoginHeldPollGap
-                : _qrLoginPollInterval)
-          : (doubled > _qrLoginPollMaxInterval
-                ? _qrLoginPollMaxInterval
-                : doubled);
-      // A poll that replaced, claimed or paused the challenge has already
-      // rescheduled or stopped polling itself.
-      if (_qrLoginPollingActive &&
-          _qrLoginPollTimer == null &&
-          qrLoginChallenge != null) {
-        _scheduleQrLoginPoll();
-      }
-    });
   }
 
   Future<void> prepareQrLoginChallenge({bool force = false}) async {
@@ -1459,8 +1418,7 @@ class NeoAgentController extends ChangeNotifier {
       }
       qrLoginChallenge = challenge;
       qrLoginErrorMessage = null;
-      _qrLoginPollDelay = _qrLoginHeldPollGap;
-      _ensureQrLoginPolling();
+      _ensureQrLoginPolling(fresh: true);
     } catch (error) {
       _clearQrLoginChallenge();
       qrLoginErrorMessage = _qrLoginErrorMessage(error);
@@ -2114,7 +2072,6 @@ class NeoAgentController extends ChangeNotifier {
     authInfoMessage = null;
     user = null;
     accountTwoFactor = const <String, dynamic>{};
-    accountSessions = const <AccountSessionItem>[];
     usageAndLimits = null;
     accessSummary = null;
     linkedAuthProviders = const <LinkedAuthProviderItem>[];
@@ -4994,9 +4951,8 @@ class NeoAgentController extends ChangeNotifier {
       lastEndedCall = EndedAgentCall(
         agentName: callAgentName,
         duration: DateTime.now().difference(startedAt),
-        backgroundTask: voiceAssistantLiveState.hasActiveTask &&
-                !cancelTask &&
-                !tasksSaved
+        backgroundTask:
+            voiceAssistantLiveState.hasActiveTask && !cancelTask && !tasksSaved
             ? request
             : null,
       );
@@ -5292,6 +5248,36 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  /// Answers a question the agent asked as an A2UI surface. The server words
+  /// the answer from the surface and starts the next run with it.
+  void answerSurface(
+    Map<String, dynamic> message,
+    Map<String, dynamic>? dataModel,
+  ) {
+    final socket = _socket;
+    if (socket == null || !socketConnected) return;
+    final canSteerLiveRun = hasLiveRun;
+    if (isSendingMessage && !canSteerLiveRun) return;
+    final action = _jsonMap(message['action']);
+    final task = (action['userMessage'] ?? action['name'])?.toString() ?? '';
+    errorMessage = null;
+    if (!canSteerLiveRun) {
+      isSendingMessage = true;
+      toolEvents = const <ToolEventItem>[];
+      streamingAssistant = '';
+      activeRun = ActiveRunState.pending(task);
+    }
+    socket.emit('agent:run', <String, dynamic>{
+      'task': task,
+      'agentId': _scopedAgentId,
+      'options': <String, dynamic>{
+        'agentId': _scopedAgentId,
+        'a2ui': <String, dynamic>{'message': message, 'dataModel': dataModel},
+      },
+    });
+    notifyListeners();
+  }
+
   /// Merges [patch] into this agent's behavior config and saves it. The change
   /// shows at once; a failed save restores the previous config.
   Future<void> updateBehaviorConfig(Map<String, dynamic> patch) async {
@@ -5331,13 +5317,6 @@ class NeoAgentController extends ChangeNotifier {
       accountTwoFactor = Map<String, dynamic>.from(
         response['twoFactor'] as Map,
       );
-    }
-    final sessions = response['sessions'];
-    if (sessions is List) {
-      accountSessions = sessions
-          .whereType<Map<dynamic, dynamic>>()
-          .map(AccountSessionItem.fromJson)
-          .toList();
     }
     final securityKeyRows = response['securityKeys'] ?? response['credentials'];
     if (securityKeyRows is List) {
@@ -5494,10 +5473,6 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
     try {
       _applyAccountResponse(await _backendClient.fetchAccount(backendUrl));
-      final sessionsResponse = await _backendClient.fetchAccountSessions(
-        backendUrl,
-      );
-      _applyAccountResponse(sessionsResponse);
       usageAndLimits = AccountUsageAndLimits.fromJson(
         await _backendClient.fetchAccountUsage(backendUrl),
       );
@@ -5624,9 +5599,13 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
+  /// The shared account routes: export, deletion, email and sessions.
+  NeoAccountApi get accountApi => _backendClient.accountApi(backendUrl);
+
   Future<bool> updateAccountEmail({
     required String email,
     required String currentPassword,
+    String code = '',
   }) async {
     isSavingAccountSettings = true;
     settingsSaveError = null;
@@ -5634,10 +5613,9 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
     try {
       _applyAccountResponse(
-        await _backendClient.updateAccountEmail(
-          baseUrl: backendUrl,
-          email: email,
-          currentPassword: currentPassword,
+        await accountApi.changeEmail(
+          email,
+          NeoIdentity(password: currentPassword, code: code),
         ),
       );
       return true;
@@ -6011,22 +5989,6 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
-  Future<void> revokeAccountSession(int sessionId) async {
-    isRevokingSession = true;
-    errorMessage = null;
-    notifyListeners();
-    try {
-      _applyAccountResponse(
-        await _backendClient.revokeAccountSession(backendUrl, sessionId),
-      );
-    } catch (error) {
-      errorMessage = _friendlyErrorMessage(error);
-    } finally {
-      isRevokingSession = false;
-      notifyListeners();
-    }
-  }
-
   Future<SkillDocument> fetchSkillDocument(String name) async {
     return SkillDocument.fromJson(
       await _backendClient.fetchSkillDocument(backendUrl, name),
@@ -6122,7 +6084,8 @@ class NeoAgentController extends ChangeNotifier {
   Future<void> setSkillLibraryEnabled(String library, bool enabled) async {
     skills = skills
         .map(
-          (skill) => skill.library == library ? skill.withEnabled(enabled) : skill,
+          (skill) =>
+              skill.library == library ? skill.withEnabled(enabled) : skill,
         )
         .toList();
     notifyListeners();
@@ -7873,7 +7836,8 @@ class NeoAgentController extends ChangeNotifier {
           : appStrings.theBrowserBlockedARequiredRequest;
     }
     if (!admin) {
-      return plainErrorText(error) ?? appStrings.somethingWentWrongPleaseTryAgain;
+      return plainErrorText(error) ??
+          appStrings.somethingWentWrongPleaseTryAgain;
     }
     if (_shouldExposeErrorText(text)) {
       return redactSecrets(_extractMeaningfulErrorDetails(text));
@@ -8923,6 +8887,25 @@ class NeoAgentController extends ChangeNotifier {
         notifyListeners();
       }
     });
+    socket.on('a2ui:resolved', (dynamic data) {
+      final payload = _jsonMap(data);
+      final surfaceId = payload['surfaceId']?.toString() ?? '';
+      final index = surfaceId.isEmpty
+          ? -1
+          : chatMessages.indexWhere((e) => e.a2uiSurfaceId == surfaceId);
+      if (index < 0) return;
+      final entry = chatMessages[index];
+      final state = _jsonMap(payload['state']);
+      chatMessages = <ChatEntry>[...chatMessages]
+        ..[index] = entry.withMetadata(<String, dynamic>{'a2uiState': state});
+      // An answer given in the app is the person's next message here; one
+      // given in a chat arrives with that chat's messages.
+      final answer = state['answer']?.toString() ?? '';
+      if (state['status'] == 'answered' && entry.platformTag == null) {
+        _appendUserChatMessage(answer, platform: 'flutter');
+      }
+      notifyListeners();
+    });
     socket.on('run:steer_queued', (dynamic data) {
       final payload = _jsonMap(data);
       final runId = payload['runId']?.toString() ?? '';
@@ -9073,12 +9056,12 @@ class NeoAgentController extends ChangeNotifier {
       }
       final content = payload['content']?.toString().trim() ?? '';
       if (content.isNotEmpty) {
-        final schema = payload['schema'];
+        final surface = payload['a2ui'];
         _appendAssistantChatMessage(
           content,
           platform: 'web',
-          metadata: schema != null
-              ? <String, dynamic>{'schema': schema}
+          metadata: surface is Map
+              ? <String, dynamic>{'a2ui': _jsonMap(surface)}
               : const <String, dynamic>{},
         );
       }

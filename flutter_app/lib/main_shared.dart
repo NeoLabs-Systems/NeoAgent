@@ -36,7 +36,10 @@ String _formatTokenCount(int amount) {
 
 String _durationLabel(Duration remaining) {
   if (remaining.inHours > 0) {
-    return appStrings.arg1HArg2M(remaining.inHours, remaining.inMinutes.remainder(60));
+    return appStrings.arg1HArg2M(
+      remaining.inHours,
+      remaining.inMinutes.remainder(60),
+    );
   }
   return '${remaining.inMinutes + 1}m';
 }
@@ -323,19 +326,27 @@ Widget _buildHealthSummaryPills(Map<String, dynamic> summary) {
       ),
       _MetaPill(
         icon: Icons.favorite_outline,
-        label: appStrings.heartArg1Records(_asInt(summary['heartRateRecordCount'])),
+        label: appStrings.heartArg1Records(
+          _asInt(summary['heartRateRecordCount']),
+        ),
       ),
       _MetaPill(
         icon: Icons.bedtime_outlined,
-        label: appStrings.sleepArg1Sessions(_asInt(summary['sleepSessionCount'])),
+        label: appStrings.sleepArg1Sessions(
+          _asInt(summary['sleepSessionCount']),
+        ),
       ),
       _MetaPill(
         icon: Icons.fitness_center_outlined,
-        label: appStrings.exerciseArg1Sessions(_asInt(summary['exerciseSessionCount'])),
+        label: appStrings.exerciseArg1Sessions(
+          _asInt(summary['exerciseSessionCount']),
+        ),
       ),
       _MetaPill(
         icon: Icons.monitor_weight_outlined,
-        label: appStrings.weightArg1Records(_asInt(summary['weightRecordCount'])),
+        label: appStrings.weightArg1Records(
+          _asInt(summary['weightRecordCount']),
+        ),
       ),
     ],
   );
@@ -525,7 +536,12 @@ class _RunStatusPanel extends StatelessWidget {
                             : [
                                 '${run!.phase}${run!.iteration > 0 ? ' · step ${run!.iteration}' : ''}',
                                 if (run!.pendingSteeringCount > 0)
-                                  appStrings.arg1SteeringArg2Queued(run!.pendingSteeringCount, run!.pendingSteeringCount == 1 ? 'update' : 'updates'),
+                                  appStrings.arg1SteeringArg2Queued(
+                                    run!.pendingSteeringCount,
+                                    run!.pendingSteeringCount == 1
+                                        ? 'update'
+                                        : 'updates',
+                                  ),
                               ].join(' · '),
                         style: TextStyle(
                           color: phase.isNotEmpty
@@ -977,7 +993,7 @@ class _PulseHaloState extends State<_PulseHalo>
   }
 }
 
-class _SidebarButton extends StatefulWidget {
+class _SidebarButton extends StatelessWidget {
   const _SidebarButton({
     required this.label,
     required this.icon,
@@ -988,7 +1004,6 @@ class _SidebarButton extends StatefulWidget {
     this.trailing,
     required this.onTap,
   });
-
   final String label;
   final IconData icon;
   final bool active;
@@ -999,79 +1014,17 @@ class _SidebarButton extends StatefulWidget {
   final VoidCallback? onTap;
 
   @override
-  State<_SidebarButton> createState() => _SidebarButtonState();
-}
-
-class _SidebarButtonState extends State<_SidebarButton> {
-  bool _hovering = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final active = widget.active;
-    final radius = BorderRadius.circular(widget.compact ? 12 : 14);
-    // Flat control-surface finish: the active row is a single accent wash —
-    // no gradient, no drop shadows, no left rail bar. Selection reads from
-    // the fill plus the gold glyph, the way the sibling app states it.
-    final decoration = BoxDecoration(
-      color: active
-          ? _accentMuted
-          : (_hovering
-                ? _bgTertiary.withValues(alpha: 0.66)
-                : Colors.transparent),
-      borderRadius: radius,
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
-      child: MouseRegion(
-        onEnter: (_) => setState(() => _hovering = true),
-        onExit: (_) => setState(() => _hovering = false),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: radius,
-            onTap: widget.onTap,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 160),
-              curve: Curves.easeOutCubic,
-              width: double.infinity,
-              padding: EdgeInsets.symmetric(
-                horizontal: widget.compact ? 10 : 11,
-                vertical: widget.compact ? 7 : 9,
-              ),
-              decoration: decoration,
-              child: Row(
-                children: <Widget>[
-                  Icon(
-                    widget.icon,
-                    size: widget.iconSize,
-                    color: active ? _accent : _textMuted,
-                  ),
-                  SizedBox(width: widget.compact ? 9 : 11),
-                  Expanded(
-                    child: Text(
-                      widget.label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.geist(
-                        fontSize: widget.fontSize,
-                        fontWeight: FontWeight.w600,
-                        letterSpacing: -0.1,
-                        color: active ? _textPrimary : _textSecondary,
-                      ),
-                    ),
-                  ),
-                  if (widget.trailing != null) ...<Widget>[
-                    const SizedBox(width: 8),
-                    widget.trailing!,
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NeoSidebarButton(
+    label: label,
+    icon: icon,
+    active: active,
+    iconSize: iconSize,
+    fontSize: fontSize,
+    compact: compact,
+    trailing: trailing,
+    onTap: onTap,
+    palette: _palette,
+  );
 }
 
 class _SidebarSubnav extends StatelessWidget {
@@ -1426,7 +1379,7 @@ class _ChatBubble extends StatelessWidget {
   const _ChatBubble({
     required this.entry,
     this.onLoadRunDetail,
-    this.onSendMessage,
+    this.onAnswerSurface,
     this.liveController,
     this.linkController,
   });
@@ -1437,7 +1390,41 @@ class _ChatBubble extends StatelessWidget {
   /// Opens the links in the message and names the app places they point at.
   final NeoAgentController? linkController;
   final Future<RunDetailSnapshot> Function(String runId)? onLoadRunDetail;
-  final void Function(String)? onSendMessage;
+
+  /// Sends the answer to a question the agent asked as an A2UI surface.
+  final A2uiAnswer? onAnswerSurface;
+
+  Widget _messageMarkdown(BuildContext context, bool isUser) {
+    final theme = Theme.of(context);
+    return MarkdownBody(
+      data: entry.content,
+      selectable: false,
+      sizedImageBuilder: _markdownImageLink,
+      onTapLink: linkController == null
+          ? null
+          : (_, href, _) {
+              if (href != null) {
+                linkController!.openMessageLink(href);
+              }
+            },
+      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+        p: theme.textTheme.bodyMedium?.copyWith(
+          color: isUser ? Colors.white : _textPrimary,
+          fontSize: 14.5,
+          height: 1.62,
+        ),
+        code: theme.textTheme.bodyMedium?.copyWith(
+          fontFamily: GoogleFonts.geistMono().fontFamily,
+          backgroundColor: _bgPrimary,
+          color: isUser ? Colors.white : _textPrimary,
+        ),
+        blockquoteDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          color: const Color(0x22000000),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1524,39 +1511,18 @@ class _ChatBubble extends StatelessWidget {
                           color: entry.platform == 'live' ? _info : _warning,
                         ),
                       ),
-                    MarkdownBody(
-                      data: entry.content,
-                      selectable: false,
-                      sizedImageBuilder: _markdownImageLink,
-                      onTapLink: linkController == null
-                          ? null
-                          : (_, href, _) {
-                              if (href != null) {
-                                linkController!.openMessageLink(href);
-                              }
-                            },
-                      styleSheet:
-                          MarkdownStyleSheet.fromTheme(
-                            Theme.of(context),
-                          ).copyWith(
-                            p: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: isUser ? Colors.white : _textPrimary,
-                              fontSize: 14.5,
-                              height: 1.62,
-                            ),
-                            code: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  fontFamily:
-                                      GoogleFonts.geistMono().fontFamily,
-                                  backgroundColor: _bgPrimary,
-                                  color: isUser ? Colors.white : _textPrimary,
-                                ),
-                            blockquoteDecoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: const Color(0x22000000),
-                            ),
-                          ),
-                    ),
+                    if (!isUser && entry.a2uiSurface != null)
+                      A2uiQuestion(
+                        createSurface: entry.a2uiSurface!,
+                        answered: entry.a2uiState != null,
+                        // A question asked in a chat is answered there.
+                        onAnswer: entry.platformTag == null
+                            ? onAnswerSurface
+                            : null,
+                        fallback: _messageMarkdown(context, isUser),
+                      )
+                    else
+                      _messageMarkdown(context, isUser),
                     if (appLinks.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 12),
                       _AppLinkCards(
@@ -1577,15 +1543,6 @@ class _ChatBubble extends StatelessWidget {
                       _MessageRunPreview(
                         runId: entry.runId!.trim(),
                         onLoadRunDetail: onLoadRunDetail,
-                      ),
-                    ],
-                    if (!isUser &&
-                        entry.richPayload != null &&
-                        onSendMessage != null) ...<Widget>[
-                      const SizedBox(height: 12),
-                      _QuickReplyBar(
-                        payload: entry.richPayload!,
-                        onSelected: onSendMessage!,
                       ),
                     ],
                     const SizedBox(height: 10),
@@ -1891,7 +1848,9 @@ class _MessageRunDetailCard extends StatelessWidget {
           if (detail.steps.length > previewSteps.length) ...<Widget>[
             const SizedBox(height: 10),
             Text(
-              appStrings.arg1MoreStepsInRunHistory(detail.steps.length - previewSteps.length),
+              appStrings.arg1MoreStepsInRunHistory(
+                detail.steps.length - previewSteps.length,
+              ),
               style: TextStyle(
                 color: _textSecondary,
                 fontSize: 12,
@@ -2587,28 +2546,19 @@ class _SectionFocus extends InheritedWidget {
   bool updateShouldNotify(_SectionFocus oldWidget) => title != oldWidget.title;
 }
 
-/// A titled card: an uppercase heading with an optional trailing control and
-/// description, then the body. When the enclosing [_SectionFocus] names its
-/// [title], it scrolls itself into view and outlines itself briefly so the
-/// eye lands on it.
-class _SectionCard extends StatefulWidget {
-  const _SectionCard({
-    required this.title,
-    required this.child,
-    this.description,
-    this.trailing,
-  });
+/// Reveals its child when the enclosing [_SectionFocus] names [title]: it
+/// scrolls into view and is outlined briefly so the eye lands on it.
+class _SectionHighlight extends StatefulWidget {
+  const _SectionHighlight({required this.title, required this.child});
 
   final String title;
-  final String? description;
-  final Widget? trailing;
   final Widget child;
 
   @override
-  State<_SectionCard> createState() => _SectionCardState();
+  State<_SectionHighlight> createState() => _SectionHighlightState();
 }
 
-class _SectionCardState extends State<_SectionCard> {
+class _SectionHighlightState extends State<_SectionHighlight> {
   bool _handled = false;
   bool _highlight = false;
   Timer? _settle;
@@ -2651,8 +2601,6 @@ class _SectionCardState extends State<_SectionCard> {
 
   @override
   Widget build(BuildContext context) {
-    final description = widget.description;
-    final trailing = widget.trailing;
     return AnimatedContainer(
       duration: const Duration(milliseconds: 400),
       decoration: BoxDecoration(
@@ -2662,6 +2610,32 @@ class _SectionCardState extends State<_SectionCard> {
           width: 2,
         ),
       ),
+      child: widget.child,
+    );
+  }
+}
+
+/// A titled card: an uppercase heading with an optional trailing control and
+/// description, then the body.
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({
+    required this.title,
+    required this.child,
+    this.description,
+    this.trailing,
+  });
+
+  final String title;
+  final String? description;
+  final Widget? trailing;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final description = this.description;
+    final trailing = this.trailing;
+    return _SectionHighlight(
+      title: title,
       child: SizedBox(
         width: double.infinity,
         child: Card(
@@ -2672,7 +2646,7 @@ class _SectionCardState extends State<_SectionCard> {
               children: <Widget>[
                 Row(
                   children: <Widget>[
-                    Expanded(child: _SectionTitle(widget.title)),
+                    Expanded(child: _SectionTitle(title)),
                     if (trailing != null) ...<Widget>[
                       const SizedBox(width: 10),
                       trailing,
@@ -2687,7 +2661,7 @@ class _SectionCardState extends State<_SectionCard> {
                   ),
                 ],
                 const SizedBox(height: 16),
-                widget.child,
+                child,
               ],
             ),
           ),
@@ -3097,7 +3071,9 @@ class _GlobalWebUpdateBanner extends StatelessWidget {
                             ? null
                             : monitor.reloadToLatest,
                         child: Text(
-                          monitor.isReloading ? 'Reloading...' : appStrings.reloadNow,
+                          monitor.isReloading
+                              ? 'Reloading...'
+                              : appStrings.reloadNow,
                         ),
                       ),
                       if (monitor.isReloading) ...<Widget>[
@@ -3120,7 +3096,9 @@ class _GlobalWebUpdateBanner extends StatelessWidget {
                             ? null
                             : monitor.reloadToLatest,
                         child: Text(
-                          monitor.isReloading ? 'Reloading...' : appStrings.reloadNow,
+                          monitor.isReloading
+                              ? 'Reloading...'
+                              : appStrings.reloadNow,
                         ),
                       ),
                     ],
@@ -3741,7 +3719,11 @@ const List<String> _monthAbbreviations = <String>[
 String _formatDate(DateTime? value) {
   if (value == null) return '—';
   final local = value.toLocal();
-  return appStrings.arg1Arg2Arg39(_monthAbbreviations[local.month - 1], local.day, local.year);
+  return appStrings.arg1Arg2Arg39(
+    _monthAbbreviations[local.month - 1],
+    local.day,
+    local.year,
+  );
 }
 
 /// [_formatDate] for an ISO-8601 string; one that doesn't parse shows its
@@ -3862,47 +3844,6 @@ String _summarizeToolResult(dynamic raw) {
   return text.length > 140 ? '${text.substring(0, 140)}…' : text;
 }
 
-class _QuickReplyBar extends StatelessWidget {
-  const _QuickReplyBar({required this.payload, required this.onSelected});
-
-  final ChatRichPayload payload;
-  final void Function(String value) onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: payload.options
-          .map((option) {
-            return GestureDetector(
-              onTap: () => onSelected(option.value),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: _accentMuted,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: _accent.withValues(alpha: 0.4)),
-                ),
-                child: Text(
-                  option.label,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: _accent,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            );
-          })
-          .toList(growable: false),
-    );
-  }
-}
-
 String _titleCase(String value) {
   final normalized = value.trim();
   if (normalized.isEmpty) {
@@ -3935,7 +3876,9 @@ String _relativeTime(DateTime time) {
   final now = DateTime.now();
   final difference = now.difference(time);
   if (difference.inSeconds < 45) return appStrings.justNow;
-  if (difference.inMinutes < 60) return appStrings.arg1MAgo(difference.inMinutes);
+  if (difference.inMinutes < 60) {
+    return appStrings.arg1MAgo(difference.inMinutes);
+  }
   if (difference.inHours < 24 && now.day == time.day) {
     return appStrings.arg1HAgo(difference.inHours);
   }
@@ -3946,10 +3889,18 @@ String _relativeTime(DateTime time) {
     return appStrings.yesterday;
   }
   final months = <String>[
-    appStrings.monthJan, appStrings.monthFeb, appStrings.monthMar,
-    appStrings.monthApr, appStrings.monthMay, appStrings.monthJun,
-    appStrings.monthJul, appStrings.monthAug, appStrings.monthSep,
-    appStrings.monthOct, appStrings.monthNov, appStrings.monthDec,
+    appStrings.monthJan,
+    appStrings.monthFeb,
+    appStrings.monthMar,
+    appStrings.monthApr,
+    appStrings.monthMay,
+    appStrings.monthJun,
+    appStrings.monthJul,
+    appStrings.monthAug,
+    appStrings.monthSep,
+    appStrings.monthOct,
+    appStrings.monthNov,
+    appStrings.monthDec,
   ];
   final date = appStrings.arg1Arg23(months[time.month - 1], time.day);
   return time.year == now.year ? date : appStrings.arg1Arg23(date, time.year);

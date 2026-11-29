@@ -1868,6 +1868,12 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
   List<String> _missing = const <String>[];
   bool _passwordStored = false;
 
+  // The NeoRouter mailbox mail is sent from; empty sends over SMTP.
+  String _mailbox = '';
+  bool _neorouterConnected = false;
+  List<Map<String, dynamic>> _mailboxes = const <Map<String, dynamic>>[];
+  bool _mailboxesLoaded = false;
+
   @override
   NeoAgentController get _controller => widget.controller;
 
@@ -1890,6 +1896,24 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
 
   Future<void> _fetch() async {
     _apply(await _client.fetchAdminConfig(_baseUrl, 'email'));
+    await _fetchMailboxes();
+  }
+
+  /// Lists the mailboxes of the server's NeoRouter. When they can't be
+  /// loaded the SMTP form stays as it is and a saved choice is kept.
+  Future<void> _fetchMailboxes() async {
+    _mailboxes = const <Map<String, dynamic>>[];
+    _mailboxesLoaded = false;
+    if (!_neorouterConnected) return;
+    try {
+      final data = await _client.fetchAdminEmailMailboxes(_baseUrl);
+      _mailboxes = _jsonMapList(
+        data['mailboxes'],
+      ).where((m) => (m['id']?.toString() ?? '').isNotEmpty).toList();
+      _mailboxesLoaded = true;
+    } catch (_) {
+      // Shown as if NeoRouter had nothing to offer, without the hint.
+    }
   }
 
   /// Takes the `{configured, missing, settings}` shape both GET and PUT return.
@@ -1904,6 +1928,8 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
       _flags[toggle.key] = settings[toggle.key] == true;
     }
     _passwordStored = settings['smtpPasswordConfigured'] == true;
+    _mailbox = settings['neorouterMailbox']?.toString() ?? '';
+    _neorouterConnected = data['neorouterConnected'] == true;
     _configured = data['configured'] == true;
     _missing = _jsonStringList(data['missing']);
     _smtpPassword.clear();
@@ -1939,6 +1965,7 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
       'tokenTtlHours': ttl,
       'smtpPassword': clearPassword ? '' : _smtpPassword.text.trim(),
       'clearSmtpPassword': clearPassword,
+      'neorouterMailbox': _mailbox,
     };
     await _runSave(
       () async {
@@ -1978,11 +2005,71 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
     );
   }
 
+  /// How a mailbox reads in the "Send with" list.
+  static String _mailboxLabel(Map<String, dynamic> mailbox) {
+    final address = mailbox['emailAddress']?.toString() ?? '';
+    final name = (mailbox['displayName']?.toString() ?? '').isNotEmpty
+        ? mailbox['displayName'].toString()
+        : mailbox['name']?.toString() ?? '';
+    if (address.isEmpty) return name;
+    if (name.isEmpty || name == address) return address;
+    return '$name ($address)';
+  }
+
+  /// The "Send with" choice above the SMTP fields, shown only when the server
+  /// has a NeoRouter connection; null when there is nothing to show.
+  Widget? _sendWith() {
+    if (!_neorouterConnected) return null;
+    final known = _mailboxes.any((m) => m['id']?.toString() == _mailbox);
+    if (_mailboxes.isEmpty && _mailbox.isEmpty) {
+      if (!_mailboxesLoaded) return null;
+      return _InlineNote(message: appStrings.adminEmailNeoRouterMailboxHint);
+    }
+    return DropdownButtonFormField<String>(
+      key: ValueKey<String>('email-send-with:$_mailbox'),
+      initialValue: _mailbox,
+      isExpanded: true,
+      decoration: InputDecoration(
+        labelText: appStrings.adminEmailSendWith,
+        helperText: _mailbox.isEmpty
+            ? null
+            : appStrings.adminEmailSendWithMailboxHelper,
+        helperMaxLines: 2,
+      ),
+      items: <DropdownMenuItem<String>>[
+        DropdownMenuItem(
+          value: '',
+          child: Text(appStrings.adminEmailSendWithSmtp),
+        ),
+        for (final mailbox in _mailboxes)
+          DropdownMenuItem(
+            value: mailbox['id'].toString(),
+            child: Text(
+              _mailboxLabel(mailbox),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+        // A saved mailbox NeoRouter no longer lists stays selectable.
+        if (_mailbox.isNotEmpty && !known)
+          DropdownMenuItem(value: _mailbox, child: Text(_mailbox)),
+      ],
+      onChanged: (value) {
+        setState(() {
+          _mailbox = value ?? '';
+          _saveNotice = null;
+        });
+      },
+    );
+  }
+
   Widget _form() {
+    final sendWith = _sendWith();
+    final viaSmtp = _mailbox.isEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        if (!_configured && _missing.isNotEmpty) ...<Widget>[
+        if (sendWith != null) ...<Widget>[sendWith, const SizedBox(height: 16)],
+        if (viaSmtp && !_configured && _missing.isNotEmpty) ...<Widget>[
           _InlineNote(
             icon: Icons.warning_amber_rounded,
             color: _warning,
@@ -1993,40 +2080,42 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
         ],
         _FieldGrid(
           children: <Widget>[
-            _WideField(
+            if (viaSmtp) ...<Widget>[
+              _WideField(
+                _FormTextField(
+                  controller: _field('from'),
+                  label: appStrings.senderAddress,
+                  hint: appStrings.neoagentNoReplyExampleCom,
+                  keyboardType: TextInputType.emailAddress,
+                  onChanged: (_) => _onEdited(),
+                ),
+              ),
               _FormTextField(
-                controller: _field('from'),
-                label: appStrings.senderAddress,
-                hint: appStrings.neoagentNoReplyExampleCom,
-                keyboardType: TextInputType.emailAddress,
+                controller: _field('smtpHost'),
+                label: appStrings.smtpHost,
+                hint: 'smtp.example.com',
+                keyboardType: TextInputType.url,
                 onChanged: (_) => _onEdited(),
               ),
-            ),
-            _FormTextField(
-              controller: _field('smtpHost'),
-              label: appStrings.smtpHost,
-              hint: 'smtp.example.com',
-              keyboardType: TextInputType.url,
-              onChanged: (_) => _onEdited(),
-            ),
-            _FormTextField(
-              controller: _smtpPort,
-              label: appStrings.smtpPort,
-              hint: '587',
-              wholeNumber: true,
-              onChanged: (_) => _onEdited(),
-            ),
-            _FormTextField(
-              controller: _field('smtpUser'),
-              label: appStrings.smtpUsername,
-              onChanged: (_) => _onEdited(),
-            ),
-            _AdminCfgSecretField(
-              controller: _smtpPassword,
-              label: appStrings.smtpPassword,
-              stored: _passwordStored,
-              onChanged: (_) => _onEdited(),
-            ),
+              _FormTextField(
+                controller: _smtpPort,
+                label: appStrings.smtpPort,
+                hint: '587',
+                wholeNumber: true,
+                onChanged: (_) => _onEdited(),
+              ),
+              _FormTextField(
+                controller: _field('smtpUser'),
+                label: appStrings.smtpUsername,
+                onChanged: (_) => _onEdited(),
+              ),
+              _AdminCfgSecretField(
+                controller: _smtpPassword,
+                label: appStrings.smtpPassword,
+                stored: _passwordStored,
+                onChanged: (_) => _onEdited(),
+              ),
+            ],
             _FormTextField(
               controller: _field('replyTo'),
               label: appStrings.replyToAddress,
@@ -2086,7 +2175,7 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
               onPressed: _save,
               label: appStrings.saveEmailSettings,
             ),
-            if (_passwordStored)
+            if (viaSmtp && _passwordStored)
               TextButton.icon(
                 onPressed: _saving ? null : _removePassword,
                 style: TextButton.styleFrom(foregroundColor: _danger),

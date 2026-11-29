@@ -1011,11 +1011,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Vytvořeno $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [místní adresa: $arg3]';
   }
@@ -2455,11 +2450,6 @@ class AppL10nCs extends AppL10n {
   String get couldNotCreateBinding => 'Nelze vytvořit vazbu.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Nelze smazat váš účet: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Bitwarden se nepodařilo odpojit.';
 
   @override
@@ -2512,11 +2502,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Nelze odpojit Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Vaše data nelze exportovat: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Rozhodnutí se nepodařilo načíst';
@@ -2824,9 +2809,6 @@ class AppL10nCs extends AppL10n {
   String get deleteCoreMemoryEntry => 'Smazat záznam hlavní paměti?';
 
   @override
-  String get deleteForever => 'Smazat navždy';
-
-  @override
   String get deleteMcpServer => 'Smazat MCP server?';
 
   @override
@@ -2863,10 +2845,6 @@ class AppL10nCs extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Smazán @$arg1 a všechna jejich data.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Smazání odstraní všechny vaše konverzace, vzpomínky, soubory, úkoly a ';
 
   @override
   String get deliverableArtifactProduced => 'Vyrobený artefakt dodávky';
@@ -3045,14 +3023,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get done => 'Hotovo';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Stáhněte si kopii svých dat. Účty správce nelze smazat ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Stáhněte si kopii svých dat nebo trvale smažte svůj účet. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6964,9 +6934,6 @@ class AppL10nCs extends AppL10n {
   String get settings => 'Nastavení';
 
   @override
-  String get settingsAndCannotBeUndone => 'nastavení a nelze je vrátit zpět.';
-
-  @override
   String get settingsArea => 'Oblast nastavení';
 
   @override
@@ -7823,10 +7790,6 @@ class AppL10nCs extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Webové aplikaci se nepodařilo dosáhnout backendu NeoAgent na $arg1. Zkontrolujte konzolu prohlížeče a konfiguraci reverzního proxy/sítě.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'sami; operátor serveru nejprve odebere správce pomocí ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -8985,10 +8948,6 @@ class AppL10nCs extends AppL10n {
   String get yourData => 'Vaše data';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Váš export dat byl zkopírován do schránky.';
-
-  @override
   String get yourDesktopIsReady => 'Vaše pracovní plocha je připravena';
 
   @override
@@ -9375,9 +9334,6 @@ class AppL10nCs extends AppL10n {
   String get notRecorded => 'Nezaznamenáno';
 
   @override
-  String get sessionCookie => 'Soubor cookie relace';
-
-  @override
   String get neverUsed => 'Nikdy nepoužitý';
 
   @override
@@ -9635,11 +9591,6 @@ class AppL10nCs extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Bezpečnostní klíč $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Aktuální relace';
   }
 
   @override
@@ -10222,9 +10173,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get settingsExport => 'Exportovat';
-
-  @override
-  String get settingsLeave => 'Odhlaste se a smažte';
 
   @override
   String get settingsSignOutDescription =>
@@ -13016,4 +12964,34 @@ class AppL10nCs extends AppL10n {
   @override
   String get scanFailedBody =>
       'Zavřete ostatní aplikace, které používají fotoaparát, a zkuste to znovu.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
+
+  @override
+  String get adminEmailSendWith => 'Send with';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
 }

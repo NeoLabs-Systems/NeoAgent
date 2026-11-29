@@ -1015,11 +1015,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Cruthaithe $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [URA áitiúil: $arg3]';
   }
@@ -2466,11 +2461,6 @@ class AppL10nGa extends AppL10n {
   String get couldNotCreateBinding => 'Níorbh fhéidir ceangal a chruthú.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Níorbh fhéidir do chuntas a scriosadh: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden =>
       'Níorbh fhéidir Bitwarden a dhícheangal.';
 
@@ -2528,11 +2518,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Níorbh fhéidir Trello a dhícheangal.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Níorbh fhéidir do shonraí a easpórtáil: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Níorbh fhéidir cinntí a lódáil';
@@ -2846,9 +2831,6 @@ class AppL10nGa extends AppL10n {
   String get deleteCoreMemoryEntry => 'Scrios iontráil chroí-chuimhne?';
 
   @override
-  String get deleteForever => 'Scrios go deo';
-
-  @override
   String get deleteMcpServer =>
       'An bhfuil fonn ort freastalaí MCP a scriosadh?';
 
@@ -2887,10 +2869,6 @@ class AppL10nGa extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Scriosta @$arg1 agus a gcuid sonraí go léir.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'Scriostar do chuid comhráite, cuimhní cinn, comhaid, tascanna agus ';
 
   @override
   String get deliverableArtifactProduced => 'Déantán inseachadta a tháirgtear';
@@ -3072,14 +3050,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get done => 'Déanta';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Íoslódáil cóip de do shonraí. Ní féidir cuntais riaracháin a scriosadh ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Íoslódáil cóip de do shonraí, nó scrios do chuntas go buan. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -7006,10 +6976,6 @@ class AppL10nGa extends AppL10n {
   String get settings => 'Socruithe';
 
   @override
-  String get settingsAndCannotBeUndone =>
-      'socruithe agus ní féidir iad a chealú.';
-
-  @override
   String get settingsArea => 'Réimse socruithe';
 
   @override
@@ -7871,10 +7837,6 @@ class AppL10nGa extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'Níorbh fhéidir leis an app gréasáin inneall NeoAgent a bhaint amach ag $arg1. Seiceáil consól an bhrabhsálaí agus cumraíocht droim ar ais seachfhreastalaí/líonra.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'iad féin; Baineann oibreoir an fhreastalaí an riarthóir ar dtús le ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -9041,10 +9003,6 @@ class AppL10nGa extends AppL10n {
   String get yourData => 'Do shonraí';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'Cóipeáladh d\'easpórtáil sonraí chuig an ngearrthaisce.';
-
-  @override
   String get yourDesktopIsReady => 'Tá do dheasc réidh';
 
   @override
@@ -9433,9 +9391,6 @@ class AppL10nGa extends AppL10n {
   String get notRecorded => 'Gan taifeadadh';
 
   @override
-  String get sessionCookie => 'Fianán seisiúin';
-
-  @override
   String get neverUsed => 'Ná húsáideadh';
 
   @override
@@ -9696,11 +9651,6 @@ class AppL10nGa extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Eochair shlándála $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Seisiún reatha';
   }
 
   @override
@@ -10290,9 +10240,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsExport => 'Easpórtáil';
-
-  @override
-  String get settingsLeave => 'Sínigh amach agus scrios';
 
   @override
   String get settingsSignOutDescription =>
@@ -13090,4 +13037,34 @@ class AppL10nGa extends AppL10n {
   @override
   String get scanFailedBody =>
       'Dún aipeanna eile a úsáideann an ceamara agus bain triail eile as.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
+
+  @override
+  String get adminEmailSendWith => 'Send with';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
 }

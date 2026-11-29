@@ -2,6 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:neolabs_flutter/neolabs_flutter.dart'
+    show
+        NeoAccountApi,
+        NeoAccountTransport,
+        NeoAuthClient,
+        NeoDownload,
+        QrChallengeAction;
+
 import 'diagnostics_logger.dart';
 import 'network/app_http_client.dart';
 import 'network/app_http_client_factory.dart';
@@ -14,6 +23,7 @@ class BackendClient {
   static const Duration _requestTimeout = Duration(seconds: 120);
 
   final AppHttpClient _httpClient;
+  NeoAuthClient get _auth => NeoAuthClient(postMap);
 
   /// Called when a signed-in request comes back 401 outside `/api/auth/*`,
   /// meaning the server no longer knows this session.
@@ -167,10 +177,7 @@ class BackendClient {
     required String username,
     required String password,
   }) async {
-    return postMap(baseUrl, '/api/auth/login', <String, dynamic>{
-      'username': username,
-      'password': password,
-    });
+    return _auth.login(baseUrl, username, password);
   }
 
   Future<Map<String, dynamic>> register({
@@ -180,12 +187,13 @@ class BackendClient {
     required String password,
     String? signupKey,
   }) async {
-    return postMap(baseUrl, '/api/auth/register', <String, dynamic>{
-      'username': username,
-      'email': email,
-      'password': password,
-      if (signupKey != null) 'signupKey': signupKey,
-    });
+    return _auth.register(
+      baseUrl,
+      username,
+      email,
+      password,
+      signupKey: signupKey,
+    );
   }
 
   /// Confirms a sign-up key can still be redeemed, without spending it.
@@ -313,18 +321,14 @@ class BackendClient {
     required String baseUrl,
     required String account,
   }) async {
-    return postMap(baseUrl, '/api/auth/password/forgot', <String, dynamic>{
-      'account': account,
-    }, allowUnauthorized: true);
+    return _auth.forgotPassword(baseUrl, account);
   }
 
   Future<Map<String, dynamic>> createQrLoginChallenge({
     required String baseUrl,
     required Map<String, dynamic> requestMetadata,
   }) async {
-    return postMap(baseUrl, '/api/auth/qr-login/challenge', <String, dynamic>{
-      'requestMetadata': requestMetadata,
-    }, allowUnauthorized: true);
+    return _auth.createQrChallenge(baseUrl, requestMetadata);
   }
 
   /// With [knownStatus], the server holds the request until the status
@@ -335,14 +339,12 @@ class BackendClient {
     required String pollToken,
     String? knownStatus,
   }) async {
-    return postMap(
+    return _auth.qrChallengeAction(
       baseUrl,
-      '/api/auth/qr-login/challenge/${Uri.encodeComponent(challengeId)}/status',
-      <String, dynamic>{
-        'token': pollToken,
-        if (knownStatus != null) 'knownStatus': knownStatus,
-      },
-      allowUnauthorized: true,
+      challengeId,
+      pollToken,
+      QrChallengeAction.status,
+      knownStatus: knownStatus,
     );
   }
 
@@ -351,11 +353,11 @@ class BackendClient {
     required String challengeId,
     required String pollToken,
   }) async {
-    return postMap(
+    return _auth.qrChallengeAction(
       baseUrl,
-      '/api/auth/qr-login/challenge/${Uri.encodeComponent(challengeId)}/cancel',
-      <String, dynamic>{'token': pollToken},
-      allowUnauthorized: true,
+      challengeId,
+      pollToken,
+      QrChallengeAction.cancel,
     );
   }
 
@@ -364,17 +366,17 @@ class BackendClient {
     required String challengeId,
     required String pollToken,
   }) async {
-    return postMap(
+    return _auth.qrChallengeAction(
       baseUrl,
-      '/api/auth/qr-login/challenge/${Uri.encodeComponent(challengeId)}/claim',
-      <String, dynamic>{'token': pollToken},
-      allowUnauthorized: true,
+      challengeId,
+      pollToken,
+      QrChallengeAction.claim,
     );
   }
 
   /// QR pairing: a code this signed-in screen shows for a phone to redeem.
   Future<Map<String, dynamic>> startPairing(String baseUrl) async {
-    return postMap(baseUrl, '/api/account/pairing', const <String, dynamic>{});
+    return _auth.startPairing(baseUrl);
   }
 
   Future<Map<String, dynamic>> pairingStatus(
@@ -390,10 +392,7 @@ class BackendClient {
     required String code,
     required String deviceName,
   }) async {
-    return postMap(baseUrl, '/api/auth/pair', <String, dynamic>{
-      'code': code,
-      'name': deviceName,
-    }, allowUnauthorized: true);
+    return _auth.redeemPairing(baseUrl, code, deviceName);
   }
 
   Future<void> logout(String baseUrl) async {
@@ -429,32 +428,30 @@ class BackendClient {
     return getMap(baseUrl, '/api/account/usage');
   }
 
-  /// GDPR data portability — returns a structured export of the signed-in
-  /// user's own data (credential fields are redacted server-side).
-  Future<Map<String, dynamic>> exportMyData(String baseUrl) async {
-    return getMap(baseUrl, '/api/account/export');
-  }
+  /// The shared account routes on [baseUrl]: data export, account deletion,
+  /// email change and sessions.
+  NeoAccountApi accountApi(String baseUrl) =>
+      NeoAccountApi(_AccountTransport(this, baseUrl));
 
-  /// GDPR right to erasure — permanently deletes the signed-in user's account
-  /// and all associated data. [confirmUsername] must equal the account username.
-  Future<Map<String, dynamic>> deleteMyAccount({
-    required String baseUrl,
-    required String confirmUsername,
-  }) async {
-    return postMap(baseUrl, '/api/account/delete', <String, dynamic>{
-      'confirmUsername': confirmUsername,
-    });
-  }
-
-  Future<Map<String, dynamic>> updateAccountEmail({
-    required String baseUrl,
-    required String email,
-    required String currentPassword,
-  }) async {
-    return putMap(baseUrl, '/api/account/email', <String, dynamic>{
-      'email': email,
-      'currentPassword': currentPassword,
-    });
+  /// An account route. A refused password or 2FA code (a 401 with a code)
+  /// is not a lost session; only a bare 401 is.
+  Future<HttpResponseData> _accountCall(
+    String method,
+    String baseUrl,
+    String path,
+    Map<String, dynamic>? body,
+  ) async {
+    final response = await _request(
+      method,
+      _resolveUri(baseUrl, path),
+      body: body,
+      allowUnauthorized: true,
+    );
+    if (response.statusCode == 401 && _errorCode(response.body) == null) {
+      onSessionExpired?.call();
+    }
+    _throwIfError(response);
+    return response;
   }
 
   Future<Map<String, dynamic>> updateAccountPassword({
@@ -540,21 +537,13 @@ class BackendClient {
     );
   }
 
-  Future<Map<String, dynamic>> fetchAccountSessions(String baseUrl) async {
-    return getMap(baseUrl, '/api/account/sessions');
-  }
-
   Future<Map<String, dynamic>> resolveQrLoginChallenge({
     required String baseUrl,
     required String challengeId,
     required String secret,
     required Map<String, dynamic> scannerMetadata,
   }) async {
-    return postMap(baseUrl, '/api/account/qr-login/resolve', <String, dynamic>{
-      'challengeId': challengeId,
-      'secret': secret,
-      'scannerMetadata': scannerMetadata,
-    });
+    return _auth.resolveQr(baseUrl, challengeId, secret, scannerMetadata);
   }
 
   Future<Map<String, dynamic>> declineQrLoginChallenge({
@@ -562,10 +551,7 @@ class BackendClient {
     required String challengeId,
     required String secret,
   }) async {
-    return postMap(baseUrl, '/api/account/qr-login/decline', <String, dynamic>{
-      'challengeId': challengeId,
-      'secret': secret,
-    });
+    return _auth.declineQr(baseUrl, challengeId, secret);
   }
 
   Future<Map<String, dynamic>> approveQrLoginChallenge({
@@ -574,11 +560,7 @@ class BackendClient {
     required String secret,
     required Map<String, dynamic> approvalMetadata,
   }) async {
-    return postMap(baseUrl, '/api/account/qr-login/approve', <String, dynamic>{
-      'challengeId': challengeId,
-      'secret': secret,
-      'approvalMetadata': approvalMetadata,
-    });
+    return _auth.approveQr(baseUrl, challengeId, secret, approvalMetadata);
   }
 
   Future<Map<String, dynamic>> unlinkAccountProvider({
@@ -586,13 +568,6 @@ class BackendClient {
     required int providerLinkId,
   }) async {
     return deleteMap(baseUrl, '/api/account/providers/$providerLinkId');
-  }
-
-  Future<Map<String, dynamic>> revokeAccountSession(
-    String baseUrl,
-    int sessionId,
-  ) async {
-    return deleteMap(baseUrl, '/api/account/sessions/$sessionId');
   }
 
   // ── Delegation (managed / managing accounts) ─────────────────────────────
@@ -912,6 +887,12 @@ class BackendClient {
     return getMap(baseUrl, '/api/admin/config/$section');
   }
 
+  /// The server NeoRouter's mailboxes that service email may send from:
+  /// `{connected, mailboxes: [{id, name, emailAddress, displayName}]}`.
+  Future<Map<String, dynamic>> fetchAdminEmailMailboxes(String baseUrl) async {
+    return getMap(baseUrl, '/api/admin/config/email/neorouter-mailboxes');
+  }
+
   Future<Map<String, dynamic>> saveAdminConfig(
     String baseUrl,
     String section,
@@ -952,7 +933,10 @@ class BackendClient {
     return getMap(baseUrl, '/api/agent-profiles/tasks');
   }
 
-  Future<Map<String, dynamic>> cancelAgentTask(String baseUrl, String id) async {
+  Future<Map<String, dynamic>> cancelAgentTask(
+    String baseUrl,
+    String id,
+  ) async {
     return postMap(baseUrl, '/api/agent-profiles/tasks/$id/cancel', const {});
   }
 
@@ -1263,7 +1247,10 @@ class BackendClient {
     String baseUrl, {
     String? agentId,
   }) {
-    return getMap(baseUrl, _withAgentQuery('/api/agents/harness/report', agentId));
+    return getMap(
+      baseUrl,
+      _withAgentQuery('/api/agents/harness/report', agentId),
+    );
   }
 
   Future<Map<String, dynamic>> requestCaptureNextRun(
@@ -2720,7 +2707,12 @@ class BackendClient {
     Map<String, dynamic>? body,
     bool allowUnauthorized = false,
   }) async {
-    final headers = <String, String>{'Content-Type': 'application/json'};
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      // Lets the server count API usage by client (web or app); see
+      // docs/analytics.md.
+      'X-NeoLabs-Client': kIsWeb ? 'web' : 'native',
+    };
     final encodedBody = body == null ? null : jsonEncode(body);
     late final Future<HttpResponseData> request;
     switch (method) {
@@ -2999,4 +2991,39 @@ class BackendException implements Exception {
 
   @override
   String toString() => message;
+}
+
+/// [NeoAccountTransport] over the app's session and error handling.
+class _AccountTransport implements NeoAccountTransport {
+  const _AccountTransport(this._client, this._baseUrl);
+
+  final BackendClient _client;
+  final String _baseUrl;
+
+  @override
+  Future<Map<String, dynamic>> json(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final response = await _client._accountCall(method, _baseUrl, path, body);
+    return _client._asMap(_client._decodeJson(response.body));
+  }
+
+  @override
+  Future<NeoDownload> download(
+    String method,
+    String path, {
+    Map<String, dynamic>? body,
+  }) async {
+    final response = await _client._accountCall(method, _baseUrl, path, body);
+    return NeoDownload(
+      bytes: response.bodyBytes,
+      filename: NeoDownload.filenameFrom(
+        response.headers['content-disposition'],
+        'neoagent-data-export.json',
+      ),
+      mimeType: response.headers['content-type'] ?? 'application/json',
+    );
+  }
 }

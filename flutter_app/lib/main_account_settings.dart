@@ -143,6 +143,7 @@ class AccountSettingsPanel extends StatefulWidget {
 class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
   late final TextEditingController _emailController;
   late final TextEditingController _emailPasswordController;
+  late final TextEditingController _emailCodeController;
   late final TextEditingController _setupPasswordController;
   late final TextEditingController _setupCodeController;
   late final TextEditingController _disablePasswordController;
@@ -158,8 +159,9 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
   String? _emailInlineError;
   String? _passwordSuccessMessage;
   String? _passwordInlineError;
-  bool _isExportingData = false;
-  bool _isDeletingAccount = false;
+  late final NeoSessionsController _sessions = NeoSessionsController.api(
+    widget.controller.accountApi,
+  );
 
   @override
   void initState() {
@@ -168,6 +170,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
       text: widget.controller.user?['email']?.toString() ?? '',
     );
     _emailPasswordController = TextEditingController();
+    _emailCodeController = TextEditingController();
     _setupPasswordController = TextEditingController();
     _setupCodeController = TextEditingController();
     _disablePasswordController = TextEditingController();
@@ -192,6 +195,8 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
   void dispose() {
     _emailController.dispose();
     _emailPasswordController.dispose();
+    _emailCodeController.dispose();
+    _sessions.dispose();
     _setupPasswordController.dispose();
     _setupCodeController.dispose();
     _disablePasswordController.dispose();
@@ -281,6 +286,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
     final currentEmail =
         controller.user?['email']?.toString() ?? appStrings.noEmailLinked;
     final hasPassword = controller.user?['hasPassword'] == true;
+    final twoFactor = controller.accountTwoFactor['enabled'] == true;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -360,6 +366,17 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                           : appStrings.createAPasswordFirstToChange,
                     ),
                   ),
+                  if (twoFactor) ...<Widget>[
+                    const SizedBox(height: 12),
+                    TextField(
+                      controller: _emailCodeController,
+                      enabled: hasPassword,
+                      autofillHints: const <String>[AutofillHints.oneTimeCode],
+                      decoration: InputDecoration(
+                        labelText: appStrings.n2faOrRecoveryCode,
+                      ),
+                    ),
+                  ],
                   if (_emailInlineError != null) ...<Widget>[
                     const SizedBox(height: 10),
                     _InlineError(message: _emailInlineError!),
@@ -384,33 +401,41 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
             ),
           ],
         ),
-        _SettingsGroup(
-          title: appStrings.yourData,
-          children: <Widget>[
-            _SettingsRow(
-              anchor: 'exportData',
-              label: appStrings.exportMyData,
-              description: controller.isAdmin
-                  ? '${appStrings.downloadACopyOfYourData}${appStrings.themselvesTheServerOperatorRemovesAdmin}`neoagent admin revoke <username>`.'
-                  : appStrings.downloadACopyOfYourData2 +
-                        appStrings.deletionRemovesAllYourConversationsMemories +
-                        appStrings.settingsAndCannotBeUndone,
-              control: OutlinedButton.icon(
-                onPressed: _isExportingData ? null : _exportMyData,
-                icon: _isExportingData
-                    ? const SizedBox.square(
-                        dimension: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Icon(Icons.download_outlined, size: 18),
-                label: Text(appStrings.settingsExport),
-              ),
+        _SettingsAnchor(
+          id: 'accountData',
+          child: NeoAccountDataGroup(
+            palette: _palette,
+            api: controller.accountApi,
+            texts: NeoAccountDataTexts(
+              title: appStrings.yourData,
+              exportLabel: appStrings.exportMyData,
+              exportDescription: appStrings.accountExportDescription,
+              exportButton: appStrings.settingsExport,
+              exportTitle: appStrings.exportMyData,
+              deleteLabel: appStrings.deleteAccount,
+              deleteDescription: appStrings.settingsDeleteAccountDescription,
+              deleteButton: appStrings.deleteAccount,
+              deleteTitle: appStrings.deleteAccountPermanently,
+              deleteMessage: appStrings.thisPermanentlyErasesAllOfYour +
+                  appStrings.undoneTypeYourUsernameToConfirm,
+              passwordLabel: appStrings.currentPassword,
+              codeLabel: appStrings.n2faOrRecoveryCode,
+              confirmLabel: appStrings.accountTypeToConfirm,
+              cancel: appStrings.cancel,
             ),
-            _DataSharingSetting(controller: controller),
-          ],
+            username: controller.user?['username']?.toString() ?? '',
+            hasPassword: hasPassword,
+            twoFactor: twoFactor,
+            deleteBlocked: controller.isAdmin
+                ? appStrings.accountDeleteAdminBlocked
+                : null,
+            save: _saveExport,
+            onDeleted: _accountDeleted,
+            describeError: _formatCaughtError,
+          ),
         ),
         _SettingsGroup(
-          title: appStrings.settingsLeave,
+          title: appStrings.thisDevice,
           children: <Widget>[
             _SettingsRow(
               anchor: 'signOut',
@@ -422,27 +447,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                 label: Text(appStrings.signOut),
               ),
             ),
-            _SettingsRow(
-              anchor: 'deleteAccount',
-              label: appStrings.deleteAccount,
-              description: appStrings.settingsDeleteAccountDescription,
-              control: OutlinedButton.icon(
-                onPressed: _isDeletingAccount || controller.isAdmin
-                    ? null
-                    : _confirmDeleteAccount,
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: _danger,
-                  side: BorderSide(color: _danger.withValues(alpha: 0.6)),
-                ),
-                icon: _isDeletingAccount
-                    ? const SizedBox.square(
-                        dimension: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
-                    : Icon(Icons.delete_forever_outlined, size: 18),
-                label: Text(appStrings.deleteAccount),
-              ),
-            ),
+            _DataSharingSetting(controller: controller),
           ],
         ),
       ],
@@ -463,115 +468,36 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
     final saved = await widget.controller.updateAccountEmail(
       email: _emailController.text.trim(),
       currentPassword: _emailPasswordController.text,
+      code: _emailCodeController.text.trim(),
     );
     if (saved && mounted) {
       setState(() {
         _emailPasswordController.clear();
+        _emailCodeController.clear();
         _emailSuccessMessage = appStrings.emailSavedIfConfirmationIsRequired;
       });
     }
   }
 
-  Future<void> _exportMyData() async {
-    setState(() => _isExportingData = true);
-    try {
-      final export = await widget.controller.backendClient.exportMyData(
-        widget.controller.backendUrl,
-      );
-      final pretty = const JsonEncoder.withIndent('  ').convert(export);
-      await Clipboard.setData(ClipboardData(text: pretty));
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(appStrings.yourDataExportWasCopiedTo)),
-      );
-    } catch (err) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            appStrings.couldNotExportYourDataArg1(_formatCaughtError(err)),
-          ),
-        ),
-      );
-    } finally {
-      if (mounted) setState(() => _isExportingData = false);
-    }
+  Future<void> _saveExport(NeoDownload file) async {
+    final saved = await saveTextFile(
+      fileName: file.filename,
+      contents: utf8.decode(file.bytes),
+      dialogTitle: appStrings.exportMyData,
+    );
+    if (!saved || !mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(appStrings.accountExportSaved)));
   }
 
-  Future<void> _confirmDeleteAccount() async {
-    final username = widget.controller.user?['username']?.toString() ?? '';
-    final confirmController = TextEditingController();
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) {
-        return StatefulBuilder(
-          builder: (context, setDialogState) {
-            final matches = confirmController.text.trim() == username;
-            return AlertDialog(
-              title: Text(appStrings.deleteAccountPermanently),
-              content: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    appStrings.thisPermanentlyErasesAllOfYour +
-                        appStrings.undoneTypeYourUsernameToConfirm,
-                  ),
-                  const SizedBox(height: 14),
-                  TextField(
-                    controller: confirmController,
-                    autofocus: true,
-                    onChanged: (_) => setDialogState(() {}),
-                    decoration: InputDecoration(
-                      labelText: appStrings.username,
-                      hintText: username,
-                    ),
-                  ),
-                ],
-              ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(false),
-                  child: Text(appStrings.cancel),
-                ),
-                FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: _danger),
-                  onPressed: matches
-                      ? () => Navigator.of(dialogContext).pop(true)
-                      : null,
-                  child: Text(appStrings.deleteForever),
-                ),
-              ],
-            );
-          },
-        );
-      },
-    );
-    confirmController.dispose();
-    if (confirmed != true) return;
-
-    setState(() => _isDeletingAccount = true);
-    try {
-      await widget.controller.backendClient.deleteMyAccount(
-        baseUrl: widget.controller.backendUrl,
-        confirmUsername: username,
-      );
-      if (!mounted) return;
+  Future<void> _accountDeleted() async {
+    if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(appStrings.yourAccountHasBeenDeleted)),
       );
-      await widget.controller.logout();
-    } catch (err) {
-      if (!mounted) return;
-      setState(() => _isDeletingAccount = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            appStrings.couldNotDeleteYourAccountArg1(_formatCaughtError(err)),
-          ),
-        ),
-      );
     }
+    await widget.controller.logout();
   }
 
   Widget _buildUsagePanel() {
@@ -1010,30 +936,28 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
               ),
           ],
         ),
-        _SettingsGroup(
-          anchor: 'sessions',
-          title: appStrings.activeSessions,
-          trailing: Text(
-            appStrings.arg1Active(controller.accountSessions.length),
-            style: TextStyle(color: _textSecondary),
+        _SettingsAnchor(
+          id: 'sessions',
+          child: NeoSessionsGroup(
+            palette: _palette,
+            controller: _sessions,
+            texts: NeoSessionsTexts(
+              title: appStrings.activeSessions,
+              currentTag: appStrings.thisDevice,
+              revoke: appStrings.revoke,
+              signOutEverywhere: appStrings.signOutEverywhere,
+              empty: appStrings.noActiveSessionsFound,
+            ),
+            label: (s) => AccountSessionItem.fromSession(s).clientLabel,
+            description: (s) {
+              final item = AccountSessionItem.fromSession(s);
+              return <String>[
+                item.locationSummary,
+                appStrings.lastSeenArg1(item.lastSeenLabel),
+              ].join(' · ');
+            },
+            describeError: _formatCaughtError,
           ),
-          children: <Widget>[
-            if (controller.accountSessions.isEmpty)
-              _SettingsBlock(
-                child: Text(
-                  appStrings.noActiveSessionsFound,
-                  style: TextStyle(color: _textSecondary),
-                ),
-              ),
-            for (final session in controller.accountSessions)
-              _AccountSessionCard(
-                session: session,
-                busy: controller.isRevokingSession,
-                onRevoke: session.current
-                    ? null
-                    : () => controller.revokeAccountSession(session.id),
-              ),
-          ],
         ),
       ],
     );
@@ -1424,74 +1348,6 @@ class _RecoveryCodesCard extends StatelessWidget {
             icon: Icon(Icons.copy_outlined),
             label: Text(appStrings.copyCodes),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AccountSessionCard extends StatelessWidget {
-  const _AccountSessionCard({
-    required this.session,
-    required this.busy,
-    required this.onRevoke,
-  });
-
-  final AccountSessionItem session;
-  final bool busy;
-  final VoidCallback? onRevoke;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Icon(
-            session.deviceIcon,
-            color: session.current ? _success : _textSecondary,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  session.current
-                      ? appStrings.arg1CurrentSession(session.clientLabel)
-                      : session.clientLabel,
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  [
-                    session.locationSummary,
-                    appStrings.lastSeenArg1(session.lastSeenLabel),
-                  ].join(' · '),
-                  style: TextStyle(color: _textSecondary),
-                ),
-                if (session.userAgent.isNotEmpty) ...<Widget>[
-                  const SizedBox(height: 4),
-                  Text(
-                    appStrings.arg1Arg2CreatedArg3(
-                      session.clientPlatformLabel,
-                      session.clientBrowserLabel,
-                      session.createdLabel,
-                    ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: _textMuted, fontSize: 12),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          if (!session.current)
-            TextButton(
-              onPressed: busy ? null : onRevoke,
-              child: Text(appStrings.revoke),
-            ),
         ],
       ),
     );

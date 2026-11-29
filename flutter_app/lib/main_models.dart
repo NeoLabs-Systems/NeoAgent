@@ -2508,26 +2508,37 @@ class ChatEntry {
     return null;
   }
 
-  ChatRichPayload? get richPayload {
-    final schema = metadata['schema'];
-    if (schema is! Map) return null;
-    final type = schema['type']?.toString() ?? '';
-    if (type != 'quick_reply' && type != 'list_picker') return null;
-    final optList = schema['options'];
-    if (optList is! List) return null;
-    final options = optList
-        .whereType<Map>()
-        .map(
-          (item) => ChatPayloadOption(
-            label: item['label']?.toString() ?? '',
-            value: item['value']?.toString() ?? '',
-          ),
-        )
-        .where((o) => o.label.isNotEmpty)
-        .toList(growable: false);
-    if (options.isEmpty) return null;
-    return ChatRichPayload(type: type, options: options);
+  /// The A2UI `createSurface` message of a question the agent asked.
+  Map<String, dynamic>? get a2uiSurface {
+    final message = metadata['a2ui'];
+    if (message is! Map || message['createSurface'] is! Map) return null;
+    return _jsonMap(message);
   }
+
+  /// The id of [a2uiSurface], if any.
+  String? get a2uiSurfaceId =>
+      (a2uiSurface?['createSurface'] as Map?)?['surfaceId']?.toString();
+
+  /// How the question ended (answered, or passed over by a typed message),
+  /// once it has.
+  Map<String, dynamic>? get a2uiState {
+    final state = metadata['a2uiState'];
+    return state is Map ? _jsonMap(state) : null;
+  }
+
+  ChatEntry withMetadata(Map<String, dynamic> patch) => ChatEntry(
+    id: id,
+    role: role,
+    content: content,
+    platform: platform,
+    createdAt: createdAt,
+    runId: runId,
+    senderName: senderName,
+    metadata: <String, dynamic>{...metadata, ...patch},
+    toolCalls: toolCalls,
+    transient: transient,
+    typing: typing,
+  );
 }
 
 class SharedChatAttachment {
@@ -4102,60 +4113,40 @@ class McpServerItem {
   }
 }
 
+/// How the session list names a signed-in device.
 class AccountSessionItem {
   const AccountSessionItem({
-    required this.id,
-    required this.current,
     required this.ipAddress,
     required this.userAgent,
     required this.location,
-    required this.createdAt,
     required this.lastSeenAt,
-    required this.expiresAt,
   });
 
-  factory AccountSessionItem.fromJson(Map<dynamic, dynamic> json) {
+  factory AccountSessionItem.fromSession(NeoAccountSession session) {
     return AccountSessionItem(
-      id: _asInt(json['id']),
-      current: json['current'] == true,
-      ipAddress: json['ipAddress']?.toString() ?? '',
-      userAgent: json['userAgent']?.toString() ?? '',
-      location: json['location']?.toString().ifEmpty('Unknown') ?? 'Unknown',
-      createdAt: _parseOptionalTimestamp(json['createdAt']?.toString()),
-      lastSeenAt: _parseOptionalTimestamp(json['lastSeenAt']?.toString()),
-      expiresAt: _parseOptionalTimestamp(json['expiresAt']?.toString()),
+      ipAddress: session.ipAddress ?? '',
+      userAgent: session.userAgent ?? '',
+      location:
+          session.extra['location']?.toString().ifEmpty('Unknown') ??
+          'Unknown',
+      lastSeenAt: session.lastSeenAt?.toLocal(),
     );
   }
 
-  final int id;
-  final bool current;
   final String ipAddress;
   final String userAgent;
   final String location;
-  final DateTime? createdAt;
   final DateTime? lastSeenAt;
-  final DateTime? expiresAt;
 
   _SessionClientInfo get _clientInfo => _SessionClientInfo.parse(userAgent);
 
-  IconData get deviceIcon => switch (_clientInfo.deviceClass) {
-    _SessionDeviceClass.mobile => Icons.smartphone_rounded,
-    _SessionDeviceClass.tablet => Icons.tablet_mac_rounded,
-    _SessionDeviceClass.desktop => Icons.laptop_mac_rounded,
-    _SessionDeviceClass.server => Icons.dns_outlined,
-    _SessionDeviceClass.unknown => Icons.devices_other_rounded,
-  };
-
-  String get clientPlatformLabel => _clientInfo.platformLabel;
-
-  String get clientBrowserLabel => _clientInfo.browserLabel;
-
   String get clientLabel {
+    final info = _clientInfo;
     final parts = <String>[
-      clientPlatformLabel,
-      if (clientBrowserLabel.isNotEmpty &&
-          clientBrowserLabel != appStrings.unknownBrowser)
-        clientBrowserLabel,
+      info.platformLabel,
+      if (info.browserLabel.isNotEmpty &&
+          info.browserLabel != appStrings.unknownBrowser)
+        info.browserLabel,
     ];
     return parts.join(' · ').ifEmpty(appStrings.unknownDevice);
   }
@@ -4170,37 +4161,22 @@ class AccountSessionItem {
 
   String get lastSeenLabel =>
       lastSeenAt == null ? appStrings.notRecorded : _formatTimestamp(lastSeenAt!);
-  String get createdLabel =>
-      createdAt == null ? appStrings.notRecorded : _formatTimestamp(createdAt!);
-  String get expiresLabel =>
-      expiresAt == null ? appStrings.sessionCookie : _formatTimestamp(expiresAt!);
 }
-
-enum _SessionDeviceClass { desktop, mobile, tablet, server, unknown }
 
 class _SessionClientInfo {
   const _SessionClientInfo({
     required this.platformLabel,
     required this.browserLabel,
-    required this.deviceClass,
   });
 
   factory _SessionClientInfo.parse(String userAgent) {
-    final raw = userAgent.trim();
-    if (raw.isEmpty) {
+    final lower = userAgent.trim().toLowerCase();
+    if (lower.isEmpty) {
       return _SessionClientInfo(
         platformLabel: appStrings.unknownDevice,
         browserLabel: appStrings.unknownBrowser,
-        deviceClass: _SessionDeviceClass.unknown,
       );
     }
-
-    final lower = raw.toLowerCase();
-    final isTablet = lower.contains('ipad') || lower.contains('tablet');
-    final isMobile =
-        !isTablet &&
-        (lower.contains('iphone') ||
-            lower.contains('android') && lower.contains('mobile'));
 
     final platformLabel = switch (true) {
       _ when lower.contains('iphone') => 'iPhone',
@@ -4237,28 +4213,14 @@ class _SessionClientInfo {
       _ => appStrings.unknownBrowser,
     };
 
-    final deviceClass = switch (true) {
-      _ when platformLabel == appStrings.cliSession => _SessionDeviceClass.server,
-      _ when isTablet => _SessionDeviceClass.tablet,
-      _ when isMobile => _SessionDeviceClass.mobile,
-      _
-          when platformLabel == 'macOS' ||
-              platformLabel == 'Windows' ||
-              platformLabel == 'Linux' =>
-        _SessionDeviceClass.desktop,
-      _ => _SessionDeviceClass.unknown,
-    };
-
     return _SessionClientInfo(
       platformLabel: platformLabel,
       browserLabel: browserLabel,
-      deviceClass: deviceClass,
     );
   }
 
   final String platformLabel;
   final String browserLabel;
-  final _SessionDeviceClass deviceClass;
 }
 
 class AuthProviderCatalogItem {
@@ -4798,20 +4760,6 @@ class ToolEventItem {
   }
 
   String get compactSummary => _condenseRunText(summary, maxLength: 120);
-}
-
-class ChatPayloadOption {
-  const ChatPayloadOption({required this.label, required this.value});
-
-  final String label;
-  final String value;
-}
-
-class ChatRichPayload {
-  const ChatRichPayload({required this.type, required this.options});
-
-  final String type;
-  final List<ChatPayloadOption> options;
 }
 
 class AccountUsageAndLimits {

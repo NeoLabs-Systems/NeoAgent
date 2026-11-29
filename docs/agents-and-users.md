@@ -67,6 +67,12 @@ Under **Advanced settings › What this agent may do**, set any tool category to
 - **One account per person.** Each account has its own agents, data and cloud computer.
 - **Sign-up keys.** Turn on **Admin › Configuration › Access › Require a sign-up key** (or set `NEOAGENT_ALLOW_SIGNUP=false`) and new accounts need a one-time key. Admins create keys one at a time or in batches under **Sign-up keys**, then copy or export them as `.txt`.
 - **Not a hostile-tenant boundary.** Read the [isolation notes](#isolation) before giving accounts to people you do not trust.
+- **Confirm it's you.** Downloading your data, deleting your account and changing your email ask for your password, plus your 2FA or recovery code when 2FA is on. Wrong tries count against the account and back off.
+- **Export.** **Settings › Profile › Your data › Export** (`POST /api/account/export`) downloads a JSON file with your account row and every table keyed to you, conversation messages included. Password and token hashes, keys and other secrets are redacted.
+- **Delete.** **Delete account** (`POST /api/account/delete`) also needs your username typed. Your rows go in one transaction; your artifact files, workspace, cloud computer and every signed-in session go once it committed.
+- **Email.** With service email on, a new address takes effect once the link sent to it is confirmed (`PUT /api/account/email`, resend with `POST /api/account/email/resend`). The link page only shows a button; nothing changes until it is pressed.
+- **Forgot password.** The sign-in screen mails a reset link to a confirmed address (`POST /api/auth/password/forgot`). The answer is the same whether the account exists. A reset ends every session.
+- **Sessions.** **Settings › Security › Active sessions** lists where you are signed in. End one, or **Sign out everywhere** (`POST /api/account/sessions/revoke-all`) to end all but this one.
 
 ## 🛡️ Admins
 
@@ -77,6 +83,7 @@ Under **Advanced settings › What this agent may do**, set any tool category to
 - **Reserved names.** A listed username with no account cannot be registered by anyone.
 - **Admin tab.** Users, Server, Providers, Models, Integrations, Messaging, Configuration, Analytics and SQL, with a search box.
 - **No self-delete.** An admin account cannot delete itself; revoke admin first.
+- **Deleting accounts.** **Admin › Users** deletes another account (`DELETE /api/admin/users/:id`) the same way a person deletes their own. Admin accounts and your own are refused there.
 - **Older installs.** A single-account install promotes its only account. With several, run `neoagent admin grant <username>`.
 
 Admin changes are made by the operator from the CLI or the env list, never from inside the app.

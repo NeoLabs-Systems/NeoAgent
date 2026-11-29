@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Sukurta {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "– {arg1} ({arg2}) [vietinis adresas: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Nepavyko patvirtinti QR susiejimo.",
   "couldNotConnect": "Nepavyko prisijungti.",
   "couldNotCreateBinding": "Nepavyko sukurti įrišimo.",
-  "couldNotDeleteYourAccountArg1": "Nepavyko ištrinti paskyros: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Nepavyko atjungti „Bitwarden“.",
   "couldNotDisconnectHomeAssistant": "Nepavyko atjungti namų asistento.",
   "couldNotDisconnectNeorecall": "Nepavyko atjungti NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Vietiniai ir privataus tinklo URL veikia, jei NeoAgent serveris juos pasiekia. Šifruotų saugyklų failai niekada nerodomi NeoAgent.",
   "couldNotDisconnectNextcloud": "Nepavyko atjungti Nextcloud.",
   "couldNotDisconnectTrello": "Nepavyko atjungti „Trello“.",
-  "couldNotExportYourDataArg1": "Nepavyko eksportuoti duomenų: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Nepavyko įkelti sprendimų",
   "couldNotLoadUsageData": "Nepavyko įkelti naudojimo duomenų.",
   "couldNotOpenLinuxSettingsAutomatically": "Nepavyko automatiškai atidaryti „Linux“ nustatymų.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Ištrinti įrišimą",
   "deleteCoreMemoryEntry": "Ištrinti pagrindinės atminties įrašą?",
-  "deleteForever": "Ištrinti visam laikui",
   "deleteMcpServer": "Ištrinti MCP serverį?",
   "deleteMemory": "Ištrinti atmintį?",
   "deletePermanentlyErasesAnAccountAnd": "Ištrinti visam laikui ištrina paskyrą ir visus jos duomenis ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Ištrynus pašalinami visi jūsų pokalbiai, prisiminimai, failai, užduotys ir ",
   "deliverableArtifactProduced": "Pagamintas pristatymas artefaktas",
   "deliverableCompleted": "Pristatymas baigtas",
   "deliverableExecutionStarted": "Pradėtas pristatymo vykdymas",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Rodomas vardas išsaugotas.",
   "doNotIncludeYourUsernameOr": "Neįtraukite savo vartotojo vardo ar el.",
   "done": "Atlikta",
-  "downloadACopyOfYourData": "Atsisiųskite savo duomenų kopiją. Administratoriaus paskyrų ištrinti negalima ",
-  "downloadACopyOfYourData2": "Atsisiųskite savo duomenų kopiją arba visam laikui ištrinkite paskyrą. ",
   "downloadArg1": "Atsisiųskite {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Nustatykite arba prijunkite „NeoAgent“.",
   "setUrl": "Nustatyti URL",
   "settings": "Nustatymai",
-  "settingsAndCannotBeUndone": "nustatymai ir jo negalima anuliuoti.",
   "settingsArea": "Nustatymų sritis",
   "settingsAreas": "Nustatymų sritys",
   "setup": "Sąranka",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "patys; serverio operatorius pirmiausia pašalina administratorių ",
   "theseChannelsStaySilentToHear": "Šie kanalai tyli. Jei norite dar kartą išgirsti, pridėkite juos skiltyje Kas gali pranešti apie tai platformai.",
   "theseListsAreOptionalUnlessA": "Šie sąrašai yra neprivalomi, nebent aukščiau esanti skiltis nustatyta kaip patvirtinta.",
   "thesePeopleAnywhere": "Šie žmonės bet kur",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Jūsų kompiuteris paruoštas",
   "yourCurrentPasswordIsIncorrect": "Jūsų dabartinis slaptažodis yra neteisingas.",
   "yourData": "Jūsų duomenys",
-  "yourDataExportWasCopiedTo": "Jūsų eksportuoti duomenys buvo nukopijuoti į mainų sritį.",
   "yourDesktopIsReady": "Jūsų darbalaukis paruoštas",
   "yourLinuxComputer": "Jūsų Linux kompiuteris",
   "yourLocationIsNeverTrackedContinuously": "Jūsų vieta niekada nėra nuolat stebima ir nesaugoma mūsų serveriuose. Jį naudojame tik lokaliai, kad patikrintume, ar jūsų aktyvios užduotys atitinka.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Nešėjo žetonas",
   "bearerToken2": "Nešėjo Žetonas",
   "notRecorded": "Neįrašyta",
-  "sessionCookie": "Seanso slapukas",
   "neverUsed": "Niekada nenaudota",
   "linkedRecently": "Neseniai susieta",
   "notUsedYet": "Dar nenaudota",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Saugos raktas {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Dabartinė sesija",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Dar kartą atlikite pirmojo paleidimo sąranką. Niekas, kurį nustatėte, neprarasta.",
   "settingsUsernameDescription": "Naudota prisijungti. Jo pakeisti negalima.",
   "settingsExport": "Eksportuoti",
-  "settingsLeave": "Atsijunkite ir ištrinkite",
   "settingsSignOutDescription": "Atsijungia tik šiame įrenginyje.",
   "settingsDeleteAccountDescription": "Ištrina paskyrą, agentus, atmintį ir nustatymus. To negalima anuliuoti.",
   "settingsTokenUsage": "Žetonų naudojimas",

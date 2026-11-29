@@ -41,71 +41,49 @@ class _SettingsPanelState extends State<SettingsPanel> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final page = _controller.settingsPage;
-        if (constraints.maxWidth >= 760) {
-          final shown = page ?? SettingsPage.profile;
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: <Widget>[
-              Container(
-                width: 268,
-                decoration: BoxDecoration(
-                  color: _bgSecondary,
-                  border: Border(right: BorderSide(color: _border)),
-                ),
-                child: _SettingsNav(
-                  controller: _controller,
-                  searchController: _searchController,
-                  onSearchChanged: () => setState(() {}),
-                  selected: _query.isEmpty ? shown : null,
-                  onOpen: _openPage,
-                  compact: false,
-                ),
-              ),
-              Expanded(
-                child: _query.isEmpty
-                    ? _SettingsPageView(
-                        key: ValueKey<SettingsPage>(shown),
-                        controller: _controller,
-                        page: shown,
-                        highlight: _controller.settingsHighlight,
-                      )
-                    : ListView(
-                        padding: _pagePadding(context),
-                        children: <Widget>[
-                          _SettingsSearchResults(
-                            controller: _controller,
-                            query: _query,
-                            onOpen: _openPage,
-                          ),
-                        ],
-                      ),
-              ),
-            ],
-          );
-        }
-        if (page == null || _query.isNotEmpty) {
-          return _SettingsNav(
+        final shown = page ?? SettingsPage.profile;
+        final compact = constraints.maxWidth < 760;
+        final content = _query.isEmpty
+            ? _SettingsPageView(
+                key: ValueKey<SettingsPage>(shown),
+                controller: _controller,
+                page: shown,
+                highlight: _controller.settingsHighlight,
+                onBack: compact
+                    ? () => _controller.setSettingsPage(null)
+                    : null,
+              )
+            : ListView(
+                padding: _pagePadding(context),
+                children: <Widget>[
+                  _SettingsSearchResults(
+                    controller: _controller,
+                    query: _query,
+                    onOpen: _openPage,
+                  ),
+                ],
+              );
+        return NeoSettingsLayout(
+          railColor: _bgSecondary,
+          borderColor: _border,
+          showNavigationOnCompact: page == null || _query.isNotEmpty,
+          navigation: _SettingsNav(
             controller: _controller,
             searchController: _searchController,
             onSearchChanged: () => setState(() {}),
-            selected: null,
+            selected: compact || _query.isNotEmpty ? null : shown,
             onOpen: _openPage,
-            compact: true,
-          );
-        }
-        // On a phone a page sits on top of the list: back returns to it.
-        return PopScope(
-          canPop: false,
-          onPopInvokedWithResult: (didPop, _) {
-            if (!didPop) _controller.setSettingsPage(null);
-          },
-          child: _SettingsPageView(
-            key: ValueKey<SettingsPage>(page),
-            controller: _controller,
-            page: page,
-            highlight: _controller.settingsHighlight,
-            onBack: () => _controller.setSettingsPage(null),
+            compact: compact,
           ),
+          content: compact
+              ? PopScope(
+                  canPop: false,
+                  onPopInvokedWithResult: (didPop, _) {
+                    if (!didPop) _controller.setSettingsPage(null);
+                  },
+                  child: content,
+                )
+              : content,
         );
       },
     );
@@ -208,7 +186,8 @@ class _SettingsNav extends StatelessWidget {
     }
     return <Widget>[
       header,
-      _SettingsCardList(
+      NeoSettingsCard(
+        palette: _palette,
         children: <Widget>[
           for (final page in pages)
             _SettingsListTile(
@@ -345,7 +324,7 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   _SettingsEntry(SettingsPage.profile, 'email', () => appStrings.email),
   _SettingsEntry(
     SettingsPage.profile,
-    'exportData',
+    'accountData',
     () => appStrings.exportMyData,
     keywords: const <String>['download', 'gdpr'],
   ),
@@ -363,7 +342,7 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   ),
   _SettingsEntry(
     SettingsPage.profile,
-    'deleteAccount',
+    'accountData',
     () => appStrings.deleteAccount,
   ),
   _SettingsEntry(
@@ -700,7 +679,8 @@ class _SettingsSearchResults extends StatelessWidget {
             style: TextStyle(color: _textSecondary, fontSize: 13),
           ),
         ),
-        _SettingsCardList(
+        NeoSettingsCard(
+          palette: _palette,
           children: <Widget>[
             for (final page in pageHits)
               _SettingsListTile(
@@ -1003,8 +983,8 @@ void _autosaveSettings(
   unawaited(controller.saveSettingsPayload(payload).catchError((Object _) {}));
 }
 
-/// A titled block of settings: a heading and optional help line, then its
-/// rows on one surface, separated by hairlines.
+/// A titled block of settings. [anchor] is the search target for groups that
+/// are a single setting, like a form.
 class _SettingsGroup extends StatelessWidget {
   const _SettingsGroup({
     required this.title,
@@ -1018,131 +998,22 @@ class _SettingsGroup extends StatelessWidget {
   final String? description;
   final Widget? trailing;
   final List<Widget> children;
-
-  /// Search target for groups that are a single setting, like a form.
   final String? anchor;
 
   @override
   Widget build(BuildContext context) {
-    final body = Padding(
-      padding: const EdgeInsets.only(bottom: 28),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          _SettingsHeading(
-            title: title,
-            description: description,
-            trailing: trailing,
-          ),
-          if (children.isNotEmpty) _SettingsCardList(children: children),
-        ],
-      ),
+    final body = NeoSettingsGroup(
+      palette: _palette,
+      title: title,
+      description: description,
+      trailing: trailing,
+      children: children,
     );
     return anchor == null ? body : _SettingsAnchor(id: anchor!, child: body);
   }
 }
 
-/// The heading over a group of settings, also used over content that brings
-/// its own layout, like the messaging channel grid.
-class _SettingsHeading extends StatelessWidget {
-  const _SettingsHeading({
-    required this.title,
-    this.description,
-    this.trailing,
-  });
-
-  final String title;
-  final String? description;
-  final Widget? trailing;
-
-  @override
-  Widget build(BuildContext context) {
-    final heading = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          title,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: _textPrimary,
-          ),
-        ),
-        if (description != null) ...<Widget>[
-          const SizedBox(height: 3),
-          Text(
-            description!,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontSize: 13,
-              color: _textSecondary,
-              height: 1.45,
-            ),
-          ),
-        ],
-      ],
-    );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth < 640) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                heading,
-                if (trailing != null) ...<Widget>[
-                  const SizedBox(height: AppSpacing.sm),
-                  trailing!,
-                ],
-              ],
-            );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: <Widget>[
-              Expanded(child: heading),
-              if (trailing != null) ...<Widget>[
-                const SizedBox(width: AppSpacing.sm),
-                trailing!,
-              ],
-            ],
-          );
-        },
-      ),
-    );
-  }
-}
-
-/// Rows on a single card, split by hairlines.
-class _SettingsCardList extends StatelessWidget {
-  const _SettingsCardList({required this.children});
-
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: _bgCard,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: _border),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          for (var i = 0; i < children.length; i++) ...<Widget>[
-            if (i > 0) Divider(height: 1, thickness: 1, color: _border),
-            children[i],
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// One setting: label and help on the left, its control on the right. On a
-/// narrow screen the control moves under the label.
+/// One setting, see [NeoSettingsRow]. [anchor] is its search target.
 class _SettingsRow extends StatelessWidget {
   const _SettingsRow({
     required this.label,
@@ -1157,82 +1028,22 @@ class _SettingsRow extends StatelessWidget {
   final String label;
   final String? description;
   final Widget? control;
-
-  /// Gives the control a fixed width beside the label and the full width
-  /// under it. Pickers and text fields need this; switches and buttons size
-  /// themselves.
   final bool fillControl;
-
-  /// Short qualifier next to the label, such as "This device".
   final String? tag;
   final String? anchor;
   final bool enabled;
 
   @override
   Widget build(BuildContext context) {
-    final text = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Wrap(
-          spacing: 8,
-          runSpacing: 4,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: <Widget>[
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.w600,
-                color: _textPrimary,
-              ),
-            ),
-            if (tag != null) _SettingsTag(label: tag!),
-          ],
-        ),
-        if (description != null) ...<Widget>[
-          const SizedBox(height: 4),
-          Text(
-            description!,
-            style: TextStyle(fontSize: 13, color: _textSecondary, height: 1.45),
-          ),
-        ],
-      ],
+    final body = NeoSettingsRow(
+      palette: _palette,
+      label: label,
+      description: description,
+      control: control,
+      fillControl: fillControl,
+      tag: tag,
+      enabled: enabled,
     );
-    final row = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final control = this.control;
-          if (control == null) return text;
-          if (constraints.maxWidth < 560) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                text,
-                const SizedBox(height: 12),
-                if (fillControl)
-                  control
-                else
-                  Align(alignment: Alignment.centerLeft, child: control),
-              ],
-            );
-          }
-          return Row(
-            children: <Widget>[
-              Expanded(child: text),
-              const SizedBox(width: 24),
-              if (fillControl)
-                SizedBox(width: 300, child: control)
-              else
-                control,
-            ],
-          );
-        },
-      ),
-    );
-    final body = enabled
-        ? row
-        : IgnorePointer(child: Opacity(opacity: 0.5, child: row));
     return anchor == null ? body : _SettingsAnchor(id: anchor!, child: body);
   }
 }
@@ -1248,33 +1059,6 @@ class _SettingsBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     final body = Padding(padding: const EdgeInsets.all(20), child: child);
     return anchor == null ? body : _SettingsAnchor(id: anchor!, child: body);
-  }
-}
-
-class _SettingsTag extends StatelessWidget {
-  const _SettingsTag({required this.label});
-
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(
-        color: _bgTertiary,
-        borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: _border),
-      ),
-      child: Text(
-        label.toUpperCase(),
-        style: GoogleFonts.geistMono(
-          fontSize: 10,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.8,
-          color: _textSecondary,
-        ),
-      ),
-    );
   }
 }
 

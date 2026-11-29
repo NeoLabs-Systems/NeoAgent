@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Vytvořeno {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [místní adresa: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Párování QR se nepodařilo schválit.",
   "couldNotConnect": "Připojení se nezdařilo.",
   "couldNotCreateBinding": "Nelze vytvořit vazbu.",
-  "couldNotDeleteYourAccountArg1": "Nelze smazat váš účet: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwarden se nepodařilo odpojit.",
   "couldNotDisconnectHomeAssistant": "Home Assistant se nepodařilo odpojit.",
   "couldNotDisconnectNeorecall": "NeoRecall se nepodařilo odpojit.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Místní adresy a adresy v soukromé síti fungují, pokud je server NeoAgent dosáhne. Soubory v šifrovaných trezorech nejsou NeoAgent nikdy zpřístupněny.",
   "couldNotDisconnectNextcloud": "Nextcloud se nepodařilo odpojit.",
   "couldNotDisconnectTrello": "Nelze odpojit Trello.",
-  "couldNotExportYourDataArg1": "Vaše data nelze exportovat: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Rozhodnutí se nepodařilo načíst",
   "couldNotLoadUsageData": "Nelze načíst údaje o využití.",
   "couldNotOpenLinuxSettingsAutomatically": "Nastavení systému Linux nelze automaticky otevřít.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Smazat vazbu",
   "deleteCoreMemoryEntry": "Smazat záznam hlavní paměti?",
-  "deleteForever": "Smazat navždy",
   "deleteMcpServer": "Smazat MCP server?",
   "deleteMemory": "Smazat paměť?",
   "deletePermanentlyErasesAnAccountAnd": "Smazat trvale vymaže účet a všechna jeho data ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Smazání odstraní všechny vaše konverzace, vzpomínky, soubory, úkoly a ",
   "deliverableArtifactProduced": "Vyrobený artefakt dodávky",
   "deliverableCompleted": "Dodávka dokončena",
   "deliverableExecutionStarted": "Realizace dodávky zahájena",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Zobrazovaný název uložen.",
   "doNotIncludeYourUsernameOr": "Neuvádějte své uživatelské jméno ani e-mail.",
   "done": "Hotovo",
-  "downloadACopyOfYourData": "Stáhněte si kopii svých dat. Účty správce nelze smazat ",
-  "downloadACopyOfYourData2": "Stáhněte si kopii svých dat nebo trvale smažte svůj účet. ",
   "downloadArg1": "Stáhněte si {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Nastavte nebo připojte NeoAgent",
   "setUrl": "Nastavit URL",
   "settings": "Nastavení",
-  "settingsAndCannotBeUndone": "nastavení a nelze je vrátit zpět.",
   "settingsArea": "Oblast nastavení",
   "settingsAreas": "Oblasti nastavení",
   "setup": "Nastavení",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "sami; operátor serveru nejprve odebere správce pomocí ",
   "theseChannelsStaySilentToHear": "Tyto kanály zůstávají tiché. Chcete-li o nich znovu slyšet, přidejte je do části Kdo může zprávu pro danou platformu.",
   "theseListsAreOptionalUnlessA": "Tyto seznamy jsou volitelné, pokud není výše uvedená sekce nastavena jako pouze schválená.",
   "thesePeopleAnywhere": "Tito lidé, kdekoli",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Váš počítač je připraven",
   "yourCurrentPasswordIsIncorrect": "Vaše aktuální heslo je nesprávné.",
   "yourData": "Vaše data",
-  "yourDataExportWasCopiedTo": "Váš export dat byl zkopírován do schránky.",
   "yourDesktopIsReady": "Vaše pracovní plocha je připravena",
   "yourLinuxComputer": "Váš počítač se systémem Linux",
   "yourLocationIsNeverTrackedContinuously": "Vaše poloha není nikdy nepřetržitě sledována ani uložena na našich serverech. Používáme jej pouze lokálně ke kontrole vašich aktivních úkolů.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Token na doručitele",
   "bearerToken2": "Token na doručitele",
   "notRecorded": "Nezaznamenáno",
-  "sessionCookie": "Soubor cookie relace",
   "neverUsed": "Nikdy nepoužitý",
   "linkedRecently": "Nedávno propojeno",
   "notUsedYet": "Zatím nepoužité",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Bezpečnostní klíč {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Aktuální relace",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Znovu projděte nastavením prvního spuštění. Nic, co jste nastavili, se neztratí.",
   "settingsUsernameDescription": "Slouží k přihlášení. Nelze změnit.",
   "settingsExport": "Exportovat",
-  "settingsLeave": "Odhlaste se a smažte",
   "settingsSignOutDescription": "Odhlásí vás pouze na tomto zařízení.",
   "settingsDeleteAccountDescription": "Vymaže váš účet, agenty, paměť a nastavení. Toto nelze vrátit zpět.",
   "settingsTokenUsage": "Použití tokenu",

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Maħluq {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri lokali: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Ma setgħetx tapprova t-tqabbil tal-QR.",
   "couldNotConnect": "Ma setgħetx tikkonnettja.",
   "couldNotCreateBinding": "Ma setgħetx toħloq vinkolanti.",
-  "couldNotDeleteYourAccountArg1": "Ma setgħetx tħassar il-kont tiegħek: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Ma setax jiskonnettja Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Ma setgħetx tiskonnettja l-Assistent tad-Dar.",
   "couldNotDisconnectNeorecall": "Ma setgħetx tiskonnettja NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "URLs lokali u ta' netwerk privat huma appoġġjati meta s-server NeoAgent jista' jilħaqhom. Il-fajls f'kaxxi forti kriptati qatt ma jiġu esposti lil NeoAgent.",
   "couldNotDisconnectNextcloud": "Ma setgħetx tiskonnettja Nextcloud.",
   "couldNotDisconnectTrello": "Ma setax jiskonnettja Trello.",
-  "couldNotExportYourDataArg1": "Ma setgħetx tesporta d-dejta tiegħek: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Ma setgħetx tagħbija deċiżjonijiet",
   "couldNotLoadUsageData": "Ma setgħetx tagħbija data dwar l-użu.",
   "couldNotOpenLinuxSettingsAutomatically": "Ma setgħetx tiftaħ is-settings tal-Linux awtomatikament.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Ħassar l-irbit",
   "deleteCoreMemoryEntry": "Ħassar id-dħul tal-memorja ewlenija?",
-  "deleteForever": "Ħassar għal dejjem",
   "deleteMcpServer": "Ħassar server MCP?",
   "deleteMemory": "Ħassar il-memorja?",
   "deletePermanentlyErasesAnAccountAnd": "Ħassar iħassar b'mod permanenti kont u d-dejta kollha tiegħu ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "It-tħassir ineħħi l-konversazzjonijiet, il-memorji, il-fajls, il-kompiti kollha tiegħek u ",
   "deliverableArtifactProduced": "Artifatt li jista' jitwassal prodott",
   "deliverableCompleted": "Konsenjabbli komplut",
   "deliverableExecutionStarted": "Bdiet l-eżekuzzjoni li tista' titwassal",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Isem tal-wiri salvat.",
   "doNotIncludeYourUsernameOr": "Tinkludix l-isem tal-utent jew l-email tiegħek.",
   "done": "Magħmul",
-  "downloadACopyOfYourData": "Niżżel kopja tad-dejta tiegħek. Il-kontijiet tal-amministrazzjoni ma jistgħux iħassru ",
-  "downloadACopyOfYourData2": "Niżżel kopja tad-dejta tiegħek, jew ħassar il-kont tiegħek b'mod permanenti. ",
   "downloadArg1": "Niżżel {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Twaqqaf jew qabbad NeoAgent",
   "setUrl": "Issettja l-URL",
   "settings": "Settings",
-  "settingsAndCannotBeUndone": "settings u ma jistax jitneħħa.",
   "settingsArea": "Żona tas-settings",
   "settingsAreas": "Żoni ta' settings",
   "setup": "Setup",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "infushom; l-operatur server tneħħi admin l-ewwel bil ",
   "theseChannelsStaySilentToHear": "Dawn il-kanali jibqgħu siekta. Biex terġa’ tisma’ mingħandhom, żidhom taħt Min jista’ messaġġ għal dik il-pjattaforma.",
   "theseListsAreOptionalUnlessA": "Dawn il-listi huma fakultattivi sakemm taqsima ta' hawn fuq ma tkunx issettjata bħala approvata biss.",
   "thesePeopleAnywhere": "Dawn in-nies, kullimkien",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Il-kompjuter tiegħek huwa lest",
   "yourCurrentPasswordIsIncorrect": "Il-password attwali tiegħek mhix korretta.",
   "yourData": "Id-dejta tiegħek",
-  "yourDataExportWasCopiedTo": "L-esportazzjoni tad-dejta tiegħek ġiet ikkupjata fil-clipboard.",
   "yourDesktopIsReady": "Id-desktop tiegħek huwa lest",
   "yourLinuxComputer": "Il-kompjuter Linux tiegħek",
   "yourLocationIsNeverTrackedContinuously": "Il-lokalità tiegħek qatt ma tiġi segwita kontinwament jew maħżuna fuq is-servers tagħna. Aħna nużawha biss lokalment biex niċċekkjaw mal-kompiti attivi tiegħek.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Token tal-bearer",
   "bearerToken2": "Token tal-Bearer",
   "notRecorded": "Mhux irreġistrat",
-  "sessionCookie": "Cookie tas-sessjoni",
   "neverUsed": "Qatt użat",
   "linkedRecently": "Marbuta reċentement",
   "notUsedYet": "Għadu mhux użat",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Ċavetta tas-sigurtà {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Sessjoni kurrenti",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Erġa' jimxi permezz tas-setup tal-ewwel ġirja. Xejn inti waqqaf huwa mitluf.",
   "settingsUsernameDescription": "Użat biex tidħol. Ma tistax tinbidel.",
   "settingsExport": "Esportazzjoni",
-  "settingsLeave": "Iffirma u ħassar",
   "settingsSignOutDescription": "Jiċċekkjak fuq dan l-apparat biss.",
   "settingsDeleteAccountDescription": "Tħassar il-kont, l-aġenti, il-memorja u s-settings tiegħek. Dan ma jistax jitneħħa.",
   "settingsTokenUsage": "Użu tat-tokens",

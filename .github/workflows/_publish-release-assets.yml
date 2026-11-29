@@ -24,6 +24,9 @@ jobs:
         with:
           ref: ${{ inputs.release_tag }}
 
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
       - name: Download Windows artifact
         uses: actions/download-artifact@v4.2.0
         with:
@@ -84,7 +87,7 @@ jobs:
           name: neoagent-wearable-firmware
           merge-multiple: true
 
-      - name: Verify runtime signing keypair
+      - name: Require runtime signing key
         env:
           NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY: ${{ secrets.NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY }}
         run: |
@@ -92,7 +95,6 @@ jobs:
             echo "::error::NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY is required to publish signed runtime manifests."
             exit 1
           fi
-          node -e "require('./lib/setup/runtime_manifest').assertRuntimeSigningKeypair(process.env.NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)"
 
       - name: Create signed backend runtime manifest
         env:
@@ -100,11 +102,13 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           VERSION="${RELEASE_TAG#v}"
-          node scripts/create_runtime_manifest.js \
+          go run ./cmd/neoagent-release runtime-manifest \
             --input dist \
             --output "dist/neoagent-runtime-manifest-$VERSION.json" \
             --version "$VERSION"
-          node scripts/verify_runtime_manifest.js \
+          # Verifies against the public key built into the app, so a mismatched
+          # signing key fails here instead of on users' machines.
+          go run ./cmd/neoagent-release verify-manifest \
             --manifest "dist/neoagent-runtime-manifest-$VERSION.json" \
             --signature "dist/neoagent-runtime-manifest-$VERSION.json.sig"
 
@@ -114,7 +118,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           VERSION="${RELEASE_TAG#v}"
-          node scripts/create_release_manifest.js \
+          go run ./cmd/neoagent-release release-manifest \
             --input dist \
             --output "dist/neoagent-release-manifest-$VERSION.json" \
             --version "$VERSION"
@@ -176,4 +180,4 @@ jobs:
       - name: Refresh release download notes
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node scripts/release_download.js --tag "${{ inputs.release_tag }}"
+        run: go run ./cmd/neoagent-release release-download --tag "${{ inputs.release_tag }}"

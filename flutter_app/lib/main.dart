@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io' show Platform;
 import 'dart:isolate';
 import 'dart:math' as math;
-import 'dart:ui' show IsolateNameServer, PointMode;
+import 'dart:ui' show IsolateNameServer;
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:hotkey_manager/hotkey_manager.dart';
@@ -21,6 +21,41 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:neolabs_flutter/neolabs_flutter.dart'
+    show
+        NeoSidebarButton,
+        NeoAuthQrPlate,
+        NeoAuthBackdrop,
+        NeoAuthPage,
+        NeoAuthCard,
+        NeoAuthHeading,
+        NeoLabeledField,
+        NeoOrDivider,
+        NeoQrSignInCard,
+        neoAuthInputDecoration,
+        neoAuthLinkStyle,
+        NeoSettingsLayout,
+        NeoCredentialFields,
+        NeoCredentialField,
+        NeoForgotPasswordDialog,
+        NeoQrPolling,
+        NeoSettingsCard,
+        NeoSettingsGroup,
+        NeoSettingsRow,
+        NeoAccountApi,
+        NeoAccountDataGroup,
+        NeoAccountDataTexts,
+        NeoAccountSession,
+        NeoDownload,
+        NeoIdentity,
+        NeoSessionsController,
+        NeoSessionsGroup,
+        NeoSessionsTexts,
+        NeoUpdateApi,
+        NeoUpdateBanner,
+        NeoUpdateController,
+        NeoUpdateSettings,
+        NeoUpdateStrings;
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
@@ -72,6 +107,7 @@ import 'src/theme/palette.dart';
 import 'src/web_app_update_monitor.dart';
 import 'src/webauthn_client.dart';
 
+import 'features/a2ui/a2ui_question.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';
 import 'features/onboarding/onboarding_shell.dart';

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Skapad {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokal uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Kunde inte godkänna QR-koppling.",
   "couldNotConnect": "Kunde inte ansluta.",
   "couldNotCreateBinding": "Det gick inte att skapa bindning.",
-  "couldNotDeleteYourAccountArg1": "Kunde inte ta bort ditt konto: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Kunde inte koppla bort Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Det gick inte att koppla bort Home Assistant.",
   "couldNotDisconnectNeorecall": "Kunde inte koppla från NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokala URL:er och URL:er i privata nätverk fungerar när NeoAgent-servern kan nå dem. Filer i krypterade valv visas aldrig för NeoAgent.",
   "couldNotDisconnectNextcloud": "Kunde inte koppla från Nextcloud.",
   "couldNotDisconnectTrello": "Det gick inte att koppla från Trello.",
-  "couldNotExportYourDataArg1": "Kunde inte exportera dina data: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Det gick inte att ladda beslut",
   "couldNotLoadUsageData": "Det gick inte att läsa in användningsdata.",
   "couldNotOpenLinuxSettingsAutomatically": "Kunde inte öppna Linux-inställningarna automatiskt.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Ta bort bindning",
   "deleteCoreMemoryEntry": "Ta bort kärnminnespost?",
-  "deleteForever": "Ta bort för alltid",
   "deleteMcpServer": "Ta bort MCP-server?",
   "deleteMemory": "Radera minne?",
   "deletePermanentlyErasesAnAccountAnd": "Ta bort raderar permanent ett konto och alla dess data ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Radering tar bort alla dina konversationer, minnen, filer, uppgifter och ",
   "deliverableArtifactProduced": "Leveransbar artefakt producerad",
   "deliverableCompleted": "Leverans färdig",
   "deliverableExecutionStarted": "Levererbart utförande startade",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Visningsnamnet har sparats.",
   "doNotIncludeYourUsernameOr": "Inkludera inte ditt användarnamn eller e-postadress.",
   "done": "Klart",
-  "downloadACopyOfYourData": "Ladda ner en kopia av dina uppgifter. Det går inte att radera administratörskonton ",
-  "downloadACopyOfYourData2": "Ladda ner en kopia av dina uppgifter eller ta bort ditt konto permanent. ",
   "downloadArg1": "Ladda ner {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Konfigurera eller anslut NeoAgent",
   "setUrl": "Ange URL",
   "settings": "Inställningar",
-  "settingsAndCannotBeUndone": "inställningar och kan inte ångras.",
   "settingsArea": "Inställningsområde",
   "settingsAreas": "Inställningsområden",
   "setup": "Inställning",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "själva; serveroperatören tar bort admin först med ",
   "theseChannelsStaySilentToHear": "Dessa kanaler förblir tysta. För att höra från dem igen, lägg till dem under Vem kan meddelanden för den plattformen.",
   "theseListsAreOptionalUnlessA": "Dessa listor är valfria såvida inte ett avsnitt ovan är inställt på enbart godkänd.",
   "thesePeopleAnywhere": "Dessa människor, var som helst",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Din dator är klar",
   "yourCurrentPasswordIsIncorrect": "Ditt nuvarande lösenord är felaktigt.",
   "yourData": "Dina data",
-  "yourDataExportWasCopiedTo": "Din dataexport kopierades till urklipp.",
   "yourDesktopIsReady": "Ditt skrivbord är klart",
   "yourLinuxComputer": "Din Linux-dator",
   "yourLocationIsNeverTrackedContinuously": "Din plats spåras aldrig kontinuerligt eller lagras på våra servrar. Vi använder det bara lokalt för att kontrollera dina aktiva uppgifter.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Bärartoken",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Ej inspelat",
-  "sessionCookie": "Sessionskaka",
   "neverUsed": "Aldrig använd",
   "linkedRecently": "Länkade nyligen",
   "notUsedYet": "Inte använd ännu",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Säkerhetsnyckel {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Aktuell session",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Gå igenom första körningen igen. Inget du ställer in går förlorat.",
   "settingsUsernameDescription": "Används för att logga in. Det går inte att ändra.",
   "settingsExport": "Exportera",
-  "settingsLeave": "Logga ut och ta bort",
   "settingsSignOutDescription": "Loggar endast ut dig på den här enheten.",
   "settingsDeleteAccountDescription": "Raderar ditt konto, agenter, minne och inställningar. Detta kan inte ångras.",
   "settingsTokenUsage": "Tokenanvändning",

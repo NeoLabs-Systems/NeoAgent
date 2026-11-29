@@ -1009,11 +1009,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1Arg2CreatedArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 · $arg2 · Maħluq $arg3';
-  }
-
-  @override
   String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '- $arg1 ($arg2) [uri lokali: $arg3]';
   }
@@ -2452,11 +2447,6 @@ class AppL10nMt extends AppL10n {
   String get couldNotCreateBinding => 'Ma setgħetx toħloq vinkolanti.';
 
   @override
-  String couldNotDeleteYourAccountArg1(Object? arg1) {
-    return 'Ma setgħetx tħassar il-kont tiegħek: $arg1';
-  }
-
-  @override
   String get couldNotDisconnectBitwarden => 'Ma setax jiskonnettja Bitwarden.';
 
   @override
@@ -2512,11 +2502,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get couldNotDisconnectTrello => 'Ma setax jiskonnettja Trello.';
-
-  @override
-  String couldNotExportYourDataArg1(Object? arg1) {
-    return 'Ma setgħetx tesporta d-dejta tiegħek: $arg1';
-  }
 
   @override
   String get couldNotLoadDecisions => 'Ma setgħetx tagħbija deċiżjonijiet';
@@ -2827,9 +2812,6 @@ class AppL10nMt extends AppL10n {
   String get deleteCoreMemoryEntry => 'Ħassar id-dħul tal-memorja ewlenija?';
 
   @override
-  String get deleteForever => 'Ħassar għal dejjem';
-
-  @override
   String get deleteMcpServer => 'Ħassar server MCP?';
 
   @override
@@ -2866,10 +2848,6 @@ class AppL10nMt extends AppL10n {
   String deletedArg1AndAllOfTheir(Object? arg1) {
     return 'Imħassar @$arg1 u d-dejta kollha tagħhom.';
   }
-
-  @override
-  String get deletionRemovesAllYourConversationsMemories =>
-      'It-tħassir ineħħi l-konversazzjonijiet, il-memorji, il-fajls, il-kompiti kollha tiegħek u ';
 
   @override
   String get deliverableArtifactProduced =>
@@ -3052,14 +3030,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get done => 'Magħmul';
-
-  @override
-  String get downloadACopyOfYourData =>
-      'Niżżel kopja tad-dejta tiegħek. Il-kontijiet tal-amministrazzjoni ma jistgħux iħassru ';
-
-  @override
-  String get downloadACopyOfYourData2 =>
-      'Niżżel kopja tad-dejta tiegħek, jew ħassar il-kont tiegħek b\'mod permanenti. ';
 
   @override
   String downloadArg1(Object? arg1) {
@@ -6978,9 +6948,6 @@ class AppL10nMt extends AppL10n {
   String get settings => 'Settings';
 
   @override
-  String get settingsAndCannotBeUndone => 'settings u ma jistax jitneħħa.';
-
-  @override
   String get settingsArea => 'Żona tas-settings';
 
   @override
@@ -7838,10 +7805,6 @@ class AppL10nMt extends AppL10n {
   String theWebAppCouldNotReach2(Object? arg1) {
     return 'L-app tal-web ma setgħetx tilħaq il-backend NeoAgent f\'$arg1. Iċċekkja l-console tal-browser u l-konfigurazzjoni tar-reverse-proxy/netwerk.';
   }
-
-  @override
-  String get themselvesTheServerOperatorRemovesAdmin =>
-      'infushom; l-operatur server tneħħi admin l-ewwel bil ';
 
   @override
   String get theseChannelsStaySilentToHear =>
@@ -9003,10 +8966,6 @@ class AppL10nMt extends AppL10n {
   String get yourData => 'Id-dejta tiegħek';
 
   @override
-  String get yourDataExportWasCopiedTo =>
-      'L-esportazzjoni tad-dejta tiegħek ġiet ikkupjata fil-clipboard.';
-
-  @override
   String get yourDesktopIsReady => 'Id-desktop tiegħek huwa lest';
 
   @override
@@ -9392,9 +9351,6 @@ class AppL10nMt extends AppL10n {
   String get notRecorded => 'Mhux irreġistrat';
 
   @override
-  String get sessionCookie => 'Cookie tas-sessjoni';
-
-  @override
   String get neverUsed => 'Qatt użat';
 
   @override
@@ -9653,11 +9609,6 @@ class AppL10nMt extends AppL10n {
   @override
   String securityKeyArg1(Object? arg1) {
     return 'Ċavetta tas-sigurtà $arg1';
-  }
-
-  @override
-  String arg1CurrentSession(Object? arg1) {
-    return '$arg1 · Sessjoni kurrenti';
   }
 
   @override
@@ -10244,9 +10195,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get settingsExport => 'Esportazzjoni';
-
-  @override
-  String get settingsLeave => 'Iffirma u ħassar';
 
   @override
   String get settingsSignOutDescription => 'Jiċċekkjak fuq dan l-apparat biss.';
@@ -13047,4 +12995,34 @@ class AppL10nMt extends AppL10n {
   @override
   String get scanFailedBody =>
       'Agħlaq apps oħra li jużaw il-kamera u erġa\' pprova.';
+
+  @override
+  String get accountExportDescription =>
+      'Download a copy of your account data as a JSON file.';
+
+  @override
+  String get accountExportSaved => 'Your data export was saved.';
+
+  @override
+  String get accountDeleteAdminBlocked =>
+      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+
+  @override
+  String accountTypeToConfirm(String arg1) {
+    return 'Type $arg1 to confirm';
+  }
+
+  @override
+  String get adminEmailSendWith => 'Send with';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
 }

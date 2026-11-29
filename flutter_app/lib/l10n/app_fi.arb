@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Luotu {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [paikallinen uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "QR-parin muodostamista ei voitu hyväksyä.",
   "couldNotConnect": "Yhteyttä ei voitu muodostaa.",
   "couldNotCreateBinding": "Sidontaa ei voitu luoda.",
-  "couldNotDeleteYourAccountArg1": "Tiliäsi ei voitu poistaa: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwardenia ei voitu katkaista.",
   "couldNotDisconnectHomeAssistant": "Home Assistantin yhteyttä ei voitu katkaista.",
   "couldNotDisconnectNeorecall": "NeoRecallin yhteyttä ei voitu katkaista.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Paikalliset ja yksityisverkon URL-osoitteet toimivat, kun NeoAgent-palvelin saa niihin yhteyden. Salattujen holvien tiedostot eivät koskaan näy NeoAgentille.",
   "couldNotDisconnectNextcloud": "Nextcloud-yhteyttä ei voitu katkaista.",
   "couldNotDisconnectTrello": "Trellon yhteyttä ei voitu katkaista.",
-  "couldNotExportYourDataArg1": "Tietojasi ei voitu viedä: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Päätöksiä ei voitu ladata",
   "couldNotLoadUsageData": "Käyttötietoja ei voitu ladata.",
   "couldNotOpenLinuxSettingsAutomatically": "Linux-asetuksia ei voitu avata automaattisesti.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Poista sidonta",
   "deleteCoreMemoryEntry": "Poistetaanko ydinmuistimerkintä?",
-  "deleteForever": "Poista ikuisesti",
   "deleteMcpServer": "Poistetaanko MCP-palvelin?",
   "deleteMemory": "Poistetaanko muisti?",
   "deletePermanentlyErasesAnAccountAnd": "Poista poistaa pysyvästi tilin ja kaikki sen tiedot ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Poistaminen poistaa kaikki keskustelusi, muistosi, tiedostosi, tehtäväsi ja ",
   "deliverableArtifactProduced": "Toimitettava artefakti valmistettu",
   "deliverableCompleted": "Toimitettava valmiina",
   "deliverableExecutionStarted": "Toimitettava toteutus aloitettu",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Näyttönimi tallennettu.",
   "doNotIncludeYourUsernameOr": "Älä kirjoita käyttäjätunnustasi tai sähköpostiosoitettasi.",
   "done": "Valmis",
-  "downloadACopyOfYourData": "Lataa kopio tiedoistasi. Järjestelmänvalvojan tilejä ei voi poistaa ",
-  "downloadACopyOfYourData2": "Lataa kopio tiedoistasi tai poista tilisi pysyvästi. ",
   "downloadArg1": "Lataa {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Asenna tai yhdistä NeoAgent",
   "setUrl": "Aseta URL-osoite",
   "settings": "Asetukset",
-  "settingsAndCannotBeUndone": "asetuksia, eikä niitä voi kumota.",
   "settingsArea": "Asetukset-alue",
   "settingsAreas": "Asetusalueet",
   "setup": "Asennus",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "itse; palvelimen operaattori poistaa admin ensin ",
   "theseChannelsStaySilentToHear": "Nämä kanavat ovat hiljaa. Jos haluat kuulla heistä uudelleen, lisää heidät kohtaan Kuka voi lähettää viestin kyseiselle alustalle.",
   "theseListsAreOptionalUnlessA": "Nämä luettelot ovat valinnaisia, ellei yllä olevaa osiota ole asetettu vain hyväksytyksi.",
   "thesePeopleAnywhere": "Nämä ihmiset missä tahansa",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Tietokoneesi on valmis",
   "yourCurrentPasswordIsIncorrect": "Nykyinen salasanasi on virheellinen.",
   "yourData": "Tietosi",
-  "yourDataExportWasCopiedTo": "Tietojen vienti kopioitiin leikepöydälle.",
   "yourDesktopIsReady": "Työpöytäsi on valmis",
   "yourLinuxComputer": "Linux-tietokoneesi",
   "yourLocationIsNeverTrackedContinuously": "Sijaintiasi ei koskaan seurata jatkuvasti tai tallenneta palvelimillemme. Käytämme sitä vain paikallisesti tarkistaaksemme aktiivisten tehtäviesi suhteen.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Kantajatunnus",
   "bearerToken2": "Kantajan Token",
   "notRecorded": "Ei tallennettu",
-  "sessionCookie": "Istuntoeväste",
   "neverUsed": "Ei koskaan käytetty",
   "linkedRecently": "Linkitetty äskettäin",
   "notUsedYet": "Ei vielä käytetty",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Suojausavain {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Nykyinen istunto",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Käy ensimmäisen kerran asetukset läpi. Mikään määrittämäsi ei ole menetetty.",
   "settingsUsernameDescription": "Käytettiin kirjautumiseen. Sitä ei voi muuttaa.",
   "settingsExport": "Vie",
-  "settingsLeave": "Kirjaudu ulos ja poista",
   "settingsSignOutDescription": "Kirjaa sinut ulos vain tältä laitteelta.",
   "settingsDeleteAccountDescription": "Tyhjentää tilisi, agentit, muistisi ja asetukset. Tätä ei voi kumota.",
   "settingsTokenUsage": "Tokenin käyttö",

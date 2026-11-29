@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · {arg3} gemaakt",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokale uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Kan QR-koppeling niet goedkeuren.",
   "couldNotConnect": "Kan geen verbinding maken.",
   "couldNotCreateBinding": "Kan geen binding creëren.",
-  "couldNotDeleteYourAccountArg1": "Kan uw account niet verwijderen: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Kan Bitwarden niet ontkoppelen.",
   "couldNotDisconnectHomeAssistant": "Kan Home Assistant niet loskoppelen.",
   "couldNotDisconnectNeorecall": "Kan NeoRecall niet loskoppelen.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokale URL''s en URL''s in een privénetwerk werken als de NeoAgent-server ze kan bereiken. Bestanden in versleutelde kluizen zijn nooit zichtbaar voor NeoAgent.",
   "couldNotDisconnectNextcloud": "Kan Nextcloud niet ontkoppelen.",
   "couldNotDisconnectTrello": "Kon Trello niet ontkoppelen.",
-  "couldNotExportYourDataArg1": "Kan uw gegevens niet exporteren: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Kan beslissingen niet laden",
   "couldNotLoadUsageData": "Kan gebruiksgegevens niet laden.",
   "couldNotOpenLinuxSettingsAutomatically": "Kan Linux-instellingen niet automatisch openen.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Binding verwijderen",
   "deleteCoreMemoryEntry": "Kerngeheugeninvoer verwijderen?",
-  "deleteForever": "Voor altijd verwijderen",
   "deleteMcpServer": "MCP-server verwijderen?",
   "deleteMemory": "Geheugen verwijderen?",
   "deletePermanentlyErasesAnAccountAnd": "Verwijderen wist permanent een account en alle bijbehorende gegevens ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Door te verwijderen worden al uw gesprekken, herinneringen, bestanden, taken en andere bestanden verwijderd ",
   "deliverableArtifactProduced": "Leverbaar artefact geproduceerd",
   "deliverableCompleted": "Leverbaar voltooid",
   "deliverableExecutionStarted": "Leveringsuitvoering gestart",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Weergavenaam opgeslagen.",
   "doNotIncludeYourUsernameOr": "Vermeld niet uw gebruikersnaam of e-mailadres.",
   "done": "Klaar",
-  "downloadACopyOfYourData": "Download een kopie van uw gegevens. Beheerdersaccounts kunnen niet worden verwijderd ",
-  "downloadACopyOfYourData2": "Download een kopie van uw gegevens of verwijder uw account definitief. ",
   "downloadArg1": "{arg1} downloaden",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "NeoAgent instellen of verbinden",
   "setUrl": "URL instellen",
   "settings": "Instellingen",
-  "settingsAndCannotBeUndone": "instellingen en kan niet ongedaan worden gemaakt.",
   "settingsArea": "Gebied Instellingen",
   "settingsAreas": "Instellingengebieden",
   "setup": "Installatie",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "zich; de serveroperator verwijdert eerst de beheerder met ",
   "theseChannelsStaySilentToHear": "Deze kanalen blijven stil. Als u opnieuw van hen wilt horen, voegt u ze toe onder Wie kan berichten sturen voor dat platform.",
   "theseListsAreOptionalUnlessA": "Deze lijsten zijn optioneel, tenzij een sectie hierboven is ingesteld op Alleen goedgekeurd.",
   "thesePeopleAnywhere": "Deze mensen, waar dan ook",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Uw computer is klaar",
   "yourCurrentPasswordIsIncorrect": "Uw huidige wachtwoord is onjuist.",
   "yourData": "Jouw gegevens",
-  "yourDataExportWasCopiedTo": "Uw gegevensexport is naar het klembord gekopieerd.",
   "yourDesktopIsReady": "Je bureaublad is klaar",
   "yourLinuxComputer": "Je Linux-computer",
   "yourLocationIsNeverTrackedContinuously": "Uw locatie wordt nooit continu gevolgd of opgeslagen op onze servers. We gebruiken het alleen lokaal om uw actieve taken te vergelijken.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Token aan toonder",
   "bearerToken2": "Token aan toonder",
   "notRecorded": "Niet opgenomen",
-  "sessionCookie": "Sessiecookie",
   "neverUsed": "Nooit gebruikt",
   "linkedRecently": "Onlangs gekoppeld",
   "notUsedYet": "Nog niet gebruikt",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Beveiligingssleutel {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Huidige sessie",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Loop opnieuw door de eerste run-installatie. Niets dat u hebt ingesteld, gaat verloren.",
   "settingsUsernameDescription": "Wordt gebruikt om in te loggen. Dit kan niet worden gewijzigd.",
   "settingsExport": "Exporteren",
-  "settingsLeave": "Uitloggen en verwijderen",
   "settingsSignOutDescription": "Hiermee wordt u alleen op dit apparaat uitgelogd.",
   "settingsDeleteAccountDescription": "Wist uw account, agenten, geheugen en instellingen. Dit kan niet ongedaan worden gemaakt.",
   "settingsTokenUsage": "Tokengebruik",

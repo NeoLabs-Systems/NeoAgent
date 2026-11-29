@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Creat {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri local: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Nu s-a putut aproba asocierea QR.",
   "couldNotConnect": "Nu s-a putut conecta.",
   "couldNotCreateBinding": "Nu s-a putut crea legături.",
-  "couldNotDeleteYourAccountArg1": "Nu s-a putut șterge contul dvs.: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwarden nu a putut fi deconectat.",
   "couldNotDisconnectHomeAssistant": "Nu s-a putut deconecta Home Assistant.",
   "couldNotDisconnectNeorecall": "NeoRecall nu a putut fi deconectat.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "URL-urile locale și din rețele private funcționează dacă serverul NeoAgent le poate accesa. Fișierele din seifurile criptate nu sunt niciodată expuse NeoAgent.",
   "couldNotDisconnectNextcloud": "Nu s-a putut deconecta Nextcloud.",
   "couldNotDisconnectTrello": "Nu s-a putut deconecta Trello.",
-  "couldNotExportYourDataArg1": "Nu s-au putut exporta datele dvs.: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Nu s-au putut încărca deciziile",
   "couldNotLoadUsageData": "Nu s-au putut încărca datele de utilizare.",
   "couldNotOpenLinuxSettingsAutomatically": "Nu s-au putut deschide automat setările Linux.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Ștergeți legarea",
   "deleteCoreMemoryEntry": "Ștergeți intrarea din memoria de bază?",
-  "deleteForever": "Ștergeți pentru totdeauna",
   "deleteMcpServer": "Ștergeți serverul MCP?",
   "deleteMemory": "Ștergeți memoria?",
   "deletePermanentlyErasesAnAccountAnd": "Ștergerea șterge definitiv un cont și toate datele acestuia ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Ștergerea vă elimină toate conversațiile, amintirile, fișierele, sarcinile și ",
   "deliverableArtifactProduced": "Artefact livrabil produs",
   "deliverableCompleted": "Livrabil finalizat",
   "deliverableExecutionStarted": "Execuția livrabilă a început",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Numele afișat a fost salvat.",
   "doNotIncludeYourUsernameOr": "Nu includeți numele dvs. de utilizator sau adresa de e-mail.",
   "done": "Gata",
-  "downloadACopyOfYourData": "Descărcați o copie a datelor dvs. Conturile de administrator nu se pot șterge ",
-  "downloadACopyOfYourData2": "Descărcați o copie a datelor dvs. sau ștergeți-vă definitiv contul. ",
   "downloadArg1": "Descărcați {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Configurați sau conectați NeoAgent",
   "setUrl": "Setați adresa URL",
   "settings": "Setări",
-  "settingsAndCannotBeUndone": "setări și nu poate fi anulată.",
   "settingsArea": "Zona de setări",
   "settingsAreas": "Zone de setări",
   "setup": "Configurare",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "se; operatorul de server elimină admin mai întâi cu ",
   "theseChannelsStaySilentToHear": "Aceste canale rămân tăcute. Pentru a afla din nou de la ei, adaugă-i sub Cine poate trimite mesaje pentru platforma respectivă.",
   "theseListsAreOptionalUnlessA": "Aceste liste sunt opționale, cu excepția cazului în care o secțiune de mai sus este setată doar ca aprobată.",
   "thesePeopleAnywhere": "Acești oameni, oriunde",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Computerul dvs. este gata",
   "yourCurrentPasswordIsIncorrect": "Parola dvs. actuală este incorectă.",
   "yourData": "Datele dvs",
-  "yourDataExportWasCopiedTo": "Exportul dvs. de date a fost copiat în clipboard.",
   "yourDesktopIsReady": "Desktopul dvs. este gata",
   "yourLinuxComputer": "Computerul dvs. Linux",
   "yourLocationIsNeverTrackedContinuously": "Locația dvs. nu este niciodată urmărită în mod continuu sau stocată pe serverele noastre. Îl folosim doar local pentru a verifica sarcinile dvs. active.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Jeton de purtător",
   "bearerToken2": "Jeton de purtător",
   "notRecorded": "Neînregistrat",
-  "sessionCookie": "Cookie de sesiune",
   "neverUsed": "Nu a fost folosit niciodată",
   "linkedRecently": "Conectat recent",
   "notUsedYet": "Nu este folosit încă",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Cheie de securitate {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Sesiunea curentă",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Parcurgeți din nou configurarea la prima rulare. Nimic din ce ai configurat nu se pierde.",
   "settingsUsernameDescription": "Folosit pentru a vă conecta. Nu poate fi schimbat.",
   "settingsExport": "Exportați",
-  "settingsLeave": "Deconectați-vă și ștergeți",
   "settingsSignOutDescription": "Te deconectează numai pe acest dispozitiv.",
   "settingsDeleteAccountDescription": "Vă șterge contul, agenții, memoria și setările. Acest lucru nu poate fi anulat.",
   "settingsTokenUsage": "Utilizarea jetoanelor",

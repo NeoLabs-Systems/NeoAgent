@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Erstellt {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [local uri: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "QR-Pairing konnte nicht freigegeben werden.",
   "couldNotConnect": "Verbindung fehlgeschlagen.",
   "couldNotCreateBinding": "Bindung konnte nicht erstellt werden.",
-  "couldNotDeleteYourAccountArg1": "Ihr Konto konnte nicht gelöscht werden: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Bitwarden konnte nicht getrennt werden.",
   "couldNotDisconnectHomeAssistant": "Home Assistant konnte nicht getrennt werden.",
   "couldNotDisconnectNeorecall": "NeoRecall konnte nicht getrennt werden.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Lokale URLs und URLs im privaten Netzwerk funktionieren, wenn der NeoAgent-Server sie erreichen kann. Dateien in verschlüsselten Tresoren sind für NeoAgent nie zugänglich.",
   "couldNotDisconnectNextcloud": "Nextcloud konnte nicht getrennt werden.",
   "couldNotDisconnectTrello": "Trello konnte nicht getrennt werden.",
-  "couldNotExportYourDataArg1": "Ihre Daten konnten nicht exportiert werden: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Entscheidungen konnten nicht geladen werden",
   "couldNotLoadUsageData": "Nutzungsdaten konnten nicht geladen werden.",
   "couldNotOpenLinuxSettingsAutomatically": "Linux-Einstellungen konnten nicht automatisch geöffnet werden.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Bindung löschen",
   "deleteCoreMemoryEntry": "Kernspeicher-Eintrag löschen?",
-  "deleteForever": "Endgültig löschen",
   "deleteMcpServer": "MCP-Server löschen?",
   "deleteMemory": "Erinnerung löschen?",
   "deletePermanentlyErasesAnAccountAnd": "Löschen entfernt ein Konto und alle zugehörigen Daten dauerhaft ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Das Löschen entfernt alle Ihre Unterhaltungen, Erinnerungen, Dateien, Aufgaben und ",
   "deliverableArtifactProduced": "Artefakt des Liefergegenstands erzeugt",
   "deliverableCompleted": "Liefergegenstand abgeschlossen",
   "deliverableExecutionStarted": "Ausführung des Liefergegenstands gestartet",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Anzeigename gespeichert.",
   "doNotIncludeYourUsernameOr": "Verwenden Sie nicht Ihren Benutzernamen oder Ihre E-Mail.",
   "done": "Fertig",
-  "downloadACopyOfYourData": "Laden Sie eine Kopie Ihrer Daten herunter. Admin-Konten können sich nicht ",
-  "downloadACopyOfYourData2": "Laden Sie eine Kopie Ihrer Daten herunter oder löschen Sie Ihr Konto dauerhaft. ",
   "downloadArg1": "{arg1} herunterladen",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "NeoAgent einrichten oder verbinden",
   "setUrl": "URL festlegen",
   "settings": "Einstellungen",
-  "settingsAndCannotBeUndone": "Einstellungen und kann nicht rückgängig gemacht werden.",
   "settingsArea": "Einstellungsbereich",
   "settingsAreas": "Einstellungsbereiche",
   "setup": "Einrichtung",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "selbst löschen; der Serverbetreiber entfernt zuerst die Admin-Rechte mit ",
   "theseChannelsStaySilentToHear": "Diese Kanäle bleiben stumm. Um wieder von ihnen zu hören, fügen Sie sie unter Wer darf schreiben für diese Plattform hinzu.",
   "theseListsAreOptionalUnlessA": "Diese Listen sind optional, es sei denn, ein Abschnitt oben ist auf Nur Freigegebene gestellt.",
   "thesePeopleAnywhere": "Diese Personen, überall",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Ihr Computer ist bereit",
   "yourCurrentPasswordIsIncorrect": "Ihr aktuelles Passwort ist falsch.",
   "yourData": "Ihre Daten",
-  "yourDataExportWasCopiedTo": "Ihr Datenexport wurde in die Zwischenablage kopiert.",
   "yourDesktopIsReady": "Ihr Desktop ist bereit",
   "yourLinuxComputer": "Ihr Linux-Computer",
   "yourLocationIsNeverTrackedContinuously": "Ihr Standort wird niemals durchgehend verfolgt oder auf unseren Servern gespeichert. Wir nutzen ihn nur lokal zum Abgleich mit Ihren aktiven Aufgaben.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Bearer-Token",
   "bearerToken2": "Bearer-Token",
   "notRecorded": "Nicht erfasst",
-  "sessionCookie": "Sitzungscookie",
   "neverUsed": "Noch nie verwendet",
   "linkedRecently": "Kürzlich verknüpft",
   "notUsedYet": "Noch nicht verwendet",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Sicherheitsschlüssel {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Aktuelle Sitzung",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6490,7 +6444,6 @@
   "settingsOnboardingDescription": "Die Ersteinrichtung erneut durchlaufen. Nichts von dem, was Sie eingerichtet haben, geht verloren.",
   "settingsUsernameDescription": "Wird zur Anmeldung verwendet und kann nicht geändert werden.",
   "settingsExport": "Exportieren",
-  "settingsLeave": "Abmelden und löschen",
   "settingsSignOutDescription": "Meldet Sie nur auf diesem Gerät ab.",
   "settingsDeleteAccountDescription": "Löscht Ihr Konto, Ihre Agenten, Erinnerungen und Einstellungen. Das lässt sich nicht rückgängig machen.",
   "settingsTokenUsage": "Token-Verbrauch",
@@ -7524,5 +7477,20 @@
   "scanDeniedBodyAndroid": "Erlauben Sie die Kamera, wenn Sie gefragt werden, oder aktivieren Sie sie unter Einstellungen › Apps › NeoAgent › Berechtigungen. Sie können sich auch mit Ihrem Passwort anmelden.",
   "scanOpenSettings": "Einstellungen öffnen",
   "scanFailedTitle": "Die Kamera ist nicht gestartet",
-  "scanFailedBody": "Schließen Sie andere Apps, die die Kamera verwenden, und versuchen Sie es erneut."
+  "scanFailedBody": "Schließen Sie andere Apps, die die Kamera verwenden, und versuchen Sie es erneut.",
+  "accountExportDescription": "Laden Sie eine Kopie Ihrer Kontodaten als JSON-Datei herunter.",
+  "accountExportSaved": "Ihr Datenexport wurde gespeichert.",
+  "accountDeleteAdminBlocked": "Admin-Konten können sich nicht selbst löschen. Der Serverbetreiber entfernt zuerst die Admin-Rechte mit `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Zum Bestätigen {arg1} eingeben",
+  "@accountTypeToConfirm": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "adminEmailSendWith": "Senden über",
+  "adminEmailSendWithSmtp": "SMTP-Server (unten)",
+  "adminEmailSendWithMailboxHelper": "Konto-E-Mails werden über dieses NeoRouter-Postfach gesendet, ein SMTP-Server ist nicht nötig.",
+  "adminEmailNeoRouterMailboxHint": "Um ein NeoRouter-Postfach zu nutzen, erlauben Sie dieser App in NeoRouter unter API-Keys → E-Mail-Zugriff, daraus zu senden."
 }

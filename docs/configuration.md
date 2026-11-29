@@ -75,7 +75,6 @@ Exposing the server: see [Reach it from other devices](getting-started.md#networ
 | `NEOAGENT_RELEASE_CHANNEL` | `stable` | `stable` or `beta`; change it with `neoagent channel` |
 | `NEOAGENT_DEPLOYMENT_MODE` | `self_hosted` | `managed` turns off in-app updates |
 | `NEOAGENT_HOME` | `~/.neoagent` | Runtime root. Set it in the shell before installing; the background service keeps it |
-| `NEOAGENT_SOURCE_DIR` | `~/NeoAgent` | Where `neoagent update` moves an old package-style install |
 
 ## 🧠 Model providers
 
@@ -134,6 +133,7 @@ Optional SMTP for account confirmation, password reset and security notices; the
 | --- | --- | --- |
 | `NEOAGENT_EMAIL_SMTP_HOST` | unset | **Required** to turn service email on |
 | `NEOAGENT_EMAIL_FROM` | unset | **Required**; sender address |
+| `NEOAGENT_EMAIL_NEOROUTER_MAILBOX` | unset | Id of a mailbox in the server's NeoRouter to send from instead of SMTP; host and sender are then not needed |
 | `NEOAGENT_EMAIL_SMTP_PORT` | `587` | SMTP port |
 | `NEOAGENT_EMAIL_SMTP_USER` | unset | SMTP user |
 | `NEOAGENT_EMAIL_SMTP_PASS` | unset | SMTP password |

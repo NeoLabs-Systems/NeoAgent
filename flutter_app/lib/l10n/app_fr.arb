@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Créé {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri local : {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Impossible d'approuver l'association QR.",
   "couldNotConnect": "Impossible de se connecter.",
   "couldNotCreateBinding": "Impossible de créer la liaison.",
-  "couldNotDeleteYourAccountArg1": "Impossible de supprimer votre compte : {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Impossible de déconnecter Bitwarden.",
   "couldNotDisconnectHomeAssistant": "Impossible de déconnecter Home Assistant.",
   "couldNotDisconnectNeorecall": "Impossible de déconnecter NeoRecall.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Les URL locales et de réseau privé sont prises en charge si le serveur NeoAgent peut les atteindre. Les fichiers des coffres chiffrés ne sont jamais exposés à NeoAgent.",
   "couldNotDisconnectNextcloud": "Impossible de déconnecter Nextcloud.",
   "couldNotDisconnectTrello": "Impossible de déconnecter Trello.",
-  "couldNotExportYourDataArg1": "Impossible d'exporter vos données : {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Impossible de charger les décisions",
   "couldNotLoadUsageData": "Impossible de charger les données d'utilisation.",
   "couldNotOpenLinuxSettingsAutomatically": "Impossible d'ouvrir automatiquement les paramètres Linux.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Supprimer la liaison",
   "deleteCoreMemoryEntry": "Supprimer l'entrée de la mémoire principale ?",
-  "deleteForever": "Supprimer pour toujours",
   "deleteMcpServer": "Supprimer le serveur MCP ?",
   "deleteMemory": "Supprimer la mémoire ?",
   "deletePermanentlyErasesAnAccountAnd": "Supprimer efface définitivement un compte et toutes ses données ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "La suppression supprime toutes vos conversations, souvenirs, fichiers, tâches et ",
   "deliverableArtifactProduced": "Artefact livrable produit",
   "deliverableCompleted": "Livrable terminé",
   "deliverableExecutionStarted": "L'exécution du livrable a commencé",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Nom d’affichage enregistré.",
   "doNotIncludeYourUsernameOr": "N'incluez pas votre nom d'utilisateur ou votre adresse e-mail.",
   "done": "Terminé",
-  "downloadACopyOfYourData": "Téléchargez une copie de vos données. Les comptes administrateur ne peuvent pas être supprimés ",
-  "downloadACopyOfYourData2": "Téléchargez une copie de vos données ou supprimez définitivement votre compte. ",
   "downloadArg1": "Télécharger {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Configurer ou connecter NeoAgent",
   "setUrl": "Définir l'URL",
   "settings": "Paramètres",
-  "settingsAndCannotBeUndone": "paramètres et ne peut pas être annulé.",
   "settingsArea": "Zone de paramètres",
   "settingsAreas": "Zones de paramètres",
   "setup": "Configuration",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "eux-mêmes; l'opérateur du serveur supprime d'abord l'administrateur avec ",
   "theseChannelsStaySilentToHear": "Ces chaînes restent silencieuses. Pour les entendre à nouveau, ajoutez-les sous Qui peut envoyer un message pour cette plateforme.",
   "theseListsAreOptionalUnlessA": "Ces listes sont facultatives, sauf si une section ci-dessus est définie comme approuvée uniquement.",
   "thesePeopleAnywhere": "Ces gens, n'importe où",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Votre ordinateur est prêt",
   "yourCurrentPasswordIsIncorrect": "Votre mot de passe actuel est incorrect.",
   "yourData": "Vos données",
-  "yourDataExportWasCopiedTo": "Votre exportation de données a été copiée dans le presse-papiers.",
   "yourDesktopIsReady": "Votre bureau est prêt",
   "yourLinuxComputer": "Votre ordinateur Linux",
   "yourLocationIsNeverTrackedContinuously": "Votre localisation n'est jamais suivie en continu ni stockée sur nos serveurs. Nous l'utilisons uniquement localement pour vérifier vos tâches actives.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Jeton du porteur",
   "bearerToken2": "Jeton du porteur",
   "notRecorded": "Non enregistré",
-  "sessionCookie": "Cookie de session",
   "neverUsed": "Jamais utilisé",
   "linkedRecently": "Lié récemment",
   "notUsedYet": "Pas encore utilisé",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Clé de sécurité {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Session en cours",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Parcourez à nouveau la configuration de première exécution. Rien de ce que vous avez configuré n'est perdu.",
   "settingsUsernameDescription": "Utilisé pour se connecter. Il ne peut pas être modifié.",
   "settingsExport": "Exporter",
-  "settingsLeave": "Déconnectez-vous et supprimez",
   "settingsSignOutDescription": "Vous déconnecte uniquement sur cet appareil.",
   "settingsDeleteAccountDescription": "Efface votre compte, vos agents, votre mémoire et vos paramètres. Cela ne peut pas être annulé.",
   "settingsTokenUsage": "Utilisation des jetons",

@@ -834,20 +834,6 @@
       }
     }
   },
-  "arg1Arg2CreatedArg3": "{arg1} · {arg2} · Cruthaithe {arg3}",
-  "@arg1Arg2CreatedArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [URA áitiúil: {arg3}]",
   "@arg1Arg2LocalUriArg3": {
     "placeholders": {
@@ -2293,14 +2279,6 @@
   "couldNotApproveQrPairing": "Níorbh fhéidir péireáil QR a cheadú.",
   "couldNotConnect": "Níorbh fhéidir ceangal.",
   "couldNotCreateBinding": "Níorbh fhéidir ceangal a chruthú.",
-  "couldNotDeleteYourAccountArg1": "Níorbh fhéidir do chuntas a scriosadh: {arg1}",
-  "@couldNotDeleteYourAccountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotDisconnectBitwarden": "Níorbh fhéidir Bitwarden a dhícheangal.",
   "couldNotDisconnectHomeAssistant": "Níorbh fhéidir Cúntóir Baile a dhícheangal.",
   "couldNotDisconnectNeorecall": "Níorbh fhéidir NeoRecall a dhínascadh.",
@@ -2317,14 +2295,6 @@
   "neocloudUrlHelperText": "Tacaítear le URLanna áitiúla agus líonra phríobháidigh nuair is féidir le freastalaí NeoAgent iad a bhaint amach. Ní nochtar comhaid i gcrinnte criptithe do NeoAgent riamh.",
   "couldNotDisconnectNextcloud": "Níorbh fhéidir Nextcloud a dhícheangal.",
   "couldNotDisconnectTrello": "Níorbh fhéidir Trello a dhícheangal.",
-  "couldNotExportYourDataArg1": "Níorbh fhéidir do shonraí a easpórtáil: {arg1}",
-  "@couldNotExportYourDataArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "couldNotLoadDecisions": "Níorbh fhéidir cinntí a lódáil",
   "couldNotLoadUsageData": "Níorbh fhéidir sonraí úsáide a lódáil.",
   "couldNotOpenLinuxSettingsAutomatically": "Níorbh fhéidir socruithe Linux a oscailt go huathoibríoch.{arg1}",
@@ -2489,7 +2459,6 @@
   },
   "deleteBinding": "Scrios ceangailteach",
   "deleteCoreMemoryEntry": "Scrios iontráil chroí-chuimhne?",
-  "deleteForever": "Scrios go deo",
   "deleteMcpServer": "An bhfuil fonn ort freastalaí MCP a scriosadh?",
   "deleteMemory": "An bhfuil fonn ort cuimhne a scriosadh?",
   "deletePermanentlyErasesAnAccountAnd": "Scrios go buan erases cuntas agus a chuid sonraí go léir ",
@@ -2515,7 +2484,6 @@
       }
     }
   },
-  "deletionRemovesAllYourConversationsMemories": "Scriostar do chuid comhráite, cuimhní cinn, comhaid, tascanna agus ",
   "deliverableArtifactProduced": "Déantán inseachadta a tháirgtear",
   "deliverableCompleted": "Inseachadta críochnaithe",
   "deliverableExecutionStarted": "Cuireadh tús le forghníomhú inseachadta",
@@ -2589,8 +2557,6 @@
   "displayNameSaved": "Sábháladh an t-ainm taispeána.",
   "doNotIncludeYourUsernameOr": "Ná cuir d'ainm úsáideora nó ríomhphost san áireamh.",
   "done": "Déanta",
-  "downloadACopyOfYourData": "Íoslódáil cóip de do shonraí. Ní féidir cuntais riaracháin a scriosadh ",
-  "downloadACopyOfYourData2": "Íoslódáil cóip de do shonraí, nó scrios do chuntas go buan. ",
   "downloadArg1": "Íoslódáil {arg1}",
   "@downloadArg1": {
     "placeholders": {
@@ -4672,7 +4638,6 @@
   "setUpOrConnectNeoagent": "Socrú nó ceangal NeoAgent",
   "setUrl": "Socraigh URL",
   "settings": "Socruithe",
-  "settingsAndCannotBeUndone": "socruithe agus ní féidir iad a chealú.",
   "settingsArea": "Réimse socruithe",
   "settingsAreas": "Réimsí socruithe",
   "setup": "Socrú",
@@ -5108,7 +5073,6 @@
       }
     }
   },
-  "themselvesTheServerOperatorRemovesAdmin": "iad féin; Baineann oibreoir an fhreastalaí an riarthóir ar dtús le ",
   "theseChannelsStaySilentToHear": "Fanann na cainéil seo ina dtost. Le cloisteáil uathu arís, cuir leis iad faoi Who can message for that platform.",
   "theseListsAreOptionalUnlessA": "Tá na liostaí seo roghnach ach amháin má tá an chuid thuas formheasta amháin.",
   "thesePeopleAnywhere": "Na daoine seo, áit ar bith",
@@ -5778,7 +5742,6 @@
   "yourComputerIsReady": "Tá do ríomhaire réidh",
   "yourCurrentPasswordIsIncorrect": "Tá do phasfhocal reatha mícheart.",
   "yourData": "Do shonraí",
-  "yourDataExportWasCopiedTo": "Cóipeáladh d'easpórtáil sonraí chuig an ngearrthaisce.",
   "yourDesktopIsReady": "Tá do dheasc réidh",
   "yourLinuxComputer": "Linux do ríomhaire",
   "yourLocationIsNeverTrackedContinuously": "Ní dhéantar do shuíomh a rianú go leanúnach nó a stóráil ar ár bhfreastalaithe. Ní úsáidimid é ach go háitiúil chun seiceáil i gcoinne do thascanna gníomhacha.",
@@ -5893,7 +5856,6 @@
   "bearerToken": "Comhartha iompróra",
   "bearerToken2": "Comhartha Iompróir",
   "notRecorded": "Gan taifeadadh",
-  "sessionCookie": "Fianán seisiúin",
   "neverUsed": "Ná húsáideadh",
   "linkedRecently": "Nasctha le déanaí",
   "notUsedYet": "Gan úsáid fós",
@@ -6055,14 +6017,6 @@
   },
   "securityKeyArg1": "Eochair shlándála {arg1}",
   "@securityKeyArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1CurrentSession": "{arg1} · Seisiún reatha",
-  "@arg1CurrentSession": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -6504,7 +6458,6 @@
   "settingsOnboardingDescription": "Siúil tríd an socrú chéad-reáchtáil arís. Níl aon rud a bhunaigh tú caillte.",
   "settingsUsernameDescription": "Úsáidte chun síniú isteach. Ní féidir é a athrú.",
   "settingsExport": "Easpórtáil",
-  "settingsLeave": "Sínigh amach agus scrios",
   "settingsSignOutDescription": "Síníonn sé amach tú ar an ngléas seo amháin.",
   "settingsDeleteAccountDescription": "Scriosann sé do chuntas, gníomhairí, cuimhne agus socruithe. Ní féidir é seo a chealú.",
   "settingsTokenUsage": "Úsáid comhartha",
