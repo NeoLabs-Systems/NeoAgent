@@ -43,6 +43,7 @@ func TestInvalidSurfaces(t *testing.T) {
 		"cycle":             `{"surfaceId":"s","components":[{"id":"root","component":"Card","child":"a"},{"id":"a","component":"Card","child":"root"}]}`,
 		"orphan":            `{"surfaceId":"s","components":[{"id":"root","component":"Text","text":"a"},{"id":"x","component":"Text","text":"b"}]}`,
 		"duplicate id":      `{"surfaceId":"s","components":[{"id":"root","component":"Column","children":["a"]},{"id":"a","component":"Text","text":"b"},{"id":"a","component":"Text","text":"c"}]}`,
+		"hyphenated id":     `{"surfaceId":"s","components":[{"id":"root","component":"Column","children":["choice-1"]},{"id":"choice-1","component":"Text","text":"b"}]}`,
 		"bad enum":          `{"surfaceId":"s","components":[{"id":"root","component":"Text","text":"a","variant":"huge"}]}`,
 	}
 	for name, raw := range cases {
@@ -171,5 +172,16 @@ func TestMissingTypeSuggestsComponents(t *testing.T) {
 	err := s.Validate(DefaultLimits)
 	if err == nil || !strings.Contains(err.Error(), `no "component"`) || !strings.Contains(err.Error(), "fit ChoicePicker") {
 		t.Fatalf("%v", err)
+	}
+}
+
+func TestChoiceQuestionIsValid(t *testing.T) {
+	surface, err := ChoiceQuestion("Which table?", []string{"Window", "Bar"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	surface.ID, surface.CatalogID = "s", BasicCatalogID()
+	if err := surface.Validate(DefaultLimits); err != nil {
+		t.Fatal(err)
 	}
 }

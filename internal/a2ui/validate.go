@@ -93,11 +93,18 @@ func tidy(err error) error {
 	return errors.New(msg)
 }
 
+// identifier is a UAX #31 identifier, the form renderers require of component
+// ids (the same classes the schema's identifier patterns are read with).
+var identifier = regexp.MustCompile(`^[\p{L}\p{Nl}_][\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}]*$`)
+
 func (s Surface) checkTree(catalog *Catalog, limits Limits) error {
 	byID := map[string]Component{}
 	var problems errorList
 	for _, c := range s.Components {
 		id := c.ID()
+		if !identifier.MatchString(id) {
+			problems = append(problems, fmt.Sprintf("component id %q is not an identifier: use letters, digits and _ only (no - or spaces), not starting with a digit", id))
+		}
 		if _, dup := byID[id]; dup {
 			problems = append(problems, fmt.Sprintf("component id %q is used twice", id))
 		}

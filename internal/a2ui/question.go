@@ -29,12 +29,12 @@ func ChoiceQuestion(question string, choices []string) (Surface, error) {
 			return Surface{}, errors.New("choices must be distinct labels of 1 to 100 characters")
 		}
 		seen[key] = true
-		id := fmt.Sprintf("choice-%d", i+1)
+		id := fmt.Sprintf("choice_%d", i+1)
 		children = append(children, id)
 		components = append(components,
-			Component{"id": id, "component": "Button", "child": id + "-label",
+			Component{"id": id, "component": "Button", "child": id + "_label",
 				"action": map[string]any{"event": map[string]any{"name": "answer"}}},
-			Component{"id": id + "-label", "component": "Text", "text": label},
+			Component{"id": id + "_label", "component": "Text", "text": label},
 		)
 	}
 	components[0]["children"] = children
