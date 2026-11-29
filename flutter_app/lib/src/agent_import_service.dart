@@ -181,14 +181,11 @@ class ImportSummary {
 
 class AgentImportService {
   AgentImportService({
-    required BackendClient client,
-    required String baseUrl,
-    LocalRuntimeManager? localRuntime,
-    bool Function(String? runtimeBackendUrl)? isLocalBackend,
-  }) : _client = client,
-       _baseUrl = baseUrl,
-       _localRuntime = localRuntime,
-       _isLocalBackend = isLocalBackend;
+    required this._client,
+    required this._baseUrl,
+    this._localRuntime,
+    this._isLocalBackend,
+  });
 
   final BackendClient _client;
   final String _baseUrl;

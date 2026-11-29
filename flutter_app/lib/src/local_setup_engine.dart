@@ -87,7 +87,7 @@ LocalBackendInstallStage setupEngineStage(String stage) {
 }
 
 class LocalSetupEngine {
-  LocalSetupEngine({required LocalSetupEventSink onEvent}) : _onEvent = onEvent;
+  LocalSetupEngine({required this._onEvent});
 
   final LocalSetupEventSink _onEvent;
   Process? _process;

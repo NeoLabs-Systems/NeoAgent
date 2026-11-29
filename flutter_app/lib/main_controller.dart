@@ -22,13 +22,11 @@ const Set<String> _runActivityEvents = <String>{
 class NeoAgentController extends ChangeNotifier {
   NeoAgentController({
     this.appMode = NeoAgentAppMode.standard,
-    required BackendClient backendClient,
-    required HealthBridge healthBridge,
+    required this._backendClient,
+    required this._healthBridge,
     OAuthLauncher? oauthLauncher,
     WebAuthnClient? webAuthnClient,
-  }) : _backendClient = backendClient,
-       _healthBridge = healthBridge,
-       _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
+  }) : _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
        _webAuthnClient = webAuthnClient ?? createWebAuthnClient() {
     _backendClient.onSessionExpired = handleSessionExpired;
     ErrorAudience.isAdmin = () => isAdmin;
