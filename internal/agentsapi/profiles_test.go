@@ -155,6 +155,11 @@ func TestProfilesMatchNode(t *testing.T) {
 			}
 			continue
 		}
+		// The listing orders by update time, which has whole seconds: pinned, so
+		// a slow run that crosses a second does not reorder the agents.
+		if _, err := db.W.Exec(`UPDATE agents SET updated_at = '2026-01-01 00:00:00'`); err != nil {
+			t.Fatal(err)
+		}
 		path := slugTemplate.ReplaceAllStringFunc(step["path"].(string), func(m string) string { return idOf(m[1 : len(m)-1]) })
 		var reqBody io.Reader
 		if step["body"] != nil {

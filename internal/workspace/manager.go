@@ -220,8 +220,6 @@ func number(v any) (float64, bool) {
 	return math.NaN(), true
 }
 
-func isInt(f float64) bool { return !math.IsNaN(f) && !math.IsInf(f, 0) && f == math.Trunc(f) }
-
 func (o Options) str(key string) string {
 	switch v := o[key].(type) {
 	case nil:

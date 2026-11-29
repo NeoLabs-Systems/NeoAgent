@@ -120,7 +120,7 @@ func (s *Store) lastSevenDays(ctx context.Context, userID int64, agentID string)
 	rows, err := s.DB.R.QueryContext(ctx, `
 		SELECT date(created_at), COALESCE(SUM(total_tokens), 0), COUNT(*)
 		FROM agent_runs
-		WHERE user_id = ? AND agent_id = ? AND created_at >= datetime('now', '-6 days')
+		WHERE user_id = ? AND agent_id = ? AND created_at >= date('now', '-6 days')
 		GROUP BY date(created_at)
 		ORDER BY date(created_at) ASC`, userID, agentID)
 	if err != nil {
