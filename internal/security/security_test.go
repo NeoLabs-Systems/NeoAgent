@@ -86,6 +86,13 @@ func testDB(t *testing.T) *dbx.DB {
 	return db
 }
 
+// Reading back the run's own cut result is not a call to something unknown.
+func TestReadArtifactNeedsNoApproval(t *testing.T) {
+	if got := NewCatalog(registry(t)).CategoryFor("read_artifact", nil); got != "" {
+		t.Fatalf("category %q", got)
+	}
+}
+
 func TestCategoriesMatchNode(t *testing.T) {
 	c := NewCatalog(registry(t))
 	for _, v := range load(t).Categories {

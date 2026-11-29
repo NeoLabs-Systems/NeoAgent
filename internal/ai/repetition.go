@@ -190,6 +190,18 @@ func (g *ToolRepetitionGuard) NoteStateChanged(scope string) {
 	}
 }
 
+// ForgetFailures drops how calls failed so far. Something they work on has
+// changed, so a test that failed before an edit may pass after it.
+func (g *ToolRepetitionGuard) ForgetFailures() {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	for key, entry := range g.entries {
+		if entry.Failure != "" {
+			delete(g.entries, key)
+		}
+	}
+}
+
 // NoteCompaction forgets earlier answers: the model no longer sees them.
 func (g *ToolRepetitionGuard) NoteCompaction() {
 	g.mu.Lock()

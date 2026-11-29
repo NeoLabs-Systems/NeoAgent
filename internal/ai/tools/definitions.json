@@ -2376,9 +2376,7 @@
     "artifact",
     "read"
    ],
-   "policy": {
-    "external": true
-   },
+   "policy": {},
    "whenToUse": [
     "read the rest of a tool result that was cut, by line range",
     "find text in a long saved result without paging through it"

@@ -3,6 +3,7 @@ package ai
 import (
 	"context"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -234,6 +235,10 @@ func (s *Session) adoptCompacted(messages []llm.Message) {
 	s.Messages = messages
 	s.Ager.Reset()
 	s.Repetition.NoteCompaction()
+	// The coding guidance may have been summarised away; the next file or shell
+	// call then brings it back.
+	guidance := codingGuidance()
+	s.codingGuidanceSent = slices.ContainsFunc(messages, func(m llm.Message) bool { return m.Role == "system" && dyn.Str(m.Content) == guidance })
 	s.placeTaskStateNote()
 }
 

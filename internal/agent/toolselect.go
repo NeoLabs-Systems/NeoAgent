@@ -433,7 +433,8 @@ func (s selector) activate(current, all []tools.Definition, requestedNames []str
 		}
 		if len(next) >= maxTools {
 			replace := slices.IndexFunc(next, func(t tools.Definition) bool {
-				return !slices.Contains(required, t.Name) && !slices.Contains(requested, t.Name)
+				// The shell stays: it is how the model does what no other tool does.
+				return t.Name != "execute_command" && !slices.Contains(required, t.Name) && !slices.Contains(requested, t.Name)
 			})
 			if replace == -1 {
 				result.NotActive = append(result.NotActive, name)

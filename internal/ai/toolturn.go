@@ -258,6 +258,9 @@ func (s *Session) observeOutcome(planned *plannedCall, result any, failure strin
 	// A write that came out exactly like the last one changed nothing, so the
 	// reads that depend on it still stand.
 	repeated := !planned.isReadOnly && observed.UnchangedCount >= 2
+	if !planned.isReadOnly && !repeated && failure == "" && meta.StateScope == "workspace" {
+		s.Repetition.ForgetFailures()
+	}
 	if !planned.isReadOnly && !repeated {
 		s.Repetition.NoteStateChanged(meta.StateScope)
 		// Sub-agents work in the same workspace.
@@ -269,6 +272,8 @@ func (s *Session) observeOutcome(planned *plannedCall, result any, failure strin
 	}
 	return &observed
 }
+
+func codingGuidance() string { return prompts.Render("capabilities/coding.md", nil) }
 
 // sentMessageText is what a send_message put in front of the user, for the run's
 // terminal answer.
@@ -472,7 +477,7 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 		for _, o := range outcomes {
 			if o.meta.Group == "files" || o.meta.Group == "shell" {
 				s.codingGuidanceSent = true
-				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("capabilities/coding.md", nil)})
+				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: codingGuidance()})
 				break
 			}
 		}
