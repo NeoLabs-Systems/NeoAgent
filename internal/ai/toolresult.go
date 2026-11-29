@@ -172,7 +172,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 	case "command":
 		envelope = c.command(toolName, toolArgs, toolResult, softLimit)
 	case "artifact":
-		content := textx.Trim(dyn.Str(res("content")))
+		content := dyn.Str(res("content"))
 		limit := soft(0.8)
 		over := textx.Len(content) > limit
 		var note any
@@ -204,7 +204,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 		}
 		content := dyn.String(raw)
 		limit := soft(0.85)
-		truncated := res("truncated") == true || strings.Contains(content, "...[truncated") || textx.Len(textx.Trim(content)) > limit
+		truncated := res("truncated") == true || strings.Contains(content, "...[truncated") || textx.Len(content) > limit
 		var note any
 		if truncated {
 			note = "Only part of the file was returned. Read a narrower line range to recover the omitted content."
@@ -219,13 +219,13 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "totalLines", Value: res("totalLines")},
 			{Key: "truncated", Value: truncated},
 			{Key: "note", Value: note},
-			{Key: "content", Value: ClampText(textx.Trim(content), limit)},
+			{Key: "content", Value: ClampText(content, limit)},
 		}.Trim()
 	case "files":
 		sources := dyn.List(res("results"))
 		limit := int(math.Floor(float64(softLimit) * 0.85 / float64(max(1, len(sources)))))
 		wasTruncated := func(item any) bool {
-			return dyn.Get(item, "truncated") == true || textx.Len(textx.Trim(dyn.Str(dyn.Get(item, "content")))) > limit
+			return dyn.Get(item, "truncated") == true || textx.Len(dyn.Str(dyn.Get(item, "content"))) > limit
 		}
 		truncated := res("truncated") == true
 		for _, item := range sources {
@@ -243,7 +243,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 				{Key: "rangeShown", Value: dyn.Get(item, "rangeShown")},
 				{Key: "truncated", Value: wasTruncated(item)},
 				{Key: "error", Value: dyn.Get(item, "error")},
-				{Key: "content", Value: ClampText(textx.Trim(dyn.Str(dyn.Get(item, "content"))), limit)},
+				{Key: "content", Value: ClampText(dyn.Str(dyn.Get(item, "content")), limit)},
 			}.Trim()
 		}
 		envelope = dyn.Ordered{
@@ -264,6 +264,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "insertedLines", Value: res("insertedLines")},
 			{Key: "totalLines", Value: res("totalLines")},
 			{Key: "error", Value: res("error")},
+			{Key: "diagnostics", Value: res("diagnostics")},
 		}.Trim()
 	case "file_search":
 		matches := dyn.List(res("matches"))

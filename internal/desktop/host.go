@@ -4,12 +4,14 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"os"
 	goruntime "runtime"
 	"strconv"
 	"sync"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/cli"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
 )
 
@@ -200,7 +202,12 @@ func (h *HostCompanion) start(ctx context.Context, userID int64) (*hostRun, erro
 		case CmdListFiles:
 			return pinned.ListDirectory(key, workspace.Options(p))
 		case CmdReadFile:
-			return pinned.ReadFile(key, workspace.Options(p))
+			result, err := pinned.ReadFile(key, workspace.Options(p))
+			if errors.Is(err, fs.ErrNotExist) {
+				// The words a guest uses, so callers tell this apart the same way.
+				return nil, errors.New(guestproto.PathNotExists)
+			}
+			return result, err
 		case CmdWriteFile:
 			return pinned.WriteFile(key, workspace.Options(p))
 		case CmdSearchFiles:

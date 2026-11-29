@@ -2,11 +2,12 @@ package handlers
 
 import (
 	"context"
+	"encoding/base64"
 	"encoding/json"
 	"math"
 	"net/url"
-	"regexp"
 	"strings"
+	"unicode/utf8"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
@@ -36,6 +37,28 @@ func (w *ComputerWorkspace) readContent(ctx context.Context, r FileRequest, path
 	}
 	out["content"] = guestproto.CoerceWritableText(result["content"])
 	return out, nil
+}
+
+// readExact returns a file's text byte for byte, for a change that writes it
+// back: the content route is for showing a file and is not exact for one that
+// is not UTF-8.
+func (w *ComputerWorkspace) readExact(ctx context.Context, r FileRequest) (string, error) {
+	result, err := w.Request(ctx, r.UserID, "GET", "/workspace/files/download?path="+url.QueryEscape(str(r.Args["path"])), nil, r.DeviceTarget)
+	if err != nil {
+		return "", err
+	}
+	encoded, ok := result["content"].(string)
+	if !ok {
+		return "", errorf("The computer returned no content for this file.")
+	}
+	data, err := base64.StdEncoding.DecodeString(encoded)
+	if err != nil {
+		return "", errorf("The computer returned unreadable content for this file.")
+	}
+	if !utf8.Valid(data) {
+		return "", errorf("This file is not UTF-8 text, so it cannot be changed as text.")
+	}
+	return string(data), nil
 }
 
 func pathOrNil(v any) any {
@@ -98,27 +121,28 @@ func (w *ComputerWorkspace) write(ctx context.Context, r FileRequest, path any, 
 func (w *ComputerWorkspace) WriteFile(ctx context.Context, r FileRequest) (dyn.Map, error) {
 	content := guestproto.CoerceWritableText(r.Args["content"])
 	if strings.ToLower(str(r.Args["mode"])) == "append" {
-		current, err := w.readContent(ctx, r, r.Args["path"])
-		if err != nil {
+		current, err := w.readExact(ctx, r)
+		// Appending to a file that is not there yet creates it.
+		if err != nil && !strings.Contains(err.Error(), guestproto.PathNotExists) {
 			return dyn.Map{"success": false, "error": err.Error(), "path": pathOrNil(r.Args["path"])}, nil
 		}
-		content = dyn.String(current["content"]) + content
+		content = current + content
 	}
 	return w.write(ctx, r, r.Args["path"], content)
 }
 
 func (w *ComputerWorkspace) EditFile(ctx context.Context, r FileRequest) (dyn.Map, error) {
-	current, err := w.readContent(ctx, r, r.Args["path"])
+	current, err := w.readExact(ctx, r)
 	if err != nil {
-		return dyn.Map{"error": err.Error(), "path": pathOrNil(r.Args["path"])}, nil
+		return dyn.Map{"success": false, "error": err.Error(), "path": pathOrNil(r.Args["path"])}, nil
 	}
 	var edits []workspace.Edit
 	raw, _ := json.Marshal(r.Args["edits"])
 	_ = json.Unmarshal(raw, &edits)
-	res := workspace.ApplyEdits(dyn.String(current["content"]), edits)
+	res := workspace.ApplyEdits(current, edits)
 	report, _ := normalize(res.Report)
 	if !res.Modified {
-		return dyn.Map{"success": false, "report": report, "path": current["path"]}, nil
+		return dyn.Map{"success": false, "report": report, "path": toGuestPath(r.Args["path"])}, nil
 	}
 	result, err := w.write(ctx, r, r.Args["path"], res.Content)
 	if err != nil {
@@ -128,14 +152,10 @@ func (w *ComputerWorkspace) EditFile(ctx context.Context, r FileRequest) (dyn.Ma
 	return result, nil
 }
 
-var trailingNewline = regexp.MustCompile(`\r?\n$`)
-
 func (w *ComputerWorkspace) ReplaceFileRange(ctx context.Context, r FileRequest) (dyn.Map, error) {
-	current, err := w.readContent(ctx, r, r.Args["path"])
-	if err != nil {
-		return dyn.Map{"error": err.Error(), "path": pathOrNil(r.Args["path"])}, nil
+	fail := func(message string) (dyn.Map, error) {
+		return dyn.Map{"success": false, "error": message, "path": pathOrNil(r.Args["path"])}, nil
 	}
-	lines := strings.Split(dyn.String(current["content"]), "\n")
 	start := jsNumber(r.Args["start_line"])
 	endArg := r.Args["end_line"]
 	if endArg == nil {
@@ -143,22 +163,27 @@ func (w *ComputerWorkspace) ReplaceFileRange(ctx context.Context, r FileRequest)
 	}
 	end := jsNumber(endArg)
 	if !isInteger(start) || !isInteger(end) || start < 1 || end < start {
-		return dyn.Map{"success": false, "error": "Invalid line range.", "path": current["path"]}, nil
+		return fail("Invalid line range.")
 	}
-	if int(start) > len(lines) {
-		return dyn.Map{"success": false, "error": "Line " + dyn.Number(start) + " is past the end of the file (" + dyn.Number(float64(len(lines))) + " lines).", "path": current["path"]}, nil
+	// A call without content is a mistake, not a request to delete lines.
+	if r.Args["content"] == nil {
+		return fail("content is required; use an empty string to delete the lines.")
 	}
-	content := ""
-	if r.Args["content"] != nil {
-		content = dyn.String(r.Args["content"])
+	current, err := w.readExact(ctx, r)
+	if err != nil {
+		return fail(err.Error())
 	}
-	var replacement []string
-	if content != "" {
-		replacement = strings.Split(trailingNewline.ReplaceAllString(content, ""), "\n")
+	next, err := workspace.ReplaceLines(current, int(start), int(end), guestproto.CoerceWritableText(r.Args["content"]))
+	if err != nil {
+		return fail(err.Error())
 	}
-	from, to := int(start)-1, min(int(end), len(lines))
-	next := append(append(append([]string{}, lines[:from]...), replacement...), lines[to:]...)
-	return w.write(ctx, r, r.Args["path"], strings.Join(next, "\n"))
+	result, err := w.write(ctx, r, r.Args["path"], next.Content)
+	if err != nil || result["success"] == false {
+		return result, err
+	}
+	result["startLine"], result["endLine"] = int(start), int(end)
+	result["replacedLines"], result["insertedLines"], result["totalLines"] = next.ReplacedLines, next.InsertedLines, next.TotalLines
+	return result, nil
 }
 
 func (w *ComputerWorkspace) ListDirectory(ctx context.Context, r FileRequest) (dyn.Map, error) {

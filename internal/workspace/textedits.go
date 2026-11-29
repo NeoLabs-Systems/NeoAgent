@@ -201,13 +201,20 @@ var crlfNormalizer = regexp.MustCompile(`\r?\n`)
 
 func toCRLF(text string) string { return crlfNormalizer.ReplaceAllString(text, "\r\n") }
 
-// matchingTexts lets text written with plain newlines match a CRLF file and
-// keeps the file's line endings.
+// matchingTexts lets text written with plain newlines match a CRLF file, and
+// keeps the new text in the file's line endings.
 func matchingTexts(content, oldText, newText string) (string, string) {
-	if strings.Contains(content, oldText) || !strings.Contains(content, "\r\n") || !strings.Contains(oldText, "\n") {
+	if !strings.Contains(content, "\r\n") {
 		return oldText, newText
 	}
-	return toCRLF(oldText), toCRLF(newText)
+	if !strings.Contains(content, oldText) {
+		return toCRLF(oldText), toCRLF(newText)
+	}
+	// An exact match with bare newlines sits in a part of the file that uses them.
+	if strings.Contains(oldText, "\n") && !strings.Contains(oldText, "\r\n") {
+		return oldText, newText
+	}
+	return oldText, toCRLF(newText)
 }
 
 func editProblem(e Edit) string {

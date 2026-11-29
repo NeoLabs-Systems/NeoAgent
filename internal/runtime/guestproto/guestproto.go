@@ -34,6 +34,9 @@ const (
 	EnvWorkspaceDir = "NEOAGENT_WORKSPACE_DIR"
 )
 
+// PathNotExists is the error for reading a workspace file that is not there.
+const PathNotExists = "Workspace path does not exist."
+
 // ToWorkspacePath turns a workspace-relative path into the absolute one the
 // model and the UI see.
 func ToWorkspacePath(relative string) string { return WorkspaceDir + "/" + relative }

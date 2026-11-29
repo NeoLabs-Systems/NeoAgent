@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -151,11 +153,7 @@ func TestSymlinkEscapeIsRefused(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, p := range []string{"link/secret.txt", "file-link"} {
-		res, err := m.ReadFile("1", Options{"path": p})
-		if err != nil {
-			t.Fatal(err)
-		}
-		if strings.Contains(j(t, res), "secret") && !strings.Contains(j(t, res), "error") {
+		if res, err := m.ReadFile("1", Options{"path": p}); err == nil {
 			t.Fatalf("%s leaked: %s", p, j(t, res))
 		}
 	}
@@ -175,20 +173,21 @@ func TestFileTools(t *testing.T) {
 		t.Fatal(j(t, r))
 	}
 	r, _ := m.ReadFile("1", Options{"path": "src/a.txt"})
-	if j(t, r) != `{"path":"src/a.txt","content":"one\ntwo\nthree\nfour\n","byteSize":19}` {
+	if j(t, r) != `{"path":"src/a.txt","filename":"a.txt","content":"one\ntwo\nthree\nfour\n","size":19}` {
 		t.Fatal(j(t, r))
 	}
-	r, _ = m.ReadFile("1", Options{"path": "src/a.txt", "start_line": 2.0, "end_line": 3.0})
-	if j(t, r) != `{"path":"src/a.txt","content":"two\nthree","totalLines":5,"rangeShown":[2,3]}` {
-		t.Fatal(j(t, r))
+	if _, err := m.ReadFile("1", Options{"path": "missing.txt"}); !errors.Is(err, fs.ErrNotExist) {
+		t.Fatal(err)
 	}
-	r, _ = m.ReadFile("1", Options{"path": "src/a.txt", "start_line": 4.0, "end_line": 2.0})
-	if j(t, r) != `{"error":"start_line must be less than or equal to end_line","path":"src/a.txt"}` {
-		t.Fatal(j(t, r))
+	// The host computer answers with the whole file, however long it is.
+	long := strings.Repeat("0123456789\n", 5000)
+	m.WriteFile("1", Options{"path": "long.txt", "content": long})
+	if r, err := m.ReadFile("1", Options{"path": "long.txt"}); err != nil || !strings.Contains(j(t, r), `"size":55000`) || strings.Contains(j(t, r), "truncated") {
+		t.Fatalf("long file was cut: %v", err)
 	}
-	r, _ = m.ReadFile("1", Options{"path": "missing.txt"})
-	if !strings.HasPrefix(j(t, r), `{"error":"Failed to read file: ENOENT`) {
-		t.Fatal(j(t, r))
+	m.WriteFile("1", Options{"path": "huge.txt", "content": strings.Repeat("x", MaxFileBytes+1)})
+	if _, err := m.ReadFile("1", Options{"path": "huge.txt"}); err == nil || !strings.Contains(err.Error(), "too large") {
+		t.Fatal(err)
 	}
 	e := m.EditFile("1", "src/a.txt", []Edit{{OldText: "two", NewText: "2"}})
 	if !strings.HasPrefix(j(t, e), `{"success":true,"report":[{"success":true,"replaced":1,"line":2,"edit":"two..."}],"path":"src/a.txt"}`) {
@@ -196,17 +195,6 @@ func TestFileTools(t *testing.T) {
 	}
 	if e := m.EditFile("1", "nope.txt", nil); j(t, e) != `{"error":"File not found: nope.txt"}` {
 		t.Fatal(j(t, e))
-	}
-	rr := m.ReplaceFileRange("1", Options{"path": "src/a.txt", "start_line": 1.0, "end_line": 2.0, "content": "A\nB\nC"})
-	if j(t, rr) != `{"success":true,"path":"src/a.txt","startLine":1,"endLine":2,"replacedLines":2,"insertedLines":3,"totalLines":5}` {
-		t.Fatal(j(t, rr))
-	}
-	if b, _ := m.ReadFile("1", Options{"path": "src/a.txt"}); !strings.Contains(j(t, b), `"A\nB\nC\nthree\nfour\n"`) {
-		t.Fatal(j(t, b))
-	}
-	rr = m.ReplaceFileRange("1", Options{"path": "src/a.txt", "start_line": 9.0})
-	if !strings.Contains(j(t, rr), "line range 9-9 is outside file with 5 lines") {
-		t.Fatal(j(t, rr))
 	}
 	info, _ := os.Stat(filepath.Join(must(m.Root("1")), "src/a.txt"))
 	if info.Mode().Perm() != 0o600 {

@@ -31,7 +31,7 @@ const (
 	diskLimitMessage       = "The computer data disk has reached its safety limit. Remove files before continuing."
 	maxReadableFileBytes   = 128 << 20
 	workspacePathOutside   = "Workspace path is outside the computer workspace."
-	workspacePathNotExists = "Workspace path does not exist."
+	workspacePathNotExists = guestproto.PathNotExists
 )
 
 // Config describes one guest agent.

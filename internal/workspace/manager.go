@@ -17,8 +17,10 @@ import (
 	"time"
 )
 
+// MaxFileBytes is the largest file read or edited whole, as in the guest agent.
+const MaxFileBytes = 16 << 20
+
 const (
-	maxReadChars     = 20000
 	maxSearchMatches = 100
 	maxLinkHops      = 40
 )
@@ -185,18 +187,6 @@ func (m *Manager) OpenFile(userKey, candidate, label string) (*os.File, error) {
 	return f, confined(err, label)
 }
 
-func utf16Len(s string) int {
-	n := 0
-	for _, r := range s {
-		if r >= 0x10000 {
-			n += 2
-		} else {
-			n++
-		}
-	}
-	return n
-}
-
 func public(rel string) string {
 	if rel == "." {
 		return ""
@@ -269,22 +259,10 @@ func decode(raw []byte, encoding string) (string, error) {
 	return "", fmt.Errorf("Unknown encoding: %s", encoding)
 }
 
-func clip(content string) string {
-	if utf16Len(content) > maxReadChars {
-		return truncateUnits(content, maxReadChars) + "\n...[truncated]"
-	}
-	return content
-}
-
-func failureRead(msg, rel string, haveRel bool) Obj {
-	var p any
-	if haveRel {
-		p = public(rel)
-	}
-	return Obj{{"error", msg}, {"path", p}}
-}
-
-// ReadFile reads a file, or a line range of it.
+// ReadFile returns a whole file for the host computer, which answers the same
+// requests as a guest. It never shortens the content: callers write it back or
+// hand it to the user, so a file over MaxFileBytes fails instead. Cutting a
+// file down to what a model should see is the caller's job.
 func (m *Manager) ReadFile(userKey string, o Options) (Obj, error) {
 	rel, err := m.Rel(userKey, o.str("path"), "path")
 	if err != nil {
@@ -299,49 +277,32 @@ func (m *Manager) ReadFile(userKey string, o Options) (Obj, error) {
 		return nil, err
 	}
 	defer root.Close()
+	fail := func(err error) (Obj, error) {
+		return nil, fmt.Errorf("Failed to read file: %w", confined(err, "path"))
+	}
+	// A FIFO would block the open and a huge file would not fit in memory.
+	info, err := root.Stat(rel)
+	if err != nil {
+		return fail(err)
+	}
+	if info.IsDir() {
+		return fail(errors.New("EISDIR: illegal operation on a directory, read"))
+	}
+	if !info.Mode().IsRegular() {
+		return fail(errors.New("not a regular file"))
+	}
+	if info.Size() > MaxFileBytes {
+		return fail(errors.New("Workspace file is too large."))
+	}
 	raw, err := root.ReadFile(rel)
 	if err != nil {
-		return failureRead("Failed to read file: "+readReason(confined(err, "path")), rel, true), nil
-	}
-	_, hasStart := number(o["start_line"])
-	_, hasEnd := number(o["end_line"])
-	if hasStart || hasEnd {
-		start := 1.0
-		if v, ok := number(o["start_line"]); ok {
-			start = v
-		}
-		end, hasEndNum := number(o["end_line"])
-		if !isInt(start) || start < 1 {
-			return failureRead("start_line must be a positive integer", rel, true), nil
-		}
-		if hasEndNum && (!isInt(end) || end < 1) {
-			return failureRead("end_line must be a positive integer", rel, true), nil
-		}
-		if hasEndNum && start > end {
-			return failureRead("start_line must be less than or equal to end_line", rel, true), nil
-		}
-		content, err := decode(raw, encoding)
-		if err != nil {
-			return failureRead("Failed to read file: "+err.Error(), rel, true), nil
-		}
-		lines := strings.Split(content, "\n")
-		from := int(math.Max(1, start))
-		to := len(lines)
-		if hasEndNum {
-			to = int(math.Min(end, float64(len(lines))))
-		}
-		to = min(to, len(lines))
-		var sliced string
-		if from-1 < to {
-			sliced = strings.Join(lines[from-1:to], "\n")
-		}
-		return Obj{{"path", public(rel)}, {"content", clip(sliced)}, {"totalLines", len(lines)}, {"rangeShown", []int{from, to}}}, nil
+		return fail(err)
 	}
 	content, err := decode(raw, encoding)
 	if err != nil {
-		return failureRead("Failed to read file: "+err.Error(), rel, true), nil
+		return fail(err)
 	}
-	return Obj{{"path", public(rel)}, {"content", clip(content)}, {"byteSize", len(raw)}}, nil
+	return Obj{{"path", public(rel)}, {"filename", path.Base(rel)}, {"content", content}, {"size", len(raw)}}, nil
 }
 
 // readReason words an I/O failure the way Node's error messages did.
@@ -495,95 +456,6 @@ func (m *Manager) EditFile(userKey string, path string, edits []Edit) Obj {
 		}
 	}
 	return Obj{{"success", res.Modified}, {"report", res.Report}, {"path", public(rel)}}
-}
-
-// ReplaceFileRange swaps a 1-based inclusive line range for new content.
-func (m *Manager) ReplaceFileRange(userKey string, o Options) Obj {
-	fail := func(rel string, haveRel bool, text string, extra ...Field) Obj {
-		var p any
-		if haveRel {
-			p = public(rel)
-		}
-		out := Obj{{"success", false}, {"error", text}, {"path", p}}
-		return append(out, extra...)
-	}
-	rel, err := m.Rel(userKey, o.str("path"), "path")
-	if err != nil {
-		return Obj{{"success", false}, {"path", nil}, {"error", err.Error()}}
-	}
-	dir, err := m.Root(userKey)
-	if err != nil {
-		return fail(rel, true, err.Error())
-	}
-	root, err := os.OpenRoot(dir)
-	if err != nil {
-		return fail(rel, true, err.Error())
-	}
-	defer root.Close()
-	raw, err := root.ReadFile(rel)
-	if errors.Is(err, fs.ErrNotExist) {
-		return fail(rel, true, "File not found: "+public(rel))
-	}
-	if err != nil {
-		return Obj{{"success", false}, {"path", public(rel)}, {"error", msg(confined(err, "path"))}}
-	}
-	pick := func(keys ...string) any {
-		for _, k := range keys {
-			if o[k] != nil {
-				return o[k]
-			}
-		}
-		return nil
-	}
-	start, ok := number(pick("start_line", "startLine"))
-	if !ok {
-		start = math.NaN() // Number(undefined)
-	}
-	end := start
-	if v := pick("end_line", "endLine"); v != nil {
-		end, _ = number(v)
-	}
-	if !isInt(start) || start < 1 {
-		return fail(rel, true, "start_line must be a positive integer")
-	}
-	if !isInt(end) || end < 1 {
-		return fail(rel, true, "end_line must be a positive integer")
-	}
-	if start > end {
-		return fail(rel, true, "start_line must be less than or equal to end_line")
-	}
-	original := strings.ReplaceAll(strings.ToValidUTF8(string(raw), "�"), "\r\n", "\n")
-	finalNewline := strings.HasSuffix(original, "\n")
-	lines := strings.Split(original, "\n")
-	if finalNewline {
-		lines = lines[:len(lines)-1]
-	}
-	total := max(len(lines), 1)
-	s, e := int(start), int(end)
-	if s > total || e > total {
-		return fail(rel, true, fmt.Sprintf("line range %d-%d is outside file with %d lines", s, e, total), Field{"totalLines", total})
-	}
-	replacement := ""
-	if v := o["content"]; v != nil {
-		replacement = CoerceText(v)
-	}
-	replacement = strings.ReplaceAll(replacement, "\r\n", "\n")
-	var repl []string
-	if replacement != "" {
-		repl = strings.Split(strings.TrimSuffix(replacement, "\n"), "\n")
-	}
-	lines = append(lines[:s-1:s-1], append(repl, lines[min(e, len(lines)):]...)...)
-	next := strings.Join(lines, "\n")
-	if finalNewline {
-		next += "\n"
-	}
-	if err := writeAtomic(root, dir, rel, []byte(next)); err != nil {
-		return Obj{{"success", false}, {"path", public(rel)}, {"error", msg(err)}}
-	}
-	return Obj{
-		{"success", true}, {"path", public(rel)}, {"startLine", s}, {"endLine", e},
-		{"replacedLines", e - s + 1}, {"insertedLines", len(repl)}, {"totalLines", len(lines)},
-	}
 }
 
 // DirEntry is one row of a directory listing.

@@ -560,7 +560,11 @@ func (c *ComputerAPI) download(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	encoded := result.String("content")
-	content, _ := base64.StdEncoding.DecodeString(encoded)
+	content, err := base64.StdEncoding.DecodeString(encoded)
+	if err != nil {
+		c.sendError(w, &httpError{502, "The computer returned unreadable file content.", ""})
+		return
+	}
 	contentType := result.String("contentType")
 	if contentType == "" {
 		contentType = "application/octet-stream"

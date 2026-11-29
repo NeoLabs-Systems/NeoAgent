@@ -3,13 +3,9 @@ package wiring
 import (
 	"context"
 	"database/sql"
-	"encoding/base64"
 	"errors"
 	"fmt"
-	"io/fs"
-	"net/url"
 	"os"
-	"path/filepath"
 	"slices"
 	"strings"
 
@@ -76,22 +72,14 @@ func (a *App) RunHeadless(ctx context.Context, req HeadlessRequest) (agent.Resul
 	if a.engine == nil {
 		return agent.Result{}, errEngineNotReady
 	}
-	containerized := runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")) != runtime.TerminalHost
-	if containerized {
-		seeded, skipped := a.seedGuestWorkspace(ctx, userID, req.WorkspaceRoot)
-		if len(skipped) > 0 {
-			logf(fmt.Sprintf("[exec] %d file(s) not copied into the guest workspace: %s", len(skipped), strings.Join(skipped[:min(10, len(skipped))], ", ")))
+	if runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")) != runtime.TerminalHost {
+		restore, err := a.lendWorkspace(ctx, userID, req.WorkspaceRoot, logf)
+		if err != nil {
+			return agent.Result{}, err
 		}
-		logf(fmt.Sprintf("[exec] copied %d file(s) from %s into the guest workspace", seeded, req.WorkspaceRoot))
 		// Partial output is what a grader needs most, so it comes back even
 		// when the run fails.
-		defer func() {
-			synced, err := a.syncGuestWorkspaceBack(ctx, userID, req.WorkspaceRoot)
-			if err != nil {
-				logf("[exec] could not sync the guest workspace back: " + err.Error())
-			}
-			logf(fmt.Sprintf("[exec] synced %d file(s) from the guest workspace back to %s", synced, req.WorkspaceRoot))
-		}()
+		defer restore()
 	}
 	return a.engine.Run(ctx, userID, req.Instruction, agent.Options{
 		AgentID: agentID, ConversationID: conversation, DeviceTarget: "cloud", WorkspaceRoot: req.WorkspaceRoot,
@@ -165,99 +153,6 @@ func (a *App) assertModelAvailable(ctx context.Context, userID int64, agentID, s
 		shown = "none"
 	}
 	return fmt.Errorf("Model %s is not available to this account. Available: %s", selection, shown)
-}
-
-// seedExcluded are directories never worth copying into a guest.
-var seedExcluded = map[string]bool{".git": true, "node_modules": true, ".neobench": true, "__pycache__": true}
-
-func (a *App) guestRequest(ctx context.Context, userID int64, method, path string, body any) (*runtime.Object, error) {
-	return a.computer.Manager.RequestComputer(ctx, userKey(userID), method, path, body, "cloud", runtime.RequestOptions{})
-}
-
-// seedGuestWorkspace empties the account's guest workspace (it persists
-// between runs) and copies the host directory in, binary files included.
-func (a *App) seedGuestWorkspace(ctx context.Context, userID int64, root string) (int, []string) {
-	_, _ = a.guestRequest(ctx, userID, "POST", "/exec", map[string]any{"command": "rm -rf /home/neo/workspace/* /home/neo/workspace/.[!.]* 2>/dev/null; true"})
-	var skipped []string
-	seeded := 0
-	_ = filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
-		if err != nil {
-			return nil
-		}
-		name := d.Name()
-		if path != root && strings.HasPrefix(name, ".") {
-			if d.IsDir() {
-				return filepath.SkipDir
-			}
-			return nil
-		}
-		if d.IsDir() {
-			if seedExcluded[name] {
-				return filepath.SkipDir
-			}
-			return nil
-		}
-		if !d.Type().IsRegular() {
-			return nil
-		}
-		rel, _ := filepath.Rel(root, path)
-		rel = filepath.ToSlash(rel)
-		data, err := os.ReadFile(path)
-		if err == nil {
-			_, err = a.guestRequest(ctx, userID, "PUT", "/workspace/files/content", map[string]any{"path": rel, "encoding": "base64", "content": base64.StdEncoding.EncodeToString(data)})
-		}
-		if err != nil {
-			skipped = append(skipped, rel)
-		} else {
-			seeded++
-		}
-		return nil
-	})
-	return seeded, skipped
-}
-
-// syncGuestWorkspaceBack copies the guest workspace's files to the host.
-func (a *App) syncGuestWorkspaceBack(ctx context.Context, userID int64, root string) (int, error) {
-	synced := 0
-	var walk func(dir string) error
-	walk = func(dir string) error {
-		listing, err := a.guestRequest(ctx, userID, "GET", "/workspace/files?path="+url.QueryEscape(dir), nil)
-		if err != nil {
-			return err
-		}
-		var entries []struct{ Path, Type string }
-		listing.Decode("entries", &entries)
-		for _, e := range entries {
-			switch e.Type {
-			case "directory":
-				if err := walk(e.Path); err != nil {
-					return err
-				}
-			case "file":
-				file, err := a.guestRequest(ctx, userID, "GET", "/workspace/files/download?path="+url.QueryEscape(e.Path), nil)
-				if err != nil {
-					continue
-				}
-				data, err := base64.StdEncoding.DecodeString(file.String("content"))
-				if err != nil {
-					continue
-				}
-				dest := filepath.Join(root, filepath.FromSlash(e.Path))
-				if rel, err := filepath.Rel(root, dest); err != nil || strings.HasPrefix(rel, "..") {
-					continue
-				}
-				if err := os.MkdirAll(filepath.Dir(dest), 0o755); err != nil {
-					return err
-				}
-				if err := os.WriteFile(dest, data, 0o644); err != nil {
-					return err
-				}
-				synced++
-			}
-		}
-		return nil
-	}
-	return synced, walk(".")
 }
 
 // Importer is the OpenClaw/Hermes import, reading the installations s finds.
