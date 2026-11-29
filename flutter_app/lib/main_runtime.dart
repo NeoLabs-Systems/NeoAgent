@@ -461,59 +461,67 @@ class _NeoAgentAppState extends State<NeoAgentApp>
               );
             }
             _paintedBrightness = brightness;
-            return Stack(
-              children: <Widget>[
-                if (child != null)
-                  MediaQuery(
-                    data: mediaQuery.copyWith(
-                      platformBrightness: _appBrightness,
+            // Signed-in visitors of the landing page are sent here; offer
+            // the way back.
+            return NeoHomeBanner(
+              ready:
+                  !_desktopAssistantPopupWindowMode &&
+                  !_controller.isBooting &&
+                  _controller.isAuthenticated,
+              child: Stack(
+                children: <Widget>[
+                  if (child != null)
+                    MediaQuery(
+                      data: mediaQuery.copyWith(
+                        platformBrightness: _appBrightness,
+                      ),
+                      child: child,
                     ),
-                    child: child,
-                  ),
-                if (!_desktopAssistantPopupWindowMode &&
-                    _controller.showOfflineBanner)
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 980),
-                            child: _GlobalNetworkBanner(
-                              controller: _controller,
+                  if (!_desktopAssistantPopupWindowMode &&
+                      _controller.showOfflineBanner)
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 980),
+                              child: _GlobalNetworkBanner(
+                                controller: _controller,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                if (!_desktopAssistantPopupWindowMode &&
-                    _webAppUpdateMonitor.isSupported &&
-                    _webAppUpdateMonitor.updateAvailable)
-                  Positioned(
-                    top: _controller.showOfflineBanner ? 84 : 0,
-                    left: 0,
-                    right: 0,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 980),
-                            child: _GlobalWebUpdateBanner(
-                              monitor: _webAppUpdateMonitor,
+                  if (!_desktopAssistantPopupWindowMode &&
+                      _webAppUpdateMonitor.isSupported &&
+                      _webAppUpdateMonitor.updateAvailable)
+                    Positioned(
+                      top: _controller.showOfflineBanner ? 84 : 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 980),
+                              child: _GlobalWebUpdateBanner(
+                                monitor: _webAppUpdateMonitor,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             );
           },
           home: _desktopAssistantPopupWindowMode

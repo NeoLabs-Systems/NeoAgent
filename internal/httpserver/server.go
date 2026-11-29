@@ -12,6 +12,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
+	sitelanding "github.com/NeoLabs-Systems/neolabs-go/landing"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/secheaders"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -64,7 +65,12 @@ func New(d Deps) http.Handler {
 		isAdmin = d.Auth.IsAdmin
 	}
 	mux.HandleFunc("/api/", apiNotFound(isAdmin))
-	mux.Handle("/", landing(d.Config.Landing, d.Telemetry.InjectScript))
+	var landingPage http.Handler = landing(d.Config.Landing, d.Telemetry.InjectScript)
+	if d.Auth != nil {
+		// Signed-in visitors of / go straight to the web app.
+		landingPage = sitelanding.RedirectSignedIn(d.Auth.SignedIn, landingPage)
+	}
+	mux.Handle("/", landingPage)
 
 	var app http.Handler = d.Telemetry.APIUsage("/api/")(mux)
 	if d.Auth != nil {

@@ -38,6 +38,7 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoCredentialFields,
         NeoCredentialField,
         NeoForgotPasswordDialog,
+        NeoHomeBanner,
         NeoQrPolling,
         NeoSettingsCard,
         NeoSettingsGroup,
