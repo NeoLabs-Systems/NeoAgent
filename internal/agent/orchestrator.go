@@ -434,7 +434,9 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		}
 		r.Delivery.Lock()
 		if turn.TerminalAnswer != nil {
-			r.Delivery.LastWordSent = true
+			// A question the turn asked is not in the chat yet: the final
+			// answer delivers it.
+			r.Delivery.LastWordSent = r.Delivery.Question == nil
 		} else if r.Delivery.LastWordSent && !sent {
 			r.Delivery.LastWordSent = false
 		}

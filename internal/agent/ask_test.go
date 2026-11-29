@@ -85,3 +85,41 @@ func TestDeclinedAskLetsTheModelCarryOn(t *testing.T) {
 		t.Fatalf("result = %+v, calls %d", result, len(st.provider.seen))
 	}
 }
+
+type chatSends struct{ sent []SendRequest }
+
+func (c *chatSends) Send(_ context.Context, req SendRequest) (SendResult, error) {
+	c.sent = append(c.sent, req)
+	return SendResult{Success: true, PlatformMessageID: "m1"}, nil
+}
+func (c *chatSends) SendTyping(context.Context, int64, string, string, string) {}
+func (c *chatSends) Normalize(_, content string) string                        { return content }
+func (c *chatSends) NormalizeInterim(_, content string) string                 { return content }
+func (c *chatSends) Split(_, content string) []string                          { return []string{content} }
+func (c *chatSends) Guide(string) string                                       { return "" }
+
+func TestAskingInAChatSendsTheQuestion(t *testing.T) {
+	surfaces := &fakeSurfaces{}
+	st := askingStack(t, surfaces,
+		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c1", "ask_user", map[string]any{"components": []any{}})}},
+	)
+	chat := &chatSends{}
+	st.engine.deps.Messaging = chat
+	result, err := st.engine.Run(context.Background(), 1, "Book a table", Options{RunID: "run-chat-ask", TriggerSource: "messaging",
+		Source: "telegram", ChatID: "42"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Status != "completed" {
+		t.Fatalf("result = %+v", result)
+	}
+	var question *SendRequest
+	for i := range chat.sent {
+		if chat.sent[i].Surface != nil {
+			question = &chat.sent[i]
+		}
+	}
+	if question == nil || question.Content != "Which table?" || question.ChatID != "42" || question.Surface.ID != surfaces.asked[0].Surface.ID {
+		t.Fatalf("the question never reached the chat: %+v", chat.sent)
+	}
+}
