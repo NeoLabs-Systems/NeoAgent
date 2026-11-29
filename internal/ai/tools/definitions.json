@@ -2138,6 +2138,50 @@
    }
   },
   {
+   "name": "ask_user",
+   "selection": "always",
+   "resultShape": "status",
+   "group": "messaging",
+   "stepType": "note",
+   "access": "write",
+   "sideEffect": "message",
+   "stateScope": "messages",
+   "latencyClass": "remote",
+   "untrusted": false,
+   "endsTurn": true,
+   "capabilities": [
+    "question",
+    "choice",
+    "confirm",
+    "form",
+    "ask"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "description": "Ask the user something you cannot settle yourself, as a small UI they answer with a tap. Ask only when the answer changes what you do and the request, the conversation, memory or a safe default cannot tell you; otherwise act and say what you assumed. Never ask permission for what was asked. Fill each input in with what you would choose (dataModel), or mark the button you would press \"variant\": \"primary\", so the user can just confirm. Asking ends your turn; the answer comes as the user's next message.\n\nThe UI is an A2UI v1.0 surface: a flat list of components, each with an id and a component type; the one with id \"root\" is shown, children are named by id, inputs are bound to dataModel with {\"@path\": \"/key\"}, and a Button with \"action\": {\"event\": {\"name\": ..., \"context\": {...}}} sends the answer. Keep it to one question: Text, then one input with a Button, or a few Buttons. Where no renderer runs, a single choice becomes buttons or a poll and anything else plain text answered by writing.\n\nComponents (* required):\n{{a2ui.catalog}}",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "components": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "The surface's components, flat, one of them with id \"root\"."
+     },
+     "dataModel": {
+      "type": "object",
+      "description": "Initial values the inputs are bound to: your own choice, ready to confirm."
+     }
+    },
+    "required": [
+     "components"
+    ]
+   },
+   "availableWhen": true
+  },
+  {
    "name": "send_interim_update",
    "selection": "always",
    "resultShape": "interim",
@@ -2156,7 +2200,7 @@
    "policy": {
     "safe": true
    },
-   "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress, a blocker, or a question you need answered. Never for internal monologue, self-checks, tool bookkeeping, or \"nothing happened\" status.",
+   "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress or a blocker; ask a question with ask_user. Never for internal monologue, self-checks, tool bookkeeping, or \"nothing happened\" status.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -2169,14 +2213,9 @@
       "enum": [
        "ack",
        "progress",
-       "question",
        "blocker"
       ],
-      "description": "ack, progress, question, or blocker"
-     },
-     "expects_reply": {
-      "type": "boolean",
-      "description": "Set true only when the current run should pause for the user to answer."
+      "description": "ack, progress, or blocker"
      },
      "defer_follow_up": {
       "type": "boolean",

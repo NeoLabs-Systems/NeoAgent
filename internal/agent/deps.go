@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
@@ -71,10 +72,13 @@ type Agents interface {
 
 // SendRequest is a message for a chat platform.
 type SendRequest struct {
-	UserID              int64
-	AgentID             string
-	Platform, ChatID    string
-	Content             string
+	UserID           int64
+	AgentID          string
+	Platform, ChatID string
+	Content          string
+	// Surface is a question to put in the chat as an interaction; Content is
+	// its text.
+	Surface             *a2ui.Surface
 	MediaPath           string
 	RunID               string
 	IdempotencyKey      string
@@ -187,6 +191,7 @@ type Deps struct {
 	// Optional collaborators.
 	Messaging     Messaging
 	Voice         Voice
+	Surfaces      Surfaces
 	Artifacts     Artifacts
 	Integrations  Integrations
 	Extras        PromptExtras

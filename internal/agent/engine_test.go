@@ -119,14 +119,20 @@ func (fakeTools) External(context.Context, int64, string) []tools.Definition { r
 type fakeBackend struct {
 	calls []string
 	mu    sync.Mutex
+	// handle answers calls by tool name in place of the default result.
+	handle map[string]func(ctx context.Context, s *ai.Session, call ai.Call) (any, error)
 }
 
 func (b *fakeBackend) Execute(ctx context.Context, s *ai.Session, call ai.Call, stepID string) (any, error) {
 	b.mu.Lock()
 	b.calls = append(b.calls, call.Name)
+	handle := b.handle[call.Name]
 	b.mu.Unlock()
 	if ctx.Err() != nil {
 		return nil, ctx.Err()
+	}
+	if handle != nil {
+		return handle(ctx, s, call)
 	}
 	return map[string]any{"thought": "noted", "ok": true}, nil
 }

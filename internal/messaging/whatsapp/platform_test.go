@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -65,8 +66,8 @@ func (f *fakeClient) Disconnect()                  {}
 func (f *fakeClient) Logout(context.Context) error { f.paired = false; return nil }
 func (f *fakeClient) Own() (types.JID, types.JID)  { return f.jid, f.lid }
 func (f *fakeClient) Close() error                 { f.closed = true; return nil }
-func (f *fakeClient) BuildPoll(name string, o []string) *waE2E.Message {
-	return &waE2E.Message{PollCreationMessage: &waE2E.PollCreationMessage{Name: proto.String(name)}}
+func (f *fakeClient) BuildPoll(name string, o []string, selectable int) *waE2E.Message {
+	return &waE2E.Message{PollCreationMessage: &waE2E.PollCreationMessage{Name: proto.String(name), SelectableOptionsCount: proto.Uint32(uint32(selectable))}}
 }
 func (f *fakeClient) BuildReaction(chat, sender types.JID, id, emoji string) *waE2E.Message {
 	return &waE2E.Message{ReactionMessage: &waE2E.ReactionMessage{Key: &waCommon.MessageKey{ID: proto.String(id)}, Text: proto.String(emoji)}}
@@ -117,7 +118,7 @@ type recorder struct {
 	mu            sync.Mutex
 	messages      []messaging.Inbound
 	reactions     []messaging.Reaction
-	approvals     []messaging.ApprovalResponse
+	answers       []messaging.InteractionResponse
 	blocked       []messaging.BlockedSender
 	disconnected  []messaging.Disconnect
 	qrs           []string
@@ -146,9 +147,9 @@ func (r *recorder) BlockedSender(b messaging.BlockedSender) {
 	r.blocked = append(r.blocked, b)
 	r.mu.Unlock()
 }
-func (r *recorder) ApprovalResponse(a messaging.ApprovalResponse) {
+func (r *recorder) InteractionResponse(a messaging.InteractionResponse) {
 	r.mu.Lock()
-	r.approvals = append(r.approvals, a)
+	r.answers = append(r.answers, a)
 	r.mu.Unlock()
 }
 func (r *recorder) Reaction(x messaging.Reaction) {
@@ -563,89 +564,126 @@ func TestGroupMembershipSkipsOwnAccount(t *testing.T) {
 	}
 }
 
-// --- approvals ---------------------------------------------------------------------------
+// --- polls ---------------------------------------------------------------------------
 
-func TestApprovalPollVote(t *testing.T) {
+func twoOptions(prompt string) messaging.Interaction {
+	return messaging.Interaction{Body: []messaging.Block{{Text: prompt}}, Options: []messaging.InteractionOption{
+		{ID: "allow", Label: "Allow"}, {ID: "deny", Label: "Deny"}}}
+}
+
+func TestPollVote(t *testing.T) {
 	r := newRig(t, rigOptions{policy: allowDirect("4912345")})
-	prompt := messaging.ApprovalPrompt{Text: "Allow?", Options: []messaging.ApprovalOption{
-		{ID: "allow", Label: "✅ Allow", Decision: "approved", Scope: "once"},
-		{ID: "deny", Label: "🚫 Deny", Decision: "denied", Scope: "once"},
-	}}
-	ref, err := r.p.SendApprovalPrompt(context.Background(), "4912345@s.whatsapp.net", prompt)
-	if err != nil || ref.PromptID == "" {
+	in := messaging.Interaction{Body: []messaging.Block{{Text: "Allow?"}}, Options: []messaging.InteractionOption{
+		{ID: "allow", Label: "✅ Allow"}, {ID: "deny", Label: "🚫 Deny"}}}
+	ref, err := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", in)
+	if err != nil || ref.MessageID == "" {
 		t.Fatalf("%+v %v", ref, err)
 	}
 	poll := r.cl.sent[0].msg.GetPollCreationMessage()
-	if poll.GetName() != "Allow?" {
+	if poll.GetName() != "Allow?" || poll.GetSelectableOptionsCount() != 1 {
 		t.Fatalf("poll %v", poll)
 	}
 	vote := func(from string) *events.Message {
 		return dm(from, "VOTE-"+from, &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{
-			PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.PromptID)}}})
+			PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.MessageID)}}})
 	}
 	hash := sha256.Sum256([]byte("🚫 Deny"))
 	r.cl.votes = [][]byte{hash[:]}
 	r.cl.handler(vote("4912345"))
-	if len(r.ev.approvals) != 1 {
-		t.Fatalf("approvals %d", len(r.ev.approvals))
+	if len(r.ev.answers) != 1 {
+		t.Fatalf("approvals %d", len(r.ev.answers))
 	}
-	a := r.ev.approvals[0]
-	if a.ChoiceID != "deny" || a.PromptID != ref.PromptID || a.ChatID != "4912345@s.whatsapp.net" || a.Actor.Sender != "4912345@s.whatsapp.net" || a.Actor.IsAccountHolder {
+	a := r.ev.answers[0]
+	if strings.Join(a.Choices, ",") != "deny" || a.MessageID != ref.MessageID || a.Pending || a.ChatID != "4912345@s.whatsapp.net" || a.Actor.Sender != "4912345@s.whatsapp.net" || a.Actor.IsAccountHolder {
 		t.Fatalf("%+v", a)
 	}
 	r.cl.votes = nil // vote taken back
 	r.cl.handler(vote("4912345"))
 	r.cl.voteErr = errors.New("cannot decrypt")
 	r.cl.handler(vote("4912345"))
-	if len(r.ev.approvals) != 1 || len(r.ev.messages) != 0 {
+	if len(r.ev.answers) != 1 || len(r.ev.messages) != 0 {
 		t.Fatal("withdrawn or unreadable votes must not answer")
 	}
 
-	if err := r.p.DeleteApprovalPrompt(context.Background(), "4912345@s.whatsapp.net", ref.PromptID); err != nil {
+	if err := r.p.DeleteInteraction(context.Background(), "4912345@s.whatsapp.net", ref); err != nil {
 		t.Fatal(err)
 	}
-	if got := r.cl.sent[len(r.cl.sent)-1].msg.GetProtocolMessage().GetKey().GetID(); got != ref.PromptID {
+	if got := r.cl.sent[len(r.cl.sent)-1].msg.GetProtocolMessage().GetKey().GetID(); got != ref.MessageID {
 		t.Fatalf("revoked %q", got)
 	}
 	r.cl.votes, r.cl.voteErr = [][]byte{hash[:]}, nil
 	r.cl.handler(vote("4912345"))
-	if len(r.ev.approvals) != 1 {
-		t.Fatal("a deleted prompt is no longer answerable")
+	if len(r.ev.answers) != 1 {
+		t.Fatal("a deleted poll is no longer answerable")
 	}
 }
 
-func TestSelfChatApprovalOnlyFromTheOwnersOwnChat(t *testing.T) {
+func TestPollForSeveralAnswersIsPending(t *testing.T) {
+	r := newRig(t, rigOptions{policy: allowDirect("4912345")})
+	in := messaging.Interaction{Body: []messaging.Block{{Text: "Which days?"}}, Multi: true, Options: []messaging.InteractionOption{
+		{ID: "0", Label: "Mon"}, {ID: "1", Label: "Tue"}, {ID: "2", Label: "Wed"}}}
+	ref, _ := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", in)
+	if n := r.cl.sent[0].msg.GetPollCreationMessage().GetSelectableOptionsCount(); n != 0 {
+		t.Fatalf("selectable %d", n)
+	}
+	mon, wed := sha256.Sum256([]byte("Mon")), sha256.Sum256([]byte("Wed"))
+	r.cl.votes = [][]byte{mon[:], wed[:]}
+	r.cl.handler(dm("4912345", "V", &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{
+		PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.MessageID)}}}))
+	if len(r.ev.answers) != 1 || !r.ev.answers[0].Pending || strings.Join(r.ev.answers[0].Choices, ",") != "0,2" {
+		t.Fatalf("%+v", r.ev.answers)
+	}
+}
+
+func TestLongPromptGoesBeforeThePoll(t *testing.T) {
+	r := newRig(t, rigOptions{policy: allowDirect("4912345")})
+	long := strings.Repeat("word ", 80)
+	in := twoOptions(long)
+	in.Title = "Pick one"
+	ref, err := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", in)
+	if err != nil || len(r.cl.sent) != 2 || !strings.Contains(ref.MessageID, ",") {
+		t.Fatalf("%+v %v %d", ref, err, len(r.cl.sent))
+	}
+	if r.cl.sent[1].msg.GetPollCreationMessage().GetName() != "Pick one" {
+		t.Fatalf("poll %v", r.cl.sent[1].msg)
+	}
+	if err := r.p.DeleteInteraction(context.Background(), "4912345@s.whatsapp.net", ref); err != nil || len(r.cl.sent) != 4 {
+		t.Fatalf("both messages are revoked: %v %d", err, len(r.cl.sent))
+	}
+}
+
+func TestSelfChatVoteOnlyFromTheOwnersOwnChat(t *testing.T) {
 	r := newRig(t, rigOptions{selfChat: true})
-	ref, _ := r.p.SendApprovalPrompt(context.Background(), "491111@s.whatsapp.net", messaging.ApprovalPrompt{Text: "?", Options: []messaging.ApprovalOption{{ID: "allow", Label: "Allow"}}})
+	ref, _ := r.p.SendInteraction(context.Background(), "491111@s.whatsapp.net", twoOptions("?"))
 	hash := sha256.Sum256([]byte("Allow"))
 	r.cl.votes = [][]byte{hash[:]}
 	vote := func(chat string, fromMe bool) *events.Message {
-		e := dm("491111", "V", &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.PromptID)}}})
+		e := dm("491111", "V", &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.MessageID)}}})
 		e.Info.Chat = types.NewJID(chat, types.DefaultUserServer)
 		e.Info.IsFromMe = fromMe
 		return e
 	}
 	r.cl.handler(vote("4912345", true))
 	r.cl.handler(vote("491111", false))
-	if len(r.ev.approvals) != 0 {
+	if len(r.ev.answers) != 0 {
 		t.Fatal("answered from the wrong place")
 	}
 	r.cl.handler(vote("491111", true))
-	if len(r.ev.approvals) != 1 || !r.ev.approvals[0].Actor.IsAccountHolder || r.ev.approvals[0].Actor.Metadata["selfChat"] != true {
-		t.Fatalf("%+v", r.ev.approvals)
+	if len(r.ev.answers) != 1 || !r.ev.answers[0].Actor.IsAccountHolder || r.ev.answers[0].Actor.Metadata["selfChat"] != true {
+		t.Fatalf("%+v", r.ev.answers)
 	}
 }
 
 func TestGatedAccountIgnoresAccountHolderVotes(t *testing.T) {
 	gate := func(messaging.AccessContext) messaging.AccessDecision { return messaging.AccessDecision{Allowed: true} }
 	r := newRig(t, rigOptions{gate: gate})
-	ref, _ := r.p.SendApprovalPrompt(context.Background(), "4912345@s.whatsapp.net", messaging.ApprovalPrompt{Text: "?", Options: []messaging.ApprovalOption{{ID: "allow", Label: "Allow"}}})
+	ref, _ := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", twoOptions("?"))
 	hash := sha256.Sum256([]byte("Allow"))
 	r.cl.votes = [][]byte{hash[:]}
-	e := dm("4912345", "V", &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.PromptID)}}})
+	e := dm("4912345", "V", &waE2E.Message{PollUpdateMessage: &waE2E.PollUpdateMessage{PollCreationMessageKey: &waCommon.MessageKey{ID: proto.String(ref.MessageID)}}})
 	e.Info.IsFromMe = true
 	r.cl.handler(e)
-	if len(r.ev.approvals) != 0 {
+	if len(r.ev.answers) != 0 {
 		t.Fatal("the shared account's holder is not the linked user")
 	}
 }

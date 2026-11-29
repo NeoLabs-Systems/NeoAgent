@@ -5250,6 +5250,36 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  /// Answers a question the agent asked as an A2UI surface. The server words
+  /// the answer from the surface and starts the next run with it.
+  void answerSurface(
+    Map<String, dynamic> message,
+    Map<String, dynamic>? dataModel,
+  ) {
+    final socket = _socket;
+    if (socket == null || !socketConnected) return;
+    final canSteerLiveRun = hasLiveRun;
+    if (isSendingMessage && !canSteerLiveRun) return;
+    final action = _jsonMap(message['action']);
+    final task = (action['userMessage'] ?? action['name'])?.toString() ?? '';
+    errorMessage = null;
+    if (!canSteerLiveRun) {
+      isSendingMessage = true;
+      toolEvents = const <ToolEventItem>[];
+      streamingAssistant = '';
+      activeRun = ActiveRunState.pending(task);
+    }
+    socket.emit('agent:run', <String, dynamic>{
+      'task': task,
+      'agentId': _scopedAgentId,
+      'options': <String, dynamic>{
+        'agentId': _scopedAgentId,
+        'a2ui': <String, dynamic>{'message': message, 'dataModel': dataModel},
+      },
+    });
+    notifyListeners();
+  }
+
   /// Merges [patch] into this agent's behavior config and saves it. The change
   /// shows at once; a failed save restores the previous config.
   Future<void> updateBehaviorConfig(Map<String, dynamic> patch) async {
@@ -8859,6 +8889,25 @@ class NeoAgentController extends ChangeNotifier {
         notifyListeners();
       }
     });
+    socket.on('a2ui:resolved', (dynamic data) {
+      final payload = _jsonMap(data);
+      final surfaceId = payload['surfaceId']?.toString() ?? '';
+      final index = surfaceId.isEmpty
+          ? -1
+          : chatMessages.indexWhere((e) => e.a2uiSurfaceId == surfaceId);
+      if (index < 0) return;
+      final entry = chatMessages[index];
+      final state = _jsonMap(payload['state']);
+      chatMessages = <ChatEntry>[...chatMessages]
+        ..[index] = entry.withMetadata(<String, dynamic>{'a2uiState': state});
+      // An answer given in the app is the person's next message here; one
+      // given in a chat arrives with that chat's messages.
+      final answer = state['answer']?.toString() ?? '';
+      if (state['status'] == 'answered' && entry.platformTag == null) {
+        _appendUserChatMessage(answer, platform: 'flutter');
+      }
+      notifyListeners();
+    });
     socket.on('run:steer_queued', (dynamic data) {
       final payload = _jsonMap(data);
       final runId = payload['runId']?.toString() ?? '';
@@ -9009,12 +9058,12 @@ class NeoAgentController extends ChangeNotifier {
       }
       final content = payload['content']?.toString().trim() ?? '';
       if (content.isNotEmpty) {
-        final schema = payload['schema'];
+        final surface = payload['a2ui'];
         _appendAssistantChatMessage(
           content,
           platform: 'web',
-          metadata: schema != null
-              ? <String, dynamic>{'schema': schema}
+          metadata: surface is Map
+              ? <String, dynamic>{'a2ui': _jsonMap(surface)}
               : const <String, dynamic>{},
         );
       }

@@ -91,10 +91,9 @@ func Factory(deps Deps) messaging.Factory {
 		}
 		return &Platform{
 			deps: deps, token: token, userID: cfg.UserID, ev: ev, log: log,
-			guard:     messaging.NewAccessGuard(name, cfg, ev),
-			status:    messaging.StatusDisconnected,
-			approvals: map[string][]messaging.ApprovalOption{},
-			dms:       map[string]string{},
+			guard:  messaging.NewAccessGuard(name, cfg, ev),
+			status: messaging.StatusDisconnected,
+			dms:    map[string]string{},
 		}, nil
 	}
 }
@@ -108,12 +107,11 @@ type Platform struct {
 	log    *slog.Logger
 	guard  *messaging.AccessGuard
 
-	mu        sync.Mutex
-	status    string
-	session   *discordgo.Session
-	botUser   *discordgo.User
-	approvals map[string][]messaging.ApprovalOption // open prompts: message id -> options
-	dms       map[string]string                     // user id -> DM channel id
+	mu      sync.Mutex
+	status  string
+	session *discordgo.Session
+	botUser *discordgo.User
+	dms     map[string]string // user id -> DM channel id
 }
 
 func (p *Platform) Status() string {
@@ -189,6 +187,7 @@ func (p *Platform) newSession(memberEvents bool) (*discordgo.Session, error) {
 	s.ShouldReconnectOnError = false
 	s.AddHandler(p.onMessage)
 	s.AddHandler(p.onReaction)
+	s.AddHandler(p.onComponent)
 	s.AddHandler(func(s *discordgo.Session, e *discordgo.GuildMemberAdd) { p.onMembership(s, "member_joined", e.Member) })
 	s.AddHandler(func(s *discordgo.Session, e *discordgo.GuildMemberRemove) { p.onMembership(s, "member_left", e.Member) })
 	s.AddHandler(p.onDisconnect)

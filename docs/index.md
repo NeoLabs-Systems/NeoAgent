@@ -49,6 +49,7 @@ Run it on a machine you administer, start with restricted tool permissions, and 
 | [Agent run lifecycle](agent-run-lifecycle.md) | What happens from message to final reply |
 | [Memory architecture](memory-architecture.md) | Storage, retrieval, consolidation |
 | [Runtime and tools](runtime-and-tools.md) | Tool registry and the cloud computer |
+| [Questions](questions.md) | How the agent asks: A2UI surfaces, chat polls and buttons |
 | [Automation architecture](automation-architecture.md) | Trigger adapters and task runs |
 | [Integrations architecture](integrations-architecture.md) | Providers, OAuth, connections |
 | [Clients and devices](clients-and-devices.md) | App, desktop, launcher, wearable |

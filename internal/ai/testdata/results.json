@@ -823,7 +823,7 @@
    },
    "limits": {},
    "retain": false,
-   "expected": "{\"tool\":\"send_interim_update\",\"status\":\"ok\",\"kind\":\"progress\",\"expectsReply\":false,\"message\":\"working\"}"
+   "expected": "{\"tool\":\"send_interim_update\",\"status\":\"ok\",\"kind\":\"progress\",\"message\":\"working\"}"
   },
   {
    "tool": "send_interim_update",
@@ -837,7 +837,7 @@
    },
    "limits": {},
    "retain": false,
-   "expected": "{\"tool\":\"send_interim_update\",\"status\":\"skipped\",\"kind\":\"ack\",\"expectsReply\":false,\"message\":\"working\"}"
+   "expected": "{\"tool\":\"send_interim_update\",\"status\":\"skipped\",\"kind\":\"ack\",\"message\":\"working\"}"
   },
   {
    "tool": "memory_save",

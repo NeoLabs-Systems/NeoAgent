@@ -510,7 +510,7 @@ func (e *sharedEvents) Message(in Inbound) {
 	}
 	meta["sharedConnection"] = true
 	in.Metadata = meta
-	e.s.m.ingest(link.UserID, link.AgentID, e.entry.platform, in)
+	e.s.m.Ingest(link.UserID, link.AgentID, e.entry.platform, in)
 }
 
 func (e *sharedEvents) QR(code string) {
@@ -587,7 +587,7 @@ func (e *sharedEvents) Error(info ErrorInfo) {
 // BlockedSender: a gate's refusals stay quiet.
 func (e *sharedEvents) BlockedSender(BlockedSender) {}
 
-func (e *sharedEvents) ApprovalResponse(r ApprovalResponse) {
+func (e *sharedEvents) InteractionResponse(r InteractionResponse) {
 	if !e.live() {
 		return
 	}
@@ -595,9 +595,7 @@ func (e *sharedEvents) ApprovalResponse(r ApprovalResponse) {
 	if err != nil || link == nil {
 		return
 	}
-	if h := e.s.m.approvalHandler(); h != nil {
-		h.HandleResponse(link.UserID, link.AgentID, r)
-	}
+	e.s.m.handleResponse(link.UserID, link.AgentID, r)
 }
 
 func (e *sharedEvents) Reaction(r Reaction) {

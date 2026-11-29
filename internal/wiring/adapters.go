@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"time"
 
@@ -32,6 +33,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/sharedmessaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
+	"github.com/NeoLabs-Systems/neoagent/internal/surfaces"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/timeline"
@@ -386,6 +388,22 @@ type socketServices struct {
 	mcp          *mcpserver.Manager
 	integrations *integrations.Manager
 	settings     *settings.Store
+	// surfaces is set once the engine is wired.
+	surfaces *surfaces.Service
+}
+
+func (s *socketServices) AnswerSurface(ctx context.Context, userID int64, message any, dataModel map[string]any) (string, map[string]any, error) {
+	if s.surfaces == nil {
+		return "", nil, errors.New("questions are not available yet")
+	}
+	answered, err := s.surfaces.Answer(ctx, userID, message, dataModel)
+	return answered.Text, answered.Metadata, err
+}
+
+func (s *socketServices) PassOverSurfaces(ctx context.Context, userID int64, agentID, conversationID string) {
+	if s.surfaces != nil {
+		s.surfaces.PassOver(ctx, userID, agentID, conversationID)
+	}
 }
 
 func (s *socketServices) ErrorMessageForUser(userID int64, err error) string {
@@ -578,7 +596,11 @@ func (s *socketServices) StoreWebReply(userID int64, agentID, conversationID str
 	if !ok || raw["status"] != "completed" || result.Content == "" {
 		return nil
 	}
-	metadata, err := json.Marshal(map[string]any{"tokens": result.TotalTokens, "platform": "web"})
+	meta := map[string]any{"tokens": result.TotalTokens, "platform": "web"}
+	if surface := raw["a2ui"]; surface != nil {
+		meta["a2ui"] = surface
+	}
+	metadata, err := json.Marshal(meta)
 	if err != nil {
 		return err
 	}

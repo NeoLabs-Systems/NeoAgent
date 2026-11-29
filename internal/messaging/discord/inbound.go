@@ -336,7 +336,7 @@ func (p *Platform) downloadAudio(m *discordgo.Message, a *discordgo.MessageAttac
 }
 
 // onReaction records a reaction as context (direct messages only, access
-// checked quietly) or, on an approval prompt, as the owner's answer.
+// checked quietly).
 func (p *Platform) onReaction(s *discordgo.Session, r *discordgo.MessageReactionAdd) {
 	_, bot := p.current()
 	if bot != nil && r.UserID == bot.ID {
@@ -355,15 +355,7 @@ func (p *Platform) onReaction(s *discordgo.Session, r *discordgo.MessageReaction
 	if user.Bot {
 		return
 	}
-	p.mu.Lock()
-	options, isApproval := p.approvals[r.MessageID]
-	p.mu.Unlock()
-	isDM := p.isDirect(s, r.GuildID, r.ChannelID)
-	if isApproval {
-		p.answerApproval(s, r, user, options, isDM)
-		return
-	}
-	if !isDM {
+	if !p.isDirect(s, r.GuildID, r.ChannelID) {
 		return
 	}
 	access := p.guard.Evaluate(messaging.AccessContext{
@@ -376,30 +368,6 @@ func (p *Platform) onReaction(s *discordgo.Session, r *discordgo.MessageReaction
 		Platform: name, ChatID: dmPrefix + user.ID, Sender: user.ID,
 		SenderName: first(user.GlobalName, user.Username, user.ID), TargetMessageID: r.MessageID,
 		Emoji: r.Emoji.MessageFormat(), Timestamp: isoTime(time.Now()),
-	})
-}
-
-func (p *Platform) answerApproval(s *discordgo.Session, r *discordgo.MessageReactionAdd, user *discordgo.User, options []messaging.ApprovalOption, isDM bool) {
-	i := slices.IndexFunc(options, func(o messaging.ApprovalOption) bool { return o.Emoji == r.Emoji.Name })
-	if i < 0 {
-		return
-	}
-	chatID := r.ChannelID
-	actor := messaging.Actor{Sender: user.ID, SenderName: first(user.GlobalName, user.Username, user.ID), IsGroup: !isDM}
-	if isDM {
-		chatID = dmPrefix + user.ID
-	} else {
-		member := r.Member
-		if member == nil {
-			member, _ = s.GuildMember(r.GuildID, user.ID)
-		}
-		actor.GroupID = r.ChannelID
-		actor.ChannelID = r.ChannelID
-		actor.GuildID = r.GuildID
-		actor.RoleIDs = roleIDs(member)
-	}
-	p.ev.ApprovalResponse(messaging.ApprovalResponse{
-		Platform: name, ChatID: chatID, PromptID: r.MessageID, ChoiceID: options[i].ID, Actor: actor,
 	})
 }
 

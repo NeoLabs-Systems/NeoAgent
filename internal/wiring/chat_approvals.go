@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
-	"strings"
 	"sync"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
@@ -13,16 +12,18 @@ import (
 )
 
 // Always understood, on top of the words the prompt offers in the owner's language.
-var approvalReplyWords = map[string]string{"allow": "allow", "always": "always", "allow always": "always", "deny": "deny", "disallow": "deny"}
+var approvalReplyWords = map[string][]string{"allow": {"allow"}, "always": {"always", "allow always"}, "deny": {"deny", "disallow"}}
 
 // Public threads are read by anyone, so a call is never put up for a vote there.
 var noPromptPlatforms = map[string]bool{"github": true}
 
 type chatPrompt struct {
-	approvalID, agentID, platform, chatID, promptID string
-	userID                                          int64
-	options                                         []security.Option
-	timedOutNotice                                  string
+	approvalID, agentID, platform, chatID string
+	ref                                   messaging.InteractionRef
+	userID                                int64
+	options                               []security.Option
+	interaction                           messaging.Interaction
+	timedOutNotice                        string
 }
 
 // chatApprovals puts approvals up in the chat a run came from and takes the
@@ -37,6 +38,8 @@ type chatApprovals struct {
 	mu      sync.Mutex
 	prompts map[string]*chatPrompt
 }
+
+var _ messaging.InteractionHandler = (*chatApprovals)(nil)
 
 func newChatApprovals(mgr *messaging.Manager, gate *security.Gate, inbound *inboundHandler, log *slog.Logger) *chatApprovals {
 	if log == nil {
@@ -81,27 +84,26 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 		// What a group sees stops at what is being asked: the details may be the owner's.
 		detail, reason = "", ""
 	}
-	lines := []string{"🔐 " + copy.Title, "", copy.Action}
+	body := []messaging.Block{{Kind: messaging.BlockText, Text: copy.Action}}
 	if detail != "" {
-		lines = append(lines, detail)
+		body = append(body, messaging.Block{Kind: messaging.BlockCode, Text: detail})
 	}
 	if reason != "" {
-		lines = append(lines, reason)
+		body = append(body, messaging.Block{Kind: messaging.BlockQuote, Text: reason})
 	}
+	body = append(body, messaging.Block{Kind: messaging.BlockNote, Text: security.TimeLimitNote(copy.Language, int(o.Timeout.Minutes()+0.5))})
 	options := security.Options(copy.Language)
-	promptOptions := make([]messaging.ApprovalOption, len(options))
-	for i, op := range options {
-		promptOptions[i] = messaging.ApprovalOption{ID: op.ID, Label: op.Label, Word: op.Word, Emoji: op.Emoji, Decision: op.Decision, Scope: op.Scope}
+	in := messaging.Interaction{Title: "🔐 " + copy.Title, Body: body, TypedHint: security.ReplyHint(copy.Language)}
+	for _, op := range options {
+		in.Options = append(in.Options, messaging.InteractionOption{ID: op.ID, Label: op.Label, Emoji: op.Emoji,
+			Words: append([]string{op.Word}, approvalReplyWords[op.ID]...)})
 	}
-	prompt := messaging.ApprovalPrompt{Title: copy.Title, Action: copy.Action, Detail: detail, Reason: reason,
-		Note: security.TimeLimitNote(copy.Language, int(o.Timeout.Minutes()+0.5)), Text: strings.Join(lines, "\n"),
-		ReplyHint: security.ReplyHint(copy.Language), Options: promptOptions}
 	entry := &chatPrompt{approvalID: o.ApprovalID, userID: o.UserID, agentID: c.mgr.ResolveAgent(ctx, o.UserID, o.AgentID), platform: origin.Platform,
-		chatID: origin.ChatID, options: options, timedOutNotice: security.TimedOutNotice(copy.Language, copy.Action)}
+		chatID: origin.ChatID, options: options, interaction: in, timedOutNotice: security.TimedOutNotice(copy.Language, copy.Action)}
 	c.mu.Lock()
 	c.prompts[o.ApprovalID] = entry
 	c.mu.Unlock()
-	promptID, err := c.mgr.SendApprovalPrompt(ctx, o.UserID, o.AgentID, origin.Platform, origin.ChatID, prompt)
+	ref, err := c.mgr.SendInteraction(ctx, o.UserID, o.AgentID, origin.Platform, origin.ChatID, in)
 	if err != nil {
 		c.log.Warn("Could not ask for approval in chat", "platform", origin.Platform, "error", err)
 		c.mu.Lock()
@@ -110,7 +112,7 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 		return
 	}
 	c.mu.Lock()
-	entry.promptID = promptID
+	entry.ref = ref
 	c.mu.Unlock()
 	// The app can answer while the prompt is on its way.
 	if !c.gate.IsPending(o.ApprovalID) {
@@ -126,7 +128,7 @@ func (c *chatApprovals) Withdraw(approvalID string, timedOut bool) {
 	if entry == nil {
 		return
 	}
-	if entry.promptID != "" {
+	if entry.ref.MessageID != "" {
 		c.remove(entry)
 	}
 	if timedOut {
@@ -143,7 +145,7 @@ func (c *chatApprovals) remove(entry *chatPrompt) {
 	delete(c.prompts, entry.approvalID)
 	c.mu.Unlock()
 	go func() {
-		if err := c.mgr.DeleteApprovalPrompt(context.Background(), entry.userID, entry.agentID, entry.platform, entry.chatID, entry.promptID); err != nil {
+		if err := c.mgr.DeleteInteraction(context.Background(), entry.userID, entry.agentID, entry.platform, entry.chatID, entry.ref); err != nil {
 			c.log.Warn("Could not remove an approval prompt", "error", err)
 		}
 	}()
@@ -178,45 +180,36 @@ func (c *chatApprovals) decide(entry *chatPrompt, choiceID string, actor messagi
 	return c.gate.Decide(context.Background(), entry.approvalID, entry.userID, option.Decision, option.Scope) != nil
 }
 
-func (c *chatApprovals) HandleResponse(userID int64, agentID string, r messaging.ApprovalResponse) bool {
+func (c *chatApprovals) find(userID int64, agentID, platform, chatID string, match func(*chatPrompt) bool) *chatPrompt {
 	c.mu.Lock()
-	var entry *chatPrompt
+	defer c.mu.Unlock()
 	for _, p := range c.prompts {
-		if p.platform == r.Platform && p.chatID == r.ChatID && p.promptID == r.PromptID && p.userID == userID && p.agentID == agentID {
-			entry = p
+		if p.platform == platform && p.chatID == chatID && p.userID == userID && p.agentID == agentID && match(p) {
+			return p
 		}
 	}
-	c.mu.Unlock()
-	return entry != nil && c.decide(entry, r.ChoiceID, r.Actor, "")
+	return nil
 }
 
-func (c *chatApprovals) HandleInboundText(userID int64, agentID string, in messaging.Inbound, platform string) bool {
-	c.mu.Lock()
-	var entry *chatPrompt
-	for _, p := range c.prompts {
-		if p.platform == platform && p.chatID == in.ChatID && p.userID == userID && p.agentID == agentID {
-			entry = p
-		}
+func (c *chatApprovals) HandleResponse(userID int64, agentID string, r messaging.InteractionResponse) bool {
+	entry := c.find(userID, agentID, r.Platform, r.ChatID, func(p *chatPrompt) bool { return p.ref.MessageID == r.MessageID })
+	if entry == nil || len(r.Choices) != 1 {
+		return entry != nil
 	}
-	c.mu.Unlock()
+	c.decide(entry, r.Choices[0], r.Actor, "")
+	return true
+}
+
+func (c *chatApprovals) HandleInbound(userID int64, agentID, platform string, in *messaging.Inbound) bool {
+	entry := c.find(userID, agentID, platform, in.ChatID, func(*chatPrompt) bool { return true })
 	if entry == nil {
 		return false
 	}
-	typed := strings.ToLower(strings.TrimSpace(in.Content))
-	choice := ""
-	for _, op := range entry.options {
-		if strings.ToLower(op.Word) == typed {
-			choice = op.ID
-			break
-		}
-	}
-	if choice == "" {
-		choice = approvalReplyWords[typed]
-	}
-	if choice == "" {
+	choice := entry.interaction.MatchReply(in.Content, entry.ref.Numbered)
+	if len(choice) != 1 {
 		return false
 	}
 	actor := messaging.Actor{Sender: in.Sender, SenderName: in.SenderName, SenderUsername: in.SenderUsername, IsGroup: in.IsGroup, Metadata: in.Metadata}
 	actor.GroupID, actor.RoleIDs = in.GroupID, in.RoleIDs
-	return c.decide(entry, choice, actor, in.Content)
+	return c.decide(entry, choice[0], actor, in.Content)
 }

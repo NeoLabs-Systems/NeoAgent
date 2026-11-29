@@ -227,26 +227,22 @@ func (p *SharedRoutePlatform) ConversationChatIDs(ctx context.Context, chatID st
 	return []string{chatID}, nil
 }
 
-// SendApprovalPrompt taps where the adapter can, plain text otherwise.
-func (p *SharedRoutePlatform) SendApprovalPrompt(ctx context.Context, to string, prompt ApprovalPrompt) (PromptRef, error) {
+// SendInteraction taps where the adapter can, plain text otherwise.
+func (p *SharedRoutePlatform) SendInteraction(ctx context.Context, to string, in Interaction) (InteractionRef, error) {
 	adapter, chatID, err := p.deliveryTarget(ctx, to)
 	if err != nil {
-		return PromptRef{}, err
+		return InteractionRef{}, err
 	}
-	if a, ok := adapter.(ApprovalPrompter); ok {
-		return a.SendApprovalPrompt(ctx, chatID, prompt)
-	}
-	res, err := adapter.SendMessage(ctx, chatID, prompt.Text+"\n\n"+prompt.ReplyHint, SendOptions{})
-	return PromptRef{PromptID: res.MessageID}, err
+	return sendInteraction(ctx, adapter, chatID, in)
 }
 
-func (p *SharedRoutePlatform) DeleteApprovalPrompt(ctx context.Context, to, promptID string) error {
+func (p *SharedRoutePlatform) DeleteInteraction(ctx context.Context, to string, ref InteractionRef) error {
 	adapter, chatID, err := p.deliveryTarget(ctx, to)
 	if err != nil {
 		return err
 	}
-	if a, ok := adapter.(ApprovalPrompter); ok {
-		return a.DeleteApprovalPrompt(ctx, chatID, promptID)
+	if a, ok := adapter.(Interactor); ok {
+		return a.DeleteInteraction(ctx, chatID, ref)
 	}
 	return nil
 }

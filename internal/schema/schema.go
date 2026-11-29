@@ -49,6 +49,34 @@ func Steps() []dbx.Step {
 			_, err := tx.ExecContext(ctx, `ALTER TABLE user_two_factor ADD COLUMN last_totp_step INTEGER NOT NULL DEFAULT 0`)
 			return err
 		},
+		// 6: the A2UI surfaces an agent asked with, until they are answered.
+		// kept_default says whether the answer was the agent's own pick, which
+		// the asking guard reads; signature finds the same question again.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE ui_surfaces (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				run_id TEXT,
+				conversation_id TEXT,
+				channel TEXT NOT NULL,
+				platform TEXT,
+				chat_id TEXT,
+				asked_of TEXT,
+				surface_json TEXT NOT NULL,
+				signature TEXT NOT NULL,
+				message_ref TEXT,
+				numbered INTEGER NOT NULL DEFAULT 0,
+				status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open', 'answered', 'superseded')),
+				answer_text TEXT,
+				kept_default INTEGER,
+				created_at TEXT NOT NULL DEFAULT (datetime('now')),
+				answered_at TEXT
+			);
+			CREATE INDEX idx_ui_surfaces_open ON ui_surfaces(user_id, agent_id, status, platform, chat_id);
+			CREATE INDEX idx_ui_surfaces_answered ON ui_surfaces(user_id, agent_id, status, answered_at DESC)`)
+			return err
+		},
 	)
 }
 

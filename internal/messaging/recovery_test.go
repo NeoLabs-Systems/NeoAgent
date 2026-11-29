@@ -200,11 +200,11 @@ func TestRecoveryMatchesNode(t *testing.T) {
 				t.Fatal(err)
 			}
 		case "redelivered completed":
-			m.ingest(1, "a1", "whatsapp", inbound("w1", "first", 0))
+			m.Ingest(1, "a1", "whatsapp", inbound("w1", "first", 0))
 		case "redelivered failed":
-			m.ingest(1, "a1", "whatsapp", inbound("w2", "boom", 1))
+			m.Ingest(1, "a1", "whatsapp", inbound("w2", "boom", 1))
 		case "new message":
-			m.ingest(1, "a1", "whatsapp", inbound("w8", "fresh", 2))
+			m.Ingest(1, "a1", "whatsapp", inbound("w8", "fresh", 2))
 		case "scoped recovery":
 			uid, agent, plat := int64(1), "a1", "whatsapp"
 			recovered, skipped, err := m.RecoverPending(ctx, JobFilter{UserID: &uid, AgentID: &agent, Platform: &plat})

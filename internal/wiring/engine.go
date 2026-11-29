@@ -14,6 +14,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
@@ -41,6 +42,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/socialreach"
 	"github.com/NeoLabs-Systems/neoagent/internal/socialvideo"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
+	"github.com/NeoLabs-Systems/neoagent/internal/surfaces"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/timeline"
@@ -296,6 +298,19 @@ type agentMessaging struct {
 	mgr *messaging.Manager
 	mem *memory.Manager
 	db  *dbx.DB
+	// surfaces learns where a question landed, to take it down once answered.
+	surfaces *surfaces.Service
+}
+
+func mergeObject(base, extra map[string]any) map[string]any {
+	out := make(map[string]any, len(base)+len(extra))
+	for k, v := range base {
+		out[k] = v
+	}
+	for k, v := range extra {
+		out[k] = v
+	}
+	return out
 }
 
 func toObject(v any) map[string]any {
@@ -312,8 +327,23 @@ func toObject(v any) map[string]any {
 }
 
 func (m agentMessaging) Send(ctx context.Context, req agent.SendRequest) (agent.SendResult, error) {
-	result, err := m.mgr.SendAgentMessage(ctx, messaging.AgentSend{UserID: req.UserID, AgentID: req.AgentID, Platform: req.Platform, To: req.ChatID,
-		Content: req.Content, MediaReference: req.MediaPath, RunID: req.RunID, DeliveryKind: req.Kind, Metadata: toObject(req.Metadata)})
+	send := messaging.AgentSend{UserID: req.UserID, AgentID: req.AgentID, Platform: req.Platform, To: req.ChatID,
+		Content: req.Content, MediaReference: req.MediaPath, RunID: req.RunID, DeliveryKind: req.Kind, Metadata: toObject(req.Metadata)}
+	if req.Surface != nil {
+		in, err := surfaces.Interaction(*req.Surface)
+		if err != nil {
+			return agent.SendResult{}, err
+		}
+		send.Interaction = &in
+		send.Metadata = mergeObject(send.Metadata, map[string]any{"a2ui": req.Surface.CreateMessage()})
+	}
+	result, err := m.mgr.SendAgentMessage(ctx, send)
+	if err == nil && req.Surface != nil && m.surfaces != nil {
+		sent, _ := result["result"].(map[string]any)
+		id, _ := sent["messageId"].(string)
+		numbered, _ := sent["numbered"].(bool)
+		m.surfaces.Delivered(ctx, req.Surface.ID, messaging.InteractionRef{MessageID: id, Numbered: numbered})
+	}
 	if err != nil {
 		var se *messaging.SendError
 		if errors.As(err, &se) {
@@ -398,6 +428,31 @@ func (a agentArtifacts) CreateTextArtifact(ctx context.Context, userID int64, ki
 	return stored.ID, err
 }
 
+// ── Questions ───────────────────────────────────────────────────────────────
+
+// pollSettleDelay is how long a vote on a poll that takes several answers
+// has to stay unchanged before it answers: such a poll has no submit, and
+// each tap sends the whole selection again.
+const pollSettleDelay = 15 * time.Second
+
+type agentSurfaces struct{ svc *surfaces.Service }
+
+func (a agentSurfaces) Open(ctx context.Context, ask agent.SurfaceAsk) (agent.SurfaceOutcome, error) {
+	opened, err := a.svc.Open(ctx, surfaces.Ask{UserID: ask.UserID, AgentID: ask.AgentID, RunID: ask.RunID, ConversationID: ask.ConversationID,
+		Channel: ask.Channel, Platform: ask.Platform, ChatID: ask.ChatID, AskedOf: ask.AskedOf, Surface: ask.Surface})
+	var refusal *surfaces.Refusal
+	var declined *surfaces.Declined
+	switch {
+	case errors.As(err, &refusal):
+		return agent.SurfaceOutcome{Invalid: refusal.Reason}, nil
+	case errors.As(err, &declined):
+		return agent.SurfaceOutcome{Declined: declined.Reason}, nil
+	case err != nil:
+		return agent.SurfaceOutcome{}, err
+	}
+	return agent.SurfaceOutcome{Prompt: opened.Prompt}, nil
+}
+
 // ── The engine ──────────────────────────────────────────────────────────────
 
 type engineSources struct {
@@ -422,6 +477,7 @@ type engineSources struct {
 	policies     *security.Policies
 	guard        *security.Guard
 	behavior     *behavior.Pipeline
+	surfaces     *surfaces.Service
 	workspace    agent.CommandRunner
 	voice        *voice.Manager
 	health       agent.CapabilityHealth
@@ -477,7 +533,10 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 		deps.SkillLearning = skillLearner{learning}
 	}
 	if s.messaging != nil {
-		deps.Messaging = agentMessaging{mgr: s.messaging, mem: s.memory, db: s.db}
+		deps.Messaging = agentMessaging{mgr: s.messaging, mem: s.memory, db: s.db, surfaces: s.surfaces}
+	}
+	if s.surfaces != nil {
+		deps.Surfaces = agentSurfaces{s.surfaces}
 	}
 	if s.integrations != nil {
 		deps.Integrations = agentIntegrations{s.integrations}
@@ -500,7 +559,11 @@ func storeWebReply(db *dbx.DB, userID int64, agentID, conversationID string, res
 	if result.Status != "completed" || result.Content == "" {
 		return
 	}
-	metadata, _ := json.Marshal(map[string]any{"tokens": result.TotalTokens, "platform": platform})
+	meta := map[string]any{"tokens": result.TotalTokens, "platform": platform}
+	if result.A2UI != nil {
+		meta["a2ui"] = result.A2UI
+	}
+	metadata, _ := json.Marshal(meta)
 	var conversation any
 	if conversationID != "" {
 		conversation = conversationID
@@ -889,7 +952,20 @@ func (h handlerEngine) PublishInterimUpdate(ctx context.Context, u handlers.Inte
 		return nil, err
 	}
 	return e.PublishInterim(ctx, agent.InterimRequest{RunID: u.RunID, UserID: u.UserID, AgentID: u.AgentID, TriggerSource: u.TriggerSource,
-		ConversationID: u.ConversationID, Platform: u.Platform, ChatID: u.ChatID, Content: u.Content, Kind: u.Kind, ExpectsReply: u.ExpectsReply, DeferFollowUp: u.DeferFollowUp})
+		ConversationID: u.ConversationID, Platform: u.Platform, ChatID: u.ChatID, Content: u.Content, Kind: u.Kind, DeferFollowUp: u.DeferFollowUp})
+}
+
+func (h handlerEngine) AskUser(ctx context.Context, run *handlers.Run, surface a2ui.Surface) (handlers.AskOutcome, error) {
+	e, err := h.engine()
+	if err != nil {
+		return handlers.AskOutcome{}, err
+	}
+	req := agent.AskRequest{RunID: run.RunID, Surface: surface}
+	if run.Inbound != nil {
+		req.AskedOf = run.Inbound.Sender
+	}
+	res, err := e.AskUser(ctx, req)
+	return handlers.AskOutcome{Asked: res.Asked, SurfaceID: res.SurfaceID, Content: res.Content, Invalid: res.Invalid, Declined: res.Declined}, err
 }
 
 func (h handlerEngine) MarkRunVisibleReply(runID string) {
@@ -1028,8 +1104,14 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	if w.messaging != nil && w.inbound != nil {
 		chat := newChatApprovals(w.messaging, approvals, w.inbound, w.d.Log)
 		approvals.SetChatDelivery(chat)
-		w.messaging.SetApprovals(chat)
+		w.messaging.AddInteractionHandler(chat)
 	}
+	questions := &surfaces.Service{DB: w.d.DB, Emitter: w.emitter, Log: w.d.Log, Now: time.Now, SettleDelay: pollSettleDelay}
+	if w.messaging != nil {
+		questions.Messenger = w.messaging
+		w.messaging.AddInteractionHandler(questions)
+	}
+	w.socket.surfaces = questions
 	w.socket.approvals = approvals
 	learning := &skilllearning.Service{DB: w.d.DB, Skills: w.skills, Infer: w.link.inferStructured, Emitter: w.emitter, Log: w.d.Log,
 		AutoLearning: func(ctx context.Context, userID int64, agentID string) bool {
@@ -1065,7 +1147,8 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	})
 	sources := engineSources{db: w.d.DB, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
-		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice}
+		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
+		surfaces: questions}
 	if a.computer != nil && a.computer.Manager != nil {
 		sources.workspace = toolRuntime{m: a.computer.Manager, android: w.android}
 	}

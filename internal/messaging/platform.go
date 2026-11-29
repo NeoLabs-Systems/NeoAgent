@@ -63,11 +63,12 @@ type (
 	Typer interface {
 		SendTyping(ctx context.Context, chatID string, typing bool) error
 	}
-	// ApprovalPrompter puts a tappable approval prompt in a chat. A platform
-	// without it gets the prompt as plain text.
-	ApprovalPrompter interface {
-		SendApprovalPrompt(ctx context.Context, chatID string, prompt ApprovalPrompt) (PromptRef, error)
-		DeleteApprovalPrompt(ctx context.Context, chatID, promptID string) error
+	// Interactor puts a question with tappable answers in a chat (buttons, a
+	// poll) and takes it down again. A platform without it gets the question as
+	// text with numbered answers.
+	Interactor interface {
+		SendInteraction(ctx context.Context, chatID string, in Interaction) (InteractionRef, error)
+		DeleteInteraction(ctx context.Context, chatID string, ref InteractionRef) error
 	}
 	// AccessTargetLister names the people and spaces the platform has seen, for
 	// the access screen.
@@ -119,31 +120,6 @@ type SendResult struct {
 	Reason    string `json:"reason,omitempty"`
 }
 
-// ApprovalPrompt is a request for the owner's decision, already worded.
-type ApprovalPrompt struct {
-	Title     string
-	Action    string
-	Detail    string
-	Reason    string
-	Note      string
-	Text      string
-	ReplyHint string
-	Options   []ApprovalOption
-}
-
-// ApprovalOption is one answer to an approval prompt.
-type ApprovalOption struct {
-	ID       string `json:"id"`
-	Label    string `json:"label"`
-	Word     string `json:"word"`
-	Emoji    string `json:"emoji"`
-	Decision string `json:"decision"`
-	Scope    string `json:"scope"`
-}
-
-// PromptRef identifies a prompt in its chat.
-type PromptRef struct{ PromptID string }
-
 // AccessTarget is a person or space offered on the access screen. Its JSON is
 // what Node sent: source, bucket, scope, value, label, subtitle.
 type AccessTarget struct {
@@ -189,7 +165,7 @@ type Events interface {
 	LoggedOut()
 	Error(ErrorInfo)
 	BlockedSender(BlockedSender)
-	ApprovalResponse(ApprovalResponse)
+	InteractionResponse(InteractionResponse)
 	Reaction(Reaction)
 	Membership(Membership)
 }
@@ -239,17 +215,7 @@ type BlockedSender struct {
 	Suggestions []Suggestion `json:"suggestions"`
 }
 
-// ApprovalResponse is an answer to an approval prompt by poll, button or
-// reaction.
-type ApprovalResponse struct {
-	Platform string
-	ChatID   string
-	PromptID string
-	ChoiceID string
-	Actor    Actor
-}
-
-// Actor is who answered an approval or who wrote a message.
+// Actor is who answered an interaction or who wrote a message.
 type Actor struct {
 	Sender         string
 	SenderName     string

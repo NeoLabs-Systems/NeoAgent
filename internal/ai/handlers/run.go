@@ -11,6 +11,7 @@ package handlers
 import (
 	"context"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 )
 
@@ -135,13 +136,21 @@ type DeliveryOutcome struct {
 
 // InterimUpdate is send_interim_update's request to the engine.
 type InterimUpdate struct {
-	UserID                      int64
-	RunID, AgentID              string
-	TriggerSource               string
-	ConversationID              string
-	Platform, ChatID            string
-	Content, Kind               string
-	ExpectsReply, DeferFollowUp bool
+	UserID           int64
+	RunID, AgentID   string
+	TriggerSource    string
+	ConversationID   string
+	Platform, ChatID string
+	Content, Kind    string
+	DeferFollowUp    bool
+}
+
+// AskOutcome is how ask_user went: asked, an invalid surface to fix, or a
+// question the asking guard declined.
+type AskOutcome struct {
+	Asked              bool
+	SurfaceID, Content string
+	Invalid, Declined  string
 }
 
 // SubagentRequest is spawn_subagent's request.
@@ -182,6 +191,8 @@ type Engine interface {
 	AgentCreated(ctx context.Context, run *Run, agentID string)
 
 	PublishInterimUpdate(ctx context.Context, u InterimUpdate) (any, error)
+	// AskUser makes an A2UI surface the run's question.
+	AskUser(ctx context.Context, run *Run, surface a2ui.Surface) (AskOutcome, error)
 	MarkRunVisibleReply(runID string)
 	Emit(userID int64, event string, payload any)
 

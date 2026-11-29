@@ -24,6 +24,9 @@ type AgentSend struct {
 	RunID          string
 	DeliveryKind   string
 	Metadata       map[string]any
+	// Interaction puts a question in the chat in place of Content: tappable
+	// where the platform can, as numbered text elsewhere.
+	Interaction *Interaction
 }
 
 // SendError is a delivery failure; Ambiguous means earlier parts of the
@@ -53,6 +56,17 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 		return nil, &SendError{Msg: err.Error()}
 	}
 	normalized := NormalizeOutgoingMessage(s.Platform, s.Content, false)
+	if s.Interaction != nil {
+		ref, err := sendInteraction(ctx, mc.platform, s.To, *s.Interaction)
+		if err != nil {
+			return nil, &SendError{Msg: err.Error()}
+		}
+		text := NormalizeOutgoingMessage(s.Platform, s.Interaction.Text(), false)
+		if err := m.recordSent(ctx, s, agentID, text, ref.MessageID); err != nil {
+			return nil, err
+		}
+		return map[string]any{"success": true, "result": map[string]any{"success": true, "messageId": ref.MessageID, "numbered": ref.Numbered}}, nil
+	}
 	if mediaPath == "" && strings.ToUpper(normalized) == "[NO RESPONSE]" {
 		return map[string]any{"success": true, "suppressed": true}, nil
 	}
@@ -81,13 +95,30 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			first = &r
 		}
 	}
+	messageID := ""
+	if first != nil {
+		messageID = first.MessageID
+	}
+	if err := m.recordSent(ctx, s, agentID, normalized, messageID); err != nil {
+		return nil, err
+	}
+	result := map[string]any{}
+	if first != nil {
+		raw, _ := json.Marshal(first)
+		_ = json.Unmarshal(raw, &result)
+	}
+	return map[string]any{"success": true, "result": result}, nil
+}
+
+// recordSent stores an agent's message and shows it in the web UI.
+func (m *Manager) recordSent(ctx context.Context, s AgentSend, agentID, normalized, platformMessageID string) error {
 	kind := s.DeliveryKind
 	if kind == "" {
 		kind = "final"
 	}
 	var messageID, runID, media, metadata any
-	if first != nil && first.MessageID != "" {
-		messageID = first.MessageID
+	if platformMessageID != "" {
+		messageID = platformMessageID
 	}
 	if s.RunID != "" {
 		runID = s.RunID
@@ -102,7 +133,7 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 	if m.cfg.DB != nil {
 		if _, err := m.cfg.DB.W.ExecContext(ctx, `INSERT INTO messages (user_id, agent_id, run_id, role, content, platform, platform_msg_id, platform_chat_id, media_path, metadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 			s.UserID, agentID, runID, "assistant", normalized, s.Platform, messageID, s.To, media, metadata); err != nil {
-			return nil, err
+			return err
 		}
 	}
 	if m.cfg.Emitter != nil {
@@ -111,12 +142,7 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			"mediaPath": media, "runId": runID, "deliveryKind": kind, "metadata": s.Metadata,
 		})
 	}
-	result := map[string]any{}
-	if first != nil {
-		raw, _ := json.Marshal(first)
-		_ = json.Unmarshal(raw, &result)
-	}
-	return map[string]any{"success": true, "result": result}, nil
+	return nil
 }
 
 // OwnerDestination is the owner's own chat on a platform, or "": the identity

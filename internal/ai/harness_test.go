@@ -182,25 +182,22 @@ type harnessVectors struct {
 			Kind  string `json:"kind"`
 		} `json:"kinds"`
 		Metadata []struct {
-			Kind         *string `json:"kind"`
-			ExpectsReply *bool   `json:"expectsReply"`
-			Out          any     `json:"out"`
+			Kind *string `json:"kind"`
+			Out  any     `json:"out"`
 		} `json:"metadata"`
 		Parsed []struct {
 			Value any `json:"value"`
 			Out   struct {
-				Interim      bool   `json:"interim"`
-				Kind         string `json:"kind"`
-				ExpectsReply bool   `json:"expectsReply"`
+				Interim bool   `json:"interim"`
+				Kind    string `json:"kind"`
 			} `json:"out"`
 			Is bool `json:"is"`
 		} `json:"parsed"`
 		Signatures []struct {
-			Content      *string `json:"content"`
-			Kind         *string `json:"kind"`
-			ExpectsReply *bool   `json:"expectsReply"`
-			Platform     *string `json:"platform"`
-			Out          string  `json:"out"`
+			Content  *string `json:"content"`
+			Kind     *string `json:"kind"`
+			Platform *string `json:"platform"`
+			Out      string  `json:"out"`
 		} `json:"signatures"`
 	} `json:"interim"`
 	Evidence []struct {
@@ -553,11 +550,11 @@ func TestInterimMatchesNode(t *testing.T) {
 		if c.Kind != nil {
 			kind = *c.Kind
 		}
-		same(t, "metadata", InterimMetadata(kind, c.ExpectsReply != nil && *c.ExpectsReply), c.Out)
+		same(t, "metadata", InterimMetadata(kind), c.Out)
 	}
 	for _, c := range v.Parsed {
 		got := ParseInterimMetadata(c.Value)
-		if got.Interim != c.Out.Interim || got.Kind != c.Out.Kind || got.ExpectsReply != c.Out.ExpectsReply || IsInterimAssistantMetadata(c.Value) != c.Is {
+		if got.Interim != c.Out.Interim || got.Kind != c.Out.Kind || IsInterimAssistantMetadata(c.Value) != c.Is {
 			t.Errorf("parsed %v: %+v, want %+v", c.Value, got, c.Out)
 		}
 	}
@@ -568,7 +565,7 @@ func TestInterimMatchesNode(t *testing.T) {
 		return *s
 	}
 	for _, c := range v.Signatures {
-		if got := InterimSignature(str(c.Content), str(c.Kind), c.ExpectsReply != nil && *c.ExpectsReply, str(c.Platform)); got != c.Out {
+		if got := InterimSignature(str(c.Content), str(c.Kind), str(c.Platform)); got != c.Out {
 			t.Errorf("signature: %s, want %s", got, c.Out)
 		}
 	}

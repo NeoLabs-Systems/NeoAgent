@@ -40,9 +40,9 @@ func (r *recorder) BlockedSender(b messaging.BlockedSender) {
 	r.blocked = append(r.blocked, b)
 	r.mu.Unlock()
 }
-func (r *recorder) ApprovalResponse(messaging.ApprovalResponse) {}
-func (r *recorder) Reaction(messaging.Reaction)                 {}
-func (r *recorder) Membership(messaging.Membership)             {}
+func (r *recorder) InteractionResponse(messaging.InteractionResponse) {}
+func (r *recorder) Reaction(messaging.Reaction)                       {}
+func (r *recorder) Membership(messaging.Membership)                   {}
 
 type creds struct{ token string }
 

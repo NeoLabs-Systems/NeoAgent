@@ -93,63 +93,6 @@ func (p *Platform) SendMessage(_ context.Context, to, content string, _ messagin
 	return messaging.SendResult{Success: true, MessageID: sent.ID}, nil
 }
 
-// SendApprovalPrompt posts the prompt and one reaction per option.
-func (p *Platform) SendApprovalPrompt(_ context.Context, chatID string, prompt messaging.ApprovalPrompt) (messaging.PromptRef, error) {
-	s, err := p.connected()
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	channelID, err := p.textChannelID(s, chatID)
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	labels := make([]string, len(prompt.Options))
-	for i, option := range prompt.Options {
-		labels[i] = option.Label
-	}
-	lines := []string{"🔐 **" + prompt.Title + "**", prompt.Action}
-	if prompt.Detail != "" {
-		lines = append(lines, "```\n"+strings.ReplaceAll(prompt.Detail, "`", "ˋ")+"\n```")
-	}
-	if prompt.Reason != "" {
-		lines = append(lines, "> "+prompt.Reason)
-	}
-	lines = append(lines, "", strings.Join(labels, "   ·   "), "-# "+prompt.Note)
-	sent, err := s.ChannelMessageSendComplex(channelID, &discordgo.MessageSend{
-		Content:         strings.Join(lines, "\n"),
-		AllowedMentions: &discordgo.MessageAllowedMentions{Parse: []discordgo.AllowedMentionType{}},
-	})
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	// Known before the reactions exist, so a quick answer is not missed.
-	p.mu.Lock()
-	p.approvals[sent.ID] = prompt.Options
-	p.mu.Unlock()
-	for _, option := range prompt.Options {
-		if err := s.MessageReactionAdd(channelID, sent.ID, option.Emoji); err != nil {
-			return messaging.PromptRef{}, err
-		}
-	}
-	return messaging.PromptRef{PromptID: sent.ID}, nil
-}
-
-// DeleteApprovalPrompt forgets a prompt and removes its message.
-func (p *Platform) DeleteApprovalPrompt(_ context.Context, chatID, promptID string) error {
-	p.mu.Lock()
-	delete(p.approvals, promptID)
-	s := p.session
-	p.mu.Unlock()
-	if s == nil {
-		return nil
-	}
-	channelID, err := p.textChannelID(s, chatID)
-	if err != nil {
-		return err
-	}
-	return s.ChannelMessageDelete(channelID, promptID)
-}
-
 // SendReaction reacts to a message.
 func (p *Platform) SendReaction(_ context.Context, chatID, messageID, emoji string) error {
 	s, err := p.connected()

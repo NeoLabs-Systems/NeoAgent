@@ -4,8 +4,6 @@ package whatsapp
 
 import (
 	"context"
-	"crypto/sha256"
-	"encoding/hex"
 	"errors"
 	"fmt"
 	"log/slog"
@@ -69,10 +67,6 @@ func Factory(deps Deps) messaging.Factory {
 	}
 }
 
-type approvalPoll struct {
-	options []messaging.ApprovalOption
-}
-
 // Platform is one WhatsApp connection.
 type Platform struct {
 	cfg      messaging.Config
@@ -93,7 +87,7 @@ type Platform struct {
 	stableTimer *time.Timer
 	connectedAt time.Time // zero until a connection opens: nothing counts as new before
 	sent        []string
-	polls       map[string]approvalPoll
+	polls       map[string]sentPoll
 }
 
 func newPlatform(cfg messaging.Config, ev messaging.Events, deps Deps) *Platform {
@@ -108,7 +102,7 @@ func newPlatform(cfg messaging.Config, ev messaging.Events, deps Deps) *Platform
 		log:      log.With("platform", "whatsapp"),
 		selfChat: selfChat,
 		status:   messaging.StatusDisconnected,
-		polls:    map[string]approvalPoll{},
+		polls:    map[string]sentPoll{},
 	}
 }
 
@@ -118,7 +112,7 @@ var _ interface {
 	messaging.Reactor
 	messaging.ReadMarker
 	messaging.Typer
-	messaging.ApprovalPrompter
+	messaging.Interactor
 	messaging.AccessTargetLister
 	messaging.ChatAliaser
 	messaging.OwnerChatter
@@ -867,109 +861,6 @@ func (p *Platform) membership(cl waClient, e *events.GroupInfo) {
 }
 
 // --- approvals --------------------------------------------------------------------
-
-func optionHash(label string) string {
-	sum := sha256.Sum256([]byte(label))
-	return hex.EncodeToString(sum[:])
-}
-
-// pollVote turns a vote on an approval poll into an approval response.
-func (p *Platform) pollVote(ctx context.Context, cl waClient, evt *events.Message) {
-	update := unwrap(evt.Message).GetPollUpdateMessage()
-	p.mu.Lock()
-	poll, ok := p.polls[update.GetPollCreationMessageKey().GetID()]
-	p.mu.Unlock()
-	if !ok {
-		return
-	}
-	selected, err := cl.DecryptVote(ctx, evt)
-	if err != nil {
-		p.log.Warn("Could not read a vote on an approval poll.", "error", err)
-		return
-	}
-	chosen := map[string]bool{}
-	for _, hash := range selected {
-		chosen[hex.EncodeToString(hash)] = true
-	}
-	var option *messaging.ApprovalOption
-	for i := range poll.options {
-		if chosen[optionHash(poll.options[i].Label)] {
-			option = &poll.options[i]
-			break
-		}
-	}
-	// An empty selection means the vote was taken back.
-	if option == nil {
-		return
-	}
-	info := evt.Info
-	chatID := info.Chat.ToNonAD().String()
-	fromMe := info.IsFromMe
-	// An instance-wide account's holder is not whoever linked this chat, and
-	// self-chat mode only answers in the account's own chat.
-	if fromMe && p.guard.Gated() {
-		return
-	}
-	if p.selfChat && !(fromMe && p.isSelfChat(cl, chatID)) {
-		return
-	}
-	addr := p.senderAddresses(ctx, cl, info.MessageSource)
-	actor := messaging.Actor{Sender: addr.sender, SenderName: info.PushName, IsGroup: info.IsGroup, IsAccountHolder: fromMe}
-	if info.IsGroup {
-		actor.GroupID = chatID
-	}
-	if p.selfChat {
-		actor.Metadata = map[string]any{"selfChat": true}
-	}
-	p.ev.ApprovalResponse(messaging.ApprovalResponse{
-		Platform: "whatsapp", ChatID: chatID, PromptID: update.GetPollCreationMessageKey().GetID(),
-		ChoiceID: option.ID, Actor: actor,
-	})
-}
-
-// SendApprovalPrompt asks as a one-choice poll, which the owner answers with a tap.
-func (p *Platform) SendApprovalPrompt(ctx context.Context, chatID string, prompt messaging.ApprovalPrompt) (messaging.PromptRef, error) {
-	cl, err := p.connected()
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	jid, err := parseTarget(chatID, "Invalid WhatsApp chat")
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	labels := make([]string, len(prompt.Options))
-	for i, o := range prompt.Options {
-		labels[i] = o.Label
-	}
-	id, err := cl.Send(ctx, jid, cl.BuildPoll(truncateUTF16(prompt.Text, pollNameLimit), labels))
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	p.remember(id)
-	p.mu.Lock()
-	p.polls[id] = approvalPoll{options: prompt.Options}
-	p.mu.Unlock()
-	return messaging.PromptRef{PromptID: id}, nil
-}
-
-// DeleteApprovalPrompt withdraws a prompt.
-func (p *Platform) DeleteApprovalPrompt(ctx context.Context, chatID, promptID string) error {
-	p.mu.Lock()
-	_, known := p.polls[promptID]
-	delete(p.polls, promptID)
-	cl := p.cl
-	p.mu.Unlock()
-	if !known || cl == nil {
-		return nil
-	}
-	jid, err := parseTarget(chatID, "Invalid WhatsApp chat")
-	if err != nil {
-		return err
-	}
-	id, err := cl.Send(ctx, jid, cl.BuildRevoke(jid, types.EmptyJID, promptID))
-	p.remember(id)
-	return err
-}
 
 // truncateUTF16 is text.slice(0, n): n UTF-16 code units.
 func truncateUTF16(s string, n int) string {

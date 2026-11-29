@@ -20,18 +20,21 @@ type recorder struct {
 	messages []messaging.Inbound
 	members  []messaging.Membership
 	blocked  []messaging.BlockedSender
+	answers  []messaging.InteractionResponse
 }
 
-func (r *recorder) Message(m messaging.Inbound)                 { r.messages = append(r.messages, m) }
-func (r *recorder) QR(string)                                   {}
-func (r *recorder) Connected()                                  {}
-func (r *recorder) Disconnected(messaging.Disconnect)           {}
-func (r *recorder) LoggedOut()                                  {}
-func (r *recorder) Error(messaging.ErrorInfo)                   {}
-func (r *recorder) BlockedSender(b messaging.BlockedSender)     { r.blocked = append(r.blocked, b) }
-func (r *recorder) ApprovalResponse(messaging.ApprovalResponse) {}
-func (r *recorder) Reaction(messaging.Reaction)                 {}
-func (r *recorder) Membership(m messaging.Membership)           { r.members = append(r.members, m) }
+func (r *recorder) Message(m messaging.Inbound)             { r.messages = append(r.messages, m) }
+func (r *recorder) QR(string)                               {}
+func (r *recorder) Connected()                              {}
+func (r *recorder) Disconnected(messaging.Disconnect)       {}
+func (r *recorder) LoggedOut()                              {}
+func (r *recorder) Error(messaging.ErrorInfo)               {}
+func (r *recorder) BlockedSender(b messaging.BlockedSender) { r.blocked = append(r.blocked, b) }
+func (r *recorder) InteractionResponse(a messaging.InteractionResponse) {
+	r.answers = append(r.answers, a)
+}
+func (r *recorder) Reaction(messaging.Reaction)       {}
+func (r *recorder) Membership(m messaging.Membership) { r.members = append(r.members, m) }
 
 func fakeSlack(t *testing.T, posts *[]url.Values) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -44,9 +47,9 @@ func fakeSlack(t *testing.T, posts *[]url.Values) *httptest.Server {
 		switch r.URL.Path {
 		case "/api/auth.test":
 			w.Write([]byte(`{"ok":true,"user_id":"UBOT","bot_id":"BBOT"}`))
-		case "/api/chat.postMessage":
+		case "/api/chat.postMessage", "/api/chat.delete":
 			*posts = append(*posts, r.PostForm)
-			w.Write([]byte(`{"ok":true,"ts":"1.2"}`))
+			w.Write([]byte(`{"ok":true,"ts":"1.2","channel":"C1"}`))
 		default:
 			t.Errorf("unexpected %s", r.URL.Path)
 		}
@@ -171,5 +174,41 @@ func TestConnectErrors(t *testing.T) {
 	p, _ = Factory(Deps{APIURL: srv.URL + "/api/"})(messaging.Config{Settings: map[string]any{"botToken": "wrong"}}, &recorder{})
 	if err := p.Connect(context.Background()); err == nil || err.Error() != "Slack auth failed: invalid_auth" {
 		t.Fatal(err)
+	}
+}
+
+func TestInteractionBlocksAndAnswer(t *testing.T) {
+	var posts []url.Values
+	srv := fakeSlack(t, &posts)
+	defer srv.Close()
+	rec := &recorder{}
+	p, _ := Factory(Deps{APIURL: srv.URL + "/api/"})(messaging.Config{
+		Settings: map[string]any{"botToken": "xoxb-1", "signingSecret": "sig"}, AccessPolicy: open(),
+	}, rec)
+	if err := p.Connect(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	in := messaging.Interaction{Body: []messaging.Block{{Text: "Which table?"}},
+		Options: []messaging.InteractionOption{{ID: "0", Label: "Window"}, {ID: "1", Label: "Bar"}}}
+	ref, err := p.(messaging.Interactor).SendInteraction(context.Background(), "D1", in)
+	if err != nil || ref.MessageID != "1.2" {
+		t.Fatalf("%+v %v", ref, err)
+	}
+	blocks := posts[0].Get("blocks")
+	if !strings.Contains(blocks, `"action_id":"opt:1"`) || !strings.Contains(blocks, "Which table?") {
+		t.Fatalf("blocks %s", blocks)
+	}
+	payload := `{"type":"block_actions","user":{"id":"U2","name":"ada"},"channel":{"id":"D1"},"container":{"message_ts":"1.2"},"actions":[{"action_id":"opt:1","value":"1"}]}`
+	if r := call(p, "payload="+url.QueryEscape(payload), "sig", time.Now()); r.Status != 200 {
+		t.Fatalf("%+v", r)
+	}
+	if len(rec.answers) != 1 || rec.answers[0].MessageID != "1.2" || strings.Join(rec.answers[0].Choices, ",") != "1" || rec.answers[0].Actor.IsGroup {
+		t.Fatalf("%+v", rec.answers)
+	}
+	if r := call(p, "payload="+url.QueryEscape(payload), "bad", time.Now()); r.Status != 403 || len(rec.answers) != 1 {
+		t.Fatalf("unsigned interactivity accepted: %+v", r)
+	}
+	if err := p.(messaging.Interactor).DeleteInteraction(context.Background(), "D1", ref); err != nil || posts[1].Get("ts") != "1.2" {
+		t.Fatalf("delete %v %v", err, posts)
 	}
 }

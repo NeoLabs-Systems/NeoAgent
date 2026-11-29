@@ -84,7 +84,7 @@ func TestSharedRouteMatchesNode(t *testing.T) {
 		"tg typing":     func() (any, error) { return nil, tg.SendTyping(ctx, "77", true) },
 		"tg reaction":   func() (any, error) { return nil, tg.SendReaction(ctx, "77", "m", "👍") },
 		"tg prompt": func() (any, error) {
-			_, err := tg.SendApprovalPrompt(ctx, "77", ApprovalPrompt{Text: "Allow?", ReplyHint: "Reply yes"})
+			_, err := tg.SendInteraction(ctx, "77", Interaction{Body: []Block{{Text: "Allow?"}, {Kind: BlockNote, Text: "Reply yes"}}})
 			return map[string]any{"success": true, "messageId": "m1"}, err
 		},
 		"tg status":   func() (any, error) { return tg.Status(), nil },

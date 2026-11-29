@@ -163,6 +163,9 @@ func (e *Engine) requestFinalDelivery(ctx context.Context, r *Run, content strin
 	for k, v := range r.SessionBinding {
 		metadata[k] = v
 	}
+	if q := r.question(); q != nil {
+		metadata["a2ui"] = q.Surface.CreateMessage()
+	}
 	version := run.Version
 	result, err := e.ledger.CommitDelivery(ctx, runledger.Commit{
 		Run: e.commitRun(run), ScopeID: r.DeliveryScopeID, Channel: channel, Recipient: r.recipient(), Purpose: "final", Slot: "final",
@@ -187,7 +190,7 @@ func (e *Engine) requestFinalDelivery(ctx context.Context, r *Run, content strin
 			// has to commit and close; web clients still need their one run:complete.
 			_, _ = e.ledger.ClaimFinalDelivery(ctx, r.ID, result.OutboxID, &version, r.WorkerID)
 			if channel == "web" {
-				e.Emit(r.UserID, "run:complete", map[string]any{"runId": r.ID, "content": text, "outboxId": result.OutboxID})
+				e.Emit(r.UserID, "run:complete", withSurface(r, map[string]any{"runId": r.ID, "content": text, "outboxId": result.OutboxID}))
 			}
 		}
 	}
@@ -273,7 +276,7 @@ func (e *Engine) transmit(ctx context.Context, entry *runledger.Entry, r *Run) (
 			return runledger.Transmission{OK: true, PlatformMessageID: "messaging:" + entry.ID}, nil
 		}
 		result, err := e.deps.Messaging.Send(runCtx(ctx, r), SendRequest{UserID: run.UserID, AgentID: run.AgentID, Platform: platform, ChatID: chatID,
-			Content: content, RunID: run.ID, PersistConversation: true, Metadata: ai.InterimMetadata("progress", false), Kind: "interim"})
+			Content: content, RunID: run.ID, PersistConversation: true, Metadata: ai.InterimMetadata("progress"), Kind: "interim"})
 		if err != nil {
 			return runledger.Transmission{}, err
 		}
@@ -288,7 +291,7 @@ func (e *Engine) transmit(ctx context.Context, entry *runledger.Entry, r *Run) (
 	// Web: emit the content; the outbox row is the delivery record. A progress
 	// line is a real message, so it goes out as an assistant interim.
 	if entry.MessageKind == runledger.KindFinal {
-		e.Emit(run.UserID, "run:complete", map[string]any{"runId": run.ID, "content": content, "messageKind": entry.MessageKind, "outboxId": entry.ID})
+		e.Emit(run.UserID, "run:complete", withSurface(r, map[string]any{"runId": run.ID, "content": content, "messageKind": entry.MessageKind, "outboxId": entry.ID}))
 	} else {
 		e.Emit(run.UserID, "run:assistant_interim", map[string]any{"runId": run.ID, "content": content, "kind": entry.MessageKind, "platform": "web", "outboxId": entry.ID})
 	}
@@ -322,7 +325,34 @@ func (e *Engine) shouldSendMessagingFinal(r *Run, content, platform string) bool
 	d := r.Delivery
 	d.Lock()
 	defer d.Unlock()
-	return d.AwaitingReply == nil && !d.NoResponse && !d.LastWordSent && !d.FinalDelivered
+	// A question the run asked is its final answer; any other question it is
+	// waiting on was already in the chat.
+	return (d.AwaitingReply == nil || d.Question != nil) && !d.NoResponse && !d.LastWordSent && !d.FinalDelivered
+}
+
+// withSurface adds the run's question to a run:complete payload.
+func withSurface(r *Run, payload map[string]any) map[string]any {
+	if q := r.question(); q != nil {
+		payload["a2ui"] = q.Surface.CreateMessage()
+	}
+	return payload
+}
+
+// deliverQuestion puts the run's question in the chat as one interaction.
+func (e *Engine) deliverQuestion(ctx context.Context, r *Run, run *runledger.Run, platform, chatID, content string, q *Question) (bool, string, error) {
+	surface := q.Surface
+	res, err := e.deps.Messaging.Send(r.Context(), SendRequest{UserID: run.UserID, AgentID: run.AgentID, Platform: platform, ChatID: chatID,
+		Content: content, Surface: &surface, RunID: run.ID, IdempotencyKey: run.ID + ":question", Kind: "final"})
+	if err != nil {
+		return false, "", err
+	}
+	if !res.Success || res.Suppressed {
+		return false, "", &runledger.DeliveryError{Message: "Question delivery failed: " + orText(res.Error, "the platform did not confirm delivery"),
+			Safe: !res.Ambiguous && !res.Success, Ambiguous: res.Ambiguous}
+	}
+	r.Delivery.MarkSent(content)
+	e.MarkFinalDelivery(run.ID, content)
+	return true, "", nil
 }
 
 // deliverMessagingFinal sends a messaging run's final answer in the chunks the
@@ -334,6 +364,9 @@ func (e *Engine) deliverMessagingFinal(ctx context.Context, r *Run, run *runledg
 	cleaned := e.deps.Messaging.Normalize(platform, content)
 	if !e.shouldSendMessagingFinal(r, cleaned, platform) {
 		return false, "", nil
+	}
+	if q := r.question(); q != nil {
+		return e.deliverQuestion(ctx, r, run, platform, chatID, cleaned, q)
 	}
 	if e.deps.Behavior != nil && r.MessagingBehavior != nil {
 		out, err := e.deps.Behavior.Deliver(r.Context(), run.UserID, run.AgentID, r.MessagingBehavior, cleaned, run.ID)
@@ -421,7 +454,6 @@ type InterimRequest struct {
 	ChatID         string
 	Content        string
 	Kind           string
-	ExpectsReply   bool
 	DeferFollowUp  bool
 }
 
@@ -432,10 +464,8 @@ type InterimResult struct {
 	Duplicate     bool   `json:"duplicate,omitempty"`
 	Reason        string `json:"reason,omitempty"`
 	Kind          string `json:"kind,omitempty"`
-	ExpectsReply  bool   `json:"expectsReply"`
 	DeferFollowUp bool   `json:"deferFollowUp"`
 	Content       string `json:"content,omitempty"`
-	Terminal      bool   `json:"terminal"`
 }
 
 // PublishInterim sends an update while the run works on.
@@ -466,8 +496,8 @@ func (e *Engine) PublishInterim(ctx context.Context, req InterimRequest) (Interi
 	if source == "messaging" {
 		signaturePlatform = platform
 	}
-	slot := runledger.SlotForContent(ai.InterimSignature(content, kind, req.ExpectsReply, signaturePlatform))
-	metadata := ai.InterimMetadata(kind, req.ExpectsReply)
+	slot := runledger.SlotForContent(ai.InterimSignature(content, kind, signaturePlatform))
+	metadata := ai.InterimMetadata(kind)
 	if req.DeferFollowUp {
 		metadata = metadata.Set("defer_follow_up", true)
 	}
@@ -476,7 +506,7 @@ func (e *Engine) PublishInterim(ctx context.Context, req InterimRequest) (Interi
 		if r.VoiceSessionID == "" {
 			return InterimResult{Skipped: true, Reason: "Voice session context is not available."}, nil
 		}
-		meta := map[string]any{"kind": kind, "expectsReply": req.ExpectsReply}
+		meta := map[string]any{"kind": kind}
 		for k, v := range r.SessionBinding {
 			meta[k] = v
 		}
@@ -504,7 +534,7 @@ func (e *Engine) PublishInterim(ctx context.Context, req InterimRequest) (Interi
 		}
 		result, err := e.ledger.CommitDelivery(ctx, runledger.Commit{
 			Run: e.commitRun(run), ScopeID: r.DeliveryScopeID, Channel: channel, Recipient: recipient, Purpose: "interim", Slot: slot, Content: content,
-			Metadata: map[string]any{"kind": kind, "expectsReply": req.ExpectsReply},
+			Metadata: map[string]any{"kind": kind},
 			Transmit: func(ctx context.Context, _ *runledger.Entry) (runledger.Transmission, error) {
 				if source == "messaging" {
 					res, err := e.deps.Messaging.Send(r.Context(), SendRequest{UserID: req.UserID, AgentID: req.AgentID, Platform: req.Platform, ChatID: req.ChatID,
@@ -544,20 +574,10 @@ func (e *Engine) PublishInterim(ctx context.Context, req InterimRequest) (Interi
 	e.MarkVisibleProgress(req.RunID)
 	if source != "voice_live" {
 		e.Emit(req.UserID, "run:assistant_interim", map[string]any{"runId": req.RunID, "conversationId": nullString(req.ConversationID), "content": content,
-			"kind": kind, "expectsReply": req.ExpectsReply, "deferFollowUp": req.DeferFollowUp, "triggerSource": source, "platform": signaturePlatform})
-	}
-	if req.ExpectsReply {
-		r.Delivery.Lock()
-		r.Delivery.AwaitingReply = &AwaitingReply{Kind: kind, Content: content, CreatedAt: created}
-		r.Delivery.Unlock()
-	}
-	var terminal any
-	if req.ExpectsReply {
-		terminal = map[string]any{"kind": kind, "content": content, "createdAt": created}
+			"kind": kind, "deferFollowUp": req.DeferFollowUp, "triggerSource": source, "platform": signaturePlatform})
 	}
 	e.PersistMetadata(req.RunID, map[string]any{
-		"latestInterim":   map[string]any{"kind": kind, "expectsReply": req.ExpectsReply, "deferFollowUp": req.DeferFollowUp, "content": content, "createdAt": created},
-		"terminalInterim": terminal,
+		"latestInterim": map[string]any{"kind": kind, "deferFollowUp": req.DeferFollowUp, "content": content, "createdAt": created},
 	})
-	return InterimResult{Sent: true, Kind: kind, ExpectsReply: req.ExpectsReply, DeferFollowUp: req.DeferFollowUp, Content: content, Terminal: req.ExpectsReply}, nil
+	return InterimResult{Sent: true, Kind: kind, DeferFollowUp: req.DeferFollowUp, Content: content}, nil
 }

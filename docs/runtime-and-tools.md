@@ -146,16 +146,17 @@ The approval gate also asks when `services/security/trust_policy.js` flags a cal
 
 ### Approving from a chat
 
-`services/messaging/chat_approvals.js` puts the approval up in the chat the run came from and removes it once answered or expired, where the platform allows deleting.
+`internal/wiring/chat_approvals.go` puts the approval up in the chat the run came from as a chat interaction, the same kind the agent's [questions](questions.md) use, and removes it once answered or expired, where the platform allows deleting.
 
 | Platform | How it asks | How it is answered |
 |---|---|---|
 | WhatsApp | Poll, deleted for everyone afterwards | Vote |
-| Discord | Message with reactions, deleted afterwards | ✅ allow, 🔁 always allow, 🚫 don't allow |
+| Discord | Buttons, deleted afterwards | Press |
 | Telegram | Inline buttons, deleted afterwards | Tap |
-| Slack, Teams, Google Chat, Matrix, Signal, LINE, Mattermost, iMessage, IRC | Text | Reply with an option's word, in the app's language or `allow`, `always`, `deny` |
+| Slack | Buttons (interactivity request URL set to the messaging webhook), deleted afterwards | Press |
+| Teams, Google Chat, Matrix, Signal, LINE, Mattermost, iMessage, IRC | Text with numbered options | Reply with the number, an option's word in the app's language, or `allow`, `always`, `deny` |
 
-Typed answers also work on WhatsApp, Discord and Telegram. They are consumed only while an approval is open in that chat and only from someone who may decide; otherwise the message reaches the agent as usual.
+Typed answers also work where the approval has buttons or a poll, by word (numbers only count where they were shown). They are consumed only while an approval is open in that chat and only from someone who may decide; otherwise the message reaches the agent as usual.
 
 **Who may decide.** Only someone who speaks for the owner: an allowlisted DM sender, the account's self chat, the linked person on a shared account, or a person listed by name under group senders. Other group members, anyone admitted by an open policy, and per-group member rules can talk to the agent but not approve, so nobody can approve what the audience review held for them. Other people's answers are ignored silently.
 

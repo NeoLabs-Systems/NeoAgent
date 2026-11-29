@@ -141,10 +141,11 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messag
 	if p.botToken == "" {
 		return messaging.SendResult{}, errors.New("Slack bot token is required for outbound messages")
 	}
-	if _, _, err := p.api.PostMessageContext(ctx, to, slackapi.MsgOptionText(content, false)); err != nil {
+	_, ts, err := p.api.PostMessageContext(ctx, to, slackapi.MsgOptionText(content, false))
+	if err != nil {
 		return messaging.SendResult{}, fmt.Errorf("Slack post failed: %w", err)
 	}
-	return messaging.SendResult{Success: true}, nil
+	return messaging.SendResult{Success: true, MessageID: ts}, nil
 }
 
 func (p *Platform) verify(r *http.Request, raw []byte, body any) bool {
@@ -205,12 +206,20 @@ func newID() string {
 	return fmt.Sprintf("%x-%x-%x-%x-%x", b[:4], b[4:6], b[6:8], b[8:10], b[10:])
 }
 
-// HandleWebhook handles an Events API request.
+// HandleWebhook handles an Events API request, and the interactivity
+// requests Slack posts when someone presses a button of the bot's.
 func (p *Platform) HandleWebhook(r *http.Request, raw []byte) messaging.WebhookResult {
 	body := httpplatforms.ParseBody(raw)
+	payload, interactive := interactivityPayload(raw)
+	if interactive {
+		body = payload
+	}
 	top, _ := body.(map[string]any)
 	if !p.verify(r, raw, body) {
 		return forbidden()
+	}
+	if interactive {
+		return p.handleInteractivity(top)
 	}
 	if top["type"] == "url_verification" && field(top, "challenge") != "" {
 		return messaging.WebhookResult{Handled: true, Status: http.StatusOK, Body: map[string]any{"challenge": top["challenge"]}}

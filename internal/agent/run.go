@@ -6,6 +6,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
@@ -135,10 +136,12 @@ func (o Options) toolOptions() tools.RunOptions {
 
 // Result is how a run ended.
 type Result struct {
-	RunID       string `json:"runId"`
-	Content     string `json:"content"`
-	TotalTokens int    `json:"totalTokens"`
-	Iterations  int    `json:"iterations"`
+	RunID   string `json:"runId"`
+	Content string `json:"content"`
+	// A2UI is the createSurface message of the question the run asked.
+	A2UI        map[string]any `json:"a2ui,omitempty"`
+	TotalTokens int            `json:"totalTokens"`
+	Iterations  int            `json:"iterations"`
 	// Status is "completed", "failed", "stopped" or "interrupted".
 	Status            string `json:"status"`
 	Error             string `json:"error,omitempty"`
@@ -154,6 +157,12 @@ type Staged struct {
 // AwaitingReply is a question the run asked the user and waits on.
 type AwaitingReply struct {
 	Kind, Content, CreatedAt string
+}
+
+// Question is an A2UI surface a run asks the user with.
+type Question struct {
+	Surface a2ui.Surface
+	Prompt  string
 }
 
 // NotifyTarget is a background task's resolved destination.
@@ -177,6 +186,8 @@ type Delivery struct {
 	LastWordSent bool
 	// AwaitingReply: the run asked the user something and is waiting.
 	AwaitingReply *AwaitingReply
+	// Question is the surface the run asked with; its final answer delivers it.
+	Question *Question
 	// Staged is a task's message held until the run ends.
 	Staged *Staged
 	// WrappedUp: a guard ended the run before its answer could use send_message.

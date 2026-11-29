@@ -220,4 +220,16 @@ type Services struct {
 	MCP           MCP
 	Integrations  Integrations
 	Memory        Memory
+	Surfaces      Surfaces
+}
+
+// Surfaces answers the A2UI surfaces runs ask with.
+type Surfaces interface {
+	// AnswerSurface takes a renderer's action for one of the user's open
+	// surfaces, with the surface's data model, and returns the answer as the
+	// user's message and what to store with it.
+	AnswerSurface(ctx context.Context, userID int64, message any, dataModel map[string]any) (text string, metadata map[string]any, err error)
+	// PassOverSurfaces closes the surfaces open in a conversation the user
+	// wrote in instead.
+	PassOverSurfaces(ctx context.Context, userID int64, agentID, conversationID string)
 }

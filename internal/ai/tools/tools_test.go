@@ -262,18 +262,18 @@ func TestAvailabilityRules(t *testing.T) {
 	}
 	r := newRegistry(t)
 	// Every definition that carries a rule must be one the rules know.
-	known := []string{"background_task", "send_interim_update", "react_to_message", "code_navigate", "query_structured_data", "share_web_page"}
+	known := []string{"background_task", "send_interim_update", "ask_user", "react_to_message", "code_navigate", "query_structured_data", "share_web_page"}
 	for _, d := range r.Definitions() {
 		if d.AvailableWhen && !slices.Contains(known, d.Name) {
 			t.Errorf("%s has an availability rule that Go does not implement", d.Name)
 		}
 	}
 	guest := count(r, Options{UserID: &user, TriggerType: "user", TriggerSource: "web"})
-	if !guest["background_task"] || !guest["send_interim_update"] || guest["react_to_message"] || guest["code_navigate"] || guest["share_web_page"] {
+	if !guest["background_task"] || !guest["send_interim_update"] || !guest["ask_user"] || guest["react_to_message"] || guest["code_navigate"] || guest["share_web_page"] {
 		t.Errorf("web run on a guest computer: %v", guest)
 	}
 	sub := count(r, Options{TriggerType: "subagent", TriggerSource: "web"})
-	if sub["send_interim_update"] || sub["background_task"] {
+	if sub["send_interim_update"] || sub["background_task"] || sub["ask_user"] {
 		t.Errorf("a subagent must not send updates or manage background tasks: %v", sub)
 	}
 	chat := count(r, Options{TriggerType: "user", TriggerSource: "messaging"})

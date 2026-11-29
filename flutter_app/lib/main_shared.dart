@@ -1379,7 +1379,7 @@ class _ChatBubble extends StatelessWidget {
   const _ChatBubble({
     required this.entry,
     this.onLoadRunDetail,
-    this.onSendMessage,
+    this.onAnswerSurface,
     this.liveController,
     this.linkController,
   });
@@ -1390,7 +1390,41 @@ class _ChatBubble extends StatelessWidget {
   /// Opens the links in the message and names the app places they point at.
   final NeoAgentController? linkController;
   final Future<RunDetailSnapshot> Function(String runId)? onLoadRunDetail;
-  final void Function(String)? onSendMessage;
+
+  /// Sends the answer to a question the agent asked as an A2UI surface.
+  final A2uiAnswer? onAnswerSurface;
+
+  Widget _messageMarkdown(BuildContext context, bool isUser) {
+    final theme = Theme.of(context);
+    return MarkdownBody(
+      data: entry.content,
+      selectable: false,
+      sizedImageBuilder: _markdownImageLink,
+      onTapLink: linkController == null
+          ? null
+          : (_, href, _) {
+              if (href != null) {
+                linkController!.openMessageLink(href);
+              }
+            },
+      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+        p: theme.textTheme.bodyMedium?.copyWith(
+          color: isUser ? Colors.white : _textPrimary,
+          fontSize: 14.5,
+          height: 1.62,
+        ),
+        code: theme.textTheme.bodyMedium?.copyWith(
+          fontFamily: GoogleFonts.geistMono().fontFamily,
+          backgroundColor: _bgPrimary,
+          color: isUser ? Colors.white : _textPrimary,
+        ),
+        blockquoteDecoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(14),
+          color: const Color(0x22000000),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1477,39 +1511,18 @@ class _ChatBubble extends StatelessWidget {
                           color: entry.platform == 'live' ? _info : _warning,
                         ),
                       ),
-                    MarkdownBody(
-                      data: entry.content,
-                      selectable: false,
-                      sizedImageBuilder: _markdownImageLink,
-                      onTapLink: linkController == null
-                          ? null
-                          : (_, href, _) {
-                              if (href != null) {
-                                linkController!.openMessageLink(href);
-                              }
-                            },
-                      styleSheet:
-                          MarkdownStyleSheet.fromTheme(
-                            Theme.of(context),
-                          ).copyWith(
-                            p: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: isUser ? Colors.white : _textPrimary,
-                              fontSize: 14.5,
-                              height: 1.62,
-                            ),
-                            code: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  fontFamily:
-                                      GoogleFonts.geistMono().fontFamily,
-                                  backgroundColor: _bgPrimary,
-                                  color: isUser ? Colors.white : _textPrimary,
-                                ),
-                            blockquoteDecoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14),
-                              color: const Color(0x22000000),
-                            ),
-                          ),
-                    ),
+                    if (!isUser && entry.a2uiSurface != null)
+                      A2uiQuestion(
+                        createSurface: entry.a2uiSurface!,
+                        answered: entry.a2uiState != null,
+                        // A question asked in a chat is answered there.
+                        onAnswer: entry.platformTag == null
+                            ? onAnswerSurface
+                            : null,
+                        fallback: _messageMarkdown(context, isUser),
+                      )
+                    else
+                      _messageMarkdown(context, isUser),
                     if (appLinks.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 12),
                       _AppLinkCards(
@@ -1530,15 +1543,6 @@ class _ChatBubble extends StatelessWidget {
                       _MessageRunPreview(
                         runId: entry.runId!.trim(),
                         onLoadRunDetail: onLoadRunDetail,
-                      ),
-                    ],
-                    if (!isUser &&
-                        entry.richPayload != null &&
-                        onSendMessage != null) ...<Widget>[
-                      const SizedBox(height: 12),
-                      _QuickReplyBar(
-                        payload: entry.richPayload!,
-                        onSelected: onSendMessage!,
                       ),
                     ],
                     const SizedBox(height: 10),
@@ -3838,47 +3842,6 @@ String _summarizeToolResult(dynamic raw) {
   }
   final text = raw.toString();
   return text.length > 140 ? '${text.substring(0, 140)}…' : text;
-}
-
-class _QuickReplyBar extends StatelessWidget {
-  const _QuickReplyBar({required this.payload, required this.onSelected});
-
-  final ChatRichPayload payload;
-  final void Function(String value) onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: payload.options
-          .map((option) {
-            return GestureDetector(
-              onTap: () => onSelected(option.value),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  color: _accentMuted,
-                  borderRadius: BorderRadius.circular(999),
-                  border: Border.all(color: _accent.withValues(alpha: 0.4)),
-                ),
-                child: Text(
-                  option.label,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: _accent,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-            );
-          })
-          .toList(growable: false),
-    );
-  }
 }
 
 String _titleCase(String value) {

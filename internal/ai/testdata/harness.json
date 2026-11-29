@@ -6399,7 +6399,7 @@
    },
    {
     "value": " QUESTION ",
-    "kind": "question"
+    "kind": "progress"
    },
    {
     "value": "blocker",
@@ -6425,29 +6425,23 @@
   "metadata": [
    {
     "kind": "ack",
-    "expectsReply": true,
     "out": {
      "interim": true,
-     "interim_kind": "ack",
-     "expects_reply": true
+     "interim_kind": "ack"
     }
    },
    {
     "kind": "x",
-    "expectsReply": false,
     "out": {
      "interim": true,
-     "interim_kind": "progress",
-     "expects_reply": false
+     "interim_kind": "progress"
     }
    },
    {
     "kind": null,
-    "expectsReply": null,
     "out": {
      "interim": true,
-     "interim_kind": "progress",
-     "expects_reply": false
+     "interim_kind": "progress"
     }
    }
   ],
@@ -6456,8 +6450,7 @@
     "value": null,
     "out": {
      "interim": false,
-     "kind": "",
-     "expectsReply": false
+     "kind": ""
     },
     "is": false
    },
@@ -6465,8 +6458,7 @@
     "value": "",
     "out": {
      "interim": false,
-     "kind": "",
-     "expectsReply": false
+     "kind": ""
     },
     "is": false
    },
@@ -6474,8 +6466,7 @@
     "value": "{\"interim\":true,\"interim_kind\":\"question\",\"expects_reply\":true}",
     "out": {
      "interim": true,
-     "kind": "question",
-     "expectsReply": true
+     "kind": "progress"
     },
     "is": true
    },
@@ -6483,8 +6474,7 @@
     "value": "{\"interim\":true,\"kind\":\"blocker\",\"expectsReply\":true}",
     "out": {
      "interim": true,
-     "kind": "blocker",
-     "expectsReply": true
+     "kind": "blocker"
     },
     "is": true
    },
@@ -6492,8 +6482,7 @@
     "value": "not json",
     "out": {
      "interim": false,
-     "kind": "",
-     "expectsReply": false
+     "kind": ""
     },
     "is": false
    },
@@ -6501,8 +6490,7 @@
     "value": "[1]",
     "out": {
      "interim": false,
-     "kind": "",
-     "expectsReply": false
+     "kind": ""
     },
     "is": false
    },
@@ -6512,8 +6500,7 @@
     },
     "out": {
      "interim": false,
-     "kind": "progress",
-     "expectsReply": false
+     "kind": "progress"
     },
     "is": false
    },
@@ -6523,8 +6510,7 @@
     },
     "out": {
      "interim": true,
-     "kind": "progress",
-     "expectsReply": false
+     "kind": "progress"
     },
     "is": true
    },
@@ -6532,8 +6518,7 @@
     "value": 5,
     "out": {
      "interim": false,
-     "kind": "",
-     "expectsReply": false
+     "kind": ""
     },
     "is": false
    }
@@ -6542,23 +6527,20 @@
    {
     "content": "Hello   there",
     "kind": "ack",
-    "expectsReply": true,
     "platform": "WhatsApp ",
-    "out": "{\"content\":\"Hello there\",\"kind\":\"ack\",\"expectsReply\":true,\"platform\":\"whatsapp\"}"
+    "out": "{\"content\":\"Hello there\",\"kind\":\"ack\",\"platform\":\"whatsapp\"}"
    },
    {
     "content": "x",
     "kind": "bogus",
-    "expectsReply": false,
     "platform": null,
-    "out": "{\"content\":\"x\",\"kind\":\"progress\",\"expectsReply\":false,\"platform\":\"\"}"
+    "out": "{\"content\":\"x\",\"kind\":\"progress\",\"platform\":\"\"}"
    },
    {
     "content": null,
     "kind": null,
-    "expectsReply": null,
     "platform": null,
-    "out": "{\"content\":\"\",\"kind\":\"progress\",\"expectsReply\":false,\"platform\":\"\"}"
+    "out": "{\"content\":\"\",\"kind\":\"progress\",\"platform\":\"\"}"
    }
   ]
  },
@@ -6868,7 +6850,7 @@
     "evidenceSource": "messaging",
     "evidenceRelevant": false,
     "stateChanged": true,
-    "summary": "{\"tool\":\"send_interim_update\",\"status\":\"ok\",\"kind\":\"ack\",\"expectsReply\":false,\"message\":\"x\"}"
+    "summary": "{\"tool\":\"send_interim_update\",\"status\":\"ok\",\"kind\":\"ack\",\"message\":\"x\"}"
    },
    "inferred": "",
    "substantive": false

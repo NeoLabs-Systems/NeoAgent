@@ -89,7 +89,8 @@ type Manager struct {
 	mu    sync.Mutex
 	conns map[connKey]*managedConn
 
-	approvals ApprovalHandler
+	handlersMu sync.RWMutex
+	handlers   []InteractionHandler
 	// shared runs the instance-wide accounts; nil when none are set up.
 	shared *SharedConnections
 
@@ -612,14 +613,17 @@ func (e *connEvents) Message(in Inbound) {
 		return
 	}
 	k := e.conn.key
-	e.mgr.ingest(k.userID, k.agentID, k.platform, in)
+	e.mgr.Ingest(k.userID, k.agentID, k.platform, in)
 }
 
-// ingest hands an inbound message to the user's pipeline: chat approvals
-// first, then the stored inbound queue and the agent.
-func (m *Manager) ingest(userID int64, agentID, platform string, in Inbound) {
-	if h := m.approvalHandler(); h != nil && h.HandleInboundText(userID, agentID, in, platform) {
-		return
+// Ingest hands an inbound message to the user's pipeline: the interaction
+// handlers first (an answer to an approval or a question), then the stored
+// inbound queue and the agent.
+func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
+	for _, h := range m.interactionHandlers() {
+		if h.HandleInbound(userID, agentID, platform, &in) {
+			return
+		}
 	}
 	k := connKey{userID: userID, agentID: agentID, platform: platform}
 	msg := Message{
@@ -819,13 +823,11 @@ func (e *connEvents) BlockedSender(b BlockedSender) {
 		"senderName": b.SenderName, "meta": meta, "suggestions": suggestions})
 }
 
-func (e *connEvents) ApprovalResponse(r ApprovalResponse) {
+func (e *connEvents) InteractionResponse(r InteractionResponse) {
 	if !e.active() {
 		return
 	}
-	if h := e.mgr.approvalHandler(); h != nil {
-		h.HandleResponse(e.conn.key.userID, e.conn.key.agentID, r)
-	}
+	e.mgr.handleResponse(e.conn.key.userID, e.conn.key.agentID, r)
 }
 func (e *connEvents) Reaction(r Reaction) {
 	if !e.active() {

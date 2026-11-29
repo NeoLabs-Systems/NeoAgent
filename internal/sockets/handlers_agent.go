@@ -89,12 +89,39 @@ func nullString(s string) any {
 // webMeta and steeringMeta are the metadata JSON of a stored web message.
 type webMeta struct {
 	Platform string `json:"platform"`
+	// A2UI is the surface answer the message is, when it is one.
+	A2UI any `json:"a2ui,omitempty"`
 }
 
 type steeringMeta struct {
 	Platform string  `json:"platform"`
 	Steering bool    `json:"steering"`
 	AgentID  *string `json:"agentId"`
+	A2UI     any     `json:"a2ui,omitempty"`
+}
+
+// surfaceAnswer turns an agent:run that answers an A2UI surface into the
+// user's message: the server words the answer from the surface itself, and a
+// surface already answered is refused. A plain message passes over the
+// surfaces open in its conversation.
+func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agentID, conversationID, task string) (string, any, error) {
+	svc := c.srv.cfg.Services.Surfaces
+	if svc == nil {
+		return task, nil, nil
+	}
+	answer := asObject(options["a2ui"])
+	if answer == nil {
+		if conversationID == "" {
+			conversationID, _ = c.srv.cfg.Services.Conversations.DefaultWebID(c.userID, agentID)
+		}
+		svc.PassOverSurfaces(ctx, c.userID, agentID, conversationID)
+		return task, nil, nil
+	}
+	text, meta, err := svc.AnswerSurface(ctx, c.userID, answer["message"], asObject(answer["dataModel"]))
+	if err != nil {
+		return "", nil, err
+	}
+	return text, meta["a2ui"], nil
 }
 
 func (c *client) insertUserMessage(ctx context.Context, agentID, runID, conversationID, task string, meta any) error {
@@ -139,6 +166,11 @@ func (c *client) agentRun(ev *realtime.Event) {
 	// {...options, agentId: data.agentId}: the top-level agentId wins and the
 	// options' own agentId is ignored.
 	agentID, err := c.agentFor(firstTruthy(data["agentId"], options["agent_id"]))
+	if err != nil {
+		fail(err)
+		return
+	}
+	task, surfaceMeta, err := c.surfaceAnswer(ctx, options, agentID, requestedConversationID, task)
 	if err != nil {
 		fail(err)
 		return
@@ -193,7 +225,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 					owner = agentID
 				}
 				if err := c.insertUserMessage(ctx, owner, active.RunID, active.ConversationID, task,
-					steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID)}); err != nil {
+					steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), A2UI: surfaceMeta}); err != nil {
 					fail(err)
 				}
 				return
@@ -212,7 +244,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 				return
 			}
 		}
-		if err := c.insertUserMessage(ctx, agentID, "", conversationID, task, webMeta{Platform: webSource}); err != nil {
+		if err := c.insertUserMessage(ctx, agentID, "", conversationID, task, webMeta{Platform: webSource, A2UI: surfaceMeta}); err != nil {
 			fail(err)
 			return
 		}

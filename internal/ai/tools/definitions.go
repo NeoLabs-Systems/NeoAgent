@@ -13,6 +13,9 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"regexp"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 )
 
 //go:embed definitions.json
@@ -33,8 +36,11 @@ type Traits struct {
 	LatencyClass string `json:"latencyClass"`
 	Repeatable   bool   `json:"repeatable"`
 	// Untrusted: the result can carry content the owner did not write.
-	Untrusted     bool           `json:"untrusted"`
-	Exclusive     bool           `json:"exclusive"`
+	Untrusted bool `json:"untrusted"`
+	Exclusive bool `json:"exclusive"`
+	// EndsTurn: a successful call is the run's answer, the content of its
+	// result what the user receives (a question the run waits on).
+	EndsTurn      bool           `json:"endsTurn"`
 	Capabilities  []string       `json:"capabilities"`
 	Prerequisites []string       `json:"prerequisites"`
 	Policy        map[string]any `json:"policy"`
@@ -126,5 +132,44 @@ func parseDefinitionFile() (definitionFile, error) {
 	if err := json.Unmarshal(definitionsJSON, &file); err != nil {
 		return definitionFile{}, fmt.Errorf("tools: definitions.json: %w", err)
 	}
+	for i := range file.Definitions {
+		description, err := expandDescription(file.Definitions[i].Description)
+		if err != nil {
+			return definitionFile{}, fmt.Errorf("tools: %s: %w", file.Definitions[i].Name, err)
+		}
+		file.Definitions[i].Description = description
+	}
 	return file, nil
+}
+
+// descriptionParts are what a description's {{name}} stands for: text kept
+// with the code it describes rather than copied into definitions.json.
+var descriptionParts = map[string]func() (string, error){
+	"a2ui.catalog": func() (string, error) {
+		catalog, err := a2ui.BasicCatalog()
+		if err != nil {
+			return "", err
+		}
+		return catalog.Reference(), nil
+	},
+}
+
+var descriptionPart = regexp.MustCompile(`\{\{([a-z0-9.]+)\}\}`)
+
+func expandDescription(description string) (string, error) {
+	var failed error
+	out := descriptionPart.ReplaceAllStringFunc(description, func(m string) string {
+		name := descriptionPart.FindStringSubmatch(m)[1]
+		part, ok := descriptionParts[name]
+		if !ok {
+			failed = fmt.Errorf("unknown description part %q", name)
+			return m
+		}
+		text, err := part()
+		if err != nil {
+			failed = err
+		}
+		return text
+	})
+	return out, failed
 }

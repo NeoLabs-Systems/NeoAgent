@@ -2508,26 +2508,37 @@ class ChatEntry {
     return null;
   }
 
-  ChatRichPayload? get richPayload {
-    final schema = metadata['schema'];
-    if (schema is! Map) return null;
-    final type = schema['type']?.toString() ?? '';
-    if (type != 'quick_reply' && type != 'list_picker') return null;
-    final optList = schema['options'];
-    if (optList is! List) return null;
-    final options = optList
-        .whereType<Map>()
-        .map(
-          (item) => ChatPayloadOption(
-            label: item['label']?.toString() ?? '',
-            value: item['value']?.toString() ?? '',
-          ),
-        )
-        .where((o) => o.label.isNotEmpty)
-        .toList(growable: false);
-    if (options.isEmpty) return null;
-    return ChatRichPayload(type: type, options: options);
+  /// The A2UI `createSurface` message of a question the agent asked.
+  Map<String, dynamic>? get a2uiSurface {
+    final message = metadata['a2ui'];
+    if (message is! Map || message['createSurface'] is! Map) return null;
+    return _jsonMap(message);
   }
+
+  /// The id of [a2uiSurface], if any.
+  String? get a2uiSurfaceId =>
+      (a2uiSurface?['createSurface'] as Map?)?['surfaceId']?.toString();
+
+  /// How the question ended (answered, or passed over by a typed message),
+  /// once it has.
+  Map<String, dynamic>? get a2uiState {
+    final state = metadata['a2uiState'];
+    return state is Map ? _jsonMap(state) : null;
+  }
+
+  ChatEntry withMetadata(Map<String, dynamic> patch) => ChatEntry(
+    id: id,
+    role: role,
+    content: content,
+    platform: platform,
+    createdAt: createdAt,
+    runId: runId,
+    senderName: senderName,
+    metadata: <String, dynamic>{...metadata, ...patch},
+    toolCalls: toolCalls,
+    transient: transient,
+    typing: typing,
+  );
 }
 
 class SharedChatAttachment {
@@ -4749,20 +4760,6 @@ class ToolEventItem {
   }
 
   String get compactSummary => _condenseRunText(summary, maxLength: 120);
-}
-
-class ChatPayloadOption {
-  const ChatPayloadOption({required this.label, required this.value});
-
-  final String label;
-  final String value;
-}
-
-class ChatRichPayload {
-  const ChatRichPayload({required this.type, required this.options});
-
-  final String type;
-  final List<ChatPayloadOption> options;
 }
 
 class AccountUsageAndLimits {

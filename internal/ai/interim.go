@@ -9,7 +9,8 @@ import (
 )
 
 // InterimKinds are the kinds of update the agent can send while it works.
-var InterimKinds = []string{"ack", "progress", "question", "blocker"}
+// Questions are asked with ask_user.
+var InterimKinds = []string{"ack", "progress", "blocker"}
 
 // NormalizeInterimKind maps anything unknown to "progress".
 func NormalizeInterimKind(value any) string {
@@ -23,19 +24,17 @@ func NormalizeInterimKind(value any) string {
 }
 
 // InterimMetadata is what an interim assistant message stores as its metadata.
-func InterimMetadata(kind string, expectsReply bool) dyn.Ordered {
+func InterimMetadata(kind string) dyn.Ordered {
 	return dyn.Ordered{
 		{Key: "interim", Value: true},
 		{Key: "interim_kind", Value: NormalizeInterimKind(kind)},
-		{Key: "expects_reply", Value: expectsReply},
 	}
 }
 
 // ParsedInterim is stored interim metadata, read back.
 type ParsedInterim struct {
-	Interim      bool
-	Kind         string
-	ExpectsReply bool
+	Interim bool
+	Kind    string
 }
 
 // ParseInterimMetadata reads metadata stored as JSON text or as a value.
@@ -55,9 +54,8 @@ func ParseInterimMetadata(value any) ParsedInterim {
 		return ParsedInterim{}
 	}
 	return ParsedInterim{
-		Interim:      m["interim"] == true,
-		Kind:         NormalizeInterimKind(or(m["interim_kind"], m["kind"])),
-		ExpectsReply: m["expects_reply"] == true || m["expectsReply"] == true,
+		Interim: m["interim"] == true,
+		Kind:    NormalizeInterimKind(or(m["interim_kind"], m["kind"])),
 	}
 }
 
@@ -65,11 +63,10 @@ func ParseInterimMetadata(value any) ParsedInterim {
 func IsInterimAssistantMetadata(value any) bool { return ParseInterimMetadata(value).Interim }
 
 // InterimSignature identifies an update so the same one is not sent twice.
-func InterimSignature(content, kind string, expectsReply bool, platform string) string {
+func InterimSignature(content, kind, platform string) string {
 	return dyn.Stringify(dyn.Ordered{
 		{Key: "content", Value: textx.Collapse(content)},
 		{Key: "kind", Value: NormalizeInterimKind(kind)},
-		{Key: "expectsReply", Value: expectsReply},
 		{Key: "platform", Value: strings.ToLower(textx.Trim(platform))},
 	})
 }

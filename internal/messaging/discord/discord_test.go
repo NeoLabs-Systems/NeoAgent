@@ -23,7 +23,7 @@ type recorder struct {
 	blocked []messaging.BlockedSender
 	reacts  []messaging.Reaction
 	members []messaging.Membership
-	answers []messaging.ApprovalResponse
+	answers []messaging.InteractionResponse
 }
 
 func (r *recorder) note(s string) { r.mu.Lock(); r.events = append(r.events, s); r.mu.Unlock() }
@@ -42,7 +42,7 @@ func (r *recorder) BlockedSender(b messaging.BlockedSender) {
 	r.blocked = append(r.blocked, b)
 	r.mu.Unlock()
 }
-func (r *recorder) ApprovalResponse(a messaging.ApprovalResponse) {
+func (r *recorder) InteractionResponse(a messaging.InteractionResponse) {
 	r.mu.Lock()
 	r.answers = append(r.answers, a)
 	r.mu.Unlock()
@@ -462,65 +462,69 @@ func TestOutbound(t *testing.T) {
 	}
 }
 
-func TestApprovalPromptAndAnswer(t *testing.T) {
+func TestInteractionButtonsAndAnswer(t *testing.T) {
 	f := newFakeDiscord(t)
 	p, rec := connect(t, f, openPolicy(), Deps{})
 	ctx := context.Background()
-	prompt := messaging.ApprovalPrompt{
-		Title: "Neo needs your OK", Action: "Run a command", Detail: "echo `x`", Reason: "because", Note: "Answer within 5 minutes",
-		Options: []messaging.ApprovalOption{
-			{ID: "allow", Label: "✅ Allow", Emoji: "✅", Decision: "approved", Scope: "once"},
-			{ID: "deny", Label: "🚫 Deny", Emoji: "🚫", Decision: "denied", Scope: "once"},
-		},
+	in := messaging.Interaction{
+		Title: "Neo needs your OK",
+		Body: []messaging.Block{{Kind: messaging.BlockText, Text: "Run a command"}, {Kind: messaging.BlockCode, Text: "echo `x`"},
+			{Kind: messaging.BlockQuote, Text: "because"}, {Kind: messaging.BlockNote, Text: "Answer within 5 minutes"}},
+		Options: []messaging.InteractionOption{{ID: "allow", Label: "Allow", Emoji: "✅"}, {ID: "deny", Label: "Deny", Emoji: "🚫"}},
 	}
-	ref, err := p.SendApprovalPrompt(ctx, "dm_11", prompt)
-	if err != nil || ref.PromptID != "M100" {
-		t.Fatalf("prompt %+v %v", ref, err)
+	ref, err := p.SendInteraction(ctx, "dm_11", in)
+	if err != nil || ref.MessageID != "M100" {
+		t.Fatalf("send %+v %v", ref, err)
 	}
 	post := f.called("POST", "/channels/dm11/messages")[0].body
-	wantText := "🔐 **Neo needs your OK**\nRun a command\n```\necho ˋxˋ\n```\n> because\n\n✅ Allow   ·   🚫 Deny\n-# Answer within 5 minutes"
+	wantText := "**Neo needs your OK**\nRun a command\n```\necho ˋxˋ\n```\n> because\n-# Answer within 5 minutes"
 	if post["content"] != wantText {
 		t.Fatalf("content %q", post["content"])
 	}
-	if mentions := post["allowed_mentions"].(map[string]any); len(mentions["parse"].([]any)) != 0 {
-		t.Fatalf("mentions %v", mentions)
-	}
-	if got := f.called("PUT", "/channels/dm11/messages/M100/reactions/"); len(got) != 2 {
-		t.Fatalf("reactions %v", got)
+	row := post["components"].([]any)[0].(map[string]any)["components"].([]any)
+	if len(row) != 2 || row[1].(map[string]any)["custom_id"] != "opt:deny" || row[1].(map[string]any)["label"] != "Deny" {
+		t.Fatalf("components %v", post["components"])
 	}
 
-	f.push("MESSAGE_REACTION_ADD", map[string]any{"user_id": "11", "message_id": "M100", "channel_id": "dm11", "emoji": map[string]any{"name": "🚫"}})
-	f.push("MESSAGE_REACTION_ADD", map[string]any{"user_id": "11", "message_id": "M100", "channel_id": "dm11", "emoji": map[string]any{"name": "🎉"}})
-	eventually(t, "approval answer", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
+	f.push("INTERACTION_CREATE", map[string]any{"id": "I1", "application_id": "A", "type": 3, "token": "tok", "channel_id": "dm11",
+		"user":    map[string]any{"id": "11", "username": "alice", "global_name": "Alice"},
+		"message": map[string]any{"id": "M100", "channel_id": "dm11"}, "data": map[string]any{"custom_id": "opt:deny", "component_type": 2}})
+	eventually(t, "answer", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
 	a := rec.answers[0]
-	if a.ChatID != "dm_11" || a.PromptID != "M100" || a.ChoiceID != "deny" || a.Actor.Sender != "11" || a.Actor.SenderName != "Alice" || a.Actor.IsGroup {
+	if a.ChatID != "dm_11" || a.MessageID != "M100" || strings.Join(a.Choices, ",") != "deny" || a.Actor.Sender != "11" || a.Actor.SenderName != "Alice" || a.Actor.IsGroup {
 		t.Fatalf("answer %+v", a)
 	}
-	time.Sleep(50 * time.Millisecond)
-	if len(rec.reacts) != 0 || len(rec.answers) != 1 {
-		t.Fatal("prompt reactions leaked into other events")
-	}
+	eventually(t, "acknowledged", func() bool { return len(f.called("POST", "/interactions/I1/tok/callback")) == 1 })
 
-	if err := p.DeleteApprovalPrompt(ctx, "dm_11", "M100"); err != nil {
+	if err := p.DeleteInteraction(ctx, "dm_11", ref); err != nil {
 		t.Fatal(err)
 	}
 	if len(f.called("DELETE", "/channels/dm11/messages/M100")) != 1 {
-		t.Fatal("prompt not deleted")
+		t.Fatal("interaction not deleted")
 	}
 }
 
-func TestGroupApprovalAnswerCarriesRoles(t *testing.T) {
+func TestGroupSelectAnswerCarriesRoles(t *testing.T) {
 	f := newFakeDiscord(t)
 	p, rec := connect(t, f, openPolicy(), Deps{})
-	prompt := messaging.ApprovalPrompt{Title: "t", Action: "a", Note: "n", Options: []messaging.ApprovalOption{{ID: "allow", Label: "Allow", Emoji: "✅"}}}
-	if _, err := p.SendApprovalPrompt(context.Background(), "C1", prompt); err != nil {
+	in := messaging.Interaction{Body: []messaging.Block{{Text: "Which?"}}, Multi: true,
+		Options: []messaging.InteractionOption{{ID: "0", Label: "A"}, {ID: "1", Label: "B"}}}
+	if _, err := p.SendInteraction(context.Background(), "C1", in); err != nil {
 		t.Fatal(err)
 	}
-	f.push("MESSAGE_REACTION_ADD", map[string]any{"user_id": "11", "message_id": "M100", "channel_id": "C1", "guild_id": "G1", "emoji": map[string]any{"name": "✅"}})
+	post := f.called("POST", "/channels/C1/messages")[0].body
+	menu := post["components"].([]any)[0].(map[string]any)["components"].([]any)[0].(map[string]any)
+	if menu["custom_id"] != "opts" || menu["max_values"] != float64(2) {
+		t.Fatalf("menu %v", menu)
+	}
+	f.push("INTERACTION_CREATE", map[string]any{"id": "I2", "application_id": "A", "type": 3, "token": "tok", "channel_id": "C1", "guild_id": "G1",
+		"member":  map[string]any{"user": map[string]any{"id": "11", "username": "alice"}, "roles": []string{"R7"}},
+		"message": map[string]any{"id": "M100", "channel_id": "C1"}, "data": map[string]any{"custom_id": "opts", "component_type": 3, "values": []string{"0", "1"}}})
 	eventually(t, "answer", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
 	a := rec.answers[0]
 	roles := a.Actor.RoleIDs
-	if a.ChatID != "C1" || !a.Actor.IsGroup || a.Actor.GroupID != "C1" || a.Actor.GuildID != "G1" || len(roles) != 1 || roles[0] != "R7" {
+	if a.ChatID != "C1" || !a.Actor.IsGroup || a.Actor.GroupID != "C1" || a.Actor.GuildID != "G1" || len(roles) != 1 || roles[0] != "R7" ||
+		strings.Join(a.Choices, ",") != "0,1" {
 		t.Fatalf("answer %+v", a)
 	}
 }

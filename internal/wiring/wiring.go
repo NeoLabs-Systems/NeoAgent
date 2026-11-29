@@ -484,6 +484,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			Memory:        socketBackend,
 			Integrations:  socketBackend,
 			Approvals:     socketBackend,
+			Surfaces:      socketBackend,
 		},
 	})
 	if err != nil {

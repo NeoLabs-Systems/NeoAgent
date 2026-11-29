@@ -229,7 +229,7 @@ func incomingPrompt(m messaging.Message) string {
 		publicGuide = "\n\n" + scope.PromptGuide
 	}
 	responseGuide := fmt.Sprintf(`Respond with send_message platform="%s" to="%s". Follow the system persona and channel guide. Do not send [NO RESPONSE] unless the user explicitly asked for silence.`, m.Platform, m.ChatID)
-	progressGuide := "Use send_interim_update sparingly — only for a real progress update or a blocking question (set expects_reply=true for the latter)."
+	progressGuide := "Use send_interim_update sparingly — only for a real progress update. Ask a question you need answered with ask_user."
 	if m.IsGroup {
 		responseGuide = fmt.Sprintf(`The turn-taking gate has selected this message for a response. Respond with one useful, socially natural contribution and do not re-run the speak-or-silence decision. Reply in this shared chat only (to="%s"). Do not switch the reply to a DM with the sender.`, m.ChatID)
 		progressGuide = "Do not send interim progress or presence updates into the shared room."

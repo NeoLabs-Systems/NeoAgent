@@ -107,6 +107,7 @@ type callOutcome struct {
 	execution      ToolExecution
 	sentMessage    string
 	answeredOrigin bool
+	endsTurn       bool
 	fingerprint    string
 	toolMessage    llm.Message
 }
@@ -413,6 +414,11 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	if call.Name == "send_message" && success {
 		outcome.sentMessage, _ = sentMessageText(call, result)
 	}
+	// A tool that can end the turn does when it succeeds with the answer.
+	if answer := textx.Trim(dyn.Str(dyn.Get(result, "content"))); meta.EndsTurn && success && answer != "" {
+		outcome.endsTurn = true
+		outcome.sentMessage = answer
+	}
 	// A text reply in the very chat a messaging run answers. Files can come as a
 	// series of sends, so a reply that carries one does not end the run.
 	outcome.answeredOrigin = success && dyn.Get(result, "originDelivery") == true && s.TriggerSource == "messaging" &&
@@ -484,14 +490,16 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 	}
 
 	// A turn that only delivers a message the model marked as the end of its work,
-	// or that only replies in the chat the run answers, is that run's answer: the
-	// message already reached the user, and a status that is not the end goes
+	// only replies in the chat the run answers, or only asks the user (a tool
+	// that ends the turn) is that run's answer: the message already reached the
+	// user or is the answer itself, and a status that is not the end goes
 	// through send_interim_update. Without this every chat reply cost a second
 	// model call that could only repeat it.
 	terminalSend := len(outcomes) > 0
 	for _, o := range outcomes {
 		purpose := strings.ToLower(textx.Trim(dyn.Str(o.call.Arguments["purpose"])))
-		terminalSend = terminalSend && o.call.Name == "send_message" && o.success && (o.answeredOrigin || slices.Contains(terminalSendPurposes, purpose))
+		terminalSend = terminalSend && o.success &&
+			(o.endsTurn || o.call.Name == "send_message" && (o.answeredOrigin || slices.Contains(terminalSendPurposes, purpose)))
 	}
 
 	out := ToolTurnOutcome{AllFailed: len(outcomes) > 0}

@@ -351,7 +351,7 @@ func (v voiceDelivery) PresentDelivery(entry *runledger.Entry) (bool, bool) {
 	meta := entry.Metadata()
 	liveness, _ := meta["liveness"].(map[string]any)
 	detached := v.m.PresentDelivery(voice.Delivery{Recipient: entry.Recipient, RunID: entry.RunID, MessageKind: entry.MessageKind, Content: entry.Content(),
-		Kind: dyn.Str(meta["kind"]), ExpectsReply: meta["expectsReply"] == true, LivenessStatus: dyn.Str(liveness["status"])})
+		Kind: dyn.Str(meta["kind"]), ExpectsReply: meta["a2ui"] != nil, LivenessStatus: dyn.Str(liveness["status"])})
 	return !detached, detached
 }
 

@@ -19,12 +19,11 @@ import (
 )
 
 const (
-	name             = "telegram"
-	loginTimeout     = 20 * time.Second
-	contextMaxSize   = 25
-	contextMaxChats  = 200
-	dmPrefix         = "dm_"
-	approvalDataPref = "approval:"
+	name            = "telegram"
+	loginTimeout    = 20 * time.Second
+	contextMaxSize  = 25
+	contextMaxChats = 200
+	dmPrefix        = "dm_"
 )
 
 // Deps is what the adapter needs beyond messaging.Config.
@@ -46,6 +45,7 @@ func Factory(deps Deps) messaging.Factory {
 			context: newContextBuffers(),
 			users:   &seenSet{},
 			groups:  &seenSet{},
+			polls:   map[string]sentPoll{},
 		}, nil
 	}
 }
@@ -67,6 +67,9 @@ type Platform struct {
 	context *contextBuffers
 	users   *seenSet
 	groups  *seenSet
+	// polls are the open multiple-choice polls by poll id: a vote names only
+	// its poll.
+	polls map[string]sentPoll
 }
 
 func (p *Platform) Status() string {
@@ -115,7 +118,7 @@ func (p *Platform) Connect(ctx context.Context) error {
 	p.stop()
 	options := []bot.Option{
 		bot.WithSkipGetMe(),
-		bot.WithAllowedUpdates(bot.AllowedUpdates{"message", "message_reaction", "callback_query"}),
+		bot.WithAllowedUpdates(bot.AllowedUpdates{"message", "message_reaction", "callback_query", "poll_answer"}),
 		bot.WithDefaultHandler(p.handleUpdate),
 		bot.WithErrorsHandler(p.pollError),
 	}
@@ -194,7 +197,9 @@ func (p *Platform) handleUpdate(ctx context.Context, b *bot.Bot, update *models.
 	case update.MessageReaction != nil:
 		p.handleReaction(update.MessageReaction)
 	case update.CallbackQuery != nil:
-		p.handleApprovalButton(ctx, b, update.CallbackQuery)
+		p.handleButton(ctx, b, update.CallbackQuery)
+	case update.PollAnswer != nil:
+		p.handlePollAnswer(update.PollAnswer)
 	}
 }
 
@@ -460,31 +465,6 @@ func (p *Platform) handleMembership(msg *models.Message) {
 	}
 }
 
-var approvalData = regexp.MustCompile(`^approval:(\w+)$`)
-
-func (p *Platform) handleApprovalButton(ctx context.Context, b *bot.Bot, q *models.CallbackQuery) {
-	// Telegram shows a spinner on the button until this is answered.
-	_, _ = b.AnswerCallbackQuery(ctx, &bot.AnswerCallbackQueryParams{CallbackQueryID: q.ID})
-	m := approvalData.FindStringSubmatch(q.Data)
-	if m == nil || q.Message.Type != models.MaybeInaccessibleMessageTypeMessage || q.Message.Message == nil || q.From.IsBot {
-		return
-	}
-	message := q.Message.Message
-	userID := strconv.FormatInt(q.From.ID, 10)
-	private := message.Chat.Type == models.ChatTypePrivate
-	chatID := strconv.FormatInt(message.Chat.ID, 10)
-	if private {
-		chatID = dmPrefix + userID
-	}
-	actor := messaging.Actor{Sender: userID, SenderName: joinName(&q.From), SenderUsername: q.From.Username, IsGroup: !private}
-	if !private {
-		actor.GroupID = chatID
-	}
-	p.ev.ApprovalResponse(messaging.ApprovalResponse{
-		Platform: name, ChatID: chatID, PromptID: strconv.Itoa(message.ID), ChoiceID: m[1], Actor: actor,
-	})
-}
-
 // handleReaction records a reaction as context. Bots only receive reactions in
 // private chats, and access is checked quietly so a stranger raises nothing.
 func (p *Platform) handleReaction(update *models.MessageReactionUpdated) {
@@ -581,49 +561,6 @@ func (p *Platform) SendTyping(ctx context.Context, chatID string, typing bool) e
 
 func escapeHTML(s string) string {
 	return strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;").Replace(s)
-}
-
-// SendApprovalPrompt posts the prompt with one inline button per option.
-func (p *Platform) SendApprovalPrompt(ctx context.Context, chatID string, prompt messaging.ApprovalPrompt) (messaging.PromptRef, error) {
-	b, err := p.connected()
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	lines := []string{"🔐 <b>" + escapeHTML(prompt.Title) + "</b>", "", escapeHTML(prompt.Action)}
-	if prompt.Detail != "" {
-		lines = append(lines, "<pre>"+escapeHTML(prompt.Detail)+"</pre>")
-	}
-	if prompt.Reason != "" {
-		lines = append(lines, "<i>"+escapeHTML(prompt.Reason)+"</i>")
-	}
-	lines = append(lines, "", "<i>"+escapeHTML(prompt.Note)+"</i>")
-	// One per row, so longer labels in any language stay whole.
-	rows := make([][]models.InlineKeyboardButton, len(prompt.Options))
-	for i, option := range prompt.Options {
-		rows[i] = []models.InlineKeyboardButton{{Text: option.Label, CallbackData: approvalDataPref + option.ID}}
-	}
-	sent, err := b.SendMessage(ctx, &bot.SendMessageParams{
-		ChatID: apiChatID(chatID), Text: strings.Join(lines, "\n"), ParseMode: models.ParseModeHTML,
-		ReplyMarkup: &models.InlineKeyboardMarkup{InlineKeyboard: rows},
-	})
-	if err != nil {
-		return messaging.PromptRef{}, err
-	}
-	return messaging.PromptRef{PromptID: strconv.Itoa(sent.ID)}, nil
-}
-
-// DeleteApprovalPrompt removes a prompt message.
-func (p *Platform) DeleteApprovalPrompt(ctx context.Context, chatID, promptID string) error {
-	b := p.client()
-	if b == nil {
-		return nil
-	}
-	id, err := strconv.Atoi(promptID)
-	if err != nil {
-		return fmt.Errorf("invalid Telegram prompt id %q", promptID)
-	}
-	_, err = b.DeleteMessage(ctx, &bot.DeleteMessageParams{ChatID: apiChatID(chatID), MessageID: id})
-	return err
 }
 
 // ListAccessTargets names the users and groups seen so far.

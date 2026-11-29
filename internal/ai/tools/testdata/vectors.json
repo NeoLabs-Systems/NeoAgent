@@ -2652,73 +2652,112 @@
    }
   },
   {
+   "name": "ask_user",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Ask the user something you cannot settle yourself, as a small UI they answer with a tap. Ask only when the answer changes what you do and the request, the conversation, memory or a safe default cannot tell you; otherwise act and say what you assumed. Never ask permission for what was asked.",
+    "name": "ask_user",
+    "parameters": {
+     "properties": {
+      "components": {
+       "description": "The surface's components, flat, one of them with id \"root\".",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "dataModel": {
+       "description": "Initial values the inputs are bound to: your own choice, ready to confirm.",
+       "type": "object"
+      }
+     },
+     "required": [
+      "components"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "ask_user",
+    "parameters": {
+     "properties": {
+      "components": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "dataModel": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "components"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
    "name": "send_interim_update",
    "withDescriptions": {
+    "access": "write",
+    "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress or a blocker; ask a question with ask_user. Never for internal monologue, self-checks,",
     "name": "send_interim_update",
     "parameters": {
-     "type": "object",
      "properties": {
       "content": {
-       "type": "string",
-       "description": "Natural assistant message derived from user-relevant task state, not internal reasoning or progress-supervisor bookkeeping."
+       "description": "Natural assistant message derived from user-relevant task state, not internal reasoning or progress-supervisor bookkeeping.",
+       "type": "string"
+      },
+      "defer_follow_up": {
+       "description": "Set true when you choose to deliver the final result later via the user's last connected chat target.",
+       "type": "boolean"
       },
       "kind": {
-       "type": "string",
+       "description": "ack, progress, or blocker",
        "enum": [
         "ack",
         "progress",
-        "question",
         "blocker"
        ],
-       "description": "ack, progress, question, or blocker"
-      },
-      "expects_reply": {
-       "type": "boolean",
-       "description": "Set true only when the current run should pause for the user to answer."
-      },
-      "defer_follow_up": {
-       "type": "boolean",
-       "description": "Set true when you choose to deliver the final result later via the user's last connected chat target."
+       "type": "string"
       }
      },
      "required": [
       "content",
       "kind"
-     ]
-    },
-    "access": "write",
-    "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress, a blocker, or a question you need answered. Never for internal monologue, self-checks,"
+     ],
+     "type": "object"
+    }
    },
    "withoutDescriptions": {
+    "access": "write",
     "name": "send_interim_update",
     "parameters": {
-     "type": "object",
      "properties": {
       "content": {
        "type": "string"
       },
+      "defer_follow_up": {
+       "type": "boolean"
+      },
       "kind": {
-       "type": "string",
        "enum": [
         "ack",
         "progress",
-        "question",
         "blocker"
-       ]
-      },
-      "expects_reply": {
-       "type": "boolean"
-      },
-      "defer_follow_up": {
-       "type": "boolean"
+       ],
+       "type": "string"
       }
      },
      "required": [
       "content",
       "kind"
-     ]
-    },
-    "access": "write"
+     ],
+     "type": "object"
+    }
    }
   },
   {
@@ -18672,6 +18711,7 @@
   "always": [
    "send_message",
    "call_user",
+   "ask_user",
    "send_interim_update",
    "react_to_message",
    "read_artifact",
@@ -18751,6 +18791,7 @@
   "notify_user",
   "list_chats",
   "read_messages",
+  "ask_user",
   "send_interim_update",
   "react_to_message",
   "read_file",

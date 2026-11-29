@@ -21,7 +21,7 @@ type recorder struct {
 	errs    []messaging.ErrorInfo
 	reacts  []messaging.Reaction
 	members []messaging.Membership
-	answers []messaging.ApprovalResponse
+	answers []messaging.InteractionResponse
 }
 
 func (r *recorder) note(s string) { r.mu.Lock(); r.events = append(r.events, s); r.mu.Unlock() }
@@ -44,7 +44,7 @@ func (r *recorder) BlockedSender(b messaging.BlockedSender) {
 	r.blocked = append(r.blocked, b)
 	r.mu.Unlock()
 }
-func (r *recorder) ApprovalResponse(a messaging.ApprovalResponse) {
+func (r *recorder) InteractionResponse(a messaging.InteractionResponse) {
 	r.mu.Lock()
 	r.answers = append(r.answers, a)
 	r.mu.Unlock()
@@ -120,6 +120,11 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 	case "sendMessage":
 		f.record(method, body)
 		reply(map[string]any{"message_id": 4242, "date": 1, "chat": map[string]any{"id": 1, "type": "private"}})
+	case "sendPoll":
+		f.record(method, body)
+		reply(map[string]any{"message_id": 4343, "date": 1, "chat": map[string]any{"id": 1, "type": "private"},
+			"poll": map[string]any{"id": "P1", "question": body["question"], "options": []any{}, "total_voter_count": 0, "is_closed": false,
+				"is_anonymous": false, "type": "regular", "allows_multiple_answers": true}})
 	default:
 		f.record(method, body)
 		reply(true)
@@ -420,48 +425,81 @@ func TestOutbound(t *testing.T) {
 	}
 }
 
-func TestApprovalPromptAndAnswer(t *testing.T) {
+func TestInteractionButtonsAndAnswer(t *testing.T) {
 	f := newFakeAPI(t)
 	p, rec := connect(t, f, openPolicy())
 	ctx := context.Background()
-	prompt := messaging.ApprovalPrompt{
-		Title: "Neo <needs> OK", Action: "Run a command", Detail: "ls & rm", Reason: "because", Note: "Answer within 5 minutes",
-		Options: []messaging.ApprovalOption{{ID: "allow", Label: "✅ Allow"}, {ID: "deny", Label: "🚫 Deny"}},
+	in := messaging.Interaction{
+		Title: "Neo <needs> OK",
+		Body: []messaging.Block{{Kind: messaging.BlockText, Text: "Run a command"}, {Kind: messaging.BlockCode, Text: "ls & rm"},
+			{Kind: messaging.BlockQuote, Text: "because"}, {Kind: messaging.BlockNote, Text: "Answer within 5 minutes"}},
+		Options: []messaging.InteractionOption{{ID: "allow", Label: "✅ Allow"}, {ID: "deny", Label: "🚫 Deny"}},
 	}
-	ref, err := p.SendApprovalPrompt(ctx, "dm_11", prompt)
-	if err != nil || ref.PromptID != "4242" {
-		t.Fatalf("prompt %+v %v", ref, err)
+	ref, err := p.SendInteraction(ctx, "dm_11", in)
+	if err != nil || ref.MessageID != "4242" {
+		t.Fatalf("send %+v %v", ref, err)
 	}
 	body := f.called("sendMessage")[0]
-	wantText := "🔐 <b>Neo &lt;needs&gt; OK</b>\n\nRun a command\n<pre>ls &amp; rm</pre>\n<i>because</i>\n\n<i>Answer within 5 minutes</i>"
+	wantText := "<b>Neo &lt;needs&gt; OK</b>\n\nRun a command\n<pre>ls &amp; rm</pre>\n<i>because</i>\n<i>Answer within 5 minutes</i>"
 	if body["text"] != wantText || body["parse_mode"] != "HTML" {
 		t.Fatalf("text %q", body["text"])
 	}
 	rows := body["reply_markup"].(map[string]any)["inline_keyboard"].([]any)
 	first := rows[0].([]any)[0].(map[string]any)
-	if len(rows) != 2 || first["callback_data"] != "approval:allow" || first["text"] != "✅ Allow" {
+	if len(rows) != 2 || first["callback_data"] != "opt:allow" || first["text"] != "✅ Allow" {
 		t.Fatalf("keyboard %v", rows)
 	}
 
 	f.queue(map[string]any{"update_id": 1, "callback_query": map[string]any{
-		"id": "cb1", "from": alice, "data": "approval:deny", "chat_instance": "x",
+		"id": "cb1", "from": alice, "data": "opt:deny", "chat_instance": "x",
 		"message": map[string]any{"message_id": 4242, "date": 1700000000, "chat": private},
 	}})
-	eventually(t, "approval answer", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
+	eventually(t, "answer", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
 	a := rec.answers[0]
-	if a.ChatID != "dm_11" || a.PromptID != "4242" || a.ChoiceID != "deny" || a.Actor.Sender != "11" || a.Actor.SenderName != "Alice Lee" || a.Actor.SenderUsername != "alice" || a.Actor.IsGroup {
+	if a.ChatID != "dm_11" || a.MessageID != "4242" || len(a.Choices) != 1 || a.Choices[0] != "deny" || a.Actor.Sender != "11" ||
+		a.Actor.SenderName != "Alice Lee" || a.Actor.SenderUsername != "alice" || a.Actor.IsGroup || a.Pending {
 		t.Fatalf("answer %+v", a)
 	}
 	if len(f.called("answerCallbackQuery")) != 1 {
 		t.Fatal("button spinner not answered")
 	}
 
-	if err := p.DeleteApprovalPrompt(ctx, "dm_11", "4242"); err != nil {
+	if err := p.DeleteInteraction(ctx, "dm_11", ref); err != nil {
 		t.Fatal(err)
 	}
 	if del := f.called("deleteMessage")[0]; del["chat_id"] != "11" || del["message_id"] != "4242" {
 		t.Fatalf("delete %v", del)
 	}
+}
+
+func TestInteractionPollForSeveralAnswers(t *testing.T) {
+	f := newFakeAPI(t)
+	p, rec := connect(t, f, openPolicy())
+	ctx := context.Background()
+	in := messaging.Interaction{Body: []messaging.Block{{Text: "Which days?"}}, Multi: true,
+		Options: []messaging.InteractionOption{{ID: "0", Label: "Mon"}, {ID: "1", Label: "Tue"}, {ID: "2", Label: "Wed"}}}
+	ref, err := p.SendInteraction(ctx, "dm_11", in)
+	if err != nil || ref.MessageID != "4343" {
+		t.Fatalf("send %+v %v", ref, err)
+	}
+	poll := f.called("sendPoll")[0]
+	if poll["question"] != "Which days?" || poll["allows_multiple_answers"] != "true" || poll["is_anonymous"] != "false" {
+		t.Fatalf("poll %v", poll)
+	}
+	f.queue(map[string]any{"update_id": 2, "poll_answer": map[string]any{"poll_id": "P1", "user": alice, "option_ids": []any{0, 2}}})
+	eventually(t, "vote", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.answers) == 1 })
+	if a := rec.answers[0]; a.MessageID != "4343" || a.ChatID != "dm_11" || strings.Join(a.Choices, ",") != "0,2" || a.Actor.Sender != "11" {
+		t.Fatalf("vote %+v", a)
+	}
+	if err := p.DeleteInteraction(ctx, "dm_11", ref); err != nil {
+		t.Fatal(err)
+	}
+	f.queue(map[string]any{"update_id": 3, "poll_answer": map[string]any{"poll_id": "P1", "user": alice, "option_ids": []any{1}}})
+	time.Sleep(150 * time.Millisecond)
+	if rec.mu.Lock(); len(rec.answers) != 1 {
+		t.Fatal("a vote on a deleted poll still answers")
+	}
+	rec.mu.Unlock()
 }
 
 func jsonOf(v any) string     { b, _ := json.Marshal(v); return string(b) }

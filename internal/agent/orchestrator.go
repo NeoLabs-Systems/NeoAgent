@@ -505,7 +505,11 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 			DeliveryStatus: status, ExecutionComplete: true}, nil
 	}
 	e.finalizeSuccess(r, s, content, settings)
-	return Result{RunID: r.ID, Content: content, TotalTokens: s.TotalTokens, Iterations: s.Iterations, Status: "completed"}, nil
+	result := Result{RunID: r.ID, Content: content, TotalTokens: s.TotalTokens, Iterations: s.Iterations, Status: "completed"}
+	if q := r.question(); q != nil {
+		result.A2UI = q.Surface.CreateMessage()
+	}
+	return result, nil
 }
 
 func message(s *ai.Session) string { return s.UserMessage }
@@ -630,7 +634,7 @@ func (e *Engine) deliverFinal(r *Run, s *ai.Session, content string) finalOutcom
 		if deliveryChannel(r.TriggerSource) == "web" {
 			e.transition(r, runledger.StateCompleted, "local_final_without_external", runledger.Patch{FinalResponse: &content, TotalTokens: &s.TotalTokens})
 			// The client still needs exactly one run:complete to close the run out.
-			e.Emit(r.UserID, "run:complete", map[string]any{"runId": r.ID, "content": content, "totalTokens": s.TotalTokens})
+			e.Emit(r.UserID, "run:complete", withSurface(r, map[string]any{"runId": r.ID, "content": content, "totalTokens": s.TotalTokens}))
 			return finalOutcome{ok: true, content: content}
 		}
 		errText := result.err
@@ -646,8 +650,13 @@ func (e *Engine) deliverFinal(r *Run, s *ai.Session, content string) finalOutcom
 func (e *Engine) finalizeSuccess(r *Run, s *ai.Session, content string, settings dyn.Map) {
 	ctx := context.Background()
 	if r.ConversationID != "" && content != "" {
-		e.execDB(ctx, `INSERT INTO conversation_messages (conversation_id, run_id, agent_id, role, content, metadata_json) VALUES (?, ?, ?, 'assistant', ?, '{"final":true}')`,
-			r.ConversationID, r.ID, nullString(r.AgentID), content)
+		meta := map[string]any{"final": true}
+		if q := r.question(); q != nil {
+			meta["a2ui"] = q.Surface.CreateMessage()
+		}
+		raw, _ := json.Marshal(meta)
+		e.execDB(ctx, `INSERT INTO conversation_messages (conversation_id, run_id, agent_id, role, content, metadata_json) VALUES (?, ?, ?, 'assistant', ?, ?)`,
+			r.ConversationID, r.ID, nullString(r.AgentID), content, string(raw))
 	}
 	// The running sum only sees the loop's calls; the usage ledger has every
 	// recorded call of the run (narration, compaction, ...).

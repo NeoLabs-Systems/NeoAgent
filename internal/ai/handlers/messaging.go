@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 )
@@ -16,6 +17,7 @@ var messagingHandlers = map[string]handler{
 	"list_chats":          listChats,
 	"read_messages":       readMessages,
 	"send_interim_update": sendInterimUpdate,
+	"ask_user":            askUser,
 	"react_to_message":    reactToMessage,
 	"send_message":        sendMessage,
 	"call_user":           callUser,
@@ -362,9 +364,37 @@ func sendInterimUpdate(ctx context.Context, c *call) (any, error) {
 	return c.b.d.Engine.PublishInterimUpdate(ctx, InterimUpdate{
 		UserID: run.UserID, RunID: run.RunID, AgentID: run.AgentID, TriggerSource: run.TriggerSource,
 		ConversationID: run.ConversationID, Platform: run.Source, ChatID: run.ChatID,
-		Content: content, Kind: ai.NormalizeInterimKind(c.args["kind"]),
-		ExpectsReply: c.args["expects_reply"] == true, DeferFollowUp: c.args["defer_follow_up"] == true,
+		Content: content, Kind: ai.NormalizeInterimKind(c.args["kind"]), DeferFollowUp: c.args["defer_follow_up"] == true,
 	})
+}
+
+func askUser(ctx context.Context, c *call) (any, error) {
+	run := c.run
+	if run.TriggerSource == "agent_delegation" || run.TriggerSource == "agent" || run.TriggerType == "subagent" {
+		return errResult("Only a run that answers the user can ask them."), nil
+	}
+	if c.b.d.Engine == nil || run.RunID == "" {
+		return errResult("Asking requires an active run."), nil
+	}
+	raw, err := json.Marshal(map[string]any{"components": c.args["components"], "dataModel": c.args["dataModel"]})
+	if err != nil {
+		return errResult(err.Error()), nil
+	}
+	surface, err := a2ui.ParseSurface(raw)
+	if err != nil {
+		return errResult("components must be a list of A2UI components and dataModel an object: " + err.Error()), nil
+	}
+	out, err := c.b.d.Engine.AskUser(ctx, run, surface)
+	switch {
+	case err != nil:
+		return nil, err
+	case out.Invalid != "":
+		return errResult(out.Invalid), nil
+	case out.Declined != "":
+		// Guidance, not a failure: the run goes on without asking.
+		return dyn.Ordered{{Key: "declined", Value: true}, {Key: "message", Value: out.Declined}}, nil
+	}
+	return dyn.Ordered{{Key: "success", Value: true}, {Key: "id", Value: out.SurfaceID}, {Key: "content", Value: out.Content}}, nil
 }
 
 func reactToMessage(ctx context.Context, c *call) (any, error) {

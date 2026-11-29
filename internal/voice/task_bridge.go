@@ -35,7 +35,8 @@ type Delivery struct {
 	Content     string
 	// Kind is the payload metadata's kind ("ack" for an opening line).
 	Kind string
-	// ExpectsReply and LivenessStatus come from the payload metadata.
+	// ExpectsReply marks a question the run asked; LivenessStatus comes from
+	// the payload metadata.
 	ExpectsReply   bool
 	LivenessStatus string
 }
@@ -393,6 +394,11 @@ func (b *taskBridge) Present(entry Delivery) {
 			b.mu.Lock()
 			record.delivered = true
 			b.mu.Unlock()
+		}
+		// A run that ends by asking has its question as the final answer.
+		if entry.ExpectsReply {
+			b.session.Tell(handle, task+" needs the owner:\n"+content, livevoice.TellOpts{})
+			return
 		}
 		b.session.TellOutcome(handle, b.render("voice/task_finished.md", map[string]string{
 			"request": b.request(entry.RunID, snapshot), "outcome": content,

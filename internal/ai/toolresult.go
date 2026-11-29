@@ -465,7 +465,6 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "tool", Value: toolName},
 			{Key: "status", Value: status},
 			{Key: "kind", Value: or(res("kind"), args("kind"))},
-			{Key: "expectsReply", Value: res("expectsReply") == true || res("waitingForUser") == true},
 			{Key: "message", Value: ClampText(or(res("content"), args("content"), res("reason"), ""), soft(0.55))},
 		}.Trim()
 	case "status":

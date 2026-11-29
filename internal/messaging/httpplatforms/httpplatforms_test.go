@@ -39,8 +39,8 @@ func (r *recorder) BlockedSender(b messaging.BlockedSender) {
 	r.blocked = append(r.blocked, b)
 	r.mu.Unlock()
 }
-func (r *recorder) ApprovalResponse(messaging.ApprovalResponse) {}
-func (r *recorder) Reaction(messaging.Reaction)                 {}
+func (r *recorder) InteractionResponse(messaging.InteractionResponse) {}
+func (r *recorder) Reaction(messaging.Reaction)                       {}
 func (r *recorder) Membership(m messaging.Membership) {
 	r.mu.Lock()
 	r.members = append(r.members, m)

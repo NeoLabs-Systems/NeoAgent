@@ -36,7 +36,8 @@ type waClient interface {
 	Own() (jid, lid types.JID)
 	Send(ctx context.Context, to types.JID, msg *waE2E.Message) (id string, err error)
 	Upload(ctx context.Context, data []byte, kind mediaKind) (uploaded, error)
-	BuildPoll(name string, options []string) *waE2E.Message
+	// BuildPoll makes a poll that takes up to selectable answers (0: any number).
+	BuildPoll(name string, options []string, selectable int) *waE2E.Message
 	BuildReaction(chat, sender types.JID, id, emoji string) *waE2E.Message
 	BuildRevoke(chat, sender types.JID, id string) *waE2E.Message
 	MarkRead(ctx context.Context, id string, chat, sender types.JID, at time.Time) error
@@ -189,8 +190,8 @@ func (c *realClient) Upload(ctx context.Context, data []byte, kind mediaKind) (u
 	return uploaded{URL: r.URL, DirectPath: r.DirectPath, MediaKey: r.MediaKey, FileEncSHA256: r.FileEncSHA256, FileSHA256: r.FileSHA256, Length: r.FileLength}, err
 }
 
-func (c *realClient) BuildPoll(name string, options []string) *waE2E.Message {
-	return c.cli.BuildPollCreation(name, options, 1)
+func (c *realClient) BuildPoll(name string, options []string, selectable int) *waE2E.Message {
+	return c.cli.BuildPollCreation(name, options, selectable)
 }
 
 func (c *realClient) BuildReaction(chat, sender types.JID, id, emoji string) *waE2E.Message {

@@ -30,7 +30,8 @@ func (r *Registry) availableWhen(name string, o Options) bool {
 	switch name {
 	case "background_task":
 		return o.TriggerType == "user" && slices.Contains(interactiveSources, o.TriggerSource)
-	case "send_interim_update":
+	// Someone has to be there to see an update or answer a question.
+	case "send_interim_update", "ask_user":
 		return slices.Contains(interactiveSources, o.TriggerSource) && o.TriggerType != "subagent"
 	case "react_to_message":
 		return o.TriggerSource == "messaging" && o.TriggerType == "user"
