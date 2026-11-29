@@ -58,6 +58,10 @@ func (s Surface) Validate(limits Limits) error {
 
 func validateComponent(sp *spec, c Component) error {
 	name := c.Type()
+	if name == "" {
+		return fmt.Errorf(`no "component": each component is {"id": ..., "component": <type>, ...that type's properties}, with the type one of %s%s`,
+			strings.Join(sp.catalog.Names(), ", "), sp.catalog.suggest(c))
+	}
 	if sp.catalog.Component(name) == nil {
 		return fmt.Errorf("unknown component %q; the catalog has %s", name, strings.Join(sp.catalog.Names(), ", "))
 	}

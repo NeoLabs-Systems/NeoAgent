@@ -165,3 +165,11 @@ func TestProjectFormIsNotAChoice(t *testing.T) {
 		t.Fatalf("%+v %v", a, err)
 	}
 }
+
+func TestMissingTypeSuggestsComponents(t *testing.T) {
+	s := mustSurface(t, `{"surfaceId":"s","components":[{"id":"root","label":"Which?","options":[{"label":"A","value":"a"}],"type":"choice"}]}`)
+	err := s.Validate(DefaultLimits)
+	if err == nil || !strings.Contains(err.Error(), `no "component"`) || !strings.Contains(err.Error(), "fit ChoicePicker") {
+		t.Fatalf("%v", err)
+	}
+}
