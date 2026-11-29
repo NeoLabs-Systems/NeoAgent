@@ -13100,4 +13100,18 @@ class AppL10nDe extends AppL10n {
   String accountTypeToConfirm(String arg1) {
     return 'Zum Bestätigen $arg1 eingeben';
   }
+
+  @override
+  String get adminEmailSendWith => 'Senden über';
+
+  @override
+  String get adminEmailSendWithSmtp => 'SMTP-Server (unten)';
+
+  @override
+  String get adminEmailSendWithMailboxHelper =>
+      'Konto-E-Mails werden über dieses NeoRouter-Postfach gesendet, ein SMTP-Server ist nicht nötig.';
+
+  @override
+  String get adminEmailNeoRouterMailboxHint =>
+      'Um ein NeoRouter-Postfach zu nutzen, erlauben Sie dieser App in NeoRouter unter API-Keys → E-Mail-Zugriff, daraus zu senden.';
 }

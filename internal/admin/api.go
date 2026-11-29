@@ -17,6 +17,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/ratelimit"
+	"github.com/NeoLabs-Systems/neolabs-go/servicemail"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 	"github.com/NeoLabs-Systems/neolabs-go/userid"
 )
@@ -43,7 +44,13 @@ type Deps struct {
 	// Telemetry answers GET (what is reported to NeoAnalytics) and POST (reset the
 	// installation id) at /api/admin/telemetry; nil leaves the route out.
 	Telemetry http.Handler
-	Extra     ExtraDeps
+	// NeoRouter is the server's NeoRouter connection, which service email
+	// can send through; nil leaves NeoRouter mailboxes out of the email
+	// settings.
+	NeoRouter servicemail.NeoRouterConnection
+	// NeoRouterHTTP reaches NeoRouter; nil uses http.DefaultClient.
+	NeoRouterHTTP *http.Client
+	Extra         ExtraDeps
 }
 
 // API serves /api/admin/*.
@@ -55,6 +62,8 @@ type API struct {
 	log          *slog.Logger
 	catalog      func(ctx context.Context) ([]string, error)
 	telemetry    http.Handler
+	neorouter    servicemail.NeoRouterConnection
+	neorouterWeb *http.Client
 	extra        ExtraDeps
 	settingsRate *ratelimit.Limiter
 	sqlRate      *ratelimit.Limiter
@@ -80,6 +89,8 @@ func New(d Deps) *API {
 		log:          d.Log,
 		catalog:      d.ModelCatalog,
 		telemetry:    d.Telemetry,
+		neorouter:    d.NeoRouter,
+		neorouterWeb: d.NeoRouterHTTP,
 		extra:        d.Extra,
 		settingsRate: limiter(settingsBudget, "Too many settings changes, slow down"),
 		sqlRate:      limiter(sqlBudget, "Too many SQL queries, slow down"),
@@ -123,6 +134,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	settings("PUT /api/admin/config/general", a.putGeneral)
 	route("GET /api/admin/config/email", a.getEmail)
 	settings("PUT /api/admin/config/email", a.putEmail)
+	route("GET /api/admin/config/email/neorouter-mailboxes", a.getEmailMailboxes)
 
 	route("GET /api/admin/version", a.getVersion)
 	route("GET /api/admin/update", a.getUpdateStatus)
@@ -454,19 +466,96 @@ func (a *API) putGeneral(r *http.Request) (any, error) {
 	return map[string]any{"ok": true}, a.Settings.UpdateGeneral(b)
 }
 
-func (a *API) getEmail(*http.Request) (any, error) { return a.Settings.Email(), nil }
+func (a *API) getEmail(r *http.Request) (any, error) { return a.emailView(r.Context()), nil }
 
 func (a *API) putEmail(r *http.Request) (any, error) {
 	b, err := readBody(r)
 	if err != nil {
 		return nil, err
 	}
-	view, err := a.Settings.UpdateEmail(b)
-	if err != nil {
+	if err := a.checkEmailMailbox(r.Context(), b["neorouterMailbox"]); err != nil {
+		return nil, err
+	}
+	if _, err := a.Settings.UpdateEmail(b); err != nil {
 		return nil, err
 	}
 	return struct {
 		OK bool `json:"ok"`
 		EmailView
-	}{true, view}, nil
+	}{true, a.emailView(r.Context())}, nil
+}
+
+// emailView is the stored email settings plus whether the server has a
+// NeoRouter connection to send through.
+func (a *API) emailView(ctx context.Context) EmailView {
+	view := a.Settings.Email()
+	_, key := a.neorouterConnection(ctx)
+	view.NeoRouterConnected = key != ""
+	return view
+}
+
+// neorouterConnection is the server's NeoRouter address and key; the key is
+// empty when NeoRouter is not connected.
+func (a *API) neorouterConnection(ctx context.Context) (baseURL, key string) {
+	if a.neorouter == nil {
+		return "", ""
+	}
+	return a.neorouter(ctx)
+}
+
+// sendableMailboxes lists the NeoRouter mailboxes service email may send from.
+func (a *API) sendableMailboxes(ctx context.Context) ([]servicemail.NeoRouterMailbox, bool, error) {
+	baseURL, key := a.neorouterConnection(ctx)
+	if key == "" {
+		return nil, false, nil
+	}
+	list, err := servicemail.SendableNeoRouterMailboxes(ctx, a.neorouterWeb, baseURL, key)
+	if err != nil {
+		a.log.Warn("could not list NeoRouter mailboxes", "error", err)
+		return nil, true, fail(http.StatusBadGateway, "NeoRouter mailboxes could not be loaded.", "NEOROUTER_UNAVAILABLE")
+	}
+	return list, true, nil
+}
+
+// emailMailbox is a NeoRouter mailbox as the email settings show it; the key
+// and permissions stay on the server.
+type emailMailbox struct {
+	ID           string `json:"id"`
+	Name         string `json:"name"`
+	EmailAddress string `json:"emailAddress"`
+	DisplayName  string `json:"displayName"`
+}
+
+func (a *API) getEmailMailboxes(r *http.Request) (any, error) {
+	list, connected, err := a.sendableMailboxes(r.Context())
+	if err != nil {
+		return nil, err
+	}
+	out := make([]emailMailbox, 0, len(list))
+	for _, m := range list {
+		out = append(out, emailMailbox{ID: m.ID, Name: m.Name, EmailAddress: m.EmailAddress, DisplayName: m.DisplayName})
+	}
+	return map[string]any{"connected": connected, "mailboxes": out}, nil
+}
+
+// checkEmailMailbox accepts no mailbox (send over SMTP), the one already
+// saved, or one the server's NeoRouter key may send from.
+func (a *API) checkEmailMailbox(ctx context.Context, v any) error {
+	id, err := singleLine(v, "NeoRouter mailbox")
+	if err != nil || id == "" || id == envString(envEmailMailbox) {
+		return err
+	}
+	list, connected, err := a.sendableMailboxes(ctx)
+	if err != nil {
+		return err
+	}
+	if !connected {
+		return fail(http.StatusBadRequest, "Connect NeoRouter before choosing one of its mailboxes.", "NEOROUTER_NOT_CONNECTED")
+	}
+	for _, m := range list {
+		if m.ID == id {
+			return nil
+		}
+	}
+	return fail(http.StatusBadRequest, "NeoAgent may not send from that NeoRouter mailbox.", "MAILBOX_NOT_ALLOWED")
 }

@@ -387,6 +387,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		TrustProxy: d.Cfg.TrustProxy,
 		Log:        d.Log,
 		Telemetry:  d.Telemetry.StatusHandler(),
+		NeoRouter:  neorouterapi.ServerMail(os.Getenv),
 		ModelCatalog: func(ctx context.Context) ([]string, error) {
 			catalog := settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, serverOnly: true, cache: modelCache, failures: failures}
 			models, _, _ := catalog.listModels(ctx, 0, "")

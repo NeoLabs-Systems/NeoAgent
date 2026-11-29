@@ -39,6 +39,9 @@ const (
 	envEmailPort       = "NEOAGENT_EMAIL_SMTP_PORT"
 	envEmailTokenHours = "NEOAGENT_EMAIL_TOKEN_TTL_HOURS"
 	envEmailPassword   = "NEOAGENT_EMAIL_SMTP_PASS"
+	// envEmailMailbox names a mailbox of the server's NeoRouter that service
+	// email is sent from instead of SMTP.
+	envEmailMailbox = "NEOAGENT_EMAIL_NEOROUTER_MAILBOX"
 )
 
 // EmailSettings is the settings object the admin page edits, in the order the
@@ -61,6 +64,9 @@ type EmailSettings struct {
 	RequireEmailChangeConfirmation bool   `json:"requireEmailChangeConfirmation"`
 	NotifyUnusualLogin             bool   `json:"notifyUnusualLogin"`
 	NotifyAccountChanges           bool   `json:"notifyAccountChanges"`
+	// NeoRouterMailbox is the NeoRouter mailbox id mail is sent from; empty
+	// means SMTP.
+	NeoRouterMailbox string `json:"neorouterMailbox,omitempty"`
 }
 
 // EmailView is the answer of both email routes.
@@ -68,6 +74,9 @@ type EmailView struct {
 	Configured bool          `json:"configured"`
 	Missing    []string      `json:"missing"`
 	Settings   EmailSettings `json:"settings"`
+	// NeoRouterConnected is set by the API when the server has a NeoRouter
+	// connection whose mailboxes can be chosen.
+	NeoRouterConnected bool `json:"neorouterConnected,omitempty"`
 }
 
 func envString(key string) string { return jsTrim(os.Getenv(key)) }
@@ -87,6 +96,7 @@ func (s *Settings) Email() EmailView {
 		SMTPPort:               port,
 		TokenTTLHours:          envPositive(envEmailTokenHours, 24),
 		SMTPPasswordConfigured: envString(envEmailPassword) != "",
+		NeoRouterMailbox:       envString(envEmailMailbox),
 	}
 	texts := []*string{&st.From, &st.SMTPHost, &st.SMTPUser, &st.ReplyTo, &st.BrandName, &st.SupportURL, &st.PublicURL}
 	for i, field := range emailStringFields {
@@ -108,6 +118,9 @@ func (s *Settings) Email() EmailView {
 	}
 
 	missing := []string{}
+	if st.NeoRouterMailbox != "" {
+		return EmailView{Configured: true, Missing: missing, Settings: st}
+	}
 	if st.From == "" {
 		missing = append(missing, "Sender address")
 	}
@@ -148,7 +161,9 @@ func boundedInteger(v any, label string, min, max float64) (int64, error) {
 }
 
 // UpdateEmail validates the whole form, then stores it. The SMTP password is
-// only touched when a new one is sent or clearSmtpPassword is true.
+// only touched when a new one is sent or clearSmtpPassword is true. An empty
+// neorouterMailbox sends over SMTP and a missing one keeps the stored choice;
+// the API checks that a set one may be sent from.
 func (s *Settings) UpdateEmail(b body) (EmailView, error) {
 	texts := make([]string, len(emailStringFields))
 	for i, field := range emailStringFields {
@@ -184,6 +199,11 @@ func (s *Settings) UpdateEmail(b body) (EmailView, error) {
 		return EmailView{}, err
 	}
 	clearPassword := b["clearSmtpPassword"] == true
+	rawMailbox, setMailbox := b["neorouterMailbox"]
+	mailbox, err := singleLine(rawMailbox, "NeoRouter mailbox")
+	if err != nil {
+		return EmailView{}, err
+	}
 
 	for i, field := range emailStringFields {
 		if err := s.Env.PersistQuoted(field.key, texts[i]); err != nil {
@@ -198,6 +218,11 @@ func (s *Settings) UpdateEmail(b body) (EmailView, error) {
 	}
 	for i, field := range emailBoolFields {
 		if err := s.Env.PersistQuoted(field.key, strconv.FormatBool(flags[i])); err != nil {
+			return EmailView{}, err
+		}
+	}
+	if setMailbox {
+		if err := s.Env.PersistQuoted(envEmailMailbox, mailbox); err != nil {
 			return EmailView{}, err
 		}
 	}

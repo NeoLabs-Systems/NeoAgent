@@ -340,3 +340,16 @@ func TestServerDeviceSignInAllowsOperatorLocalRouter(t *testing.T) {
 		t.Fatal("user supplied private router accepted")
 	}
 }
+
+func TestServerMailReadsTheServerConnectionAtSendTime(t *testing.T) {
+	env := &memEnv{vals: map[string]string{}}
+	conn := ServerMail(env.Get)
+	if base, key := conn(context.Background()); base != "" || key != "" {
+		t.Fatalf("not connected: got %q %q", base, key)
+	}
+	_ = env.Set(envBaseURL, "router.example.com")
+	_ = env.Set(envAPIKey, " app-key ")
+	if base, key := conn(context.Background()); base != "https://router.example.com/v1" || key != "app-key" {
+		t.Fatalf("connected: got %q %q", base, key)
+	}
+}

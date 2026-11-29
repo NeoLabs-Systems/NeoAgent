@@ -21612,6 +21612,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Type {arg1} to confirm'**
   String accountTypeToConfirm(String arg1);
+
+  /// No description provided for @adminEmailSendWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Send with'**
+  String get adminEmailSendWith;
+
+  /// No description provided for @adminEmailSendWithSmtp.
+  ///
+  /// In en, this message translates to:
+  /// **'SMTP server (below)'**
+  String get adminEmailSendWithSmtp;
+
+  /// No description provided for @adminEmailSendWithMailboxHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.'**
+  String get adminEmailSendWithMailboxHelper;
+
+  /// No description provided for @adminEmailNeoRouterMailboxHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.'**
+  String get adminEmailNeoRouterMailboxHint;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

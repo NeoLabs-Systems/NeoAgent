@@ -887,6 +887,12 @@ class BackendClient {
     return getMap(baseUrl, '/api/admin/config/$section');
   }
 
+  /// The server NeoRouter's mailboxes that service email may send from:
+  /// `{connected, mailboxes: [{id, name, emailAddress, displayName}]}`.
+  Future<Map<String, dynamic>> fetchAdminEmailMailboxes(String baseUrl) async {
+    return getMap(baseUrl, '/api/admin/config/email/neorouter-mailboxes');
+  }
+
   Future<Map<String, dynamic>> saveAdminConfig(
     String baseUrl,
     String section,

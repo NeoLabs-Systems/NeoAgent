@@ -21,6 +21,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/buildinfo"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/httpserver"
+	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
@@ -136,7 +137,7 @@ func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context,
 		Lockout:  throttle,
 		Log:      log,
 	}
-	auth.Mail = servicemail.Sender{Cfg: cfg.Mail}
+	auth.Mail = servicemail.Sender{Cfg: cfg.Mail, NeoRouter: neorouterapi.ServerMail(os.Getenv)}
 	auth.QR = &qrlogin.Store{DB: mainDB}
 	auth.Pairing = &pairing.Store{DB: mainDB, Scheme: "neoagent"}
 	if box != nil {

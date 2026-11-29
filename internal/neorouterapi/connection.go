@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neolabs-go/servicemail"
 	"golang.org/x/net/idna"
 )
 
@@ -168,13 +169,30 @@ func build(scope, apiBase, apiKey string, roles []string) *Connection {
 
 // ServerConnection is the connection the admin set up, kept in the
 // environment; nil when there is none.
-func (s *Service) ServerConnection() *Connection {
-	get := func(name string) string { return strings.TrimSpace(s.env.Get(name)) }
+func (s *Service) ServerConnection() *Connection { return ServerConnectionFrom(s.env.Get) }
+
+// ServerConnectionFrom is ServerConnection read through getenv, for code that
+// runs without the Service.
+func ServerConnectionFrom(getenv func(string) string) *Connection {
+	get := func(name string) string { return strings.TrimSpace(getenv(name)) }
 	var roles any
-	if v := s.env.Get(envRoles); v != "" {
+	if v := getenv(envRoles); v != "" {
 		roles = v
 	}
 	return build("server", APIBaseFor(get(envBaseURL)), get(envAPIKey), NormalizeRoles(roles))
+}
+
+// ServerMail is the server connection as service email takes it. It is read
+// at send time, so connecting or disconnecting NeoRouter applies at once. A
+// person's own connection is never used for service email.
+func ServerMail(getenv func(string) string) servicemail.NeoRouterConnection {
+	return func(context.Context) (baseURL, key string) {
+		c := ServerConnectionFrom(getenv)
+		if c == nil {
+			return "", ""
+		}
+		return c.APIBase, c.APIKey
+	}
 }
 
 // UserConnection is a person's own connection, from their sign-in; nil when

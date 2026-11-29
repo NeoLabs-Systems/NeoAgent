@@ -7488,5 +7488,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "adminEmailSendWith": "Senden über",
+  "adminEmailSendWithSmtp": "SMTP-Server (unten)",
+  "adminEmailSendWithMailboxHelper": "Konto-E-Mails werden über dieses NeoRouter-Postfach gesendet, ein SMTP-Server ist nicht nötig.",
+  "adminEmailNeoRouterMailboxHint": "Um ein NeoRouter-Postfach zu nutzen, erlauben Sie dieser App in NeoRouter unter API-Keys → E-Mail-Zugriff, daraus zu senden."
 }

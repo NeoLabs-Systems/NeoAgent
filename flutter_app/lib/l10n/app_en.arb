@@ -8083,5 +8083,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "adminEmailSendWith": "Send with",
+  "adminEmailSendWithSmtp": "SMTP server (below)",
+  "adminEmailSendWithMailboxHelper": "Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.",
+  "adminEmailNeoRouterMailboxHint": "To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access."
 }

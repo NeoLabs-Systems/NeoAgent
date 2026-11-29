@@ -43,6 +43,7 @@ var allRoutes = []struct{ method, path, body string }{
 	{"GET", "/api/admin/config/general", ""},
 	{"PUT", "/api/admin/config/general", `{"secureCookies":false}`},
 	{"GET", "/api/admin/config/email", ""},
+	{"GET", "/api/admin/config/email/neorouter-mailboxes", ""},
 	{"DELETE", "/api/admin/users/2", ""},
 }
 
@@ -68,6 +69,7 @@ func clearSettingsEnv(t *testing.T) {
 	keys := []string{
 		envAllowSignup, envRateLimit4h, envRateLimitWeekly, envDisabledModels, envAutoEnableNew,
 		"PUBLIC_URL", "SECURE_COOKIES", "ALLOWED_ORIGINS", envEmailPort, envEmailTokenHours, envEmailPassword,
+		envEmailMailbox,
 	}
 	for _, f := range emailStringFields {
 		keys = append(keys, f.key)
