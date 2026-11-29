@@ -14,7 +14,7 @@ import (
 
 func telemetryServer(t *testing.T, enabled string) http.Handler {
 	t.Helper()
-	// NeoData stand-in, so nothing ever leaves the test.
+	// NeoAnalytics stand-in, so nothing ever leaves the test.
 	sink := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusAccepted) }))
 	t.Cleanup(sink.Close)
 	tel, err := telemetry.New(telemetry.Config{

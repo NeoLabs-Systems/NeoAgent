@@ -53,7 +53,7 @@ type stack struct {
 // with start also the background services) and hands it to use until
 // SIGINT/SIGTERM or use returns. serve adds the HTTP listener; `neoagent
 // exec` runs one task and `neoagent migrate` imports without starting.
-// report creates the NeoData reporter; only the server reports, so a CLI
+// report creates the NeoAnalytics reporter; only the server reports, so a CLI
 // command never records an onboarding step it does not send.
 func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context, s *stack) error) error {
 	home, err := os.UserHomeDir()
@@ -160,7 +160,7 @@ func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context,
 			StartedAt: time.Now(),
 		})
 		if err != nil {
-			log.Warn("NeoData reporting is off: invalid manifest", "error", err)
+			log.Warn("NeoAnalytics reporting is off: invalid manifest", "error", err)
 		}
 	}
 

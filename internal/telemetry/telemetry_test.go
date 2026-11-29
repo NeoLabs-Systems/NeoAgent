@@ -25,9 +25,9 @@ import (
 
 func parsed(t *testing.T) *manifest.Manifest {
 	t.Helper()
-	m, err := manifest.Parse(neoagent.NeoDataManifest)
+	m, err := manifest.Parse(neoagent.NeoAnalyticsManifest)
 	if err != nil {
-		t.Fatalf("neodata.yaml: %v", err)
+		t.Fatalf("neoanalytics.yaml: %v", err)
 	}
 	return m
 }
@@ -55,7 +55,7 @@ func allows(t *testing.T, m *manifest.Manifest, event, prop, value string) {
 	}
 }
 
-// The closed lists in neodata.yaml must cover NeoAgent's own registries, so a
+// The closed lists in neoanalytics.yaml must cover NeoAgent's own registries, so a
 // new built-in tool group, provider or platform is not silently counted as
 // custom or other.
 func TestManifestCoversBuiltInLists(t *testing.T) {

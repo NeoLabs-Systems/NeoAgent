@@ -6,8 +6,8 @@
 !go.sum
 !cmd/
 !internal/
-!neodata.go
-!neodata.yaml
+!neoanalytics.go
+!neoanalytics.yaml
 !landing/
 !public/
 !LICENSE

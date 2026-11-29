@@ -1,6 +1,6 @@
 # NeoAgent's telemetry manifest: the complete list of what a NeoAgent server
-# may report to NeoData (data.neo.eu.com). The server drops anything that is not
-# declared here before it leaves the machine, and NeoData rejects it again on
+# may report to NeoAnalytics (data.neo.eu.com). The server drops anything that is not
+# declared here before it leaves the machine, and NeoAnalytics rejects it again on
 # arrival. Every value is a fixed word, a yes/no or a coarse range: never a
 # prompt, a message, a task, a tool argument, a file name, an id, an email
 # address, a phone number, a hostname or a model name someone typed.

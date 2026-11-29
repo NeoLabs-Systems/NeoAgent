@@ -82,7 +82,7 @@ func serveInjected(w http.ResponseWriter, r *http.Request, f *os.File, st fs.Fil
 // flutterApp serves the Flutter web build under /app/. Real files are served
 // as they are; any other path falls back to index.html with the base href
 // rewritten so client-side routes survive a reload, and passed through inject
-// (the NeoData script).
+// (the NeoAnalytics script).
 func flutterApp(webDir string, inject func(string) string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
@@ -122,7 +122,7 @@ func flutterApp(webDir string, inject func(string) string) http.Handler {
 
 // landing serves the marketing site at / and the browser 404 page. API clients
 // keep JSON errors; only browsers that ask for HTML get the page. The home
-// page goes through inject (the NeoData script).
+// page goes through inject (the NeoAnalytics script).
 func landing(dir string, inject func(string) string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {

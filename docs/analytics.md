@@ -1,16 +1,16 @@
 # Analytics
 
-NeoAgent reports anonymous, coarse product statistics to NeoData (`data.neo.eu.com`), the statistics service NeoLabs runs for its own apps. They tell us which features are used, how often agent runs succeed and which platforms NeoAgent runs on. There is no public dashboard; only the NeoLabs team sees the numbers.
+NeoAgent reports anonymous, coarse product statistics to NeoAnalytics (`data.neo.eu.com`), the statistics service NeoLabs runs for its own apps. They tell us which features are used, how often agent runs succeed and which platforms NeoAgent runs on. There is no public dashboard; only the NeoLabs team sees the numbers.
 
 Reporting is on by default and easy to turn off (see [Turning it off](#turning-it-off)).
 
 ## The complete list
 
-[`neodata.yaml`](../neodata.yaml) in the repository root is the complete list of what NeoAgent can report: every event, every property and every value each property may take. The server drops anything that is not declared there before it leaves the machine, and NeoData rejects it again on arrival. Every value is a fixed word, a yes/no or a coarse range such as `10-25`. Never a prompt, a message, a task, a tool argument or result, a file name, an id, an email address, a phone number, a hostname or a model name someone typed.
+[`neoanalytics.yaml`](../neoanalytics.yaml) in the repository root is the complete list of what NeoAgent can report: every event, every property and every value each property may take. The server drops anything that is not declared there before it leaves the machine, and NeoAnalytics rejects it again on arrival. Every value is a fixed word, a yes/no or a coarse range such as `10-25`. Never a prompt, a message, a task, a tool argument or result, a file name, an id, an email address, a phone number, a hostname or a model name someone typed.
 
 ## The installation id
 
-Reports carry a random installation id, so NeoData can tell one server from another. It is generated on first start, stored in `telemetry.json` in the data directory, and not tied to any account, email address or IP address.
+Reports carry a random installation id, so NeoAnalytics can tell one server from another. It is generated on first start, stored in `telemetry.json` in the data directory, and not tied to any account, email address or IP address.
 
 An admin can see the id, the last report that was sent and anything the manifest dropped:
 
@@ -18,17 +18,17 @@ An admin can see the id, the last report that was sent and anything the manifest
 curl -b cookies.txt https://agent.example.com/api/admin/telemetry
 ```
 
-`POST /api/admin/telemetry` replaces the id with a new random one; NeoData then counts the server as a new installation. Both routes need an admin session.
+`POST /api/admin/telemetry` replaces the id with a new random one; NeoAnalytics then counts the server as a new installation. Both routes need an admin session.
 
 ## What is sent
 
-The server sends counters every ten minutes and snapshots every hour, in one request to NeoData.
+The server sends counters every ten minutes and snapshots every hour, in one request to NeoAnalytics.
 
 Every NeoLabs app reports the same built-in events:
 
 - **Host**: operating system, CPU architecture, and coarse ranges for CPU cores, RAM, memory in use and the server process's memory. Never a hostname or an address.
 - **Installation**: the first start and each update, with the version and release channel.
-- **API requests**: requests to the API, counted by feature group (for example `memory`, `tasks`, `skills`; the list is `features` in `neodata.yaml`), read or write, broad outcome (ok, client error, server error) and client (web, app or API). Paths, ids and request contents are never recorded.
+- **API requests**: requests to the API, counted by feature group (for example `memory`, `tasks`, `skills`; the list is `features` in `neoanalytics.yaml`), read or write, broad outcome (ok, client error, server error) and client (web, app or API). Paths, ids and request contents are never recorded.
 - **Page views, load time, client errors and active minutes** of the landing page and the web app. Counts only: no URLs, error messages or texts.
 
 NeoAgent adds its own events:
@@ -45,7 +45,7 @@ NeoAgent adds its own events:
 
 ## Browsers only talk to your server
 
-The landing page and the web app load a small script from your own server (`/_neolabs/telemetry.js`) and send their counts to your own server (`/_neolabs/telemetry`). The server checks them against the manifest and forwards them with its own report. Browsers never contact NeoData, so NeoLabs never sees a visitor's address. The script sets no cookies and stops entirely when the browser sends Do Not Track or Global Privacy Control. The mobile and desktop apps only mark their API requests as coming from the app.
+The landing page and the web app load a small script from your own server (`/_neolabs/telemetry.js`) and send their counts to your own server (`/_neolabs/telemetry`). The server checks them against the manifest and forwards them with its own report. Browsers never contact NeoAnalytics, so NeoLabs never sees a visitor's address. The script sets no cookies and stops entirely when the browser sends Do Not Track or Global Privacy Control. The mobile and desktop apps only mark their API requests as coming from the app.
 
 ## Turning it off
 

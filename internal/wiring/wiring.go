@@ -92,7 +92,7 @@ type Deps struct {
 	// error envelope (authapi.API.Account); export and deletion are added to
 	// it here.
 	Account account.Handlers
-	// Telemetry reports anonymous product counts to NeoData; nil reports
+	// Telemetry reports anonymous product counts to NeoAnalytics; nil reports
 	// nothing (the CLI commands that do not serve).
 	Telemetry *telemetry.Telemetry
 }

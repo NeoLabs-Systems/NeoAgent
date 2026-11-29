@@ -35,7 +35,7 @@ type Deps struct {
 	// Front wraps the whole stack: shared web pages go first, since they
 	// stream their own bodies and set their own headers.
 	Front func(http.Handler) http.Handler
-	// Telemetry serves the NeoData browser script and relay, adds the script to
+	// Telemetry serves the NeoAnalytics browser script and relay, adds the script to
 	// the landing page and the web app, and counts API requests by feature;
 	// nil reports nothing.
 	Telemetry *telemetry.Telemetry

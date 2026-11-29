@@ -1,5 +1,5 @@
-// Package telemetry wires NeoAgent to NeoData through the shared NeoLabs
-// telemetry client. It holds the app's event vocabulary (see neodata.yaml in
+// Package telemetry wires NeoAgent to NeoAnalytics through the shared NeoLabs
+// telemetry client. It holds the app's event vocabulary (see neoanalytics.yaml in
 // the repository root) as typed methods that map NeoAgent's own values onto
 // the closed lists the manifest declares, so call sites cannot send a value
 // the manifest does not allow.
@@ -22,10 +22,10 @@ import (
 	sdk "github.com/NeoLabs-Systems/neolabs-go/telemetry"
 )
 
-// Key is NeoAgent's public NeoData write key.
+// Key is NeoAgent's public NeoAnalytics write key.
 const Key = "nd_pub_466cf887f53bc51180061316ea2702c1"
 
-// Event names declared in neodata.yaml.
+// Event names declared in neoanalytics.yaml.
 const (
 	EventAgentRuns     = "agent_runs"
 	EventRunDuration   = "run_duration"
@@ -49,7 +49,7 @@ const (
 	StepFirstVoice     = "first_voice"
 )
 
-// Telemetry is NeoAgent's NeoData reporter.
+// Telemetry is NeoAgent's NeoAnalytics reporter.
 type Telemetry struct {
 	c *sdk.Client
 }
@@ -63,11 +63,11 @@ type Config struct {
 	// Channel is the release channel; empty derives it from Version and
 	// NEOAGENT_RELEASE_CHANNEL.
 	Channel string
-	// Getenv reads ANALYTICS_ENABLED and NEODATA_ENDPOINT; nil means os.Getenv.
+	// Getenv reads ANALYTICS_ENABLED and NEOANALYTICS_ENDPOINT; nil means os.Getenv.
 	Getenv    func(string) string
 	Logger    *slog.Logger
 	StartedAt time.Time
-	// Endpoint overrides the NeoData endpoint (tests).
+	// Endpoint overrides the NeoAnalytics endpoint (tests).
 	Endpoint string
 }
 
@@ -75,7 +75,7 @@ type Config struct {
 // the reporter is still usable (and silent) in that case.
 func New(cfg Config) (*Telemetry, error) {
 	c, err := sdk.New(sdk.Config{
-		Manifest:  neoagent.NeoDataManifest,
+		Manifest:  neoagent.NeoAnalyticsManifest,
 		Version:   cfg.Version,
 		Channel:   cfg.Channel,
 		Key:       Key,

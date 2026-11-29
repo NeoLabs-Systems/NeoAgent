@@ -40,7 +40,7 @@ type Deps struct {
 	// belongs to the AI domain; without it the route that grants models to an
 	// account is not registered.
 	ModelCatalog func(ctx context.Context) ([]string, error)
-	// Telemetry answers GET (what is reported to NeoData) and POST (reset the
+	// Telemetry answers GET (what is reported to NeoAnalytics) and POST (reset the
 	// installation id) at /api/admin/telemetry; nil leaves the route out.
 	Telemetry http.Handler
 	Extra     ExtraDeps
