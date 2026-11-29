@@ -427,6 +427,8 @@ type engineSources struct {
 	health       agent.CapabilityHealth
 	embedder     memory.Embedder
 	dataDir      string
+	// stats hears the anonymous product counts; nil records nothing.
+	stats agent.Stats
 }
 
 // tools is the agent's tool catalog.
@@ -466,6 +468,9 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 	}
 	if s.health != nil {
 		deps.Health = s.health
+	}
+	if s.stats != nil {
+		deps.Stats = s.stats
 	}
 	deps.Embedder, deps.DataDir = s.embedder, s.dataDir
 	if learning != nil {
@@ -1070,6 +1075,9 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	sources.health = health
 	sources.embedder, sources.dataDir = w.embedder, w.d.Cfg.Paths.DataDir
+	if w.d.Telemetry != nil {
+		sources.stats = w.d.Telemetry
+	}
 	sources.commands = commands.New(commands.Config{DB: w.d.DB, Agents: w.agents, Messages: fixedMessages{w.settings}, Engine: commandEngine{w.link},
 		Queues: commandQueues{w.messaging}, Messaging: commandMessaging{mgr: w.messaging, db: w.d.DB},
 		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Summaries: webSummaries{db: w.d.DB}})

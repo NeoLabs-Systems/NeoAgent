@@ -179,6 +179,10 @@ func (j *runJournal) StepEnd(s *ai.Session, stepID string, end ai.StepEnd) {
 
 	elapsed := time.Since(rec.started).Milliseconds()
 	identity := j.toolIdentity(s, rec.tool, rec.args, end.ReadOnly, end.Fingerprint)
+	if stats := j.e.deps.Stats; stats != nil && !end.Suppressed {
+		group, _ := identity["group"].(string)
+		stats.ToolCalled(group, !success, end.Blocked)
+	}
 	identity["result_bytes"] = len(encoded)
 	identity["result_compacted_bytes"] = len(end.Shown)
 	receipt := map[string]any{"mutating": !end.Blocked && !end.ReadOnly, "ok": !end.Blocked && success}

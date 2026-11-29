@@ -59,7 +59,19 @@ func (e *Engine) Run(ctx context.Context, userID int64, message string, o Option
 	if err := ctx.Err(); err != nil {
 		return Result{}, err
 	}
-	return e.run(ctx, userID, message, o)
+	started := time.Now()
+	res, err := e.run(ctx, userID, message, o)
+	if e.deps.Stats != nil {
+		triggerType, triggerSource := o.TriggerType, o.TriggerSource
+		if triggerType == "" {
+			triggerType = "user"
+		}
+		if triggerSource == "" {
+			triggerSource = "web"
+		}
+		e.deps.Stats.RunEnded(triggerType, triggerSource, o.Source, res.Status, res.DeliveryStatus, err, time.Since(started))
+	}
+	return res, err
 }
 
 func (e *Engine) run(ctx context.Context, userID int64, message string, o Options) (Result, error) {

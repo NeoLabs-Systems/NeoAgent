@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
         NeoAccountApi,
@@ -2700,7 +2701,12 @@ class BackendClient {
     Map<String, dynamic>? body,
     bool allowUnauthorized = false,
   }) async {
-    final headers = <String, String>{'Content-Type': 'application/json'};
+    final headers = <String, String>{
+      'Content-Type': 'application/json',
+      // Lets the server count API usage by client (web or app); see
+      // docs/analytics.md.
+      'X-NeoLabs-Client': kIsWeb ? 'web' : 'native',
+    };
     final encodedBody = body == null ? null : jsonEncode(body);
     late final Future<HttpResponseData> request;
     switch (method) {

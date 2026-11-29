@@ -24,6 +24,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
+	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
+	"github.com/NeoLabs-Systems/neoagent/internal/versioninfo"
 	"github.com/NeoLabs-Systems/neoagent/internal/wiring"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
@@ -39,18 +41,21 @@ import (
 
 // stack is the running application without its HTTP listener.
 type stack struct {
-	cfg      config.Config
-	sessions *sessionx.Manager
-	auth     *authapi.API
-	app      *wiring.App
-	log      *slog.Logger
+	cfg       config.Config
+	sessions  *sessionx.Manager
+	auth      *authapi.API
+	app       *wiring.App
+	log       *slog.Logger
+	telemetry *telemetry.Telemetry
 }
 
 // withApp builds everything the server runs (config, databases, domains;
 // with start also the background services) and hands it to use until
 // SIGINT/SIGTERM or use returns. serve adds the HTTP listener; `neoagent
 // exec` runs one task and `neoagent migrate` imports without starting.
-func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stack) error) error {
+// report creates the NeoData reporter; only the server reports, so a CLI
+// command never records an onboarding step it does not send.
+func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context, s *stack) error) error {
 	home, err := os.UserHomeDir()
 	if err != nil {
 		return fmt.Errorf("find home directory: %w", err)
@@ -145,6 +150,20 @@ func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stac
 		return err
 	}
 
+	var reporter *telemetry.Telemetry
+	if report {
+		reporter, err = telemetry.New(telemetry.Config{
+			DataDir:   cfg.Paths.DataDir,
+			Version:   buildinfo.Version,
+			Channel:   telemetry.Channel(buildinfo.Version, versioninfo.Channel(os.Getenv)),
+			Logger:    log,
+			StartedAt: time.Now(),
+		})
+		if err != nil {
+			log.Warn("NeoData reporting is off: invalid manifest", "error", err)
+		}
+	}
+
 	app, err := wiring.Build(ctx, wiring.Deps{
 		Cfg:            cfg,
 		DB:             mainDB,
@@ -157,6 +176,7 @@ func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stac
 		Account:        *auth.Account,
 		Version:        buildinfo.Version,
 		Log:            log,
+		Telemetry:      reporter,
 	})
 	if err != nil {
 		return err
@@ -170,14 +190,14 @@ func withApp(log *slog.Logger, start bool, use func(ctx context.Context, s *stac
 		}
 		defer app.Stop()
 	}
-	return use(ctx, &stack{cfg: cfg, sessions: sessions, auth: auth, app: app, log: log})
+	return use(ctx, &stack{cfg: cfg, sessions: sessions, auth: auth, app: app, log: log, telemetry: reporter})
 }
 
 // serve runs the server until SIGINT/SIGTERM.
 // The background services start after the listener is up (as the Node server
 // did), so the server answers at once even when reconnecting chats, MCP
 // servers and interrupted runs takes a while.
-func serve(log *slog.Logger) error { return withApp(log, false, serveHTTP) }
+func serve(log *slog.Logger) error { return withApp(log, false, true, serveHTTP) }
 
 func serveHTTP(ctx context.Context, s *stack) error {
 	cfg, sessions, auth, app, log := s.cfg, s.sessions, s.auth, s.app, s.log
@@ -185,6 +205,7 @@ func serveHTTP(ctx context.Context, s *stack) error {
 	handler := httpserver.New(httpserver.Deps{
 		Config: cfg, Sessions: sessions, Auth: auth, Log: log,
 		Routes: app.Routes, RuntimeValidation: app.RuntimeValidation, Front: app.Front,
+		Telemetry: s.telemetry,
 	})
 	srv := httpserver.NewHTTPServer(":"+strconv.Itoa(cfg.Port), handler, log)
 	ln, err := net.Listen("tcp", srv.Addr)
@@ -198,6 +219,7 @@ func serveHTTP(ctx context.Context, s *stack) error {
 		startup = "http://localhost:" + strconv.Itoa(cfg.Port)
 	}
 	log.Info("NeoAgent running", "url", startup, "version", buildinfo.Version)
+	s.telemetry.Start(ctx)
 
 	startCtx, cancelStart := context.WithCancel(ctx)
 	defer cancelStart()

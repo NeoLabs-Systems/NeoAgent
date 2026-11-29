@@ -59,6 +59,9 @@ type ManagerConfig struct {
 	// refuse internal addresses.
 	HTTPClient *http.Client
 	Clock      livevoice.Clock
+	// OnSessionOpened hears every new call (not a reattach) once it connected
+	// or failed to; nil ignores them. It feeds the anonymous product counts.
+	OnSessionOpened func(platform, provider string, agentInitiated bool, err error)
 }
 
 // CallNotifier hears when an agent-initiated call ends.
@@ -231,7 +234,11 @@ func (m *Manager) OpenSession(ctx context.Context, o OpenOptions) (*Call, error)
 	m.mu.Lock()
 	m.sessions[id] = call
 	m.mu.Unlock()
-	if err := call.Connect(ctx); err != nil {
+	err = call.Connect(ctx)
+	if m.cfg.OnSessionOpened != nil {
+		m.cfg.OnSessionOpened(o.Platform, provider.ID, o.AgentInitiated, err)
+	}
+	if err != nil {
 		m.mu.Lock()
 		delete(m.sessions, id)
 		m.mu.Unlock()

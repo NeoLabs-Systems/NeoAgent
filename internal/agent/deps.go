@@ -9,6 +9,7 @@ package agent
 import (
 	"context"
 	"log/slog"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
@@ -208,4 +209,18 @@ type Deps struct {
 	RunEnded func(runID string)
 	// Getenv reads the environment; nil means os.Getenv.
 	Getenv func(string) string
+	// Stats hears anonymous product counts (internal/telemetry); nil records
+	// nothing.
+	Stats Stats
+}
+
+// Stats receives the anonymous product counts of runs, tool calls and model
+// calls. Implementations map the values onto fixed lists and must not block.
+type Stats interface {
+	// RunEnded is told once per finished run.
+	RunEnded(triggerType, triggerSource, platform, status, deliveryStatus string, err error, took time.Duration)
+	// ToolCalled is told once per finished tool call with the tool's group.
+	ToolCalled(group string, failed, blocked bool)
+	// ModelCalled is told once per model call; errorClass is "" on success.
+	ModelCalled(provider, errorClass string)
 }

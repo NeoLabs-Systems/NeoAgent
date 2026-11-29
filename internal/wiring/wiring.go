@@ -60,6 +60,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/internal/taskwebhooks"
+	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 	"github.com/NeoLabs-Systems/neoagent/internal/timeline"
 	"github.com/NeoLabs-Systems/neoagent/internal/triggers"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
@@ -91,6 +92,9 @@ type Deps struct {
 	// error envelope (authapi.API.Account); export and deletion are added to
 	// it here.
 	Account account.Handlers
+	// Telemetry reports anonymous product counts to NeoData; nil reports
+	// nothing (the CLI commands that do not serve).
+	Telemetry *telemetry.Telemetry
 }
 
 // App holds the wired domain services, route mounts, and lifecycle hooks.
@@ -334,7 +338,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	voiceMgr, err := voice.NewManager(voice.ManagerConfig{DB: d.DB, Log: d.Log, Getenv: os.Getenv, Agents: agents, AI: voiceDir,
 		Persona: voicePersona{link: link, sources: &agent.PromptSources{DB: d.DB, Memory: memMgr}, mem: memMgr}, Engine: voiceEngine{link: link},
 		Render: prompts.Render, Sanitize: sanitize, HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 2 * time.Minute}),
-		ErrorFor: (&socketServices{users: d.Users}).ErrorMessageForUser})
+		ErrorFor: (&socketServices{users: d.Users}).ErrorMessageForUser, OnSessionOpened: d.Telemetry.VoiceSessionOpened})
 	if err != nil {
 		return nil, err
 	}
@@ -382,6 +386,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		EnvFile:    d.Cfg.Paths.EnvFile,
 		TrustProxy: d.Cfg.TrustProxy,
 		Log:        d.Log,
+		Telemetry:  d.Telemetry.StatusHandler(),
 		ModelCatalog: func(ctx context.Context) ([]string, error) {
 			catalog := settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, serverOnly: true, cache: modelCache, failures: failures}
 			models, _, _ := catalog.listModels(ctx, 0, "")
@@ -503,6 +508,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	intAPI := integrations.New(integrations.Config{Manager: intMgr, Log: d.Log, BindState: d.BindOAuthState, Home: d.Cfg.Paths.Home, Root: d.Cfg.AppDir})
 	wearableAPI, wearableGateway := newWearable(d, voiceMgr, taskRt, sanitize)
 	app.wearables = wearableGateway
+	d.Telemetry.RegisterSnapshots(d.DB.R)
 	app.Routes = []interface{ Routes(*http.ServeMux) }{
 		miscRoutes{rateLimits: &aimodels.RateLimiter{DB: d.DB, Config: aimodels.RateLimitConfigFromEnv(os.Getenv)}},
 		adminAPI,

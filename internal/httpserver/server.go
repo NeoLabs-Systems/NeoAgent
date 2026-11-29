@@ -10,10 +10,12 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
+	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/secheaders"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	sdk "github.com/NeoLabs-Systems/neolabs-go/telemetry"
 )
 
 const jsonBodyLimit = 10 << 20 // 10 MiB, same as the Node server
@@ -33,6 +35,10 @@ type Deps struct {
 	// Front wraps the whole stack: shared web pages go first, since they
 	// stream their own bodies and set their own headers.
 	Front func(http.Handler) http.Handler
+	// Telemetry serves the NeoData browser script and relay, adds the script to
+	// the landing page and the web app, and counts API requests by feature;
+	// nil reports nothing.
+	Telemetry *telemetry.Telemetry
 }
 
 // New returns the root handler.
@@ -43,7 +49,9 @@ func New(d Deps) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", healthHandler(d))
 	mux.HandleFunc("GET /app-build.json", buildIDHandler(d.Config.WebDir))
-	mux.Handle("/app/", flutterApp(d.Config.WebDir))
+	mux.Handle(sdk.ScriptPath, d.Telemetry.Handler())
+	mux.Handle(sdk.RelayPath, d.Telemetry.Handler())
+	mux.Handle("/app/", flutterApp(d.Config.WebDir, d.Telemetry.InjectScript))
 	mux.Handle("/app", http.RedirectHandler("/app/", http.StatusMovedPermanently))
 	if d.Auth != nil {
 		d.Auth.Routes(mux)
@@ -56,9 +64,9 @@ func New(d Deps) http.Handler {
 		isAdmin = d.Auth.IsAdmin
 	}
 	mux.HandleFunc("/api/", apiNotFound(isAdmin))
-	mux.Handle("/", landing(d.Config.Landing))
+	mux.Handle("/", landing(d.Config.Landing, d.Telemetry.InjectScript))
 
-	var app http.Handler = mux
+	var app http.Handler = d.Telemetry.APIUsage("/api/")(mux)
 	if d.Auth != nil {
 		// Non-admins never read technical failure detail, whatever a route returns.
 		app = publicerr.Middleware(d.Auth.IsAdmin)(app)
@@ -68,7 +76,7 @@ func New(d Deps) http.Handler {
 	}
 	h := httpx.Chain(app,
 		httpx.Recover(d.Log),
-		secheaders.Middleware(SecurityHeaders(d.Config, "")),
+		secheaders.Middleware(SecurityHeaders(d.Config)),
 		httpx.APICaseGuard(),
 		httpx.CORS(d.Config.Origins),
 		httpx.NoStoreAPI(),

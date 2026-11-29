@@ -6,6 +6,8 @@
 !go.sum
 !cmd/
 !internal/
+!neodata.go
+!neodata.yaml
 !landing/
 !public/
 !LICENSE

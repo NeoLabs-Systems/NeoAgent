@@ -33,6 +33,16 @@ var providers = []providerDef{
 	{ID: "ollama", Authentication: "local", SupportsBaseURL: true, DefaultEnabled: true, DefaultBaseURL: "http://localhost:11434"},
 }
 
+// BuiltInProviderIDs lists the ids of the built-in AI providers, in settings
+// order.
+func BuiltInProviderIDs() []string {
+	ids := make([]string, len(providers))
+	for i, p := range providers {
+		ids[i] = p.ID
+	}
+	return ids
+}
+
 func providerByID(id string) (providerDef, bool) {
 	for _, p := range providers {
 		if p.ID == id {

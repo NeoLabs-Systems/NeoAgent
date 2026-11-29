@@ -62,10 +62,28 @@ func serveFile(w http.ResponseWriter, r *http.Request, f *os.File, st fs.FileInf
 	http.ServeContent(w, r, st.Name(), st.ModTime(), f)
 }
 
+// serveInjected serves an HTML page after inject changed it; the ETag follows
+// the changed size, so switching reporting on or off revalidates the page.
+func serveInjected(w http.ResponseWriter, r *http.Request, f *os.File, st fs.FileInfo, inject func(string) string) {
+	raw, err := io.ReadAll(f)
+	if err != nil {
+		httpx.Error(w, http.StatusInternalServerError, "Internal server error")
+		return
+	}
+	page := inject(string(raw))
+	w.Header().Set("ETag", fmt.Sprintf(`W/"%x-%x"`, len(page), st.ModTime().UnixMilli()))
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	if w.Header().Get("Cache-Control") == "" {
+		w.Header().Set("Cache-Control", "public, max-age=0")
+	}
+	http.ServeContent(w, r, st.Name(), st.ModTime(), strings.NewReader(page))
+}
+
 // flutterApp serves the Flutter web build under /app/. Real files are served
 // as they are; any other path falls back to index.html with the base href
-// rewritten so client-side routes survive a reload.
-func flutterApp(webDir string) http.Handler {
+// rewritten so client-side routes survive a reload, and passed through inject
+// (the NeoData script).
+func flutterApp(webDir string, inject func(string) string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			w.Header().Set("Allow", "GET, HEAD")
@@ -95,7 +113,7 @@ func flutterApp(webDir string) http.Handler {
 			httpx.Error(w, http.StatusInternalServerError, "Internal server error")
 			return
 		}
-		html := strings.Replace(string(raw), `<base href="/">`, `<base href="/app/">`, 1)
+		html := inject(strings.Replace(string(raw), `<base href="/">`, `<base href="/app/">`, 1))
 		setNoStore(w.Header())
 		w.Header().Set("Content-Type", "text/html")
 		_, _ = io.WriteString(w, html)
@@ -103,8 +121,9 @@ func flutterApp(webDir string) http.Handler {
 }
 
 // landing serves the marketing site at / and the browser 404 page. API clients
-// keep JSON errors; only browsers that ask for HTML get the page.
-func landing(dir string) http.Handler {
+// keep JSON errors; only browsers that ask for HTML get the page. The home
+// page goes through inject (the NeoData script).
+func landing(dir string, inject func(string) string) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			httpx.Error(w, http.StatusNotFound, "Not found")
@@ -119,6 +138,10 @@ func landing(dir string) http.Handler {
 		}
 		if f, st, err := openRooted(dir, rel); err == nil {
 			defer f.Close()
+			if rel == "index.html" {
+				serveInjected(w, r, f, st, inject)
+				return
+			}
 			serveFile(w, r, f, st)
 			return
 		}

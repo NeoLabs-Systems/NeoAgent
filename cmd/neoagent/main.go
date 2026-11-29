@@ -34,7 +34,7 @@ func main() {
 	}
 	boot := func(_ context.Context, start bool, use func(context.Context, *wiring.App) error) error {
 		log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelWarn}))
-		return withApp(log, start, func(ctx context.Context, s *stack) error { return use(ctx, s.app) })
+		return withApp(log, start, false, func(ctx context.Context, s *stack) error { return use(ctx, s.app) })
 	}
 	if err := manager.Run(ctx, args, boot); err != nil {
 		manager.ReportError(args, err)

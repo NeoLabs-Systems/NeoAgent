@@ -16,8 +16,8 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/testkit"
 )
 
-func secheadersFor(c config.Config, analytics string) http.Header {
-	return secheaders.Headers(SecurityHeaders(c, analytics))
+func secheadersFor(c config.Config) http.Header {
+	return secheaders.Headers(SecurityHeaders(c))
 }
 
 func cfgFor(t *testing.T, env map[string]string) config.Config {
@@ -56,16 +56,12 @@ func TestSecurityHeadersMatchHelmetCapture(t *testing.T) {
 	if err := json.Unmarshal(raw, &captured); err != nil {
 		t.Fatal(err)
 	}
-	cases := map[string]struct {
-		cfg       config.Config
-		analytics string
-	}{
-		"secure":    {cfgFor(t, map[string]string{"PUBLIC_URL": "https://a.example"}), ""},
-		"plain":     {cfgFor(t, map[string]string{}), ""},
-		"analytics": {cfgFor(t, map[string]string{}), "https://analytics.example.com"},
+	cases := map[string]config.Config{
+		"secure": cfgFor(t, map[string]string{"PUBLIC_URL": "https://a.example"}),
+		"plain":  cfgFor(t, map[string]string{}),
 	}
-	for name, c := range cases {
-		got := secheadersFor(c.cfg, c.analytics)
+	for name, cfg := range cases {
+		got := secheadersFor(cfg)
 		for k, want := range captured[name] {
 			if got.Get(k) != want {
 				t.Errorf("%s: %s\n got: %q\nwant: %q", name, k, got.Get(k), want)

@@ -145,9 +145,16 @@ func (m *meteredProvider) recordResponse(phase string, iteration int, model stri
 	payload := map[string]any{"phase": phase, "iteration": iteration, "model": map[string]any{"provider": m.providerName, "model": model},
 		"duration_ms": time.Since(started).Milliseconds(), "retry_count": retries}
 	if err != nil {
-		payload["outcome"] = map[string]any{"status": "failed", "error_class": classifyModelError(err)}
+		class := classifyModelError(err)
+		if m.e.deps.Stats != nil {
+			m.e.deps.Stats.ModelCalled(m.providerName, class)
+		}
+		payload["outcome"] = map[string]any{"status": "failed", "error_class": class}
 		m.e.ledger.Record(runledger.Event{RunID: m.r.ID, UserID: m.r.UserID, AgentID: m.r.AgentID, Type: runledger.EventModelResponse, Payload: payload})
 		return
+	}
+	if m.e.deps.Stats != nil {
+		m.e.deps.Stats.ModelCalled(m.providerName, "")
 	}
 	_, _ = aimodels.RecordUsage(ctx, m.e.deps.DB, aimodels.UsageRecord{RunID: m.r.ID, UserID: m.r.UserID, AgentID: m.r.AgentID, Provider: m.providerName,
 		Model: model, Phase: phase, Usage: aimodels.FromLLM(res.Usage), LatencyMs: time.Since(started).Milliseconds(), Metadata: map[string]any{"iteration": iteration}})

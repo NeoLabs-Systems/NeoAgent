@@ -40,7 +40,10 @@ type Deps struct {
 	// belongs to the AI domain; without it the route that grants models to an
 	// account is not registered.
 	ModelCatalog func(ctx context.Context) ([]string, error)
-	Extra        ExtraDeps
+	// Telemetry answers GET (what is reported to NeoData) and POST (reset the
+	// installation id) at /api/admin/telemetry; nil leaves the route out.
+	Telemetry http.Handler
+	Extra     ExtraDeps
 }
 
 // API serves /api/admin/*.
@@ -51,6 +54,7 @@ type API struct {
 	records      *accounts.SessionRecords
 	log          *slog.Logger
 	catalog      func(ctx context.Context) ([]string, error)
+	telemetry    http.Handler
 	extra        ExtraDeps
 	settingsRate *ratelimit.Limiter
 	sqlRate      *ratelimit.Limiter
@@ -75,6 +79,7 @@ func New(d Deps) *API {
 		records:      d.Records,
 		log:          d.Log,
 		catalog:      d.ModelCatalog,
+		telemetry:    d.Telemetry,
 		extra:        d.Extra,
 		settingsRate: limiter(settingsBudget, "Too many settings changes, slow down"),
 		sqlRate:      limiter(sqlBudget, "Too many SQL queries, slow down"),
@@ -127,6 +132,10 @@ func (a *API) Routes(mux *http.ServeMux) {
 	route("GET /api/admin/health", a.getHealth)
 	route("GET /api/admin/logs", a.getLogs)
 	route("GET /api/admin/analytics", a.getAnalytics)
+	if a.telemetry != nil {
+		mux.Handle("GET /api/admin/telemetry", a.guard(a.telemetry))
+		mux.Handle("POST /api/admin/telemetry", a.guard(a.settingsRate.Middleware(a.telemetry)))
+	}
 	if a.extra.DeleteUser != nil {
 		mux.Handle("DELETE /api/admin/users/{id}", a.guard(a.extra.DeleteUser))
 	}

@@ -1,0 +1,231 @@
+# NeoAgent's telemetry manifest: the complete list of what a NeoAgent server
+# may report to NeoData (data.neo.eu.com). The server drops anything that is not
+# declared here before it leaves the machine, and NeoData rejects it again on
+# arrival. Every value is a fixed word, a yes/no or a coarse range: never a
+# prompt, a message, a task, a tool argument, a file name, an id, an email
+# address, a phone number, a hostname or a model name someone typed.
+#
+# Besides these events every NeoLabs app reports the built-in ones: host (OS,
+# architecture and coarse machine bands), install (first start, updates),
+# api_requests (API requests by the feature groups below), web_views,
+# web_load, client_errors and client_active.
+#
+# Reporting stops with ANALYTICS_ENABLED=false. See docs/analytics.md.
+
+app: neoagent
+name: NeoAgent
+description: Self-hosted personal AI agent with its own computer, memory, schedule, voice and messaging.
+
+# The /api/<group> segments api_requests counts. Anything else is not counted.
+features:
+  - account
+  - admin
+  - agents
+  - agent-profiles
+  - android
+  - artifacts
+  - behavior
+  - computer
+  - delegation
+  - integrations
+  - mcp
+  - memory
+  - messaging
+  - mobile
+  - neorouter
+  - security
+  - settings
+  - skills
+  - social-reach
+  - social-video
+  - stream
+  - task-webhooks
+  - tasks
+  - triggers
+  - voice-assistant
+  - wearable
+  - web-shares
+
+events:
+  agent_runs:
+    kind: counter
+    label: Agent runs
+    description: One per finished agent run, by what started it and how it ended.
+    props:
+      trigger:
+        label: Started by
+        values: [chat, messaging, voice, schedule, manual, webhook, event, subagent, agent, cli, other]
+      outcome:
+        label: Outcome
+        values: [completed, failed, stopped, interrupted, other]
+
+  run_duration:
+    kind: counter
+    label: Run duration
+    description: How long finished agent runs took, from start to the delivered answer.
+    props:
+      duration:
+        label: Duration
+        type: band
+      trigger:
+        label: Started by
+        values: [chat, messaging, voice, schedule, manual, webhook, event, subagent, agent, cli, other]
+
+  run_errors:
+    kind: error
+    label: Run failures
+    description: Why agent runs failed, as a fixed class. Never the error text.
+    classes: [no_model, model_error, timeout, usage_limit, delivery_failed, other]
+
+  tool_calls:
+    kind: counter
+    label: Tool calls
+    description: Tool calls by the group of NeoAgent's built-in tool list. Integration tools count as integration, MCP tools as mcp and anything else (skills, custom tools) as custom. Never the tool's arguments or result.
+    props:
+      group:
+        label: Tool group
+        values: [agents, android, browser, config, control, data, desktop, files, media, memory, messaging, mcp, shell, skills, tasks, web, integration, custom]
+      outcome:
+        label: Outcome
+        values: [ok, error, blocked]
+
+  model_calls:
+    kind: counter
+    label: Model calls
+    description: Calls to a language model, by the id of NeoAgent's built-in provider list (anything else counts as custom) and how they ended. Never the model name.
+    props:
+      provider:
+        label: Provider
+        values: [openai, openai-compatible, anthropic, google, grok, grok-oauth, nvidia, minimax, github-copilot, openai-codex, claude-code, nous, openrouter, typesafe, neorouter, ollama, custom]
+      outcome:
+        label: Outcome
+        values: [ok, timeout, rate_limited, provider_unavailable, auth, bad_request, other]
+
+  voice_sessions:
+    kind: counter
+    label: Voice calls
+    description: Live voice calls opened, by where they were opened, the built-in live provider and whether they connected.
+    props:
+      surface:
+        label: Opened from
+        values: [app, wearable, other]
+      provider:
+        label: Live provider
+        values: [openai, google, neorouter_openai, neorouter_google, other]
+      initiated:
+        label: Started by
+        values: [person, agent]
+      outcome:
+        label: Outcome
+        values: [connected, failed]
+
+  messaging_runs:
+    kind: counter
+    label: Messaging runs
+    description: Agent runs that answered a chat message, by the built-in messaging platform.
+    props:
+      platform:
+        label: Platform
+        values: [telegram, whatsapp, discord, slack, signal, matrix, teams, google_chat, mattermost, line, imessage, bluebubbles, irc, twitch, github, feishu, nextcloud_talk, nostr, synology_chat, tlon, wechat, webchat, zalo, zalo_personal, other]
+
+  setup:
+    kind: snapshot
+    label: Setup size
+    description: How big an installation is, as coarse ranges.
+    props:
+      users:
+        label: Accounts
+        type: band
+      agents:
+        label: Agents
+        type: band
+      skills:
+        label: Enabled skills
+        type: band
+      memories:
+        label: Memories
+        type: band
+      scheduled_tasks:
+        label: Enabled scheduled tasks
+        type: band
+      mcp_servers:
+        label: Enabled MCP servers
+        type: band
+
+  messaging:
+    kind: snapshot
+    label: Messaging connected
+    description: Which built-in messaging platforms an installation has connected.
+    props:
+      platforms:
+        label: Connected platforms
+        type: band
+      telegram:
+        label: Telegram
+        type: bool
+      whatsapp:
+        label: WhatsApp
+        type: bool
+      discord:
+        label: Discord
+        type: bool
+      slack:
+        label: Slack
+        type: bool
+      other:
+        label: Other platforms
+        type: bool
+
+  onboarding:
+    kind: lifecycle
+    label: Onboarding
+    description: The first steps of a new installation, each sent once.
+    steps: [admin_created, model_working, first_run, first_schedule, first_messaging, first_voice]
+
+sections:
+  - title: Installations
+    panels:
+      - {title: Onboarding, event: onboarding, chart: funnel, by: step, wide: true}
+      - {title: Versions, event: host, chart: share, by: version}
+      - {title: Operating systems, event: host, chart: share, by: os}
+      - {title: Accounts per installation, event: setup, chart: bar, by: users}
+      - {title: Agents per installation, event: setup, chart: bar, by: agents}
+      - {title: Memories, event: setup, chart: bar, by: memories}
+      - {title: Enabled skills, event: setup, chart: bar, by: skills}
+      - {title: Scheduled tasks, event: setup, chart: bar, by: scheduled_tasks}
+      - {title: MCP servers, event: setup, chart: bar, by: mcp_servers}
+
+  - title: Agent runs
+    panels:
+      - {title: Runs by trigger, event: agent_runs, chart: line, by: trigger, wide: true}
+      - {title: Run outcomes, event: agent_runs, chart: share, by: outcome}
+      - {title: Run duration, event: run_duration, chart: bar, by: duration}
+      - {title: Run failures, event: run_errors, chart: bar, by: class}
+      - {title: Tool calls by group, event: tool_calls, chart: bar, by: group, wide: true}
+      - {title: Tool outcomes, event: tool_calls, chart: share, by: outcome}
+
+  - title: Models
+    panels:
+      - {title: Model calls by provider, event: model_calls, chart: bar, by: provider, wide: true}
+      - {title: Model call outcomes, event: model_calls, chart: share, by: outcome}
+
+  - title: Voice and messaging
+    panels:
+      - {title: Voice calls, event: voice_sessions, chart: line, by: surface}
+      - {title: Live voice providers, event: voice_sessions, chart: share, by: provider}
+      - {title: Voice call outcomes, event: voice_sessions, chart: share, by: outcome}
+      - {title: Messaging runs by platform, event: messaging_runs, chart: bar, by: platform, wide: true}
+      - {title: Connected platforms, event: messaging, chart: bar, by: platforms}
+      - {title: Telegram, event: messaging, chart: share, by: telegram}
+      - {title: WhatsApp, event: messaging, chart: share, by: whatsapp}
+      - {title: Discord, event: messaging, chart: share, by: discord}
+      - {title: Slack, event: messaging, chart: share, by: slack}
+
+  - title: Usage
+    panels:
+      - {title: API by feature, event: api_requests, chart: bar, by: feature, wide: true}
+      - {title: API clients, event: api_requests, chart: share, by: client}
+      - {title: Page views, event: web_views, chart: line, by: page}
+      - {title: Active web minutes, event: client_active, chart: line}
+      - {title: Page load time, event: web_load, chart: bar, by: duration}
+      - {title: Client errors, event: client_errors, chart: line, by: client}

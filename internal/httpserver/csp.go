@@ -11,8 +11,9 @@ import (
 const permissionsPolicy = "camera=(self), geolocation=(self), microphone=(self), payment=(), usb=()"
 
 // SecurityHeaders builds the response-header policy. The CSP directive order
-// and values reproduce the policy the Node server sent through helmet.
-func SecurityHeaders(cfg config.Config, analyticsOrigin string) secheaders.Config {
+// and values reproduce the policy the Node server sent through helmet. The
+// NeoData script and relay are same-origin, so 'self' covers them.
+func SecurityHeaders(cfg config.Config) secheaders.Config {
 	scriptSrc := []string{"'self'", "'unsafe-inline'", "blob:"}
 	if cfg.CSP.UnsafeEval {
 		scriptSrc = append(scriptSrc, "'unsafe-eval'", "'wasm-unsafe-eval'")
@@ -26,9 +27,6 @@ func SecurityHeaders(cfg config.Config, analyticsOrigin string) secheaders.Confi
 		connectSrc = append(connectSrc, "wss:")
 	} else {
 		connectSrc = append(connectSrc, "ws:", "wss:")
-	}
-	if analyticsOrigin != "" {
-		connectSrc = append(connectSrc, analyticsOrigin)
 	}
 	if cfg.CSP.ExternalConnect {
 		connectSrc = append(connectSrc,

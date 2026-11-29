@@ -24,6 +24,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 )
 
 const module = "github.com/NeoLabs-Systems/neoagent/"
@@ -64,11 +65,19 @@ func assemble(t *testing.T) *App {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The server always has a reporter; this one is switched off, so the test
+	// never reports anything.
+	reporter, err := telemetry.New(telemetry.Config{DataDir: cfg.Paths.DataDir, Version: "test",
+		Getenv: func(k string) string { return map[string]string{"ANALYTICS_ENABLED": "false"}[k] }})
+	if err != nil {
+		t.Fatal(err)
+	}
 	app, err := Build(ctx, Deps{
 		Cfg: cfg, DB: db, Store: store, Box: box, Version: "test",
 		Users:          &accounts.Repo{DB: db},
 		Records:        &accounts.SessionRecords{DB: db, Store: store, Secret: cfg.SessionSecret},
 		BindOAuthState: func(*sessionx.Session, string) {},
+		Telemetry:      reporter,
 	})
 	if err != nil {
 		t.Fatal(err)
