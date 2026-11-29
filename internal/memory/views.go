@@ -251,15 +251,21 @@ func (m *Manager) MaterializeKnowledgeViews(ctx context.Context, userID int64, a
 		})
 	}
 
+	// One time for the whole set: views are listed newest first, then by type and
+	// subject, and a second passing mid-save would reorder them.
+	var stamp string
+	if err := m.db.R.QueryRowContext(ctx, `SELECT datetime('now')`).Scan(&stamp); err != nil {
+		return nil, err
+	}
 	for _, view := range views {
-		if err := m.storeView(ctx, userID, scoped, view); err != nil {
+		if err := m.storeView(ctx, userID, scoped, view, stamp); err != nil {
 			return nil, err
 		}
 	}
 	return m.ListKnowledgeViews(ctx, userID, ViewFilter{AgentID: scoped, Limit: 64})
 }
 
-func (m *Manager) storeView(ctx context.Context, userID int64, agentID string, v viewDraft) error {
+func (m *Manager) storeView(ctx context.Context, userID int64, agentID string, v viewDraft, stamp string) error {
 	var existing sql.NullString
 	if _, err := one(ctx, m.db.W, []any{&existing},
 		`SELECT id FROM materialized_knowledge_views
@@ -274,7 +280,7 @@ func (m *Manager) storeView(ctx context.Context, userID int64, agentID string, v
 		`INSERT INTO materialized_knowledge_views (
           id, user_id, agent_id, view_type, subject_key, title, summary, markdown_text,
           source_memory_ids_json, source_document_ids_json, metadata_json, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(id) DO UPDATE SET
           title = excluded.title,
           summary = excluded.summary,
@@ -286,6 +292,6 @@ func (m *Manager) storeView(ctx context.Context, userID int64, agentID string, v
 		id, userID, agentID, v.viewType, v.subjectKey, v.title, v.summary, v.markdownText,
 		jsx.Marshal(normalizeStringArray(v.sourceMemoryIDs, 48, 64)),
 		jsx.Marshal(normalizeStringArray(v.sourceDocumentIDs, 48, 64)),
-		jsx.Marshal(objOrEmpty(v.metadata)))
+		jsx.Marshal(objOrEmpty(v.metadata)), stamp, stamp)
 	return err
 }
