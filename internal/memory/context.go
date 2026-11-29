@@ -139,6 +139,7 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 		memoryChars := 0
 		seen := map[string]bool{}
 		categoryCounts := map[string]int{}
+		var contextCues []string
 		// Recall carries the remembered statement itself. Category badges,
 		// entity lists, version history and source offsets restate what the
 		// sentence already says or describe how it was stored. What the agent
@@ -160,7 +161,11 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 			if len(injected) > 0 && memoryChars+jsx.Len(line) > 1600 {
 				break
 			}
-			lines[mem.Provenance] = append(lines[mem.Provenance], line)
+			if mem.FromContext {
+				contextCues = append(contextCues, line)
+			} else {
+				lines[mem.Provenance] = append(lines[mem.Provenance], line)
+			}
 			injected = append(injected, mem.ID)
 			seen[key] = true
 			categoryCounts[category]++
@@ -170,6 +175,10 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 			if len(lines[h.key]) > 0 {
 				sections = append(sections, h.heading+"\n"+strings.Join(lines[h.key], "\n"))
 			}
+		}
+		if len(contextCues) > 0 {
+			sections = append(sections, "Possible callbacks from the preceding exchange. Use only if the latest message refers to it and bringing it up helps:\n"+
+				strings.Join(contextCues, "\n"))
 		}
 		if err := m.reinforceRecalled(ctx, injected); err != nil {
 			return "", err

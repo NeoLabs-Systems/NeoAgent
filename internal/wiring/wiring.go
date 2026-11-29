@@ -289,7 +289,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	sharedAdm := sharedAdmin{store: sharedStore, shared: app.shared}
 
 	tlSvc := &timeline.Service{DB: d.DB}
-	taskMessaging := &taskMessagingAdapter{mgr: msgMgr, db: d.DB, shared: sharedStore, integrations: intMgr}
+	taskMessaging := &taskMessagingAdapter{mgr: msgMgr, db: d.DB, engine: link, shared: sharedStore, integrations: intMgr}
 	taskRt = tasks.New(tasks.Config{
 		DB:           d.DB,
 		Box:          localBox,

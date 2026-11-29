@@ -570,6 +570,20 @@ func (r *Runtime) normalizeTaskInput(ctx context.Context, userID int64, input *j
 	if err != nil {
 		return normalizedTask{}, err
 	}
+	if taskConfig.Val("checkInHere") == true {
+		if triggerType != "schedule" || triggerConfig.Val("mode") != "one_time" ||
+			notifyTargetOf(taskConfig.Val("notifyPlatform"), taskConfig.Val("notifyTo")) == nil {
+			return normalizedTask{}, errors.New("A private check-in needs a one-time schedule and its original chat.")
+		}
+		if raw := jsv.Trim(jsv.Text(taskConfig.Val("checkInExpiresAt"))); raw != "" {
+			expiry, err := time.Parse(time.RFC3339Nano, raw)
+			due, _ := jsv.ParseDate(triggerConfig.Val("runAt"))
+			if err != nil || !expiry.After(due) {
+				return normalizedTask{}, errors.New("Check-in expiry must be an ISO timestamp with an offset, after the due time.")
+			}
+			taskConfig.Set("checkInExpiresAt", jsv.ISO(expiry))
+		}
+	}
 	enabled := true
 	if v, ok := input.Get("enabled"); ok {
 		enabled = v != false

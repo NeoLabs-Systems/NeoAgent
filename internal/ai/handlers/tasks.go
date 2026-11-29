@@ -213,7 +213,7 @@ func createTask(ctx context.Context, c *call) (any, error) {
 			return errResult("Task trigger config is required (use trigger.config or trigger_config)."), nil
 		}
 	}
-	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, dyn.Map{
+	input := dyn.Map{
 		"name":          c.args["name"],
 		"triggerType":   r.triggerType,
 		"triggerConfig": config,
@@ -221,7 +221,25 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		"enabled":       c.args["enabled"] != false,
 		"model":         truthyOrNil(c.args["model"]),
 		"agentId":       c.run.AgentID,
-	})
+	}
+	if c.args["check_in_here"] == true {
+		inbound := c.run.Inbound
+		if c.run.Public != nil || c.run.Tainted || !c.run.PrivateOwnerChat || inbound == nil || inbound.Platform == "" || inbound.ChatID == "" {
+			return errResult("A check-in here requires the owner's private messaging chat. Choose a delivery destination through Tasks instead."), nil
+		}
+		if normalized, _ := orderedObject(config); r.triggerType != "schedule" || normalized.Get("mode") != "one_time" {
+			return errResult("A check-in here needs a one-time schedule and the agreed time."), nil
+		}
+		input["taskConfig"] = dyn.Map{"notifyPlatform": inbound.Platform, "notifyTo": inbound.ChatID, "checkInHere": true}
+	}
+	if expiry := strings.TrimSpace(dyn.Str(c.args["check_in_expires_at"])); expiry != "" {
+		taskConfig, ok := input["taskConfig"].(dyn.Map)
+		if !ok {
+			return errResult("check_in_expires_at applies only when check_in_here is true."), nil
+		}
+		taskConfig["checkInExpiresAt"] = expiry
+	}
+	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, input)
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()

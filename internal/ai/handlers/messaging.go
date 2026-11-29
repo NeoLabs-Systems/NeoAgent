@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"regexp"
 	"strings"
 	"unicode"
@@ -376,25 +377,52 @@ func askUser(ctx context.Context, c *call) (any, error) {
 	if c.b.d.Engine == nil || run.RunID == "" {
 		return errResult("Asking requires an active run."), nil
 	}
-	raw, err := json.Marshal(map[string]any{"components": c.args["components"], "dataModel": c.args["dataModel"]})
+	surface, err := questionSurface(c.args)
 	if err != nil {
 		return errResult(err.Error()), nil
-	}
-	surface, err := a2ui.ParseSurface(raw)
-	if err != nil {
-		return errResult("components must be a list of A2UI components and dataModel an object: " + err.Error()), nil
 	}
 	out, err := c.b.d.Engine.AskUser(ctx, run, surface)
 	switch {
 	case err != nil:
 		return nil, err
 	case out.Invalid != "":
-		return errResult(out.Invalid), nil
+		return errResult(out.Invalid + " For a simple tappable question, retry with only question and choices."), nil
 	case out.Declined != "":
 		// Guidance, not a failure: the run goes on without asking.
 		return dyn.Ordered{{Key: "declined", Value: true}, {Key: "message", Value: out.Declined}}, nil
 	}
 	return dyn.Ordered{{Key: "success", Value: true}, {Key: "id", Value: out.SurfaceID}, {Key: "content", Value: out.Content}}, nil
+}
+
+func questionSurface(args dyn.Map) (a2ui.Surface, error) {
+	_, question := args["question"]
+	_, choices := args["choices"]
+	if question || choices {
+		if args["components"] != nil || args["dataModel"] != nil {
+			return a2ui.Surface{}, errors.New("use question and choices or an A2UI component list")
+		}
+		var labels []string
+		for _, value := range dyn.List(args["choices"]) {
+			label, ok := value.(string)
+			if !ok {
+				return a2ui.Surface{}, errors.New("choices must be an array of text labels")
+			}
+			labels = append(labels, label)
+		}
+		return a2ui.ChoiceQuestion(dyn.Str(args["question"]), labels)
+	}
+	if args["components"] == nil {
+		return a2ui.Surface{}, errors.New("provide question and choices for a tappable question, or components for a custom form")
+	}
+	raw, err := json.Marshal(map[string]any{"components": args["components"], "dataModel": args["dataModel"]})
+	if err != nil {
+		return a2ui.Surface{}, err
+	}
+	surface, err := a2ui.ParseSurface(raw)
+	if err != nil {
+		return a2ui.Surface{}, fmt.Errorf("components must be a list of A2UI components and dataModel an object: %w", err)
+	}
+	return surface, nil
 }
 
 func reactToMessage(ctx context.Context, c *call) (any, error) {

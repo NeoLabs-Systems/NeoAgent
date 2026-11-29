@@ -73,6 +73,7 @@ type RunRequest struct {
 	ScheduledAt    string
 	// AllowMultipleProactiveMessages lets the run send more than one message.
 	AllowMultipleProactiveMessages bool
+	CheckInHere                    bool
 	PriorMessages                  any
 	PriorSummary                   string
 	// Context is the trigger event's payload, an empty object for schedules.
@@ -124,6 +125,8 @@ type SendRequest struct {
 	// RunID is the run that produced the message; the stored message names it.
 	RunID  string
 	TaskID int64
+	// DeliveryScope identifies the scheduled occurrence across retries.
+	DeliveryScope string
 }
 
 // AccessTarget is a chat a task can report to, as the app's picker reads it.
@@ -152,9 +155,8 @@ type Messaging interface {
 	IsPublicPlatform(platform string) bool
 	// PlatformConnected: the agent's account on the platform is connected.
 	PlatformConnected(userID int64, agentID, platform string) bool
-	// ChatContext reads what a run should know of the chat it reports to: the
-	// conversation under any address the chat is known by and its context window.
-	ChatContext(ctx context.Context, userID int64, agentID string, t Target) (ChatContext, error)
+	// CheckInContext reads the recent conversation in the original check-in chat.
+	CheckInContext(ctx context.Context, userID int64, agentID string, t Target) (ChatContext, error)
 	// FormatOutgoing prepares text for a platform (formatting rules, no raw
 	// HTML where the platform shows none), keeping a [NO RESPONSE] marker.
 	FormatOutgoing(platform, content string) string

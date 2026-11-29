@@ -272,6 +272,7 @@ func (m *Manager) UserProfile(ctx context.Context, userID int64, agentID string,
        FROM memories m
        JOIN memory_facts f ON f.memory_id = m.id
        WHERE m.user_id = ? AND m.agent_id = ? AND m.archived = 0
+         AND json_extract(CASE WHEN json_valid(m.metadata_json) THEN m.metadata_json ELSE '{}' END, '$.conversationCue') IS NOT 1
          AND f.status = 'active'
          AND (f.valid_to IS NULL OR datetime(f.valid_to) > datetime('now'))
        ORDER BY m.importance DESC, m.confidence DESC, m.updated_at DESC
@@ -286,8 +287,9 @@ func (m *Manager) UserProfile(ctx context.Context, userID int64, agentID string,
 		if r.sourceType == "memory_ingestion" {
 			continue
 		}
+		meta := jsx.ParseObject(r.metadata)
 		// The profile reads as what is known about the user; a guess is not that.
-		if Provenance(r.content, r.confidence, jsx.ParseObject(r.metadata)) == "assumption" {
+		if Provenance(r.content, r.confidence, meta) == "assumption" {
 			continue
 		}
 		key := jsx.Lower(content)
@@ -383,10 +385,11 @@ func (m *Manager) KnownFacts(ctx context.Context, userID int64, agentID, query s
 		err := r.Scan(&x.fact.Subject, &x.fact.Predicate, &x.fact.Object, &meta)
 		x.meta = meta.String
 		return x, err
-	}, `SELECT subject, predicate, object, metadata_json
-       FROM memory_facts
-       WHERE memory_id IN (`+placeholders(len(ids))+`) AND status = 'active'
-       ORDER BY learned_at DESC`, anySlice(ids)...)
+	}, `SELECT f.subject, f.predicate, f.object, f.metadata_json
+       FROM memory_facts f JOIN memories m ON m.id = f.memory_id
+       WHERE f.memory_id IN (`+placeholders(len(ids))+`) AND f.status = 'active'
+         AND json_extract(CASE WHEN json_valid(m.metadata_json) THEN m.metadata_json ELSE '{}' END, '$.conversationCue') IS NOT 1
+       ORDER BY f.learned_at DESC`, anySlice(ids)...)
 	if err != nil {
 		return nil, err
 	}

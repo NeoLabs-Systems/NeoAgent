@@ -106,6 +106,15 @@ func SelectStable(ctx Context) []Fragment {
 	return out
 }
 
+// Persona is the versioned character shared by text replies and task output.
+func Persona() Fragment {
+	fragment, err := load("base/persona.md")
+	if err != nil {
+		panic(err)
+	}
+	return fragment
+}
+
 var placeholder = regexp.MustCompile(`\{\{(\w+)\}\}`)
 
 // Render is the text of a runtime fragment with its {{placeholders}} filled.

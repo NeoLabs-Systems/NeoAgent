@@ -38,6 +38,7 @@ type RunContext struct {
 	// RawUserMessage is the person's own words when the request text wraps them
 	// in instructions.
 	RawUserMessage        string         `json:"rawUserMessage,omitempty"`
+	ReplyTo               string         `json:"replyTo,omitempty"`
 	AdditionalContext     string         `json:"additionalContext,omitempty"`
 	IncludeRuntimeDetails bool           `json:"includeRuntimeDetails,omitempty"`
 	Social                *SocialContext `json:"socialIntelligence,omitempty"`
@@ -69,6 +70,7 @@ type Options struct {
 	TaskID        int64
 	ScheduledAt   string
 	ResumableTask *ResumableTask
+	CheckInHere   bool
 	// StageProactiveMessages holds a task's messages until the run ends.
 	StageProactiveMessages   bool
 	AllowExternalSideEffects bool
@@ -117,6 +119,20 @@ type Options struct {
 	SubagentDepth int
 	ParentRunID   string
 	ParentTrust   *Trust
+}
+
+func (o Options) privateOwnerText() bool {
+	if o.Public != nil || (o.Audience != "" && o.Audience != "owner") ||
+		o.MemoryAudience == "shared" || o.TaskID != 0 || o.LatencyProfile == "voice" ||
+		(o.Context.Social != nil && o.Context.Social.IsGroup) {
+		return false
+	}
+	switch o.TriggerSource {
+	case "web", "cli", "messaging":
+		return o.TriggerType == "user"
+	default:
+		return false
+	}
 }
 
 func (o Options) guardOptions() dyn.Map {

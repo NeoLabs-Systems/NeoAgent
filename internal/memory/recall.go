@@ -37,6 +37,8 @@ type RecallResult struct {
 	FactContext    []FactContext  `json:"factContext"`
 	Provenance     string         `json:"provenance"`
 	Current        bool           `json:"current"`
+	// FromContext means the preceding exchange supplied the match.
+	FromContext bool `json:"-"`
 }
 
 // RecallOptions tune RecallMemory.
@@ -53,6 +55,9 @@ type RecallOptions struct {
 	IncludeHistory bool
 	// NoReinforce keeps the recall from strengthening the memories it returns.
 	NoReinforce bool
+	// ConversationCuesOnly restricts a contextual search to owner-authored
+	// episodes in this agent's private memory.
+	ConversationCuesOnly bool
 }
 
 const recallColumns = `rowid AS row_order, id, category, content, summary, importance, confidence, embedding, access_count,
@@ -154,11 +159,17 @@ func (m *Manager) RecallMemory(ctx context.Context, userID int64, query string, 
 	}
 	candidates.add(relationSet.items...)
 
+	filter := scopeFilter
+	if opts.ConversationCuesOnly {
+		filter += ` AND scope_type = 'agent' AND category = 'episodic'
+			AND json_extract(metadata_json, '$.conversationCue') = 1
+			AND json_extract(metadata_json, '$.trustLevel') = 'user_stated'`
+	}
 	baseline, err := collect(ctx, rd, scanString,
 		`SELECT id
        FROM memories
        WHERE user_id = ? AND agent_id = ? AND archived = 0
-         AND `+scopeFilter+`
+         AND `+filter+`
        ORDER BY importance DESC, updated_at DESC
        LIMIT 160`, userID, agentID, scope.Type, strPtr(scope.ID))
 	if err != nil {
@@ -181,7 +192,7 @@ func (m *Manager) RecallMemory(ctx context.Context, userID int64, query string, 
        FROM memories
        WHERE id IN (`+placeholders(len(candidateIDs))+`)
          AND user_id = ? AND agent_id = ? AND archived = 0
-         AND `+scopeFilter,
+         AND `+filter,
 		append(append(anySlice(candidateIDs), userID, agentID), scope.Type, strPtr(scope.ID))...)
 	if err != nil {
 		return nil, err

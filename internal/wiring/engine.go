@@ -623,6 +623,10 @@ func (l *engineLink) RunTask(ctx context.Context, req tasks.RunRequest) (tasks.R
 		ConversationID: req.ConversationID, TaskID: req.TaskID, ScheduledAt: req.ScheduledAt, Model: req.Model, BypassUserRateLimits: true,
 		Delivery: delivery, AllowMultipleProactiveMessages: req.AllowMultipleProactiveMessages, StageProactiveMessages: true, SkipGlobalRecall: true,
 		SkipConversationHistory: true, PriorMessages: priorMessages(req.PriorMessages), PriorSummary: req.PriorSummary, ResumedFromRunID: req.ResumedFromRunID}
+	if req.CheckInHere {
+		o.CheckInHere = true
+		o.ReadOnly = true
+	}
 	if req.Resumable != nil {
 		o.ResumableTask = &agent.ResumableTask{TaskID: req.Resumable.TaskID, ScheduledAt: req.Resumable.ScheduledAt, TriggerSource: req.Resumable.TriggerSource}
 	}
@@ -808,6 +812,7 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 			in.Sender = social.Message.Sender
 		}
 		run.Inbound = in
+		run.PrivateOwnerChat = o.Audience == "owner" && o.MemoryAudience != "shared" && r.Public == nil && !social.IsGroup
 	}
 	if r.Public != nil {
 		run.Public = &handlers.PublicScope{Platform: r.Public.Platform, ChatID: r.Public.ChatID, ToolNames: r.Public.ToolNames, ProviderKey: r.Public.IntegrationProvider, AppKey: r.Public.IntegrationApp}

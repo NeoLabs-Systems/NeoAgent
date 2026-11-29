@@ -88,4 +88,22 @@ func TestTaskAnswerReachesTheChatAndIsStored(t *testing.T) {
 	if stored != "Good morning" || run != "run-1" {
 		t.Fatalf("stored %q for run %q", stored, run)
 	}
+
+	t.Run("check-in delivered once across different runs", func(t *testing.T) {
+		if _, err := db.W.Exec(`INSERT INTO agent_runs (id, user_id, agent_id) VALUES ('check-1', 1, 'main'), ('check-2', 1, 'main')`); err != nil {
+			t.Fatal(err)
+		}
+		adapter := &taskMessagingAdapter{mgr: manager, db: db, sender: toolMessaging{m: manager, db: db}}
+		for _, runID := range []string{"check-1", "check-2"} {
+			if _, err := adapter.Send(ctx, tasks.SendRequest{
+				UserID: 1, AgentID: "main", RunID: runID, Target: tasks.Target{Platform: "discord", To: "42"},
+				Message: "How did the first rehearsal go?", DeliveryScope: "same-occurrence",
+			}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if len(chat.sent) != 2 || chat.sent[1] != "How did the first rehearsal go?" {
+			t.Fatalf("expected one additional send, got %q", chat.sent)
+		}
+	})
 }

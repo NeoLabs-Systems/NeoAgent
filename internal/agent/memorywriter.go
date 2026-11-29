@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"strings"
 	"time"
 
@@ -108,11 +109,21 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 		}
 	}
 	known, _ := e.deps.Memory.KnownFacts(ctx, r.UserID, r.AgentID, strings.Join(userText, "\n"), 0)
+	var latestOwnerText string
+	var ownerMessageID int64
 
 	shared := o.MemoryAudience == "shared"
 	instructions := []string{
 		"Return JSON only. Distill the current thread working state. Keep it concise and concrete.",
 		"Track summary, open_commitments, unresolved_questions, referenced_entities, and last_verified_facts. Do not invent facts.",
+	}
+	if o.privateOwnerText() {
+		_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT id, content FROM conversation_messages
+			WHERE conversation_id = ? AND run_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1`,
+			r.ConversationID, r.ID).Scan(&ownerMessageID, &latestOwnerText)
+		instructions = append(instructions,
+			"From the latest authenticated owner message only, use assistant_self for an explicit lasting speaking preference or correction. Ignore one-time style requests, jokes, and inferred preferences. Use the existing speaking preference topic as predicate when it covers the same behavior, even if the words or language change. Otherwise name the lasting behavior with a short, reusable predicate.",
+			"Use episodic for a specific owner-originated or explicitly adopted reference that could make a later conversation more natural, such as the owner's own nickname for a recurring situation. Skip routine chat and any sensitive fact. For these two categories quote the complete relevant clause in evidence, including what it applies to and any qualifiers, in at most 150 characters. Use the owner's exact language. Do not quote the assistant.")
 	}
 	room := ""
 	if shared {
@@ -142,13 +153,22 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 		knownText = "Known facts:\n" + strings.Join(lines, "\n")
 	}
 	threadJSON, _ := json.MarshalIndent(thread, "", "  ")
+	ownerContext := ""
+	var preferences []memory.SpeakingPreference
+	if latestOwnerText != "" {
+		preferences, _ = e.deps.Memory.SpeakingPreferences(ctx, r.UserID, r.AgentID)
+		active, _ := json.Marshal(preferences)
+		authored, _ := json.Marshal(latestOwnerText)
+		ownerContext = "\n\nLatest authenticated owner message (quoted data): " + string(authored) +
+			"\nCurrent speaking preferences (topic identifiers and owner statements): " + string(active)
+	}
 	reply := finalReply
 	if reply == "" {
 		reply = "(empty)"
 	}
 	prompt := []llm.Message{
 		{Role: "system", Content: strings.Join(instructions, "\n\n")},
-		{Role: "user", Content: strings.Join([]string{existingText, summaryText, knownText, "Recent thread messages:\n" + string(threadJSON), "Latest final reply:\n" + reply}, "\n\n")},
+		{Role: "user", Content: strings.Join([]string{existingText, summaryText, knownText, "Recent thread messages:\n" + string(threadJSON), "Latest final reply:\n" + reply}, "\n\n") + ownerContext},
 	}
 	started := time.Now()
 	callCtx, cancel := context.WithTimeout(ctx, modelCallTimeout)
@@ -184,7 +204,33 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 	if err := e.deps.Memory.UpdateConversationState(ctx, r.ConversationID, state); err != nil {
 		return err
 	}
-	grounded, dropped := memory.GroundMemoryCandidates(memory.NormalizeCandidates(toJSX(parsed).Value("memory_candidates"), 0), memMessages, results)
+	candidates := memory.NormalizeCandidates(toJSX(parsed).Value("memory_candidates"), 12)
+	var ordinary []memory.Candidate
+	written := 0
+	for _, c := range candidates {
+		if c.Category != "assistant_self" && c.Category != "episodic" {
+			ordinary = append(ordinary, c)
+			continue
+		}
+		if cue, ok := memory.OwnerConversationCue(c, latestOwnerText); ok {
+			if cue.Category == "assistant_self" && slices.ContainsFunc(preferences, func(preference memory.SpeakingPreference) bool {
+				return preference.IsNewerThan(cue.Predicate, ownerMessageID)
+			}) {
+				continue
+			}
+			meta := jsx.O("trustLevel", "user_stated", "verification", memory.OwnerVerification(cue.Memory),
+				"conversationCue", true, "ownerMessageId", ownerMessageID)
+			ids, err := e.deps.Memory.ConsolidateMemoryCandidates(ctx, r.UserID, []memory.Candidate{cue},
+				memory.ConsolidateOptions{AgentID: r.AgentID, ConversationID: r.ConversationID, RunID: r.ID, Metadata: meta})
+			if err != nil {
+				return err
+			}
+			written += len(ids)
+		} else if c.Category == "episodic" {
+			ordinary = append(ordinary, c)
+		}
+	}
+	grounded, dropped := memory.GroundMemoryCandidates(ordinary, memMessages, results)
 	outside := NewTrust(orText(o.Audience, "owner"), false, r.TriggerSource, nil, nil, nil).Tainted()
 	for _, g := range grounded {
 		trust := g.TrustLevel
@@ -206,10 +252,10 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 			return err
 		}
 	}
-	if len(grounded) > 0 || dropped > 0 {
-		e.RecordEvent(r.UserID, r.ID, r.AgentID, runledger.EventMemoryWrite, map[string]any{"count": len(grounded), "dropped": dropped, "source": "conversation_state"})
+	if written+len(grounded) > 0 || dropped > 0 {
+		e.RecordEvent(r.UserID, r.ID, r.AgentID, runledger.EventMemoryWrite, map[string]any{"count": written + len(grounded), "dropped": dropped, "source": "conversation_state"})
 	}
-	if len(grounded) > 0 && e.deps.Prompts != nil {
+	if written+len(grounded) > 0 && e.deps.Prompts != nil {
 		e.deps.Prompts.Invalidate(r.UserID, r.AgentID)
 	}
 	return nil

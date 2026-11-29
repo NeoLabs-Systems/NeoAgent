@@ -316,6 +316,10 @@ func (h *inboundHandler) execute(ctx context.Context, e *agent.Engine, userID in
 		Context: agent.RunContext{RawUserMessage: voice.VoiceNoteHistoryText(voiceMessage(m)), Social: &agent.SocialContext{IsGroup: m.IsGroup,
 			Message: &agent.SocialMessage{Sender: m.Sender, SenderName: string(m.SenderName)}}},
 	}
+	if ownerAudience && !m.IsGroup && m.ReplyTo != nil &&
+		(m.ReplyTo.FromAgent || (m.ReplyTo.Sender != nil && *m.ReplyTo.Sender == m.Sender)) {
+		o.Context.ReplyTo = m.ReplyTo.Content
+	}
 	if gate != nil {
 		o.Context.AdditionalContext = strings.Join(gate.PromptBlocks, "\n\n")
 		epoch := gate.Decision.TurnEpoch

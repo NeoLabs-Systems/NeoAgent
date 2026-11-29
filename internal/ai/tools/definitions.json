@@ -2159,10 +2159,21 @@
    "policy": {
     "safe": true
    },
-   "description": "Ask the user something you cannot settle yourself, as a small UI they answer with a tap. Ask only when the answer changes what you do and the request, the conversation, memory or a safe default cannot tell you; otherwise act and say what you assumed. Never ask permission for what was asked. Fill each input in with what you would choose (dataModel), or mark the button you would press \"variant\": \"primary\", so the user can just confirm. Asking ends your turn; the answer comes as the user's next message.\n\nThe UI is an A2UI v1.0 surface: a flat list of components, each with an id and a component type; the one with id \"root\" is shown, children are named by id, inputs are bound to dataModel with {\"@path\": \"/key\"}, and a Button with \"action\": {\"event\": {\"name\": ..., \"context\": {...}}} sends the answer. Keep it to one question: Text, then one input with a Button, or a few Buttons. Where no renderer runs, a single choice becomes buttons or a poll and anything else plain text answered by writing. For yes/no, use two Buttons (each with a Text child) and no input.\n\nExample (one choice, your pick filled in):\n{\"components\":[{\"id\":\"root\",\"component\":\"Column\",\"children\":[\"q\",\"pick\",\"send\"]},{\"id\":\"q\",\"component\":\"Text\",\"text\":\"Which table should I book?\"},{\"id\":\"pick\",\"component\":\"ChoicePicker\",\"value\":{\"@path\":\"/table\"},\"options\":[{\"label\":\"Window\",\"value\":\"window\"},{\"label\":\"Bar\",\"value\":\"bar\"}]},{\"id\":\"send\",\"component\":\"Button\",\"variant\":\"primary\",\"child\":\"sendLabel\",\"action\":{\"event\":{\"name\":\"answer\",\"context\":{\"table\":{\"@path\":\"/table\"}}}}},{\"id\":\"sendLabel\",\"component\":\"Text\",\"text\":\"Book\"}],\"dataModel\":{\"table\":[\"window\"]}}\n\nComponents (* required):\n{{a2ui.catalog}}",
+   "description": "Ask a useful question with tappable choices. For a simple question, pass question and choices only. Use this when a choice materially changes the next step, or the user explicitly wants an interactive question. If the user delegates the topic or there is a safe default for the task, choose it yourself. Ask directly in the reply if a free-text answer is all you need. A successful ask ends the turn and delivers the question. If the tool declines, carry on with the known answer or a safe default. If a custom surface is rejected, retry a simple choice with question and choices.\n\nFor a custom form, omit question and choices and pass components and optional dataModel. The UI is an A2UI v1.0 surface: a flat list of components, each with an id and a component type; the one with id \"root\" is shown, children are named by id, inputs are bound to dataModel with {\"@path\": \"/key\"}, and a Button with \"action\": {\"event\": {\"name\": ..., \"context\": {...}}} sends the answer. Keep it to one question: Text, then one input with a Button, or a few Buttons. Where no renderer runs, a single choice becomes buttons or a poll and anything else plain text answered by writing. For yes/no, use two Buttons (each with a Text child) and no input.\n\nExample (one choice, your pick filled in):\n{\"components\":[{\"id\":\"root\",\"component\":\"Column\",\"children\":[\"q\",\"pick\",\"send\"]},{\"id\":\"q\",\"component\":\"Text\",\"text\":\"Which table should I book?\"},{\"id\":\"pick\",\"component\":\"ChoicePicker\",\"value\":{\"@path\":\"/table\"},\"options\":[{\"label\":\"Window\",\"value\":\"window\"},{\"label\":\"Bar\",\"value\":\"bar\"}]},{\"id\":\"send\",\"component\":\"Button\",\"variant\":\"primary\",\"child\":\"sendLabel\",\"action\":{\"event\":{\"name\":\"answer\",\"context\":{\"table\":{\"@path\":\"/table\"}}}}},{\"id\":\"sendLabel\",\"component\":\"Text\",\"text\":\"Book\"}],\"dataModel\":{\"table\":[\"window\"]}}\n\nComponents (* required):\n{{a2ui.catalog}}",
    "parameters": {
     "type": "object",
     "properties": {
+     "question": {
+      "type": "string",
+      "description": "The question to display, at most 200 characters."
+     },
+     "choices": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Two to twelve distinct short answer labels. Each tap sends that label as the answer."
+     },
      "components": {
       "type": "array",
       "items": {
@@ -2174,10 +2185,7 @@
       "type": "object",
       "description": "Initial values the inputs are bound to: your own choice, ready to confirm."
      }
-    },
-    "required": [
-     "components"
-    ]
+    }
    },
    "availableWhen": true
   },
@@ -2200,7 +2208,7 @@
    "policy": {
     "safe": true
    },
-   "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress or a blocker; ask a question with ask_user. Never for internal monologue, self-checks, tool bookkeeping, or \"nothing happened\" status.",
+   "description": "Send a short update in your usual voice while work continues. Use it for a useful development, a changed expectation, or a real blocker. Lead with the new information. Skip acknowledgement-only updates and narration the user can already see. Ask with ask_user if you need an answer.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -3719,7 +3727,7 @@
    "whenNotToUse": [
     "work you can do right now"
    ],
-   "description": "Create a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use manual for run-on-demand, schedule for one-time/recurring time triggers, and an integration trigger for incoming app events. A successful result is required before claiming the task exists.",
+   "description": "Create a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use manual for run-on-demand, schedule for one-time/recurring time triggers, and an integration trigger for incoming app events. A successful result is required before claiming the task exists. When the owner in a private messaging chat asks you to check back at an agreed time, create a one-time schedule with check_in_here. This binds it to the same chat. Write a self-contained check-in about the thing they care about. Schedule contact only when the user asks for it.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -3750,6 +3758,14 @@
      "model": {
       "type": "string",
       "description": "Optional model override."
+     },
+     "check_in_here": {
+      "type": "boolean",
+      "description": "Deliver an explicitly requested one-time check-in to this same private messaging chat."
+     },
+     "check_in_expires_at": {
+      "type": "string",
+      "description": "For check_in_here, the latest time the owner agreed to receive it, as an ISO timestamp with an offset. Omit when no cutoff was agreed."
      }
     },
     "required": [

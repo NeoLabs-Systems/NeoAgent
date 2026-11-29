@@ -564,10 +564,17 @@ func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, userMessage stri
 	if audience == "" {
 		audience = "owner"
 	}
+	source, chatID := o.Source, o.ChatID
+	messagingOutput := o.TaskID != 0 && r.Delivery.NotifyTarget != nil
+	if messagingOutput {
+		source, chatID = r.Delivery.NotifyTarget.Platform, r.Delivery.NotifyTarget.To
+	}
+	omitSpeakingPreferences := (messagingOutput && !o.CheckInHere) || (o.Context.Social != nil && o.Context.Social.IsGroup)
 	sections, err := e.deps.Prompts.Sections(ctx, r.UserID, ai.PromptContext{
-		AgentID: r.AgentID, TriggerSource: r.TriggerSource, MemoryAudience: audience, Source: o.Source, ChatID: o.ChatID,
+		AgentID: r.AgentID, TriggerSource: r.TriggerSource, MemoryAudience: audience, Source: source, ChatID: chatID,
 		LatencyProfile: o.LatencyProfile, DeviceTarget: r.DeviceTarget, WorkspaceRoot: r.WorkspaceRoot,
 		AdditionalContext: o.Context.AdditionalContext, IncludeRuntimeDetails: o.Context.IncludeRuntimeDetails, PublicAudience: r.Public != nil,
+		MessagingOutput: messagingOutput, OmitSpeakingPreferences: omitSpeakingPreferences,
 	})
 	if err != nil {
 		return ai.PromptSections{}, err
@@ -672,6 +679,9 @@ func (e *Engine) finalizeSuccess(r *Run, s *ai.Session, content string, settings
 	if r.ConversationID != "" && r.Options.TaskID == 0 && e.deps.Memory != nil {
 		model := r.Model()
 		key := fmt.Sprintf("conversation-learning:%d:%s:%s", r.UserID, orText(r.AgentID, "main"), r.ConversationID)
+		if r.Options.privateOwnerText() {
+			key = fmt.Sprintf("owner-conversation-learning:%d:%s", r.UserID, r.AgentID)
+		}
 		window, _ := dyn.Int(settings["chat_history_window"])
 		_ = e.Background(key, false, func(ctx context.Context) error {
 			return e.refreshConversationState(ctx, r, model, content, window)
