@@ -2,14 +2,12 @@ package wiring
 
 import (
 	"net/http"
-	"os"
 
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
-	"github.com/NeoLabs-Systems/neoagent/internal/versioninfo"
 )
 
 type miscRoutes struct {
@@ -17,7 +15,6 @@ type miscRoutes struct {
 }
 
 func (m miscRoutes) Routes(mux *http.ServeMux) {
-	mux.HandleFunc("GET /api/version", m.handleVersion)
 	mux.HandleFunc("GET /api/account/usage", m.handleAccountUsage)
 }
 
@@ -27,14 +24,6 @@ func authUser(r *http.Request) (int64, bool) {
 		return 0, false
 	}
 	return sess.Int64("userId")
-}
-
-func (m miscRoutes) handleVersion(w http.ResponseWriter, r *http.Request) {
-	if uid, ok := authUser(r); !ok || uid <= 0 {
-		httpx.WriteJSON(w, http.StatusUnauthorized, map[string]any{"error": "Unauthorized"})
-		return
-	}
-	httpx.WriteJSON(w, http.StatusOK, versioninfo.Info(os.Getenv))
 }
 
 func (m miscRoutes) handleAccountUsage(w http.ResponseWriter, r *http.Request) {
