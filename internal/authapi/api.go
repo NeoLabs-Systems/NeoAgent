@@ -163,6 +163,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.Handle("POST /api/auth/register", h(a.authLimiter, secure(http.HandlerFunc(a.register)).ServeHTTP))
 	mux.Handle("POST /api/auth/login", h(a.authLimiter, secure(http.HandlerFunc(a.login)).ServeHTTP))
 	mux.Handle("POST /api/auth/login/2fa", h(a.authLimiter, secure(http.HandlerFunc(a.login2FA)).ServeHTTP))
+	mux.Handle("POST /api/auth/login-link", h(a.authLimiter, secure(http.HandlerFunc(a.redeemLoginLink)).ServeHTTP))
 	mux.Handle("POST /api/auth/webauthn/login/options", h(a.webauthnLimiter, secure(http.HandlerFunc(a.webauthnLoginOptions)).ServeHTTP))
 	mux.Handle("POST /api/auth/webauthn/login/verify", h(a.webauthnLimiter, secure(http.HandlerFunc(a.webauthnLoginVerify)).ServeHTTP))
 	mux.HandleFunc("POST /api/auth/logout", a.logout)

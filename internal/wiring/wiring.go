@@ -406,6 +406,9 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			Updates:          adminUpdates(d.Cfg),
 			MarkSetupSection: func(section string) error { return setupapi.MarkSectionComplete(section, os.Getenv, envStore.Persist) },
 			DeleteUser:       accountAPI.AdminDelete(),
+			CreateUser:       d.AuthAPI.AdminCreateUser(),
+			ResetPassword:    d.AuthAPI.AdminResetPassword(),
+			CreateLoginLink:  d.AuthAPI.AdminCreateLoginLink(),
 			HealthCheck: func(ctx context.Context, uid int64) (any, error) {
 				return adminHealth{
 					db: d.DB, version: d.Version, dataDir: d.Cfg.Paths.DataDir, computer: app.computer, agents: agents,

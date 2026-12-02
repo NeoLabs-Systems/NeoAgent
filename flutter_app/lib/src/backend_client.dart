@@ -705,6 +705,23 @@ class BackendClient {
     return getMap(baseUrl, '/api/admin/users$suffix');
   }
 
+  Future<Map<String, dynamic>> createAdminUser(
+    String baseUrl, {
+    required String username,
+    String email = '',
+    String displayName = '',
+    bool isAdmin = false,
+    String? password,
+  }) async {
+    return postMap(baseUrl, '/api/admin/users', <String, dynamic>{
+      'username': username,
+      if (email.isNotEmpty) 'email': email,
+      if (displayName.isNotEmpty) 'displayName': displayName,
+      'isAdmin': isAdmin,
+      if (password != null && password.isNotEmpty) 'password': password,
+    });
+  }
+
   Future<Map<String, dynamic>> deleteAdminUser(
     String baseUrl,
     int userId,
@@ -722,12 +739,39 @@ class BackendClient {
   Future<Map<String, dynamic>> resetAdminUserPassword(
     String baseUrl,
     int userId, {
-    required String password,
+    String? password,
+    bool? mustChangePassword,
   }) async {
     return postMap(
       baseUrl,
       '/api/admin/users/$userId/password',
-      <String, dynamic>{'password': password},
+      <String, dynamic>{
+        if (password != null && password.isNotEmpty) 'password': password,
+        if (mustChangePassword != null) 'mustChangePassword': mustChangePassword,
+      },
+    );
+  }
+
+  Future<Map<String, dynamic>> createAdminLoginLink(
+    String baseUrl,
+    int userId,
+  ) async {
+    return postMap(
+      baseUrl,
+      '/api/admin/users/$userId/login-link',
+      const <String, dynamic>{},
+    );
+  }
+
+  Future<Map<String, dynamic>> redeemLoginLink(
+    String baseUrl,
+    String token,
+  ) async {
+    return postMap(
+      baseUrl,
+      '/api/auth/login-link',
+      <String, dynamic>{'token': token},
+      allowUnauthorized: true,
     );
   }
 

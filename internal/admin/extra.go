@@ -18,6 +18,9 @@ type ExtraDeps struct {
 	// DeleteUser serves DELETE /api/admin/users/{id} (the shared account
 	// deletion); without it the route is not registered.
 	DeleteUser      http.Handler
+	CreateUser      http.Handler
+	ResetPassword   http.Handler
+	CreateLoginLink http.Handler
 	ListModels      func(ctx context.Context, userID int64) (any, error)
 	HealthCheck     func(ctx context.Context, userID int64) (any, error)
 	Logs            func(ctx context.Context) any
