@@ -45,7 +45,7 @@ func commandFailureMessage(result any) string {
 		return "Command was killed before it finished"
 	}
 	stderr := textx.Trim(dyn.Str(m["stderr"]))
-	if code, ok := m["exitCode"].(float64); ok && code != 0 {
+	if code, ok := dyn.Float(m["exitCode"]); ok && code != 0 {
 		if stderr == "" {
 			stderr = fmt.Sprintf("Command exited with status %s.", dyn.Number(code))
 		}

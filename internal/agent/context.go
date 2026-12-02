@@ -150,8 +150,22 @@ func actionReceipt(step actionStep) string {
 		status = "unknown"
 	}
 	out := dyn.Ordered{{Key: "status", Value: status}}
+	if result != nil {
+		if code, ok := result["exitCode"]; ok && code != nil {
+			out = append(out, dyn.KV{Key: "exitCode", Value: code})
+		}
+		if sb, ok := result["stdoutBytes"]; ok && sb != nil {
+			out = append(out, dyn.KV{Key: "stdoutBytes", Value: sb})
+		}
+		if eb, ok := result["stderrBytes"]; ok && eb != nil {
+			out = append(out, dyn.KV{Key: "stderrBytes", Value: eb})
+		}
+	}
 	if step.errText != "" {
 		out = append(out, dyn.KV{Key: "error", Value: ai.ClampRunContext(step.errText, 300)})
+	}
+	if status == "completed" {
+		out = append(out, dyn.KV{Key: "payload_omitted", Value: true})
 	}
 	return dyn.Stringify(out)
 }
