@@ -55,7 +55,7 @@ func isDisallowedIntents(err error) bool {
 	return codeOf(err) == disallowedIntentsCode || strings.Contains(strings.ToLower(fmt.Sprint(err)), "disallowed intents")
 }
 
-// MediaStore keeps inbound media (voice messages, audio files) for the agent.
+// MediaStore keeps inbound media (voice messages, audio files, images) for the agent.
 type MediaStore interface {
 	// SaveInboundMedia stores content for the user and returns its file path.
 	SaveInboundMedia(ctx context.Context, userID int64, media InboundMedia) (string, error)
@@ -72,7 +72,7 @@ type InboundMedia struct {
 
 // Deps is what the adapter needs beyond messaging.Config.
 type Deps struct {
-	// Media stores inbound audio. Without it audio attachments stay links.
+	// Media stores inbound audio and images. Without it they stay links.
 	Media MediaStore
 	// Client is the HTTP client of Discord's REST API; nil uses the default.
 	// Tests point it at a fake server.

@@ -15,7 +15,7 @@ import (
 	"github.com/bwmarrin/discordgo"
 )
 
-const maxAudioBytes = 25 << 20
+const maxMediaBytes = 25 << 20
 
 func isoTime(t time.Time) string { return t.UTC().Format("2006-01-02T15:04:05.000Z") }
 
@@ -183,20 +183,14 @@ func (p *Platform) onMessage(s *discordgo.Session, event *discordgo.MessageCreat
 	if wasMentioned {
 		content = stripMention(m.Content, bot)
 	}
-	var audio *discordgo.MessageAttachment
-	for _, a := range m.Attachments {
-		if strings.HasPrefix(a.ContentType, "audio/") {
-			audio = a
-			break
-		}
-	}
-	var stored *storedAudio
-	if audio != nil {
-		stored = p.storeAudio(m, audio)
+	attachment := pickMedia(m.Attachments)
+	var stored *storedMedia
+	if attachment != nil {
+		stored = p.storeMedia(m, attachment)
 	}
 	var urls []string
 	for _, a := range m.Attachments {
-		if stored == nil || a != audio {
+		if stored == nil || a != attachment {
 			urls = append(urls, a.URL)
 		}
 	}
@@ -205,6 +199,9 @@ func (p *Platform) onMessage(s *discordgo.Session, event *discordgo.MessageCreat
 			content += "\n"
 		}
 		content += "[Attachment: " + strings.Join(urls, ", ") + "]"
+	}
+	if content == "" && stored != nil && stored.kind == "image" {
+		content = "[Image]"
 	}
 	if content == "" && stored == nil {
 		return
@@ -248,17 +245,46 @@ func (p *Platform) onMessage(s *discordgo.Session, event *discordgo.MessageCreat
 			m.ReferencedMessage.Author != nil && m.ReferencedMessage.Author.ID == bot.ID
 	}
 	if stored != nil {
-		in.MediaType, in.LocalMediaPath, in.VoiceNote = "audio", stored.path, stored.voiceNote
+		in.MediaType, in.LocalMediaPath, in.MediaFileName, in.VoiceNote = stored.kind, stored.path, stored.fileName, stored.voiceNote
 	}
 	p.ev.Message(in)
 }
 
-type storedAudio struct {
+type storedMedia struct {
+	kind      string // "audio" or "image"
 	path      string
+	fileName  string
 	voiceNote map[string]any
 }
 
-func audioExtension(mimeType string) string {
+func mediaKind(a *discordgo.MessageAttachment) string {
+	switch {
+	case strings.HasPrefix(a.ContentType, "audio/"):
+		return "audio"
+	case strings.HasPrefix(a.ContentType, "image/"):
+		return "image"
+	}
+	return ""
+}
+
+// pickMedia is the attachment the agent receives as a file: the first audio
+// (voice messages win), else the first image. A message carries one.
+func pickMedia(attachments []*discordgo.MessageAttachment) *discordgo.MessageAttachment {
+	var image *discordgo.MessageAttachment
+	for _, a := range attachments {
+		switch mediaKind(a) {
+		case "audio":
+			return a
+		case "image":
+			if image == nil {
+				image = a
+			}
+		}
+	}
+	return image
+}
+
+func mediaExtension(mimeType string) string {
 	switch {
 	case strings.HasPrefix(mimeType, "audio/mpeg") || strings.Contains(mimeType, "mp3"):
 		return "mp3"
@@ -268,26 +294,35 @@ func audioExtension(mimeType string) string {
 		return "ogg"
 	case strings.HasPrefix(mimeType, "audio/mp4") || strings.Contains(mimeType, "m4a"):
 		return "m4a"
+	case strings.HasPrefix(mimeType, "audio/"):
+		return "wav"
+	case mimeType == "image/png":
+		return "png"
+	case mimeType == "image/gif":
+		return "gif"
+	case mimeType == "image/webp":
+		return "webp"
 	}
-	return "wav"
+	return "jpg"
 }
 
-// storeAudio downloads a voice message or audio file once and keeps it as
-// inbound media for the shared voice-note flow. Failures leave the attachment
-// as a link.
-func (p *Platform) storeAudio(m *discordgo.Message, a *discordgo.MessageAttachment) *storedAudio {
+// storeMedia downloads an audio or image attachment once and keeps it as
+// inbound media: audio feeds the shared voice-note flow, images reach the
+// model as vision input. Discord's CDN links are signed and expire, so the
+// agent cannot be left to fetch them. Failures leave the attachment as a link.
+func (p *Platform) storeMedia(m *discordgo.Message, a *discordgo.MessageAttachment) *storedMedia {
 	if p.deps.Media == nil || p.userID == 0 {
 		return nil
 	}
-	saved, err := p.downloadAudio(m, a)
+	saved, err := p.downloadMedia(m, a)
 	if err != nil {
-		p.log.Error("Discord audio attachment download failed: " + err.Error())
+		p.log.Error("Discord " + mediaKind(a) + " attachment download failed: " + err.Error())
 		return nil
 	}
 	return saved
 }
 
-func (p *Platform) downloadAudio(m *discordgo.Message, a *discordgo.MessageAttachment) (*storedAudio, error) {
+func (p *Platform) downloadMedia(m *discordgo.Message, a *discordgo.MessageAttachment) (*storedMedia, error) {
 	client := p.deps.Download
 	if client == nil {
 		client = ssrf.NewClient(ssrf.Options{})
@@ -306,33 +341,38 @@ func (p *Platform) downloadAudio(m *discordgo.Message, a *discordgo.MessageAttac
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
 		return nil, fmt.Errorf("HTTP %d", resp.StatusCode)
 	}
-	body, err := io.ReadAll(io.LimitReader(resp.Body, maxAudioBytes+1))
+	body, err := io.ReadAll(io.LimitReader(resp.Body, maxMediaBytes+1))
 	if err != nil {
 		return nil, err
 	}
-	if len(body) > maxAudioBytes {
-		return nil, fmt.Errorf("attachment is larger than %d bytes", maxAudioBytes)
+	if len(body) > maxMediaBytes {
+		return nil, fmt.Errorf("attachment is larger than %d bytes", maxMediaBytes)
 	}
+	kind := mediaKind(a)
 	mimeType, _, _ := strings.Cut(a.ContentType, ";")
 	path, err := p.deps.Media.SaveInboundMedia(ctx, p.userID, InboundMedia{
 		FilenameBase: fmt.Sprintf("%d_%s", time.Now().UnixMilli(), a.ID),
-		Extension:    audioExtension(mimeType),
+		Extension:    mediaExtension(mimeType),
 		ContentType:  mimeType,
 		Content:      body,
-		Metadata:     map[string]any{"platform": name, "mediaType": "audio", "messageId": m.ID},
+		Metadata:     map[string]any{"platform": name, "mediaType": kind, "messageId": m.ID},
 	})
 	if err != nil {
 		return nil, err
+	}
+	stored := &storedMedia{kind: kind, path: path, fileName: a.Filename}
+	if kind != "audio" {
+		return stored, nil
 	}
 	source := "discord_audio_file"
 	if m.Flags&discordgo.MessageFlagsIsVoiceMessage != 0 {
 		source = "discord_voice_message"
 	}
-	note := map[string]any{"source": source, "durationSec": nil}
+	stored.voiceNote = map[string]any{"source": source, "durationSec": nil}
 	if a.DurationSecs != 0 {
-		note["durationSec"] = a.DurationSecs
+		stored.voiceNote["durationSec"] = a.DurationSecs
 	}
-	return &storedAudio{path: path, voiceNote: note}, nil
+	return stored, nil
 }
 
 // onReaction records a reaction as context (direct messages only, access

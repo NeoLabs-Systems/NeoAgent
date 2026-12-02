@@ -373,6 +373,8 @@ func userTurn(message string, attachments []Attachment) llm.Message {
 			mime = "image/png"
 		case strings.HasSuffix(a.Path, ".gif"):
 			mime = "image/gif"
+		case strings.HasSuffix(a.Path, ".webp"):
+			mime = "image/webp"
 		}
 		parts = append(parts, map[string]any{"type": "image_url", "image_url": map[string]any{"url": "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(data)}})
 	}
