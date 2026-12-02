@@ -3,14 +3,18 @@
 package httpserver
 
 import (
+	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
+	"github.com/NeoLabs-Systems/neoagent/internal/buildinfo"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
+	"github.com/NeoLabs-Systems/neolabs-go/health"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	sitelanding "github.com/NeoLabs-Systems/neolabs-go/landing"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
@@ -49,6 +53,20 @@ func New(d Deps) http.Handler {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", healthHandler(d))
+	health.Register(mux, health.Options{
+		Version: buildinfo.Version,
+		Checks: map[string]health.Check{
+			"runtime": func(context.Context) error {
+				if d.RuntimeValidation == nil {
+					return nil
+				}
+				if ready, _ := d.RuntimeValidation(); !ready {
+					return errors.New("runtime degraded")
+				}
+				return nil
+			},
+		},
+	})
 	mux.HandleFunc("GET /app-build.json", buildIDHandler(d.Config.WebDir))
 	mux.Handle(sdk.ScriptPath, d.Telemetry.Handler())
 	mux.Handle(sdk.RelayPath, d.Telemetry.Handler())
