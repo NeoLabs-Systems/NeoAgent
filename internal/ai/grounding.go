@@ -45,6 +45,22 @@ func (g *GroundingTracker) RecordContentRead(toolName string, args dyn.Map, resu
 	var targets []string
 
 	switch {
+	case name == "read_files":
+		if m == nil {
+			return
+		}
+		for _, item := range dyn.List(m["results"]) {
+			im := dyn.Obj(item)
+			if im == nil || dyn.Truthy(im["error"]) || strings.TrimSpace(dyn.Str(im["content"])) == "" {
+				continue
+			}
+			if p := normalizeRef(dyn.Str(or(im["path"], im["requestedPath"]))); p != "" {
+				targets = append(targets, p)
+			}
+		}
+		if len(targets) == 0 {
+			return
+		}
 	case name == "read_file" || name == "read_artifact" || isContentReturningTool(name):
 		if isEmptyContentPayload(result) {
 			return
@@ -66,22 +82,6 @@ func (g *GroundingTracker) RecordContentRead(toolName string, args dyn.Map, resu
 		if id := strings.TrimSpace(dyn.Str(args["artifact_id"])); id != "" {
 			targets = append(targets, strings.ToLower(id))
 		}
-	case name == "read_files":
-		if m == nil {
-			return
-		}
-		for _, item := range dyn.List(m["results"]) {
-			im := dyn.Obj(item)
-			if im == nil || dyn.Truthy(im["error"]) || strings.TrimSpace(dyn.Str(im["content"])) == "" {
-				continue
-			}
-			if p := normalizeRef(dyn.Str(or(im["path"], im["requestedPath"]))); p != "" {
-				targets = append(targets, p)
-			}
-		}
-		if len(targets) == 0 {
-			return
-		}
 	case name == "execute_command":
 		if m == nil {
 			return
@@ -91,9 +91,7 @@ func (g *GroundingTracker) RecordContentRead(toolName string, args dyn.Map, resu
 			return
 		}
 		cmd := dyn.Str(args["command"])
-		for _, ref := range extractFileRefs(cmd) {
-			targets = append(targets, ref)
-		}
+		targets = append(targets, extractFileRefs(cmd)...)
 		// Any successful shell command with non-empty stdout counts as observed output.
 		g.mu.Lock()
 		g.hasAnyRead = true
@@ -150,6 +148,7 @@ func (g *GroundingTracker) hasRead() bool {
 
 var (
 	verificationClaimRe = regexp.MustCompile(`(?i)\b(?:i\s+(?:checked|inspected|read|reviewed|looked\s+at|verified)|the\s+(?:code|implementation|file|source|repo|repository)\s+(?:does|uses|contains|has|implements|defines|lives\s+in)|(?:plugin|handler|module|function|class|config)\s+lives\s+in|documented\s+as|the\s+docs?\s+(?:say|state|show|describe))\b`)
+	codeFileContextRe   = regexp.MustCompile(`(?i)\b(?:code|codebase|file|files|repo|repository|source|implementation|plugin|handler|module|function|class|config|docs?|documentation)\b`)
 	limitationRe        = regexp.MustCompile(`(?i)\b(?:could\s+not\s+(?:read|check|inspect|verify|open|access)|couldn't\s+(?:read|check|inspect|verify|open|access)|unable\s+to\s+(?:read|check|inspect|verify|open|access)|did\s+not\s+(?:read|check|inspect)|didn't\s+(?:read|check|inspect)|not\s+verified|unverified|failed\s+to\s+read|cannot\s+verify|can't\s+verify|no\s+content\s+(?:was\s+)?returned)\b`)
 	fileRefRe           = regexp.MustCompile("`?((?:[A-Za-z0-9_.-]+/)+[A-Za-z0-9_.-]+(?:\\.[A-Za-z0-9]{1,8})?|[A-Za-z0-9_.-]+\\.(?:go|js|ts|tsx|jsx|py|rb|rs|java|kt|c|cc|cpp|h|hpp|md|json|yaml|yml|toml|sh|sql|html|css|txt|xml|proto|dart))`?")
 )
@@ -204,7 +203,7 @@ func (g *GroundingTracker) Apply(draft string, warn func(GroundingViolation)) (s
 		if len(refs) > 0 && len(missing) == 0 {
 			continue
 		}
-		if len(refs) == 0 && g.hasRead() {
+		if len(refs) == 0 && (g.hasRead() || !codeFileContextRe.MatchString(trimmed)) {
 			continue
 		}
 		missingRef := "unverified_content_read"

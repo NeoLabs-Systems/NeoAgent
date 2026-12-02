@@ -81,8 +81,8 @@ type VMBackend struct {
 func NewVMBackend(o BackendOptions) *VMBackend {
 	b := &VMBackend{
 		vm: o.Manager, artifacts: o.Artifacts, env: o.Env,
-		token:            trimmed(o.Env.get("NEOAGENT_VM_GUEST_TOKEN")),
-		lastActivity:     map[string]time.Time{}, active: map[string]int{}, caching: map[string]bool{},
+		token:        trimmed(o.Env.get("NEOAGENT_VM_GUEST_TOKEN")),
+		lastActivity: map[string]time.Time{}, active: map[string]int{}, caching: map[string]bool{},
 		preflightSession: map[string]*Session{},
 		stopReaper:       make(chan struct{}),
 	}

@@ -22,6 +22,12 @@ func TestMatchDuplicate(t *testing.T) {
 	if dup, _ := MatchDuplicate("Started the backup.", "Backup finished: 42 files archived."); dup {
 		t.Fatal("distinct progress messages should not be treated as duplicates")
 	}
+	if dup, reason := MatchDuplicate("The deployment is ready for production.", "The deployment is not ready for production."); dup {
+		t.Fatalf("polarity correction must not be suppressed as duplicate (reason=%q)", reason)
+	}
+	if dup, reason := MatchDuplicate("The meeting is confirmed for 3pm today.", "The meeting is confirmed for 4pm today."); dup {
+		t.Fatalf("numeric correction must not be suppressed as duplicate (reason=%q)", reason)
+	}
 }
 
 func TestOutboundDeduperWindow(t *testing.T) {

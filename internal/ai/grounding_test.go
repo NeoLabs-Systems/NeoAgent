@@ -59,6 +59,34 @@ func TestGroundingGateEvaluationCases(t *testing.T) {
 			t.Fatalf("limitation statement should not be rewritten: got=%q violations=%+v", got, violations)
 		}
 	})
+
+	t.Run("non-code integration reply passes untouched", func(t *testing.T) {
+		g := NewGroundingTracker()
+		draft := "I checked your calendar and you are free at 3pm."
+		got, violations := g.Apply(draft, nil)
+		if got != draft || len(violations) != 0 {
+			t.Fatalf("calendar reply should not be rewritten: got=%q violations=%+v", got, violations)
+		}
+	})
+
+	t.Run("bulk read_files registers paths for grounding", func(t *testing.T) {
+		g := NewGroundingTracker()
+		g.RecordContentRead("read_files", dyn.Map{}, dyn.Map{
+			"results": []any{
+				dyn.Map{"path": "cmd/app/main.go", "content": "package main\nfunc main() {}"},
+				dyn.Map{"path": "empty.go", "content": ""},
+			},
+		}, true)
+		draft := "I reviewed `main.go` and verified the entry point."
+		got, violations := g.Apply(draft, nil)
+		if got != draft || len(violations) != 0 {
+			t.Fatalf("bulk read_files should satisfy grounding for main.go: got=%q violations=%+v", got, violations)
+		}
+		emptyDraft := "I reviewed `empty.go` and it defines a server."
+		if _, v := g.Apply(emptyDraft, nil); len(v) != 1 {
+			t.Fatalf("empty entry in read_files should not satisfy grounding, got %+v", v)
+		}
+	})
 }
 
 func TestGroundingGateInAgentLoop(t *testing.T) {

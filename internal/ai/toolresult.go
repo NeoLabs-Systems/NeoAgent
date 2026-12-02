@@ -597,10 +597,7 @@ func isEmptyContentPayload(v any) bool {
 			}
 		}
 	}
-	if hasBodyField {
-		return true
-	}
-	return false
+	return hasBodyField
 }
 
 func orInt(value, fallback int) int {

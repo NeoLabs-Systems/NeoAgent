@@ -108,9 +108,9 @@ func TestRetryBudgetConfigurableAndBlockerListsAttemptedPaths(t *testing.T) {
 
 	r := newRig(t, []turn{
 		pyMissing,
-		say("Blocked after python."),  // Retry 1 of 1 triggers nudge
-		nodeMissing,                   // Alternative also fails
-		say("Unable to run script."),  // Budget exhausted -> evidence check or blocker
+		say("Blocked after python."), // Retry 1 of 1 triggers nudge
+		nodeMissing,                  // Alternative also fails
+		say("Unable to run script."), // Budget exhausted -> evidence check or blocker
 		say("Unable to run script."),
 	}, map[string]func(dyn.Map) any{
 		"execute_command": fixedResult(dyn.Map{"exitCode": float64(127), "stderr": "command not found"}),

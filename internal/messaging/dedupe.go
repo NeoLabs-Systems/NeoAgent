@@ -104,6 +104,9 @@ func MatchDuplicate(prior, candidate string) (bool, string) {
 	if a == b {
 		return true, "exact_duplicate"
 	}
+	if hasSubstantiveDiff(a, b) {
+		return false, ""
+	}
 	shorter, longer := a, b
 	if len(shorter) > len(longer) {
 		shorter, longer = longer, shorter
@@ -128,6 +131,50 @@ func MatchDuplicate(prior, candidate string) (bool, string) {
 		}
 	}
 	return false, ""
+}
+
+var polarityTokens = map[string]bool{
+	"not": true, "no": true, "never": true, "none": true, "without": true,
+	"cannot": true, "cant": true, "wont": true, "dont": true, "doesnt": true,
+	"didnt": true, "isnt": true, "arent": true, "wasnt": true, "werent": true,
+	"hasnt": true, "havent": true, "hadnt": true, "unable": true, "failed": true,
+	"failing": true, "broken": true, "blocked": true, "denied": true, "rejected": true,
+	"cancelled": true, "canceled": true, "disabled": true, "false": true,
+}
+
+func hasSubstantiveDiff(a, b string) bool {
+	pa, na := extractPolarityAndNumbers(a)
+	pb, nb := extractPolarityAndNumbers(b)
+	return !equalStringSets(pa, pb) || !equalStringSets(na, nb)
+}
+
+func extractPolarityAndNumbers(normalized string) (polarity, numbers map[string]bool) {
+	polarity = map[string]bool{}
+	numbers = map[string]bool{}
+	for _, tok := range strings.Fields(normalized) {
+		if polarityTokens[tok] {
+			polarity[tok] = true
+		}
+		for _, r := range tok {
+			if unicode.IsDigit(r) {
+				numbers[tok] = true
+				break
+			}
+		}
+	}
+	return polarity, numbers
+}
+
+func equalStringSets(a, b map[string]bool) bool {
+	if len(a) != len(b) {
+		return false
+	}
+	for k := range a {
+		if !b[k] {
+			return false
+		}
+	}
+	return true
 }
 
 func normalizeForDedupe(s string) string {
