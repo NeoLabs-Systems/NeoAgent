@@ -43,6 +43,22 @@ description: One Computer provider contract, the QEMU guest, control leases, ADB
 - **Settings.** The `NEOAGENT_COMPUTER_*` limits are listed in [Configuration](configuration.md).
 - **Shared web pages.** `server/services/web_shares/proxy.js` serves `/<username>/<slug>/…` ahead of the other middleware. It never boots a computer: it finds the running guest with `runningGuestForUser`, relays through the guest agent's `/proxy/<port>` route, filters headers, adds the sandbox policy and puts the user-made notice into HTML documents. Shares are stored in `web_shares`; `share_web_page` is offered only while `web_sharing_enabled` is on. WebSocket upgrades are not relayed.
 
+## Default guest runtimes
+
+Provisioned QEMU and Docker guest images guarantee the following runtimes on `PATH` with no extra setup:
+
+| Runtime | Verification command |
+|---|---|
+| `python3` | `python3 -V` |
+| `python` | `python -V` (symlinked to `python3` via `python-is-python3`) |
+| `pip` | `pip -V` (installed alongside `pip3`) |
+| `node` | `node -v` |
+| `git` | `git --version` |
+| `curl` | `curl --version` |
+| `jq` | `jq --version` |
+
+When a guest computer boots, a startup preflight check validates every runtime in this list before the first task runs and fails loudly (`RUNTIME_PREFLIGHT_FAILED`) with the binary name and exit code if any runtime is missing or unusable.
+
 ## Control leases
 
 One owner at a time drives a computer's input.
