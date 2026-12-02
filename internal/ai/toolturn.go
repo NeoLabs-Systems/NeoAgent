@@ -366,6 +366,7 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		failure = errorMessage
 	}
 	if !blocked && !suppressed {
+		s.grounding().RecordContentRead(call.Name, args, result, success)
 		if !success {
 			s.recovery().RecordFailure(call.Name, args, planned.fingerprint, errorMessage, result)
 		} else {

@@ -3,6 +3,7 @@ package ai
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"slices"
 	"strings"
 	"time"
@@ -105,6 +106,7 @@ type Session struct {
 	Pressure                           *ContextPressure
 	Repetition                         *ToolRepetitionGuard
 	Recovery                           *FailureRecovery
+	Grounding                          *GroundingTracker
 	Ager                               ResultAger
 	Shaper                             *Shaper
 	Executions                         []ToolExecution
@@ -135,6 +137,13 @@ func (s *Session) recovery() *FailureRecovery {
 		s.Recovery = NewFailureRecovery(budget)
 	}
 	return s.Recovery
+}
+
+func (s *Session) grounding() *GroundingTracker {
+	if s.Grounding == nil {
+		s.Grounding = NewGroundingTracker()
+	}
+	return s.Grounding
 }
 
 // TurnContexts is implemented by Controls whose pause ends the turn in flight
@@ -658,6 +667,12 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 				continue
 			}
 			answer := SanitizeModelOutput(decision.Content, env.Sanitize)
+			answer, _ = s.grounding().Apply(answer, func(v GroundingViolation) {
+				slog.Warn("Grounding gate downgraded unverified claim", "run_id", s.RunID, "claim", v.Claim, "missing_ref", v.MissingRef)
+				if env.Journal != nil {
+					env.Journal.Publish("grounding_warning", map[string]any{"claim": v.Claim, "missing_ref": v.MissingRef})
+				}
+			})
 			if s.recovery().Exhausted() {
 				if summary := s.recovery().FormatBlockerSummary(); summary != "" && !strings.Contains(answer, "Attempted paths:") {
 					answer = strings.TrimSpace(answer) + "\n\n" + summary
