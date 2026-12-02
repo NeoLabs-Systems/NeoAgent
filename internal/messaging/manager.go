@@ -104,6 +104,8 @@ type Manager struct {
 	reconnectTimers   map[connKey]*time.Timer
 	reconnectAttempts map[connKey]int
 
+	deduper *OutboundDeduper
+
 	ctxMu  sync.Mutex
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -124,6 +126,7 @@ func NewManager(cfg ManagerConfig) *Manager {
 		log:         log,
 		conns:       make(map[connKey]*managedConn),
 		suggestions: make(map[connKey][]Suggestion),
+		deduper:     NewOutboundDeduper(DefaultDedupeWindow, nil),
 		ctx:         ctx,
 		cancel:      cancel,
 	}

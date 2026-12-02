@@ -70,6 +70,15 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 	if mediaPath == "" && strings.ToUpper(normalized) == "[NO RESPONSE]" {
 		return map[string]any{"success": true, "suppressed": true}, nil
 	}
+	dedupeKey := fmt.Sprintf("%d:%s:%s:%s", s.UserID, agentID, strings.ToLower(strings.TrimSpace(s.Platform)), strings.TrimSpace(s.To))
+	if mediaPath == "" && m.deduper != nil {
+		if dup, reason := m.deduper.Check(dedupeKey, normalized); dup {
+			if m.log != nil {
+				m.log.Warn("Suppressed duplicate outbound message", "platform", s.Platform, "to", s.To, "run_id", s.RunID, "reason", reason)
+			}
+			return map[string]any{"success": true, "suppressed": true, "duplicate": true, "reason": reason}, nil
+		}
+	}
 	var first *SendResult
 	for i, part := range SplitToMessageLimit(s.Platform, normalized) {
 		opts := SendOptions{}
@@ -94,6 +103,9 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			r := res
 			first = &r
 		}
+	}
+	if mediaPath == "" && m.deduper != nil {
+		m.deduper.Record(dedupeKey, normalized)
 	}
 	messageID := ""
 	if first != nil {
