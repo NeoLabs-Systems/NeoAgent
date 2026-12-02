@@ -213,6 +213,12 @@ func (s *Session) reviewCall(ctx context.Context, planned *plannedCall, stepInde
 		}
 	}
 
+	if s.recovery().SawFailedInTurn(call.Name, call.Arguments) {
+		reason := "This identical call already failed in this turn. Do not repeat it; take a materially different approach."
+		s.Env.Journal.Publish("tool_suppressed", map[string]any{"tool": map[string]any{"name": call.Name, "call_fingerprint": planned.fingerprint}, "reason": "same_turn_failed_repeat"})
+		return reviewResult{message: reason, result: dyn.Map{"status": "blocked", "error": reason, "reason": reason}}
+	}
+
 	readScope := ""
 	if planned.isReadOnly {
 		readScope = meta.StateScope
@@ -359,6 +365,13 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	if failure == "" && errorMessage != "" && !blocked {
 		failure = errorMessage
 	}
+	if !blocked && !suppressed {
+		if !success {
+			s.recovery().RecordFailure(call.Name, args, planned.fingerprint, errorMessage, result)
+		} else {
+			s.recovery().NoteSuccess(!planned.isReadOnly)
+		}
+	}
 	observed := s.observeOutcome(planned, result, failure, blocked)
 	// A mutation repeated with identical arguments and an identical result
 	// changed nothing: the first call already made that change.
@@ -447,6 +460,7 @@ func (s *Session) testResult(meta tools.Meta, args dyn.Map, result any) dyn.Orde
 // contiguous in model order; a mutation is a barrier, so read, edit, verify-read
 // keeps the order the model asked for.
 func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolTurnOutcome, error) {
+	s.recovery().ResetTurn()
 	assistant := llm.Message{Role: "assistant", ReasoningState: decision.ReasoningState, ProviderContentBlocks: decision.ProviderContentBlocks}
 	if decision.Content != "" {
 		assistant.Content = SanitizeModelOutput(decision.Content, s.Env.Sanitize)
@@ -459,15 +473,24 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 	s.Messages = append(s.Messages, assistant)
 
 	planned := make([]*plannedCall, len(decision.ToolCalls))
+	seenBatch := make(map[string]bool, len(decision.ToolCalls))
+	dupInBatch := make(map[*plannedCall]bool)
 	for i, call := range decision.ToolCalls {
 		def := s.definitionFor(call.Name)
-		planned[i] = &plannedCall{call: call, definition: def, meta: s.Shaper.Tools.Meta(call.Name, def)}
+		meta := s.Shaper.Tools.Meta(call.Name, def)
+		p := &plannedCall{call: call, definition: def, meta: meta}
+		planned[i] = p
+		fp := s.Repetition.Fingerprint(call.Name, call.Arguments, meta.StateScope)
+		if seenBatch[fp] {
+			dupInBatch[p] = true
+		}
+		seenBatch[fp] = true
 	}
 
 	var outcomes []callOutcome
 	var mu sync.Mutex
 	err := ScheduleToolCalls(ctx, planned,
-		func(p *plannedCall) bool { return tools.IsParallelSafeCall(p.meta, p.call.Arguments) },
+		func(p *plannedCall) bool { return !dupInBatch[p] && tools.IsParallelSafeCall(p.meta, p.call.Arguments) },
 		func(ctx context.Context, p *plannedCall) (callOutcome, error) { return s.runToolCall(ctx, p, &mu), nil },
 		func(outcome callOutcome, _ *plannedCall) {
 			outcomes = append(outcomes, outcome)
