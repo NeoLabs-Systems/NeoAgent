@@ -194,7 +194,9 @@ func (a *API) AdminCreateUser() http.Handler { return a.adminProvisionHandlers()
 func (a *API) AdminResetPassword() http.Handler { return a.adminProvisionHandlers().ResetPassword() }
 
 // AdminCreateLoginLink serves POST /api/admin/users/{id}/login-link.
-func (a *API) AdminCreateLoginLink() http.Handler { return a.adminProvisionHandlers().CreateLoginLink() }
+func (a *API) AdminCreateLoginLink() http.Handler {
+	return a.adminProvisionHandlers().CreateLoginLink()
+}
 
 // redeemLoginLink serves POST /api/auth/login-link, respecting 2FA when enabled.
 func (a *API) redeemLoginLink(w http.ResponseWriter, r *http.Request) {

@@ -92,6 +92,8 @@ type Deps struct {
 	// error envelope (authapi.API.Account); export and deletion are added to
 	// it here.
 	Account account.Handlers
+	// AuthAPI exposes admin user provisioning, password reset, and login-link handlers.
+	AuthAPI *authapi.API
 	// Telemetry reports anonymous product counts to NeoAnalytics; nil reports
 	// nothing (the CLI commands that do not serve).
 	Telemetry *telemetry.Telemetry
