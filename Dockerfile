@@ -67,6 +67,11 @@ ENV NEOAGENT_HOME=/data \
     NEOAGENT_APP_DIR=/app \
     NEOAGENT_CONTAINER_IMAGE=1
 
+LABEL org.opencontainers.image.title="NeoAgent" \
+      org.opencontainers.image.description="Self-hosted NeoAgent server" \
+      org.opencontainers.image.source="https://github.com/NeoLabs-Systems/NeoAgent" \
+      org.opencontainers.image.licenses="AGPL-3.0-only"
+
 USER neoagent
 VOLUME ["/data"]
 EXPOSE 3333

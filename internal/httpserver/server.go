@@ -81,11 +81,13 @@ func New(d Deps) http.Handler {
 		app = d.Sessions.Middleware(app)
 	}
 	h := httpx.Chain(app,
+		httpx.RequestID(),
 		httpx.Recover(d.Log),
 		secheaders.Middleware(SecurityHeaders(d.Config)),
 		httpx.APICaseGuard(),
 		httpx.CORS(d.Config.Origins),
 		httpx.NoStoreAPI(),
+		httpx.Compress(),
 		httpx.OriginGuard(d.Config.Origins),
 		httpx.MaxBody(jsonBodyLimit),
 	)
