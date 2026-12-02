@@ -377,6 +377,7 @@ func (m *Manager) SendMessage(ctx context.Context, userID int64, agentID, platfo
 		return SendResult{}, err
 	}
 	formatted := NormalizeOutgoingMessage(platform, content, false)
+	formatted, _ = FormatForChannel(platform, formatted, m.log)
 	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{MediaPath: mediaPath})
 }
 

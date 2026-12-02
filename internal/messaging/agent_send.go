@@ -79,8 +79,9 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			return map[string]any{"success": true, "suppressed": true, "duplicate": true, "reason": reason}, nil
 		}
 	}
+	deliveredText, _ := FormatForChannel(s.Platform, normalized, m.log)
 	var first *SendResult
-	for i, part := range SplitToMessageLimit(s.Platform, normalized) {
+	for i, part := range SplitToMessageLimit(s.Platform, deliveredText) {
 		opts := SendOptions{}
 		if i == 0 {
 			opts.MediaPath = mediaPath
