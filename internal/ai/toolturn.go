@@ -354,10 +354,12 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 
 	execution := s.Shaper.ClassifyToolExecution(call.Name, args, result, errorMessage, definition)
 	if !blocked && !planned.isReadOnly {
+		shaped.Lock()
 		s.Evidence.LastActionFailed = ""
 		if !success {
 			s.Evidence.LastActionFailed = call.Name + ": " + textx.Head(errorMessage, 200)
 		}
+		shaped.Unlock()
 	}
 	// A blocked call never ran; observing it would reset the streak and let the
 	// next identical call through.
@@ -382,11 +384,13 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	testResult := s.testResult(meta, args, result)
 	if testResult != nil {
 		failed, _ := dyn.Int(testResult.Get("failed"))
+		shaped.Lock()
 		s.Evidence.LastTestFailed = ""
 		if failed > 0 {
 			s.Evidence.LastTestFailed = dyn.String(testResult.Get("summary"))
 		}
 		s.LastCheck = textx.Head(dyn.Str(or(args["command"], dyn.Get(result, "command"), call.Name)), 120) + ": " + dyn.String(testResult.Get("summary"))
+		shaped.Unlock()
 	}
 
 	shown := result
@@ -487,6 +491,10 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 		}
 		seenBatch[fp] = true
 	}
+
+	// Ensure lazy trackers are initialized before parallel tool calls access them.
+	_ = s.grounding()
+	_ = s.recovery()
 
 	var outcomes []callOutcome
 	var mu sync.Mutex

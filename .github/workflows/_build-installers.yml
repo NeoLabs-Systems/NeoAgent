@@ -351,6 +351,7 @@ jobs:
             }
 
       - name: Prepare portable Windows QEMU runtime
+        timeout-minutes: 15
         shell: pwsh
         working-directory: ${{ github.workspace }}
         run: |
@@ -360,7 +361,7 @@ jobs:
           $qemuSystem = Join-Path $qemuBin $qemuSystemName
           $qemuImg = Join-Path $qemuBin "qemu-img.exe"
           for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
-            choco install qemu --yes --no-progress
+            choco install qemu --version=2026.8.11 --yes --no-progress
             $installExitCode = $LASTEXITCODE
             if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) { break }
             if ($attempt -eq $maxAttempts) {
