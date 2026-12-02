@@ -57,7 +57,12 @@ chmod 0600 "$ENV_FILE"
 
 echo "Ensuring guest runtime utilities..."
 retry_cmd apt-get update || echo "Warning: apt-get update failed, proceeding with cached lists."
-retry_cmd apt-get install -y --no-install-recommends at-spi2-core ca-certificates chromium curl dbus-x11 git jq ripgrep nftables lightdm lightdm-gtk-greeter lxterminal mousepad openssh-client openbox pcmanfm python3 python3-pip python3-pyatspi python3-venv rsync scrot sudo tint2 unzip x11-xserver-utils xdotool xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev zip zram-tools wmctrl || { echo "Error: Failed to install required guest runtime utilities." >&2; exit 1; }
+retry_cmd apt-get install -y --no-install-recommends at-spi2-core ca-certificates chromium curl dbus-x11 git jq ripgrep nftables lightdm lightdm-gtk-greeter lxterminal mousepad openssh-client openbox pcmanfm python3 python3-pip python3-pyatspi python3-venv python-is-python3 rsync scrot sudo tint2 unzip x11-xserver-utils xdotool xserver-xorg-core xserver-xorg-input-libinput xserver-xorg-video-fbdev zip zram-tools wmctrl || { echo "Error: Failed to install required guest runtime utilities." >&2; exit 1; }
+command -v python >/dev/null 2>&1 || ln -sf "$(command -v python3)" /usr/local/bin/python
+command -v pip >/dev/null 2>&1 || ln -sf "$(command -v pip3)" /usr/local/bin/pip
+for rt_check in "python3 -V" "python -V" "pip -V" "node -v" "git --version" "curl --version" "jq --version"; do
+  $rt_check >/dev/null 2>&1 || { rc=$?; echo "Error: Required guest runtime check failed ($rt_check, exit $rc)." >&2; exit "$rc"; }
+done
 @@TAILSCALE_INSTALL@@
 apt-get clean
 rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*.deb

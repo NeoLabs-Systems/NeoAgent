@@ -175,12 +175,17 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 		content := dyn.Str(res("content"))
 		limit := soft(0.8)
 		over := textx.Len(content) > limit
+		var status any
 		var note any
 		if over {
 			note = "The requested lines did not all fit and the end of this range is cut. Read a narrower line range to see it."
+		} else if !dyn.Truthy(res("error")) && strings.TrimSpace(content) == "" && res("matches") == nil && res("binary") != true {
+			status = "empty_result"
+			note = "Warning: tool returned no content (empty_result). Do not infer or fabricate missing content."
 		}
 		envelope = dyn.Ordered{
 			{Key: "tool", Value: toolName},
+			{Key: "status", Value: status},
 			{Key: "artifactId", Value: or(res("artifactId"), args("artifact_id"))},
 			{Key: "contentType", Value: res("contentType")},
 			{Key: "byteSize", Value: res("byteSize")},
@@ -205,12 +210,17 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 		content := dyn.String(raw)
 		limit := soft(0.85)
 		truncated := res("truncated") == true || strings.Contains(content, "...[truncated") || textx.Len(content) > limit
+		var status any
 		var note any
 		if truncated {
 			note = "Only part of the file was returned. Read a narrower line range to recover the omitted content."
+		} else if !dyn.Truthy(res("error")) && strings.TrimSpace(content) == "" {
+			status = "empty_result"
+			note = "Warning: tool returned no content (empty_result). Do not infer or fabricate file contents."
 		}
 		envelope = dyn.Ordered{
 			{Key: "tool", Value: toolName},
+			{Key: "status", Value: status},
 			{Key: "error", Value: res("error")},
 			{Key: "path", Value: args("path")},
 			{Key: "startLine", Value: args("start_line")},
@@ -511,10 +521,18 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 		}
 		envelope = envelope.Trim()
 	default:
-		envelope = dyn.Ordered{
-			{Key: "tool", Value: toolName},
-			{Key: "summary", Value: c.excerpt(toolResult, soft(0.9))},
-		}.Trim()
+		if !dyn.Truthy(res("error")) && isContentReturningTool(toolName) && isEmptyContentPayload(toolResult) {
+			envelope = dyn.Ordered{
+				{Key: "tool", Value: toolName},
+				{Key: "status", Value: "empty_result"},
+				{Key: "note", Value: "Warning: tool returned no content (empty_result). Do not infer or fabricate missing content."},
+			}
+		} else {
+			envelope = dyn.Ordered{
+				{Key: "tool", Value: toolName},
+				{Key: "summary", Value: c.excerpt(toolResult, soft(0.9))},
+			}.Trim()
+		}
 	}
 
 	// An envelope over the hard limit is cut as a whole, whatever its fields.
@@ -541,6 +559,47 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 	return clampEnvelope(envelope, hardLimit)
 }
 
+func isContentReturningTool(toolName string) bool {
+	name := strings.ToLower(strings.TrimSpace(toolName))
+	switch name {
+	case "read_file", "read_files", "read_artifact", "github_get_content", "web_fetch", "fetch_url":
+		return true
+	}
+	return strings.HasSuffix(name, "_get_content") || strings.HasSuffix(name, "_read_file") || strings.HasSuffix(name, "_get_file")
+}
+
+func isEmptyContentPayload(v any) bool {
+	if v == nil {
+		return true
+	}
+	if s, ok := v.(string); ok {
+		return strings.TrimSpace(s) == ""
+	}
+	m := dyn.Obj(v)
+	if m == nil {
+		return false
+	}
+	if len(m) == 0 {
+		return true
+	}
+	// Directory listings / collections carry entries rather than a text body.
+	for _, listKey := range []string{"entries", "items", "files", "results"} {
+		if len(dyn.List(m[listKey])) > 0 {
+			return false
+		}
+	}
+	hasBodyField := false
+	for _, key := range []string{"content", "body", "text"} {
+		if val, exists := m[key]; exists {
+			hasBodyField = true
+			if strings.TrimSpace(dyn.Str(val)) != "" {
+				return false
+			}
+		}
+	}
+	return hasBodyField
+}
+
 func orInt(value, fallback int) int {
 	if value == 0 {
 		return fallback
@@ -558,33 +617,58 @@ func errorOrOK(result any) string {
 func (c *resultCompactor) command(toolName string, toolArgs dyn.Map, result any, softLimit int) dyn.Ordered {
 	res := func(key string) any { return dyn.Get(result, key) }
 	command := dyn.Str(toolArgs["command"])
+	rawStdout := dyn.Str(res("stdout"))
+	rawStderr := dyn.Str(res("stderr"))
 	// A readable test report replaces the log: the failures are what the next
 	// step needs, and the whole log stays in its artifact.
-	testResult := ParseTestOutput(command, dyn.Str(res("stdout")), dyn.Str(res("stderr")))
+	testResult := ParseTestOutput(command, rawStdout, rawStderr)
 	outputShare := 1.0
 	if testResult != nil {
 		outputShare = 0.15
 	}
+	exit, hasExit := dyn.Float(res("exitCode"))
 	status := "ok"
 	switch {
 	case dyn.Truthy(res("timedOut")):
 		status = "timed_out"
 	case commandFailureMessage(result) != "":
 		status = "error"
+	case !hasExit:
+		status = "error"
 	}
 	var errText any
 	if dyn.Truthy(res("error")) {
 		errText = ClampText(dyn.String(res("error")), 800)
 	}
-	exit, hasExit := res("exitCode").(float64)
+	stdout := ClampText(textx.Trim(rawStdout), floorMul(softLimit, 0.6*outputShare))
+	stderr := ClampText(textx.Trim(rawStderr), floorMul(softLimit, 0.25*outputShare))
+	noOutput := stdout == "" && stderr == ""
 	note := ""
 	switch {
 	case dyn.Truthy(res("timedOut")):
 		note = "Command timed out. Treat the output as partial; if it needs longer, run it again with a larger timeout, otherwise narrow it."
 	case dyn.Truthy(res("killed")):
 		note = "Command was killed. Treat the output as partial."
-	case res("exitCode") != nil && !(hasExit && exit == 0):
-		note = "Command exited non-zero. Output may be partial; later segments of a chained shell command may not have run."
+	case !hasExit && !dyn.Truthy(res("error")):
+		note = "Command did not report an exit code; do not treat this as success."
+	case hasExit && exit != 0:
+		if noOutput {
+			note = fmt.Sprintf("Command exited non-zero (exit %s) with no output.", dyn.Number(exit))
+		} else {
+			note = "Command exited non-zero. Output may be partial; later segments of a chained shell command may not have run."
+		}
+	case hasExit && exit == 0 && noOutput:
+		note = "Command succeeded (exit 0) with no output."
+	}
+	stdoutBytes := res("stdoutBytes")
+	stderrBytes := res("stderrBytes")
+	if hasExit && noOutput {
+		if stdoutBytes == nil {
+			stdoutBytes = 0
+		}
+		if stderrBytes == nil {
+			stderrBytes = 0
+		}
 	}
 	var test any
 	if testResult != nil {
@@ -603,15 +687,15 @@ func (c *resultCompactor) command(toolName string, toolArgs dyn.Map, result any,
 		{Key: "timedOut", Value: dyn.Truthy(res("timedOut"))},
 		{Key: "signal", Value: res("signal")},
 		{Key: "durationMs", Value: res("durationMs")},
-		{Key: "stdoutBytes", Value: res("stdoutBytes")},
-		{Key: "stderrBytes", Value: res("stderrBytes")},
+		{Key: "stdoutBytes", Value: stdoutBytes},
+		{Key: "stderrBytes", Value: stderrBytes},
 		{Key: "truncated", Value: res("truncated") == true},
 		{Key: "outputArtifact", Value: res("outputArtifact")},
 		{Key: "artifactError", Value: res("artifactError")},
 		{Key: "note", Value: note},
 		{Key: "test_result", Value: test},
-		{Key: "stdout", Value: ClampText(textx.Trim(dyn.Str(res("stdout"))), floorMul(softLimit, 0.6*outputShare))},
-		{Key: "stderr", Value: ClampText(textx.Trim(dyn.Str(res("stderr"))), floorMul(softLimit, 0.25*outputShare))},
+		{Key: "stdout", Value: stdout},
+		{Key: "stderr", Value: stderr},
 	}.Trim()
 }
 

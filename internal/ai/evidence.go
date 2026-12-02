@@ -141,7 +141,13 @@ func (s *Shaper) inferToolFailureMessage(toolName string, result any) string {
 		return dyn.String(or(m["reason"], m["message"], "Tool reported skipped outcome."))
 	}
 	if s.Tools.Meta(toolName, nil).Group == "shell" {
-		return commandFailureMessage(result)
+		if msg := commandFailureMessage(result); msg != "" {
+			return msg
+		}
+		if _, hasExit := dyn.Float(m["exitCode"]); !hasExit {
+			return "Command did not report an exit code."
+		}
+		return ""
 	}
 	if status, ok := m["status"].(float64); toolName == "http_request" && ok && status >= 400 {
 		snippet := normalizeOutgoingDefault(or(m["body"], ""), true)

@@ -9,6 +9,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
@@ -330,6 +331,23 @@ func (e *Engine) shouldSendMessagingFinal(r *Run, content, platform string) bool
 	return (d.AwaitingReply == nil || d.Question != nil) && !d.NoResponse && !d.LastWordSent && !d.FinalDelivered
 }
 
+// duplicateOfSent checks whether candidate restates a message already sent in
+// this run, returning the duplicate reason or "".
+func duplicateOfSent(r *Run, candidate string) string {
+	if r == nil || r.Delivery == nil || strings.TrimSpace(candidate) == "" {
+		return ""
+	}
+	r.Delivery.Lock()
+	sent := append([]string(nil), r.Delivery.Sent...)
+	r.Delivery.Unlock()
+	for _, prior := range sent {
+		if dup, reason := messaging.MatchDuplicate(prior, candidate); dup {
+			return reason
+		}
+	}
+	return ""
+}
+
 // withSurface adds the run's question to a run:complete payload.
 func withSurface(r *Run, payload map[string]any) map[string]any {
 	if q := r.question(); q != nil {
@@ -364,6 +382,10 @@ func (e *Engine) deliverMessagingFinal(ctx context.Context, r *Run, run *runledg
 	cleaned := e.deps.Messaging.Normalize(platform, content)
 	if !e.shouldSendMessagingFinal(r, cleaned, platform) {
 		return false, "", nil
+	}
+	if reason := duplicateOfSent(r, cleaned); reason != "" {
+		e.log.Warn("Suppressed duplicate final reply covered by earlier send_message", "run", shortID(run.ID), "platform", platform, "chat", chatID, "reason", reason)
+		return false, reason, nil
 	}
 	if q := r.question(); q != nil {
 		return e.deliverQuestion(ctx, r, run, platform, chatID, cleaned, q)
