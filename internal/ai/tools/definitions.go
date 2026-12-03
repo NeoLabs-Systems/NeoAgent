@@ -74,10 +74,13 @@ func defaultTraits() Traits {
 // from definitions.json; skills, integrations and MCP servers supply theirs at
 // run time.
 type Definition struct {
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	Parameters  map[string]any `json:"parameters"`
-	Family      string         `json:"family"`
+	Name        string `json:"name"`
+	Description string `json:"description"`
+	// FullDescription keeps Description intact instead of trimming it to 320
+	// characters when building the provider-facing schema.
+	FullDescription bool           `json:"fullDescription"`
+	Parameters      map[string]any `json:"parameters"`
+	Family          string         `json:"family"`
 	// Integration is set on tools an official integration provides.
 	Integration any    `json:"integration"`
 	ServerID    string `json:"serverId"`

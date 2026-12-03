@@ -7,20 +7,29 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 )
 
-// The example in ask_user's description is what models copy; it has to be a
-// surface the server accepts and a chat can ask.
+// The example in ask_user's description is what models copy; it has to reach
+// the model intact through Compact and be a surface the server accepts and a
+// chat can ask.
 func TestAskUserExampleIsValid(t *testing.T) {
 	r := newRegistry(t)
-	var description string
-	for _, def := range r.Definitions() {
-		if def.Name == "ask_user" {
-			description = def.Description
+	var def Definition
+	for _, d := range r.Definitions() {
+		if d.Name == "ask_user" {
+			def = d
 		}
 	}
+	compact, ok := Compact(def, true)
+	if !ok {
+		t.Fatal("ask_user did not compact")
+	}
+	description := compact.Description
 	_, rest, ok := strings.Cut(description, "Example (one choice, your pick filled in):\n")
 	example, _, _ := strings.Cut(rest, "\n")
 	if !ok || example == "" {
-		t.Fatal("ask_user's description has no example")
+		t.Fatal("ask_user's compacted description has no example")
+	}
+	if !strings.Contains(description, "Components (* required):\n") || strings.Contains(description, "{{a2ui.catalog}}") {
+		t.Fatal("ask_user's compacted description is missing the expanded A2UI catalog")
 	}
 	surface, err := a2ui.ParseSurface([]byte(example))
 	if err != nil {
