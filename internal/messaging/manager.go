@@ -624,9 +624,11 @@ func (e *connEvents) Message(in Inbound) {
 // handlers first (an answer to an approval or a question), then the stored
 // inbound queue and the agent.
 func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
-	for _, h := range m.interactionHandlers() {
-		if h.HandleInbound(userID, agentID, platform, &in) {
-			return
+	if in.EventType != EventTypeCommand {
+		for _, h := range m.interactionHandlers() {
+			if h.HandleInbound(userID, agentID, platform, &in) {
+				return
+			}
 		}
 	}
 	k := connKey{userID: userID, agentID: agentID, platform: platform}

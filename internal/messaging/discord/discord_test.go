@@ -122,6 +122,8 @@ func (f *fakeDiscord) serve(w http.ResponseWriter, r *http.Request) {
 	}
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	switch {
+	case r.Method == http.MethodPost && path == "/applications/900/commands":
+		reply(body)
 	case path == "/gateway":
 		reply(map[string]any{"url": "ws://" + f.srv.Listener.Addr().String() + "/ws"})
 	case r.Method == http.MethodPost && path == "/users/@me/channels":
@@ -569,5 +571,39 @@ func TestGatewayDropReconnects(t *testing.T) {
 	defer rec.mu.Unlock()
 	if got := strings.Join(rec.events, ","); got != "connected,disconnected,connected" {
 		t.Fatalf("events %s", got)
+	}
+}
+
+func TestNativeCommandsRegisteredAndDispatched(t *testing.T) {
+	f := newFakeDiscord(t)
+	_, rec := connect(t, f, openPolicy(), Deps{})
+	calls := f.called(http.MethodPost, "/applications/900/commands")
+	if len(calls) != len(commandDefinitions) {
+		t.Fatalf("registered %d commands, want %d", len(calls), len(commandDefinitions))
+	}
+	f.push("INTERACTION_CREATE", map[string]any{"id": "I1", "application_id": "900", "type": 2, "token": "token", "channel_id": "dm11", "user": map[string]any{"id": "11", "username": "alice"}, "data": map[string]any{"id": "cmd", "name": "tasks", "type": 1, "options": []any{map[string]any{"name": "view", "type": 3, "value": "scheduled"}}}})
+	eventually(t, "native command", func() bool { rec.mu.Lock(); defer rec.mu.Unlock(); return len(rec.inbound) == 1 })
+	rec.mu.Lock()
+	got := rec.inbound[0]
+	rec.mu.Unlock()
+	if got.Content != "/tasks scheduled" || got.EventType != messaging.EventTypeCommand || got.ChatID != "dm_11" {
+		t.Fatalf("unexpected command: %+v", got)
+	}
+	if calls := f.called(http.MethodPost, "/interactions/I1/token/callback"); len(calls) != 1 {
+		t.Fatalf("acknowledgements: %+v", calls)
+	}
+}
+
+func TestNativeCommandDeniedByAccessPolicy(t *testing.T) {
+	f := newFakeDiscord(t)
+	policy := openPolicy()
+	policy.DirectPolicy = "disabled"
+	_, rec := connect(t, f, policy, Deps{})
+	f.push("INTERACTION_CREATE", map[string]any{"id": "I2", "application_id": "900", "type": 2, "token": "token", "channel_id": "dm11", "user": map[string]any{"id": "11", "username": "alice"}, "data": map[string]any{"id": "cmd", "name": "new", "type": 1}})
+	eventually(t, "denied acknowledgement", func() bool { return len(f.called(http.MethodPost, "/interactions/I2/token/callback")) > 0 })
+	rec.mu.Lock()
+	defer rec.mu.Unlock()
+	if len(rec.inbound) != 0 {
+		t.Fatalf("denied command was dispatched: %+v", rec.inbound)
 	}
 }

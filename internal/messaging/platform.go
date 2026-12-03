@@ -270,6 +270,9 @@ type ContextEntry struct {
 
 // Inbound is one message an adapter received and the access policy let
 // through. Empty strings stand for the fields Node left unset.
+// EventTypeCommand identifies a native platform command.
+const EventTypeCommand = "command"
+
 type Inbound struct {
 	AgentID           string
 	Platform          string

@@ -188,6 +188,7 @@ func (p *Platform) newSession(memberEvents bool) (*discordgo.Session, error) {
 	s.AddHandler(p.onMessage)
 	s.AddHandler(p.onReaction)
 	s.AddHandler(p.onComponent)
+	s.AddHandler(p.onCommand)
 	s.AddHandler(func(s *discordgo.Session, e *discordgo.GuildMemberAdd) { p.onMembership(s, "member_joined", e.Member) })
 	s.AddHandler(func(s *discordgo.Session, e *discordgo.GuildMemberRemove) { p.onMembership(s, "member_left", e.Member) })
 	s.AddHandler(p.onDisconnect)
@@ -209,6 +210,10 @@ func (p *Platform) login(ctx context.Context, memberEvents bool) error {
 	p.session, p.botUser = s, s.State.User
 	p.status = messaging.StatusConnected
 	p.mu.Unlock()
+	if err := p.registerCommands(s); err != nil {
+		p.log.Error("Discord slash command registration failed", "error", err)
+		p.ev.Error(messaging.ErrorInfo{Message: "Discord slash command registration failed: " + err.Error()})
+	}
 	p.ev.Connected()
 	return nil
 }
