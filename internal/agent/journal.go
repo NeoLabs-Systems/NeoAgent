@@ -17,6 +17,7 @@ import (
 type stepRecord struct {
 	tool      string
 	args      map[string]any
+	device    map[string]any
 	started   time.Time
 	callEvent string
 }
@@ -67,8 +68,17 @@ func (j *runJournal) Publish(eventType string, payload map[string]any) {
 
 func (j *runJournal) StepStart(s *ai.Session, step ai.StepStart) string {
 	id := uuid.NewString()
-	input, _ := json.Marshal(step.Input)
-	if step.Input == nil {
+	storedInput := step.Input
+	if step.Device != nil {
+		cloned := make(map[string]any, len(step.Input)+1)
+		for k, v := range step.Input {
+			cloned[k] = v
+		}
+		cloned["_device"] = step.Device
+		storedInput = cloned
+	}
+	input, _ := json.Marshal(storedInput)
+	if storedInput == nil {
 		input = []byte("{}")
 	}
 	stepType := step.Type
@@ -78,9 +88,13 @@ func (j *runJournal) StepStart(s *ai.Session, step ai.StepStart) string {
 	j.e.execDB(context.Background(), `INSERT INTO agent_steps (id, run_id, step_index, type, description, status, tool_name, tool_input, started_at)
 		VALUES (?, ?, ?, ?, ?, 'running', ?, ?, datetime('now'))`, id, j.r.ID, step.Index, stepType, step.Description, step.ToolName, string(input))
 	j.mu.Lock()
-	j.steps[id] = &stepRecord{tool: step.ToolName, args: step.Input, started: time.Now()}
+	j.steps[id] = &stepRecord{tool: step.ToolName, args: step.Input, device: step.Device, started: time.Now()}
 	j.mu.Unlock()
-	j.e.Emit(j.r.UserID, "run:tool_start", map[string]any{"runId": j.r.ID, "stepId": id, "stepIndex": step.Index, "toolName": step.ToolName, "toolArgs": step.Input, "type": stepType})
+	evt := map[string]any{"runId": j.r.ID, "stepId": id, "stepIndex": step.Index, "toolName": step.ToolName, "toolArgs": step.Input, "type": stepType}
+	if step.Device != nil {
+		evt["device"] = step.Device
+	}
+	j.e.Emit(j.r.UserID, "run:tool_start", evt)
 	return id
 }
 
@@ -225,13 +239,21 @@ func (j *runJournal) ToolEnd(s *ai.Session, stepID string, call ai.Call, compact
 	if errText != "" {
 		status, errValue = "failed", errText
 	}
-	j.e.Emit(j.r.UserID, "run:tool_end", map[string]any{"runId": j.r.ID, "stepId": stepID, "toolName": call.Name, "result": compacted, "status": status, "error": errValue})
+	j.mu.Lock()
+	var device map[string]any
+	if rec := j.steps[stepID]; rec != nil {
+		device = rec.device
+	}
+	delete(j.steps, stepID)
+	j.mu.Unlock()
+	evt := map[string]any{"runId": j.r.ID, "stepId": stepID, "toolName": call.Name, "result": compacted, "status": status, "error": errValue}
+	if device != nil {
+		evt["device"] = device
+	}
+	j.e.Emit(j.r.UserID, "run:tool_end", evt)
 	if b := j.e.broker(j.r); b != nil {
 		b.noteToolFinished()
 	}
-	j.mu.Lock()
-	delete(j.steps, stepID)
-	j.mu.Unlock()
 }
 
 func firstOf(values ...any) any {

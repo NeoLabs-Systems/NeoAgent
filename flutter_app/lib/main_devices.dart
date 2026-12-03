@@ -25,6 +25,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
   final TextEditingController _androidAppController = TextEditingController();
   _DeviceTab _device = _DeviceTab.computer;
   bool _teachComposerVisible = false;
+  bool _showLocalPermissions = false;
   Timer? _androidPollTimer;
 
   @override
@@ -165,7 +166,8 @@ class _DevicesPanelState extends State<DevicesPanel> {
       children: <Widget>[
         _ComputerToolbar(
           provider: provider,
-          showProviderPicker: widget.showProviderPicker,
+          showProviderPicker:
+              widget.showProviderPicker && controller.computerDevices.isEmpty,
           localSupported: controller.localComputerSupported,
           state: state,
           runtime: runtime,
@@ -192,7 +194,27 @@ class _DevicesPanelState extends State<DevicesPanel> {
                 )
               : null,
         ),
-        if (local) ...<Widget>[
+        if (widget.showProviderPicker &&
+            controller.localComputerSupported &&
+            controller.localComputerConnected &&
+            !controller.desktopFirstRunCardDismissed) ...<Widget>[
+          const SizedBox(height: 8),
+          _DesktopFirstRunCard(
+            controller: controller,
+            onReviewPermissions: () {
+              setState(() => _showLocalPermissions = true);
+              controller.dismissDesktopFirstRunCard();
+            },
+          ),
+        ],
+        if (widget.showProviderPicker &&
+            controller.computerDevices.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 8),
+          _ConnectedDevicesCard(controller: controller),
+        ],
+        if (local ||
+            (_showLocalPermissions &&
+                controller.localComputerSupported)) ...<Widget>[
           const SizedBox(height: 8),
           _LocalComputerPermissionPanel(controller: controller),
         ],
@@ -1675,6 +1697,371 @@ class _ComputerEmptyState extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _DesktopFirstRunCard extends StatelessWidget {
+  const _DesktopFirstRunCard({
+    required this.controller,
+    required this.onReviewPermissions,
+  });
+
+  final NeoAgentController controller;
+  final VoidCallback onReviewPermissions;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: _info.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: _info.withValues(alpha: 0.28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(Icons.laptop_mac_outlined, size: 18, color: _info),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'This computer is connected to your agent',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close, size: 16),
+                tooltip: 'Dismiss',
+                visualDensity: VisualDensity.compact,
+                onPressed: controller.dismissDesktopFirstRunCard,
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Your agent can run commands, read files, and control apps here when you ask — subject to the permissions you grant. You can pause agent control anytime from the menu bar tray or the device list below.',
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: <Widget>[
+              OutlinedButton.icon(
+                onPressed: onReviewPermissions,
+                icon: const Icon(Icons.shield_outlined, size: 15),
+                label: const Text('Review permissions'),
+              ),
+              TextButton(
+                onPressed: controller.dismissDesktopFirstRunCard,
+                child: const Text('Got it'),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ConnectedDevicesCard extends StatelessWidget {
+  const _ConnectedDevicesCard({required this.controller});
+
+  final NeoAgentController controller;
+
+  IconData _platformIcon(String platform) {
+    final p = platform.toLowerCase();
+    if (p.contains('darwin') || p.contains('mac')) {
+      return Icons.laptop_mac_outlined;
+    }
+    if (p.contains('win')) {
+      return Icons.desktop_windows_outlined;
+    }
+    return Icons.computer_outlined;
+  }
+
+  Future<void> _promptRename(
+    BuildContext context,
+    ComputerDeviceEntry device,
+  ) async {
+    final textController = TextEditingController(text: device.label);
+    final next = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Rename computer'),
+        content: TextField(
+          controller: textController,
+          autofocus: true,
+          decoration: const InputDecoration(labelText: 'Computer name'),
+          onSubmitted: (v) => Navigator.of(ctx).pop(v),
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(textController.text),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    textController.dispose();
+    if (next != null && next.trim().isNotEmpty && next.trim() != device.label) {
+      await controller.renameComputerDevice(device.deviceId, next.trim());
+    }
+  }
+
+  Future<void> _confirmRevoke(
+    BuildContext context,
+    ComputerDeviceEntry device,
+  ) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Remove ${device.label}?'),
+        content: const Text(
+          'This disconnects the computer and revokes access until Companion Mode is re-enabled on that device.',
+        ),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Remove'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await controller.revokeComputerDevice(device.deviceId);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final devices = controller.computerDevices;
+    final defaultTarget = controller.computerDefaultTarget.toLowerCase();
+    final localId = controller.localComputerDeviceId;
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: <Widget>[
+              Text(
+                'Default computer:',
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              ChoiceChip(
+                label: const Text('Cloud'),
+                selected: defaultTarget == 'cloud',
+                onSelected: controller.isRunningDeviceAction
+                    ? null
+                    : (_) => controller.selectDefaultComputerTarget('cloud'),
+              ),
+              for (final d in devices)
+                ChoiceChip(
+                  label: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 160),
+                    child: Text(
+                      d.label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  selected:
+                      defaultTarget == d.target.toLowerCase() ||
+                      (defaultTarget == 'local' &&
+                          d.deviceId == controller.computerSelectedDeviceId),
+                  onSelected: controller.isRunningDeviceAction
+                      ? null
+                      : (_) => controller.selectDefaultComputerTarget(d.target),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          const Divider(height: 1),
+          const SizedBox(height: 8),
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxHeight: 220),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  for (final d in devices) ...<Widget>[
+                    Builder(
+                      builder: (context) {
+                        final busy = controller.isComputerDeviceBusy(
+                          d.deviceId,
+                        );
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 4),
+                          child: Row(
+                            children: <Widget>[
+                              Container(
+                                width: 8,
+                                height: 8,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: !d.online
+                                      ? theme.colorScheme.outline
+                                      : (d.paused ? _warning : _success),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Icon(
+                                _platformIcon(d.platform),
+                                size: 18,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Wrap(
+                                      spacing: 6,
+                                      crossAxisAlignment:
+                                          WrapCrossAlignment.center,
+                                      children: <Widget>[
+                                        Text(
+                                          d.label,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: theme.textTheme.bodyMedium
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                        ),
+                                        if (localId.isNotEmpty &&
+                                            d.deviceId == localId)
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 1,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: _info.withValues(
+                                                alpha: 0.14,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(999),
+                                            ),
+                                            child: Text(
+                                              'This device',
+                                              style: TextStyle(
+                                                color: _info,
+                                                fontSize: 10.5,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        if (d.isAgentControlling)
+                                          Container(
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 6,
+                                              vertical: 1,
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: _warning.withValues(
+                                                alpha: 0.16,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(999),
+                                            ),
+                                            child: Text(
+                                              'Agent active',
+                                              style: TextStyle(
+                                                color: _warning,
+                                                fontSize: 10.5,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                    Text(
+                                      !d.online
+                                          ? (d.lastSeenRelative.isNotEmpty
+                                              ? 'Offline · last seen ${d.lastSeenRelative}'
+                                              : 'Offline')
+                                          : (d.paused ? 'Paused' : 'Online'),
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: theme
+                                                .colorScheme
+                                                .onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              if (d.online)
+                                TextButton(
+                                  onPressed: busy
+                                      ? null
+                                      : () => controller.pauseComputerDevice(
+                                          d.deviceId,
+                                          !d.paused,
+                                        ),
+                                  child: Text(d.paused ? 'Resume' : 'Pause'),
+                                ),
+                              IconButton(
+                                icon: const Icon(Icons.edit_outlined, size: 17),
+                                tooltip: 'Rename',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: busy
+                                    ? null
+                                    : () => _promptRename(context, d),
+                              ),
+                              IconButton(
+                                icon: const Icon(
+                                  Icons.delete_outline,
+                                  size: 17,
+                                ),
+                                tooltip: 'Remove',
+                                visualDensity: VisualDensity.compact,
+                                onPressed: busy
+                                    ? null
+                                    : () => _confirmRevoke(context, d),
+                              ),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

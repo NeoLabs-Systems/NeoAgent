@@ -30,8 +30,9 @@ type Backend struct {
 	d        Deps
 	handlers map[string]handler
 
-	mu   sync.Mutex
-	diag map[string]map[string]diagnosticState
+	mu     sync.Mutex
+	diag   map[string]map[string]diagnosticState
+	sticky map[string]string
 }
 
 var _ ai.ToolBackend = (*Backend)(nil)
@@ -41,7 +42,7 @@ func New(d Deps) *Backend {
 	if d.Now == nil {
 		d.Now = time.Now
 	}
-	b := &Backend{d: d, diag: map[string]map[string]diagnosticState{}}
+	b := &Backend{d: d, diag: map[string]map[string]diagnosticState{}, sticky: map[string]string{}}
 	b.handlers = map[string]handler{}
 	for _, group := range []map[string]handler{
 		shellHandlers, browserHandlers, deviceHandlers(), webHandlers, sharingHandlers,
@@ -65,7 +66,42 @@ func (b *Backend) Handles(name string) bool {
 func (b *Backend) ForgetRun(runID string) {
 	b.mu.Lock()
 	delete(b.diag, runID)
+	delete(b.sticky, runID)
 	b.mu.Unlock()
+}
+
+// ResolveCallDevice returns the resolved device metadata ({id, label, provider})
+// for a tool call so run:tool_start and run:tool_end can report which machine is used.
+func (b *Backend) ResolveCallDevice(ctx context.Context, s *ai.Session, aiCall ai.Call) map[string]any {
+	run := b.runFor(s)
+	args := aiCall.Arguments
+	if args == nil {
+		args = dyn.Map{}
+	}
+	_, info, _, _, err := b.resolveTarget(ctx, run, aiCall.Name, args)
+	if info != nil {
+		return info.Map()
+	}
+	if err != nil {
+		var detailed struct{ Details any }
+		if raw, mErr := json.Marshal(err); mErr == nil && json.Unmarshal(raw, &detailed) == nil {
+			if m, ok := detailed.Details.(map[string]any); ok {
+				label, _ := m["label"].(string)
+				id, _ := m["deviceId"].(string)
+				if label != "" || id != "" {
+					out := map[string]any{"label": label, "provider": "local"}
+					if label == "" {
+						out["label"] = id
+					}
+					if id != "" {
+						out["id"] = id
+					}
+					return out
+				}
+			}
+		}
+	}
+	return nil
 }
 
 // Execute runs one call (executeTool of tools/index.js). Run limits were
@@ -128,6 +164,94 @@ func (b *Backend) runFor(s *ai.Session) *Run {
 	return &Run{UserID: s.UserID, AgentID: s.AgentID, RunID: s.RunID, TriggerType: s.TriggerType, TriggerSource: s.TriggerSource}
 }
 
+func (b *Backend) isComputerTool(name string) bool {
+	if b.d.Tools == nil {
+		return false
+	}
+	prereq := b.d.Tools.Meta(name, nil).Prerequisites
+	return slices.Contains(prereq, "computer") || slices.Contains(prereq, "desktop")
+}
+
+func (b *Backend) stickyTarget(run *Run) string {
+	if run == nil {
+		return ""
+	}
+	if run.RunID != "" {
+		b.mu.Lock()
+		s := b.sticky[run.RunID]
+		b.mu.Unlock()
+		if s != "" {
+			return s
+		}
+	}
+	return run.DeviceTarget
+}
+
+func (b *Backend) resolveTarget(ctx context.Context, run *Run, name string, args dyn.Map) (string, *DeviceInfo, bool, dyn.Map, error) {
+	rawVal, hasDevice := args["device"]
+	rawDevice := ""
+	if hasDevice && rawVal != nil {
+		rawDevice = strings.TrimSpace(fmt.Sprint(rawVal))
+	}
+	cleanArgs := args
+	if hasDevice {
+		cleanArgs = make(dyn.Map, len(args))
+		for k, v := range args {
+			if k != "device" {
+				cleanArgs[k] = v
+			}
+		}
+	}
+	current := b.stickyTarget(run)
+	if !b.isComputerTool(name) && rawDevice == "" {
+		return current, nil, false, cleanArgs, nil
+	}
+	if b.d.Devices == nil {
+		if rawDevice != "" {
+			return rawDevice, nil, true, cleanArgs, nil
+		}
+		return current, nil, false, cleanArgs, nil
+	}
+	target, info, err := b.d.Devices.ResolveDeviceArg(ctx, run.UserID, rawDevice, current, run.OriginDeviceID)
+	if err != nil {
+		return "", nil, rawDevice != "", cleanArgs, err
+	}
+	return target, info, rawDevice != "", cleanArgs, nil
+}
+
+func attachDeviceInfo(result any, info *DeviceInfo) any {
+	if info == nil || result == nil {
+		return result
+	}
+	dev := info.Map()
+	switch r := result.(type) {
+	case dyn.Map:
+		out := make(dyn.Map, len(r)+1)
+		for k, v := range r {
+			out[k] = v
+		}
+		out["device"] = dev
+		return out
+	case dyn.Ordered:
+		out := make(dyn.Ordered, 0, len(r)+1)
+		replaced := false
+		for _, kv := range r {
+			if kv.Key == "device" {
+				out = append(out, dyn.KV{Key: "device", Value: dev})
+				replaced = true
+			} else {
+				out = append(out, kv)
+			}
+		}
+		if !replaced {
+			out = append(out, dyn.KV{Key: "device", Value: dev})
+		}
+		return out
+	default:
+		return result
+	}
+}
+
 func (b *Backend) execute(ctx context.Context, run *Run, name string, args dyn.Map, stepID string, fileArgs []string) (any, error) {
 	if run.Public != nil {
 		if refusal := publicRefusal(run.Public, name, args); refusal != "" {
@@ -138,10 +262,29 @@ func (b *Backend) execute(ctx context.Context, run *Run, name string, args dyn.M
 	if discarded, ok := args["_discarded"].(string); ok {
 		return dyn.Map{"success": false, "error": discarded}, nil
 	}
+
+	target, deviceInfo, explicit, cleanArgs, err := b.resolveTarget(ctx, run, name, args)
+	if err != nil {
+		return nil, err
+	}
+	args = cleanArgs
+	runCopy := *run
+	runCopy.DeviceTarget = target
+	if explicit && target != "" {
+		if run.RunID != "" {
+			b.mu.Lock()
+			b.sticky[run.RunID] = target
+			b.mu.Unlock()
+			if b.d.SetRunDeviceTarget != nil {
+				b.d.SetRunDeviceTarget(run.RunID, target)
+			}
+		}
+	}
+
 	// Files the agent made are fetched from its computer into owned artifacts
 	// before the tool reads them.
 	if len(fileArgs) > 0 && b.d.StageFiles != nil {
-		staged, err := b.d.StageFiles(ctx, run, args, fileArgs)
+		staged, err := b.d.StageFiles(ctx, &runCopy, args, fileArgs)
 		if err != nil {
 			if ctx.Err() != nil {
 				return nil, ctx.Err()
@@ -150,27 +293,36 @@ func (b *Backend) execute(ctx context.Context, run *Run, name string, args dyn.M
 		}
 		args = staged
 	}
-	c := &call{b: b, run: run, name: name, args: args, stepID: stepID}
+	c := &call{b: b, run: &runCopy, name: name, args: args, stepID: stepID}
 	if err := b.acquireComputerControl(c); err != nil {
 		return nil, err
 	}
 
+	var result any
 	if b.d.Integrations != nil {
-		result, owned, err := b.d.Integrations.Execute(ctx, run, name, args)
+		res, owned, err := b.d.Integrations.Execute(ctx, &runCopy, name, args)
 		if err != nil {
 			return nil, err
 		}
 		if owned {
-			return result, nil
+			return attachDeviceInfo(res, deviceInfo), nil
 		}
 	}
-	if result, ok, err := b.integrated(ctx, c); ok || err != nil {
-		return result, err
+	if res, ok, err := b.integrated(ctx, c); ok || err != nil {
+		if err != nil {
+			return nil, err
+		}
+		return attachDeviceInfo(res, deviceInfo), nil
 	}
 	if h, ok := b.handlers[name]; ok {
-		return h(ctx, c)
+		result, err = h(ctx, c)
+	} else {
+		result, err = b.external(ctx, c)
 	}
-	return b.external(ctx, c)
+	if err != nil {
+		return nil, err
+	}
+	return attachDeviceInfo(result, deviceInfo), nil
 }
 
 func publicRefusal(scope *PublicScope, name string, args dyn.Map) string {

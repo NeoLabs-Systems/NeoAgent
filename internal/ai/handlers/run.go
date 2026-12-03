@@ -29,6 +29,7 @@ type Run struct {
 	// Source and ChatID name the messaging chat the run answers.
 	Source, ChatID string
 	DeviceTarget   string
+	OriginDeviceID string
 	WorkspaceRoot  string
 
 	AllowMultipleProactiveMessages bool

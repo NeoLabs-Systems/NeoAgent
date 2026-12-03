@@ -2304,6 +2304,25 @@ class RunStepItem {
   String get inputSummary =>
       _summarizeToolArgs(_decodeMaybeJson(toolInput)).ifEmpty('');
 
+  ToolDeviceInfo? get deviceInfo {
+    final decoded = _decodeMaybeJson(toolInput);
+    if (decoded is Map) {
+      final raw = decoded['_device'];
+      if (raw is Map) {
+        return ToolDeviceInfo.fromJson(raw);
+      }
+      final explicit = decoded['device']?.toString().trim() ?? '';
+      if (explicit.isNotEmpty) {
+        final lower = explicit.toLowerCase();
+        return ToolDeviceInfo(
+          label: lower == 'cloud' ? 'Cloud' : explicit,
+          provider: lower == 'cloud' ? 'cloud' : 'local',
+        );
+      }
+    }
+    return null;
+  }
+
   String? get startedAtLabel =>
       startedAt == null ? null : _formatTimestamp(startedAt!);
 
@@ -4678,6 +4697,104 @@ class ActiveRunState {
   }
 }
 
+class ToolDeviceInfo {
+  const ToolDeviceInfo({
+    this.id = '',
+    required this.label,
+    required this.provider,
+  });
+
+  static ToolDeviceInfo? fromJson(dynamic raw) {
+    if (raw is! Map) {
+      return null;
+    }
+    final label = raw['label']?.toString().trim() ?? '';
+    final provider = raw['provider']?.toString().trim() ?? '';
+    final id = raw['id']?.toString().trim() ?? '';
+    if (label.isEmpty && provider.isEmpty) {
+      return null;
+    }
+    return ToolDeviceInfo(
+      id: id,
+      label: label.isNotEmpty ? label : (provider == 'cloud' ? 'Cloud' : id),
+      provider: provider.isNotEmpty ? provider : 'local',
+    );
+  }
+
+  final String id;
+  final String label;
+  final String provider;
+
+  bool get isCloud => provider == 'cloud';
+}
+
+class ComputerDeviceEntry {
+  const ComputerDeviceEntry({
+    required this.deviceId,
+    required this.label,
+    required this.platform,
+    required this.hostname,
+    required this.online,
+    required this.paused,
+    this.lastSeenAt,
+    this.control,
+  });
+
+  factory ComputerDeviceEntry.fromJson(Map<dynamic, dynamic> json) {
+    final controlRaw = json['control'];
+    return ComputerDeviceEntry(
+      deviceId: json['deviceId']?.toString() ?? '',
+      label: (json['label']?.toString().trim() ?? '').ifEmpty(
+        json['hostname']?.toString().trim() ??
+            json['deviceId']?.toString() ??
+            'Computer',
+      ),
+      platform: json['platform']?.toString().trim() ?? '',
+      hostname: json['hostname']?.toString().trim() ?? '',
+      online: json['online'] == true || json['status']?.toString() == 'online',
+      paused: json['paused'] == true,
+      lastSeenAt: _parseOptionalTimestamp(json['lastSeenAt']?.toString()),
+      control: controlRaw is Map
+          ? Map<String, dynamic>.from(controlRaw)
+          : null,
+    );
+  }
+
+  final String deviceId;
+  final String label;
+  final String platform;
+  final String hostname;
+  final bool online;
+  final bool paused;
+  final DateTime? lastSeenAt;
+  final Map<String, dynamic>? control;
+
+  String get target => 'local:$deviceId';
+
+  bool get isAgentControlling =>
+      control != null && control!['ownerType']?.toString() == 'agent';
+
+  String? get agentRunId =>
+      isAgentControlling ? control!['ownerId']?.toString() : null;
+
+  String get lastSeenRelative {
+    if (lastSeenAt == null) {
+      return '';
+    }
+    final diff = DateTime.now().difference(lastSeenAt!);
+    if (diff.inSeconds < 60) {
+      return 'just now';
+    }
+    if (diff.inMinutes < 60) {
+      return '${diff.inMinutes}m ago';
+    }
+    if (diff.inHours < 24) {
+      return '${diff.inHours}h ago';
+    }
+    return '${diff.inDays}d ago';
+  }
+}
+
 class ToolEventItem {
   const ToolEventItem({
     required this.id,
@@ -4685,6 +4802,7 @@ class ToolEventItem {
     required this.type,
     required this.status,
     required this.summary,
+    this.device,
   });
 
   final String id;
@@ -4692,6 +4810,7 @@ class ToolEventItem {
   final String type;
   final String status;
   final String summary;
+  final ToolDeviceInfo? device;
 
   String get statusLabel => _titleCase(status.replaceAll('_', ' '));
 

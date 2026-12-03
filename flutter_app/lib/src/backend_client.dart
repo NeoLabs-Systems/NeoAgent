@@ -1011,12 +1011,15 @@ class BackendClient {
     String baseUrl,
     String task, {
     String? agentId,
+    String? originDeviceId,
   }) async {
     return postMap(baseUrl, '/api/agents', <String, dynamic>{
       'task': task,
       'options': <String, dynamic>{
         if (agentId != null && agentId.trim().isNotEmpty)
           'agentId': agentId.trim(),
+        if (originDeviceId != null && originDeviceId.trim().isNotEmpty)
+          'originDeviceId': originDeviceId.trim(),
       },
     });
   }
@@ -1349,9 +1352,15 @@ class BackendClient {
     String? workspaceRoot,
   }) {
     var result = path;
-    final normalized = deviceTarget?.trim().toLowerCase() ?? '';
-    if (normalized == 'local' || normalized == 'cloud') {
-      final query = 'deviceTarget=${Uri.encodeQueryComponent(normalized)}';
+    final trimmed = deviceTarget?.trim() ?? '';
+    final lower = trimmed.toLowerCase();
+    if (lower == 'local' ||
+        lower == 'cloud' ||
+        (lower.startsWith('local:') && trimmed.length > 6)) {
+      final canonical = lower == 'local' || lower == 'cloud'
+          ? lower
+          : 'local:${trimmed.substring(6).trim()}';
+      final query = 'deviceTarget=${Uri.encodeQueryComponent(canonical)}';
       result = result.contains('?') ? '$result&$query' : '$result?$query';
     }
     final root = workspaceRoot?.trim() ?? '';
@@ -1369,6 +1378,44 @@ class BackendClient {
     return getMap(
       baseUrl,
       _withDeviceTarget('/api/computer/status', deviceTarget),
+    );
+  }
+
+  Future<Map<String, dynamic>> fetchComputerDevices(String baseUrl) async {
+    return getMap(baseUrl, '/api/computer/devices');
+  }
+
+  Future<Map<String, dynamic>> renameComputerDevice(
+    String baseUrl,
+    String deviceId,
+    String label,
+  ) async {
+    return patchMap(
+      baseUrl,
+      '/api/computer/devices/${Uri.encodeComponent(deviceId)}',
+      <String, dynamic>{'label': label},
+    );
+  }
+
+  Future<Map<String, dynamic>> pauseComputerDevice(
+    String baseUrl,
+    String deviceId,
+    bool paused,
+  ) async {
+    return postMap(
+      baseUrl,
+      '/api/computer/devices/${Uri.encodeComponent(deviceId)}/pause',
+      <String, dynamic>{'paused': paused},
+    );
+  }
+
+  Future<Map<String, dynamic>> revokeComputerDevice(
+    String baseUrl,
+    String deviceId,
+  ) async {
+    return deleteMap(
+      baseUrl,
+      '/api/computer/devices/${Uri.encodeComponent(deviceId)}',
     );
   }
 
@@ -1441,9 +1488,11 @@ class BackendClient {
   Future<Map<String, dynamic>> releaseComputerControl(
     String baseUrl, {
     String? deviceTarget,
+    bool releaseAll = false,
   }) async {
     return postMap(baseUrl, '/api/computer/control/release', <String, dynamic>{
       if (deviceTarget != null) 'deviceTarget': deviceTarget,
+      if (releaseAll) 'releaseAll': true,
     });
   }
 

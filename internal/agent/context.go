@@ -15,6 +15,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -466,7 +467,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 			if r.TriggerSource == "messaging" {
 				platform = o.Source
 			}
-			capability = e.deps.Health.Summary(ctx, r.UserID, r.AgentID, r.TriggerSource, platform, r.DeviceTarget)
+			capability = e.deps.Health.Summary(desktop.WithOriginDevice(ctx, r.OriginDeviceID), r.UserID, r.AgentID, r.TriggerSource, platform, r.CurrentDeviceTarget())
 		}
 		connected := ""
 		if e.deps.Integrations != nil {

@@ -389,8 +389,18 @@ class NeoAgentController extends ChangeNotifier {
   bool _desktopAskOnClose = true;
   bool _desktopKeepRunningOnClose = true;
   bool _desktopAssistantHotkeyEnabled = true;
+  bool _desktopFirstRunCardDismissed = false;
   bool _locationTriggersEnabled = true;
   bool _notificationTriggersEnabled = true;
+
+  List<ComputerDeviceEntry> computerDevices = const <ComputerDeviceEntry>[];
+  String computerDefaultTarget = 'cloud';
+  String? computerSelectedDeviceId;
+  Map<String, dynamic> computerLeases = const <String, dynamic>{};
+  final Set<String> _busyComputerDeviceIds = <String>{};
+
+  bool isComputerDeviceBusy(String deviceId) =>
+      _busyComputerDeviceIds.contains(deviceId);
 
   bool get isLauncherMode => appMode == NeoAgentAppMode.launcher;
   bool get localComputerSupported => _desktopCompanion.supported;
@@ -400,6 +410,9 @@ class NeoAgentController extends ChangeNotifier {
       (_desktopCompanion.connected || _localDisplayConnected);
   bool get localComputerConnecting => _desktopCompanion.connecting;
   bool get localComputerEnabled => _desktopCompanion.enabled;
+  bool get localComputerPaused => _desktopCompanion.paused;
+  String get localComputerDeviceId => _desktopCompanion.deviceId;
+  bool get desktopFirstRunCardDismissed => _desktopFirstRunCardDismissed;
   String? get localComputerError => _desktopCompanion.errorMessage;
   String? get localComputerPendingPermission =>
       _desktopCompanion.pendingPermission;
@@ -408,6 +421,33 @@ class NeoAgentController extends ChangeNotifier {
   Map<String, Object?> get localComputerStatus => _desktopCompanion.status;
   String get computerProvider =>
       computerRuntime['provider']?.toString() == 'local' ? 'local' : 'cloud';
+
+  ComputerDeviceEntry? get thisComputerDevice {
+    final id = localComputerDeviceId.trim();
+    if (id.isEmpty) return null;
+    for (final d in computerDevices) {
+      if (d.deviceId == id) return d;
+    }
+    return null;
+  }
+
+  bool get isAgentControllingThisDevice =>
+      thisComputerDevice?.isAgentControlling == true;
+
+  String? get activeAgentDeviceLabel {
+    for (final d in computerDevices) {
+      if (d.isAgentControlling) {
+        return d.label;
+      }
+    }
+    for (var i = toolEvents.length - 1; i >= 0; i--) {
+      final ev = toolEvents[i];
+      if (ev.status == 'running' && ev.device != null && !ev.device!.isCloud) {
+        return ev.device!.label;
+      }
+    }
+    return null;
+  }
   String? get requestedRunFocusId => _requestedRunFocusId;
 
   /// The integration a link asked to open. The Tools page opens its sheet once
@@ -868,6 +908,8 @@ class NeoAgentController extends ChangeNotifier {
         _prefs?.getBool('desktop.keepRunningOnClose') ?? true;
     _desktopAssistantHotkeyEnabled =
         _prefs?.getBool('desktop.assistantHotkeyEnabled') ?? true;
+    _desktopFirstRunCardDismissed =
+        _prefs?.getBool('desktop.firstRunCardDismissed') ?? false;
     _appThemeMode = ThemeMode.values.firstWhere(
       (mode) => mode.name == _prefs?.getString('app.themeMode'),
       orElse: () => ThemeMode.system,
@@ -2064,6 +2106,11 @@ class NeoAgentController extends ChangeNotifier {
     onboardingCompletionError = null;
     aiModelsUnavailable = false;
     _busyMessagingPlatformKeys.clear();
+    _busyComputerDeviceIds.clear();
+    computerDevices = const <ComputerDeviceEntry>[];
+    computerDefaultTarget = 'cloud';
+    computerSelectedDeviceId = null;
+    computerLeases = const <String, dynamic>{};
     isAwaitingTwoFactor = false;
     pendingProviderRegistrationState = null;
     pendingRegistrationProvider = '';
@@ -3601,6 +3648,10 @@ class NeoAgentController extends ChangeNotifier {
           () => _backendClient.fetchTeachStatus(backendUrl),
           (value) => teachRuntime = value,
         ),
+        refresh(
+          () => _backendClient.fetchComputerDevices(backendUrl),
+          (value) => _applyComputerDevicesPayload(value, notify: false),
+        ),
       ]);
       if (_desktopCompanion.enabled) {
         await _desktopCompanion.refreshLocalStatus();
@@ -3612,6 +3663,170 @@ class NeoAgentController extends ChangeNotifier {
       isRefreshingDevices = false;
       notifyListeners();
     }
+  }
+
+  void _applyComputerDevicesPayload(
+    Map<String, dynamic> payload, {
+    bool notify = true,
+  }) {
+    final rawDevices = payload['devices'];
+    if (rawDevices is List) {
+      computerDevices = rawDevices
+          .whereType<Map>()
+          .map(ComputerDeviceEntry.fromJson)
+          .toList(growable: false);
+    }
+    final defTarget = payload['defaultTarget']?.toString().trim() ?? '';
+    if (defTarget.isNotEmpty) {
+      computerDefaultTarget = defTarget;
+    }
+    computerSelectedDeviceId = payload['selectedDeviceId']?.toString();
+    final rawLeases = payload['leases'];
+    if (rawLeases is Map) {
+      computerLeases = Map<String, dynamic>.from(rawLeases);
+    }
+    if (notify) {
+      notifyListeners();
+    }
+  }
+
+  Future<void> refreshComputerDevices() async {
+    if (backendUrl.trim().isEmpty) return;
+    try {
+      final data = await _backendClient.fetchComputerDevices(backendUrl);
+      _applyComputerDevicesPayload(data);
+    } catch (_) {}
+  }
+
+  Future<void> selectDefaultComputerTarget(String target) async {
+    final trimmed = target.trim();
+    if (trimmed.isEmpty || isRunningDeviceAction) return;
+    final lower = trimmed.toLowerCase();
+    if (lower == computerDefaultTarget.toLowerCase()) return;
+    isRunningDeviceAction = true;
+    errorMessage = null;
+    notifyListeners();
+    try {
+      if ((lower == 'local' || lower.startsWith('local:')) &&
+          _desktopCompanion.supported &&
+          !_desktopCompanion.enabled &&
+          _prefs != null) {
+        await _desktopCompanion.setEnabled(true, _prefs!);
+        await _syncDesktopCompanionSession();
+      }
+      computerRuntime = Map<String, dynamic>.from(
+        await _backendClient.setComputerProvider(backendUrl, trimmed),
+      );
+      computerDefaultTarget = trimmed;
+      computerDisplayUrl = null;
+      workspaceCurrentPath = '';
+      workspaceEntries = const <Map<String, dynamic>>[];
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    } finally {
+      isRunningDeviceAction = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> setLocalComputerPaused(bool paused) async {
+    if (_prefs == null || !_desktopCompanion.supported) return;
+    await _desktopCompanion.setPaused(paused, _prefs!);
+    notifyListeners();
+  }
+
+  Future<void> pauseComputerDevice(String deviceId, bool paused) async {
+    if (deviceId.trim().isEmpty || _busyComputerDeviceIds.contains(deviceId)) {
+      return;
+    }
+    _busyComputerDeviceIds.add(deviceId);
+    errorMessage = null;
+    notifyListeners();
+    final isLocal = deviceId == localComputerDeviceId && _prefs != null;
+    try {
+      if (isLocal) {
+        await _desktopCompanion.setPaused(paused, _prefs!);
+      }
+      await _backendClient.pauseComputerDevice(backendUrl, deviceId, paused);
+      await refreshComputerDevices();
+    } catch (error) {
+      if (isLocal) {
+        await _desktopCompanion.setPaused(!paused, _prefs!);
+      }
+      errorMessage = _friendlyErrorMessage(error);
+    } finally {
+      _busyComputerDeviceIds.remove(deviceId);
+      notifyListeners();
+    }
+  }
+
+  Future<void> renameComputerDevice(String deviceId, String label) async {
+    final clean = label.trim();
+    if (deviceId.trim().isEmpty ||
+        clean.isEmpty ||
+        _busyComputerDeviceIds.contains(deviceId)) {
+      return;
+    }
+    _busyComputerDeviceIds.add(deviceId);
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await _backendClient.renameComputerDevice(backendUrl, deviceId, clean);
+      if (deviceId == localComputerDeviceId && _prefs != null) {
+        await _desktopCompanion.setLabel(clean, _prefs!);
+      }
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    } finally {
+      _busyComputerDeviceIds.remove(deviceId);
+      notifyListeners();
+    }
+  }
+
+  Future<void> revokeComputerDevice(String deviceId) async {
+    if (deviceId.trim().isEmpty || _busyComputerDeviceIds.contains(deviceId)) {
+      return;
+    }
+    _busyComputerDeviceIds.add(deviceId);
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await _backendClient.revokeComputerDevice(backendUrl, deviceId);
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    } finally {
+      _busyComputerDeviceIds.remove(deviceId);
+      notifyListeners();
+    }
+  }
+
+  Future<void> stopAgentOnThisDevice() async {
+    final dev = thisComputerDevice;
+    final target = dev != null ? dev.target : 'local';
+    final runId = dev?.agentRunId;
+    try {
+      await _backendClient.releaseComputerControl(
+        backendUrl,
+        deviceTarget: target,
+        releaseAll: true,
+      );
+      if (runId != null && runId.isNotEmpty) {
+        await _backendClient.abortAgentRun(backendUrl, runId);
+      }
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      notifyListeners();
+    }
+  }
+
+  Future<void> dismissDesktopFirstRunCard() async {
+    _desktopFirstRunCardDismissed = true;
+    await _prefs?.setBool('desktop.firstRunCardDismissed', true);
+    notifyListeners();
   }
 
   Future<void> selectComputerProvider(String provider) async {
@@ -5197,11 +5412,18 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
 
     try {
+      final originDeviceId =
+          localComputerSupported && localComputerDeviceId.trim().isNotEmpty
+              ? localComputerDeviceId.trim()
+              : null;
       if (_socket != null && socketConnected) {
         _socket!.emit('agent:run', <String, dynamic>{
           'task': outgoingTask,
           'agentId': _scopedAgentId,
-          'options': <String, dynamic>{'agentId': _scopedAgentId},
+          'options': <String, dynamic>{
+            'agentId': _scopedAgentId,
+            if (originDeviceId != null) 'originDeviceId': originDeviceId,
+          },
         });
         return;
       }
@@ -5210,6 +5432,7 @@ class NeoAgentController extends ChangeNotifier {
         backendUrl,
         outgoingTask,
         agentId: _scopedAgentId,
+        originDeviceId: originDeviceId,
       );
       final content = response['content']?.toString().trim();
       if (content != null && content.isNotEmpty) {
@@ -5267,11 +5490,16 @@ class NeoAgentController extends ChangeNotifier {
       streamingAssistant = '';
       activeRun = ActiveRunState.pending(task);
     }
+    final originDeviceId =
+        localComputerSupported && localComputerDeviceId.trim().isNotEmpty
+            ? localComputerDeviceId.trim()
+            : null;
     socket.emit('agent:run', <String, dynamic>{
       'task': task,
       'agentId': _scopedAgentId,
       'options': <String, dynamic>{
         'agentId': _scopedAgentId,
+        if (originDeviceId != null) 'originDeviceId': originDeviceId,
         'a2ui': <String, dynamic>{'message': message, 'dataModel': dataModel},
       },
     });
@@ -8184,6 +8412,9 @@ class NeoAgentController extends ChangeNotifier {
       socketConnected = true;
       unawaited(_AppNotificationService.requestIncomingCallPermission());
       socket.emit('integrations:status');
+      if (isAuthenticated) {
+        unawaited(refreshComputerDevices());
+      }
       if (_socketHasConnectedOnce && isAuthenticated) {
         unawaited(refresh());
       }
@@ -8237,6 +8468,9 @@ class NeoAgentController extends ChangeNotifier {
     socket.on('computer:status', (dynamic data) {
       computerRuntime = _jsonMap(data);
       notifyListeners();
+    });
+    socket.on('computer:devices', (dynamic data) {
+      _applyComputerDevicesPayload(_jsonMap(data));
     });
     socket.on('teach:status', (dynamic data) {
       teachRuntime = _jsonMap(data);
@@ -8732,6 +8966,7 @@ class NeoAgentController extends ChangeNotifier {
         type: payload['type']?.toString() ?? '',
         status: 'running',
         summary: _summarizeToolArgs(payload['toolArgs']),
+        device: ToolDeviceInfo.fromJson(payload['device']),
       );
       toolEvents = _capToolEvents(<ToolEventItem>[
         ...toolEvents.where((event) => event.id != item.id),
@@ -8829,6 +9064,15 @@ class NeoAgentController extends ChangeNotifier {
         return;
       }
       final stepId = payload['stepId']?.toString() ?? '';
+      ToolDeviceInfo? eventDevice = ToolDeviceInfo.fromJson(payload['device']);
+      if (eventDevice == null) {
+        for (final existing in toolEvents) {
+          if (existing.id == stepId && existing.device != null) {
+            eventDevice = existing.device;
+            break;
+          }
+        }
+      }
       final updated = ToolEventItem(
         id: stepId,
         toolName: payload['toolName']?.toString() ?? 'tool',
@@ -8837,6 +9081,7 @@ class NeoAgentController extends ChangeNotifier {
         summary:
             _eventErrorText(payload['error']) ??
             _summarizeToolResult(payload['result']),
+        device: eventDevice,
       );
       var replaced = false;
       final next = toolEvents.map((event) {

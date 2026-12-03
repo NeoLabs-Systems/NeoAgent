@@ -121,7 +121,8 @@ type CodedError struct {
 	Status  int
 }
 
-func (e *CodedError) Error() string { return e.Message }
+func (e *CodedError) Error() string   { return e.Message }
+func (e *CodedError) StatusCode() int { return e.Status }
 
 // Error codes the runtime reports.
 const (

@@ -132,12 +132,25 @@ func TestCompactMatchesNode(t *testing.T) {
 		if def.Name != want.Name {
 			t.Fatalf("definition %d is %s, Node has %s", i, def.Name, want.Name)
 		}
+		hasComputerPrereq := slices.Contains(def.Prerequisites, "computer") || slices.Contains(def.Prerequisites, "desktop")
+		stripInjectedDevice := func(m map[string]any) map[string]any {
+			if !hasComputerPrereq {
+				return m
+			}
+			params, _ := m["parameters"].(map[string]any)
+			props, _ := params["properties"].(map[string]any)
+			if _, ok := props["device"]; !ok {
+				t.Errorf("%s: expected injected device parameter", def.Name)
+			}
+			delete(props, "device")
+			return m
+		}
 		with, _ := Compact(def, true)
 		without, _ := Compact(def, false)
-		if got := compactMap(t, with, true); !reflect.DeepEqual(got, want.WithDescriptions) {
+		if got := stripInjectedDevice(compactMap(t, with, true)); !reflect.DeepEqual(got, want.WithDescriptions) {
 			t.Errorf("%s: compact with descriptions differs:\n%v\nwant\n%v", def.Name, got, want.WithDescriptions)
 		}
-		if got := compactMap(t, without, false); !reflect.DeepEqual(got, want.WithoutDescriptions) {
+		if got := stripInjectedDevice(compactMap(t, without, false)); !reflect.DeepEqual(got, want.WithoutDescriptions) {
 			t.Errorf("%s: compact without descriptions differs", def.Name)
 		}
 	}

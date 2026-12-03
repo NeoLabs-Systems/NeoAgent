@@ -63,6 +63,7 @@ type StepStart struct {
 	Description string
 	ToolName    string
 	Input       dyn.Map
+	Device      map[string]any
 }
 
 // StepEnd is how a step ended.
@@ -310,9 +311,15 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	scope := meta.StateScope
 	planned.fingerprint = s.Repetition.Fingerprint(call.Name, args, scope)
 
+	var callDevice map[string]any
+	if dr, ok := s.Env.Tools.(interface {
+		ResolveCallDevice(ctx context.Context, s *Session, call Call) map[string]any
+	}); ok {
+		callDevice = dr.ResolveCallDevice(ctx, s, call)
+	}
 	stepID := s.Env.Journal.StepStart(s, StepStart{
 		Index: stepIndex, Type: s.Shaper.Tools.StepType(call.Name, definition), ToolName: call.Name, Input: args,
-		Description: call.Name + ": " + textx.Head(dyn.Stringify(args), 200),
+		Description: call.Name + ": " + textx.Head(dyn.Stringify(args), 200), Device: callDevice,
 	})
 	s.Env.Journal.ToolStart(s, stepID, call)
 

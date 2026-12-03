@@ -5,9 +5,33 @@
 package desktop
 
 import (
+	"context"
 	"encoding/binary"
 	"encoding/json"
+	"fmt"
+	"strings"
 )
+
+type originDeviceCtxKey struct{}
+
+// WithOriginDevice attaches the run's origin device ID to ctx so ResolveDevice
+// can prefer the device the user is typing on when no explicit device is given.
+func WithOriginDevice(ctx context.Context, deviceID string) context.Context {
+	deviceID = strings.TrimSpace(deviceID)
+	if deviceID == "" {
+		return ctx
+	}
+	return context.WithValue(ctx, originDeviceCtxKey{}, deviceID)
+}
+
+// OriginDeviceFromContext returns the origin device ID attached to ctx, if any.
+func OriginDeviceFromContext(ctx context.Context) string {
+	if ctx == nil {
+		return ""
+	}
+	id, _ := ctx.Value(originDeviceCtxKey{}).(string)
+	return id
+}
 
 // WebSocketPath is where desktop companions connect.
 const WebSocketPath = "/api/computer/local/ws"
@@ -54,14 +78,85 @@ type Error struct {
 	Details any
 }
 
-func (e *Error) Error() string { return e.Message }
+func (e *Error) Error() string   { return e.Message }
+func (e *Error) StatusCode() int { return e.Status }
 
 // Unavailable is DesktopCompanionUnavailableError.
 func Unavailable(message string) *Error {
 	if message == "" {
 		message = "Desktop companion is not connected."
 	}
-	return &Error{Message: message, Code: "DESKTOP_COMPANION_NOT_CONNECTED"}
+	return &Error{Message: message, Code: "DESKTOP_COMPANION_NOT_CONNECTED", Status: 409}
+}
+
+func deviceDisplayName(d *Device, fallback string) string {
+	if d != nil && strings.TrimSpace(d.Label) != "" {
+		return strings.TrimSpace(d.Label)
+	}
+	if d != nil && d.DeviceID != "" {
+		return d.DeviceID
+	}
+	if fallback != "" {
+		return fallback
+	}
+	return "Device"
+}
+
+// DeviceNotFound reports an unknown device ID or label.
+func DeviceNotFound(ref string) *Error {
+	return &Error{
+		Message: fmt.Sprintf("Device %q was not found.", ref),
+		Code:    "DEVICE_NOT_FOUND",
+		Status:  404,
+		Details: map[string]any{"deviceId": ref, "label": ref},
+	}
+}
+
+// DeviceOffline reports a known device that is not currently connected.
+func DeviceOffline(d *Device) *Error {
+	label := deviceDisplayName(d, "")
+	details := map[string]any{"label": label}
+	if d != nil {
+		details["deviceId"] = d.DeviceID
+		if d.LastSeenAt != nil {
+			details["lastSeenAt"] = *d.LastSeenAt
+		}
+	}
+	msg := fmt.Sprintf("%s is offline.", label)
+	if d != nil && d.LastSeenAt != nil && *d.LastSeenAt != "" {
+		msg = fmt.Sprintf("%s is offline (last seen %s).", label, *d.LastSeenAt)
+	}
+	return &Error{Message: msg, Code: "DEVICE_OFFLINE", Status: 409, Details: details}
+}
+
+// DevicePaused reports a connected device whose agent control is paused.
+func DevicePaused(d *Device) *Error {
+	label := deviceDisplayName(d, "")
+	details := map[string]any{"label": label}
+	if d != nil {
+		details["deviceId"] = d.DeviceID
+	}
+	return &Error{
+		Message: fmt.Sprintf("%s is paused. Resume agent control on that device to continue.", label),
+		Code:    "DEVICE_PAUSED",
+		Status:  409,
+		Details: details,
+	}
+}
+
+// DeviceRevoked reports a device that was revoked by the user.
+func DeviceRevoked(d *Device) *Error {
+	label := deviceDisplayName(d, "")
+	details := map[string]any{"label": label}
+	if d != nil {
+		details["deviceId"] = d.DeviceID
+	}
+	return &Error{
+		Message: fmt.Sprintf("%s has been revoked. Re-enable Companion Mode on that device to use it again.", label),
+		Code:    "DEVICE_REVOKED",
+		Status:  403,
+		Details: details,
+	}
 }
 
 func commandMessage(id, command string, payload any) []byte {

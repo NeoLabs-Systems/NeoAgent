@@ -104,9 +104,14 @@ type HostCompanion struct {
 }
 
 type hostRun struct {
-	t        *inProcess
-	conn     *Connection
-	previous string
+	t    *inProcess
+	conn *Connection
+}
+
+// DeviceID is the stable companion device ID for this host machine.
+func (h *HostCompanion) DeviceID() string {
+	hostname, _ := os.Hostname()
+	return "cli-" + hostname
 }
 
 func unsupported(command string) error {
@@ -116,13 +121,14 @@ func unsupported(command string) error {
 	}
 }
 
-// Ensure registers the companion for the user unless it is connected.
+// Ensure registers the companion for the user unless this host device is connected.
 func (h *HostCompanion) Ensure(ctx context.Context, userID int64) error {
 	if userID <= 0 {
 		return errors.New("The host computer requires a user ID.")
 	}
+	deviceID := h.DeviceID()
 	for {
-		if h.Registry.IsConnected(userID) {
+		if h.Registry.IsDeviceConnected(userID, deviceID) {
 			return nil
 		}
 		h.mu.Lock()
@@ -144,7 +150,7 @@ func (h *HostCompanion) Ensure(ctx context.Context, userID int64) error {
 		delete(h.running, userID)
 		h.mu.Unlock()
 		if old != nil {
-			old.stop(h.Registry)
+			old.stop()
 		}
 		run, err := h.start(ctx, userID)
 		h.mu.Lock()
@@ -216,9 +222,7 @@ func (h *HostCompanion) start(ctx context.Context, userID int64) (*hostRun, erro
 		return nil, unsupported(command)
 	}
 	hostname, _ := os.Hostname()
-	deviceID := "cli-" + hostname
-	// Remember the selection: the desktop app may be online on this machine too.
-	previous := h.Registry.SelectedDeviceID(ctx, userID)
+	deviceID := h.DeviceID()
 	conn, _, err := h.Registry.Register(ctx, userID, "", t, Hello{
 		DeviceID: deviceID, Label: "NeoAgent CLI", Hostname: hostname, Platform: goruntime.GOOS,
 		Capabilities: map[string]any{"files": true, "shell": true, "screen": false},
@@ -229,14 +233,10 @@ func (h *HostCompanion) start(ctx context.Context, userID int64) (*hostRun, erro
 	t.mu.Lock()
 	t.conn = conn
 	t.mu.Unlock()
-	if err := h.Registry.SetSelectedDeviceID(ctx, userID, deviceID); err != nil {
-		return nil, err
-	}
-	return &hostRun{t: t, conn: conn, previous: previous}, nil
+	return &hostRun{t: t, conn: conn}, nil
 }
 
-func (r *hostRun) stop(reg *Registry) {
-	_ = reg.SetSelectedDeviceID(context.Background(), r.conn.userID, r.previous)
+func (r *hostRun) stop() {
 	r.conn.Close("command-line run finished")
 	r.t.Close("")
 	r.t.pending.Wait()
@@ -249,7 +249,7 @@ func (h *HostCompanion) Shutdown() {
 	h.running = map[int64]*hostRun{}
 	h.mu.Unlock()
 	for _, r := range runs {
-		r.stop(h.Registry)
+		r.stop()
 	}
 }
 

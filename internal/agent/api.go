@@ -179,7 +179,20 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 			summary = chat.Summary
 		}
 	}
-	result, err := a.e.Run(ctx, userID, task, Options{AgentID: agentID, ConversationID: conversationID, PriorMessages: messagesFromRows(prior), PriorSummary: summary})
+	opts, _ := body["options"].(map[string]any)
+	originDeviceID := strings.TrimSpace(dyn.Str(body["originDeviceId"]))
+	if originDeviceID == "" && opts != nil {
+		originDeviceID = strings.TrimSpace(dyn.Str(opts["originDeviceId"]))
+	}
+	deviceTarget := strings.TrimSpace(dyn.Str(body["deviceTarget"]))
+	if deviceTarget == "" && opts != nil {
+		deviceTarget = strings.TrimSpace(dyn.Str(opts["deviceTarget"]))
+	}
+	result, err := a.e.Run(ctx, userID, task, Options{
+		AgentID: agentID, ConversationID: conversationID,
+		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID,
+		PriorMessages: messagesFromRows(prior), PriorSummary: summary,
+	})
 	if err != nil {
 		a.e.log.Error("Run failed", "error", err)
 		httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})

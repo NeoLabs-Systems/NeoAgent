@@ -40,7 +40,11 @@ func NewRegistry(env Environment) (*Registry, error) {
 		return nil, err
 	}
 	r := &Registry{definitions: file.Definitions, static: map[string]Meta{}, env: env}
-	for _, def := range file.Definitions {
+	for i := range r.definitions {
+		def := &r.definitions[i]
+		if slices.Contains(def.Prerequisites, "computer") || slices.Contains(def.Prerequisites, "desktop") {
+			injectDeviceParam(def)
+		}
 		r.static[def.Name] = Meta{Traits: def.Traits, Name: def.Name, Known: true}
 		r.order = append(r.order, def.Name)
 	}
@@ -49,6 +53,23 @@ func NewRegistry(env Environment) (*Registry, error) {
 		r.order = append(r.order, integrated.Name)
 	}
 	return r, nil
+}
+
+func injectDeviceParam(def *Definition) {
+	if def.Parameters == nil {
+		def.Parameters = map[string]any{"type": "object", "properties": map[string]any{}}
+	}
+	props, ok := def.Parameters["properties"].(map[string]any)
+	if !ok || props == nil {
+		props = map[string]any{}
+		def.Parameters["properties"] = props
+	}
+	if _, exists := props["device"]; !exists {
+		props["device"] = map[string]any{
+			"type":        "string",
+			"description": "Which computer: `cloud` or a device name from Devices. Omit to keep using the current one.",
+		}
+	}
 }
 
 // Definitions is every built-in definition, in registry order.

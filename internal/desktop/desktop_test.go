@@ -213,11 +213,97 @@ func TestHostCompanionRunsCommandsAndFiles(t *testing.T) {
 	if _, err := r.Dispatch(ctx, 1, "", CmdCaptureFrame, nil, 0); err == nil || !strings.Contains(err.Error(), "has no screen") {
 		t.Fatalf("screen %v", err)
 	}
-	if got := r.SelectedDeviceID(ctx, 1); !strings.HasPrefix(got, "cli-") {
-		t.Fatalf("selected %q", got)
+	if got := r.SelectedDeviceID(ctx, 1); got != "" {
+		t.Fatalf("expected selected_desktop_device_id untouched, got %q", got)
 	}
 	h.Shutdown()
-	if r.IsConnected(1) || r.SelectedDeviceID(ctx, 1) != "" {
+	if r.IsDeviceConnected(1, h.DeviceID()) {
 		t.Fatal("host companion still registered")
+	}
+}
+
+func TestResolveDevicePriorityTable(t *testing.T) {
+	ctx := context.Background()
+	db := newDB(t)
+	r := NewRegistry(Options{DB: db, Heartbeat: time.Hour})
+	t.Cleanup(r.CloseAll)
+
+	register := func(id, label string, paused bool) (*inProcess, *Connection) {
+		tr := &inProcess{open: true, handle: func(ctx context.Context, cmd string, p map[string]any) (any, error) {
+			return map[string]any{"success": true}, nil
+		}}
+		c, _, err := r.Register(ctx, 1, "", tr, Hello{
+			DeviceID: id, ActivationID: "act-" + id, Label: label, Platform: "darwin", CompanionEnabled: true, Paused: paused,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		tr.mu.Lock()
+		tr.conn = c
+		tr.mu.Unlock()
+		return tr, c
+	}
+
+	// 1. Not found on explicit id
+	if _, err := r.ResolveDevice(ctx, 1, "missing"); err == nil || err.(*Error).Code != "DEVICE_NOT_FOUND" {
+		t.Fatalf("expected DEVICE_NOT_FOUND, got %v", err)
+	}
+
+	// 2. Single online device resolves automatically
+	_, c1 := register("dev-1", "MacBook", false)
+	d, err := r.ResolveDevice(ctx, 1, "")
+	if err != nil || d.DeviceID != "dev-1" {
+		t.Fatalf("single online: d=%v err=%v", d, err)
+	}
+
+	// 3. Multiple online without origin or selection -> DEVICE_SELECTION_REQUIRED
+	_, c2 := register("dev-2", "Linux Box", false)
+	if _, err := r.ResolveDevice(ctx, 1, ""); err == nil || err.(*Error).Code != "DEVICE_SELECTION_REQUIRED" {
+		t.Fatalf("expected DEVICE_SELECTION_REQUIRED, got %v", err)
+	}
+
+	// 4. Saved selection resolves when no origin
+	if err := r.SetSelectedDeviceID(ctx, 1, "dev-2"); err != nil {
+		t.Fatal(err)
+	}
+	d, err = r.ResolveDevice(ctx, 1, "")
+	if err != nil || d.DeviceID != "dev-2" {
+		t.Fatalf("saved selection: d=%v err=%v", d, err)
+	}
+
+	// 5. Origin device beats saved selection
+	originCtx := WithOriginDevice(ctx, "dev-1")
+	d, err = r.ResolveDevice(originCtx, 1, "")
+	if err != nil || d.DeviceID != "dev-1" {
+		t.Fatalf("origin priority: d=%v err=%v", d, err)
+	}
+
+	// 6. Explicit id beats origin
+	d, err = r.ResolveDevice(originCtx, 1, "dev-2")
+	if err != nil || d.DeviceID != "dev-2" {
+		t.Fatalf("explicit priority: d=%v err=%v", d, err)
+	}
+
+	// 7. Paused device fails immediately with DEVICE_PAUSED
+	if _, err := r.Pause(ctx, 1, "dev-1", true); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.ResolveDevice(ctx, 1, "dev-1"); err == nil || err.(*Error).Code != "DEVICE_PAUSED" || !strings.Contains(err.Error(), "MacBook") {
+		t.Fatalf("expected DEVICE_PAUSED for MacBook, got %v", err)
+	}
+
+	// 8. Offline device fails immediately with DEVICE_OFFLINE
+	c1.Close("offline")
+	if _, err := r.ResolveDevice(ctx, 1, "dev-1"); err == nil || err.(*Error).Code != "DEVICE_OFFLINE" || !strings.Contains(err.Error(), "MacBook") {
+		t.Fatalf("expected DEVICE_OFFLINE for MacBook, got %v", err)
+	}
+
+	// 9. Revoked device fails immediately with DEVICE_REVOKED
+	if err := r.Revoke(ctx, 1, "dev-2"); err != nil {
+		t.Fatal(err)
+	}
+	_ = c2
+	if _, err := r.ResolveDevice(ctx, 1, "dev-2"); err == nil || err.(*Error).Code != "DEVICE_REVOKED" || !strings.Contains(err.Error(), "Linux Box") {
+		t.Fatalf("expected DEVICE_REVOKED for Linux Box, got %v", err)
 	}
 }

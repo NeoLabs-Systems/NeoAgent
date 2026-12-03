@@ -692,6 +692,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           child: _RunStatusPanel(
             run: controller.activeRun,
             tools: controller.toolEvents,
+            activeDeviceLabel: controller.activeAgentDeviceLabel,
+            onOpenDevices: () =>
+                controller.setSelectedSection(AppSection.devices),
           ),
         ),
       if (controller.backgroundTasks.isNotEmpty)

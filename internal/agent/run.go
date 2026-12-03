@@ -63,6 +63,7 @@ type Options struct {
 	// Source is the messaging platform; ChatID the chat a messaging run answers.
 	Source, ChatID string
 	DeviceTarget   string
+	OriginDeviceID string
 	WorkspaceRoot  string
 	// Model is an explicit model choice for this run.
 	Model string
@@ -255,6 +256,7 @@ type Run struct {
 	TriggerSource      string
 	ConversationID     string
 	DeviceTarget       string
+	OriginDeviceID     string
 	WorkspaceRoot      string
 	VoiceSessionID     string
 	SessionBinding     map[string]any
@@ -274,38 +276,56 @@ type Run struct {
 	Capture            captureDecision
 	Repetition         *ai.ToolRepetitionGuard
 
-	mu                sync.Mutex
-	status            string
-	aborted           bool
-	steeringClosed    bool
-	background        string
-	lastUserVisibleAt string
-	trust             *Trust
-	steering          []steeringItem
-	systemSteering    []steeringItem
-	turnCtx           context.Context
-	turnCancel        context.CancelCauseFunc
-	resume            chan struct{}
-	pauseAvailable    bool
-	toolCatalog       []tools.Definition
-	activeTools       []tools.Definition
-	describedIntegr   map[string]bool
-	promptMetrics     map[string]any
-	model             ai.ModelHandle
-	selection         map[string]Candidate
-	modelEventID      string
-	broker            *progressBroker
-	systemPrompt      string
-	journal           *runJournal
-	requestTurn       *llm.Message
-	ledger            map[string]any
-	changedPaths      []string
-	checkpoints       *checkpointState
-	fileDiagnostics   map[string]string
-	createdAgent      string
-	session           *ai.Session
-	runCtx            context.Context
-	runCancel         context.CancelCauseFunc
+	mu                  sync.Mutex
+	currentDeviceTarget string
+	status              string
+	aborted             bool
+	steeringClosed      bool
+	background          string
+	lastUserVisibleAt   string
+	trust               *Trust
+	steering            []steeringItem
+	systemSteering      []steeringItem
+	turnCtx             context.Context
+	turnCancel          context.CancelCauseFunc
+	resume              chan struct{}
+	pauseAvailable      bool
+	toolCatalog         []tools.Definition
+	activeTools         []tools.Definition
+	describedIntegr     map[string]bool
+	promptMetrics       map[string]any
+	model               ai.ModelHandle
+	selection           map[string]Candidate
+	modelEventID        string
+	broker              *progressBroker
+	systemPrompt        string
+	journal             *runJournal
+	requestTurn         *llm.Message
+	ledger              map[string]any
+	changedPaths        []string
+	checkpoints         *checkpointState
+	fileDiagnostics     map[string]string
+	createdAgent        string
+	session             *ai.Session
+	runCtx              context.Context
+	runCancel           context.CancelCauseFunc
+}
+
+// CurrentDeviceTarget returns the run's sticky computer target, falling back to DeviceTarget.
+func (r *Run) CurrentDeviceTarget() string {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.currentDeviceTarget != "" {
+		return r.currentDeviceTarget
+	}
+	return r.DeviceTarget
+}
+
+// SetCurrentDeviceTarget updates the run's sticky computer target.
+func (r *Run) SetCurrentDeviceTarget(target string) {
+	r.mu.Lock()
+	r.currentDeviceTarget = target
+	r.mu.Unlock()
 }
 
 // Status is the run's in-memory status ("running", "pausing", "paused",

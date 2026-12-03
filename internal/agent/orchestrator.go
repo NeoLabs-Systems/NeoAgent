@@ -14,6 +14,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
@@ -91,8 +92,16 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	if runID == "" {
 		runID = uuid.NewString()
 	}
-	if o.DeviceTarget != "local" && o.DeviceTarget != "cloud" {
-		o.DeviceTarget = ""
+	parsedTarget, err := runtime.ParseTarget(o.DeviceTarget)
+	if err != nil {
+		return Result{}, err
+	}
+	o.DeviceTarget = parsedTarget.String()
+	o.OriginDeviceID = strings.TrimSpace(o.OriginDeviceID)
+	if o.OriginDeviceID != "" {
+		if e.deps.ValidateOriginDevice == nil || !e.deps.ValidateOriginDevice(ctx, userID, o.OriginDeviceID) {
+			o.OriginDeviceID = ""
+		}
 	}
 	o.WorkspaceRoot = strings.TrimSpace(o.WorkspaceRoot)
 	title := o.Title
@@ -140,6 +149,9 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	}
 	if o.DeviceTarget != "" {
 		metadata["deviceTarget"] = o.DeviceTarget
+	}
+	if o.OriginDeviceID != "" {
+		metadata["originDeviceId"] = o.OriginDeviceID
 	}
 	if resume := buildResumeEnvelope(message, o); resume != nil {
 		metadata["resume"] = resume
@@ -189,7 +201,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	turnCtx, turnCancel := context.WithCancelCause(runCtx)
 	r := &Run{
 		ID: runID, AgentID: agentID, Title: title, UserID: userID, TriggerType: o.TriggerType, TriggerSource: o.TriggerSource,
-		ConversationID: o.ConversationID, DeviceTarget: o.DeviceTarget, WorkspaceRoot: o.WorkspaceRoot,
+		ConversationID: o.ConversationID, DeviceTarget: o.DeviceTarget, OriginDeviceID: o.OriginDeviceID, WorkspaceRoot: o.WorkspaceRoot,
 		VoiceSessionID: o.VoiceSessionID, SessionBinding: o.SessionBinding, LatencyPriority: o.LatencyPriority,
 		Request: request, DeliveryScopeID: scope, Delivery: delivery, Options: o, SubagentDepth: max(0, o.SubagentDepth),
 		BackgroundEligible: backgroundEligible(o.TriggerType, o.TriggerSource, o.MemoryAudience), Public: o.Public,
