@@ -39,7 +39,17 @@ jobs:
         run: |
           git fetch origin main beta --tags --force
           git checkout main
-          git merge --no-ff origin/beta -m "chore(release): promote beta to main [skip ci]"
+          if ! git merge --no-ff origin/beta -m "chore(release): promote beta to main [skip ci]"; then
+            unmerged="$(git diff --name-only --diff-filter=U)"
+            if [ -n "$unmerged" ] && ! echo "$unmerged" | grep -vq '^public/'; then
+              git checkout --theirs -- public
+              git add public
+              git commit -m "chore(release): promote beta to main [skip ci]"
+            else
+              echo "Merge conflict outside public/: $unmerged" >&2
+              exit 1
+            fi
+          fi
           git push origin HEAD:main
 
       - name: Set up Go
