@@ -47,7 +47,9 @@ type ManagerOptions struct {
 	WorkspaceRoot func(ctx context.Context, userKey string) (string, error)
 	// EmitStatus sends computer:status to the user's clients.
 	EmitStatus func(userKey string, status any)
-	Env        Env
+	// OnLeaseChange runs when a user's control leases change.
+	OnLeaseChange func(userKey string)
+	Env           Env
 }
 
 // Lease is who controls a computer: an agent run, the user or Teach Mode.
@@ -116,95 +118,158 @@ func (m *Manager) Settings() *omap {
 	return out
 }
 
-// ComputerProvider is the user's default computer: local when they chose it
-// and the desktop companion exists on this server, else cloud.
-func (m *Manager) ComputerProvider(key string) string {
+// DefaultTarget is the user's default computer target ("cloud", "local", or "local:<deviceId>").
+func (m *Manager) DefaultTarget(key string) Target {
 	m.mu.Lock()
 	cached, ok := m.modes[key]
 	m.mu.Unlock()
+	target := Target{Provider: ProviderCloud}
 	if ok {
-		return cached
-	}
-	provider := ProviderCloud
-	if m.o.DB != nil && m.local != nil {
+		if t, err := ParseTarget(cached); err == nil && !t.IsZero() {
+			target = t
+		}
+	} else if m.o.DB != nil && m.local != nil {
 		var stored string
 		_ = m.o.DB.R.QueryRow(`SELECT value FROM user_settings WHERE user_id = ? AND key = 'computer_provider'`, key).Scan(&stored)
-		if stored == ProviderLocal {
-			provider = ProviderLocal
+		if t, err := ParseTarget(stored); err == nil && t.IsLocal() {
+			target = t
+		}
+		m.mu.Lock()
+		m.modes[key] = target.String()
+		m.mu.Unlock()
+	}
+	if target.IsLocal() && target.DeviceID != "" && m.local != nil && m.local.Registry != nil {
+		if d := m.local.Registry.Device(context.Background(), userID(key), target.DeviceID); d == nil || d.RevokedAt != nil {
+			return Target{Provider: ProviderCloud}
 		}
 	}
+	return target
+}
+
+// ClearDefaultIfDevice resets the user's default computer to cloud if it was pinned to deviceID.
+func (m *Manager) ClearDefaultIfDevice(ctx context.Context, key, deviceID string) {
+	deviceID = strings.TrimSpace(deviceID)
+	if deviceID == "" {
+		return
+	}
 	m.mu.Lock()
-	m.modes[key] = provider
+	cached := m.modes[key]
 	m.mu.Unlock()
-	return provider
+	pinned := ProviderLocal + ":" + deviceID
+	needsReset := cached == pinned
+	if !needsReset && m.o.DB != nil {
+		var stored string
+		_ = m.o.DB.R.QueryRowContext(ctx, `SELECT value FROM user_settings WHERE user_id = ? AND key = 'computer_provider'`, key).Scan(&stored)
+		needsReset = stored == pinned
+	}
+	if !needsReset {
+		return
+	}
+	if m.o.DB != nil {
+		_, _ = m.o.DB.W.ExecContext(ctx, `INSERT INTO user_settings (user_id, key, value) VALUES (?, 'computer_provider', ?)
+       ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value`, key, ProviderCloud)
+	}
+	m.mu.Lock()
+	m.modes[key] = ProviderCloud
+	m.mu.Unlock()
+	m.emit(key)
+	m.notifyLeaseChange(key)
+}
+
+// ComputerProvider is the user's default computer: local when they chose it
+// and the desktop companion exists on this server, else cloud.
+func (m *Manager) ComputerProvider(key string) string {
+	return m.DefaultTarget(key).Provider
 }
 
 func localUnavailable() error {
 	return &CodedError{Message: "Local computer control is unavailable on this server.", Code: "LOCAL_COMPUTER_UNAVAILABLE", Status: 503}
 }
 
-// ResolveProvider validates an explicit device target.
-func (m *Manager) ResolveProvider(key, override string) (string, error) {
-	switch strings.ToLower(strings.TrimSpace(override)) {
-	case "":
-		return m.ComputerProvider(key), nil
-	case ProviderCloud:
-		return ProviderCloud, nil
-	case ProviderLocal:
-		if m.local == nil {
-			return "", localUnavailable()
-		}
-		return ProviderLocal, nil
+// ResolveTarget parses and validates a computer target, falling back to the user's default when empty.
+func (m *Manager) ResolveTarget(key, override string) (Target, error) {
+	t, err := ParseTarget(override)
+	if err != nil {
+		return Target{}, err
 	}
-	return "", &CodedError{Message: "Computer provider must be cloud or local.", Status: 400}
+	if t.IsZero() {
+		t = m.DefaultTarget(key)
+	}
+	if t.IsLocal() && m.local == nil {
+		return Target{}, localUnavailable()
+	}
+	return t, nil
+}
+
+// ResolveProvider validates an explicit device target and returns its provider ("cloud" or "local").
+func (m *Manager) ResolveProvider(key, override string) (string, error) {
+	t, err := m.ResolveTarget(key, override)
+	if err != nil {
+		return "", err
+	}
+	return t.Provider, nil
 }
 
 // computerFor is the computer a request goes to.
-func (m *Manager) computerFor(key, deviceTarget string) (computer, string, error) {
-	provider, err := m.ResolveProvider(key, deviceTarget)
+func (m *Manager) computerFor(key, deviceTarget string) (computer, Target, error) {
+	t, err := m.ResolveTarget(key, deviceTarget)
 	if err != nil {
-		return nil, "", err
+		return nil, Target{}, err
 	}
-	if provider == ProviderLocal {
-		return m.local, provider, nil
+	if t.IsLocal() {
+		return m.local.On(t.DeviceID), t, nil
 	}
 	if m.cloud == nil {
-		return nil, provider, unavailable()
+		return nil, t, unavailable()
 	}
-	return m.cloud, provider, nil
+	return m.cloud, t, nil
 }
 
-// SetComputerProvider stores the user's default computer.
+// SetComputerProvider stores the user's default computer ("cloud", "local", or "local:<deviceId>").
 func (m *Manager) SetComputerProvider(ctx context.Context, key, provider string) (*omap, error) {
-	normalized := strings.ToLower(strings.TrimSpace(provider))
-	if normalized != ProviderCloud && normalized != ProviderLocal {
-		return nil, &CodedError{Message: "Computer provider must be cloud or local.", Status: 400}
+	t, err := ParseTarget(provider)
+	if err != nil || t.IsZero() {
+		return nil, &CodedError{Message: "Computer provider must be cloud, local, or local:<deviceId>.", Code: "INVALID_DEVICE_TARGET", Status: 400}
 	}
-	if normalized == ProviderLocal && m.local == nil {
+	if t.IsLocal() && m.local == nil {
 		return nil, localUnavailable()
 	}
-	for _, p := range []string{ProviderCloud, ProviderLocal} {
-		if lease := m.ControlLease(key, p); lease != nil && (lease.OwnerType == "agent" || lease.OwnerType == "teach") {
+	if t.IsLocal() && t.DeviceID != "" && m.local != nil && m.local.Registry != nil {
+		d := m.local.Registry.Device(ctx, userID(key), t.DeviceID)
+		if d == nil {
+			return nil, &CodedError{Message: fmt.Sprintf("Device %q was not found.", t.DeviceID), Code: "DEVICE_NOT_FOUND", Status: 404}
+		}
+		if d.RevokedAt != nil {
+			return nil, &CodedError{Message: fmt.Sprintf("%s has been revoked.", d.Label), Code: "DEVICE_REVOKED", Status: 403}
+		}
+	}
+	for _, lease := range m.ActiveLeases(key) {
+		if lease.OwnerType == "agent" || lease.OwnerType == "teach" {
 			return nil, &CodedError{Message: fmt.Sprintf("Cannot switch computers while %s control is active on the %s.", lease.OwnerType, strings.ToLower(computerLabel(lease.Provider))), Code: "COMPUTER_PROVIDER_IN_USE", Status: 409}
 		}
 	}
+	canonical := t.String()
 	if m.o.DB != nil {
 		if _, err := m.o.DB.W.ExecContext(ctx, `INSERT INTO user_settings (user_id, key, value) VALUES (?, 'computer_provider', ?)
-       ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value`, key, normalized); err != nil {
+       ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value`, key, canonical); err != nil {
 			return nil, err
 		}
 	}
+	if t.IsLocal() && t.DeviceID != "" && m.local != nil && m.local.Registry != nil {
+		_ = m.local.Registry.SetSelectedDeviceID(ctx, userID(key), t.DeviceID)
+	}
 	m.mu.Lock()
-	m.modes[key] = normalized
+	m.modes[key] = canonical
 	m.mu.Unlock()
 	m.ReleaseControl(key, "", "")
 	m.RevokeDisplaySessions(key)
 	m.emit(key)
+	m.notifyLeaseChange(key)
 	return m.Status(key, "")
 }
 
 func computerLabel(provider string) string {
-	if provider == ProviderLocal {
+	if provider == ProviderLocal || strings.HasPrefix(provider, ProviderLocal+":") {
 		return "Local computer"
 	}
 	return "Cloud computer"
@@ -222,10 +287,16 @@ func (m *Manager) emit(key string) {
 	}
 }
 
-func (m *Manager) statusOf(key, provider string) *omap {
-	c := m.cloud
-	if provider == ProviderLocal {
-		c = m.local
+func (m *Manager) notifyLeaseChange(key string) {
+	if key != "" && m.o.OnLeaseChange != nil {
+		m.o.OnLeaseChange(key)
+	}
+}
+
+func (m *Manager) statusOf(key string, t Target) *omap {
+	var c computer = m.cloud
+	if t.IsLocal() {
+		c = m.local.On(t.DeviceID)
 	}
 	if c == nil {
 		return obj("state", StateStopped, "capabilities", []string{}, "readiness", nil)
@@ -235,12 +306,12 @@ func (m *Manager) statusOf(key, provider string) *omap {
 
 // Status is the user's computer as clients see it.
 func (m *Manager) Status(key, deviceTarget string) (*omap, error) {
-	provider, err := m.ResolveProvider(key, deviceTarget)
+	t, err := m.ResolveTarget(key, deviceTarget)
 	if err != nil {
 		return nil, err
 	}
-	status := m.statusOf(key, provider).Clone()
-	lease := m.ControlLease(key, provider)
+	status := m.statusOf(key, t).Clone()
+	lease := m.ControlLease(key, t.String())
 	state := status.String("state")
 	if state == StateReady && lease != nil {
 		switch lease.OwnerType {
@@ -256,9 +327,12 @@ func (m *Manager) Status(key, deviceTarget string) (*omap, error) {
 	if lease != nil {
 		control = obj("ownerType", lease.OwnerType, "ownerId", lease.OwnerID, "ownerIds", append([]string{}, lease.OwnerIDs...), "provider", lease.Provider, "expiresAt", lease.ExpiresAt.UnixMilli())
 	}
+	def := m.DefaultTarget(key)
 	return status.
-		Set("provider", provider).
-		Set("defaultProvider", m.ComputerProvider(key)).
+		Set("provider", t.Provider).
+		Set("deviceTarget", t.String()).
+		Set("defaultProvider", def.Provider).
+		Set("defaultTarget", def.String()).
 		Set("providers", obj("cloud", obj("available", true), "local", obj("available", m.local != nil, "connected", m.local != nil && m.local.connected(key)))).
 		Set("state", state).
 		Set("control", control), nil
@@ -266,21 +340,21 @@ func (m *Manager) Status(key, deviceTarget string) (*omap, error) {
 
 // CapabilitySnapshot is what the agent's computer offers right now.
 func (m *Manager) CapabilitySnapshot(key, deviceTarget string) (*omap, error) {
-	provider, err := m.ResolveProvider(key, deviceTarget)
+	t, err := m.ResolveTarget(key, deviceTarget)
 	if err != nil {
 		return nil, err
 	}
-	computer := m.statusOf(key, provider)
+	compStatus := m.statusOf(key, t)
 	active := "cloud-computer"
-	c := m.cloud
-	if provider == ProviderLocal {
-		active, c = "local-computer", m.local
+	var c computer = m.cloud
+	if t.IsLocal() {
+		active, c = "local-computer", m.local.On(t.DeviceID)
 	}
 	tracked := c != nil && c.Tracked(key)
 	return obj(
-		"computer", computer,
+		"computer", compStatus,
 		"browser", obj("activeBackend", active, "vmInitialized", tracked),
-		"desktop", computer,
+		"desktop", compStatus,
 		"android", obj("initialized", false, "status", nil),
 	), nil
 }
@@ -366,11 +440,11 @@ func (m *Manager) Start(ctx context.Context, key, deviceTarget string) (*omap, e
 }
 
 func (m *Manager) queueStartup(key, deviceTarget string) {
-	c, provider, err := m.computerFor(key, deviceTarget)
+	c, t, err := m.computerFor(key, deviceTarget)
 	if err != nil {
 		return
 	}
-	jobKey := key + ":" + provider
+	jobKey := key + ":" + t.String()
 	m.mu.Lock()
 	if _, running := m.startups[jobKey]; running {
 		m.mu.Unlock()
@@ -571,15 +645,15 @@ func randomToken() string {
 
 // CreateDisplaySession hands out a short-lived token for the noVNC viewer.
 func (m *Manager) CreateDisplaySession(key, deviceTarget string) (*omap, error) {
-	provider, err := m.ResolveProvider(key, deviceTarget)
+	t, err := m.ResolveTarget(key, deviceTarget)
 	if err != nil {
 		return nil, err
 	}
-	if provider == ProviderLocal {
-		if !m.local.connected(key) {
+	if t.IsLocal() {
+		if !m.local.On(t.DeviceID).connected(key) {
 			return nil, &CodedError{Message: "This device is not connected to NeoAgent.", Code: "LOCAL_COMPUTER_NOT_CONNECTED", Status: 409}
 		}
-		return obj("provider", ProviderLocal, "local", true, "viewUrl", nil, "viewOnly", false), nil
+		return obj("provider", ProviderLocal, "deviceTarget", t.String(), "local", true, "viewUrl", nil, "viewOnly", false), nil
 	}
 	if _, ok := m.DisplayTarget(key); !ok {
 		return nil, &CodedError{Message: "Cloud computer display is not running.", Code: "COMPUTER_DISPLAY_UNAVAILABLE", Status: 409}
@@ -681,31 +755,58 @@ func (m *Manager) purgeDisplaysLocked() {
 	}
 }
 
-func leaseKey(key, provider string) string { return key + ":" + provider }
+func leaseKey(key, canonicalTarget string) string { return key + ":" + canonicalTarget }
 
-func (m *Manager) leaseProvider(key, provider string) string {
-	if provider == ProviderLocal || provider == ProviderCloud {
-		return provider
+func (m *Manager) leaseTarget(key, target string) string {
+	if t, err := ParseTarget(target); err == nil && !t.IsZero() {
+		return t.String()
 	}
-	return m.ComputerProvider(key)
+	return m.DefaultTarget(key).String()
+}
+
+// ActiveLeases returns a snapshot of all live control leases for the user,
+// keyed by canonical target ("cloud", "local", or "local:<deviceId>").
+func (m *Manager) ActiveLeases(key string) map[string]*Lease {
+	prefix := key + ":"
+	now := time.Now()
+	out := map[string]*Lease{}
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	for k, lease := range m.leases {
+		if !strings.HasPrefix(k, prefix) {
+			continue
+		}
+		target := strings.TrimPrefix(k, prefix)
+		if !lease.ExpiresAt.After(now) {
+			delete(m.leases, k)
+			if target == ProviderCloud {
+				m.revokeDisplaysLocked(key)
+			}
+			continue
+		}
+		copied := *lease
+		copied.OwnerIDs = append([]string{}, lease.OwnerIDs...)
+		out[target] = &copied
+	}
+	return out
 }
 
 // AcquireControl gives the computer to an owner. An agent may take over from
 // the user; anything else conflicts with a different owner type.
 func (m *Manager) AcquireControl(key, ownerType, ownerID, provider string) (*omap, error) {
-	provider = m.leaseProvider(key, provider)
+	target := m.leaseTarget(key, provider)
 	ownerType = strings.TrimSpace(ownerType)
 	ownerID = strings.TrimSpace(ownerID)
 	if (ownerType != "agent" && ownerType != "user" && ownerType != "teach") || ownerID == "" {
 		return nil, errors.New("A valid computer control owner is required.")
 	}
-	existing := m.ControlLease(key, provider)
+	existing := m.ControlLease(key, target)
 	agentOverUser := existing != nil && ownerType == "agent" && existing.OwnerType == "user"
 	if existing != nil && existing.OwnerType != ownerType && !agentOverUser {
-		return nil, &CodedError{Message: fmt.Sprintf("%s is controlled by %s.", computerLabel(provider), existing.OwnerType), Code: "COMPUTER_CONTROL_CONFLICT", Status: 409}
+		return nil, &CodedError{Message: fmt.Sprintf("%s is controlled by %s.", computerLabel(target), existing.OwnerType), Code: "COMPUTER_CONTROL_CONFLICT", Status: 409}
 	}
 	if existing != nil && existing.OwnerType != "agent" && existing.OwnerID != ownerID && !agentOverUser {
-		return nil, &CodedError{Message: fmt.Sprintf("%s is controlled by %s.", computerLabel(provider), existing.OwnerType), Code: "COMPUTER_CONTROL_CONFLICT", Status: 409}
+		return nil, &CodedError{Message: fmt.Sprintf("%s is controlled by %s.", computerLabel(target), existing.OwnerType), Code: "COMPUTER_CONTROL_CONFLICT", Status: 409}
 	}
 	sameType := existing != nil && existing.OwnerType == ownerType
 	var ids []string
@@ -717,32 +818,33 @@ func (m *Manager) AcquireControl(key, ownerType, ownerID, provider string) (*oma
 		}
 	}
 	ids = append(ids, ownerID)
-	lease := &Lease{OwnerType: ownerType, OwnerID: ownerID, OwnerIDs: ids, Provider: provider, ExpiresAt: time.Now().Add(controlLeaseTTL)}
+	lease := &Lease{OwnerType: ownerType, OwnerID: ownerID, OwnerIDs: ids, Provider: target, ExpiresAt: time.Now().Add(controlLeaseTTL)}
 	m.mu.Lock()
-	if !sameType && provider == ProviderCloud {
+	if !sameType && target == ProviderCloud {
 		m.revokeDisplaysLocked(key)
 	}
-	m.leases[leaseKey(key, provider)] = lease
+	m.leases[leaseKey(key, target)] = lease
 	m.mu.Unlock()
-	if existing == nil || existing.OwnerType != ownerType {
+	if existing == nil || existing.OwnerType != ownerType || existing.OwnerID != ownerID {
 		m.emit(key)
+		m.notifyLeaseChange(key)
 	}
-	return obj("ownerType", ownerType, "ownerId", ownerID, "ownerIds", append([]string{}, ids...), "provider", provider, "expiresAt", isoTime(lease.ExpiresAt)), nil
+	return obj("ownerType", ownerType, "ownerId", ownerID, "ownerIds", append([]string{}, ids...), "provider", target, "expiresAt", isoTime(lease.ExpiresAt)), nil
 }
 
 // ControlLease is the live lease of the user's computer, or nil.
 func (m *Manager) ControlLease(key, provider string) *Lease {
-	provider = m.leaseProvider(key, provider)
+	target := m.leaseTarget(key, provider)
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	k := leaseKey(key, provider)
+	k := leaseKey(key, target)
 	lease := m.leases[k]
 	if lease == nil {
 		return nil
 	}
 	if !lease.ExpiresAt.After(time.Now()) {
 		delete(m.leases, k)
-		if provider == ProviderCloud {
+		if target == ProviderCloud {
 			m.revokeDisplaysLocked(key)
 		}
 		return nil
@@ -753,23 +855,30 @@ func (m *Manager) ControlLease(key, provider string) *Lease {
 }
 
 // ReleaseControl frees the computer: all owners when ownerID is empty, or one.
-// An empty provider releases both computers.
+// An empty provider releases all of the user's leases.
 func (m *Manager) ReleaseControl(key, ownerID, provider string) bool {
-	providers := []string{ProviderCloud, ProviderLocal}
-	if provider != "" {
-		providers = []string{m.leaseProvider(key, provider)}
-	}
+	prefix := key + ":"
+	var keys []string
 	released := false
 	m.mu.Lock()
-	for _, p := range providers {
-		k := leaseKey(key, p)
+	if provider != "" {
+		keys = []string{leaseKey(key, m.leaseTarget(key, provider))}
+	} else {
+		for k := range m.leases {
+			if strings.HasPrefix(k, prefix) {
+				keys = append(keys, k)
+			}
+		}
+	}
+	for _, k := range keys {
 		lease := m.leases[k]
 		if lease == nil {
 			continue
 		}
+		target := strings.TrimPrefix(k, prefix)
 		if ownerID == "" {
 			delete(m.leases, k)
-			if p == ProviderCloud {
+			if target == ProviderCloud {
 				m.revokeDisplaysLocked(key)
 			}
 			released = true
@@ -790,7 +899,7 @@ func (m *Manager) ReleaseControl(key, ownerID, provider string) bool {
 		released = true
 		if len(rest) == 0 {
 			delete(m.leases, k)
-			if p == ProviderCloud {
+			if target == ProviderCloud {
 				m.revokeDisplaysLocked(key)
 			}
 			continue
@@ -801,8 +910,54 @@ func (m *Manager) ReleaseControl(key, ownerID, provider string) bool {
 	m.mu.Unlock()
 	if released {
 		m.emit(key)
+		m.notifyLeaseChange(key)
 	}
 	return released
+}
+
+// ReleaseOwner frees every lease held by ownerID across all targets and users
+// (for example, when an agent run ends).
+func (m *Manager) ReleaseOwner(ownerID string) bool {
+	ownerID = strings.TrimSpace(ownerID)
+	if ownerID == "" {
+		return false
+	}
+	affected := map[string]bool{}
+	m.mu.Lock()
+	for k, lease := range m.leases {
+		if lease == nil {
+			continue
+		}
+		var rest []string
+		found := false
+		for _, id := range lease.OwnerIDs {
+			if id == ownerID {
+				found = true
+			} else {
+				rest = append(rest, id)
+			}
+		}
+		if !found {
+			continue
+		}
+		userKey, target, _ := strings.Cut(k, ":")
+		affected[userKey] = true
+		if len(rest) == 0 {
+			delete(m.leases, k)
+			if target == ProviderCloud {
+				m.revokeDisplaysLocked(userKey)
+			}
+			continue
+		}
+		lease.OwnerIDs = rest
+		lease.OwnerID = rest[len(rest)-1]
+	}
+	m.mu.Unlock()
+	for userKey := range affected {
+		m.emit(userKey)
+		m.notifyLeaseChange(userKey)
+	}
+	return len(affected) > 0
 }
 
 // Shutdown stops every computer.

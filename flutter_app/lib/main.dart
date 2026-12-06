@@ -23,6 +23,7 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
+        NeoBootSplash,
         NeoSidebarButton,
         NeoAuthQrPlate,
         NeoAuthBackdrop,
@@ -38,6 +39,7 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoCredentialFields,
         NeoCredentialField,
         NeoForgotPasswordDialog,
+        NeoHomeBanner,
         NeoQrPolling,
         NeoSettingsCard,
         NeoSettingsGroup,
@@ -88,7 +90,6 @@ import 'src/live_voice_player.dart';
 import 'src/voice_work_clicks.dart';
 import 'src/local_backend_installer.dart';
 import 'src/local_runtime_manager.dart';
-import 'src/loading/app_splash.dart';
 import 'src/loading/page_skeletons.dart';
 import 'src/mascot/mascot_mood.dart';
 import 'src/mascot/neo_mascot.dart';

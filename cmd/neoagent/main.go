@@ -12,12 +12,14 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/manager"
 	"github.com/NeoLabs-Systems/neoagent/internal/wiring"
+	"github.com/NeoLabs-Systems/neolabs-go/runtimecfg"
 )
 
 func main() {
+	runtimecfg.HardenProcess()
 	args := os.Args[1:]
 	if len(args) > 0 && (args[0] == "serve" || (args[0] == "start" && len(args) > 1 && args[1] == "--foreground")) {
-		log := slog.New(slog.NewTextHandler(os.Stderr, nil))
+		log := runtimecfg.NewLogger("text", "info", os.Stderr)
 		if err := serve(log); err != nil {
 			log.Error("neoagent stopped", "error", err)
 			os.Exit(1)

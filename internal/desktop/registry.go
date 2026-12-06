@@ -470,6 +470,10 @@ func (r *Registry) TouchConnection(ctx context.Context, userID int64, deviceID s
        WHERE user_id = ? AND device_id = ?`, label, paused, status, len(displays), active, safeJSON(perms), safeJSON(caps), safeJSON(metadata), userID, deviceID)
 	if err != nil {
 		r.log.Warn("Failed to record desktop companion state", "error", err)
+		return
+	}
+	if (paused == 1) != existing.Paused || label != existing.Label {
+		r.notify(userID)
 	}
 }
 
@@ -500,6 +504,12 @@ func (r *Registry) IsConnected(userID int64) bool {
 		}
 	}
 	return false
+}
+
+// IsDeviceConnected reports whether a specific companion device has an open connection.
+func (r *Registry) IsDeviceConnected(userID int64, deviceID string) bool {
+	c := r.connection(userID, strings.TrimSpace(deviceID))
+	return c != nil && c.Open()
 }
 
 func (r *Registry) connection(userID int64, deviceID string) *Connection {
@@ -539,36 +549,82 @@ func (r *Registry) SetSelectedDeviceID(ctx context.Context, userID int64, device
 	return err
 }
 
-// ResolveDevice picks the device a command goes to: the named one, the only
-// online one, or the selected one.
+// ResolveDevice picks the device a command goes to in priority order:
+// explicit id -> run origin device (from ctx) -> only online device -> saved selection -> DEVICE_SELECTION_REQUIRED.
+// Paused, offline, revoked, or unknown devices fail immediately with typed errors.
 func (r *Registry) ResolveDevice(ctx context.Context, userID int64, deviceID string) (*Device, error) {
+	all := r.ListDevices(ctx, userID)
+	if explicit := strings.TrimSpace(deviceID); explicit != "" {
+		for i := range all {
+			if all[i].DeviceID == explicit {
+				d := all[i]
+				if d.RevokedAt != nil {
+					return nil, DeviceRevoked(&d)
+				}
+				if !d.Online || !r.IsDeviceConnected(userID, d.DeviceID) {
+					return nil, DeviceOffline(&d)
+				}
+				if d.Paused {
+					return nil, DevicePaused(&d)
+				}
+				return &d, nil
+			}
+		}
+		return nil, DeviceNotFound(explicit)
+	}
+
 	var online []Device
-	for _, d := range r.ListDevices(ctx, userID) {
-		if d.Online && d.RevokedAt == nil {
+	for _, d := range all {
+		if d.Online && d.RevokedAt == nil && r.IsDeviceConnected(userID, d.DeviceID) {
 			online = append(online, d)
 		}
 	}
-	if explicit := strings.TrimSpace(deviceID); explicit != "" {
+
+	origin := OriginDeviceFromContext(ctx)
+	if origin != "" {
 		for i := range online {
-			if online[i].DeviceID == explicit {
+			if online[i].DeviceID == origin {
+				if online[i].Paused {
+					return nil, DevicePaused(&online[i])
+				}
 				return &online[i], nil
 			}
 		}
-		return nil, Unavailable("")
 	}
+
 	if len(online) == 1 {
+		if online[0].Paused {
+			return nil, DevicePaused(&online[0])
+		}
 		return &online[0], nil
 	}
-	if saved := r.SelectedDeviceID(ctx, userID); saved != "" {
+
+	saved := r.SelectedDeviceID(ctx, userID)
+	if saved != "" {
 		for i := range online {
 			if online[i].DeviceID == saved {
+				if online[i].Paused {
+					return nil, DevicePaused(&online[i])
+				}
 				return &online[i], nil
 			}
 		}
 	}
+
 	if len(online) == 0 {
+		for _, candidate := range []string{origin, saved} {
+			if candidate == "" {
+				continue
+			}
+			for i := range all {
+				if all[i].DeviceID == candidate && all[i].RevokedAt == nil {
+					return nil, DeviceOffline(&all[i])
+				}
+			}
+		}
 		return nil, Unavailable("")
 	}
+
 	type choice struct {
 		DeviceID string  `json:"deviceId"`
 		Label    string  `json:"label"`
@@ -579,7 +635,12 @@ func (r *Registry) ResolveDevice(ctx context.Context, userID int64, deviceID str
 	for _, d := range online {
 		devices = append(devices, choice{d.DeviceID, d.Label, d.Hostname, d.Platform})
 	}
-	return nil, &Error{Message: "Multiple desktop companions are online. Select a device first.", Code: "DESKTOP_COMPANION_SELECTION_REQUIRED", Details: map[string]any{"devices": devices}}
+	return nil, &Error{
+		Message: "Multiple desktop companions are online. Select a device first.",
+		Code:    "DEVICE_SELECTION_REQUIRED",
+		Status:  409,
+		Details: map[string]any{"devices": devices},
+	}
 }
 
 // Dispatch sends a command to the user's device and returns its result with
@@ -591,7 +652,7 @@ func (r *Registry) Dispatch(ctx context.Context, userID int64, deviceID, command
 	}
 	c := r.connection(userID, device.DeviceID)
 	if c == nil || !c.Open() {
-		return nil, Unavailable("")
+		return nil, DeviceOffline(device)
 	}
 	result, err := c.Send(ctx, command, payload, timeout)
 	if err != nil {
@@ -669,12 +730,16 @@ func (s Status) Selected() *Device {
 // Pause pauses or resumes agent control on a device.
 func (r *Registry) Pause(ctx context.Context, userID int64, deviceID string, paused bool) (*jsonobj.Object, error) {
 	deviceID = strings.TrimSpace(deviceID)
-	if deviceID == "" || r.Device(ctx, userID, deviceID) == nil {
-		return nil, Unavailable("")
+	existing := r.Device(ctx, userID, deviceID)
+	if deviceID == "" || existing == nil {
+		return nil, DeviceNotFound(deviceID)
+	}
+	if existing.RevokedAt != nil {
+		return nil, DeviceRevoked(existing)
 	}
 	c := r.connection(userID, deviceID)
 	if c == nil || !c.Open() {
-		return nil, Unavailable("")
+		return nil, DeviceOffline(existing)
 	}
 	result, err := c.Send(ctx, CmdPauseControl, map[string]any{"paused": paused}, 0)
 	if err != nil {
@@ -687,22 +752,49 @@ func (r *Registry) Pause(ctx context.Context, userID int64, deviceID string, pau
 			p = 1
 		}
 		_, _ = r.db.W.ExecContext(ctx, `UPDATE desktop_companion_devices SET paused = ?, updated_at = datetime('now') WHERE user_id = ? AND device_id = ?`, p, userID, deviceID)
+		r.notify(userID)
 	}
 	return result.Clone().Set("success", success).Set("deviceId", deviceID).Set("paused", paused), nil
+}
+
+// Rename updates a device's display label.
+func (r *Registry) Rename(ctx context.Context, userID int64, deviceID, label string) (*Device, error) {
+	deviceID = strings.TrimSpace(deviceID)
+	label = strings.TrimSpace(label)
+	if label == "" {
+		return nil, &Error{Message: "Device label is required.", Code: "INVALID_DEVICE_LABEL", Status: 400}
+	}
+	existing := r.Device(ctx, userID, deviceID)
+	if deviceID == "" || existing == nil {
+		return nil, DeviceNotFound(deviceID)
+	}
+	if existing.RevokedAt != nil {
+		return nil, DeviceRevoked(existing)
+	}
+	if _, err := r.db.W.ExecContext(ctx, `UPDATE desktop_companion_devices SET label = ?, updated_at = datetime('now') WHERE user_id = ? AND device_id = ?`, label, userID, deviceID); err != nil {
+		return nil, err
+	}
+	r.notify(userID)
+	return r.Device(ctx, userID, deviceID), nil
 }
 
 // Revoke disconnects a device until Companion Mode is re-enabled on it.
 func (r *Registry) Revoke(ctx context.Context, userID int64, deviceID string) error {
 	deviceID = strings.TrimSpace(deviceID)
 	existing := r.Device(ctx, userID, deviceID)
-	if deviceID == "" || existing == nil || existing.RevokedAt != nil {
-		return Unavailable("")
+	if deviceID == "" || existing == nil {
+		return DeviceNotFound(deviceID)
+	}
+	if existing.RevokedAt != nil {
+		return DeviceRevoked(existing)
 	}
 	if _, err := r.db.W.ExecContext(ctx, `UPDATE desktop_companion_devices SET revoked_at = datetime('now'), status = 'revoked', updated_at = datetime('now') WHERE user_id = ? AND device_id = ?`, userID, deviceID); err != nil {
 		return err
 	}
 	if c := r.connection(userID, deviceID); c != nil {
 		c.Close("desktop device revoked")
+	} else {
+		r.notify(userID)
 	}
 	return nil
 }

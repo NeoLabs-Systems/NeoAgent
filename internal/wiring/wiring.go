@@ -92,6 +92,8 @@ type Deps struct {
 	// error envelope (authapi.API.Account); export and deletion are added to
 	// it here.
 	Account account.Handlers
+	// AuthAPI exposes admin user provisioning, password reset, and login-link handlers.
+	AuthAPI *authapi.API
 	// Telemetry reports anonymous product counts to NeoAnalytics; nil reports
 	// nothing (the CLI commands that do not serve).
 	Telemetry *telemetry.Telemetry
@@ -289,7 +291,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	sharedAdm := sharedAdmin{store: sharedStore, shared: app.shared}
 
 	tlSvc := &timeline.Service{DB: d.DB}
-	taskMessaging := &taskMessagingAdapter{mgr: msgMgr, db: d.DB, shared: sharedStore, integrations: intMgr}
+	taskMessaging := &taskMessagingAdapter{mgr: msgMgr, db: d.DB, engine: link, shared: sharedStore, integrations: intMgr}
 	taskRt = tasks.New(tasks.Config{
 		DB:           d.DB,
 		Box:          localBox,
@@ -406,6 +408,9 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			Updates:          adminUpdates(d.Cfg),
 			MarkSetupSection: func(section string) error { return setupapi.MarkSectionComplete(section, os.Getenv, envStore.Persist) },
 			DeleteUser:       accountAPI.AdminDelete(),
+			CreateUser:       d.AuthAPI.AdminCreateUser(),
+			ResetPassword:    d.AuthAPI.AdminResetPassword(),
+			CreateLoginLink:  d.AuthAPI.AdminCreateLoginLink(),
 			HealthCheck: func(ctx context.Context, uid int64) (any, error) {
 				return adminHealth{
 					db: d.DB, version: d.Version, dataDir: d.Cfg.Paths.DataDir, computer: app.computer, agents: agents,

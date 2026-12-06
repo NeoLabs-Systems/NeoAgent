@@ -114,12 +114,17 @@ type PromptContext struct {
 	// IncludeRuntimeDetails adds host details; public audiences never get them.
 	IncludeRuntimeDetails bool
 	// PublicAudience: a public thread gets neither the owner's timezone nor host details.
-	PublicAudience bool
+	PublicAudience          bool
+	MessagingOutput         bool
+	OmitSpeakingPreferences bool
 }
 
 // BehaviorPrompt is the agent's own instructions, split into the cacheable and
 // the changing part.
-type BehaviorPrompt struct{ Stable, Dynamic []string }
+type BehaviorPrompt struct {
+	Stable, Dynamic []string
+	Persona         bool
+}
 
 // PromptSources are the domains the prompt draws on.
 type PromptSources interface {
@@ -259,6 +264,7 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 		userKey(userID), promptKeyPart(c.AgentID, "main"), triggerSource,
 		promptKeyPart(c.MemoryAudience, "owner"), promptKeyPart(c.Source, "none"), promptKeyPart(c.ChatID, "none"),
 		promptKeyPart(c.LatencyProfile, "default"), promptKeyPart(c.DeviceTarget, "none"), promptKeyPart(c.WorkspaceRoot, "default"),
+		strconv.FormatBool(c.PublicAudience), strconv.FormatBool(c.MessagingOutput), strconv.FormatBool(c.OmitSpeakingPreferences),
 	}, ":")
 	now := p.now()
 	extra := c.AdditionalContext != "" || c.IncludeRuntimeDetails
@@ -283,6 +289,11 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 		stable = append(stable, f.Text)
 	}
 	stable = append(stable, behavior.Stable...)
+	if behavior.Persona {
+		persona := prompts.Persona()
+		stable = append(stable, persona.Text)
+		fragments = append(fragments, persona)
+	}
 
 	var timeLine string
 	userZone, hasZone := "", false

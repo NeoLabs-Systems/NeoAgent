@@ -61,16 +61,20 @@ type VMBackend struct {
 	token     string
 	idle      time.Duration
 
-	mu            sync.Mutex
-	lastActivity  map[string]time.Time
-	active        map[string]int
-	caching       map[string]bool
-	shuttingDown  bool
-	stopReaper    chan struct{}
-	reaperRunning bool
-	wg            sync.WaitGroup
+	mu               sync.Mutex
+	lastActivity     map[string]time.Time
+	active           map[string]int
+	caching          map[string]bool
+	preflightSession map[string]*Session
+	shuttingDown     bool
+	stopReaper       chan struct{}
+	reaperRunning    bool
+	wg               sync.WaitGroup
 	// IdleProtected keeps a computer someone is controlling awake.
 	IdleProtected func(key string) bool
+	// PreflightRuntimes lists binaries verified on first connect to each booted
+	// guest session. Nil defaults to DefaultGuestRuntimes; an empty slice skips.
+	PreflightRuntimes []RuntimeSpec
 }
 
 // NewVMBackend creates the backend and starts its idle reaper.
@@ -79,7 +83,8 @@ func NewVMBackend(o BackendOptions) *VMBackend {
 		vm: o.Manager, artifacts: o.Artifacts, env: o.Env,
 		token:        trimmed(o.Env.get("NEOAGENT_VM_GUEST_TOKEN")),
 		lastActivity: map[string]time.Time{}, active: map[string]int{}, caching: map[string]bool{},
-		stopReaper: make(chan struct{}),
+		preflightSession: map[string]*Session{},
+		stopReaper:       make(chan struct{}),
 	}
 	b.idle = o.IdleTimeout
 	if b.idle == 0 {
@@ -211,9 +216,47 @@ func (b *VMBackend) Client(ctx context.Context, key string) (*GuestClient, error
 		b.vm.Fail(key, startErr)
 		return nil, startErr
 	}
+	if err := b.ensurePreflight(ctx, key, session, client); err != nil {
+		b.vm.Fail(key, err)
+		return nil, err
+	}
 	session.MarkReadyIfStarting()
 	b.cacheBootAssets(key, client)
 	return client, nil
+}
+
+func (b *VMBackend) ensurePreflight(ctx context.Context, key string, session *Session, client *GuestClient) error {
+	b.mu.Lock()
+	if b.preflightSession[key] == session {
+		b.mu.Unlock()
+		return nil
+	}
+	specs := b.PreflightRuntimes
+	b.mu.Unlock()
+	if specs == nil {
+		specs = DefaultGuestRuntimes
+	}
+	if len(specs) == 0 {
+		return nil
+	}
+	err := RunRuntimePreflight(ctx, specs, func(ctx context.Context, cmd string) (string, string, int, error) {
+		raw, err := client.Request(ctx, http.MethodPost, "/exec", map[string]any{"command": cmd, "timeout": 30000}, RequestOptions{Timeout: 35 * time.Second, Retries: Retries(0)})
+		if err != nil {
+			return "", "", 1, err
+		}
+		exitCode := 1
+		if raw.Has("exitCode") {
+			exitCode = int(raw.Float("exitCode"))
+		}
+		return raw.String("stdout"), raw.String("stderr"), exitCode, nil
+	})
+	if err != nil {
+		return err
+	}
+	b.mu.Lock()
+	b.preflightSession[key] = session
+	b.mu.Unlock()
+	return nil
 }
 
 // cacheBootAssets shortens the next start; it runs off the request path and a

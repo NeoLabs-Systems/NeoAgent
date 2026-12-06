@@ -62,7 +62,11 @@ func compactSchema(schema any, includeDescriptions bool) any {
 // Telling two similar tools apart is the description's job, so the guidance
 // joins it after the trim and always reaches the model.
 func describeTool(tool Definition) string {
-	parts := []string{CompactText(tool.Description, 320)}
+	desc := CompactText(tool.Description, 320)
+	if tool.FullDescription {
+		desc = strings.TrimSpace(tool.Description)
+	}
+	parts := []string{desc}
 	if len(tool.WhenToUse) > 0 {
 		parts = append(parts, fmt.Sprintf("Use for: %s.", strings.Join(tool.WhenToUse, "; ")))
 	}

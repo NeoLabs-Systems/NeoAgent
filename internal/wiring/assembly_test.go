@@ -22,6 +22,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
+	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
@@ -72,10 +73,14 @@ func assemble(t *testing.T) *App {
 	if err != nil {
 		t.Fatal(err)
 	}
+	users := &accounts.Repo{DB: db}
+	records := &accounts.SessionRecords{DB: db, Store: store, Secret: cfg.SessionSecret}
+	authAPI := &authapi.API{Users: users, Records: records}
 	app, err := Build(ctx, Deps{
 		Cfg: cfg, DB: db, Store: store, Box: box, Version: "test",
-		Users:          &accounts.Repo{DB: db},
-		Records:        &accounts.SessionRecords{DB: db, Store: store, Secret: cfg.SessionSecret},
+		Users:          users,
+		Records:        records,
+		AuthAPI:        authAPI,
 		BindOAuthState: func(*sessionx.Session, string) {},
 		Telemetry:      reporter,
 	})

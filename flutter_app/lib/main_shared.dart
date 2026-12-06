@@ -469,12 +469,19 @@ Color _runPhaseColor(String phase) {
 }
 
 class _RunStatusPanel extends StatelessWidget {
-  const _RunStatusPanel({required this.run, required this.tools});
+  const _RunStatusPanel({
+    required this.run,
+    required this.tools,
+    this.activeDeviceLabel,
+    this.onOpenDevices,
+  });
 
   static const double _timelineViewportHeight = 188;
 
   final ActiveRunState? run;
   final List<ToolEventItem> tools;
+  final String? activeDeviceLabel;
+  final VoidCallback? onOpenDevices;
 
   @override
   Widget build(BuildContext context) {
@@ -557,6 +564,21 @@ class _RunStatusPanel extends StatelessWidget {
                   _MetaPill(label: run!.model, icon: Icons.memory_outlined),
               ],
             ),
+            if (activeDeviceLabel != null &&
+                activeDeviceLabel!.trim().isNotEmpty) ...<Widget>[
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: <Widget>[
+                  _MetaPill(
+                    label: 'Working on ${activeDeviceLabel!.trim()}',
+                    icon: Icons.laptop_mac_outlined,
+                    color: _info,
+                  ),
+                ],
+              ),
+            ],
             if (tools.isNotEmpty) ...<Widget>[
               const SizedBox(height: 14),
               Wrap(
@@ -603,6 +625,7 @@ class _RunStatusPanel extends StatelessWidget {
                   itemBuilder: (context, index) => _ToolEventTimelineRow(
                     tool: tools[index],
                     isLast: index == tools.length - 1,
+                    onOpenDevices: onOpenDevices,
                   ),
                 ),
               ),
@@ -619,10 +642,15 @@ class _RunStatusPanel extends StatelessWidget {
 }
 
 class _ToolEventTimelineRow extends StatelessWidget {
-  const _ToolEventTimelineRow({required this.tool, required this.isLast});
+  const _ToolEventTimelineRow({
+    required this.tool,
+    required this.isLast,
+    this.onOpenDevices,
+  });
 
   final ToolEventItem tool;
   final bool isLast;
+  final VoidCallback? onOpenDevices;
 
   @override
   Widget build(BuildContext context) {
@@ -712,13 +740,51 @@ class _ToolEventTimelineRow extends StatelessWidget {
                             style: TextStyle(fontWeight: FontWeight.w700),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            tool.laneLabel,
-                            style: TextStyle(
-                              color: _textSecondary,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w600,
-                            ),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: <Widget>[
+                              Text(
+                                tool.laneLabel,
+                                style: TextStyle(
+                                  color: _textSecondary,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              if (tool.device != null &&
+                                  tool.device!.label.isNotEmpty)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 7,
+                                    vertical: 2,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: (tool.device!.isCloud
+                                            ? _textSecondary
+                                            : _info)
+                                        .withValues(alpha: 0.12),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(
+                                      color: (tool.device!.isCloud
+                                              ? _textSecondary
+                                              : _info)
+                                          .withValues(alpha: 0.28),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    'on ${tool.device!.label}',
+                                    style: TextStyle(
+                                      color: tool.device!.isCloud
+                                          ? _textSecondary
+                                          : _info,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                            ],
                           ),
                         ],
                       ),
@@ -729,9 +795,33 @@ class _ToolEventTimelineRow extends StatelessWidget {
                 if (tool.summary.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 8),
                   Text(
-                    tool.compactSummary,
-                    style: TextStyle(color: _textSecondary, height: 1.45),
+                    _formatDeviceErrorSummary(tool),
+                    style: TextStyle(
+                      color: tool.status == 'failed' ? _danger : _textSecondary,
+                      height: 1.45,
+                    ),
                   ),
+                  if (tool.status == 'failed' &&
+                      _isDeviceErrorSummary(tool.summary) &&
+                      onOpenDevices != null) ...<Widget>[
+                    const SizedBox(height: 6),
+                    TextButton.icon(
+                      onPressed: onOpenDevices,
+                      style: TextButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        minimumSize: Size.zero,
+                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                      ),
+                      icon: const Icon(Icons.devices_outlined, size: 14),
+                      label: const Text(
+                        'Open Devices',
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
+                  ],
                 ],
               ],
             ),
@@ -739,6 +829,43 @@ class _ToolEventTimelineRow extends StatelessWidget {
         ),
       ],
     );
+  }
+
+  static bool _isDeviceErrorSummary(String text) {
+    final lower = text.toLowerCase();
+    return lower.contains('is offline') ||
+        lower.contains('is paused') ||
+        lower.contains('has been revoked') ||
+        lower.contains('was not found') ||
+        lower.contains('multiple desktop companions') ||
+        lower.contains('is ambiguous');
+  }
+
+  static String _formatDeviceErrorSummary(ToolEventItem tool) {
+    if (tool.status != 'failed' || !_isDeviceErrorSummary(tool.summary)) {
+      return tool.compactSummary;
+    }
+    final match = RegExp(
+      r'\(last seen ([^)]+)\)',
+      caseSensitive: false,
+    ).firstMatch(tool.summary);
+    if (match != null) {
+      final ts = _parseOptionalTimestamp(match.group(1));
+      if (ts != null) {
+        final diff = DateTime.now().difference(ts);
+        final rel = diff.inSeconds < 60
+            ? 'just now'
+            : (diff.inMinutes < 60
+                ? '${diff.inMinutes}m ago'
+                : (diff.inHours < 24
+                    ? '${diff.inHours}h ago'
+                    : '${diff.inDays}d ago'));
+        return tool.summary
+            .replaceFirst(match.group(0)!, '· last seen $rel')
+            .replaceAll(' .', '');
+      }
+    }
+    return tool.compactSummary;
   }
 }
 

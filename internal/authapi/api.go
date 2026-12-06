@@ -117,6 +117,16 @@ func (a *API) IsAdmin(r *http.Request) bool {
 	return ok && a.Users.IsAdmin(r.Context(), id)
 }
 
+// SignedIn reports whether the request's session belongs to an account that
+// still exists. The landing page sends such visitors to the web app.
+func (a *API) SignedIn(r *http.Request) bool {
+	if sessionx.FromContext(r.Context()) == nil {
+		return false
+	}
+	u, err := a.currentUser(r)
+	return err == nil && u != nil
+}
+
 // Routes registers every route on mux.
 func (a *API) Routes(mux *http.ServeMux) {
 	h := func(l *ratelimit.Limiter, fn http.HandlerFunc) http.Handler {
@@ -153,6 +163,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.Handle("POST /api/auth/register", h(a.authLimiter, secure(http.HandlerFunc(a.register)).ServeHTTP))
 	mux.Handle("POST /api/auth/login", h(a.authLimiter, secure(http.HandlerFunc(a.login)).ServeHTTP))
 	mux.Handle("POST /api/auth/login/2fa", h(a.authLimiter, secure(http.HandlerFunc(a.login2FA)).ServeHTTP))
+	mux.Handle("POST /api/auth/login-link", h(a.authLimiter, secure(http.HandlerFunc(a.redeemLoginLink)).ServeHTTP))
 	mux.Handle("POST /api/auth/webauthn/login/options", h(a.webauthnLimiter, secure(http.HandlerFunc(a.webauthnLoginOptions)).ServeHTTP))
 	mux.Handle("POST /api/auth/webauthn/login/verify", h(a.webauthnLimiter, secure(http.HandlerFunc(a.webauthnLoginVerify)).ServeHTTP))
 	mux.HandleFunc("POST /api/auth/logout", a.logout)

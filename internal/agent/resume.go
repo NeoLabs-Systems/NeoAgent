@@ -39,6 +39,7 @@ type resumeRoute struct {
 	Source             string       `json:"source,omitempty"`
 	ChatID             string       `json:"chatId,omitempty"`
 	DeviceTarget       string       `json:"deviceTarget,omitempty"`
+	OriginDeviceID     string       `json:"originDeviceId,omitempty"`
 	WorkspaceRoot      string       `json:"workspaceRoot,omitempty"`
 	Audience           string       `json:"audience,omitempty"`
 	ApprovedSpeaker    bool         `json:"approvedSpeaker,omitempty"`
@@ -61,7 +62,7 @@ type resumeEnvelope struct {
 
 func routeOf(o Options) *resumeRoute {
 	route := &resumeRoute{Title: o.Title, TriggerType: o.TriggerType, TriggerSource: o.TriggerSource, AgentID: o.AgentID, ConversationID: o.ConversationID,
-		Source: o.Source, ChatID: o.ChatID, DeviceTarget: o.DeviceTarget, WorkspaceRoot: o.WorkspaceRoot, Audience: o.Audience, ApprovedSpeaker: o.ApprovedSpeaker,
+		Source: o.Source, ChatID: o.ChatID, DeviceTarget: o.DeviceTarget, OriginDeviceID: o.OriginDeviceID, WorkspaceRoot: o.WorkspaceRoot, Audience: o.Audience, ApprovedSpeaker: o.ApprovedSpeaker,
 		MemoryAudience: o.MemoryAudience, SkipGlobalRecall: o.SkipGlobalRecall, MediaAttachments: o.MediaAttachments, Model: o.Model,
 		LatencyProfile: o.LatencyProfile, LatencyPriority: o.LatencyPriority, ReasoningEffort: o.ReasoningEffort, ModelCallTimeoutMs: o.ModelCallTimeout.Milliseconds()}
 	if o.Context != (RunContext{}) {
@@ -79,7 +80,7 @@ func routeOf(o Options) *resumeRoute {
 
 func (route *resumeRoute) options() Options {
 	o := Options{Title: route.Title, TriggerType: route.TriggerType, TriggerSource: route.TriggerSource, AgentID: route.AgentID, ConversationID: route.ConversationID,
-		Source: route.Source, ChatID: route.ChatID, DeviceTarget: route.DeviceTarget, WorkspaceRoot: route.WorkspaceRoot, Audience: route.Audience,
+		Source: route.Source, ChatID: route.ChatID, DeviceTarget: route.DeviceTarget, OriginDeviceID: route.OriginDeviceID, WorkspaceRoot: route.WorkspaceRoot, Audience: route.Audience,
 		ApprovedSpeaker: route.ApprovedSpeaker, MemoryAudience: route.MemoryAudience, SkipGlobalRecall: route.SkipGlobalRecall,
 		MediaAttachments: route.MediaAttachments, Model: route.Model, LatencyProfile: route.LatencyProfile, LatencyPriority: route.LatencyPriority,
 		ReasoningEffort: route.ReasoningEffort}

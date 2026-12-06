@@ -197,7 +197,7 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 
 	timer := time.AfterFunc(time.Duration(subagentSeconds.of(o.MaxSeconds))*time.Second, func() { cancel(errors.New("The sub-agent ran out of time.")) })
 	options := Options{RunID: record.childRunID, AgentID: o.AgentID, Title: task, TriggerType: "subagent", TriggerSource: "agent", SubagentDepth: parent.SubagentDepth + 1,
-		DisallowedToolNames: []string{"spawn_subagent", "delegate_to_agent", "agent_task", "create_agent"}, DeviceTarget: parent.DeviceTarget, WorkspaceRoot: parent.WorkspaceRoot,
+		DisallowedToolNames: []string{"spawn_subagent", "delegate_to_agent", "agent_task", "create_agent"}, DeviceTarget: parent.CurrentDeviceTarget(), OriginDeviceID: parent.OriginDeviceID, WorkspaceRoot: parent.WorkspaceRoot,
 		AllowedToolNames: o.AllowedTools, ReadOnly: !o.Write, MaxIterations: subagentTurns.of(o.MaxTurns), MaxTotalTokens: subagentTokens.of(o.MaxTokens),
 		ParentTrust: parent.Trust(), ParentRunID: parentRunID, Model: o.Model}
 	e.work.Add(1)

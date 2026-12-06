@@ -277,7 +277,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 // chosen by the server.
 func clientRunOptions(options map[string]any) map[string]any {
 	picked := map[string]any{}
-	for _, key := range []string{"agentId", "agent_id", "conversationId"} {
+	for _, key := range []string{"agentId", "agent_id", "conversationId", "originDeviceId", "deviceTarget"} {
 		if v, ok := options[key]; ok {
 			picked[key] = v
 		}

@@ -261,3 +261,37 @@ func refIDs(obj map[string]any, path []string) []string {
 	}
 	return nil
 }
+
+// suggest names the components whose properties best cover the keys of a
+// component written without a type, for a model to pick from.
+func (c *Catalog) suggest(comp Component) string {
+	var keys []string
+	for k := range comp {
+		if k != "id" {
+			keys = append(keys, k)
+		}
+	}
+	best, bestCount := []string(nil), 0
+	for _, name := range c.Names() {
+		props := map[string]bool{}
+		for _, p := range c.Components[name].Properties {
+			props[p.Name] = true
+		}
+		count := 0
+		for _, k := range keys {
+			if props[k] {
+				count++
+			}
+		}
+		switch {
+		case count > bestCount:
+			best, bestCount = []string{name}, count
+		case count == bestCount && count > 0:
+			best = append(best, name)
+		}
+	}
+	if len(best) == 0 {
+		return ""
+	}
+	return "; its properties fit " + strings.Join(best, " or ")
+}

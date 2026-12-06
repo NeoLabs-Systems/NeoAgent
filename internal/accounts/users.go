@@ -40,18 +40,19 @@ type User struct {
 	LastLogin              sql.NullString
 	HasCompletedOnboarding bool
 	IsAdmin                bool
+	MustChangePassword     bool
 }
 
 const userColumns = `id, username, display_name, email, email_verified_at, password,
-	password_login_enabled, created_at, last_login, has_completed_onboarding, is_admin`
+	password_login_enabled, created_at, last_login, has_completed_onboarding, is_admin, must_change_password`
 
 type rowScanner interface{ Scan(dest ...any) error }
 
 func scanUser(row rowScanner) (*User, error) {
 	var u User
-	var pwEnabled, onboarding, admin sql.NullInt64
+	var pwEnabled, onboarding, admin, mustChange sql.NullInt64
 	err := row.Scan(&u.ID, &u.Username, &u.DisplayName, &u.Email, &u.EmailVerifiedAt, &u.Password,
-		&pwEnabled, &u.CreatedAt, &u.LastLogin, &onboarding, &admin)
+		&pwEnabled, &u.CreatedAt, &u.LastLogin, &onboarding, &admin, &mustChange)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -61,6 +62,7 @@ func scanUser(row rowScanner) (*User, error) {
 	u.PasswordLoginEnabled = pwEnabled.Int64 == 1
 	u.HasCompletedOnboarding = onboarding.Int64 == 1
 	u.IsAdmin = admin.Int64 == 1
+	u.MustChangePassword = mustChange.Int64 == 1
 	return &u, nil
 }
 
@@ -286,7 +288,7 @@ func (r *Repo) SetDisplayName(ctx context.Context, id int64, name string) error 
 
 // SetPassword stores a new password hash and enables password sign-in.
 func (r *Repo) SetPassword(ctx context.Context, id int64, hash string) error {
-	_, err := r.DB.W.ExecContext(ctx, `UPDATE users SET password = ?, password_login_enabled = 1 WHERE id = ?`, hash, id)
+	_, err := r.DB.W.ExecContext(ctx, `UPDATE users SET password = ?, password_login_enabled = 1, must_change_password = 0 WHERE id = ?`, hash, id)
 	return err
 }
 

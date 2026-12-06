@@ -89,6 +89,10 @@ func (c *ComputerAPI) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET "+displayWebSocketPath, c.displaySocket)
 	route := func(pattern string, h handler) { mux.HandleFunc(pattern, c.wrap(h)) }
 	route("GET /api/computer/status", c.status)
+	route("GET /api/computer/devices", c.listDevices)
+	route("PATCH /api/computer/devices/{id}", c.renameDevice)
+	route("POST /api/computer/devices/{id}/pause", c.pauseDevice)
+	route("DELETE /api/computer/devices/{id}", c.revokeDevice)
 	route("GET /api/computer/provider", c.getProvider)
 	route("PUT /api/computer/provider", c.putProvider)
 	route("POST /api/computer/start", c.start)
@@ -247,27 +251,128 @@ func firstString(r *http.Request, names ...string) string {
 }
 
 func deviceTarget(r *http.Request) string {
-	v := strings.ToLower(strings.TrimSpace(firstString(r, "deviceTarget", "device_target")))
-	if v == runtime.ProviderLocal || v == runtime.ProviderCloud {
-		return v
+	return strings.TrimSpace(firstString(r, "deviceTarget", "device_target"))
+}
+
+func parseDeviceTarget(r *http.Request) (string, error) {
+	t, err := runtime.ParseTarget(deviceTarget(r))
+	if err != nil {
+		return "", err
 	}
-	return ""
+	return t.String(), nil
 }
 
 func (c *ComputerAPI) requireUserControl(r *http.Request, user int64, sess *sessionx.Session) error {
 	m := c.cfg.Manager
 	owner := "session:" + sess.ID()
-	target := deviceTarget(r)
+	target, err := parseDeviceTarget(r)
+	if err != nil {
+		return err
+	}
 	lease := m.ControlLease(key(user), target)
 	if lease == nil || lease.OwnerType != "user" || lease.OwnerID != owner {
 		return &httpError{409, "Take control of the computer before sending input.", "COMPUTER_USER_CONTROL_REQUIRED"}
 	}
-	_, err := m.AcquireControl(key(user), "user", owner, target)
+	_, err = m.AcquireControl(key(user), "user", owner, target)
 	return err
 }
 
 func (c *ComputerAPI) status(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
 	return c.cfg.Manager.Status(key(user), deviceTarget(r))
+}
+
+// DevicesSnapshot builds the payload for GET /api/computer/devices and the
+// computer:devices socket event.
+func DevicesSnapshot(ctx context.Context, mgr *runtime.Manager, reg *desktop.Registry, userID int64) map[string]any {
+	userKey := strconv.FormatInt(userID, 10)
+	defaultTarget := runtime.ProviderCloud
+	leasesOut := map[string]any{}
+	var activeLeases map[string]*runtime.Lease
+	if mgr != nil {
+		defaultTarget = mgr.DefaultTarget(userKey).String()
+		activeLeases = mgr.ActiveLeases(userKey)
+		for target, l := range activeLeases {
+			leasesOut[target] = map[string]any{
+				"ownerType": l.OwnerType,
+				"ownerId":   l.OwnerID,
+				"ownerIds":  append([]string{}, l.OwnerIDs...),
+				"provider":  l.Provider,
+				"expiresAt": l.ExpiresAt.UnixMilli(),
+			}
+		}
+	}
+	var selectedID any
+	devicesOut := []map[string]any{}
+	if reg != nil {
+		if sel := reg.SelectedDeviceID(ctx, userID); sel != "" {
+			selectedID = sel
+		}
+		for _, d := range reg.ListDevices(ctx, userID) {
+			if d.RevokedAt != nil {
+				continue
+			}
+			raw, _ := json.Marshal(d)
+			entry := map[string]any{}
+			_ = json.Unmarshal(raw, &entry)
+			if l := activeLeases[runtime.ProviderLocal+":"+d.DeviceID]; l != nil {
+				entry["control"] = leasesOut[runtime.ProviderLocal+":"+d.DeviceID]
+			} else {
+				entry["control"] = nil
+			}
+			devicesOut = append(devicesOut, entry)
+		}
+	}
+	return map[string]any{
+		"devices":          devicesOut,
+		"defaultTarget":    defaultTarget,
+		"selectedDeviceId": selectedID,
+		"leases":           leasesOut,
+	}
+}
+
+func (c *ComputerAPI) listDevices(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
+	return DevicesSnapshot(r.Context(), c.cfg.Manager, c.cfg.Devices, user), nil
+}
+
+func (c *ComputerAPI) renameDevice(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
+	if c.cfg.Devices == nil {
+		return nil, &httpError{503, "Local computer control is unavailable on this server.", "LOCAL_COMPUTER_UNAVAILABLE"}
+	}
+	id := strings.TrimSpace(r.PathValue("id"))
+	label := strings.TrimSpace(jsString(body(r)["label"]))
+	d, err := c.cfg.Devices.Rename(r.Context(), user, id, label)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{"device": d}, nil
+}
+
+func (c *ComputerAPI) pauseDevice(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
+	if c.cfg.Devices == nil {
+		return nil, &httpError{503, "Local computer control is unavailable on this server.", "LOCAL_COMPUTER_UNAVAILABLE"}
+	}
+	id := strings.TrimSpace(r.PathValue("id"))
+	paused, _ := body(r)["paused"].(bool)
+	res, err := c.cfg.Devices.Pause(r.Context(), user, id, paused)
+	if err != nil {
+		return nil, err
+	}
+	return map[string]any{"success": res.Bool("success"), "deviceId": id, "paused": paused, "device": c.cfg.Devices.Device(r.Context(), user, id)}, nil
+}
+
+func (c *ComputerAPI) revokeDevice(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
+	if c.cfg.Devices == nil {
+		return nil, &httpError{503, "Local computer control is unavailable on this server.", "LOCAL_COMPUTER_UNAVAILABLE"}
+	}
+	id := strings.TrimSpace(r.PathValue("id"))
+	if err := c.cfg.Devices.Revoke(r.Context(), user, id); err != nil {
+		return nil, err
+	}
+	if c.cfg.Manager != nil {
+		c.cfg.Manager.ReleaseControl(key(user), "", runtime.ProviderLocal+":"+id)
+		c.cfg.Manager.ClearDefaultIfDevice(r.Context(), key(user), id)
+	}
+	return map[string]any{"revoked": true, "deviceId": id}, nil
 }
 
 func (c *ComputerAPI) getProvider(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
@@ -404,12 +509,15 @@ func (c *ComputerAPI) displaySocket(w http.ResponseWriter, r *http.Request) {
 
 func (c *ComputerAPI) acquire(r *http.Request, user int64, sess *sessionx.Session) (any, error) {
 	m := c.cfg.Manager
-	target := deviceTarget(r)
+	target, err := parseDeviceTarget(r)
+	if err != nil {
+		return nil, err
+	}
 	if existing := m.ControlLease(key(user), target); existing != nil && existing.OwnerType == "agent" {
 		for _, owner := range existing.OwnerIDs {
 			if c.cfg.Runs != nil && c.cfg.Runs.RunRunning(owner) {
 				place := "cloud"
-				if existing.Provider == runtime.ProviderLocal {
+				if existing.Provider == runtime.ProviderLocal || strings.HasPrefix(existing.Provider, runtime.ProviderLocal+":") {
 					place = "local"
 				}
 				if !c.cfg.Runs.PauseRun(owner, user, fmt.Sprintf("User took control of the %s computer.", place)) {
@@ -425,7 +533,15 @@ func (c *ComputerAPI) acquire(r *http.Request, user int64, sess *sessionx.Sessio
 }
 
 func (c *ComputerAPI) release(r *http.Request, user int64, sess *sessionx.Session) (any, error) {
-	return map[string]any{"released": c.cfg.Manager.ReleaseControl(key(user), "session:"+sess.ID(), deviceTarget(r))}, nil
+	target, err := parseDeviceTarget(r)
+	if err != nil {
+		return nil, err
+	}
+	owner := "session:" + sess.ID()
+	if b := body(r); b["releaseAll"] == true {
+		owner = ""
+	}
+	return map[string]any{"released": c.cfg.Manager.ReleaseControl(key(user), owner, target)}, nil
 }
 
 func (c *ComputerAPI) teach() (Teach, error) {

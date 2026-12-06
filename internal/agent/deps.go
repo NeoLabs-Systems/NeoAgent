@@ -217,6 +217,8 @@ type Deps struct {
 	// Stats hears anonymous product counts (internal/telemetry); nil records
 	// nothing.
 	Stats Stats
+	// ValidateOriginDevice reports whether deviceID is a non-revoked device owned by userID.
+	ValidateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
 }
 
 // Stats receives the anonymous product counts of runs, tool calls and model

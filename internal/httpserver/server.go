@@ -3,15 +3,20 @@
 package httpserver
 
 import (
+	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 	"strconv"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
+	"github.com/NeoLabs-Systems/neoagent/internal/buildinfo"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
+	"github.com/NeoLabs-Systems/neolabs-go/health"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
+	sitelanding "github.com/NeoLabs-Systems/neolabs-go/landing"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/secheaders"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -48,6 +53,20 @@ func New(d Deps) http.Handler {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/health", healthHandler(d))
+	health.Register(mux, health.Options{
+		Version: buildinfo.Version,
+		Checks: map[string]health.Check{
+			"runtime": func(context.Context) error {
+				if d.RuntimeValidation == nil {
+					return nil
+				}
+				if ready, _ := d.RuntimeValidation(); !ready {
+					return errors.New("runtime degraded")
+				}
+				return nil
+			},
+		},
+	})
 	mux.HandleFunc("GET /app-build.json", buildIDHandler(d.Config.WebDir))
 	mux.Handle(sdk.ScriptPath, d.Telemetry.Handler())
 	mux.Handle(sdk.RelayPath, d.Telemetry.Handler())
@@ -64,7 +83,12 @@ func New(d Deps) http.Handler {
 		isAdmin = d.Auth.IsAdmin
 	}
 	mux.HandleFunc("/api/", apiNotFound(isAdmin))
-	mux.Handle("/", landing(d.Config.Landing, d.Telemetry.InjectScript))
+	var landingPage http.Handler = landing(d.Config.Landing, d.Telemetry.InjectScript)
+	if d.Auth != nil {
+		// Signed-in visitors of / go straight to the web app.
+		landingPage = sitelanding.RedirectSignedIn(d.Auth.SignedIn, landingPage)
+	}
+	mux.Handle("/", landingPage)
 
 	var app http.Handler = d.Telemetry.APIUsage("/api/")(mux)
 	if d.Auth != nil {
@@ -75,11 +99,13 @@ func New(d Deps) http.Handler {
 		app = d.Sessions.Middleware(app)
 	}
 	h := httpx.Chain(app,
+		httpx.RequestID(),
 		httpx.Recover(d.Log),
 		secheaders.Middleware(SecurityHeaders(d.Config)),
 		httpx.APICaseGuard(),
 		httpx.CORS(d.Config.Origins),
 		httpx.NoStoreAPI(),
+		httpx.Compress(),
 		httpx.OriginGuard(d.Config.Origins),
 		httpx.MaxBody(jsonBodyLimit),
 	)

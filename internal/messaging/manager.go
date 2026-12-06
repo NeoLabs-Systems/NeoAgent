@@ -104,6 +104,8 @@ type Manager struct {
 	reconnectTimers   map[connKey]*time.Timer
 	reconnectAttempts map[connKey]int
 
+	deduper *OutboundDeduper
+
 	ctxMu  sync.Mutex
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -124,6 +126,7 @@ func NewManager(cfg ManagerConfig) *Manager {
 		log:         log,
 		conns:       make(map[connKey]*managedConn),
 		suggestions: make(map[connKey][]Suggestion),
+		deduper:     NewOutboundDeduper(DefaultDedupeWindow, nil),
 		ctx:         ctx,
 		cancel:      cancel,
 	}
@@ -374,6 +377,7 @@ func (m *Manager) SendMessage(ctx context.Context, userID int64, agentID, platfo
 		return SendResult{}, err
 	}
 	formatted := NormalizeOutgoingMessage(platform, content, false)
+	formatted, _ = FormatForChannel(platform, formatted, m.log)
 	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{MediaPath: mediaPath})
 }
 
@@ -620,9 +624,11 @@ func (e *connEvents) Message(in Inbound) {
 // handlers first (an answer to an approval or a question), then the stored
 // inbound queue and the agent.
 func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
-	for _, h := range m.interactionHandlers() {
-		if h.HandleInbound(userID, agentID, platform, &in) {
-			return
+	if in.EventType != EventTypeCommand {
+		for _, h := range m.interactionHandlers() {
+			if h.HandleInbound(userID, agentID, platform, &in) {
+				return
+			}
 		}
 	}
 	k := connKey{userID: userID, agentID: agentID, platform: platform}

@@ -207,3 +207,25 @@ func TestQueueReportsFailuresAndBatchesGroupMessages(t *testing.T) {
 		t.Fatalf("runs=%d content=%q", runs, group.Content)
 	}
 }
+
+func TestNativeCommandDoesNotWaitForActiveChat(t *testing.T) {
+	q := NewQueues(nil)
+	started := make(chan struct{})
+	release := make(chan struct{})
+	done := make(chan struct{})
+	message := &Message{AgentID: "agent", Platform: "discord", ChatID: "chat", Sender: "user"}
+	go func() {
+		defer close(done)
+		q.Process(context.Background(), ProcessRequest{UserID: 1, Message: message, Execute: func(context.Context, *Message) Outcome { close(started); <-release; return Outcome{} }})
+	}()
+	<-started
+	command := *message
+	command.EventType = EventTypeCommand
+	ran := false
+	result := q.Process(context.Background(), ProcessRequest{UserID: 1, Message: &command, Execute: func(context.Context, *Message) Outcome { ran = true; return Outcome{} }})
+	close(release)
+	<-done
+	if !ran || result.Queued {
+		t.Fatal("command waited for active chat")
+	}
+}

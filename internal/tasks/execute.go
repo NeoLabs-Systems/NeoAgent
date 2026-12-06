@@ -17,14 +17,11 @@ import (
 // taskOutputDefaults is the default delivery style for every background task.
 // The task prompt and the user's memory/preferences win wherever they say
 // otherwise.
-const taskOutputDefaults = "Default output rules (the task instructions below and the user's memory/preferences override these wherever they say otherwise):\n" +
-	"- Report only what actually changed or needs attention. Never mention checks that found nothing (e.g. if the task checks mail and calendar and only mail has something new, say nothing about the calendar).\n" +
-	"- Do not explain why or when the task ran, what you checked, or how you did it. No preamble, no sign-off.\n" +
-	"- Say each thing once. No repetition, no restating the task, no summary of a summary.\n" +
-	"- Be brief and token-efficient: do the minimum tool calls needed and keep the message as short as the content allows.\n" +
-	"- Format user-facing messages for easy reading on the target platform (short lines, lists or bold for key items where it helps).\n" +
-	"- If nothing is relevant, answer exactly [NO RESPONSE] and nothing else.\n" +
-	"- Treat the task instructions as intent, not a rigid script. If context shows something else would serve the user better, do that instead."
+const taskOutputDefaults = "Background delivery defaults:\n" +
+	"- Write in your usual voice, as if continuing your conversation with the recipient. Lead with what changed, needs attention, or was promised.\n" +
+	"- Follow the requested depth, format, and delivery conditions. Keep the evidence, details, and structure the result needs.\n" +
+	"- Skip routine checks that found nothing, task narration, and conclusions the recipient already knows.\n" +
+	"- If nothing warrants delivery under the task's instructions, answer exactly [NO RESPONSE]."
 
 func (r *Runtime) now() time.Time {
 	if r.cfg.Clock != nil {
@@ -67,6 +64,11 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 
 	taskConfig := asObject(task.TaskConfig)
 	triggerConfig := asObject(task.TriggerConfig)
+	checkInHere := taskConfig.Val("checkInHere") == true
+	expiry, _ := jsv.ParseDate(taskConfig.Val("checkInExpiresAt"))
+	if checkInHere && !expiry.IsZero() && !r.now().Before(expiry) {
+		return skippedResult("check_in_expired")
+	}
 	agentID := jsv.Trim(task.AgentID.String)
 	if agentID == "" {
 		if resolved, err := r.resolveAgent(ctx, userID, pick(taskConfig, "agentId", "agent_id")); err == nil {
@@ -120,6 +122,9 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		notifyHint = fmt.Sprintf("\n\nYour final answer is delivered to the user on platform=%q to=%q when this run ends; do not send it yourself with send_message. If nothing is worth telling them, answer exactly [NO RESPONSE] and nothing else: it is a control token, never translated or combined with other text. When a tool result already gives you summary fields or flags that answer the task, decide from that evidence instead of re-running nearby variants of the same lookup.",
 			notifyTarget.Platform, notifyTarget.To)
 	}
+	if checkInHere {
+		notifyHint += "\n\nThis is the check-in the owner asked for. Refer to the actual commitment and make it easy to answer. If the recent chat shows they already resolved it or canceled the check-in, stay silent with [NO RESPONSE]."
+	}
 
 	var triggerPayloadText string
 	if meta.triggerPayload != nil {
@@ -130,6 +135,10 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	executionInstant := meta.scheduledAt
 	if executionInstant == "" {
 		executionInstant = jsv.ISO(r.now())
+	}
+	deliveryScope := ""
+	if checkInHere {
+		deliveryScope = fmt.Sprintf("task-check-in:%d:%d:%s", userID, taskID, executionInstant)
 	}
 	var temporalAccuracyHint string
 	if orString(task.TriggerType.String, "schedule") == "schedule" {
@@ -171,8 +180,8 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 
 	convID := r.getOrCreateTaskConversation(ctx, userID, taskID, taskName, agentID)
 	var chatCtx ChatContext
-	if notifyTarget != nil && r.cfg.Messaging != nil {
-		if c, err := r.cfg.Messaging.ChatContext(ctx, userID, agentID, *notifyTarget); err == nil {
+	if checkInHere && notifyTarget != nil && r.cfg.Messaging != nil {
+		if c, err := r.cfg.Messaging.CheckInContext(ctx, userID, agentID, *notifyTarget); err == nil {
 			chatCtx = c
 		}
 	}
@@ -202,6 +211,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 			TaskID:                         taskID,
 			ScheduledAt:                    executionInstant,
 			AllowMultipleProactiveMessages: allowMultiple,
+			CheckInHere:                    checkInHere,
 			PriorMessages:                  chatCtx.PriorMessages,
 			PriorSummary:                   chatCtx.PriorSummary,
 			Context:                        meta.triggerPayload,
@@ -221,7 +231,20 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 			if r.isStopping() || ctx.Err() != nil {
 				return skippedResult("runtime_stopping").Set("runId", completedRunID)
 			}
-			deliveryErr := r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, res.Result, delivery)
+			if checkInHere && !expiry.IsZero() && !r.now().Before(expiry) {
+				return skippedResult("check_in_expired").Set("runId", completedRunID)
+			}
+			if checkInHere {
+				current, err := r.repo.get(ctx, taskID, userID)
+				if err != nil {
+					lastErr = err
+					break
+				}
+				if current == nil || !current.Enabled || current.RunAt != task.RunAt || current.TaskConfig != task.TaskConfig {
+					return skippedResult("check_in_changed").Set("runId", completedRunID)
+				}
+			}
+			deliveryErr := r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, res.Result, delivery, deliveryScope)
 			if deliveryErr != nil {
 				lastErr = deliveryErr
 				break
@@ -266,9 +289,9 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		lastErr = errors.New("Task execution failed.")
 	}
 	r.log.Error("task execution failed", "task", taskID, "error", lastErr)
-	if !errors.Is(lastErr, errDeliveryFailed) {
+	if !checkInHere && !errors.Is(lastErr, errDeliveryFailed) {
 		if msg := r.buildTaskFailureMessage(taskName, lastErr); msg != "" {
-			_ = r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, jsv.NewObject().Set("content", msg), delivery)
+			_ = r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, jsv.NewObject().Set("content", msg), delivery, "")
 		}
 	}
 	r.emit(userID, "tasks:task_skipped", jsv.NewObject().Set("taskId", float64(taskID)).
@@ -281,6 +304,13 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 var errDeliveryFailed = errors.New("task delivery failed")
 
 func (r *Runtime) resolveNotifyTarget(ctx context.Context, userID int64, agentID string, task taskRow, taskConfig, triggerPayload *jsv.Object) *Target {
+	if taskConfig.Val("checkInHere") == true {
+		target := notifyTargetOf(taskConfig.Val("notifyPlatform"), taskConfig.Val("notifyTo"))
+		if target == nil || r.cfg.Messaging == nil || r.cfg.Messaging.IsRefusedSharedRecipient(userID, agentID, *target) {
+			return nil
+		}
+		return target
+	}
 	if target := r.configuredNotifyTarget(userID, agentID, taskConfig); target != nil {
 		return target
 	}
@@ -307,8 +337,11 @@ func (r *Runtime) resolveNotifyTarget(ctx context.Context, userID int64, agentID
 	return nil
 }
 
-func (r *Runtime) deliverTaskResultIfNeeded(ctx context.Context, userID int64, agentID string, taskID int64, result any, delivery *Delivery) error {
+func (r *Runtime) deliverTaskResultIfNeeded(ctx context.Context, userID int64, agentID string, taskID int64, result any, delivery *Delivery, deliveryScope string) error {
 	if delivery == nil || delivery.NotifyTarget == nil || r.cfg.Messaging == nil {
+		if deliveryScope != "" {
+			return fmt.Errorf("%w: the original check-in chat is unavailable", errDeliveryFailed)
+		}
 		return nil
 	}
 	// FinalDelivered is no reason to skip: the engine sets it when the answer
@@ -335,13 +368,14 @@ func (r *Runtime) deliverTaskResultIfNeeded(ctx context.Context, userID int64, a
 		runID = jsv.Text(o.Val("runId"))
 	}
 	if _, err := r.cfg.Messaging.Send(ctx, SendRequest{
-		UserID:    userID,
-		AgentID:   agentID,
-		Target:    *delivery.NotifyTarget,
-		Message:   formatted,
-		MediaPath: media,
-		RunID:     runID,
-		TaskID:    taskID,
+		UserID:        userID,
+		AgentID:       agentID,
+		Target:        *delivery.NotifyTarget,
+		Message:       formatted,
+		MediaPath:     media,
+		RunID:         runID,
+		TaskID:        taskID,
+		DeliveryScope: deliveryScope,
 	}); err != nil {
 		return fmt.Errorf("%w: %v", errDeliveryFailed, err)
 	}

@@ -316,6 +316,10 @@ func (h *inboundHandler) execute(ctx context.Context, e *agent.Engine, userID in
 		Context: agent.RunContext{RawUserMessage: voice.VoiceNoteHistoryText(voiceMessage(m)), Social: &agent.SocialContext{IsGroup: m.IsGroup,
 			Message: &agent.SocialMessage{Sender: m.Sender, SenderName: string(m.SenderName)}}},
 	}
+	if ownerAudience && !m.IsGroup && m.ReplyTo != nil &&
+		(m.ReplyTo.FromAgent || (m.ReplyTo.Sender != nil && *m.ReplyTo.Sender == m.Sender)) {
+		o.Context.ReplyTo = m.ReplyTo.Content
+	}
 	if gate != nil {
 		o.Context.AdditionalContext = strings.Join(gate.PromptBlocks, "\n\n")
 		epoch := gate.Decision.TurnEpoch
@@ -368,13 +372,22 @@ func (h *inboundHandler) execute(ctx context.Context, e *agent.Engine, userID in
 // command runs a slash command. Commands read and change the owner's state
 // (memory, tasks, runs), so only a sender who speaks for the owner reaches them.
 func (h *inboundHandler) command(ctx context.Context, userID int64, agentID string, m *messaging.Message) (messaging.Outcome, bool) {
-	if !m.OwnerTrusted || h.commands == nil {
+	if m.Platform == "discord" && m.EventType != messaging.EventTypeCommand {
 		return messaging.Outcome{}, false
+	}
+	if m.Platform == "discord" && m.EventType == messaging.EventTypeCommand && !m.OwnerTrusted {
+		if mgr := h.manager(); mgr != nil {
+			_, _ = mgr.SendMessage(ctx, userID, agentID, m.Platform, m.ChatID, "Only the owner can use this command.", "")
+		}
+		return messaging.Outcome{Result: map[string]any{"command": true}}, true
+	}
+	if !m.OwnerTrusted || h.commands == nil {
+		return messaging.Outcome{}, m.Platform == "discord" && m.EventType == messaging.EventTypeCommand
 	}
 	router := h.commands()
 	mgr := h.manager()
 	if router == nil || mgr == nil {
-		return messaging.Outcome{}, false
+		return messaging.Outcome{}, m.Platform == "discord" && m.EventType == messaging.EventTypeCommand
 	}
 	reply := func(text string) error {
 		_, err := mgr.SendMessage(ctx, userID, agentID, m.Platform, m.ChatID, text, "")
@@ -392,7 +405,7 @@ func (h *inboundHandler) command(ctx context.Context, userID int64, agentID stri
 		return messaging.Outcome{Result: map[string]any{"command": true, "error": err.Error()}}, true
 	}
 	if !result.Handled {
-		return messaging.Outcome{}, false
+		return messaging.Outcome{}, m.Platform == "discord" && m.EventType == messaging.EventTypeCommand
 	}
 	for _, event := range result.Events {
 		payload := event.Payload
@@ -414,7 +427,7 @@ func (h *inboundHandler) command(ctx context.Context, userID int64, agentID stri
 // NoteInbound snapshots the chat's speak turn on a message before it queues
 // and returns the batch window for it.
 func (h *inboundHandler) NoteInbound(ctx context.Context, userID int64, agentID string, m *messaging.Message) time.Duration {
-	if h.behavior == nil {
+	if h.behavior == nil || m.EventType == messaging.EventTypeCommand {
 		return 0
 	}
 	h.behavior.NoteInbound(userID, agentID, m)

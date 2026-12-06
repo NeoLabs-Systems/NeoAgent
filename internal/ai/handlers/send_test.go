@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 )
 
@@ -43,6 +44,44 @@ type fakeEngine struct {
 	visible   int
 	commits   []DeliveryCommit
 	duplicate bool
+}
+
+type questionEngine struct {
+	Engine
+	surface a2ui.Surface
+}
+
+func (e *questionEngine) AskUser(_ context.Context, _ *Run, surface a2ui.Surface) (AskOutcome, error) {
+	e.surface = surface
+	form, err := surface.Project()
+	if err != nil {
+		return AskOutcome{}, err
+	}
+	return AskOutcome{Asked: true, Content: form.Prompt()}, nil
+}
+
+func TestAskUserBuildsAChoiceFromShortArguments(t *testing.T) {
+	ctx := context.Background()
+	run := &Run{UserID: 1, RunID: "r", TriggerSource: "messaging", Source: "whatsapp"}
+	e := &questionEngine{}
+	body, err := New(Deps{Engine: e}).ExecuteFor(ctx, run, "ask_user", dyn.Map{
+		"question": "Wie lief die Probe?", "choices": []any{"Gut", "Holprig"},
+	}, "")
+	if err != nil || dyn.Get(body, "success") != true {
+		t.Fatalf("ask_user: %v, %v", body, err)
+	}
+	e.surface.ID, e.surface.CatalogID = "question", a2ui.BasicCatalogID()
+	if err := e.surface.Validate(a2ui.DefaultLimits); err != nil {
+		t.Fatal(err)
+	}
+	form, err := e.surface.Project()
+	if err != nil {
+		t.Fatal(err)
+	}
+	choice, ok := form.Choice()
+	if !ok || len(choice.Options) != 2 || choice.Options[1].Label != "Holprig" {
+		t.Fatalf("choice = %+v, ok = %v", choice, ok)
+	}
 }
 
 func (e *fakeEngine) Run(string) *Run            { return e.run }

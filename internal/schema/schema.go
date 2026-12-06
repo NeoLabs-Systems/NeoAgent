@@ -16,6 +16,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -75,6 +76,14 @@ func Steps() []dbx.Step {
 			);
 			CREATE INDEX idx_ui_surfaces_open ON ui_surfaces(user_id, agent_id, status, platform, chat_id);
 			CREATE INDEX idx_ui_surfaces_answered ON ui_surfaces(user_id, agent_id, status, answered_at DESC)`)
+			return err
+		},
+		// 7: admin user provisioning (must_change_password + single-use login tokens).
+		func(ctx context.Context, tx *sql.Tx) error {
+			if _, err := tx.ExecContext(ctx, `ALTER TABLE users ADD COLUMN must_change_password INTEGER NOT NULL DEFAULT 0`); err != nil {
+				return err
+			}
+			_, err := tx.ExecContext(ctx, account.LoginTokensSchema)
 			return err
 		},
 	)

@@ -3,6 +3,7 @@ package ai
 import (
 	"context"
 	"fmt"
+	"log/slog"
 	"slices"
 	"strings"
 	"time"
@@ -104,6 +105,8 @@ type Session struct {
 	Guards                             *RunGuards
 	Pressure                           *ContextPressure
 	Repetition                         *ToolRepetitionGuard
+	Recovery                           *FailureRecovery
+	Grounding                          *GroundingTracker
 	Ager                               ResultAger
 	Shaper                             *Shaper
 	Executions                         []ToolExecution
@@ -123,6 +126,24 @@ type Session struct {
 	recoveryNotes      int
 	recoveryDisarmed   bool
 	codingGuidanceSent bool
+}
+
+func (s *Session) recovery() *FailureRecovery {
+	if s.Recovery == nil {
+		budget := DefaultFailureRetryBudget
+		if s.Guards != nil {
+			budget = s.Guards.Policy.FailureRetryBudget
+		}
+		s.Recovery = NewFailureRecovery(budget)
+	}
+	return s.Recovery
+}
+
+func (s *Session) grounding() *GroundingTracker {
+	if s.Grounding == nil {
+		s.Grounding = NewGroundingTracker()
+	}
+	return s.Grounding
 }
 
 // TurnContexts is implemented by Controls whose pause ends the turn in flight
@@ -626,6 +647,12 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/raw_tool_call.md", nil)})
 				continue
 			}
+			// If a recoverable tool failure occurred and retry budget remains,
+			// steer the model onto a materially different path before reporting a blocker.
+			if nudge, ok := s.recovery().ConsumeRecoveryPrompt(); ok {
+				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: nudge})
+				continue
+			}
 			// Once, if what the run last did failed: the answer should deal with that.
 			if unresolved := firstNonEmpty(s.Evidence.LastActionFailed, s.Evidence.LastTestFailed); unresolved != "" && !s.EvidenceChecked {
 				s.EvidenceChecked = true
@@ -640,6 +667,17 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 				continue
 			}
 			answer := SanitizeModelOutput(decision.Content, env.Sanitize)
+			answer, _ = s.grounding().Apply(answer, func(v GroundingViolation) {
+				slog.Warn("Grounding gate downgraded unverified claim", "run_id", s.RunID, "claim", v.Claim, "missing_ref", v.MissingRef)
+				if env.Journal != nil {
+					env.Journal.Publish("grounding_warning", map[string]any{"claim": v.Claim, "missing_ref": v.MissingRef})
+				}
+			})
+			if s.recovery().Exhausted() {
+				if summary := s.recovery().FormatBlockerSummary(); summary != "" && !strings.Contains(answer, "Attempted paths:") {
+					answer = strings.TrimSpace(answer) + "\n\n" + summary
+				}
+			}
 			s.Messages = append(s.Messages, llm.Message{Role: "assistant", Content: answer})
 			// Follow-ups that arrived while the model wrote this are answered before
 			// anything is delivered.

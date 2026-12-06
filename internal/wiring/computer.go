@@ -52,7 +52,14 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 		// TERMINAL_ENV=host: this server is every user's computer.
 		host = &runtime.LocalBackend{Registry: devices, Artifacts: art, Host: &desktop.HostCompanion{Registry: devices, Workspaces: workspaces}}
 	}
-	mgr := runtime.NewManager(runtime.ManagerOptions{
+	var mgr *runtime.Manager
+	emitDevices := func(userID int64) {
+		if userID <= 0 {
+			return
+		}
+		emitter.EmitToUser(userID, "computer:devices", runtimeapi.DevicesSnapshot(context.Background(), mgr, devices, userID))
+	}
+	mgr = runtime.NewManager(runtime.ManagerOptions{
 		Backend:     backend,
 		Host:        host,
 		Local:       &runtime.LocalBackend{Registry: devices, Artifacts: art},
@@ -67,9 +74,17 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 				emitter.EmitToUser(id, "computer:status", status)
 			}
 		},
+		OnLeaseChange: func(userKey string) {
+			if id, err := strconv.ParseInt(userKey, 10, 64); err == nil {
+				emitDevices(id)
+			}
+		},
 		Env: env,
 	})
-	devices.OnConnectionChange = func(userID int64) { mgr.EmitStatus(strconv.FormatInt(userID, 10)) }
+	devices.OnConnectionChange = func(userID int64) {
+		mgr.EmitStatus(strconv.FormatInt(userID, 10))
+		emitDevices(userID)
+	}
 	home, _ := os.UserHomeDir()
 	late := &lateTeach{}
 	return &computer{

@@ -22,6 +22,40 @@ type LocalBackend struct {
 	Artifacts ArtifactStore
 	// Host registers this server as the companion on first use.
 	Host *desktop.HostCompanion
+
+	deviceID string
+}
+
+// LocalRegistry returns the desktop companion registry if local computer support is wired.
+func (m *Manager) LocalRegistry() *desktop.Registry {
+	if m == nil || m.local == nil {
+		return nil
+	}
+	return m.local.Registry
+}
+
+// On returns a shallow copy of LocalBackend bound to the given device ID.
+func (l *LocalBackend) On(id string) *LocalBackend {
+	if l == nil {
+		return nil
+	}
+	id = strings.TrimSpace(id)
+	if id == l.deviceID {
+		return l
+	}
+	cp := *l
+	cp.deviceID = id
+	return &cp
+}
+
+func (l *LocalBackend) targetDeviceID() string {
+	if l.deviceID != "" {
+		return l.deviceID
+	}
+	if l.Host != nil {
+		return l.Host.DeviceID()
+	}
+	return ""
 }
 
 func userID(key string) int64 {
@@ -36,7 +70,13 @@ func (l *LocalBackend) Readiness() *Object {
 }
 
 func (l *LocalBackend) connected(key string) bool {
-	return l.Registry != nil && l.Registry.IsConnected(userID(key))
+	if l.Registry == nil {
+		return false
+	}
+	if id := l.targetDeviceID(); id != "" {
+		return l.Registry.IsDeviceConnected(userID(key), id)
+	}
+	return l.Registry.IsConnected(userID(key))
 }
 
 // Status implements computer.
@@ -45,9 +85,18 @@ func (l *LocalBackend) Status(ctx context.Context, key string) *Object {
 	if l.Registry != nil {
 		st = l.Registry.Status(ctx, userID(key))
 	}
-	selected := st.Selected()
+	var selected *desktop.Device
+	connected := st.Connected
+	selectedID := st.SelectedDeviceID
+	if id := l.targetDeviceID(); id != "" && l.Registry != nil {
+		selected = l.Registry.Device(ctx, userID(key), id)
+		connected = l.Registry.IsDeviceConnected(userID(key), id)
+		selectedID = id
+	} else {
+		selected = st.Selected()
+	}
 	state := StateReady
-	if !st.Connected || (selected != nil && selected.Paused) {
+	if !connected || (selected != nil && selected.Paused) {
 		state = StateStopped
 	}
 	var device, pending any
@@ -66,8 +115,8 @@ func (l *LocalBackend) Status(ctx context.Context, key string) *Object {
 		// The host companion has no screen and no browser of its own.
 		capabilities = []string{"shell", "files"}
 	}
-	return obj("state", state, "provider", ProviderLocal, "local", true, "connected", st.Connected,
-		"selectedDeviceId", st.SelectedDeviceID, "device", device, "permissions", permissions, "appApprovals", approvals,
+	return obj("state", state, "provider", ProviderLocal, "local", true, "connected", connected,
+		"selectedDeviceId", selectedID, "device", device, "permissions", permissions, "appApprovals", approvals,
 		"pendingPermission", pending, "isolated", false, "capabilities", capabilities)
 }
 
@@ -88,19 +137,29 @@ func (l *LocalBackend) assertConnected(ctx context.Context, key string) error {
 	if err := l.ensureCompanion(ctx, key); err != nil {
 		return err
 	}
+	if id := l.targetDeviceID(); id != "" && l.Registry != nil {
+		if _, err := l.Registry.ResolveDevice(ctx, userID(key), id); err != nil {
+			return err
+		}
+		return nil
+	}
 	if !l.connected(key) {
 		return &desktop.Error{Message: "The NeoAgent desktop app is reconnecting to this device.", Code: "DESKTOP_COMPANION_NOT_CONNECTED", Status: 409}
 	}
 	return nil
 }
 
-// pause pauses or resumes agent control of the selected device.
+// pause pauses or resumes agent control of the targeted or selected device.
 func (l *LocalBackend) pause(ctx context.Context, key string, paused bool) error {
 	if !l.connected(key) {
 		return nil
 	}
-	st := l.Registry.Status(ctx, userID(key))
-	if id, _ := st.SelectedDeviceID.(string); id != "" {
+	id := l.targetDeviceID()
+	if id == "" {
+		st := l.Registry.Status(ctx, userID(key))
+		id, _ = st.SelectedDeviceID.(string)
+	}
+	if id != "" {
 		_, err := l.Registry.Pause(ctx, userID(key), id, paused)
 		return err
 	}
@@ -128,7 +187,7 @@ func (l *LocalBackend) dispatch(ctx context.Context, key, command string, payloa
 	if l.Registry == nil {
 		return nil, desktop.Unavailable("")
 	}
-	return l.Registry.Dispatch(ctx, userID(key), "", command, payload, timeout)
+	return l.Registry.Dispatch(ctx, userID(key), l.targetDeviceID(), command, payload, timeout)
 }
 
 // RequestGuest implements computer by mapping the guest's workspace endpoints

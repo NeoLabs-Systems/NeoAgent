@@ -350,25 +350,69 @@ jobs:
               if ($LASTEXITCODE -ne 0) { throw "Standalone CLI signing failed." }
             }
 
-      - name: Prepare portable Windows QEMU runtime
+      - name: Install Windows QEMU via Chocolatey
+        id: choco_qemu
+        timeout-minutes: 10
         shell: pwsh
         working-directory: ${{ github.workspace }}
         run: |
-          $maxAttempts = 5
+          $maxAttempts = 2
           $qemuBin = "C:\Program Files\qemu"
           $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
           $qemuSystem = Join-Path $qemuBin $qemuSystemName
           $qemuImg = Join-Path $qemuBin "qemu-img.exe"
+          $installed = $false
           for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
-            choco install qemu --yes --no-progress
+            choco install qemu --version=2026.8.11 --yes --no-progress
             $installExitCode = $LASTEXITCODE
-            if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) { break }
-            if ($attempt -eq $maxAttempts) {
-              throw "QEMU binaries were not installed after $maxAttempts attempts (Chocolatey exit $installExitCode)."
+            if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) {
+              $installed = $true
+              break
             }
-            $delaySeconds = 10 * $attempt
-            Write-Host "QEMU binaries are still missing after Chocolatey exit $installExitCode; retrying in $delaySeconds seconds ($attempt/$maxAttempts)."
-            Start-Sleep -Seconds $delaySeconds
+            if ($attempt -lt $maxAttempts) {
+              $delaySeconds = 10 * $attempt
+              Write-Host "QEMU binaries are still missing after Chocolatey exit $installExitCode; retrying in $delaySeconds seconds ($attempt/$maxAttempts)."
+              Start-Sleep -Seconds $delaySeconds
+            }
+          }
+          if ($installed) {
+            "installed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "qemu_bin=$qemuBin" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          } else {
+            Write-Warning "Chocolatey QEMU install failed; falling back to MSYS2 QEMU."
+            "installed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            $global:LASTEXITCODE = 0
+            exit 0
+          }
+
+      - name: Install Windows QEMU via MSYS2 fallback
+        id: msys2_qemu
+        if: steps.choco_qemu.outputs.installed != 'true'
+        timeout-minutes: 15
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.architecture == 'arm64' && 'CLANGARM64' || 'UCRT64' }}
+          release: true
+          update: false
+          location: ${{ runner.temp }}\msys64-qemu
+          install: ${{ matrix.architecture == 'arm64' && 'mingw-w64-clang-aarch64-qemu' || 'mingw-w64-ucrt-x86_64-qemu' }}
+
+      - name: Prepare portable Windows QEMU runtime
+        timeout-minutes: 15
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: |
+          if ("${{ steps.choco_qemu.outputs.installed }}" -eq "true") {
+            $qemuBin = "${{ steps.choco_qemu.outputs.qemu_bin }}"
+          } else {
+            $subsys = if ("${{ matrix.architecture }}" -eq "arm64") { "clangarm64" } else { "ucrt64" }
+            $qemuBin = Join-Path "${{ steps.msys2_qemu.outputs.msys2-location }}" "$subsys\bin"
+          }
+          $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
+          $qemuSystem = Join-Path $qemuBin $qemuSystemName
+          $qemuImg = Join-Path $qemuBin "qemu-img.exe"
+          if (-not ((Test-Path $qemuSystem) -and (Test-Path $qemuImg))) {
+            throw "QEMU binaries not found in $qemuBin."
           }
           $env:Path = "$qemuBin;$env:Path"
           $qemuRuntime = Join-Path $env:RUNNER_TEMP "neoagent-qemu-windows-${{ matrix.architecture }}"

@@ -110,8 +110,18 @@ func (a *API) Routes(mux *http.ServeMux) {
 	}
 
 	route("GET /api/admin/users", a.listUsers)
+	if a.extra.CreateUser != nil {
+		mux.Handle("POST /api/admin/users", a.guard(a.settingsRate.Middleware(a.extra.CreateUser)))
+	}
 	route("DELETE /api/admin/users/{id}/sessions", a.revokeSessions)
-	settings("POST /api/admin/users/{id}/password", a.resetPassword)
+	if a.extra.ResetPassword != nil {
+		mux.Handle("POST /api/admin/users/{id}/password", a.guard(a.settingsRate.Middleware(a.extra.ResetPassword)))
+	} else {
+		settings("POST /api/admin/users/{id}/password", a.resetPassword)
+	}
+	if a.extra.CreateLoginLink != nil {
+		mux.Handle("POST /api/admin/users/{id}/login-link", a.guard(a.settingsRate.Middleware(a.extra.CreateLoginLink)))
+	}
 	route("GET /api/admin/users/{id}/rate-limits", a.getUserRateLimits)
 	route("PUT /api/admin/users/{id}/rate-limits", a.putUserRateLimits)
 	route("GET /api/admin/users/{id}/allowed-models", a.getModelGrants)

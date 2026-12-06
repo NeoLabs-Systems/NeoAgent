@@ -83,9 +83,10 @@ type toolSources struct {
 	Calls *voice.Coordinator
 	// Embed is a text embedding for code_navigate's semantic mode, nil when
 	// no embedding provider answers.
-	Embed   func(ctx context.Context, text string) ([]float32, error)
-	Getenv  func(string) string
-	Version string
+	Embed              func(ctx context.Context, text string) ([]float32, error)
+	SetRunDeviceTarget func(runID, target string)
+	Getenv             func(string) string
+	Version            string
 }
 
 // buildToolBackend turns the domain services into the tool backend.
@@ -95,11 +96,12 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		getenv = os.Getenv
 	}
 	d := handlers.Deps{
-		Engine:         s.Engine,
-		DB:             s.DB,
-		Tools:          s.Tools,
-		BraveSearchKey: getenv("BRAVE_SEARCH_API_KEY"),
-		HTTP:           &handlers.HTTPRequester{UserAgent: "NeoAgent/" + s.Version, AllowPrivate: getenv("NEOAGENT_HTTP_ALLOW_PRIVATE") == "true"},
+		Engine:             s.Engine,
+		DB:                 s.DB,
+		Tools:              s.Tools,
+		SetRunDeviceTarget: s.SetRunDeviceTarget,
+		BraveSearchKey:     getenv("BRAVE_SEARCH_API_KEY"),
+		HTTP:               &handlers.HTTPRequester{UserAgent: "NeoAgent/" + s.Version, AllowPrivate: getenv("NEOAGENT_HTTP_ALLOW_PRIVATE") == "true"},
 		URLCheck: func(ctx context.Context, raw string) (bool, string) {
 			r, err := cloudsec.Checker{}.Validate(ctx, raw)
 			if err != nil {
@@ -110,6 +112,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 	}
 	if s.Computer != nil {
 		d.Runtime = toolRuntime{m: s.Computer, android: s.Android}
+		d.Devices = toolDeviceResolver{m: s.Computer}
 		d.Workspace = &handlers.ComputerWorkspace{
 			Request: func(ctx context.Context, userID int64, method, path string, body any, deviceTarget string) (dyn.Map, error) {
 				return guestMap(s.Computer.RequestComputer(ctx, userKey(userID), method, path, body, deviceTarget, runtime.RequestOptions{}))

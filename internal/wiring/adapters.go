@@ -22,6 +22,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/admin"
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
@@ -29,6 +30,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
+	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neoagent/internal/security"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/sharedmessaging"
@@ -285,6 +287,7 @@ func (a taskIntegrationsAdapter) ExecuteTool(ctx context.Context, userID int64, 
 type taskMessagingAdapter struct {
 	mgr          *messaging.Manager
 	db           *dbx.DB
+	engine       *engineLink
 	integrations *integrations.Manager
 	shared       *sharedmessaging.Store
 	// sender sends as the agent's own tools do, so the message is stored.
@@ -303,8 +306,26 @@ func (a *taskMessagingAdapter) IsPublicPlatform(p string) bool {
 func (a *taskMessagingAdapter) PlatformConnected(uid int64, aid, p string) bool {
 	return a.mgr != nil && a.mgr.PlatformConnected(uid, aid, p)
 }
-func (a *taskMessagingAdapter) ChatContext(context.Context, int64, string, tasks.Target) (tasks.ChatContext, error) {
-	return tasks.ChatContext{}, nil
+func (a *taskMessagingAdapter) CheckInContext(ctx context.Context, userID int64, agentID string, target tasks.Target) (tasks.ChatContext, error) {
+	if a.engine == nil || a.mgr == nil {
+		return tasks.ChatContext{}, nil
+	}
+	engine := a.engine.get()
+	if engine == nil {
+		return tasks.ChatContext{}, nil
+	}
+	id, err := a.mgr.ConversationFor(ctx, userID, agentID, target.Platform, target.To, "")
+	if err != nil {
+		return tasks.ChatContext{}, err
+	}
+	summary, recent := engine.ConversationContext(ctx, id, 8)
+	var messages []any
+	for _, m := range recent {
+		if (m.Role == "user" || m.Role == "assistant") && len(m.ToolCalls) == 0 && dyn.Str(m.Content) != "" {
+			messages = append(messages, dyn.Map{"role": m.Role, "content": m.Content})
+		}
+	}
+	return tasks.ChatContext{PriorSummary: summary, PriorMessages: messages}, nil
 }
 func (a *taskMessagingAdapter) FormatOutgoing(platform, content string) string {
 	return messaging.NormalizeOutgoingMessage(platform, content, false)
@@ -312,6 +333,34 @@ func (a *taskMessagingAdapter) FormatOutgoing(platform, content string) string {
 func (a *taskMessagingAdapter) Send(ctx context.Context, req tasks.SendRequest) (any, error) {
 	if a.mgr == nil {
 		return nil, nil
+	}
+	if req.DeliveryScope != "" {
+		ledger := &runledger.Ledger{DB: a.db}
+		sent, err := ledger.CommitDelivery(ctx, runledger.Commit{
+			Run:       runledger.CommitRun{ID: req.RunID, UserID: req.UserID, AgentID: req.AgentID},
+			ScopeID:   req.DeliveryScope,
+			Channel:   req.Target.Platform,
+			Recipient: req.Target.Platform + ":" + req.Target.To,
+			Purpose:   "scheduled_check_in",
+			Slot:      "check_in",
+			Content:   req.Message,
+			Transmit: func(ctx context.Context, entry *runledger.Entry) (runledger.Transmission, error) {
+				result, err := a.sender.Send(ctx, req.UserID, req.AgentID, req.Target.Platform, req.Target.To, entry.Content(), req.MediaPath, req.RunID, true)
+				if err != nil {
+					return runledger.Transmission{}, err
+				}
+				id, _ := dyn.Get(result, "result", "messageId").(string)
+				return runledger.Transmission{OK: result["success"] == true, Ambiguous: result["deliveryAmbiguous"] == true,
+					Skipped: result["suppressed"] == true, Error: dyn.Str(result["error"]), PlatformMessageID: id, Result: result}, nil
+			},
+		})
+		if err != nil {
+			return nil, err
+		}
+		if !sent.OK {
+			return nil, errors.New(orDefault(sent.Error, sent.Reason))
+		}
+		return sent.Result, nil
 	}
 	result, err := a.sender.Send(ctx, req.UserID, req.AgentID, req.Target.Platform, req.Target.To, req.Message, req.MediaPath, req.RunID, true)
 	if err == nil && result["success"] == false {

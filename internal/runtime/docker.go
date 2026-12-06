@@ -52,7 +52,7 @@ func DockerHomeVolume(key string) string { return "neoagent-home-" + UserDirecto
 // agent on Debian with Chromium baked in, so a start never installs anything.
 func GuestImageDockerfile(baseImage, profile string) string {
 	browser := profile == "browser" || profile == "browser_cli"
-	packages := "ca-certificates curl"
+	packages := "ca-certificates curl git jq nodejs python3 python3-pip python3-venv python-is-python3"
 	if browser {
 		packages += " chromium fonts-liberation xdg-utils xvfb"
 	}
@@ -60,7 +60,9 @@ func GuestImageDockerfile(baseImage, profile string) string {
 		"FROM " + baseImage,
 		"ENV NEOAGENT_GUEST_PROFILE=" + profile,
 		"ENV HOME=" + guestproto.Home,
+		"ENV PIP_NO_CACHE_DIR=1",
 		"RUN apt-get update && apt-get install -y --no-install-recommends " + packages + " && rm -rf /var/lib/apt/lists/*",
+		"RUN command -v python >/dev/null 2>&1 || ln -sf \"$(command -v python3)\" /usr/local/bin/python; command -v pip >/dev/null 2>&1 || ln -sf \"$(command -v pip3)\" /usr/local/bin/pip",
 		"RUN set -eu; " + strings.Join(strings.Split(TailscaleInstallScript(), "\n"), " "),
 		"COPY neoagent-guest " + guestproto.BinaryPath,
 		"RUN chmod 0755 " + guestproto.BinaryPath,

@@ -63,6 +63,7 @@ type StepStart struct {
 	Description string
 	ToolName    string
 	Input       dyn.Map
+	Device      map[string]any
 }
 
 // StepEnd is how a step ended.
@@ -213,6 +214,12 @@ func (s *Session) reviewCall(ctx context.Context, planned *plannedCall, stepInde
 		}
 	}
 
+	if s.recovery().SawFailedInTurn(call.Name, call.Arguments) {
+		reason := "This identical call already failed in this turn. Do not repeat it; take a materially different approach."
+		s.Env.Journal.Publish("tool_suppressed", map[string]any{"tool": map[string]any{"name": call.Name, "call_fingerprint": planned.fingerprint}, "reason": "same_turn_failed_repeat"})
+		return reviewResult{message: reason, result: dyn.Map{"status": "blocked", "error": reason, "reason": reason}}
+	}
+
 	readScope := ""
 	if planned.isReadOnly {
 		readScope = meta.StateScope
@@ -304,9 +311,15 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	scope := meta.StateScope
 	planned.fingerprint = s.Repetition.Fingerprint(call.Name, args, scope)
 
+	var callDevice map[string]any
+	if dr, ok := s.Env.Tools.(interface {
+		ResolveCallDevice(ctx context.Context, s *Session, call Call) map[string]any
+	}); ok {
+		callDevice = dr.ResolveCallDevice(ctx, s, call)
+	}
 	stepID := s.Env.Journal.StepStart(s, StepStart{
 		Index: stepIndex, Type: s.Shaper.Tools.StepType(call.Name, definition), ToolName: call.Name, Input: args,
-		Description: call.Name + ": " + textx.Head(dyn.Stringify(args), 200),
+		Description: call.Name + ": " + textx.Head(dyn.Stringify(args), 200), Device: callDevice,
 	})
 	s.Env.Journal.ToolStart(s, stepID, call)
 
@@ -348,16 +361,26 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 
 	execution := s.Shaper.ClassifyToolExecution(call.Name, args, result, errorMessage, definition)
 	if !blocked && !planned.isReadOnly {
+		shaped.Lock()
 		s.Evidence.LastActionFailed = ""
 		if !success {
 			s.Evidence.LastActionFailed = call.Name + ": " + textx.Head(errorMessage, 200)
 		}
+		shaped.Unlock()
 	}
 	// A blocked call never ran; observing it would reset the streak and let the
 	// next identical call through.
 	failure := reported
 	if failure == "" && errorMessage != "" && !blocked {
 		failure = errorMessage
+	}
+	if !blocked && !suppressed {
+		s.grounding().RecordContentRead(call.Name, args, result, success)
+		if !success {
+			s.recovery().RecordFailure(call.Name, args, planned.fingerprint, errorMessage, result)
+		} else {
+			s.recovery().NoteSuccess(!planned.isReadOnly)
+		}
 	}
 	observed := s.observeOutcome(planned, result, failure, blocked)
 	// A mutation repeated with identical arguments and an identical result
@@ -368,11 +391,13 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	testResult := s.testResult(meta, args, result)
 	if testResult != nil {
 		failed, _ := dyn.Int(testResult.Get("failed"))
+		shaped.Lock()
 		s.Evidence.LastTestFailed = ""
 		if failed > 0 {
 			s.Evidence.LastTestFailed = dyn.String(testResult.Get("summary"))
 		}
 		s.LastCheck = textx.Head(dyn.Str(or(args["command"], dyn.Get(result, "command"), call.Name)), 120) + ": " + dyn.String(testResult.Get("summary"))
+		shaped.Unlock()
 	}
 
 	shown := result
@@ -447,6 +472,7 @@ func (s *Session) testResult(meta tools.Meta, args dyn.Map, result any) dyn.Orde
 // contiguous in model order; a mutation is a barrier, so read, edit, verify-read
 // keeps the order the model asked for.
 func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolTurnOutcome, error) {
+	s.recovery().ResetTurn()
 	assistant := llm.Message{Role: "assistant", ReasoningState: decision.ReasoningState, ProviderContentBlocks: decision.ProviderContentBlocks}
 	if decision.Content != "" {
 		assistant.Content = SanitizeModelOutput(decision.Content, s.Env.Sanitize)
@@ -459,15 +485,28 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 	s.Messages = append(s.Messages, assistant)
 
 	planned := make([]*plannedCall, len(decision.ToolCalls))
+	seenBatch := make(map[string]bool, len(decision.ToolCalls))
+	dupInBatch := make(map[*plannedCall]bool)
 	for i, call := range decision.ToolCalls {
 		def := s.definitionFor(call.Name)
-		planned[i] = &plannedCall{call: call, definition: def, meta: s.Shaper.Tools.Meta(call.Name, def)}
+		meta := s.Shaper.Tools.Meta(call.Name, def)
+		p := &plannedCall{call: call, definition: def, meta: meta}
+		planned[i] = p
+		fp := s.Repetition.Fingerprint(call.Name, call.Arguments, meta.StateScope)
+		if seenBatch[fp] {
+			dupInBatch[p] = true
+		}
+		seenBatch[fp] = true
 	}
+
+	// Ensure lazy trackers are initialized before parallel tool calls access them.
+	_ = s.grounding()
+	_ = s.recovery()
 
 	var outcomes []callOutcome
 	var mu sync.Mutex
 	err := ScheduleToolCalls(ctx, planned,
-		func(p *plannedCall) bool { return tools.IsParallelSafeCall(p.meta, p.call.Arguments) },
+		func(p *plannedCall) bool { return !dupInBatch[p] && tools.IsParallelSafeCall(p.meta, p.call.Arguments) },
 		func(ctx context.Context, p *plannedCall) (callOutcome, error) { return s.runToolCall(ctx, p, &mu), nil },
 		func(outcome callOutcome, _ *plannedCall) {
 			outcomes = append(outcomes, outcome)

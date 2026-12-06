@@ -215,6 +215,9 @@ func (r *Router) Dispatch(ctx context.Context, input string, c Context) (Result,
 	case "stop":
 		return r.stop(ctx, c.UserID, agentID), nil
 	case "help":
+		if c.Source == "messaging" && c.Platform == "discord" {
+			return Result{Handled: true, Content: helpCommands}, nil
+		}
 		return Result{Handled: true, Content: helpText}, nil
 	case "status":
 		return r.status(c.UserID, agentID), nil
@@ -314,7 +317,7 @@ func (r *Router) stop(ctx context.Context, userID int64, agentID string) Result 
 	return Result{Handled: true, Content: r.cfg.Messages.Fixed(ctx, userID, agentID, "stopped", nil)}
 }
 
-const helpText = "**Available commands**\n" +
+const helpCommands = "**Available commands**\n" +
 	"- `/new` or `/clear` - clear conversation context\n" +
 	"- `/stop` - abort active runs and clear pending queue\n" +
 	"- `/status` - show current run/queue status\n" +
@@ -323,8 +326,9 @@ const helpText = "**Available commands**\n" +
 	"- `/tasks` - list latest task runs and configured tasks\n" +
 	"- `/models` - list currently available models\n" +
 	"- `/skills` - list enabled skills\n" +
-	"- `/help` - show this message\n\n" +
-	"Messaging also accepts `!command` aliases (for example `!stop`)."
+	"- `/help` - show this message"
+
+const helpText = helpCommands + "\n\nMessaging also accepts `!command` aliases (for example `!stop`)."
 
 func (r *Router) status(userID int64, agentID string) Result {
 	active, pending, connected := 0, 0, 0

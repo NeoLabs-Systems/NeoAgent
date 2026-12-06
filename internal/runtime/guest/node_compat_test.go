@@ -54,7 +54,8 @@ func TestResponsesMatchTheNodeGuestAgent(t *testing.T) {
 	}
 	h := newHarness(t, nil)
 	buildFixture(t, h)
-	volatile := regexp.MustCompile(`"modifiedAt":"2026-11[^"]*"`)
+	fixtureTime := `"modifiedAt":"2026-01-02T03:04:05.678Z"`
+	volatile := regexp.MustCompile(`"modifiedAt":"[^"]*"`)
 	for _, c := range recording.Recorded {
 		t.Run(c.Method+" "+c.URL, func(t *testing.T) {
 			var body any
@@ -71,7 +72,13 @@ func TestResponsesMatchTheNodeGuestAgent(t *testing.T) {
 			// a link's own time is not set by the fixture, so it is not compared
 			link := regexp.MustCompile(`("type":"symlink","size":null,"modifiedAt":)"[^"]*"`)
 			norm := func(s string) string {
-				return link.ReplaceAllString(volatile.ReplaceAllString(s, `"modifiedAt":"<now>"`), `$1"<link>"`)
+				s = volatile.ReplaceAllStringFunc(s, func(m string) string {
+					if m == fixtureTime {
+						return m
+					}
+					return `"modifiedAt":"<now>"`
+				})
+				return link.ReplaceAllString(s, `$1"<link>"`)
 			}
 			want, have := norm(c.Response), norm(got.body)
 			if have != want {

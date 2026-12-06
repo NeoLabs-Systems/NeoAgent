@@ -6,6 +6,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
@@ -25,6 +26,9 @@ type capabilityHealth struct {
 
 func (c capabilityHealth) Summary(ctx context.Context, userID int64, agentID, triggerSource, platform, deviceTarget string) string {
 	var lines []string
+	if line := c.devicesLine(ctx, userID); line != "" {
+		lines = append(lines, line)
+	}
 	if line := c.browser(userID, deviceTarget); line != "" {
 		lines = append(lines, line)
 	}
@@ -33,6 +37,76 @@ func (c capabilityHealth) Summary(ctx context.Context, userID int64, agentID, tr
 	}
 	if line := c.mcpLine(userID, agentID); line != "" {
 		lines = append(lines, line)
+	}
+	return strings.Join(lines, "\n")
+}
+
+func formatPlatformOS(p *string) string {
+	if p == nil {
+		return ""
+	}
+	switch strings.ToLower(strings.TrimSpace(*p)) {
+	case "darwin", "macos":
+		return "macOS"
+	case "windows", "win32":
+		return "Windows"
+	case "linux":
+		return "Linux"
+	default:
+		return strings.TrimSpace(*p)
+	}
+}
+
+func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string {
+	if c.computer == nil {
+		return ""
+	}
+	reg := c.computer.LocalRegistry()
+	if reg == nil {
+		return ""
+	}
+	all := reg.ListDevices(ctx, userID)
+	var active []desktop.Device
+	for _, d := range all {
+		if d.RevokedAt == nil {
+			active = append(active, d)
+		}
+	}
+	if len(active) == 0 {
+		return ""
+	}
+	def := c.computer.DefaultTarget(userKey(userID))
+	origin := desktop.OriginDeviceFromContext(ctx)
+	lines := []string{"Devices (use device=\"cloud\" or a device name on computer tools):"}
+	if def.IsCloud() {
+		lines = append(lines, "- Cloud (cloud, default)")
+	} else {
+		lines = append(lines, "- Cloud (cloud)")
+	}
+	for _, d := range active {
+		var tags []string
+		if osName := formatPlatformOS(d.Platform); osName != "" {
+			tags = append(tags, osName)
+		}
+		switch {
+		case !d.Online:
+			tags = append(tags, "offline")
+		case d.Paused:
+			tags = append(tags, "paused")
+		default:
+			tags = append(tags, "online")
+		}
+		if def.IsLocal() && (def.DeviceID == d.DeviceID || (def.DeviceID == "" && len(active) == 1)) {
+			tags = append(tags, "default")
+		}
+		if origin != "" && origin == d.DeviceID {
+			tags = append(tags, "user is here")
+		}
+		label := strings.TrimSpace(d.Label)
+		if label == "" {
+			label = d.DeviceID
+		}
+		lines = append(lines, fmt.Sprintf("- %s (%s)", label, strings.Join(tags, ", ")))
 	}
 	return strings.Join(lines, "\n")
 }

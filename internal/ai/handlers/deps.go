@@ -56,6 +56,36 @@ type Deps struct {
 	// BraveSearchURL replaces the Brave endpoint in tests.
 	BraveSearchURL string
 	Now            func() time.Time
+	// Devices resolves a tool call's optional device argument to a canonical
+	// target ("cloud", "local", "local:<id>") and DeviceInfo.
+	Devices DeviceResolver
+	// SetRunDeviceTarget updates a run's sticky computer target when the model
+	// explicitly addresses a device on a tool call.
+	SetRunDeviceTarget func(runID, target string)
+}
+
+// DeviceInfo describes the computer a tool call runs on.
+type DeviceInfo struct {
+	ID       string `json:"id,omitempty"`
+	Label    string `json:"label"`
+	Provider string `json:"provider"`
+}
+
+// Map returns the JSON-shaped representation of DeviceInfo.
+func (d *DeviceInfo) Map() map[string]any {
+	if d == nil {
+		return nil
+	}
+	m := map[string]any{"label": d.Label, "provider": d.Provider}
+	if d.ID != "" {
+		m["id"] = d.ID
+	}
+	return m
+}
+
+// DeviceResolver resolves a tool call's optional device argument.
+type DeviceResolver interface {
+	ResolveDeviceArg(ctx context.Context, userID int64, rawDevice, currentTarget, originDeviceID string) (target string, info *DeviceInfo, err error)
 }
 
 // CommandOptions are executeCliCommand's options.

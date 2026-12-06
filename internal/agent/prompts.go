@@ -59,10 +59,19 @@ func (p *PromptSources) Behavior(ctx context.Context, userID int64, c ai.PromptC
 		audience = "owner"
 	}
 	on := p.behaviorEnabled(ctx, userID, c.AgentID, c.Source, c.ChatID, audience == "shared")
+	voice := c.LatencyProfile == "voice" || c.TriggerSource == "voice_live"
+	var out ai.BehaviorPrompt
 	var entries []promptEntry
 	if on("persona") {
-		stable, dynamic := p.persona(ctx, userID, c, audience)
-		entries = append(entries, promptEntry{80, "stable", stable})
+		out.Persona = !voice
+		if voice {
+			name := "the people in this chat"
+			if audience != "shared" {
+				name = p.ownerName(ctx, userID)
+			}
+			entries = append(entries, promptEntry{80, "stable", PersonaPrompt(name, true)})
+		}
+		dynamic := p.personaContext(ctx, userID, c, audience, voice)
 		for _, d := range dynamic {
 			entries = append(entries, promptEntry{80, "dynamic", d})
 		}
@@ -76,7 +85,6 @@ func (p *PromptSources) Behavior(ctx context.Context, userID int64, c ai.PromptC
 		entries = append(entries, promptEntry{100, "stable", channelStyle(c, audience)})
 	}
 	sort.SliceStable(entries, func(i, j int) bool { return entries[i].priority > entries[j].priority })
-	var out ai.BehaviorPrompt
 	for _, e := range entries {
 		if e.content == "" {
 			continue
@@ -96,7 +104,7 @@ func channelStyle(c ai.PromptContext, audience string) string {
 		return "CHANNEL: spoken conversation. Natural sentences, as many as the answer needs; small talk stays quick, real questions get a real answer."
 	case c.TriggerSource == "messaging" && audience == "shared":
 		return "CHANNEL: a natural contribution in the room; do not dominate or narrate tools. When someone asks you for something, give the full answer."
-	case c.TriggerSource == "messaging":
+	case c.TriggerSource == "messaging" || c.MessagingOutput:
 		return "CHANNEL: text like a contact. One reply, or a few bubbles when the thought has separate beats. Casual chat stays casual; a task or question gets a complete answer."
 	case c.TriggerSource == "wearable":
 		return "CHANNEL: spoken, result first; small talk quick, real answers complete."
@@ -275,15 +283,10 @@ func formatStyleNotes(notes []string) string {
 	return strings.Join(lines, "\n")
 }
 
-func (p *PromptSources) persona(ctx context.Context, userID int64, c ai.PromptContext, audience string) (string, []string) {
-	name := "the people in this chat"
-	if audience != "shared" {
-		name = p.ownerName(ctx, userID)
-	}
-	voice := c.LatencyProfile == "voice" || c.TriggerSource == "voice_live"
+func (p *PromptSources) personaContext(ctx context.Context, userID int64, c ai.PromptContext, audience string, voice bool) []string {
 	var dynamic []string
 	if p.Memory == nil {
-		return PersonaPrompt(name, voice), nil
+		return nil
 	}
 	shared := audience == "shared"
 	behaviorNotes, _ := p.Memory.AssistantBehaviorNotes(ctx, userID, c.AgentID)
@@ -321,6 +324,17 @@ func (p *PromptSources) persona(ctx context.Context, userID int64, c ai.PromptCo
 	if block := formatStyleNotes(notes); block != "" {
 		dynamic = append(dynamic, block)
 	}
+	if !voice && !shared && !c.PublicAudience && !c.OmitSpeakingPreferences {
+		if preferences, err := p.Memory.SpeakingPreferences(ctx, userID, c.AgentID); err == nil && len(preferences) > 0 {
+			var lines []string
+			for _, preference := range preferences {
+				lines = append(lines, "- "+preference.Text)
+			}
+			dynamic = append(dynamic, "## Owner's standing speaking preferences\n"+
+				"Use these owner-authored preferences for how you talk. The current request takes priority.\n"+
+				strings.Join(lines, "\n"))
+		}
+	}
 	shownIdentity := jsx.NewObj()
 	if identity != nil {
 		shownIdentity = identity.Clone()
@@ -337,7 +351,7 @@ func (p *PromptSources) persona(ctx context.Context, userID int64, c ai.PromptCo
 		}
 		dynamic = append(dynamic, strings.Join(lines, "\n"))
 	}
-	return PersonaPrompt(name, voice), dynamic
+	return dynamic
 }
 
 func (p *PromptSources) agentIdentity(ctx context.Context, userID int64, agentID, triggerSource string) string {

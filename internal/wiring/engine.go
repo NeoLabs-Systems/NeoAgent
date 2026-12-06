@@ -484,7 +484,9 @@ type engineSources struct {
 	embedder     memory.Embedder
 	dataDir      string
 	// stats hears the anonymous product counts; nil records nothing.
-	stats agent.Stats
+	stats                agent.Stats
+	validateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
+	onRunEnded           func(runID string)
 }
 
 // tools is the agent's tool catalog.
@@ -508,7 +510,13 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 		Extras:     agentExtras{timeline: s.timeline, skills: s.skills},
 		SystemOne:  s.systemOne,
 		Backend:    backend,
-		RunEnded:   backend.ForgetRun,
+		RunEnded: func(runID string) {
+			backend.ForgetRun(runID)
+			if s.onRunEnded != nil {
+				s.onRunEnded(runID)
+			}
+		},
+		ValidateOriginDevice: s.validateOriginDevice,
 	}
 	if s.guard != nil {
 		deps.Gates = s.guard
@@ -623,6 +631,10 @@ func (l *engineLink) RunTask(ctx context.Context, req tasks.RunRequest) (tasks.R
 		ConversationID: req.ConversationID, TaskID: req.TaskID, ScheduledAt: req.ScheduledAt, Model: req.Model, BypassUserRateLimits: true,
 		Delivery: delivery, AllowMultipleProactiveMessages: req.AllowMultipleProactiveMessages, StageProactiveMessages: true, SkipGlobalRecall: true,
 		SkipConversationHistory: true, PriorMessages: priorMessages(req.PriorMessages), PriorSummary: req.PriorSummary, ResumedFromRunID: req.ResumedFromRunID}
+	if req.CheckInHere {
+		o.CheckInHere = true
+		o.ReadOnly = true
+	}
 	if req.Resumable != nil {
 		o.ResumableTask = &agent.ResumableTask{TaskID: req.Resumable.TaskID, ScheduledAt: req.Resumable.ScheduledAt, TriggerSource: req.Resumable.TriggerSource}
 	}
@@ -701,8 +713,10 @@ func (l *engineLink) run(ctx context.Context, userID int64, task string, o socke
 		}
 	}
 	summary, _ := o.PriorSummary.(string)
+	originDeviceID, _ := o.Client["originDeviceId"].(string)
+	deviceTarget, _ := o.Client["deviceTarget"].(string)
 	result, err := e.Run(ctx, userID, task, agent.Options{RunID: o.RunID, AgentID: o.AgentID, ConversationID: o.ConversationID, TriggerSource: o.TriggerSource,
-		PriorMessages: prior, PriorSummary: summary})
+		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID, PriorMessages: prior, PriorSummary: summary})
 	if err != nil {
 		return sockets.RunResult{}, err
 	}
@@ -788,7 +802,7 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 	}
 	o := r.Options
 	run := &handlers.Run{UserID: r.UserID, AgentID: r.AgentID, RunID: r.ID, TriggerType: r.TriggerType, TriggerSource: r.TriggerSource,
-		ConversationID: r.ConversationID, Source: o.Source, ChatID: o.ChatID, DeviceTarget: r.DeviceTarget, WorkspaceRoot: r.WorkspaceRoot,
+		ConversationID: r.ConversationID, Source: o.Source, ChatID: o.ChatID, DeviceTarget: r.CurrentDeviceTarget(), OriginDeviceID: r.OriginDeviceID, WorkspaceRoot: r.WorkspaceRoot,
 		AllowMultipleProactiveMessages: o.AllowMultipleProactiveMessages, AllowExternalSideEffects: o.AllowExternalSideEffects,
 		StageProactiveMessages: o.StageProactiveMessages, Delivery: handlerDelivery{r.Delivery}, DeliveryScopeID: r.DeliveryScopeID, Persisted: true}
 	if o.TaskID != 0 {
@@ -808,6 +822,7 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 			in.Sender = social.Message.Sender
 		}
 		run.Inbound = in
+		run.PrivateOwnerChat = o.Audience == "owner" && o.MemoryAudience != "shared" && r.Public == nil && !social.IsGroup
 	}
 	if r.Public != nil {
 		run.Public = &handlers.PublicScope{Platform: r.Public.Platform, ChatID: r.Public.ChatID, ToolNames: r.Public.ToolNames, ProviderKey: r.Public.IntegrationProvider, AppKey: r.Public.IntegrationApp}
@@ -1144,6 +1159,13 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		InferStructured: func(ctx context.Context, userID int64, agentID, system, prompt string, maxTokens int) (dyn.Map, error) {
 			return w.link.inferStructured(ctx, userID, agentID, "fast", system, prompt, maxTokens)
 		},
+		SetRunDeviceTarget: func(runID, target string) {
+			if e := w.link.get(); e != nil {
+				if r, ok := e.RunInfo(runID); ok {
+					r.SetCurrentDeviceTarget(target)
+				}
+			}
+		},
 	})
 	sources := engineSources{db: w.d.DB, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
@@ -1151,6 +1173,15 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		surfaces: questions}
 	if a.computer != nil && a.computer.Manager != nil {
 		sources.workspace = toolRuntime{m: a.computer.Manager, android: w.android}
+		sources.onRunEnded = func(runID string) {
+			a.computer.Manager.ReleaseOwner(runID)
+		}
+		if reg := a.computer.Manager.LocalRegistry(); reg != nil {
+			sources.validateOriginDevice = func(ctx context.Context, userID int64, deviceID string) bool {
+				d := reg.Device(ctx, userID, deviceID)
+				return d != nil && d.RevokedAt == nil
+			}
+		}
 	}
 	health := capabilityHealth{messaging: w.messaging, mcp: w.mcp}
 	if a.computer != nil {

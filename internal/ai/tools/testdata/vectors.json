@@ -2655,47 +2655,61 @@
    "name": "ask_user",
    "withDescriptions": {
     "access": "write",
-    "description": "Ask the user something you cannot settle yourself, as a small UI they answer with a tap. Ask only when the answer changes what you do and the request, the conversation, memory or a safe default cannot tell you; otherwise act and say what you assumed. Never ask permission for what was asked.",
+    "description": "Ask a useful question with tappable choices. For a simple question, pass question and choices only. Use this when a choice materially changes the next step, or the user explicitly wants an interactive question. If the user delegates the topic or there is a safe default for the task, choose it yourself. Ask directly in the reply if a free-text answer is all you need. A successful ask ends the turn and delivers the question. If the tool declines, carry on with the known answer or a safe default. If a custom surface is rejected, retry a simple choice with question and choices.\n\nFor a custom form, omit question and choices and pass components and optional dataModel. The UI is an A2UI v1.0 surface: a flat list of components, each with an id and a component type; the one with id \"root\" is shown, children are named by id, inputs are bound to dataModel with {\"@path\": \"/key\"}, and a Button with \"action\": {\"event\": {\"name\": ..., \"context\": {...}}} sends the answer. Keep it to one question: Text, then one input with a Button, or a few Buttons. Where no renderer runs, a single choice becomes buttons or a poll and anything else plain text answered by writing. For yes/no, use two Buttons (each with a Text child) and no input.\n\nExample (one choice, your pick filled in):\n{\"components\":[{\"id\":\"root\",\"component\":\"Column\",\"children\":[\"q\",\"pick\",\"send\"]},{\"id\":\"q\",\"component\":\"Text\",\"text\":\"Which table should I book?\"},{\"id\":\"pick\",\"component\":\"ChoicePicker\",\"value\":{\"@path\":\"/table\"},\"options\":[{\"label\":\"Window\",\"value\":\"window\"},{\"label\":\"Bar\",\"value\":\"bar\"}]},{\"id\":\"send\",\"component\":\"Button\",\"variant\":\"primary\",\"child\":\"sendLabel\",\"action\":{\"event\":{\"name\":\"answer\",\"context\":{\"table\":{\"@path\":\"/table\"}}}}},{\"id\":\"sendLabel\",\"component\":\"Text\",\"text\":\"Book\"}],\"dataModel\":{\"table\":[\"window\"]}}\n\nComponents (* required):\nAudioPlayer(description:DynamicString, url*:DynamicString)\nButton(action*:Action, child*:Child, variant=default|primary|borderless)\nCard(child*:Child)\nCheckBox(label*:DynamicString, value*:DynamicBoolean)\nChoicePicker(displayStyle=checkbox|chips, filterable:boolean, label:DynamicString, options*:array, value*:DynamicStringList, variant=multipleSelection|mutuallyExclusive)\nColumn(align=center|end|start|stretch, children*:ChildList, justify=start|center|end|spaceBetween|spaceAround|spaceEvenly|stretch)\nDateTimeInput(enableDate:boolean, enableTime:boolean, label:DynamicString, max, min, value*:DynamicString)\nDivider(axis=horizontal|vertical)\nIcon(name*)\nImage(description:DynamicString, fit=contain|cover|fill|none|scaleDown, url*:DynamicString, variant=icon|avatar|smallFeature|mediumFeature|largeFeature|header)\nList(align=start|center|end|stretch, children*:ChildList, direction=vertical|horizontal)\nModal(content*:Child, trigger*:Child)\nRow(align=start|center|end|stretch, children*:ChildList, justify=center|end|spaceAround|spaceBetween|spaceEvenly|start|stretch)\nSlider(label:DynamicString, max*:number, min:number, steps:integer, value*:DynamicNumber)\nTabs(tabs*:array)\nText(text*:DynamicString, variant=caption|body)\nTextField(label*:DynamicString, placeholder:DynamicString, value*:DynamicString, variant=longText|number|shortText|obscured)\nVideo(posterUrl:DynamicString, url*:DynamicString)",
     "name": "ask_user",
     "parameters": {
+     "type": "object",
      "properties": {
+      "question": {
+       "type": "string",
+       "description": "The question to display, at most 200 characters."
+      },
+      "choices": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       },
+       "description": "Two to twelve distinct short answer labels. Each tap sends that label as the answer."
+      },
       "components": {
-       "description": "The surface's components, flat, one of them with id \"root\".",
+       "type": "array",
        "items": {
         "type": "object"
        },
-       "type": "array"
+       "description": "The surface's components, flat, one of them with id \"root\"."
       },
       "dataModel": {
-       "description": "Initial values the inputs are bound to: your own choice, ready to confirm.",
-       "type": "object"
+       "type": "object",
+       "description": "Initial values the inputs are bound to: your own choice, ready to confirm."
       }
-     },
-     "required": [
-      "components"
-     ],
-     "type": "object"
+     }
     }
    },
    "withoutDescriptions": {
     "access": "write",
     "name": "ask_user",
     "parameters": {
+     "type": "object",
      "properties": {
+      "question": {
+       "type": "string"
+      },
+      "choices": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
       "components": {
+       "type": "array",
        "items": {
         "type": "object"
-       },
-       "type": "array"
+       }
       },
       "dataModel": {
        "type": "object"
       }
-     },
-     "required": [
-      "components"
-     ],
-     "type": "object"
+     }
     }
    }
   },
@@ -2703,60 +2717,60 @@
    "name": "send_interim_update",
    "withDescriptions": {
     "access": "write",
-    "description": "Send the user a short message while you keep working. When a request takes more than a quick lookup (research, browsing, several steps), send one first saying what you are doing, then work. After that only for real progress or a blocker; ask a question with ask_user. Never for internal monologue, self-checks,",
+    "description": "Send a short update in your usual voice while work continues. Use it for a useful development, a changed expectation, or a real blocker. Lead with the new information. Skip acknowledgement-only updates and narration the user can already see. Ask with ask_user if you need an answer.",
     "name": "send_interim_update",
     "parameters": {
+     "type": "object",
      "properties": {
       "content": {
-       "description": "Natural assistant message derived from user-relevant task state, not internal reasoning or progress-supervisor bookkeeping.",
-       "type": "string"
-      },
-      "defer_follow_up": {
-       "description": "Set true when you choose to deliver the final result later via the user's last connected chat target.",
-       "type": "boolean"
+       "type": "string",
+       "description": "Natural assistant message derived from user-relevant task state, not internal reasoning or progress-supervisor bookkeeping."
       },
       "kind": {
-       "description": "ack, progress, or blocker",
+       "type": "string",
        "enum": [
         "ack",
         "progress",
         "blocker"
        ],
-       "type": "string"
+       "description": "ack, progress, or blocker"
+      },
+      "defer_follow_up": {
+       "type": "boolean",
+       "description": "Set true when you choose to deliver the final result later via the user's last connected chat target."
       }
      },
      "required": [
       "content",
       "kind"
-     ],
-     "type": "object"
+     ]
     }
    },
    "withoutDescriptions": {
     "access": "write",
     "name": "send_interim_update",
     "parameters": {
+     "type": "object",
      "properties": {
       "content": {
        "type": "string"
       },
-      "defer_follow_up": {
-       "type": "boolean"
-      },
       "kind": {
+       "type": "string",
        "enum": [
         "ack",
         "progress",
         "blocker"
-       ],
-       "type": "string"
+       ]
+      },
+      "defer_follow_up": {
+       "type": "boolean"
       }
      },
      "required": [
       "content",
       "kind"
-     ],
-     "type": "object"
+     ]
     }
    }
   },
@@ -4696,6 +4710,14 @@
       "model": {
        "type": "string",
        "description": "Optional model override."
+      },
+      "check_in_here": {
+       "type": "boolean",
+       "description": "Deliver an explicitly requested one-time check-in to this same private messaging chat."
+      },
+      "check_in_expires_at": {
+       "type": "string",
+       "description": "For check_in_here, the latest time the owner agreed to receive it, as an ISO timestamp with an offset. Omit when no cutoff was agreed."
       }
      },
      "required": [
@@ -4730,6 +4752,12 @@
        "type": "boolean"
       },
       "model": {
+       "type": "string"
+      },
+      "check_in_here": {
+       "type": "boolean"
+      },
+      "check_in_expires_at": {
        "type": "string"
       }
      },

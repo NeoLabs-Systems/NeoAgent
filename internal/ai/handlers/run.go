@@ -29,6 +29,7 @@ type Run struct {
 	// Source and ChatID name the messaging chat the run answers.
 	Source, ChatID string
 	DeviceTarget   string
+	OriginDeviceID string
 	WorkspaceRoot  string
 
 	AllowMultipleProactiveMessages bool
@@ -37,6 +38,8 @@ type Run struct {
 
 	// Inbound is the chat message the run answers, when it answers one.
 	Inbound *Inbound
+	// PrivateOwnerChat is an authenticated direct message from the owner.
+	PrivateOwnerChat bool
 	// Behavior is set when the run answers through the messaging behavior
 	// pipeline (typing bubbles, turn epochs).
 	Behavior *Behavior

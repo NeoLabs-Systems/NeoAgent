@@ -2598,9 +2598,12 @@ class _RunStepDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final stepDevice = step.deviceInfo;
     final meta = <String>[
       step.typeLabel,
       step.statusLabel,
+      if (stepDevice != null && stepDevice.label.isNotEmpty)
+        'on ${stepDevice.label}',
       if (step.startedAt != null) _formatTimeOnly(step.startedAt!),
       if (step.tokensUsed > 0)
         appStrings.arg1Tokens(_formatNumber(step.tokensUsed)),

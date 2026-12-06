@@ -162,9 +162,42 @@ class _NeoAgentAppState extends State<NeoAgentApp>
     await _syncAssistantHotkey();
   }
 
+  String _lastTraySignature = '';
+
   Future<void> _syncTrayMenu() async {
+    final agentActive = _controller.isAgentControllingThisDevice;
+    final paused = _controller.localComputerPaused;
+    final connected = _controller.localComputerConnected;
+    final supported = _controller.localComputerSupported;
+    final signature =
+        '$agentActive|$paused|$connected|$supported|${appStrings.openVoiceAssistant}|${appStrings.quit}';
+    if (signature == _lastTraySignature) {
+      return;
+    }
+    _lastTraySignature = signature;
+    final statusItem = agentActive
+        ? MenuItem(
+            key: 'stop_agent_control',
+            label: 'Agent is using this computer — Stop',
+          )
+        : MenuItem(
+            key: 'status_line',
+            label: paused
+                ? 'Paused'
+                : (connected
+                    ? 'Connected · agent can use this computer'
+                    : 'Reconnecting…'),
+            disabled: true,
+          );
     _trayMenu = Menu(
       items: <MenuItem>[
+        statusItem,
+        if (supported)
+          MenuItem(
+            key: 'toggle_pause_control',
+            label: paused ? 'Resume agent control' : 'Pause agent control',
+          ),
+        MenuItem.separator(),
         MenuItem(key: 'open', label: 'Open'),
         MenuItem(
           key: 'open_voice_assistant',
@@ -175,6 +208,13 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       ],
     );
     await trayManager.setContextMenu(_trayMenu!);
+    try {
+      await trayManager.setToolTip(
+        agentActive
+            ? 'NeoAgent — Agent is using this computer'
+            : (paused ? 'NeoAgent — Paused' : 'NeoAgent'),
+      );
+    } catch (_) {}
   }
 
   Future<void> _syncAssistantHotkey() async {
@@ -461,59 +501,67 @@ class _NeoAgentAppState extends State<NeoAgentApp>
               );
             }
             _paintedBrightness = brightness;
-            return Stack(
-              children: <Widget>[
-                if (child != null)
-                  MediaQuery(
-                    data: mediaQuery.copyWith(
-                      platformBrightness: _appBrightness,
+            // Signed-in visitors of the landing page are sent here; offer
+            // the way back.
+            return NeoHomeBanner(
+              ready:
+                  !_desktopAssistantPopupWindowMode &&
+                  !_controller.isBooting &&
+                  _controller.isAuthenticated,
+              child: Stack(
+                children: <Widget>[
+                  if (child != null)
+                    MediaQuery(
+                      data: mediaQuery.copyWith(
+                        platformBrightness: _appBrightness,
+                      ),
+                      child: child,
                     ),
-                    child: child,
-                  ),
-                if (!_desktopAssistantPopupWindowMode &&
-                    _controller.showOfflineBanner)
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 980),
-                            child: _GlobalNetworkBanner(
-                              controller: _controller,
+                  if (!_desktopAssistantPopupWindowMode &&
+                      _controller.showOfflineBanner)
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 980),
+                              child: _GlobalNetworkBanner(
+                                controller: _controller,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                if (!_desktopAssistantPopupWindowMode &&
-                    _webAppUpdateMonitor.isSupported &&
-                    _webAppUpdateMonitor.updateAvailable)
-                  Positioned(
-                    top: _controller.showOfflineBanner ? 84 : 0,
-                    left: 0,
-                    right: 0,
-                    child: SafeArea(
-                      bottom: false,
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                        child: Center(
-                          child: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 980),
-                            child: _GlobalWebUpdateBanner(
-                              monitor: _webAppUpdateMonitor,
+                  if (!_desktopAssistantPopupWindowMode &&
+                      _webAppUpdateMonitor.isSupported &&
+                      _webAppUpdateMonitor.updateAvailable)
+                    Positioned(
+                      top: _controller.showOfflineBanner ? 84 : 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        bottom: false,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+                          child: Center(
+                            child: ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 980),
+                              child: _GlobalWebUpdateBanner(
+                                monitor: _webAppUpdateMonitor,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             );
           },
           home: _desktopAssistantPopupWindowMode
@@ -540,6 +588,14 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       return;
     }
     switch (key) {
+      case 'stop_agent_control':
+        unawaited(_controller.stopAgentOnThisDevice());
+        break;
+      case 'toggle_pause_control':
+        unawaited(
+          _controller.setLocalComputerPaused(!_controller.localComputerPaused),
+        );
+        break;
       case 'open':
         unawaited(_openMainWindow());
         break;

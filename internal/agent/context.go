@@ -15,6 +15,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -150,8 +151,22 @@ func actionReceipt(step actionStep) string {
 		status = "unknown"
 	}
 	out := dyn.Ordered{{Key: "status", Value: status}}
+	if result != nil {
+		if code, ok := result["exitCode"]; ok && code != nil {
+			out = append(out, dyn.KV{Key: "exitCode", Value: code})
+		}
+		if sb, ok := result["stdoutBytes"]; ok && sb != nil {
+			out = append(out, dyn.KV{Key: "stdoutBytes", Value: sb})
+		}
+		if eb, ok := result["stderrBytes"]; ok && eb != nil {
+			out = append(out, dyn.KV{Key: "stderrBytes", Value: eb})
+		}
+	}
 	if step.errText != "" {
 		out = append(out, dyn.KV{Key: "error", Value: ai.ClampRunContext(step.errText, 300)})
+	}
+	if status == "completed" {
+		out = append(out, dyn.KV{Key: "payload_omitted", Value: true})
 	}
 	return dyn.Stringify(out)
 }
@@ -274,10 +289,34 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 		best = math.Max(best, directSignal(m.ScoreBreakdown))
 	}
 	var kept []memory.RecallResult
+	cues := 0
 	for _, m := range found {
 		signal := directSignal(m.ScoreBreakdown)
-		if signal >= memoryMinSignal && signal >= best*memoryRelativeFloor {
-			kept = append(kept, m)
+		if signal < memoryMinSignal || signal < best*memoryRelativeFloor {
+			continue
+		}
+		if m.Metadata.Value("conversationCue") == true {
+			if !r.Options.privateOwnerText() || m.Category != "episodic" || m.Provenance != "verified" || cues >= 2 {
+				continue
+			}
+			cues++
+		}
+		kept = append(kept, m)
+	}
+	if cues == 0 && len(kept) < 5 && r.Options.privateOwnerText() {
+		if hint := e.callbackContext(ctx, r); hint != "" && hint != query {
+			// The text of the earlier turn supplies a lexical search anchor.
+			// No extra provider call is needed and these matches are tentative.
+			candidates, _ := e.deps.Memory.RecallMemory(ctx, r.UserID, hint, min(2, 5-len(kept)), memory.RecallOptions{
+				AgentID: r.AgentID, NoReinforce: true, ConversationCuesOnly: true, QueryEmbedding: []float32{},
+			})
+			for _, candidate := range candidates {
+				if candidate.Provenance == "verified" && directSignal(candidate.ScoreBreakdown) >= memoryMinSignal {
+					candidate.FromContext = true
+					kept = append(kept, candidate)
+					cues++
+				}
+			}
 		}
 	}
 	message := e.deps.Memory.BuildRecallMessage(ctx, r.UserID, query, memory.RecallMessageOptions{AgentID: r.AgentID, Recalled: emptyIfNil(kept)})
@@ -289,9 +328,23 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 	for i, m := range found {
 		cosines[i] = math.Round(m.ScoreBreakdown.Cosine*1000) / 1000
 	}
-	record(map[string]any{"trigger": "default", "recalled": true, "candidates": len(found), "kept": len(kept), "dropped": len(found) - len(kept),
+	record(map[string]any{"trigger": "default", "recalled": true, "candidates": len(found), "kept": len(kept), "callbacks": cues, "dropped": max(0, len(found)-len(kept)),
 		"scores": scores, "cosines": cosines, "tokens": memoryTokens(message)})
 	return message
+}
+
+func (e *Engine) callbackContext(ctx context.Context, r *Run) string {
+	if quote := r.Options.Context.ReplyTo; quote != "" {
+		return clampText(quote, 360)
+	}
+	if r.ConversationID == "" || r.Options.SkipConversationHistory {
+		return ""
+	}
+	var prior sql.NullString
+	_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT m.content FROM conversation_messages m JOIN conversations c ON c.id = m.conversation_id
+		WHERE c.id = ? AND c.user_id = ? AND c.agent_id = ? AND m.role = 'user' AND COALESCE(m.run_id, '') != ?
+		ORDER BY m.id DESC LIMIT 1`, r.ConversationID, r.UserID, r.AgentID, r.ID).Scan(&prior)
+	return clampText(prior.String, 360)
 }
 
 func emptyIfNil(list []memory.RecallResult) []memory.RecallResult {
@@ -321,6 +374,8 @@ func userTurn(message string, attachments []Attachment) llm.Message {
 			mime = "image/png"
 		case strings.HasSuffix(a.Path, ".gif"):
 			mime = "image/gif"
+		case strings.HasSuffix(a.Path, ".webp"):
+			mime = "image/webp"
 		}
 		parts = append(parts, map[string]any{"type": "image_url", "image_url": map[string]any{"url": "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(data)}})
 	}
@@ -412,7 +467,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 			if r.TriggerSource == "messaging" {
 				platform = o.Source
 			}
-			capability = e.deps.Health.Summary(ctx, r.UserID, r.AgentID, r.TriggerSource, platform, r.DeviceTarget)
+			capability = e.deps.Health.Summary(desktop.WithOriginDevice(ctx, r.OriginDeviceID), r.UserID, r.AgentID, r.TriggerSource, platform, r.CurrentDeviceTarget())
 		}
 		connected := ""
 		if e.deps.Integrations != nil {

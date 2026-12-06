@@ -300,9 +300,9 @@ func (r *Runtime) runOneTimeTask(ctx context.Context, task taskRow) {
 		runAt = jsv.ISO(time.Now())
 	}
 	result := r.executeTask(ctx, task.ID, task.UserID, execMeta{scheduledAt: runAt, oneTime: true, triggerType: "schedule", triggerSource: "schedule"})
-	// A skipped run never started, so the task stays and the next poll retries
-	// it. Completed or failed, the run happened: a one-time task is done either way.
-	if skipped, _, _ := resultFields(result); skipped {
+	// Retry skipped occurrences that can still run. Expired check-ins and
+	// completed or failed one-time tasks have no next occurrence.
+	if skipped, _, _ := resultFields(result); skipped && asObject(result).Val("reason") != "check_in_expired" {
 		return
 	}
 	if err := r.repo.delete(ctx, task.ID, task.UserID); err != nil {

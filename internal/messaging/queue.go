@@ -229,6 +229,15 @@ type ProcessRequest struct {
 // queue until it is empty and returns the first message's outcome; when a run is
 // going the message joins it and the result's Completion fires when it is done.
 func (q *Queues) Process(ctx context.Context, req ProcessRequest) (result QueueResult) {
+	if req.Message.EventType == EventTypeCommand {
+		outcome := req.Execute(ctx, req.Message)
+		result := QueueResult{ProcessedCount: 1, Outcome: completionOf(&outcome, false)}
+		if outcome.Err != nil {
+			result.FailedCount = 1
+			q.reportError(ctx, req, outcome, req.Message)
+		}
+		return result
+	}
 	key := QueueKey(req.UserID, req.Message)
 	q.mu.Lock()
 	queue := q.queues[key]
