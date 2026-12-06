@@ -27,6 +27,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/NeoLabs-Systems/umbrel-app-store"><img src="https://img.shields.io/badge/Install%20on-umbrelOS-5351fb?style=for-the-badge&amp;logo=umbrel&amp;logoColor=white" alt="Install on umbrelOS"></a>
   <a href="https://discord.gg/f59rg2RwUT"><img src="https://img.shields.io/badge/Join%20NeoLabs-Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white" alt="Join the NeoLabs Discord"></a>
 </p>
 
@@ -70,6 +71,7 @@ https://github.com/user-attachments/assets/ba50e0a5-1846-4738-9720-3fbf732d3659
 | --- | --- | --- |
 | 🖥️ **Desktop app** | macOS, Windows, Linux. Installs and runs the server for you, no terminal. | [Download](https://github.com/NeoLabs-Systems/NeoAgent/releases/latest) |
 | 🐳 **Docker** | Home servers, NAS boxes and VPS. | [Guide](docs/docker.md) |
+| ☂️ **umbrelOS** | 1-click install via the NeoLabs Community App Store. | [App Store](https://github.com/NeoLabs-Systems/umbrel-app-store) |
 | 📜 **Script** | macOS, or Linux x86_64. Needs `curl`. | [Guide](docs/getting-started.md) |
 
 **Docker**
