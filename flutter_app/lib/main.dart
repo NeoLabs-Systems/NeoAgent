@@ -44,6 +44,7 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoSettingsCard,
         NeoSettingsGroup,
         NeoSettingsRow,
+        NeoSensitiveBlur,
         NeoAccountApi,
         NeoAccountDataGroup,
         NeoAccountDataTexts,

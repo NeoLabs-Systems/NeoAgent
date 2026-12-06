@@ -1773,10 +1773,19 @@ class _DesktopFirstRunCard extends StatelessWidget {
   }
 }
 
-class _ConnectedDevicesCard extends StatelessWidget {
+class _ConnectedDevicesCard extends StatefulWidget {
   const _ConnectedDevicesCard({required this.controller});
 
   final NeoAgentController controller;
+
+  @override
+  State<_ConnectedDevicesCard> createState() => _ConnectedDevicesCardState();
+}
+
+class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
+  bool _expanded = false;
+
+  NeoAgentController get controller => widget.controller;
 
   IconData _platformIcon(String platform) {
     final p = platform.toLowerCase();
@@ -1857,210 +1866,341 @@ class _ConnectedDevicesCard extends StatelessWidget {
     final defaultTarget = controller.computerDefaultTarget.toLowerCase();
     final localId = controller.localComputerDeviceId;
 
+    ComputerDeviceEntry? activeDevice;
+    for (final d in devices) {
+      if (defaultTarget == d.target.toLowerCase() ||
+          (defaultTarget == 'local' &&
+              d.deviceId == controller.computerSelectedDeviceId)) {
+        activeDevice = d;
+        break;
+      }
+    }
+    final activeLabel = defaultTarget == 'cloud'
+        ? 'Cloud'
+        : (activeDevice?.label ??
+              (defaultTarget.isEmpty ? 'Cloud' : defaultTarget));
+    final activeDotColor = defaultTarget == 'cloud'
+        ? _success
+        : activeDevice == null || !activeDevice.online
+        ? theme.colorScheme.outline
+        : (activeDevice.paused ? _warning : _success);
+    final onlineCount = devices.where((d) => d.online && !d.paused).length;
+
     return Container(
-      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(12),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
+      clipBehavior: Clip.antiAlias,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
         children: <Widget>[
-          Wrap(
-            spacing: 8,
-            runSpacing: 6,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: <Widget>[
-              Text(
-                'Default computer:',
-                style: theme.textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              ChoiceChip(
-                label: const Text('Cloud'),
-                selected: defaultTarget == 'cloud',
-                onSelected: controller.isRunningDeviceAction
-                    ? null
-                    : (_) => controller.selectDefaultComputerTarget('cloud'),
-              ),
-              for (final d in devices)
-                ChoiceChip(
-                  label: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 160),
-                    child: Text(
-                      d.label,
+          InkWell(
+            onTap: () => setState(() => _expanded = !_expanded),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Row(
+                children: <Widget>[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: activeDotColor,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        children: <InlineSpan>[
+                          TextSpan(
+                            text: 'Default computer: ',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          TextSpan(
+                            text: activeLabel,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurface,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  selected:
-                      defaultTarget == d.target.toLowerCase() ||
-                      (defaultTarget == 'local' &&
-                          d.deviceId == controller.computerSelectedDeviceId),
-                  onSelected: controller.isRunningDeviceAction
-                      ? null
-                      : (_) => controller.selectDefaultComputerTarget(d.target),
-                ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          const Divider(height: 1),
-          const SizedBox(height: 8),
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 220),
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: <Widget>[
-                  for (final d in devices) ...<Widget>[
-                    Builder(
-                      builder: (context) {
-                        final busy = controller.isComputerDeviceBusy(
-                          d.deviceId,
-                        );
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 4),
-                          child: Row(
-                            children: <Widget>[
-                              Container(
-                                width: 8,
-                                height: 8,
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: !d.online
-                                      ? theme.colorScheme.outline
-                                      : (d.paused ? _warning : _success),
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              Icon(
-                                _platformIcon(d.platform),
-                                size: 18,
-                                color: theme.colorScheme.onSurfaceVariant,
-                              ),
-                              const SizedBox(width: 8),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: <Widget>[
-                                    Wrap(
-                                      spacing: 6,
-                                      crossAxisAlignment:
-                                          WrapCrossAlignment.center,
-                                      children: <Widget>[
-                                        Text(
-                                          d.label,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.bodyMedium
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                        ),
-                                        if (localId.isNotEmpty &&
-                                            d.deviceId == localId)
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 6,
-                                              vertical: 1,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: _info.withValues(
-                                                alpha: 0.14,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(999),
-                                            ),
-                                            child: Text(
-                                              'This device',
-                                              style: TextStyle(
-                                                color: _info,
-                                                fontSize: 10.5,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ),
-                                        if (d.isAgentControlling)
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 6,
-                                              vertical: 1,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: _warning.withValues(
-                                                alpha: 0.16,
-                                              ),
-                                              borderRadius:
-                                                  BorderRadius.circular(999),
-                                            ),
-                                            child: Text(
-                                              'Agent active',
-                                              style: TextStyle(
-                                                color: _warning,
-                                                fontSize: 10.5,
-                                                fontWeight: FontWeight.w600,
-                                              ),
-                                            ),
-                                          ),
-                                      ],
-                                    ),
-                                    Text(
-                                      !d.online
-                                          ? (d.lastSeenRelative.isNotEmpty
-                                              ? 'Offline · last seen ${d.lastSeenRelative}'
-                                              : 'Offline')
-                                          : (d.paused ? 'Paused' : 'Online'),
-                                      style: theme.textTheme.bodySmall
-                                          ?.copyWith(
-                                            color: theme
-                                                .colorScheme
-                                                .onSurfaceVariant,
-                                          ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              if (d.online)
-                                TextButton(
-                                  onPressed: busy
-                                      ? null
-                                      : () => controller.pauseComputerDevice(
-                                          d.deviceId,
-                                          !d.paused,
-                                        ),
-                                  child: Text(d.paused ? 'Resume' : 'Pause'),
-                                ),
-                              IconButton(
-                                icon: const Icon(Icons.edit_outlined, size: 17),
-                                tooltip: 'Rename',
-                                visualDensity: VisualDensity.compact,
-                                onPressed: busy
-                                    ? null
-                                    : () => _promptRename(context, d),
-                              ),
-                              IconButton(
-                                icon: const Icon(
-                                  Icons.delete_outline,
-                                  size: 17,
-                                ),
-                                tooltip: 'Remove',
-                                visualDensity: VisualDensity.compact,
-                                onPressed: busy
-                                    ? null
-                                    : () => _confirmRevoke(context, d),
-                              ),
-                            ],
-                          ),
-                        );
-                      },
+                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 7,
+                      vertical: 2,
                     ),
-                  ],
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      '$onlineCount/${devices.length}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 4),
+                  AnimatedRotation(
+                    turns: _expanded ? 0.5 : 0.0,
+                    duration: const Duration(milliseconds: 160),
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      size: 18,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
+          if (_expanded) ...<Widget>[
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: <Widget>[
+                      ChoiceChip(
+                        label: const Text('Cloud'),
+                        selected: defaultTarget == 'cloud',
+                        onSelected: controller.isRunningDeviceAction
+                            ? null
+                            : (_) =>
+                                  controller.selectDefaultComputerTarget('cloud'),
+                      ),
+                      for (final d in devices)
+                        ChoiceChip(
+                          label: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 160),
+                            child: Text(
+                              d.label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          selected:
+                              defaultTarget == d.target.toLowerCase() ||
+                              (defaultTarget == 'local' &&
+                                  d.deviceId ==
+                                      controller.computerSelectedDeviceId),
+                          onSelected: controller.isRunningDeviceAction
+                              ? null
+                              : (_) => controller.selectDefaultComputerTarget(
+                                    d.target,
+                                  ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  const Divider(height: 1),
+                  const SizedBox(height: 8),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxHeight: 220),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          for (final d in devices) ...<Widget>[
+                            Builder(
+                              builder: (context) {
+                                final busy = controller.isComputerDeviceBusy(
+                                  d.deviceId,
+                                );
+                                return Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 4,
+                                  ),
+                                  child: Row(
+                                    children: <Widget>[
+                                      Container(
+                                        width: 8,
+                                        height: 8,
+                                        decoration: BoxDecoration(
+                                          shape: BoxShape.circle,
+                                          color: !d.online
+                                              ? theme.colorScheme.outline
+                                              : (d.paused
+                                                    ? _warning
+                                                    : _success),
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Icon(
+                                        _platformIcon(d.platform),
+                                        size: 18,
+                                        color: theme
+                                            .colorScheme
+                                            .onSurfaceVariant,
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: <Widget>[
+                                            Wrap(
+                                              spacing: 6,
+                                              crossAxisAlignment:
+                                                  WrapCrossAlignment.center,
+                                              children: <Widget>[
+                                                Text(
+                                                  d.label,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: theme
+                                                      .textTheme
+                                                      .bodyMedium
+                                                      ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                ),
+                                                if (localId.isNotEmpty &&
+                                                    d.deviceId == localId)
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 6,
+                                                          vertical: 1,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: _info.withValues(
+                                                        alpha: 0.14,
+                                                      ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            999,
+                                                          ),
+                                                    ),
+                                                    child: Text(
+                                                      'This device',
+                                                      style: TextStyle(
+                                                        color: _info,
+                                                        fontSize: 10.5,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                if (d.isAgentControlling)
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 6,
+                                                          vertical: 1,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: _warning
+                                                          .withValues(
+                                                            alpha: 0.16,
+                                                          ),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            999,
+                                                          ),
+                                                    ),
+                                                    child: Text(
+                                                      'Agent active',
+                                                      style: TextStyle(
+                                                        color: _warning,
+                                                        fontSize: 10.5,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
+                                              ],
+                                            ),
+                                            Text(
+                                              !d.online
+                                                  ? (d
+                                                            .lastSeenRelative
+                                                            .isNotEmpty
+                                                        ? 'Offline · last seen ${d.lastSeenRelative}'
+                                                        : 'Offline')
+                                                  : (d.paused
+                                                        ? 'Paused'
+                                                        : 'Online'),
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .onSurfaceVariant,
+                                                  ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      if (d.online)
+                                        TextButton(
+                                          onPressed: busy
+                                              ? null
+                                              : () => controller
+                                                    .pauseComputerDevice(
+                                                      d.deviceId,
+                                                      !d.paused,
+                                                    ),
+                                          child: Text(
+                                            d.paused ? 'Resume' : 'Pause',
+                                          ),
+                                        ),
+                                      IconButton(
+                                        icon: const Icon(
+                                          Icons.edit_outlined,
+                                          size: 17,
+                                        ),
+                                        tooltip: 'Rename',
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: busy
+                                            ? null
+                                            : () => _promptRename(context, d),
+                                      ),
+                                      IconButton(
+                                        icon: const Icon(
+                                          Icons.delete_outline,
+                                          size: 17,
+                                        ),
+                                        tooltip: 'Remove',
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: busy
+                                            ? null
+                                            : () => _confirmRevoke(context, d),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );

@@ -283,8 +283,9 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
     final controller = widget.controller;
     final username =
         controller.user?['username']?.toString() ?? appStrings.account;
-    final currentEmail =
-        controller.user?['email']?.toString() ?? appStrings.noEmailLinked;
+    final rawEmail = controller.user?['email']?.toString().trim() ?? '';
+    final hasLinkedEmail = rawEmail.isNotEmpty;
+    final currentEmail = hasLinkedEmail ? rawEmail : appStrings.noEmailLinked;
     final hasPassword = controller.user?['hasPassword'] == true;
     final twoFactor = controller.accountTwoFactor['enabled'] == true;
     return Column(
@@ -344,15 +345,26 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    appStrings.currentEmailArg1(currentEmail),
-                    style: TextStyle(fontSize: 13, color: _textSecondary),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: NeoSensitiveBlur(
+                      enabled: hasLinkedEmail,
+                      child: Text(
+                        appStrings.currentEmailArg1(currentEmail),
+                        style: TextStyle(fontSize: 13, color: _textSecondary),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 14),
-                  TextField(
-                    controller: _emailController,
-                    keyboardType: TextInputType.emailAddress,
-                    decoration: InputDecoration(labelText: appStrings.email),
+                  NeoSensitiveBlur(
+                    enabled:
+                        hasLinkedEmail ||
+                        _emailController.text.trim().isNotEmpty,
+                    child: TextField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      decoration: InputDecoration(labelText: appStrings.email),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
@@ -909,6 +921,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                         provider.lastUsedLabel,
                       )
                     : appStrings.lastUsedArg1(provider.lastUsedLabel),
+                blurDescription: provider.email.isNotEmpty,
                 control: TextButton(
                   onPressed:
                       controller.isSavingAccountSettings || !provider.canUnlink
@@ -1479,24 +1492,26 @@ class _QrLoginApprovalDialog extends StatelessWidget {
                             ),
                             const SizedBox(width: 6),
                             Expanded(
-                              child: Text.rich(
-                                TextSpan(
-                                  text: preview.requestLocation.label,
-                                  style: TextStyle(color: _textPrimary),
-                                  children: <InlineSpan>[
-                                    if (preview
-                                            .requestLocation
-                                            .ipAddress
-                                            ?.isNotEmpty ==
-                                        true)
-                                      TextSpan(
-                                        text:
-                                            ' · ${preview.requestLocation.ipAddress}',
-                                        style: TextStyle(color: _textMuted),
-                                      ),
-                                  ],
+                              child: NeoSensitiveBlur(
+                                child: Text.rich(
+                                  TextSpan(
+                                    text: preview.requestLocation.label,
+                                    style: TextStyle(color: _textPrimary),
+                                    children: <InlineSpan>[
+                                      if (preview
+                                              .requestLocation
+                                              .ipAddress
+                                              ?.isNotEmpty ==
+                                          true)
+                                        TextSpan(
+                                          text:
+                                              ' · ${preview.requestLocation.ipAddress}',
+                                          style: TextStyle(color: _textMuted),
+                                        ),
+                                    ],
+                                  ),
+                                  style: const TextStyle(height: 1.4),
                                 ),
-                                style: const TextStyle(height: 1.4),
                               ),
                             ),
                           ],

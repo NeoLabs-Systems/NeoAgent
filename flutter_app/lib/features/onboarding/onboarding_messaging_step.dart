@@ -120,7 +120,7 @@ class _OnboardingMessagingStepState extends State<OnboardingMessagingStep> {
             apps: apps,
             offers: _offers(),
             mine: mine,
-            qr: _controller.pendingMessagingQr,
+            qr: _controller.activeMessagingQrState,
           );
         }
         final linkingNow = linking != null && option != null;

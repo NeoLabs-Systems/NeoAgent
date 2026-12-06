@@ -158,13 +158,17 @@ func (p *Platform) Connect(ctx context.Context) error {
 		p.log.Warn("Closing the previous WhatsApp client before connecting again.")
 		p.discardLocked()
 	}
+	p.status = messaging.StatusConnecting
+	p.qr = ""
 	p.mu.Unlock()
 
 	if err := os.MkdirAll(p.cfg.AuthDir, 0o700); err != nil {
+		p.failConnect(nil)
 		return err
 	}
 	cl, err := p.deps.open(ctx, p.cfg.AuthDir)
 	if err != nil {
+		p.failConnect(nil)
 		return err
 	}
 	runCtx, cancel := context.WithCancel(context.Background())
@@ -177,16 +181,31 @@ func (p *Platform) Connect(ctx context.Context) error {
 	if !cl.IsPaired() {
 		codes, err := cl.QRChannel(runCtx)
 		if err != nil {
-			p.discard(cl)
+			p.failConnect(cl)
 			return err
 		}
 		go p.watchQR(cl, codes)
 	}
 	if err := cl.Connect(); err != nil {
-		p.discard(cl)
+		p.failConnect(cl)
 		return err
 	}
 	return nil
+}
+
+func (p *Platform) failConnect(cl waClient) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if cl == nil {
+		if p.cl == nil && p.status == messaging.StatusConnecting {
+			p.status = messaging.StatusDisconnected
+		}
+		return
+	}
+	if p.cl == cl {
+		p.discardLocked()
+		p.status = messaging.StatusDisconnected
+	}
 }
 
 // Disconnect stops the connection for good; the manager reconnects explicitly.

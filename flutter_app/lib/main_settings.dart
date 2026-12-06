@@ -1023,6 +1023,7 @@ class _SettingsRow extends StatelessWidget {
     this.tag,
     this.anchor,
     this.enabled = true,
+    this.blurDescription = false,
   });
 
   final String label;
@@ -1032,6 +1033,7 @@ class _SettingsRow extends StatelessWidget {
   final String? tag;
   final String? anchor;
   final bool enabled;
+  final bool blurDescription;
 
   @override
   Widget build(BuildContext context) {
@@ -1043,6 +1045,7 @@ class _SettingsRow extends StatelessWidget {
       fillControl: fillControl,
       tag: tag,
       enabled: enabled,
+      blurDescription: blurDescription,
     );
     return anchor == null ? body : _SettingsAnchor(id: anchor!, child: body);
   }

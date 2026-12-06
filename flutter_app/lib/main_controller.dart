@@ -284,6 +284,27 @@ class NeoAgentController extends ChangeNotifier {
   Map<String, MessagingAccessCatalog> messagingAccessCatalogs =
       const <String, MessagingAccessCatalog>{};
   MessagingQrState? pendingMessagingQr;
+  String? connectingMessagingQrPlatform;
+  int _messagingQrRevision = 0;
+
+  /// Active QR panel state: either a live QR code awaiting scan, or a loading
+  /// placeholder while a QR-pairing platform (e.g. WhatsApp) is connecting.
+  MessagingQrState? get activeMessagingQrState {
+    if (pendingMessagingQr != null) return pendingMessagingQr;
+    final connecting = connectingMessagingQrPlatform;
+    if (connecting != null) {
+      return MessagingQrState(platform: connecting, qr: '', isLoading: true);
+    }
+    if (messagingStatuses['whatsapp']?.status == 'connecting') {
+      return const MessagingQrState(
+        platform: 'whatsapp',
+        qr: '',
+        isLoading: true,
+      );
+    }
+    return null;
+  }
+
   Map<String, SharedMessagingOption> sharedMessagingOptions =
       const <String, SharedMessagingOption>{};
 
@@ -2145,6 +2166,8 @@ class NeoAgentController extends ChangeNotifier {
     messagingMessages = const <MessagingMessage>[];
     messagingAccessCatalogs = const <String, MessagingAccessCatalog>{};
     pendingMessagingQr = null;
+    connectingMessagingQrPlatform = null;
+    _messagingQrRevision += 1;
     sharedMessagingOptions = const <String, SharedMessagingOption>{};
     sharedMessagingLinkFailure = null;
     skills = const <SkillItem>[];
@@ -2896,6 +2919,63 @@ class NeoAgentController extends ChangeNotifier {
     return null;
   }
 
+  void _applyMessagingStatusesSnapshot(
+    Map<String, dynamic> rawStatuses,
+    int qrRevision,
+  ) {
+    final next = rawStatuses.map(
+      (key, value) => MapEntry(
+        key,
+        MessagingPlatformStatus.fromJson(
+          key,
+          value is Map
+              ? Map<String, dynamic>.from(value)
+              : const <String, dynamic>{},
+        ),
+      ),
+    );
+    if (qrRevision == _messagingQrRevision) {
+      messagingStatuses = next;
+      final derived = _derivePendingMessagingQr(messagingStatuses);
+      pendingMessagingQr = derived;
+      if (derived != null &&
+          connectingMessagingQrPlatform == derived.platform) {
+        connectingMessagingQrPlatform = null;
+      }
+      final connecting = connectingMessagingQrPlatform;
+      if (connecting != null) {
+        final status = messagingStatuses[connecting]?.status;
+        if (status == 'connected' || status == 'error') {
+          connectingMessagingQrPlatform = null;
+        }
+      }
+      return;
+    }
+    // A newer socket event (e.g. messaging:qr) or connect action arrived while
+    // this HTTP snapshot was in flight: keep pendingMessagingQr and preserve
+    // awaiting_qr status so the UI never flickers back to disconnected.
+    final liveQr = pendingMessagingQr;
+    if (liveQr != null) {
+      final snapshotStatus = next[liveQr.platform];
+      if (snapshotStatus == null ||
+          snapshotStatus.status == 'disconnected' ||
+          snapshotStatus.status == 'connecting' ||
+          snapshotStatus.status == 'not_configured') {
+        next[liveQr.platform] = MessagingPlatformStatus(
+          platform: liveQr.platform,
+          status: 'awaiting_qr',
+          lastConnected: snapshotStatus?.lastConnected,
+          authInfo: <String, dynamic>{
+            ...?snapshotStatus?.authInfo,
+            'qrCode': liveQr.qr,
+            'status': 'awaiting_qr',
+          },
+        );
+      }
+    }
+    messagingStatuses = next;
+  }
+
   /// Switches the interface immediately, remembers the choice on this device,
   /// and, once signed in, saves it on the account so the next device follows.
   Future<void> setLanguage(AppLanguage value) async {
@@ -2909,7 +2989,7 @@ class NeoAgentController extends ChangeNotifier {
     _prefs = preferences;
     await preferences.setString(appLanguagePreferenceKey, value.code);
     if (revision != _languageRevision || !isAuthenticated) return;
-    if (backendUrl.trim().isEmpty) return;
+    if (!kIsWeb && backendUrl.trim().isEmpty) return;
     try {
       await _backendClient.saveSettings(backendUrl, <String, dynamic>{
         'ui_language': value.code,
@@ -2930,6 +3010,7 @@ class NeoAgentController extends ChangeNotifier {
     final stored = AppLanguage.fromCode(settings['ui_language']?.toString());
     if (stored == null) {
       settings = <String, dynamic>{...settings, 'ui_language': language.code};
+      if (!kIsWeb && backendUrl.trim().isEmpty) return;
       unawaited(
         _backendClient
             .saveSettings(backendUrl, <String, dynamic>{
@@ -2958,6 +3039,7 @@ class NeoAgentController extends ChangeNotifier {
 
     final authCycle = _authCycle;
     final languageRevision = _languageRevision;
+    final qrRevision = _messagingQrRevision;
     final refreshSeq = ++_refreshSeq;
     isRefreshing = true;
     errorMessage = null;
@@ -3225,18 +3307,7 @@ class NeoAgentController extends ChangeNotifier {
       backendHealthStatus = healthResponse;
       tokenUsage = TokenUsageSnapshot.fromJson(tokenResponse);
       usageAndLimits = AccountUsageAndLimits.fromJson(rateLimitResponse);
-      messagingStatuses = messagingResponse.map(
-        (key, value) => MapEntry(
-          key,
-          MessagingPlatformStatus.fromJson(
-            key,
-            value is Map
-                ? Map<String, dynamic>.from(value)
-                : const <String, dynamic>{},
-          ),
-        ),
-      );
-      pendingMessagingQr = _derivePendingMessagingQr(messagingStatuses);
+      _applyMessagingStatusesSnapshot(messagingResponse, qrRevision);
       messagingMessages = _decodeModelList(
         'messaging_messages',
         messagingMessagesResponse,
@@ -3414,6 +3485,7 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> refreshMessaging() async {
+    final qrRevision = _messagingQrRevision;
     try {
       final statuses = await _backendClient.fetchMessagingStatus(
         backendUrl,
@@ -3422,18 +3494,7 @@ class NeoAgentController extends ChangeNotifier {
       _applySharedMessagingOptions(
         await _backendClient.fetchSharedMessagingOptions(backendUrl),
       );
-      messagingStatuses = statuses.map(
-        (key, value) => MapEntry(
-          key,
-          MessagingPlatformStatus.fromJson(
-            key,
-            value is Map
-                ? Map<String, dynamic>.from(value)
-                : const <String, dynamic>{},
-          ),
-        ),
-      );
-      pendingMessagingQr = _derivePendingMessagingQr(messagingStatuses);
+      _applyMessagingStatusesSnapshot(statuses, qrRevision);
       messagingMessages = _decodeModelList(
         'messaging_messages',
         await _backendClient.fetchMessagingMessages(
@@ -6878,16 +6939,34 @@ class NeoAgentController extends ChangeNotifier {
     Map<String, dynamic>? config,
     Map<String, dynamic>? configSnapshot,
   }) async {
-    if (configSnapshot != null) {
-      await saveSettingsPayload(configSnapshot);
+    final expectsQr = platform == 'whatsapp';
+    if (expectsQr) {
+      _messagingQrRevision += 1;
+      connectingMessagingQrPlatform = platform;
+      if (pendingMessagingQr?.platform == platform) {
+        pendingMessagingQr = null;
+      }
+      notifyListeners();
     }
-    await _backendClient.connectMessagingPlatform(
-      backendUrl,
-      platform: platform,
-      config: config,
-      agentId: _scopedAgentId,
-    );
-    await refreshMessaging();
+    try {
+      if (configSnapshot != null) {
+        await saveSettingsPayload(configSnapshot);
+      }
+      await _backendClient.connectMessagingPlatform(
+        backendUrl,
+        platform: platform,
+        config: config,
+        agentId: _scopedAgentId,
+      );
+      await refreshMessaging();
+    } catch (_) {
+      if (expectsQr && connectingMessagingQrPlatform == platform) {
+        _messagingQrRevision += 1;
+        connectingMessagingQrPlatform = null;
+        notifyListeners();
+      }
+      rethrow;
+    }
   }
 
   /// Connects a messaging platform that signs in through an official
@@ -8478,18 +8557,62 @@ class NeoAgentController extends ChangeNotifier {
     });
     socket.on('messaging:qr', (dynamic data) {
       final payload = _jsonMap(data);
-      pendingMessagingQr = MessagingQrState(
-        platform: payload['platform']?.toString() ?? 'whatsapp',
-        qr: payload['qr']?.toString() ?? '',
-      );
+      if (!_matchesSelectedAgent(payload['agentId']?.toString())) return;
+      final platform = payload['platform']?.toString() ?? 'whatsapp';
+      final qr = payload['qr']?.toString() ?? '';
+      if (qr.trim().isEmpty) return;
+      _messagingQrRevision += 1;
+      pendingMessagingQr = MessagingQrState(platform: platform, qr: qr);
+      if (connectingMessagingQrPlatform == platform) {
+        connectingMessagingQrPlatform = null;
+      }
+      final existing = messagingStatuses[platform];
+      messagingStatuses = <String, MessagingPlatformStatus>{
+        ...messagingStatuses,
+        platform: MessagingPlatformStatus(
+          platform: platform,
+          status: 'awaiting_qr',
+          lastConnected: existing?.lastConnected,
+          authInfo: <String, dynamic>{
+            ...?existing?.authInfo,
+            'qrCode': qr,
+            'status': 'awaiting_qr',
+          },
+        ),
+      };
       notifyListeners();
     });
-    socket.on('messaging:connected', (dynamic _) {
-      pendingMessagingQr = null;
+    socket.on('messaging:connected', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (!_matchesSelectedAgent(payload['agentId']?.toString())) return;
+      final platform = payload['platform']?.toString() ?? '';
+      _messagingQrRevision += 1;
+      if (platform.isEmpty || pendingMessagingQr?.platform == platform) {
+        pendingMessagingQr = null;
+      }
+      if (platform.isEmpty || connectingMessagingQrPlatform == platform) {
+        connectingMessagingQrPlatform = null;
+      }
+      notifyListeners();
       unawaited(refreshMessaging());
     });
-    socket.on('messaging:disconnected', (dynamic _) {
-      pendingMessagingQr = null;
+    socket.on('messaging:disconnected', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (!_matchesSelectedAgent(payload['agentId']?.toString())) return;
+      final platform = payload['platform']?.toString() ?? '';
+      var cleared = false;
+      if (platform.isEmpty || pendingMessagingQr?.platform == platform) {
+        pendingMessagingQr = null;
+        cleared = true;
+      }
+      if (platform.isEmpty || connectingMessagingQrPlatform == platform) {
+        connectingMessagingQrPlatform = null;
+        cleared = true;
+      }
+      if (cleared) {
+        _messagingQrRevision += 1;
+        notifyListeners();
+      }
       unawaited(refreshMessaging());
     });
     socket.on('messaging:linked', (dynamic _) {
@@ -8500,8 +8623,23 @@ class NeoAgentController extends ChangeNotifier {
       sharedMessagingLinkFailure = appStrings.sharedMessagingIdentityTaken;
       notifyListeners();
     });
-    socket.on('messaging:logged_out', (dynamic _) {
-      pendingMessagingQr = null;
+    socket.on('messaging:logged_out', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (!_matchesSelectedAgent(payload['agentId']?.toString())) return;
+      final platform = payload['platform']?.toString() ?? '';
+      var cleared = false;
+      if (platform.isEmpty || pendingMessagingQr?.platform == platform) {
+        pendingMessagingQr = null;
+        cleared = true;
+      }
+      if (platform.isEmpty || connectingMessagingQrPlatform == platform) {
+        connectingMessagingQrPlatform = null;
+        cleared = true;
+      }
+      if (cleared) {
+        _messagingQrRevision += 1;
+        notifyListeners();
+      }
       unawaited(refreshMessaging());
     });
     socket.on('messaging:attention_required', (dynamic data) {

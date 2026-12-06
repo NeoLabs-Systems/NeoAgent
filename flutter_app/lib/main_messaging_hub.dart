@@ -29,7 +29,7 @@ class _MessagingPanelState extends State<MessagingPanel> {
   @override
   Widget build(BuildContext context) {
     final highlight = _SettingsHighlightScope.of(context)?.anchor;
-    final qr = _controller.pendingMessagingQr;
+    final qr = _controller.activeMessagingQrState;
     return _SettingsAnchor(
       id: 'channels',
       child: MessagingHub(

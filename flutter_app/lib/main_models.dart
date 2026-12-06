@@ -840,10 +840,15 @@ class TaskDeliveryTarget {
 }
 
 class MessagingQrState {
-  const MessagingQrState({required this.platform, required this.qr});
+  const MessagingQrState({
+    required this.platform,
+    required this.qr,
+    this.isLoading = false,
+  });
 
   final String platform;
   final String qr;
+  final bool isLoading;
 
   String get platformLabel {
     for (final item in messagingPlatforms) {

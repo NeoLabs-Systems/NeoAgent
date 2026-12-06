@@ -1625,32 +1625,46 @@ class MessagingQrPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final qrImage = Container(
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: QrImageView(
-        data: qrState.qr,
-        size: 168,
-        eyeStyle: const QrEyeStyle(
-          eyeShape: QrEyeShape.square,
-          color: Colors.black,
-        ),
-        dataModuleStyle: const QrDataModuleStyle(
-          dataModuleShape: QrDataModuleShape.square,
-          color: Colors.black,
-        ),
-      ),
+    final loading = qrState.isLoading || qrState.qr.trim().isEmpty;
+    final qrBox = AnimatedSwitcher(
+      duration: const Duration(milliseconds: 260),
+      switchInCurve: Curves.easeOut,
+      switchOutCurve: Curves.easeIn,
+      child: loading
+          ? const _MessagingQrLoadingBox(key: ValueKey<String>('qr-loading'))
+          : Container(
+              key: ValueKey<String>('qr-${qrState.qr}'),
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: QrImageView(
+                data: qrState.qr,
+                size: 168,
+                eyeStyle: const QrEyeStyle(
+                  eyeShape: QrEyeShape.square,
+                  color: Colors.black,
+                ),
+                dataModuleStyle: const QrDataModuleStyle(
+                  dataModuleShape: QrDataModuleShape.square,
+                  color: Colors.black,
+                ),
+              ),
+            ),
     );
     final copy = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _StatusPill(label: appStrings.awaitingScan, color: _warning),
+        _StatusPill(
+          label: loading ? appStrings.connecting : appStrings.awaitingScan,
+          color: _warning,
+        ),
         const SizedBox(height: 12),
         Text(
-          appStrings.scanToFinishArg1(qrState.platformLabel),
+          loading
+              ? appStrings.waitingForCode
+              : appStrings.scanToFinishArg1(qrState.platformLabel),
           style: TextStyle(
             color: _textPrimary,
             fontSize: 22,
@@ -1679,7 +1693,7 @@ class MessagingQrPanel extends StatelessWidget {
               children: [
                 copy,
                 const SizedBox(height: 16),
-                Center(child: qrImage),
+                Center(child: qrBox),
               ],
             );
           }
@@ -1687,11 +1701,71 @@ class MessagingQrPanel extends StatelessWidget {
             children: [
               Expanded(child: copy),
               const SizedBox(width: 24),
-              qrImage,
+              qrBox,
             ],
           );
         },
       ),
+    );
+  }
+}
+
+class _MessagingQrLoadingBox extends StatefulWidget {
+  const _MessagingQrLoadingBox({super.key});
+
+  @override
+  State<_MessagingQrLoadingBox> createState() => _MessagingQrLoadingBoxState();
+}
+
+class _MessagingQrLoadingBoxState extends State<_MessagingQrLoadingBox>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, _) {
+        final t = Curves.easeInOut.transform(_pulse.value);
+        return Container(
+          width: 188,
+          height: 188,
+          decoration: BoxDecoration(
+            color: _bgCard.withValues(alpha: 0.55 + (0.25 * t)),
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(
+              color: _warning.withValues(alpha: 0.22 + (0.28 * t)),
+            ),
+          ),
+          child: Stack(
+            alignment: Alignment.center,
+            children: <Widget>[
+              Icon(
+                Icons.qr_code_2_rounded,
+                size: 112,
+                color: _warning.withValues(alpha: 0.09 + (0.09 * t)),
+              ),
+              SizedBox(
+                width: 30,
+                height: 30,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.8,
+                  valueColor: AlwaysStoppedAnimation<Color>(_warning),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
