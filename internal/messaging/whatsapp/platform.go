@@ -239,15 +239,6 @@ func (p *Platform) Logout(ctx context.Context) error {
 	return os.RemoveAll(p.cfg.AuthDir)
 }
 
-// discard drops cl when it is still the current client.
-func (p *Platform) discard(cl waClient) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	if p.cl == cl {
-		p.discardLocked()
-	}
-}
-
 // discardLocked throws the client away. Two live clients on one login would
 // make WhatsApp replace the first, and both would reconnect forever.
 func (p *Platform) discardLocked() {
