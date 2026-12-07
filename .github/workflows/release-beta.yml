@@ -72,7 +72,11 @@ jobs:
         run: |
           go run ./cmd/neoagent-release set-version "${{ steps.beta_version.outputs.version }}"
           git add internal/buildinfo/VERSION package.json
-          git commit -m "chore(beta-release): v${{ steps.beta_version.outputs.version }} [skip ci]"
+          if git diff --cached --quiet; then
+            echo "Version ${{ steps.beta_version.outputs.version }} is already committed."
+          else
+            git commit -m "chore(beta-release): v${{ steps.beta_version.outputs.version }} [skip ci]"
+          fi
 
       - name: Push beta release commit and tag
         run: |
@@ -81,12 +85,11 @@ jobs:
             git rebase origin/beta
             git tag --force "${{ env.NEW_VERSION }}" -m "chore(beta-release): v${{ steps.beta_version.outputs.version }}"
 
-            if git push origin HEAD:beta; then
-              git push origin "${{ env.NEW_VERSION }}"
+            if git push origin HEAD:beta && git push origin "${{ env.NEW_VERSION }}"; then
               exit 0
             fi
 
-            echo "Beta branch changed during release push (attempt ${attempt}); retrying..."
+            echo "Beta branch or tag push failed (attempt ${attempt}); retrying..."
             sleep $((attempt * 5))
           done
           exit 1
