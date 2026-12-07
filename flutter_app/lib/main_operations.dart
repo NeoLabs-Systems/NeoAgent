@@ -3589,6 +3589,73 @@ class _TasksPanelState extends State<TasksPanel> {
                             ),
                           ),
                           children: <Widget>[
+                            if (controller.agentProfiles.isNotEmpty) ...<Widget>[
+                              Container(
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: _bgSecondary,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: _border),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: <Widget>[
+                                    Row(
+                                      children: <Widget>[
+                                        Icon(
+                                          Icons.smart_toy_outlined,
+                                          size: 16,
+                                          color: _accentHover,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          appStrings.assignedAgent,
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.w700,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(height: 10),
+                                    DropdownButtonFormField<String>(
+                                      initialValue: selectedAgentId,
+                                      isExpanded: true,
+                                      decoration: const InputDecoration(
+                                        isDense: true,
+                                        contentPadding: EdgeInsets.symmetric(
+                                          horizontal: 12,
+                                          vertical: 10,
+                                        ),
+                                      ),
+                                      items: controller.agentProfiles
+                                          .map(
+                                            (agent) => DropdownMenuItem<String>(
+                                              value: agent.id,
+                                              child: Text(
+                                                agent.displayName,
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                          )
+                                          .toList(growable: false),
+                                      onChanged: (value) {
+                                        if (value == null ||
+                                            value == selectedAgentId) {
+                                          return;
+                                        }
+                                        setLocalState(() {
+                                          selectedAgentId = value;
+                                        });
+                                        selectedConnectionId.value = null;
+                                        connectionIdController.clear();
+                                        unawaited(loadAgentIntegrations(value));
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                            ],
                             _RoutingSelectCard(
                               label: appStrings.modelOverride,
                               icon: Icons.memory_rounded,

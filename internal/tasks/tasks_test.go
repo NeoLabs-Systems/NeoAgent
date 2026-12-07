@@ -192,3 +192,37 @@ func TestCreateTaskFromHTTPJSON(t *testing.T) {
 		t.Fatalf("missing schedule: %s", rec.Body.String())
 	}
 }
+
+func TestCreateTaskFromHTTPJSONHonorsBodyAgentID(t *testing.T) {
+	rt, db, _ := newTestRuntime(t, &stubEngine{})
+	_, err := db.W.ExecContext(context.Background(), `INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('agent-ops', 1, 'ops', 'Ops', 0)`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	rt.Routes(mux)
+
+	req := httptest.NewRequest(
+		http.MethodPost,
+		"/api/tasks",
+		strings.NewReader(`{"name":"Ops Check","agentId":"agent-ops","triggerType":"manual","triggerConfig":{},"prompt":"Run ops check","enabled":true}`),
+	)
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+	}
+	if !strings.Contains(rec.Body.String(), `"agentId":"agent-ops"`) {
+		t.Fatalf("expected task on agent-ops, got: %s", rec.Body.String())
+	}
+
+	// Verify it appears under agent-ops and not main
+	opsTasks, err := rt.ListTasks(context.Background(), 1, "agent-ops")
+	if err != nil || len(opsTasks) != 1 {
+		t.Fatalf("expected 1 task on agent-ops, got %d (err=%v)", len(opsTasks), err)
+	}
+	mainTasks, err := rt.ListTasks(context.Background(), 1, "main")
+	if err != nil || len(mainTasks) != 0 {
+		t.Fatalf("expected 0 tasks on main, got %d (err=%v)", len(mainTasks), err)
+	}
+}
