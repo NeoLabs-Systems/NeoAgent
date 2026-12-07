@@ -8,6 +8,7 @@ import (
 	"math"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
@@ -18,8 +19,9 @@ import (
 )
 
 const (
-	modelCallTimeout  = 5 * time.Minute
-	streamIdleTimeout = 2 * time.Minute
+	modelCallTimeout        = 5 * time.Minute
+	streamFirstEventTimeout = 3 * time.Minute
+	streamIdleTimeout       = 2 * time.Minute
 	// A progress line is trimmed to 400 characters after the call; there is no
 	// reason to let the model write more than that.
 	narrationMaxTokens = 300
@@ -245,10 +247,11 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 		opt = m.options(opt)
 		started := time.Now()
 		m.recordRequest(phase, iteration, opt.Model, msgs, list)
+		firstIdle := min(m.callTimeout(), streamFirstEventTimeout)
 		idle := min(m.callTimeout(), streamIdleTimeout)
 		retries := 0
 		for attempt := 1; ; attempt++ {
-			final, emitted, err := m.streamOnce(ctx, msgs, list, opt, idle, iteration, yield)
+			final, emitted, err := m.streamOnce(ctx, msgs, list, opt, firstIdle, idle, iteration, yield)
 			if err == nil {
 				if final == nil {
 					return // the consumer stopped
@@ -292,16 +295,24 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 
 // streamOnce runs one streamed request, passing content deltas on and returning
 // the final event.
-func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options, idle time.Duration, iteration int,
+func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options, firstIdle, idle time.Duration, iteration int,
 	yield func(llm.Event, error) bool) (*llm.Event, bool, error) {
 	callCtx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
-	timeoutErr := &llm.Error{Provider: m.providerName, Code: "MODEL_CALL_TIMEOUT", Message: fmt.Sprintf("Model stream iteration %d timed out after %s.", iteration, formatElapsed(idle))}
-	timer := time.AfterFunc(idle, func() { cancel(timeoutErr) })
+	var currentWait atomic.Int64
+	currentWait.Store(int64(firstIdle))
+	timer := time.AfterFunc(firstIdle, func() {
+		cancel(&llm.Error{
+			Provider: m.providerName,
+			Code:     "MODEL_CALL_TIMEOUT",
+			Message:  fmt.Sprintf("Model stream iteration %d timed out after %s.", iteration, formatElapsed(time.Duration(currentWait.Load()))),
+		})
+	})
 	defer timer.Stop()
 	var content strings.Builder
 	emitted := false
 	for event, err := range m.Provider.Stream(callCtx, msgs, list, opt) {
+		currentWait.Store(int64(idle))
 		timer.Reset(idle)
 		if err != nil {
 			if degenerate, ok := llm.AsDegenerateOutput(err); ok && degenerate.ToolName != "" {
