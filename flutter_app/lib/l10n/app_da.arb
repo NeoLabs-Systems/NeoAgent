@@ -12,7 +12,6 @@
   "noAiModelTitle": "Ingen AI-model er sat op endnu",
   "noAiModelBody": "Tilføj en API-nøgle fra en udbyder som OpenAI, Anthropic eller Google. NeoAgent viser derefter de modeller, du kan bruge.",
   "noAiModelChatBody": "NeoAgent har brug for en AI-model for at svare. Tilføj en API-nøgle fra en udbyder som OpenAI, Anthropic eller Google.",
-  "noAiModelAdminHint": "Som admin kan du også oprette udbydere for alle under Admin → Udbydere.",
   "addApiKey": "Tilføj API-nøgle",
   "onboardingMessagingConnected": "{platform} er tilsluttet.",
   "@onboardingMessagingConnected": {

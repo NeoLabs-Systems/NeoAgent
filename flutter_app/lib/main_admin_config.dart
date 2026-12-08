@@ -143,23 +143,27 @@ class _AdminCfgDirtyBar extends StatelessWidget {
 
 // ── Providers ─────────────────────────────────────────────────────────────────
 
-class _AdminCfgProvider {
-  const _AdminCfgProvider({
+/// One server-wide provider credential or address, as Admin › Providers
+/// lists it.
+class ServerProviderSetting {
+  const ServerProviderSetting({
     required this.key,
     required this.label,
     required this.isUrl,
     required this.configured,
     required this.hint,
+    this.role = '',
   });
 
-  factory _AdminCfgProvider.fromJson(Map<String, dynamic> json) {
+  factory ServerProviderSetting.fromJson(Map<String, dynamic> json) {
     final key = json['key']?.toString() ?? '';
-    return _AdminCfgProvider(
+    return ServerProviderSetting(
       key: key,
       label: json['label']?.toString() ?? key,
       isUrl: json['type'] == 'url',
       configured: json['configured'] == true,
       hint: json['hint']?.toString() ?? '',
+      role: json['role']?.toString() ?? '',
     );
   }
 
@@ -170,12 +174,23 @@ class _AdminCfgProvider {
 
   /// A masked key, or the whole address for a URL setting.
   final String hint;
+
+  /// `model` when this setting alone makes chat models available, `tool` for
+  /// a single feature, `override` for an address that changes another one.
+  /// Empty from servers that predate it.
+  final String role;
+
+  bool get powersChat => role == 'model';
 }
 
 class _AdminProvidersTab extends StatefulWidget {
-  const _AdminProvidersTab({required this.controller});
+  const _AdminProvidersTab({
+    required this.controller,
+    required this.onOpenModels,
+  });
 
   final NeoAgentController controller;
+  final VoidCallback onOpenModels;
 
   @override
   State<_AdminProvidersTab> createState() => _AdminProvidersTabState();
@@ -183,7 +198,7 @@ class _AdminProvidersTab extends StatefulWidget {
 
 class _AdminProvidersTabState extends State<_AdminProvidersTab>
     with _LoadSaveState<_AdminProvidersTab> {
-  List<_AdminCfgProvider> _providers = const <_AdminCfgProvider>[];
+  List<ServerProviderSetting> _providers = const <ServerProviderSetting>[];
 
   @override
   NeoAgentController get _controller => widget.controller;
@@ -195,27 +210,30 @@ class _AdminProvidersTabState extends State<_AdminProvidersTab>
   }
 
   Future<void> _fetch() async {
-    final data = await _client.fetchAdminProviders(_baseUrl);
-    _providers = _jsonMapList(data['providers'])
-        .map(_AdminCfgProvider.fromJson)
-        .where((provider) => provider.key.isNotEmpty)
-        .toList();
+    _providers = await widget.controller.fetchServerProviders();
   }
 
-  Future<void> _edit(_AdminCfgProvider provider) async {
+  /// Reloads the list and what models work, since a key here can be the
+  /// difference between chat working and not.
+  Future<void> _afterChange() async {
+    await _fetch();
+    await widget.controller.refreshAfterProviderChange();
+  }
+
+  Future<void> _edit(ServerProviderSetting provider) async {
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => _AdminCfgProviderDialog(
+      builder: (_) => ServerProviderDialog(
         controller: widget.controller,
         provider: provider,
       ),
     );
     if (saved == true && mounted) {
-      await _runSave(_fetch, appStrings.arg1Saved(provider.label));
+      await _runSave(_afterChange, appStrings.arg1Saved(provider.label));
     }
   }
 
-  Future<void> _clear(_AdminCfgProvider provider) {
+  Future<void> _clear(ServerProviderSetting provider) {
     return _confirmDelete(
       context,
       title: appStrings.clearArg1(provider.label),
@@ -231,9 +249,27 @@ class _AdminProvidersTabState extends State<_AdminProvidersTab>
             key: provider.key,
             value: '',
           );
-          await _fetch();
+          await _afterChange();
         }, appStrings.arg1Cleared(provider.label));
       },
+    );
+  }
+
+  Widget _rows(Iterable<ServerProviderSetting> providers) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        for (final provider in providers)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: _AdminCfgProviderRow(
+              provider: provider,
+              busy: _saving,
+              onEdit: () => _edit(provider),
+              onClear: () => _clear(provider),
+            ),
+          ),
+      ],
     );
   }
 
@@ -242,6 +278,17 @@ class _AdminProvidersTabState extends State<_AdminProvidersTab>
     final gate = _loadGate(_fetch);
     if (gate != null) return gate;
     final configured = _providers.where((p) => p.configured).length;
+    // Servers that predate roles list everything as one group.
+    final grouped = _providers.any((p) => p.role.isNotEmpty);
+    final models = grouped
+        ? _providers.where((p) => p.powersChat || p.role.isEmpty)
+        : _providers;
+    final tools = grouped
+        ? _providers.where((p) => p.role == 'tool')
+        : const <ServerProviderSetting>[];
+    final overrides = grouped
+        ? _providers.where((p) => p.role == 'override')
+        : const <ServerProviderSetting>[];
     return _SectionCard(
       title: appStrings.serverProviderCredentials,
       description:
@@ -261,22 +308,99 @@ class _AdminProvidersTabState extends State<_AdminProvidersTab>
             color: configured > 0 ? _success : _textMuted,
           ),
           _saveFeedback(),
+          _AdminModelSetupNotice(
+            controller: widget.controller,
+            hasModelProvider: models.any(
+              (p) => p.configured && (p.powersChat || !grouped),
+            ),
+            onOpenModels: widget.onOpenModels,
+          ),
           const SizedBox(height: 14),
           if (_providers.isEmpty)
             _EmptyText(appStrings.thisServerReportsNoProviderSettings)
-          else
-            for (final provider in _providers)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: _AdminCfgProviderRow(
-                  provider: provider,
-                  busy: _saving,
-                  onEdit: () => _edit(provider),
-                  onClear: () => _clear(provider),
-                ),
-              ),
+          else ...<Widget>[
+            if (grouped) _AdminCfgGroupLabel(appStrings.adminProvidersModels),
+            _rows(models),
+            if (tools.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              _AdminCfgGroupLabel(appStrings.adminProvidersFeatures),
+              _rows(tools),
+            ],
+            if (overrides.isNotEmpty) ...<Widget>[
+              const SizedBox(height: 8),
+              _AdminCfgGroupLabel(appStrings.adminProvidersAdvanced),
+              _rows(overrides),
+            ],
+          ],
         ],
       ),
+    );
+  }
+}
+
+class _AdminCfgGroupLabel extends StatelessWidget {
+  const _AdminCfgGroupLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: _textSecondary,
+          fontSize: 13,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+/// Says why chat cannot answer while that is down to this page, and leads
+/// back to the chat once it can.
+class _AdminModelSetupNotice extends StatelessWidget {
+  const _AdminModelSetupNotice({
+    required this.controller,
+    required this.hasModelProvider,
+    required this.onOpenModels,
+  });
+
+  final NeoAgentController controller;
+  final bool hasModelProvider;
+  final VoidCallback onOpenModels;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final InlineNotice notice;
+        if (!controller.needsModelSetup) {
+          if (!controller.adminReturnToChat) return const SizedBox.shrink();
+          notice = InlineNotice(
+            tone: NoticeTone.success,
+            message: appStrings.adminModelSetupDone,
+            actionLabel: appStrings.adminModelSetupBackToChat,
+            onAction: controller.returnToChatFromAdmin,
+          );
+        } else if (!hasModelProvider) {
+          notice = InlineNotice(
+            tone: NoticeTone.warning,
+            message: appStrings.adminModelSetupNoProvider,
+          );
+        } else {
+          notice = InlineNotice(
+            tone: NoticeTone.info,
+            message: appStrings.adminModelSetupNoModel,
+            actionLabel: appStrings.adminModelSetupOpenModels,
+            onAction: onOpenModels,
+          );
+        }
+        return Padding(padding: const EdgeInsets.only(top: 12), child: notice);
+      },
     );
   }
 }
@@ -289,7 +413,7 @@ class _AdminCfgProviderRow extends StatelessWidget {
     required this.onClear,
   });
 
-  final _AdminCfgProvider provider;
+  final ServerProviderSetting provider;
   final bool busy;
   final VoidCallback onEdit;
   final VoidCallback onClear;
@@ -353,21 +477,22 @@ class _AdminCfgProviderRow extends StatelessWidget {
   }
 }
 
-class _AdminCfgProviderDialog extends StatefulWidget {
-  const _AdminCfgProviderDialog({
+/// Sets or replaces one server-wide provider value. Pops true once saved.
+class ServerProviderDialog extends StatefulWidget {
+  const ServerProviderDialog({
+    super.key,
     required this.controller,
     required this.provider,
   });
 
   final NeoAgentController controller;
-  final _AdminCfgProvider provider;
+  final ServerProviderSetting provider;
 
   @override
-  State<_AdminCfgProviderDialog> createState() =>
-      _AdminCfgProviderDialogState();
+  State<ServerProviderDialog> createState() => _ServerProviderDialogState();
 }
 
-class _AdminCfgProviderDialogState extends State<_AdminCfgProviderDialog> {
+class _ServerProviderDialogState extends State<ServerProviderDialog> {
   final TextEditingController _value = TextEditingController();
   bool _obscured = true;
   bool _saving = false;

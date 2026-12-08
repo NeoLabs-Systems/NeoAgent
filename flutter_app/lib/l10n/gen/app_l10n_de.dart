@@ -50,10 +50,6 @@ class AppL10nDe extends AppL10n {
       'NeoAgent braucht ein KI-Modell, um zu antworten. Fügen Sie einen API-Schlüssel eines Anbieters wie OpenAI, Anthropic oder Google hinzu.';
 
   @override
-  String get noAiModelAdminHint =>
-      'Als Admin können Sie Anbieter auch für alle Nutzer unter Admin → Anbieter einrichten.';
-
-  @override
   String get addApiKey => 'API-Schlüssel hinzufügen';
 
   @override
@@ -13115,4 +13111,90 @@ class AppL10nDe extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Um ein NeoRouter-Postfach zu nutzen, erlauben Sie dieser App in NeoRouter unter API-Keys → E-Mail-Zugriff, daraus zu senden.';
+
+  @override
+  String get adminProvidersModels => 'KI-Modelle';
+
+  @override
+  String get adminProvidersFeatures => 'Funktionen';
+
+  @override
+  String get adminProvidersAdvanced => 'Adress-Überschreibungen';
+
+  @override
+  String get adminModelSetupDone =>
+      'Ein KI-Modell funktioniert jetzt, NeoAgent kann wieder antworten.';
+
+  @override
+  String get adminModelSetupBackToChat => 'Zurück zum Chat';
+
+  @override
+  String get adminModelSetupNoProvider =>
+      'Auf diesem Server kann noch niemand chatten: Es ist kein KI-Anbieter verbunden. Fügen Sie unten einen Schlüssel hinzu, dann kann ihn jedes Konto sofort nutzen.';
+
+  @override
+  String get adminModelSetupNoModel =>
+      'Ein Anbieter ist verbunden, aber gerade funktioniert kein Chat-Modell. Prüfen Sie, welche Modelle eingeschaltet sind.';
+
+  @override
+  String get adminModelSetupOpenModels => 'Modelle öffnen';
+
+  @override
+  String get noAiModelChatBodyAdmin =>
+      'NeoAgent braucht ein KI-Modell, um zu antworten. Verbinden Sie einen Anbieter für alle auf diesem Server oder fügen Sie einen Schlüssel nur für Ihr Konto hinzu.';
+
+  @override
+  String get noAiModelSetUpForEveryone => 'Für alle einrichten';
+
+  @override
+  String get noAiModelJustForMe => 'Nur für mich';
+
+  @override
+  String get onboardingEyebrowServer => 'Ihr Server';
+
+  @override
+  String get onboardingServerTitle => 'Eine KI für alle verbinden.';
+
+  @override
+  String get onboardingServerDescription =>
+      'Sie betreiben diesen Server. Fügen Sie einen KI-Anbieter hinzu, dann kann jedes Konto sofort chatten, ohne eigenen Schlüssel.';
+
+  @override
+  String onboardingServerKeyNoModels(String providers) {
+    return 'Ein Schlüssel für $providers ist gespeichert, aber noch funktioniert kein Modell damit. Prüfen Sie den Schlüssel oder versuchen Sie einen anderen Anbieter.';
+  }
+
+  @override
+  String get onboardingServerMoreProviders => 'Weitere Anbieter';
+
+  @override
+  String get onboardingServerJustForMe => 'Nur für mein Konto';
+
+  @override
+  String get onboardingServerJustForMeHint =>
+      'Melden Sie sich an oder nutzen Sie Ihren eigenen Schlüssel. Andere Konten nutzen ihn nicht.';
+
+  @override
+  String get onboardingServerLaterHint =>
+      'Weitere Anbieter, erlaubte Modelle und Limits können Sie jederzeit unter Admin festlegen.';
+
+  @override
+  String get onboardingServerNeedsKey => 'API-Schlüssel';
+
+  @override
+  String get onboardingServerNeedsAddress => 'Serveradresse';
+
+  @override
+  String get replaceKey => 'Ersetzen';
+
+  @override
+  String get onboardingModelNoSharedHint =>
+      'Auf diesem Server wird noch keine KI geteilt. Verbinden Sie unten Ihre eigene oder bitten Sie Ihren Admin, eine für alle einzurichten.';
+
+  @override
+  String get onboardingAlmostDescriptionAdmin =>
+      'NeoAgent kann erst antworten, wenn dieser Server einen KI-Anbieter hat. Als Nächstes öffnet sich Admin › Anbieter, damit Sie einen hinzufügen können.';
+
+  @override
+  String get onboardingOpenProviders => 'Anbieter einrichten';
 }

@@ -12,7 +12,6 @@
   "noAiModelTitle": "Dar nenustatytas joks AI modelis",
   "noAiModelBody": "Pridėkite API raktą iš tiekėjo, pvz., „OpenAI“, „Anthropic“ ar „Google“. Tada „NeoAgent“ parodo modelius, kuriuos galite naudoti.",
   "noAiModelChatBody": "NeoAgent reikia AI modelio atsakyti. Pridėkite API raktą iš tiekėjo, pvz., „OpenAI“, „Anthropic“ ar „Google“.",
-  "noAiModelAdminHint": "Kaip administratorius taip pat galite nustatyti tiekėjus visiems, skiltyje Administratorius → Teikėjai.",
   "addApiKey": "Pridėti API raktą",
   "onboardingMessagingConnected": "{platform} prijungtas.",
   "@onboardingMessagingConnected": {

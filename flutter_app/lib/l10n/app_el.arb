@@ -12,7 +12,6 @@
   "noAiModelTitle": "Κανένα μοντέλο AI δεν έχει ρυθμιστεί ακόμα",
   "noAiModelBody": "Προσθέστε ένα κλειδί API από έναν πάροχο όπως το OpenAI, το Anthropic ή το Google. Στη συνέχεια, το NeoAgent εμφανίζει τα μοντέλα που μπορείτε να χρησιμοποιήσετε.",
   "noAiModelChatBody": "Το NeoAgent χρειάζεται ένα μοντέλο AI για να απαντήσει. Προσθέστε ένα κλειδί API από έναν πάροχο όπως το OpenAI, το Anthropic ή το Google.",
-  "noAiModelAdminHint": "Ως διαχειριστής, μπορείτε επίσης να ρυθμίσετε παρόχους για όλους στην ενότητα Διαχειριστής → Πάροχοι.",
   "addApiKey": "Προσθήκη κλειδιού API",
   "onboardingMessagingConnected": "Το {platform} είναι συνδεδεμένο.",
   "@onboardingMessagingConnected": {

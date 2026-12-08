@@ -12,7 +12,6 @@
   "noAiModelTitle": "L-ebda mudell AI għadu mwaqqaf",
   "noAiModelBody": "Żid ċavetta API minn fornitur bħal OpenAI, Anthropic jew Google. NeoAgent imbagħad juri l-mudelli li tista' tuża.",
   "noAiModelChatBody": "NeoAgent jeħtieġ mudell AI biex iwieġeb. Żid ċavetta API minn fornitur bħal OpenAI, Anthropic jew Google.",
-  "noAiModelAdminHint": "Bħala amministratur tista' wkoll twaqqaf fornituri għal kulħadd taħt Admin → Fornituri.",
   "addApiKey": "Żid API key",
   "onboardingMessagingConnected": "{platform} huwa konness.",
   "@onboardingMessagingConnected": {

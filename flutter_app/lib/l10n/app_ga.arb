@@ -12,7 +12,6 @@
   "noAiModelTitle": "Níl aon mhúnla AI ar bun fós",
   "noAiModelBody": "Cuir eochair API leis ó sholáthraí ar nós OpenAI, Anthropic nó Google. Taispeánann NeoAgent ansin na samhlacha is féidir leat a úsáid.",
   "noAiModelChatBody": "Tá múnla AI ag teastáil ó NeoAgent le freagairt. Cuir eochair API leis ó sholáthraí ar nós OpenAI, Anthropic nó Google.",
-  "noAiModelAdminHint": "Mar riarthóir is féidir leat soláthraithe a shocrú do gach duine faoi Riarachán → Soláthraithe.",
   "addApiKey": "Cuir eochair API leis",
   "onboardingMessagingConnected": "Tá {platform} ceangailte.",
   "@onboardingMessagingConnected": {

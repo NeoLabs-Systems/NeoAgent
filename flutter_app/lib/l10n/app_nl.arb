@@ -12,7 +12,6 @@
   "noAiModelTitle": "Er is nog geen AI-model ingesteld",
   "noAiModelBody": "Voeg een API-sleutel toe van een aanbieder zoals OpenAI, Anthropic of Google. NeoAgent toont vervolgens de modellen die je kunt gebruiken.",
   "noAiModelChatBody": "NeoAgent heeft een AI-model nodig om te kunnen antwoorden. Voeg een API-sleutel toe van een provider zoals OpenAI, Anthropic of Google.",
-  "noAiModelAdminHint": "Als beheerder kun je ook voor iedereen providers instellen onder Beheer → Providers.",
   "addApiKey": "API-sleutel toevoegen",
   "onboardingMessagingConnected": "{platform} is verbonden.",
   "@onboardingMessagingConnected": {

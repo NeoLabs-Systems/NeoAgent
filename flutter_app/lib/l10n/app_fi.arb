@@ -12,7 +12,6 @@
   "noAiModelTitle": "Tekoälymallia ei ole vielä asetettu",
   "noAiModelBody": "Lisää API-avain palveluntarjoajalta, kuten OpenAI, Anthropic tai Google. NeoAgent näyttää sitten mallit, joita voit käyttää.",
   "noAiModelChatBody": "NeoAgent tarvitsee tekoälymallin vastatakseen. Lisää API-avain palveluntarjoajalta, kuten OpenAI, Anthropic tai Google.",
-  "noAiModelAdminHint": "Järjestelmänvalvojana voit myös määrittää palveluntarjoajia kaikille kohdassa Järjestelmänvalvoja → Palveluntarjoajat.",
   "addApiKey": "Lisää API-avain",
   "onboardingMessagingConnected": "{platform} on kytketty.",
   "@onboardingMessagingConnected": {

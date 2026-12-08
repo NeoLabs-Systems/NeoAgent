@@ -120,6 +120,8 @@ import 'features/messaging_hub/messaging_hub_models.dart';
 import 'features/shared_messaging/shared_link_dialog.dart';
 import 'features/shared_messaging/shared_link_flow.dart';
 import 'features/shared_messaging/shared_messaging_models.dart';
+import 'features/shared_messaging/shared_messaging_widgets.dart'
+    show InlineNotice, NoticeTone;
 import 'features/tasks/task_recommendations.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:neoagent_flutter/src/l10n/widget_localizations.dart';

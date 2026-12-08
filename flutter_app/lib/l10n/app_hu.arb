@@ -12,7 +12,6 @@
   "noAiModelTitle": "Még nincs AI modell beállítva",
   "noAiModelBody": "Adjon hozzá egy API-kulcsot egy olyan szolgáltatótól, mint az OpenAI, az Anthropic vagy a Google. A NeoAgent ezután megmutatja a használható modelleket.",
   "noAiModelChatBody": "A NeoAgentnek AI modellre van szüksége a válaszadáshoz. Adjon hozzá egy API-kulcsot egy olyan szolgáltatótól, mint az OpenAI, az Anthropic vagy a Google.",
-  "noAiModelAdminHint": "Rendszergazdaként mindenki számára beállíthat szolgáltatót az Adminisztrálás → Szolgáltatók alatt.",
   "addApiKey": "API-kulcs hozzáadása",
   "onboardingMessagingConnected": "{platform} csatlakoztatva van.",
   "@onboardingMessagingConnected": {

@@ -12,7 +12,6 @@
   "noAiModelTitle": "Nastavljen še ni noben model AI",
   "noAiModelBody": "Dodajte ključ API ponudnika, kot je OpenAI, Anthropic ali Google. NeoAgent nato prikaže modele, ki jih lahko uporabite.",
   "noAiModelChatBody": "NeoAgent za odgovor potrebuje model AI. Dodajte ključ API ponudnika, kot je OpenAI, Anthropic ali Google.",
-  "noAiModelAdminHint": "Kot skrbnik lahko tudi nastavite ponudnike za vse pod Admin → Providers.",
   "addApiKey": "Dodajte ključ API",
   "onboardingMessagingConnected": "{platform} je povezan.",
   "@onboardingMessagingConnected": {

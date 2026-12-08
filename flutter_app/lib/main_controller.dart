@@ -141,6 +141,13 @@ class NeoAgentController extends ChangeNotifier {
   /// Set when a run failed because no AI model is set up. The chat shows a
   /// setup card instead of the raw error until a usable model appears.
   bool aiModelsUnavailable = false;
+
+  /// Set when an admin's chat failed for want of a model and NeoAgent took
+  /// them to Admin › Providers; that page leads back to chat once one works.
+  bool adminReturnToChat = false;
+
+  /// The admin tab to open next. The admin page takes it once.
+  String? _pendingAdminTab;
   bool isAuthenticated = false;
   bool isAuthenticating = false;
   String? pendingProviderRegistrationState;
@@ -2049,13 +2056,15 @@ class NeoAgentController extends ChangeNotifier {
 
   /// The onboarding page to reopen on, so a reload or restart resumes where
   /// the person left off instead of replaying the intro.
-  int get onboardingResumeStep => _prefs?.getInt(_onboardingStepPrefsKey) ?? 0;
+  /// Stored by page name; null before the first page was left.
+  String? get onboardingResumePage =>
+      _prefs?.getString(_onboardingStepPrefsKey);
 
   /// Per account, so a second person signing in on this device starts fresh.
-  String get _onboardingStepPrefsKey => 'onboarding.page.${user?['id'] ?? ''}';
+  String get _onboardingStepPrefsKey => 'onboarding.step.${user?['id'] ?? ''}';
 
-  void rememberOnboardingStep(int step) {
-    unawaited(_prefs?.setInt(_onboardingStepPrefsKey, step));
+  void rememberOnboardingPage(String page) {
+    unawaited(_prefs?.setString(_onboardingStepPrefsKey, page));
   }
 
   /// Marks onboarding complete on the server. Onboarding stays on screen until
@@ -2126,6 +2135,8 @@ class NeoAgentController extends ChangeNotifier {
     _onboardingCompletedLocally = false;
     onboardingCompletionError = null;
     aiModelsUnavailable = false;
+    adminReturnToChat = false;
+    _pendingAdminTab = null;
     _busyMessagingPlatformKeys.clear();
     _busyComputerDeviceIds.clear();
     computerDevices = const <ComputerDeviceEntry>[];
@@ -2338,6 +2349,8 @@ class NeoAgentController extends ChangeNotifier {
     if (selectedSection != section) {
       errorMessage = null;
     }
+    // The way back to chat only makes sense on the detour itself.
+    if (section != AppSection.admin) adminReturnToChat = false;
     selectedSection = section;
     unawaited(_prefs?.setString(_selectedSectionPrefsKey, section.name));
     if (section == AppSection.devices) {
@@ -2347,6 +2360,28 @@ class NeoAgentController extends ChangeNotifier {
       unawaited(refreshAiCatalog());
     }
     notifyListeners();
+  }
+
+  /// Opens Admin, on the tab named [tab] when one is given. [returnToChat]
+  /// marks a detour from a chat that could not run, so the page offers the
+  /// way back once it can.
+  void openAdmin({String? tab, bool returnToChat = false}) {
+    if (!isAdmin) return;
+    _pendingAdminTab = tab;
+    adminReturnToChat = returnToChat;
+    setSelectedSection(AppSection.admin);
+  }
+
+  /// The tab [openAdmin] asked for, once.
+  String? takePendingAdminTab() {
+    final tab = _pendingAdminTab;
+    _pendingAdminTab = null;
+    return tab;
+  }
+
+  void returnToChatFromAdmin() {
+    adminReturnToChat = false;
+    setSelectedSection(AppSection.chat);
   }
 
   /// Opens Settings, on [page] when one is given and otherwise on the page
@@ -5505,7 +5540,7 @@ class NeoAgentController extends ChangeNotifier {
     } catch (error) {
       if (error is BackendException && error.code == _aiModelsUnavailableCode) {
         activeRun = null;
-        _showModelSetupNotice();
+        _showModelSetupNotice(fromChat: true);
         return;
       }
       final friendlyError = _friendlyErrorMessage(error);
@@ -5689,10 +5724,44 @@ class NeoAgentController extends ChangeNotifier {
   bool get needsModelSetup =>
       aiModelsUnavailable || (hasLoadedInitialData && !hasUsableChatModel);
 
-  void _showModelSetupNotice() {
+  /// [fromChat] marks a message the person just sent from the chat, as
+  /// opposed to a background or voice run.
+  void _showModelSetupNotice({bool fromChat = false}) {
     aiModelsUnavailable = true;
     errorMessage = null;
     unawaited(refreshAiCatalog());
+    if (fromChat && isAdmin) unawaited(_takeAdminToModelSetup());
+  }
+
+  /// An admin whose message could not run because the server has no AI
+  /// provider at all is taken to where one is added for everyone. With a
+  /// provider already there the cause is model choice, which the chat's own
+  /// setup card covers, so they stay put.
+  Future<void> _takeAdminToModelSetup() async {
+    final providers = await fetchServerProviders().catchError(
+      (_) => const <ServerProviderSetting>[],
+    );
+    final hasProvider = providers.any(
+      (provider) => provider.powersChat && provider.configured,
+    );
+    // Only while they are still looking at the chat the failure came from,
+    // and the fetch actually answered.
+    if (hasProvider ||
+        providers.isEmpty ||
+        selectedSection != AppSection.chat ||
+        !needsModelSetup) {
+      return;
+    }
+    openAdmin(tab: 'providers', returnToChat: true);
+  }
+
+  /// The server-wide AI provider settings. Admins only.
+  Future<List<ServerProviderSetting>> fetchServerProviders() async {
+    final data = await _backendClient.fetchAdminProviders(backendUrl);
+    return _jsonMapList(data['providers'])
+        .map(ServerProviderSetting.fromJson)
+        .where((provider) => provider.key.isNotEmpty)
+        .toList(growable: false);
   }
 
   /// Whether any connected integration provides one of [appIds], for example
@@ -7137,11 +7206,13 @@ class NeoAgentController extends ChangeNotifier {
       label: label,
       agentId: _scopedAgentId,
     );
-    await _refreshAfterProviderKeySaved();
+    await refreshAfterProviderChange();
     return response;
   }
 
-  Future<void> _refreshAfterProviderKeySaved() async {
+  /// Re-reads what models work after a provider key, sign-in or server
+  /// setting changed.
+  Future<void> refreshAfterProviderChange() async {
     aiModelsUnavailable = false;
     await refreshByokProviders();
     await refreshAiCatalog();
@@ -7194,7 +7265,7 @@ class NeoAgentController extends ChangeNotifier {
       );
       switch (response['status']?.toString()) {
         case 'completed':
-          await _refreshAfterProviderKeySaved();
+          await refreshAfterProviderChange();
           return;
         case 'failed':
           throw Exception(
@@ -7264,7 +7335,7 @@ class NeoAgentController extends ChangeNotifier {
       );
       switch (response['status']?.toString()) {
         case 'completed':
-          await _refreshAfterProviderKeySaved();
+          await refreshAfterProviderChange();
           return;
         case 'failed':
           throw Exception(
@@ -7286,7 +7357,7 @@ class NeoAgentController extends ChangeNotifier {
       signIn.state,
       code.trim(),
     );
-    await _refreshAfterProviderKeySaved();
+    await refreshAfterProviderChange();
   }
 
   Future<Map<String, dynamic>> clearByokProvider(String providerId) async {
@@ -9521,7 +9592,7 @@ class NeoAgentController extends ChangeNotifier {
       if (runId != null) {
         if (_detachedChatRunIds.remove(runId)) {
           if (payload['code'] == _aiModelsUnavailableCode) {
-            _showModelSetupNotice();
+            _showModelSetupNotice(fromChat: true);
           } else {
             errorMessage = _friendlyErrorMessage(
               BackendException(
@@ -9548,7 +9619,7 @@ class NeoAgentController extends ChangeNotifier {
       isSendingMessage = false;
       unawaited(refreshRunsOnly());
       if (payload['code'] == _aiModelsUnavailableCode) {
-        _showModelSetupNotice();
+        _showModelSetupNotice(fromChat: true);
         notifyListeners();
         return;
       }

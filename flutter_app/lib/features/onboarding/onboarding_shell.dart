@@ -26,9 +26,10 @@ class OnboardingShell extends StatefulWidget {
 }
 
 class _OnboardingShellState extends State<OnboardingShell> {
-  /// Whether this person gets the model step; unknown until the catalog loads.
-  /// Decided once, so someone who just connected a model can still go back to it.
-  bool? _modelStepNeeded;
+  /// Which AI step this person gets; unknown until the catalog loads.
+  /// Decided once, so someone who just connected a model can still go back
+  /// to the step where they did.
+  OnboardingAiSetup? _aiSetup;
   late OnboardingPage _page;
 
   NeoAgentController get _controller => widget.controller;
@@ -36,7 +37,9 @@ class _OnboardingShellState extends State<OnboardingShell> {
   /// Only the desktop app can hand NeoAgent its own computer, so only there is
   /// there a choice to make; web and phones always use the cloud computer.
   List<OnboardingPage> get _pages => onboardingPages(
-    needsModelStep: _modelStepNeeded ?? true,
+    aiSetup:
+        _aiSetup ??
+        onboardingAiSetup(hasModel: false, isAdmin: _controller.isAdmin),
     hasComputerChoice: _controller.localComputerSupported,
     hasRoutines: taskRecommendations.any(
       (recommendation) =>
@@ -47,10 +50,10 @@ class _OnboardingShellState extends State<OnboardingShell> {
   @override
   void initState() {
     super.initState();
-    _settleModelStep();
+    _settleAiSetup();
     _page =
         widget.startPage ??
-        resumeOnboardingPage(_pages, _controller.onboardingResumeStep);
+        resumeOnboardingPage(_pages, _controller.onboardingResumePage);
     _controller.addListener(_handleControllerChanged);
   }
 
@@ -60,14 +63,17 @@ class _OnboardingShellState extends State<OnboardingShell> {
     super.dispose();
   }
 
-  void _settleModelStep() {
-    if (_modelStepNeeded != null || !_controller.hasLoadedInitialData) return;
-    _modelStepNeeded = !_controller.hasUsableChatModel;
+  void _settleAiSetup() {
+    if (_aiSetup != null || !_controller.hasLoadedInitialData) return;
+    _aiSetup = onboardingAiSetup(
+      hasModel: _controller.hasUsableChatModel,
+      isAdmin: _controller.isAdmin,
+    );
   }
 
   void _handleControllerChanged() {
     if (!mounted) return;
-    _settleModelStep();
+    _settleAiSetup();
     final pages = _pages;
     if (pages.contains(_page)) {
       setState(() {});
@@ -75,12 +81,12 @@ class _OnboardingShellState extends State<OnboardingShell> {
     }
     // This page turned out not to be needed, like the model step once the
     // catalog arrives with models in it.
-    _goTo(resumeOnboardingPage(pages, _page.index));
+    _goTo(resumeOnboardingPage(pages, _page.name));
   }
 
   void _goTo(OnboardingPage page) {
     setState(() => _page = page);
-    _controller.rememberOnboardingStep(page.index);
+    _controller.rememberOnboardingPage(page.name);
   }
 
   void _nextStep() {
@@ -97,18 +103,30 @@ class _OnboardingShellState extends State<OnboardingShell> {
   }
 
   /// Leaves onboarding for the normal chat, sending [message] there once the
-  /// server has confirmed setup is complete.
+  /// server has confirmed setup is complete. An admin whose server still has
+  /// no model lands where one is added instead, since chat could not answer.
   Future<void> _finish(String message) async {
+    final toProviders = _controller.isAdmin && !_controller.hasUsableChatModel;
     _controller.setSelectedSection(AppSection.chat);
     await _controller.dismissOnboarding();
-    if (_controller.showOnboarding || message.isEmpty) return;
-    unawaited(_controller.sendMessage(message));
+    if (_controller.showOnboarding) return;
+    if (toProviders) {
+      _controller.openAdmin(tab: 'providers', returnToChat: true);
+      return;
+    }
+    if (message.isNotEmpty) unawaited(_controller.sendMessage(message));
   }
 
   Widget _buildPage(OnboardingPage page, bool canGoBack) {
     final onBack = canGoBack ? _previousStep : null;
     return switch (page) {
       OnboardingPage.intro => OnboardingVideoStep(onComplete: _nextStep),
+      OnboardingPage.server => OnboardingModelStep(
+        onNext: _nextStep,
+        onBack: onBack,
+        controller: _controller,
+        forServer: true,
+      ),
       OnboardingPage.model => OnboardingModelStep(
         onNext: _nextStep,
         onBack: onBack,

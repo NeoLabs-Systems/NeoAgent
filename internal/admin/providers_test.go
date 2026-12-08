@@ -20,13 +20,21 @@ func TestProviderSettings(t *testing.T) {
 	for _, p := range providers {
 		if p["key"] == "TYPESAFE_API_KEY" {
 			found = true
-			if p["hint"] != "abcd••••jklm" || p["configured"] != true {
+			if p["hint"] != "abcd••••jklm" || p["configured"] != true || p["role"] != "tool" {
 				t.Fatalf("unexpected provider: %#v", p)
 			}
 		}
 	}
 	if !found {
 		t.Fatal("missing TypeSafe provider")
+	}
+	// The app counts "model" settings to tell whether chat can work at all.
+	for _, p := range providers {
+		switch p["role"] {
+		case "model", "tool", "override":
+		default:
+			t.Fatalf("provider %v has no known role: %#v", p["key"], p["role"])
+		}
 	}
 	for _, body := range []string{`{"key":"SESSION_SECRET","value":"bad"}`, `{"key":"OLLAMA_URL","value":"http://user:pass@example.com"}`} {
 		req := httptest.NewRequest(http.MethodPut, "/api/admin/providers", strings.NewReader(body))

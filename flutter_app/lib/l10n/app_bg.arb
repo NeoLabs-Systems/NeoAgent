@@ -12,7 +12,6 @@
   "noAiModelTitle": "Все още не е настроен AI модел",
   "noAiModelBody": "Добавете API ключ от доставчик като OpenAI, Anthropic или Google. След това NeoAgent показва моделите, които можете да използвате.",
   "noAiModelChatBody": "NeoAgent се нуждае от AI модел, за да отговори. Добавете API ключ от доставчик като OpenAI, Anthropic или Google.",
-  "noAiModelAdminHint": "Като администратор можете също да настроите доставчици за всички под Администратор → Доставчици.",
   "addApiKey": "Добавяне на API ключ",
   "onboardingMessagingConnected": "{platform} е свързан.",
   "@onboardingMessagingConnected": {

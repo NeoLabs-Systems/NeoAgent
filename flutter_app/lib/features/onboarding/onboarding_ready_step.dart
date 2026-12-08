@@ -91,6 +91,8 @@ class _OnboardingReadyStepState extends State<OnboardingReadyStep> {
       builder: (context, _) {
         final p = paletteOf(context);
         final canChat = widget.controller.hasUsableChatModel;
+        // Finishing takes an admin without a model to Admin › Providers.
+        final toProviders = !canChat && widget.controller.isAdmin;
         final finishing = widget.controller.isCompletingOnboarding;
         final finishError = widget.controller.onboardingCompletionError;
         final starters = <String>[
@@ -106,6 +108,8 @@ class _OnboardingReadyStepState extends State<OnboardingReadyStep> {
               : appStrings.onboardingAlmostTitle,
           description: canChat
               ? appStrings.onboardingReadyDescription
+              : toProviders
+              ? appStrings.onboardingAlmostDescriptionAdmin
               : appStrings.onboardingAlmostDescription,
           footer: Column(
             mainAxisSize: MainAxisSize.min,
@@ -120,6 +124,8 @@ class _OnboardingReadyStepState extends State<OnboardingReadyStep> {
                 primary: OnboardingPrimaryButton(
                   label: finishError != null
                       ? appStrings.retry
+                      : toProviders
+                      ? appStrings.onboardingOpenProviders
                       : appStrings.onboardingOpenNeoagent,
                   icon: finishError != null
                       ? Icons.refresh_rounded

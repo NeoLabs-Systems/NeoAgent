@@ -12,7 +12,6 @@
   "noAiModelTitle": "Ingen AI-modell har konfigurerats ännu",
   "noAiModelBody": "Lägg till en API-nyckel från en leverantör som OpenAI, Anthropic eller Google. NeoAgent visar sedan vilka modeller du kan använda.",
   "noAiModelChatBody": "NeoAgent behöver en AI-modell för att svara. Lägg till en API-nyckel från en leverantör som OpenAI, Anthropic eller Google.",
-  "noAiModelAdminHint": "Som admin kan du även ställa in leverantörer för alla under Admin → Leverantörer.",
   "addApiKey": "Lägg till API-nyckel",
   "onboardingMessagingConnected": "{platform} är ansluten.",
   "@onboardingMessagingConnected": {

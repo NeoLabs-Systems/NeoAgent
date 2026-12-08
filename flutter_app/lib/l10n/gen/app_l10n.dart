@@ -213,12 +213,6 @@ abstract class AppL10n {
   /// **'NeoAgent needs an AI model to answer. Add an API key from a provider such as OpenAI, Anthropic or Google.'**
   String get noAiModelChatBody;
 
-  /// No description provided for @noAiModelAdminHint.
-  ///
-  /// In en, this message translates to:
-  /// **'As an admin you can also set up providers for everyone under Admin → Providers.'**
-  String get noAiModelAdminHint;
-
   /// No description provided for @addApiKey.
   ///
   /// In en, this message translates to:
@@ -21636,6 +21630,156 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.'**
   String get adminEmailNeoRouterMailboxHint;
+
+  /// No description provided for @adminProvidersModels.
+  ///
+  /// In en, this message translates to:
+  /// **'AI models'**
+  String get adminProvidersModels;
+
+  /// No description provided for @adminProvidersFeatures.
+  ///
+  /// In en, this message translates to:
+  /// **'Features'**
+  String get adminProvidersFeatures;
+
+  /// No description provided for @adminProvidersAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Address overrides'**
+  String get adminProvidersAdvanced;
+
+  /// No description provided for @adminModelSetupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'An AI model works now, so NeoAgent can answer again.'**
+  String get adminModelSetupDone;
+
+  /// No description provided for @adminModelSetupBackToChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to chat'**
+  String get adminModelSetupBackToChat;
+
+  /// No description provided for @adminModelSetupNoProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.'**
+  String get adminModelSetupNoProvider;
+
+  /// No description provided for @adminModelSetupNoModel.
+  ///
+  /// In en, this message translates to:
+  /// **'A provider is connected, but no chat model works right now. Check which models are switched on.'**
+  String get adminModelSetupNoModel;
+
+  /// No description provided for @adminModelSetupOpenModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Models'**
+  String get adminModelSetupOpenModels;
+
+  /// No description provided for @noAiModelChatBodyAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.'**
+  String get noAiModelChatBodyAdmin;
+
+  /// No description provided for @noAiModelSetUpForEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up for everyone'**
+  String get noAiModelSetUpForEveryone;
+
+  /// No description provided for @noAiModelJustForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Just for me'**
+  String get noAiModelJustForMe;
+
+  /// No description provided for @onboardingEyebrowServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Your server'**
+  String get onboardingEyebrowServer;
+
+  /// No description provided for @onboardingServerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an AI for everyone.'**
+  String get onboardingServerTitle;
+
+  /// No description provided for @onboardingServerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.'**
+  String get onboardingServerDescription;
+
+  /// No description provided for @onboardingServerKeyNoModels.
+  ///
+  /// In en, this message translates to:
+  /// **'A key for {providers} is saved, but no model works with it yet. Check the key or try another provider.'**
+  String onboardingServerKeyNoModels(String providers);
+
+  /// No description provided for @onboardingServerMoreProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'More providers'**
+  String get onboardingServerMoreProviders;
+
+  /// No description provided for @onboardingServerJustForMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for my account'**
+  String get onboardingServerJustForMe;
+
+  /// No description provided for @onboardingServerJustForMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or use your own key. Other accounts won\'t use it.'**
+  String get onboardingServerJustForMeHint;
+
+  /// No description provided for @onboardingServerLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can add more providers, choose which models people may use and set limits any time under Admin.'**
+  String get onboardingServerLaterHint;
+
+  /// No description provided for @onboardingServerNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get onboardingServerNeedsKey;
+
+  /// No description provided for @onboardingServerNeedsAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get onboardingServerNeedsAddress;
+
+  /// No description provided for @replaceKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get replaceKey;
+
+  /// No description provided for @onboardingModelNoSharedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.'**
+  String get onboardingModelNoSharedHint;
+
+  /// No description provided for @onboardingAlmostDescriptionAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.'**
+  String get onboardingAlmostDescriptionAdmin;
+
+  /// No description provided for @onboardingOpenProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up providers'**
+  String get onboardingOpenProviders;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -12,7 +12,6 @@
   "noAiModelTitle": "Neviens mākslīgā intelekta modelis vēl nav iestatīts",
   "noAiModelBody": "Pievienojiet API atslēgu no pakalpojumu sniedzēja, piemēram, OpenAI, Anthropic vai Google. Pēc tam NeoAgent parāda modeļus, kurus varat izmantot.",
   "noAiModelChatBody": "Lai atbildētu, NeoAgent ir nepieciešams AI modelis. Pievienojiet API atslēgu no pakalpojumu sniedzēja, piemēram, OpenAI, Anthropic vai Google.",
-  "noAiModelAdminHint": "Kā administrators varat arī iestatīt pakalpojumu sniedzējus ikvienam sadaļā Administrēšana → Pakalpojumu sniedzēji.",
   "addApiKey": "Pievienojiet API atslēgu",
   "onboardingMessagingConnected": "{platform} ir pievienots.",
   "@onboardingMessagingConnected": {

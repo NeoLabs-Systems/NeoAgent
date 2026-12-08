@@ -12,7 +12,6 @@
   "noAiModelTitle": "AI mudelit pole veel seadistatud",
   "noAiModelBody": "Lisage API-võti teenusepakkujalt (nt OpenAI, Anthropic või Google). Seejärel näitab NeoAgent mudeleid, mida saate kasutada.",
   "noAiModelChatBody": "NeoAgent vajab vastamiseks tehisintellekti mudelit. Lisage API-võti teenusepakkujalt (nt OpenAI, Anthropic või Google).",
-  "noAiModelAdminHint": "Administraatorina saate ka kõigi jaoks teenusepakkujaid seadistada jaotises Administraator → Pakkujad.",
   "addApiKey": "Lisage API võti",
   "onboardingMessagingConnected": "{platform} on ühendatud.",
   "@onboardingMessagingConnected": {

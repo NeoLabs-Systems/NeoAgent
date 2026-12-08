@@ -324,13 +324,31 @@ class _AdminPanelState extends State<AdminPanel> {
   void initState() {
     super.initState();
     _updates.load();
+    _tab = _requestedTab() ?? _tab;
+    widget.controller.addListener(_followRequestedTab);
   }
 
   @override
   void dispose() {
+    widget.controller.removeListener(_followRequestedTab);
     _updates.dispose();
     _search.dispose();
     super.dispose();
+  }
+
+  /// The tab [NeoAgentController.openAdmin] named, taken once.
+  _AdminTab? _requestedTab() {
+    final name = widget.controller.takePendingAdminTab();
+    if (name == null) return null;
+    for (final tab in _AdminTab.values) {
+      if (tab.name == name) return tab;
+    }
+    return null;
+  }
+
+  void _followRequestedTab() {
+    final tab = _requestedTab();
+    if (tab != null && mounted) _open(tab);
   }
 
   void _open(_AdminTab tab, {String? card}) {
@@ -412,7 +430,10 @@ class _AdminPanelState extends State<AdminPanel> {
         return _SectionStack(
           children: <Widget>[
             NeoRouterConnectCard(controller: controller, scope: 'server'),
-            _AdminProvidersTab(controller: controller),
+            _AdminProvidersTab(
+              controller: controller,
+              onOpenModels: () => _open(_AdminTab.models),
+            ),
           ],
         );
       case _AdminTab.models:

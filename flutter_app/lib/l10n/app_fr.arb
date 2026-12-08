@@ -12,7 +12,6 @@
   "noAiModelTitle": "Aucun modèle d'IA n'est encore configuré",
   "noAiModelBody": "Ajoutez une clé API d'un fournisseur tel que OpenAI, Anthropic ou Google. NeoAgent affiche ensuite les modèles que vous pouvez utiliser.",
   "noAiModelChatBody": "NeoAgent a besoin d'un modèle d'IA pour répondre. Ajoutez une clé API d'un fournisseur tel que OpenAI, Anthropic ou Google.",
-  "noAiModelAdminHint": "En tant qu'administrateur, vous pouvez également configurer des fournisseurs pour tout le monde sous Admin → Fournisseurs.",
   "addApiKey": "Ajouter une clé API",
   "onboardingMessagingConnected": "{platform} est connecté.",
   "@onboardingMessagingConnected": {

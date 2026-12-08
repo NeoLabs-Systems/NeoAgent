@@ -40,6 +40,45 @@ class _FakeBackend extends BackendClient {
       },
     ],
   };
+
+  @override
+  Future<Map<String, dynamic>> fetchAdminProviders(String baseUrl) async =>
+      const <String, dynamic>{
+        'providers': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'key': 'OPENAI_API_KEY',
+            'label': 'OpenAI',
+            'type': 'key',
+            'role': 'model',
+            'configured': false,
+            'hint': '',
+          },
+          <String, dynamic>{
+            'key': 'ANTHROPIC_API_KEY',
+            'label': 'Anthropic (Claude)',
+            'type': 'key',
+            'role': 'model',
+            'configured': false,
+            'hint': '',
+          },
+          <String, dynamic>{
+            'key': 'OLLAMA_URL',
+            'label': 'Ollama (Local)',
+            'type': 'url',
+            'role': 'model',
+            'configured': false,
+            'hint': '',
+          },
+          <String, dynamic>{
+            'key': 'BRAVE_SEARCH_API_KEY',
+            'label': 'Brave Search',
+            'type': 'key',
+            'role': 'tool',
+            'configured': false,
+            'hint': '',
+          },
+        ],
+      };
 }
 
 void main() {
@@ -47,7 +86,7 @@ void main() {
     test('a server with a model never asks for one', () {
       expect(
         onboardingPages(
-          needsModelStep: false,
+          aiSetup: OnboardingAiSetup.none,
           hasComputerChoice: false,
           hasRoutines: true,
         ),
@@ -63,7 +102,7 @@ void main() {
     test('routines that cannot run yet are not a page', () {
       expect(
         onboardingPages(
-          needsModelStep: true,
+          aiSetup: OnboardingAiSetup.personal,
           hasComputerChoice: false,
           hasRoutines: false,
         ),
@@ -79,7 +118,7 @@ void main() {
     test('only the desktop app has a computer choice', () {
       expect(
         onboardingPages(
-          needsModelStep: false,
+          aiSetup: OnboardingAiSetup.none,
           hasComputerChoice: true,
           hasRoutines: true,
         ),
@@ -87,18 +126,52 @@ void main() {
       );
     });
 
+    test('an admin sets up the server instead of their own account', () {
+      expect(
+        onboardingAiSetup(hasModel: false, isAdmin: true),
+        OnboardingAiSetup.server,
+      );
+      expect(
+        onboardingAiSetup(hasModel: false, isAdmin: false),
+        OnboardingAiSetup.personal,
+      );
+      expect(
+        onboardingAiSetup(hasModel: true, isAdmin: true),
+        OnboardingAiSetup.none,
+      );
+      final pages = onboardingPages(
+        aiSetup: OnboardingAiSetup.server,
+        hasComputerChoice: false,
+        hasRoutines: false,
+      );
+      expect(pages, <OnboardingPage>[
+        OnboardingPage.intro,
+        OnboardingPage.server,
+        OnboardingPage.messaging,
+        OnboardingPage.ready,
+      ]);
+    });
+
     test('resuming on a page that dropped out lands on the next one', () {
       final pages = onboardingPages(
-        needsModelStep: false,
+        aiSetup: OnboardingAiSetup.none,
         hasComputerChoice: false,
         hasRoutines: true,
       );
       expect(
-        resumeOnboardingPage(pages, OnboardingPage.model.index),
+        resumeOnboardingPage(pages, OnboardingPage.model.name),
         OnboardingPage.messaging,
       );
-      expect(resumeOnboardingPage(pages, 0), OnboardingPage.intro);
-      expect(resumeOnboardingPage(pages, 999), OnboardingPage.ready);
+      expect(
+        resumeOnboardingPage(pages, OnboardingPage.server.name),
+        OnboardingPage.messaging,
+      );
+      expect(resumeOnboardingPage(pages, null), OnboardingPage.intro);
+      expect(resumeOnboardingPage(pages, 'gone'), OnboardingPage.intro);
+      expect(
+        resumeOnboardingPage(pages, OnboardingPage.ready.name),
+        OnboardingPage.ready,
+      );
     });
   });
 
@@ -109,6 +182,7 @@ void main() {
       WidgetTester tester, {
       required OnboardingPage start,
       bool loaded = true,
+      bool admin = false,
       List<ModelMeta> models = const <ModelMeta>[],
       Size size = const Size(1200, 900),
     }) async {
@@ -121,6 +195,7 @@ void main() {
       );
       addTearDown(controller.dispose);
       controller.hasLoadedInitialData = loaded;
+      controller.user = <String, dynamic>{'id': 'u1', 'isAdmin': admin};
       controller.supportedModels = models;
       await tester.pumpWidget(
         MaterialApp(
@@ -141,6 +216,32 @@ void main() {
         expect(find.text('Back'), findsNothing, reason: 'the first real step');
       },
     );
+
+    testWidgets('an admin connects a provider for the whole server', (
+      tester,
+    ) async {
+      await pumpShell(tester, start: OnboardingPage.server, admin: true);
+      expect(find.text('Connect an AI for everyone.'), findsOneWidget);
+      expect(find.text('Anthropic (Claude)'), findsOneWidget);
+      expect(find.text('OpenAI'), findsOneWidget);
+      expect(
+        find.text('Ollama (Local)'),
+        findsNothing,
+        reason: 'less common providers wait behind a heading',
+      );
+      expect(find.text('More providers'), findsOneWidget);
+      expect(find.text('Brave Search'), findsNothing, reason: 'not a model');
+      expect(find.text('Only for my account'), findsOneWidget);
+      expect(find.text('Skip for now'), findsOneWidget);
+    });
+
+    testWidgets('an admin who skips the model is sent to set one up', (
+      tester,
+    ) async {
+      await pumpShell(tester, start: OnboardingPage.ready, admin: true);
+      expect(find.text('Set up providers'), findsOneWidget);
+      expect(find.text('Open NeoAgent'), findsNothing);
+    });
 
     testWidgets('connecting a model turns the step into a success with Next', (
       tester,
@@ -221,6 +322,7 @@ void main() {
 
     for (final size in const <Size>[Size(320, 640), Size(412, 915)]) {
       for (final page in <OnboardingPage>[
+        OnboardingPage.server,
         OnboardingPage.model,
         OnboardingPage.messaging,
         OnboardingPage.routines,

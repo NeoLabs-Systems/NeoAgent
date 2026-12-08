@@ -12,7 +12,6 @@
   "noAiModelTitle": "Zatím není nastaven žádný model umělé inteligence",
   "noAiModelBody": "Přidejte klíč API od poskytovatele, jako je OpenAI, Anthropic nebo Google. NeoAgent poté ukáže modely, které můžete použít.",
   "noAiModelChatBody": "NeoAgent potřebuje k odpovědi model umělé inteligence. Přidejte klíč API od poskytovatele, jako je OpenAI, Anthropic nebo Google.",
-  "noAiModelAdminHint": "Jako správce můžete také nastavit poskytovatele pro všechny v části Správce → Poskytovatelé.",
   "addApiKey": "Přidat klíč API",
   "onboardingMessagingConnected": "{platform} je připojen.",
   "@onboardingMessagingConnected": {

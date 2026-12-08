@@ -12,7 +12,6 @@
   "noAiModelTitle": "Încă nu este configurat niciun model AI",
   "noAiModelBody": "Adăugați o cheie API de la un furnizor precum OpenAI, Anthropic sau Google. NeoAgent arată apoi modelele pe care le puteți utiliza.",
   "noAiModelChatBody": "NeoAgent are nevoie de un model AI pentru a răspunde. Adăugați o cheie API de la un furnizor precum OpenAI, Anthropic sau Google.",
-  "noAiModelAdminHint": "În calitate de administrator, puteți, de asemenea, să configurați furnizori pentru toată lumea sub Administrator → Furnizori.",
   "addApiKey": "Adăugați cheia API",
   "onboardingMessagingConnected": "{platform} este conectat.",
   "@onboardingMessagingConnected": {

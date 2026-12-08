@@ -1568,6 +1568,7 @@ class _ModelSetupCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final admin = controller.isAdmin;
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
@@ -1596,21 +1597,39 @@ class _ModelSetupCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            appStrings.noAiModelChatBody,
+            admin
+                ? appStrings.noAiModelChatBodyAdmin
+                : appStrings.noAiModelChatBody,
             style: TextStyle(color: _textSecondary, height: 1.45),
           ),
-          if (controller.isAdmin) ...<Widget>[
-            const SizedBox(height: 6),
-            Text(
-              appStrings.noAiModelAdminHint,
-              style: TextStyle(color: _textMuted, height: 1.45),
-            ),
-          ],
           const SizedBox(height: 14),
-          FilledButton.icon(
-            onPressed: () => controller.openSettings(SettingsPage.models),
-            icon: const Icon(Icons.add_rounded, size: 18),
-            label: Text(appStrings.addApiKey),
+          // An admin can fix it for everyone, which is usually the point;
+          // their own key stays a step away.
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              if (admin)
+                FilledButton.icon(
+                  onPressed: () => controller.openAdmin(
+                    tab: 'providers',
+                    returnToChat: true,
+                  ),
+                  icon: const Icon(Icons.dns_outlined, size: 18),
+                  label: Text(appStrings.noAiModelSetUpForEveryone),
+                ),
+              if (admin)
+                OutlinedButton(
+                  onPressed: () => controller.openSettings(SettingsPage.models),
+                  child: Text(appStrings.noAiModelJustForMe),
+                )
+              else
+                FilledButton.icon(
+                  onPressed: () => controller.openSettings(SettingsPage.models),
+                  icon: const Icon(Icons.add_rounded, size: 18),
+                  label: Text(appStrings.addApiKey),
+                ),
+            ],
           ),
         ],
       ),

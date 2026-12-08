@@ -16,11 +16,16 @@ class OnboardingModelStep extends StatefulWidget {
     required this.onNext,
     required this.onBack,
     required this.controller,
+    this.forServer = false,
   });
 
   final VoidCallback onNext;
   final VoidCallback? onBack;
   final NeoAgentController controller;
+
+  /// The admin's version: a provider for every account on the server, with
+  /// one just for themselves as the fallback.
+  final bool forServer;
 
   @override
   State<OnboardingModelStep> createState() => _OnboardingModelStepState();
@@ -88,13 +93,25 @@ class _OnboardingModelStepState extends State<OnboardingModelStep> {
             models.isEmpty &&
             (_controller.isRefreshing || !_controller.hasLoadedInitialData);
         final ready = models.isNotEmpty;
+        final server = widget.forServer;
+        final String description;
+        if (ready) {
+          description = appStrings.onboardingModelDescription;
+        } else if (server) {
+          description = appStrings.onboardingServerDescription;
+        } else {
+          description =
+              '${appStrings.onboardingModelNeededDescription} ${appStrings.uxModelSkipHint}';
+        }
         return OnboardingScaffold(
           mood: ready ? MascotMood.done : MascotMood.thinking,
-          eyebrow: appStrings.onboardingEyebrowIntelligence,
-          title: appStrings.onboardingModelTitle,
-          description: ready
-              ? appStrings.onboardingModelDescription
-              : '${appStrings.onboardingModelNeededDescription} ${appStrings.uxModelSkipHint}',
+          eyebrow: server
+              ? appStrings.onboardingEyebrowServer
+              : appStrings.onboardingEyebrowIntelligence,
+          title: server
+              ? appStrings.onboardingServerTitle
+              : appStrings.onboardingModelTitle,
+          description: description,
 
           footer: OnboardingFooter(
             onBack: widget.onBack,
@@ -129,6 +146,8 @@ class _OnboardingModelStepState extends State<OnboardingModelStep> {
                   value: _selection(models),
                   onChanged: (id) => setState(() => _pickedModel = id),
                 )
+              : server
+              ? _ServerProvidersPanel(controller: _controller)
               : _ConnectModelPanel(controller: _controller),
         );
       },
@@ -180,9 +199,12 @@ class _ModelReadyPanel extends StatelessWidget {
 
 /// No model works yet: sign in with one button, or add a provider key.
 class _ConnectModelPanel extends StatelessWidget {
-  const _ConnectModelPanel({required this.controller});
+  const _ConnectModelPanel({required this.controller, this.showHint = true});
 
   final NeoAgentController controller;
+
+  /// Off where the panel is itself the fallback to a shared provider.
+  final bool showHint;
 
   @override
   Widget build(BuildContext context) {
@@ -195,24 +217,247 @@ class _ConnectModelPanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          if (showHint) ...<Widget>[
+            InlineNotice(
+              tone: NoticeTone.info,
+              message: appStrings.onboardingModelNoSharedHint,
+            ),
+            const SizedBox(height: 12),
+          ],
           ProviderSignInCard(controller: controller),
           if (canSignIn) ...<Widget>[
             const SizedBox(height: 8),
             HubDisclosure(title: appStrings.onboardingModelUseKey, child: keys),
           ] else
             keys,
-          if (controller.isAdmin) ...<Widget>[
-            const SizedBox(height: 10),
-            Text(
-              appStrings.noAiModelAdminHint,
-              style: TextStyle(
-                color: paletteOf(context).textMuted,
-                fontSize: 12.5,
-                height: 1.45,
+        ],
+      ),
+    );
+  }
+}
+
+/// The admin's way to a model: one key on the server serves every account.
+/// The usual providers are on the page, the rest one tap further, and a key
+/// just for the admin stays possible.
+class _ServerProvidersPanel extends StatefulWidget {
+  const _ServerProvidersPanel({required this.controller});
+
+  final NeoAgentController controller;
+
+  @override
+  State<_ServerProvidersPanel> createState() => _ServerProvidersPanelState();
+}
+
+class _ServerProvidersPanelState extends State<_ServerProvidersPanel> {
+  /// The providers most people already have a key for, in this order.
+  static const List<String> _featured = <String>[
+    'ANTHROPIC_API_KEY',
+    'OPENAI_API_KEY',
+    'GOOGLE_AI_KEY',
+    'OPENROUTER_API_KEY',
+  ];
+
+  List<ServerProviderSetting>? _providers;
+  String? _loadError;
+
+  /// While a just-saved key is being tried, so its warning does not flash.
+  bool _checking = false;
+
+  NeoAgentController get _controller => widget.controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final providers = await _controller.fetchServerProviders();
+      if (!mounted) return;
+      setState(() {
+        _providers = providers;
+        _loadError = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _loadError = _controller.friendlyErrorMessage(error));
+    }
+  }
+
+  Future<void> _add(ServerProviderSetting provider) async {
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (_) =>
+          ServerProviderDialog(controller: _controller, provider: provider),
+    );
+    if (saved != true || !mounted) return;
+    setState(() => _checking = true);
+    await _load();
+    // The step turns into its success state once the catalog has a model.
+    await _controller.refreshAfterProviderChange();
+    if (mounted) setState(() => _checking = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final providers = _providers;
+    final error = _loadError;
+    if (providers == null) {
+      return Center(
+        child: error == null
+            ? const CircularProgressIndicator()
+            : InlineNotice(
+                tone: NoticeTone.danger,
+                message: error,
+                actionLabel: appStrings.retry,
+                onAction: () {
+                  setState(() => _loadError = null);
+                  _load();
+                },
+              ),
+      );
+    }
+    // Older servers do not say which settings are models; show them all.
+    final known = providers.any((provider) => provider.role.isNotEmpty);
+    final choices = providers
+        .where((provider) => !known || provider.powersChat)
+        .toList(growable: false);
+    final featured = <ServerProviderSetting>[
+      for (final key in _featured)
+        ...choices.where((provider) => provider.key == key),
+    ];
+    final others = choices
+        .where((provider) => !_featured.contains(provider.key))
+        .toList(growable: false);
+    final configured = choices.where((provider) => provider.configured);
+    return SingleChildScrollView(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          // A key that is saved but brings no model is the one problem this
+          // page cannot fix by itself.
+          if (_checking)
+            const Padding(
+              padding: EdgeInsets.only(bottom: 12),
+              child: LinearProgressIndicator(),
+            )
+          else if (configured.isNotEmpty) ...<Widget>[
+            InlineNotice(
+              tone: NoticeTone.warning,
+              message: appStrings.onboardingServerKeyNoModels(
+                configured.map((provider) => provider.label).join(', '),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
+          if (featured.isNotEmpty)
+            HubGroup(
+              children: <Widget>[
+                for (final provider in featured)
+                  _ServerProviderRow(
+                    provider: provider,
+                    onAdd: () => _add(provider),
+                  ),
+              ],
+            ),
+          if (others.isNotEmpty) ...<Widget>[
+            const SizedBox(height: 4),
+            HubDisclosure(
+              title: appStrings.onboardingServerMoreProviders,
+              child: HubGroup(
+                children: <Widget>[
+                  for (final provider in others)
+                    _ServerProviderRow(
+                      provider: provider,
+                      onAdd: () => _add(provider),
+                    ),
+                ],
               ),
             ),
           ],
+          HubDisclosure(
+            title: appStrings.onboardingServerJustForMe,
+            subtitle: appStrings.onboardingServerJustForMeHint,
+            child: _ConnectModelPanel(controller: _controller, showHint: false),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            appStrings.onboardingServerLaterHint,
+            style: TextStyle(
+              color: paletteOf(context).textMuted,
+              fontSize: 12.5,
+              height: 1.45,
+            ),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// One provider: its name, what it takes, and the one action it needs.
+class _ServerProviderRow extends StatelessWidget {
+  const _ServerProviderRow({required this.provider, required this.onAdd});
+
+  final ServerProviderSetting provider;
+  final VoidCallback onAdd;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = paletteOf(context);
+    final configured = provider.configured;
+    return InkWell(
+      onTap: onAdd,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+        child: Row(
+          children: <Widget>[
+            PlatformBadge(
+              icon: provider.isUrl ? Icons.link_rounded : Icons.key_rounded,
+              color: configured ? p.success : p.accent,
+              size: 40,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    provider.label,
+                    style: TextStyle(
+                      color: p.textPrimary,
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    configured
+                        ? provider.hint
+                        : provider.isUrl
+                        ? appStrings.onboardingServerNeedsAddress
+                        : appStrings.onboardingServerNeedsKey,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: p.textSecondary, fontSize: 12.5),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            TextButton(
+              onPressed: onAdd,
+              child: Text(
+                configured
+                    ? appStrings.replaceKey
+                    : provider.isUrl
+                    ? appStrings.setUrl
+                    : appStrings.addKey,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
