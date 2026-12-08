@@ -135,8 +135,42 @@ func IsRawToolCall(text string) bool {
 	return rawToolMarkup.MatchString(text) || rawToolJSON.MatchString(text)
 }
 
+var leakedToolCallErrorPrefixes = []string{
+	"⚠️ could not execute tool(s):",
+	"⚠ could not execute tool(s):",
+	"could not execute tool(s):",
+}
+
+// IsLeakedToolCallError reports whether the model/provider returned an upstream
+// tool-call validation error banner as plain assistant text instead of a real
+// tool call or user-facing answer.
+func IsLeakedToolCallError(text string) bool {
+	lower := strings.ToLower(strings.TrimSpace(text))
+	for _, prefix := range leakedToolCallErrorPrefixes {
+		if strings.HasPrefix(lower, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
+// MayBeLeakedToolCallError reports whether a streamed prefix could still turn
+// into a leaked upstream tool-call validation error banner.
+func MayBeLeakedToolCallError(text string) bool {
+	lower := strings.ToLower(strings.TrimSpace(text))
+	if lower == "" {
+		return false
+	}
+	for _, prefix := range leakedToolCallErrorPrefixes {
+		if strings.HasPrefix(prefix, lower) || strings.HasPrefix(lower, prefix) {
+			return true
+		}
+	}
+	return false
+}
+
 // MayBeRawToolCall is for streaming, where only the start is known and a tool
 // call starts like one of these.
 func MayBeRawToolCall(text string) bool {
-	return rawToolStart.MatchString(text) || IsRawToolCall(text)
+	return rawToolStart.MatchString(text) || IsRawToolCall(text) || MayBeLeakedToolCallError(text)
 }

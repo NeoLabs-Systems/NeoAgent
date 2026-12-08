@@ -565,3 +565,18 @@ func TestToolsAreOfferedToTheProviderAsCompactDefinitions(t *testing.T) {
 		t.Errorf("tools %+v", offered)
 	}
 }
+
+func TestLeakedProviderToolErrorTriggersRetryInsteadOfAnswering(t *testing.T) {
+	leaked := "⚠️ Could not execute tool(s):\n\"include_all_day\": expected boolean, got string \"false\"; \"max_results\": expected number, got string"
+	r := newRig(t, []turn{
+		say(leaked),
+		say("No upcoming events."),
+	}, nil)
+	got := r.run(t)
+	if got.Type != "answer" || got.Content != "No upcoming events." {
+		t.Fatalf("got = %+v, want recovered answer", got)
+	}
+	if len(r.provider.requests) != 2 {
+		t.Fatalf("requests = %d, want 2", len(r.provider.requests))
+	}
+}
