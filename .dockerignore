@@ -6,6 +6,7 @@
 !go.sum
 !cmd/
 !internal/
+!registry/
 !neoanalytics.go
 !neoanalytics.yaml
 !landing/
