@@ -264,30 +264,28 @@ func (a *API) toolStatus(w http.ResponseWriter, r *http.Request, req request) {
 	httpx.WriteJSON(w, http.StatusOK, res)
 }
 
-// accountConfig is the per-user setup a config route works on.
-type accountConfig interface {
-	SetupReader
-	SetupSaver
-	SetupClearer
-}
-
-// configurable finds the provider and checks that it has per-user setup; it
-// answers the request itself and returns nil when it cannot.
-func (a *API) configurable(w http.ResponseWriter, r *http.Request) (Provider, accountConfig) {
+// setupPart finds the provider and the part of its per-user setup a config
+// route needs (reading, saving or clearing), since a provider may offer only
+// some of them; it answers the request itself and returns false when the
+// provider has no such part.
+func setupPart[T any](a *API, w http.ResponseWriter, r *http.Request) (Provider, T, bool) {
+	var none T
 	key := r.PathValue("provider")
 	p := a.m.Provider(key)
 	if p == nil {
 		a.fail(w, http.StatusBadRequest, a.m.unknownProvider(key))
-		return nil, nil
+		return nil, none, false
 	}
-	switch c := p.(type) {
-	case accountConfig:
-		return p, c
-	case Configurable:
-		return p, oauthAppConfig{c}
+	if part, ok := p.(T); ok {
+		return p, part, true
+	}
+	if c, ok := p.(Configurable); ok {
+		if part, ok := any(oauthAppConfig{c}).(T); ok {
+			return p, part, true
+		}
 	}
 	httpx.Error(w, http.StatusNotFound, fmt.Sprintf("%s does not support per-user configuration.", p.Info().Label))
-	return nil, nil
+	return nil, none, false
 }
 
 // oauthAppConfig serves a provider's own OAuth app as its setup.
@@ -306,8 +304,8 @@ func (o oauthAppConfig) ClearSetup(ctx context.Context, scope Scope) error {
 }
 
 func (a *API) getConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c := a.configurable(w, r)
-	if c == nil {
+	p, c, ok := setupPart[SetupReader](a, w, r)
+	if !ok {
 		return
 	}
 	config, err := c.SetupConfig(r.Context(), req.scope())
@@ -319,8 +317,8 @@ func (a *API) getConfig(w http.ResponseWriter, r *http.Request, req request) {
 }
 
 func (a *API) putConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c := a.configurable(w, r)
-	if c == nil {
+	p, c, ok := setupPart[SetupSaver](a, w, r)
+	if !ok {
 		return
 	}
 	// The config is body.config when that is set, else the whole body.
@@ -341,8 +339,8 @@ func (a *API) putConfig(w http.ResponseWriter, r *http.Request, req request) {
 }
 
 func (a *API) deleteConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c := a.configurable(w, r)
-	if c == nil {
+	p, c, ok := setupPart[SetupClearer](a, w, r)
+	if !ok {
 		return
 	}
 	if err := c.ClearSetup(r.Context(), req.scope()); err != nil {
