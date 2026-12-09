@@ -222,9 +222,10 @@ class _DevicesPanelState extends State<DevicesPanel> {
             ),
           ),
         ],
-        if (local ||
-            (_showLocalPermissions &&
-                controller.localComputerSupported)) ...<Widget>[
+        // Only a client that runs the companion has permissions to show; the
+        // web app can be pointed at "This computer" by another client.
+        if (controller.localComputerSupported &&
+            (local || _showLocalPermissions)) ...<Widget>[
           const SizedBox(height: 8),
           _LocalComputerPermissionPanel(controller: controller),
         ],
