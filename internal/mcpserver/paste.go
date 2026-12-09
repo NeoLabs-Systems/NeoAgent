@@ -353,8 +353,8 @@ func commandLines(text string) []string {
 	return out
 }
 
-// shellWords splits a command line the way a POSIX shell would for plain
-// quoting: single and double quotes group, a backslash escapes.
+// shellWords splits a command line on spaces; single and double quotes
+// group words.
 func shellWords(line string) []string {
 	var words []string
 	var cur strings.Builder

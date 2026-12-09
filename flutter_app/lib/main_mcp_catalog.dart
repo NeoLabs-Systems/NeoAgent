@@ -27,11 +27,28 @@ class _McpTabState extends State<_McpTab> {
   String _category = '';
   String _status = 'all';
   final Set<String> _connecting = <String>{};
+  Set<int> _serverIds = const <int>{};
 
   @override
   void initState() {
     super.initState();
+    _serverIds = _currentServerIds();
     _load();
+  }
+
+  Set<int> _currentServerIds() =>
+      widget.controller.mcpServers.map((server) => server.id).toSet();
+
+  /// A server added or removed anywhere (a paste, a plugin, the editor)
+  /// changes which apps show as connected.
+  @override
+  void didUpdateWidget(covariant _McpTab oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final ids = _currentServerIds();
+    if (ids.length != _serverIds.length || !ids.containsAll(_serverIds)) {
+      _serverIds = ids;
+      _load();
+    }
   }
 
   Future<void> _load() async {
@@ -83,8 +100,7 @@ class _McpTabState extends State<_McpTab> {
     }
     setState(() => _connecting.add(app.id));
     try {
-      await widget.controller.connectMcpServers(<McpServerDraft>[draft]);
-      await _load();
+      await widget.controller.connectMcpServer(draft);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(appStrings.mcpAppConnected(app.name))),
@@ -112,6 +128,7 @@ class _McpTabState extends State<_McpTab> {
     final categories = _catalogCategories(offered.map((app) => app.category));
     final category = categories.contains(_category) ? _category : '';
     final browse = offered.where((app) {
+      if (suggested.contains(app)) return false;
       if (category.isNotEmpty && app.category != category) return false;
       final connected = _serverOf(app) != null;
       return switch (_status) {
@@ -127,13 +144,6 @@ class _McpTabState extends State<_McpTab> {
         _ToolsSectionBar(
           title: appStrings.mcpServers,
           count: widget.servers.length,
-          trailing: <Widget>[
-            _ToolCardButton(
-              label: appStrings.mcpConnectCustom,
-              primary: false,
-              onPressed: () => _openMcpPaste(context, controller),
-            ),
-          ],
         ),
         if (widget.servers.isEmpty)
           _ToolsQuietNote(
@@ -283,70 +293,22 @@ class _McpServerIcon extends StatelessWidget {
 Future<String?> _askMcpToken(BuildContext context, McpCatalogApp app) {
   return showDialog<String>(
     context: context,
-    builder: (_) => _McpTokenDialog(app: app),
-  );
-}
-
-class _McpTokenDialog extends StatefulWidget {
-  const _McpTokenDialog({required this.app});
-
-  final McpCatalogApp app;
-
-  @override
-  State<_McpTokenDialog> createState() => _McpTokenDialogState();
-}
-
-class _McpTokenDialogState extends State<_McpTokenDialog> {
-  final TextEditingController _token = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _token.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _token.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final token = _token.text.trim();
-    if (token.isNotEmpty) Navigator.of(context).pop(token);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final app = widget.app;
-    return _IntegrationDialog(
+    builder: (_) => _ToolsTextPrompt(
       title: appStrings.mcpConnectApp(app.name),
       subtitle: app.url,
       badge: _ToolLetterBadge(name: app.name, size: 38),
-      onClose: () => Navigator.of(context).pop(),
-      actions: <Widget>[
-        if (app.docs.isNotEmpty)
-          TextButton(
-            onPressed: () => _openExternalLink(app.docs),
-            child: Text(appStrings.mcpWhereToGetToken),
-          ),
-        FilledButton(
-          onPressed: _token.text.trim().isEmpty ? null : _submit,
-          child: Text(appStrings.connect),
-        ),
-      ],
-      body: <Widget>[
-        _IntegrationHint(app.authHint.ifEmpty(appStrings.mcpTokenHint)),
-        TextField(
-          controller: _token,
-          autofocus: true,
-          obscureText: true,
-          onSubmitted: (_) => _submit(),
-          decoration: InputDecoration(labelText: appStrings.bearerToken2),
-        ),
-      ],
-    );
-  }
+      submitLabel: appStrings.connect,
+      intro: app.authHint.ifEmpty(appStrings.mcpTokenHint),
+      labelText: appStrings.bearerToken2,
+      obscure: true,
+      extraAction: app.docs.isEmpty
+          ? null
+          : TextButton(
+              onPressed: () => _openExternalLink(app.docs),
+              child: Text(appStrings.mcpWhereToGetToken),
+            ),
+    ),
+  );
 }
 
 /// "Connect custom MCP": paste a URL, an mcp.json or a `claude mcp add` line,
@@ -355,11 +317,14 @@ class _McpTokenDialogState extends State<_McpTokenDialog> {
 Future<void> _openMcpPaste(
   BuildContext context,
   NeoAgentController controller,
-) {
-  return showDialog<void>(
+) async {
+  final manual = await showDialog<bool>(
     context: context,
     builder: (_) => _McpPasteDialog(controller: controller),
   );
+  if (manual == true && context.mounted) {
+    await _openMcpEditor(context, controller);
+  }
 }
 
 class _McpPasteDialog extends StatefulWidget {
@@ -371,12 +336,29 @@ class _McpPasteDialog extends StatefulWidget {
   State<_McpPasteDialog> createState() => _McpPasteDialogState();
 }
 
+/// A pasted server still to connect, with its token field.
+class _PastedServer {
+  _PastedServer(this.server, VoidCallback onChanged)
+    : token = TextEditingController() {
+    token.addListener(onChanged);
+  }
+
+  final McpServerDraft server;
+  final TextEditingController token;
+
+  bool get ready => !server.needsToken || token.text.trim().isNotEmpty;
+
+  McpServerDraft get draft =>
+      server.needsToken ? server.withToken(token.text.trim()) : server;
+}
+
 class _McpPasteDialogState extends State<_McpPasteDialog> {
   final TextEditingController _text = TextEditingController();
-  final List<TextEditingController> _tokens = <TextEditingController>[];
   Timer? _debounce;
   int _request = 0;
-  McpPasteResult _result = McpPasteResult.empty;
+  String _parsed = '';
+  List<_PastedServer> _pending = const <_PastedServer>[];
+  List<McpSkippedServer> _skipped = const <McpSkippedServer>[];
   bool _parsing = false;
   bool _connecting = false;
   String _error = '';
@@ -391,15 +373,27 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
   void dispose() {
     _debounce?.cancel();
     _text.dispose();
-    for (final token in _tokens) {
-      token.dispose();
-    }
+    _disposeLater(_pending);
     super.dispose();
   }
 
+  /// Token fields of the current frame still hold their controllers, so
+  /// replaced ones go after it.
+  void _disposeLater(List<_PastedServer> entries) {
+    if (entries.isEmpty) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      for (final entry in entries) {
+        entry.token.dispose();
+      }
+    });
+  }
+
   void _scheduleParse() {
-    _debounce?.cancel();
     final text = _text.text.trim();
+    // The listener also fires when only the selection moves.
+    if (text == _parsed) return;
+    _parsed = text;
+    _debounce?.cancel();
     if (text.isEmpty) {
       _request++;
       _setResult(McpPasteResult.empty);
@@ -416,61 +410,59 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
       if (mounted && request == _request) _setResult(result);
     } catch (error) {
       if (!mounted || request != _request) return;
-      setState(() {
-        _parsing = false;
-        _error = widget.controller.friendlyErrorMessage(error);
-      });
+      _setResult(
+        McpPasteResult.empty,
+        error: widget.controller.friendlyErrorMessage(error),
+      );
     }
   }
 
-  void _setResult(McpPasteResult result) {
-    for (final token in _tokens) {
-      token.dispose();
-    }
-    _tokens
-      ..clear()
-      ..addAll(
-        result.servers.map((_) {
-          final token = TextEditingController();
-          token.addListener(() => setState(() {}));
-          return token;
-        }),
-      );
+  void _setResult(McpPasteResult result, {String error = ''}) {
+    final previous = _pending;
+    final typed = <String, String>{
+      for (final entry in previous) entry.server.url: entry.token.text,
+    };
+    final pending = <_PastedServer>[
+      for (final server in result.servers)
+        _PastedServer(server, () => setState(() {}))
+          ..token.text = typed[server.url] ?? '',
+    ];
     setState(() {
-      _result = result;
+      _pending = pending;
+      _skipped = result.skipped;
       _parsing = false;
-      _error = '';
+      _error = error;
     });
+    _disposeLater(previous);
   }
 
   bool get _ready =>
-      _result.servers.isNotEmpty &&
-      !_parsing &&
-      _result.servers.indexed.every(
-        (entry) => !entry.$2.needsToken || _tokens[entry.$1].text.trim().isNotEmpty,
-      );
+      _pending.isNotEmpty && !_parsing && _pending.every((e) => e.ready);
 
+  /// Connects the servers one by one; each one connected leaves the list, so
+  /// after a failure only the rest are tried again.
   Future<void> _connect() async {
-    final drafts = <McpServerDraft>[
-      for (final (index, server) in _result.servers.indexed)
-        server.needsToken
-            ? server.withToken(_tokens[index].text.trim())
-            : server,
-    ];
+    final total = _pending.length;
+    final first = _pending.first.server.name;
     setState(() {
       _connecting = true;
       _error = '';
     });
     try {
-      await widget.controller.connectMcpServers(drafts);
-      if (!mounted) return;
+      while (_pending.isNotEmpty) {
+        final entry = _pending.first;
+        await widget.controller.connectMcpServer(entry.draft);
+        if (!mounted) return;
+        setState(() => _pending = _pending.skip(1).toList());
+        _disposeLater(<_PastedServer>[entry]);
+      }
       Navigator.of(context).pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            drafts.length == 1
-                ? appStrings.mcpAppConnected(drafts.first.name)
-                : appStrings.mcpServersConnected(drafts.length),
+            total == 1
+                ? appStrings.mcpAppConnected(first)
+                : appStrings.mcpServersConnected(total),
           ),
         ),
       );
@@ -483,15 +475,9 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
     }
   }
 
-  void _setUpManually() {
-    final controller = widget.controller;
-    Navigator.of(context).pop();
-    _openMcpEditor(context, controller);
-  }
-
   @override
   Widget build(BuildContext context) {
-    final count = _result.servers.length;
+    final count = _pending.length;
     return _IntegrationDialog(
       width: 640,
       title: appStrings.mcpConnectCustom,
@@ -504,7 +490,8 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
       onClose: _connecting ? null : () => Navigator.of(context).pop(),
       actions: <Widget>[
         TextButton(
-          onPressed: _connecting ? null : _setUpManually,
+          // The manual form opens from the caller, once this dialog is gone.
+          onPressed: _connecting ? null : () => Navigator.of(context).pop(true),
           child: Text(appStrings.mcpSetUpManually),
         ),
         FilledButton(
@@ -534,19 +521,20 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
         const SizedBox(height: 14),
         if (_parsing)
           const LinearProgressIndicator(minHeight: 2)
-        else if (_text.text.trim().isNotEmpty && _result.isEmpty)
+        else if (_parsed.isNotEmpty && _pending.isEmpty && _skipped.isEmpty)
           _ToolsQuietNote(
             icon: Icons.help_outline_rounded,
             text: appStrings.mcpPasteNothingFound,
           ),
-        for (final (index, server) in _result.servers.indexed) ...<Widget>[
+        for (final entry in _pending) ...<Widget>[
           _McpPastedRow(
-            server: server,
-            token: server.needsToken ? _tokens[index] : null,
+            key: ObjectKey(entry),
+            server: entry.server,
+            token: entry.server.needsToken ? entry.token : null,
           ),
           const SizedBox(height: 8),
         ],
-        for (final skipped in _result.skipped) ...<Widget>[
+        for (final skipped in _skipped) ...<Widget>[
           _McpSkippedRow(skipped: skipped),
           const SizedBox(height: 8),
         ],
@@ -558,7 +546,7 @@ class _McpPasteDialogState extends State<_McpPasteDialog> {
 /// A server the paste named: what will be added, and a token field when the
 /// snippet left a placeholder for it.
 class _McpPastedRow extends StatelessWidget {
-  const _McpPastedRow({required this.server, this.token});
+  const _McpPastedRow({super.key, required this.server, this.token});
 
   final McpServerDraft server;
   final TextEditingController? token;
@@ -696,6 +684,9 @@ class _McpToolSwitchesState extends State<_McpToolSwitches> {
   List<McpToolItem>? _tools;
   String? _error;
 
+  /// One save at a time, so saves can't land out of order.
+  bool _saving = false;
+
   @override
   void initState() {
     super.initState();
@@ -723,7 +714,10 @@ class _McpToolSwitchesState extends State<_McpToolSwitches> {
 
   Future<void> _set(List<McpToolItem> next) async {
     final previous = _tools;
-    setState(() => _tools = next);
+    setState(() {
+      _tools = next;
+      _saving = true;
+    });
     try {
       await widget.controller.setMcpDisabledTools(widget.server.id, <String>[
         for (final tool in next)
@@ -733,6 +727,8 @@ class _McpToolSwitchesState extends State<_McpToolSwitches> {
       if (!mounted) return;
       setState(() => _tools = previous);
       _showFormError(context, widget.controller.friendlyErrorMessage(error));
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
@@ -764,7 +760,9 @@ class _McpToolSwitchesState extends State<_McpToolSwitches> {
             ),
             if (tools.length > 1)
               TextButton(
-                onPressed: () => _set(<McpToolItem>[
+                onPressed: _saving
+                    ? null
+                    : () => _set(<McpToolItem>[
                   for (final tool in tools) tool.withEnabled(on == 0),
                 ]),
                 child: Text(
@@ -791,10 +789,12 @@ class _McpToolSwitchesState extends State<_McpToolSwitches> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: _textMuted, fontSize: 12),
                   ),
-            onChanged: (value) => _set(<McpToolItem>[
-              for (final (i, item) in tools.indexed)
-                i == index ? item.withEnabled(value) : item,
-            ]),
+            onChanged: _saving
+                ? null
+                : (value) => _set(<McpToolItem>[
+                    for (final (i, item) in tools.indexed)
+                      i == index ? item.withEnabled(value) : item,
+                  ]),
           ),
       ],
     );

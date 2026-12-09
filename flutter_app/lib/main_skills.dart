@@ -223,8 +223,9 @@ class _SkillsTabState extends State<_SkillsTab> {
       }
     }
     final narrowed = widget.query.isNotEmpty || _filtered;
-    final installedSources = <String>{
-      for (final package in controller.hubPackages) package.source,
+    final installedByHubSource = <String, String>{
+      for (final package in controller.hubPackages)
+        if (package.skills.isNotEmpty) package.source: package.skills.first,
     };
     final installedBySkillsShId = <String, String>{
       for (final skill in controller.skills)
@@ -339,8 +340,8 @@ class _SkillsTabState extends State<_SkillsTab> {
                   key: ValueKey<String>('sh:${item.id}'),
                   controller: controller,
                   item: item,
-                  installed: installedSources.contains(item.hubSource),
                   installedName:
+                      installedByHubSource[item.hubSource] ??
                       installedBySkillsShId[item.id] ??
                       (controller.skills.any(
                             (skill) => skill.name == item.installedName,
@@ -434,20 +435,16 @@ class _SkillsShCard extends StatelessWidget {
     super.key,
     required this.controller,
     required this.item,
-    required this.installed,
     required this.installedName,
   });
 
   final NeoAgentController controller;
   final SkillsShItem item;
 
-  /// The hub installed this skill.
-  final bool installed;
-
-  /// The local skill this one was installed as before the hub, or empty.
+  /// The local skill this one is installed as, or empty.
   final String installedName;
 
-  bool get _isInstalled => installed || installedName.isNotEmpty;
+  bool get _isInstalled => installedName.isNotEmpty;
 
   void _install(BuildContext context) {
     _installFromHub(
@@ -458,7 +455,7 @@ class _SkillsShCard extends StatelessWidget {
   }
 
   void _open(BuildContext context) {
-    if (installedName.isNotEmpty) {
+    if (_isInstalled) {
       _openSkillDialog(context, controller, installedName);
       return;
     }

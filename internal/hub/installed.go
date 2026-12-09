@@ -7,6 +7,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/installscan"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsrules"
+	"github.com/NeoLabs-Systems/neoagent/registry"
 )
 
 // Installed lists the person's packages. Skills installed before the hub
@@ -97,6 +98,38 @@ func (s *Service) adopt(ctx context.Context, userID int64, owned map[string]bool
 		out[i].Scan = installscan.Report{Risk: installscan.None, Findings: []installscan.Finding{}, Hosts: []string{}}
 		if err := s.store.save(ctx, &out[i]); err != nil {
 			return nil, err
+		}
+	}
+	return out, nil
+}
+
+// CatalogEntry is a registry package with the person's install marked.
+type CatalogEntry struct {
+	registry.Package
+	InstalledID string `json:"installedId,omitempty"`
+}
+
+// Catalog lists the registry's packages, each marked with the person's
+// install of it, matched by registry id or by source.
+func (s *Service) Catalog(ctx context.Context, userID int64) ([]CatalogEntry, error) {
+	installed, err := s.store.forUser(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	byRegistry, bySource := map[string]string{}, map[string]string{}
+	for _, p := range installed {
+		byRegistry[p.RegistryID] = p.ID
+		bySource[p.Source] = p.ID
+	}
+	packages := s.catalog.Index(ctx).Packages
+	out := make([]CatalogEntry, len(packages))
+	for i, p := range packages {
+		out[i].Package = p
+		out[i].InstalledID = byRegistry[p.ID]
+		if out[i].InstalledID == "" {
+			if src, err := ParseSource(p.Source); err == nil {
+				out[i].InstalledID = bySource[src.String()]
+			}
 		}
 	}
 	return out, nil

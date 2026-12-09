@@ -20,14 +20,18 @@ func (m *Manager) AddServer(ctx context.Context, userID int64, agentID, name, en
 // ServerURLs maps the account's servers among ids to their URLs; ids that are
 // gone are left out.
 func (m *Manager) ServerURLs(ctx context.Context, userID int64, ids []int64) (map[int64]string, error) {
-	out := map[int64]string{}
+	wanted := make(map[int64]bool, len(ids))
 	for _, id := range ids {
-		rows, err := m.store.rows(ctx, `WHERE id = ? AND user_id = ?`, id, userID)
-		if err != nil {
-			return nil, err
-		}
-		if len(rows) == 1 {
-			out[id] = rows[0].Command
+		wanted[id] = true
+	}
+	rows, err := m.store.rows(ctx, `WHERE user_id = ?`, userID)
+	if err != nil {
+		return nil, err
+	}
+	out := map[int64]string{}
+	for _, row := range rows {
+		if wanted[row.ID] {
+			out[row.ID] = row.Command
 		}
 	}
 	return out, nil
@@ -35,7 +39,7 @@ func (m *Manager) ServerURLs(ctx context.Context, userID int64, ids []int64) (ma
 
 // SetServerEnabled switches a server; switching it off also disconnects it.
 func (m *Manager) SetServerEnabled(ctx context.Context, id int64, enabled bool) error {
-	if _, err := m.store.DB.W.ExecContext(ctx, `UPDATE mcp_servers SET enabled = ? WHERE id = ?`, boolInt(enabled), id); err != nil {
+	if err := m.store.SetEnabled(ctx, id, enabled); err != nil {
 		return err
 	}
 	if !enabled {

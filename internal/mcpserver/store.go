@@ -134,6 +134,12 @@ func (s *Store) Update(ctx context.Context, id int64, agentID, name, command str
 }
 
 // SetDisabledTools stores the tools of a server the user switched off.
+// SetEnabled switches a server on or off.
+func (s *Store) SetEnabled(ctx context.Context, id int64, enabled bool) error {
+	_, err := s.DB.W.ExecContext(ctx, `UPDATE mcp_servers SET enabled = ? WHERE id = ?`, boolInt(enabled), id)
+	return err
+}
+
 func (s *Store) SetDisabledTools(ctx context.Context, id int64, names []string) error {
 	raw, err := json.Marshal(names)
 	if err != nil {

@@ -103,7 +103,7 @@ Details of what is recorded: [Devices](devices.md#teach-mode).
 The [Model Context Protocol](https://modelcontextprotocol.io/) connects NeoAgent to external tool servers.
 
 - **Connect an app.** **Tools › MCP servers** lists remote MCP apps from the registry by category, with **Suggested for you** drawn from the categories you already use. **Connect** signs in with OAuth or asks for the app's API token. Apps an official integration already covers are left out while that integration is available.
-- **Connect custom MCP.** Paste a server URL, an `mcp.json` (Claude, Cursor, VS Code or Zed format) or a `claude mcp add` command. NeoAgent shows what it found before connecting. `npx mcp-remote <url>` bridges connect to their URL; other local commands are listed as unsupported. **Set up manually** opens the full form.
+- **Connect custom MCP.** **Add › Add MCP server** takes a server URL, an `mcp.json` (Claude, Cursor, VS Code or Zed format) or a `claude mcp add` command. NeoAgent shows what it found before connecting. `npx mcp-remote <url>` bridges connect to their URL; other local commands are listed as unsupported. **Set up manually** opens the full form.
 - **Remote only.** HTTP(S) servers over Streamable HTTP or SSE. Local stdio servers are not supported.
 - **Authentication.** No auth, Bearer token, or OAuth with dynamic client registration or your own client ID. The OAuth callback is `PUBLIC_URL/api/mcp/oauth/callback`.
 - **Tool switches.** A running server's detail sheet lists its tools, each with a switch. A tool switched off is gone from the agent's next turn; the server stays connected.

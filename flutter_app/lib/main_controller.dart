@@ -6434,32 +6434,22 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   void _setHubPackages(Object? rows) {
-    hubPackages = rows is List
-        ? rows
-              .whereType<Map>()
-              .map((row) => HubPackage.fromJson(Map<String, dynamic>.from(row)))
-              .toList()
-        : const <HubPackage>[];
+    hubPackages = HubPackage.list(rows);
     notifyListeners();
   }
 
-  /// Installed packages and skills both change with an install.
+  /// A package change touches its skills and the MCP servers it brings.
   Future<void> _refreshInstalled() async {
-    await Future.wait(<Future<void>>[refreshHub(), refreshSkills()]);
+    await Future.wait(<Future<void>>[
+      refreshHub(),
+      refreshSkills(),
+      refreshMcp(),
+    ]);
   }
 
   Future<List<HubCatalogPackage>> fetchHubCatalog() async {
     final result = await _backendClient.fetchHubCatalog(backendUrl);
-    final rows = result['packages'];
-    return rows is List
-        ? rows
-              .whereType<Map>()
-              .map(
-                (row) =>
-                    HubCatalogPackage.fromJson(Map<String, dynamic>.from(row)),
-              )
-              .toList()
-        : const <HubCatalogPackage>[];
+    return HubCatalogPackage.list(result['packages']);
   }
 
   Future<void> checkHubUpdates() async {
@@ -6500,7 +6490,6 @@ class NeoAgentController extends ChangeNotifier {
       accept: accept,
     );
     await _refreshInstalled();
-    await refreshMcp();
     return HubSkipped.list(result['skipped']);
   }
 
@@ -6518,15 +6507,7 @@ class NeoAgentController extends ChangeNotifier {
   Future<List<HubUpdateResult>> updateAllHubPackages() async {
     final result = await _backendClient.updateAllHubPackages(backendUrl);
     await _refreshInstalled();
-    final rows = result['results'];
-    return rows is List
-        ? rows
-              .whereType<Map>()
-              .map(
-                (row) => HubUpdateResult.fromJson(Map<String, dynamic>.from(row)),
-              )
-              .toList()
-        : const <HubUpdateResult>[];
+    return HubUpdateResult.list(result['results']);
   }
 
   Future<void> setHubPackageSwitches(
@@ -6549,7 +6530,6 @@ class NeoAgentController extends ChangeNotifier {
   Future<void> removeHubPackage(String id) async {
     await _backendClient.removeHubPackage(backendUrl, id);
     await _refreshInstalled();
-    await refreshMcp();
   }
 
   Future<HubSettings> fetchHubSettings(String id) async {
@@ -6558,13 +6538,8 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
-  Future<HubSettings> saveHubSettings(
-    String id,
-    Map<String, dynamic> values,
-  ) async {
-    return HubSettings.fromJson(
-      await _backendClient.saveHubSettings(backendUrl, id, values),
-    );
+  Future<void> saveHubSettings(String id, Map<String, dynamic> values) async {
+    await _backendClient.saveHubSettings(backendUrl, id, values);
   }
 
   Future<void> connectOfficialIntegration(
@@ -8053,11 +8028,7 @@ class NeoAgentController extends ChangeNotifier {
   /// page; the server connects once the person finishes there.
   Future<void> startMcpServer(int id) async {
     try {
-      final result = await _backendClient.startMcpServer(backendUrl, id);
-      final url = result['url']?.toString() ?? '';
-      if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
-        await _signInMcpServer(id, url);
-      }
+      await _startAndSignIn(id);
       await refreshMcp();
     } catch (error) {
       errorMessage = _friendlyErrorMessage(error);
@@ -8074,6 +8045,15 @@ class NeoAgentController extends ChangeNotifier {
       errorMessage = _friendlyErrorMessage(error);
       await refreshMcp();
       notifyListeners();
+    }
+  }
+
+  Future<void> _startAndSignIn(int id) async {
+    final result = await _backendClient.startMcpServer(backendUrl, id);
+    final url = result['url']?.toString() ?? '';
+    if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
+      await refreshMcp();
+      await _signInMcpServer(id, url);
     }
   }
 
@@ -8095,6 +8075,7 @@ class NeoAgentController extends ChangeNotifier {
       final server = mcpServers.where((item) => item.id == id).firstOrNull;
       if (server == null || server.status == 'running') return;
     }
+    throw Exception(appStrings.authenticationTimedOut);
   }
 
   Future<List<McpCatalogApp>> fetchMcpCatalog() async {
@@ -8102,13 +8083,7 @@ class NeoAgentController extends ChangeNotifier {
       backendUrl,
       agentId: _scopedAgentId,
     );
-    final rows = result['entries'];
-    return rows is List
-        ? rows
-              .whereType<Map>()
-              .map((row) => McpCatalogApp.fromJson(Map<String, dynamic>.from(row)))
-              .toList()
-        : const <McpCatalogApp>[];
+    return McpCatalogApp.list(result['entries']);
   }
 
   Future<McpPasteResult> parseMcpPaste(String text) async {
@@ -8117,27 +8092,19 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
-  /// Adds servers from the catalog or a paste and starts each, signing in
-  /// where the server asks for it. Throws the first failure.
-  Future<void> connectMcpServers(List<McpServerDraft> drafts) async {
+  /// Adds a server from the catalog or a paste and starts it, signing in
+  /// when the server asks for it.
+  Future<void> connectMcpServer(McpServerDraft draft) async {
     try {
-      for (final draft in drafts) {
-        final saved = await _backendClient.saveMcpServer(
-          backendUrl,
-          name: draft.name,
-          command: draft.url,
-          config: draft.config,
-          enabled: true,
-          agentId: _scopedAgentId,
-        );
-        final id = _asInt(saved['id']);
-        final result = await _backendClient.startMcpServer(backendUrl, id);
-        final url = result['url']?.toString() ?? '';
-        if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
-          await refreshMcp();
-          await _signInMcpServer(id, url);
-        }
-      }
+      final saved = await _backendClient.saveMcpServer(
+        backendUrl,
+        name: draft.name,
+        command: draft.url,
+        config: draft.config,
+        enabled: true,
+        agentId: _scopedAgentId,
+      );
+      await _startAndSignIn(_asInt(saved['id']));
     } finally {
       await refreshMcp();
     }

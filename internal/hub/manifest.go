@@ -21,7 +21,6 @@ type Manifest struct {
 	Name        string        `json:"name"`
 	Title       string        `json:"title"`
 	Description string        `json:"description"`
-	Version     string        `json:"version"`
 	MCP         []ManifestMCP `json:"mcp"`
 	Settings    *Settings     `json:"settings,omitempty"`
 }

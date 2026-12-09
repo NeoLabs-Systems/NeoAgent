@@ -137,7 +137,7 @@ class _ToolCardGrid extends StatelessWidget {
   }
 }
 
-/// Card frame shared by installed and skills.sh skills.
+/// Card frame of the Tools tabs: skills, catalog packages and MCP apps.
 class _ToolCard extends StatelessWidget {
   const _ToolCard({
     super.key,
@@ -235,15 +235,9 @@ class _ToolLetterBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = _toolAccentFor(name);
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(size * 0.3),
-        border: Border.all(color: color.withValues(alpha: 0.34)),
-      ),
+    return _ToolIconTile(
+      color: color,
+      size: size,
       child: Text(
         name.isEmpty ? '?' : name[0].toUpperCase(),
         style: TextStyle(
@@ -466,4 +460,97 @@ void _openExternalLink(String url) {
     Uri.parse(url),
     mode: url_launcher.LaunchMode.externalApplication,
   );
+}
+
+/// A dialog that asks for one line of text and returns it, trimmed; the
+/// confirm button stays off while the field is empty.
+class _ToolsTextPrompt extends StatefulWidget {
+  const _ToolsTextPrompt({
+    required this.title,
+    required this.badge,
+    required this.submitLabel,
+    this.subtitle,
+    this.intro,
+    this.hintText,
+    this.labelText,
+    this.helperText,
+    this.obscure = false,
+    this.monospace = false,
+    this.extraAction,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget badge;
+  final String submitLabel;
+  final String? intro;
+  final String? hintText;
+  final String? labelText;
+  final String? helperText;
+  final bool obscure;
+  final bool monospace;
+  final Widget? extraAction;
+
+  @override
+  State<_ToolsTextPrompt> createState() => _ToolsTextPromptState();
+}
+
+class _ToolsTextPromptState extends State<_ToolsTextPrompt> {
+  final TextEditingController _text = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _text.addListener(() => setState(() {}));
+  }
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final value = _text.text.trim();
+    if (value.isNotEmpty) Navigator.of(context).pop(value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mono = widget.monospace
+        ? _monoStyle(size: 13, color: _textPrimary)
+        : null;
+    return _IntegrationDialog(
+      title: widget.title,
+      subtitle: widget.subtitle,
+      badge: widget.badge,
+      onClose: () => Navigator.of(context).pop(),
+      actions: <Widget>[
+        ?widget.extraAction,
+        FilledButton(
+          onPressed: _text.text.trim().isEmpty ? null : _submit,
+          child: Text(widget.submitLabel),
+        ),
+      ],
+      body: <Widget>[
+        if (widget.intro != null) _IntegrationHint(widget.intro!),
+        TextField(
+          controller: _text,
+          autofocus: true,
+          obscureText: widget.obscure,
+          onSubmitted: (_) => _submit(),
+          style: mono,
+          decoration: InputDecoration(
+            hintText: widget.hintText,
+            hintStyle: widget.monospace
+                ? _monoStyle(size: 13, color: _textMuted)
+                : null,
+            labelText: widget.labelText,
+            helperText: widget.helperText,
+            helperMaxLines: 2,
+          ),
+        ),
+      ],
+    );
+  }
 }

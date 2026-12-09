@@ -101,7 +101,6 @@ class HubPackage {
     required this.held,
     required this.enabled,
     required this.autoUpdate,
-    required this.updatedAt,
     required this.updateAvailable,
     required this.updatable,
     required this.hasSettings,
@@ -127,7 +126,6 @@ class HubPackage {
       held: held is Map ? HeldUpdate.fromJson(Map<String, dynamic>.from(held)) : null,
       enabled: json['enabled'] == true,
       autoUpdate: json['autoUpdate'] == true,
-      updatedAt: _date(json['updatedAt']),
       updateAvailable: json['updateAvailable'] == true,
       updatable: json['updatable'] == true,
       hasSettings: json['hasSettings'] == true,
@@ -155,10 +153,12 @@ class HubPackage {
   final HeldUpdate? held;
   final bool enabled;
   final bool autoUpdate;
-  final DateTime? updatedAt;
   final bool updateAvailable;
   final bool updatable;
   final bool hasSettings;
+
+  static List<HubPackage> list(Object? value) =>
+      _maps(value).map(HubPackage.fromJson).toList();
 
   bool get isPlugin => kind == 'plugin';
   String get shortRevision =>
@@ -187,7 +187,6 @@ class HubCatalogPackage {
     required this.description,
     required this.category,
     required this.tier,
-    required this.source,
     required this.homepage,
     required this.author,
     required this.stars,
@@ -204,7 +203,6 @@ class HubCatalogPackage {
         description: _string(json['description']),
         category: _string(json['category']),
         tier: _string(json['tier']),
-        source: _string(json['source']),
         homepage: _string(json['homepage']),
         author: _string(json['author']),
         stars: (json['stars'] as num?)?.toInt() ?? 0,
@@ -219,7 +217,6 @@ class HubCatalogPackage {
   final String description;
   final String category;
   final String tier;
-  final String source;
   final String homepage;
   final String author;
   final int stars;
@@ -229,7 +226,8 @@ class HubCatalogPackage {
   /// The installed package this entry became, or empty.
   final String installedId;
 
-  bool get installed => installedId.isNotEmpty;
+  static List<HubCatalogPackage> list(Object? value) =>
+      _maps(value).map(HubCatalogPackage.fromJson).toList();
 
   /// What install asks the server for.
   String get installSource => 'registry:$id';
@@ -324,25 +322,24 @@ class HubUpdateResult {
   final List<HubSkipped> skipped;
   final String error;
 
+  static List<HubUpdateResult> list(Object? value) =>
+      _maps(value).map(HubUpdateResult.fromJson).toList();
+
   bool get held => status == 'held';
 }
 
 /// A plugin's settings panel: a createSurface message carrying the saved
 /// values as its data model.
 class HubSettings {
-  const HubSettings({required this.surface, required this.values});
+  const HubSettings({required this.surface});
 
   factory HubSettings.fromJson(Map<String, dynamic> json) => HubSettings(
     surface: json['surface'] is Map
         ? Map<String, dynamic>.from(json['surface'] as Map)
         : const <String, dynamic>{},
-    values: json['values'] is Map
-        ? Map<String, dynamic>.from(json['values'] as Map)
-        : const <String, dynamic>{},
   );
 
   final Map<String, dynamic> surface;
-  final Map<String, dynamic> values;
 }
 
 /// A remote MCP app the registry lists, as the agent in scope sees it.
@@ -396,7 +393,8 @@ class McpCatalogApp {
   final int? serverId;
   final bool suggested;
 
-  bool get connected => serverId != null;
+  static List<McpCatalogApp> list(Object? value) =>
+      _maps(value).map(McpCatalogApp.fromJson).toList();
 
   McpServerDraft get draft =>
       McpServerDraft(name: name, url: url, transport: transport, auth: auth);
@@ -497,7 +495,6 @@ class McpPasteResult {
   final List<McpServerDraft> servers;
   final List<McpSkippedServer> skipped;
 
-  bool get isEmpty => servers.isEmpty && skipped.isEmpty;
 }
 
 /// One tool a running MCP server offers, and whether the agent may use it.

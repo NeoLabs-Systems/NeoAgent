@@ -524,19 +524,24 @@ class _ToolsFilterMenu extends StatelessWidget {
 
 /// Rounded app-icon tile used by every Tools row so the list scans evenly.
 class _ToolIconTile extends StatelessWidget {
-  const _ToolIconTile({required this.color, required this.child});
+  const _ToolIconTile({
+    required this.color,
+    required this.child,
+    this.size = 48,
+  });
 
   final Color color;
   final Widget child;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 48,
-      height: 48,
+      width: size,
+      height: size,
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.16),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(size * 0.3),
         border: Border.all(color: color.withValues(alpha: 0.34)),
       ),
       alignment: Alignment.center,

@@ -10,7 +10,6 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/skills"
-	"github.com/NeoLabs-Systems/neoagent/registry"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
@@ -136,33 +135,11 @@ func views(list []Package) []packageView {
 	return out
 }
 
-// catalogEntry is a registry package with the person's install marked.
-type catalogEntry struct {
-	registry.Package
-	InstalledID string `json:"installedId,omitempty"`
-}
-
 func (a *API) catalog(w http.ResponseWriter, r *http.Request, userID int64) {
-	installed, err := a.svc.store.forUser(r.Context(), userID)
+	out, err := a.svc.Catalog(r.Context(), userID)
 	if err != nil {
 		a.fail(w, err)
 		return
-	}
-	byRegistry, bySource := map[string]string{}, map[string]string{}
-	for _, p := range installed {
-		byRegistry[p.RegistryID] = p.ID
-		bySource[p.Source] = p.ID
-	}
-	packages := a.svc.catalog.Index(r.Context()).Packages
-	out := make([]catalogEntry, len(packages))
-	for i, p := range packages {
-		out[i].Package = p
-		out[i].InstalledID = byRegistry[p.ID]
-		if out[i].InstalledID == "" {
-			if src, err := ParseSource(p.Source); err == nil {
-				out[i].InstalledID = bySource[src.String()]
-			}
-		}
 	}
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{"packages": out})
 }

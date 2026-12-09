@@ -39,9 +39,16 @@ class _HubUpdateControlsState extends State<_HubUpdateControls> {
       if (!mounted) return;
       final updated = results.where((r) => r.status == 'updated').length;
       final held = results.where((r) => r.held).length;
+      final failed = results.where((r) => r.error.isNotEmpty).toList();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(appStrings.hubUpdateAllDone(updated, held))),
       );
+      if (failed.isNotEmpty) {
+        _showFormError(
+          context,
+          failed.map((r) => '${r.package.name}: ${r.error}').join('\n'),
+        );
+      }
     } catch (error) {
       if (mounted) {
         _showFormError(context, widget.controller.friendlyErrorMessage(error));
@@ -222,14 +229,9 @@ class _HubPackageCardState extends State<_HubPackageCard> {
                   AnimatedOpacity(
                     duration: const Duration(milliseconds: 160),
                     opacity: package.enabled ? 1 : 0.55,
-                    child: Container(
-                      width: 34,
-                      height: 34,
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.16),
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: color.withValues(alpha: 0.34)),
-                      ),
+                    child: _ToolIconTile(
+                      color: color,
+                      size: 34,
                       child: Icon(
                         package.isPlugin
                             ? Icons.extension_rounded
@@ -442,10 +444,6 @@ Future<void> _updateHubPackage(
   if (result.held) {
     return _reviewHeldUpdate(context, controller, result.package);
   }
-  if (result.error.isNotEmpty) {
-    _showFormError(context, result.error);
-    return;
-  }
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(
       content: Text(
@@ -476,14 +474,13 @@ Future<void> _reviewHeldUpdate(
         tier: package.tier,
         revision: held.revision,
         scan: held.scan,
-        skills: package.skills,
+        skills: const <String>[],
         servers: const <HubPluginServer>[],
         hasSettings: false,
         replaces: '',
       ),
-      confirm: (_, accept) async =>
-          (await controller.updateHubPackage(package.id, accept: accept))
-              .skipped,
+      confirm: (_) async =>
+          (await controller.updateHubPackage(package.id, accept: true)).skipped,
     ),
   );
 }
@@ -518,8 +515,7 @@ Future<void> _installFromHub(
           replaces: replaced?.name ?? '',
         );
       },
-      confirm: (review, accept) =>
-          controller.installHub(review.token, accept: accept),
+      confirm: (review) => controller.installHub(review.token, accept: true),
     ),
   );
 }
@@ -531,7 +527,18 @@ Future<void> _openHubLinkInstall(
 ) async {
   final link = await showDialog<String>(
     context: context,
-    builder: (_) => const _HubLinkDialog(),
+    builder: (_) => _ToolsTextPrompt(
+      title: appStrings.hubInstallFromLink,
+      subtitle: appStrings.hubInstallFromLinkSubtitle,
+      badge: _ToolIconTile(
+        color: _accent,
+        child: Icon(Icons.link_rounded, size: 22, color: _accent),
+      ),
+      submitLabel: appStrings.hubCheckPackage,
+      hintText: 'https://github.com/owner/repo',
+      helperText: appStrings.hubInstallFromLinkHelp,
+      monospace: true,
+    ),
   );
   if (link == null || !context.mounted) return;
   await _installFromHub(
@@ -563,67 +570,6 @@ Future<void> _openHubUpload(
     controller,
     () => controller.inspectHubArchive(filename: file.name, bytes: bytes),
   );
-}
-
-class _HubLinkDialog extends StatefulWidget {
-  const _HubLinkDialog();
-
-  @override
-  State<_HubLinkDialog> createState() => _HubLinkDialogState();
-}
-
-class _HubLinkDialogState extends State<_HubLinkDialog> {
-  final TextEditingController _link = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-    _link.addListener(() => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    _link.dispose();
-    super.dispose();
-  }
-
-  void _submit() {
-    final link = _link.text.trim();
-    if (link.isNotEmpty) Navigator.of(context).pop(link);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return _IntegrationDialog(
-      title: appStrings.hubInstallFromLink,
-      subtitle: appStrings.hubInstallFromLinkSubtitle,
-      badge: _ToolIconTile(
-        color: _accent,
-        child: Icon(Icons.link_rounded, size: 22, color: _accent),
-      ),
-      onClose: () => Navigator.of(context).pop(),
-      actions: <Widget>[
-        FilledButton(
-          onPressed: _link.text.trim().isEmpty ? null : _submit,
-          child: Text(appStrings.hubCheckPackage),
-        ),
-      ],
-      body: <Widget>[
-        TextField(
-          controller: _link,
-          autofocus: true,
-          onSubmitted: (_) => _submit(),
-          style: _monoStyle(size: 13, color: _textPrimary),
-          decoration: InputDecoration(
-            hintText: 'https://github.com/owner/repo',
-            hintStyle: _monoStyle(size: 13, color: _textMuted),
-            helperText: appStrings.hubInstallFromLinkHelp,
-            helperMaxLines: 2,
-          ),
-        ),
-      ],
-    );
-  }
 }
 
 /// What the review sheet shows about a package before it goes in.
@@ -671,8 +617,8 @@ class _HubReviewDialog extends StatefulWidget {
 
   final NeoAgentController controller;
   final Future<_HubReview> Function() load;
-  final Future<List<HubSkipped>> Function(_HubReview review, bool accept)
-  confirm;
+  /// Installs or updates; pressing the button accepts the report shown.
+  final Future<List<HubSkipped>> Function(_HubReview review) confirm;
   final bool update;
 
   @override
@@ -713,10 +659,7 @@ class _HubReviewDialogState extends State<_HubReviewDialog> {
       _error = '';
     });
     try {
-      final skipped = await widget.confirm(
-        review,
-        review.scan.risk == ScanRisk.high,
-      );
+      final skipped = await widget.confirm(review);
       if (!mounted) return;
       if (skipped.isEmpty) {
         Navigator.of(context).pop();
@@ -826,8 +769,8 @@ class _HubReviewDialogState extends State<_HubReviewDialog> {
         const SizedBox(height: 10),
         _IntegrationHint(appStrings.hubReplaces(review.replaces)),
       ],
-      const SizedBox(height: 18),
-      _TaskEditorSectionLabel(appStrings.hubWhatItAdds),
+      if (review.skills.isNotEmpty || review.servers.isNotEmpty)
+        _TaskEditorSectionLabel(appStrings.hubWhatItAdds),
       Wrap(
         spacing: 6,
         runSpacing: 6,
@@ -914,7 +857,9 @@ class _HubReviewDialogState extends State<_HubReviewDialog> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              appStrings.hubInstalled(review.name),
+              widget.update
+                  ? appStrings.hubPackageUpdated(review.name)
+                  : appStrings.hubInstalled(review.name),
               style: TextStyle(
                 color: _textPrimary,
                 fontWeight: FontWeight.w700,

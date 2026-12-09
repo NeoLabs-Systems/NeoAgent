@@ -15,6 +15,7 @@ import (
 	"log/slog"
 	"net/http"
 	"path"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -224,7 +225,9 @@ func assemble(src Source, b bundle) (*staged, error) {
 		p.Settings = manifest.Settings
 		for _, m := range manifest.MCP {
 			if u, err := urlHost(m.URL); err == nil {
-				report.Hosts = appendUnique(report.Hosts, u)
+				if !slices.Contains(report.Hosts, u) {
+					report.Hosts = append(report.Hosts, u)
+				}
 			}
 		}
 		p.Scan = report
@@ -280,8 +283,9 @@ func (s *Service) Install(ctx context.Context, userID int64, token string, accep
 // commit installs a staged package over p and saves it.
 func (s *Service) commit(ctx context.Context, p *Package, st *staged) ([]skills.SkipNote, error) {
 	skipped := []skills.SkipNote{}
-	// Skills a package recorded before it tagged them (older installs) would
-	// block their own reinstall; they go first.
+	// A skill adopted from before the hub (a skills.sh install) is not tagged
+	// with its package, so reinstalling would skip it as someone else's: it
+	// goes first.
 	for _, name := range p.Skills {
 		if sk, ok := s.runner.GetSkill(name, p.UserID); ok && sk.Metadata.Value("library") != p.Slug {
 			if _, err := s.runner.Delete(ctx, p.UserID, name); err != nil {
@@ -670,13 +674,4 @@ func firstOf(values ...string) string {
 		}
 	}
 	return ""
-}
-
-func appendUnique(list []string, item string) []string {
-	for _, x := range list {
-		if x == item {
-			return list
-		}
-	}
-	return append(list, item)
 }
