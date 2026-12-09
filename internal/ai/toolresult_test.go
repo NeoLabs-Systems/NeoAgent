@@ -14,6 +14,7 @@ type hostEnv struct{}
 
 func (hostEnv) HostTerminal() bool                  { return false }
 func (hostEnv) WebSharingEnabled(userID int64) bool { return false }
+func (hostEnv) RemoteAgentsConnected(int64) bool    { return false }
 
 func testShaper(t *testing.T) *Shaper {
 	t.Helper()
@@ -152,5 +153,52 @@ func TestOutcomeAndClampHelpersMatchNode(t *testing.T) {
 		if got := SummarizeForLog(c.Value, c.Max); got != c.Text {
 			t.Errorf("log %v: %q, want %q", c.Value, got, c.Text)
 		}
+	}
+}
+
+func TestWebExtractShowsEachPageAndKeepsTheRest(t *testing.T) {
+	long := strings.Repeat("The tide comes in. ", 400)
+	result := dyn.Map{"count": 2.0, "pages": []any{
+		dyn.Map{"url": "https://a.example/x", "finalUrl": "https://a.example/y", "title": "Tides", "content": long},
+		dyn.Map{"url": "https://b.example", "error": "The page answered HTTP 404."},
+	}}
+	var retained any
+	out := testShaper(t).CompactToolResult("web_extract", dyn.Map{}, result, ResultOptions{
+		RetainFullResult: func(payload any) *RetainedResult {
+			retained = payload
+			return &RetainedResult{ArtifactID: "a1", TotalLines: 1}
+		},
+	})
+	for _, want := range []string{`"https://a.example/y"`, `"Tides"`, "HTTP 404", `"a1"`} {
+		if !strings.Contains(out, want) {
+			t.Errorf("envelope lacks %s: %s", want, out)
+		}
+	}
+	if len(out) > 3200 {
+		t.Errorf("envelope is %d characters", len(out))
+	}
+	if retained == nil {
+		t.Error("the cut pages were not kept")
+	}
+}
+
+func TestProcessResultsShowTheNewestOutput(t *testing.T) {
+	s := testShaper(t)
+	log := strings.Repeat("compiling module\n", 300) + "ready on http://localhost:3000"
+	started := s.CompactToolResult("execute_command", dyn.Map{"command": "npm run dev", "background": true},
+		dyn.Map{"id": "p1", "status": "running", "command": "npm run dev", "output": log}, ResultOptions{})
+	for _, want := range []string{`"p1"`, `"running"`, "ready on http://localhost:3000", "earlier chars cut"} {
+		if !strings.Contains(started, want) {
+			t.Errorf("background start lacks %s: %s", want, started)
+		}
+	}
+	if strings.Contains(started, "exit code") {
+		t.Errorf("a running process read as a command without an exit: %s", started)
+	}
+	listed := s.CompactToolResult("process_manage", dyn.Map{"action": "list"}, dyn.Map{"processes": []any{
+		dyn.Map{"id": "p1", "status": "failed", "exitCode": 1.0, "command": "make", "output": "x"},
+	}}, ResultOptions{})
+	if !strings.Contains(listed, `"failed"`) || !strings.Contains(listed, `"exitCode":1`) {
+		t.Errorf("list %s", listed)
 	}
 }

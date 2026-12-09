@@ -21,6 +21,7 @@ class SharedAccountCard extends StatefulWidget {
     required this.color,
     required this.onChange,
     required this.onRemove,
+    this.onSetUpMailbox,
   });
 
   final SharedAccount account;
@@ -30,6 +31,9 @@ class SharedAccountCard extends StatefulWidget {
 
   final SharedAccountAction onChange;
   final Future<void> Function() onRemove;
+
+  /// Opens the mailbox sign-in, for an account that uses one.
+  final Future<void> Function()? onSetUpMailbox;
 
   @override
   State<SharedAccountCard> createState() => _SharedAccountCardState();
@@ -134,6 +138,7 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
 
   String _subtitle() {
     if (!_account.configured) {
+      if (_account.usesMailbox) return appStrings.sharedAccountEmailPitch;
       return _account.usesToken
           ? appStrings.sharedAccountTelegramPitch
           : appStrings.sharedAccountWhatsappPitch;
@@ -247,8 +252,16 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
   /// The body answers "what do I do now?", so there is one primary action.
   List<Widget> _nextStep(bool showTokenForm) {
     final state = _account.state;
+    final setUpMailbox = widget.onSetUpMailbox;
     final widgets = <Widget>[
-      if (state == SharedAccountState.failed)
+      if (state == SharedAccountState.failed && _account.usesMailbox)
+        InlineNotice(
+          tone: NoticeTone.danger,
+          message: appStrings.sharedAccountEmailFailed,
+          actionLabel: appStrings.sharedAccountChangeMailbox,
+          onAction: _busy ? null : setUpMailbox,
+        )
+      else if (state == SharedAccountState.failed)
         InlineNotice(
           tone: NoticeTone.danger,
           message: _account.usesToken
@@ -276,7 +289,16 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
                 })
               : null,
         ),
-      if (state == SharedAccountState.notSetUp && !_account.usesToken)
+      if (state == SharedAccountState.notSetUp && _account.usesMailbox)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton.icon(
+            onPressed: _busy ? null : setUpMailbox,
+            icon: const Icon(Icons.alternate_email_rounded, size: 18),
+            label: Text(appStrings.sharedAccountSetUpMailbox),
+          ),
+        )
+      else if (state == SharedAccountState.notSetUp && !_account.usesToken)
         _WhatsappSetup(busy: _busy, onStart: _connect),
       if (state == SharedAccountState.awaitingScan && _account.qr != null)
         _WhatsappScan(qr: _account.qr!),
@@ -311,6 +333,8 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
             _connect();
           case _CardAction.replaceToken:
             setState(() => _editingCredentials = true);
+          case _CardAction.changeMailbox:
+            widget.onSetUpMailbox?.call();
           case _CardAction.turnOff:
             _apply(const SharedAccountChanges(enabled: false));
           case _CardAction.remove:
@@ -327,6 +351,12 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
           PopupMenuItem(
             value: _CardAction.replaceToken,
             child: Text(appStrings.sharedAccountReplaceToken),
+          ),
+        if (widget.onSetUpMailbox != null &&
+            _account.state != SharedAccountState.notSetUp)
+          PopupMenuItem(
+            value: _CardAction.changeMailbox,
+            child: Text(appStrings.sharedAccountChangeMailbox),
           ),
         if (enabled)
           PopupMenuItem(
@@ -346,7 +376,7 @@ class _SharedAccountCardState extends State<SharedAccountCard> {
   }
 }
 
-enum _CardAction { reconnect, replaceToken, turnOff, remove }
+enum _CardAction { reconnect, replaceToken, changeMailbox, turnOff, remove }
 
 class _TokenSetup extends StatelessWidget {
   const _TokenSetup({

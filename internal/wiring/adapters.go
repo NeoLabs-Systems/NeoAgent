@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -404,10 +405,12 @@ func (a triggersTasksAdapter) PublishEvent(name string, event map[string]any) {
 	}
 }
 
-// socketHubEmitter adapts *sockets.Server (or a deferred pointer) as an Emitter.
+// deferredEmitter adapts *sockets.Server (set once it exists) as an Emitter,
+// and hands every run event to the run watchers too.
 type deferredEmitter struct {
-	mu  sync.RWMutex
-	srv *sockets.Server
+	mu    sync.RWMutex
+	srv   *sockets.Server
+	watch runwatch.Hub
 }
 
 func (d *deferredEmitter) Set(s *sockets.Server) {
@@ -420,6 +423,7 @@ func (d *deferredEmitter) EmitToUser(userID int64, event string, payload any) {
 	d.mu.RLock()
 	s := d.srv
 	d.mu.RUnlock()
+	d.watch.Publish(event, payload)
 	if s != nil {
 		s.EmitToUser(userID, event, payload)
 	}

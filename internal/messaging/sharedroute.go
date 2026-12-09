@@ -45,6 +45,8 @@ func sharedChatKey(platform, value string) string {
 		return strings.TrimPrefix(raw, "dm_")
 	case "whatsapp":
 		return normalizeWhatsAppID(raw)
+	case "email":
+		return strings.ToLower(raw)
 	}
 	return raw
 }
@@ -60,6 +62,9 @@ func isSendersOwnChat(platform, chatID, externalID string) bool {
 			return true
 		}
 		return strings.HasSuffix(chatID, "@s.whatsapp.net") && normalizeWhatsAppID(chatID) == externalID
+	case "email":
+		// A mail chat is the sender's address.
+		return chatID != "" && strings.EqualFold(chatID, externalID)
 	}
 	return false
 }

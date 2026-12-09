@@ -17,6 +17,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging/discord"
+	msgemail "github.com/NeoLabs-Systems/neoagent/internal/messaging/email"
 	msggithub "github.com/NeoLabs-Systems/neoagent/internal/messaging/github"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging/httpplatforms"
 	msgslack "github.com/NeoLabs-Systems/neoagent/internal/messaging/slack"
@@ -34,6 +35,7 @@ func messagingFactories(db *dbx.DB, intSvc *integrations.Services, media inbound
 	factories["slack"] = msgslack.Factory(msgslack.Deps{})
 	factories["github"] = msggithub.Factory(msggithub.Deps{Credentials: githubMentions{intSvc}, Cursors: githubCursors{db}})
 	factories["whatsapp"] = whatsapp.Factory(whatsapp.Deps{Media: whatsappMedia{media}, AgentName: agentDisplayName(db)})
+	factories["email"] = msgemail.Factory(msgemail.Deps{Media: emailMedia{media}, AgentName: agentDisplayName(db)})
 	return factories
 }
 

@@ -69,7 +69,7 @@ func TestConfigureRevisionAndRemove(t *testing.T) {
 		t.Fatalf("%+v", c)
 	}
 	list, err := s.AdminOverview(ctx)
-	if err != nil || len(list) != 2 || !list[0].Configured || list[1].Status != "not_configured" {
+	if err != nil || len(list) != len(Platforms) || !list[0].Configured || list[1].Status != "not_configured" {
 		t.Fatalf("%+v %v", list, err)
 	}
 	var audits int

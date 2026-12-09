@@ -323,7 +323,7 @@ func (e *Engine) startTaskRun(ctx context.Context, t *AgentTask) {
 		conversation, _ = e.deps.Memory.DefaultWebConversationID(ctx, claimed.UserID, owner.ID)
 	}
 	o := Options{RunID: runID, AgentID: owner.ID, Title: claimed.Task, TriggerType: "agent_delegation", TriggerSource: "agent_delegation",
-		ConversationID: conversation, SkipConversationHistory: true, ParentTrust: parentTrust}
+		ConversationID: conversation, SkipConversationHistory: true, ParentTrust: parentTrust, ParentRunID: claimed.ParentRunID}
 	taskID := claimed.ID
 	go func() {
 		result, err := e.Run(e.lifecycle, claimed.UserID, brief.text, o)

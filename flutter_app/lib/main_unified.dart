@@ -1,8 +1,9 @@
 part of 'main.dart';
 
-/// The three kinds of tool on the Tools page, one tab each. skills.sh lives
-/// inside the Skills tab, next to the skills already installed.
-enum _ToolsSegment { integrations, skills, mcp }
+/// The kinds of tool on the Tools page, one tab each. skills.sh lives inside
+/// the Skills tab, next to the skills already installed; remote agents are
+/// other agents (A2A) yours can hand work to.
+enum _ToolsSegment { integrations, skills, mcp, remoteAgents }
 
 class ToolsPanel extends StatefulWidget {
   const ToolsPanel({super.key, required this.controller});
@@ -18,17 +19,24 @@ class _ToolsPanelState extends State<ToolsPanel> {
   final FocusNode _searchFocus = FocusNode();
   late _ToolsSegment _segment;
   late AppSection _lastSection;
+  late Future<void> _remoteAgentsLoad;
   String _query = '';
 
   @override
   void initState() {
     super.initState();
+    // The tab shows a failure when opened; until then it is not an error.
+    _loadRemoteAgents();
     _lastSection = widget.controller.selectedSection;
     _segment = _segmentForSection(_lastSection);
     _searchController.addListener(() {
       final query = _searchController.text.trim();
       if (query != _query) setState(() => _query = query);
     });
+  }
+
+  void _loadRemoteAgents() {
+    _remoteAgentsLoad = widget.controller.refreshA2A()..ignore();
   }
 
   @override
@@ -153,6 +161,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
                   _ToolsSegment.integrations: integrations.length,
                   _ToolsSegment.skills: _matchingSkillCount(),
                   _ToolsSegment.mcp: servers.length,
+                  _ToolsSegment.remoteAgents: controller.a2a.agents.length,
                 },
               ),
               const SizedBox(height: 18),
@@ -169,6 +178,12 @@ class _ToolsPanelState extends State<ToolsPanel> {
                   _ToolsSegment.mcp => _McpTab(
                     controller: controller,
                     servers: servers,
+                    query: _query,
+                  ),
+                  _ToolsSegment.remoteAgents => _RemoteAgentsTab(
+                    controller: controller,
+                    load: _remoteAgentsLoad,
+                    onRetry: () => setState(_loadRemoteAgents),
                     query: _query,
                   ),
                 },
@@ -325,6 +340,11 @@ class _ToolsAddMenu extends StatelessWidget {
           child: Text(appStrings.addMcpServer),
         ),
         MenuItemButton(
+          leadingIcon: Icon(Icons.hub_outlined, size: 18),
+          onPressed: () => _openConnectRemoteAgent(context, controller),
+          child: Text(appStrings.a2aConnectAgent),
+        ),
+        MenuItemButton(
           leadingIcon: Icon(Icons.auto_awesome_outlined, size: 18),
           onPressed: () => _openCreateSkill(context, controller),
           child: Text(appStrings.newSkill),
@@ -364,6 +384,7 @@ class _ToolsSegmentBar extends StatelessWidget {
     _ToolsSegment.integrations => appStrings.integrations,
     _ToolsSegment.skills => appStrings.skills,
     _ToolsSegment.mcp => appStrings.mcpServers,
+    _ToolsSegment.remoteAgents => appStrings.remoteAgents,
   };
 
   @override

@@ -392,7 +392,7 @@ func (s taskStore) serialize(ctx context.Context, t *AgentTask) map[string]any {
 var levelRank = map[string]int{"require_approval": 1, "deny": 2}
 
 var policyCategories = map[string]bool{"shell": true, "file_write": true, "android_privileged": true, "desktop_control": true, "browser_privileged": true,
-	"credential_use": true, "network_write": true, "user_contact": true, "skill_mutation": true, "agent_creation": true, "external": true}
+	"credential_use": true, "network_write": true, "user_contact": true, "skill_mutation": true, "agent_creation": true, "chat_moderation": true, "external": true}
 
 // NormalizeToolRestrictions reads an agent's stricter-than-account tool rules.
 func NormalizeToolRestrictions(raw string) map[string]string {

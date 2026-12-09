@@ -10,6 +10,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
@@ -18,13 +19,13 @@ import (
 
 // Categories are the tool categories with the policy each starts with.
 var Categories = []string{"shell", "file_write", "android_privileged", "desktop_control", "browser_privileged", "credential_use", "network_write",
-	"user_contact", "skill_mutation", "agent_creation", "external"}
+	"user_contact", "skill_mutation", "agent_creation", "chat_moderation", "external"}
 
 // DefaultPolicy is what each category needs from the owner when no policy row exists.
 var DefaultPolicy = map[string]string{
 	"shell": "require_approval", "file_write": "require_approval", "android_privileged": "require_approval", "desktop_control": "require_approval",
 	"browser_privileged": "require_approval", "credential_use": "require_approval", "network_write": "require_approval", "user_contact": "require_approval",
-	"skill_mutation": "deny", "agent_creation": "require_approval", "external": "require_approval",
+	"skill_mutation": "deny", "agent_creation": "require_approval", "chat_moderation": "require_approval", "external": "require_approval",
 }
 
 var validPolicies = map[string]bool{"allow": true, "deny": true, "require_approval": true}
@@ -40,11 +41,14 @@ type Catalog struct {
 	builtIn  map[string]bool
 	safe     map[string]bool
 	category map[string]string
+	// actions limit a tool's category to the calls with one of these actions
+	// (policy "actions"); its other actions are uncategorized.
+	actions map[string][]string
 }
 
 // NewCatalog reads the policy traits of the tool registry.
 func NewCatalog(registry *tools.Registry) *Catalog {
-	c := &Catalog{builtIn: map[string]bool{}, safe: map[string]bool{}, category: map[string]string{}}
+	c := &Catalog{builtIn: map[string]bool{}, safe: map[string]bool{}, category: map[string]string{}, actions: map[string][]string{}}
 	for _, name := range registry.StaticNames() {
 		policy := registry.Meta(name, nil).Policy
 		if policy["external"] == true {
@@ -56,6 +60,11 @@ func NewCatalog(registry *tools.Registry) *Catalog {
 		}
 		if category, _ := policy["category"].(string); category != "" {
 			c.category[name] = category
+		}
+		if actions, ok := policy["actions"].([]any); ok {
+			for _, a := range actions {
+				c.actions[name] = append(c.actions[name], fmt.Sprint(a))
+			}
 		}
 	}
 	return c
@@ -81,6 +90,9 @@ func (c *Catalog) CategoryFor(name string, args map[string]any) string {
 		return ""
 	}
 	if category := c.category[name]; category != "" {
+		if actions, ok := c.actions[name]; ok && !slices.Contains(actions, fmt.Sprint(orDefault(args["action"], ""))) {
+			return ""
+		}
 		return category
 	}
 	if c.builtIn[name] || c.safe[name] {

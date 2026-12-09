@@ -391,7 +391,7 @@ class AppL10nHr extends AppL10n {
   String get addSomeoneOrAGroup => 'Dodajte nekoga ili grupu';
 
   @override
-  String get addTask => 'Dodaj zadatak';
+  String get addTask => 'Dodaj rutinu';
 
   @override
   String get addTests => 'Dodajte testove';
@@ -1961,7 +1961,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Odaberite kako bi ovaj zadatak trebao započeti. Ručno se pokreće samo na Run Now. Schedule is time-based. Integracija pokreće vatru iz povezanih službenih aplikacija.';
+      'Odaberite kako bi ova rutina trebala započeti. Ručno se pokreće samo putem Pokreni sada. Raspored se temelji na vremenu. Okidači integracija pokreću se iz povezanih službenih aplikacija.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2593,10 +2593,6 @@ class AppL10nHr extends AppL10n {
       'create a password or link another provider before removing this sign-in method';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Create a task while this agent is selected.';
-
-  @override
   String get createLink => 'Create link';
 
   @override
@@ -2829,7 +2825,7 @@ class AppL10nHr extends AppL10n {
   String get deleteSkill => 'Izbrisati vještinu?';
 
   @override
-  String get deleteTask => 'Izbrisati zadatak?';
+  String get deleteTask => 'Izbrisati rutinu?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3073,7 +3069,7 @@ class AppL10nHr extends AppL10n {
   String get editMcpServer => 'Uredi MCP poslužitelj';
 
   @override
-  String get editTask => 'Uredi zadatak';
+  String get editTask => 'Uredi rutinu';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5326,11 +5322,6 @@ class AppL10nHr extends AppL10n {
   String get noSummaryAvailable => 'Nema dostupnog sažetka.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Nema zadataka za $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Nijedan alat ne odgovara \"$arg1\".';
   }
@@ -5631,7 +5622,7 @@ class AppL10nHr extends AppL10n {
   String get orAnswerInYourOwnWords => 'Ili odgovorite svojim riječima';
 
   @override
-  String get orBuildYourOwnTask => 'Ili izgradite vlastiti zadatak';
+  String get orBuildYourOwnTask => 'Ili izgradite vlastitu rutinu';
 
   @override
   String get orContinueWith => 'ili nastaviti s';
@@ -5743,7 +5734,7 @@ class AppL10nHr extends AppL10n {
   String get pauseLiveUpdates => 'Pauzirajte ažuriranja uživo';
 
   @override
-  String get pauseTaskLoop => 'Pauziraj petlju zadatka';
+  String get pauseTaskLoop => 'Pauziraj petlju rutine';
 
   @override
   String get paused => 'Pauzirano';
@@ -5818,7 +5809,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Odaberite jedan za ispunjavanje zadatka. Poslije možete sve podesiti.';
+      'Odaberite jedan za ispunjavanje rutine. Poslije možete sve podesiti.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Nastavlja tamo gdje ste stali';
@@ -5850,14 +5841,14 @@ class AppL10nHr extends AppL10n {
   String get pleaseEnterAPrompt => 'Unesite upit.';
 
   @override
-  String get pleaseEnterATaskName => 'Unesite naziv zadatka.';
+  String get pleaseEnterATaskName => 'Unesite naziv rutine.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Unesite sadržaj memorije.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Unesite kada se zadatak treba pokrenuti.';
+      'Unesite kada se rutina treba pokrenuti.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6824,6 +6815,13 @@ class AppL10nHr extends AppL10n {
       'Pošalji POST / PUT / DELETE zahtjeve vanjskim API-jima.';
 
   @override
+  String get chatModerationCategory => 'Moderiranje chata';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Brisanje poruka, kanala i uloga, mijenjanje uloga članova te privremeno utišavanje, izbacivanje ili zabrana ljudi na tvojim Discord poslužiteljima.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Pošaljite ovu vezu samo osobi kojoj je namijenjena. Prikazuje se jednom; ';
 
@@ -7113,7 +7111,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Preskočite ovaj zadatak prije nego pozove model.';
+      'Preskočite ovu rutinu prije nego pozove model.';
 
   @override
   String get slackMessageReceived => 'Slack poruka primljena';
@@ -7267,7 +7265,7 @@ class AppL10nHr extends AppL10n {
       'Pokrenite poslužitelj kasnije s popisa nakon što se konfiguracija spremi.';
 
   @override
-  String get startWithARecommendedTask => 'Započnite s preporučenim zadatkom';
+  String get startWithARecommendedTask => 'Započnite s preporučenom rutinom';
 
   @override
   String get startingAndroid => 'Pokretanje Androida';
@@ -7372,10 +7370,10 @@ class AppL10nHr extends AppL10n {
   String get subAgent => 'Podagent';
 
   @override
-  String get subagentUpdate => 'Ažuriranje subagenta';
+  String get subAgents => 'Podagenti';
 
   @override
-  String get subagentUpdate2 => 'Ažuriranje subagenta.';
+  String get subagentUpdate => 'Ažuriranje subagenta';
 
   @override
   String get successRate => 'Stopa uspješnosti';
@@ -7421,11 +7419,11 @@ class AppL10nHr extends AppL10n {
   String get tagsOnly => 'Samo oznake';
 
   @override
-  String get tasks => 'Zadaci';
+  String get tasks => 'Rutine';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Zadaci se pokreću sami i šalju vam poruke ';
+      'Rutine se pokreću same i šalju vam poruke ';
 
   @override
   String get teach => 'podučavati';
@@ -7502,7 +7500,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agent čita vrijeme koje ste spomenuli i pokreće zakazane zadatke u ovoj vremenskoj zoni.';
+      'Agent čita vrijeme koje ste spomenuli i pokreće zakazane rutine u ovoj vremenskoj zoni.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7951,11 +7949,11 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Ovaj zadatak još nije dovršen, tako da i dalje počinje u ';
+      'Ova rutina još nema dovršeno izvođenje, tako da i dalje počinje u ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Ovaj će se zadatak pokrenuti samo kada pritisnete Pokreni sada.';
+      'Ova će se rutina pokrenuti samo kada pritisnete Pokreni sada.';
 
   @override
   String get thisWeek => 'Ovaj tjedan';
@@ -8947,7 +8945,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Vaša se lokacija nikada ne prati kontinuirano niti se pohranjuje na našim poslužiteljima. Koristimo ga samo lokalno za provjeru vaših aktivnih zadataka.';
+      'Vaša se lokacija nikada ne prati kontinuirano niti se pohranjuje na našim poslužiteljima. Koristimo je samo lokalno za provjeru vaših aktivnih rutina.';
 
   @override
   String get yourManager => 'vaš menadžer';
@@ -9268,7 +9266,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Zadaci koje je stvorila umjetna inteligencija i neodređeni zadaci koriste trenutnu zadanu vrijednost.';
+      'Rutine koje je stvorila umjetna inteligencija i neodređene rutine koriste trenutnu zadanu vrijednost.';
 
   @override
   String get waitingForRunEvents => 'Čekanje na događaje pokretanja...';
@@ -9308,7 +9306,7 @@ class AppL10nHr extends AppL10n {
   String get inProgress => 'U tijeku';
 
   @override
-  String get taskTrigger => 'Okidač zadatka';
+  String get taskTrigger => 'Okidač rutine';
 
   @override
   String get bearerToken => 'Token na nositelja';
@@ -10002,7 +10000,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Koristi se kad god razgovor ili zadatak ne izaberu vlastiti model.';
+      'Koristi se kad god razgovor ili rutina ne izaberu vlastiti model.';
 
   @override
   String get settingsModelPool => 'Model bazena';
@@ -10130,14 +10128,14 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signale koje ovaj telefon šalje vašim agentima kako bi zadaci mogli reagirati na njih.';
+      'Signale koje ovaj telefon šalje vašim agentima kako bi rutine mogle reagirati na njih.';
 
   @override
   String get settingsLocationTriggers => 'Lokacijski okidači';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Provjerava vašu približnu lokaciju svakih nekoliko minuta u odnosu na mjesta koja gledaju vaši zadaci.';
+      'Provjerava vašu približnu lokaciju svakih nekoliko minuta u odnosu na mjesta koja prate vaše rutine.';
 
   @override
   String get settingsNotificationTriggers => 'Okidači obavijesti';
@@ -10368,7 +10366,7 @@ class AppL10nHr extends AppL10n {
   String get triggerSectionDevices => 'Uređaji i mjesta';
 
   @override
-  String get triggerSectionTasks => 'Zadaci';
+  String get triggerSectionTasks => 'Rutine';
 
   @override
   String get messagingMemberJoined => 'Član se pridružio';
@@ -10564,11 +10562,11 @@ class AppL10nHr extends AppL10n {
       'Trčite kada se vaš nosivi spoji ili odspoji.';
 
   @override
-  String get taskRunFinished => 'Još jedan zadatak završen';
+  String get taskRunFinished => 'Još jedna rutina završena';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Pokrenite nakon što drugi zadatak završi, uspije ili ne uspije.';
+      'Pokrenite nakon što druga rutina završi, uspije ili ne uspije.';
 
   @override
   String get appPackageOptional => 'Paket aplikacija (izborno)';
@@ -10728,7 +10726,7 @@ class AppL10nHr extends AppL10n {
   String get wearableDisconnects => 'Isključuje';
 
   @override
-  String get sourceTask => 'Nakon zadatka';
+  String get sourceTask => 'Nakon rutine';
 
   @override
   String get taskOutcome => 'Ishod';
@@ -11133,7 +11131,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Koje ste značajke postavili, poput zadataka, skillova i integracija';
+      'Koje ste značajke postavili, poput rutina, skillova i integracija';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11272,7 +11270,7 @@ class AppL10nHr extends AppL10n {
   String get sharedUsageFeatureAgents => 'Više od jednog agenta';
 
   @override
-  String get sharedUsageFeatureTasks => 'Zakazani zadaci';
+  String get sharedUsageFeatureTasks => 'Rutine';
 
   @override
   String get sharedUsageFeatureSkills => 'Skillovi';
@@ -11682,7 +11680,7 @@ class AppL10nHr extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11750,8 +11748,8 @@ class AppL10nHr extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12231,7 +12229,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12271,7 +12269,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13466,4 +13464,178 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Vlastiti poštanski sandučić; odgovori ostaju u niti';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Odaberite sandučić koji koristi samo $agent. Odgovara na novu poštu ljudi kojima dopustite, u istoj niti, i nikome drugome ne piše.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Odaberite sandučić kojemu svi na ovom poslužitelju mogu pisati. Svatko dobiva odgovore samo na svoju adresu.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Jedan sandučić kojemu svi na ovom poslužitelju mogu pisati';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Poslužitelj e-pošte više ne prihvaća ovu prijavu. Izradite novu lozinku aplikacije i unesite je ponovno.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Postavi sandučić';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Promijeni sandučić';
+
+  @override
+  String get remoteAgents => 'Udaljeni agenti';
+
+  @override
+  String get a2aConnectAgent => 'Poveži agenta';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Još nema udaljenih agenata. Povežite agenta koji podržava A2A i vaš mu može predavati posao.';
+
+  @override
+  String get a2aReachable => 'Dostupan drugim agentima';
+
+  @override
+  String get a2aReachableOff =>
+      'Isključeno. Uključite ga i agenti izrađeni drugdje moći će jednom od vaših agenata davati zadatke putem protokola A2A, s ključem koji vi dajete.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Zadaci idu agentu $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Koristi ključ';
+
+  @override
+  String get a2aTurnOn => 'Uključi';
+
+  @override
+  String get a2aTurnOff => 'Isključi';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Odspojiti $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Vaš agent mu više neće moći predavati posao, a njegov spremljeni ključ se briše.';
+
+  @override
+  String get a2aTurnOffTitle => 'Isključiti A2A pristup?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenti koji koriste trenutačni ključ odmah gube pristup.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Zamijeniti ključ?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Trenutačni ključ odmah prestaje raditi. Novi dajte svakom agentu koji treba zadržati pristup.';
+
+  @override
+  String get a2aNewKey => 'Novi ključ';
+
+  @override
+  String get a2aCopied => 'Kopirano';
+
+  @override
+  String get a2aCardUrl => 'Kartica agenta';
+
+  @override
+  String get a2aKeyOnce =>
+      'Kopirajte ključ sada: prikazuje se samo ovaj put. Drugi agent ga šalje kao Bearer token.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Ključ koji završava na $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Agent koji podržava protokol A2A. Radi drugdje: s ovog poslužitelja odlazi samo ono što mu vaš agent pošalje.';
+
+  @override
+  String get a2aAddress => 'Adresa agenta ili URL kartice';
+
+  @override
+  String get a2aApiKeyOptional => 'API ključ, ako ga traži';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name povezan';
+  }
+
+  @override
+  String get rooms => 'Sobe';
+
+  @override
+  String get newRoom => 'Nova soba';
+
+  @override
+  String get editRoom => 'Uredi sobu';
+
+  @override
+  String get createRoom => 'Stvori sobu';
+
+  @override
+  String get roomName => 'Naziv';
+
+  @override
+  String get roomNameHint => 'Neobavezno: inače po agentima';
+
+  @override
+  String get roomAgents => 'Agenti u sobi (najmanje dva)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Razgovarajte s više agenata odjednom. Spomenite jednoga s @ da odgovori; agenti si na isti način predaju riječ.';
+
+  @override
+  String get roomsEmpty =>
+      'Stavite više agenata u jedan razgovor i spomenite tko treba odgovoriti.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Sobe trebaju najmanje dva agenta. Najprije dodajte još jednog.';
+
+  @override
+  String get roomComposerHint =>
+      'Pišite u sobu. Upišite @ i odaberite tko odgovara';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name odgovara';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Izbrisati $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Soba i njezine poruke brišu se. Agenti i njihovi razgovori ostaju.';
+
+  @override
+  String get runKindAll => 'Sve';
+
+  @override
+  String get runKindMessages => 'Poruke';
+
+  @override
+  String get runKindAutomated => 'Automatski';
 }

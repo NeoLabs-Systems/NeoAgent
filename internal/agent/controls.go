@@ -207,6 +207,11 @@ func (e *Engine) Abort(runID string, userID int64, reason string) bool {
 	if terminalStatuses[status] || (userID != 0 && owner != userID) {
 		return false
 	}
+	// A sub-agent stopped from the run tree ends cancelled, and its parent
+	// carries on without it.
+	if sub := e.subagents.subagentRun(runID); sub != nil && e.stopSubagent(sub, reason) {
+		return true
+	}
 	return e.StopRun(runID, reason)
 }
 

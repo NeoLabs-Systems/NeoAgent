@@ -9,15 +9,16 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
+	"github.com/NeoLabs-Systems/neoagent/internal/mailbox"
 	"github.com/NeoLabs-Systems/neoagent/internal/sharedmessaging"
 	"github.com/NeoLabs-Systems/neolabs-go/cli"
 	"github.com/skip2/go-qrcode"
 )
 
-const messagingUsage = "Usage: neoagent messaging [list | setup <telegram|whatsapp> [--no-personal] [--token-stdin] | disconnect <platform> | remove <platform> [--yes]]"
+const messagingUsage = "Usage: neoagent messaging [list | setup <telegram|whatsapp|email> [--no-personal] [--token-stdin] | disconnect <platform> | remove <platform> [--yes]]"
 
 // messagingWait is how long setup watches for the server to connect.
-var messagingWait = map[string]time.Duration{"telegram": 45 * time.Second, "whatsapp": 3 * time.Minute}
+var messagingWait = map[string]time.Duration{"telegram": 45 * time.Second, "whatsapp": 3 * time.Minute, "email": 45 * time.Second}
 
 func (a *App) sharedStore(ctx context.Context) (*sharedmessaging.Store, func(), error) {
 	// Shared credentials are sealed with the server's key, from the env file.
@@ -174,6 +175,20 @@ func (a *App) messagingSetup(ctx context.Context, store *sharedmessaging.Store, 
 			in.BotToken = &token
 		}
 	}
+	if platform == "email" {
+		existing, err := store.Get(ctx, platform)
+		if err != nil {
+			return err
+		}
+		if existing == nil || a.UI.Interactive() {
+			if !a.UI.Interactive() {
+				return fmt.Errorf("Set up the shared mailbox from a terminal or in the app under Admin › Messaging.")
+			}
+			if in.Mailbox, err = a.askMailbox(); err != nil {
+				return err
+			}
+		}
+	}
 	if cli.HasFlag(args, "--no-personal") {
 		off := false
 		in.AllowPersonal = &off
@@ -251,4 +266,39 @@ func (a *App) waitForShared(ctx context.Context, store *sharedmessaging.Store, p
 		a.UI.Warn("Saved, but not connected yet. It connects once NeoAgent is running: `neoagent status`.")
 	}
 	return false, nil
+}
+
+// askMailbox asks for the mailbox the shared email account uses; the server
+// signs in to it before saving.
+func (a *App) askMailbox() (map[string]any, error) {
+	var choices []cli.Choice
+	for _, p := range mailbox.Presets {
+		if !p.Unsupported {
+			choices = append(choices, cli.Choice{Value: p.ID, Label: p.Label})
+		}
+	}
+	id, err := a.UI.Select("Mail provider", choices)
+	if err != nil {
+		return nil, err
+	}
+	preset := mailbox.FindPreset(id)
+	a.UI.Info(preset.Help)
+	form := map[string]any{"preset": id}
+	if form["email"], err = a.UI.Ask("Email address", ""); err != nil {
+		return nil, err
+	}
+	if preset.Custom {
+		for _, kind := range []string{"imap", "smtp"} {
+			address, err := a.UI.Ask(strings.ToUpper(kind)+" server (host:port)", "")
+			if err != nil {
+				return nil, err
+			}
+			host, port, _ := strings.Cut(address, ":")
+			form[kind] = map[string]any{"host": host, "port": port}
+		}
+	}
+	if form["password"], err = a.UI.AskSecret("App password", ""); err != nil {
+		return nil, err
+	}
+	return form, nil
 }

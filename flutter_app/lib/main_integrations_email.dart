@@ -45,13 +45,7 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
   late final List<Map<String, dynamic>> _accounts = _jsonMapList(
     widget.config['accounts'],
   );
-  final TextEditingController _email = TextEditingController();
-  final TextEditingController _password = TextEditingController();
-  final TextEditingController _username = TextEditingController();
-  final TextEditingController _imapHost = TextEditingController();
-  final TextEditingController _imapPort = TextEditingController(text: '993');
-  final TextEditingController _smtpHost = TextEditingController();
-  final TextEditingController _smtpPort = TextEditingController(text: '465');
+  final _MailboxFields _mailbox = _MailboxFields();
   final TextEditingController _caldavUrl = TextEditingController();
   final TextEditingController _carddavUrl = TextEditingController();
   final TextEditingController _feedUrl = TextEditingController();
@@ -60,7 +54,6 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
   Map<String, dynamic>? _preset;
   bool _calendar = true;
   bool _contacts = true;
-  bool _passwordHidden = true;
   bool _busy = false;
   String _error = '';
 
@@ -70,14 +63,8 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
 
   @override
   void dispose() {
+    _mailbox.dispose();
     for (final input in <TextEditingController>[
-      _email,
-      _password,
-      _username,
-      _imapHost,
-      _imapPort,
-      _smtpHost,
-      _smtpPort,
       _caldavUrl,
       _carddavUrl,
       _feedUrl,
@@ -97,19 +84,8 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
       : _mailboxForm();
 
   Map<String, dynamic> _mailboxForm() => <String, dynamic>{
-    'preset': _preset?['id'],
-    'email': _email.text.trim(),
-    'password': _password.text,
-    'username': _username.text.trim(),
+    ..._mailbox.form(_preset!),
     if (_custom) ...<String, dynamic>{
-      'imap': <String, dynamic>{
-        'host': _imapHost.text.trim(),
-        'port': int.tryParse(_imapPort.text.trim()),
-      },
-      'smtp': <String, dynamic>{
-        'host': _smtpHost.text.trim(),
-        'port': int.tryParse(_smtpPort.text.trim()),
-      },
       'caldavUrl': _caldavUrl.text.trim(),
       'carddavUrl': _carddavUrl.text.trim(),
     } else ...<String, dynamic>{
@@ -124,7 +100,7 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
       _error = '';
     });
     try {
-      final added = _feed ? _feedName.text.trim() : _email.text.trim();
+      final added = _feed ? _feedName.text.trim() : _mailbox.email.text.trim();
       await widget.controller.saveOfficialIntegrationConfig(
         'email',
         config: _form(),
@@ -195,34 +171,19 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
   }
 
   Widget _providerPicker() {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 440 ? 3 : 2;
-        final tileWidth = (constraints.maxWidth - (columns - 1) * 10) / columns;
-        return Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: <Widget>[
-            for (final preset in _presets)
-              _EmailPresetTile(
-                width: tileWidth,
-                preset: preset,
-                onTap: () => setState(() {
-                  _preset = preset;
-                  _calendar = preset['calendar'] == true;
-                  _contacts = preset['contacts'] == true;
-                  _error = '';
-                }),
-              ),
-          ],
-        );
-      },
+    return _MailboxProviderPicker(
+      presets: _presets,
+      onPick: (preset) => setState(() {
+        _preset = preset;
+        _calendar = preset['calendar'] == true;
+        _contacts = preset['contacts'] == true;
+        _error = '';
+      }),
     );
   }
 
   Widget _accountForm(Map<String, dynamic> preset) {
     final help = preset['help']?.toString() ?? '';
-    final passwordUrl = preset['passwordUrl']?.toString() ?? '';
     if (preset['unsupported'] == true) {
       final alternative = preset['alternativeProvider']?.toString() ?? '';
       return Column(
@@ -250,95 +211,33 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
       );
     }
     if (_feed) return _feedForm(help);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        _OAuthAppStep(
-          number: 1,
-          first: true,
-          title: _custom ? appStrings.emailStepServers : appStrings.emailStepPassword,
-          children: <Widget>[
-            Text(help, style: TextStyle(color: _textSecondary, height: 1.45)),
-            if (passwordUrl.isNotEmpty) ...<Widget>[
-              const SizedBox(height: 8),
-              FilledButton.tonalIcon(
-                onPressed: () => url_launcher.launchUrl(
-                  Uri.parse(passwordUrl),
-                  mode: url_launcher.LaunchMode.externalApplication,
-                ),
-                icon: const Icon(Icons.open_in_new_rounded, size: 18),
-                label: Text(appStrings.emailOpenPasswordPageArg1(_presetLabel)),
-              ),
-            ],
-            if (_custom) ..._serverFields(),
-          ],
-        ),
-        _OAuthAppStep(
-          number: 2,
-          title: appStrings.emailStepSignIn,
-          children: <Widget>[
-            TextField(
-              controller: _email,
-              keyboardType: TextInputType.emailAddress,
-              autocorrect: false,
-              autofillHints: const <String>[AutofillHints.email],
-              decoration: InputDecoration(
-                labelText: appStrings.email,
-                border: const OutlineInputBorder(),
-              ),
+    return _MailboxSignIn(
+      preset: preset,
+      fields: _mailbox,
+      serverExtras: <Widget>[
+        _davField(_caldavUrl, appStrings.caldavUrlOptional),
+        _davField(_carddavUrl, appStrings.carddavUrlOptional),
+      ],
+      signInExtras: <Widget>[
+        if (!_custom &&
+            (preset['calendar'] == true ||
+                preset['contacts'] == true)) ...<Widget>[
+          const SizedBox(height: 8),
+          if (preset['calendar'] == true)
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              value: _calendar,
+              onChanged: (value) => setState(() => _calendar = value),
+              title: Text(appStrings.emailIncludeCalendar),
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _password,
-              obscureText: _passwordHidden,
-              autocorrect: false,
-              enableSuggestions: false,
-              decoration: InputDecoration(
-                labelText: appStrings.appPassword,
-                helperText: appStrings.appPasswordHelper,
-                border: const OutlineInputBorder(),
-                suffixIcon: IconButton(
-                  onPressed: () =>
-                      setState(() => _passwordHidden = !_passwordHidden),
-                  icon: Icon(
-                    _passwordHidden
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined,
-                  ),
-                ),
-              ),
+          if (preset['contacts'] == true)
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              value: _contacts,
+              onChanged: (value) => setState(() => _contacts = value),
+              title: Text(appStrings.emailIncludeContacts),
             ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: _username,
-              autocorrect: false,
-              decoration: InputDecoration(
-                labelText: appStrings.emailUsernameOptional,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            if (!_custom &&
-                (preset['calendar'] == true ||
-                    preset['contacts'] == true)) ...<Widget>[
-              const SizedBox(height: 8),
-              if (preset['calendar'] == true)
-                SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  value: _calendar,
-                  onChanged: (value) => setState(() => _calendar = value),
-                  title: Text(appStrings.emailIncludeCalendar),
-                ),
-              if (preset['contacts'] == true)
-                SwitchListTile.adaptive(
-                  contentPadding: EdgeInsets.zero,
-                  value: _contacts,
-                  onChanged: (value) => setState(() => _contacts = value),
-                  title: Text(appStrings.emailIncludeContacts),
-                ),
-            ],
-          ],
-        ),
+        ],
       ],
     );
   }
@@ -375,131 +274,17 @@ class _EmailAccountSetupDialogState extends State<_EmailAccountSetupDialog> {
     );
   }
 
-  List<Widget> _serverFields() {
-    Widget server(TextEditingController host, TextEditingController port, String label) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: Row(
-          children: <Widget>[
-            Expanded(
-              flex: 3,
-              child: TextField(
-                controller: host,
-                keyboardType: TextInputType.url,
-                autocorrect: false,
-                decoration: InputDecoration(
-                  labelText: label,
-                  hintText: 'mail.example.com',
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: TextField(
-                controller: port,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(
-                  labelText: appStrings.port,
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    Widget url(TextEditingController input, String label) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: TextField(
-          controller: input,
-          keyboardType: TextInputType.url,
-          autocorrect: false,
-          decoration: InputDecoration(
-            labelText: label,
-            hintText: 'https://dav.example.com',
-            border: const OutlineInputBorder(),
-          ),
-        ),
-      );
-    }
-
-    return <Widget>[
-      server(_imapHost, _imapPort, appStrings.imapServer),
-      server(_smtpHost, _smtpPort, appStrings.smtpServer),
-      url(_caldavUrl, appStrings.caldavUrlOptional),
-      url(_carddavUrl, appStrings.carddavUrlOptional),
-    ];
-  }
-}
-
-class _EmailPresetTile extends StatelessWidget {
-  const _EmailPresetTile({
-    required this.preset,
-    required this.onTap,
-    this.width = 168,
-  });
-
-  final Map<String, dynamic> preset;
-  final double width;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final label = preset['label']?.toString() ?? '';
-    final reaches = <String>[
-      if (preset['feed'] != true) appStrings.email,
-      if (preset['calendar'] == true || preset['feed'] == true)
-        appStrings.triggerSectionCalendar,
-    ];
-    return SizedBox(
-      width: width,
-      child: Material(
-        color: _bgSecondary,
-        borderRadius: BorderRadius.circular(16),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(16),
-          onTap: onTap,
-          child: Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: _border),
-            ),
-            child: Row(
-              children: <Widget>[
-                _OfficialIntegrationIcon.named(
-                  icon: preset['icon']?.toString() ?? 'mail',
-                  label: label,
-                  size: 34,
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        label,
-                        maxLines: 2,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      if (preset['custom'] != true &&
-                          preset['unsupported'] != true)
-                        Text(
-                          reaches.join(' · '),
-                          style: TextStyle(
-                            color: _textSecondary,
-                            fontSize: 11.5,
-                          ),
-                        ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
+  Widget _davField(TextEditingController input, String label) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: TextField(
+        controller: input,
+        keyboardType: TextInputType.url,
+        autocorrect: false,
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: 'https://dav.example.com',
+          border: const OutlineInputBorder(),
         ),
       ),
     );

@@ -2,8 +2,6 @@ package delegation
 
 import (
 	"context"
-	"encoding/json"
-	"io"
 	"log/slog"
 	"net/http"
 	"strconv"
@@ -12,10 +10,9 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/ratelimit"
-	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/jsonapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
 )
 
@@ -145,39 +142,7 @@ func (a *API) publicBaseURL(r *http.Request) string {
 }
 
 // handle signs the caller in, reads the JSON body and writes the result or
-// the error the way the Node routes did.
-func (a *API) handle(status int, fn func(*http.Request, int64, map[string]any) (any, error)) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		sess := sessionx.FromContext(r.Context())
-		var uid int64
-		if sess != nil {
-			uid, _ = sess.Int64("userId")
-		}
-		if uid <= 0 {
-			httpx.WriteJSON(w, http.StatusUnauthorized, map[string]any{"error": "Unauthorized"})
-			return
-		}
-		body := map[string]any{}
-		if r.Body != nil {
-			raw, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
-			_ = json.Unmarshal(raw, &body)
-		}
-		out, err := fn(r, uid, body)
-		if err != nil {
-			if e, ok := apperr.As(err); ok && e.Status < 500 {
-				payload := jsonobj.New("error", e.Message)
-				if e.Code != "" {
-					payload.Set("code", e.Code)
-				}
-				httpx.WriteJSON(w, e.Status, payload)
-				return
-			}
-			if a.cfg.Log != nil {
-				a.cfg.Log.Error("delegation request failed", "path", r.URL.Path, "err", err)
-			}
-			httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
-			return
-		}
-		httpx.WriteJSON(w, status, out)
-	})
+// the error.
+func (a *API) handle(status int, fn jsonapi.Func) http.Handler {
+	return jsonapi.WithStatus(a.cfg.Log, status, fn)
 }

@@ -55,6 +55,7 @@ class SharedAccount {
   const SharedAccount({
     required this.platform,
     required this.usesToken,
+    this.usesMailbox = false,
     required this.configured,
     required this.enabled,
     required this.available,
@@ -70,6 +71,7 @@ class SharedAccount {
     return SharedAccount(
       platform: json['platform']?.toString() ?? '',
       usesToken: json['authMethod'] == 'token',
+      usesMailbox: json['authMethod'] == 'mailbox',
       configured: json['configured'] == true,
       enabled: json['enabled'] == true,
       available: json['available'] != false,
@@ -83,6 +85,9 @@ class SharedAccount {
 
   final String platform;
   final bool usesToken;
+
+  /// Signs in to a mailbox with an app password; the app draws that form.
+  final bool usesMailbox;
   final bool configured;
   final bool enabled;
   final bool available;
@@ -108,6 +113,7 @@ class SharedAccount {
 class SharedAccountChanges {
   const SharedAccountChanges({
     this.botToken,
+    this.mailbox,
     this.enabled,
     this.available,
     this.allowPersonal,
@@ -115,6 +121,9 @@ class SharedAccountChanges {
   });
 
   final String? botToken;
+
+  /// The mailbox sign-in form; the server checks it before saving.
+  final Map<String, dynamic>? mailbox;
   final bool? enabled;
   final bool? available;
   final bool? allowPersonal;
@@ -122,6 +131,7 @@ class SharedAccountChanges {
 
   Map<String, dynamic> toJson() => <String, dynamic>{
     if (botToken != null) 'botToken': botToken,
+    if (mailbox != null) 'mailbox': mailbox,
     if (enabled != null) 'enabled': enabled,
     if (available != null) 'available': available,
     if (allowPersonal != null) 'allowPersonal': allowPersonal,

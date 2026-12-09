@@ -9,9 +9,11 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"regexp"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/mailbox"
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -19,7 +21,7 @@ import (
 
 // Platforms that can have an instance-wide account and how it signs in.
 // Discord and Slack are absent on purpose (see docs/shared-messaging.md).
-var Platforms = []struct{ ID, AuthMethod string }{{"telegram", "token"}, {"whatsapp", "qr"}}
+var Platforms = []struct{ ID, AuthMethod string }{{"telegram", "token"}, {"whatsapp", "qr"}, {"email", "mailbox"}}
 
 var telegramToken = regexp.MustCompile(`^\d+:[\w-]{20,}$`)
 
@@ -85,7 +87,12 @@ func (s *Store) QR(c *Connection) string {
 
 // Input changes an account; nil fields keep their value.
 type Input struct {
-	BotToken      *string
+	BotToken *string
+	// Mailbox is an email account as its setup form sends it (preset,
+	// email, username, password, and for a custom provider imap and smtp
+	// as {host, port}).
+	// An empty password keeps the one stored for the same address.
+	Mailbox       map[string]any
 	Enabled       *bool
 	Available     *bool
 	AllowPersonal *bool
@@ -132,6 +139,18 @@ func (s *Store) Configure(ctx context.Context, platform string, in Input, source
 			return apperr.New(400, "A Telegram bot token is required", "SHARED_TOKEN_REQUIRED")
 		}
 	}
+	if platform == "email" {
+		if in.Mailbox != nil {
+			next, err := mailboxConfig(ctx, in.Mailbox, config)
+			if err != nil {
+				return err
+			}
+			config = next
+		}
+		if e, _ := config["email"].(string); e == "" {
+			return apperr.New(400, "Set up the mailbox the agent uses", "SHARED_MAILBOX_REQUIRED")
+		}
+	}
 	rawConfig, err := json.Marshal(config)
 	if err != nil {
 		return err
@@ -148,7 +167,7 @@ func (s *Store) Configure(ctx context.Context, platform string, in Input, source
 	available := flag(in.Available, current.Available)
 	allowPersonal := flag(in.AllowPersonal, current.AllowPersonal)
 	bump := 0
-	if existing == nil || in.BotToken != nil || in.Reconnect || enabled != existing.Enabled {
+	if existing == nil || in.BotToken != nil || in.Mailbox != nil || in.Reconnect || enabled != existing.Enabled {
 		bump = 1
 	}
 	tx, err := s.DB.W.BeginTx(ctx, nil)
@@ -276,4 +295,22 @@ func boolInt(b bool) int {
 func audit(ctx context.Context, tx *sql.Tx, action, detail string) error {
 	_, err := tx.ExecContext(ctx, `INSERT INTO access_audit_log (action, actor_user_id, subject_user_id, detail_json) VALUES (?, NULL, NULL, ?)`, action, detail)
 	return err
+}
+
+// mailboxConfig checks a mailbox by signing in to it and returns it as the
+// email channel stores it.
+func mailboxConfig(ctx context.Context, form, current map[string]any) (map[string]any, error) {
+	setup := mailbox.FormSetup(form)
+	if keep, _ := current["password"].(string); setup.Password == "" && strings.EqualFold(setup.Email, fmt.Sprint(current["email"])) {
+		setup.Password = keep
+	}
+	account, _, err := mailbox.Resolve(setup)
+	if err != nil {
+		return nil, apperr.New(400, err.Error(), "SHARED_MAILBOX_INVALID")
+	}
+	if err := mailbox.Verify(ctx, account); err != nil {
+		return nil, apperr.New(400, err.Error(), "SHARED_MAILBOX_SIGN_IN")
+	}
+	setup.Email = account.Email
+	return setup.Form(), nil
 }

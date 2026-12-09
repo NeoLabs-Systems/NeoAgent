@@ -111,6 +111,8 @@ type callOutcome struct {
 	endsTurn       bool
 	fingerprint    string
 	toolMessage    llm.Message
+	// result is what the tool answered, before it was cut for the model.
+	result any
 }
 
 // terminalSendPurposes are the purposes of a send_message that the model declares
@@ -435,7 +437,7 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		ReadOnly: planned.isReadOnly, Progressed: progressed, Fingerprint: planned.fingerprint, Shown: compacted, Test: testResult})
 	s.Env.Journal.ToolEnd(s, stepID, call, compacted, errorMessage)
 
-	outcome := callOutcome{call: call, meta: meta, success: success, suppressed: suppressed, progressed: progressed, execution: execution, fingerprint: planned.fingerprint}
+	outcome := callOutcome{call: call, meta: meta, success: success, suppressed: suppressed, progressed: progressed, execution: execution, fingerprint: planned.fingerprint, result: result}
 	if call.Name == "send_message" && success {
 		outcome.sentMessage, _ = sentMessageText(call, result)
 	}

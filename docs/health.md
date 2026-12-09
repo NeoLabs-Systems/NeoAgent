@@ -32,7 +32,7 @@ description: Optional Health Connect sync from the Android app to your NeoAgent 
 ## 🤖 How the agent uses it
 
 - **Ask in chat.** The agent reads stored metrics with its `read_health_data` tool.
-- **Automate.** The `health_metric_recorded` [trigger](automation.md) runs a task when a sync holds a matching metric, optionally above or below a value.
+- **Automate.** The `health_metric_recorded` [trigger](automation.md) runs a routine when a sync holds a matching metric, optionally above or below a value.
 
 ## 🔐 Privacy
 

@@ -332,8 +332,8 @@ const maxChainDepth = 3
 
 var taskRunFinishedAdapter = Adapter{
 	Type:       "task_run_finished",
-	Label:      "Another Task Finished",
-	ConfigHint: `{ sourceTaskId, outcome?: any|succeeded|failed }; each run receives the other task's result or error`,
+	Label:      "Another Routine Finished",
+	ConfigHint: `{ sourceTaskId, outcome?: any|succeeded|failed }; each run receives the other routine's result or error`,
 	Validate: func(vc *validation, config *jsv.Object) (*jsv.Object, error) {
 		source := jsv.Number(coalesce(config, "sourceTaskId", "source_task_id"))
 		if !jsv.IsInteger(source) || source <= 0 {
@@ -356,7 +356,7 @@ var taskRunFinishedAdapter = Adapter{
 		if config.Val("outcome") != "any" {
 			outcome = str(config.Val("outcome"))
 		}
-		return summaryParts("After task", "#"+idText(config.Val("sourceTaskId")), outcome)
+		return summaryParts("After routine", "#"+idText(config.Val("sourceTaskId")), outcome)
 	},
 	Event: &EventSpec{
 		Source: "runtime", Name: "task_run_finished",

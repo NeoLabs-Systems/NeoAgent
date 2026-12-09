@@ -30,12 +30,16 @@ class SharedAccountsPanel extends StatefulWidget {
     required this.repository,
     required this.lookFor,
     required this.describeError,
+    this.setUpMailbox,
     this.pollInterval = const Duration(seconds: 3),
   });
 
   final SharedAccountsRepository repository;
   final SharedPlatformLook Function(String platform) lookFor;
   final String Function(Object error) describeError;
+
+  /// Opens the app's mailbox sign-in; it saves through [save].
+  final Future<void> Function(SharedAccountAction save)? setUpMailbox;
   final Duration pollInterval;
 
   @override
@@ -153,14 +157,19 @@ class _SharedAccountsPanelState extends State<SharedAccountsPanel> {
 
   Widget _card(SharedAccount account) {
     final look = widget.lookFor(account.platform);
+    Future<String?> save(SharedAccountChanges changes) =>
+        _write(() => widget.repository.save(account.platform, changes));
+    final setUpMailbox = widget.setUpMailbox;
     return SharedAccountCard(
       key: ValueKey<String>(account.platform),
       account: account,
       label: look.label,
       icon: look.icon,
       color: look.color,
-      onChange: (changes) =>
-          _write(() => widget.repository.save(account.platform, changes)),
+      onChange: save,
+      onSetUpMailbox: account.usesMailbox && setUpMailbox != null
+          ? () => setUpMailbox(save)
+          : null,
       onRemove: () => _remove(account.platform, look.label),
     );
   }

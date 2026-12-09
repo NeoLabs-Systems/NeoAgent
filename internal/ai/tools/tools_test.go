@@ -11,10 +11,12 @@ import (
 type testEnv struct {
 	host    bool
 	sharing bool
+	remotes bool
 }
 
-func (e testEnv) HostTerminal() bool                  { return e.host }
-func (e testEnv) WebSharingEnabled(userID int64) bool { return e.sharing }
+func (e testEnv) HostTerminal() bool                      { return e.host }
+func (e testEnv) WebSharingEnabled(userID int64) bool     { return e.sharing }
+func (e testEnv) RemoteAgentsConnected(userID int64) bool { return e.remotes }
 
 func newRegistry(t *testing.T) *Registry {
 	t.Helper()
@@ -275,7 +277,7 @@ func TestAvailabilityRules(t *testing.T) {
 	}
 	r := newRegistry(t)
 	// Every definition that carries a rule must be one the rules know.
-	known := []string{"background_task", "send_interim_update", "ask_user", "react_to_message", "code_navigate", "query_structured_data", "share_web_page"}
+	known := []string{"background_task", "send_interim_update", "ask_user", "react_to_message", "code_navigate", "query_structured_data", "share_web_page", "a2a_list", "a2a_call"}
 	for _, d := range r.Definitions() {
 		if d.AvailableWhen && !slices.Contains(known, d.Name) {
 			t.Errorf("%s has an availability rule that Go does not implement", d.Name)
@@ -300,5 +302,12 @@ func TestAvailabilityRules(t *testing.T) {
 	shared, _ := NewRegistry(testEnv{sharing: true})
 	if !count(shared, Options{UserID: &user})["share_web_page"] || count(shared, Options{})["share_web_page"] {
 		t.Error("sharing needs an owner who allows it")
+	}
+	if guest["a2a_call"] || guest["a2a_list"] {
+		t.Error("remote agent tools without a connected agent")
+	}
+	remote, _ := NewRegistry(testEnv{remotes: true})
+	if got := count(remote, Options{UserID: &user}); !got["a2a_call"] || !got["a2a_list"] {
+		t.Errorf("connected remote agent: %v", got)
 	}
 }

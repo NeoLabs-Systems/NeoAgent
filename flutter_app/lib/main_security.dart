@@ -142,6 +142,12 @@ final _kCategoryInfo = <String, _CategoryInfo>{
     icon: Icons.group_add_rounded,
     riskLevel: 'medium',
   ),
+  'chat_moderation': _CategoryInfo(
+    label: appStrings.chatModerationCategory,
+    subtitle: appStrings.chatModerationCategoryHint,
+    icon: Icons.shield_outlined,
+    riskLevel: 'high',
+  ),
   'external': _CategoryInfo(
     label: appStrings.externalMcpTools,
     subtitle: appStrings.toolsNotBuiltIntoNeoagentIncluding,

@@ -393,7 +393,7 @@ class AppL10nLv extends AppL10n {
   String get addSomeoneOrAGroup => 'Pievienojiet kādu personu vai grupu';
 
   @override
-  String get addTask => 'Pievienot uzdevumu';
+  String get addTask => 'Pievienot rutīnu';
 
   @override
   String get addTests => 'Pievienojiet testus';
@@ -1964,7 +1964,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Izvēlieties, kā šis uzdevums jāsāk. Manuāli darbojas tikai palaist tūlīt. Grafiks ir balstīts uz laiku. Integrācija aktivizē pievienoto oficiālo lietotņu darbību.';
+      'Izvēlieties, kā šai rutīnai jāsākas. Manuāli tā darbojas tikai ar Palaist tūlīt. Grafiks ir balstīts uz laiku. Integrācijas aktivizētāji iedarbojas no pievienotajām oficiālajām lietotnēm.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2600,10 +2600,6 @@ class AppL10nLv extends AppL10n {
       'pirms šīs pierakstīšanās metodes noņemšanas izveidojiet paroli vai izveidojiet saiti ar citu pakalpojumu sniedzēju';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Izveidojiet uzdevumu, kamēr ir atlasīts šis aģents.';
-
-  @override
   String get createLink => 'Izveidot saiti';
 
   @override
@@ -2838,7 +2834,7 @@ class AppL10nLv extends AppL10n {
   String get deleteSkill => 'Vai dzēst prasmi?';
 
   @override
-  String get deleteTask => 'Vai dzēst uzdevumu?';
+  String get deleteTask => 'Vai dzēst rutīnu?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3082,7 +3078,7 @@ class AppL10nLv extends AppL10n {
   String get editMcpServer => 'Rediģēt MCP serveri';
 
   @override
-  String get editTask => 'Rediģēt uzdevumu';
+  String get editTask => 'Rediģēt rutīnu';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5337,11 +5333,6 @@ class AppL10nLv extends AppL10n {
   String get noSummaryAvailable => 'Nav pieejams kopsavilkums.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return '$arg1 nav uzdevumu';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Neviens rīks neatbilst \"$arg1\".';
   }
@@ -5642,7 +5633,7 @@ class AppL10nLv extends AppL10n {
   String get orAnswerInYourOwnWords => 'Vai arī atbildiet saviem vārdiem';
 
   @override
-  String get orBuildYourOwnTask => 'Vai arī izveidojiet savu uzdevumu';
+  String get orBuildYourOwnTask => 'Vai arī izveidojiet savu rutīnu';
 
   @override
   String get orContinueWith => 'vai turpināt ar';
@@ -5754,7 +5745,7 @@ class AppL10nLv extends AppL10n {
   String get pauseLiveUpdates => 'Pārtraukt tiešraides atjauninājumus';
 
   @override
-  String get pauseTaskLoop => 'Pauzēt uzdevumu cilpu';
+  String get pauseTaskLoop => 'Pauzēt rutīnu cilpu';
 
   @override
   String get paused => 'Pauzēts';
@@ -5829,7 +5820,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Izvēlieties vienu, lai aizpildītu uzdevumu. Pēc tam visu var pielāgot.';
+      'Izvēlieties vienu, lai aizpildītu rutīnu. Pēc tam visu var pielāgot.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Atsāk no vietas, kur pārtraucāt';
@@ -5861,14 +5852,14 @@ class AppL10nLv extends AppL10n {
   String get pleaseEnterAPrompt => 'Lūdzu, ievadiet uzvedni.';
 
   @override
-  String get pleaseEnterATaskName => 'Lūdzu, ievadiet uzdevuma nosaukumu.';
+  String get pleaseEnterATaskName => 'Lūdzu, ievadiet rutīnas nosaukumu.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Lūdzu, ievadiet atmiņas saturu.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Lūdzu, ievadiet uzdevuma izpildes laiku.';
+      'Lūdzu, ievadiet rutīnas izpildes laiku.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6840,6 +6831,13 @@ class AppL10nLv extends AppL10n {
       'Nosūtiet POST / PUT / DELETE pieprasījumus ārējām API.';
 
   @override
+  String get chatModerationCategory => 'Tērzēšanas moderēšana';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Dzēst ziņas, kanālus un lomas, mainīt dalībnieku lomas un īslaicīgi apklusināt, izmest vai bloķēt cilvēkus tavos Discord serveros.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Nosūtiet šo saiti tikai tai personai, kurai tā ir paredzēta. Tas tiek parādīts vienu reizi; ';
 
@@ -7129,7 +7127,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Izlaidiet šo uzdevumu, pirms tas izsauc modeli.';
+      'Izlaidiet šo rutīnu, pirms tā izsauc modeli.';
 
   @override
   String get slackMessageReceived => 'Saņemta vāja ziņa';
@@ -7283,7 +7281,7 @@ class AppL10nLv extends AppL10n {
       'Sāciet serveri vēlāk no saraksta, kad konfigurācija ir saglabāta.';
 
   @override
-  String get startWithARecommendedTask => 'Sāciet ar ieteicamo uzdevumu';
+  String get startWithARecommendedTask => 'Sāciet ar ieteicamo rutīnu';
 
   @override
   String get startingAndroid => 'Android palaišana';
@@ -7388,10 +7386,10 @@ class AppL10nLv extends AppL10n {
   String get subAgent => 'Apakšaģents';
 
   @override
-  String get subagentUpdate => 'Subagent atjauninājums';
+  String get subAgents => 'Apakšaģenti';
 
   @override
-  String get subagentUpdate2 => 'Subagent atjauninājums.';
+  String get subagentUpdate => 'Subagent atjauninājums';
 
   @override
   String get successRate => 'Veiksmes rādītājs';
@@ -7437,11 +7435,11 @@ class AppL10nLv extends AppL10n {
   String get tagsOnly => 'Tikai atzīmes';
 
   @override
-  String get tasks => 'Uzdevumi';
+  String get tasks => 'Rutīnas';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Uzdevumi tiek izpildīti atsevišķi un ziņo jums ar ';
+      'Rutīnas tiek izpildītas patstāvīgi un ziņo jums ar ';
 
   @override
   String get teach => 'Mācīt';
@@ -7519,7 +7517,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Aģents nolasa jūsu pieminētos laikus un izpilda ieplānotos uzdevumus šajā laika joslā.';
+      'Aģents nolasa jūsu pieminētos laikus un izpilda ieplānotās rutīnas šajā laika joslā.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7965,11 +7963,11 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Šis uzdevums vēl nav pabeigts, tāpēc tas joprojām sākas plkst ';
+      'Šai rutīnai vēl nav pabeigtas izpildes, tāpēc tā joprojām sākas plkst ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Šis uzdevums darbosies tikai tad, kad nospiedīsit Palaist tūlīt.';
+      'Šī rutīna darbosies tikai tad, kad nospiedīsit Palaist tūlīt.';
 
   @override
   String get thisWeek => 'Šonedēļ';
@@ -8962,7 +8960,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Jūsu atrašanās vieta nekad netiek nepārtraukti izsekota vai saglabāta mūsu serveros. Mēs to izmantojam tikai lokāli, lai pārbaudītu atbilstību jūsu aktīvajiem uzdevumiem.';
+      'Jūsu atrašanās vieta nekad netiek nepārtraukti izsekota vai saglabāta mūsu serveros. Mēs to izmantojam tikai lokāli, lai pārbaudītu atbilstību jūsu aktīvajām rutīnām.';
 
   @override
   String get yourManager => 'jūsu menedžeris';
@@ -9285,7 +9283,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'AI izveidotie un nenoteiktie uzdevumi izmanto pašreizējo noklusējuma iestatījumu.';
+      'AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.';
 
   @override
   String get waitingForRunEvents => 'Gaidām skriešanas pasākumus...';
@@ -9326,7 +9324,7 @@ class AppL10nLv extends AppL10n {
   String get inProgress => 'Notiek';
 
   @override
-  String get taskTrigger => 'Uzdevuma aktivizētājs';
+  String get taskTrigger => 'Rutīnas aktivizētājs';
 
   @override
   String get bearerToken => 'Uzrādītāja žetons';
@@ -10022,7 +10020,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Izmanto ikreiz, kad tērzēšanai vai uzdevumam nav izvēlēts savs modelis.';
+      'Izmanto ikreiz, kad tērzēšanai vai rutīnai nav izvēlēts savs modelis.';
 
   @override
   String get settingsModelPool => 'Modeļa baseins';
@@ -10150,14 +10148,14 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signāli, ko šis tālrunis sūta jūsu aģentiem, lai uzdevumi varētu uz tiem reaģēt.';
+      'Signāli, ko šis tālrunis sūta jūsu aģentiem, lai rutīnas varētu uz tiem reaģēt.';
 
   @override
   String get settingsLocationTriggers => 'Atrašanās vietas aktivizētāji';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Ik pēc dažām minūtēm pārbauda jūsu aptuveno atrašanās vietu salīdzinājumā ar vietām, kuras skatās jūsu uzdevumi.';
+      'Ik pēc dažām minūtēm pārbauda jūsu aptuveno atrašanās vietu salīdzinājumā ar vietām, kuras uzrauga jūsu rutīnas.';
 
   @override
   String get settingsNotificationTriggers => 'Paziņojumu aktivizētāji';
@@ -10386,7 +10384,7 @@ class AppL10nLv extends AppL10n {
   String get triggerSectionDevices => 'Ierīces un vietas';
 
   @override
-  String get triggerSectionTasks => 'Uzdevumi';
+  String get triggerSectionTasks => 'Rutīnas';
 
   @override
   String get messagingMemberJoined => 'Biedrs pievienojās';
@@ -10581,11 +10579,11 @@ class AppL10nLv extends AppL10n {
       'Palaist, kad jūsu valkājamais savienojums tiek izveidots vai atvienots.';
 
   @override
-  String get taskRunFinished => 'Vēl viens uzdevums pabeigts';
+  String get taskRunFinished => 'Vēl viena rutīna pabeigta';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Palaist pēc tam, kad cits uzdevums ir pabeigts, izdodas vai neizdodas.';
+      'Palaist pēc tam, kad cita rutīna ir pabeigta, izdodas vai neizdodas.';
 
   @override
   String get appPackageOptional => 'Lietotņu pakotne (pēc izvēles)';
@@ -10745,7 +10743,7 @@ class AppL10nLv extends AppL10n {
   String get wearableDisconnects => 'Atvienojas';
 
   @override
-  String get sourceTask => 'Pēc uzdevuma';
+  String get sourceTask => 'Pēc rutīnas';
 
   @override
   String get taskOutcome => 'Rezultāts';
@@ -11150,7 +11148,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Kuras funkcijas esat iestatījis, piemēram, uzdevumi, prasmes un integrācijas';
+      'Kuras funkcijas esat iestatījis, piemēram, rutīnas, prasmes un integrācijas';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11289,7 +11287,7 @@ class AppL10nLv extends AppL10n {
   String get sharedUsageFeatureAgents => 'Vairāk nekā viens aģents';
 
   @override
-  String get sharedUsageFeatureTasks => 'Ieplānotie uzdevumi';
+  String get sharedUsageFeatureTasks => 'Rutīnas';
 
   @override
   String get sharedUsageFeatureSkills => 'Prasmes';
@@ -11699,7 +11697,7 @@ class AppL10nLv extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11767,8 +11765,8 @@ class AppL10nLv extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12248,7 +12246,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12288,7 +12286,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13483,4 +13481,178 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Sava pastkaste; atbildes paliek pavedienā';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Izvēlieties pastkasti, ko izmanto tikai $agent. Tā atbild uz jauniem e-pastiem no jūsu atļautām personām tajā pašā pavedienā un nekad neraksta nevienam citam.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Izvēlieties pastkasti, uz kuru var rakstīt ikviens šajā serverī. Katrs saņem atbildes tikai uz savu adresi.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Viena pastkaste, uz kuru var rakstīt ikviens šajā serverī';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Pasta serveris vairs nepieņem šo pieteikšanos. Izveidojiet jaunu lietotnes paroli un ievadiet to vēlreiz.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Iestatīt pastkasti';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Mainīt pastkasti';
+
+  @override
+  String get remoteAgents => 'Attālie aģenti';
+
+  @override
+  String get a2aConnectAgent => 'Savienot aģentu';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Attālo aģentu vēl nav. Savienojiet aģentu, kas atbalsta A2A, un jūsējais varēs tam nodot darbu.';
+
+  @override
+  String get a2aReachable => 'Sasniedzams citiem aģentiem';
+
+  @override
+  String get a2aReachableOff =>
+      'Izslēgts. Ieslēdziet, un citur veidoti aģenti varēs ar A2A protokolu dot uzdevumus kādam no jūsu aģentiem, izmantojot jūsu izsniegtu atslēgu.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Uzdevumi nonāk pie $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Izmanto atslēgu';
+
+  @override
+  String get a2aTurnOn => 'Ieslēgt';
+
+  @override
+  String get a2aTurnOff => 'Izslēgt';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Atvienot $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Jūsu aģents vairs nevarēs tam nodot darbu, un tā saglabātā atslēga tiek dzēsta.';
+
+  @override
+  String get a2aTurnOffTitle => 'Izslēgt A2A piekļuvi?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Aģenti, kas izmanto pašreizējo atslēgu, nekavējoties zaudē piekļuvi.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Aizstāt atslēgu?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Pašreizējā atslēga nekavējoties pārstāj darboties. Iedodiet jauno katram aģentam, kam jāsaglabā piekļuve.';
+
+  @override
+  String get a2aNewKey => 'Jauna atslēga';
+
+  @override
+  String get a2aCopied => 'Nokopēts';
+
+  @override
+  String get a2aCardUrl => 'Aģenta karte';
+
+  @override
+  String get a2aKeyOnce =>
+      'Nokopējiet atslēgu tagad: tā tiek rādīta tikai šoreiz. Otrs aģents to sūta kā Bearer marķieri.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Atslēga, kas beidzas ar $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Aģents, kas atbalsta A2A protokolu. Tas darbojas citur: no šī servera aiziet tikai tas, ko jūsu aģents tam nosūta.';
+
+  @override
+  String get a2aAddress => 'Aģenta adrese vai kartes URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API atslēga, ja tā tiek prasīta';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name savienots';
+  }
+
+  @override
+  String get rooms => 'Telpas';
+
+  @override
+  String get newRoom => 'Jauna telpa';
+
+  @override
+  String get editRoom => 'Rediģēt telpu';
+
+  @override
+  String get createRoom => 'Izveidot telpu';
+
+  @override
+  String get roomName => 'Nosaukums';
+
+  @override
+  String get roomNameHint => 'Neobligāti: citādi pēc aģentiem';
+
+  @override
+  String get roomAgents => 'Aģenti telpā (vismaz divi)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Runājiet ar vairākiem aģentiem vienlaikus. Pieminiet aģentu ar @, lai tas atbildētu; aģenti tāpat nodod vārdu cits citam.';
+
+  @override
+  String get roomsEmpty =>
+      'Apvienojiet vairākus aģentus vienā tērzēšanā un pieminiet, kuram jāatbild.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Telpām vajag vismaz divus aģentus. Vispirms pievienojiet vēl vienu.';
+
+  @override
+  String get roomComposerHint =>
+      'Rakstiet telpai. Ierakstiet @, lai izvēlētos, kurš atbild';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name atbild';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Dzēst $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Telpa un tās ziņas tiek dzēstas. Aģenti un to pašu tērzēšanas paliek.';
+
+  @override
+  String get runKindAll => 'Viss';
+
+  @override
+  String get runKindMessages => 'Ziņas';
+
+  @override
+  String get runKindAutomated => 'Automātiskie';
 }

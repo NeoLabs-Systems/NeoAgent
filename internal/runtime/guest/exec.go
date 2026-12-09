@@ -4,28 +4,9 @@ import (
 	"errors"
 	"math"
 	"net/http"
-	"regexp"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/cli"
 )
-
-var envName = regexp.MustCompile(`^[A-Z_][A-Z0-9_]*$`)
-
-// commandEnv keeps only well-formed variable names with text values, as the
-// host's per-command routing sends them.
-func commandEnv(v any) map[string]string {
-	raw, ok := v.(map[string]any)
-	if !ok {
-		return nil
-	}
-	env := map[string]string{}
-	for key, value := range raw {
-		if s, ok := value.(string); ok && envName.MatchString(key) {
-			env[key] = s
-		}
-	}
-	return env
-}
 
 func scriptedInputs(v any) []cli.Input {
 	list, _ := v.([]any)
@@ -60,7 +41,7 @@ func (s *Server) execute(w http.ResponseWriter, r *http.Request) {
 		if command == "" {
 			return http.StatusOK, errorBody("command is required")
 		}
-		opts := cli.Options{Cwd: text(body, "cwd"), TimeoutMs: number(body, "timeout"), Env: commandEnv(body["env"])}
+		opts := cli.Options{Cwd: text(body, "cwd"), TimeoutMs: number(body, "timeout"), Env: cli.CommandEnv(body["env"])}
 		if math.IsNaN(opts.TimeoutMs) {
 			opts.TimeoutMs = 0
 		}
@@ -99,4 +80,30 @@ func (s *Server) execKill(w http.ResponseWriter, r *http.Request) {
 		}
 		return obj("success", s.exec.Kill(int(pid), reason), "pid", int(pid)), nil
 	})
+}
+
+// process manages the background processes: start, list, read, input, kill.
+func (s *Server) process(w http.ResponseWriter, r *http.Request) {
+	body, err := readBody(r)
+	if err != nil {
+		writeJSON(w, http.StatusBadRequest, errorBody(err.Error()))
+		return
+	}
+	if s.procs == nil {
+		writeJSON(w, http.StatusInternalServerError, errorBody(errNoCLI.Error()))
+		return
+	}
+	if text(body, "action") == "start" {
+		if err := s.assertDiskSafety(0); err != nil {
+			writeJSON(w, http.StatusInternalServerError, errorBody(err.Error()))
+			return
+		}
+	}
+	out, err := s.procs.Handle(r.Context(), body)
+	if err != nil {
+		// A refusal the agent can act on, not a failure of the guest.
+		writeJSON(w, http.StatusOK, errorBody(err.Error()))
+		return
+	}
+	writeJSON(w, http.StatusOK, out)
 }

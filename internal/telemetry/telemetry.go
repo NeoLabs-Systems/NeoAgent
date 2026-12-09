@@ -283,7 +283,7 @@ var messagingPlatforms = map[string]bool{
 	"teams": true, "google_chat": true, "mattermost": true, "line": true, "github": true, "feishu": true,
 	"nextcloud_talk": true, "nostr": true, "synology_chat": true, "tlon": true, "wechat": true,
 	"webchat": true, "zalo": true, "zalo_personal": true, "imessage": true, "bluebubbles": true, "irc": true,
-	"twitch": true,
+	"twitch": true, "email": true,
 }
 
 // MessagingPlatform keeps a built-in platform and maps anything else to other.

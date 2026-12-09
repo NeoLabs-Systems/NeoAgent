@@ -148,7 +148,7 @@ func (a *API) handleRotate(w http.ResponseWriter, r *http.Request, userID int64)
 func (a *API) answerTask(w http.ResponseWriter, r *http.Request, userID int64, action func(context.Context, int64, int64) (*jsonobj.Object, error)) {
 	taskID, ok := parseTaskID(r.PathValue("taskId"))
 	if !ok {
-		httpx.Error(w, http.StatusBadRequest, "Invalid task id.")
+		httpx.Error(w, http.StatusBadRequest, "Invalid routine id.")
 		return
 	}
 	out, err := action(r.Context(), userID, taskID)
@@ -162,7 +162,7 @@ func (a *API) answerTask(w http.ResponseWriter, r *http.Request, userID int64, a
 func (a *API) handleListDeliveries(w http.ResponseWriter, r *http.Request, userID int64) {
 	taskID, ok := parseTaskID(r.PathValue("taskId"))
 	if !ok {
-		httpx.Error(w, http.StatusBadRequest, "Invalid task id.")
+		httpx.Error(w, http.StatusBadRequest, "Invalid routine id.")
 		return
 	}
 	limit := 50
@@ -204,7 +204,7 @@ func (a *API) handleListDeliveries(w http.ResponseWriter, r *http.Request, userI
 func (a *API) handleDeliver(w http.ResponseWriter, r *http.Request) {
 	taskID, ok := parseTaskID(r.PathValue("taskId"))
 	if !ok {
-		httpx.Error(w, http.StatusBadRequest, "Invalid task id.")
+		httpx.Error(w, http.StatusBadRequest, "Invalid routine id.")
 		return
 	}
 	body, err := reqx.ReadBody(r)

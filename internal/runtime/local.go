@@ -252,6 +252,14 @@ func (l *LocalBackend) KillCommand(ctx context.Context, key string, pid any, _ s
 	return l.dispatch(ctx, key, desktop.CmdCancel, map[string]any{"commandId": pid}, 0)
 }
 
+// Process implements computer.
+func (l *LocalBackend) Process(ctx context.Context, key string, req map[string]any) (*Object, error) {
+	if req["action"] == "start" && req["cwd"] == guestproto.WorkspaceDir {
+		req["cwd"] = "__neoagent_workspace__"
+	}
+	return l.dispatch(ctx, key, desktop.CmdProcess, req, 30*time.Second)
+}
+
 // OpenBrowser implements computer: the device's own browser, driven by screen.
 func (l *LocalBackend) OpenBrowser(_ context.Context, key string) (Browser, error) {
 	return &localBrowser{backend: l, key: key, desktop: l.localDesktop(key)}, nil

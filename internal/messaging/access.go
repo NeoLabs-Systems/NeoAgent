@@ -42,7 +42,7 @@ type Capabilities struct {
 
 var (
 	accessModes        = []string{"allowlist", "open", "disabled"}
-	ruleScopes         = []string{"user", "dm", "chat", "group", "channel", "server", "room", "role", "phone_number"}
+	ruleScopes         = []string{"user", "dm", "chat", "group", "channel", "server", "room", "role", "phone_number", "email"}
 	directRuleScopes   = []string{"user", "dm", "chat", "phone_number"}
 	sharedSpaceScopes  = []string{"chat", "group", "channel", "server", "room"}
 	sharedActorScopes  = []string{"user", "role", "phone_number"}
@@ -126,6 +126,18 @@ var platformCapabilities = map[string]Capabilities{
 		c.SupportsDiscovery = false
 		c.DirectRuleScopes = []string{"user", "chat"}
 		c.SharedSpaceRuleScopes = []string{"chat"}
+	}),
+	// Email has no groups the agent sits in: every message is one person's,
+	// allowed by address.
+	"email": capabilityTemplate(func(c *Capabilities) {
+		c.SupportsSharedPolicy = false
+		c.SupportsUntaggedGroupToggle = false
+		c.SupportsDiscovery = false
+		c.DirectRuleScopes = []string{"email"}
+		c.SharedSpaceRuleScopes = []string{}
+		c.SharedActorRuleScopes = []string{}
+		c.SharedModes = []string{"disabled"}
+		c.ManualEntryHint = "Use an email address."
 	}),
 	"wechat":  capabilityTemplate(noDiscovery()),
 	"webchat": capabilityTemplate(noDiscovery()),
@@ -292,6 +304,9 @@ func sanitizeValue(scope, value string) string {
 			}
 			return -1
 		}, value))
+	}
+	if scope == "email" {
+		return strings.ToLower(jsTrim(controlChars.ReplaceAllString(value, "")))
 	}
 	return jsTrim(controlChars.ReplaceAllString(value, ""))
 }
@@ -730,6 +745,8 @@ func contextMatchesRule(rule Rule, c AccessContext) bool {
 		return slices.Contains(c.RoleIDs, v)
 	case "phone_number":
 		return normalizePhone(firstNonEmpty(c.PhoneNumber, c.SenderID)) == normalizePhone(v)
+	case "email":
+		return v != "" && strings.EqualFold(v, c.SenderID)
 	}
 	return false
 }
@@ -958,6 +975,8 @@ func BlockedSenderSuggestions(platform string, c AccessContext, o BlockedOptions
 	var list []*Suggestion
 	if c.IsDirect {
 		switch {
+		case platform == "email" && c.SenderID != "":
+			list = append(list, makeSuggestion("email", c.SenderID, "Allow sender ("+firstNonEmpty(senderLabel, c.SenderID)+")", "directRules", "", "", ""))
 		case actorValue != "" && canActor:
 			list = append(list, makeSuggestion(actorScope, actorValue, "Allow sender everywhere ("+firstNonEmpty(senderLabel, actorValue)+")", "sharedActorRules", "", "", ""))
 		case c.PhoneNumber != "":

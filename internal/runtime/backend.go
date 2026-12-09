@@ -419,6 +419,20 @@ func (b *VMBackend) KillCommand(ctx context.Context, key string, pid any, reason
 	return client.Request(ctx, http.MethodPost, "/exec/kill", map[string]any{"pid": pid, "reason": reason}, RequestOptions{})
 }
 
+// Process manages the guest's background processes.
+func (b *VMBackend) Process(ctx context.Context, key string, req map[string]any) (*Object, error) {
+	var result *Object
+	err := b.withActive(key, func() error {
+		client, err := b.Client(ctx, key)
+		if err != nil {
+			return err
+		}
+		result, err = client.Request(ctx, http.MethodPost, "/process", req, RequestOptions{Timeout: 30 * time.Second, Retries: Retries(0)})
+		return err
+	})
+	return result, err
+}
+
 // Browser returns the browser of the user's computer, starting it if needed.
 func (b *VMBackend) Browser(ctx context.Context, key string) (*BrowserProvider, error) {
 	client, err := b.Client(ctx, key)

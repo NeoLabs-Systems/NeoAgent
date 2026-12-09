@@ -31,7 +31,7 @@ func init() {
 
 var categoryActions = map[string]string{"shell": "shell", "file_write": "file", "android_privileged": "android", "desktop_control": "desktop",
 	"browser_privileged": "browser", "credential_use": "credential", "network_write": "network", "user_contact": "call", "skill_mutation": "skill",
-	"agent_creation": "agent"}
+	"agent_creation": "agent", "chat_moderation": "moderation"}
 var toolActions = map[string]string{"send_message": "message", "create_task": "task", "update_task": "task"}
 var detailArgs = []string{"command", "url", "to", "path", "file_path", "query", "name"}
 

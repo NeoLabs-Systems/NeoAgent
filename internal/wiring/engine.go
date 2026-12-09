@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/NeoLabs-Systems/neoagent/internal/a2a"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
@@ -1088,6 +1089,7 @@ type engineWiring struct {
 	gitProxy     *gitproxy.Proxy
 	credentials  *credentials.Broker
 	embedder     memoryEmbeddingAdapter
+	a2a          *a2a.Store
 }
 
 // roomEmitter adds room events to the deferred socket emitter.
@@ -1148,7 +1150,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		Workspaces: w.workspaces, Artifacts: w.artifacts, Router: w.router, SocialVideo: w.socialVideo, SocialReach: w.socialReach,
 		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage,
 		Credentials: w.credentials, Settings: w.settings, SettingsModels: assistantModels{w.catalog}, Behavior: behaviorDelivery{w.behavior}, Calls: w.calls,
-		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB},
+		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB}, RemoteAgents: toolRemoteAgents{w.a2a},
 		Emit:          func(userID int64, event string, payload any) { w.emitter.EmitToUser(userID, event, payload) },
 		PublicBaseURL: func() string { return publicBaseURL(w.d) },
 		Embed: func(ctx context.Context, text string) ([]float32, error) {
@@ -1224,6 +1226,10 @@ func (r registryEnvironment) WebSharingEnabled(userID int64) bool {
 		return false
 	}
 	return value == "true" || value == "1"
+}
+
+func (r registryEnvironment) RemoteAgentsConnected(userID int64) bool {
+	return (&a2a.Store{DB: r.db}).HasRemotes(context.Background(), userID)
 }
 
 // startEngine closes the runs a previous process left behind, starts Teach

@@ -55,13 +55,15 @@ const (
 	CmdPauseControl  = "pauseControl"
 	CmdExecute       = "executeCommand"
 	CmdCancel        = "cancelCommand"
-	CmdPing          = "ping"
-	CmdMouseMove     = "mouseMove"
-	CmdOpenURI       = "openUri"
-	CmdListFiles     = "listFiles"
-	CmdReadFile      = "readFile"
-	CmdWriteFile     = "writeFile"
-	CmdSearchFiles   = "searchFiles"
+	// CmdProcess manages background processes: {action: start|list|read|input|kill}.
+	CmdProcess     = "process"
+	CmdPing        = "ping"
+	CmdMouseMove   = "mouseMove"
+	CmdOpenURI     = "openUri"
+	CmdListFiles   = "listFiles"
+	CmdReadFile    = "readFile"
+	CmdWriteFile   = "writeFile"
+	CmdSearchFiles = "searchFiles"
 )
 
 const (

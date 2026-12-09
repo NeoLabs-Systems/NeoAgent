@@ -161,6 +161,9 @@ func (r *recordingRuntime) ExecuteCommand(_ context.Context, _ int64, command st
 	r.mu.Unlock()
 	return dyn.Map{"stdout": "ok:" + o.DeviceTarget, "exitCode": 0}, nil
 }
+func (r *recordingRuntime) Process(context.Context, int64, string, map[string]any) (dyn.Map, error) {
+	return dyn.Map{}, nil
+}
 func (r *recordingRuntime) GuestHostAddress(int64, string) string { return "" }
 func (r *recordingRuntime) Browser(context.Context, int64, string) (handlers.Browser, string, error) {
 	return nil, "", nil

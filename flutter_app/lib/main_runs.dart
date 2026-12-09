@@ -34,20 +34,20 @@ bool _runMatchesFilter(RunSummary run, _RunFilter filter) => switch (filter) {
   _RunFilter.completed => run.status == 'completed',
 };
 
-/// Who started the run: a person writing in, or the system (tasks,
+/// Who started the run: a person writing in, or the system (routines,
 /// subagents, delegations).
-enum _RunKind { all, messages, tasks }
+enum _RunKind { all, messages, automated }
 
 String _runKindLabel(_RunKind kind) => switch (kind) {
-  _RunKind.all => 'Everything',
-  _RunKind.messages => 'Messages',
-  _RunKind.tasks => 'Tasks',
+  _RunKind.all => appStrings.runKindAll,
+  _RunKind.messages => appStrings.runKindMessages,
+  _RunKind.automated => appStrings.runKindAutomated,
 };
 
 bool _runMatchesKind(RunSummary run, _RunKind kind) => switch (kind) {
   _RunKind.all => true,
   _RunKind.messages => !run.isSystemRun,
-  _RunKind.tasks => run.isSystemRun,
+  _RunKind.automated => run.isSystemRun,
 };
 
 TextStyle _runMonoStyle({double size = 12, Color? color, FontWeight? weight}) {
@@ -1632,6 +1632,11 @@ class _RunDetailViewState extends State<_RunDetailView>
           ),
           const SizedBox(height: 16),
           _RunStatsStrip(run: run, detail: detail, clock: widget.clock),
+          _RunTreeView(
+            controller: widget.controller,
+            rootRunId: run.id,
+            padding: const EdgeInsets.only(top: 14),
+          ),
           if (run.isFailure && run.error.trim().isNotEmpty) ...<Widget>[
             const SizedBox(height: 12),
             _InlineError(message: formatCaughtError(run.error.trim())),

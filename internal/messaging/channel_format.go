@@ -93,6 +93,11 @@ var channelCapabilities = map[string]ChannelCapabilities{
 		MaxBubbles:    4,
 		MaxLinks:      8,
 	},
+	"email": {
+		PlainChat:     true,
+		SoftCharLimit: 8000,
+		MaxBubbles:    1,
+	},
 	"github": {
 		MarkdownDocument: true,
 		RendersLinks:     true,

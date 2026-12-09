@@ -23,6 +23,9 @@ type CommandHandler struct {
 	key      string
 	files    *workspace.Manager
 	executor *cli.Executor
+	// processes are the background processes started on the executor, so
+	// Close ends them too.
+	processes *cli.Processes
 	// paused mirrors the server's Pause switch; the server already refuses
 	// commands to a paused device, this is what getStatus reports.
 	paused atomic.Bool
@@ -57,7 +60,7 @@ func NewCommandHandler(root, key string) (*CommandHandler, error) {
 	}
 	// A model can read anything a command can: commands get a fixed environment.
 	executor.BaseEnvironment = func() []string { return cli.WorkerEnv(os.Environ(), "") }
-	return &CommandHandler{root: root, key: key, files: files, executor: executor}, nil
+	return &CommandHandler{root: root, key: key, files: files, executor: executor, processes: cli.NewProcesses(executor)}, nil
 }
 
 // Handle runs one command and returns its result payload.
@@ -86,6 +89,16 @@ func (h *CommandHandler) Handle(ctx context.Context, command string, p map[strin
 	case CmdCancel:
 		pid, _ := strconv.Atoi(jsTextOr(p["commandId"]))
 		return h.executor.Kill(pid, "aborted"), nil
+	case CmdProcess:
+		if p["action"] == "start" && jsTextOr(p["cwd"]) == "__neoagent_workspace__" {
+			p["cwd"] = h.root
+		}
+		out, err := h.processes.Handle(ctx, p)
+		if err != nil {
+			// A refusal the agent can act on, not a failure of the device.
+			return map[string]any{"error": err.Error()}, nil
+		}
+		return out, nil
 	case CmdListFiles:
 		return h.files.ListDirectory(h.key, workspace.Options(p))
 	case CmdReadFile:

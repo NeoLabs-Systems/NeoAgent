@@ -3,6 +3,7 @@ package discord
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -150,6 +151,11 @@ func (f *fakeDiscord) serve(w http.ResponseWriter, r *http.Request) {
 		reply(map[string]any{"id": parts[1], "name": "Neo Server", "system_channel_id": "C1"})
 	case r.Method == http.MethodGet && len(parts) == 4 && parts[0] == "guilds" && parts[2] == "members":
 		reply(map[string]any{"user": map[string]any{"id": parts[3], "username": "u"}, "roles": []string{"R7"}})
+	case r.Method == http.MethodGet && len(parts) == 3 && parts[0] == "guilds" && parts[2] == "channels":
+		reply([]any{f.channels["C1"]})
+	case r.Method == http.MethodPost && len(parts) == 3 && parts[0] == "guilds" && parts[2] == "channels":
+		body["id"] = "C9"
+		reply(body)
 	case r.Method == http.MethodGet && len(parts) == 2 && parts[0] == "users":
 		reply(map[string]any{"id": parts[1], "username": "alice", "global_name": "Alice", "discriminator": "0"})
 	default:
@@ -605,5 +611,49 @@ func TestNativeCommandDeniedByAccessPolicy(t *testing.T) {
 	defer rec.mu.Unlock()
 	if len(rec.inbound) != 0 {
 		t.Fatalf("denied command was dispatched: %+v", rec.inbound)
+	}
+}
+
+func TestAdministerManagesServers(t *testing.T) {
+	f := newFakeDiscord(t)
+	p, _ := connect(t, f, openPolicy(), Deps{})
+	ctx := context.Background()
+
+	got, err := p.Administer(ctx, "list_channels", map[string]any{"server_id": "G1"})
+	if err != nil || fmt.Sprint(got) != "map[channels:[map[id:C1 kind:text name:general]]]" {
+		t.Fatalf("%v %v", got, err)
+	}
+	got, err = p.Administer(ctx, "create_channel", map[string]any{"server_id": "G1", "name": "news", "kind": "announcement", "reason": "asked"})
+	if err != nil || fmt.Sprint(got) != "map[created:map[id:C9 kind:announcement name:news]]" {
+		t.Fatalf("%v %v", got, err)
+	}
+	if _, err := p.Administer(ctx, "ban", map[string]any{"server_id": "G1", "user_id": "U2", "delete_message_days": 1.0, "reason": "spam"}); err != nil {
+		t.Fatal(err)
+	}
+	if bans := f.called("PUT", "/guilds/G1/bans/U2"); len(bans) != 1 || bans[0].body["delete_message_seconds"] != 86400.0 {
+		t.Fatalf("ban %+v", bans)
+	}
+	if _, err := p.Administer(ctx, "timeout", map[string]any{"server_id": "G1", "user_id": "U2", "minutes": 10.0}); err != nil {
+		t.Fatal(err)
+	}
+	if patches := f.called("PATCH", "/guilds/G1/members/U2"); len(patches) != 1 || patches[0].body["communication_disabled_until"] == nil {
+		t.Fatalf("timeout %+v", patches)
+	}
+	if _, err := p.Administer(ctx, "delete_message", map[string]any{"channel_id": "dm_11", "message_id": "M5"}); err != nil {
+		t.Fatal(err)
+	}
+	if len(f.called("DELETE", "/channels/dm11/messages/M5")) != 1 {
+		t.Fatal("a chat id should resolve to its channel")
+	}
+
+	for action, args := range map[string]map[string]any{
+		"kick":           {"server_id": "G1"},
+		"create_channel": {"server_id": "G1", "name": "x", "kind": "forum"},
+		"timeout":        {"server_id": "G1", "user_id": "U2", "minutes": 99999.0},
+		"self_destruct":  {},
+	} {
+		if _, err := p.Administer(ctx, action, args); err == nil {
+			t.Errorf("%s %v should be refused", action, args)
+		}
 	}
 }

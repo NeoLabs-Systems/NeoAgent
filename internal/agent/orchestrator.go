@@ -168,8 +168,9 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	}
 	metaJSON, _ := json.Marshal(metadata)
 	if _, err := e.deps.DB.W.ExecContext(ctx, `INSERT INTO agent_runs (id, user_id, agent_id, title, status, runtime_state, version, trigger_type, trigger_source, model,
-		metadata_json, conversation_id, device_target) VALUES (?, ?, ?, ?, 'running', ?, 0, ?, ?, ?, ?, ?, ?)`,
-		runID, userID, agentID, title, runledger.StateAccepted, o.TriggerType, o.TriggerSource, storedModel, string(metaJSON), nullString(o.ConversationID), nullString(o.DeviceTarget)); err != nil {
+		metadata_json, conversation_id, device_target, parent_run_id) VALUES (?, ?, ?, ?, 'running', ?, 0, ?, ?, ?, ?, ?, ?, ?)`,
+		runID, userID, agentID, title, runledger.StateAccepted, o.TriggerType, o.TriggerSource, storedModel, string(metaJSON), nullString(o.ConversationID), nullString(o.DeviceTarget),
+		nullString(o.ParentRunID)); err != nil {
 		if strings.Contains(strings.ToLower(err.Error()), "unique") || strings.Contains(strings.ToLower(err.Error()), "constraint") {
 			return Result{}, &codedError{msg: fmt.Sprintf(`A run with id "%s" already exists.`, runID), code: "RUN_ID_CONFLICT", status: 409}
 		}
@@ -356,7 +357,8 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	e.ledger.Record(runledger.Event{RunID: r.ID, UserID: r.UserID, AgentID: r.AgentID, Type: runledger.EventRunStarted, Actor: r.WorkerID,
 		Payload: map[string]any{"trigger_type": r.TriggerType, "trigger_source": r.TriggerSource, "resumed_from": resumedFrom, "capture": nullString(r.Capture.Reason)}})
 	e.Emit(r.UserID, "run:start", map[string]any{"runId": r.ID, "agentId": r.AgentID, "conversationId": nullString(r.ConversationID), "title": r.Title,
-		"triggerType": r.TriggerType, "triggerSource": r.TriggerSource, "deviceTarget": nullString(r.DeviceTarget), "runtimeKernel": "v2"})
+		"triggerType": r.TriggerType, "triggerSource": r.TriggerSource, "deviceTarget": nullString(r.DeviceTarget), "runtimeKernel": "v2",
+		"parentRunId": nullString(r.Options.ParentRunID)})
 	r.journal.Phase("model", "Choosing a model")
 
 	turnCtx := r.Context()
@@ -427,7 +429,13 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	}
 	base, explicit := selected.SelectionID, o.Model != ""
 	unroutable := map[string]bool{}
-	s.Env.AfterModelTurn = func() { broker.noteActivity("model_completed") }
+	s.Env.AfterModelTurn = func() {
+		broker.noteActivity("model_completed")
+		// A run another run started shows its spend live in the run tree.
+		if r.Options.ParentRunID != "" {
+			e.Emit(r.UserID, "run:usage", map[string]any{"runId": r.ID, "parentRunId": r.Options.ParentRunID, "totalTokens": s.TotalTokens})
+		}
+	}
 	s.Env.AfterToolTurn = func(ctx context.Context, s *ai.Session, decision ai.Decision, turn ai.ToolTurnOutcome) {
 		// Newly activated schemas only reach the model if the active set is re-read.
 		r.mu.Lock()

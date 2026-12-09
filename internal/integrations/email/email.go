@@ -7,15 +7,14 @@ import (
 	"context"
 	_ "embed"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"net/url"
-	"regexp"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/dav"
+	"github.com/NeoLabs-Systems/neoagent/internal/mailbox"
 )
 
 //go:embed provider.json
@@ -27,9 +26,7 @@ const (
 )
 
 var (
-	emailPattern = regexp.MustCompile(`^[^\s@]+@[^\s@]+\.[^\s@]+$`)
-	whitespace   = regexp.MustCompile(`\s+`)
-	appLabels    = map[string]string{"mail": "Mail", "calendar": "Calendar", "contacts": "Contacts", "calendar_feed": "Calendar link"}
+	appLabels = map[string]string{"mail": "Mail", "calendar": "Calendar", "contacts": "Contacts", "calendar_feed": "Calendar link"}
 )
 
 func text(v any) string { return strings.TrimSpace(integrations.Str(v)) }
@@ -57,7 +54,7 @@ func New(svc *integrations.Services) *Provider {
 			if err != nil {
 				return err
 			}
-			return verifyMailbox(ctx, a)
+			return mailbox.Verify(ctx, a.Account)
 		},
 		Disconnect: func(ctx context.Context, tc *integrations.ToolContext) error {
 			return p.svc.DeleteSiblingConnections(ctx, tc.Connection)
@@ -171,37 +168,15 @@ func (p *Provider) SaveSetup(ctx context.Context, scope integrations.Scope, conf
 	if pr := findPreset(config["preset"]); pr != nil && pr.feed {
 		return p.saveFeed(ctx, scope, config)
 	}
-	pr := findPreset(config["preset"])
-	if pr == nil {
-		return nil, errors.New("Choose your mail provider.")
-	}
-	if pr.unsupported {
-		return nil, errors.New(pr.help)
-	}
-	email := strings.ToLower(text(config["email"]))
-	if !emailPattern.MatchString(email) {
-		return nil, errors.New("Enter a valid email address.")
-	}
-	rawPassword, err := integrations.RequireText(config["password"], "App password")
+	mail, pr, err := mailbox.Resolve(mailbox.FormSetup(config))
 	if err != nil {
 		return nil, err
 	}
-	a := account{Email: email, Username: text(config["username"]), Password: rawPassword, IMAP: pr.imap, SMTP: pr.smtp, SavesSentMail: pr.savesSentMail}
-	if a.Username == "" {
-		a.Username = email
-	}
-	caldavURL, carddavURL := pr.caldavURL, pr.carddavURL
-	if pr.custom {
-		if a.IMAP, err = parseServer(config["imap"], "imap"); err != nil {
-			return nil, err
-		}
-		if a.SMTP, err = parseServer(config["smtp"], "smtp"); err != nil {
-			return nil, err
-		}
+	a := account{Account: mail}
+	email := a.Email
+	caldavURL, carddavURL := pr.CalDAVURL, pr.CardDAVURL
+	if pr.Custom {
 		caldavURL, carddavURL = text(config["caldavUrl"]), text(config["carddavUrl"])
-	} else {
-		// Providers display app passwords in groups; the spaces are not part of it.
-		a.Password = whitespace.ReplaceAllString(rawPassword, "")
 	}
 	if config["calendar"] == false {
 		caldavURL = ""
@@ -209,7 +184,7 @@ func (p *Provider) SaveSetup(ctx context.Context, scope integrations.Scope, conf
 	if config["contacts"] == false {
 		carddavURL = ""
 	}
-	if err := verifyMailbox(ctx, a); err != nil {
+	if err := mailbox.Verify(ctx, a.Account); err != nil {
 		return nil, err
 	}
 	client := p.svc.SelfHostedClient("DAV server")
@@ -240,7 +215,7 @@ func (p *Provider) SaveSetup(ctx context.Context, scope integrations.Scope, conf
 	}
 	for _, app := range apps {
 		if _, err := p.svc.UpsertAccountApp(ctx, integrations.AccountApp{Scope: scope, ProviderKey: key, AppKey: app, AccountEmail: email,
-			Scopes: []string{app}, Credentials: creds, Metadata: map[string]any{"preset": pr.id}}); err != nil {
+			Scopes: []string{app}, Credentials: creds, Metadata: map[string]any{"preset": pr.ID}}); err != nil {
 			return nil, err
 		}
 	}

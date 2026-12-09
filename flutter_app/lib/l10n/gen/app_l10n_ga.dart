@@ -393,7 +393,7 @@ class AppL10nGa extends AppL10n {
   String get addSomeoneOrAGroup => 'Cuir duine nó grúpa leis';
 
   @override
-  String get addTask => 'Cuir Tasc leis';
+  String get addTask => 'Cuir Gnáthamh leis';
 
   @override
   String get addTests => 'Cuir tástálacha leis';
@@ -1970,7 +1970,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Roghnaigh conas ba cheart tús a chur leis an tasc seo. Ní ritheann láimhe ach ar Rith Anois. Tá an sceideal bunaithe ar am. Spreagann comhtháthú tine ó aipeanna oifigiúla ceangailte.';
+      'Roghnaigh conas ba cheart tús a chur leis an ngnáthamh seo. Ní ritheann láimhe ach ar Rith Anois. Tá an sceideal bunaithe ar am. Spreagann truicir chomhtháthaithe ó aipeanna oifigiúla ceangailte.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2612,10 +2612,6 @@ class AppL10nGa extends AppL10n {
       'cruthaigh pasfhocal nó nasc soláthraí eile roimh an modh sínithe isteach seo a bhaint';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Cruthaigh tasc agus an gníomhaire seo roghnaithe.';
-
-  @override
   String get createLink => 'Cruthaigh nasc';
 
   @override
@@ -2854,7 +2850,7 @@ class AppL10nGa extends AppL10n {
   String get deleteSkill => 'An bhfuil fonn ort scil a scriosadh?';
 
   @override
-  String get deleteTask => 'An bhfuil fonn ort an tasc a scriosadh?';
+  String get deleteTask => 'An bhfuil fonn ort an gnáthamh a scriosadh?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3102,7 +3098,7 @@ class AppL10nGa extends AppL10n {
   String get editMcpServer => 'Cuir Freastalaí MCP in eagar';
 
   @override
-  String get editTask => 'Cuir Tasc in Eagar';
+  String get editTask => 'Cuir Gnáthamh in Eagar';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5362,11 +5358,6 @@ class AppL10nGa extends AppL10n {
   String get noSummaryAvailable => 'Níl achoimre ar fáil.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Níl aon tascanna le haghaidh $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Ní thagann aon uirlis le \"$arg1\".';
   }
@@ -5667,7 +5658,7 @@ class AppL10nGa extends AppL10n {
   String get orAnswerInYourOwnWords => 'Nó freagair i d’fhocail féin';
 
   @override
-  String get orBuildYourOwnTask => 'Nó tóg do thasc féin';
+  String get orBuildYourOwnTask => 'Nó tóg do ghnáthamh féin';
 
   @override
   String get orContinueWith => 'nó ar aghaidh le';
@@ -5780,7 +5771,7 @@ class AppL10nGa extends AppL10n {
   String get pauseLiveUpdates => 'Cuir nuashonruithe beo ar sos';
 
   @override
-  String get pauseTaskLoop => 'Cuir lúb tascanna ar sos';
+  String get pauseTaskLoop => 'Cuir lúb gnáthamh ar sos';
 
   @override
   String get paused => 'Sos';
@@ -5857,7 +5848,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Roghnaigh ceann amháin chun an tasc a líonadh. Is féidir leat gach rud a tweak ina dhiaidh sin.';
+      'Roghnaigh ceann amháin chun an gnáthamh a líonadh. Is féidir leat gach rud a tweak ina dhiaidh sin.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Piocann suas an áit a d\'fhág tú';
@@ -5889,14 +5880,14 @@ class AppL10nGa extends AppL10n {
   String get pleaseEnterAPrompt => 'Cuir isteach leid.';
 
   @override
-  String get pleaseEnterATaskName => 'Cuir isteach ainm taisc le do thoil.';
+  String get pleaseEnterATaskName => 'Cuir isteach ainm gnáthaimh le do thoil.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Cuir isteach an t-ábhar cuimhne.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Cuir isteach cén uair ba cheart don tasc a bheith ar siúl.';
+      'Cuir isteach cén uair ba cheart don ghnáthamh a bheith ar siúl.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6871,6 +6862,13 @@ class AppL10nGa extends AppL10n {
       'Seol iarratais POST / PUT / DELETE chuig APInna seachtracha.';
 
   @override
+  String get chatModerationCategory => 'Modhnóireacht comhrá';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Teachtaireachtaí, cainéil agus róil a scriosadh, róil ball a athrú, agus daoine a chur ar sos, a chaitheamh amach nó a thoirmeasc ar do fhreastalaithe Discord.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Seol an nasc seo chuig an duine amháin a bhfuil sé i gceist dó. Taispeántar uair amháin é; ';
 
@@ -7162,7 +7160,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Léim an tasc seo sula dtugann sé glaoch ar an tsamhail.';
+      'Léim an gnáthamh seo sula dtugann sé glaoch ar an tsamhail.';
 
   @override
   String get slackMessageReceived => 'Fuarthas Teachtaireacht Dhílis';
@@ -7317,7 +7315,7 @@ class AppL10nGa extends AppL10n {
       'Tosaigh an freastalaí níos déanaí ón liosta a luaithe a shábhálfar an cumraíocht.';
 
   @override
-  String get startWithARecommendedTask => 'Tosaigh le tasc molta';
+  String get startWithARecommendedTask => 'Tosaigh le gnáthamh molta';
 
   @override
   String get startingAndroid => 'Tosaigh Android';
@@ -7422,10 +7420,10 @@ class AppL10nGa extends AppL10n {
   String get subAgent => 'Fo-ghníomhaire';
 
   @override
-  String get subagentUpdate => 'Nuashonrú subagent';
+  String get subAgents => 'Fo-ghníomhairí';
 
   @override
-  String get subagentUpdate2 => 'Nuashonrú subagent.';
+  String get subagentUpdate => 'Nuashonrú subagent';
 
   @override
   String get successRate => 'Ráta ratha';
@@ -7471,11 +7469,11 @@ class AppL10nGa extends AppL10n {
   String get tagsOnly => 'Clibeanna amháin';
 
   @override
-  String get tasks => 'Tascanna';
+  String get tasks => 'Gnáthaimh';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Ritheann tascanna leo féin agus cuireann siad teachtaireacht chugat leis an ';
+      'Ritheann gnáthaimh leo féin agus cuireann siad teachtaireacht chugat leis an ';
 
   @override
   String get teach => 'Múin';
@@ -7553,7 +7551,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Léann an gníomhaire amanna a luann tú, agus reáchtálann sé tascanna sceidealaithe, sa chrios ama seo.';
+      'Léann an gníomhaire amanna a luann tú, agus reáchtálann sé gnáthaimh sceidealaithe, sa chrios ama seo.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -8005,11 +8003,11 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Níl aon rith críochnaithe fós ag an tasc seo, mar sin tosaíonn sé fós ag an ';
+      'Níl aon rith críochnaithe fós ag an ngnáthamh seo, mar sin tosaíonn sé fós ag an ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Ní bheidh an tasc seo ar siúl ach amháin nuair a bhrúnn tú Rith Anois.';
+      'Ní bheidh an gnáthamh seo ar siúl ach amháin nuair a bhrúnn tú Rith Anois.';
 
   @override
   String get thisWeek => 'an tseachtain seo';
@@ -9003,7 +9001,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Ní dhéantar do shuíomh a rianú go leanúnach nó a stóráil ar ár bhfreastalaithe. Ní úsáidimid é ach go háitiúil chun seiceáil i gcoinne do thascanna gníomhacha.';
+      'Ní dhéantar do shuíomh a rianú go leanúnach nó a stóráil ar ár bhfreastalaithe. Ní úsáidimid é ach go háitiúil chun seiceáil i gcoinne do ghnáthaimh ghníomhacha.';
 
   @override
   String get yourManager => 'do bhainisteoir';
@@ -9327,7 +9325,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Úsáideann tascanna AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
+      'Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
 
   @override
   String get waitingForRunEvents => 'Ag fanacht le himeachtaí a rith...';
@@ -9368,7 +9366,7 @@ class AppL10nGa extends AppL10n {
   String get inProgress => 'Ar siúl';
 
   @override
-  String get taskTrigger => 'Truicear tasc';
+  String get taskTrigger => 'Truicear gnáthaimh';
 
   @override
   String get bearerToken => 'Comhartha iompróra';
@@ -10069,7 +10067,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Úsáidtear é nuair nach roghnaíonn comhrá nó tasc a mhúnla féin.';
+      'Úsáidtear é nuair nach roghnaíonn comhrá nó gnáthamh a mhúnla féin.';
 
   @override
   String get settingsModelPool => 'Samhail linn snámha';
@@ -10197,14 +10195,14 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Comharthaí a sheolann an guthán seo chuig do ghníomhairí ionas gur féidir le tascanna freagairt dóibh.';
+      'Comharthaí a sheolann an guthán seo chuig do ghníomhairí ionas gur féidir le gnáthaimh freagairt dóibh.';
 
   @override
   String get settingsLocationTriggers => 'Truicear suímh';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Seiceálann sé do shuíomh timpeall gach cúpla nóiméad i gcoinne na n-áiteanna a bhféachann do thascanna orthu.';
+      'Seiceálann sé do shuíomh timpeall gach cúpla nóiméad i gcoinne na n-áiteanna a bhféachann do ghnáthaimh orthu.';
 
   @override
   String get settingsNotificationTriggers => 'Spreagann fógra';
@@ -10437,7 +10435,7 @@ class AppL10nGa extends AppL10n {
   String get triggerSectionDevices => 'Gléasanna agus áiteanna';
 
   @override
-  String get triggerSectionTasks => 'Tascanna';
+  String get triggerSectionTasks => 'Gnáthaimh';
 
   @override
   String get messagingMemberJoined => 'Chuaigh ball isteach';
@@ -10630,11 +10628,11 @@ class AppL10nGa extends AppL10n {
       'Rith nuair a nascann nó nuair a dhícheanglaíonn do ghléas inchaite.';
 
   @override
-  String get taskRunFinished => 'Chríochnaigh tasc eile';
+  String get taskRunFinished => 'Chríochnaigh gnáthamh eile';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Rith tar éis tasc eile a chríochnú, a éiríonn, nó go mainneoidh sé.';
+      'Rith tar éis gnáthamh eile a chríochnú, a éiríonn, nó go mainneoidh sé.';
 
   @override
   String get appPackageOptional => 'Pacáiste aip (roghnach)';
@@ -10795,7 +10793,7 @@ class AppL10nGa extends AppL10n {
   String get wearableDisconnects => 'Dínascann';
 
   @override
-  String get sourceTask => 'Tar éis tasc';
+  String get sourceTask => 'Tar éis gnáthaimh';
 
   @override
   String get taskOutcome => 'Toradh';
@@ -11200,7 +11198,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Na gnéithe atá socraithe agat, mar thascanna, scileanna agus comhtháthuithe';
+      'Na gnéithe atá socraithe agat, mar ghnáthaimh, scileanna agus comhtháthuithe';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11340,7 +11338,7 @@ class AppL10nGa extends AppL10n {
   String get sharedUsageFeatureAgents => 'Níos mó ná gníomhaire amháin';
 
   @override
-  String get sharedUsageFeatureTasks => 'Tascanna sceidealaithe';
+  String get sharedUsageFeatureTasks => 'Gnáthaimh';
 
   @override
   String get sharedUsageFeatureSkills => 'Scileanna';
@@ -11753,7 +11751,7 @@ class AppL10nGa extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11821,8 +11819,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12302,7 +12300,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12342,7 +12340,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13538,4 +13536,178 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Bosca poist dá chuid féin; fanann freagraí sa snáithe';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Roghnaigh bosca poist nach n-úsáideann ach $agent. Freagraíonn sé ríomhphost nua ó dhaoine a cheadaíonn tú, sa snáithe céanna, agus ní scríobhann sé chuig aon duine eile.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Roghnaigh an bosca poist ar féidir le gach duine ar an bhfreastalaí seo scríobh chuige. Ní fhaigheann gach duine freagraí ach ag a sheoladh féin.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Bosca poist amháin ar féidir le duine ar bith ar an bhfreastalaí seo scríobh chuige';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Ní ghlacann an freastalaí ríomhphoist leis an síniú isteach seo a thuilleadh. Cruthaigh pasfhocal aip nua agus cuir isteach arís é.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Socraigh bosca poist';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Athraigh bosca poist';
+
+  @override
+  String get remoteAgents => 'Gníomhairí cianda';
+
+  @override
+  String get a2aConnectAgent => 'Ceangail gníomhaire';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Níl aon ghníomhairí cianda fós. Ceangail gníomhaire a labhraíonn A2A agus féadfaidh do cheann obair a thabhairt dó.';
+
+  @override
+  String get a2aReachable => 'Inrochtana ag gníomhairí eile';
+
+  @override
+  String get a2aReachableOff =>
+      'As. Cas air é agus féadfaidh gníomhairí a tógadh in áit eile tascanna a thabhairt do cheann de do ghníomhairí thar phrótacal A2A, le heochair a thugann tú amach.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Téann tascanna chuig $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Úsáideann eochair';
+
+  @override
+  String get a2aTurnOn => 'Cas air';
+
+  @override
+  String get a2aTurnOff => 'Cas as';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Dícheangail $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Ní féidir le do ghníomhaire obair a thabhairt dó a thuilleadh, agus scriostar a eochair stóráilte.';
+
+  @override
+  String get a2aTurnOffTitle => 'Cas as rochtain A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Cailleann gníomhairí a úsáideann an eochair reatha rochtain láithreach.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Cuir eochair nua in áit?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Stopann an eochair reatha ag obair láithreach. Tabhair an ceann nua do gach gníomhaire ar chóir rochtain a choinneáil.';
+
+  @override
+  String get a2aNewKey => 'Eochair nua';
+
+  @override
+  String get a2aCopied => 'Cóipeáilte';
+
+  @override
+  String get a2aCardUrl => 'Cárta gníomhaire';
+
+  @override
+  String get a2aKeyOnce =>
+      'Cóipeáil an eochair anois: ní thaispeántar í ach an uair seo. Seolann an gníomhaire eile í mar chomhartha Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Eochair a chríochnaíonn le $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Gníomhaire a labhraíonn prótacal A2A. Ritheann sé in áit eile: ní fhágann ach an rud a sheolann do ghníomhaire chuige an freastalaí seo.';
+
+  @override
+  String get a2aAddress => 'Seoladh an ghníomhaire nó URL an chárta';
+
+  @override
+  String get a2aApiKeyOptional => 'Eochair API, má iarrann sé ceann';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name ceangailte';
+  }
+
+  @override
+  String get rooms => 'Seomraí';
+
+  @override
+  String get newRoom => 'Seomra nua';
+
+  @override
+  String get editRoom => 'Cuir an seomra in eagar';
+
+  @override
+  String get createRoom => 'Cruthaigh seomra';
+
+  @override
+  String get roomName => 'Ainm';
+
+  @override
+  String get roomNameHint => 'Roghnach: ainmnithe as a ghníomhairí murach sin';
+
+  @override
+  String get roomAgents => 'Gníomhairí sa seomra (dhá cheann ar a laghad)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Labhair le roinnt gníomhairí le chéile. Luaigh ceann le @ chun go bhfreagróidh sé; tugann na gníomhairí an seal dá chéile ar an mbealach céanna.';
+
+  @override
+  String get roomsEmpty =>
+      'Cuir roinnt gníomhairí in aon chomhrá amháin agus luaigh cé ba chóir a fhreagairt.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Teastaíonn dhá ghníomhaire ar a laghad ó sheomraí. Cuir gníomhaire eile leis ar dtús.';
+
+  @override
+  String get roomComposerHint =>
+      'Scríobh chuig an seomra. Clóscríobh @ chun an freagróir a roghnú';
+
+  @override
+  String roomReplying(Object? name) {
+    return 'Tá $name ag freagairt';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Scrios $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Scriostar an seomra agus a theachtaireachtaí. Fanann na gníomhairí agus a gcomhráite féin.';
+
+  @override
+  String get runKindAll => 'Gach rud';
+
+  @override
+  String get runKindMessages => 'Teachtaireachtaí';
+
+  @override
+  String get runKindAutomated => 'Uathoibríoch';
 }

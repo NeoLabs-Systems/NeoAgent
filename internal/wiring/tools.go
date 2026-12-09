@@ -87,8 +87,10 @@ type toolSources struct {
 	// no embedding provider answers.
 	Embed              func(ctx context.Context, text string) ([]float32, error)
 	SetRunDeviceTarget func(runID, target string)
-	Getenv             func(string) string
-	Version            string
+	// RemoteAgents backs the a2a_* tools.
+	RemoteAgents handlers.RemoteAgents
+	Getenv       func(string) string
+	Version      string
 }
 
 // buildToolBackend turns the domain services into the tool backend.
@@ -98,6 +100,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		getenv = os.Getenv
 	}
 	d := handlers.Deps{
+		RemoteAgents:       s.RemoteAgents,
 		Engine:             s.Engine,
 		DB:                 s.DB,
 		Tools:              s.Tools,
@@ -222,6 +225,10 @@ func (r toolRuntime) ExecuteCommand(ctx context.Context, userID int64, command s
 		opts.StdinInput = &s
 	}
 	return guestMap(r.m.ExecuteCLICommand(ctx, userKey(userID), command, o.DeviceTarget, opts))
+}
+
+func (r toolRuntime) Process(ctx context.Context, userID int64, deviceTarget string, req map[string]any) (dyn.Map, error) {
+	return guestMap(r.m.Process(ctx, userKey(userID), deviceTarget, req))
 }
 
 func (r toolRuntime) GuestHostAddress(int64, string) string { return r.m.GuestHostAddress() }
@@ -549,6 +556,10 @@ func (t toolMessaging) SupportsReactions(userID int64, agentID, platform string)
 
 func (t toolMessaging) SendReaction(ctx context.Context, userID int64, agentID, platform, chatID, messageID, emoji, runID string) error {
 	return t.m.SendReaction(ctx, userID, agentID, platform, chatID, messageID, emoji, runID)
+}
+
+func (t toolMessaging) Administer(ctx context.Context, userID int64, agentID, platform, action string, args dyn.Map) (any, error) {
+	return t.m.Administer(ctx, userID, agentID, platform, action, args)
 }
 
 func (t toolMessaging) PlatformStatus(ctx context.Context, userID int64, agentID, platform string) string {

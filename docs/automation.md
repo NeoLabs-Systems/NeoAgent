@@ -1,33 +1,33 @@
 ---
 title: Automation and triggers
 sidebar_label: Automation
-description: Run the agent unattended on schedules, account events, phone signals, other tasks, and signed webhooks.
+description: Run the agent unattended on schedules, account events, phone signals, other routines, and signed webhooks.
 ---
 
 # Automation and triggers
 
-**A task runs the same agent, tools and permissions as chat, started by a trigger instead of a message.**
+**A routine runs the same agent, tools and permissions as chat, started by a trigger instead of a message.**
 
-## 📝 Create a task
+## 📝 Create a routine
 
-1. Open **Tasks** and press **Add Task**.
-2. Enter a name and describe **What should the agent do?** Use **Get inspired** to fill in a starter task.
+1. Open **Routines** and press **Add Routine**.
+2. Enter a name and describe **What should the agent do?** Use **Get inspired** to fill in a starter routine.
 3. Choose the **Trigger type** and its schedule or event conditions.
-4. Choose **Result Delivery** and the **Assigned Agent**; the task uses that agent's memory and accounts. Model overrides and loop controls are under **Advanced settings**.
-5. Check **Enabled** before saving. Turn it off to keep the task without running it automatically. Required-field and save errors appear inside the dialog so you can correct them without losing your input.
+4. Choose **Result Delivery** and the **Assigned Agent**; the routine uses that agent's memory and accounts. Model overrides and loop controls are under **Advanced settings**.
+5. Check **Enabled** before saving. Turn it off to keep the routine without running it automatically. Required-field and save errors appear inside the dialog so you can correct them without losing your input.
 
-- **From chat.** Ask the agent for a reminder or a recurring check; it creates the task with its `create_task` tool.
-- **Starter ideas.** **Get inspired** fills in ready-made tasks such as Morning briefing, Hourly inbox check and Weekly review.
-- **Run Now.** Any task can be started by hand from its card.
+- **From chat.** Ask the agent for a reminder or a recurring check; it creates the routine with its `create_task` tool.
+- **Starter ideas.** **Get inspired** fills in ready-made routines such as Morning briefing, Hourly inbox check and Weekly review.
+- **Run Now.** Any routine can be started by hand from its card.
 
 ## ⚙️ How triggers fire
 
 - **Code checks, the model runs.** Each trigger tests its condition in server code; a model run starts only when it fires.
 - **Polling triggers** query the connected account every 1 to 15 minutes; World News every 30 by default.
-- **Event triggers** (messaging, MCP, phone, wearable, other tasks) fire as soon as the event arrives.
-- **Baseline first.** Items that existed when the task was created never fire.
+- **Event triggers** (messaging, MCP, phone, wearable, other routines) fire as soon as the event arrives.
+- **Baseline first.** Items that existed when the routine was created never fire.
 - **No duplicates.** Every event carries a fingerprint, so the same email, row or reading fires once.
-- **One run at a time.** A task that is still running makes new events wait their turn.
+- **One run at a time.** A routine that is still running makes new events wait their turn.
 
 ## 🗂️ Trigger types {#trigger-types}
 
@@ -37,7 +37,7 @@ The server registers 42 trigger types in `server/services/tasks/adapters/index.j
 | --- | --- | --- | --- |
 | **On demand and time** | `manual` | You press **Run Now** | Nothing |
 | | `schedule` | A cron slot or a one-time date arrives | Nothing |
-| | `webhook` | A signed request reaches the task's [webhook URL](#webhooks) | Nothing (API only, not in the picker) |
+| | `webhook` | A signed request reaches the routine's [webhook URL](#webhooks) | Nothing (API only, not in the picker) |
 | **Email** | `gmail_message_received` | A new Gmail message matches an optional search query or unread filter | Google Workspace |
 | | `outlook_email_received` | A new Outlook email matches an optional folder, search or unread filter | Microsoft 365 |
 | **Messaging** | `slack_message_received` | A message lands in a Slack channel, optionally from one sender | Slack integration |
@@ -76,10 +76,10 @@ The server registers 42 trigger types in `server/services/tasks/adapters/index.j
 | | `geofence_event` | Your phone enters or leaves a place (radius 50 m to 50 km, default 200 m) | Android app, **Location triggers** on |
 | | `health_metric_recorded` | A phone health sync contains a matching metric, optionally above or below a value | Android app with Health Connect |
 | | `wearable_connection_changed` | The wearable connects or disconnects | ESP32-S3 wearable |
-| **Tasks** | `task_run_finished` | Another task finishes with any outcome, success or failure | Another task |
+| **Routines** | `task_run_finished` | Another routine finishes with any outcome, success or failure | Another routine |
 
-:::note Chained tasks
-`task_run_finished` chains stop after three linked runs, so tasks that trigger each other cannot loop forever.
+:::note Chained routines
+`task_run_finished` chains stop after three linked runs, so routines that trigger each other cannot loop forever.
 :::
 
 ## ⏰ Schedules
@@ -88,7 +88,7 @@ The server registers 42 trigger types in `server/services/tasks/adapters/index.j
 - **Once.** Choose **Once** and set **Run At**.
 - **Cron.** Five fields, `minute hour day-of-month month day-of-week`. Seconds are not supported.
 - **Your time zone.** Cron slots and dates without an offset use the account **Time zone** under **Settings › General**.
-- **Finish at the scheduled time.** Starts early by the task's measured average run time, so the result lands on time.
+- **Finish at the scheduled time.** Starts early by the routine's measured average run time, so the result lands on time.
 - **Missed slots are skipped.** A recurring run that cannot start within 90 seconds of its slot waits for the next one.
 
 | Expression | Runs |
@@ -122,7 +122,7 @@ when no reply is needed.
 
 ## 🔗 Webhooks {#webhooks}
 
-The `webhook` trigger is API-only: create the task by asking the agent, or with `POST /api/tasks`.
+The `webhook` trigger is API-only: create the routine by asking the agent, or with `POST /api/tasks`.
 
 1. Get the signing secret while signed in: `POST /api/task-webhooks/<taskId>/rotate`. It is shown once.
 2. Send each event to `POST /api/task-webhooks/<taskId>/deliver` with the headers below.
@@ -152,13 +152,13 @@ curl -X POST "$PUBLIC_URL/api/task-webhooks/$TASK_ID/deliver" \
 ## 📊 Runs and pausing
 
 - **Runs.** Every execution appears in **Runs** with its trigger, steps, tool calls, final response and errors.
-- **Pause task loop.** The switch under **Loop execution** skips the task before it calls the model.
-- **No run caps.** Tasks have no daily run or token limit; pause or disable a task to stop it.
-- **API flag.** `loopPaused: true` in the task config is the same switch; legacy `loopBudget.paused` still works.
+- **Pause routine loop.** The switch under **Loop execution** skips the routine before it calls the model.
+- **No run caps.** Routines have no daily run or token limit; pause or disable a routine to stop it.
+- **API flag.** `loopPaused: true` in the routine config is the same switch; legacy `loopBudget.paused` still works.
 
 ## 🔒 Safety
 
-- **Start read-only.** Connect integration accounts as **Read Only** until a task must write.
+- **Start read-only.** Connect integration accounts as **Read Only** until a routine must write.
 - **Keep approvals on.** Leave shell, file write, Android and desktop categories on approval for unattended work.
 - **Approvals need you present.** An unanswered prompt blocks the call after 30 seconds.
 - **No secrets in instructions.** Use the [credential broker](security-boundaries.md) instead.

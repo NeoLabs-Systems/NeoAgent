@@ -14,6 +14,9 @@ import (
 type formattingProfile struct {
 	maxMessageLength int
 	markdownDocument bool
+	// wholeMessage keeps a reply in one message: on email each part would be
+	// a separate mail.
+	wholeMessage bool
 	// keepTokens matches <...> tokens the platform renders (Discord mentions,
 	// emoji, timestamps) that raw-HTML stripping must leave alone.
 	keepTokens    *regexp.Regexp
@@ -32,6 +35,9 @@ var platformFormatting = map[string]formattingProfile{
 	}},
 	// A GitHub comment is a rendered Markdown document, not a chat bubble.
 	"github": {markdownDocument: true},
+	"email": {wholeMessage: true, extraGuidance: []string{
+		"This reply is sent as a plain-text email in the thread the person wrote in. Markdown is not rendered: write paragraphs and simple dashes for lists, and bare URLs.",
+	}},
 }
 
 func formattingProfileFor(platform string) formattingProfile {
@@ -305,7 +311,7 @@ func SplitOutgoingMessage(platform string, content any) []string {
 	if normalized == "" {
 		return nil
 	}
-	if formattingProfileFor(platform).markdownDocument {
+	if profile := formattingProfileFor(platform); profile.markdownDocument || profile.wholeMessage {
 		return []string{normalized}
 	}
 	var chunks []string

@@ -109,7 +109,7 @@ func TestChatChoiceIsAPollAnsweredByVote(t *testing.T) {
 	ctx := context.Background()
 	ask := chatAsk(t, tableQuestion)
 	var err error
-	ask.Surface, err = a2ui.ChoiceQuestion("Which table?", []string{"Window", "Bar"})
+	ask.Surface, err = a2ui.Choices{Question: "Which table?", Options: []string{"Window", "Bar"}}.Surface()
 	if err != nil {
 		t.Fatal(err)
 	}

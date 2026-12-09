@@ -65,6 +65,8 @@ String messagingScopePickerLabel(String scope) {
   switch (scope) {
     case 'phone_number':
       return appStrings.phoneNumber;
+    case 'email':
+      return appStrings.email;
     case 'server':
       return appStrings.server;
     case 'channel':

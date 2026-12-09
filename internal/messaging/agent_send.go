@@ -182,15 +182,35 @@ func (m *Manager) OwnerDestination(ctx context.Context, userID int64, agentID, p
 }
 
 func (m *Manager) reactor(ctx context.Context, userID int64, agentID, platform string) (Reactor, string) {
+	p, agentID := m.agentPlatform(ctx, userID, agentID, platform)
+	r, _ := p.(Reactor)
+	return r, agentID
+}
+
+// agentPlatform is the agent's own connection to a platform, nil when it has none.
+func (m *Manager) agentPlatform(ctx context.Context, userID int64, agentID, platform string) (Platform, string) {
 	agentID = m.resolveAgent(ctx, userID, agentID)
 	m.mu.Lock()
 	mc := m.conns[connKey{userID: userID, agentID: agentID, platform: platform}]
 	m.mu.Unlock()
-	if mc == nil || mc.platform == nil {
+	if mc == nil {
 		return nil, agentID
 	}
-	r, _ := mc.platform.(Reactor)
-	return r, agentID
+	return mc.platform, agentID
+}
+
+// Administer runs a management action on the agent's own account of a
+// platform (Administrator).
+func (m *Manager) Administer(ctx context.Context, userID int64, agentID, platform, action string, args map[string]any) (any, error) {
+	p, _ := m.agentPlatform(ctx, userID, agentID, platform)
+	if p == nil {
+		return nil, fmt.Errorf("%s is not connected for this agent; connect it under Messaging first", platform)
+	}
+	admin, ok := p.(Administrator)
+	if !ok {
+		return nil, fmt.Errorf("%s has no management actions", platform)
+	}
+	return admin.Administer(ctx, action, args)
 }
 
 // SupportsReactions reports whether the platform can put an emoji on a message.

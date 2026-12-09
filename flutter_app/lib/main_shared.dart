@@ -474,6 +474,7 @@ class _RunStatusPanel extends StatelessWidget {
     required this.tools,
     this.activeDeviceLabel,
     this.onOpenDevices,
+    this.runTree,
   });
 
   static const double _timelineViewportHeight = 188;
@@ -482,6 +483,9 @@ class _RunStatusPanel extends StatelessWidget {
   final List<ToolEventItem> tools;
   final String? activeDeviceLabel;
   final VoidCallback? onOpenDevices;
+
+  /// The runs this run started, shown under its timeline.
+  final Widget? runTree;
 
   @override
   Widget build(BuildContext context) {
@@ -634,6 +638,7 @@ class _RunStatusPanel extends StatelessWidget {
                 appStrings.waitingForTaskEvents,
                 style: TextStyle(color: _textSecondary),
               ),
+            ?runTree,
           ],
         ),
       ),
@@ -1566,8 +1571,9 @@ class _ChatBubble extends StatelessWidget {
         : const <SharedChatAttachment>[];
 
     if (entry.typing) {
-      return const _TypingIndicatorBubble();
+      return _TypingIndicatorBubble(speaker: entry.roomSpeaker);
     }
+    final roomSpeaker = isUser ? null : entry.roomSpeaker;
     final appLinks = !isUser && linkController != null
         ? _appLinksIn(entry.content)
         : const <AppLink>[];
@@ -1581,7 +1587,10 @@ class _ChatBubble extends StatelessWidget {
             : MainAxisAlignment.start,
         children: <Widget>[
           if (!isUser) ...<Widget>[
-            _MessageAvatar(assistant: true, liveController: liveController),
+            if (roomSpeaker != null)
+              _ToolLetterBadge(name: roomSpeaker, size: 34)
+            else
+              _MessageAvatar(assistant: true, liveController: liveController),
             const SizedBox(width: 12),
           ],
           Flexible(
@@ -1628,6 +1637,7 @@ class _ChatBubble extends StatelessWidget {
                       ? CrossAxisAlignment.end
                       : CrossAxisAlignment.start,
                   children: <Widget>[
+                    if (roomSpeaker != null) _RoomSpeakerName(roomSpeaker),
                     if (!isUser && entry.agentTask != null)
                       _AgentTaskHeader(task: entry.agentTask!),
                     if (!isUser && entry.platformTag != null)
@@ -3752,6 +3762,8 @@ String _normalizeSuggestedWhitelistEntry(String platform, String entry) {
   switch (platform) {
     case 'whatsapp':
       return trimmed.replaceAll(RegExp(r'[^0-9]'), '');
+    case 'email':
+      return trimmed.toLowerCase();
     case 'discord':
     case 'telegram':
       return trimmed.replaceAll(

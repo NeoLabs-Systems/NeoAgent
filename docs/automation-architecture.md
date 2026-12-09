@@ -6,7 +6,7 @@ description: How agents, tasks, and runs share scope, and how the trigger regist
 
 # Agents, automation, and triggers
 
-**A task stores a prompt, a trigger and a delivery target; when the trigger fires, the task's agent runs like it would for a chat message.**
+**A task stores a prompt, a trigger and a delivery target; when the trigger fires, the task's agent runs like it would for a chat message.** The app and the user docs call tasks **Routines**; the API, database and tools keep the `task` name.
 
 ## Agents
 

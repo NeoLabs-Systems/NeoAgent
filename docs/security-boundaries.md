@@ -16,7 +16,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 
 | Category | Tools | Default |
 | --- | --- | --- |
-| Shell Commands | `execute_command` | Ask me |
+| Shell Commands | `execute_command`, `execute_code`, `process_manage` typing into a process | Ask me |
 | File Writes | `write_file`, `edit_file`, `replace_file_range` | Ask me |
 | Android Control | `android_shell`, `android_install_apk`, `android_open_intent`, `android_open_app` | Ask me |
 | Desktop Control | `desktop_click`, `desktop_type`, `desktop_press_key`, `desktop_drag`, `desktop_launch_app`, `desktop_observe` | Ask me |
@@ -24,6 +24,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 | Credential Use | `credential_fill_browser`, `credential_http_request` | Ask me |
 | Network Write Requests | `http_request` with any method except GET, HEAD or OPTIONS | Ask me |
 | Call User | `call_user` | Ask me |
+| Chat Moderation | `discord_admin` deleting messages, channels or roles, changing members’ roles, timeouts, kicks and bans | Ask me |
 | Skill Changes | `create_skill`, `update_skill`, `delete_skill` | Block |
 | External & MCP Tools | Integration tools, MCP tools and any other tool not built into NeoAgent | Ask me |
 
@@ -60,7 +61,7 @@ Server code tracks who each run acts for and what it has read, so a persuaded mo
 
 | Run started from | Acts for |
 | --- | --- |
-| The app, CLI, voice, wearable, your own tasks, your WhatsApp self-chat, a DM from an approved sender | You |
+| The app (group rooms included), CLI, an editor over ACP, voice, wearable, your own tasks, your WhatsApp self-chat, a DM from an approved sender | You |
 | A group chat, or a DM let in by an **Anyone** policy | Someone else |
 | A GitHub mention thread | The public, limited to a fixed tool list |
 
@@ -71,7 +72,7 @@ Server code tracks who each run acts for and what it has read, so a persuaded mo
 
 ### What it has read
 
-A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, or an event-triggered task's payload), and then asks you before it:
+A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, an event-triggered task's payload, a task another agent sent over A2A, or a group-room turn that reads another agent's reply), and then asks you before it:
 
 | Call | Why |
 | --- | --- |

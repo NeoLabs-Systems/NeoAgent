@@ -394,7 +394,7 @@ class AppL10nEl extends AppL10n {
   String get addSomeoneOrAGroup => 'Προσθέστε κάποιον ή μια ομάδα';
 
   @override
-  String get addTask => 'Προσθήκη Εργασίας';
+  String get addTask => 'Προσθήκη ρουτίνας';
 
   @override
   String get addTests => 'Προσθέστε τεστ';
@@ -1968,7 +1968,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Επιλέξτε πώς θα ξεκινήσει αυτή η εργασία. Το Manual εκτελείται μόνο στο Run Now. Το χρονοδιάγραμμα βασίζεται στον χρόνο. Η ενσωμάτωση ενεργοποιεί πυρκαγιά από συνδεδεμένες επίσημες εφαρμογές.';
+      'Επιλέξτε πώς θα ξεκινά αυτή η ρουτίνα. Η χειροκίνητη εκτελείται μόνο με την Εκτέλεση τώρα. Το χρονοδιάγραμμα βασίζεται στον χρόνο. Τα εναύσματα ενσωμάτωσης ενεργοποιούνται από συνδεδεμένες επίσημες εφαρμογές.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2613,10 +2613,6 @@ class AppL10nEl extends AppL10n {
       'δημιουργήστε έναν κωδικό πρόσβασης ή συνδέστε έναν άλλο πάροχο προτού καταργήσετε αυτήν τη μέθοδο σύνδεσης';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Δημιουργήστε μια εργασία ενώ είναι επιλεγμένος αυτός ο πράκτορας.';
-
-  @override
   String get createLink => 'Δημιουργία συνδέσμου';
 
   @override
@@ -2853,7 +2849,7 @@ class AppL10nEl extends AppL10n {
   String get deleteSkill => 'Διαγραφή δεξιότητας;';
 
   @override
-  String get deleteTask => 'Διαγραφή εργασίας;';
+  String get deleteTask => 'Διαγραφή ρουτίνας;';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3102,7 +3098,7 @@ class AppL10nEl extends AppL10n {
   String get editMcpServer => 'Επεξεργασία διακομιστή MCP';
 
   @override
-  String get editTask => 'Επεξεργασία εργασίας';
+  String get editTask => 'Επεξεργασία ρουτίνας';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5378,11 +5374,6 @@ class AppL10nEl extends AppL10n {
   String get noSummaryAvailable => 'Δεν υπάρχει διαθέσιμη περίληψη.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Δεν υπάρχουν εργασίες για το $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Κανένα εργαλείο δεν ταιριάζει με το \"$arg1\".';
   }
@@ -5683,7 +5674,7 @@ class AppL10nEl extends AppL10n {
   String get orAnswerInYourOwnWords => 'Ή απαντήστε με δικά σας λόγια';
 
   @override
-  String get orBuildYourOwnTask => 'Ή φτιάξτε τη δική σας εργασία';
+  String get orBuildYourOwnTask => 'Ή φτιάξτε τη δική σας ρουτίνα';
 
   @override
   String get orContinueWith => 'ή συνεχίστε με';
@@ -5797,7 +5788,7 @@ class AppL10nEl extends AppL10n {
   String get pauseLiveUpdates => 'Παύση ζωντανών ενημερώσεων';
 
   @override
-  String get pauseTaskLoop => 'Παύση βρόχου εργασιών';
+  String get pauseTaskLoop => 'Παύση βρόχου ρουτινών';
 
   @override
   String get paused => 'Σε παύση';
@@ -5872,7 +5863,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Επιλέξτε ένα για να συμπληρώσετε την εργασία. Μπορείτε να τροποποιήσετε τα πάντα μετά.';
+      'Επιλέξτε ένα για να συμπληρώσετε τη ρουτίνα. Μπορείτε να τροποποιήσετε τα πάντα μετά.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Συνεχίζει από εκεί που σταματήσατε';
@@ -5904,7 +5895,7 @@ class AppL10nEl extends AppL10n {
   String get pleaseEnterAPrompt => 'Εισαγάγετε μια προτροπή.';
 
   @override
-  String get pleaseEnterATaskName => 'Εισαγάγετε ένα όνομα εργασίας.';
+  String get pleaseEnterATaskName => 'Εισαγάγετε ένα όνομα ρουτίνας.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5912,7 +5903,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Εισαγάγετε πότε πρέπει να εκτελεστεί η εργασία.';
+      'Εισαγάγετε πότε πρέπει να εκτελεστεί η ρουτίνα.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6882,6 +6873,13 @@ class AppL10nEl extends AppL10n {
       'Αποστολή αιτημάτων POST / PUT / DELETE σε εξωτερικά API.';
 
   @override
+  String get chatModerationCategory => 'Εποπτεία συνομιλιών';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Διαγραφή μηνυμάτων, καναλιών και ρόλων, αλλαγή ρόλων μελών και προσωρινή σίγαση, αποβολή ή αποκλεισμός ατόμων στους διακομιστές Discord σου.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Στείλτε αυτόν τον σύνδεσμο μόνο στο άτομο για το οποίο προορίζεται. Εμφανίζεται μία φορά. ';
 
@@ -7172,7 +7170,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Παραλείψτε αυτήν την εργασία πριν καλέσετε το μοντέλο.';
+      'Παραλείψτε αυτήν τη ρουτίνα πριν καλέσει το μοντέλο.';
 
   @override
   String get slackMessageReceived => 'Λήφθηκε χαλαρό μήνυμα';
@@ -7327,7 +7325,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get startWithARecommendedTask =>
-      'Ξεκινήστε με μια προτεινόμενη εργασία';
+      'Ξεκινήστε με μια προτεινόμενη ρουτίνα';
 
   @override
   String get startingAndroid => 'Εκκίνηση Android';
@@ -7432,10 +7430,10 @@ class AppL10nEl extends AppL10n {
   String get subAgent => 'Υποπράκτορας';
 
   @override
-  String get subagentUpdate => 'Ενημέρωση Subagent';
+  String get subAgents => 'Υποπράκτορες';
 
   @override
-  String get subagentUpdate2 => 'Ενημέρωση Subagent.';
+  String get subagentUpdate => 'Ενημέρωση Subagent';
 
   @override
   String get successRate => 'Ποσοστό επιτυχίας';
@@ -7481,11 +7479,11 @@ class AppL10nEl extends AppL10n {
   String get tagsOnly => 'Μόνο ετικέτες';
 
   @override
-  String get tasks => 'Καθήκοντα';
+  String get tasks => 'Ρουτίνες';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Οι εργασίες εκτελούνται μόνες τους και σας στέλνουν μήνυμα με το ';
+      'Οι ρουτίνες εκτελούνται μόνες τους και σας στέλνουν μήνυμα με το ';
 
   @override
   String get teach => 'Διδάξτε';
@@ -7563,7 +7561,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Ο πράκτορας διαβάζει τις ώρες που αναφέρετε και εκτελεί προγραμματισμένες εργασίες σε αυτήν τη ζώνη ώρας.';
+      'Ο πράκτορας διαβάζει τις ώρες που αναφέρετε και εκτελεί προγραμματισμένες ρουτίνες σε αυτήν τη ζώνη ώρας.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -8017,11 +8015,11 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Αυτή η εργασία δεν έχει ολοκληρωθεί ακόμα, επομένως ξεκινά ακόμα στο ';
+      'Αυτή η ρουτίνα δεν έχει ακόμη ολοκληρωμένη εκτέλεση, επομένως ξεκινά ακόμα στο ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Αυτή η εργασία θα εκτελεστεί μόνο όταν πατήσετε Εκτέλεση τώρα.';
+      'Αυτή η ρουτίνα θα εκτελεστεί μόνο όταν πατήσετε Εκτέλεση τώρα.';
 
   @override
   String get thisWeek => 'Αυτή την εβδομάδα';
@@ -9017,7 +9015,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Η τοποθεσία σας δεν παρακολουθείται ποτέ συνεχώς ούτε αποθηκεύεται στους διακομιστές μας. Το χρησιμοποιούμε μόνο τοπικά για να ελέγξουμε τις ενεργές εργασίες σας.';
+      'Η τοποθεσία σας δεν παρακολουθείται ποτέ συνεχώς ούτε αποθηκεύεται στους διακομιστές μας. Τη χρησιμοποιούμε μόνο τοπικά για να ελέγξουμε τις ενεργές ρουτίνες σας.';
 
   @override
   String get yourManager => 'ο διευθυντής σας';
@@ -9343,7 +9341,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Οι εργασίες που έχουν δημιουργηθεί με AI και οι απροσδιόριστες εργασίες χρησιμοποιούν την τρέχουσα προεπιλογή.';
+      'Οι ρουτίνες που δημιουργήθηκαν με AI και οι απροσδιόριστες ρουτίνες χρησιμοποιούν την τρέχουσα προεπιλογή.';
 
   @override
   String get waitingForRunEvents => 'Αναμονή για τρέχοντα συμβάντα...';
@@ -9384,7 +9382,7 @@ class AppL10nEl extends AppL10n {
   String get inProgress => 'Σε εξέλιξη';
 
   @override
-  String get taskTrigger => 'Έναρξη εργασίας';
+  String get taskTrigger => 'Έναυσμα ρουτίνας';
 
   @override
   String get bearerToken => 'Κουπόνι φορέα';
@@ -10085,7 +10083,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Χρησιμοποιείται κάθε φορά που μια συνομιλία ή μια εργασία δεν επιλέγει το δικό της μοντέλο.';
+      'Χρησιμοποιείται κάθε φορά που μια συνομιλία ή μια ρουτίνα δεν επιλέγει το δικό της μοντέλο.';
 
   @override
   String get settingsModelPool => 'Μοντέλο πισίνας';
@@ -10213,14 +10211,14 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Σήματα στέλνει αυτό το τηλέφωνο στους αντιπροσώπους σας, ώστε οι εργασίες να μπορούν να αντιδράσουν σε αυτούς.';
+      'Σήματα που στέλνει αυτό το τηλέφωνο στους πράκτορές σας, ώστε οι ρουτίνες να μπορούν να αντιδρούν σε αυτά.';
 
   @override
   String get settingsLocationTriggers => 'Ενεργοποιητές τοποθεσίας';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Ελέγχει την κατά προσέγγιση τοποθεσία σας κάθε λίγα λεπτά σε σχέση με τα μέρη που παρακολουθούν οι εργασίες σας.';
+      'Ελέγχει την κατά προσέγγιση τοποθεσία σας κάθε λίγα λεπτά σε σχέση με τα μέρη που παρακολουθούν οι ρουτίνες σας.';
 
   @override
   String get settingsNotificationTriggers => 'Ενεργοποιήσεις ειδοποιήσεων';
@@ -10452,7 +10450,7 @@ class AppL10nEl extends AppL10n {
   String get triggerSectionDevices => 'Συσκευές και μέρη';
 
   @override
-  String get triggerSectionTasks => 'Καθήκοντα';
+  String get triggerSectionTasks => 'Ρουτίνες';
 
   @override
   String get messagingMemberJoined => 'Έγινε μέλος';
@@ -10654,11 +10652,11 @@ class AppL10nEl extends AppL10n {
       'Εκτελέστε όταν το wearable σας συνδεθεί ή αποσυνδεθεί.';
 
   @override
-  String get taskRunFinished => 'Μια άλλη εργασία ολοκληρώθηκε';
+  String get taskRunFinished => 'Μια άλλη ρουτίνα ολοκληρώθηκε';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Εκτέλεση μετά την ολοκλήρωση, την επιτυχία ή την αποτυχία μιας άλλης εργασίας.';
+      'Εκτέλεση μετά την ολοκλήρωση, την επιτυχία ή την αποτυχία μιας άλλης ρουτίνας.';
 
   @override
   String get appPackageOptional => 'Πακέτο εφαρμογής (προαιρετικό)';
@@ -10824,7 +10822,7 @@ class AppL10nEl extends AppL10n {
   String get wearableDisconnects => 'Αποσυνδέεται';
 
   @override
-  String get sourceTask => 'Μετά την εργασία';
+  String get sourceTask => 'Μετά τη ρουτίνα';
 
   @override
   String get taskOutcome => 'Αποτέλεσμα';
@@ -11229,7 +11227,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Ποιες λειτουργίες έχετε ρυθμίσει, όπως εργασίες, skills και ενσωματώσεις';
+      'Ποιες λειτουργίες έχετε ρυθμίσει, όπως ρουτίνες, skills και ενσωματώσεις';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11368,7 +11366,7 @@ class AppL10nEl extends AppL10n {
   String get sharedUsageFeatureAgents => 'Περισσότεροι από ένας πράκτορες';
 
   @override
-  String get sharedUsageFeatureTasks => 'Προγραμματισμένες εργασίες';
+  String get sharedUsageFeatureTasks => 'Ρουτίνες';
 
   @override
   String get sharedUsageFeatureSkills => 'Skills';
@@ -11783,7 +11781,7 @@ class AppL10nEl extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11851,8 +11849,8 @@ class AppL10nEl extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12332,7 +12330,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12372,7 +12370,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13568,4 +13566,178 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Δικό του γραμματοκιβώτιο· οι απαντήσεις μένουν στο νήμα';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Επιλέξτε ένα γραμματοκιβώτιο που χρησιμοποιεί μόνο ο/η $agent. Απαντά σε νέα μηνύματα από άτομα που επιτρέπετε, στο ίδιο νήμα, και δεν γράφει σε κανέναν άλλο.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Επιλέξτε το γραμματοκιβώτιο στο οποίο μπορεί να γράψει οποιοσδήποτε σε αυτόν τον διακομιστή. Ο καθένας λαμβάνει απαντήσεις μόνο στη δική του διεύθυνση.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Ένα γραμματοκιβώτιο στο οποίο μπορεί να γράψει οποιοσδήποτε σε αυτόν τον διακομιστή';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Ο διακομιστής αλληλογραφίας δεν δέχεται πλέον αυτή τη σύνδεση. Δημιουργήστε νέο κωδικό εφαρμογής και εισαγάγετέ τον ξανά.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Ρύθμιση γραμματοκιβωτίου';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Αλλαγή γραμματοκιβωτίου';
+
+  @override
+  String get remoteAgents => 'Απομακρυσμένοι πράκτορες';
+
+  @override
+  String get a2aConnectAgent => 'Σύνδεση πράκτορα';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Δεν υπάρχουν ακόμη απομακρυσμένοι πράκτορες. Συνδέστε έναν πράκτορα που υποστηρίζει A2A και ο δικός σας θα μπορεί να του αναθέτει εργασίες.';
+
+  @override
+  String get a2aReachable => 'Προσβάσιμος από άλλους πράκτορες';
+
+  @override
+  String get a2aReachableOff =>
+      'Ανενεργό. Ενεργοποιήστε το και πράκτορες από αλλού θα μπορούν να αναθέτουν εργασίες σε έναν από τους πράκτορές σας μέσω του πρωτοκόλλου A2A, με κλειδί που δίνετε εσείς.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Οι εργασίες πηγαίνουν στον $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Χρησιμοποιεί κλειδί';
+
+  @override
+  String get a2aTurnOn => 'Ενεργοποίηση';
+
+  @override
+  String get a2aTurnOff => 'Απενεργοποίηση';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Αποσύνδεση του $name;';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Ο πράκτοράς σας δεν θα μπορεί πλέον να του αναθέτει εργασίες και το αποθηκευμένο κλειδί του διαγράφεται.';
+
+  @override
+  String get a2aTurnOffTitle => 'Απενεργοποίηση πρόσβασης A2A;';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Οι πράκτορες που χρησιμοποιούν το τρέχον κλειδί χάνουν αμέσως την πρόσβαση.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Αντικατάσταση του κλειδιού;';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Το τρέχον κλειδί παύει αμέσως να λειτουργεί. Δώστε το νέο σε κάθε πράκτορα που πρέπει να διατηρήσει πρόσβαση.';
+
+  @override
+  String get a2aNewKey => 'Νέο κλειδί';
+
+  @override
+  String get a2aCopied => 'Αντιγράφηκε';
+
+  @override
+  String get a2aCardUrl => 'Κάρτα πράκτορα';
+
+  @override
+  String get a2aKeyOnce =>
+      'Αντιγράψτε το κλειδί τώρα: εμφανίζεται μόνο αυτή τη φορά. Ο άλλος πράκτορας το στέλνει ως Bearer token.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Κλειδί που λήγει σε $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Ένας πράκτορας που υποστηρίζει το πρωτόκολλο A2A. Εκτελείται αλλού: μόνο ό,τι του στέλνει ο πράκτοράς σας φεύγει από αυτόν τον διακομιστή.';
+
+  @override
+  String get a2aAddress => 'Διεύθυνση πράκτορα ή URL κάρτας';
+
+  @override
+  String get a2aApiKeyOptional => 'Κλειδί API, αν ζητείται';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return 'Ο $name συνδέθηκε';
+  }
+
+  @override
+  String get rooms => 'Αίθουσες';
+
+  @override
+  String get newRoom => 'Νέα αίθουσα';
+
+  @override
+  String get editRoom => 'Επεξεργασία αίθουσας';
+
+  @override
+  String get createRoom => 'Δημιουργία αίθουσας';
+
+  @override
+  String get roomName => 'Όνομα';
+
+  @override
+  String get roomNameHint => 'Προαιρετικό: αλλιώς με τα ονόματα των πρακτόρων';
+
+  @override
+  String get roomAgents => 'Πράκτορες στην αίθουσα (τουλάχιστον δύο)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Μιλήστε με πολλούς πράκτορες μαζί. Αναφέρετε έναν με @ για να απαντήσει· οι πράκτορες δίνουν τον λόγο ο ένας στον άλλο με τον ίδιο τρόπο.';
+
+  @override
+  String get roomsEmpty =>
+      'Βάλτε πολλούς πράκτορες σε μία συνομιλία και αναφέρετε ποιος θα απαντήσει.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Οι αίθουσες χρειάζονται τουλάχιστον δύο πράκτορες. Προσθέστε πρώτα άλλον έναν.';
+
+  @override
+  String get roomComposerHint =>
+      'Γράψτε στην αίθουσα. Πληκτρολογήστε @ για να διαλέξετε ποιος απαντά';
+
+  @override
+  String roomReplying(Object? name) {
+    return 'Ο $name απαντά';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Διαγραφή του $title;';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Η αίθουσα και τα μηνύματά της διαγράφονται. Οι πράκτορες και οι δικές τους συνομιλίες μένουν.';
+
+  @override
+  String get runKindAll => 'Όλα';
+
+  @override
+  String get runKindMessages => 'Μηνύματα';
+
+  @override
+  String get runKindAutomated => 'Αυτόματα';
 }

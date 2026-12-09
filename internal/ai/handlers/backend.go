@@ -16,11 +16,14 @@ import (
 
 // call is one tool call on its way through the handlers.
 type call struct {
-	b      *Backend
-	run    *Run
-	name   string
-	args   dyn.Map
-	stepID string
+	b *Backend
+	// session is the model loop the call came from; nil for a call made
+	// outside one (ExecuteFor).
+	session *ai.Session
+	run     *Run
+	name    string
+	args    dyn.Map
+	stepID  string
 }
 
 type handler func(ctx context.Context, c *call) (any, error)
@@ -47,7 +50,7 @@ func New(d Deps) *Backend {
 	for _, group := range []map[string]handler{
 		shellHandlers, browserHandlers, deviceHandlers(), webHandlers, sharingHandlers,
 		memoryHandlers, messagingHandlers, fileHandlers, codingHandlers, skillHandlers,
-		controlHandlers, agentHandlers, taskHandlers, mcpHandlers, mediaHandlers, dataHandlers,
+		controlHandlers, agentHandlers, taskHandlers, mcpHandlers, mediaHandlers, dataHandlers, remoteAgentHandlers,
 	} {
 		for name, h := range group {
 			b.handlers[name] = h
@@ -113,7 +116,7 @@ func (b *Backend) Execute(ctx context.Context, s *ai.Session, aiCall ai.Call, st
 	if args == nil {
 		args = dyn.Map{}
 	}
-	result, err := b.execute(ctx, run, aiCall.Name, args, stepID, b.fileArgs(s, aiCall.Name))
+	result, err := b.execute(ctx, s, run, aiCall.Name, args, stepID, b.fileArgs(s, aiCall.Name))
 	if err != nil {
 		return nil, err
 	}
@@ -148,7 +151,7 @@ func (b *Backend) ExecuteFor(ctx context.Context, run *Run, name string, args dy
 	if args == nil {
 		args = dyn.Map{}
 	}
-	result, err := b.execute(ctx, run, name, args, stepID, b.fileArgs(nil, name))
+	result, err := b.execute(ctx, nil, run, name, args, stepID, b.fileArgs(nil, name))
 	if err != nil {
 		return nil, err
 	}
@@ -252,7 +255,7 @@ func attachDeviceInfo(result any, info *DeviceInfo) any {
 	}
 }
 
-func (b *Backend) execute(ctx context.Context, run *Run, name string, args dyn.Map, stepID string, fileArgs []string) (any, error) {
+func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name string, args dyn.Map, stepID string, fileArgs []string) (any, error) {
 	if run.Public != nil {
 		if refusal := publicRefusal(run.Public, name, args); refusal != "" {
 			return dyn.Map{"error": refusal}, nil
@@ -293,7 +296,7 @@ func (b *Backend) execute(ctx context.Context, run *Run, name string, args dyn.M
 		}
 		args = staged
 	}
-	c := &call{b: b, run: &runCopy, name: name, args: args, stepID: stepID}
+	c := &call{b: b, session: s, run: &runCopy, name: name, args: args, stepID: stepID}
 	if err := b.acquireComputerControl(c); err != nil {
 		return nil, err
 	}

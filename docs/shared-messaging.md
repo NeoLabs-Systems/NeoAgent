@@ -1,12 +1,12 @@
 ---
 title: Shared messaging accounts
 sidebar_label: Shared messaging accounts
-description: Give everyone on a NeoAgent server one Telegram bot or WhatsApp number to reach their own agent, and what keeps them apart.
+description: Give everyone on a NeoAgent server one Telegram bot, WhatsApp number or mailbox to reach their own agent, and what keeps them apart.
 ---
 
 # Shared messaging accounts
 
-**An admin connects one Telegram bot or WhatsApp number; each person links their own identity to it and reaches only their own agent.**
+**An admin connects one Telegram bot, WhatsApp number or mailbox; each person links their own identity to it and reaches only their own agent.**
 
 Nothing here is needed on a single-person install. Until an admin sets up a shared account, nobody sees any of this and **Settings › Platforms** works as it always has. Existing connections are not touched.
 
@@ -16,13 +16,14 @@ Nothing here is needed on a single-person install. Until an admin sets up a shar
 | --- | --- | --- | --- |
 | Telegram | ✅ | ✅ | One bot serves any number of people, and a deep link verifies them in one tap |
 | WhatsApp | ✅ | ✅ | A dedicated number people message. Use a number you do not mind automating; WhatsApp can ban automated numbers |
+| Email | ✅ | ✅ | One mailbox people write to. Each address is answered only at that address, and only mail its domain verified counts |
 | Discord | — | ✅ | A bot can only DM people it shares a server with, so everyone would have to join one server and could see each other. User-installed apps only get slash commands, not a chat |
 | Slack | — | ✅ | A Slack app belongs to a workspace, so one global bot cannot span unrelated workspaces |
 | Everything else | — | ✅ | Connected per agent, as before |
 
 ## 🛠️ Set one up
 
-**In the app:** **Admin › Messaging**. Each platform walks you through it: paste a bot token from [@BotFather](https://t.me/BotFather), or scan the QR code with the shared number. Reconnecting, replacing the token, turning off and removing are in the ⋮ menu.
+**In the app:** **Admin › Messaging**. Each platform walks you through it: paste a bot token from [@BotFather](https://t.me/BotFather), scan the QR code with the shared number, or sign in to the mailbox with an app password. Reconnecting, replacing the token or mailbox, turning off and removing are in the ⋮ menu.
 
 **Headless:**
 
@@ -34,7 +35,11 @@ neoagent messaging setup telegram
 neoagent messaging setup whatsapp
 ```
 
-The bot token is prompted for, or piped with `--token-stdin` where there is no terminal. It is never a command-line argument, so it stays out of shell history. The WhatsApp QR prints in the terminal.
+```bash
+neoagent messaging setup email
+```
+
+The bot token is prompted for, or piped with `--token-stdin` where there is no terminal. It is never a command-line argument, so it stays out of shell history. The WhatsApp QR prints in the terminal. Email asks for the provider, address and app password, and signs in before saving.
 
 | Command | Does |
 | --- | --- |
@@ -56,9 +61,9 @@ For a personal Telegram bot, open **Settings › Platforms › Telegram**, creat
 
 ## 🔗 Link an account
 
-1. Under **Settings › Platforms**, press **Link Telegram** (or WhatsApp). Connecting your own bot or number instead is under **Advanced** on the same card, unless the server has turned personal accounts off.
-2. Press the button to open the chat, or scan the QR code to open it on your phone. Telegram sends the code on its own; on WhatsApp press send. You can also send the code by hand.
-3. The bot reacts with 👍 and the app shows who you linked as.
+1. Under **Settings › Platforms**, press **Link Telegram** (or WhatsApp, or Email). Connecting your own bot or number instead is under **Advanced** on the same card, unless the server has turned personal accounts off.
+2. Press the button to open the chat, or scan the QR code to open it on your phone. Telegram sends the code on its own; on WhatsApp press send. For email, the button opens a new mail with the code; send it from the address you want to link. You can also send the code by hand.
+3. The bot reacts with 👍 (email has no reactions) and the app shows who you linked as.
 
 - **One agent at a time.** A link routes to the agent you were on when you started it. Link again from another agent to move it.
 - **Switching.** Linking retires your personal connection on that agent, and connecting your own account removes the link. You always choose; NeoAgent never falls back from one to the other, because that would change who the messages appear to come from.
@@ -71,7 +76,7 @@ For a personal Telegram bot, open **Settings › Platforms › Telegram**, creat
 | Risk | What stops it |
 | --- | --- |
 | A stranger uses someone's agent | The sender is resolved from the platform's own sender ID before anything else happens. An unlinked sender creates no message, run, download or reply |
-| Someone claims another person's identity | The identity comes from the platform, never from what was typed |
+| Someone claims another person's identity | The identity comes from the platform, never from what was typed. For email, only mail the receiving server verified as sent by the sender's domain is read |
 | Someone guesses a code | Codes are 50 bits of randomness, single use, valid for 10 minutes and stored only as a hash. Each sender gets 5 tries per 10 minutes |
 | An agent is used to spam | Replies through a shared account can only go to that person's own direct chat, at up to 60 messages a minute. Any other recipient is refused, also for tools and tasks. A personal account is not limited this way, because it sends as you |
 | Someone floods the bot | Linked senders are limited to 30 messages a minute. Normal per-account limits still apply to runs |

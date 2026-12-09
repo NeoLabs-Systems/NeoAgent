@@ -31,6 +31,9 @@ type Environment interface {
 	HostTerminal() bool
 	// WebSharingEnabled reports whether the owner allows sharing web pages.
 	WebSharingEnabled(userID int64) bool
+	// RemoteAgentsConnected reports whether the owner connected an
+	// Agent2Agent remote agent.
+	RemoteAgentsConnected(userID int64) bool
 }
 
 // NewRegistry loads the embedded definitions.
@@ -177,6 +180,12 @@ func CallAccess(meta Meta, args map[string]any) string {
 	case "dynamic_shell":
 		command, _ := args["command"].(string)
 		if IsClearlyReadOnlyShellCommand(command, false) {
+			return "read"
+		}
+		return "write"
+	case "dynamic_action":
+		action, _ := args["action"].(string)
+		if slices.Contains(meta.ReadActions, action) {
 			return "read"
 		}
 		return "write"

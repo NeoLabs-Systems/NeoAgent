@@ -20,8 +20,9 @@ import (
 
 type env struct{}
 
-func (env) HostTerminal() bool           { return false }
-func (env) WebSharingEnabled(int64) bool { return true }
+func (env) HostTerminal() bool               { return false }
+func (env) WebSharingEnabled(int64) bool     { return true }
+func (env) RemoteAgentsConnected(int64) bool { return true }
 
 type vectors struct {
 	Categories []struct {
@@ -303,4 +304,22 @@ func TestGuardAsksAndBlocksOnDenial(t *testing.T) {
 func aiCall(name string, args map[string]any) ai.Call {
 	raw, _ := json.Marshal(args)
 	return ai.Call{Name: name, Arguments: args, Raw: llm.ToolCall{Function: llm.FunctionCall{Name: name, Arguments: string(raw)}}}
+}
+
+func TestActionsNarrowACategory(t *testing.T) {
+	c := NewCatalog(registry(t))
+	for _, tc := range []struct {
+		name, action, want string
+	}{
+		{"discord_admin", "ban", "chat_moderation"},
+		{"discord_admin", "delete_message", "chat_moderation"},
+		{"discord_admin", "list_members", ""},
+		{"discord_admin", "pin", ""},
+		{"process_manage", "input", "shell"},
+		{"process_manage", "kill", ""},
+	} {
+		if got := c.CategoryFor(tc.name, map[string]any{"action": tc.action}); got != tc.want {
+			t.Errorf("%s %s: %q, want %q", tc.name, tc.action, got, tc.want)
+		}
+	}
 }

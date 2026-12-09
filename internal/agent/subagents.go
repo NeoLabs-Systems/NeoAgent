@@ -329,17 +329,10 @@ func (e *Engine) CancelSubagent(handle, parentRunID string) map[string]any {
 	if refusal != nil {
 		return refusal
 	}
-	r.mu.Lock()
-	if r.status != "running" {
-		status, result, errText := r.status, r.result, r.errText
-		r.mu.Unlock()
+	if !e.stopSubagent(r, "Sub-agent cancelled by its parent run.") {
+		status, result, errText := r.snapshot()
 		return map[string]any{"handle": handle, "status": status, "result": result, "error": nullString(errText)}
 	}
-	r.status = "cancelled"
-	r.mu.Unlock()
-	e.Emit(r.userID, "run:subagent", map[string]any{"runId": r.parentRunID, "handle": handle, "childRunId": r.childRunID, "status": "cancelled"})
-	e.StopRun(r.childRunID, "Sub-agent cancelled by its parent run.")
-	r.cancel(errors.New("Sub-agent cancelled by its parent run."))
 	timedOut := false
 	select {
 	case <-r.done:
@@ -347,6 +340,33 @@ func (e *Engine) CancelSubagent(handle, parentRunID string) map[string]any {
 		timedOut = true
 	}
 	return map[string]any{"handle": handle, "status": "cancelled", "timedOut": timedOut}
+}
+
+// stopSubagent cancels a running sub-agent and reports whether it was running.
+func (e *Engine) stopSubagent(r *subagentRecord, reason string) bool {
+	r.mu.Lock()
+	if r.status != "running" {
+		r.mu.Unlock()
+		return false
+	}
+	r.status = "cancelled"
+	r.mu.Unlock()
+	e.Emit(r.userID, "run:subagent", map[string]any{"runId": r.parentRunID, "handle": r.handle, "childRunId": r.childRunID, "status": "cancelled"})
+	e.StopRun(r.childRunID, reason)
+	r.cancel(errors.New(reason))
+	return true
+}
+
+// subagentRun is the sub-agent whose child run is runID.
+func (g *subagentRegistry) subagentRun(runID string) *subagentRecord {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	for _, r := range g.records {
+		if r.childRunID == runID {
+			return r
+		}
+	}
+	return nil
 }
 
 // cleanupForRun: sub-agents report only to their parent; once it ends nothing

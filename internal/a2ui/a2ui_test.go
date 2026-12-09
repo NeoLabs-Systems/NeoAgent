@@ -2,6 +2,7 @@ package a2ui
 
 import (
 	"encoding/json"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -176,12 +177,44 @@ func TestMissingTypeSuggestsComponents(t *testing.T) {
 }
 
 func TestChoiceQuestionIsValid(t *testing.T) {
-	surface, err := ChoiceQuestion("Which table?", []string{"Window", "Bar"})
+	surface, err := Choices{Question: "Which table?", Options: []string{"Window", "Bar"}}.Surface()
 	if err != nil {
 		t.Fatal(err)
 	}
 	surface.ID, surface.CatalogID = "s", BasicCatalogID()
 	if err := surface.Validate(DefaultLimits); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestMultipleChoiceQuestionPicksSeveral(t *testing.T) {
+	if _, err := (Choices{Question: "Which?", Options: []string{"A", "B"}, Multi: true}).Surface(); err == nil {
+		t.Fatal("a multiple choice without a send label must be refused")
+	}
+	surface, err := Choices{Question: "Which toppings?", Options: []string{"Cheese", "Olives", "Basil"}, Multi: true, SendLabel: "Order"}.Surface()
+	if err != nil {
+		t.Fatal(err)
+	}
+	surface.ID, surface.CatalogID = "s", BasicCatalogID()
+	if err := surface.Validate(DefaultLimits); err != nil {
+		t.Fatal(err)
+	}
+	form, err := surface.Project()
+	if err != nil {
+		t.Fatal(err)
+	}
+	choice, ok := form.Choice()
+	if !ok || !choice.Multi || len(choice.Options) != 3 {
+		t.Fatalf("not a multiple choice: %+v %v", choice, ok)
+	}
+	answer, err := form.Pick(choice, []string{"choice_1", "choice_3"}, time.Unix(0, 0))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if answer.Text != "Cheese, Basil" {
+		t.Fatalf("answer text %q", answer.Text)
+	}
+	if got := answer.Action.Context["answer"]; !reflect.DeepEqual(got, []any{"choice_1", "choice_3"}) {
+		t.Fatalf("context %v", got)
 	}
 }

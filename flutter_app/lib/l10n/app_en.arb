@@ -159,7 +159,7 @@
   "addPeopleOrGroups": "Add people or groups",
   "addSecurityKey": "Add security key",
   "addSomeoneOrAGroup": "Add someone or a group",
-  "addTask": "Add Task",
+  "addTask": "Add Routine",
   "addTests": "Add tests",
   "addTestsForThePartsOf": "Add tests for the parts of this project that have the least coverage, then run them.",
   "addTheirOwnKeysInSettings": "add their own keys in Settings.",
@@ -2025,7 +2025,7 @@
   "chooseDefaultsForChatAgentsFallback": "Choose defaults for chat, agents, fallback behavior, and smart routing.",
   "chooseGroups": "Choose groups",
   "chooseHowMuchYouWantTo": "Choose how much you want to configure now. Both options can be changed later.",
-  "chooseHowThisTaskShouldStart": "Choose how this task should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.",
+  "chooseHowThisTaskShouldStart": "Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.",
   "chooseOneToGetStartedNow": "Choose one to get started now. You can add more later.",
   "chooseTheLiveModelAndVoice": "Choose the live model and voice in Settings.",
   "chooseTheirGroup": "Choose their group",
@@ -2334,7 +2334,6 @@
   "create": "Create",
   "createAPasswordFirstToChange": "Create a password first to change your account email.",
   "createAPasswordOrLinkAnother": "create a password or link another provider before removing this sign-in method",
-  "createATaskWhileThisAgent": "Create a task while this agent is selected.",
   "createLink": "Create link",
   "createOrModifyFilesInYour": "Create or modify files in your workspace.",
   "createPassword": "Create password",
@@ -2466,7 +2465,7 @@
   "deleteSelectedMemories": "Delete selected memories?",
   "deleteSession": "Delete session?",
   "deleteSkill": "Delete skill?",
-  "deleteTask": "Delete task?",
+  "deleteTask": "Delete routine?",
   "deletedArg1": "Deleted \"{arg1}\".",
   "@deletedArg1": {
     "placeholders": {
@@ -2579,7 +2578,7 @@
   "editCoreMemoryEntry": "Edit Core Memory Entry",
   "editInstructions": "Edit instructions",
   "editMcpServer": "Edit MCP Server",
-  "editTask": "Edit Task",
+  "editTask": "Edit Routine",
   "editedArg1": "Edited {arg1}",
   "@editedArg1": {
     "placeholders": {
@@ -3872,14 +3871,6 @@
   "noSkillsMatchTheseFilters": "No skills match these filters.",
   "noStepsWereRecordedForThis": "No steps were recorded for this run.",
   "noSummaryAvailable": "No summary available.",
-  "noTasksForArg1": "No tasks for {arg1}",
-  "@noTasksForArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noToolMatchesArg1": "No tool matches \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -4004,7 +3995,7 @@
   "optionalTheAgentAlreadyHasIts": "Optional. The agent already has its own personality. Anything you add about tone is layered on top of it, so you never have to define one.",
   "optionalWhenSetItIsUsed": "Optional. When set, it is used instead of the URL.",
   "orAnswerInYourOwnWords": "Or answer in your own words",
-  "orBuildYourOwnTask": "Or build your own task",
+  "orBuildYourOwnTask": "Or build your own routine",
   "orContinueWith": "or continue with",
   "orFiles": "or files.",
   "orderByBytesDesc": "ORDER BY bytes DESC",
@@ -4059,7 +4050,7 @@
   "pathMustStayInsideNeoagentWorkspace": "Path must stay inside NeoAgent Workspace.",
   "pathMustStayInsideTheWorkspace": "Path must stay inside the workspace folder.",
   "pauseLiveUpdates": "Pause live updates",
-  "pauseTaskLoop": "Pause task loop",
+  "pauseTaskLoop": "Pause routine loop",
   "paused": "Paused",
   "peakArg1": "peak {arg1}",
   "@peakArg1": {
@@ -4107,7 +4098,7 @@
       }
     }
   },
-  "pickOneToFillInThe": "Pick one to fill in the task. You can tweak everything afterwards.",
+  "pickOneToFillInThe": "Pick one to fill in the routine. You can tweak everything afterwards.",
   "picksUpWhereYouLeftOff": "Picks up where you left off",
   "plan": "Plan",
   "planning": "Planning",
@@ -4127,9 +4118,9 @@
   "pleaseEnterAFilename": "Please enter a filename.",
   "pleaseEnterAKey": "Please enter a key.",
   "pleaseEnterAPrompt": "Please enter a prompt.",
-  "pleaseEnterATaskName": "Please enter a task name.",
+  "pleaseEnterATaskName": "Please enter a routine name.",
   "pleaseEnterTheMemoryContent": "Please enter the memory content.",
-  "pleaseEnterWhenTheTaskShould": "Please enter when the task should run.",
+  "pleaseEnterWhenTheTaskShould": "Please enter when the routine should run.",
   "pleaseSelectAnAccountOrEnter": "Please select an account or enter a valid connection ID.",
   "pointNeoagentAtAnyOpenaiCompatible": "Point NeoAgent at any OpenAI-compatible Chat Completions ",
   "pointTheCameraAtTheCode": "Point the camera at the code shown on the signed-out device. Approval stays on this phone.",
@@ -4604,6 +4595,8 @@
   "sendLink": "Send link",
   "sendPath": "Send path",
   "sendPostPutDeleteRequestsTo": "Send POST / PUT / DELETE requests to external APIs.",
+  "chatModerationCategory": "Chat moderation",
+  "chatModerationCategoryHint": "Delete messages, channels and roles, change members’ roles, and time out, kick or ban people in your Discord servers.",
   "sendThisLinkOnlyToThe": "Send this link only to the person it’s meant for. It is shown once; ",
   "senderAddress": "Sender address",
   "senderFilterOptional": "Sender Filter (optional)",
@@ -4782,7 +4775,7 @@
   "skills": "Skills",
   "skip": "Skip",
   "skipForNow": "Skip for now",
-  "skipThisTaskBeforeItCalls": "Skip this task before it calls the model.",
+  "skipThisTaskBeforeItCalls": "Skip this routine before it calls the model.",
   "slackMessageReceived": "Slack Message Received",
   "sleepArg1Sessions": "Sleep {arg1} sessions",
   "@sleepArg1Sessions": {
@@ -4842,7 +4835,7 @@
   "startTalking": "Start talking",
   "startTheAndroidPhoneFirstThen": "Start the Android phone first, then drop a .apk or .apks file here.",
   "startTheServerLaterFromThe": "Start the server later from the list once the config is saved.",
-  "startWithARecommendedTask": "Start with a recommended task",
+  "startWithARecommendedTask": "Start with a recommended routine",
   "startingAndroid": "Starting Android",
   "startingYourComputer": "Starting your computer",
   "startsWithXoxbFromYourSlack": "Starts with xoxb-. From your Slack app credentials.",
@@ -4910,8 +4903,8 @@
   "strong": "Strong",
   "strongPassword": "Strong password.",
   "subAgent": "Sub-agent",
+  "subAgents": "Sub-agents",
   "subagentUpdate": "Subagent update",
-  "subagentUpdate2": "Subagent update.",
   "successRate": "Success rate",
   "suggestionsArg1": "Suggestions: {arg1}",
   "@suggestionsArg1": {
@@ -4932,8 +4925,8 @@
   "systemPrivacySettings": "System privacy settings",
   "tableInfoUsers": "Table info (users)",
   "tagsOnly": "Tags only",
-  "tasks": "Tasks",
-  "tasksRunOnTheirOwnAnd": "Tasks run on their own and message you with the ",
+  "tasks": "Routines",
+  "tasksRunOnTheirOwnAnd": "Routines run on their own and message you with the ",
   "teach": "Teach",
   "teachingInProgress": "Teaching in progress",
   "team": "Team",
@@ -4955,7 +4948,7 @@
   "theAddress": "The address",
   "theAddressOfYourBluebubblesServer": "The address of your BlueBubbles server.",
   "theAddressPeopleAndOauthProviders": "The address people and OAuth providers use to reach ",
-  "theAgentReadsTimesYouMention": "The agent reads times you mention, and runs scheduled tasks, in this time zone.",
+  "theAgentReadsTimesYouMention": "The agent reads times you mention, and runs scheduled routines, in this time zone.",
   "theAgentWillAskBeforeEvery": "The agent will ask before every sensitive tool, ",
   "theAgentWillIgnoreThisSkill": "The agent will ignore this skill.",
   "theAppCouldNotReachThis": "The app could not reach this NeoAgent deployment. Check your network connection or confirm the service URL is correct.",
@@ -5160,8 +5153,8 @@
   "thisServer": "this server.",
   "thisServerReportsNoProviderSettings": "This server reports no provider settings.",
   "thisSkillIsNoLongerInstalled": "This skill is no longer installed.",
-  "thisTaskHasNoCompletedRun": "This task has no completed run yet, so it still starts at the ",
-  "thisTaskWillOnlyRunWhen": "This task will only run when you press Run Now.",
+  "thisTaskHasNoCompletedRun": "This routine has no completed run yet, so it still starts at the ",
+  "thisTaskWillOnlyRunWhen": "This routine will only run when you press Run Now.",
   "thisWeek": "This week",
   "thisWillImportTheResponseInto": "This will import the response into {arg1}.",
   "@thisWillImportTheResponseInto": {
@@ -5745,7 +5738,7 @@
   "yourData": "Your data",
   "yourDesktopIsReady": "Your desktop is ready",
   "yourLinuxComputer": "Your Linux computer",
-  "yourLocationIsNeverTrackedContinuously": "Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active tasks.",
+  "yourLocationIsNeverTrackedContinuously": "Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active routines.",
   "yourManager": "your manager",
   "yourMattermostSiteUrlIfYou": "Your Mattermost site URL, if you use the REST API.",
   "yourSessionExpiredOrWasNot": "Your session expired or was not retained by the browser. Please sign in again.",
@@ -5839,7 +5832,7 @@
   "allSelected": "All Selected",
   "addCoreMemoryEntry": "Add Core Memory Entry",
   "channelId": "Channel ID",
-  "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified tasks use the current default.",
+  "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified routines use the current default.",
   "waitingForRunEvents": "Waiting for run events...",
   "hideSteps": "Hide steps",
   "commitTheActiveLiveCapture": "Commit the active live capture",
@@ -5852,7 +5845,7 @@
   "joinsGroupConversations": "Joins group conversations",
   "label1PersonOrGroupAdded": "1 person or group added",
   "inProgress": "In progress",
-  "taskTrigger": "Task trigger",
+  "taskTrigger": "Routine trigger",
   "bearerToken": "Bearer token",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Not recorded",
@@ -6410,7 +6403,7 @@
   "settingsSubAgentModel": "Sub-agent model",
   "settingsSubAgentModelDescription": "Runs work handed off during a task.",
   "settingsDefaultModels": "Default models",
-  "settingsDefaultModelsDescription": "Used whenever a chat or task doesn't pick its own model.",
+  "settingsDefaultModelsDescription": "Used whenever a chat or routine doesn't pick its own model.",
   "settingsModelPool": "Model pool",
   "settingsApiKeysDescription": "Use your own keys or endpoint for this agent. Keys are encrypted and never shown again.",
   "settingsPersona": "Persona",
@@ -6448,9 +6441,9 @@
   "settingsCloseKeepRunningDescription": "NeoAgent keeps running in the background and stays reachable.",
   "settingsCloseQuitDescription": "NeoAgent quits completely.",
   "settingsPhoneTriggers": "Phone triggers",
-  "settingsPhoneTriggersDescription": "Signals this phone sends to your agents so tasks can react to them.",
+  "settingsPhoneTriggersDescription": "Signals this phone sends to your agents so routines can react to them.",
   "settingsLocationTriggers": "Location triggers",
-  "settingsLocationTriggersDescription": "Checks your approximate location every few minutes against the places your tasks watch.",
+  "settingsLocationTriggersDescription": "Checks your approximate location every few minutes against the places your routines watch.",
   "settingsNotificationTriggers": "Notification triggers",
   "settingsNotificationTriggersDescription": "Forwards notifications from other apps on this phone to your agents.",
   "settingsSetup": "Setup",
@@ -6539,7 +6532,7 @@
   "triggerSectionFiles": "Files and documents",
   "triggerSectionHome": "Home and media",
   "triggerSectionDevices": "Devices and places",
-  "triggerSectionTasks": "Tasks",
+  "triggerSectionTasks": "Routines",
   "messagingMemberJoined": "Member joined",
   "runWhenSomeoneJoinsAServerOrGroup": "Run when someone joins a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.",
   "messagingMemberLeft": "Member left",
@@ -6594,8 +6587,8 @@
   "runWhenAHealthReadingArrives": "Run when a synced health reading arrives, optionally above or below a value.",
   "wearableConnectionChanged": "Wearable connected or disconnected",
   "runWhenYourWearableConnectsOrDisconnects": "Run when your wearable connects or disconnects.",
-  "taskRunFinished": "Another task finished",
-  "runWhenAnotherTaskFinishes": "Run after another task finishes, succeeds, or fails.",
+  "taskRunFinished": "Another routine finished",
+  "runWhenAnotherTaskFinishes": "Run after another routine finishes, succeeds, or fails.",
   "appPackageOptional": "App package (optional)",
   "appPackageHelper": "For example com.whatsapp",
   "anyPlatform": "Any platform",
@@ -6647,7 +6640,7 @@
   "wearableTransition": "When the wearable",
   "wearableConnects": "Connects",
   "wearableDisconnects": "Disconnects",
-  "sourceTask": "After task",
+  "sourceTask": "After routine",
   "taskOutcome": "Outcome",
   "anyOutcome": "Any outcome",
   "succeeded": "Succeeded",
@@ -6928,7 +6921,7 @@
   "dataSharingExcluded": "Never shared",
   "dataSharingIncludedDevice": "Device type and app version",
   "dataSharingIncludedLocale": "App language and time zone region, such as Europe",
-  "dataSharingIncludedFeatures": "Which features you have set up, like tasks, skills and integrations",
+  "dataSharingIncludedFeatures": "Which features you have set up, like routines, skills and integrations",
   "dataSharingIncludedRuns": "Which tools and models your runs use, with timings and token counts",
   "dataSharingIncludedActivity": "When you use NeoAgent, by weekday and hour",
   "dataSharingExcludedContent": "Messages, prompts and replies",
@@ -7018,7 +7011,7 @@
   "sharedUsageNoData": "Nothing in this range.",
   "sharedUsageNotReported": "Not reported yet",
   "sharedUsageFeatureAgents": "More than one agent",
-  "sharedUsageFeatureTasks": "Scheduled tasks",
+  "sharedUsageFeatureTasks": "Routines",
   "sharedUsageFeatureSkills": "Skills",
   "sharedUsageFeatureMcp": "MCP servers",
   "sharedUsageFeatureIntegrations": "Integrations",
@@ -7226,7 +7219,7 @@
   "agentImportPartMemories": "Memories and notes",
   "agentImportPartSkills": "Skills",
   "agentImportPartModel": "Default model",
-  "agentImportPartTasks": "Automations",
+  "agentImportPartTasks": "Routines",
   "agentImportPartMcp": "MCP servers",
   "agentImportPartChannels": "Chat apps",
   "agentImportCountAgents": "{count, plural, =1{1 agent} other{{count} agents}}",
@@ -7269,7 +7262,7 @@
       }
     }
   },
-  "agentImportCountTasks": "{count, plural, =1{1 automation} other{{count} automations}}",
+  "agentImportCountTasks": "{count, plural, =1{1 routine} other{{count} routines}}",
   "@agentImportCountTasks": {
     "placeholders": {
       "count": {
@@ -7622,7 +7615,7 @@
   "uxSelected": "Selected",
   "uxFieldRequired": "Enter {field}.",
   "uxTaskInstructions": "What should the agent do?",
-  "uxTaskEnabledHint": "When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.",
+  "uxTaskEnabledHint": "When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.",
   "uxSettingsSaveHint": "Changes save automatically unless a Save button is shown.",
   "uxSettingsSaveFailed": "A change could not be saved. Check the error below.",
   "uxAdminUsers": "Users",
@@ -7641,7 +7634,7 @@
   "uxMemoryReflections": "Reflections",
   "uxMemoryDocuments": "Documents",
   "uxOpenChat": "Open chat",
-  "uxModelSkipHint": "You can explore first, but chat and tasks need a model before they can run.",
+  "uxModelSkipHint": "You can explore first, but chat and routines need a model before they can run.",
   "taskDeliverySharedTitle": "Shared accounts only reach you",
   "taskDeliverySharedDetail": "{platforms} uses this server's shared account, so results can only go to your own chat there.",
   "@taskDeliverySharedDetail": {
@@ -8309,5 +8302,102 @@
   "scanBinaryExecutable": "Ships a compiled program",
   "scanUnsafeCommandTemplate": "Builds commands from unchecked input",
   "scanUntrustedDependency": "Installs software from outside the usual registries",
-  "scanPathEscape": "Points outside its own folder"
+  "scanPathEscape": "Points outside its own folder",
+  "emailChannelSubtitle": "A mailbox of its own; replies stay in the thread",
+  "emailChannelIntro": "Pick a mailbox only {agent} uses. It answers new mail from people you allow, in the same thread, and never writes to anyone else.",
+  "@emailChannelIntro": {
+    "placeholders": {
+      "agent": {
+        "type": "Object?"
+      }
+    }
+  },
+  "sharedMailboxIntro": "Pick the mailbox everyone on this server can write to. Each person is answered only at their own address.",
+  "sharedAccountEmailPitch": "One mailbox that anyone on this server can write to",
+  "sharedAccountEmailFailed": "The mail server stopped accepting this sign-in. Create a new app password and enter it again.",
+  "sharedAccountSetUpMailbox": "Set up mailbox",
+  "sharedAccountChangeMailbox": "Change mailbox",
+  "remoteAgents": "Remote agents",
+  "a2aConnectAgent": "Connect agent",
+  "a2aNoRemoteAgents": "No remote agents yet. Connect an agent that speaks A2A and yours can hand it work.",
+  "a2aReachable": "Reachable by other agents",
+  "a2aReachableOff": "Off. Turn it on and agents built elsewhere can give one of your agents tasks over the A2A protocol, with a key you hand out.",
+  "a2aTasksGoTo": "Tasks go to {agent}",
+  "@a2aTasksGoTo": {
+    "placeholders": {
+      "agent": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aWithKey": "Uses a key",
+  "a2aTurnOn": "Turn on",
+  "a2aTurnOff": "Turn off",
+  "a2aDisconnectTitle": "Disconnect {name}?",
+  "@a2aDisconnectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aDisconnectBody": "Your agent can no longer hand it work, and its stored key is deleted.",
+  "a2aTurnOffTitle": "Turn off A2A access?",
+  "a2aTurnOffBody": "Agents using the current key lose access at once.",
+  "a2aReplaceKeyTitle": "Replace the key?",
+  "a2aReplaceKeyBody": "The current key stops working at once. Give the new one to every agent that should keep access.",
+  "a2aNewKey": "New key",
+  "a2aCopied": "Copied",
+  "a2aCardUrl": "Agent card",
+  "a2aKeyOnce": "Copy the key now: it is shown only this once. The other agent sends it as a Bearer token.",
+  "a2aKeyEndingIn": "Key ending in {hint}",
+  "@a2aKeyEndingIn": {
+    "placeholders": {
+      "hint": {
+        "type": "Object?"
+      }
+    }
+  },
+  "a2aConnectSubtitle": "An agent that speaks the A2A protocol. It runs elsewhere: only what your agent sends it leaves this server.",
+  "a2aAddress": "Agent address or card URL",
+  "a2aApiKeyOptional": "API key, if it asks for one",
+  "a2aAgentConnected": "{name} connected",
+  "@a2aAgentConnected": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "rooms": "Rooms",
+  "newRoom": "New room",
+  "editRoom": "Edit room",
+  "createRoom": "Create room",
+  "roomName": "Name",
+  "roomNameHint": "Optional: named after its agents",
+  "roomAgents": "Agents in the room (at least two)",
+  "roomEditorSubtitle": "Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.",
+  "roomsEmpty": "Put several agents in one chat and mention who should answer.",
+  "roomsNeedTwoAgents": "Rooms need at least two agents. Add another agent first.",
+  "roomComposerHint": "Message the room. Type @ to choose who answers",
+  "roomReplying": "{name} is replying",
+  "@roomReplying": {
+    "placeholders": {
+      "name": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deleteRoomTitle": "Delete {title}?",
+  "@deleteRoomTitle": {
+    "placeholders": {
+      "title": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deleteRoomBody": "The room and its messages are deleted. The agents and their own chats stay.",
+  "runKindAll": "Everything",
+  "runKindMessages": "Messages",
+  "runKindAutomated": "Automated"
 }

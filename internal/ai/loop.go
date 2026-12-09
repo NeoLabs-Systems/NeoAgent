@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -126,6 +127,9 @@ type Session struct {
 	recoveryNotes      int
 	recoveryDisarmed   bool
 	codingGuidanceSent bool
+	// nested guards what calls made from inside a call share (CallTool).
+	nested    sync.Mutex
+	nestedSeq int
 }
 
 func (s *Session) recovery() *FailureRecovery {
@@ -605,13 +609,13 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			return *req.result, nil
 		}
 
-		if env.AfterModelTurn != nil {
-			env.AfterModelTurn()
-		}
 		response := req.turn.Response
 		tokens := usageTokens(response.Usage)
 		s.TotalTokens += tokens
 		s.Guards.RecordTokens(tokens)
+		if env.AfterModelTurn != nil {
+			env.AfterModelTurn()
+		}
 		content := response.Content
 		if content == "" {
 			content = req.turn.Streamed

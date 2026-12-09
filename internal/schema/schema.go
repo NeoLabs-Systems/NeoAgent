@@ -123,6 +123,65 @@ func Steps() []dbx.Step {
 			)`)
 			return err
 		},
+		// 10: the run that started a run (a sub-agent's parent, or the run
+		// that delegated to another agent), for the live run tree.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE agent_runs ADD COLUMN parent_run_id TEXT;
+			CREATE INDEX idx_agent_runs_parent ON agent_runs(parent_run_id) WHERE parent_run_id IS NOT NULL`)
+			return err
+		},
+		// 11: Agent2Agent: the key remote agents use to reach one of the
+		// account's agents, and the remote agents the account connected.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE a2a_access (
+				user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+				key_hash TEXT NOT NULL UNIQUE,
+				key_hint TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				last_used_at TEXT
+			);
+			CREATE TABLE a2a_agents (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				name TEXT NOT NULL,
+				card_url TEXT NOT NULL,
+				card_json TEXT NOT NULL,
+				api_key TEXT,
+				enabled INTEGER NOT NULL DEFAULT 1,
+				created_at TEXT DEFAULT (datetime('now')),
+				UNIQUE(user_id, card_url)
+			)`)
+			return err
+		},
+		// 12: group rooms: several of the account's agents in one chat,
+		// taking turns by @mention.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE rooms (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				title TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				updated_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_rooms_user ON rooms(user_id, updated_at);
+			CREATE TABLE room_members (
+				room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+				agent_id TEXT NOT NULL REFERENCES agents(id) ON DELETE CASCADE,
+				position INTEGER NOT NULL DEFAULT 0,
+				PRIMARY KEY (room_id, agent_id)
+			);
+			CREATE TABLE room_messages (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				room_id TEXT NOT NULL REFERENCES rooms(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				run_id TEXT,
+				content TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_room_messages_room ON room_messages(room_id, id)`)
+			return err
+		},
 	)
 }
 

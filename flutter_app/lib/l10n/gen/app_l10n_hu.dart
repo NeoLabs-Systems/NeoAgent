@@ -391,7 +391,7 @@ class AppL10nHu extends AppL10n {
   String get addSomeoneOrAGroup => 'Adjon hozzá valakit vagy csoportot';
 
   @override
-  String get addTask => 'Feladat hozzáadása';
+  String get addTask => 'Rutin hozzáadása';
 
   @override
   String get addTests => 'Tesztek hozzáadása';
@@ -1964,7 +1964,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Válassza ki, hogyan induljon el ez a feladat. A kézi csak a Futtatás most funkcióval fut. Az órarend időalapú. Az integráció tüzet vált ki a csatlakoztatott hivatalos alkalmazásokból.';
+      'Válassza ki, hogyan induljon el ez a rutin. A kézi indítás csak a Futtatás most gombbal működik. Az ütemezés időalapú. Az integrációs triggerek a csatlakoztatott hivatalos alkalmazásokból indulnak.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2608,10 +2608,6 @@ class AppL10nHu extends AppL10n {
       'hozzon létre egy jelszót, vagy kapcsoljon össze egy másik szolgáltatót, mielőtt eltávolítaná ezt a bejelentkezési módot';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Hozzon létre egy feladatot, amíg ez az ügynök ki van választva.';
-
-  @override
   String get createLink => 'Link létrehozása';
 
   @override
@@ -2848,7 +2844,7 @@ class AppL10nHu extends AppL10n {
   String get deleteSkill => 'Törli a készségeket?';
 
   @override
-  String get deleteTask => 'Törli a feladatot?';
+  String get deleteTask => 'Törli a rutint?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3096,7 +3092,7 @@ class AppL10nHu extends AppL10n {
   String get editMcpServer => 'MCP Server szerkesztése';
 
   @override
-  String get editTask => 'Feladat szerkesztése';
+  String get editTask => 'Rutin szerkesztése';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5358,11 +5354,6 @@ class AppL10nHu extends AppL10n {
   String get noSummaryAvailable => 'Nem áll rendelkezésre összefoglaló.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Nincs feladat a $arg1 számára';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Egyetlen szerszám sem felel meg a \"$arg1\"-nek.';
   }
@@ -5664,7 +5655,7 @@ class AppL10nHu extends AppL10n {
   String get orAnswerInYourOwnWords => 'Vagy válaszolj a saját szavaiddal';
 
   @override
-  String get orBuildYourOwnTask => 'Vagy építse fel saját feladatát';
+  String get orBuildYourOwnTask => 'Vagy hozza létre saját rutinját';
 
   @override
   String get orContinueWith => 'vagy folytassa ezzel';
@@ -5777,7 +5768,7 @@ class AppL10nHu extends AppL10n {
   String get pauseLiveUpdates => 'Az élő frissítések szüneteltetése';
 
   @override
-  String get pauseTaskLoop => 'Feladathurok szüneteltetése';
+  String get pauseTaskLoop => 'Rutinhurok szüneteltetése';
 
   @override
   String get paused => 'Szüneteltetve';
@@ -5852,7 +5843,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Válasszon egyet a feladat kitöltéséhez. Utána mindent lehet csipegetni.';
+      'Válasszon egyet a rutin kitöltéséhez. Utána mindent módosíthat.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Ott folytatja, ahol abbahagyta';
@@ -5884,7 +5875,7 @@ class AppL10nHu extends AppL10n {
   String get pleaseEnterAPrompt => 'Kérjük, írjon be egy felszólítást.';
 
   @override
-  String get pleaseEnterATaskName => 'Adja meg a feladat nevét.';
+  String get pleaseEnterATaskName => 'Adja meg a rutin nevét.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5892,7 +5883,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Kérjük, adja meg, hogy a feladatnak mikor kell futnia.';
+      'Kérjük, adja meg, hogy a rutinnak mikor kell futnia.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6867,6 +6858,13 @@ class AppL10nHu extends AppL10n {
       'POST / PUT / DELETE kérések küldése külső API-knak.';
 
   @override
+  String get chatModerationCategory => 'Csevegés moderálása';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Üzenetek, csatornák és szerepkörök törlése, tagok szerepköreinek módosítása, valamint emberek némítása, kirúgása vagy kitiltása a Discord-szervereiden.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Ezt a linket csak annak a személynek küldje el, akinek szól. Egyszer látható; ';
 
@@ -7159,7 +7157,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Hagyja ki ezt a feladatot, mielőtt meghívná a modellt.';
+      'Hagyja ki ezt a rutint, mielőtt meghívná a modellt.';
 
   @override
   String get slackMessageReceived => 'Laza üzenet érkezett';
@@ -7314,7 +7312,7 @@ class AppL10nHu extends AppL10n {
       'A konfiguráció mentése után indítsa el a szervert később a listából.';
 
   @override
-  String get startWithARecommendedTask => 'Kezdje egy ajánlott feladattal';
+  String get startWithARecommendedTask => 'Kezdje egy ajánlott rutinnal';
 
   @override
   String get startingAndroid => 'Android indítása';
@@ -7419,10 +7417,10 @@ class AppL10nHu extends AppL10n {
   String get subAgent => 'Alügynök';
 
   @override
-  String get subagentUpdate => 'Subagent frissítés';
+  String get subAgents => 'Alügynökök';
 
   @override
-  String get subagentUpdate2 => 'Subagent frissítés.';
+  String get subagentUpdate => 'Subagent frissítés';
 
   @override
   String get successRate => 'Siker arány';
@@ -7468,11 +7466,11 @@ class AppL10nHu extends AppL10n {
   String get tagsOnly => 'Csak címkék';
 
   @override
-  String get tasks => 'Feladatok';
+  String get tasks => 'Rutinok';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'A feladatok önállóan futnak, és üzenetet küldenek Önnek a ';
+      'A rutinok önállóan futnak, és üzenetet küldenek Önnek a ';
 
   @override
   String get teach => 'Taníts';
@@ -7549,7 +7547,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Az ügynök beolvassa az Ön által említett időket, és ütemezett feladatokat hajt végre ebben az időzónában.';
+      'Az ügynök beolvassa az Ön által említett időket, és ütemezett rutinokat hajt végre ebben az időzónában.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7998,11 +7996,11 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Ez a feladat még nem fejeződött be, így továbbra is a következőnél kezdődik ';
+      'Ennek a rutinnak még nincs befejezett futása, így továbbra is a következőnél kezdődik ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Ez a feladat csak akkor fut le, ha megnyomja a Futtatás most gombot.';
+      'Ez a rutin csak akkor fut le, ha megnyomja a Futtatás most gombot.';
 
   @override
   String get thisWeek => 'Ezen a héten';
@@ -8997,7 +8995,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Az Ön tartózkodási helyét soha nem követjük folyamatosan, és soha nem tároljuk a szervereinken. Csak helyileg használjuk, hogy ellenőrizzük az aktív feladatokat.';
+      'Az Ön tartózkodási helyét soha nem követjük folyamatosan, és soha nem tároljuk a szervereinken. Csak helyileg használjuk, hogy összevessük az aktív rutinjaival.';
 
   @override
   String get yourManager => 'a menedzsere';
@@ -9319,7 +9317,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'A mesterséges intelligencia által létrehozott és nem meghatározott feladatok az aktuális alapértelmezett értékeket használják.';
+      'A mesterséges intelligencia által létrehozott és nem meghatározott rutinok az aktuális alapértelmezett értékeket használják.';
 
   @override
   String get waitingForRunEvents => 'Várjuk a futó eseményeket...';
@@ -9360,7 +9358,7 @@ class AppL10nHu extends AppL10n {
   String get inProgress => 'Folyamatban';
 
   @override
-  String get taskTrigger => 'Feladatindító';
+  String get taskTrigger => 'Rutinindító';
 
   @override
   String get bearerToken => 'Bemutató jelző';
@@ -10059,7 +10057,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Akkor használatos, amikor egy csevegés vagy feladat nem választja ki a saját modelljét.';
+      'Akkor használatos, amikor egy csevegés vagy rutin nem választja ki a saját modelljét.';
 
   @override
   String get settingsModelPool => 'Modell medence';
@@ -10187,14 +10185,14 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Jeleket küld a telefon az ügynökeinek, hogy a feladatok reagálhassanak rájuk.';
+      'Jeleket küld a telefon az ügynökeinek, hogy a rutinok reagálhassanak rájuk.';
 
   @override
   String get settingsLocationTriggers => 'Helyszín kiváltók';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Néhány percenként ellenőrzi hozzávetőleges tartózkodási helyét a feladatai által figyelt helyekkel.';
+      'Néhány percenként összeveti hozzávetőleges tartózkodási helyét a rutinjai által figyelt helyekkel.';
 
   @override
   String get settingsNotificationTriggers => 'Értesítési triggerek';
@@ -10423,7 +10421,7 @@ class AppL10nHu extends AppL10n {
   String get triggerSectionDevices => 'Eszközök és helyek';
 
   @override
-  String get triggerSectionTasks => 'Feladatok';
+  String get triggerSectionTasks => 'Rutinok';
 
   @override
   String get messagingMemberJoined => 'Tag csatlakozott';
@@ -10620,11 +10618,11 @@ class AppL10nHu extends AppL10n {
       'Futtassa, amikor a hordható eszköz csatlakozik vagy megszakad.';
 
   @override
-  String get taskRunFinished => 'Egy újabb feladat befejeződött';
+  String get taskRunFinished => 'Egy másik rutin befejeződött';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Futtasson egy másik feladat befejezése, sikeres vagy sikertelensége után.';
+      'Futtatás egy másik rutin befejezése, sikere vagy sikertelensége után.';
 
   @override
   String get appPackageOptional => 'Alkalmazáscsomag (opcionális)';
@@ -10784,7 +10782,7 @@ class AppL10nHu extends AppL10n {
   String get wearableDisconnects => 'Lekapcsol';
 
   @override
-  String get sourceTask => 'Feladat után';
+  String get sourceTask => 'Rutin után';
 
   @override
   String get taskOutcome => 'Eredmény';
@@ -11189,7 +11187,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Mely funkciókat állítottad be, például feladatokat, skilleket és integrációkat';
+      'Mely funkciókat állítottad be, például rutinokat, skilleket és integrációkat';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11328,7 +11326,7 @@ class AppL10nHu extends AppL10n {
   String get sharedUsageFeatureAgents => 'Több mint egy ügynök';
 
   @override
-  String get sharedUsageFeatureTasks => 'Ütemezett feladatok';
+  String get sharedUsageFeatureTasks => 'Rutinok';
 
   @override
   String get sharedUsageFeatureSkills => 'Skillek';
@@ -11740,7 +11738,7 @@ class AppL10nHu extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11808,8 +11806,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12289,7 +12287,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12329,7 +12327,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13524,4 +13522,179 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Saját postafiók; a válaszok a szálban maradnak';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Válasszon egy postafiókot, amelyet csak $agent használ. Az engedélyezett emberek új leveleire ugyanabban a szálban válaszol, és senki másnak nem ír.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Válassza ki a postafiókot, amelyre a szerveren bárki írhat. Mindenki csak a saját címére kap választ.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Egy postafiók, amelyre a szerveren bárki írhat';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'A levelezőszerver már nem fogadja el ezt a bejelentkezést. Hozzon létre új alkalmazásjelszót, és adja meg újra.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Postafiók beállítása';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Postafiók módosítása';
+
+  @override
+  String get remoteAgents => 'Távoli ügynökök';
+
+  @override
+  String get a2aConnectAgent => 'Ügynök csatlakoztatása';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Még nincsenek távoli ügynökök. Csatlakoztasson egy A2A-t ismerő ügynököt, és a sajátja munkát adhat neki.';
+
+  @override
+  String get a2aReachable => 'Más ügynökök számára elérhető';
+
+  @override
+  String get a2aReachableOff =>
+      'Kikapcsolva. Bekapcsolva máshol készült ügynökök feladatot adhatnak az egyik ügynökének az A2A protokollon keresztül, az Ön által kiadott kulccsal.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'A feladatok ide kerülnek: $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Kulcsot használ';
+
+  @override
+  String get a2aTurnOn => 'Bekapcsolás';
+
+  @override
+  String get a2aTurnOff => 'Kikapcsolás';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Leválasztja: $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Az ügynöke többé nem adhat neki munkát, és a tárolt kulcsa törlődik.';
+
+  @override
+  String get a2aTurnOffTitle => 'Kikapcsolja az A2A-hozzáférést?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'A jelenlegi kulcsot használó ügynökök azonnal elvesztik a hozzáférést.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Lecseréli a kulcsot?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'A jelenlegi kulcs azonnal megszűnik működni. Az újat adja oda minden ügynöknek, amelynek meg kell tartania a hozzáférést.';
+
+  @override
+  String get a2aNewKey => 'Új kulcs';
+
+  @override
+  String get a2aCopied => 'Másolva';
+
+  @override
+  String get a2aCardUrl => 'Ügynökkártya';
+
+  @override
+  String get a2aKeyOnce =>
+      'Másolja ki a kulcsot most: csak ez az egy alkalommal látható. A másik ügynök Bearer tokenként küldi.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return '$hint végű kulcs';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Az A2A protokollt ismerő ügynök. Máshol fut: csak az hagyja el ezt a szervert, amit az ügynöke elküld neki.';
+
+  @override
+  String get a2aAddress => 'Ügynök címe vagy kártya URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API-kulcs, ha kér';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name csatlakoztatva';
+  }
+
+  @override
+  String get rooms => 'Szobák';
+
+  @override
+  String get newRoom => 'Új szoba';
+
+  @override
+  String get editRoom => 'Szoba szerkesztése';
+
+  @override
+  String get createRoom => 'Szoba létrehozása';
+
+  @override
+  String get roomName => 'Név';
+
+  @override
+  String get roomNameHint =>
+      'Nem kötelező: különben az ügynökökről kapja a nevét';
+
+  @override
+  String get roomAgents => 'Ügynökök a szobában (legalább kettő)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Beszéljen egyszerre több ügynökkel. Említse meg valamelyiket @-cal, és válaszol; az ügynökök ugyanígy adják át egymásnak a szót.';
+
+  @override
+  String get roomsEmpty =>
+      'Tegyen több ügynököt egy csevegésbe, és említse meg, ki válaszoljon.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'A szobákhoz legalább két ügynök kell. Előbb adjon hozzá még egyet.';
+
+  @override
+  String get roomComposerHint =>
+      'Írjon a szobába. Írjon @-ot, és válassza ki, ki válaszoljon';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name válaszol';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Törli: $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'A szoba és üzenetei törlődnek. Az ügynökök és saját csevegéseik megmaradnak.';
+
+  @override
+  String get runKindAll => 'Minden';
+
+  @override
+  String get runKindMessages => 'Üzenetek';
+
+  @override
+  String get runKindAutomated => 'Automatikus';
 }

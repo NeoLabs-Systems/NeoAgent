@@ -8,8 +8,9 @@ import (
 
 type noEnv struct{}
 
-func (noEnv) HostTerminal() bool           { return false }
-func (noEnv) WebSharingEnabled(int64) bool { return true }
+func (noEnv) HostTerminal() bool               { return false }
+func (noEnv) WebSharingEnabled(int64) bool     { return true }
+func (noEnv) RemoteAgentsConnected(int64) bool { return true }
 
 // Every built-in tool of the registry has a handler, and the integrated
 // tools dispatched in integrated.go are the registry's integrated tools.

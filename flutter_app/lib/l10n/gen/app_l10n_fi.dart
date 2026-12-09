@@ -389,7 +389,7 @@ class AppL10nFi extends AppL10n {
   String get addSomeoneOrAGroup => 'Lisää joku tai ryhmä';
 
   @override
-  String get addTask => 'Lisää tehtävä';
+  String get addTask => 'Lisää rutiini';
 
   @override
   String get addTests => 'Lisää testejä';
@@ -1961,7 +1961,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Valitse, miten tämän tehtävän pitäisi alkaa. Manuaalinen toimii vain Run Now -tilassa. Aikataulu on aikaperusteinen. Integrointi laukaisee tulen yhdistetyistä virallisista sovelluksista.';
+      'Valitse, miten tämän rutiinin pitäisi alkaa. Manuaalinen käynnistyy vain Suorita nyt -painikkeella. Aikataulu on aikaperusteinen. Integraatiolaukaisimet aktivoituvat yhdistetyistä virallisista sovelluksista.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2595,10 +2595,6 @@ class AppL10nFi extends AppL10n {
       'luo salasana tai linkitä toinen palveluntarjoaja ennen tämän kirjautumistavan poistamista';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Luo tehtävä, kun tämä agentti on valittuna.';
-
-  @override
   String get createLink => 'Luo linkki';
 
   @override
@@ -2833,7 +2829,7 @@ class AppL10nFi extends AppL10n {
   String get deleteSkill => 'Poistetaanko taito?';
 
   @override
-  String get deleteTask => 'Poistetaanko tehtävä?';
+  String get deleteTask => 'Poistetaanko rutiini?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3080,7 +3076,7 @@ class AppL10nFi extends AppL10n {
   String get editMcpServer => 'Muokkaa MCP-palvelinta';
 
   @override
-  String get editTask => 'Muokkaa tehtävää';
+  String get editTask => 'Muokkaa rutiinia';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5334,11 +5330,6 @@ class AppL10nFi extends AppL10n {
   String get noSummaryAvailable => 'Yhteenvetoa ei ole saatavilla.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Ei tehtäviä mallille $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Mikään työkalu ei vastaa \"$arg1\".';
   }
@@ -5639,7 +5630,7 @@ class AppL10nFi extends AppL10n {
   String get orAnswerInYourOwnWords => 'Tai vastaa omin sanoin';
 
   @override
-  String get orBuildYourOwnTask => 'Tai rakenna oma tehtäväsi';
+  String get orBuildYourOwnTask => 'Tai rakenna oma rutiinisi';
 
   @override
   String get orContinueWith => 'tai jatka eteenpäin';
@@ -5752,7 +5743,7 @@ class AppL10nFi extends AppL10n {
   String get pauseLiveUpdates => 'Keskeytä live-päivitykset';
 
   @override
-  String get pauseTaskLoop => 'Keskeytä tehtäväsilmukka';
+  String get pauseTaskLoop => 'Keskeytä rutiinisilmukka';
 
   @override
   String get paused => 'Keskeytetty';
@@ -5828,7 +5819,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Valitse yksi tehtävä täytettäväksi. Kaikkea voi muokata jälkikäteen.';
+      'Valitse yksi rutiinin täyttämiseksi. Kaikkea voi muokata jälkikäteen.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Jatkaa siitä mihin jäit';
@@ -5860,14 +5851,14 @@ class AppL10nFi extends AppL10n {
   String get pleaseEnterAPrompt => 'Anna kehote.';
 
   @override
-  String get pleaseEnterATaskName => 'Anna tehtävän nimi.';
+  String get pleaseEnterATaskName => 'Anna rutiinin nimi.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Anna muistin sisältö.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Anna, milloin tehtävän pitäisi suorittaa.';
+      'Anna, milloin rutiini suoritetaan.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6833,6 +6824,13 @@ class AppL10nFi extends AppL10n {
       'Lähetä POST / PUT / DELETE -pyynnöt ulkoisille sovellusliittymille.';
 
   @override
+  String get chatModerationCategory => 'Keskustelujen moderointi';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Poista viestejä, kanavia ja rooleja, muuta jäsenten rooleja sekä hiljennä, potki tai estä ihmisiä Discord-palvelimillasi.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Lähetä tämä linkki vain henkilölle, jolle se on tarkoitettu. Se näytetään kerran; ';
 
@@ -7123,7 +7121,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Ohita tämä tehtävä ennen kuin se kutsuu mallia.';
+      'Ohita tämä rutiini ennen kuin se kutsuu mallia.';
 
   @override
   String get slackMessageReceived => 'Hidas viesti vastaanotettu';
@@ -7277,7 +7275,7 @@ class AppL10nFi extends AppL10n {
       'Käynnistä palvelin myöhemmin luettelosta, kun asetukset on tallennettu.';
 
   @override
-  String get startWithARecommendedTask => 'Aloita suositellulla tehtävällä';
+  String get startWithARecommendedTask => 'Aloita suositellulla rutiinilla';
 
   @override
   String get startingAndroid => 'Android käynnistyy';
@@ -7382,10 +7380,10 @@ class AppL10nFi extends AppL10n {
   String get subAgent => 'Aliagentti';
 
   @override
-  String get subagentUpdate => 'Subagentin päivitys';
+  String get subAgents => 'Aliagentit';
 
   @override
-  String get subagentUpdate2 => 'Subagentin päivitys.';
+  String get subagentUpdate => 'Subagentin päivitys';
 
   @override
   String get successRate => 'Menestysprosentti';
@@ -7431,11 +7429,11 @@ class AppL10nFi extends AppL10n {
   String get tagsOnly => 'Vain tunnisteet';
 
   @override
-  String get tasks => 'Tehtävät';
+  String get tasks => 'Rutiinit';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Tehtävät toimivat itsestään ja lähettää sinulle viestin ';
+      'Rutiinit toimivat itsestään ja lähettävät sinulle viestin ';
 
   @override
   String get teach => 'Opeta';
@@ -7513,7 +7511,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agentti lukee mainitsemasi ajat ja suorittaa ajoitetut tehtävät tällä aikavyöhykkeellä.';
+      'Agentti lukee mainitsemasi ajat ja suorittaa ajoitetut rutiinit tällä aikavyöhykkeellä.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7962,11 +7960,11 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Tätä tehtävää ei ole vielä suoritettu loppuun, joten se alkaa edelleen klo ';
+      'Tätä rutiinia ei ole vielä suoritettu loppuun, joten se alkaa edelleen klo ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Tämä tehtävä suoritetaan vain, kun painat Suorita nyt.';
+      'Tämä rutiini suoritetaan vain, kun painat Suorita nyt.';
 
   @override
   String get thisWeek => 'Tällä viikolla';
@@ -8956,7 +8954,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Sijaintiasi ei koskaan seurata jatkuvasti tai tallenneta palvelimillemme. Käytämme sitä vain paikallisesti tarkistaaksemme aktiivisten tehtäviesi suhteen.';
+      'Sijaintiasi ei koskaan seurata jatkuvasti tai tallenneta palvelimillemme. Käytämme sitä vain paikallisesti verrataksemme sitä aktiivisiin rutiineihisi.';
 
   @override
   String get yourManager => 'esimiehesi';
@@ -9278,7 +9276,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Tekoälyn luomat ja määrittelemättömät tehtävät käyttävät nykyistä oletusarvoa.';
+      'Tekoälyn luomat ja määrittelemättömät rutiinit käyttävät nykyistä oletusarvoa.';
 
   @override
   String get waitingForRunEvents => 'Juoksutapahtumia odotellessa...';
@@ -9318,7 +9316,7 @@ class AppL10nFi extends AppL10n {
   String get inProgress => 'Käynnissä';
 
   @override
-  String get taskTrigger => 'Tehtävän laukaisin';
+  String get taskTrigger => 'Rutiinin laukaisin';
 
   @override
   String get bearerToken => 'Kantajatunnus';
@@ -10012,7 +10010,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Käytetään aina, kun keskustelu tai tehtävä ei valitse omaa malliaan.';
+      'Käytetään aina, kun keskustelu tai rutiini ei valitse omaa malliaan.';
 
   @override
   String get settingsModelPool => 'Malli allas';
@@ -10140,14 +10138,14 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signaalit, jotka tämä puhelin lähettää agenteillesi, jotta tehtävät voivat reagoida niihin.';
+      'Signaalit, jotka tämä puhelin lähettää agenteillesi, jotta rutiinit voivat reagoida niihin.';
 
   @override
   String get settingsLocationTriggers => 'Sijainti triggerit';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Tarkistaa likimääräisen sijaintisi muutaman minuutin välein tehtäviesi katselemiin paikkoihin verrattuna.';
+      'Tarkistaa likimääräisen sijaintisi muutaman minuutin välein rutiiniesi seuraamiin paikkoihin verrattuna.';
 
   @override
   String get settingsNotificationTriggers => 'Ilmoituslaukaisimet';
@@ -10376,7 +10374,7 @@ class AppL10nFi extends AppL10n {
   String get triggerSectionDevices => 'Laitteet ja paikat';
 
   @override
-  String get triggerSectionTasks => 'Tehtävät';
+  String get triggerSectionTasks => 'Rutiinit';
 
   @override
   String get messagingMemberJoined => 'Jäsen liittyi';
@@ -10572,11 +10570,11 @@ class AppL10nFi extends AppL10n {
       'Suorita, kun puettava laite kytkeytyy tai katkeaa.';
 
   @override
-  String get taskRunFinished => 'Toinen tehtävä valmis';
+  String get taskRunFinished => 'Toinen rutiini valmis';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Suorita toisen tehtävän valmistumisen, onnistumisen tai epäonnistumisen jälkeen.';
+      'Suorita toisen rutiinin valmistumisen, onnistumisen tai epäonnistumisen jälkeen.';
 
   @override
   String get appPackageOptional => 'Sovelluspaketti (valinnainen)';
@@ -10736,7 +10734,7 @@ class AppL10nFi extends AppL10n {
   String get wearableDisconnects => 'Katkaisee yhteyden';
 
   @override
-  String get sourceTask => 'Tehtävän jälkeen';
+  String get sourceTask => 'Rutiinin jälkeen';
 
   @override
   String get taskOutcome => 'Tulos';
@@ -11140,7 +11138,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Mitkä toiminnot olet ottanut käyttöön, kuten tehtävät, skillit ja integraatiot';
+      'Mitkä toiminnot olet ottanut käyttöön, kuten rutiinit, skillit ja integraatiot';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11279,7 +11277,7 @@ class AppL10nFi extends AppL10n {
   String get sharedUsageFeatureAgents => 'Useampi kuin yksi agentti';
 
   @override
-  String get sharedUsageFeatureTasks => 'Ajoitetut tehtävät';
+  String get sharedUsageFeatureTasks => 'Rutiinit';
 
   @override
   String get sharedUsageFeatureSkills => 'Skillit';
@@ -11691,7 +11689,7 @@ class AppL10nFi extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11759,8 +11757,8 @@ class AppL10nFi extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12240,7 +12238,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12280,7 +12278,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13474,4 +13472,178 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Oma postilaatikko; vastaukset pysyvät ketjussa';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Valitse postilaatikko, jota vain $agent käyttää. Se vastaa sallimiesi ihmisten uusiin viesteihin samassa ketjussa eikä kirjoita kenellekään muulle.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Valitse postilaatikko, johon kaikki tämän palvelimen käyttäjät voivat kirjoittaa. Jokainen saa vastaukset vain omaan osoitteeseensa.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Yksi postilaatikko, johon kaikki tämän palvelimen käyttäjät voivat kirjoittaa';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Sähköpostipalvelin ei enää hyväksy tätä kirjautumista. Luo uusi sovellussalasana ja anna se uudelleen.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Määritä postilaatikko';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Vaihda postilaatikko';
+
+  @override
+  String get remoteAgents => 'Etäagentit';
+
+  @override
+  String get a2aConnectAgent => 'Yhdistä agentti';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Etäagentteja ei vielä ole. Yhdistä A2A:ta tukeva agentti, niin omasi voi antaa sille töitä.';
+
+  @override
+  String get a2aReachable => 'Muiden agenttien tavoitettavissa';
+
+  @override
+  String get a2aReachableOff =>
+      'Pois. Kun otat sen käyttöön, muualla tehdyt agentit voivat antaa yhdelle agentillesi tehtäviä A2A-protokollalla jakamallasi avaimella.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Tehtävät menevät agentille $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Käyttää avainta';
+
+  @override
+  String get a2aTurnOn => 'Ota käyttöön';
+
+  @override
+  String get a2aTurnOff => 'Poista käytöstä';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Katkaistaanko yhteys agenttiin $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Agenttisi ei voi enää antaa sille töitä, ja sen tallennettu avain poistetaan.';
+
+  @override
+  String get a2aTurnOffTitle => 'Poistetaanko A2A-pääsy käytöstä?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Nykyistä avainta käyttävät agentit menettävät pääsyn heti.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Korvataanko avain?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Nykyinen avain lakkaa toimimasta heti. Anna uusi jokaiselle agentille, jonka pitää säilyttää pääsy.';
+
+  @override
+  String get a2aNewKey => 'Uusi avain';
+
+  @override
+  String get a2aCopied => 'Kopioitu';
+
+  @override
+  String get a2aCardUrl => 'Agenttikortti';
+
+  @override
+  String get a2aKeyOnce =>
+      'Kopioi avain nyt: se näytetään vain tämän kerran. Toinen agentti lähettää sen Bearer-tunnisteena.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Avain, joka päättyy $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Agentti, joka tukee A2A-protokollaa. Se toimii muualla: tältä palvelimelta lähtee vain se, mitä agenttisi sille lähettää.';
+
+  @override
+  String get a2aAddress => 'Agentin osoite tai kortin URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API-avain, jos sitä pyydetään';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name yhdistetty';
+  }
+
+  @override
+  String get rooms => 'Huoneet';
+
+  @override
+  String get newRoom => 'Uusi huone';
+
+  @override
+  String get editRoom => 'Muokkaa huonetta';
+
+  @override
+  String get createRoom => 'Luo huone';
+
+  @override
+  String get roomName => 'Nimi';
+
+  @override
+  String get roomNameHint => 'Valinnainen: muuten agenttien mukaan';
+
+  @override
+  String get roomAgents => 'Huoneen agentit (vähintään kaksi)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Puhu usealle agentille kerralla. Mainitse agentti @-merkillä, niin se vastaa; agentit antavat vuoron toisilleen samalla tavalla.';
+
+  @override
+  String get roomsEmpty =>
+      'Kokoa useita agentteja yhteen keskusteluun ja mainitse, kenen pitää vastata.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Huoneisiin tarvitaan vähintään kaksi agenttia. Lisää ensin toinen agentti.';
+
+  @override
+  String get roomComposerHint =>
+      'Kirjoita huoneeseen. Kirjoita @ ja valitse, kuka vastaa';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name vastaa';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Poistetaanko $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Huone ja sen viestit poistetaan. Agentit ja niiden omat keskustelut säilyvät.';
+
+  @override
+  String get runKindAll => 'Kaikki';
+
+  @override
+  String get runKindMessages => 'Viestit';
+
+  @override
+  String get runKindAutomated => 'Automaattiset';
 }

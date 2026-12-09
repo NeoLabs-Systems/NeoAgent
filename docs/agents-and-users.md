@@ -50,6 +50,16 @@ Agents pass work to each other in the background. You keep talking to one agent;
 - **Limits.** One run starts at most 3 agent tasks, work goes at most three agents deep and never back to an agent already on it, and at most 2 agent tasks run at once per account.
 - **No full history.** The other agent gets the task, the context the asking agent chose, and the expected result, never the whole conversation or memory. What one agent reports is not taken as verified fact by another.
 
+### Group rooms
+
+A room is one chat with several of your agents. Open the agent switcher, choose **New room**, and pick at least two agents; the room then opens in the chat like an agent does.
+
+- **Who answers.** Mention agents with `@handle` (the composer suggests them as you type `@`); they answer in the order mentioned. Without a mention, the agent that spoke last answers.
+- **Handing over.** An agent can mention another member in its reply, and that member answers next. After one message from you, agents hand over at most 4 times.
+- **What each reads.** Every agent reads the room since it last spoke, with who said what, and keeps its own memory and a conversation of its own for the room. Its own chat stays separate.
+- **Trust.** A turn acts for you while it reads only your messages. Once it reads another agent's reply, which may carry outside content, it starts tainted (see [Run trust](security-boundaries.md#run-trust)).
+- **Stop.** **Stop** in the room's top bar ends the reply in progress and drops the turns queued after it. **Edit room** renames it, changes its agents or deletes it; the agents and their own chats stay.
+
 ### Agents that set up agents
 
 An agent can set up a new lasting specialist when a job needs its own memory and ownership, or when you ask for one. One-off work and plain schedules do not get their own agent.
@@ -117,6 +127,6 @@ Accounts are separated at the application level only; read [Security and permiss
 ## 🔗 Related
 
 - [Shared messaging accounts](shared-messaging.md): one bot or number for everyone on a server
-- [Automation and triggers](automation.md): tasks belong to an agent
+- [Automation and triggers](automation.md): routines belong to an agent
 - [Memory](memory.md): recall is scoped per user and agent
 - [Architecture](architecture.md): how agent scope is enforced

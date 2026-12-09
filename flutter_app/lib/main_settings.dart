@@ -569,6 +569,7 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
       'discord',
       'signal',
       'slack',
+      'email',
       'webhook',
     ],
   ),

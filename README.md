@@ -118,7 +118,7 @@ Then open **http://localhost:3333** (or your server's address). The first accoun
 
 | 💬 Chat | ⏰ Automation |
 | --- | --- |
-| ![NeoAgent comparing three flats in a table](docs/images/marketing/chat.jpg) | ![NeoAgent turning one sentence into a scheduled task](docs/images/marketing/automation.jpg) |
+| ![NeoAgent comparing three flats in a table](docs/images/marketing/chat.jpg) | ![NeoAgent turning one sentence into a routine](docs/images/marketing/automation.jpg) |
 | **🧠 Memory** | **🔎 Runs** |
 | ![NeoAgent memory knowledge graph](docs/images/marketing/memory.jpg) | ![NeoAgent run timeline with tool steps](docs/images/marketing/runs.jpg) |
 

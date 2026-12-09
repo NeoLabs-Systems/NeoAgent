@@ -12,6 +12,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/publicurl"
 )
 
 // WebsocketURL is the socket address for a server's base URL: its scheme turned
@@ -257,20 +259,7 @@ func connectionJSON(c Connection) fields {
 // baseURL is the URL clients should use to reach this server: PUBLIC_URL when
 // configured, otherwise the origin the request came in on.
 func (s *Service) baseURL(r *http.Request) string {
-	if s.cfg.PublicURL != "" {
-		return strings.TrimRight(s.cfg.PublicURL, "/")
-	}
-	proto := ""
-	if s.cfg.TrustProxy {
-		proto = strings.TrimSpace(r.Header.Get("X-Forwarded-Proto"))
-	}
-	if proto == "" {
-		proto = "http"
-		if r.TLS != nil {
-			proto = "https"
-		}
-	}
-	return proto + "://" + r.Host
+	return publicurl.For(r, s.cfg.PublicURL, s.cfg.TrustProxy)
 }
 
 // FirmwareManifest is the manifest a wearable checks for updates with.

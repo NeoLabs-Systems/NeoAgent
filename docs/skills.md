@@ -78,7 +78,7 @@ The earlier one-skill-at-a-time store is gone, and skills installed from it are 
 The agent turns workflows it repeats into skills on its own.
 
 - **On by default.** Per-agent setting `auto_skill_learning`. The app has no switch yet; send `{"auto_skill_learning": false}` to `PUT /api/settings`.
-- **When it looks.** After substantial runs (a long request, or at least three completed tool steps), from chat or scheduled tasks.
+- **When it looks.** After substantial runs (a long request, or at least three completed tool steps), from chat or routines.
 - **How it decides.** A model review ignores, observes, creates or updates. A workflow must be seen twice before a new skill is written.
 - **Where they appear.** **Tools › Skills**, marked as learned.
 - **Retirement.** After at least 5 uses with a success rate of 25% or less, a learned skill is disabled, not deleted.

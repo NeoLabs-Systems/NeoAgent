@@ -283,6 +283,11 @@ class NeoAgentController extends ChangeNotifier {
   /// themselves without the whole app polling.
   final ValueNotifier<({int seq, String runId})> runActivity =
       ValueNotifier<({int seq, String runId})>((seq: 0, runId: ''));
+  final _RunTreeStore _runTree = _RunTreeStore();
+
+  /// The runs [runId] started: sub-agents and delegations, oldest first.
+  List<RunTreeNode> runChildren(String runId) =>
+      _runTree.childrenOf(runId, recentRuns);
   TokenUsageSnapshot? tokenUsage;
   List<LogEntry> logs = const <LogEntry>[];
   Map<String, MessagingPlatformStatus> messagingStatuses =
@@ -332,6 +337,23 @@ class NeoAgentController extends ChangeNotifier {
   List<ConversationItem> memoryConversations = const <ConversationItem>[];
   List<TaskItem> taskItems = const <TaskItem>[];
   List<McpServerItem> mcpServers = const <McpServerItem>[];
+
+  /// Agent2Agent: who may reach this account's agent, and the remote agents
+  /// it connected.
+  A2AOverview a2a = A2AOverview.empty;
+
+  /// Group rooms; while one is open the chat shows it instead of the
+  /// selected agent's chat.
+  List<RoomItem> rooms = const <RoomItem>[];
+  String? activeRoomId;
+  List<ChatEntry> _roomMessages = const <ChatEntry>[];
+  bool _roomHasMore = false;
+
+  /// The member replying in the open room ('' when nobody).
+  String roomSpeakerId = '';
+
+  /// True while a room's first page loads.
+  bool isLoadingRoom = false;
   Map<String, dynamic> _computerRuntime = const <String, dynamic>{
     'state': 'stopped',
   };
@@ -492,7 +514,12 @@ class NeoAgentController extends ChangeNotifier {
   bool isMessagingPlatformBusy(String platform, String action) =>
       _busyMessagingPlatformKeys.contains('$platform:$action');
 
-  String get chatComposerHint => hasLiveRun
+  RoomItem? get activeRoom =>
+      rooms.where((room) => room.id == activeRoomId).firstOrNull;
+
+  String get chatComposerHint => activeRoom != null
+      ? appStrings.roomComposerHint
+      : hasLiveRun
       ? appStrings.sendASteeringUpdateOrNextUp
       : appStrings.askAQuestionOrStartA;
 
@@ -542,9 +569,16 @@ class NeoAgentController extends ChangeNotifier {
       .where((run) => run.isActive && run.ranInBackground)
       .toList(growable: false);
 
-  bool get isAgentWorking => hasLiveRun || backgroundTasks.isNotEmpty;
+  bool get isAgentWorking =>
+      hasLiveRun || backgroundTasks.isNotEmpty || roomSpeakerId.isNotEmpty;
 
   String get chatStatusLabel {
+    if (activeRoom case final room?) {
+      final speaker = room.member(roomSpeakerId);
+      return speaker == null
+          ? room.members.map((member) => '@${member.handle}').join('  ')
+          : appStrings.roomReplying(speaker.name);
+    }
     final backgroundCount = backgroundTasks.length;
     final background = backgroundCount > 0
         ? appStrings.backgroundTaskCount(backgroundCount)
@@ -825,7 +859,13 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
+  bool get chatHasOlderMessages =>
+      activeRoomId != null ? _roomHasMore : chatHistoryHasMore;
+
   Future<bool> loadOlderChatHistory() async {
+    if (activeRoomId != null) {
+      return _loadRoomMessages(older: true);
+    }
     if (!isAuthenticated ||
         isLoadingOlderChatHistory ||
         !chatHistoryHasMore ||
@@ -2173,6 +2213,7 @@ class NeoAgentController extends ChangeNotifier {
     systemOneModels = const <ModelMeta>[];
     aiProviders = const <AiProviderMeta>[];
     recentRuns = const <RunSummary>[];
+    _runTree.clear();
     tokenUsage = null;
     _clientLogs = const <LogEntry>[];
     logs = const <LogEntry>[];
@@ -2195,6 +2236,9 @@ class NeoAgentController extends ChangeNotifier {
     memoryConversations = const <ConversationItem>[];
     taskItems = const <TaskItem>[];
     mcpServers = const <McpServerItem>[];
+    a2a = A2AOverview.empty;
+    rooms = const <RoomItem>[];
+    _leaveRoom();
     androidRuntime = const <String, dynamic>{};
     androidInstalledApps = const <String>[];
     androidUiPreview = const <Map<String, dynamic>>[];
@@ -2521,7 +2565,10 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> switchAgent(String id) async {
+    final leavingRoom = activeRoomId != null;
+    _leaveRoom();
     if (selectedAgentId == id) {
+      if (leavingRoom) notifyListeners();
       return;
     }
     selectedAgentId = id;
@@ -2530,6 +2577,7 @@ class NeoAgentController extends ChangeNotifier {
     chatMessages = const <ChatEntry>[];
     _resetChatHistoryPagination();
     recentRuns = const <RunSummary>[];
+    _runTree.clear();
     messagingStatuses = const <String, MessagingPlatformStatus>{};
     messagingMessages = const <MessagingMessage>[];
     messagingAccessCatalogs = const <String, MessagingAccessCatalog>{};
@@ -3699,6 +3747,205 @@ class NeoAgentController extends ChangeNotifier {
         .map(TaskDeliveryTarget.fromJson)
         .where((target) => target.platform.isNotEmpty && target.to.isNotEmpty)
         .toList(growable: false);
+  }
+
+  Future<void> refreshRooms() async {
+    final response = await _backendClient.getMap(backendUrl, '/api/rooms');
+    rooms = _decodeModelList('rooms', response['rooms'], RoomItem.fromJson);
+    if (activeRoomId != null && activeRoom == null) _leaveRoom();
+    notifyListeners();
+  }
+
+  /// Opens a room in the chat.
+  Future<void> openRoom(String id) async {
+    if (activeRoomId == id) return;
+    activeRoomId = id;
+    _roomMessages = const <ChatEntry>[];
+    roomSpeakerId = '';
+    notifyListeners();
+    await _loadRoomMessages();
+  }
+
+  void _leaveRoom() {
+    activeRoomId = null;
+    _roomMessages = const <ChatEntry>[];
+    _roomHasMore = false;
+    roomSpeakerId = '';
+  }
+
+  Future<bool> _loadRoomMessages({bool older = false}) async {
+    final roomId = activeRoomId;
+    if (roomId == null ||
+        (older && (!_roomHasMore || isLoadingOlderChatHistory))) {
+      return false;
+    }
+    final before = older ? _roomMessages.firstOrNull?.id ?? '' : '';
+    isLoadingOlderChatHistory = older;
+    isLoadingRoom = !older;
+    notifyListeners();
+    try {
+      final response = await _backendClient.getMap(
+        backendUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/messages?limit=$_roomPageSize'
+        '${before.isEmpty ? '' : '&before=$before'}',
+      );
+      if (activeRoomId != roomId) return false;
+      final page = _decodeModelList(
+        'room_messages',
+        response['messages'],
+        _roomEntry,
+      );
+      _roomHasMore = page.length >= _roomPageSize;
+      _roomMessages = older ? <ChatEntry>[...page, ..._roomMessages] : page;
+      if (!older) {
+        roomSpeakerId =
+            _jsonMap(response['activity'])['agentId']?.toString() ?? '';
+      }
+      return page.isNotEmpty;
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      return false;
+    } finally {
+      isLoadingOlderChatHistory = false;
+      isLoadingRoom = false;
+      notifyListeners();
+    }
+  }
+
+  static const int _roomPageSize = 40;
+
+  /// A room message as a chat entry; a member's carries its name.
+  ChatEntry _roomEntry(Map<dynamic, dynamic> json) {
+    final agentId = json['agentId']?.toString() ?? '';
+    final member = activeRoom?.member(agentId);
+    return ChatEntry(
+      id: json['id']?.toString() ?? '',
+      role: agentId.isEmpty ? 'user' : 'assistant',
+      content: json['content']?.toString() ?? '',
+      platform: 'room',
+      createdAt: _parseTimestamp(json['createdAt']?.toString()),
+      runId: json['runId']?.toString(),
+      senderName: agentId.isEmpty ? null : member?.name ?? appStrings.agent,
+    );
+  }
+
+  void _addRoomMessage(Map<dynamic, dynamic> json) {
+    final entry = _roomEntry(json);
+    if (_roomMessages.any((message) => message.id == entry.id)) return;
+    _roomMessages = <ChatEntry>[..._roomMessages, entry];
+  }
+
+  Future<void> _postRoomMessage(String roomId, String text) async {
+    if (text.isEmpty) return;
+    try {
+      _addRoomMessage(
+        await _backendClient.postMap(
+          backendUrl,
+          '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
+          <String, dynamic>{'content': text},
+        ),
+      );
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    }
+    notifyListeners();
+  }
+
+  Future<void> stopRoom() async {
+    final roomId = activeRoomId;
+    if (roomId == null) return;
+    try {
+      await _backendClient.postMap(
+        backendUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/stop',
+        const <String, dynamic>{},
+      );
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      notifyListeners();
+    }
+  }
+
+  /// Creates a room, or changes one when [id] is given.
+  Future<RoomItem> saveRoom({
+    String? id,
+    required String title,
+    required List<String> agentIds,
+  }) async {
+    final body = <String, dynamic>{'title': title, 'agentIds': agentIds};
+    final room = RoomItem.fromJson(
+      id == null
+          ? await _backendClient.postMap(backendUrl, '/api/rooms', body)
+          : await _backendClient.patchMap(
+              backendUrl,
+              '/api/rooms/${Uri.encodeComponent(id)}',
+              body,
+            ),
+    );
+    await refreshRooms();
+    return room;
+  }
+
+  Future<void> deleteRoom(String id) async {
+    await _backendClient.deleteMap(
+      backendUrl,
+      '/api/rooms/${Uri.encodeComponent(id)}',
+    );
+    if (activeRoomId == id) _leaveRoom();
+    await refreshRooms();
+  }
+
+  Future<void> refreshA2A() async {
+    a2a = A2AOverview.fromJson(
+      await _backendClient.getMap(backendUrl, '/api/a2a'),
+    );
+    notifyListeners();
+  }
+
+  /// Points A2A access at an agent; a new key comes back once when one is
+  /// made (first time, or [rotate]).
+  Future<String> setA2AAccess(String agentId, {bool rotate = false}) async {
+    final result = await _backendClient.putMap(
+      backendUrl,
+      '/api/a2a/access',
+      <String, dynamic>{'agentId': agentId, 'rotate': rotate},
+    );
+    await refreshA2A();
+    return result['key']?.toString() ?? '';
+  }
+
+  Future<void> revokeA2AAccess() async {
+    await _backendClient.deleteMap(backendUrl, '/api/a2a/access');
+    await refreshA2A();
+  }
+
+  Future<RemoteAgentItem> connectRemoteAgent(String url, String apiKey) async {
+    final agent = RemoteAgentItem.fromJson(
+      await _backendClient.postMap(
+        backendUrl,
+        '/api/a2a/agents',
+        <String, dynamic>{'url': url, 'apiKey': apiKey},
+      ),
+    );
+    await refreshA2A();
+    return agent;
+  }
+
+  Future<void> setRemoteAgentEnabled(String id, bool enabled) async {
+    await _backendClient.patchMap(
+      backendUrl,
+      '/api/a2a/agents/${Uri.encodeComponent(id)}',
+      <String, dynamic>{'enabled': enabled},
+    );
+    await refreshA2A();
+  }
+
+  Future<void> disconnectRemoteAgent(String id) async {
+    await _backendClient.deleteMap(
+      backendUrl,
+      '/api/a2a/agents/${Uri.encodeComponent(id)}',
+    );
+    await refreshA2A();
   }
 
   Future<void> refreshMcp() async {
@@ -5483,6 +5730,9 @@ class NeoAgentController extends ChangeNotifier {
     List<SharedChatAttachment> sharedAttachments =
         const <SharedChatAttachment>[],
   }) async {
+    if (activeRoomId case final roomId?) {
+      return _postRoomMessage(roomId, task.trim());
+    }
     final trimmed = task.trim();
     final normalizedAttachments = sharedAttachments
         .where((item) => item.isValid)
@@ -8608,6 +8858,23 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   List<ChatEntry> get visibleChatMessages {
+    if (activeRoom case final room?) {
+      final speaker = room.member(roomSpeakerId);
+      return <ChatEntry>[
+        ..._roomMessages,
+        if (speaker != null)
+          ChatEntry(
+            id: '',
+            role: 'assistant',
+            content: '',
+            platform: 'room',
+            createdAt: DateTime.now(),
+            senderName: speaker.name,
+            transient: true,
+            typing: true,
+          ),
+      ];
+    }
     final entries = <ChatEntry>[...chatMessages];
     if (isSendingMessage &&
         activeRun != null &&
@@ -8690,6 +8957,9 @@ class NeoAgentController extends ChangeNotifier {
 
     final socket = io.io(origin, options);
     socket.onAny((event, data) {
+      if (_runTree.apply(event, _jsonMap(data))) {
+        notifyListeners();
+      }
       if (!_runActivityEvents.contains(event)) {
         return;
       }
@@ -9136,6 +9406,32 @@ class NeoAgentController extends ChangeNotifier {
       _syncVoiceWorkClicks();
       notifyListeners();
     });
+    socket.on('room:message', (dynamic data) {
+      final message = _jsonMap(data);
+      if (message['roomId'] == activeRoomId) {
+        _addRoomMessage(message);
+        if (message['agentId'] == roomSpeakerId) roomSpeakerId = '';
+        notifyListeners();
+      }
+    });
+    socket.on('room:turn', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (payload['roomId'] != activeRoomId) return;
+      roomSpeakerId = payload['agentId']?.toString() ?? '';
+      notifyListeners();
+    });
+    socket.on('room:turn_failed', (dynamic data) {
+      final payload = _jsonMap(data);
+      if (payload['roomId'] != activeRoomId) return;
+      roomSpeakerId = '';
+      errorMessage = payload['error']?.toString();
+      notifyListeners();
+    });
+    socket.on('room:idle', (dynamic data) {
+      if (_jsonMap(data)['roomId'] != activeRoomId) return;
+      roomSpeakerId = '';
+      notifyListeners();
+    });
     socket.on('run:start', (dynamic data) {
       final payload = _jsonMap(data);
       final triggerSource = payload['triggerSource']?.toString() ?? '';
@@ -9147,7 +9443,9 @@ class NeoAgentController extends ChangeNotifier {
         return;
       }
       final pendingSteeringCount = activeRun?.pendingSteeringCount ?? 0;
-      if (_isBackgroundRun(triggerSource)) {
+      // A run another run started lives in its parent's run tree.
+      if (_isBackgroundRun(triggerSource) ||
+          (payload['parentRunId']?.toString() ?? '').isNotEmpty) {
         _backgroundRunIds.add(runId);
         unawaited(refreshRunsOnly());
         return;
@@ -9364,43 +9662,6 @@ class NeoAgentController extends ChangeNotifier {
       if (activeRun?.runId == runId) {
         activeRun = activeRun!.copyWith(phase: 'Verifying');
       }
-      notifyListeners();
-    });
-    socket.on('run:subagent', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final newId =
-          'subagent-${payload['handle']?.toString() ?? DateTime.now().microsecondsSinceEpoch}';
-      final nextEvents = toolEvents
-          .where((event) => event.id != newId)
-          .toList(growable: true);
-      nextEvents.insert(
-        0,
-        ToolEventItem(
-          id: newId,
-          toolName: 'subagent',
-          type: 'subagent',
-          status: payload['status']?.toString() == 'failed'
-              ? 'failed'
-              : (payload['status']?.toString() == 'running'
-                    ? 'running'
-                    : 'completed'),
-          summary:
-              payload['task']?.toString().ifEmpty(
-                _eventErrorText(payload['error']) ??
-                    payload['result']?.toString() ??
-                    appStrings.subagentUpdate2,
-              ) ??
-              appStrings.subagentUpdate2,
-        ),
-      );
-      toolEvents = _capToolEvents(nextEvents);
       notifyListeners();
     });
     socket.on('run:tool_end', (dynamic data) {
@@ -9815,10 +10076,15 @@ class NeoAgentController extends ChangeNotifier {
         current.runId != 'pending';
   }
 
+  /// Runs that do not answer the open chat: routines, messaging, group
+  /// rooms, and work other agents (A2A) or an editor (ACP) sent.
   bool _isBackgroundRun(String triggerSource) {
     return triggerSource == 'schedule' ||
         triggerSource == 'tasks' ||
-        triggerSource == 'messaging';
+        triggerSource == 'messaging' ||
+        triggerSource == 'a2a' ||
+        triggerSource == 'acp' ||
+        triggerSource.startsWith('room');
   }
 
   String _socketOrigin() {

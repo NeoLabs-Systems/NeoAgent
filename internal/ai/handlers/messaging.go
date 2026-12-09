@@ -23,6 +23,7 @@ var messagingHandlers = map[string]handler{
 	"send_message":        sendMessage,
 	"call_user":           callUser,
 	"notify_user":         notifyUser,
+	"discord_admin":       discordAdmin,
 }
 
 const noResponse = "[NO RESPONSE]"
@@ -90,6 +91,9 @@ func canonicalAddress(platform, value string) string {
 	if p == "" || raw == "" {
 		return ""
 	}
+	if p == "email" {
+		return strings.ToLower(raw)
+	}
 	if p != "whatsapp" {
 		return raw
 	}
@@ -126,6 +130,9 @@ func isSenderDirectTarget(platform, to, sender string) bool {
 	}
 	if target == sender || target == "dm_"+sender {
 		return true
+	}
+	if strings.EqualFold(strings.TrimSpace(platform), "email") {
+		return strings.EqualFold(target, sender)
 	}
 	if strings.ToLower(strings.TrimSpace(platform)) != "whatsapp" {
 		return false
@@ -401,15 +408,15 @@ func questionSurface(args dyn.Map) (a2ui.Surface, error) {
 		if args["components"] != nil || args["dataModel"] != nil {
 			return a2ui.Surface{}, errors.New("use question and choices or an A2UI component list")
 		}
-		var labels []string
+		q := a2ui.Choices{Question: dyn.Str(args["question"]), Multi: args["multiple"] == true, SendLabel: dyn.Str(args["send_label"])}
 		for _, value := range dyn.List(args["choices"]) {
 			label, ok := value.(string)
 			if !ok {
 				return a2ui.Surface{}, errors.New("choices must be an array of text labels")
 			}
-			labels = append(labels, label)
+			q.Options = append(q.Options, label)
 		}
-		return a2ui.ChoiceQuestion(dyn.Str(args["question"]), labels)
+		return q.Surface()
 	}
 	if args["components"] == nil {
 		return a2ui.Surface{}, errors.New("provide question and choices for a tappable question, or components for a custom form")
@@ -442,6 +449,25 @@ func reactToMessage(ctx context.Context, c *call) (any, error) {
 		return nil, err
 	}
 	return dyn.Ordered{{Key: "success", Value: true}, {Key: "reacted", Value: emoji}}, nil
+}
+
+// discordAdmin manages the Discord servers the agent's own bot is in.
+func discordAdmin(ctx context.Context, c *call) (any, error) {
+	m := c.b.d.Messaging
+	if m == nil {
+		return errResult("Messaging is unavailable."), nil
+	}
+	args := dyn.Map{}
+	for k, v := range c.args {
+		if k != "action" {
+			args[k] = v
+		}
+	}
+	result, err := m.Administer(ctx, c.run.UserID, c.run.AgentID, "discord", strings.TrimSpace(dyn.Str(c.args["action"])), args)
+	if err != nil {
+		return failure(ctx, err)
+	}
+	return result, nil
 }
 
 // validEmoji: at most 16 UTF-16 units, at least one pictograph, and no

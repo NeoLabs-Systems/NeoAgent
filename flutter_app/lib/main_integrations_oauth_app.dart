@@ -187,7 +187,7 @@ class _OAuthAppSetupDialogState extends State<_OAuthAppSetupDialog> {
           number: 2,
           title: appStrings.oauthAppStepCallback,
           children: <Widget>[
-            _OAuthAppCopyableValue(
+            _CopyableValue(
               value: redirectUri,
               copiedMessage: appStrings.callbackUrlCopied,
             ),
@@ -198,7 +198,7 @@ class _OAuthAppSetupDialogState extends State<_OAuthAppSetupDialog> {
                 style: TextStyle(color: _textSecondary, fontSize: 12),
               ),
               const SizedBox(height: 6),
-              _OAuthAppCopyableValue(
+              _CopyableValue(
                 value: scopes.join('\n'),
                 copiedMessage: appStrings.scopesCopied,
               ),
@@ -332,20 +332,35 @@ class _OAuthAppStep extends StatelessWidget {
   }
 }
 
-class _OAuthAppCopyableValue extends StatelessWidget {
-  const _OAuthAppCopyableValue({
+/// A value the user copies, such as an id, address or key.
+class _CopyableValue extends StatelessWidget {
+  const _CopyableValue({
     required this.value,
     required this.copiedMessage,
+    this.label,
   });
 
   final String value;
   final String copiedMessage;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
+    final label = this.label;
     return _RowSurface(
       child: Row(
         children: <Widget>[
+          if (label != null) ...<Widget>[
+            Text(
+              label,
+              style: TextStyle(
+                color: _textMuted,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(width: 12),
+          ],
           Expanded(
             child: SelectableText(value, style: _monoStyle(size: 12.5)),
           ),

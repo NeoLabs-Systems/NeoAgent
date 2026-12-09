@@ -153,17 +153,39 @@ Disconnect disables new calls and cancels active calls before removing stored
 credentials. Remote logout is attempted; if the tailnet is unreachable, an unused
 device entry may remain in Tailscale's admin console and can be removed there.
 
+### Other agents (A2A) {#a2a}
+
+**Tools › Remote agents** connects NeoAgent to agents built elsewhere over the [A2A protocol](https://a2a-protocol.org) (v1.0, JSON-RPC).
+
+- **Hand work out.** **Connect agent** takes the agent's address or card URL, plus an API key if it asks for one. Your agents then see `a2a_list` and `a2a_call`; a call waits for the remote agent's answer and can continue its conversation with `context_id`. Turning an agent off hides it from the tools; **Disconnect** deletes its stored key.
+- **Take work in.** **Reachable by other agents › Turn on** picks the agent that receives tasks and shows the key once. Give the other side the agent card URL (`/.well-known/agent-card.json`) and the key; it sends the key as a Bearer token. Each remote context is a conversation of its own, and its runs appear with the rest. **New key** replaces the key at once; **Turn off** revokes it.
+- **Outside content.** A remote agent's message starts its run tainted (see [Run trust](security-boundaries.md#run-trust)), and the card is only served while some account has access turned on.
+
+### Editors (ACP) {#acp}
+
+`neoagent acp` makes NeoAgent the agent of an editor that speaks the [Agent Client Protocol](https://agentclientprotocol.com), such as Zed. The editor starts it and talks over stdin/stdout:
+
+```json
+"agent_servers": {
+  "NeoAgent": { "command": "neoagent", "args": ["acp"] }
+}
+```
+
+- **Sessions.** Each editor session is a conversation of its own that works in the editor's project folder; with an isolated computer runtime the folder is copied in for each prompt and back after it, as with `neoagent exec`.
+- **Approvals.** A tool call that would ask in the app asks in the editor instead. **Always allow** saves the category's policy, as in the app.
+- **Agent.** `--agent <slug>` picks an agent other than the default. Like `exec`, it runs on an install with exactly one account.
+
 ## 💬 Messaging channels {#messaging-channels}
 
-Configure channels for the selected agent under **Settings › Messaging**. If your server offers a [shared Telegram or WhatsApp account](shared-messaging.md), you can link to it instead of setting up your own.
+Configure channels for the selected agent under **Settings › Messaging**. If your server offers a [shared Telegram, WhatsApp or email account](shared-messaging.md), you can link to it instead of setting up your own.
 
 | Connection | Platforms |
 | --- | --- |
-| Linked account or bot, no public URL needed | WhatsApp (QR), Telegram (bot token), Discord (bot token), Matrix, IRC, Twitch, GitHub |
+| Linked account or bot, no public URL needed | WhatsApp (QR), Telegram (bot token), Email (app password), Discord (bot token), Matrix, IRC, Twitch, GitHub |
 | Webhook, needs a reachable `PUBLIC_URL` | Slack, Google Chat, Microsoft Teams, LINE, Signal, iMessage, BlueBubbles, Mattermost |
 | Generic webhook bridges | Feishu, Nextcloud Talk, Nostr, Synology Chat, Tlon, Zalo, Zalo Personal, WeChat, WebChat |
 
-- **24 platforms.** No SMS, phone telephony or email inbox channel.
+- **25 platforms.** No SMS or phone telephony channel.
 - **Webhook path.** `POST PUBLIC_URL/api/messaging/webhook/<platform>`, checked against the channel's secret or signature.
 
 ### Who can message
@@ -188,6 +210,21 @@ Pick the mode before scanning the QR code, and switch later with **Chat mode** o
 | **Personal self-chat** | Links your own number. Only your "Message yourself" chat reaches the agent; every other chat is ignored. |
 
 **Calls.** On a separate account, every incoming WhatsApp call is rejected, because the agent cannot take one. If the caller is on the allowlist, the agent rings the NeoAgent app instead, on every device it is open on. If no app is connected, it rings one that reconnects within two minutes. Personal self-chat leaves calls alone, since they are calls to you.
+
+### Email
+
+The agent gets a mailbox of its own: people you allow write to it, and it answers in the same thread.
+
+- **Connect** under **Settings › Messaging › Email** with a provider and an app password, the same sign-in as [Email & Calendar](#email-and-calendar). Use an address only the agent uses: it answers new mail that arrives there.
+- **Who can message** takes email addresses. **Anyone** lets any sender start a run.
+- **Forged senders are ignored.** Mail counts only when the receiving mail server verified that the sender's domain sent it (DMARC, or DKIM or SPF matching the From address). Auto-replies, bounces and mailing lists are skipped.
+- **The agent cannot pick recipients.** It writes only to addresses on the allowlist, and answers someone who wrote first only while **Who can message** still admits them. Even with **Anyone**, it never writes to a stranger.
+- **Threads.** Replies keep the subject and thread headers of the last mail, so they land in the same conversation. The quoted history and signature are cut before the agent reads a reply; image and audio attachments reach it like on other channels.
+- **Receiving.** IMAP IDLE where the server supports it, otherwise a check every minute. Mail that came while the server was down is answered when it is back; mail from before the channel was connected is not.
+
+### Discord servers
+
+With Discord connected, the agent can manage the servers its bot is in through `discord_admin`: list channels, roles, members and pins, create or edit channels and roles, pin messages, and moderate. Deleting messages, channels or roles, changing a member's roles, and timeouts, kicks and bans ask you first (**Chat Moderation** under **Settings › Permissions**). Discord still decides what the bot may do: give its role the permissions you want it to use. The reason the agent gives goes into the server's audit log.
 
 ### GitHub mentions
 

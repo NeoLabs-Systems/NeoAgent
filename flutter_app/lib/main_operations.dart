@@ -2308,7 +2308,8 @@ class _TaskDeliveryTargetPickerSheetState
                 platform.id == 'whatsapp' ||
                 platform.id == 'discord' ||
                 platform.id == 'telegram' ||
-                platform.id == 'slack',
+                platform.id == 'slack' ||
+                platform.id == 'email',
           )
           .map((platform) => platform.id),
     }.toList();

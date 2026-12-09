@@ -985,6 +985,8 @@ class DesktopCompanionManager extends ChangeNotifier {
           'success': targetId.isNotEmpty,
           'cancelled': _cancelledCommandIds.contains(targetId),
         };
+      case 'process':
+        return _actions.manageProcess(payload);
       case 'ping':
         return <String, Object?>{'pong': true};
       default:
@@ -1042,6 +1044,7 @@ class DesktopCompanionManager extends ChangeNotifier {
     _connected = false;
     _enabled = false;
     _cancelPendingCommands();
+    unawaited(_actions.stopProcesses());
     final socket = _socket;
     _socket = null;
     if (socket != null) {

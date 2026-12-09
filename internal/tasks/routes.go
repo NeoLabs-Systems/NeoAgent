@@ -164,7 +164,7 @@ func (r *Runtime) handleCreate(w http.ResponseWriter, req *http.Request, userID 
 func (r *Runtime) handleUpdate(w http.ResponseWriter, req *http.Request, userID int64) {
 	taskID, ok := parseTaskID(req.PathValue("id"))
 	if !ok {
-		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid task id"})
+		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid routine id"})
 		return
 	}
 	body, err := decodeTaskObject(req)
@@ -183,7 +183,7 @@ func (r *Runtime) handleUpdate(w http.ResponseWriter, req *http.Request, userID 
 func (r *Runtime) handleDelete(w http.ResponseWriter, req *http.Request, userID int64) {
 	taskID, ok := parseTaskID(req.PathValue("id"))
 	if !ok {
-		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid task id"})
+		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid routine id"})
 		return
 	}
 	if err := r.DeleteTask(req.Context(), taskID, userID); err != nil {
@@ -196,7 +196,7 @@ func (r *Runtime) handleDelete(w http.ResponseWriter, req *http.Request, userID 
 func (r *Runtime) handleRunNow(w http.ResponseWriter, req *http.Request, userID int64) {
 	taskID, ok := parseTaskID(req.PathValue("id"))
 	if !ok {
-		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid task id"})
+		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid routine id"})
 		return
 	}
 	res, err := r.RunTaskNow(req.Context(), taskID, userID)

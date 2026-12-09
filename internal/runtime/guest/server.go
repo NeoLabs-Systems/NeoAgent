@@ -60,6 +60,7 @@ type Server struct {
 	fileRoot string
 	ws       workspace
 	exec     *cli.Executor
+	procs    *cli.Processes
 	mux      *http.ServeMux
 	desktop  desktopRunner
 	launch   func(name string, args []string, env []string) error
@@ -117,6 +118,9 @@ func New(cfg Config) (*Server, error) {
 			return nil, err
 		}
 	}
+	if s.exec != nil {
+		s.procs = cli.NewProcesses(s.exec)
+	}
 	s.readables = s.readableRoots()
 	s.routes()
 	return s, nil
@@ -158,6 +162,7 @@ func (s *Server) routes() {
 	s.route("GET /system/boot-assets", s.bootAssets)
 	s.route("POST /exec", s.execute)
 	s.route("POST /exec/kill", s.execKill)
+	s.route("POST /process", s.process)
 	s.route("POST /files/read", s.filesRead)
 	s.route("POST /workspace/import", s.workspaceImport)
 	s.route("GET /workspace/files", s.workspaceList)

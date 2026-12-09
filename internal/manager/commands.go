@@ -32,6 +32,7 @@ func (a *App) commands() []cli.Command {
 		{Name: "login", Usage: "login [claude-code|openai-codex|github-copilot|grok-oauth]", Summary: "Connect an AI account you already have", Run: a.cmdLogin},
 		{Name: "messaging", Usage: "messaging [list|setup|disconnect|remove]", Summary: "One shared Telegram bot or WhatsApp number for everyone", Run: a.cmdMessaging},
 		{Name: "exec", Usage: `exec [--model M] [--agent A] [--cwd DIR] "<task>"`, Summary: "Run one task without the app", Run: a.cmdExec},
+		{Name: "acp", Usage: "acp [--agent A]", Summary: "Be the agent of an editor such as Zed (Agent Client Protocol)", Run: a.cmdACP},
 		{Name: "migrate", Usage: "migrate [--yes]", Summary: "Bring over an OpenClaw or Hermes Agent setup", Run: a.cmdMigrate},
 		{Name: "rebuild-web", Usage: "rebuild-web", Summary: "Rebuild the browser app from flutter_app (developers)", Run: a.cmdRebuildWeb},
 		{Name: "connect", Usage: "connect <server> <code> [--workspace DIR] [--label NAME] [--no-service] | connect status", Summary: "Make this machine a device of a NeoAgent server", Run: a.cmdConnect},

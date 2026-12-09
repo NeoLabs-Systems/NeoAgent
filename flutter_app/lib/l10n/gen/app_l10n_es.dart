@@ -398,7 +398,7 @@ class AppL10nEs extends AppL10n {
   String get addSomeoneOrAGroup => 'Agregar a alguien o un grupo';
 
   @override
-  String get addTask => 'Agregar tarea';
+  String get addTask => 'Agregar rutina';
 
   @override
   String get addTests => 'Agregar pruebas';
@@ -1972,7 +1972,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Elija cómo debe comenzar esta tarea. El manual se ejecuta solo en Ejecutar ahora. El horario se basa en el tiempo. La integración provoca disparos desde aplicaciones oficiales conectadas.';
+      'Elija cómo debe comenzar esta rutina. El modo manual solo se ejecuta con Ejecutar ahora. La programación se basa en el tiempo. Los activadores de integración se disparan desde aplicaciones oficiales conectadas.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2612,10 +2612,6 @@ class AppL10nEs extends AppL10n {
       'cree una contraseña o vincule otro proveedor antes de eliminar este método de inicio de sesión';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Cree una tarea mientras este agente está seleccionado.';
-
-  @override
   String get createLink => 'Crear enlace';
 
   @override
@@ -2854,7 +2850,7 @@ class AppL10nEs extends AppL10n {
   String get deleteSkill => '¿Eliminar habilidad?';
 
   @override
-  String get deleteTask => '¿Eliminar tarea?';
+  String get deleteTask => '¿Eliminar rutina?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3101,7 +3097,7 @@ class AppL10nEs extends AppL10n {
   String get editMcpServer => 'Editar servidor MCP';
 
   @override
-  String get editTask => 'Editar tarea';
+  String get editTask => 'Editar rutina';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5380,11 +5376,6 @@ class AppL10nEs extends AppL10n {
   String get noSummaryAvailable => 'No hay resumen disponible.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'No hay tareas para $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Ninguna herramienta coincide con \"$arg1\".';
   }
@@ -5685,7 +5676,7 @@ class AppL10nEs extends AppL10n {
   String get orAnswerInYourOwnWords => 'O responde con tus propias palabras';
 
   @override
-  String get orBuildYourOwnTask => 'O construye tu propia tarea';
+  String get orBuildYourOwnTask => 'O construye tu propia rutina';
 
   @override
   String get orContinueWith => 'o continuar con';
@@ -5798,7 +5789,7 @@ class AppL10nEs extends AppL10n {
   String get pauseLiveUpdates => 'Pausar actualizaciones en vivo';
 
   @override
-  String get pauseTaskLoop => 'Pausar el ciclo de tareas';
+  String get pauseTaskLoop => 'Pausar el ciclo de rutinas';
 
   @override
   String get paused => 'En pausa';
@@ -5873,7 +5864,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Elija uno para completar la tarea. Puedes modificar todo después.';
+      'Elija una para completar la rutina. Puedes modificar todo después.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Continúa donde lo dejaste';
@@ -5905,7 +5896,7 @@ class AppL10nEs extends AppL10n {
   String get pleaseEnterAPrompt => 'Por favor ingrese un mensaje.';
 
   @override
-  String get pleaseEnterATaskName => 'Por favor ingrese un nombre de tarea.';
+  String get pleaseEnterATaskName => 'Por favor ingrese un nombre de rutina.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5913,7 +5904,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Ingrese cuándo debe ejecutarse la tarea.';
+      'Ingrese cuándo debe ejecutarse la rutina.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6891,6 +6882,13 @@ class AppL10nEs extends AppL10n {
       'Envíe solicitudes POST / PUT / DELETE a API externas.';
 
   @override
+  String get chatModerationCategory => 'Moderación de chats';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Eliminar mensajes, canales y roles, cambiar los roles de los miembros y silenciar, expulsar o vetar a personas en tus servidores de Discord.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Envíe este enlace únicamente a la persona a la que está destinado. Se muestra una vez; ';
 
@@ -7183,7 +7181,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Omita esta tarea antes de que llame al modelo.';
+      'Omita esta rutina antes de que llame al modelo.';
 
   @override
   String get slackMessageReceived => 'Mensaje flojo recibido';
@@ -7338,7 +7336,7 @@ class AppL10nEs extends AppL10n {
       'Inicie el servidor más tarde desde la lista una vez que se guarde la configuración.';
 
   @override
-  String get startWithARecommendedTask => 'Comience con una tarea recomendada';
+  String get startWithARecommendedTask => 'Comience con una rutina recomendada';
 
   @override
   String get startingAndroid => 'Iniciando Android';
@@ -7443,10 +7441,10 @@ class AppL10nEs extends AppL10n {
   String get subAgent => 'Subagente';
 
   @override
-  String get subagentUpdate => 'Actualización de subagente';
+  String get subAgents => 'Subagentes';
 
   @override
-  String get subagentUpdate2 => 'Actualización de subagente.';
+  String get subagentUpdate => 'Actualización de subagente';
 
   @override
   String get successRate => 'Tasa de éxito';
@@ -7492,11 +7490,11 @@ class AppL10nEs extends AppL10n {
   String get tagsOnly => 'Sólo etiquetas';
 
   @override
-  String get tasks => 'Tareas';
+  String get tasks => 'Rutinas';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Las tareas se ejecutan solas y le envían mensajes con el ';
+      'Las rutinas se ejecutan solas y le envían mensajes con el ';
 
   @override
   String get teach => 'enseñar';
@@ -7574,7 +7572,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'El agente lee las horas que usted menciona y ejecuta tareas programadas en esta zona horaria.';
+      'El agente lee las horas que usted menciona y ejecuta rutinas programadas en esta zona horaria.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -8025,11 +8023,11 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Esta tarea aún no se ha completado, por lo que aún comienza en el ';
+      'Esta rutina aún no se ha completado, por lo que aún comienza en el ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Esta tarea solo se ejecutará cuando presione Ejecutar ahora.';
+      'Esta rutina solo se ejecutará cuando presione Ejecutar ahora.';
 
   @override
   String get thisWeek => 'esta semana';
@@ -9024,7 +9022,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Su ubicación nunca se rastrea continuamente ni se almacena en nuestros servidores. Solo lo usamos localmente para comparar sus tareas activas.';
+      'Su ubicación nunca se rastrea continuamente ni se almacena en nuestros servidores. Solo la usamos localmente para compararla con sus rutinas activas.';
 
   @override
   String get yourManager => 'tu gerente';
@@ -9351,7 +9349,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Las tareas creadas por IA y las no especificadas utilizan el valor predeterminado actual.';
+      'Las rutinas creadas por IA y las no especificadas utilizan el valor predeterminado actual.';
 
   @override
   String get waitingForRunEvents => 'Esperando eventos de ejecución...';
@@ -9392,7 +9390,7 @@ class AppL10nEs extends AppL10n {
   String get inProgress => 'En progreso';
 
   @override
-  String get taskTrigger => 'Activador de tarea';
+  String get taskTrigger => 'Activador de rutina';
 
   @override
   String get bearerToken => 'ficha al portador';
@@ -10091,7 +10089,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Se utiliza siempre que un chat o una tarea no elige su propio modelo.';
+      'Se utiliza siempre que un chat o una rutina no elige su propio modelo.';
 
   @override
   String get settingsModelPool => 'grupo modelo';
@@ -10219,14 +10217,14 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Señales que este teléfono envía a sus agentes para que las tareas puedan reaccionar ante ellas.';
+      'Señales que este teléfono envía a sus agentes para que las rutinas puedan reaccionar ante ellas.';
 
   @override
   String get settingsLocationTriggers => 'Desencadenantes de ubicación';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Comprueba su ubicación aproximada cada pocos minutos con los lugares que vigilan sus tareas.';
+      'Comprueba su ubicación aproximada cada pocos minutos con los lugares que vigilan sus rutinas.';
 
   @override
   String get settingsNotificationTriggers => 'Activadores de notificación';
@@ -10456,7 +10454,7 @@ class AppL10nEs extends AppL10n {
   String get triggerSectionDevices => 'Dispositivos y lugares';
 
   @override
-  String get triggerSectionTasks => 'Tareas';
+  String get triggerSectionTasks => 'Rutinas';
 
   @override
   String get messagingMemberJoined => 'Miembro unido';
@@ -10656,11 +10654,11 @@ class AppL10nEs extends AppL10n {
       'Ejecútalo cuando tu dispositivo portátil se conecte o desconecte.';
 
   @override
-  String get taskRunFinished => 'Otra tarea terminada';
+  String get taskRunFinished => 'Otra rutina terminada';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Ejecutar después de que otra tarea finalice, tenga éxito o falle.';
+      'Ejecutar después de que otra rutina finalice, tenga éxito o falle.';
 
   @override
   String get appPackageOptional => 'Paquete de aplicaciones (opcional)';
@@ -10823,7 +10821,7 @@ class AppL10nEs extends AppL10n {
   String get wearableDisconnects => 'Se desconecta';
 
   @override
-  String get sourceTask => 'Después de la tarea';
+  String get sourceTask => 'Después de la rutina';
 
   @override
   String get taskOutcome => 'Resultado';
@@ -11227,7 +11225,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Qué funciones has configurado, como tareas, skills e integraciones';
+      'Qué funciones has configurado, como rutinas, skills e integraciones';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11366,7 +11364,7 @@ class AppL10nEs extends AppL10n {
   String get sharedUsageFeatureAgents => 'Más de un agente';
 
   @override
-  String get sharedUsageFeatureTasks => 'Tareas programadas';
+  String get sharedUsageFeatureTasks => 'Rutinas';
 
   @override
   String get sharedUsageFeatureSkills => 'Skills';
@@ -11777,7 +11775,7 @@ class AppL10nEs extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11845,8 +11843,8 @@ class AppL10nEs extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12326,7 +12324,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12366,7 +12364,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13575,4 +13573,178 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Un buzón propio; las respuestas siguen en el hilo';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Elige un buzón que solo use $agent. Responde al correo nuevo de las personas que permitas, en el mismo hilo, y nunca escribe a nadie más.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Elige el buzón al que puede escribir cualquiera en este servidor. Cada persona recibe respuestas solo en su propia dirección.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Un buzón al que puede escribir cualquiera en este servidor';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'El servidor de correo ya no acepta este inicio de sesión. Crea una nueva contraseña de aplicación e introdúcela de nuevo.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Configurar buzón';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Cambiar buzón';
+
+  @override
+  String get remoteAgents => 'Agentes remotos';
+
+  @override
+  String get a2aConnectAgent => 'Conectar agente';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Aún no hay agentes remotos. Conecta un agente que hable A2A y el tuyo podrá encargarle trabajo.';
+
+  @override
+  String get a2aReachable => 'Accesible para otros agentes';
+
+  @override
+  String get a2aReachableOff =>
+      'Desactivado. Actívalo y agentes creados en otros sitios podrán encargar tareas a uno de tus agentes mediante el protocolo A2A, con una clave que tú entregas.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Las tareas van a $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Usa una clave';
+
+  @override
+  String get a2aTurnOn => 'Activar';
+
+  @override
+  String get a2aTurnOff => 'Desactivar';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return '¿Desconectar $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Tu agente ya no podrá encargarle trabajo y su clave guardada se borra.';
+
+  @override
+  String get a2aTurnOffTitle => '¿Desactivar el acceso A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Los agentes que usan la clave actual pierden el acceso al instante.';
+
+  @override
+  String get a2aReplaceKeyTitle => '¿Sustituir la clave?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'La clave actual deja de funcionar al instante. Da la nueva a cada agente que deba conservar el acceso.';
+
+  @override
+  String get a2aNewKey => 'Nueva clave';
+
+  @override
+  String get a2aCopied => 'Copiado';
+
+  @override
+  String get a2aCardUrl => 'Tarjeta del agente';
+
+  @override
+  String get a2aKeyOnce =>
+      'Copia la clave ahora: solo se muestra esta vez. El otro agente la envía como token Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Clave que termina en $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Un agente que habla el protocolo A2A. Se ejecuta en otro sitio: solo sale de este servidor lo que tu agente le envía.';
+
+  @override
+  String get a2aAddress => 'Dirección del agente o URL de la tarjeta';
+
+  @override
+  String get a2aApiKeyOptional => 'Clave de API, si la pide';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name conectado';
+  }
+
+  @override
+  String get rooms => 'Salas';
+
+  @override
+  String get newRoom => 'Nueva sala';
+
+  @override
+  String get editRoom => 'Editar sala';
+
+  @override
+  String get createRoom => 'Crear sala';
+
+  @override
+  String get roomName => 'Nombre';
+
+  @override
+  String get roomNameHint => 'Opcional: si no, lleva el nombre de sus agentes';
+
+  @override
+  String get roomAgents => 'Agentes en la sala (al menos dos)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Habla con varios agentes a la vez. Menciona a uno con @ para que responda; los agentes se pasan el turno de la misma forma.';
+
+  @override
+  String get roomsEmpty =>
+      'Reúne a varios agentes en un chat y menciona quién debe responder.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Las salas necesitan al menos dos agentes. Añade otro agente primero.';
+
+  @override
+  String get roomComposerHint =>
+      'Escribe a la sala. Escribe @ para elegir quién responde';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name está respondiendo';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return '¿Eliminar $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Se eliminan la sala y sus mensajes. Los agentes y sus propios chats se mantienen.';
+
+  @override
+  String get runKindAll => 'Todo';
+
+  @override
+  String get runKindMessages => 'Mensajes';
+
+  @override
+  String get runKindAutomated => 'Automáticas';
 }

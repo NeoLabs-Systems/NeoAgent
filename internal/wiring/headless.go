@@ -40,21 +40,9 @@ func (a *App) RunHeadless(ctx context.Context, req HeadlessRequest) (agent.Resul
 	if logf == nil {
 		logf = func(string) {}
 	}
-	userID, err := singleUser(ctx, a)
+	userID, agentID, err := a.headlessAgent(ctx, req.AgentSlug)
 	if err != nil {
 		return agent.Result{}, err
-	}
-	resolver := agentscope.Resolver{DB: a.db}
-	agentID, err := resolver.Resolve(ctx, userID, "")
-	if err != nil {
-		return agent.Result{}, err
-	}
-	if slug := strings.TrimSpace(req.AgentSlug); slug != "" {
-		if err := a.db.R.QueryRowContext(ctx, `SELECT id FROM agents WHERE user_id = ? AND slug = ?`, userID, slug).Scan(&agentID); errors.Is(err, sql.ErrNoRows) {
-			return agent.Result{}, fmt.Errorf("No such agent: %s", slug)
-		} else if err != nil {
-			return agent.Result{}, err
-		}
 	}
 	selection, err := selectionFor(req.Provider, req.Model)
 	if err != nil {
@@ -72,19 +60,45 @@ func (a *App) RunHeadless(ctx context.Context, req HeadlessRequest) (agent.Resul
 	if a.engine == nil {
 		return agent.Result{}, errEngineNotReady
 	}
-	if runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")) != runtime.TerminalHost {
-		restore, err := a.lendWorkspace(ctx, userID, req.WorkspaceRoot, logf)
-		if err != nil {
-			return agent.Result{}, err
-		}
-		// Partial output is what a grader needs most, so it comes back even
-		// when the run fails.
-		defer restore()
+	restore, err := a.lendHeadlessWorkspace(ctx, userID, req.WorkspaceRoot, logf)
+	if err != nil {
+		return agent.Result{}, err
 	}
+	// Partial output is what a grader needs most, so it comes back even when
+	// the run fails.
+	defer restore()
 	return a.engine.Run(ctx, userID, req.Instruction, agent.Options{
 		AgentID: agentID, ConversationID: conversation, DeviceTarget: "cloud", WorkspaceRoot: req.WorkspaceRoot,
 		TriggerType: "user", TriggerSource: "cli", Model: selection,
 	})
+}
+
+// headlessAgent is the account and agent a CLI run acts as: the install's
+// only account, and the agent named by slug or else its default one.
+func (a *App) headlessAgent(ctx context.Context, slug string) (userID int64, agentID string, err error) {
+	if userID, err = singleUser(ctx, a); err != nil {
+		return 0, "", err
+	}
+	resolver := agentscope.Resolver{DB: a.db}
+	if agentID, err = resolver.Resolve(ctx, userID, ""); err != nil {
+		return 0, "", err
+	}
+	if slug = strings.TrimSpace(slug); slug != "" {
+		err = a.db.R.QueryRowContext(ctx, `SELECT id FROM agents WHERE user_id = ? AND slug = ?`, userID, slug).Scan(&agentID)
+		if errors.Is(err, sql.ErrNoRows) {
+			return 0, "", fmt.Errorf("No such agent: %s", slug)
+		}
+	}
+	return userID, agentID, err
+}
+
+// lendHeadlessWorkspace copies root into an isolated computer for a run and
+// returns the copy back; on the host the run works in root itself.
+func (a *App) lendHeadlessWorkspace(ctx context.Context, userID int64, root string, logf func(string)) (restore func(), err error) {
+	if runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")) == runtime.TerminalHost {
+		return func() {}, nil
+	}
+	return a.lendWorkspace(ctx, userID, root, logf)
 }
 
 func singleUser(ctx context.Context, a *App) (int64, error) {
@@ -107,7 +121,7 @@ func singleUser(ctx context.Context, a *App) (int64, error) {
 	case 1:
 		return ids[0], rows.Err()
 	}
-	return 0, errors.New(`This install has more than one account, so "neoagent exec" cannot tell which one to run as. Use the web or API interfaces, which authenticate.`)
+	return 0, errors.New(`This install has more than one account, so the command line cannot tell which one to act as. Use the web or API interfaces, which authenticate.`)
 }
 
 // selectionFor turns --provider/--model into a selection id.

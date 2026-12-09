@@ -11,6 +11,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/replaytest"
+	"github.com/NeoLabs-Systems/neoagent/internal/mailbox"
 	"github.com/emersion/go-imap/v2"
 	"github.com/emersion/go-imap/v2/imapclient"
 	"github.com/emersion/go-imap/v2/imapserver"
@@ -80,17 +81,17 @@ type sent struct {
 func setupMail(t *testing.T) (*Provider, integrations.Connection, *[]sent) {
 	t.Helper()
 	addr := imapServer(t)
-	insecureForTests = true
-	oldDial, oldSend := Dial, SendSMTP
-	Dial = func(ctx context.Context, s server) (net.Conn, error) {
+	mailbox.InsecureForTests = true
+	oldDial, oldSend := mailbox.Dial, mailbox.SendSMTP
+	mailbox.Dial = func(ctx context.Context, s mailbox.Server) (net.Conn, error) {
 		return (&net.Dialer{}).DialContext(ctx, "tcp", addr)
 	}
 	var outbox []sent
-	SendSMTP = func(_ context.Context, _ account, from string, to []string, raw []byte) error {
+	mailbox.SendSMTP = func(_ context.Context, _ mailbox.Account, from string, to []string, raw []byte) error {
 		outbox = append(outbox, sent{from, to, string(raw)})
 		return nil
 	}
-	t.Cleanup(func() { Dial, SendSMTP, insecureForTests = oldDial, oldSend, false })
+	t.Cleanup(func() { mailbox.Dial, mailbox.SendSMTP, mailbox.InsecureForTests = oldDial, oldSend, false })
 	var p *Provider
 	s, _ := replaytest.Stack(t, func(svc *integrations.Services) []integrations.Provider {
 		p = New(svc)

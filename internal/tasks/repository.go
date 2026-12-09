@@ -234,7 +234,7 @@ func (r repository) markRun(ctx context.Context, taskID, userID int64) error {
 
 func (r repository) markRunFailed(ctx context.Context, runID string, userID int64, message string) error {
 	if message == "" {
-		message = "Task execution failed."
+		message = "Routine execution failed."
 	}
 	_, err := r.db.W.ExecContext(ctx, `UPDATE agent_runs
        SET status = 'failed',

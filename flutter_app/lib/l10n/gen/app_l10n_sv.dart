@@ -388,7 +388,7 @@ class AppL10nSv extends AppL10n {
   String get addSomeoneOrAGroup => 'Lägg till någon eller en grupp';
 
   @override
-  String get addTask => 'Lägg till uppgift';
+  String get addTask => 'Lägg till rutin';
 
   @override
   String get addTests => 'Lägg till tester';
@@ -1959,7 +1959,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Välj hur denna uppgift ska starta. Manuell körs endast på Kör nu. Schema är tidsbaserat. Integration utlöser brand från anslutna officiella appar.';
+      'Välj hur denna rutin ska starta. Manuell körs endast via Kör nu. Schema är tidsbaserat. Integrationsutlösare aktiveras från anslutna officiella appar.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2594,10 +2594,6 @@ class AppL10nSv extends AppL10n {
       'skapa ett lösenord eller länka till en annan leverantör innan du tar bort den här inloggningsmetoden';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Skapa en uppgift medan denna agent är vald.';
-
-  @override
   String get createLink => 'Skapa länk';
 
   @override
@@ -2829,7 +2825,7 @@ class AppL10nSv extends AppL10n {
   String get deleteSkill => 'Ta bort färdighet?';
 
   @override
-  String get deleteTask => 'Ta bort uppgift?';
+  String get deleteTask => 'Ta bort rutin?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3074,7 +3070,7 @@ class AppL10nSv extends AppL10n {
   String get editMcpServer => 'Redigera MCP-server';
 
   @override
-  String get editTask => 'Redigera uppgift';
+  String get editTask => 'Redigera rutin';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5326,11 +5322,6 @@ class AppL10nSv extends AppL10n {
   String get noSummaryAvailable => 'Ingen sammanfattning tillgänglig.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Inga uppgifter för $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Inget verktyg matchar \"$arg1\".';
   }
@@ -5630,7 +5621,7 @@ class AppL10nSv extends AppL10n {
   String get orAnswerInYourOwnWords => 'Eller svara med dina egna ord';
 
   @override
-  String get orBuildYourOwnTask => 'Eller bygg din egen uppgift';
+  String get orBuildYourOwnTask => 'Eller bygg din egen rutin';
 
   @override
   String get orContinueWith => 'eller fortsätt med';
@@ -5743,7 +5734,7 @@ class AppL10nSv extends AppL10n {
   String get pauseLiveUpdates => 'Pausa liveuppdateringar';
 
   @override
-  String get pauseTaskLoop => 'Pausa uppgiftsslingan';
+  String get pauseTaskLoop => 'Pausa rutinslingan';
 
   @override
   String get paused => 'Pausad';
@@ -5818,7 +5809,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Välj en att fylla i uppgiften. Du kan justera allt efteråt.';
+      'Välj en för att fylla i rutinen. Du kan justera allt efteråt.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Fortsätter där du slutade';
@@ -5850,13 +5841,13 @@ class AppL10nSv extends AppL10n {
   String get pleaseEnterAPrompt => 'Vänligen ange en uppmaning.';
 
   @override
-  String get pleaseEnterATaskName => 'Ange ett uppgiftsnamn.';
+  String get pleaseEnterATaskName => 'Ange ett rutinnamn.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Ange minnesinnehållet.';
 
   @override
-  String get pleaseEnterWhenTheTaskShould => 'Ange när uppgiften ska köras.';
+  String get pleaseEnterWhenTheTaskShould => 'Ange när rutinen ska köras.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6823,6 +6814,13 @@ class AppL10nSv extends AppL10n {
       'Skicka POST/PUT/DELETE-förfrågningar till externa API:er.';
 
   @override
+  String get chatModerationCategory => 'Chattmoderering';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Radera meddelanden, kanaler och roller, ändra medlemmars roller och stäng av, sparka ut eller banna personer på dina Discord-servrar.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Skicka denna länk endast till personen den är avsedd för. Det visas en gång; ';
 
@@ -7113,7 +7111,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Hoppa över den här uppgiften innan den anropar modellen.';
+      'Hoppa över den här rutinen innan den anropar modellen.';
 
   @override
   String get slackMessageReceived => 'Slack meddelande mottaget';
@@ -7267,7 +7265,7 @@ class AppL10nSv extends AppL10n {
       'Starta servern senare från listan när konfigurationen har sparats.';
 
   @override
-  String get startWithARecommendedTask => 'Börja med en rekommenderad uppgift';
+  String get startWithARecommendedTask => 'Börja med en rekommenderad rutin';
 
   @override
   String get startingAndroid => 'Startar Android';
@@ -7372,10 +7370,10 @@ class AppL10nSv extends AppL10n {
   String get subAgent => 'Underagent';
 
   @override
-  String get subagentUpdate => 'Subagent uppdatering';
+  String get subAgents => 'Underagenter';
 
   @override
-  String get subagentUpdate2 => 'Subagent uppdatering.';
+  String get subagentUpdate => 'Subagent uppdatering';
 
   @override
   String get successRate => 'Framgångsfrekvens';
@@ -7421,11 +7419,11 @@ class AppL10nSv extends AppL10n {
   String get tagsOnly => 'Endast taggar';
 
   @override
-  String get tasks => 'Uppgifter';
+  String get tasks => 'Rutiner';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Uppgifterna körs av sig själva och skickar ett meddelande till dig ';
+      'Rutiner körs av sig själva och skickar ett meddelande till dig ';
 
   @override
   String get teach => 'Undervisa';
@@ -7503,7 +7501,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agenten läser tider du nämner och kör schemalagda uppgifter i denna tidszon.';
+      'Agenten läser tider du nämner och kör schemalagda rutiner i denna tidszon.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7952,11 +7950,11 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Den här uppgiften har ingen slutförd körning ännu, så den börjar fortfarande vid ';
+      'Den här rutinen har ingen slutförd körning ännu, så den börjar fortfarande vid ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Den här uppgiften körs bara när du trycker på Kör nu.';
+      'Den här rutinen körs bara när du trycker på Kör nu.';
 
   @override
   String get thisWeek => 'Denna vecka';
@@ -8943,7 +8941,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Din plats spåras aldrig kontinuerligt eller lagras på våra servrar. Vi använder det bara lokalt för att kontrollera dina aktiva uppgifter.';
+      'Din plats spåras aldrig kontinuerligt eller lagras på våra servrar. Vi använder den bara lokalt för att jämföra med dina aktiva rutiner.';
 
   @override
   String get yourManager => 'din chef';
@@ -9265,7 +9263,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'AI-skapade och ospecificerade uppgifter använder den nuvarande standarden.';
+      'AI-skapade och ospecificerade rutiner använder den nuvarande standarden.';
 
   @override
   String get waitingForRunEvents => 'Väntar på körevenemang...';
@@ -9305,7 +9303,7 @@ class AppL10nSv extends AppL10n {
   String get inProgress => 'Pågår';
 
   @override
-  String get taskTrigger => 'Uppgiftsutlösare';
+  String get taskTrigger => 'Rutinutlösare';
 
   @override
   String get bearerToken => 'Bärartoken';
@@ -10000,7 +9998,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Används när en chatt eller uppgift inte väljer sin egen modell.';
+      'Används när en chatt eller rutin inte väljer sin egen modell.';
 
   @override
   String get settingsModelPool => 'Modell pool';
@@ -10128,14 +10126,14 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signaler som den här telefonen skickar till dina agenter så att uppgifter kan reagera på dem.';
+      'Signaler som den här telefonen skickar till dina agenter så att rutiner kan reagera på dem.';
 
   @override
   String get settingsLocationTriggers => 'Platsutlösare';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Kontrollerar din ungefärliga plats med några minuters mellanrum mot de platser som dina uppgifter tittar på.';
+      'Kontrollerar din ungefärliga plats med några minuters mellanrum mot de platser som dina rutiner bevakar.';
 
   @override
   String get settingsNotificationTriggers => 'Aviseringsutlösare';
@@ -10364,7 +10362,7 @@ class AppL10nSv extends AppL10n {
   String get triggerSectionDevices => 'Enheter och platser';
 
   @override
-  String get triggerSectionTasks => 'Uppgifter';
+  String get triggerSectionTasks => 'Rutiner';
 
   @override
   String get messagingMemberJoined => 'Medlem gick med';
@@ -10560,11 +10558,11 @@ class AppL10nSv extends AppL10n {
       'Kör när din bärbara ansluts eller kopplas bort.';
 
   @override
-  String get taskRunFinished => 'Ännu en uppgift avslutad';
+  String get taskRunFinished => 'En annan rutin avslutad';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Kör efter att en annan uppgift har slutförts, lyckats eller misslyckats.';
+      'Kör efter att en annan rutin har slutförts, lyckats eller misslyckats.';
 
   @override
   String get appPackageOptional => 'Apppaket (valfritt)';
@@ -10724,7 +10722,7 @@ class AppL10nSv extends AppL10n {
   String get wearableDisconnects => 'Kopplar bort';
 
   @override
-  String get sourceTask => 'Efter uppgift';
+  String get sourceTask => 'Efter rutin';
 
   @override
   String get taskOutcome => 'Resultat';
@@ -11126,7 +11124,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Vilka funktioner du har konfigurerat, som uppgifter, skills och integrationer';
+      'Vilka funktioner du har konfigurerat, som rutiner, skills och integrationer';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11265,7 +11263,7 @@ class AppL10nSv extends AppL10n {
   String get sharedUsageFeatureAgents => 'Fler än en agent';
 
   @override
-  String get sharedUsageFeatureTasks => 'Schemalagda uppgifter';
+  String get sharedUsageFeatureTasks => 'Rutiner';
 
   @override
   String get sharedUsageFeatureSkills => 'Skills';
@@ -11674,7 +11672,7 @@ class AppL10nSv extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11742,8 +11740,8 @@ class AppL10nSv extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12223,7 +12221,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12263,7 +12261,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13471,4 +13469,177 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle => 'En egen brevlåda; svar stannar i tråden';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Välj en brevlåda som bara $agent använder. Den svarar på ny e-post från personer du tillåter, i samma tråd, och skriver aldrig till någon annan.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Välj brevlådan som alla på den här servern kan skriva till. Var och en får svar bara på sin egen adress.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'En brevlåda som alla på den här servern kan skriva till';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'E-postservern accepterar inte längre den här inloggningen. Skapa ett nytt applösenord och ange det igen.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Konfigurera brevlåda';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Byt brevlåda';
+
+  @override
+  String get remoteAgents => 'Fjärragenter';
+
+  @override
+  String get a2aConnectAgent => 'Anslut agent';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Inga fjärragenter än. Anslut en agent som talar A2A så kan din ge den uppgifter.';
+
+  @override
+  String get a2aReachable => 'Nåbar för andra agenter';
+
+  @override
+  String get a2aReachableOff =>
+      'Av. Slå på det så kan agenter byggda någon annanstans ge en av dina agenter uppgifter via A2A-protokollet, med en nyckel du delar ut.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Uppgifter går till $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Använder en nyckel';
+
+  @override
+  String get a2aTurnOn => 'Slå på';
+
+  @override
+  String get a2aTurnOff => 'Stäng av';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Koppla från $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Din agent kan inte längre ge den uppgifter, och dess sparade nyckel raderas.';
+
+  @override
+  String get a2aTurnOffTitle => 'Stänga av A2A-åtkomst?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenter som använder den nuvarande nyckeln förlorar åtkomsten direkt.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Byta nyckel?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Den nuvarande nyckeln slutar fungera direkt. Ge den nya till varje agent som ska behålla åtkomst.';
+
+  @override
+  String get a2aNewKey => 'Ny nyckel';
+
+  @override
+  String get a2aCopied => 'Kopierat';
+
+  @override
+  String get a2aCardUrl => 'Agentkort';
+
+  @override
+  String get a2aKeyOnce =>
+      'Kopiera nyckeln nu: den visas bara den här gången. Den andra agenten skickar den som Bearer-token.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Nyckel som slutar på $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'En agent som talar A2A-protokollet. Den körs någon annanstans: bara det din agent skickar till den lämnar den här servern.';
+
+  @override
+  String get a2aAddress => 'Agentens adress eller kort-URL';
+
+  @override
+  String get a2aApiKeyOptional => 'API-nyckel, om den kräver en';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name ansluten';
+  }
+
+  @override
+  String get rooms => 'Rum';
+
+  @override
+  String get newRoom => 'Nytt rum';
+
+  @override
+  String get editRoom => 'Redigera rum';
+
+  @override
+  String get createRoom => 'Skapa rum';
+
+  @override
+  String get roomName => 'Namn';
+
+  @override
+  String get roomNameHint => 'Valfritt: annars efter agenterna';
+
+  @override
+  String get roomAgents => 'Agenter i rummet (minst två)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Prata med flera agenter samtidigt. Nämn en med @ så svarar den; agenterna lämnar över ordet till varandra på samma sätt.';
+
+  @override
+  String get roomsEmpty =>
+      'Samla flera agenter i en chatt och nämn vem som ska svara.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Rum behöver minst två agenter. Lägg till en agent till först.';
+
+  @override
+  String get roomComposerHint =>
+      'Skriv till rummet. Skriv @ för att välja vem som svarar';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name svarar';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Ta bort $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Rummet och dess meddelanden tas bort. Agenterna och deras egna chattar finns kvar.';
+
+  @override
+  String get runKindAll => 'Allt';
+
+  @override
+  String get runKindMessages => 'Meddelanden';
+
+  @override
+  String get runKindAutomated => 'Automatiska';
 }

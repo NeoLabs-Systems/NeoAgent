@@ -104,8 +104,9 @@ func (fakeModels) IsBYOK(context.Context, int64, string, string) bool { return f
 
 type registryEnv struct{}
 
-func (registryEnv) HostTerminal() bool           { return true }
-func (registryEnv) WebSharingEnabled(int64) bool { return false }
+func (registryEnv) HostTerminal() bool               { return true }
+func (registryEnv) WebSharingEnabled(int64) bool     { return false }
+func (registryEnv) RemoteAgentsConnected(int64) bool { return false }
 
 type fakeTools struct{ registry *tools.Registry }
 
@@ -470,4 +471,62 @@ func TestRecoverAndResumeInterruptedRun(t *testing.T) {
 	if !strings.Contains(dyn.Str(user.Content), "[Resumed after a restart]") || !strings.Contains(dyn.Str(user.Content), "Original ask") {
 		t.Fatalf("continuation = %.200q", dyn.Str(user.Content))
 	}
+}
+
+// A sub-agent's run records its parent, and stopping it from the run tree
+// cancels it without failing the parent.
+func TestSubagentRunIsInTheTreeAndCanBeStopped(t *testing.T) {
+	st := newStack(t)
+	st.provider.block = make(chan struct{})
+	parentDone := make(chan struct{})
+	go func() {
+		defer close(parentDone)
+		_, _ = st.engine.Run(context.Background(), 1, "Plan", Options{RunID: "run-parent"})
+	}()
+	waitUntil := func(what string, cond func() bool) {
+		t.Helper()
+		deadline := time.Now().Add(5 * time.Second)
+		for !cond() {
+			if time.Now().After(deadline) {
+				t.Fatal(what)
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
+	waitUntil("parent never started", func() bool {
+		r, ok := st.engine.RunInfo("run-parent")
+		return ok && r.Status() == "running"
+	})
+	spawned, err := st.engine.SpawnSubagent(context.Background(), 1, "run-parent", "Read the logs", SubagentOptions{})
+	if err != nil || spawned["childRunId"] == nil {
+		t.Fatal(spawned, err)
+	}
+	child := spawned["childRunId"].(string)
+	waitUntil("child never started", func() bool { _, ok := st.engine.RunInfo(child); return ok })
+	if got := st.scalar(t, `SELECT parent_run_id FROM agent_runs WHERE id = ?`, child); got != "run-parent" {
+		t.Fatalf("parent_run_id = %q", got)
+	}
+	if !st.engine.Abort(child, 1, "") {
+		t.Fatal("abort refused")
+	}
+	waitUntil("child never settled", func() bool {
+		list := st.engine.ListSubagents("run-parent")
+		return len(list) == 1 && list[0]["status"] == "cancelled"
+	})
+	if r, ok := st.engine.RunInfo("run-parent"); !ok || r.Status() != "running" {
+		t.Fatal("stopping the sub-agent ended its parent")
+	}
+	st.events.mu.Lock()
+	var startedWithParent bool
+	for _, e := range st.events.events {
+		if e.name == "run:start" && e.payload["runId"] == child {
+			startedWithParent = e.payload["parentRunId"] == "run-parent"
+		}
+	}
+	st.events.mu.Unlock()
+	if !startedWithParent {
+		t.Fatal("run:start does not name the parent")
+	}
+	st.engine.Abort("run-parent", 1, "")
+	<-parentDone
 }

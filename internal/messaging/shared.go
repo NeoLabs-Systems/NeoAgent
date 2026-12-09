@@ -350,6 +350,10 @@ func accountDetails(platform string, adapter Platform) (id, label string) {
 		if n, _ := info["number"].(string); n != "" {
 			return n, "+" + n
 		}
+	case "email":
+		if e, _ := info["email"].(string); e != "" {
+			return e, e
+		}
 	}
 	return "", ""
 }
@@ -674,8 +678,11 @@ func linkURL(platform, accountID, code string) any {
 	if accountID == "" {
 		return nil
 	}
-	if platform == "telegram" {
+	switch platform {
+	case "telegram":
 		return "https://t.me/" + accountID + "?start=" + code
+	case "email":
+		return "mailto:" + accountID + "?subject=" + url.QueryEscape(code) + "&body=" + url.QueryEscape(code)
 	}
 	return "https://wa.me/" + accountID + "?text=" + url.QueryEscape(code)
 }

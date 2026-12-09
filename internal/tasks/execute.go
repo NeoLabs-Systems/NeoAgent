@@ -286,7 +286,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	}
 
 	if lastErr == nil {
-		lastErr = errors.New("Task execution failed.")
+		lastErr = errors.New("Routine execution failed.")
 	}
 	r.log.Error("task execution failed", "task", taskID, "error", lastErr)
 	if !checkInHere && !errors.Is(lastErr, errDeliveryFailed) {

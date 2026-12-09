@@ -208,3 +208,17 @@ func TestSyncSharedRoutesInstallsAndDropsRoutes(t *testing.T) {
 		t.Fatal("route of a removed link kept")
 	}
 }
+
+// A shared mailbox answers only the linked person's own address, whatever
+// case it is written in.
+func TestSharedEmailChatIsTheSendersAddress(t *testing.T) {
+	if !isSendersOwnChat("email", "Ada@Example.com", "ada@example.com") || isSendersOwnChat("email", "eve@example.com", "ada@example.com") {
+		t.Fatal("email chat lock")
+	}
+	if sharedChatKey("email", " Ada@Example.com ") != sharedChatKey("email", "ada@example.com") {
+		t.Fatal("email chat key")
+	}
+	if got := linkURL("email", "agent@example.com", "LINK-1234"); got != "mailto:agent@example.com?subject=LINK-1234&body=LINK-1234" {
+		t.Fatal(got)
+	}
+}

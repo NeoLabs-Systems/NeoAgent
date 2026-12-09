@@ -455,6 +455,19 @@ class _AdminPanelState extends State<AdminPanel> {
             );
           },
           describeError: controller.friendlyErrorMessage,
+          setUpMailbox: (save) => _showMailboxChannelDialog(
+            context,
+            controller,
+            title: appStrings.sharedAccountSetUpMailbox,
+            intro: appStrings.sharedMailboxIntro,
+            submit: (form) => save(
+              SharedAccountChanges(
+                mailbox: form,
+                enabled: true,
+                reconnect: true,
+              ),
+            ),
+          ),
         );
       case _AdminTab.config:
         return _AdminConfigTab(controller: controller);

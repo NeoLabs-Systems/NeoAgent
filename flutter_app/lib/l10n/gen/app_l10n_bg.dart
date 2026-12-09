@@ -81,7 +81,7 @@ class AppL10nBg extends AppL10n {
   String get onboardingStepComputer => 'компютър';
 
   @override
-  String get onboardingStepRoutines => 'Съчетания';
+  String get onboardingStepRoutines => 'Рутини';
 
   @override
   String get onboardingComputerChoiceTitle => 'Къде трябва\nда работи?';
@@ -392,7 +392,7 @@ class AppL10nBg extends AppL10n {
   String get addSomeoneOrAGroup => 'Добавете някого или група';
 
   @override
-  String get addTask => 'Добавяне на задача';
+  String get addTask => 'Добавяне на рутина';
 
   @override
   String get addTests => 'Добавете тестове';
@@ -1963,7 +1963,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Choose how this task should start. Manual runs only on Run Now. Графикът е базиран на времето. Интегрирането задейства пожар от свързани официални приложения.';
+      'Изберете как да започва тази рутина. Ръчният режим се изпълнява само с Изпълни сега. Графикът е базиран на времето. Тригерите за интеграция се задействат от свързани официални приложения.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2599,10 +2599,6 @@ class AppL10nBg extends AppL10n {
       'създайте парола или свържете друг доставчик, преди да премахнете този метод за влизане';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Създайте задача, докато този агент е избран.';
-
-  @override
   String get createLink => 'Създаване на връзка';
 
   @override
@@ -2834,7 +2830,7 @@ class AppL10nBg extends AppL10n {
   String get deleteSkill => 'Изтриване на умението?';
 
   @override
-  String get deleteTask => 'Изтриване на задача?';
+  String get deleteTask => 'Изтриване на рутина?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3081,7 +3077,7 @@ class AppL10nBg extends AppL10n {
   String get editMcpServer => 'Редактиране на MCP сървър';
 
   @override
-  String get editTask => 'Редактиране на задача';
+  String get editTask => 'Редактиране на рутина';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5345,11 +5341,6 @@ class AppL10nBg extends AppL10n {
   String get noSummaryAvailable => 'Няма налично резюме.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Няма задачи за $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Нито един инструмент не отговаря на \"$arg1\".';
   }
@@ -5651,7 +5642,7 @@ class AppL10nBg extends AppL10n {
   String get orAnswerInYourOwnWords => 'Или отговорете със собствените си думи';
 
   @override
-  String get orBuildYourOwnTask => 'Или създайте своя собствена задача';
+  String get orBuildYourOwnTask => 'Или създайте своя собствена рутина';
 
   @override
   String get orContinueWith => 'или продължете с';
@@ -5763,7 +5754,7 @@ class AppL10nBg extends AppL10n {
   String get pauseLiveUpdates => 'Поставяне на актуализации на живо на пауза';
 
   @override
-  String get pauseTaskLoop => 'Поставете на пауза цикъла на задачите';
+  String get pauseTaskLoop => 'Поставете на пауза цикъла на рутините';
 
   @override
   String get paused => 'На пауза';
@@ -5838,7 +5829,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Изберете един, за да попълните задачата. Можете да промените всичко след това.';
+      'Изберете една, за да попълните рутината. Можете да промените всичко след това.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Продължава откъдето сте спрели';
@@ -5870,7 +5861,7 @@ class AppL10nBg extends AppL10n {
   String get pleaseEnterAPrompt => 'Моля, въведете подкана.';
 
   @override
-  String get pleaseEnterATaskName => 'Моля, въведете име на задача.';
+  String get pleaseEnterATaskName => 'Моля, въведете име на рутина.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5878,7 +5869,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Моля, въведете кога трябва да се изпълни задачата.';
+      'Моля, въведете кога трябва да се изпълни рутината.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6851,6 +6842,13 @@ class AppL10nBg extends AppL10n {
       'Изпращайте POST / PUT / DELETE заявки към външни API.';
 
   @override
+  String get chatModerationCategory => 'Модериране на чат';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Изтриване на съобщения, канали и роли, промяна на ролите на членове и временно заглушаване, изгонване или блокиране на хора в твоите Discord сървъри.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Изпратете тази връзка само до лицето, за което е предназначена. Показва се веднъж; ';
 
@@ -7141,7 +7139,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Пропуснете тази задача, преди да извика модела.';
+      'Пропуснете тази рутина, преди да извика модела.';
 
   @override
   String get slackMessageReceived => 'Получено е слабо съобщение';
@@ -7296,7 +7294,7 @@ class AppL10nBg extends AppL10n {
       'Стартирайте сървъра по-късно от списъка, след като конфигурацията бъде запазена.';
 
   @override
-  String get startWithARecommendedTask => 'Започнете с препоръчана задача';
+  String get startWithARecommendedTask => 'Започнете с препоръчана рутина';
 
   @override
   String get startingAndroid => 'Стартиране на Android';
@@ -7401,10 +7399,10 @@ class AppL10nBg extends AppL10n {
   String get subAgent => 'Подагент';
 
   @override
-  String get subagentUpdate => 'Актуализация на субагента';
+  String get subAgents => 'Подагенти';
 
   @override
-  String get subagentUpdate2 => 'Актуализация на субагента.';
+  String get subagentUpdate => 'Актуализация на субагента';
 
   @override
   String get successRate => 'Успеваемост';
@@ -7450,11 +7448,11 @@ class AppL10nBg extends AppL10n {
   String get tagsOnly => 'Само етикети';
 
   @override
-  String get tasks => 'Задачи';
+  String get tasks => 'Рутини';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Задачите се изпълняват сами и ви изпращат съобщения с ';
+      'Рутините се изпълняват сами и ви изпращат съобщения с ';
 
   @override
   String get teach => 'Учете';
@@ -7532,7 +7530,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Агентът чете пъти, което споменавате, и изпълнява планирани задачи в тази часова зона.';
+      'Агентът чете часовете, които споменавате, и изпълнява планирани рутини в тази часова зона.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7982,11 +7980,11 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Тази задача все още няма завършено изпълнение, така че все още започва от ';
+      'Тази рутина все още няма завършено изпълнение, така че все още започва от ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Тази задача ще се изпълни само когато натиснете Изпълни сега.';
+      'Тази рутина ще се изпълни само когато натиснете Изпълни сега.';
 
   @override
   String get thisWeek => 'Тази седмица';
@@ -8979,7 +8977,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Вашето местоположение никога не се проследява непрекъснато или се съхранява на нашите сървъри. Използваме го само локално, за да проверяваме вашите активни задачи.';
+      'Вашето местоположение никога не се проследява непрекъснато или се съхранява на нашите сървъри. Използваме го само локално, за да проверяваме вашите активни рутини.';
 
   @override
   String get yourManager => 'вашият мениджър';
@@ -9304,7 +9302,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Създадените от AI и неопределените задачи използват текущата настройка по подразбиране.';
+      'Създадените от AI и неопределените рутини използват текущата настройка по подразбиране.';
 
   @override
   String get waitingForRunEvents => 'Изчакване на събития за изпълнение...';
@@ -9345,7 +9343,7 @@ class AppL10nBg extends AppL10n {
   String get inProgress => 'В ход';
 
   @override
-  String get taskTrigger => 'Задействане на задача';
+  String get taskTrigger => 'Задействане на рутина';
 
   @override
   String get bearerToken => 'Токен на носител';
@@ -10041,7 +10039,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Използва се винаги, когато чат или задача не избере собствен модел.';
+      'Използва се винаги, когато чат или рутина не избере собствен модел.';
 
   @override
   String get settingsModelPool => 'Модел басейн';
@@ -10169,14 +10167,14 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Сигнали, които този телефон изпраща на вашите агенти, така че задачите да могат да реагират на тях.';
+      'Сигнали, които този телефон изпраща на вашите агенти, така че рутините да могат да реагират на тях.';
 
   @override
   String get settingsLocationTriggers => 'Задействания за местоположение';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Проверява приблизителното ви местоположение на всеки няколко минути спрямо местата, които вашите задачи гледат.';
+      'Проверява приблизителното ви местоположение на всеки няколко минути спрямо местата, които вашите рутини следят.';
 
   @override
   String get settingsNotificationTriggers => 'Задействане на известия';
@@ -10405,7 +10403,7 @@ class AppL10nBg extends AppL10n {
   String get triggerSectionDevices => 'Устройства и места';
 
   @override
-  String get triggerSectionTasks => 'Задачи';
+  String get triggerSectionTasks => 'Рутини';
 
   @override
   String get messagingMemberJoined => 'Член се присъедини';
@@ -10605,11 +10603,11 @@ class AppL10nBg extends AppL10n {
       'Стартирайте, когато вашето носимо устройство се свързва или прекъсва.';
 
   @override
-  String get taskRunFinished => 'Друга задача приключи';
+  String get taskRunFinished => 'Друга рутина приключи';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Стартирайте, след като друга задача приключи, успее или се провали.';
+      'Стартирайте, след като друга рутина приключи, успее или се провали.';
 
   @override
   String get appPackageOptional => 'Пакет за приложения (по избор)';
@@ -10770,7 +10768,7 @@ class AppL10nBg extends AppL10n {
   String get wearableDisconnects => 'Прекъсва връзката';
 
   @override
-  String get sourceTask => 'След задача';
+  String get sourceTask => 'След рутина';
 
   @override
   String get taskOutcome => 'Резултат';
@@ -11177,7 +11175,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Кои функции сте настроили, като задачи, умения и интеграции';
+      'Кои функции сте настроили, като рутини, умения и интеграции';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11317,7 +11315,7 @@ class AppL10nBg extends AppL10n {
   String get sharedUsageFeatureAgents => 'Повече от един агент';
 
   @override
-  String get sharedUsageFeatureTasks => 'Планирани задачи';
+  String get sharedUsageFeatureTasks => 'Рутини';
 
   @override
   String get sharedUsageFeatureSkills => 'Умения';
@@ -11728,7 +11726,7 @@ class AppL10nBg extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11796,8 +11794,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12277,7 +12275,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12317,7 +12315,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13513,4 +13511,178 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Собствена пощенска кутия; отговорите остават в нишката';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Изберете пощенска кутия, която използва само $agent. Отговаря на нови писма от хората, които разрешите, в същата нишка и не пише на никого другиго.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Изберете пощенската кутия, до която всеки на този сървър може да пише. Всеки получава отговори само на собствения си адрес.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Една пощенска кутия, до която всеки на този сървър може да пише';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Пощенският сървър вече не приема този вход. Създайте нова парола за приложение и я въведете отново.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Настройване на пощенска кутия';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Смяна на пощенската кутия';
+
+  @override
+  String get remoteAgents => 'Отдалечени агенти';
+
+  @override
+  String get a2aConnectAgent => 'Свържи агент';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Все още няма отдалечени агенти. Свържете агент, който поддържа A2A, и вашият ще може да му възлага работа.';
+
+  @override
+  String get a2aReachable => 'Достъпен за други агенти';
+
+  @override
+  String get a2aReachableOff =>
+      'Изключено. Включете го и агенти, създадени другаде, ще могат да възлагат задачи на един от вашите агенти чрез протокола A2A с ключ, който вие предоставяте.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Задачите отиват при $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Използва ключ';
+
+  @override
+  String get a2aTurnOn => 'Включи';
+
+  @override
+  String get a2aTurnOff => 'Изключи';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Да се прекъсне ли връзката с $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Вашият агент вече няма да може да му възлага работа, а съхраненият му ключ се изтрива.';
+
+  @override
+  String get a2aTurnOffTitle => 'Да се изключи ли достъпът през A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Агентите, които използват текущия ключ, губят достъп веднага.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Да се замени ли ключът?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Текущият ключ спира да работи веднага. Дайте новия на всеки агент, който трябва да запази достъпа си.';
+
+  @override
+  String get a2aNewKey => 'Нов ключ';
+
+  @override
+  String get a2aCopied => 'Копирано';
+
+  @override
+  String get a2aCardUrl => 'Карта на агента';
+
+  @override
+  String get a2aKeyOnce =>
+      'Копирайте ключа сега: показва се само веднъж. Другият агент го изпраща като Bearer токен.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Ключ, завършващ на $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Агент, който поддържа протокола A2A. Работи другаде: от този сървър излиза само това, което вашият агент му изпрати.';
+
+  @override
+  String get a2aAddress => 'Адрес на агента или URL на картата';
+
+  @override
+  String get a2aApiKeyOptional => 'API ключ, ако се изисква';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name е свързан';
+  }
+
+  @override
+  String get rooms => 'Стаи';
+
+  @override
+  String get newRoom => 'Нова стая';
+
+  @override
+  String get editRoom => 'Редактиране на стаята';
+
+  @override
+  String get createRoom => 'Създай стая';
+
+  @override
+  String get roomName => 'Име';
+
+  @override
+  String get roomNameHint => 'По избор: по имената на агентите';
+
+  @override
+  String get roomAgents => 'Агенти в стаята (поне два)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Говорете с няколко агента наведнъж. Споменете някой с @, за да отговори; агентите си предават думата по същия начин.';
+
+  @override
+  String get roomsEmpty =>
+      'Съберете няколко агента в един чат и споменете кой да отговори.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Стаите изискват поне два агента. Първо добавете още един.';
+
+  @override
+  String get roomComposerHint =>
+      'Пишете в стаята. Въведете @, за да изберете кой да отговори';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name отговаря';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Да се изтрие ли $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Стаята и съобщенията ѝ се изтриват. Агентите и собствените им чатове остават.';
+
+  @override
+  String get runKindAll => 'Всичко';
+
+  @override
+  String get runKindMessages => 'Съобщения';
+
+  @override
+  String get runKindAutomated => 'Автоматични';
 }

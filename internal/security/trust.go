@@ -21,7 +21,7 @@ import (
 // instruction for later runs; allow_all skips it).
 
 var sharedAudienceTools = map[string]bool{"think": true, "search_tools": true, "activate_tools": true, "send_interim_update": true, "send_message": true,
-	"react_to_message": true, "web_search": true, "social_video_extract": true, "generate_image": true, "generate_table": true, "generate_graph": true,
+	"react_to_message": true, "web_search": true, "web_extract": true, "social_video_extract": true, "generate_image": true, "generate_table": true, "generate_graph": true,
 	"analyze_image": true, "transcribe_audio": true, "ocr_extract": true}
 
 var mediaPathArgs = []string{"image_path", "audio_path"}

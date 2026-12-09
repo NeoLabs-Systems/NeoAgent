@@ -3,7 +3,9 @@ package wiring
 import (
 	"context"
 	"encoding/json"
+	"github.com/NeoLabs-Systems/neoagent/internal/a2a"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
+	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
 	"log/slog"
 	"net/http"
 	"os"
@@ -48,6 +50,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/publicstatus"
+	"github.com/NeoLabs-Systems/neoagent/internal/rooms"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtimeapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/security"
 	"github.com/NeoLabs-Systems/neoagent/internal/securityapi"
@@ -128,7 +131,9 @@ type App struct {
 	// Front serves shared web pages ahead of the app.
 	Front func(http.Handler) http.Handler
 	// engine runs the agent; learning learns skills from its runs.
-	engine    *agent.Engine
+	engine *agent.Engine
+	// runWatch follows single runs for the protocol bridges (A2A, ACP).
+	runWatch  *runwatch.Hub
 	learning  *skilllearning.Service
 	policies  *security.Policies
 	approvals *security.Gate
@@ -157,6 +162,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	}
 	agents := agentscope.Resolver{DB: d.DB}
 	emitter := &deferredEmitter{}
+	app.runWatch = &emitter.watch
 	link := &engineLink{}
 	envStore := &admin.EnvStore{File: d.Cfg.Paths.EnvFile}
 
@@ -517,11 +523,13 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Sender:    behaviorSender{mgr: func() *messaging.Manager { return msgMgr }}}
 	inbound.behavior = app.behavior
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
+	a2aStore := newA2AStore(d.DB, localBox)
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
 		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
+		a2a: a2aStore,
 	})
 	intAPI := integrations.New(integrations.Config{Manager: intMgr, Log: d.Log, BindState: d.BindOAuthState, Home: d.Cfg.Paths.Home, Root: d.Cfg.AppDir})
 	wearableAPI, wearableGateway := newWearable(d, voiceMgr, taskRt, sanitize)
@@ -575,6 +583,11 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		delegation.New(delegation.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }, PublicURL: d.Cfg.PublicURL, Log: d.Log}),
 		agentsapi.New(agentsapi.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }}),
 		engineAPI,
+		a2a.NewServer(a2a.ServerConfig{Runs: a2aRuns{db: d.DB, memory: memMgr, engine: func() *agent.Engine { return app.engine }, watch: app.runWatch},
+			Access: a2aStore, BaseURL: a2aBaseURL(d), Version: d.Version}),
+		&a2a.API{Store: a2aStore, BaseURL: a2aBaseURL(d), Log: d.Log},
+		&rooms.API{Log: d.Log, Router: &rooms.Router{Store: &rooms.Store{DB: d.DB}, Log: d.Log, Emit: emitter.EmitToUser,
+			Runner: roomRuns{memory: memMgr, engine: func() *agent.Engine { return app.engine }}}},
 		wearableAPI,
 		wearableGateway,
 		voice.NewAPI(voice.RoutesConfig{Manager: voiceMgr, Log: d.Log, Sanitize: sanitize,

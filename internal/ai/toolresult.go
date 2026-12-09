@@ -163,6 +163,10 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 	if shape == "" {
 		shape = toolName
 	}
+	if shape == "command" && toolArgs["background"] == true {
+		// A command started in the background answers with its process.
+		shape = "process"
+	}
 	res := func(keys ...string) any { return dyn.Get(toolResult, keys...) }
 	args := func(key string) any { return toolArgs[key] }
 	soft := func(f float64) int { return floorMul(softLimit, f) }
@@ -386,6 +390,62 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "status", Value: res("status")},
 			{Key: "headers", Value: headers},
 			{Key: "excerpt", Value: c.excerpt(or(res("body"), toolResult), soft(0.85))},
+		}.Trim()
+	case "pages":
+		pages := dyn.List(res("pages"))
+		limit := floorMul(softLimit, 0.85/float64(max(1, len(pages))))
+		shown := make([]any, len(pages))
+		for i, page := range pages {
+			content := dyn.Str(dyn.Get(page, "content"))
+			if textx.Len(content) > limit || dyn.Get(page, "truncated") == true {
+				c.markCut(toolResult)
+			}
+			shown[i] = dyn.Ordered{
+				{Key: "url", Value: or(dyn.Get(page, "finalUrl"), dyn.Get(page, "url"))},
+				{Key: "title", Value: dyn.Get(page, "title")},
+				{Key: "byline", Value: dyn.Get(page, "byline")},
+				{Key: "published", Value: dyn.Get(page, "published")},
+				{Key: "error", Value: dyn.Get(page, "error")},
+				{Key: "content", Value: ClampText(content, limit)},
+			}.Trim()
+		}
+		envelope = dyn.Ordered{
+			{Key: "tool", Value: toolName},
+			{Key: "error", Value: res("error")},
+			{Key: "pages", Value: shown},
+		}.Trim()
+	case "process":
+		processFields := func(p any) dyn.Ordered {
+			return dyn.Ordered{
+				{Key: "id", Value: dyn.Get(p, "id")},
+				{Key: "status", Value: dyn.Get(p, "status")},
+				{Key: "exitCode", Value: dyn.Get(p, "exitCode")},
+				{Key: "signal", Value: dyn.Get(p, "signal")},
+				{Key: "command", Value: ClampText(dyn.Get(p, "command"), 200)},
+			}.Trim()
+		}
+		if list, ok := res("processes").([]any); ok {
+			items := make([]any, len(list))
+			for i, p := range list {
+				items[i] = processFields(p)
+			}
+			envelope = dyn.Ordered{{Key: "tool", Value: toolName}, {Key: "count", Value: len(list)}, {Key: "processes", Value: items}}
+			break
+		}
+		var note any
+		if dyn.Truthy(res("skippedBytes")) {
+			note = "Older output scrolled past before this read; only the newest is kept."
+		}
+		envelope = append(dyn.Ordered{{Key: "tool", Value: toolName}, {Key: "error", Value: res("error")}}, processFields(toolResult)...).
+			Set("note", note).Set("output", c.tail(dyn.Str(res("output")), soft(0.75), toolResult)).Trim()
+	case "script":
+		envelope = dyn.Ordered{
+			{Key: "tool", Value: toolName},
+			{Key: "error", Value: res("error")},
+			{Key: "exitCode", Value: res("exitCode")},
+			{Key: "toolCalls", Value: res("toolCalls")},
+			{Key: "note", Value: res("note")},
+			{Key: "output", Value: c.tail(dyn.Str(res("stdout")), soft(0.8), toolResult)},
 		}.Trim()
 	case "task_list":
 		taskList := dyn.List(res("tasks"))
@@ -612,6 +672,18 @@ func errorOrOK(result any) string {
 		return "error"
 	}
 	return "ok"
+}
+
+// tail is the end of output within limit: logs and scripts are read from
+// the end, where what happens now and the summary are. A cut keeps the whole
+// result for read_artifact.
+func (c *resultCompactor) tail(output string, limit int, full any) string {
+	output = textx.Trim(output)
+	if n := textx.Len(output); n > limit {
+		c.markCut(full)
+		output = fmt.Sprintf("...[%d earlier chars cut]\n%s", n-limit, textx.Slice(output, n-limit, n))
+	}
+	return output
 }
 
 func (c *resultCompactor) command(toolName string, toolArgs dyn.Map, result any, softLimit int) dyn.Ordered {

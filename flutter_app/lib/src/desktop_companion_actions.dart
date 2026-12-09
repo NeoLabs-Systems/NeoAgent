@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:package_info_plus/package_info_plus.dart';
 
+import 'desktop_background_processes.dart';
 import 'desktop_command_output.dart';
 import 'desktop_native_bridge.dart';
 import 'desktop_screen_capture.dart';
@@ -103,6 +104,10 @@ class DesktopCompanionActions {
   final DesktopNativeBridge _nativeBridge = DesktopNativeBridge();
   final Map<String, Process> _shellProcesses = <String, Process>{};
   final Set<String> _cancelledShellCommandIds = <String>{};
+  late final DesktopBackgroundProcesses _processes = DesktopBackgroundProcesses(
+    invocation: _shellInvocation,
+    workingDirectory: _workingDirectory,
+  );
 
   bool get isCaptureSupported => _screenCapture.isSupported;
 
@@ -792,23 +797,8 @@ class DesktopCompanionActions {
     if (command.trim().isEmpty) {
       throw ArgumentError.value(command, 'command', appStrings.commandIsRequired);
     }
-    final shell = Platform.isWindows
-        ? 'cmd.exe'
-        : (Platform.environment['SHELL'] ?? '/bin/sh');
-    final args = Platform.isWindows
-        ? <String>['/c', command]
-        : <String>['-lc', command];
-    final requestedCwd = cwd?.trim() ?? '';
-    final workingDir = requestedCwd == '__neoagent_workspace__'
-        ? _workspaceDirectory.path
-        : (requestedCwd.isNotEmpty
-              ? requestedCwd
-              : Platform.environment[Platform.isWindows
-                    ? 'USERPROFILE'
-                    : 'HOME']);
-    if (requestedCwd == '__neoagent_workspace__') {
-      await _workspaceDirectory.create(recursive: true);
-    }
+    final (:shell, :args) = _shellInvocation(command);
+    final workingDir = await _workingDirectory(cwd);
     final startedAt = DateTime.now();
 
     final output = DesktopCommandOutputAccumulator();
@@ -909,6 +899,32 @@ class DesktopCompanionActions {
       'ptyRequested': requestedPty,
       'ptyAllocated': false,
     };
+  }
+
+  /// Manages the background processes the agent started on this device.
+  Future<Map<String, Object?>> manageProcess(Map<String, Object?> request) =>
+      _processes.handle(request);
+
+  /// Stops the background processes; the companion is going away.
+  Future<void> stopProcesses() => _processes.stopAll();
+
+  ShellInvocation _shellInvocation(String command) => Platform.isWindows
+      ? (shell: 'cmd.exe', args: <String>['/c', command])
+      : (
+          shell: Platform.environment['SHELL'] ?? '/bin/sh',
+          args: <String>['-lc', command],
+        );
+
+  /// The directory a command runs in: the agent's workspace, the one asked
+  /// for, or the home directory.
+  Future<String?> _workingDirectory(String? cwd) async {
+    final requested = cwd?.trim() ?? '';
+    if (requested == '__neoagent_workspace__') {
+      await _workspaceDirectory.create(recursive: true);
+      return _workspaceDirectory.path;
+    }
+    if (requested.isNotEmpty) return requested;
+    return Platform.environment[Platform.isWindows ? 'USERPROFILE' : 'HOME'];
   }
 
   Future<Map<String, Object?>> cancelShellCommand(String commandId) async {

@@ -31,6 +31,15 @@ List<MessagingPlatformDescriptor> get messagingPlatforms =>
         ],
       ),
       MessagingPlatformDescriptor(
+        id: 'email',
+        label: appStrings.email,
+        subtitle: appStrings.emailChannelSubtitle,
+        accent: Color(0xFF4F7CFF),
+        connectMethod: MessagingConnectMethod.mailbox,
+        icon: Icons.alternate_email_rounded,
+        receivesViaWebhook: false,
+      ),
+      MessagingPlatformDescriptor(
         id: 'discord',
         label: 'Discord',
         subtitle: appStrings.botTokenAndServerChannelAccess,
@@ -524,8 +533,9 @@ List<MessagingConfigField> genericWebhookConfigFields =
     ];
 
 /// `integration` platforms sign in through an official integration's OAuth
-/// flow instead of asking for tokens in a form.
-enum MessagingConnectMethod { qr, config, integration }
+/// flow instead of asking for tokens in a form; `mailbox` platforms use the
+/// mail provider sign-in shared with the Email & Calendar integration.
+enum MessagingConnectMethod { qr, config, integration, mailbox }
 
 enum MessagingConfigFieldKind { text, password, multiline, boolean }
 
@@ -990,6 +1000,7 @@ class MessagingAccessRule {
       case 'user':
       case 'dm':
       case 'phone_number':
+      case 'email':
       case 'role':
         return false;
       default:
@@ -1004,6 +1015,8 @@ class MessagingAccessRule {
     switch (scope) {
       case 'phone_number':
         return 'Number';
+      case 'email':
+        return appStrings.email;
       case 'server':
         return appStrings.server;
       case 'channel':
@@ -1629,6 +1642,9 @@ MessagingAccessRule? _ruleFromPrefixedEntry(String platform, String entry) {
   if (normalized.isEmpty) return null;
   if (platform == 'whatsapp') {
     return MessagingAccessRule(scope: 'phone_number', value: normalized);
+  }
+  if (platform == 'email') {
+    return MessagingAccessRule(scope: 'email', value: normalized);
   }
   final match = RegExp(r'^([a-z_]+):(.*)$').firstMatch(normalized);
   if (match != null) {
@@ -2521,8 +2537,14 @@ class ChatEntry {
     );
   }
 
+  /// The member that wrote a group room message.
+  String? get roomSpeaker =>
+      platform == 'room' && (senderName?.isNotEmpty ?? false)
+      ? senderName
+      : null;
+
   String? get platformTag {
-    if (platform == 'agent_task') return null;
+    if (platform == 'agent_task' || platform == 'room') return null;
     if (platform == 'live') {
       return 'LIVE';
     }
@@ -2939,6 +2961,7 @@ class RunSummary {
     this.triggerType = 'user',
     this.completedAt,
     this.error = '',
+    this.parentRunId = '',
     this.metadata = const <String, dynamic>{},
   });
 
@@ -2960,6 +2983,7 @@ class RunSummary {
       createdAt: _parseTimestamp(json['created_at']?.toString()),
       completedAt: _parseOptionalTimestamp(json['completed_at']?.toString()),
       error: json['error']?.toString() ?? '',
+      parentRunId: json['parent_run_id']?.toString() ?? '',
       metadata: metadata,
     );
   }
@@ -2974,6 +2998,9 @@ class RunSummary {
   final DateTime createdAt;
   final DateTime? completedAt;
   final String error;
+
+  /// The run that started this one (a sub-agent's or delegation's parent).
+  final String parentRunId;
   final Map<String, dynamic> metadata;
 
   Map<String, dynamic> get deliverable => metadata['deliverable'] is Map

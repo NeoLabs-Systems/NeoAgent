@@ -8,7 +8,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace/repotools"
 )
 
-var shellHandlers = map[string]handler{"execute_command": executeCommand}
+var shellHandlers = map[string]handler{"execute_command": executeCommand, "process_manage": processManage, "execute_code": executeCode}
 
 // executeCommand runs a command in the user's computer. Short by default, so a
 // command that hangs costs minutes; a long job says so.
@@ -45,6 +45,9 @@ func executeCommand(ctx context.Context, c *call) (any, error) {
 			return commandFailure(ctx, err)
 		}
 		opts.Env = env
+	}
+	if c.args["background"] == true {
+		return startProcess(ctx, c, opts)
 	}
 	result, err := rt.ExecuteCommand(ctx, c.run.UserID, str(c.args["command"]), opts)
 	if err != nil {

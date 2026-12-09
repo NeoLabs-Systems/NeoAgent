@@ -14,7 +14,7 @@ description: The five stages of a durable agent run, from context resolution to 
 |---|---|---|
 | App chat | Socket.IO `agent:run` or `POST /api/agents` | `web` |
 | Messaging | `services/messaging/automation.js` | `messaging` |
-| Tasks | `services/tasks/runtime.js` | `schedule`, `manual` or the trigger type |
+| Routines | `services/tasks/runtime.js` | `schedule`, `manual` or the trigger type |
 | Live voice hand-off | `services/voice/live/task_bridge.js` | `voice_live` |
 | `neoagent exec` | `services/agents/headless.js` | `cli` |
 | Subagent, delegation | `spawnSubagent()`, `delegateToAgent()` | `agent`, `agent_delegation` |
@@ -110,6 +110,10 @@ After delivery, these run in the background and never change the run's outcome:
 - **Skills.** `skillLearningService.enqueueCompletedRun()` queues the run for skill learning.
 - **Cleanup.** The lease is released, unfinished subagents are cancelled, and the workspace checkpoint is dropped if the run completed. A failed run keeps its checkpoint.
 
+## Run tree
+
+A sub-agent's run and a delegation to another agent store the run that started them in `agent_runs.parent_run_id`, and their `run:start` carries `parentRunId`. Such a run sends `run:usage` (`runId`, `parentRunId`, `totalTokens`) after each model turn, so the app shows it under its parent with its status, elapsed time and tokens, in the chat's live run card and in the parent's Runs page. Child runs never take over the chat. Stopping a sub-agent there (`POST /api/agents/{runId}/abort` on the child) marks it cancelled, and its parent carries on without it.
+
 ## Run states
 
 `runtime_state` follows `runtime/run_state_machine.js`; clients see the mapped `status`.
@@ -139,7 +143,7 @@ After delivery, these run in the background and never change the run's outcome:
 - **Resume window.** Only runs with a heartbeat in the last 60 minutes are resumed, each once, as a new run told what the cut-off run already did.
 - **Chats.** `web` and `messaging` runs start again on the same surface.
 - **Scheduled tasks.** A recurring or run-now task run goes back to the task runtime for the same occurrence: same execution instant, same delivery, and not skipped as a late start. A one-time task needs none of this, because it stays until a run of it finishes.
-- **Not resumed.** Event-triggered task runs (their payload is not kept), subagents, delegations, live voice calls and `neoagent exec`.
+- **Not resumed.** Event-triggered routine runs (their payload is not kept), subagents, delegations, live voice calls and `neoagent exec`.
 
 ## Hooks
 

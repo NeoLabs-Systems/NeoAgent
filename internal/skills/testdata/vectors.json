@@ -374,11 +374,11 @@
  "notes": [
   {
    "body": "plain body",
-   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec): `execute_command`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nplain body"
+   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec, process): `execute_command`, `process_manage` for background ones\n- code that calls tools (execute_code): `execute_code`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `web_extract`, `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nplain body"
   },
   {
    "body": "\n\nleading newlines",
-   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec): `execute_command`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nleading newlines"
+   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec, process): `execute_command`, `process_manage` for background ones\n- code that calls tools (execute_code): `execute_code`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `web_extract`, `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nleading newlines"
   },
   {
    "body": "## NeoAgent Notes\nalready",
@@ -390,11 +390,11 @@
   },
   {
    "body": "x\n## NeoAgent Notes extra",
-   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec): `execute_command`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nx\n## NeoAgent Notes extra"
+   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec, process): `execute_command`, `process_manage` for background ones\n- code that calls tools (execute_code): `execute_code`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `web_extract`, `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\nx\n## NeoAgent Notes extra"
   },
   {
    "body": "",
-   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec): `execute_command`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\n"
+   "result": "## NeoAgent Notes\n\nMap any generic tool references in this skill to NeoAgent equivalents:\n- shell and scripts (terminal, bash, exec, process): `execute_command`, `process_manage` for background ones\n- code that calls tools (execute_code): `execute_code`\n- local files and code search (read, write, patch, grep): `read_file`, `search_files`, `write_file`, `edit_file`\n- remote pages and APIs (web_extract, web_fetch, browser): `web_extract`, `http_request`, `web_search`, and `browser_*` tools\n- schedules (cronjob, cron): `create_task`\n- memory and messages (memory, send_message): `memory_save`, `memory_recall`, `send_message`\n\n"
   }
  ],
  "templates": [

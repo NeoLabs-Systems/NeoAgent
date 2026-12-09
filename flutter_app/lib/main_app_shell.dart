@@ -1977,14 +1977,22 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
   }
 
   Future<void> _selectAgent(String agentId) async {
-    if (widget.controller.selectedAgentId == agentId) {
-      _menuController.close();
-      setState(() {});
-      return;
-    }
     _menuController.close();
     setState(() {});
     await widget.controller.switchAgent(agentId);
+  }
+
+  Future<void> _openRoom(String roomId) async {
+    _menuController.close();
+    setState(() {});
+    await widget.controller.openRoom(roomId);
+  }
+
+  Future<void> _newRoom() async {
+    _menuController.close();
+    setState(() {});
+    final room = await _openRoomEditor(context, widget.controller);
+    if (room != null) await widget.controller.openRoom(room.id);
   }
 
   @override
@@ -1992,6 +2000,7 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
     final controller = widget.controller;
     final selectedAgent =
         controller.activeAgent ?? controller.agentProfiles.first;
+    final room = controller.activeRoom;
     final isMenuOpen = _menuController.isOpen;
 
     return MenuAnchor(
@@ -2007,7 +2016,10 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
         ),
       ),
       crossAxisUnconstrained: false,
-      onOpen: () => setState(() {}),
+      onOpen: () {
+        setState(() {});
+        unawaited(controller.refreshRooms().catchError((Object _) {}));
+      },
       onClose: () => setState(() {}),
       menuChildren: <Widget>[
         SizedBox(
@@ -2022,20 +2034,30 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
             clipBehavior: Clip.antiAlias,
             child: Padding(
               padding: const EdgeInsets.all(10),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: controller.agentProfiles
-                    .map(
-                      (agent) => Padding(
+              child: ListenableBuilder(
+                listenable: controller,
+                builder: (context, _) => Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    for (final agent in controller.agentProfiles)
+                      Padding(
                         padding: const EdgeInsets.symmetric(vertical: 3),
                         child: _AgentSwitcherMenuItem(
                           agent: agent,
-                          selected: agent.id == controller.selectedAgentId,
+                          selected:
+                              controller.activeRoomId == null &&
+                              agent.id == controller.selectedAgentId,
                           onTap: () => _selectAgent(agent.id),
                         ),
                       ),
-                    )
-                    .toList(),
+                    Divider(height: 14, color: _border),
+                    _RoomMenuSection(
+                      controller: controller,
+                      onOpen: _openRoom,
+                      onNew: _newRoom,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -2071,16 +2093,22 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
                       ? MainAxisSize.min
                       : MainAxisSize.max,
                   children: <Widget>[
-                    _AgentGlyph(
-                      agent: selectedAgent,
-                      selected: true,
-                      compact: true,
-                    ),
+                    if (room != null)
+                      _RoomBadges(
+                        members: room.members,
+                        size: widget.compact ? 24 : 32,
+                      )
+                    else
+                      _AgentGlyph(
+                        agent: selectedAgent,
+                        selected: true,
+                        compact: true,
+                      ),
                     SizedBox(width: widget.compact ? 7 : 10),
                     if (widget.compact)
                       Flexible(
                         child: Text(
-                          selectedAgent.displayName,
+                          room?.title ?? selectedAgent.displayName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -2100,7 +2128,7 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
                               children: <Widget>[
                                 Flexible(
                                   child: Text(
-                                    selectedAgent.displayName,
+                                    room?.title ?? selectedAgent.displayName,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
@@ -2110,7 +2138,8 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
                                     ),
                                   ),
                                 ),
-                                if (selectedAgent.isDefault) ...<Widget>[
+                                if (room == null &&
+                                    selectedAgent.isDefault) ...<Widget>[
                                   const SizedBox(width: 8),
                                   _AgentTag(
                                     label: appStrings.default3,
@@ -2122,7 +2151,11 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
                             ),
                             const SizedBox(height: 2),
                             Text(
-                              _agentSwitcherSubtitle(selectedAgent),
+                              room == null
+                                  ? _agentSwitcherSubtitle(selectedAgent)
+                                  : room.members
+                                        .map((member) => member.name)
+                                        .join(', '),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

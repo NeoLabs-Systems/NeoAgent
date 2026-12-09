@@ -575,6 +575,15 @@ func (m *Manager) KillCommand(ctx context.Context, key string, pid any, reason, 
 	return c.KillCommand(ctx, key, pid, reason)
 }
 
+// Process manages the background processes of the user's computer.
+func (m *Manager) Process(ctx context.Context, key, deviceTarget string, req map[string]any) (*Object, error) {
+	c, _, err := m.computerFor(key, deviceTarget)
+	if err != nil {
+		return nil, err
+	}
+	return c.Process(ctx, key, req)
+}
+
 // GuestHostAddress is how the user's guest computer reaches this server; ""
 // when commands run on a person's own machine.
 func (m *Manager) GuestHostAddress() string {

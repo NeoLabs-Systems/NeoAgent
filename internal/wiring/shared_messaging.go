@@ -32,6 +32,9 @@ func (s sharedAdmin) update(ctx context.Context, platform string, body map[strin
 	if token, ok := body["botToken"].(string); ok {
 		in.BotToken = &token
 	}
+	if mailbox, ok := body["mailbox"].(map[string]any); ok {
+		in.Mailbox = mailbox
+	}
 	if err := s.store.Configure(ctx, platform, in, "app"); err != nil {
 		return nil, err
 	}

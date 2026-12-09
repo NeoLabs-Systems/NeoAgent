@@ -392,7 +392,7 @@ class AppL10nSk extends AppL10n {
   String get addSomeoneOrAGroup => 'Pridajte niekoho alebo skupinu';
 
   @override
-  String get addTask => 'Pridať úlohu';
+  String get addTask => 'Pridať rutinu';
 
   @override
   String get addTests => 'Pridajte testy';
@@ -1963,7 +1963,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Vyberte, ako sa má táto úloha začať. Manuálne sa spúšťajú iba v režime Spustiť teraz. Rozvrh je založený na čase. Integrácia spúšťa spustenie z pripojených oficiálnych aplikácií.';
+      'Vyberte, ako sa má táto rutina začať. Manuálne sa spúšťa iba cez Spustiť teraz. Plán je založený na čase. Spúšťače integrácií reagujú na pripojené oficiálne aplikácie.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2598,10 +2598,6 @@ class AppL10nSk extends AppL10n {
       'pred odstránením tohto spôsobu prihlásenia vytvorte heslo alebo prepojte iného poskytovateľa';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Vytvorte úlohu, kým je vybratý tento agent.';
-
-  @override
   String get createLink => 'Vytvoriť odkaz';
 
   @override
@@ -2836,7 +2832,7 @@ class AppL10nSk extends AppL10n {
   String get deleteSkill => 'Odstrániť zručnosť?';
 
   @override
-  String get deleteTask => 'Odstrániť úlohu?';
+  String get deleteTask => 'Odstrániť rutinu?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3081,7 +3077,7 @@ class AppL10nSk extends AppL10n {
   String get editMcpServer => 'Upraviť server MCP';
 
   @override
-  String get editTask => 'Upraviť úlohu';
+  String get editTask => 'Upraviť rutinu';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5337,11 +5333,6 @@ class AppL10nSk extends AppL10n {
   String get noSummaryAvailable => 'Nie je k dispozícii žiadny súhrn.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Žiadne úlohy pre $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Žiadny nástroj nezodpovedá \"$arg1\".';
   }
@@ -5641,7 +5632,7 @@ class AppL10nSk extends AppL10n {
   String get orAnswerInYourOwnWords => 'Alebo odpovedzte vlastnými slovami';
 
   @override
-  String get orBuildYourOwnTask => 'Alebo si vytvorte vlastnú úlohu';
+  String get orBuildYourOwnTask => 'Alebo si vytvorte vlastnú rutinu';
 
   @override
   String get orContinueWith => 'alebo pokračovať s';
@@ -5753,7 +5744,7 @@ class AppL10nSk extends AppL10n {
   String get pauseLiveUpdates => 'Pozastaviť živé aktualizácie';
 
   @override
-  String get pauseTaskLoop => 'Pozastaviť slučku úloh';
+  String get pauseTaskLoop => 'Pozastaviť slučku rutín';
 
   @override
   String get paused => 'Pozastavené';
@@ -5828,7 +5819,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Vyberte jeden na vyplnenie úlohy. Všetko si potom môžete doladiť.';
+      'Vyberte jednu na vyplnenie rutiny. Všetko si potom môžete doladiť.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Pokračujte tam, kde ste skončili';
@@ -5860,14 +5851,14 @@ class AppL10nSk extends AppL10n {
   String get pleaseEnterAPrompt => 'Zadajte výzvu.';
 
   @override
-  String get pleaseEnterATaskName => 'Zadajte názov úlohy.';
+  String get pleaseEnterATaskName => 'Zadajte názov rutiny.';
 
   @override
   String get pleaseEnterTheMemoryContent => 'Zadajte obsah pamäte.';
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Zadajte, kedy sa má úloha spustiť.';
+      'Zadajte, kedy sa má rutina spustiť.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6837,6 +6828,13 @@ class AppL10nSk extends AppL10n {
       'Posielajte požiadavky POST / PUT / DELETE na externé rozhrania API.';
 
   @override
+  String get chatModerationCategory => 'Moderovanie chatu';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Mazanie správ, kanálov a rolí, zmena rolí členov a dočasné umlčanie, vyhodenie alebo zablokovanie ľudí na tvojich Discord serveroch.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Pošlite tento odkaz iba osobe, pre ktorú je určený. Zobrazuje sa raz; ';
 
@@ -7127,7 +7125,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Preskočte túto úlohu skôr, ako zavolá model.';
+      'Preskočte túto rutinu skôr, ako zavolá model.';
 
   @override
   String get slackMessageReceived => 'Slack správa bola prijatá';
@@ -7281,7 +7279,7 @@ class AppL10nSk extends AppL10n {
       'Po uložení konfigurácie spustite server neskôr zo zoznamu.';
 
   @override
-  String get startWithARecommendedTask => 'Začnite s odporúčanou úlohou';
+  String get startWithARecommendedTask => 'Začnite s odporúčanou rutinou';
 
   @override
   String get startingAndroid => 'Spustenie systému Android';
@@ -7386,10 +7384,10 @@ class AppL10nSk extends AppL10n {
   String get subAgent => 'Sub-agent';
 
   @override
-  String get subagentUpdate => 'Aktualizácia subagenta';
+  String get subAgents => 'Podagenti';
 
   @override
-  String get subagentUpdate2 => 'Aktualizácia subagenta.';
+  String get subagentUpdate => 'Aktualizácia subagenta';
 
   @override
   String get successRate => 'Miera úspešnosti';
@@ -7436,11 +7434,11 @@ class AppL10nSk extends AppL10n {
   String get tagsOnly => 'Iba značky';
 
   @override
-  String get tasks => 'Úlohy';
+  String get tasks => 'Rutiny';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Úlohy sa spúšťajú samy a posielajú vám správu s ';
+      'Rutiny sa spúšťajú samy a posielajú vám správu s ';
 
   @override
   String get teach => 'Učiť';
@@ -7518,7 +7516,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agent číta časy, ktoré spomínate, a spúšťa naplánované úlohy v tomto časovom pásme.';
+      'Agent číta časy, ktoré spomínate, a spúšťa naplánované rutiny v tomto časovom pásme.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7967,11 +7965,11 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Táto úloha ešte neskončila, takže stále začína na ';
+      'Táto rutina ešte nemá dokončený beh, takže stále začína na ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Táto úloha sa spustí iba vtedy, keď stlačíte Spustiť teraz.';
+      'Táto rutina sa spustí iba vtedy, keď stlačíte Spustiť teraz.';
 
   @override
   String get thisWeek => 'Tento týždeň';
@@ -8958,7 +8956,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Vaša poloha nie je nikdy nepretržite sledovaná ani uložená na našich serveroch. Používame ho iba lokálne na kontrolu vašich aktívnych úloh.';
+      'Vaša poloha nie je nikdy nepretržite sledovaná ani uložená na našich serveroch. Používame ju iba lokálne na kontrolu vašich aktívnych rutín.';
 
   @override
   String get yourManager => 'svojho manažéra';
@@ -9281,7 +9279,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Úlohy vytvorené AI a nešpecifikované úlohy používajú aktuálne predvolené nastavenia.';
+      'Rutiny vytvorené AI a nešpecifikované rutiny používajú aktuálne predvolené nastavenia.';
 
   @override
   String get waitingForRunEvents => 'Čaká sa na spustené udalosti...';
@@ -9321,7 +9319,7 @@ class AppL10nSk extends AppL10n {
   String get inProgress => 'Prebieha';
 
   @override
-  String get taskTrigger => 'Spúšťač úlohy';
+  String get taskTrigger => 'Spúšťač rutiny';
 
   @override
   String get bearerToken => 'Token na doručiteľa';
@@ -10015,7 +10013,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Používa sa vždy, keď si chat alebo úloha nevyberie svoj vlastný model.';
+      'Používa sa vždy, keď si chat alebo rutina nevyberie svoj vlastný model.';
 
   @override
   String get settingsModelPool => 'Modelový bazén';
@@ -10143,14 +10141,14 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Signály, ktoré tento telefón odosiela vašim agentom, aby na nich úlohy mohli reagovať.';
+      'Signály, ktoré tento telefón odosiela vašim agentom, aby na ne rutiny mohli reagovať.';
 
   @override
   String get settingsLocationTriggers => 'Lokalizačné spúšťače';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Kontroluje vašu približnú polohu každých pár minút oproti miestam, ktoré sledujú vaše úlohy.';
+      'Kontroluje vašu približnú polohu každých pár minút oproti miestam, ktoré sledujú vaše rutiny.';
 
   @override
   String get settingsNotificationTriggers => 'Spúšťače upozornení';
@@ -10381,7 +10379,7 @@ class AppL10nSk extends AppL10n {
   String get triggerSectionDevices => 'Zariadenia a miesta';
 
   @override
-  String get triggerSectionTasks => 'Úlohy';
+  String get triggerSectionTasks => 'Rutiny';
 
   @override
   String get messagingMemberJoined => 'Člen sa pripojil';
@@ -10577,11 +10575,11 @@ class AppL10nSk extends AppL10n {
       'Spustite, keď sa vaše nositeľné zariadenie pripojí alebo odpojí.';
 
   @override
-  String get taskRunFinished => 'Ďalšia úloha dokončená';
+  String get taskRunFinished => 'Ďalšia rutina dokončená';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Spustite po dokončení, úspechu alebo zlyhaní inej úlohy.';
+      'Spustiť po dokončení, úspechu alebo zlyhaní inej rutiny.';
 
   @override
   String get appPackageOptional => 'Balík aplikácie (voliteľné)';
@@ -10743,7 +10741,7 @@ class AppL10nSk extends AppL10n {
   String get wearableDisconnects => 'Odpojí sa';
 
   @override
-  String get sourceTask => 'Po úlohe';
+  String get sourceTask => 'Po rutine';
 
   @override
   String get taskOutcome => 'Výsledok';
@@ -11148,7 +11146,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Ktoré funkcie máte nastavené, napríklad úlohy, skilly a integrácie';
+      'Ktoré funkcie máte nastavené, napríklad rutiny, skilly a integrácie';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11287,7 +11285,7 @@ class AppL10nSk extends AppL10n {
   String get sharedUsageFeatureAgents => 'Viac ako jeden agent';
 
   @override
-  String get sharedUsageFeatureTasks => 'Plánované úlohy';
+  String get sharedUsageFeatureTasks => 'Rutiny';
 
   @override
   String get sharedUsageFeatureSkills => 'Skilly';
@@ -11698,7 +11696,7 @@ class AppL10nSk extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11766,8 +11764,8 @@ class AppL10nSk extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12247,7 +12245,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12287,7 +12285,7 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13483,4 +13481,178 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'Vlastná schránka; odpovede zostávajú vo vlákne';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Vyberte schránku, ktorú používa len $agent. Odpovedá na nové e-maily od ľudí, ktorých povolíte, v tom istom vlákne a nikomu inému nepíše.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Vyberte schránku, do ktorej môže písať ktokoľvek na tomto serveri. Každý dostáva odpovede len na svoju adresu.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'Jedna schránka, do ktorej môže písať ktokoľvek na tomto serveri';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Poštový server prestal prijímať toto prihlásenie. Vytvorte nové heslo aplikácie a zadajte ho znova.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Nastaviť schránku';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Zmeniť schránku';
+
+  @override
+  String get remoteAgents => 'Vzdialení agenti';
+
+  @override
+  String get a2aConnectAgent => 'Pripojiť agenta';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Zatiaľ žiadni vzdialení agenti. Pripojte agenta, ktorý ovláda A2A, a váš mu bude môcť odovzdávať prácu.';
+
+  @override
+  String get a2aReachable => 'Dosiahnuteľný pre iných agentov';
+
+  @override
+  String get a2aReachableOff =>
+      'Vypnuté. Po zapnutí môžu agenti odinakiaľ zadávať úlohy jednému z vašich agentov cez protokol A2A pomocou kľúča, ktorý im dáte.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Úlohy dostáva $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Používa kľúč';
+
+  @override
+  String get a2aTurnOn => 'Zapnúť';
+
+  @override
+  String get a2aTurnOff => 'Vypnúť';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Odpojiť $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Váš agent mu už nebude môcť odovzdávať prácu a jeho uložený kľúč sa vymaže.';
+
+  @override
+  String get a2aTurnOffTitle => 'Vypnúť prístup cez A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenti s aktuálnym kľúčom okamžite stratia prístup.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Nahradiť kľúč?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Aktuálny kľúč okamžite prestane fungovať. Nový dajte každému agentovi, ktorý má prístup zachovať.';
+
+  @override
+  String get a2aNewKey => 'Nový kľúč';
+
+  @override
+  String get a2aCopied => 'Skopírované';
+
+  @override
+  String get a2aCardUrl => 'Karta agenta';
+
+  @override
+  String get a2aKeyOnce =>
+      'Skopírujte kľúč hneď: zobrazí sa len tentoraz. Druhý agent ho posiela ako token Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Kľúč končiaci na $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Agent, ktorý ovláda protokol A2A. Beží inde: z tohto servera odíde len to, čo mu váš agent pošle.';
+
+  @override
+  String get a2aAddress => 'Adresa agenta alebo URL karty';
+
+  @override
+  String get a2aApiKeyOptional => 'Kľúč API, ak ho vyžaduje';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name pripojený';
+  }
+
+  @override
+  String get rooms => 'Miestnosti';
+
+  @override
+  String get newRoom => 'Nová miestnosť';
+
+  @override
+  String get editRoom => 'Upraviť miestnosť';
+
+  @override
+  String get createRoom => 'Vytvoriť miestnosť';
+
+  @override
+  String get roomName => 'Názov';
+
+  @override
+  String get roomNameHint => 'Voliteľné: inak podľa agentov';
+
+  @override
+  String get roomAgents => 'Agenti v miestnosti (aspoň dvaja)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Hovorte s viacerými agentmi naraz. Spomeňte agenta pomocou @ a odpovie; agenti si rovnako odovzdávajú slovo.';
+
+  @override
+  String get roomsEmpty =>
+      'Dajte viacerých agentov do jedného chatu a spomeňte, kto má odpovedať.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Miestnosti potrebujú aspoň dvoch agentov. Najprv pridajte ďalšieho.';
+
+  @override
+  String get roomComposerHint =>
+      'Napíšte do miestnosti. Napíšte @ a vyberte, kto odpovie';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name odpovedá';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Odstrániť $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Miestnosť a jej správy sa odstránia. Agenti a ich vlastné chaty zostanú.';
+
+  @override
+  String get runKindAll => 'Všetko';
+
+  @override
+  String get runKindMessages => 'Správy';
+
+  @override
+  String get runKindAutomated => 'Automatické';
 }

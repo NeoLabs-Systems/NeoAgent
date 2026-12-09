@@ -86,6 +86,11 @@ type (
 	}
 	// OwnerChatter knows which chat is the account owner's own.
 	OwnerChatter interface{ OwnerChatID() string }
+	// Administrator manages the spaces the account belongs to (Discord
+	// servers: channels, roles, pins, moderation) by named action.
+	Administrator interface {
+		Administer(ctx context.Context, action string, args map[string]any) (any, error)
+	}
 )
 
 // WebhookResult is an adapter's answer to a webhook. Body is written as JSON

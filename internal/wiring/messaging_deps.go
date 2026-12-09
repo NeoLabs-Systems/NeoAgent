@@ -14,6 +14,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging/discord"
+	msgemail "github.com/NeoLabs-Systems/neoagent/internal/messaging/email"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging/whatsapp"
 )
 
@@ -86,6 +87,14 @@ type discordMedia struct{ inboundMedia }
 
 func (m discordMedia) SaveInboundMedia(ctx context.Context, userID int64, f discord.InboundMedia) (string, error) {
 	return m.save(ctx, userID, f.FilenameBase, f.Extension, f.ContentType, f.Content, f.Metadata)
+}
+
+type emailMedia struct{ inboundMedia }
+
+func (m emailMedia) SaveInboundMedia(ctx context.Context, userID int64, f msgemail.InboundMedia) (string, error) {
+	kind, _, _ := strings.Cut(f.ContentType, "/")
+	return m.save(ctx, userID, f.FilenameBase, f.Extension, f.ContentType, f.Content,
+		map[string]any{"platform": "email", "mediaType": kind, "messageId": f.MessageID})
 }
 
 type whatsappMedia struct{ inboundMedia }

@@ -4,9 +4,8 @@
 // detection and the security policy read, and the repair of near-miss
 // arguments.
 //
-// definitions.json is generated from the Node server's tool registry by
-// ../gen/definitions.js, so descriptions and schemas are the ones the Node
-// harness showed its models.
+// definitions.json is the source of truth for every built-in definition;
+// edit it by hand.
 package tools
 
 import (
@@ -25,11 +24,15 @@ var definitionsJSON []byte
 // repeat detection, progress tracking, trust, result budgets and the security
 // policy all read this instead of keeping their own lists of tool names.
 type Traits struct {
-	Group      string `json:"group"`
-	StepType   string `json:"stepType"`
-	Access     string `json:"access"`
-	SideEffect string `json:"sideEffect"`
-	StateScope string `json:"stateScope"`
+	Group    string `json:"group"`
+	StepType string `json:"stepType"`
+	// Access is "read", "write", or how a call decides: "dynamic_shell" by
+	// its command, "dynamic_http_method" by its method, "dynamic_action" by
+	// whether its action is one of ReadActions.
+	Access      string   `json:"access"`
+	ReadActions []string `json:"readActions"`
+	SideEffect  string   `json:"sideEffect"`
+	StateScope  string   `json:"stateScope"`
 	// LatencyClass is how long a call takes. "remote" means it calls a remote
 	// service, which the repeat check reads: only a service fails the same way
 	// whatever it is asked.

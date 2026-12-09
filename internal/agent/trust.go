@@ -41,7 +41,7 @@ type TrustOrigin struct {
 // tainted.
 var ownerTriggerSources = map[string]bool{
 	"web": true, "cli": true, "manual": true, "schedule": true, "tasks": true,
-	"voice_live": true, "wearable": true, "messaging": true,
+	"voice_live": true, "wearable": true, "messaging": true, "acp": true, "room": true,
 }
 
 var phoneLike = regexp.MustCompile(`\+?\d[\d\s().-]{4,}\d`)

@@ -11,7 +11,7 @@ import (
 // Permissions are the delegable tool categories, the ones the security policy
 // governs, in the order clients list them.
 var Permissions = []string{"shell", "file_write", "android_privileged", "desktop_control", "browser_privileged",
-	"credential_use", "network_write", "user_contact", "skill_mutation", "agent_creation", "external"}
+	"credential_use", "network_write", "user_contact", "skill_mutation", "agent_creation", "chat_moderation", "external"}
 
 // MaxChainDepth is the most managers an account can have above it.
 const MaxChainDepth = 4

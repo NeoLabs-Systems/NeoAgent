@@ -390,7 +390,7 @@ class AppL10nRo extends AppL10n {
   String get addSomeoneOrAGroup => 'Adăugați pe cineva sau un grup';
 
   @override
-  String get addTask => 'Adăugați o sarcină';
+  String get addTask => 'Adăugați o rutină';
 
   @override
   String get addTests => 'Adăugați teste';
@@ -1960,7 +1960,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get chooseHowThisTaskShouldStart =>
-      'Alegeți cum ar trebui să înceapă această sarcină. Funcționează manual numai pe Run Now. Programul este bazat pe timp. Integrarea declanșează incendiul din aplicațiile oficiale conectate.';
+      'Alegeți cum ar trebui să înceapă această rutină. Modul manual rulează doar prin Run Now. Programul este bazat pe timp. Declanșatoarele de integrare pornesc din aplicațiile oficiale conectate.';
 
   @override
   String get chooseOneToGetStartedNow =>
@@ -2598,10 +2598,6 @@ class AppL10nRo extends AppL10n {
       'creați o parolă sau conectați un alt furnizor înainte de a elimina această metodă de conectare';
 
   @override
-  String get createATaskWhileThisAgent =>
-      'Creați o sarcină în timp ce acest agent este selectat.';
-
-  @override
   String get createLink => 'Creați link';
 
   @override
@@ -2836,7 +2832,7 @@ class AppL10nRo extends AppL10n {
   String get deleteSkill => 'Ștergeți abilitate?';
 
   @override
-  String get deleteTask => 'Ștergeți sarcina?';
+  String get deleteTask => 'Ștergeți rutina?';
 
   @override
   String deletedArg1(Object? arg1) {
@@ -3081,7 +3077,7 @@ class AppL10nRo extends AppL10n {
   String get editMcpServer => 'Editați serverul MCP';
 
   @override
-  String get editTask => 'Editați sarcina';
+  String get editTask => 'Editați rutina';
 
   @override
   String editedArg1(Object? arg1) {
@@ -5349,11 +5345,6 @@ class AppL10nRo extends AppL10n {
   String get noSummaryAvailable => 'Nu este disponibil un rezumat.';
 
   @override
-  String noTasksForArg1(Object? arg1) {
-    return 'Nicio sarcină pentru $arg1';
-  }
-
-  @override
   String noToolMatchesArg1(Object? arg1) {
     return 'Nicio unealtă nu se potrivește cu „$arg1”.';
   }
@@ -5654,7 +5645,7 @@ class AppL10nRo extends AppL10n {
   String get orAnswerInYourOwnWords => 'Sau răspunde cu cuvintele tale';
 
   @override
-  String get orBuildYourOwnTask => 'Sau construiește-ți propria sarcină';
+  String get orBuildYourOwnTask => 'Sau construiește-ți propria rutină';
 
   @override
   String get orContinueWith => 'sau continua cu';
@@ -5766,7 +5757,7 @@ class AppL10nRo extends AppL10n {
   String get pauseLiveUpdates => 'Întrerupeți actualizările live';
 
   @override
-  String get pauseTaskLoop => 'Întrerupeți bucla sarcinii';
+  String get pauseTaskLoop => 'Întrerupeți bucla rutinei';
 
   @override
   String get paused => 'Întrerupt';
@@ -5841,7 +5832,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get pickOneToFillInThe =>
-      'Alegeți unul pentru a completa sarcina. Puteți modifica totul după aceea.';
+      'Alegeți unul pentru a completa rutina. Puteți modifica totul după aceea.';
 
   @override
   String get picksUpWhereYouLeftOff => 'Reia de unde ai rămas';
@@ -5875,7 +5866,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get pleaseEnterATaskName =>
-      'Vă rugăm să introduceți un nume de activitate.';
+      'Vă rugăm să introduceți un nume de rutină.';
 
   @override
   String get pleaseEnterTheMemoryContent =>
@@ -5883,7 +5874,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould =>
-      'Vă rugăm să introduceți când trebuie să ruleze sarcina.';
+      'Vă rugăm să introduceți când trebuie să ruleze rutina.';
 
   @override
   String get pleaseSelectAnAccountOrEnter =>
@@ -6854,6 +6845,13 @@ class AppL10nRo extends AppL10n {
       'Trimiteți solicitări POST / PUT / DELETE către API-uri externe.';
 
   @override
+  String get chatModerationCategory => 'Moderarea chatului';
+
+  @override
+  String get chatModerationCategoryHint =>
+      'Șterge mesaje, canale și roluri, schimbă rolurile membrilor și suspendă temporar, dă afară sau interzice oameni pe serverele tale Discord.';
+
+  @override
   String get sendThisLinkOnlyToThe =>
       'Trimiteți acest link numai persoanei căreia îi este destinat. Se arată o dată; ';
 
@@ -7144,7 +7142,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get skipThisTaskBeforeItCalls =>
-      'Omiteți această sarcină înainte de a apela modelul.';
+      'Omiteți această rutină înainte de a apela modelul.';
 
   @override
   String get slackMessageReceived => 'Mesaj Slack primit';
@@ -7299,7 +7297,7 @@ class AppL10nRo extends AppL10n {
       'Porniți serverul mai târziu din listă odată ce configurația este salvată.';
 
   @override
-  String get startWithARecommendedTask => 'Începeți cu o sarcină recomandată';
+  String get startWithARecommendedTask => 'Începeți cu o rutină recomandată';
 
   @override
   String get startingAndroid => 'Pornește Android';
@@ -7404,10 +7402,10 @@ class AppL10nRo extends AppL10n {
   String get subAgent => 'Sub-agent';
 
   @override
-  String get subagentUpdate => 'Actualizare subagent';
+  String get subAgents => 'Subagenți';
 
   @override
-  String get subagentUpdate2 => 'Actualizare subagent.';
+  String get subagentUpdate => 'Actualizare subagent';
 
   @override
   String get successRate => 'Rata de succes';
@@ -7454,11 +7452,11 @@ class AppL10nRo extends AppL10n {
   String get tagsOnly => 'Doar etichete';
 
   @override
-  String get tasks => 'Sarcini';
+  String get tasks => 'Rutine';
 
   @override
   String get tasksRunOnTheirOwnAnd =>
-      'Sarcinile rulează pe cont propriu și îți trimit mesaje ';
+      'Rutinele rulează pe cont propriu și îți trimit mesaje ';
 
   @override
   String get teach => 'Învățați';
@@ -7536,7 +7534,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get theAgentReadsTimesYouMention =>
-      'Agentul citește orele pe care le menționați și execută activități programate în acest fus orar.';
+      'Agentul citește orele pe care le menționați și execută rutine programate în acest fus orar.';
 
   @override
   String get theAgentWillAskBeforeEvery =>
@@ -7987,11 +7985,11 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get thisTaskHasNoCompletedRun =>
-      'Această sarcină nu are încă o rulare finalizată, așa că începe încă la ';
+      'Această rutină nu are încă o rulare finalizată, așa că începe încă la ';
 
   @override
   String get thisTaskWillOnlyRunWhen =>
-      'Această sarcină va rula numai când apăsați Run Now.';
+      'Această rutină va rula numai când apăsați Run Now.';
 
   @override
   String get thisWeek => 'Săptămâna aceasta';
@@ -8984,7 +8982,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get yourLocationIsNeverTrackedContinuously =>
-      'Locația dvs. nu este niciodată urmărită în mod continuu sau stocată pe serverele noastre. Îl folosim doar local pentru a verifica sarcinile dvs. active.';
+      'Locația dvs. nu este niciodată urmărită în mod continuu sau stocată pe serverele noastre. O folosim doar local pentru a verifica rutinele dvs. active.';
 
   @override
   String get yourManager => 'managerul tău';
@@ -9306,7 +9304,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
-      'Sarcinile create de AI și nespecificate folosesc valoarea implicită curentă.';
+      'Rutinele create de AI și cele nespecificate folosesc valoarea implicită curentă.';
 
   @override
   String get waitingForRunEvents =>
@@ -9347,7 +9345,7 @@ class AppL10nRo extends AppL10n {
   String get inProgress => 'În curs';
 
   @override
-  String get taskTrigger => 'Declanșator de sarcină';
+  String get taskTrigger => 'Declanșator de rutină';
 
   @override
   String get bearerToken => 'Jeton de purtător';
@@ -10043,7 +10041,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get settingsDefaultModelsDescription =>
-      'Folosit ori de câte ori un chat sau o sarcină nu își alege propriul model.';
+      'Folosit ori de câte ori un chat sau o rutină nu își alege propriul model.';
 
   @override
   String get settingsModelPool => 'Model piscina';
@@ -10171,14 +10169,14 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get settingsPhoneTriggersDescription =>
-      'Semnale pe care acest telefon le trimite agenților dvs., astfel încât sarcinile să poată reacționa la ele.';
+      'Semnale pe care acest telefon le trimite agenților dvs., astfel încât rutinele să poată reacționa la ele.';
 
   @override
   String get settingsLocationTriggers => 'Declanșează locația';
 
   @override
   String get settingsLocationTriggersDescription =>
-      'Verifică locația dvs. aproximativă la fiecare câteva minute față de locurile vizionate de sarcinile dvs.';
+      'Verifică locația dvs. aproximativă la fiecare câteva minute față de locurile urmărite de rutinele dvs.';
 
   @override
   String get settingsNotificationTriggers => 'Declanșatoare de notificare';
@@ -10409,7 +10407,7 @@ class AppL10nRo extends AppL10n {
   String get triggerSectionDevices => 'Dispozitive și locuri';
 
   @override
-  String get triggerSectionTasks => 'Sarcini';
+  String get triggerSectionTasks => 'Rutine';
 
   @override
   String get messagingMemberJoined => 'Membru s-a alăturat';
@@ -10611,11 +10609,11 @@ class AppL10nRo extends AppL10n {
       'Alergați atunci când purtatorul dvs. se conectează sau se deconectează.';
 
   @override
-  String get taskRunFinished => 'O altă sarcină terminată';
+  String get taskRunFinished => 'O altă rutină terminată';
 
   @override
   String get runWhenAnotherTaskFinishes =>
-      'Rulați după ce o altă sarcină se termină, reușește sau eșuează.';
+      'Rulați după ce o altă rutină se termină, reușește sau eșuează.';
 
   @override
   String get appPackageOptional => 'Pachetul aplicației (opțional)';
@@ -10777,7 +10775,7 @@ class AppL10nRo extends AppL10n {
   String get wearableDisconnects => 'Se deconectează';
 
   @override
-  String get sourceTask => 'După sarcină';
+  String get sourceTask => 'După rutină';
 
   @override
   String get taskOutcome => 'Rezultatul';
@@ -11182,7 +11180,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Ce funcții ai configurat, cum ar fi sarcini, skilluri și integrări';
+      'Ce funcții ai configurat, cum ar fi rutine, skilluri și integrări';
 
   @override
   String get dataSharingIncludedRuns =>
@@ -11321,7 +11319,7 @@ class AppL10nRo extends AppL10n {
   String get sharedUsageFeatureAgents => 'Mai mult de un agent';
 
   @override
-  String get sharedUsageFeatureTasks => 'Sarcini programate';
+  String get sharedUsageFeatureTasks => 'Rutine';
 
   @override
   String get sharedUsageFeatureSkills => 'Skilluri';
@@ -11735,7 +11733,7 @@ class AppL10nRo extends AppL10n {
   String get agentImportPartModel => 'Default model';
 
   @override
-  String get agentImportPartTasks => 'Automations';
+  String get agentImportPartTasks => 'Routines';
 
   @override
   String get agentImportPartMcp => 'MCP servers';
@@ -11803,8 +11801,8 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count automations',
-      one: '1 automation',
+      other: '$count routines',
+      one: '1 routine',
     );
     return '$_temp0';
   }
@@ -12284,7 +12282,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.';
+      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
 
   @override
   String get uxSettingsSaveHint =>
@@ -12324,7 +12322,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and tasks need a model before they can run.';
+      'You can explore first, but chat and routines need a model before they can run.';
 
   @override
   String get taskDeliverySharedTitle => 'Shared accounts only reach you';
@@ -13521,4 +13519,178 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get scanPathEscape => 'Points outside its own folder';
+
+  @override
+  String get emailChannelSubtitle =>
+      'O căsuță proprie; răspunsurile rămân în conversație';
+
+  @override
+  String emailChannelIntro(Object? agent) {
+    return 'Alegeți o căsuță de e-mail folosită doar de $agent. Răspunde la e-mailurile noi de la persoanele permise, în aceeași conversație, și nu scrie nimănui altcuiva.';
+  }
+
+  @override
+  String get sharedMailboxIntro =>
+      'Alegeți căsuța de e-mail căreia îi poate scrie oricine de pe acest server. Fiecare primește răspunsuri doar la propria adresă.';
+
+  @override
+  String get sharedAccountEmailPitch =>
+      'O căsuță de e-mail căreia îi poate scrie oricine de pe acest server';
+
+  @override
+  String get sharedAccountEmailFailed =>
+      'Serverul de e-mail nu mai acceptă această autentificare. Creați o nouă parolă de aplicație și introduceți-o din nou.';
+
+  @override
+  String get sharedAccountSetUpMailbox => 'Configurați căsuța';
+
+  @override
+  String get sharedAccountChangeMailbox => 'Schimbați căsuța';
+
+  @override
+  String get remoteAgents => 'Agenți la distanță';
+
+  @override
+  String get a2aConnectAgent => 'Conectează agent';
+
+  @override
+  String get a2aNoRemoteAgents =>
+      'Încă nu există agenți la distanță. Conectează un agent care vorbește A2A și al tău îi va putea da de lucru.';
+
+  @override
+  String get a2aReachable => 'Accesibil altor agenți';
+
+  @override
+  String get a2aReachableOff =>
+      'Dezactivat. Activează-l și agenți creați în altă parte vor putea da sarcini unuia dintre agenții tăi prin protocolul A2A, cu o cheie pe care o oferi tu.';
+
+  @override
+  String a2aTasksGoTo(Object? agent) {
+    return 'Sarcinile ajung la $agent';
+  }
+
+  @override
+  String get a2aWithKey => 'Folosește o cheie';
+
+  @override
+  String get a2aTurnOn => 'Activează';
+
+  @override
+  String get a2aTurnOff => 'Dezactivează';
+
+  @override
+  String a2aDisconnectTitle(Object? name) {
+    return 'Deconectezi $name?';
+  }
+
+  @override
+  String get a2aDisconnectBody =>
+      'Agentul tău nu îi mai poate da de lucru, iar cheia salvată este ștearsă.';
+
+  @override
+  String get a2aTurnOffTitle => 'Dezactivezi accesul A2A?';
+
+  @override
+  String get a2aTurnOffBody =>
+      'Agenții care folosesc cheia actuală pierd imediat accesul.';
+
+  @override
+  String get a2aReplaceKeyTitle => 'Înlocuiești cheia?';
+
+  @override
+  String get a2aReplaceKeyBody =>
+      'Cheia actuală nu mai funcționează imediat. Dă-o pe cea nouă fiecărui agent care trebuie să-și păstreze accesul.';
+
+  @override
+  String get a2aNewKey => 'Cheie nouă';
+
+  @override
+  String get a2aCopied => 'Copiat';
+
+  @override
+  String get a2aCardUrl => 'Card de agent';
+
+  @override
+  String get a2aKeyOnce =>
+      'Copiază cheia acum: este afișată doar de data aceasta. Celălalt agent o trimite ca token Bearer.';
+
+  @override
+  String a2aKeyEndingIn(Object? hint) {
+    return 'Cheie care se termină cu $hint';
+  }
+
+  @override
+  String get a2aConnectSubtitle =>
+      'Un agent care vorbește protocolul A2A. Rulează în altă parte: din acest server pleacă doar ce îi trimite agentul tău.';
+
+  @override
+  String get a2aAddress => 'Adresa agentului sau URL-ul cardului';
+
+  @override
+  String get a2aApiKeyOptional => 'Cheie API, dacă o cere';
+
+  @override
+  String a2aAgentConnected(Object? name) {
+    return '$name conectat';
+  }
+
+  @override
+  String get rooms => 'Camere';
+
+  @override
+  String get newRoom => 'Cameră nouă';
+
+  @override
+  String get editRoom => 'Editează camera';
+
+  @override
+  String get createRoom => 'Creează camera';
+
+  @override
+  String get roomName => 'Nume';
+
+  @override
+  String get roomNameHint => 'Opțional: altfel după agenți';
+
+  @override
+  String get roomAgents => 'Agenți în cameră (cel puțin doi)';
+
+  @override
+  String get roomEditorSubtitle =>
+      'Vorbește cu mai mulți agenți deodată. Menționează unul cu @ ca să răspundă; agenții își dau cuvântul la fel.';
+
+  @override
+  String get roomsEmpty =>
+      'Pune mai mulți agenți într-un chat și menționează cine să răspundă.';
+
+  @override
+  String get roomsNeedTwoAgents =>
+      'Camerele au nevoie de cel puțin doi agenți. Adaugă mai întâi încă unul.';
+
+  @override
+  String get roomComposerHint =>
+      'Scrie în cameră. Tastează @ ca să alegi cine răspunde';
+
+  @override
+  String roomReplying(Object? name) {
+    return '$name răspunde';
+  }
+
+  @override
+  String deleteRoomTitle(Object? title) {
+    return 'Ștergi $title?';
+  }
+
+  @override
+  String get deleteRoomBody =>
+      'Camera și mesajele ei se șterg. Agenții și chaturile lor rămân.';
+
+  @override
+  String get runKindAll => 'Tot';
+
+  @override
+  String get runKindMessages => 'Mesaje';
+
+  @override
+  String get runKindAutomated => 'Automate';
 }

@@ -42,6 +42,7 @@ type Deps struct {
 	SynthID      SynthID
 	Structured   StructuredData
 	CodeNav      CodeNavigator
+	RemoteAgents RemoteAgents
 	// GitEnv is the git credential environment for a guest command.
 	GitEnv func(ctx context.Context, run *Run, guestHost string, ttl time.Duration) (map[string]string, error)
 	// StageFiles replaces each argument named in fileArgs with an owned
@@ -88,6 +89,14 @@ type DeviceResolver interface {
 	ResolveDeviceArg(ctx context.Context, userID int64, rawDevice, currentTarget, originDeviceID string) (target string, info *DeviceInfo, err error)
 }
 
+// RemoteAgents are the Agent2Agent agents the owner connected.
+type RemoteAgents interface {
+	List(ctx context.Context, userID int64) (any, error)
+	// Call gives a remote agent, by id or name, a message and returns its
+	// answer; contextID continues an earlier exchange.
+	Call(ctx context.Context, userID int64, agent, message, contextID string) (any, error)
+}
+
 // CommandOptions are executeCliCommand's options.
 type CommandOptions struct {
 	Cwd          string
@@ -106,6 +115,10 @@ type Runtime interface {
 	// ExecuteCommand runs a command and returns the executor's record (stdout,
 	// stderr, exitCode, timedOut, killed, durationMs, backend, ...).
 	ExecuteCommand(ctx context.Context, userID int64, command string, o CommandOptions) (dyn.Map, error)
+	// Process manages the computer's background processes; req is
+	// {action: start|list|read|input|kill, ...} and the result the computer's
+	// record of them.
+	Process(ctx context.Context, userID int64, deviceTarget string, req map[string]any) (dyn.Map, error)
 	// GuestHostAddress is the address a guest reaches the host on, or "".
 	GuestHostAddress(userID int64, deviceTarget string) string
 	// Browser is the user's browser and which backend serves it ("vm",
@@ -174,6 +187,9 @@ type Messaging interface {
 	OwnerDestination(userID int64, agentID, platform string) string
 	SupportsReactions(userID int64, agentID, platform string) bool
 	SendReaction(ctx context.Context, userID int64, agentID, platform, chatID, messageID, emoji, runID string) error
+	// Administer runs a management action with the agent's own account of a
+	// platform, such as its Discord bot.
+	Administer(ctx context.Context, userID int64, agentID, platform, action string, args dyn.Map) (any, error)
 	// PlatformStatus is the platform's status ("connected", ...), "" when unknown.
 	PlatformStatus(ctx context.Context, userID int64, agentID, platform string) string
 	// FormatOutgoing is normalizeOutgoingMessageForPlatform without stripping

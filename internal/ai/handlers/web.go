@@ -18,6 +18,7 @@ import (
 var webHandlers = map[string]handler{
 	"web_search":   webSearch,
 	"http_request": httpRequest,
+	"web_extract":  webExtract,
 }
 
 const (

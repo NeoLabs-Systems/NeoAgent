@@ -43,6 +43,9 @@ func (r *Registry) availableWhen(name string, o Options) bool {
 	// setting off the model never sees it.
 	case "share_web_page":
 		return o.UserID != nil && !r.env.HostTerminal() && r.env.WebSharingEnabled(*o.UserID)
+	// Only offered once the owner connected a remote agent.
+	case "a2a_list", "a2a_call":
+		return o.UserID != nil && r.env.RemoteAgentsConnected(*o.UserID)
 	}
 	// A definition marked availableWhen without a rule here would be offered
 	// everywhere; the tests list the marked ones so a new one cannot slip by.

@@ -804,7 +804,7 @@ abstract class AppL10n {
   /// No description provided for @addTask.
   ///
   /// In en, this message translates to:
-  /// **'Add Task'**
+  /// **'Add Routine'**
   String get addTask;
 
   /// No description provided for @addTests.
@@ -3112,7 +3112,7 @@ abstract class AppL10n {
   /// No description provided for @chooseHowThisTaskShouldStart.
   ///
   /// In en, this message translates to:
-  /// **'Choose how this task should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.'**
+  /// **'Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.'**
   String get chooseHowThisTaskShouldStart;
 
   /// No description provided for @chooseOneToGetStartedNow.
@@ -4195,12 +4195,6 @@ abstract class AppL10n {
   /// **'create a password or link another provider before removing this sign-in method'**
   String get createAPasswordOrLinkAnother;
 
-  /// No description provided for @createATaskWhileThisAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a task while this agent is selected.'**
-  String get createATaskWhileThisAgent;
-
   /// No description provided for @createLink.
   ///
   /// In en, this message translates to:
@@ -4618,7 +4612,7 @@ abstract class AppL10n {
   /// No description provided for @deleteTask.
   ///
   /// In en, this message translates to:
-  /// **'Delete task?'**
+  /// **'Delete routine?'**
   String get deleteTask;
 
   /// No description provided for @deletedArg1.
@@ -5044,7 +5038,7 @@ abstract class AppL10n {
   /// No description provided for @editTask.
   ///
   /// In en, this message translates to:
-  /// **'Edit Task'**
+  /// **'Edit Routine'**
   String get editTask;
 
   /// No description provided for @editedArg1.
@@ -8851,12 +8845,6 @@ abstract class AppL10n {
   /// **'No summary available.'**
   String get noSummaryAvailable;
 
-  /// No description provided for @noTasksForArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'No tasks for {arg1}'**
-  String noTasksForArg1(Object? arg1);
-
   /// No description provided for @noToolMatchesArg1.
   ///
   /// In en, this message translates to:
@@ -9376,7 +9364,7 @@ abstract class AppL10n {
   /// No description provided for @orBuildYourOwnTask.
   ///
   /// In en, this message translates to:
-  /// **'Or build your own task'**
+  /// **'Or build your own routine'**
   String get orBuildYourOwnTask;
 
   /// No description provided for @orContinueWith.
@@ -9580,7 +9568,7 @@ abstract class AppL10n {
   /// No description provided for @pauseTaskLoop.
   ///
   /// In en, this message translates to:
-  /// **'Pause task loop'**
+  /// **'Pause routine loop'**
   String get pauseTaskLoop;
 
   /// No description provided for @paused.
@@ -9700,7 +9688,7 @@ abstract class AppL10n {
   /// No description provided for @pickOneToFillInThe.
   ///
   /// In en, this message translates to:
-  /// **'Pick one to fill in the task. You can tweak everything afterwards.'**
+  /// **'Pick one to fill in the routine. You can tweak everything afterwards.'**
   String get pickOneToFillInThe;
 
   /// No description provided for @picksUpWhereYouLeftOff.
@@ -9760,7 +9748,7 @@ abstract class AppL10n {
   /// No description provided for @pleaseEnterATaskName.
   ///
   /// In en, this message translates to:
-  /// **'Please enter a task name.'**
+  /// **'Please enter a routine name.'**
   String get pleaseEnterATaskName;
 
   /// No description provided for @pleaseEnterTheMemoryContent.
@@ -9772,7 +9760,7 @@ abstract class AppL10n {
   /// No description provided for @pleaseEnterWhenTheTaskShould.
   ///
   /// In en, this message translates to:
-  /// **'Please enter when the task should run.'**
+  /// **'Please enter when the routine should run.'**
   String get pleaseEnterWhenTheTaskShould;
 
   /// No description provided for @pleaseSelectAnAccountOrEnter.
@@ -11425,6 +11413,18 @@ abstract class AppL10n {
   /// **'Send POST / PUT / DELETE requests to external APIs.'**
   String get sendPostPutDeleteRequestsTo;
 
+  /// No description provided for @chatModerationCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat moderation'**
+  String get chatModerationCategory;
+
+  /// No description provided for @chatModerationCategoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete messages, channels and roles, change members’ roles, and time out, kick or ban people in your Discord servers.'**
+  String get chatModerationCategoryHint;
+
   /// No description provided for @sendThisLinkOnlyToThe.
   ///
   /// In en, this message translates to:
@@ -11908,7 +11908,7 @@ abstract class AppL10n {
   /// No description provided for @skipThisTaskBeforeItCalls.
   ///
   /// In en, this message translates to:
-  /// **'Skip this task before it calls the model.'**
+  /// **'Skip this routine before it calls the model.'**
   String get skipThisTaskBeforeItCalls;
 
   /// No description provided for @slackMessageReceived.
@@ -12184,7 +12184,7 @@ abstract class AppL10n {
   /// No description provided for @startWithARecommendedTask.
   ///
   /// In en, this message translates to:
-  /// **'Start with a recommended task'**
+  /// **'Start with a recommended routine'**
   String get startWithARecommendedTask;
 
   /// No description provided for @startingAndroid.
@@ -12361,17 +12361,17 @@ abstract class AppL10n {
   /// **'Sub-agent'**
   String get subAgent;
 
+  /// No description provided for @subAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-agents'**
+  String get subAgents;
+
   /// No description provided for @subagentUpdate.
   ///
   /// In en, this message translates to:
   /// **'Subagent update'**
   String get subagentUpdate;
-
-  /// No description provided for @subagentUpdate2.
-  ///
-  /// In en, this message translates to:
-  /// **'Subagent update.'**
-  String get subagentUpdate2;
 
   /// No description provided for @successRate.
   ///
@@ -12454,13 +12454,13 @@ abstract class AppL10n {
   /// No description provided for @tasks.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
+  /// **'Routines'**
   String get tasks;
 
   /// No description provided for @tasksRunOnTheirOwnAnd.
   ///
   /// In en, this message translates to:
-  /// **'Tasks run on their own and message you with the '**
+  /// **'Routines run on their own and message you with the '**
   String get tasksRunOnTheirOwnAnd;
 
   /// No description provided for @teach.
@@ -12592,7 +12592,7 @@ abstract class AppL10n {
   /// No description provided for @theAgentReadsTimesYouMention.
   ///
   /// In en, this message translates to:
-  /// **'The agent reads times you mention, and runs scheduled tasks, in this time zone.'**
+  /// **'The agent reads times you mention, and runs scheduled routines, in this time zone.'**
   String get theAgentReadsTimesYouMention;
 
   /// No description provided for @theAgentWillAskBeforeEvery.
@@ -13276,13 +13276,13 @@ abstract class AppL10n {
   /// No description provided for @thisTaskHasNoCompletedRun.
   ///
   /// In en, this message translates to:
-  /// **'This task has no completed run yet, so it still starts at the '**
+  /// **'This routine has no completed run yet, so it still starts at the '**
   String get thisTaskHasNoCompletedRun;
 
   /// No description provided for @thisTaskWillOnlyRunWhen.
   ///
   /// In en, this message translates to:
-  /// **'This task will only run when you press Run Now.'**
+  /// **'This routine will only run when you press Run Now.'**
   String get thisTaskWillOnlyRunWhen;
 
   /// No description provided for @thisWeek.
@@ -14926,7 +14926,7 @@ abstract class AppL10n {
   /// No description provided for @yourLocationIsNeverTrackedContinuously.
   ///
   /// In en, this message translates to:
-  /// **'Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active tasks.'**
+  /// **'Your location is never tracked continuously or stored on our servers. We only use it locally to check against your active routines.'**
   String get yourLocationIsNeverTrackedContinuously;
 
   /// No description provided for @yourManager.
@@ -15490,7 +15490,7 @@ abstract class AppL10n {
   /// No description provided for @aiCreatedAndUnspecifiedTasksUseThe.
   ///
   /// In en, this message translates to:
-  /// **'AI-created and unspecified tasks use the current default.'**
+  /// **'AI-created and unspecified routines use the current default.'**
   String get aiCreatedAndUnspecifiedTasksUseThe;
 
   /// No description provided for @waitingForRunEvents.
@@ -15568,7 +15568,7 @@ abstract class AppL10n {
   /// No description provided for @taskTrigger.
   ///
   /// In en, this message translates to:
-  /// **'Task trigger'**
+  /// **'Routine trigger'**
   String get taskTrigger;
 
   /// No description provided for @bearerToken.
@@ -16660,7 +16660,7 @@ abstract class AppL10n {
   /// No description provided for @settingsDefaultModelsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Used whenever a chat or task doesn\'t pick its own model.'**
+  /// **'Used whenever a chat or routine doesn\'t pick its own model.'**
   String get settingsDefaultModelsDescription;
 
   /// No description provided for @settingsModelPool.
@@ -16888,7 +16888,7 @@ abstract class AppL10n {
   /// No description provided for @settingsPhoneTriggersDescription.
   ///
   /// In en, this message translates to:
-  /// **'Signals this phone sends to your agents so tasks can react to them.'**
+  /// **'Signals this phone sends to your agents so routines can react to them.'**
   String get settingsPhoneTriggersDescription;
 
   /// No description provided for @settingsLocationTriggers.
@@ -16900,7 +16900,7 @@ abstract class AppL10n {
   /// No description provided for @settingsLocationTriggersDescription.
   ///
   /// In en, this message translates to:
-  /// **'Checks your approximate location every few minutes against the places your tasks watch.'**
+  /// **'Checks your approximate location every few minutes against the places your routines watch.'**
   String get settingsLocationTriggersDescription;
 
   /// No description provided for @settingsNotificationTriggers.
@@ -17308,7 +17308,7 @@ abstract class AppL10n {
   /// No description provided for @triggerSectionTasks.
   ///
   /// In en, this message translates to:
-  /// **'Tasks'**
+  /// **'Routines'**
   String get triggerSectionTasks;
 
   /// No description provided for @messagingMemberJoined.
@@ -17638,13 +17638,13 @@ abstract class AppL10n {
   /// No description provided for @taskRunFinished.
   ///
   /// In en, this message translates to:
-  /// **'Another task finished'**
+  /// **'Another routine finished'**
   String get taskRunFinished;
 
   /// No description provided for @runWhenAnotherTaskFinishes.
   ///
   /// In en, this message translates to:
-  /// **'Run after another task finishes, succeeds, or fails.'**
+  /// **'Run after another routine finishes, succeeds, or fails.'**
   String get runWhenAnotherTaskFinishes;
 
   /// No description provided for @appPackageOptional.
@@ -17956,7 +17956,7 @@ abstract class AppL10n {
   /// No description provided for @sourceTask.
   ///
   /// In en, this message translates to:
-  /// **'After task'**
+  /// **'After routine'**
   String get sourceTask;
 
   /// No description provided for @taskOutcome.
@@ -18622,7 +18622,7 @@ abstract class AppL10n {
   /// No description provided for @dataSharingIncludedFeatures.
   ///
   /// In en, this message translates to:
-  /// **'Which features you have set up, like tasks, skills and integrations'**
+  /// **'Which features you have set up, like routines, skills and integrations'**
   String get dataSharingIncludedFeatures;
 
   /// No description provided for @dataSharingIncludedRuns.
@@ -18856,7 +18856,7 @@ abstract class AppL10n {
   /// No description provided for @sharedUsageFeatureTasks.
   ///
   /// In en, this message translates to:
-  /// **'Scheduled tasks'**
+  /// **'Routines'**
   String get sharedUsageFeatureTasks;
 
   /// No description provided for @sharedUsageFeatureSkills.
@@ -19558,7 +19558,7 @@ abstract class AppL10n {
   /// No description provided for @agentImportPartTasks.
   ///
   /// In en, this message translates to:
-  /// **'Automations'**
+  /// **'Routines'**
   String get agentImportPartTasks;
 
   /// No description provided for @agentImportPartMcp.
@@ -19606,7 +19606,7 @@ abstract class AppL10n {
   /// No description provided for @agentImportCountTasks.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 automation} other{{count} automations}}'**
+  /// **'{count, plural, =1{1 routine} other{{count} routines}}'**
   String agentImportCountTasks(int count);
 
   /// No description provided for @agentImportCountMcp.
@@ -20356,7 +20356,7 @@ abstract class AppL10n {
   /// No description provided for @uxTaskEnabledHint.
   ///
   /// In en, this message translates to:
-  /// **'When enabled, this task runs when its trigger fires. Switch off to save it without running automatically.'**
+  /// **'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.'**
   String get uxTaskEnabledHint;
 
   /// No description provided for @uxSettingsSaveHint.
@@ -20428,7 +20428,7 @@ abstract class AppL10n {
   /// No description provided for @uxModelSkipHint.
   ///
   /// In en, this message translates to:
-  /// **'You can explore first, but chat and tasks need a model before they can run.'**
+  /// **'You can explore first, but chat and routines need a model before they can run.'**
   String get uxModelSkipHint;
 
   /// No description provided for @taskDeliverySharedTitle.
@@ -22320,6 +22320,294 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Points outside its own folder'**
   String get scanPathEscape;
+
+  /// No description provided for @emailChannelSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A mailbox of its own; replies stay in the thread'**
+  String get emailChannelSubtitle;
+
+  /// No description provided for @emailChannelIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a mailbox only {agent} uses. It answers new mail from people you allow, in the same thread, and never writes to anyone else.'**
+  String emailChannelIntro(Object? agent);
+
+  /// No description provided for @sharedMailboxIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the mailbox everyone on this server can write to. Each person is answered only at their own address.'**
+  String get sharedMailboxIntro;
+
+  /// No description provided for @sharedAccountEmailPitch.
+  ///
+  /// In en, this message translates to:
+  /// **'One mailbox that anyone on this server can write to'**
+  String get sharedAccountEmailPitch;
+
+  /// No description provided for @sharedAccountEmailFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The mail server stopped accepting this sign-in. Create a new app password and enter it again.'**
+  String get sharedAccountEmailFailed;
+
+  /// No description provided for @sharedAccountSetUpMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up mailbox'**
+  String get sharedAccountSetUpMailbox;
+
+  /// No description provided for @sharedAccountChangeMailbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Change mailbox'**
+  String get sharedAccountChangeMailbox;
+
+  /// No description provided for @remoteAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote agents'**
+  String get remoteAgents;
+
+  /// No description provided for @a2aConnectAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect agent'**
+  String get a2aConnectAgent;
+
+  /// No description provided for @a2aNoRemoteAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'No remote agents yet. Connect an agent that speaks A2A and yours can hand it work.'**
+  String get a2aNoRemoteAgents;
+
+  /// No description provided for @a2aReachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Reachable by other agents'**
+  String get a2aReachable;
+
+  /// No description provided for @a2aReachableOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Turn it on and agents built elsewhere can give one of your agents tasks over the A2A protocol, with a key you hand out.'**
+  String get a2aReachableOff;
+
+  /// No description provided for @a2aTasksGoTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks go to {agent}'**
+  String a2aTasksGoTo(Object? agent);
+
+  /// No description provided for @a2aWithKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses a key'**
+  String get a2aWithKey;
+
+  /// No description provided for @a2aTurnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get a2aTurnOn;
+
+  /// No description provided for @a2aTurnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get a2aTurnOff;
+
+  /// No description provided for @a2aDisconnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect {name}?'**
+  String a2aDisconnectTitle(Object? name);
+
+  /// No description provided for @a2aDisconnectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent can no longer hand it work, and its stored key is deleted.'**
+  String get a2aDisconnectBody;
+
+  /// No description provided for @a2aTurnOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off A2A access?'**
+  String get a2aTurnOffTitle;
+
+  /// No description provided for @a2aTurnOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents using the current key lose access at once.'**
+  String get a2aTurnOffBody;
+
+  /// No description provided for @a2aReplaceKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace the key?'**
+  String get a2aReplaceKeyTitle;
+
+  /// No description provided for @a2aReplaceKeyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The current key stops working at once. Give the new one to every agent that should keep access.'**
+  String get a2aReplaceKeyBody;
+
+  /// No description provided for @a2aNewKey.
+  ///
+  /// In en, this message translates to:
+  /// **'New key'**
+  String get a2aNewKey;
+
+  /// No description provided for @a2aCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get a2aCopied;
+
+  /// No description provided for @a2aCardUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent card'**
+  String get a2aCardUrl;
+
+  /// No description provided for @a2aKeyOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the key now: it is shown only this once. The other agent sends it as a Bearer token.'**
+  String get a2aKeyOnce;
+
+  /// No description provided for @a2aKeyEndingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Key ending in {hint}'**
+  String a2aKeyEndingIn(Object? hint);
+
+  /// No description provided for @a2aConnectSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An agent that speaks the A2A protocol. It runs elsewhere: only what your agent sends it leaves this server.'**
+  String get a2aConnectSubtitle;
+
+  /// No description provided for @a2aAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent address or card URL'**
+  String get a2aAddress;
+
+  /// No description provided for @a2aApiKeyOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'API key, if it asks for one'**
+  String get a2aApiKeyOptional;
+
+  /// No description provided for @a2aAgentConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} connected'**
+  String a2aAgentConnected(Object? name);
+
+  /// No description provided for @rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get rooms;
+
+  /// No description provided for @newRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'New room'**
+  String get newRoom;
+
+  /// No description provided for @editRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit room'**
+  String get editRoom;
+
+  /// No description provided for @createRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Create room'**
+  String get createRoom;
+
+  /// No description provided for @roomName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get roomName;
+
+  /// No description provided for @roomNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: named after its agents'**
+  String get roomNameHint;
+
+  /// No description provided for @roomAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents in the room (at least two)'**
+  String get roomAgents;
+
+  /// No description provided for @roomEditorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.'**
+  String get roomEditorSubtitle;
+
+  /// No description provided for @roomsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Put several agents in one chat and mention who should answer.'**
+  String get roomsEmpty;
+
+  /// No description provided for @roomsNeedTwoAgents.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms need at least two agents. Add another agent first.'**
+  String get roomsNeedTwoAgents;
+
+  /// No description provided for @roomComposerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Message the room. Type @ to choose who answers'**
+  String get roomComposerHint;
+
+  /// No description provided for @roomReplying.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is replying'**
+  String roomReplying(Object? name);
+
+  /// No description provided for @deleteRoomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String deleteRoomTitle(Object? title);
+
+  /// No description provided for @deleteRoomBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The room and its messages are deleted. The agents and their own chats stay.'**
+  String get deleteRoomBody;
+
+  /// No description provided for @runKindAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything'**
+  String get runKindAll;
+
+  /// No description provided for @runKindMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get runKindMessages;
+
+  /// No description provided for @runKindAutomated.
+  ///
+  /// In en, this message translates to:
+  /// **'Automated'**
+  String get runKindAutomated;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

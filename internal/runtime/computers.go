@@ -55,6 +55,8 @@ type computer interface {
 	RequestGuest(ctx context.Context, key, method, path string, body any, o RequestOptions) (*Object, error)
 	ExecuteCommand(ctx context.Context, key, command string, o ExecOptions) (*Object, error)
 	KillCommand(ctx context.Context, key string, pid any, reason string) (*Object, error)
+	// Process manages background processes: {action: start|list|read|input|kill, ...}.
+	Process(ctx context.Context, key string, req map[string]any) (*Object, error)
 	OpenBrowser(ctx context.Context, key string) (Browser, error)
 	OpenDesktop(key string) Desktop
 	TouchActivity(key string)

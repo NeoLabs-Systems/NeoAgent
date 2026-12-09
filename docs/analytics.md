@@ -39,7 +39,7 @@ NeoAgent adds its own events:
 - **Model calls**: by the built-in AI provider (OpenAI, Anthropic, Google, OpenRouter, NeoRouter, Ollama, ...; anything else is `custom`) and how the call ended. Never the model name.
 - **Voice calls**: live voice calls opened, by app or wearable, built-in live provider, whether a person or the agent started them, and whether they connected.
 - **Messaging runs**: runs that answered a chat message, by built-in platform (Telegram, WhatsApp, Discord, ...).
-- **Setup size**: hourly ranges of the number of accounts, agents, enabled skills, memories, enabled scheduled tasks and enabled MCP servers.
+- **Setup size**: hourly ranges of the number of accounts, agents, enabled skills, memories, enabled routines and enabled MCP servers.
 - **Messaging connected**: hourly, how many messaging platforms are connected and whether Telegram, WhatsApp, Discord, Slack or another platform is among them.
 - **Onboarding**: the first steps of an installation, each sent once: admin created, first working model call, first completed run, first schedule, first messaging connection, first voice call.
 
