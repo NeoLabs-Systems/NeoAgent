@@ -270,7 +270,7 @@
       "source": "https://github.com/obra/superpowers",
       "homepage": "https://github.com/obra/superpowers",
       "author": "obra",
-      "stars": 335311,
+      "stars": 335378,
       "createdAt": "2025-10-09T19:45:18Z",
       "updatedAt": "2026-12-08T22:02:13Z"
     },
@@ -284,7 +284,7 @@
       "source": "https://github.com/anthropics/skills",
       "homepage": "https://github.com/anthropics/skills",
       "author": "Anthropic",
-      "stars": 206210,
+      "stars": 206273,
       "createdAt": "2025-09-22T15:53:31Z",
       "updatedAt": "2026-12-04T17:29:03Z"
     },
@@ -298,7 +298,7 @@
       "source": "https://github.com/K-Dense-AI/scientific-agent-skills",
       "homepage": "https://github.com/K-Dense-AI/scientific-agent-skills",
       "author": "K-Dense AI",
-      "stars": 60077,
+      "stars": 60085,
       "createdAt": "2025-10-19T20:54:15Z",
       "updatedAt": "2026-12-07T09:22:48Z"
     },
@@ -312,7 +312,7 @@
       "source": "https://github.com/vercel-labs/agent-skills",
       "homepage": "https://github.com/vercel-labs/agent-skills",
       "author": "Vercel",
-      "stars": 35716,
+      "stars": 35723,
       "createdAt": "2025-12-08T19:10:06Z",
       "updatedAt": "2026-11-20T19:20:13Z"
     },
@@ -326,7 +326,7 @@
       "source": "https://github.com/huggingface/skills",
       "homepage": "https://github.com/huggingface/skills",
       "author": "Hugging Face",
-      "stars": 11493,
+      "stars": 11494,
       "createdAt": "2025-11-24T07:31:48Z",
       "updatedAt": "2026-12-09T12:34:47Z"
     },
@@ -340,9 +340,23 @@
       "source": "https://github.com/trailofbits/skills",
       "homepage": "https://github.com/trailofbits/skills",
       "author": "Trail of Bits",
-      "stars": 8730,
+      "stars": 8735,
       "createdAt": "2026-01-14T18:23:21Z",
-      "updatedAt": "2026-12-02T16:36:49Z"
+      "updatedAt": "2026-12-09T16:38:53Z"
+    },
+    {
+      "id": "socratic-tutor",
+      "kind": "skills",
+      "name": "Socratic Tutor",
+      "description": "Teaches a topic to mastery by asking questions instead of lecturing: a placement quiz, a skill map with levels, spaced review and a final assessment.",
+      "category": "productivity",
+      "tier": "verified",
+      "source": "https://github.com/janestreet/agent_skills/tree/master/socratic-tutor",
+      "homepage": "https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md",
+      "author": "Jane Street",
+      "stars": 18055,
+      "createdAt": "2026-11-03T16:50:21Z",
+      "updatedAt": "2026-11-30T15:10:47Z"
     }
   ]
 }
