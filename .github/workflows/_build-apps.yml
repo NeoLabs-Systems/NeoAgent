@@ -1,10 +1,10 @@
-name: Reusable Installers
+name: Reusable Apps
 
 on:
   workflow_call:
     inputs:
       ref:
-        description: Git ref to build installers from
+        description: Git ref to build the apps from
         required: true
         type: string
       release_tag:
@@ -12,11 +12,6 @@ on:
         required: false
         default: ''
         type: string
-      use_ci_web:
-        description: Reuse bundled web client uploaded by CI instead of rebuilding
-        required: false
-        type: boolean
-        default: false
     secrets:
       ANDROID_KEYSTORE_BASE64:
         required: false
@@ -47,8 +42,8 @@ permissions:
   contents: write
 
 jobs:
-  build-windows-installer:
-    name: Build Windows Installer (${{ matrix.architecture }})
+  build-windows-app:
+    name: Build Windows App (${{ matrix.architecture }})
     strategy:
       fail-fast: false
       matrix:
@@ -311,146 +306,8 @@ jobs:
           release_tag: ${{ inputs.release_tag }}
           files: dist/neoagent-windows-${{ matrix.architecture }}-setup-*.exe
 
-      - name: Download bundled web client for Windows runtime
-        id: dl_web
-        if: ${{ inputs.use_ci_web == true }}
-        uses: actions/download-artifact@v4
-        with:
-          name: neoagent-ci-web-bundle
-          path: public
-        continue-on-error: true
-
-      - name: Build web client for Windows runtime
-        if: ${{ inputs.use_ci_web != true || steps.dl_web.outcome != 'success' }}
-        uses: ./.github/actions/build-web
-
-      - name: Build Windows binaries
-        id: binaries
-        uses: ./.github/actions/build-binaries
-        with:
-          platform: windows
-          architecture: ${{ matrix.architecture }}
-          version: ${{ steps.version.outputs.version }}
-          standalone: ${{ inputs.release_tag != '' }}
-
-      - name: Sign standalone Windows CLI
-        if: inputs.release_tag != '' && env.WINDOWS_SIGN_ENABLED == 'True'
-        shell: pwsh
-        working-directory: ${{ github.workspace }}
-        env:
-          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
-        run: |
-          $signTool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Filter signtool.exe -Recurse |
-            Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
-            Sort-Object FullName -Descending |
-            Select-Object -First 1
-          Get-ChildItem "dist/neoagent-cli-windows-*.exe" |
-            ForEach-Object {
-              & $signTool.FullName sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f $env:NEOAGENT_WINDOWS_CERTIFICATE /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD $_.FullName
-              if ($LASTEXITCODE -ne 0) { throw "Standalone CLI signing failed." }
-            }
-
-      - name: Install Windows QEMU via Chocolatey
-        id: choco_qemu
-        timeout-minutes: 10
-        shell: pwsh
-        working-directory: ${{ github.workspace }}
-        run: |
-          $maxAttempts = 2
-          $qemuBin = "C:\Program Files\qemu"
-          $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
-          $qemuSystem = Join-Path $qemuBin $qemuSystemName
-          $qemuImg = Join-Path $qemuBin "qemu-img.exe"
-          $installed = $false
-          for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
-            choco install qemu --version=2026.8.11 --yes --no-progress
-            $installExitCode = $LASTEXITCODE
-            if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) {
-              $installed = $true
-              break
-            }
-            if ($attempt -lt $maxAttempts) {
-              $delaySeconds = 10 * $attempt
-              Write-Host "QEMU binaries are still missing after Chocolatey exit $installExitCode; retrying in $delaySeconds seconds ($attempt/$maxAttempts)."
-              Start-Sleep -Seconds $delaySeconds
-            }
-          }
-          if ($installed) {
-            "installed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-            "qemu_bin=$qemuBin" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          } else {
-            Write-Warning "Chocolatey QEMU install failed; falling back to MSYS2 QEMU."
-            "installed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-            $global:LASTEXITCODE = 0
-            exit 0
-          }
-
-      - name: Install Windows QEMU via MSYS2 fallback
-        id: msys2_qemu
-        if: steps.choco_qemu.outputs.installed != 'true'
-        timeout-minutes: 15
-        uses: msys2/setup-msys2@v2
-        with:
-          msystem: ${{ matrix.architecture == 'arm64' && 'CLANGARM64' || 'UCRT64' }}
-          release: true
-          update: false
-          location: ${{ runner.temp }}\msys64-qemu
-          install: ${{ matrix.architecture == 'arm64' && 'mingw-w64-clang-aarch64-qemu' || 'mingw-w64-ucrt-x86_64-qemu' }}
-
-      - name: Prepare portable Windows QEMU runtime
-        timeout-minutes: 15
-        shell: pwsh
-        working-directory: ${{ github.workspace }}
-        run: |
-          if ("${{ steps.choco_qemu.outputs.installed }}" -eq "true") {
-            $qemuBin = "${{ steps.choco_qemu.outputs.qemu_bin }}"
-          } else {
-            $subsys = if ("${{ matrix.architecture }}" -eq "arm64") { "clangarm64" } else { "ucrt64" }
-            $qemuBin = Join-Path "${{ steps.msys2_qemu.outputs.msys2-location }}" "$subsys\bin"
-          }
-          $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
-          $qemuSystem = Join-Path $qemuBin $qemuSystemName
-          $qemuImg = Join-Path $qemuBin "qemu-img.exe"
-          if (-not ((Test-Path $qemuSystem) -and (Test-Path $qemuImg))) {
-            throw "QEMU binaries not found in $qemuBin."
-          }
-          $env:Path = "$qemuBin;$env:Path"
-          $qemuRuntime = Join-Path $env:RUNNER_TEMP "neoagent-qemu-windows-${{ matrix.architecture }}"
-          go run ./cmd/neoagent-release stage-qemu --output $qemuRuntime
-          "QEMU_RUNTIME=$qemuRuntime" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-
-      - name: Package Windows backend runtime
-        uses: ./.github/actions/package-runtime
-        with:
-          platform: windows
-          architecture: ${{ matrix.architecture }}
-          version: ${{ steps.version.outputs.version }}
-          binary: ${{ steps.binaries.outputs.binary }}
-          guest: ${{ steps.binaries.outputs.guest }}
-          computer-runtime: ${{ env.QEMU_RUNTIME }}
-
-      - name: Upload Windows runtime
-        uses: actions/upload-artifact@v4
-        with:
-          name: neoagent-windows-runtime-${{ matrix.architecture }}
-          path: |
-            dist/neoagent-cli-windows-*.exe
-            dist/neoagent-runtime-windows-*.zip
-            dist/neoagent-runtime-metadata-windows-*.json
-          if-no-files-found: error
-
-      - name: Attach Windows runtime to release
-        if: inputs.release_tag != ''
-        uses: ./.github/actions/attach-release-assets
-        with:
-          release_tag: ${{ inputs.release_tag }}
-          files: |
-            dist/neoagent-cli-windows-*.exe
-            dist/neoagent-runtime-windows-*.zip
-            dist/neoagent-runtime-metadata-windows-*.json
-
-  build-macos-installer:
-    name: Build macOS Installer (${{ matrix.architecture }})
+  build-macos-app:
+    name: Build macOS App (${{ matrix.architecture }})
     strategy:
       fail-fast: false
       matrix:
@@ -657,84 +514,8 @@ jobs:
           release_tag: ${{ inputs.release_tag }}
           files: dist/neoagent-macos-*.dmg
 
-      - name: Download bundled web client for macOS runtime
-        id: dl_web
-        if: ${{ inputs.use_ci_web == true }}
-        uses: actions/download-artifact@v4
-        with:
-          name: neoagent-ci-web-bundle
-          path: public
-        continue-on-error: true
-
-      - name: Build web client for macOS runtime
-        if: ${{ inputs.use_ci_web != true || steps.dl_web.outcome != 'success' }}
-        uses: ./.github/actions/build-web
-
-      - name: Build macOS binaries
-        id: binaries
-        uses: ./.github/actions/build-binaries
-        with:
-          platform: macos
-          architecture: ${{ matrix.architecture }}
-          version: ${{ steps.version.outputs.version }}
-          standalone: ${{ inputs.release_tag != '' }}
-
-      - name: Sign standalone macOS CLI
-        if: inputs.release_tag != '' && env.APPLE_SIGN_ENABLED == 'true'
-        working-directory: ${{ github.workspace }}
-        env:
-          APPLE_DEVELOPER_ID_IDENTITY: ${{ secrets.APPLE_DEVELOPER_ID_IDENTITY }}
-        run: |
-          for CLI_PATH in dist/neoagent-cli-macos-*; do
-            codesign \
-              --force \
-              --options runtime \
-              --timestamp \
-              --sign "$APPLE_DEVELOPER_ID_IDENTITY" \
-              "$CLI_PATH"
-            codesign --verify --strict --verbose=4 "$CLI_PATH"
-          done
-
-      - name: Prepare portable macOS QEMU runtime
-        working-directory: ${{ github.workspace }}
-        run: |
-          brew install qemu
-          QEMU_RUNTIME="$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}"
-          go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
-          echo "QEMU_RUNTIME=$QEMU_RUNTIME" >> "$GITHUB_ENV"
-
-      - name: Package macOS backend runtime
-        uses: ./.github/actions/package-runtime
-        with:
-          platform: macos
-          architecture: ${{ matrix.architecture }}
-          version: ${{ steps.version.outputs.version }}
-          binary: ${{ steps.binaries.outputs.binary }}
-          guest: ${{ steps.binaries.outputs.guest }}
-          computer-runtime: ${{ env.QEMU_RUNTIME }}
-
-      - name: Upload macOS runtime
-        uses: actions/upload-artifact@v4
-        with:
-          name: neoagent-macos-runtime-${{ matrix.architecture }}
-          path: |
-            dist/neoagent-cli-macos-*
-            dist/neoagent-runtime-macos-*.zip
-            dist/neoagent-runtime-metadata-macos-*.json
-          if-no-files-found: error
-
-      - name: Attach macOS runtime to release
-        if: inputs.release_tag != ''
-        uses: ./.github/actions/attach-release-assets
-        with:
-          release_tag: ${{ inputs.release_tag }}
-          files: |
-            dist/neoagent-cli-macos-*
-            dist/neoagent-runtime-macos-*.zip
-            dist/neoagent-runtime-metadata-macos-*.json
-
-  build-linux-installer:
-    name: Build Linux Installer
+  build-linux-app:
+    name: Build Linux App
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -951,67 +732,6 @@ jobs:
             dist/neoagent-linux-amd64-*.deb
             dist/neoagent-arch-x86_64-*.pkg.tar.zst
             dist/neoagent-linux-x86_64-*.AppImage
-
-      - name: Download bundled web client for Linux runtime
-        id: dl_web
-        if: ${{ inputs.use_ci_web == true }}
-        uses: actions/download-artifact@v4
-        with:
-          name: neoagent-ci-web-bundle
-          path: public
-        continue-on-error: true
-
-      - name: Build web client for Linux runtime
-        if: ${{ inputs.use_ci_web != true || steps.dl_web.outcome != 'success' }}
-        uses: ./.github/actions/build-web
-
-      - name: Build Linux binaries
-        id: binaries
-        uses: ./.github/actions/build-binaries
-        with:
-          platform: linux
-          architecture: x64
-          version: ${{ steps.version.outputs.version }}
-          standalone: ${{ inputs.release_tag != '' }}
-
-      - name: Prepare portable Linux QEMU runtime
-        working-directory: ${{ github.workspace }}
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf patchelf
-          QEMU_RUNTIME="$RUNNER_TEMP/neoagent-qemu-linux-x64"
-          go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
-          echo "QEMU_RUNTIME=$QEMU_RUNTIME" >> "$GITHUB_ENV"
-
-      - name: Package Linux backend runtime
-        uses: ./.github/actions/package-runtime
-        with:
-          platform: linux
-          architecture: x64
-          version: ${{ steps.version.outputs.version }}
-          binary: ${{ steps.binaries.outputs.binary }}
-          guest: ${{ steps.binaries.outputs.guest }}
-          computer-runtime: ${{ env.QEMU_RUNTIME }}
-
-      - name: Upload Linux runtime
-        uses: actions/upload-artifact@v4
-        with:
-          name: neoagent-linux-runtime
-          path: |
-            dist/neoagent-cli-linux-*
-            dist/neoagent-runtime-linux-*.zip
-            dist/neoagent-runtime-metadata-linux-*.json
-          if-no-files-found: error
-
-      - name: Attach Linux runtime to release
-        if: inputs.release_tag != ''
-        uses: ./.github/actions/attach-release-assets
-        with:
-          release_tag: ${{ inputs.release_tag }}
-          files: |
-            dist/neoagent-cli-linux-*
-            dist/neoagent-runtime-linux-*.zip
-            dist/neoagent-runtime-metadata-linux-*.json
 
   build-android-apks:
     name: Build Android APKs

@@ -20,9 +20,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-installers:
+  build-executables:
     if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
-    uses: ./.github/workflows/_build-installers.yml
+    uses: ./.github/workflows/_build-executables.yml
+    secrets: inherit
+    with:
+      ref: ${{ github.sha }}
+      release_tag: ${{ github.event.inputs.release_tag || '' }}
+
+  build-apps:
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
+    uses: ./.github/workflows/_build-apps.yml
     secrets: inherit
     with:
       ref: ${{ github.sha }}

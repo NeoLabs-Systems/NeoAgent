@@ -98,15 +98,24 @@ jobs:
         run: |
           echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  build-installers:
-    name: Build Installers
+  build-executables:
+    name: Build Executables
     needs: release
-    uses: ./.github/workflows/_build-installers.yml
+    uses: ./.github/workflows/_build-executables.yml
     secrets: inherit
     with:
       ref: ${{ needs.release.outputs.release_sha }}
       release_tag: ${{ needs.release.outputs.release_tag }}
       use_ci_web: true
+
+  build-apps:
+    name: Build Apps
+    needs: release
+    uses: ./.github/workflows/_build-apps.yml
+    secrets: inherit
+    with:
+      ref: ${{ needs.release.outputs.release_sha }}
+      release_tag: ${{ needs.release.outputs.release_tag }}
 
   build-firmware:
     name: Build Wearable Firmware
@@ -129,18 +138,33 @@ jobs:
       release_tag: ${{ needs.release.outputs.release_tag }}
       use_ci_web: true
 
-  publish-release-assets:
-    name: Publish Release Assets
-    # Runs when a build failed, so what did build is attached, but not for a
-    # cancelled run. The manifest step refuses an incomplete platform set.
+  # Servers update from the runtime manifest, so the executables go out as
+  # soon as they are built, without waiting for the apps.
+  publish-executables:
+    name: Publish Executables
     if: ${{ !cancelled() && needs.release.result == 'success' }}
     needs:
       - release
-      - build-installers
+      - build-executables
+    uses: ./.github/workflows/_publish-release-assets.yml
+    with:
+      release_tag: ${{ needs.release.outputs.release_tag }}
+      stage: executables
+    secrets: inherit
+
+  # The apps follow, attaching what built; the release manifest covers everything.
+  publish-apps:
+    name: Publish Apps
+    if: ${{ !cancelled() && needs.publish-executables.result == 'success' }}
+    needs:
+      - release
+      - publish-executables
+      - build-apps
       - build-firmware
     uses: ./.github/workflows/_publish-release-assets.yml
     with:
       release_tag: ${{ needs.release.outputs.release_tag }}
+      stage: apps
     secrets: inherit
 
   notify-discord:

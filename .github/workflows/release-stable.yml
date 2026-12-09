@@ -95,10 +95,19 @@ jobs:
         run: |
           echo "release_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
-  build-installers:
-    name: Build Installers
+  build-executables:
+    name: Build Executables
     needs: release
-    uses: ./.github/workflows/_build-installers.yml
+    uses: ./.github/workflows/_build-executables.yml
+    secrets: inherit
+    with:
+      ref: ${{ needs.release.outputs.release_sha }}
+      release_tag: ${{ needs.release.outputs.release_tag }}
+
+  build-apps:
+    name: Build Apps
+    needs: release
+    uses: ./.github/workflows/_build-apps.yml
     secrets: inherit
     with:
       ref: ${{ needs.release.outputs.release_sha }}
@@ -124,15 +133,31 @@ jobs:
       ref: ${{ needs.release.outputs.release_sha }}
       release_tag: ${{ needs.release.outputs.release_tag }}
 
-  publish-release-assets:
-    name: Publish Release Assets
+  # Servers update from the runtime manifest, so the executables go out as
+  # soon as they are built, without waiting for the apps.
+  publish-executables:
+    name: Publish Executables
     needs:
       - release
-      - build-installers
+      - build-executables
+    uses: ./.github/workflows/_publish-release-assets.yml
+    with:
+      release_tag: ${{ needs.release.outputs.release_tag }}
+      stage: executables
+    secrets: inherit
+
+  # The apps follow; the release manifest covers everything.
+  publish-apps:
+    name: Publish Apps
+    needs:
+      - release
+      - publish-executables
+      - build-apps
       - build-firmware
     uses: ./.github/workflows/_publish-release-assets.yml
     with:
       release_tag: ${{ needs.release.outputs.release_tag }}
+      stage: apps
     secrets: inherit
 
   notify-discord:

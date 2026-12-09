@@ -12,7 +12,12 @@ Container packaging is covered in [Docker](docker.md). The release tool is `cmd/
 
 ## Release artifacts
 
-`.github/workflows/_build-installers.yml` builds the artifacts; `.github/workflows/_publish-release-assets.yml` signs the manifests and attaches everything to the release.
+A release goes out in two stages, so a server can update before the apps are built:
+
+1. `.github/workflows/_build-executables.yml` builds the CLIs and server runtimes, and `_publish-release-assets.yml` (stage `executables`) signs the runtime manifest and attaches them.
+2. `.github/workflows/_build-apps.yml` builds the desktop and Android apps alongside, and `_publish-release-assets.yml` (stage `apps`) attaches them with the firmware and signs the release manifest once the executables are out.
+
+If a platform's runtime cannot be built, the executables stage publishes nothing. To ship the rest anyway, start `_publish-release-assets.yml` by hand with the release tag and `skip_platforms` (for example `macos`); computers on a skipped platform cannot update until the next complete release.
 
 | Artifact | File name | Produced by |
 |---|---|---|
@@ -125,7 +130,7 @@ Installations from before the Go server update through their Node.js updater, wh
 
 ## Platform signing
 
-Platform signing is optional in `_build-installers.yml`; the runtime manifest signature is not.
+Platform signing is optional in `_build-executables.yml` and `_build-apps.yml`; the runtime manifest signature is not.
 
 | Platform | With secrets | Without secrets |
 |---|---|---|

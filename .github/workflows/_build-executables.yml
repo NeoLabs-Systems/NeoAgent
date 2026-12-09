@@ -1,0 +1,502 @@
+name: Reusable Executables
+
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to build executables from
+        required: true
+        type: string
+      release_tag:
+        description: Release tag used to version artifacts
+        required: false
+        default: ''
+        type: string
+      use_ci_web:
+        description: Reuse bundled web client uploaded by CI instead of rebuilding
+        required: false
+        type: boolean
+        default: false
+    secrets:
+      ANDROID_KEYSTORE_BASE64:
+        required: false
+      WINDOWS_SIGNING_CERTIFICATE_BASE64:
+        required: false
+      WINDOWS_SIGNING_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_DEVELOPER_ID_CERTIFICATE_BASE64:
+        required: false
+      APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD:
+        required: false
+      APPLE_DEVELOPER_ID_IDENTITY:
+        required: false
+      APPLE_NOTARY_PRIVATE_KEY_BASE64:
+        required: false
+      APPLE_NOTARY_KEY_ID:
+        required: false
+      APPLE_NOTARY_ISSUER_ID:
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  # The runtimes bundle the web client. Release runs reuse the one CI built;
+  # otherwise it is built once here for every platform.
+  web:
+    name: Build Web Client
+    if: ${{ inputs.use_ci_web != true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      - name: Set up Flutter
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      - name: Build web client
+        uses: ./.github/actions/build-web
+
+      - name: Upload web client
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoagent-ci-web-bundle
+          path: public
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  build-windows-executables:
+    name: Build Windows Executables (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            architecture: x64
+          - runner: windows-11-arm
+            architecture: arm64
+    needs: web
+    if: ${{ !cancelled() && needs.web.result != 'failure' }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      - name: Resolve Windows signing configuration
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_BASE64 }}
+          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          $hasCert = -not ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_CERTIFICATE_BASE64)) -and -not ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD))
+          if (-not $hasCert) {
+            Write-Warning "No Windows Authenticode signing credentials configured; shipping this build unsigned."
+          }
+          "WINDOWS_SIGN_ENABLED=$hasCert" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Prepare Windows signing certificate
+        if: env.WINDOWS_SIGN_ENABLED == 'True'
+        shell: pwsh
+        env:
+          WINDOWS_SIGNING_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_BASE64 }}
+        run: |
+          $certificate = Join-Path $env:RUNNER_TEMP "neoagent-signing.pfx"
+          [IO.File]::WriteAllBytes(
+            $certificate,
+            [Convert]::FromBase64String($env:WINDOWS_SIGNING_CERTIFICATE_BASE64)
+          )
+          "NEOAGENT_WINDOWS_CERTIFICATE=$certificate" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Resolve app version
+        shell: pwsh
+        id: version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          $raw = $env:RELEASE_TAG
+          if ([string]::IsNullOrWhiteSpace($raw)) {
+            $raw = "0.0.${{ github.run_number }}"
+          }
+          $version = $raw.TrimStart('v', 'V')
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Download web client for Windows runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: neoagent-ci-web-bundle
+          path: public
+
+      - name: Build Windows binaries
+        id: binaries
+        uses: ./.github/actions/build-binaries
+        with:
+          platform: windows
+          architecture: ${{ matrix.architecture }}
+          version: ${{ steps.version.outputs.version }}
+          standalone: ${{ inputs.release_tag != '' }}
+
+      - name: Sign standalone Windows CLI
+        if: inputs.release_tag != '' && env.WINDOWS_SIGN_ENABLED == 'True'
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        env:
+          WINDOWS_SIGNING_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_SIGNING_CERTIFICATE_PASSWORD }}
+        run: |
+          $signTool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin" -Filter signtool.exe -Recurse |
+            Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
+            Sort-Object FullName -Descending |
+            Select-Object -First 1
+          Get-ChildItem "dist/neoagent-cli-windows-*.exe" |
+            ForEach-Object {
+              & $signTool.FullName sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f $env:NEOAGENT_WINDOWS_CERTIFICATE /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD $_.FullName
+              if ($LASTEXITCODE -ne 0) { throw "Standalone CLI signing failed." }
+            }
+
+      - name: Install Windows QEMU via Chocolatey
+        id: choco_qemu
+        timeout-minutes: 10
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: |
+          $maxAttempts = 2
+          $qemuBin = "C:\Program Files\qemu"
+          $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
+          $qemuSystem = Join-Path $qemuBin $qemuSystemName
+          $qemuImg = Join-Path $qemuBin "qemu-img.exe"
+          $installed = $false
+          for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+            choco install qemu --version=2026.8.11 --yes --no-progress
+            $installExitCode = $LASTEXITCODE
+            if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) {
+              $installed = $true
+              break
+            }
+            if ($attempt -lt $maxAttempts) {
+              $delaySeconds = 10 * $attempt
+              Write-Host "QEMU binaries are still missing after Chocolatey exit $installExitCode; retrying in $delaySeconds seconds ($attempt/$maxAttempts)."
+              Start-Sleep -Seconds $delaySeconds
+            }
+          }
+          if ($installed) {
+            "installed=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            "qemu_bin=$qemuBin" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          } else {
+            Write-Warning "Chocolatey QEMU install failed; falling back to MSYS2 QEMU."
+            "installed=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+            $global:LASTEXITCODE = 0
+            exit 0
+          }
+
+      - name: Install Windows QEMU via MSYS2 fallback
+        id: msys2_qemu
+        if: steps.choco_qemu.outputs.installed != 'true'
+        timeout-minutes: 15
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: ${{ matrix.architecture == 'arm64' && 'CLANGARM64' || 'UCRT64' }}
+          release: true
+          update: false
+          location: ${{ runner.temp }}\msys64-qemu
+          install: ${{ matrix.architecture == 'arm64' && 'mingw-w64-clang-aarch64-qemu' || 'mingw-w64-ucrt-x86_64-qemu' }}
+
+      - name: Prepare portable Windows QEMU runtime
+        timeout-minutes: 15
+        shell: pwsh
+        working-directory: ${{ github.workspace }}
+        run: |
+          if ("${{ steps.choco_qemu.outputs.installed }}" -eq "true") {
+            $qemuBin = "${{ steps.choco_qemu.outputs.qemu_bin }}"
+          } else {
+            $subsys = if ("${{ matrix.architecture }}" -eq "arm64") { "clangarm64" } else { "ucrt64" }
+            $qemuBin = Join-Path "${{ steps.msys2_qemu.outputs.msys2-location }}" "$subsys\bin"
+          }
+          $qemuSystemName = if ("${{ matrix.architecture }}" -eq "arm64") { "qemu-system-aarch64.exe" } else { "qemu-system-x86_64.exe" }
+          $qemuSystem = Join-Path $qemuBin $qemuSystemName
+          $qemuImg = Join-Path $qemuBin "qemu-img.exe"
+          if (-not ((Test-Path $qemuSystem) -and (Test-Path $qemuImg))) {
+            throw "QEMU binaries not found in $qemuBin."
+          }
+          $env:Path = "$qemuBin;$env:Path"
+          $qemuRuntime = Join-Path $env:RUNNER_TEMP "neoagent-qemu-windows-${{ matrix.architecture }}"
+          go run ./cmd/neoagent-release stage-qemu --output $qemuRuntime
+          "QEMU_RUNTIME=$qemuRuntime" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Package Windows backend runtime
+        uses: ./.github/actions/package-runtime
+        with:
+          platform: windows
+          architecture: ${{ matrix.architecture }}
+          version: ${{ steps.version.outputs.version }}
+          binary: ${{ steps.binaries.outputs.binary }}
+          guest: ${{ steps.binaries.outputs.guest }}
+          computer-runtime: ${{ env.QEMU_RUNTIME }}
+
+      - name: Upload Windows runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoagent-windows-runtime-${{ matrix.architecture }}
+          path: |
+            dist/neoagent-cli-windows-*.exe
+            dist/neoagent-runtime-windows-*.zip
+            dist/neoagent-runtime-metadata-windows-*.json
+          if-no-files-found: error
+
+      - name: Attach Windows runtime to release
+        if: inputs.release_tag != ''
+        uses: ./.github/actions/attach-release-assets
+        with:
+          release_tag: ${{ inputs.release_tag }}
+          files: |
+            dist/neoagent-cli-windows-*.exe
+            dist/neoagent-runtime-windows-*.zip
+            dist/neoagent-runtime-metadata-windows-*.json
+
+  build-macos-executables:
+    name: Build macOS Executables (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            architecture: arm64
+          - runner: macos-26-intel
+            architecture: x64
+    needs: web
+    if: ${{ !cancelled() && needs.web.result != 'failure' }}
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      - name: Resolve macOS signing configuration
+        env:
+          APPLE_DEVELOPER_ID_CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_BASE64 }}
+          APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          APPLE_DEVELOPER_ID_IDENTITY: ${{ secrets.APPLE_DEVELOPER_ID_IDENTITY }}
+          APPLE_NOTARY_PRIVATE_KEY_BASE64: ${{ secrets.APPLE_NOTARY_PRIVATE_KEY_BASE64 }}
+          APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
+          APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
+        run: |
+          HAS_CERT=true
+          for value in \
+            "$APPLE_DEVELOPER_ID_CERTIFICATE_BASE64" \
+            "$APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD" \
+            "$APPLE_DEVELOPER_ID_IDENTITY" \
+            "$APPLE_NOTARY_PRIVATE_KEY_BASE64" \
+            "$APPLE_NOTARY_KEY_ID" \
+            "$APPLE_NOTARY_ISSUER_ID"
+          do
+            if [ -z "$value" ]; then
+              HAS_CERT=false
+            fi
+          done
+          if [ "$HAS_CERT" = "false" ]; then
+            echo "::warning::No Developer ID signing/notarization credentials configured; shipping this build unsigned and un-notarized."
+          fi
+          echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
+
+      - name: Prepare macOS signing identity
+        if: env.APPLE_SIGN_ENABLED == 'true'
+        env:
+          APPLE_DEVELOPER_ID_CERTIFICATE_BASE64: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_BASE64 }}
+          APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN_PATH="$RUNNER_TEMP/neoagent-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 24)"
+          CERTIFICATE_PATH="$RUNNER_TEMP/neoagent-developer-id.p12"
+          printf '%s' "$APPLE_DEVELOPER_ID_CERTIFICATE_BASE64" | base64 --decode > "$CERTIFICATE_PATH"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          security import "$CERTIFICATE_PATH" \
+            -P "$APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD" \
+            -A \
+            -t cert \
+            -f pkcs12 \
+            -k "$KEYCHAIN_PATH"
+          security set-key-partition-list \
+            -S apple-tool:,apple:,codesign: \
+            -s \
+            -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          echo "NEOAGENT_APPLE_KEYCHAIN=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+
+      - name: Resolve app version
+        id: version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          RAW_VERSION="${RELEASE_TAG}"
+          if [ -z "$RAW_VERSION" ]; then
+            RAW_VERSION="0.0.${{ github.run_number }}"
+          fi
+          VERSION="${RAW_VERSION#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Download web client for macOS runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: neoagent-ci-web-bundle
+          path: public
+
+      - name: Build macOS binaries
+        id: binaries
+        uses: ./.github/actions/build-binaries
+        with:
+          platform: macos
+          architecture: ${{ matrix.architecture }}
+          version: ${{ steps.version.outputs.version }}
+          standalone: ${{ inputs.release_tag != '' }}
+
+      - name: Sign standalone macOS CLI
+        if: inputs.release_tag != '' && env.APPLE_SIGN_ENABLED == 'true'
+        working-directory: ${{ github.workspace }}
+        env:
+          APPLE_DEVELOPER_ID_IDENTITY: ${{ secrets.APPLE_DEVELOPER_ID_IDENTITY }}
+        run: |
+          for CLI_PATH in dist/neoagent-cli-macos-*; do
+            codesign \
+              --force \
+              --options runtime \
+              --timestamp \
+              --sign "$APPLE_DEVELOPER_ID_IDENTITY" \
+              "$CLI_PATH"
+            codesign --verify --strict --verbose=4 "$CLI_PATH"
+          done
+
+      - name: Prepare portable macOS QEMU runtime
+        working-directory: ${{ github.workspace }}
+        run: |
+          brew install qemu
+          QEMU_RUNTIME="$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}"
+          go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
+          echo "QEMU_RUNTIME=$QEMU_RUNTIME" >> "$GITHUB_ENV"
+
+      - name: Package macOS backend runtime
+        uses: ./.github/actions/package-runtime
+        with:
+          platform: macos
+          architecture: ${{ matrix.architecture }}
+          version: ${{ steps.version.outputs.version }}
+          binary: ${{ steps.binaries.outputs.binary }}
+          guest: ${{ steps.binaries.outputs.guest }}
+          computer-runtime: ${{ env.QEMU_RUNTIME }}
+
+      - name: Upload macOS runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoagent-macos-runtime-${{ matrix.architecture }}
+          path: |
+            dist/neoagent-cli-macos-*
+            dist/neoagent-runtime-macos-*.zip
+            dist/neoagent-runtime-metadata-macos-*.json
+          if-no-files-found: error
+
+      - name: Attach macOS runtime to release
+        if: inputs.release_tag != ''
+        uses: ./.github/actions/attach-release-assets
+        with:
+          release_tag: ${{ inputs.release_tag }}
+          files: |
+            dist/neoagent-cli-macos-*
+            dist/neoagent-runtime-macos-*.zip
+            dist/neoagent-runtime-metadata-macos-*.json
+
+  build-linux-executables:
+    name: Build Linux Executables
+    needs: web
+    if: ${{ !cancelled() && needs.web.result != 'failure' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      - name: Resolve app version
+        id: version
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          RAW_VERSION="${RELEASE_TAG}"
+          if [ -z "$RAW_VERSION" ]; then
+            RAW_VERSION="0.0.${{ github.run_number }}"
+          fi
+          VERSION="${RAW_VERSION#v}"
+          DEB_VERSION="$(printf '%s' "$VERSION" | sed 's/-/~/g')"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "deb_version=$DEB_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Download web client for Linux runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: neoagent-ci-web-bundle
+          path: public
+
+      - name: Build Linux binaries
+        id: binaries
+        uses: ./.github/actions/build-binaries
+        with:
+          platform: linux
+          architecture: x64
+          version: ${{ steps.version.outputs.version }}
+          standalone: ${{ inputs.release_tag != '' }}
+
+      - name: Prepare portable Linux QEMU runtime
+        working-directory: ${{ github.workspace }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends qemu-system-x86 qemu-utils ovmf patchelf
+          QEMU_RUNTIME="$RUNNER_TEMP/neoagent-qemu-linux-x64"
+          go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
+          echo "QEMU_RUNTIME=$QEMU_RUNTIME" >> "$GITHUB_ENV"
+
+      - name: Package Linux backend runtime
+        uses: ./.github/actions/package-runtime
+        with:
+          platform: linux
+          architecture: x64
+          version: ${{ steps.version.outputs.version }}
+          binary: ${{ steps.binaries.outputs.binary }}
+          guest: ${{ steps.binaries.outputs.guest }}
+          computer-runtime: ${{ env.QEMU_RUNTIME }}
+
+      - name: Upload Linux runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoagent-linux-runtime
+          path: |
+            dist/neoagent-cli-linux-*
+            dist/neoagent-runtime-linux-*.zip
+            dist/neoagent-runtime-metadata-linux-*.json
+          if-no-files-found: error
+
+      - name: Attach Linux runtime to release
+        if: inputs.release_tag != ''
+        uses: ./.github/actions/attach-release-assets
+        with:
+          release_tag: ${{ inputs.release_tag }}
+          files: |
+            dist/neoagent-cli-linux-*
+            dist/neoagent-runtime-linux-*.zip
+            dist/neoagent-runtime-metadata-linux-*.json
