@@ -529,10 +529,6 @@ class AppL10nHr extends AppL10n {
   String get allTime => 'Sve vrijeme';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Svi su alati dopušteni — agent može koristiti bilo koju mogućnost bez pitanja. ';
-
-  @override
   String get allow => 'Dopusti';
 
   @override
@@ -587,13 +583,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get alwaysAllow => 'Uvijek dopusti';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Uvijek dopusti\" trajno sprema pravilo — možete ga promijeniti u Postavkama.';
-
-  @override
-  String get alwaysAsk => 'Uvijek pitaj';
 
   @override
   String get alwaysEngage => 'Uvijek angažirati';
@@ -2758,9 +2747,6 @@ class AppL10nHr extends AppL10n {
       'Zadana ograničenja brzine su spremljena.';
 
   @override
-  String get defaultRecommended => 'Default (recommended)';
-
-  @override
   String get defaultRouting => 'Default Routing';
 
   @override
@@ -3260,14 +3246,6 @@ class AppL10nHr extends AppL10n {
       'Svako pokretanje na ovom poslužitelju, cijelo vrijeme.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Svaki osjetljivi alat zahtijeva odobrenje, svaki put.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Svaki alat radi bez pitanja, osim onih osoba ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Svatko u tim grupama, kanalima ili sobama može razgovarati sa $arg1.';
   }
@@ -3639,9 +3617,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub korisničko ime koje je otvorilo problem';
-
-  @override
-  String get globalSecurityMode => 'Globalni sigurnosni način rada';
 
   @override
   String get gmailMessageReceived => 'Gmail poruka primljena';
@@ -5055,10 +5030,6 @@ class AppL10nHr extends AppL10n {
       'Nije konfiguriran nijedan pružatelj AI, pa chat i poruke ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Nema upita za odobrenje — agent radi bez prekida.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Nijedan materijal izdanja $arg1 ne odgovara ovoj platformi.';
   }
@@ -6157,10 +6128,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Odbijte slanje osim ako se veza ne nadogradi na TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'bez obzira na postavke po kategorijama u nastavku.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7503,10 +7470,6 @@ class AppL10nHr extends AppL10n {
       'Agent čita vrijeme koje ste spomenuli i pokreće zakazane rutine u ovoj vremenskoj zoni.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agent će prije svakog osjetljivog alata pitati, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'Agent će zanemariti ovu vještinu.';
 
   @override
@@ -8476,10 +8439,6 @@ class AppL10nHr extends AppL10n {
       'koristite ili učinite isto za svoje suigrače.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Koristite postavke po kategorijama u nastavku.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Koristi zadane postavke ($arg1)';
   }
@@ -8788,10 +8747,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'tko upravlja ovim računom je isključen: ';
-
-  @override
   String get whoManagesWhom => 'Tko s kim upravlja';
 
   @override
@@ -9020,10 +8975,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get readyToSignIn => 'Spreman za prijavu';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Prijeđite na \"Zadano\" ili \"Uvijek pitaj\" da ponovno omogućite provjere odobrenja.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13638,4 +13589,121 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatski';
+
+  @override
+  String get approvalMode => 'Odobrenja';
+
+  @override
+  String get approvalModeDescription =>
+      'Kako svaki agent pita prije pokretanja osjetljivih alata.';
+
+  @override
+  String get approvalModeManual => 'Pitaj me';
+
+  @override
+  String get approvalModeSmart => 'Pametno';
+
+  @override
+  String get approvalModeOff => 'Isključeno';
+
+  @override
+  String get approvalModeManualHint => 'Vi odobravate svaku osjetljivu radnju.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Brzi model odobrava ono što je očito sigurno; ostalo odlučujete vi.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Radi bez pitanja, osim za zaštićene datoteke i rizične ciljeve.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Potreban je brzi model u postavke › Modeli.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Ovo dira zaštićenu datoteku, npr. ključeve ili vjerodajnice.';
+
+  @override
+  String get approvalRuleAdd => 'Dodaj pravilo';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Od sada dopusti $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Svaki agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Svaki poziv';
+
+  @override
+  String get approvalRulePattern => 'Uzorak naredbe ili putanje';
+
+  @override
+  String get approvalRuleSave => 'Spremi pravilo';
+
+  @override
+  String get approvalRuleTool => 'Alat';
+
+  @override
+  String get approvalRules => 'Pravila';
+
+  @override
+  String get approvalRulesDescription =>
+      'Dopustite ili blokirajte alat za odgovarajuće naredbe ili putanje. Pravila blokiranja imaju prednost.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Još nema pravila. Odaberite „Uvijek dopusti” na zahtjevu da biste ga dodali.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Brzi model nije bio siguran je li ovo sigurno.';
+
+  @override
+  String get dictate => 'Diktiraj';
+
+  @override
+  String get effortLow => 'Nisko';
+
+  @override
+  String get effortMedium => 'Srednje';
+
+  @override
+  String get effortHigh => 'Visoko';
+
+  @override
+  String get reasoningEffort => 'Napor razmišljanja';
+
+  @override
+  String get logins => 'Prijave';
+
+  @override
+  String get passwordManagers => 'Upravitelji lozinki';
+
+  @override
+  String get savedLoginAdd => 'Dodaj prijavu';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Ostavite prazno da zadržite spremljenu lozinku.';
+
+  @override
+  String get savedLoginName => 'Naziv (neobavezno)';
+
+  @override
+  String get savedLoginSite => 'Web-mjesto';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Vaši agenti mogu se prijaviti na ovo web-mjesto, a da nikada ne vide lozinku.';
+
+  @override
+  String get savedLogins => 'Spremljene prijave';
+
+  @override
+  String get savedLoginsEmpty => 'Još nema spremljenih prijava.';
 }

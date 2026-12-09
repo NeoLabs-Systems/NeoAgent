@@ -16,9 +16,9 @@ import (
 // Deterministic checks on a tool call against the run's trust record. They
 // hold whatever the model was talked into, so they are the boundary. Two kinds
 // of review, both answered by asking the owner: "audience" (someone other than
-// the owner steers the run; holds even in allow_all) and "taint" (the run read
+// the owner steers the run; holds even in off mode) and "taint" (the run read
 // outside content and the call would carry data somewhere new or plant an
-// instruction for later runs; allow_all skips it).
+// instruction for later runs; off mode skips it).
 
 var sharedAudienceTools = map[string]bool{"think": true, "search_tools": true, "activate_tools": true, "send_interim_update": true, "send_message": true,
 	"react_to_message": true, "web_search": true, "web_extract": true, "social_video_extract": true, "generate_image": true, "generate_table": true, "generate_graph": true,

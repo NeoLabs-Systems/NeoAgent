@@ -529,10 +529,6 @@ class AppL10nLt extends AppL10n {
   String get allTime => 'Visą laiką';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Leidžiami visi įrankiai – agentas gali naudoti bet kokias galimybes neprašydamas. ';
-
-  @override
   String get allow => 'Leisti';
 
   @override
@@ -587,13 +583,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get alwaysAllow => 'Visada leisti';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '„Visada leisti“ politika išsaugoma visam laikui – ją galite pakeisti nustatymuose.';
-
-  @override
-  String get alwaysAsk => 'Visada klausk';
 
   @override
   String get alwaysEngage => 'Visada įsitraukite';
@@ -2767,9 +2756,6 @@ class AppL10nLt extends AppL10n {
   String get defaultRateLimitsSaved => 'Išsaugotos numatytosios normos ribos.';
 
   @override
-  String get defaultRecommended => 'Numatytoji (rekomenduojama)';
-
-  @override
   String get defaultRouting => 'Numatytasis maršrutas';
 
   @override
@@ -3267,14 +3253,6 @@ class AppL10nLt extends AppL10n {
       'Kiekvienas paleidimas šiame serveryje, visą laiką.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Kiekvienas jautrus įrankis kiekvieną kartą reikalauja patvirtinimo.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Kiekvienas įrankis veikia be klausimo, išskyrus tuos, kuriuos naudoja asmuo ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Kiekvienas šių grupių, kanalų ar patalpų narys gali kalbėtis su $arg1.';
   }
@@ -3649,9 +3627,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       '„GitHub“ naudotojo vardas, dėl kurio kilo problema';
-
-  @override
-  String get globalSecurityMode => 'Visuotinis saugumo režimas';
 
   @override
   String get gmailMessageReceived => 'Gautas Gmail pranešimas';
@@ -5068,10 +5043,6 @@ class AppL10nLt extends AppL10n {
       'Nė vienas AI teikėjas nesukonfigūruotas, todėl kalbėkite ir siųskite pranešimus ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Jokių patvirtinimo raginimų – agentas veikia be pertraukų.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Joks $arg1 leidimo išteklius neatitiko šios platformos.';
   }
@@ -6171,10 +6142,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Atsisakykite siųsti, nebent ryšys būtų atnaujintas į TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'neatsižvelgiant į toliau pateiktus kiekvienos kategorijos nustatymus.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7526,10 +7493,6 @@ class AppL10nLt extends AppL10n {
       'Agentas nuskaito jūsų paminėtus laikus ir vykdo suplanuotas rutinas šioje laiko juostoje.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agentas paklaus prieš kiekvieną jautrų įrankį, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'Agentas nepaisys šio įgūdžio.';
 
   @override
@@ -8498,10 +8461,6 @@ class AppL10nLt extends AppL10n {
       'naudokite arba darykite tą patį savo komandos draugams.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Toliau naudokite kiekvienos kategorijos nustatymus.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Naudoti numatytuosius nustatymus ($arg1)';
   }
@@ -8810,10 +8769,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kas valdo šią paskyrą išjungta: ';
-
-  @override
   String get whoManagesWhom => 'Kas kam vadovauja';
 
   @override
@@ -9043,10 +8998,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get readyToSignIn => 'Paruošta prisijungti';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Perjunkite į „Numatytasis“ arba „Visada klausti“, kad iš naujo įgalintumėte patvirtinimo patikras.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13663,4 +13614,122 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatiniai';
+
+  @override
+  String get approvalMode => 'Patvirtinimai';
+
+  @override
+  String get approvalModeDescription =>
+      'Kaip kiekvienas agentas klausia prieš paleisdamas jautrius įrankius.';
+
+  @override
+  String get approvalModeManual => 'Klausti manęs';
+
+  @override
+  String get approvalModeSmart => 'Išmanusis';
+
+  @override
+  String get approvalModeOff => 'Išjungta';
+
+  @override
+  String get approvalModeManualHint =>
+      'Jūs patvirtinate kiekvieną jautrų veiksmą.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Greitas modelis patvirtina akivaizdžiai saugius; likusius sprendžiate jūs.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Veikia neklausdamas, išskyrus apsaugotus failus ir rizikingus tikslus.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Reikia greito modelio skiltyje Nustatymai › Modeliai.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Tai liečia apsaugotą failą, pvz., raktus ar prisijungimo duomenis.';
+
+  @override
+  String get approvalRuleAdd => 'Pridėti taisyklę';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Nuo šiol leisti $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Kiekvienas agentas';
+
+  @override
+  String get approvalRuleEveryCall => 'Kiekvienas iškvietimas';
+
+  @override
+  String get approvalRulePattern => 'Komandos arba kelio šablonas';
+
+  @override
+  String get approvalRuleSave => 'Išsaugoti taisyklę';
+
+  @override
+  String get approvalRuleTool => 'Įrankis';
+
+  @override
+  String get approvalRules => 'Taisyklės';
+
+  @override
+  String get approvalRulesDescription =>
+      'Leiskite arba blokuokite įrankį atitinkančioms komandoms ar keliams. Blokavimo taisyklės turi pirmenybę.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Taisyklių dar nėra. Užklausoje pasirinkite „Visada leisti“, kad pridėtumėte.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Greitas modelis nebuvo tikras, kad tai saugu.';
+
+  @override
+  String get dictate => 'Diktuoti';
+
+  @override
+  String get effortLow => 'Žemas';
+
+  @override
+  String get effortMedium => 'Vidutinis';
+
+  @override
+  String get effortHigh => 'Aukštas';
+
+  @override
+  String get reasoningEffort => 'Mąstymo pastangos';
+
+  @override
+  String get logins => 'Prisijungimai';
+
+  @override
+  String get passwordManagers => 'Slaptažodžių tvarkyklės';
+
+  @override
+  String get savedLoginAdd => 'Pridėti prisijungimą';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Palikite tuščią, kad liktų išsaugotas slaptažodis.';
+
+  @override
+  String get savedLoginName => 'Pavadinimas (neprivaloma)';
+
+  @override
+  String get savedLoginSite => 'Svetainė';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Jūsų agentai gali prisijungti prie šios svetainės niekada nematydami slaptažodžio.';
+
+  @override
+  String get savedLogins => 'Išsaugoti prisijungimai';
+
+  @override
+  String get savedLoginsEmpty => 'Išsaugotų prisijungimų dar nėra.';
 }

@@ -57,10 +57,13 @@ type pendingApproval struct {
 	timer     *time.Timer
 	userID    int64
 	runID     string
+	agentID   string
 	toolName  string
 	args      map[string]any
 	category  string
 	escalated bool
+	// protected calls touch a credential file; no rule may cover them.
+	protected bool
 	payload   map[string]any
 }
 
@@ -147,10 +150,11 @@ func (g *Gate) setStatus(id, status, scope string) {
 		status, scopeValue, status, id)
 }
 
-func (g *Gate) logDecision(userID int64, runID, tool string, args map[string]any, decision, scope string) {
+// logDecision records an answer; by is "owner" or "smart" (the fast model).
+func (g *Gate) logDecision(userID int64, runID, tool string, args map[string]any, decision, scope, by string) {
 	encoded, _ := json.Marshal(args)
-	if _, err := g.DB.W.Exec(`INSERT INTO tool_approval_log (id, user_id, run_id, tool_name, tool_args_json, decision, scope) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-		uuid.NewString(), userID, runID, tool, string(encoded), decision, scope); err != nil {
+	if _, err := g.DB.W.Exec(`INSERT INTO tool_approval_log (id, user_id, run_id, tool_name, tool_args_json, decision, scope, decided_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+		uuid.NewString(), userID, runID, tool, string(encoded), decision, scope, by); err != nil {
 		g.Log.Warn("Failed to log approval decision", "error", err)
 	}
 }
@@ -165,6 +169,11 @@ type ApprovalRequest struct {
 	Reason, ReasonKey string
 	ReasonParams      map[string]string
 	Trust             *agent.Trust
+	// Protected says the call touches a credential file.
+	Protected bool
+	// SmartReviewed says the agent's fast model looked at the call first and
+	// was not sure enough to allow it.
+	SmartReviewed bool
 }
 
 // Request emits tool:approval_required and waits for a decision: "approved",
@@ -206,10 +215,11 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 		}
 		return s
 	}
-	payload := map[string]any{"approvalId": id, "runId": runID, "toolName": req.ToolName, "toolArgs": args, "category": category, "expiresAt": expires,
-		"reason": reason, "title": nullable(copy.Title), "action": nullable(copy.Action), "detail": nullable(copy.Detail)}
-	entry := &pendingApproval{result: make(chan string, 1), userID: req.UserID, runID: req.RunID, toolName: req.ToolName, args: args, category: category,
-		escalated: req.Reason != "", payload: payload}
+	payload := map[string]any{"approvalId": id, "runId": runID, "agentId": nullable(req.AgentID), "toolName": req.ToolName, "toolArgs": args, "category": category,
+		"expiresAt": expires, "reason": reason, "title": nullable(copy.Title), "action": nullable(copy.Action), "detail": nullable(copy.Detail),
+		"protected": req.Protected, "smartReviewed": req.SmartReviewed, "suggestedPattern": SuggestPattern(args)}
+	entry := &pendingApproval{result: make(chan string, 1), userID: req.UserID, runID: req.RunID, agentID: req.AgentID, toolName: req.ToolName, args: args,
+		category: category, escalated: req.Reason != "", protected: req.Protected, payload: payload}
 	entry.timer = time.AfterFunc(timeout, func() {
 		g.mu.Lock()
 		_, still := g.pending[id]
@@ -223,7 +233,7 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 			chat.Withdraw(id, true)
 		}
 		g.emit(req.UserID, "tool:approval_resolved", map[string]any{"approvalId": id, "decision": "timeout"})
-		g.logDecision(req.UserID, req.RunID, req.ToolName, args, "timeout", "once")
+		g.logDecision(req.UserID, req.RunID, req.ToolName, args, "timeout", "once", "owner")
 		entry.result <- "timeout"
 	})
 	// The waiter exists before the row and the event do, so a decision that
@@ -263,7 +273,7 @@ func (g *Gate) expire(id, reason string) {
 		chat.Withdraw(id, false)
 	}
 	g.emit(entry.userID, "tool:approval_resolved", map[string]any{"approvalId": id, "decision": "expired", "reason": reason})
-	g.logDecision(entry.userID, entry.runID, entry.toolName, entry.args, "timeout", "once")
+	g.logDecision(entry.userID, entry.runID, entry.toolName, entry.args, "timeout", "once", "owner")
 	entry.result <- "expired"
 }
 
@@ -316,80 +326,120 @@ func (g *Gate) settle(id string, entry *pendingApproval, decision, scope string)
 	if chat != nil {
 		chat.Withdraw(id, false)
 	}
-	logScope := scope
-	if scope == "always" {
-		logScope = "session"
-	}
-	g.logDecision(entry.userID, entry.runID, entry.toolName, entry.args, decision, logScope)
+	g.logDecision(entry.userID, entry.runID, entry.toolName, entry.args, decision, scope, "owner")
 	g.emit(entry.userID, "tool:approval_resolved", map[string]any{"approvalId": id, "decision": decision})
 	entry.result <- decision
 }
 
-// Resolve applies the owner's decision; nil when nothing was pending.
-func (g *Gate) Resolve(id string, userID int64, decision, scope string) *Decided {
+// Decision is the owner's answer to an approval, from the app, a chat or ACP.
+type Decision struct {
+	ID       string
+	UserID   int64
+	Decision string
+	// Scope is once, session (the rest of the run) or always (a saved rule).
+	Scope string
+	// Pattern narrows the rule "always" saves; nil saves SuggestPattern.
+	Pattern *string
+	// AllAgents saves the rule for every agent instead of the run's agent.
+	AllAgents bool
+}
+
+// Decide applies the owner's decision; nil when nothing was pending. "always"
+// saves an allow rule, which also answers the waiting calls it covers. A call
+// that touches a protected file is never covered by a rule, so "always" on it
+// only lasts the run.
+func (g *Gate) Decide(ctx context.Context, d Decision) *Decided {
 	g.mu.Lock()
-	entry, ok := g.pending[id]
-	if !ok || entry.userID != userID {
+	entry, ok := g.pending[d.ID]
+	if !ok || entry.userID != d.UserID {
 		g.mu.Unlock()
 		return nil
 	}
-	delete(g.pending, id)
+	delete(g.pending, d.ID)
+	g.mu.Unlock()
+	decision, scope := d.Decision, d.Scope
 	if decision != "approved" {
 		decision = "denied"
 	}
 	if scope != "session" && scope != "always" {
 		scope = "once"
 	}
+	if scope == "always" && entry.protected {
+		scope = "session"
+	}
+	var rule *Rule
+	if decision == "approved" && scope == "always" {
+		draft := Rule{Effect: "allow", Tool: entry.toolName, Pattern: SuggestPattern(entry.args)}
+		if d.Pattern != nil {
+			draft.Pattern = *d.Pattern
+		}
+		if !d.AllAgents {
+			draft.AgentID = entry.agentID
+		}
+		saved, err := g.Policies.Rules().Add(ctx, d.UserID, draft)
+		if err != nil {
+			g.Log.Warn("Failed to save always-allow rule", "error", err)
+			scope = "session"
+		} else {
+			rule = &saved
+		}
+	}
 	wide := decision == "approved" && scope != "once"
 	if wide {
-		g.grants[grantKey(userID, entry.runID, entry.toolName)] = true
+		g.grant(d.UserID, entry.runID, entry.toolName)
 	}
-	g.mu.Unlock()
-	if wide {
-		_, _ = g.DB.W.Exec(`INSERT INTO approval_session_grants (user_id, run_id, tool_name, expires_at, updated_at) VALUES (?, ?, ?, ?, datetime('now'))
-			ON CONFLICT(user_id, run_id, tool_name) DO UPDATE SET expires_at = excluded.expires_at, updated_at = excluded.updated_at`,
-			userID, entry.runID, entry.toolName, time.Now().Add(sessionGrantTTL).UTC().Format("2006-01-02T15:04:05.000Z"))
-	}
-	g.settle(id, entry, decision, scope)
-	// A wider grant also answers the parallel calls still waiting that it covers.
+	g.settle(d.ID, entry, decision, scope)
+	// A wider answer also settles the parallel calls still waiting that it covers.
 	if wide {
 		g.mu.Lock()
-		var covered []string
+		covered := map[string]*pendingApproval{}
 		for otherID, other := range g.pending {
-			if other.userID != userID {
+			if other.userID != d.UserID {
 				continue
 			}
 			sameTool := other.runID == entry.runID && other.toolName == entry.toolName
-			sameCategory := scope == "always" && !other.escalated && other.category == entry.category
-			if sameTool || sameCategory {
-				covered = append(covered, otherID)
+			byRule := rule != nil && !other.escalated && !other.protected && other.toolName == rule.Tool &&
+				(rule.AgentID == "" || rule.AgentID == other.agentID) && rulePatternCovers(rule.Pattern, other.args)
+			if sameTool || byRule {
+				covered[otherID] = other
+				delete(g.pending, otherID)
 			}
 		}
-		entries := map[string]*pendingApproval{}
-		for _, otherID := range covered {
-			entries[otherID] = g.pending[otherID]
-			delete(g.pending, otherID)
-		}
 		g.mu.Unlock()
-		for otherID, other := range entries {
+		for otherID, other := range covered {
 			g.settle(otherID, other, "approved", scope)
 		}
 	}
 	return &Decided{RunID: entry.runID, ToolName: entry.toolName, Args: entry.args}
 }
 
-// Decide is a decision from the owner, wherever it was made; "always" also
-// saves the category policy.
-func (g *Gate) Decide(ctx context.Context, id string, userID int64, decision, scope string) *Decided {
-	decided := g.Resolve(id, userID, decision, scope)
-	if decided != nil && decision == "approved" && scope == "always" {
-		if category := g.Policies.Catalog.CategoryFor(decided.ToolName, decided.Args); category != "" {
-			if err := g.Policies.SetPolicy(ctx, userID, category, "allow"); err != nil {
-				g.Log.Warn("Failed to save always-allow policy", "error", err)
-			}
+func (g *Gate) grant(userID int64, runID, tool string) {
+	g.mu.Lock()
+	g.grants[grantKey(userID, runID, tool)] = true
+	g.mu.Unlock()
+	_, _ = g.DB.W.Exec(`INSERT INTO approval_session_grants (user_id, run_id, tool_name, expires_at, updated_at) VALUES (?, ?, ?, ?, datetime('now'))
+		ON CONFLICT(user_id, run_id, tool_name) DO UPDATE SET expires_at = excluded.expires_at, updated_at = excluded.updated_at`,
+		userID, runID, tool, time.Now().Add(sessionGrantTTL).UTC().Format("2006-01-02T15:04:05.000Z"))
+}
+
+// rulePatternCovers says whether one allow pattern alone allows a call.
+func rulePatternCovers(pattern string, args map[string]any) bool {
+	if pattern == "" {
+		return true
+	}
+	subject, shell := callSubject(args)
+	if subject == "" || (shell && substitutes(subject)) {
+		return false
+	}
+	if !shell {
+		return globMatch(pattern, subject)
+	}
+	for _, segment := range shellSegments(subject) {
+		if !globMatch(pattern, segment) {
+			return false
 		}
 	}
-	return decided
+	return true
 }
 
 // StoredStatus is the stored status of an approval ("" when none).
@@ -401,13 +451,28 @@ func (g *Gate) StoredStatus(ctx context.Context, id string, userID int64) string
 
 // ── The policy gate of one run ──────────────────────────────────────────────
 
-// Guard builds the run gates: delegation, agent restriction, category policy
-// and approval, in that order. A check that cannot decide blocks.
+// Reviewer is the agent's fast model, which settles approval prompts in
+// smart mode.
+type Reviewer interface {
+	// Approves says the call is clearly safe to run without asking the owner;
+	// false when the model is unsure, off or unavailable.
+	Approves(ctx context.Context, r *agent.Run, tool, category string, args map[string]any) bool
+}
+
+// maxConsecutiveDenials is how many gated calls in a row may be refused
+// before the run stops asking and has to talk to the owner instead.
+const maxConsecutiveDenials = 3
+
+// Guard builds the run gates: delegation, agent restriction, deny rules,
+// category policy, trust review, protected files, allow rules and approval,
+// in that order. A check that cannot decide blocks.
 type Guard struct {
 	DB        *dbx.DB
 	Policies  *Policies
 	Approvals *Gate
 	Registry  *tools.Registry
+	// Reviewer answers in smart mode; nil leaves every prompt to the owner.
+	Reviewer Reviewer
 	// HostTerminal reports that commands run on the server itself, where nothing
 	// else stands between content a run read and the machine.
 	HostTerminal func() bool
@@ -427,6 +492,26 @@ func (g *Guard) Gate(r *agent.Run) ai.Gate {
 type runGate struct {
 	g *Guard
 	r *agent.Run
+
+	mu sync.Mutex
+	// denials counts the gated calls refused in a row.
+	denials int
+}
+
+func (rg *runGate) tripped() bool {
+	rg.mu.Lock()
+	defer rg.mu.Unlock()
+	return rg.denials >= maxConsecutiveDenials
+}
+
+func (rg *runGate) count(refused bool) {
+	rg.mu.Lock()
+	defer rg.mu.Unlock()
+	if refused {
+		rg.denials++
+	} else {
+		rg.denials = 0
+	}
 }
 
 func (rg *runGate) WorkspaceBusy(s *ai.Session) bool {
@@ -491,8 +576,12 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 	trust := r.Trust()
 	category := g.Policies.Catalog.CategoryFor(name, args)
 	decision, by, approved := "allow", "", false
+	gated := false
 	defer func() {
-		if category != "" || block {
+		if gated {
+			rg.count(block)
+		}
+		if category != "" || block || by != "" {
 			if block {
 				decision = "deny"
 			}
@@ -512,47 +601,64 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 		}
 	}()
 	safe := g.Policies.Catalog.Safe(name)
+	if safe {
+		return false, ""
+	}
 	userID := r.UserID
 	// Delegation: categories a manager took away; the user's own mode cannot lift it.
-	if !safe && category != "" && !Permitted(ctx, g.DB, userID, category) {
+	if category != "" && !Permitted(ctx, g.DB, userID, category) {
 		by = "delegation"
 		g.Log.Info("Blocked tool by delegation", "tool", name, "user", userID, "category", category)
 		return true, fmt.Sprintf(`The tool "%s" is turned off for this account by the person who manages it. The user cannot change this in their own settings; only their manager can.`, name)
 	}
-	restriction := ""
-	if !safe {
-		restriction = agent.RestrictionForRun(ctx, g.DB, userID, r.AgentID, r.ID, category)
-	}
+	restriction := agent.RestrictionForRun(ctx, g.DB, userID, r.AgentID, r.ID, category)
 	if restriction == "deny" {
 		by = "agent_restriction"
 		return true, fmt.Sprintf(`This agent may not use "%s". The user set that in the agent's settings, so do not try to get around it; say what you would have done instead.`, name)
 	}
-	mode := g.Policies.Mode(ctx, userID)
-	if !safe && mode != "allow_all" && g.Policies.Policy(ctx, userID, name, args) == "deny" {
-		by = "policy"
-		return true, fmt.Sprintf(`The tool "%s" is disabled by your security policy. To use it, go to Settings → Tool Permissions and set the category to "Allow" or "Ask me".`, name)
+	rule := g.Policies.Rules().Match(ctx, userID, r.AgentID, name, args)
+	if rule == "deny" {
+		by, gated = "rule", true
+		return true, fmt.Sprintf(`The user has a rule that denies this "%s" call. Do not try to get around it; say what you would have done instead.`, name)
+	}
+	mode := g.Policies.Mode(ctx, userID, r.AgentID)
+	policy := "allow"
+	if category != "" {
+		policy = g.Policies.Policy(ctx, userID, name, args)
+	}
+	if policy == "deny" && mode != ModeOff && rule != "allow" {
+		by, gated = "policy", true
+		return true, fmt.Sprintf(`The tool "%s" is disabled by your security policy. To use it, go to Settings → Permissions and set the category to "Allow" or "Ask me".`, name)
 	}
 	review := ReviewCall(g.Registry, name, args, category, trust)
 	noBoundary := g.HostTerminal != nil && g.HostTerminal()
 	var escalation *Review
-	if review != nil && (review.Kind == "audience" || mode != "allow_all" || noBoundary) {
+	if review != nil && (review.Kind == "audience" || mode != ModeOff || noBoundary) {
 		escalation = review
 	}
-	agentAsks := !safe && restriction == "require_approval"
-	if escalation == nil && !agentAsks {
-		if safe || mode == "allow_all" {
-			return false, ""
-		}
-		policy := g.Policies.Policy(ctx, userID, name, args)
-		askAnyway := mode == "always_ask" && category != ""
-		if policy != "require_approval" && !askAnyway {
+	protected := touchesProtected(category, args)
+	agentAsks := restriction == "require_approval"
+	if escalation == nil && !agentAsks && !protected {
+		if mode == ModeOff || rule == "allow" || policy != "require_approval" {
 			return false, ""
 		}
 	}
 	if g.Approvals.HasSessionGrant(userID, r.ID, name) {
 		return false, ""
 	}
-	req := ApprovalRequest{UserID: userID, RunID: r.ID, AgentID: r.AgentID, ToolName: name, Args: args, ArgOrder: argOrder(call), Trust: trust}
+	gated = true
+	if rg.tripped() {
+		by = "denial_limit"
+		return true, fmt.Sprintf(`The last %d calls that needed the user's approval were refused, so "%s" was not asked for. Stop using tools that need approval and ask the user how they want to proceed.`, maxConsecutiveDenials, name)
+	}
+	smart := mode == ModeSmart && escalation == nil && !agentAsks && !protected && g.Reviewer != nil
+	if smart && g.Reviewer.Approves(ctx, r, name, category, args) {
+		by = "smart_review"
+		g.Approvals.logDecision(userID, r.ID, name, args, "approved", "once", "smart")
+		return false, ""
+	}
+	req := ApprovalRequest{UserID: userID, RunID: r.ID, AgentID: r.AgentID, ToolName: name, Args: args, ArgOrder: argOrder(call), Trust: trust,
+		Protected: protected, SmartReviewed: smart}
 	if escalation != nil {
 		req.Reason, req.ReasonKey, req.ReasonParams = escalation.Reason, escalation.ReasonKey, escalation.ReasonParams
 	}
@@ -562,7 +668,7 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 		approved = true
 		return false, ""
 	case "expired":
-		by = "approval_expired"
+		by, gated = "approval_expired", false
 		return true, fmt.Sprintf(`Approval for "%s" expired because the server restarted or the run was interrupted. Do not retry unless the user explicitly asks you to try again.`, name)
 	case "timeout":
 		by = "approval_timeout"

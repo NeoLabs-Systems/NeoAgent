@@ -527,10 +527,6 @@ class AppL10nFi extends AppL10n {
   String get allTime => 'Koko ajan';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Kaikki työkalut ovat sallittuja - agentti voi käyttää mitä tahansa kykyä kysymättä. ';
-
-  @override
   String get allow => 'Salli';
 
   @override
@@ -585,13 +581,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get alwaysAllow => 'Salli aina';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Salli aina\" tallentaa käytännön pysyvästi – voit muuttaa sitä asetuksissa.';
-
-  @override
-  String get alwaysAsk => 'Kysy aina';
 
   @override
   String get alwaysEngage => 'Ota aina yhteyttä';
@@ -2762,9 +2751,6 @@ class AppL10nFi extends AppL10n {
   String get defaultRateLimitsSaved => 'Oletusnopeusrajat tallennettu.';
 
   @override
-  String get defaultRecommended => 'Oletus (suositus)';
-
-  @override
   String get defaultRouting => 'Oletusreititys';
 
   @override
@@ -3265,14 +3251,6 @@ class AppL10nFi extends AppL10n {
       'Jokainen ajo tällä palvelimella, koko ajan.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Jokainen herkkä työkalu vaatii hyväksynnän joka kerta.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Jokainen työkalu toimii kysymättä, paitsi ne, jotka henkilö ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Kaikki näiden ryhmien, kanavien tai huoneiden jäsenet voivat puhua $arg1:lle.';
   }
@@ -3647,9 +3625,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub-käyttäjänimi, joka avasi ongelman';
-
-  @override
-  String get globalSecurityMode => 'Globaali suojaustila';
 
   @override
   String get gmailMessageReceived => 'Gmail-viesti vastaanotettu';
@@ -5064,10 +5039,6 @@ class AppL10nFi extends AppL10n {
       'Tekoälypalveluntarjoajaa ei ole määritetty, joten chattaile ja viestit ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Ei hyväksymiskehotteita – agentti toimii keskeytyksettä.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Yksikään $arg1-julkaisusisältö ei vastannut tätä alustaa.';
   }
@@ -6168,10 +6139,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Kieltäytyä lähettämästä, ellei yhteys päivity TLS:ään.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'riippumatta alla olevista luokkakohtaisista asetuksista.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7514,10 +7481,6 @@ class AppL10nFi extends AppL10n {
       'Agentti lukee mainitsemasi ajat ja suorittaa ajoitetut rutiinit tällä aikavyöhykkeellä.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Välittäjä kysyy ennen jokaista herkkää työkalua, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Agentti jättää tämän taidon huomioimatta.';
 
@@ -8484,10 +8447,6 @@ class AppL10nFi extends AppL10n {
   String get useOrDoTheSameFor => 'käytä tai tee sama joukkuetovereillesi.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Käytä alla olevia luokkakohtaisia ​​asetuksia.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Käytä oletusasetuksia ($arg1)';
   }
@@ -8795,10 +8754,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kuka hallinnoi tätä tiliä pois päältä: ';
-
-  @override
   String get whoManagesWhom => 'Kuka hallitsee ketä';
 
   @override
@@ -9029,10 +8984,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get readyToSignIn => 'Valmiina kirjautumaan sisään';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Ota hyväksyntätarkistukset uudelleen käyttöön valitsemalla Oletus- tai Kysy aina.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13646,4 +13597,122 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automaattiset';
+
+  @override
+  String get approvalMode => 'Hyväksynnät';
+
+  @override
+  String get approvalModeDescription =>
+      'Miten kukin agentti kysyy ennen arkaluonteisten työkalujen käyttöä.';
+
+  @override
+  String get approvalModeManual => 'Kysy minulta';
+
+  @override
+  String get approvalModeSmart => 'Älykäs';
+
+  @override
+  String get approvalModeOff => 'Pois';
+
+  @override
+  String get approvalModeManualHint =>
+      'Hyväksyt jokaisen arkaluonteisen toiminnon.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Nopea malli hyväksyy selvästi turvalliset; sinä päätät loput.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Toimii kysymättä, paitsi suojattujen tiedostojen ja riskialttiiden kohteiden kohdalla.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Vaatii nopean mallin kohdassa Asetukset › Mallit.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Tämä koskee suojattua tiedostoa, kuten avaimia tai tunnuksia.';
+
+  @override
+  String get approvalRuleAdd => 'Lisää sääntö';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Salli $tool tästä lähtien';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Kaikki agentit';
+
+  @override
+  String get approvalRuleEveryCall => 'Jokainen kutsu';
+
+  @override
+  String get approvalRulePattern => 'Komento- tai polkukuvio';
+
+  @override
+  String get approvalRuleSave => 'Tallenna sääntö';
+
+  @override
+  String get approvalRuleTool => 'Työkalu';
+
+  @override
+  String get approvalRules => 'Säännöt';
+
+  @override
+  String get approvalRulesDescription =>
+      'Salli tai estä työkalu vastaaville komennoille tai poluille. Estosäännöt voittavat.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Ei vielä sääntöjä. Valitse pyynnössä ”Salli aina” lisätäksesi sellaisen.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Nopea malli ei ollut varma, että tämä on turvallista.';
+
+  @override
+  String get dictate => 'Sanele';
+
+  @override
+  String get effortLow => 'Matala';
+
+  @override
+  String get effortMedium => 'Keskitaso';
+
+  @override
+  String get effortHigh => 'Korkea';
+
+  @override
+  String get reasoningEffort => 'Ajattelun taso';
+
+  @override
+  String get logins => 'Kirjautumiset';
+
+  @override
+  String get passwordManagers => 'Salasanojen hallinta';
+
+  @override
+  String get savedLoginAdd => 'Lisää kirjautuminen';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Jätä tyhjäksi, niin tallennettu salasana säilyy.';
+
+  @override
+  String get savedLoginName => 'Nimi (valinnainen)';
+
+  @override
+  String get savedLoginSite => 'Verkkosivusto';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Agenttisi voivat kirjautua tälle sivustolle näkemättä koskaan salasanaa.';
+
+  @override
+  String get savedLogins => 'Tallennetut kirjautumiset';
+
+  @override
+  String get savedLoginsEmpty => 'Ei vielä tallennettuja kirjautumisia.';
 }

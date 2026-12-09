@@ -49,7 +49,8 @@ func addIntegrationsBatch1(providers *[]integrations.Provider, svc *integrations
 	return b
 }
 
-// routes mounts the Bitwarden vault routes next to the integrations routes.
+// routes mounts the Bitwarden vault and saved-login routes next to the
+// integrations routes.
 type batch1Routes struct {
 	api *integrations.API
 	b   *integrationsBatch1
@@ -57,6 +58,7 @@ type batch1Routes struct {
 
 func (r batch1Routes) Routes(mux *http.ServeMux) {
 	bitwarden.Routes(mux, r.api, r.b.bitwarden, r.b.broker)
+	savedLoginRoutes(mux, r.api, r.b.broker)
 }
 
 // safeRequester sends the broker's bound requests through the SSRF-safe

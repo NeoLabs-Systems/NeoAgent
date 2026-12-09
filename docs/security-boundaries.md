@@ -39,18 +39,23 @@ When a run pauses, the prompt states why and offers four answers:
 - **Deny.** The call is blocked and the model is told not to retry.
 - **Allow once.** This call only.
 - **Allow session.** This tool for the rest of the run.
-- **Always allow.** Sets the whole category to Allow.
+- **Always allow.** Saves an allow rule for this agent: the command and its subcommand (`git push *`), the file's folder (`src/*`), or the whole tool. You can edit the pattern, or make it hold for every agent, before saving.
 - **30-second timeout.** An unanswered prompt blocks the call.
 
-### Global security mode
+### Approval mode
+
+Each agent has its own mode, switched from the chat header or **Settings › Permissions**.
 
 | Mode | Behaviour |
 | --- | --- |
-| Default (recommended) | The category settings above apply |
-| Always ask | Every categorized tool asks; Block still blocks |
-| Allow all | No prompts and no Block; only manager limits and who-is-asking checks remain |
+| Manual (default) | The category settings above apply |
+| Smart | The agent's fast model (**Settings › Models › Fast model**) runs the calls it is sure are routine and asks you about the rest. It never settles who-is-asking checks, agent restrictions or protected files. Needs a fast model |
+| Off | No category prompts and no Block; manager limits, who-is-asking checks, deny rules and protected files remain |
 
-- **Server override.** `NEOAGENT_TOOL_SECURITY_MODE` (`default`, `always_ask` or `allow_all`) forces one mode for every account.
+- **Rules.** Allow and deny rules narrow a tool to a shell command or a file path (`*` matches anything). A deny rule wins over everything but manager limits. A chained shell command (`a && b`, `a | b`) is allowed only when every part is, and never when it substitutes another command (`$(…)`).
+- **Protected files.** Writing `.env` files, keys (`*.pem`, `id_ed25519`), `~/.ssh`, `~/.aws`, `.git/config` and other credential files, or naming one in a shell command, always asks, in every mode. "Always allow" on such a call lasts only the run.
+- **Denial limit.** After three gated calls in a row are refused, the run stops asking and has to ask you how to proceed.
+- **Server override.** `NEOAGENT_TOOL_SECURITY_MODE` (`manual`, `smart` or `off`) forces one mode for every agent; `neoagent exec --allow-all-tools` sets `off`.
 - **Managers win.** A category a [manager](agents-and-users.md) switched off stays off in every mode.
 
 ## 🧭 Run trust {#run-trust}

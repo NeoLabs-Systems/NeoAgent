@@ -215,10 +215,10 @@ func TestGateWaitsForTheOwner(t *testing.T) {
 	if id == "" {
 		t.Fatal("no approval was asked for")
 	}
-	if gate.Decide(context.Background(), id, 2, "approved", "once") != nil {
+	if gate.Decide(context.Background(), Decision{ID: id, UserID: 2, Decision: "approved", Scope: "once"}) != nil {
 		t.Fatal("another user decided")
 	}
-	if gate.Decide(context.Background(), id, 1, "approved", "always") == nil {
+	if gate.Decide(context.Background(), Decision{ID: id, UserID: 1, Decision: "approved", Scope: "always"}) == nil {
 		t.Fatal("decision refused")
 	}
 	if got := <-done; got != "approved" {
@@ -227,11 +227,14 @@ func TestGateWaitsForTheOwner(t *testing.T) {
 	if !gate.HasSessionGrant(1, "r1", "execute_command") {
 		t.Fatal("always did not grant the run")
 	}
-	if policies.CategoryPolicy(context.Background(), 1, "shell") != "allow" {
-		t.Fatal("always did not save the policy")
+	if policies.CategoryPolicy(context.Background(), 1, "shell") != "require_approval" {
+		t.Fatal("always widened the whole category")
+	}
+	if policies.Rules().Match(context.Background(), 1, "", "execute_command", map[string]any{"command": "ls"}) != "allow" {
+		t.Fatal("always did not save a rule")
 	}
 	var logged int
-	_ = db.R.QueryRow(`SELECT COUNT(*) FROM tool_approval_log WHERE decision = 'approved' AND scope = 'session'`).Scan(&logged)
+	_ = db.R.QueryRow(`SELECT COUNT(*) FROM tool_approval_log WHERE decision = 'approved' AND scope = 'always' AND decided_by = 'owner'`).Scan(&logged)
 	if logged != 1 || len(rec.snapshot()) != 2 || rec.snapshot()[0] != "tool:approval_required" || rec.snapshot()[1] != "tool:approval_resolved" {
 		t.Fatalf("logged=%d events=%v", logged, rec.snapshot())
 	}
@@ -269,29 +272,30 @@ func TestGuardAsksAndBlocksOnDenial(t *testing.T) {
 		t.Fatal(err)
 	}
 	guard := &Guard{DB: db, Policies: policies, Approvals: gate, Registry: reg}
-	g := guard.Gate(&agent.Run{ID: "r1", UserID: 1})
+	addAgent(t, db, "a1")
+	g := guard.Gate(&agent.Run{ID: "r1", UserID: 1, AgentID: "a1"})
 	ctx := context.Background()
 	// A safe tool never asks.
 	if block, _ := g.BeforeToolCall(ctx, nil, aiCall("send_message", map[string]any{"to": "x"}), reg.Meta("send_message", nil)); block {
 		t.Fatal("send_message blocked")
 	}
-	go func() { gate.Decide(ctx, announcedApproval(db, rec), 1, "denied", "once") }()
+	go func() { gate.Decide(ctx, Decision{ID: announcedApproval(db, rec), UserID: 1, Decision: "denied"}) }()
 	block, reason := g.BeforeToolCall(ctx, nil, aiCall("execute_command", map[string]any{"command": "ls"}), reg.Meta("execute_command", nil))
 	if !block || reason != `The user denied the use of "execute_command". Do not retry this tool call in this run.` {
 		t.Fatalf("block=%v reason=%q", block, reason)
 	}
-	// A denied category is refused without asking; allow_all lifts it.
+	// A denied category is refused without asking; off lifts it.
 	if err := policies.SetPolicy(ctx, 1, "shell", "deny"); err != nil {
 		t.Fatal(err)
 	}
 	if block, _ := g.BeforeToolCall(ctx, nil, aiCall("execute_command", map[string]any{"command": "ls"}), reg.Meta("execute_command", nil)); !block {
 		t.Fatal("denied category ran")
 	}
-	if err := policies.SetMode(ctx, 1, "allow_all"); err != nil {
+	if err := policies.SetMode(ctx, 1, "a1", ModeOff); err != nil {
 		t.Fatal(err)
 	}
 	if block, _ := g.BeforeToolCall(ctx, nil, aiCall("execute_command", map[string]any{"command": "ls"}), reg.Meta("execute_command", nil)); block {
-		t.Fatal("allow_all still blocked")
+		t.Fatal("off still blocked")
 	}
 	// Delegation holds whatever the mode.
 	_, _ = db.W.Exec(`INSERT INTO users (id, username, password) VALUES (9, 'boss', 'x')`)

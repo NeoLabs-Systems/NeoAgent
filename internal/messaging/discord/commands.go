@@ -5,22 +5,37 @@ import (
 	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/bwmarrin/discordgo"
 )
 
-// commandDefinitions is the Discord presentation of the shared command router.
-var commandDefinitions = []*discordgo.ApplicationCommand{
-	{Name: "new", Description: "Clear conversation context"},
-	{Name: "clear", Description: "Clear conversation context"},
-	{Name: "stop", Description: "Stop active runs and clear the queue"},
-	{Name: "status", Description: "Show current run and queue status"},
-	{Name: "tools", Description: "List available tools"},
-	{Name: "memory", Description: "Show a memory summary"},
-	{Name: "tasks", Description: "List recent or scheduled tasks", Options: []*discordgo.ApplicationCommandOption{{Type: discordgo.ApplicationCommandOptionString, Name: "view", Description: "Which tasks to show", Choices: []*discordgo.ApplicationCommandOptionChoice{{Name: "Recent", Value: "recent"}, {Name: "Scheduled", Value: "scheduled"}}}}},
-	{Name: "models", Description: "List available models"},
-	{Name: "skills", Description: "List enabled skills"},
-	{Name: "help", Description: "Show available commands"},
+// commandDefinitions is the Discord presentation of the shared command
+// specs: one native command per name, aliases included.
+var commandDefinitions = func() []*discordgo.ApplicationCommand {
+	var out []*discordgo.ApplicationCommand
+	for _, spec := range commands.Specs {
+		var options []*discordgo.ApplicationCommandOption
+		for _, arg := range spec.Args {
+			option := &discordgo.ApplicationCommandOption{Type: discordgo.ApplicationCommandOptionString, Name: arg.Name, Description: sentence(arg.Description)}
+			for _, choice := range arg.Choices {
+				option.Choices = append(option.Choices, &discordgo.ApplicationCommandOptionChoice{Name: sentence(choice), Value: choice})
+			}
+			options = append(options, option)
+		}
+		for _, name := range append([]string{spec.Name}, spec.Aliases...) {
+			out = append(out, &discordgo.ApplicationCommand{Name: name, Description: sentence(spec.Description), Options: options})
+		}
+	}
+	return out
+}()
+
+// sentence capitalises the first letter, as Discord shows descriptions.
+func sentence(s string) string {
+	if s == "" {
+		return s
+	}
+	return strings.ToUpper(s[:1]) + s[1:]
 }
 
 func (p *Platform) registerCommands(s *discordgo.Session) error {

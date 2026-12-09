@@ -242,7 +242,6 @@
   "allComputerSlotsAreBusy": "All computer slots are busy",
   "allTables": "All tables",
   "allTime": "All time",
-  "allToolsAreAllowedTheAgent": "All tools are allowed — the agent can use any capability without asking. ",
   "allow": "Allow",
   "allowedRunsWithoutAsking": "Allowed. Runs without asking.",
   "allowAll": "Allow all",
@@ -260,8 +259,6 @@
   "alreadyUsed": "already used",
   "always": "Always",
   "alwaysAllow": "Always allow",
-  "alwaysAllowSavesThePolicyPermanently": "\"Always allow\" saves the policy permanently — you can change it in Settings.",
-  "alwaysAsk": "Always ask",
   "alwaysEngage": "Always engage",
   "alwaysJoins": "Always joins",
   "anApiKeyIsRequired": "An API key is required.",
@@ -2421,7 +2418,6 @@
   "defaultOpenai": "Default (OpenAI)",
   "defaultRateLimits": "Default rate limits",
   "defaultRateLimitsSaved": "Default rate limits saved.",
-  "defaultRecommended": "Default (recommended)",
   "defaultRouting": "Default Routing",
   "defaultSpace": "Default space",
   "delete": "Delete",
@@ -2671,8 +2667,6 @@
   "everyDay2000": "Every day · 20:00",
   "everyHour": "Every hour",
   "everyRunOnThisServerAll": "Every run on this server, all time.",
-  "everySensitiveToolRequiresApprovalEvery": "Every sensitive tool requires approval, every time.",
-  "everyToolRunsWithoutAskingExcept": "Every tool runs without asking, except the ones the person ",
   "everyoneInTheseGroupsChannelsOr": "Everyone in these groups, channels, or rooms can talk to {arg1}.",
   "@everyoneInTheseGroupsChannelsOr": {
     "placeholders": {
@@ -2938,7 +2932,6 @@
   },
   "githubReleasePayloadWasNotA": "GitHub release payload was not a release list.",
   "githubUsernameThatOpenedTheIssue": "GitHub username that opened the issue",
-  "globalSecurityMode": "Global security mode",
   "gmailMessageReceived": "Gmail Message Received",
   "good": "Good",
   "goodAfternoon": "Good afternoon",
@@ -3718,7 +3711,6 @@
   "noActiveSessionsFound": "No active sessions found.",
   "noAgentsYet": "No agents yet",
   "noAiProviderIsConfiguredSo": "No AI provider is configured, so chat and messaging ",
-  "noApprovalPromptsAgentRunsWithout": "No approval prompts — agent runs without interruption.",
   "noArg1ReleaseAssetMatchedThis": "No {arg1} release asset matched this platform.",
   "@noArg1ReleaseAssetMatchedThis": {
     "placeholders": {
@@ -4269,7 +4261,6 @@
   "refreshNow": "Refresh now",
   "refreshTheAndroidScreenToTry": "Refresh the Android screen to try again.",
   "refuseToSendUnlessTheConnection": "Refuse to send unless the connection upgrades to TLS.",
-  "regardlessOfPerCategorySettingsBelow": "regardless of per-category settings below.",
   "registerArg1ForTheAssistantSummon": "Register {arg1} for the assistant summon flow.",
   "@registerArg1ForTheAssistantSummon": {
     "placeholders": {
@@ -4949,7 +4940,6 @@
   "theAddressOfYourBluebubblesServer": "The address of your BlueBubbles server.",
   "theAddressPeopleAndOauthProviders": "The address people and OAuth providers use to reach ",
   "theAgentReadsTimesYouMention": "The agent reads times you mention, and runs scheduled routines, in this time zone.",
-  "theAgentWillAskBeforeEvery": "The agent will ask before every sensitive tool, ",
   "theAgentWillIgnoreThisSkill": "The agent will ignore this skill.",
   "theAppCouldNotReachThis": "The app could not reach this NeoAgent deployment. Check your network connection or confirm the service URL is correct.",
   "theBrowserBlockedARequestTo": "The browser blocked a request to {arg1} because of Content Security Policy.",
@@ -5469,7 +5459,6 @@
   "useFor": "Use for",
   "useManualDestination": "Use manual destination",
   "useOrDoTheSameFor": "use, or do the same for your teammates.",
-  "usePerCategorySettingsBelow": "Use per-category settings below.",
   "useSettingsDefaultArg1": "Use Settings default ({arg1})",
   "@useSettingsDefaultArg1": {
     "placeholders": {
@@ -5650,7 +5639,6 @@
       }
     }
   },
-  "whoManagesThisAccountTurnedOff": "who manages this account turned off: ",
   "whoManagesWhom": "Who manages whom",
   "whoeverAcceptsALinkJoinsYour": "Whoever accepts a link joins your team with only the tools it ",
   "wholeGroup": "Whole group",
@@ -5761,7 +5749,6 @@
   "loadingPrompt": "Loading prompt…",
   "noFinalResponseWasCapturedForThis": "No final response was captured for this run.",
   "readyToSignIn": "Ready to sign in",
-  "switchToDefaultOrAlwaysAskTo": "Switch to \"Default\" or \"Always ask\" to re-enable approval checks.",
   "sendASteeringUpdateOrNextUp": "Send a steering update or next-up note for the current run...",
   "noNetworkConnectionNeoagentWillReconnectWhen": "No network connection. NeoAgent will reconnect when the device is back online.",
   "appliedTheLatestSteeringUpdateToThe": "Applied the latest steering update to the current run.",
@@ -8399,5 +8386,47 @@
   "deleteRoomBody": "The room and its messages are deleted. The agents and their own chats stay.",
   "runKindAll": "Everything",
   "runKindMessages": "Messages",
-  "runKindAutomated": "Automated"
+  "runKindAutomated": "Automated",
+  "approvalMode": "Approvals",
+  "approvalModeDescription": "How each agent asks before sensitive tools run.",
+  "approvalModeManual": "Ask me",
+  "approvalModeSmart": "Smart",
+  "approvalModeOff": "Off",
+  "approvalModeManualHint": "You approve every sensitive action.",
+  "approvalModeSmartHint": "A fast model approves the clearly safe ones; you decide the rest.",
+  "approvalModeOffHint": "Runs without asking, except for protected files and risky targets.",
+  "approvalModeSmartNeedsModel": "Needs a fast model under Settings › Models.",
+  "approvalProtectedFile": "This touches a protected file, such as keys or credentials.",
+  "approvalRuleAdd": "Add rule",
+  "approvalRuleAllowFromNowOn": "Allow {tool} from now on",
+  "@approvalRuleAllowFromNowOn": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalRuleEveryAgent": "Every agent",
+  "approvalRuleEveryCall": "Every call",
+  "approvalRulePattern": "Command or path pattern",
+  "approvalRuleSave": "Save rule",
+  "approvalRuleTool": "Tool",
+  "approvalRules": "Rules",
+  "approvalRulesDescription": "Allow or block a tool for matching commands or paths. Block rules win.",
+  "approvalRulesEmpty": "No rules yet. Choose “Always allow” on a request to add one.",
+  "approvalSmartUnsure": "The fast model wasn’t sure this is safe.",
+  "dictate": "Dictate",
+  "effortLow": "Low",
+  "effortMedium": "Medium",
+  "effortHigh": "High",
+  "reasoningEffort": "Thinking effort",
+  "logins": "Logins",
+  "passwordManagers": "Password managers",
+  "savedLoginAdd": "Add login",
+  "savedLoginKeepPassword": "Leave empty to keep the saved password.",
+  "savedLoginName": "Name (optional)",
+  "savedLoginSite": "Website",
+  "savedLoginSubtitle": "Your agents can sign in to this site without ever seeing the password.",
+  "savedLogins": "Saved logins",
+  "savedLoginsEmpty": "No saved logins yet."
 }

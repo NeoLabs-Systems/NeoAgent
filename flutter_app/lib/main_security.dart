@@ -14,6 +14,9 @@ class ToolApprovalRequest {
     this.title,
     this.action,
     this.detail,
+    this.protected = false,
+    this.smartReviewed = false,
+    this.suggestedPattern = '',
   });
 
   factory ToolApprovalRequest.fromJson(Map<String, dynamic> json) {
@@ -33,6 +36,9 @@ class ToolApprovalRequest {
       title: json['title']?.toString(),
       action: json['action']?.toString(),
       detail: json['detail']?.toString(),
+      protected: json['protected'] == true,
+      smartReviewed: json['smartReviewed'] == true,
+      suggestedPattern: json['suggestedPattern']?.toString() ?? '',
     );
   }
 
@@ -53,6 +59,24 @@ class ToolApprovalRequest {
   final String? title;
   final String? action;
   final String? detail;
+
+  /// The call touches a file that holds credentials, so no rule can cover it.
+  final bool protected;
+
+  /// Smart mode's fast model looked at the call and was not sure enough.
+  final bool smartReviewed;
+
+  /// The command or path pattern "Always allow" saves, editable first.
+  final String suggestedPattern;
+
+  /// Why this asked, when the server named no reason of its own.
+  String get note {
+    final own = reason?.trim() ?? '';
+    if (own.isNotEmpty) return own;
+    if (protected) return appStrings.approvalProtectedFile;
+    if (smartReviewed) return appStrings.approvalSmartUnsure;
+    return '';
+  }
 
   String get displayTitle => title?.trim().ifEmpty(appStrings.approvalRequired)
       ?? appStrings.approvalRequired;
@@ -560,7 +584,6 @@ class _MainSecurityState extends State<MainSecurity> {
   /// Categories a manager has turned off for this account, mapped to that
   /// manager's name. The account's own setting can't override these.
   Map<String, String> _lockedBy = const <String, String>{};
-  String _mode = 'default';
   bool _loading = true;
   String? _error;
 
@@ -593,7 +616,6 @@ class _MainSecurityState extends State<MainSecurity> {
                 ),
               )
             : const <String, String>{};
-        _mode = result['mode']?.toString() ?? 'default';
         _loading = false;
       });
     } catch (e) {
@@ -601,27 +623,6 @@ class _MainSecurityState extends State<MainSecurity> {
         _error = _formatCaughtError(e);
         _loading = false;
       });
-    }
-  }
-
-  Future<void> _setMode(String mode) async {
-    final prev = _mode;
-    setState(() => _mode = mode);
-    try {
-      await widget.controller.backendClient.saveSecurityMode(
-        widget.controller.backendUrl,
-        mode,
-      );
-    } catch (e) {
-      setState(() => _mode = prev);
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(appStrings.failedToSaveArg1(_formatCaughtError(e))),
-            backgroundColor: _danger,
-          ),
-        );
-      }
     }
   }
 
@@ -663,76 +664,28 @@ class _MainSecurityState extends State<MainSecurity> {
         child: _ErrorView(error: _error!, onRetry: _load),
       );
     }
-    final colorScheme = Theme.of(context).colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
+        _ApprovalModesGroup(controller: widget.controller),
         _SettingsGroup(
-          anchor: 'toolPermissions',
-          title: appStrings.globalSecurityMode,
+          title: appStrings.perCategoryPermissions,
           trailing: IconButton(
             icon: Icon(Icons.refresh_rounded),
             tooltip: appStrings.refresh,
             onPressed: _load,
           ),
           children: <Widget>[
-            _SettingsRow(
-              label: appStrings.toolPermissions,
-              description: switch (_mode) {
-                'allow_all' => appStrings.noApprovalPromptsAgentRunsWithout,
-                'always_ask' =>
-                  appStrings.everySensitiveToolRequiresApprovalEvery,
-                _ => appStrings.usePerCategorySettingsBelow,
-              },
-              control: _SettingsChoice<String>(
-                value: _mode,
-                options: <(String, String)>[
-                  ('allow_all', appStrings.allowAll),
-                  ('default', appStrings.defaultRecommended),
-                  ('always_ask', appStrings.alwaysAsk),
-                ],
-                onChanged: _setMode,
-              ),
-            ),
-            if (_mode == 'allow_all')
-              _SettingsBlock(
-                child: _InfoBanner(
-                  icon: Icons.warning_amber_rounded,
-                  color: colorScheme.errorContainer,
-                  textColor: colorScheme.onErrorContainer,
-                  message: _lockedBy.isEmpty
-                      ? appStrings.allToolsAreAllowedTheAgent +
-                            appStrings.switchToDefaultOrAlwaysAskTo
-                      : '${appStrings.everyToolRunsWithoutAskingExcept}${appStrings.whoManagesThisAccountTurnedOff}${_lockedBy.keys.map((key) => _categoryInfo(key).label).join(', ')}.',
-                ),
-              ),
-            if (_mode == 'always_ask')
-              _SettingsBlock(
-                child: _InfoBanner(
-                  icon: Icons.info_outline_rounded,
-                  color: colorScheme.secondaryContainer,
-                  textColor: colorScheme.onSecondaryContainer,
-                  message:
-                      appStrings.theAgentWillAskBeforeEvery +
-                      appStrings.regardlessOfPerCategorySettingsBelow,
-                ),
+            for (final entry in _policies.entries)
+              _PolicyCard(
+                category: entry.key,
+                policy: entry.value,
+                lockedBy: _lockedBy[entry.key],
+                onChanged: (policy) => _setPolicy(entry.key, policy),
               ),
           ],
         ),
-        if (_mode != 'allow_all')
-          _SettingsGroup(
-            title: appStrings.perCategoryPermissions,
-            children: <Widget>[
-              for (final entry in _policies.entries)
-                _PolicyCard(
-                  category: entry.key,
-                  policy: entry.value,
-                  dimmed: _mode == 'always_ask',
-                  lockedBy: _lockedBy[entry.key],
-                  onChanged: (policy) => _setPolicy(entry.key, policy),
-                ),
-            ],
-          ),
+        _ApprovalRulesGroup(controller: widget.controller),
       ],
     );
   }
@@ -773,55 +726,15 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-class _InfoBanner extends StatelessWidget {
-  const _InfoBanner({
-    required this.icon,
-    required this.color,
-    required this.textColor,
-    required this.message,
-  });
-  final IconData icon;
-  final Color color;
-  final Color textColor;
-  final String message;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Icon(icon, color: textColor, size: 18),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: textColor, fontSize: 13),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _PolicyCard extends StatelessWidget {
   const _PolicyCard({
     required this.category,
     required this.policy,
-    required this.dimmed,
     required this.lockedBy,
     required this.onChanged,
   });
   final String category;
   final String policy;
-  final bool dimmed;
 
   /// Name of the manager who turned this category off, if one did.
   final String? lockedBy;
@@ -834,7 +747,7 @@ class _PolicyCard extends StatelessWidget {
     final locked = lockedBy != null;
 
     return Opacity(
-      opacity: dimmed || locked ? 0.55 : 1.0,
+      opacity: locked ? 0.55 : 1.0,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
         child: Column(
@@ -910,7 +823,7 @@ class _PolicyCard extends StatelessWidget {
                 ),
               ],
               selected: <String>{locked ? 'deny' : policy},
-              onSelectionChanged: dimmed || locked
+              onSelectionChanged: locked
                   ? null
                   : (s) => onChanged(s.first),
               style: ButtonStyle(
@@ -983,6 +896,13 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
   bool _submitting = false;
   bool _showAllDetails = false;
 
+  /// "Always allow" opens an editor for the rule it saves.
+  bool _editingRule = false;
+  late final TextEditingController _rulePattern = TextEditingController(
+    text: widget.request.suggestedPattern,
+  );
+  bool _ruleForAllAgents = false;
+
   int _secondsLeft() =>
       widget.request.expiresAt.difference(DateTime.now()).inSeconds;
 
@@ -1024,10 +944,12 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
   void dispose() {
     widget.controller.removeListener(_closeWhenAnsweredElsewhere);
     _timer.cancel();
+    _rulePattern.dispose();
     super.dispose();
   }
 
   Future<void> _decide(String decision, String scope) async {
+    final always = scope == 'always';
     if (_submitting) return;
     setState(() => _submitting = true);
     _timer.cancel();
@@ -1040,6 +962,8 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
         runId: widget.request.runId,
         toolName: widget.request.toolName,
         toolArgs: widget.request.toolArgs,
+        rulePattern: always ? _rulePattern.text.trim() : null,
+        ruleForAllAgents: always && _ruleForAllAgents,
       );
       widget.controller.clearPendingApproval();
     } on BackendException catch (error) {
@@ -1193,6 +1117,62 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
     );
   }
 
+  /// The rule "Always allow" saves: the tool, narrowed to a command or path,
+  /// for this agent or every agent.
+  Widget _buildRuleEditor(ColorScheme colorScheme) {
+    final req = widget.request;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            appStrings.approvalRuleAllowFromNowOn(req.toolName),
+            style: TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _rulePattern,
+            autofocus: true,
+            style: GoogleFonts.geistMono(fontSize: 13),
+            decoration: InputDecoration(
+              isDense: true,
+              border: const OutlineInputBorder(),
+              hintText: appStrings.approvalRuleEveryCall,
+            ),
+            onSubmitted: (_) => _decide('approved', 'always'),
+          ),
+          CheckboxListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _ruleForAllAgents,
+            onChanged: (v) => setState(() => _ruleForAllAgents = v ?? false),
+            title: Text(appStrings.approvalRuleEveryAgent),
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: <Widget>[
+              TextButton(
+                onPressed: () => setState(() => _editingRule = false),
+                child: Text(appStrings.cancel),
+              ),
+              const SizedBox(width: 8),
+              FilledButton(
+                onPressed: () => _decide('approved', 'always'),
+                child: Text(appStrings.approvalRuleSave),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildActions(ColorScheme colorScheme) {
     const height = Size.fromHeight(50);
     final quiet = TextButton.styleFrom(
@@ -1237,14 +1217,12 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
                 onPressed: () => _decide('approved', 'session'),
                 child: Text(appStrings.allowSession),
               ),
-              Tooltip(
-                message: appStrings.alwaysAllowSavesThePolicyPermanently,
-                child: TextButton(
+              if (!widget.request.protected)
+                TextButton(
                   style: quiet,
-                  onPressed: () => _decide('approved', 'always'),
+                  onPressed: () => setState(() => _editingRule = true),
                   child: Text(appStrings.alwaysAllow),
                 ),
-              ),
               TextButton(
                 style: quiet,
                 onPressed: _decideLater,
@@ -1263,7 +1241,7 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
     final info = _categoryInfo(req.category);
     final colorScheme = Theme.of(context).colorScheme;
     final riskColor = _riskColor(info.riskLevel);
-    final reason = req.reason?.trim() ?? '';
+    final reason = req.note;
 
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -1339,6 +1317,8 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
                 padding: EdgeInsets.symmetric(vertical: 28),
                 child: Center(child: CircularProgressIndicator.adaptive()),
               )
+            else if (_editingRule)
+              _buildRuleEditor(colorScheme)
             else
               _buildActions(colorScheme),
           ],

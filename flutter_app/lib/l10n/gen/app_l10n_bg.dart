@@ -531,10 +531,6 @@ class AppL10nBg extends AppL10n {
   String get allTime => 'През цялото време';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Всички инструменти са разрешени — агентът може да използва всяка възможност, без да иска. ';
-
-  @override
   String get allow => 'Разрешете';
 
   @override
@@ -589,13 +585,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get alwaysAllow => 'Винаги позволявайте';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '„Разрешаване винаги“ запазва правилото за постоянно — можете да го промените в Настройки.';
-
-  @override
-  String get alwaysAsk => 'Винаги питайте';
 
   @override
   String get alwaysEngage => 'Винаги се ангажирайте';
@@ -2763,9 +2752,6 @@ class AppL10nBg extends AppL10n {
   String get defaultRateLimitsSaved => 'Default rate limits saved.';
 
   @override
-  String get defaultRecommended => 'Default (recommended)';
-
-  @override
   String get defaultRouting => 'Default Routing';
 
   @override
@@ -3267,14 +3253,6 @@ class AppL10nBg extends AppL10n {
       'Всяко стартиране на този сървър, през цялото време.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Всеки чувствителен инструмент изисква одобрение, всеки път.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Всеки инструмент работи без да пита, с изключение на този, който е човекът ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Всеки в тези групи, канали или стаи може да говори със $arg1.';
   }
@@ -3647,9 +3625,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Потребителско име на GitHub, което е отворило проблема';
-
-  @override
-  String get globalSecurityMode => 'Режим на глобална защита';
 
   @override
   String get gmailMessageReceived => 'Съобщението в Gmail е получено';
@@ -5073,10 +5048,6 @@ class AppL10nBg extends AppL10n {
       'Не е конфигуриран доставчик на AI, така че чат и съобщения ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Няма подкани за одобрение — агентът работи без прекъсване.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Нито един актив за издание на $arg1 не съответства на тази платформа.';
   }
@@ -6179,10 +6150,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Откажете да изпратите, освен ако връзката не се надстрои до TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'независимо от настройките по категория по-долу.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7533,10 +7500,6 @@ class AppL10nBg extends AppL10n {
       'Агентът чете часовете, които споменавате, и изпълнява планирани рутини в тази часова зона.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Агентът ще попита преди всеки чувствителен инструмент, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Агентът ще пренебрегне това умение.';
 
@@ -8507,10 +8470,6 @@ class AppL10nBg extends AppL10n {
       'използвайте или направете същото за вашите съотборници.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Използвайте настройките по категория по-долу.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Използване на настройките по подразбиране ($arg1)';
   }
@@ -8819,10 +8778,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'който управлява този акаунт е изключен: ';
-
-  @override
   String get whoManagesWhom => 'Кой кого управлява';
 
   @override
@@ -9052,10 +9007,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get readyToSignIn => 'Готов за влизане';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Превключете на „По подразбиране“ или „Винаги питай“, за да активирате отново проверките за одобрение.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13685,4 +13636,122 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get runKindAutomated => 'Автоматични';
+
+  @override
+  String get approvalMode => 'Одобрения';
+
+  @override
+  String get approvalModeDescription =>
+      'Как всеки агент пита, преди да стартира чувствителни инструменти.';
+
+  @override
+  String get approvalModeManual => 'Питай мен';
+
+  @override
+  String get approvalModeSmart => 'Умен';
+
+  @override
+  String get approvalModeOff => 'Изключено';
+
+  @override
+  String get approvalModeManualHint =>
+      'Вие одобрявате всяко чувствително действие.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Бърз модел одобрява явно безопасното; останалото решавате вие.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Работи без питане, освен за защитени файлове и рискови цели.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Нужен е бърз модел в Настройки › Модели.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Това засяга защитен файл, например ключове или идентификационни данни.';
+
+  @override
+  String get approvalRuleAdd => 'Добави правило';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Разрешавай $tool от сега нататък';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Всеки агент';
+
+  @override
+  String get approvalRuleEveryCall => 'Всяко извикване';
+
+  @override
+  String get approvalRulePattern => 'Шаблон за команда или път';
+
+  @override
+  String get approvalRuleSave => 'Запази правилото';
+
+  @override
+  String get approvalRuleTool => 'Инструмент';
+
+  @override
+  String get approvalRules => 'Правила';
+
+  @override
+  String get approvalRulesDescription =>
+      'Разрешете или блокирайте инструмент за съвпадащи команди или пътища. Правилата за блокиране имат предимство.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Още няма правила. Изберете „Винаги позволявайте“ при заявка, за да добавите.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Бързият модел не беше сигурен, че това е безопасно.';
+
+  @override
+  String get dictate => 'Диктувай';
+
+  @override
+  String get effortLow => 'Ниско';
+
+  @override
+  String get effortMedium => 'Средно';
+
+  @override
+  String get effortHigh => 'Високо';
+
+  @override
+  String get reasoningEffort => 'Усилие за мислене';
+
+  @override
+  String get logins => 'Данни за вход';
+
+  @override
+  String get passwordManagers => 'Мениджъри на пароли';
+
+  @override
+  String get savedLoginAdd => 'Добави данни за вход';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Оставете празно, за да запазите съхранената парола.';
+
+  @override
+  String get savedLoginName => 'Име (по избор)';
+
+  @override
+  String get savedLoginSite => 'Уебсайт';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Вашите агенти могат да влизат в този сайт, без никога да виждат паролата.';
+
+  @override
+  String get savedLogins => 'Запазени данни за вход';
+
+  @override
+  String get savedLoginsEmpty => 'Още няма запазени данни за вход.';
 }

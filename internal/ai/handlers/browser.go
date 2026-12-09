@@ -173,26 +173,26 @@ func credentialFill(ctx context.Context, c *call) (any, error) {
 	if c.b.d.Credentials == nil {
 		return errResult("Credential broker is unavailable."), nil
 	}
-	return c.b.d.Credentials.FillBrowser(ctx, c.run.UserID, c.run.AgentID, c.args, c.run.RunID)
+	return c.b.d.Credentials.FillBrowser(ctx, c.run, c.args)
 }
 
 func credentialSubmit(ctx context.Context, c *call) (any, error) {
 	if c.b.d.Credentials == nil {
 		return errResult("Credential broker is unavailable."), nil
 	}
-	return c.b.d.Credentials.SubmitProtected(ctx, c.run.UserID, c.run.AgentID, c.args["protected_fill_id"], c.run.RunID)
+	return c.b.d.Credentials.SubmitProtected(ctx, c.run, c.args["protected_fill_id"])
 }
 
 func credentialCancel(ctx context.Context, c *call) (any, error) {
 	if c.b.d.Credentials == nil {
 		return errResult("Credential broker is unavailable."), nil
 	}
-	return c.b.d.Credentials.CancelProtected(ctx, c.run.UserID, c.run.AgentID, c.args["protected_fill_id"], c.run.RunID)
+	return c.b.d.Credentials.CancelProtected(ctx, c.run, c.args["protected_fill_id"])
 }
 
 func credentialHTTP(ctx context.Context, c *call) (any, error) {
 	if c.b.d.Credentials == nil {
 		return errResult("Credential broker is unavailable."), nil
 	}
-	return c.b.d.Credentials.HTTPRequest(ctx, c.run.UserID, c.run.AgentID, c.args, c.run.RunID)
+	return c.b.d.Credentials.HTTPRequest(ctx, c.run, c.args)
 }

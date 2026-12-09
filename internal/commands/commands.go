@@ -57,11 +57,6 @@ func Parse(input, source string) (Parsed, bool) {
 	return Parsed{Command: command, Args: tokens[1:], Raw: raw, Source: actual, Prefix: head[:1]}, true
 }
 
-var aliases = map[string]string{
-	"new": "clear", "clear": "clear", "stop": "stop", "help": "help", "status": "status",
-	"tools": "tools", "memory": "memory", "tasks": "tasks", "models": "models", "skills": "skills",
-}
-
 // Event is a realtime event the caller emits after the command ran.
 type Event struct {
 	Name    string `json:"name"`
@@ -209,7 +204,7 @@ func (r *Router) Dispatch(ctx context.Context, input string, c Context) (Result,
 		return Result{}, err
 	}
 	switch resolved {
-	case "clear":
+	case "new":
 		c.AgentID = agentID
 		return r.clear(ctx, parsed, c)
 	case "stop":
@@ -316,19 +311,6 @@ func (r *Router) stop(ctx context.Context, userID int64, agentID string) Result 
 	}
 	return Result{Handled: true, Content: r.cfg.Messages.Fixed(ctx, userID, agentID, "stopped", nil)}
 }
-
-const helpCommands = "**Available commands**\n" +
-	"- `/new` or `/clear` - clear conversation context\n" +
-	"- `/stop` - abort active runs and clear pending queue\n" +
-	"- `/status` - show current run/queue status\n" +
-	"- `/tools` - list available built-in tools\n" +
-	"- `/memory` - quick memory summary\n" +
-	"- `/tasks` - list latest task runs and configured tasks\n" +
-	"- `/models` - list currently available models\n" +
-	"- `/skills` - list enabled skills\n" +
-	"- `/help` - show this message"
-
-const helpText = helpCommands + "\n\nMessaging also accepts `!command` aliases (for example `!stop`)."
 
 func (r *Router) status(userID int64, agentID string) Result {
 	active, pending, connected := 0, 0, 0

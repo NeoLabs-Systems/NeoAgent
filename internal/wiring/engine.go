@@ -1111,9 +1111,10 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	if err != nil {
 		panic(fmt.Sprintf("tool registry: %v", err))
 	}
-	policies := &security.Policies{DB: w.d.DB, Catalog: security.NewCatalog(registry)}
+	policies := &security.Policies{DB: w.d.DB, Catalog: security.NewCatalog(registry), ModeOverride: os.Getenv("NEOAGENT_TOOL_SECURITY_MODE")}
 	approvals := security.NewGate(w.d.DB, w.emitter, policies, w.d.Log)
 	guard := &security.Guard{DB: w.d.DB, Policies: policies, Approvals: approvals, Registry: registry, Log: w.d.Log,
+		Reviewer:     smartReviewer{w.systemOne},
 		HostTerminal: registryEnvironment{db: w.d.DB}.HostTerminal,
 		WorkspaceBusy: func(runID string) bool {
 			e := w.link.get()

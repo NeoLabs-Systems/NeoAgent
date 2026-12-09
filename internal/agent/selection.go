@@ -128,6 +128,16 @@ func (e *Engine) fallbackModelID(ctx context.Context, userID int64, agentID, cur
 	return next.ID, nil
 }
 
+// reasoningEffortSetting is the agent's chosen effort (low, medium or
+// high), or "" when it has none.
+func reasoningEffortSetting(settings dyn.Map) string {
+	switch effort := dyn.Str(settings["reasoning_effort"]); effort {
+	case "low", "medium", "high":
+		return effort
+	}
+	return ""
+}
+
 func (e *Engine) reasoningEffort(o Options) string {
 	if o.LatencyProfile == "voice" {
 		return "low"

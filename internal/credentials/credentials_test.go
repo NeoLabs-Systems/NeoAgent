@@ -124,8 +124,8 @@ type fakeBrowser struct {
 	calls [][]any
 }
 
-func (f *fakeBrowser) BrowserForUser(context.Context, int64) (Browser, error) { return f, nil }
-func (f *fakeBrowser) PageURL(context.Context) (string, error)                { return *f.page, nil }
+func (f *fakeBrowser) BrowserForUser(context.Context, int64, string) (Browser, error) { return f, nil }
+func (f *fakeBrowser) PageURL(context.Context) (string, error)                        { return *f.page, nil }
 func (f *fakeBrowser) FillCredential(_ context.Context, r FillRequest) (string, error) {
 	f.calls = append(f.calls, []any{"fill", map[string]any{
 		"usernameSelector": r.UsernameSelector, "passwordSelector": r.PasswordSelector,
@@ -434,5 +434,67 @@ func TestBrowserRuntimeUnavailable(t *testing.T) {
 	_, err := f.broker.FillBrowser(ctx, 1, "", map[string]any{"binding_id": f.lookup(1, "gh")}, RunContext{})
 	if err == nil || err.Error() != "Browser runtime is unavailable." {
 		t.Fatalf("err = %v", err)
+	}
+}
+
+func TestSavedLogins(t *testing.T) {
+	f := newFixture(t, nil)
+	ctx := context.Background()
+	if _, err := f.broker.SaveLogin(ctx, 1, "", map[string]any{"url": "http://github.com", "username": "neo", "password": "pw-secret"}); err == nil {
+		t.Fatal("saved a login for a plain-HTTP site")
+	}
+	if _, err := f.broker.SaveLogin(ctx, 1, "", map[string]any{"url": "https://github.com/login", "username": "neo"}); err == nil {
+		t.Fatal("saved a login without a password")
+	}
+	l, err := f.broker.SaveLogin(ctx, 1, "", map[string]any{"url": "https://github.com/login", "username": "neo", "password": "pw-secret"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if l.Origin != "https://github.com" || l.Label != "github.com" || l.Username != "neo" || !l.HasPassword {
+		t.Fatalf("login = %+v", l)
+	}
+	var sealed string
+	_ = f.db.R.QueryRowContext(ctx, `SELECT password_encrypted FROM saved_logins WHERE id = ?`, l.ID).Scan(&sealed)
+	if sealed == "" || sealed == "pw-secret" {
+		t.Fatalf("password stored as %q", sealed)
+	}
+	// A change without a password keeps the stored one.
+	if l, err = f.broker.SaveLogin(ctx, 1, l.ID, map[string]any{"url": "https://github.com", "username": "neo2", "label": "GitHub"}); err != nil || l.Username != "neo2" || l.Label != "GitHub" {
+		t.Fatalf("update = %+v, %v", l, err)
+	}
+	if list, _ := f.broker.ListLogins(ctx, 2); len(list) != 0 {
+		t.Fatalf("user 2 sees %v", list)
+	}
+
+	// Without an id, the fill uses the one credential for the page.
+	res, err := f.broker.FillBrowser(ctx, 1, "", map[string]any{"username_selector": "#u", "password_selector": "#p"}, RunContext{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	fill := asMap(f.br.calls[len(f.br.calls)-1][1])
+	if res.Binding != "GitHub" || fill["username"] != "neo2" || fill["password"] != "pw-secret" {
+		t.Fatalf("fill = %+v, %v", res, fill)
+	}
+	var audited string
+	_ = f.db.R.QueryRowContext(ctx, `SELECT saved_login_id FROM credential_usage_audit WHERE operation = 'browser_fill'`).Scan(&audited)
+	if audited != l.ID {
+		t.Fatalf("audit names %q", audited)
+	}
+	if _, err := f.broker.SubmitProtected(ctx, 1, "", res.ProtectedFillID, RunContext{}); err != nil {
+		t.Fatal(err)
+	}
+
+	f.page = "https://example.com/login"
+	if _, err := f.broker.FillBrowser(ctx, 1, "", map[string]any{"username_selector": "#u", "password_selector": "#p"}, RunContext{}); err == nil {
+		t.Fatal("filled a login on another site")
+	}
+	if _, err := f.broker.FillBrowser(ctx, 1, "", map[string]any{"binding_id": l.ID, "username_selector": "#u", "password_selector": "#p"}, RunContext{}); err == nil {
+		t.Fatal("filled a named login on another site")
+	}
+	if ok, err := f.broker.DeleteLogin(ctx, 2, l.ID); ok || err != nil {
+		t.Fatalf("user 2 deleted it: %v %v", ok, err)
+	}
+	if ok, _ := f.broker.DeleteLogin(ctx, 1, l.ID); !ok {
+		t.Fatal("not deleted")
 	}
 }

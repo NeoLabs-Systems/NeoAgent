@@ -126,7 +126,7 @@ func (b *Broker) HTTPRequest(ctx context.Context, userID int64, agentID string, 
 			return nil, err
 		}
 		resolved := []string{secret, username, username + ":" + secret, "Bearer " + secret}
-		if err := b.audit(ctx, sc, bd.id, "http_request", label, "success", nil, rc.RunID); err != nil {
+		if err := b.audit(ctx, sc, credentialRef{binding: bd.id}, "http_request", label, "success", nil, rc.RunID); err != nil {
 			return nil, err
 		}
 		return &HTTPResult{
@@ -137,7 +137,7 @@ func (b *Broker) HTTPRequest(ctx context.Context, userID int64, agentID string, 
 		}, nil
 	})
 	if err != nil {
-		_ = b.audit(ctx, sc, bd.id, "http_request", label, "failed", err, rc.RunID)
+		_ = b.audit(ctx, sc, credentialRef{binding: bd.id}, "http_request", label, "failed", err, rc.RunID)
 		return nil, err
 	}
 	return result, nil

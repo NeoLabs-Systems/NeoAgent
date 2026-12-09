@@ -1,8 +1,8 @@
 // Package security holds the tool security baseline: which category a tool
-// call belongs to, the owner's policy per category, delegated permissions,
-// deterministic trust review of calls from runs that read outside content or
-// answer someone other than the owner, and the approval gate that asks the
-// owner before a call runs.
+// call belongs to, each agent's approval mode, the owner's policy per category
+// and allow/deny rules, delegated permissions, deterministic trust review of
+// calls from runs that read outside content or answer someone other than the
+// owner, and the approval gate that asks the owner before a call runs.
 package security
 
 import (
@@ -29,9 +29,21 @@ var DefaultPolicy = map[string]string{
 }
 
 var validPolicies = map[string]bool{"allow": true, "deny": true, "require_approval": true}
-var validModes = map[string]bool{"default": true, "allow_all": true, "always_ask": true}
 
-const securityModeKey = "tool_security_mode"
+// Approval modes: manual asks the owner whenever policy says so; smart lets
+// the agent's fast model settle the plain prompts and asks only when it is
+// unsure; off runs without category prompts (trust review, protected files and
+// deny rules still hold).
+const (
+	ModeManual = "manual"
+	ModeSmart  = "smart"
+	ModeOff    = "off"
+)
+
+var validModes = map[string]bool{ModeManual: true, ModeSmart: true, ModeOff: true}
+
+// approvalModeKey is the agent setting that holds an agent's approval mode.
+const approvalModeKey = "approval_mode"
 
 // Catalog is what the tool definitions say about security: which tools are
 // built in, which are safe, and the category of each. A name in none of them
@@ -108,34 +120,43 @@ func orDefault(v, fallback any) any {
 	return v
 }
 
-// Policies reads and writes the owner's security mode and category policies.
+// Policies reads and writes the approval modes and category policies.
 type Policies struct {
 	DB      *dbx.DB
 	Catalog *Catalog
-	// ModeOverride forces a mode for this process (headless runs).
+	// ModeOverride forces one mode for every agent of this process
+	// (NEOAGENT_TOOL_SECURITY_MODE, set by a headless `neoagent exec`).
 	ModeOverride string
 }
 
-// Mode is the user's security mode: "default", "allow_all" or "always_ask".
-func (p *Policies) Mode(ctx context.Context, userID int64) string {
+// Mode is an agent's approval mode; manual when none is stored.
+func (p *Policies) Mode(ctx context.Context, userID int64, agentID string) string {
 	if validModes[p.ModeOverride] {
 		return p.ModeOverride
 	}
+	var raw string
+	_ = p.DB.R.QueryRowContext(ctx, `SELECT value FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key = ?`, userID, agentID, approvalModeKey).Scan(&raw)
 	var mode string
-	_ = p.DB.R.QueryRowContext(ctx, `SELECT value FROM user_settings WHERE user_id = ? AND key = ?`, userID, securityModeKey).Scan(&mode)
+	if json.Unmarshal([]byte(raw), &mode) != nil {
+		mode = raw
+	}
 	if validModes[mode] {
 		return mode
 	}
-	return "default"
+	return ModeManual
 }
 
-// SetMode stores the security mode.
-func (p *Policies) SetMode(ctx context.Context, userID int64, mode string) error {
+// SetMode stores an agent's approval mode.
+func (p *Policies) SetMode(ctx context.Context, userID int64, agentID, mode string) error {
 	if !validModes[mode] {
-		return fmt.Errorf("Invalid security mode: %s. Must be default, allow_all, or always_ask", mode)
+		return fmt.Errorf("Invalid approval mode: %s. Must be manual, smart, or off", mode)
 	}
-	_, err := p.DB.W.ExecContext(ctx, `INSERT INTO user_settings (user_id, key, value) VALUES (?, ?, ?) ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value`,
-		userID, securityModeKey, mode)
+	if agentID == "" {
+		return fmt.Errorf("agentId is required")
+	}
+	encoded, _ := json.Marshal(mode)
+	_, err := p.DB.W.ExecContext(ctx, `INSERT INTO agent_settings (user_id, agent_id, key, value) VALUES (?, ?, ?, ?)
+		ON CONFLICT(user_id, agent_id, key) DO UPDATE SET value = excluded.value`, userID, agentID, approvalModeKey, string(encoded))
 	return err
 }
 
@@ -298,3 +319,6 @@ func ManagerLocks(ctx context.Context, db *dbx.DB, userID int64) map[string]any 
 	}
 	return locks
 }
+
+// Rules are the owner's allow and deny rules.
+func (p *Policies) Rules() *Rules { return &Rules{DB: p.DB} }

@@ -532,10 +532,6 @@ class AppL10nLv extends AppL10n {
   String get allTime => 'Visu laiku';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Visi rīki ir atļauti — aģents var izmantot jebkuru iespēju bez prasīšanas. ';
-
-  @override
   String get allow => 'Atļaut';
 
   @override
@@ -589,13 +585,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get alwaysAllow => 'Vienmēr atļaut';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Izmantojot opciju Vienmēr atļaut, politika tiek saglabāta neatgriezeniski — to varat mainīt sadaļā Iestatījumi.';
-
-  @override
-  String get alwaysAsk => 'Vienmēr jautājiet';
 
   @override
   String get alwaysEngage => 'Vienmēr iesaistieties';
@@ -2767,9 +2756,6 @@ class AppL10nLv extends AppL10n {
       'Noklusējuma ātruma ierobežojumi ir saglabāti.';
 
   @override
-  String get defaultRecommended => 'Noklusējums (ieteicams)';
-
-  @override
   String get defaultRouting => 'Noklusējuma maršrutēšana';
 
   @override
@@ -3266,14 +3252,6 @@ class AppL10nLv extends AppL10n {
   String get everyRunOnThisServerAll => 'Katru reizi šajā serverī, visu laiku.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Katram jutīgam rīkam ir nepieciešams apstiprinājums katru reizi.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Katrs rīks darbojas bez prasīšanas, izņemot tos, ko izmanto persona ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Ikviens šo grupu, kanālu vai telpu dalībnieks var runāt ar $arg1.';
   }
@@ -3645,9 +3623,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub lietotājvārds, kas atklāja problēmu';
-
-  @override
-  String get globalSecurityMode => 'Globālais drošības režīms';
 
   @override
   String get gmailMessageReceived => 'Gmail ziņa saņemta';
@@ -5065,10 +5040,6 @@ class AppL10nLv extends AppL10n {
       'Nav konfigurēts neviens AI nodrošinātājs, tāpēc tērzējiet un sūtiet ziņojumus ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Nav apstiprinājuma uzvedņu — aģents darbojas bez pārtraukuma.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Šai platformai neatbilst neviens $arg1 izlaišanas līdzeklis.';
   }
@@ -6169,10 +6140,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Atteikties sūtīt, ja vien savienojums netiek jaunināts uz TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'neatkarīgi no tālāk norādītajiem katras kategorijas iestatījumiem.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7520,10 +7487,6 @@ class AppL10nLv extends AppL10n {
       'Aģents nolasa jūsu pieminētos laikus un izpilda ieplānotās rutīnas šajā laika joslā.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Aģents jautās pirms katra jutīga instrumenta, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'Aģents ignorēs šo prasmi.';
 
   @override
@@ -8490,10 +8453,6 @@ class AppL10nLv extends AppL10n {
       'izmantojiet vai dariet to pašu saviem komandas biedriem.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Tālāk izmantojiet katras kategorijas iestatījumus.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Izmantot noklusējuma iestatījumus ($arg1)';
   }
@@ -8801,10 +8760,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kurš pārvalda šo kontu ir izslēgts: ';
-
-  @override
   String get whoManagesWhom => 'Kurš kuru pārvalda';
 
   @override
@@ -9035,10 +8990,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get readyToSignIn => 'Gatavs pierakstīties';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Pārslēdzieties uz “Noklusējums” vai “Vienmēr jautāt”, lai atkārtoti iespējotu apstiprinājuma pārbaudes.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13655,4 +13606,121 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automātiskie';
+
+  @override
+  String get approvalMode => 'Apstiprinājumi';
+
+  @override
+  String get approvalModeDescription =>
+      'Kā katrs aģents jautā pirms jutīgu rīku palaišanas.';
+
+  @override
+  String get approvalModeManual => 'Jautāt man';
+
+  @override
+  String get approvalModeSmart => 'Viedais';
+
+  @override
+  String get approvalModeOff => 'Izslēgts';
+
+  @override
+  String get approvalModeManualHint => 'Jūs apstiprināt katru jutīgu darbību.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Ātrs modelis apstiprina acīmredzami drošo; pārējo izlemjat jūs.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Darbojas bez jautāšanas, izņemot aizsargātus failus un riskantus mērķus.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Nepieciešams ātrs modelis sadaļā Iestatījumi › Modeļi.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Tas skar aizsargātu failu, piemēram, atslēgas vai akreditācijas datus.';
+
+  @override
+  String get approvalRuleAdd => 'Pievienot noteikumu';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Turpmāk atļaut $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Katrs aģents';
+
+  @override
+  String get approvalRuleEveryCall => 'Katrs izsaukums';
+
+  @override
+  String get approvalRulePattern => 'Komandas vai ceļa šablons';
+
+  @override
+  String get approvalRuleSave => 'Saglabāt noteikumu';
+
+  @override
+  String get approvalRuleTool => 'Rīks';
+
+  @override
+  String get approvalRules => 'Noteikumi';
+
+  @override
+  String get approvalRulesDescription =>
+      'Atļaujiet vai bloķējiet rīku atbilstošām komandām vai ceļiem. Bloķēšanas noteikumi ir prioritāri.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Noteikumu vēl nav. Pieprasījumā izvēlieties “Vienmēr atļaut”, lai pievienotu.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Ātrais modelis nebija pārliecināts, ka tas ir droši.';
+
+  @override
+  String get dictate => 'Diktēt';
+
+  @override
+  String get effortLow => 'Zema';
+
+  @override
+  String get effortMedium => 'Vidēja';
+
+  @override
+  String get effortHigh => 'Augsta';
+
+  @override
+  String get reasoningEffort => 'Domāšanas piepūle';
+
+  @override
+  String get logins => 'Pieteikšanās dati';
+
+  @override
+  String get passwordManagers => 'Paroļu pārvaldnieki';
+
+  @override
+  String get savedLoginAdd => 'Pievienot pieteikšanās datus';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Atstājiet tukšu, lai paturētu saglabāto paroli.';
+
+  @override
+  String get savedLoginName => 'Nosaukums (neobligāti)';
+
+  @override
+  String get savedLoginSite => 'Vietne';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Jūsu aģenti var pieteikties šajā vietnē, nekad neredzot paroli.';
+
+  @override
+  String get savedLogins => 'Saglabātie pieteikšanās dati';
+
+  @override
+  String get savedLoginsEmpty => 'Saglabātu pieteikšanās datu vēl nav.';
 }

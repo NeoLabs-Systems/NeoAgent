@@ -3083,17 +3083,88 @@ class BackendClient {
     return getMap(baseUrl, '/api/security/policies');
   }
 
-  Future<Map<String, dynamic>> fetchSecurityMode(String baseUrl) async {
-    return getMap(baseUrl, '/api/security/mode');
+  /// An agent's approval mode: `{agentId, mode, smartAvailable}`.
+  Future<Map<String, dynamic>> fetchApprovalMode(
+    String baseUrl, {
+    String? agentId,
+  }) {
+    return getMap(baseUrl, _withAgentQuery('/api/security/mode', agentId));
   }
 
-  Future<Map<String, dynamic>> saveSecurityMode(
+  Future<Map<String, dynamic>> saveApprovalMode(
     String baseUrl,
-    String mode,
-  ) async {
-    return putMap(baseUrl, '/api/security/mode', <String, dynamic>{
-      'mode': mode,
+    String mode, {
+    String? agentId,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/security/mode',
+      _withAgentId(<String, dynamic>{'mode': mode}, agentId),
+    );
+  }
+
+  Future<Map<String, dynamic>> fetchApprovalRules(String baseUrl) {
+    return getMap(baseUrl, '/api/security/rules');
+  }
+
+  /// Saves an allow or deny rule; an empty [agentId] makes it hold for every
+  /// agent.
+  Future<Map<String, dynamic>> addApprovalRule(
+    String baseUrl, {
+    required String effect,
+    required String tool,
+    String pattern = '',
+    String agentId = '',
+  }) {
+    return postMap(baseUrl, '/api/security/rules', <String, dynamic>{
+      'effect': effect,
+      'tool': tool,
+      'pattern': pattern,
+      'agentId': agentId,
     });
+  }
+
+  Future<Map<String, dynamic>> deleteApprovalRule(String baseUrl, String id) {
+    return deleteMap(
+      baseUrl,
+      '/api/security/rules/${Uri.encodeComponent(id)}',
+    );
+  }
+
+  /// The owner's website logins kept in NeoAgent; never their passwords.
+  Future<Map<String, dynamic>> fetchSavedLogins(String baseUrl) {
+    return getMap(baseUrl, '/api/credentials/logins');
+  }
+
+  /// Creates a login ([id] empty) or changes one; an empty [password] keeps
+  /// the stored one.
+  Future<Map<String, dynamic>> saveSavedLogin(
+    String baseUrl, {
+    String id = '',
+    required String url,
+    required String username,
+    String password = '',
+    String label = '',
+  }) {
+    final payload = <String, dynamic>{
+      'url': url,
+      'username': username,
+      'label': label,
+      if (password.isNotEmpty) 'password': password,
+    };
+    if (id.isEmpty) return postMap(baseUrl, '/api/credentials/logins', payload);
+    return putMap(
+      baseUrl,
+      '/api/credentials/logins/${Uri.encodeComponent(id)}',
+      payload,
+    );
+  }
+
+  Future<Map<String, dynamic>> deleteSavedLogin(String baseUrl, String id) {
+    return deleteMap(
+      baseUrl,
+      '/api/credentials/logins/${Uri.encodeComponent(id)}',
+    );
   }
 
   Future<Map<String, dynamic>> saveSecurityPolicy(
@@ -3115,6 +3186,8 @@ class BackendClient {
     String? runId,
     String? toolName,
     Map<String, dynamic>? toolArgs,
+    String? rulePattern,
+    bool ruleForAllAgents = false,
   }) async {
     return postMap(
       baseUrl,
@@ -3125,6 +3198,8 @@ class BackendClient {
         if (runId != null) 'runId': runId,
         if (toolName != null) 'toolName': toolName,
         if (toolArgs != null) 'toolArgs': toolArgs,
+        if (rulePattern != null) 'pattern': rulePattern,
+        if (ruleForAllAgents) 'allAgents': true,
       },
     );
   }

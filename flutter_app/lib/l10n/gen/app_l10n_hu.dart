@@ -530,10 +530,6 @@ class AppL10nHu extends AppL10n {
   String get allTime => 'Minden alkalommal';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Minden eszköz engedélyezett – az ügynök kérés nélkül használhat bármilyen képességet. ';
-
-  @override
   String get allow => 'Engedélyezze';
 
   @override
@@ -589,13 +585,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get alwaysAllow => 'Mindig engedélyezze';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'A „Mindig engedélyezés” véglegesen menti a házirendet – a Beállításokban módosíthatja.';
-
-  @override
-  String get alwaysAsk => 'Mindig kérdezz';
 
   @override
   String get alwaysEngage => 'Mindig vegyen részt';
@@ -2777,9 +2766,6 @@ class AppL10nHu extends AppL10n {
       'Az alapértelmezett sebességkorlátok mentve.';
 
   @override
-  String get defaultRecommended => 'Alapértelmezett (ajánlott)';
-
-  @override
   String get defaultRouting => 'Alapértelmezett útválasztás';
 
   @override
@@ -3282,14 +3268,6 @@ class AppL10nHu extends AppL10n {
       'Minden futás ezen a szerveren, minden alkalommal.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Minden érzékeny eszköz jóváhagyást igényel, minden alkalommal.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Minden eszköz kérdezés nélkül fut, kivéve a személyét ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Ezekben a csoportokban, csatornákban vagy szobákban mindenki beszélhet a $arg1-vel.';
   }
@@ -3665,9 +3643,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub felhasználónév, amely megnyitotta a problémát';
-
-  @override
-  String get globalSecurityMode => 'Globális biztonsági mód';
 
   @override
   String get gmailMessageReceived => 'Gmail üzenet érkezett';
@@ -5084,10 +5059,6 @@ class AppL10nHu extends AppL10n {
       'Nincs MI-szolgáltató konfigurálva, ezért csevegés és üzenetküldés ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Nincsenek jóváhagyási kérdések – az ügynök megszakítás nélkül fut.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Egyetlen $arg1 kiadási eszköz sem felel meg ennek a platformnak.';
   }
@@ -6194,10 +6165,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Ne küldje el, hacsak a kapcsolat nem frissül TLS-re.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'az alábbi kategóriánkénti beállításoktól függetlenül.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7550,10 +7517,6 @@ class AppL10nHu extends AppL10n {
       'Az ügynök beolvassa az Ön által említett időket, és ütemezett rutinokat hajt végre ebben az időzónában.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Az ügynök minden érzékeny eszköz előtt megkérdezi, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Az ügynök figyelmen kívül hagyja ezt a képességet.';
 
@@ -8526,10 +8489,6 @@ class AppL10nHu extends AppL10n {
       'használja, vagy tegye ugyanezt a csapattársaival.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Használja az alábbi kategóriánkénti beállításokat.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Alapértelmezett beállítások használata ($arg1)';
   }
@@ -8837,10 +8796,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'ki kezeli ezt a fiókot kikapcsolva: ';
-
-  @override
   String get whoManagesWhom => 'Ki irányít kit';
 
   @override
@@ -9070,10 +9025,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get readyToSignIn => 'Készen áll a bejelentkezésre';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Váltson „Alapértelmezett” vagy „Mindig kérdez” értékre a jóváhagyási ellenőrzések újbóli engedélyezéséhez.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13697,4 +13648,122 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatikus';
+
+  @override
+  String get approvalMode => 'Jóváhagyások';
+
+  @override
+  String get approvalModeDescription =>
+      'Hogyan kérdez minden ügynök az érzékeny eszközök futtatása előtt.';
+
+  @override
+  String get approvalModeManual => 'Kérdezz meg';
+
+  @override
+  String get approvalModeSmart => 'Okos';
+
+  @override
+  String get approvalModeOff => 'Ki';
+
+  @override
+  String get approvalModeManualHint =>
+      'Minden érzékeny műveletet te hagysz jóvá.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Egy gyors modell jóváhagyja az egyértelműen biztonságosakat; a többiről te döntesz.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Kérdés nélkül fut, kivéve a védett fájlokat és a kockázatos célokat.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Gyors modell szükséges itt: Beállítások elemre › Modellek.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Ez védett fájlt érint, például kulcsokat vagy hitelesítő adatokat.';
+
+  @override
+  String get approvalRuleAdd => 'Szabály hozzáadása';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return '$tool engedélyezése mostantól';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Minden ügynök';
+
+  @override
+  String get approvalRuleEveryCall => 'Minden hívás';
+
+  @override
+  String get approvalRulePattern => 'Parancs- vagy útvonalminta';
+
+  @override
+  String get approvalRuleSave => 'Szabály mentése';
+
+  @override
+  String get approvalRuleTool => 'Eszköz';
+
+  @override
+  String get approvalRules => 'Szabályok';
+
+  @override
+  String get approvalRulesDescription =>
+      'Engedélyezz vagy tilts le egy eszközt az egyező parancsokhoz vagy útvonalakhoz. A tiltó szabályok erősebbek.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Még nincsenek szabályok. Egy kérésnél válaszd a „Mindig engedélyezze” lehetőséget, hogy felvegyél egyet.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'A gyors modell nem volt biztos benne, hogy ez biztonságos.';
+
+  @override
+  String get dictate => 'Diktálás';
+
+  @override
+  String get effortLow => 'Alacsony';
+
+  @override
+  String get effortMedium => 'Közepes';
+
+  @override
+  String get effortHigh => 'Magas';
+
+  @override
+  String get reasoningEffort => 'Gondolkodási ráfordítás';
+
+  @override
+  String get logins => 'Bejelentkezések';
+
+  @override
+  String get passwordManagers => 'Jelszókezelők';
+
+  @override
+  String get savedLoginAdd => 'Bejelentkezés hozzáadása';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Hagyd üresen a mentett jelszó megtartásához.';
+
+  @override
+  String get savedLoginName => 'Név (nem kötelező)';
+
+  @override
+  String get savedLoginSite => 'Webhely';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Az ügynökeid úgy jelentkezhetnek be ezen a webhelyen, hogy sosem látják a jelszót.';
+
+  @override
+  String get savedLogins => 'Mentett bejelentkezések';
+
+  @override
+  String get savedLoginsEmpty => 'Még nincsenek mentett bejelentkezések.';
 }

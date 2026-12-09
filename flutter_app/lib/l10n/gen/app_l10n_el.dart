@@ -534,10 +534,6 @@ class AppL10nEl extends AppL10n {
   String get allTime => 'Όλο το χρόνο';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Επιτρέπονται όλα τα εργαλεία — ο πράκτορας μπορεί να χρησιμοποιήσει οποιαδήποτε δυνατότητα χωρίς να ρωτήσει. ';
-
-  @override
   String get allow => 'Να επιτρέπεται';
 
   @override
@@ -594,13 +590,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get alwaysAllow => 'Πάντα να επιτρέπεται';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Το \"Να επιτρέπεται πάντα\" αποθηκεύει μόνιμα την πολιτική — μπορείτε να την αλλάξετε στις Ρυθμίσεις.';
-
-  @override
-  String get alwaysAsk => 'Ρωτάτε πάντα';
 
   @override
   String get alwaysEngage => 'Πάντα να ασχολείσαι';
@@ -2782,9 +2771,6 @@ class AppL10nEl extends AppL10n {
       'Τα προεπιλεγμένα όρια τιμών αποθηκεύτηκαν.';
 
   @override
-  String get defaultRecommended => 'Προεπιλογή (συνιστάται)';
-
-  @override
   String get defaultRouting => 'Προεπιλεγμένη δρομολόγηση';
 
   @override
@@ -3293,14 +3279,6 @@ class AppL10nEl extends AppL10n {
       'Κάθε εκτέλεση σε αυτόν τον διακομιστή, πάντα.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Κάθε ευαίσθητο εργαλείο απαιτεί έγκριση, κάθε φορά.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Κάθε εργαλείο τρέχει χωρίς να ρωτήσει, εκτός από αυτά του ατόμου ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Όλοι σε αυτές τις ομάδες, κανάλια ή δωμάτια μπορούν να μιλήσουν στον $arg1.';
   }
@@ -3676,9 +3654,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Όνομα χρήστη GitHub που άνοιξε το ζήτημα';
-
-  @override
-  String get globalSecurityMode => 'Λειτουργία παγκόσμιας ασφάλειας';
 
   @override
   String get gmailMessageReceived => 'Το μήνυμα Gmail ελήφθη';
@@ -5104,10 +5079,6 @@ class AppL10nEl extends AppL10n {
       'Κανένας πάροχος τεχνητής νοημοσύνης δεν έχει ρυθμιστεί, επομένως συνομιλία και ανταλλαγή μηνυμάτων ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Δεν ζητείται έγκριση — ο πράκτορας εκτελείται χωρίς διακοπή.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Κανένα στοιχείο έκδοσης $arg1 δεν ταιριάζει με αυτήν την πλατφόρμα.';
   }
@@ -6212,10 +6183,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Αρνηθείτε την αποστολή εκτός εάν η σύνδεση αναβαθμιστεί σε TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'ανεξάρτητα από τις παρακάτω ρυθμίσεις ανά κατηγορία.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7564,10 +7531,6 @@ class AppL10nEl extends AppL10n {
       'Ο πράκτορας διαβάζει τις ώρες που αναφέρετε και εκτελεί προγραμματισμένες ρουτίνες σε αυτήν τη ζώνη ώρας.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Ο πράκτορας θα ρωτήσει πριν από κάθε ευαίσθητο εργαλείο, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Ο πράκτορας θα αγνοήσει αυτήν την ικανότητα.';
 
@@ -8544,10 +8507,6 @@ class AppL10nEl extends AppL10n {
       'χρησιμοποιήστε ή κάντε το ίδιο για τους συμπαίκτες σας.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Χρησιμοποιήστε τις παρακάτω ρυθμίσεις ανά κατηγορία.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Χρήση προεπιλεγμένων ρυθμίσεων ($arg1)';
   }
@@ -8855,10 +8814,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'ποιος διαχειρίζεται αυτόν τον λογαριασμό απενεργοποιήθηκε: ';
-
-  @override
   String get whoManagesWhom => 'Ποιος διαχειρίζεται ποιον';
 
   @override
@@ -9090,10 +9045,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get readyToSignIn => 'Έτοιμοι για είσοδο';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Μεταβείτε σε \"Προεπιλογή\" ή \"Να ζητείται πάντα\" για να ενεργοποιήσετε ξανά τους ελέγχους έγκρισης.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13740,4 +13691,121 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get runKindAutomated => 'Αυτόματα';
+
+  @override
+  String get approvalMode => 'Εγκρίσεις';
+
+  @override
+  String get approvalModeDescription =>
+      'Πώς ρωτά κάθε πράκτορας πριν εκτελέσει ευαίσθητα εργαλεία.';
+
+  @override
+  String get approvalModeManual => 'Ρώτα με';
+
+  @override
+  String get approvalModeSmart => 'Έξυπνο';
+
+  @override
+  String get approvalModeOff => 'Ανενεργό';
+
+  @override
+  String get approvalModeManualHint => 'Εγκρίνετε κάθε ευαίσθητη ενέργεια.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Ένα γρήγορο μοντέλο εγκρίνει ό,τι είναι σαφώς ασφαλές· τα υπόλοιπα τα αποφασίζετε εσείς.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Εκτελείται χωρίς ερώτηση, εκτός από προστατευμένα αρχεία και επικίνδυνους στόχους.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Χρειάζεται γρήγορο μοντέλο στο Ρυθμίσεις › Μοντέλα.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Αφορά προστατευμένο αρχείο, όπως κλειδιά ή διαπιστευτήρια.';
+
+  @override
+  String get approvalRuleAdd => 'Προσθήκη κανόνα';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Να επιτρέπεται το $tool από τώρα';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Κάθε πράκτορας';
+
+  @override
+  String get approvalRuleEveryCall => 'Κάθε κλήση';
+
+  @override
+  String get approvalRulePattern => 'Μοτίβο εντολής ή διαδρομής';
+
+  @override
+  String get approvalRuleSave => 'Αποθήκευση κανόνα';
+
+  @override
+  String get approvalRuleTool => 'Εργαλείο';
+
+  @override
+  String get approvalRules => 'Κανόνες';
+
+  @override
+  String get approvalRulesDescription =>
+      'Επιτρέψτε ή αποκλείστε ένα εργαλείο για εντολές ή διαδρομές που ταιριάζουν. Οι κανόνες αποκλεισμού υπερισχύουν.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Δεν υπάρχουν ακόμη κανόνες. Επιλέξτε «Πάντα να επιτρέπεται» σε ένα αίτημα για να προσθέσετε.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Το γρήγορο μοντέλο δεν ήταν βέβαιο ότι αυτό είναι ασφαλές.';
+
+  @override
+  String get dictate => 'Υπαγόρευση';
+
+  @override
+  String get effortLow => 'Χαμηλή';
+
+  @override
+  String get effortMedium => 'Μέτρια';
+
+  @override
+  String get effortHigh => 'Υψηλή';
+
+  @override
+  String get reasoningEffort => 'Προσπάθεια σκέψης';
+
+  @override
+  String get logins => 'Συνδέσεις';
+
+  @override
+  String get passwordManagers => 'Διαχειριστές κωδικών';
+
+  @override
+  String get savedLoginAdd => 'Προσθήκη σύνδεσης';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Αφήστε κενό για να κρατήσετε τον αποθηκευμένο κωδικό.';
+
+  @override
+  String get savedLoginName => 'Όνομα (προαιρετικό)';
+
+  @override
+  String get savedLoginSite => 'Ιστότοπος';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Οι πράκτορές σας μπορούν να συνδέονται σε αυτόν τον ιστότοπο χωρίς να βλέπουν ποτέ τον κωδικό.';
+
+  @override
+  String get savedLogins => 'Αποθηκευμένες συνδέσεις';
+
+  @override
+  String get savedLoginsEmpty => 'Δεν υπάρχουν ακόμη αποθηκευμένες συνδέσεις.';
 }

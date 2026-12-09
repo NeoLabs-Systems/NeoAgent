@@ -1,8 +1,9 @@
-// Package securityapi serves /api/security: the owner's security mode,
-// category policies, approval decisions and the approval log.
+// Package securityapi serves /api/security: each agent's approval mode, the
+// category policies, allow/deny rules, approval decisions and the approval log.
 package securityapi
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"net/http"
@@ -14,11 +15,19 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
 
+// Agents resolves the agent a request names (its default when none).
+type Agents interface {
+	Resolve(ctx context.Context, userID int64, candidate string) (string, error)
+}
+
 // Config configures the /api/security routes.
 type Config struct {
 	DB       *dbx.DB
 	Policies *security.Policies
 	Gate     *security.Gate
+	Agents   Agents
+	// SmartReady says the agent has a fast model to run smart mode with.
+	SmartReady func(ctx context.Context, userID int64, agentID string) bool
 }
 
 // API serves /api/security/*.
@@ -33,6 +42,9 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("PUT /api/security/mode", a.auth(a.handlePutMode))
 	mux.HandleFunc("GET /api/security/policies", a.auth(a.handleGetPolicies))
 	mux.HandleFunc("PUT /api/security/policies", a.auth(a.handlePutPolicy))
+	mux.HandleFunc("GET /api/security/rules", a.auth(a.handleGetRules))
+	mux.HandleFunc("POST /api/security/rules", a.auth(a.handleAddRule))
+	mux.HandleFunc("DELETE /api/security/rules/{ruleId}", a.auth(a.handleDeleteRule))
 	mux.HandleFunc("POST /api/security/approvals/{approvalId}", a.auth(a.handleApproval))
 	mux.HandleFunc("GET /api/security/approval-log", a.auth(a.handleApprovalLog))
 }
@@ -67,21 +79,80 @@ func text(v any) string {
 	return s
 }
 
-func (a *API) handleGetMode(w http.ResponseWriter, r *http.Request, userID int64) {
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"mode": a.cfg.Policies.Mode(r.Context(), userID)})
+// agent is the agent a request names in its body or query, else the default.
+func (a *API) agent(r *http.Request, userID int64, b map[string]any) (string, error) {
+	candidate := text(b["agentId"])
+	if candidate == "" {
+		candidate = r.URL.Query().Get("agentId")
+	}
+	return a.cfg.Agents.Resolve(r.Context(), userID, candidate)
 }
 
-func (a *API) handlePutMode(w http.ResponseWriter, r *http.Request, userID int64) {
-	mode := text(body(r)["mode"])
-	if mode == "" {
-		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "mode is required"})
-		return
-	}
-	if err := a.cfg.Policies.SetMode(r.Context(), userID, mode); err != nil {
+func (a *API) modeBody(r *http.Request, userID int64, agentID string) map[string]any {
+	ctx := r.Context()
+	smart := a.cfg.SmartReady != nil && a.cfg.SmartReady(ctx, userID, agentID)
+	return map[string]any{"agentId": agentID, "mode": a.cfg.Policies.Mode(ctx, userID, agentID), "smartAvailable": smart}
+}
+
+func (a *API) handleGetMode(w http.ResponseWriter, r *http.Request, userID int64) {
+	agentID, err := a.agent(r, userID, nil)
+	if err != nil {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
 		return
 	}
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"ok": true, "mode": mode})
+	httpx.WriteJSON(w, http.StatusOK, a.modeBody(r, userID, agentID))
+}
+
+func (a *API) handlePutMode(w http.ResponseWriter, r *http.Request, userID int64) {
+	b := body(r)
+	agentID, err := a.agent(r, userID, b)
+	if err == nil {
+		err = a.cfg.Policies.SetMode(r.Context(), userID, agentID, text(b["mode"]))
+	}
+	if err != nil {
+		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, a.modeBody(r, userID, agentID))
+}
+
+func (a *API) handleGetRules(w http.ResponseWriter, r *http.Request, userID int64) {
+	rules, err := a.cfg.Policies.Rules().List(r.Context(), userID)
+	if err != nil {
+		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Something went wrong. Please try again."})
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"rules": rules})
+}
+
+// handleAddRule stores a rule; agentId "" makes it hold for every agent.
+func (a *API) handleAddRule(w http.ResponseWriter, r *http.Request, userID int64) {
+	b := body(r)
+	rule := security.Rule{AgentID: text(b["agentId"]), Effect: text(b["effect"]), Tool: text(b["tool"]), Pattern: text(b["pattern"])}
+	if rule.AgentID != "" {
+		if id, err := a.cfg.Agents.Resolve(r.Context(), userID, rule.AgentID); err != nil || id != rule.AgentID {
+			httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Unknown agent"})
+			return
+		}
+	}
+	saved, err := a.cfg.Policies.Rules().Add(r.Context(), userID, rule)
+	if err != nil {
+		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": err.Error()})
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"rule": saved})
+}
+
+func (a *API) handleDeleteRule(w http.ResponseWriter, r *http.Request, userID int64) {
+	ok, err := a.cfg.Policies.Rules().Delete(r.Context(), userID, r.PathValue("ruleId"))
+	switch {
+	case err != nil:
+		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Something went wrong. Please try again."})
+	case !ok:
+		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Rule not found"})
+	default:
+		httpx.WriteJSON(w, http.StatusOK, map[string]any{"ok": true})
+	}
 }
 
 // orderedPolicies keeps the category order of the Node server's object.
@@ -104,7 +175,6 @@ func (a *API) handleGetPolicies(w http.ResponseWriter, r *http.Request, userID i
 	ctx := r.Context()
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{
 		"policies":        orderedPolicies(a.cfg.Policies.All(ctx, userID)),
-		"mode":            a.cfg.Policies.Mode(ctx, userID),
 		"categories":      security.Categories,
 		"lockedByManager": security.ManagerLocks(ctx, a.cfg.DB, userID),
 	})
@@ -142,7 +212,11 @@ func (a *API) handleApproval(w http.ResponseWriter, r *http.Request, userID int6
 		scope = "once"
 	}
 	ctx := r.Context()
-	if a.cfg.Gate.Decide(ctx, id, userID, decision, scope) == nil {
+	d := security.Decision{ID: id, UserID: userID, Decision: decision, Scope: scope, AllAgents: b["allAgents"] == true}
+	if pattern, ok := b["pattern"].(string); ok {
+		d.Pattern = &pattern
+	}
+	if a.cfg.Gate.Decide(ctx, d) == nil {
 		expired := map[string]any{"error": "Approval expired because the run was interrupted or the server restarted."}
 		if status := a.cfg.Gate.StoredStatus(ctx, id, userID); status == "expired" || status == "timeout" {
 			httpx.WriteJSON(w, http.StatusGone, expired)
@@ -177,7 +251,7 @@ func (a *API) handleApprovalLog(w http.ResponseWriter, r *http.Request, userID i
 	limit := min(number(q.Get("limit"), 50), 200)
 	offset := number(q.Get("offset"), 0)
 	ctx := r.Context()
-	rows, err := a.cfg.DB.R.QueryContext(ctx, `SELECT id, run_id, tool_name, tool_args_json, decision, scope, decided_at FROM tool_approval_log
+	rows, err := a.cfg.DB.R.QueryContext(ctx, `SELECT id, run_id, tool_name, tool_args_json, decision, scope, decided_by, decided_at FROM tool_approval_log
 		WHERE user_id = ? ORDER BY decided_at DESC LIMIT ? OFFSET ?`, userID, limit, offset)
 	if err != nil {
 		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Something went wrong. Please try again."})
@@ -186,12 +260,13 @@ func (a *API) handleApprovalLog(w http.ResponseWriter, r *http.Request, userID i
 	defer rows.Close()
 	log := []map[string]any{}
 	for rows.Next() {
-		var id, run, tool, decision, scope string
+		var id, run, tool, decision, scope, by string
 		var args, decided *string
-		if rows.Scan(&id, &run, &tool, &args, &decision, &scope, &decided) != nil {
+		if rows.Scan(&id, &run, &tool, &args, &decision, &scope, &by, &decided) != nil {
 			continue
 		}
-		log = append(log, map[string]any{"id": id, "run_id": run, "tool_name": tool, "tool_args_json": args, "decision": decision, "scope": scope, "decided_at": decided})
+		log = append(log, map[string]any{"id": id, "run_id": run, "tool_name": tool, "tool_args_json": args, "decision": decision, "scope": scope,
+			"decided_by": by, "decided_at": decided})
 	}
 	var total int
 	_ = a.cfg.DB.R.QueryRowContext(ctx, `SELECT COUNT(*) FROM tool_approval_log WHERE user_id = ?`, userID).Scan(&total)

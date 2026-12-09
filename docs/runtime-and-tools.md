@@ -153,11 +153,12 @@ The tools a run codes with work through the workspace service and `executeCliCom
 | Setting | Values | Stored in |
 |---|---|---|
 | Category policy | `allow`, `deny`, `require_approval` | `tool_policies` |
-| Security mode | `default`, `allow_all`, `always_ask` | `tool_security_mode` user setting, or `NEOAGENT_TOOL_SECURITY_MODE` for the process |
+| Approval mode | `manual`, `smart`, `off` | `approval_mode` agent setting, or `NEOAGENT_TOOL_SECURITY_MODE` for the process |
+| Allow / deny rule | tool, optional command or path pattern, one agent or all | `approval_rules` |
 
 The approval gate also asks when `services/security/trust_policy.js` flags a call:
 
-- **Audience review.** Someone other than the owner is steering the run; applies even in `allow_all`.
+- **Audience review.** Someone other than the owner is steering the run; applies even in `off` mode.
 - **Taint review.** The run read outside content, and the call would reach a new recipient or host, persist an instruction, or send a credential.
 
 - **Delivery.** Approvals arrive as `tool:approval_required` and resolve as `tool:approval_resolved`. A run that came from a chat also asks there; the first answer from either place decides.
@@ -186,7 +187,7 @@ Typed answers also work where the approval has buttons or a poll, by word (numbe
 ## Credential broker
 
 - **Tools.** `credential_fill_browser`, `credential_submit_browser`, `credential_cancel_browser`, `credential_http_request`.
-- **Source.** Bitwarden items bound to an HTTPS origin and path prefix (`credential_bindings`).
+- **Source.** Bitwarden items bound to an HTTPS origin and path prefix (`credential_bindings`), or website logins saved in NeoAgent under Tools › Logins (`saved_logins`, sealed, one origin each, browser fill only). Without a `binding_id`, the fill uses the one credential saved for the page.
 - **Secrecy.** The model handles an opaque fill ID or the HTTP response, never the secret; each use is logged in `credential_usage_audit`.
 
 :::warning No destination-level egress filtering

@@ -255,10 +255,10 @@ type Integrations interface {
 
 // Credentials is the credential broker.
 type Credentials interface {
-	FillBrowser(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error)
-	SubmitProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error)
-	CancelProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error)
-	HTTPRequest(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error)
+	FillBrowser(ctx context.Context, run *Run, args dyn.Map) (any, error)
+	SubmitProtected(ctx context.Context, run *Run, fillID any) (any, error)
+	CancelProtected(ctx context.Context, run *Run, fillID any) (any, error)
+	HTTPRequest(ctx context.Context, run *Run, args dyn.Map) (any, error)
 }
 
 // FileRequest addresses a file in a computer's workspace.

@@ -525,10 +525,6 @@ class AppL10nEn extends AppL10n {
   String get allTime => 'All time';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'All tools are allowed — the agent can use any capability without asking. ';
-
-  @override
   String get allow => 'Allow';
 
   @override
@@ -584,13 +580,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get alwaysAllow => 'Always allow';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Always allow\" saves the policy permanently — you can change it in Settings.';
-
-  @override
-  String get alwaysAsk => 'Always ask';
 
   @override
   String get alwaysEngage => 'Always engage';
@@ -2745,9 +2734,6 @@ class AppL10nEn extends AppL10n {
   String get defaultRateLimitsSaved => 'Default rate limits saved.';
 
   @override
-  String get defaultRecommended => 'Default (recommended)';
-
-  @override
   String get defaultRouting => 'Default Routing';
 
   @override
@@ -3243,14 +3229,6 @@ class AppL10nEn extends AppL10n {
   String get everyRunOnThisServerAll => 'Every run on this server, all time.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Every sensitive tool requires approval, every time.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Every tool runs without asking, except the ones the person ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Everyone in these groups, channels, or rooms can talk to $arg1.';
   }
@@ -3623,9 +3601,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub username that opened the issue';
-
-  @override
-  String get globalSecurityMode => 'Global security mode';
 
   @override
   String get gmailMessageReceived => 'Gmail Message Received';
@@ -5035,10 +5010,6 @@ class AppL10nEn extends AppL10n {
       'No AI provider is configured, so chat and messaging ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'No approval prompts — agent runs without interruption.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'No $arg1 release asset matched this platform.';
   }
@@ -6126,10 +6097,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Refuse to send unless the connection upgrades to TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'regardless of per-category settings below.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7466,10 +7433,6 @@ class AppL10nEn extends AppL10n {
       'The agent reads times you mention, and runs scheduled routines, in this time zone.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'The agent will ask before every sensitive tool, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'The agent will ignore this skill.';
 
   @override
@@ -8431,9 +8394,6 @@ class AppL10nEn extends AppL10n {
   String get useOrDoTheSameFor => 'use, or do the same for your teammates.';
 
   @override
-  String get usePerCategorySettingsBelow => 'Use per-category settings below.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Use Settings default ($arg1)';
   }
@@ -8739,10 +8699,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'who manages this account turned off: ';
-
-  @override
   String get whoManagesWhom => 'Who manages whom';
 
   @override
@@ -8970,10 +8926,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get readyToSignIn => 'Ready to sign in';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Switch to \"Default\" or \"Always ask\" to re-enable approval checks.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13601,4 +13553,120 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automated';
+
+  @override
+  String get approvalMode => 'Approvals';
+
+  @override
+  String get approvalModeDescription =>
+      'How each agent asks before sensitive tools run.';
+
+  @override
+  String get approvalModeManual => 'Ask me';
+
+  @override
+  String get approvalModeSmart => 'Smart';
+
+  @override
+  String get approvalModeOff => 'Off';
+
+  @override
+  String get approvalModeManualHint => 'You approve every sensitive action.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'A fast model approves the clearly safe ones; you decide the rest.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Runs without asking, except for protected files and risky targets.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Needs a fast model under Settings › Models.';
+
+  @override
+  String get approvalProtectedFile =>
+      'This touches a protected file, such as keys or credentials.';
+
+  @override
+  String get approvalRuleAdd => 'Add rule';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Allow $tool from now on';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Every agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Every call';
+
+  @override
+  String get approvalRulePattern => 'Command or path pattern';
+
+  @override
+  String get approvalRuleSave => 'Save rule';
+
+  @override
+  String get approvalRuleTool => 'Tool';
+
+  @override
+  String get approvalRules => 'Rules';
+
+  @override
+  String get approvalRulesDescription =>
+      'Allow or block a tool for matching commands or paths. Block rules win.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'No rules yet. Choose “Always allow” on a request to add one.';
+
+  @override
+  String get approvalSmartUnsure => 'The fast model wasn’t sure this is safe.';
+
+  @override
+  String get dictate => 'Dictate';
+
+  @override
+  String get effortLow => 'Low';
+
+  @override
+  String get effortMedium => 'Medium';
+
+  @override
+  String get effortHigh => 'High';
+
+  @override
+  String get reasoningEffort => 'Thinking effort';
+
+  @override
+  String get logins => 'Logins';
+
+  @override
+  String get passwordManagers => 'Password managers';
+
+  @override
+  String get savedLoginAdd => 'Add login';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Leave empty to keep the saved password.';
+
+  @override
+  String get savedLoginName => 'Name (optional)';
+
+  @override
+  String get savedLoginSite => 'Website';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Your agents can sign in to this site without ever seeing the password.';
+
+  @override
+  String get savedLogins => 'Saved logins';
+
+  @override
+  String get savedLoginsEmpty => 'No saved logins yet.';
 }

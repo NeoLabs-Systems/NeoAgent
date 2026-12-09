@@ -74,9 +74,13 @@ type Broker struct {
 type protectedFill struct {
 	userID    int64
 	agentID   string
-	bindingID string
+	ref       credentialRef
 	expiresAt time.Time
 }
+
+// credentialRef names the credential a use was of, for the audit: a vault
+// binding or a saved login.
+type credentialRef struct{ binding, login string }
 
 // New builds the broker.
 func New(cfg Config) *Broker {
@@ -727,13 +731,13 @@ func deref(s *string) string {
 	return *s
 }
 
-// RunContext says which run a use belongs to.
-type RunContext struct{ RunID string }
+// RunContext says which run a use belongs to and which computer it drives.
+type RunContext struct{ RunID, DeviceTarget string }
 
 // codedError is an error with a machine code, such as the vault's.
 type codedError interface{ ErrorCode() string }
 
-func (b *Broker) audit(ctx context.Context, sc scope, bindingID, operation, target, outcome string, cause error, runID string) error {
+func (b *Broker) audit(ctx context.Context, sc scope, ref credentialRef, operation, target, outcome string, cause error, runID string) error {
 	var code any
 	var coded codedError
 	if errors.As(cause, &coded) && coded.ErrorCode() != "" {
@@ -741,8 +745,8 @@ func (b *Broker) audit(ctx context.Context, sc scope, bindingID, operation, targ
 	}
 	// A cancelled request still leaves its trace.
 	_, err := b.db.W.ExecContext(context.WithoutCancel(ctx), `INSERT INTO credential_usage_audit (
-		id, user_id, agent_id, run_id, binding_id, operation, target, outcome, error_code
-	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		newUUID(), sc.userID, sc.agentID, nilIfEmpty(runID), nilIfEmpty(bindingID), operation, nilIfEmpty(target), outcome, code)
+		id, user_id, agent_id, run_id, binding_id, saved_login_id, operation, target, outcome, error_code
+	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		newUUID(), sc.userID, sc.agentID, nilIfEmpty(runID), nilIfEmpty(ref.binding), nilIfEmpty(ref.login), operation, nilIfEmpty(target), outcome, code)
 	return err
 }

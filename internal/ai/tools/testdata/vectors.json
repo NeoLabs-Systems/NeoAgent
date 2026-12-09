@@ -543,12 +543,12 @@
    "name": "credential_fill_browser",
    "withDescriptions": {
     "access": "write",
-    "description": "Fill a configured credential binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
+    "description": "Fill a saved website login or a Bitwarden browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
     "name": "credential_fill_browser",
     "parameters": {
      "properties": {
       "binding_id": {
-       "description": "Opaque browser credential binding ID from the Bitwarden integration summary.",
+       "description": "Opaque ID of a saved login or Bitwarden browser binding. Omit it to use the one credential saved for the current page's origin.",
        "type": "string"
       },
       "password_selector": {
@@ -569,9 +569,6 @@
        "type": "string"
       }
      },
-     "required": [
-      "binding_id"
-     ],
      "type": "object"
     }
    },
@@ -598,9 +595,6 @@
        "type": "string"
       }
      },
-     "required": [
-      "binding_id"
-     ],
      "type": "object"
     }
    }
@@ -7773,13 +7767,13 @@
     "resultShape": null,
     "fileArgs": [],
     "name": "credential_fill_browser",
-    "description": "Fill a configured credential binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
+    "description": "Fill a saved website login or a Bitwarden browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
     "parameters": {
      "type": "object",
      "properties": {
       "binding_id": {
        "type": "string",
-       "description": "Opaque browser credential binding ID from the Bitwarden integration summary."
+       "description": "Opaque ID of a saved login or Bitwarden browser binding. Omit it to use the one credential saved for the current page's origin."
       },
       "stage": {
        "type": "string",
@@ -7798,10 +7792,7 @@
        "type": "string",
        "description": "CSS selector for the password input. Required for both or password stage."
       }
-     },
-     "required": [
-      "binding_id"
-     ]
+     }
     },
     "known": true
    },

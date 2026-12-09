@@ -177,7 +177,7 @@ func (c *chatApprovals) decide(entry *chatPrompt, choiceID string, actor messagi
 	if option == nil || !c.mayDecide(entry, actor, content) {
 		return false
 	}
-	return c.gate.Decide(context.Background(), entry.approvalID, entry.userID, option.Decision, option.Scope) != nil
+	return c.gate.Decide(context.Background(), security.Decision{ID: entry.approvalID, UserID: entry.userID, Decision: option.Decision, Scope: option.Scope}) != nil
 }
 
 func (c *chatApprovals) find(userID int64, agentID, platform, chatID string, match func(*chatPrompt) bool) *chatPrompt {

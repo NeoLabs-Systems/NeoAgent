@@ -268,6 +268,11 @@ class NeoAgentController extends ChangeNotifier {
   /// The account's "agent_creation" tool policy: whether agents may set up new
   /// agents ('deny', 'require_approval' or 'allow').
   String agentCreationPolicy = 'require_approval';
+
+  /// The selected agent's approval mode ('manual', 'smart' or 'off') and
+  /// whether it has a fast model to run smart mode with.
+  String approvalMode = 'manual';
+  bool smartApprovalAvailable = false;
   String? selectedAgentId;
   List<ModelMeta> supportedModels = const <ModelMeta>[];
 
@@ -2207,6 +2212,8 @@ class NeoAgentController extends ChangeNotifier {
     agentProfiles = const <AgentProfile>[];
     agentTasks = const <AgentTask>[];
     agentCreationPolicy = 'require_approval';
+    approvalMode = 'manual';
+    smartApprovalAvailable = false;
     selectedAgentId = null;
     unawaited(_persistSelectedAgentId(null));
     supportedModels = const <ModelMeta>[];
@@ -2710,6 +2717,43 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  void _applyApprovalMode(Map<String, dynamic> response) {
+    final mode = response['mode']?.toString() ?? '';
+    if (_approvalModes.contains(mode)) approvalMode = mode;
+    smartApprovalAvailable = response['smartAvailable'] == true;
+  }
+
+  static const List<String> _approvalModes = <String>['manual', 'smart', 'off'];
+
+  /// Sets an agent's approval mode, the selected agent's when [agentId] is
+  /// null. Returns the stored mode; throws when the server refuses.
+  Future<String> setApprovalMode(String mode, {String? agentId}) async {
+    final forSelected = agentId == null || agentId == selectedAgentId;
+    final previous = approvalMode;
+    if (forSelected) {
+      approvalMode = mode;
+      notifyListeners();
+    }
+    try {
+      final response = await _backendClient.saveApprovalMode(
+        backendUrl,
+        mode,
+        agentId: agentId ?? _scopedAgentId,
+      );
+      if (forSelected) {
+        _applyApprovalMode(response);
+        notifyListeners();
+      }
+      return response['mode']?.toString() ?? mode;
+    } catch (_) {
+      if (forSelected) {
+        approvalMode = previous;
+        notifyListeners();
+      }
+      rethrow;
+    }
+  }
+
   Future<void> makeAgentDefault(String id) async {
     try {
       await _backendClient.setDefaultAgentProfile(backendUrl, id);
@@ -3194,6 +3238,14 @@ class NeoAgentController extends ChangeNotifier {
         _backendClient.fetchSystemOneModels(backendUrl, agentId: agentId),
         const <String, dynamic>{'models': <dynamic>[]},
       );
+      final approvalModeFuture = _softRefreshLoad<Map<String, dynamic>>(
+        'approval_mode',
+        _backendClient.fetchApprovalMode(backendUrl, agentId: agentId),
+        <String, dynamic>{
+          'mode': approvalMode,
+          'smartAvailable': smartApprovalAvailable,
+        },
+      );
       final settingsMutationId = _settingsMutationId;
       final settingsWriteWasPending = _pendingSettingsWrites > 0;
       final settingsFuture = _softRefreshLoad<Map<String, dynamic>>(
@@ -3327,6 +3379,7 @@ class NeoAgentController extends ChangeNotifier {
       final modelsResponse = await modelsFuture;
       final providersResponse = await providersFuture;
       final systemOneModelsResponse = await systemOneModelsFuture;
+      final approvalModeResponse = await approvalModeFuture;
       final settingsResponse = await settingsFuture;
       final behaviorResponse = await behaviorFuture;
       final runsResponse = await runsFuture;
@@ -3365,6 +3418,7 @@ class NeoAgentController extends ChangeNotifier {
         systemOneModelsResponse['models'],
         ModelMeta.fromJson,
       );
+      _applyApprovalMode(approvalModeResponse);
 
       aiProviders = _decodeModelList(
         'ai_providers',

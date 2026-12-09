@@ -540,10 +540,6 @@ class AppL10nIt extends AppL10n {
   String get allTime => 'Tutto il tempo';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Tutti gli strumenti sono consentiti: l\'agente può utilizzare qualsiasi funzionalità senza chiedere. ';
-
-  @override
   String get allow => 'Consenti';
 
   @override
@@ -599,13 +595,6 @@ class AppL10nIt extends AppL10n {
 
   @override
   String get alwaysAllow => 'Consenti sempre';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Consenti sempre\" salva la policy in modo permanente: puoi modificarla in Impostazioni.';
-
-  @override
-  String get alwaysAsk => 'Chiedi sempre';
 
   @override
   String get alwaysEngage => 'Impegnarsi sempre';
@@ -2788,9 +2777,6 @@ class AppL10nIt extends AppL10n {
   String get defaultRateLimitsSaved => 'Limiti di tariffa predefiniti salvati.';
 
   @override
-  String get defaultRecommended => 'Predefinito (consigliato)';
-
-  @override
   String get defaultRouting => 'Itinerario predefinito';
 
   @override
@@ -3297,14 +3283,6 @@ class AppL10nIt extends AppL10n {
       'Ogni esecuzione su questo server, sempre.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Ogni strumento sensibile richiede sempre l\'approvazione.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Tutti gli strumenti vengono eseguiti senza chiedere nulla, tranne quelli della persona ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Tutti in questi gruppi, canali o stanze possono parlare con $arg1.';
   }
@@ -3678,9 +3656,6 @@ class AppL10nIt extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Nome utente GitHub che ha aperto il problema';
-
-  @override
-  String get globalSecurityMode => 'Modalità di sicurezza globale';
 
   @override
   String get gmailMessageReceived => 'Messaggio Gmail ricevuto';
@@ -5109,10 +5084,6 @@ class AppL10nIt extends AppL10n {
       'Nessun provider AI è configurato, quindi chat e messaggistica ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Nessuna richiesta di approvazione: l\'agente viene eseguito senza interruzioni.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Nessuna risorsa di rilascio $arg1 corrispondeva a questa piattaforma.';
   }
@@ -6216,10 +6187,6 @@ class AppL10nIt extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Rifiuta di inviare a meno che la connessione non venga aggiornata a TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'indipendentemente dalle impostazioni per categoria riportate di seguito.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7571,10 +7538,6 @@ class AppL10nIt extends AppL10n {
       'L\'agente legge gli orari menzionati ed esegue le routine pianificate in questo fuso orario.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'L\'agente chiederà prima di ogni strumento sensibile, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'L\'agente ignorerà questa abilità.';
 
@@ -8548,10 +8511,6 @@ class AppL10nIt extends AppL10n {
       'usa o fai lo stesso per i tuoi compagni di squadra.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Utilizza le impostazioni per categoria riportate di seguito.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Utilizza impostazioni predefinite ($arg1)';
   }
@@ -8859,10 +8818,6 @@ class AppL10nIt extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'chi gestisce questo account disattivato: ';
-
-  @override
   String get whoManagesWhom => 'Chi gestisce chi';
 
   @override
@@ -9093,10 +9048,6 @@ class AppL10nIt extends AppL10n {
 
   @override
   String get readyToSignIn => 'Pronto per accedere';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Passa a \"Predefinito\" o \"Chiedi sempre\" per riattivare i controlli di approvazione.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13743,4 +13694,121 @@ class AppL10nIt extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatiche';
+
+  @override
+  String get approvalMode => 'Approvazioni';
+
+  @override
+  String get approvalModeDescription =>
+      'Come ogni agente chiede prima di usare strumenti sensibili.';
+
+  @override
+  String get approvalModeManual => 'Chiedimelo';
+
+  @override
+  String get approvalModeSmart => 'Smart';
+
+  @override
+  String get approvalModeOff => 'Disattivato';
+
+  @override
+  String get approvalModeManualHint => 'Approvi ogni azione sensibile.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Un modello veloce approva ciò che è chiaramente sicuro; tu decidi il resto.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Procede senza chiedere, tranne per file protetti e destinazioni rischiose.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Richiede un modello veloce in Impostazioni › Modelli.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Riguarda un file protetto, come chiavi o credenziali.';
+
+  @override
+  String get approvalRuleAdd => 'Aggiungi regola';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Consenti $tool d’ora in poi';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Tutti gli agenti';
+
+  @override
+  String get approvalRuleEveryCall => 'Ogni chiamata';
+
+  @override
+  String get approvalRulePattern => 'Schema di comando o percorso';
+
+  @override
+  String get approvalRuleSave => 'Salva regola';
+
+  @override
+  String get approvalRuleTool => 'Strumento';
+
+  @override
+  String get approvalRules => 'Regole';
+
+  @override
+  String get approvalRulesDescription =>
+      'Consenti o blocca uno strumento per comandi o percorsi corrispondenti. Le regole di blocco prevalgono.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Ancora nessuna regola. Scegli «Consenti sempre» su una richiesta per aggiungerne una.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Il modello veloce non era sicuro che fosse innocuo.';
+
+  @override
+  String get dictate => 'Detta';
+
+  @override
+  String get effortLow => 'Basso';
+
+  @override
+  String get effortMedium => 'Medio';
+
+  @override
+  String get effortHigh => 'Alto';
+
+  @override
+  String get reasoningEffort => 'Impegno di ragionamento';
+
+  @override
+  String get logins => 'Accessi';
+
+  @override
+  String get passwordManagers => 'Gestori di password';
+
+  @override
+  String get savedLoginAdd => 'Aggiungi accesso';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Lascia vuoto per mantenere la password salvata.';
+
+  @override
+  String get savedLoginName => 'Nome (facoltativo)';
+
+  @override
+  String get savedLoginSite => 'Sito web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'I tuoi agenti possono accedere a questo sito senza mai vedere la password.';
+
+  @override
+  String get savedLogins => 'Accessi salvati';
+
+  @override
+  String get savedLoginsEmpty => 'Ancora nessun accesso salvato.';
 }

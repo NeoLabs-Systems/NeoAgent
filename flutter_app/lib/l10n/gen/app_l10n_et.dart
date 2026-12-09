@@ -528,10 +528,6 @@ class AppL10nEt extends AppL10n {
   String get allTime => 'Kogu aeg';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Kõik tööriistad on lubatud — agent võib ilma küsimata kasutada mis tahes võimalusi. ';
-
-  @override
   String get allow => 'Luba';
 
   @override
@@ -586,13 +582,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get alwaysAllow => 'Lubage alati';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '„Alati luba” salvestab reegli jäädavalt – saate seda seadetes muuta.';
-
-  @override
-  String get alwaysAsk => 'Küsi alati';
 
   @override
   String get alwaysEngage => 'Alati kaasata';
@@ -2769,9 +2758,6 @@ class AppL10nEt extends AppL10n {
       'Vaikimisi kiiruspiirangud on salvestatud.';
 
   @override
-  String get defaultRecommended => 'Vaikimisi (soovitatav)';
-
-  @override
   String get defaultRouting => 'Vaikemarsruutimine';
 
   @override
@@ -3271,14 +3257,6 @@ class AppL10nEt extends AppL10n {
   String get everyRunOnThisServerAll => 'Iga kord selles serveris, kogu aeg.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Iga tundlik tööriist nõuab iga kord heakskiitu.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Iga tööriist töötab ilma küsimata, välja arvatud need, mida inimene ise kasutab ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Kõik nendes rühmades, kanalites või ruumides saavad $arg1-ga rääkida.';
   }
@@ -3651,9 +3629,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHubi kasutajanimi, mis probleemi avas';
-
-  @override
-  String get globalSecurityMode => 'Globaalne turvarežiim';
 
   @override
   String get gmailMessageReceived => 'Gmaili sõnum vastu võetud';
@@ -5067,10 +5042,6 @@ class AppL10nEt extends AppL10n {
       'Ükski AI pakkuja pole konfigureeritud, seega vestelge ja sõnumside ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Kinnitusviipasid pole – agent töötab katkestusteta.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Sellele platvormile ei vastanud ükski $arg1 väljalaskevara.';
   }
@@ -6166,10 +6137,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Keelduge saatmisest, välja arvatud juhul, kui ühendus läheb üle TLS-ile.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'sõltumata allolevatest kategooriate sätetest.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7513,10 +7480,6 @@ class AppL10nEt extends AppL10n {
       'Agent loeb teie mainitud aegu ja käivitab selles ajavööndis ajastatud rutiine.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agent küsib enne iga tundlikku tööriista, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'Agent ignoreerib seda oskust.';
 
   @override
@@ -8478,10 +8441,6 @@ class AppL10nEt extends AppL10n {
       'kasutada või teha sama oma meeskonnakaaslaste jaoks.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Kasutage allolevaid kategooriapõhiseid seadeid.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Kasuta vaikeseadeid ($arg1)';
   }
@@ -8788,10 +8747,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kes seda kontot haldab, on välja lülitatud: ';
-
-  @override
   String get whoManagesWhom => 'Kes keda juhib';
 
   @override
@@ -9021,10 +8976,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get readyToSignIn => 'Sisselogimiseks valmis';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Kinnituskontrolli uuesti lubamiseks lülitage valikule „Vaikimisi” või „Küsi alati”.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13633,4 +13584,121 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automaatsed';
+
+  @override
+  String get approvalMode => 'Kinnitused';
+
+  @override
+  String get approvalModeDescription =>
+      'Kuidas iga agent küsib enne tundlike tööriistade käivitamist.';
+
+  @override
+  String get approvalModeManual => 'Küsi minult';
+
+  @override
+  String get approvalModeSmart => 'Nutikas';
+
+  @override
+  String get approvalModeOff => 'Väljas';
+
+  @override
+  String get approvalModeManualHint => 'Kinnitad iga tundliku toimingu ise.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Kiire mudel kinnitab selgelt ohutud; ülejäänu otsustad sina.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Töötab küsimata, välja arvatud kaitstud failid ja riskantsed sihtmärgid.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Vajab kiiret mudelit jaotises Seaded › Mudelid.';
+
+  @override
+  String get approvalProtectedFile =>
+      'See puudutab kaitstud faili, näiteks võtmeid või mandaate.';
+
+  @override
+  String get approvalRuleAdd => 'Lisa reegel';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Luba $tool edaspidi';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Iga agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Iga kutse';
+
+  @override
+  String get approvalRulePattern => 'Käsu- või teemuster';
+
+  @override
+  String get approvalRuleSave => 'Salvesta reegel';
+
+  @override
+  String get approvalRuleTool => 'Tööriist';
+
+  @override
+  String get approvalRules => 'Reeglid';
+
+  @override
+  String get approvalRulesDescription =>
+      'Luba või blokeeri tööriist sobivate käskude või teede jaoks. Blokeerimisreeglid on ülimuslikud.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Reegleid veel pole. Vali päringul „Lubage alati“, et üks lisada.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Kiire mudel polnud kindel, et see on ohutu.';
+
+  @override
+  String get dictate => 'Dikteeri';
+
+  @override
+  String get effortLow => 'Madal';
+
+  @override
+  String get effortMedium => 'Keskmine';
+
+  @override
+  String get effortHigh => 'Kõrge';
+
+  @override
+  String get reasoningEffort => 'Mõtlemise pingutus';
+
+  @override
+  String get logins => 'Sisselogimised';
+
+  @override
+  String get passwordManagers => 'Paroolihaldurid';
+
+  @override
+  String get savedLoginAdd => 'Lisa sisselogimine';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Jäta tühjaks, et salvestatud parool alles jääks.';
+
+  @override
+  String get savedLoginName => 'Nimi (valikuline)';
+
+  @override
+  String get savedLoginSite => 'Veebisait';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Sinu agendid saavad sellele saidile sisse logida parooli kunagi nägemata.';
+
+  @override
+  String get savedLogins => 'Salvestatud sisselogimised';
+
+  @override
+  String get savedLoginsEmpty => 'Salvestatud sisselogimisi veel pole.';
 }

@@ -66,7 +66,7 @@ Shared building blocks (sessions, sign-in, sealed secrets, rate limits, SSRF-saf
 | MCP client | `mcpserver` | Remote MCP server connections and their tools |
 | Skills | `skills`, `skilllearning` | Skills from `agent-data/skills`, skills learned from runs |
 | Security | `security`, `securityapi` | Tool permissions and approval prompts |
-| Credential broker | `credentials` | Bitwarden-backed credential use |
+| Credential broker | `credentials` | Credential use from Bitwarden and saved website logins |
 | Voice | `voice` | Live voice sessions |
 | Wearable | `wearable` | Wearable sessions and firmware updates |
 | Teach Mode | `teach` | Teach Mode recordings |

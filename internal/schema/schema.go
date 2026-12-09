@@ -182,6 +182,51 @@ func Steps() []dbx.Step {
 			CREATE INDEX idx_room_messages_room ON room_messages(room_id, id)`)
 			return err
 		},
+		// 13: approvals per agent. The account-wide tool_security_mode becomes
+		// each agent's approval_mode (default → manual, allow_all → off,
+		// always_ask → manual with every allowed category asking again), allow
+		// and deny rules narrow a tool to a command or path, and the approval
+		// log says whether the owner or the fast model answered.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE approval_rules (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT REFERENCES agents(id) ON DELETE CASCADE,
+				effect TEXT NOT NULL CHECK(effect IN ('allow', 'deny')),
+				tool_name TEXT NOT NULL,
+				pattern TEXT NOT NULL DEFAULT '',
+				created_at TEXT DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_approval_rules_tool ON approval_rules(user_id, tool_name);
+			ALTER TABLE tool_approval_log ADD COLUMN decided_by TEXT NOT NULL DEFAULT 'owner';
+			UPDATE tool_policies SET policy = 'require_approval', updated_at = datetime('now')
+				WHERE policy IN ('allow', 'allow_always') AND user_id IN (SELECT user_id FROM user_settings WHERE key = 'tool_security_mode' AND value IN ('always_ask', '"always_ask"'));
+			INSERT INTO agent_settings (user_id, agent_id, key, value)
+				SELECT a.user_id, a.id, 'approval_mode', CASE WHEN s.value IN ('allow_all', '"allow_all"') THEN '"off"' ELSE '"manual"' END
+				FROM agents a JOIN user_settings s ON s.user_id = a.user_id AND s.key = 'tool_security_mode'
+				WHERE true
+				ON CONFLICT(user_id, agent_id, key) DO NOTHING;
+			DELETE FROM user_settings WHERE key = 'tool_security_mode'`)
+			return err
+		},
+		// 14: website logins kept in NeoAgent itself, sealed, one HTTPS origin
+		// each; the credential audit names which one a fill used.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE saved_logins (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				label TEXT NOT NULL,
+				origin TEXT NOT NULL,
+				username_encrypted TEXT NOT NULL,
+				password_encrypted TEXT NOT NULL,
+				created_at TEXT DEFAULT (datetime('now')),
+				updated_at TEXT DEFAULT (datetime('now')),
+				last_used_at TEXT
+			);
+			CREATE INDEX idx_saved_logins_user ON saved_logins(user_id, origin);
+			ALTER TABLE credential_usage_audit ADD COLUMN saved_login_id TEXT REFERENCES saved_logins(id) ON DELETE SET NULL`)
+			return err
+		},
 	)
 }
 

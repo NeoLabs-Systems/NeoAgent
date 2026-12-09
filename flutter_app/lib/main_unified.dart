@@ -2,8 +2,9 @@ part of 'main.dart';
 
 /// The kinds of tool on the Tools page, one tab each. skills.sh lives inside
 /// the Skills tab, next to the skills already installed; remote agents are
-/// other agents (A2A) yours can hand work to.
-enum _ToolsSegment { integrations, skills, mcp, remoteAgents }
+/// other agents (A2A) yours can hand work to; logins are the website logins
+/// and password managers the agent signs in with.
+enum _ToolsSegment { integrations, skills, mcp, remoteAgents, logins }
 
 class ToolsPanel extends StatefulWidget {
   const ToolsPanel({super.key, required this.controller});
@@ -20,13 +21,16 @@ class _ToolsPanelState extends State<ToolsPanel> {
   late _ToolsSegment _segment;
   late AppSection _lastSection;
   late Future<void> _remoteAgentsLoad;
+  late Future<List<_SavedLogin>> _savedLogins;
   String _query = '';
+  int _savedLoginCount = 0;
 
   @override
   void initState() {
     super.initState();
     // The tab shows a failure when opened; until then it is not an error.
     _loadRemoteAgents();
+    _loadSavedLogins();
     _lastSection = widget.controller.selectedSection;
     _segment = _segmentForSection(_lastSection);
     _searchController.addListener(() {
@@ -37,6 +41,13 @@ class _ToolsPanelState extends State<ToolsPanel> {
 
   void _loadRemoteAgents() {
     _remoteAgentsLoad = widget.controller.refreshA2A()..ignore();
+  }
+
+  void _loadSavedLogins() {
+    _savedLogins = _fetchSavedLogins(widget.controller);
+    _savedLogins.then((logins) {
+      if (mounted) setState(() => _savedLoginCount = logins.length);
+    }, onError: (_) {});
   }
 
   @override
@@ -85,6 +96,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
     final items =
         widget.controller.officialIntegrations
             .where(_integrationOffered)
+            .where((item) => !_isVaultIntegration(item))
             .where(
               (item) => _matches(<String>[
                 item.label,
@@ -162,6 +174,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
                   _ToolsSegment.skills: _matchingSkillCount(),
                   _ToolsSegment.mcp: servers.length,
                   _ToolsSegment.remoteAgents: controller.a2a.agents.length,
+                  _ToolsSegment.logins: _savedLoginCount,
                 },
               ),
               const SizedBox(height: 18),
@@ -184,6 +197,12 @@ class _ToolsPanelState extends State<ToolsPanel> {
                     controller: controller,
                     load: _remoteAgentsLoad,
                     onRetry: () => setState(_loadRemoteAgents),
+                    query: _query,
+                  ),
+                  _ToolsSegment.logins => _LoginsTab(
+                    controller: controller,
+                    logins: _savedLogins,
+                    onChanged: () => setState(_loadSavedLogins),
                     query: _query,
                   ),
                 },
@@ -385,6 +404,7 @@ class _ToolsSegmentBar extends StatelessWidget {
     _ToolsSegment.skills => appStrings.skills,
     _ToolsSegment.mcp => appStrings.mcpServers,
     _ToolsSegment.remoteAgents => appStrings.remoteAgents,
+    _ToolsSegment.logins => appStrings.logins,
   };
 
   @override

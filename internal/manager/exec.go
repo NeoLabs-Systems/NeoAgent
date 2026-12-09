@@ -98,7 +98,7 @@ func (a *App) cmdExec(ctx context.Context, args []string) error {
 	// Nobody is there to answer an approval, so a headless run opts out of
 	// the approval gate explicitly or blocks on it. Only for this process.
 	if o.AllowAllTools {
-		os.Setenv("NEOAGENT_TOOL_SECURITY_MODE", "allow_all")
+		os.Setenv("NEOAGENT_TOOL_SECURITY_MODE", "off")
 	}
 	root := o.Cwd
 	if root == "" {

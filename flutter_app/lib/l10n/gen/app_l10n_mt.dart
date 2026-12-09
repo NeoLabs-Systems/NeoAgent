@@ -528,10 +528,6 @@ class AppL10nMt extends AppL10n {
   String get allTime => 'Il-ħin kollu';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'L-għodda kollha huma permessi - l-aġent jista \'juża kwalunkwe kapaċità mingħajr ma jistaqsi. ';
-
-  @override
   String get allow => 'Ħalli';
 
   @override
@@ -586,13 +582,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get alwaysAllow => 'Dejjem ħalli';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Dejjem ħalli\" ssalva l-politika b\'mod permanenti — tista\' tibdelha f\'Settings.';
-
-  @override
-  String get alwaysAsk => 'Dejjem staqsi';
 
   @override
   String get alwaysEngage => 'Dejjem ingaġġa';
@@ -2762,9 +2751,6 @@ class AppL10nMt extends AppL10n {
   String get defaultRateLimitsSaved => 'Limiti tar-rata default salvati.';
 
   @override
-  String get defaultRecommended => 'Default (rakkomandat)';
-
-  @override
   String get defaultRouting => 'Rotot Default';
 
   @override
@@ -3269,14 +3255,6 @@ class AppL10nMt extends AppL10n {
       'Kull ġirja fuq dan is-server, il-ħin kollu.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Kull għodda sensittiva teħtieġ approvazzjoni, kull darba.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Kull għodda taħdem mingħajr ma tistaqsi, ħlief dawk il-persuna ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Kulħadd f\'dawn il-gruppi, kanali, jew kmamar jista \'jitkellem ma\' $arg1.';
   }
@@ -3650,9 +3628,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'L-isem tal-utent GitHub li fetaħ il-kwistjoni';
-
-  @override
-  String get globalSecurityMode => 'Mod ta \'sigurtà globali';
 
   @override
   String get gmailMessageReceived => 'Messaġġ tal-Gmail Riċevut';
@@ -5074,10 +5049,6 @@ class AppL10nMt extends AppL10n {
       'L-ebda fornitur AI mhu kkonfigurat, għalhekk chat u messaġġi ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'L-ebda approvazzjoni ma tħeġġeġ - l-aġent jaħdem mingħajr interruzzjoni.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'L-ebda assi ta\' rilaxx $arg1 ma qabbel ma\' din il-pjattaforma.';
   }
@@ -6178,10 +6149,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Irrifjuta li tibgħat sakemm il-konnessjoni ma tittejjeb għal TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'irrispettivament mis-settings għal kull kategorija hawn taħt.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7524,10 +7491,6 @@ class AppL10nMt extends AppL10n {
       'L-aġent jaqra l-ħinijiet li ssemmi, u jmexxi rutini skedati, f\'din iż-żona tal-ħin.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'L-aġent jistaqsi qabel kull għodda sensittiva, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill => 'L-aġent se jinjora din il-ħila.';
 
   @override
@@ -8495,10 +8458,6 @@ class AppL10nMt extends AppL10n {
   String get useOrDoTheSameFor => 'uża, jew tagħmel l-istess għal sħabek.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Uża s-settings għal kull kategorija hawn taħt.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Uża Settings default ($arg1)';
   }
@@ -8806,10 +8765,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'min jamministra dan il-kont mitfi: ';
-
-  @override
   String get whoManagesWhom => 'Min jamministra lil min';
 
   @override
@@ -9039,10 +8994,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get readyToSignIn => 'Lest biex tidħol';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Aqleb għal \"Default\" jew \"Dejjem staqsi\" biex terġa \'tippermetti l-kontrolli tal-approvazzjoni.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13668,4 +13619,121 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get runKindAutomated => 'Awtomatiċi';
+
+  @override
+  String get approvalMode => 'Approvazzjonijiet';
+
+  @override
+  String get approvalModeDescription =>
+      'Kif kull aġent jistaqsi qabel ma jħaddem għodod sensittivi.';
+
+  @override
+  String get approvalModeManual => 'Staqsini';
+
+  @override
+  String get approvalModeSmart => 'Intelliġenti';
+
+  @override
+  String get approvalModeOff => 'Mitfi';
+
+  @override
+  String get approvalModeManualHint => 'Inti tapprova kull azzjoni sensittiva.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Mudell mgħaġġel japprova dak li hu ċarament sigur; il-bqija tiddeċiedi int.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Jaħdem mingħajr ma jistaqsi, ħlief għal fajls protetti u miri riskjużi.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Jeħtieġ mudell mgħaġġel taħt Settings › Mudelli.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Dan imiss fajl protett, bħal ċwievet jew kredenzjali.';
+
+  @override
+  String get approvalRuleAdd => 'Żid regola';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Ippermetti $tool minn issa \'l quddiem';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Kull aġent';
+
+  @override
+  String get approvalRuleEveryCall => 'Kull sejħa';
+
+  @override
+  String get approvalRulePattern => 'Mudell ta\' kmand jew triq';
+
+  @override
+  String get approvalRuleSave => 'Issejvja r-regola';
+
+  @override
+  String get approvalRuleTool => 'Għodda';
+
+  @override
+  String get approvalRules => 'Regoli';
+
+  @override
+  String get approvalRulesDescription =>
+      'Ippermetti jew imblokka għodda għal kmandi jew toroq li jaqblu. Ir-regoli tal-imblukkar jirbħu.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Għad m\'hemmx regoli. Agħżel “Dejjem ħalli” fuq talba biex iżżid waħda.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Il-mudell mgħaġġel ma kienx ċert li dan hu sigur.';
+
+  @override
+  String get dictate => 'Iddetta';
+
+  @override
+  String get effortLow => 'Baxx';
+
+  @override
+  String get effortMedium => 'Medju';
+
+  @override
+  String get effortHigh => 'Għoli';
+
+  @override
+  String get reasoningEffort => 'Sforz tal-ħsieb';
+
+  @override
+  String get logins => 'Logins';
+
+  @override
+  String get passwordManagers => 'Maniġers tal-passwords';
+
+  @override
+  String get savedLoginAdd => 'Żid login';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Ħallih vojt biex iżżomm il-password issejvjata.';
+
+  @override
+  String get savedLoginName => 'Isem (mhux obbligatorju)';
+
+  @override
+  String get savedLoginSite => 'Sit web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'L-aġenti tiegħek jistgħu jidħlu f\'dan is-sit mingħajr qatt ma jaraw il-password.';
+
+  @override
+  String get savedLogins => 'Logins issejvjati';
+
+  @override
+  String get savedLoginsEmpty => 'Għad m\'hemmx logins issejvjati.';
 }

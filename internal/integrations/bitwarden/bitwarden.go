@@ -257,7 +257,7 @@ func nonEmpty(s string) *string {
 
 func (p *Provider) SummarizeForModel(s integrations.Snapshot) string {
 	if !s.Connection.Connected {
-		return "Bitwarden: not configured. The user can connect it in Official Integrations."
+		return "Bitwarden: not configured. The user can connect it under Tools › Logins."
 	}
 	bindings, _ := s.Extra["credentialBindingsSummary"].(string)
 	if bindings == "" {

@@ -16,8 +16,8 @@ const videoTranscriptionTimeout = 5 * time.Minute
 // without the model reading the values.
 type credentialBrowsers struct{ m *runtime.Manager }
 
-func (c credentialBrowsers) BrowserForUser(ctx context.Context, userID int64) (credentials.Browser, error) {
-	b, err := c.m.Browser(ctx, strconv.FormatInt(userID, 10), "")
+func (c credentialBrowsers) BrowserForUser(ctx context.Context, userID int64, deviceTarget string) (credentials.Browser, error) {
+	b, err := c.m.Browser(ctx, strconv.FormatInt(userID, 10), deviceTarget)
 	if err != nil {
 		return nil, err
 	}

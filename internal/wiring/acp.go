@@ -16,6 +16,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
+	"github.com/NeoLabs-Systems/neoagent/internal/security"
 )
 
 // ServeACP lets an editor use an agent over the Agent Client Protocol on
@@ -125,7 +126,7 @@ func (r *acpAgent) ask(ctx context.Context, turn *acp.Turn, p map[string]any) {
 	if ctx.Err() != nil {
 		return
 	}
-	r.app.approvals.Decide(context.WithoutCancel(ctx), id, r.userID, decision, scope)
+	r.app.approvals.Decide(context.WithoutCancel(ctx), security.Decision{ID: id, UserID: r.userID, Decision: decision, Scope: scope})
 }
 
 // kind is the editor's icon for a tool, from its security category.

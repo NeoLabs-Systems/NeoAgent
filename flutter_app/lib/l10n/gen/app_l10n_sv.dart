@@ -526,10 +526,6 @@ class AppL10nSv extends AppL10n {
   String get allTime => 'Hela tiden';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Alla verktyg är tillåtna - agenten kan använda vilken kapacitet som helst utan att fråga. ';
-
-  @override
   String get allow => 'Tillåt';
 
   @override
@@ -585,13 +581,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get alwaysAllow => 'Tillåt alltid';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Tillåt alltid\" sparar policyn permanent – du kan ändra den i Inställningar.';
-
-  @override
-  String get alwaysAsk => 'Fråga alltid';
 
   @override
   String get alwaysEngage => 'Engagera dig alltid';
@@ -2758,9 +2747,6 @@ class AppL10nSv extends AppL10n {
   String get defaultRateLimitsSaved => 'Standardhastighetsgränser sparade.';
 
   @override
-  String get defaultRecommended => 'Standard (rekommenderas)';
-
-  @override
   String get defaultRouting => 'Standardrouting';
 
   @override
@@ -3261,14 +3247,6 @@ class AppL10nSv extends AppL10n {
       'Varje körning på den här servern, hela tiden.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Varje känsligt verktyg kräver godkännande, varje gång.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Varje verktyg går utan att fråga, förutom de som personen ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Alla i dessa grupper, kanaler eller rum kan prata med $arg1.';
   }
@@ -3642,9 +3620,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub användarnamn som öppnade problemet';
-
-  @override
-  String get globalSecurityMode => 'Globalt säkerhetsläge';
 
   @override
   String get gmailMessageReceived => 'Gmail-meddelande mottaget';
@@ -5056,10 +5031,6 @@ class AppL10nSv extends AppL10n {
       'Ingen AI-leverantör är konfigurerad, så chatta och skicka meddelanden ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Inga godkännandemeddelanden – agenten körs utan avbrott.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Ingen $arg1 releasetillgång matchade den här plattformen.';
   }
@@ -6158,10 +6129,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Vägra att skicka om inte anslutningen uppgraderas till TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'oavsett inställningar per kategori nedan.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7504,10 +7471,6 @@ class AppL10nSv extends AppL10n {
       'Agenten läser tider du nämner och kör schemalagda rutiner i denna tidszon.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agenten kommer att fråga före varje känsligt verktyg, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Agenten kommer att ignorera denna färdighet.';
 
@@ -8475,10 +8438,6 @@ class AppL10nSv extends AppL10n {
       'använda, eller gör samma sak för dina lagkamrater.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Använd inställningarna per kategori nedan.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Använd standardinställningar ($arg1)';
   }
@@ -8783,10 +8742,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'vem som hanterar detta konto avstängt: ';
-
-  @override
   String get whoManagesWhom => 'Vem styr vem';
 
   @override
@@ -9016,10 +8971,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get readyToSignIn => 'Klar att logga in';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Byt till \"Standard\" eller \"Fråga alltid\" för att återaktivera godkännandekontroller.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13642,4 +13593,121 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatiska';
+
+  @override
+  String get approvalMode => 'Godkännanden';
+
+  @override
+  String get approvalModeDescription =>
+      'Hur varje agent frågar innan känsliga verktyg körs.';
+
+  @override
+  String get approvalModeManual => 'Fråga mig';
+
+  @override
+  String get approvalModeSmart => 'Smart';
+
+  @override
+  String get approvalModeOff => 'Av';
+
+  @override
+  String get approvalModeManualHint => 'Du godkänner varje känslig åtgärd.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'En snabb modell godkänner det som är uppenbart säkert; resten bestämmer du.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Körs utan att fråga, utom för skyddade filer och riskabla mål.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Kräver en snabb modell under Inställningar › Modeller.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Detta rör en skyddad fil, till exempel nycklar eller inloggningsuppgifter.';
+
+  @override
+  String get approvalRuleAdd => 'Lägg till regel';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Tillåt $tool från och med nu';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Alla agenter';
+
+  @override
+  String get approvalRuleEveryCall => 'Alla anrop';
+
+  @override
+  String get approvalRulePattern => 'Kommando- eller sökvägsmönster';
+
+  @override
+  String get approvalRuleSave => 'Spara regel';
+
+  @override
+  String get approvalRuleTool => 'Verktyg';
+
+  @override
+  String get approvalRules => 'Regler';
+
+  @override
+  String get approvalRulesDescription =>
+      'Tillåt eller blockera ett verktyg för matchande kommandon eller sökvägar. Blockeringsregler vinner.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Inga regler än. Välj ”Tillåt alltid” på en förfrågan för att lägga till en.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Den snabba modellen var inte säker på att detta är ofarligt.';
+
+  @override
+  String get dictate => 'Diktera';
+
+  @override
+  String get effortLow => 'Låg';
+
+  @override
+  String get effortMedium => 'Medel';
+
+  @override
+  String get effortHigh => 'Hög';
+
+  @override
+  String get reasoningEffort => 'Tankeansträngning';
+
+  @override
+  String get logins => 'Inloggningar';
+
+  @override
+  String get passwordManagers => 'Lösenordshanterare';
+
+  @override
+  String get savedLoginAdd => 'Lägg till inloggning';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Lämna tomt för att behålla det sparade lösenordet.';
+
+  @override
+  String get savedLoginName => 'Namn (valfritt)';
+
+  @override
+  String get savedLoginSite => 'Webbplats';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Dina agenter kan logga in på webbplatsen utan att någonsin se lösenordet.';
+
+  @override
+  String get savedLogins => 'Sparade inloggningar';
+
+  @override
+  String get savedLoginsEmpty => 'Inga sparade inloggningar än.';
 }

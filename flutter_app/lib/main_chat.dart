@@ -52,6 +52,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   static const int _initialSettleFrameBudget = 120;
 
   late final TextEditingController _composerController;
+  late final Future<List<_ChatCommand>> _chatCommands = _fetchChatCommands(
+    widget.controller,
+  ).catchError((Object _) => const <_ChatCommand>[]);
   final ScrollController _scrollController = ScrollController();
   List<SharedChatAttachment> _pendingSharedAttachments =
       const <SharedChatAttachment>[];
@@ -539,6 +542,25 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     );
   }
 
+  Widget _buildDictationButton(BuildContext context) {
+    if (_isTranscribing) {
+      return const SizedBox(
+        width: 40,
+        height: 40,
+        child: Padding(
+          padding: EdgeInsets.all(10),
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      );
+    }
+    return _ChatComposerIconButton(
+      tooltip: _isDictating ? appStrings.stopTranscribe : appStrings.dictate,
+      icon: _isDictating ? Icons.stop_circle_outlined : Icons.mic_none_rounded,
+      color: _isDictating ? Theme.of(context).colorScheme.error : null,
+      onPressed: _isDictating ? _stopAndTranscribe : _startDictation,
+    );
+  }
+
   void _handleComposerLayoutChanged() {
     if (_stickToBottom) {
       _scheduleScrollToBottom();
@@ -902,8 +924,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         onReview: controller.reviewPendingApproval,
                       ),
                     ),
-                  if (room != null)
-                    _RoomMentionBar(room: room, composer: _composerController),
+                  _ComposerSuggestions(
+                    composer: _composerController,
+                    commands: _chatCommands,
+                    room: room,
+                  ),
                   if (_pendingSharedAttachments.isNotEmpty)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -994,54 +1019,59 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           ),
                         ),
                         const SizedBox(width: 8),
-                        _isTranscribing
-                            ? const SizedBox(
-                                width: 40,
-                                height: 40,
-                                child: Padding(
-                                  padding: EdgeInsets.all(10),
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
+                        // Empty, the composer offers dictation and a call;
+                        // with something to send, both give way to Send.
+                        ValueListenableBuilder<TextEditingValue>(
+                          valueListenable: _composerController,
+                          builder: (context, value, _) {
+                            final voice =
+                                _isDictating ||
+                                _isTranscribing ||
+                                (value.text.trim().isEmpty &&
+                                    _pendingSharedAttachments.isEmpty);
+                            return AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 160),
+                              transitionBuilder: (child, animation) =>
+                                  ScaleTransition(
+                                    scale: animation,
+                                    child: child,
                                   ),
-                                ),
-                              )
-                            : _ChatComposerIconButton(
-                                tooltip: _isDictating
-                                    ? appStrings.stopTranscribe
-                                    : 'Dictate',
-                                icon: _isDictating
-                                    ? Icons.stop_circle_outlined
-                                    : Icons.mic_none_rounded,
-                                color: _isDictating
-                                    ? Theme.of(context).colorScheme.error
-                                    : null,
-                                onPressed: _isDictating
-                                    ? _stopAndTranscribe
-                                    : _startDictation,
-                              ),
-                        if (room == null) ...<Widget>[
-                          const SizedBox(width: 6),
-                          _ChatComposerIconButton(
-                            tooltip: appStrings.callAgent,
-                            icon: Icons.call_rounded,
-                            color: Colors.white,
-                            backgroundColor: _success,
-                            onPressed: () => controller.setSelectedSection(
-                              AppSection.voiceAssistant,
-                            ),
-                          ),
-                        ],
-                        const SizedBox(width: 6),
-                        _ChatComposerIconButton(
-                          tooltip: appStrings.send2,
-                          icon: controller.hasLiveRun && room == null
-                              ? Icons.alt_route_rounded
-                              : Icons.north_east_rounded,
-                          color: Colors.white,
-                          backgroundColor: _accent,
-                          onPressed: _isSendingChatMessage
-                              ? null
-                              : sendComposerMessage,
+                              child: voice
+                                  ? Row(
+                                      key: const ValueKey<String>('voice'),
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: <Widget>[
+                                        _buildDictationButton(context),
+                                        if (room == null) ...<Widget>[
+                                          const SizedBox(width: 6),
+                                          _ChatComposerIconButton(
+                                            tooltip: appStrings.callAgent,
+                                            icon: Icons.call_rounded,
+                                            color: Colors.white,
+                                            backgroundColor: _success,
+                                            onPressed: () =>
+                                                controller.setSelectedSection(
+                                                  AppSection.voiceAssistant,
+                                                ),
+                                          ),
+                                        ],
+                                      ],
+                                    )
+                                  : _ChatComposerIconButton(
+                                      key: const ValueKey<String>('send'),
+                                      tooltip: appStrings.send2,
+                                      icon:
+                                          controller.hasLiveRun && room == null
+                                          ? Icons.alt_route_rounded
+                                          : Icons.north_east_rounded,
+                                      color: Colors.white,
+                                      backgroundColor: _accent,
+                                      onPressed: _isSendingChatMessage
+                                          ? null
+                                          : sendComposerMessage,
+                                    ),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -1132,6 +1162,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                             ),
                           ),
                         ),
+                        const SizedBox(width: 6),
+                        _ReasoningEffortChip(controller: controller),
                       ],
                     ],
                   ),
@@ -1314,6 +1346,10 @@ class _ChatTopBar extends StatelessWidget {
               ),
             },
           ),
+          if (controller.activeRoom == null) ...<Widget>[
+            const SizedBox(width: 8),
+            _ApprovalModeChip(controller: controller),
+          ],
         ],
       ),
     );
@@ -1322,6 +1358,7 @@ class _ChatTopBar extends StatelessWidget {
 
 class _ChatComposerIconButton extends StatelessWidget {
   const _ChatComposerIconButton({
+    super.key,
     required this.tooltip,
     required this.icon,
     required this.onPressed,

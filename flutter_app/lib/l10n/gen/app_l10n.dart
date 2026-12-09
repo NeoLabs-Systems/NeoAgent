@@ -1029,12 +1029,6 @@ abstract class AppL10n {
   /// **'All time'**
   String get allTime;
 
-  /// No description provided for @allToolsAreAllowedTheAgent.
-  ///
-  /// In en, this message translates to:
-  /// **'All tools are allowed — the agent can use any capability without asking. '**
-  String get allToolsAreAllowedTheAgent;
-
   /// No description provided for @allow.
   ///
   /// In en, this message translates to:
@@ -1136,18 +1130,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Always allow'**
   String get alwaysAllow;
-
-  /// No description provided for @alwaysAllowSavesThePolicyPermanently.
-  ///
-  /// In en, this message translates to:
-  /// **'\"Always allow\" saves the policy permanently — you can change it in Settings.'**
-  String get alwaysAllowSavesThePolicyPermanently;
-
-  /// No description provided for @alwaysAsk.
-  ///
-  /// In en, this message translates to:
-  /// **'Always ask'**
-  String get alwaysAsk;
 
   /// No description provided for @alwaysEngage.
   ///
@@ -4489,12 +4471,6 @@ abstract class AppL10n {
   /// **'Default rate limits saved.'**
   String get defaultRateLimitsSaved;
 
-  /// No description provided for @defaultRecommended.
-  ///
-  /// In en, this message translates to:
-  /// **'Default (recommended)'**
-  String get defaultRecommended;
-
   /// No description provided for @defaultRouting.
   ///
   /// In en, this message translates to:
@@ -5365,18 +5341,6 @@ abstract class AppL10n {
   /// **'Every run on this server, all time.'**
   String get everyRunOnThisServerAll;
 
-  /// No description provided for @everySensitiveToolRequiresApprovalEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'Every sensitive tool requires approval, every time.'**
-  String get everySensitiveToolRequiresApprovalEvery;
-
-  /// No description provided for @everyToolRunsWithoutAskingExcept.
-  ///
-  /// In en, this message translates to:
-  /// **'Every tool runs without asking, except the ones the person '**
-  String get everyToolRunsWithoutAskingExcept;
-
   /// No description provided for @everyoneInTheseGroupsChannelsOr.
   ///
   /// In en, this message translates to:
@@ -5988,12 +5952,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'GitHub username that opened the issue'**
   String get githubUsernameThatOpenedTheIssue;
-
-  /// No description provided for @globalSecurityMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Global security mode'**
-  String get globalSecurityMode;
 
   /// No description provided for @gmailMessageReceived.
   ///
@@ -8401,12 +8359,6 @@ abstract class AppL10n {
   /// **'No AI provider is configured, so chat and messaging '**
   String get noAiProviderIsConfiguredSo;
 
-  /// No description provided for @noApprovalPromptsAgentRunsWithout.
-  ///
-  /// In en, this message translates to:
-  /// **'No approval prompts — agent runs without interruption.'**
-  String get noApprovalPromptsAgentRunsWithout;
-
   /// No description provided for @noArg1ReleaseAssetMatchedThis.
   ///
   /// In en, this message translates to:
@@ -10296,12 +10248,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Refuse to send unless the connection upgrades to TLS.'**
   String get refuseToSendUnlessTheConnection;
-
-  /// No description provided for @regardlessOfPerCategorySettingsBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'regardless of per-category settings below.'**
-  String get regardlessOfPerCategorySettingsBelow;
 
   /// No description provided for @registerArg1ForTheAssistantSummon.
   ///
@@ -12595,12 +12541,6 @@ abstract class AppL10n {
   /// **'The agent reads times you mention, and runs scheduled routines, in this time zone.'**
   String get theAgentReadsTimesYouMention;
 
-  /// No description provided for @theAgentWillAskBeforeEvery.
-  ///
-  /// In en, this message translates to:
-  /// **'The agent will ask before every sensitive tool, '**
-  String get theAgentWillAskBeforeEvery;
-
   /// No description provided for @theAgentWillIgnoreThisSkill.
   ///
   /// In en, this message translates to:
@@ -14143,12 +14083,6 @@ abstract class AppL10n {
   /// **'use, or do the same for your teammates.'**
   String get useOrDoTheSameFor;
 
-  /// No description provided for @usePerCategorySettingsBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'Use per-category settings below.'**
-  String get usePerCategorySettingsBelow;
-
   /// No description provided for @useSettingsDefaultArg1.
   ///
   /// In en, this message translates to:
@@ -14665,12 +14599,6 @@ abstract class AppL10n {
   /// **'Who can talk to {arg1} in a group, channel, or room.'**
   String whoCanTalkToArg1In(Object? arg1);
 
-  /// No description provided for @whoManagesThisAccountTurnedOff.
-  ///
-  /// In en, this message translates to:
-  /// **'who manages this account turned off: '**
-  String get whoManagesThisAccountTurnedOff;
-
   /// No description provided for @whoManagesWhom.
   ///
   /// In en, this message translates to:
@@ -15060,12 +14988,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Ready to sign in'**
   String get readyToSignIn;
-
-  /// No description provided for @switchToDefaultOrAlwaysAskTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Switch to \"Default\" or \"Always ask\" to re-enable approval checks.'**
-  String get switchToDefaultOrAlwaysAskTo;
 
   /// No description provided for @sendASteeringUpdateOrNextUp.
   ///
@@ -22608,6 +22530,216 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Automated'**
   String get runKindAutomated;
+
+  /// No description provided for @approvalMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Approvals'**
+  String get approvalMode;
+
+  /// No description provided for @approvalModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How each agent asks before sensitive tools run.'**
+  String get approvalModeDescription;
+
+  /// No description provided for @approvalModeManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me'**
+  String get approvalModeManual;
+
+  /// No description provided for @approvalModeSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart'**
+  String get approvalModeSmart;
+
+  /// No description provided for @approvalModeOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get approvalModeOff;
+
+  /// No description provided for @approvalModeManualHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You approve every sensitive action.'**
+  String get approvalModeManualHint;
+
+  /// No description provided for @approvalModeSmartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A fast model approves the clearly safe ones; you decide the rest.'**
+  String get approvalModeSmartHint;
+
+  /// No description provided for @approvalModeOffHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs without asking, except for protected files and risky targets.'**
+  String get approvalModeOffHint;
+
+  /// No description provided for @approvalModeSmartNeedsModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a fast model under Settings › Models.'**
+  String get approvalModeSmartNeedsModel;
+
+  /// No description provided for @approvalProtectedFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This touches a protected file, such as keys or credentials.'**
+  String get approvalProtectedFile;
+
+  /// No description provided for @approvalRuleAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rule'**
+  String get approvalRuleAdd;
+
+  /// No description provided for @approvalRuleAllowFromNowOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow {tool} from now on'**
+  String approvalRuleAllowFromNowOn(String tool);
+
+  /// No description provided for @approvalRuleEveryAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Every agent'**
+  String get approvalRuleEveryAgent;
+
+  /// No description provided for @approvalRuleEveryCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Every call'**
+  String get approvalRuleEveryCall;
+
+  /// No description provided for @approvalRulePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Command or path pattern'**
+  String get approvalRulePattern;
+
+  /// No description provided for @approvalRuleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rule'**
+  String get approvalRuleSave;
+
+  /// No description provided for @approvalRuleTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool'**
+  String get approvalRuleTool;
+
+  /// No description provided for @approvalRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get approvalRules;
+
+  /// No description provided for @approvalRulesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow or block a tool for matching commands or paths. Block rules win.'**
+  String get approvalRulesDescription;
+
+  /// No description provided for @approvalRulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules yet. Choose “Always allow” on a request to add one.'**
+  String get approvalRulesEmpty;
+
+  /// No description provided for @approvalSmartUnsure.
+  ///
+  /// In en, this message translates to:
+  /// **'The fast model wasn’t sure this is safe.'**
+  String get approvalSmartUnsure;
+
+  /// No description provided for @dictate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dictate'**
+  String get dictate;
+
+  /// No description provided for @effortLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get effortLow;
+
+  /// No description provided for @effortMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get effortMedium;
+
+  /// No description provided for @effortHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get effortHigh;
+
+  /// No description provided for @reasoningEffort.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking effort'**
+  String get reasoningEffort;
+
+  /// No description provided for @logins.
+  ///
+  /// In en, this message translates to:
+  /// **'Logins'**
+  String get logins;
+
+  /// No description provided for @passwordManagers.
+  ///
+  /// In en, this message translates to:
+  /// **'Password managers'**
+  String get passwordManagers;
+
+  /// No description provided for @savedLoginAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add login'**
+  String get savedLoginAdd;
+
+  /// No description provided for @savedLoginKeepPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the saved password.'**
+  String get savedLoginKeepPassword;
+
+  /// No description provided for @savedLoginName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get savedLoginName;
+
+  /// No description provided for @savedLoginSite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get savedLoginSite;
+
+  /// No description provided for @savedLoginSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agents can sign in to this site without ever seeing the password.'**
+  String get savedLoginSubtitle;
+
+  /// No description provided for @savedLogins.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved logins'**
+  String get savedLogins;
+
+  /// No description provided for @savedLoginsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved logins yet.'**
+  String get savedLoginsEmpty;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

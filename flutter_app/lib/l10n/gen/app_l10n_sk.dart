@@ -531,10 +531,6 @@ class AppL10nSk extends AppL10n {
   String get allTime => 'Celý čas';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Všetky nástroje sú povolené – agent môže použiť akúkoľvek schopnosť bez pýtania. ';
-
-  @override
   String get allow => 'Povoliť';
 
   @override
@@ -589,13 +585,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get alwaysAllow => 'Vždy povoľte';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Možnosť „Vždy povoliť“ uloží politiku natrvalo – môžete ju zmeniť v Nastaveniach.';
-
-  @override
-  String get alwaysAsk => 'Vždy sa pýtajte';
 
   @override
   String get alwaysEngage => 'Vždy zapojte';
@@ -2765,9 +2754,6 @@ class AppL10nSk extends AppL10n {
       'Predvolené limity sadzieb boli uložené.';
 
   @override
-  String get defaultRecommended => 'Predvolené (odporúčané)';
-
-  @override
   String get defaultRouting => 'Predvolené smerovanie';
 
   @override
@@ -3266,14 +3252,6 @@ class AppL10nSk extends AppL10n {
   String get everyRunOnThisServerAll => 'Pri každom spustení na tomto serveri.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Každý citlivý nástroj si vždy vyžaduje schválenie.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Každý nástroj beží bez opýtania, okrem tých, ktoré osoba ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Každý v týchto skupinách, kanáloch alebo miestnostiach môže hovoriť so $arg1.';
   }
@@ -3646,9 +3624,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Používateľské meno GitHub, ktoré otvorilo problém';
-
-  @override
-  String get globalSecurityMode => 'Globálny bezpečnostný režim';
 
   @override
   String get gmailMessageReceived => 'Správa Gmail bola prijatá';
@@ -5065,10 +5040,6 @@ class AppL10nSk extends AppL10n {
       'Nie je nakonfigurovaný žiadny poskytovateľ AI, takže chat a správy ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Žiadne výzvy na schválenie – agent beží bez prerušenia.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Tejto platforme nezodpovedá žiadny zdroj vydania $arg1.';
   }
@@ -6168,10 +6139,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Odmietnuť odoslať, pokiaľ sa pripojenie neaktualizuje na TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'bez ohľadu na nižšie uvedené nastavenia pre jednotlivé kategórie.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7519,10 +7486,6 @@ class AppL10nSk extends AppL10n {
       'Agent číta časy, ktoré spomínate, a spúšťa naplánované rutiny v tomto časovom pásme.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agent sa spýta pred každým citlivým nástrojom, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Agent bude túto zručnosť ignorovať.';
 
@@ -8489,10 +8452,6 @@ class AppL10nSk extends AppL10n {
       'použite alebo urobte to isté pre svojich spoluhráčov.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Použite nižšie uvedené nastavenia pre jednotlivé kategórie.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Použiť predvolené nastavenia ($arg1)';
   }
@@ -8799,10 +8758,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'kto spravuje tento účet vypnutý: ';
-
-  @override
   String get whoManagesWhom => 'Kto koho riadi';
 
   @override
@@ -9031,10 +8986,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get readyToSignIn => 'Pripravené na prihlásenie';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Ak chcete znova povoliť kontroly schválenia, prepnite na „Predvolené“ alebo „Vždy žiadať“.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13655,4 +13606,121 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatické';
+
+  @override
+  String get approvalMode => 'Schvaľovanie';
+
+  @override
+  String get approvalModeDescription =>
+      'Ako sa každý agent pýta pred spustením citlivých nástrojov.';
+
+  @override
+  String get approvalModeManual => 'Opýtať sa ma';
+
+  @override
+  String get approvalModeSmart => 'Inteligentný';
+
+  @override
+  String get approvalModeOff => 'Vypnuté';
+
+  @override
+  String get approvalModeManualHint => 'Schvaľujete každú citlivú akciu.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Rýchly model schváli to, čo je zjavne bezpečné; o zvyšku rozhodujete vy.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Beží bez pýtania, okrem chránených súborov a rizikových cieľov.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Vyžaduje rýchly model v Nastavenia › Modelky.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Týka sa chráneného súboru, napríklad kľúčov alebo prihlasovacích údajov.';
+
+  @override
+  String get approvalRuleAdd => 'Pridať pravidlo';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Odteraz povoliť $tool';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Každý agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Každé volanie';
+
+  @override
+  String get approvalRulePattern => 'Vzor príkazu alebo cesty';
+
+  @override
+  String get approvalRuleSave => 'Uložiť pravidlo';
+
+  @override
+  String get approvalRuleTool => 'Nástroj';
+
+  @override
+  String get approvalRules => 'Pravidlá';
+
+  @override
+  String get approvalRulesDescription =>
+      'Povoľte alebo zablokujte nástroj pre zodpovedajúce príkazy či cesty. Blokovacie pravidlá majú prednosť.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Zatiaľ žiadne pravidlá. Pri žiadosti zvoľte „Vždy povoľte“ a jedno pridáte.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Rýchly model si nebol istý, že je to bezpečné.';
+
+  @override
+  String get dictate => 'Diktovať';
+
+  @override
+  String get effortLow => 'Nízke';
+
+  @override
+  String get effortMedium => 'Stredné';
+
+  @override
+  String get effortHigh => 'Vysoké';
+
+  @override
+  String get reasoningEffort => 'Úsilie pri premýšľaní';
+
+  @override
+  String get logins => 'Prihlásenia';
+
+  @override
+  String get passwordManagers => 'Správcovia hesiel';
+
+  @override
+  String get savedLoginAdd => 'Pridať prihlásenie';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Nechajte prázdne, aby zostalo uložené heslo.';
+
+  @override
+  String get savedLoginName => 'Názov (voliteľné)';
+
+  @override
+  String get savedLoginSite => 'Web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Vaši agenti sa môžu na tento web prihlásiť bez toho, aby kedy videli heslo.';
+
+  @override
+  String get savedLogins => 'Uložené prihlásenia';
+
+  @override
+  String get savedLoginsEmpty => 'Zatiaľ žiadne uložené prihlásenia.';
 }

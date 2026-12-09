@@ -527,10 +527,6 @@ class AppL10nDa extends AppL10n {
   String get allTime => 'Hele tiden';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Alle værktøjer er tilladt - agenten kan bruge enhver kapacitet uden at spørge. ';
-
-  @override
   String get allow => 'Tillad';
 
   @override
@@ -586,13 +582,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get alwaysAllow => 'Tillad altid';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '\"Tillad altid\" gemmer politikken permanent - du kan ændre den i Indstillinger.';
-
-  @override
-  String get alwaysAsk => 'Spørg altid';
 
   @override
   String get alwaysEngage => 'Engager dig altid';
@@ -2753,9 +2742,6 @@ class AppL10nDa extends AppL10n {
   String get defaultRateLimitsSaved => 'Standardhastighedsgrænser gemt.';
 
   @override
-  String get defaultRecommended => 'Standard (anbefales)';
-
-  @override
   String get defaultRouting => 'Standard Routing';
 
   @override
@@ -3255,14 +3241,6 @@ class AppL10nDa extends AppL10n {
       'Hver kørsel på denne server, hele tiden.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Ethvert følsomt værktøj kræver godkendelse, hver gang.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Hvert værktøj kører uden at spørge, undtagen dem personen ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Alle i disse grupper, kanaler eller rum kan tale med $arg1.';
   }
@@ -3634,9 +3612,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub brugernavn, der åbnede problemet';
-
-  @override
-  String get globalSecurityMode => 'Global sikkerhedstilstand';
 
   @override
   String get gmailMessageReceived => 'Gmail-meddelelse modtaget';
@@ -5050,10 +5025,6 @@ class AppL10nDa extends AppL10n {
       'Ingen AI-udbyder er konfigureret, så chat og meddelelser ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Ingen godkendelsesprompter – agent kører uden afbrydelser.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Intet $arg1-udgivelsesaktiv matchede denne platform.';
   }
@@ -6147,10 +6118,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Nægt at sende, medmindre forbindelsen opgraderes til TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'uanset indstillinger for hver kategori nedenfor.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7493,10 +7460,6 @@ class AppL10nDa extends AppL10n {
       'Agenten læser tidspunkter, du nævner, og kører planlagte rutiner i denne tidszone.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agenten vil spørge før hvert følsomt værktøj, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Agenten vil ignorere denne færdighed.';
 
@@ -8467,10 +8430,6 @@ class AppL10nDa extends AppL10n {
       'bruge, eller gør det samme for dine holdkammerater.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Brug indstillinger pr. kategori nedenfor.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Brug standardindstillinger ($arg1)';
   }
@@ -8777,10 +8736,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'hvem administrerer denne konto slået fra: ';
-
-  @override
   String get whoManagesWhom => 'Hvem styrer hvem';
 
   @override
@@ -9009,10 +8964,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get readyToSignIn => 'Klar til at logge ind';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Skift til \"Standard\" eller \"Spørg altid\" for at genaktivere godkendelsestjek.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13627,4 +13578,121 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatiske';
+
+  @override
+  String get approvalMode => 'Godkendelser';
+
+  @override
+  String get approvalModeDescription =>
+      'Hvordan hver agent spørger, før følsomme værktøjer kører.';
+
+  @override
+  String get approvalModeManual => 'Spørg mig';
+
+  @override
+  String get approvalModeSmart => 'Smart';
+
+  @override
+  String get approvalModeOff => 'Fra';
+
+  @override
+  String get approvalModeManualHint => 'Du godkender hver følsom handling.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'En hurtig model godkender det, der tydeligt er sikkert; resten bestemmer du.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Kører uden at spørge, undtagen ved beskyttede filer og risikable mål.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Kræver en hurtig model under Indstillinger › Modeller.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Dette berører en beskyttet fil, f.eks. nøgler eller loginoplysninger.';
+
+  @override
+  String get approvalRuleAdd => 'Tilføj regel';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Tillad $tool fremover';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Alle agenter';
+
+  @override
+  String get approvalRuleEveryCall => 'Alle kald';
+
+  @override
+  String get approvalRulePattern => 'Kommando- eller stimønster';
+
+  @override
+  String get approvalRuleSave => 'Gem regel';
+
+  @override
+  String get approvalRuleTool => 'Værktøj';
+
+  @override
+  String get approvalRules => 'Regler';
+
+  @override
+  String get approvalRulesDescription =>
+      'Tillad eller bloker et værktøj for matchende kommandoer eller stier. Blokeringsregler vinder.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Ingen regler endnu. Vælg “Tillad altid” på en anmodning for at tilføje en.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Den hurtige model var ikke sikker på, at dette er ufarligt.';
+
+  @override
+  String get dictate => 'Diktér';
+
+  @override
+  String get effortLow => 'Lav';
+
+  @override
+  String get effortMedium => 'Mellem';
+
+  @override
+  String get effortHigh => 'Høj';
+
+  @override
+  String get reasoningEffort => 'Tankeindsats';
+
+  @override
+  String get logins => 'Logins';
+
+  @override
+  String get passwordManagers => 'Adgangskodeadministratorer';
+
+  @override
+  String get savedLoginAdd => 'Tilføj login';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Lad stå tomt for at beholde den gemte adgangskode.';
+
+  @override
+  String get savedLoginName => 'Navn (valgfrit)';
+
+  @override
+  String get savedLoginSite => 'Websted';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Dine agenter kan logge ind på dette websted uden nogensinde at se adgangskoden.';
+
+  @override
+  String get savedLogins => 'Gemte logins';
+
+  @override
+  String get savedLoginsEmpty => 'Ingen gemte logins endnu.';
 }

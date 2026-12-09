@@ -119,6 +119,9 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	if requestedModel == "" {
 		requestedModel = dyn.Str(settings["default_chat_model"])
 	}
+	if o.ReasoningEffort == "" {
+		o.ReasoningEffort = reasoningEffortSetting(settings)
+	}
 	if sel, ok := aimodels.ParseSelectionID(requestedModel); ok {
 		byok = e.deps.Models.IsBYOK(ctx, userID, agentID, sel.Provider)
 	}

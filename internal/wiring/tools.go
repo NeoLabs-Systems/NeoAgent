@@ -770,20 +770,26 @@ func (t toolIntegrations) Execute(ctx context.Context, run *handlers.Run, name s
 // toolCredentials is the credential broker.
 type toolCredentials struct{ b *credentials.Broker }
 
-func (t toolCredentials) FillBrowser(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error) {
-	return t.b.FillBrowser(ctx, userID, agentID, args, credentials.RunContext{RunID: runID})
+// credentialRun is the run a credential use belongs to; browser fills go to
+// the computer the run drives, not the user's default one.
+func credentialRun(run *handlers.Run) credentials.RunContext {
+	return credentials.RunContext{RunID: run.RunID, DeviceTarget: run.DeviceTarget}
 }
 
-func (t toolCredentials) SubmitProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error) {
-	return t.b.SubmitProtected(ctx, userID, agentID, dyn.Str(fillID), credentials.RunContext{RunID: runID})
+func (t toolCredentials) FillBrowser(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
+	return t.b.FillBrowser(ctx, run.UserID, run.AgentID, args, credentialRun(run))
 }
 
-func (t toolCredentials) CancelProtected(ctx context.Context, userID int64, agentID string, fillID any, runID string) (any, error) {
-	return t.b.CancelProtected(ctx, userID, agentID, dyn.Str(fillID), credentials.RunContext{RunID: runID})
+func (t toolCredentials) SubmitProtected(ctx context.Context, run *handlers.Run, fillID any) (any, error) {
+	return t.b.SubmitProtected(ctx, run.UserID, run.AgentID, dyn.Str(fillID), credentialRun(run))
 }
 
-func (t toolCredentials) HTTPRequest(ctx context.Context, userID int64, agentID string, args dyn.Map, runID string) (any, error) {
-	return t.b.HTTPRequest(ctx, userID, agentID, args, credentials.RunContext{RunID: runID})
+func (t toolCredentials) CancelProtected(ctx context.Context, run *handlers.Run, fillID any) (any, error) {
+	return t.b.CancelProtected(ctx, run.UserID, run.AgentID, dyn.Str(fillID), credentialRun(run))
+}
+
+func (t toolCredentials) HTTPRequest(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
+	return t.b.HTTPRequest(ctx, run.UserID, run.AgentID, args, credentialRun(run))
 }
 
 // toolArtifacts is the artifact store.

@@ -568,6 +568,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			HasTasks: func() bool { return true }, HasMemory: func() bool { return true },
 		}),
 		setupapi.New(setupapi.Config{DB: d.DB, Version: d.Version}),
+		commands.API{},
 		webshares.New(webshares.Config{DB: d.DB, ComputerRunning: func(userID int64) bool {
 			return app.computer.Manager.HasVM(strconv.FormatInt(userID, 10))
 		}}),
@@ -577,7 +578,11 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		app.computer.API,
 		app.computer.System,
 		app.computer.Gateway,
-		securityapi.New(securityapi.Config{DB: d.DB, Policies: app.policies, Gate: app.approvals}),
+		securityapi.New(securityapi.Config{DB: d.DB, Policies: app.policies, Gate: app.approvals, Agents: agentscope.Resolver{DB: d.DB},
+			SmartReady: func(ctx context.Context, userID int64, agentID string) bool {
+				ready, _ := app.SystemOne.Ready(ctx, userID, agentID)
+				return ready
+			}}),
 		behavior.New(behavior.Config{DB: d.DB, Pipeline: app.behavior}),
 		providersignin.New(providersignin.Config{DB: d.DB, PublicURL: d.Cfg.PublicURL, Flows: modelFlows, BindState: d.BindOAuthState}),
 		delegation.New(delegation.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }, PublicURL: d.Cfg.PublicURL, Log: d.Log}),

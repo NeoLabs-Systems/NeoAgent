@@ -528,10 +528,6 @@ class AppL10nRo extends AppL10n {
   String get allTime => 'Tot timpul';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Toate instrumentele sunt permise - agentul poate folosi orice capacitate fără a cere. ';
-
-  @override
   String get allow => 'Permite';
 
   @override
@@ -586,13 +582,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get alwaysAllow => 'Permite întotdeauna';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      '„Permiteți întotdeauna” salvează permanent politica — o puteți modifica în Setări.';
-
-  @override
-  String get alwaysAsk => 'Întreabă mereu';
 
   @override
   String get alwaysEngage => 'Angajează-te mereu';
@@ -2765,9 +2754,6 @@ class AppL10nRo extends AppL10n {
       'Limitele implicite ale ratei au fost salvate.';
 
   @override
-  String get defaultRecommended => 'Implicit (recomandat)';
-
-  @override
   String get defaultRouting => 'Rutare implicită';
 
   @override
@@ -3271,14 +3257,6 @@ class AppL10nRo extends AppL10n {
       'Fiecare rulare pe acest server, tot timpul.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Fiecare instrument sensibil necesită aprobare, de fiecare dată.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Fiecare instrument rulează fără să întrebe, cu excepția celor pe care o persoană ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Toți cei din aceste grupuri, canale sau săli pot vorbi cu $arg1.';
   }
@@ -3651,9 +3629,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Numele de utilizator GitHub care a deschis problema';
-
-  @override
-  String get globalSecurityMode => 'Modul de securitate globală';
 
   @override
   String get gmailMessageReceived => 'Mesaj Gmail primit';
@@ -5075,10 +5050,6 @@ class AppL10nRo extends AppL10n {
       'Nu este configurat niciun furnizor AI, așa că chat și mesagerie ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Fără solicitări de aprobare — agentul rulează fără întrerupere.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Niciun material de lansare $arg1 nu se potrivea cu această platformă.';
   }
@@ -6185,10 +6156,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Refuzați trimiterea decât dacă conexiunea se face upgrade la TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'indiferent de setările pentru fiecare categorie de mai jos.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7537,10 +7504,6 @@ class AppL10nRo extends AppL10n {
       'Agentul citește orele pe care le menționați și execută rutine programate în acest fus orar.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Agentul va întreba înainte de fiecare instrument sensibil, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Agentul va ignora această abilitate.';
 
@@ -8512,10 +8475,6 @@ class AppL10nRo extends AppL10n {
       'folosiți sau faceți același lucru pentru colegii dvs. de echipă.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Utilizați setările pentru fiecare categorie de mai jos.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Utilizați setările implicite ($arg1)';
   }
@@ -8823,10 +8782,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'cine gestionează acest cont a dezactivat: ';
-
-  @override
   String get whoManagesWhom => 'Cine administrează pe cine';
 
   @override
@@ -9057,10 +9012,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get readyToSignIn => 'Gata de conectare';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Comutați la „Implicit” sau „Întotdeauna întrebați” pentru a reactiva verificările de aprobare.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13693,4 +13644,121 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automate';
+
+  @override
+  String get approvalMode => 'Aprobări';
+
+  @override
+  String get approvalModeDescription =>
+      'Cum întreabă fiecare agent înainte de a rula instrumente sensibile.';
+
+  @override
+  String get approvalModeManual => 'Întreabă-mă';
+
+  @override
+  String get approvalModeSmart => 'Inteligent';
+
+  @override
+  String get approvalModeOff => 'Dezactivat';
+
+  @override
+  String get approvalModeManualHint => 'Aprobi fiecare acțiune sensibilă.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Un model rapid aprobă ce este clar sigur; restul decizi tu.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Rulează fără să întrebe, cu excepția fișierelor protejate și a țintelor riscante.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Necesită un model rapid în Setări › Modele.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Aceasta atinge un fișier protejat, cum ar fi chei sau date de autentificare.';
+
+  @override
+  String get approvalRuleAdd => 'Adaugă regulă';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Permite $tool de acum înainte';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Fiecare agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Fiecare apel';
+
+  @override
+  String get approvalRulePattern => 'Model de comandă sau cale';
+
+  @override
+  String get approvalRuleSave => 'Salvează regula';
+
+  @override
+  String get approvalRuleTool => 'Instrument';
+
+  @override
+  String get approvalRules => 'Reguli';
+
+  @override
+  String get approvalRulesDescription =>
+      'Permite sau blochează un instrument pentru comenzile sau căile potrivite. Regulile de blocare au prioritate.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Încă nu există reguli. Alege „Permite întotdeauna” la o solicitare pentru a adăuga una.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Modelul rapid nu era sigur că aceasta este sigură.';
+
+  @override
+  String get dictate => 'Dictează';
+
+  @override
+  String get effortLow => 'Scăzut';
+
+  @override
+  String get effortMedium => 'Mediu';
+
+  @override
+  String get effortHigh => 'Ridicat';
+
+  @override
+  String get reasoningEffort => 'Efort de gândire';
+
+  @override
+  String get logins => 'Autentificări';
+
+  @override
+  String get passwordManagers => 'Manageri de parole';
+
+  @override
+  String get savedLoginAdd => 'Adaugă autentificare';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Lasă gol pentru a păstra parola salvată.';
+
+  @override
+  String get savedLoginName => 'Nume (opțional)';
+
+  @override
+  String get savedLoginSite => 'Site web';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Agenții tăi se pot autentifica pe acest site fără să vadă vreodată parola.';
+
+  @override
+  String get savedLogins => 'Autentificări salvate';
+
+  @override
+  String get savedLoginsEmpty => 'Încă nu există autentificări salvate.';
 }

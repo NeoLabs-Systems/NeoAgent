@@ -14,6 +14,7 @@ var agentSettingKeys = setOf(
 	"ai_provider_configs", "default_chat_model", "default_subagent_model", "default_speech_model",
 	"task_models", "enabled_models", "voice_stt_provider", "voice_stt_model", "voice_live_provider",
 	"voice_live_model", "voice_live_voice", "voice_input_mode", "last_platform", "last_chat_id",
+	"reasoning_effort",
 )
 
 // Data-sharing consent is only changed through /api/account/data-sharing.

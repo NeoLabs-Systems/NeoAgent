@@ -532,10 +532,6 @@ class AppL10nGa extends AppL10n {
   String get allTime => 'An t-am ar fad';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Ceadaítear gach uirlis - is féidir leis an ngníomhaire aon chumas a úsáid gan ceist a chur. ';
-
-  @override
   String get allow => 'Ceadaigh';
 
   @override
@@ -591,13 +587,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get alwaysAllow => 'Ceadaigh i gcónaí';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Sábhálann \"Ceadaigh i gcónaí\" an polasaí go buan - is féidir leat é a athrú sna Socruithe.';
-
-  @override
-  String get alwaysAsk => 'Iarr i gcónaí';
 
   @override
   String get alwaysEngage => 'Bígí i gcónaí';
@@ -2780,9 +2769,6 @@ class AppL10nGa extends AppL10n {
       'Teorainneacha ráta réamhshocraithe sábháilte.';
 
   @override
-  String get defaultRecommended => 'Réamhshocrú (molta)';
-
-  @override
   String get defaultRouting => 'Ródú Réamhshocraithe';
 
   @override
@@ -3290,14 +3276,6 @@ class AppL10nGa extends AppL10n {
       'Gach rith ar an bhfreastalaí seo, an t-am ar fad.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Éilíonn gach uirlis íogair ceadú, gach uair.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Ritheann gach uirlis gan a iarraidh, ach amháin na cinn an duine ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Is féidir le gach duine sna grúpaí, cainéil nó seomraí seo labhairt le $arg1.';
   }
@@ -3671,9 +3649,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'Ainm úsáideora GitHub a d\'oscail an cheist';
-
-  @override
-  String get globalSecurityMode => 'Modh slándála domhanda';
 
   @override
   String get gmailMessageReceived => 'Fuarthas Teachtaireacht Gmail';
@@ -5089,10 +5064,6 @@ class AppL10nGa extends AppL10n {
       'Níl aon soláthraí AI cumraithe, mar sin comhrá agus teachtaireachtaí ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Gan aon leideanna formheasa - ritheann gníomhaire gan bhriseadh.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Níor mheaitseáil aon sócmhainn scaoilte $arg1 leis an ardán seo.';
   }
@@ -6198,10 +6169,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Diúltaigh seoladh mura n-uasghrádaíonn an nasc go TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'beag beann ar na socruithe in aghaidh na catagóire thíos.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7554,10 +7521,6 @@ class AppL10nGa extends AppL10n {
       'Léann an gníomhaire amanna a luann tú, agus reáchtálann sé gnáthaimh sceidealaithe, sa chrios ama seo.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'Iarrfaidh an gníomhaire roimh gach uirlis íogair, ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'Déanfaidh an gníomhaire neamhaird ar an scil seo.';
 
@@ -8531,10 +8494,6 @@ class AppL10nGa extends AppL10n {
       'bain úsáid as, nó déan an rud céanna do do chomhpháirtithe.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Úsáid socruithe in aghaidh na catagóire thíos.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Úsáid réamhshocraithe Socruithe ($arg1)';
   }
@@ -8842,10 +8801,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'cé a bhainistíonn an cuntas seo múchta: ';
-
-  @override
   String get whoManagesWhom => 'Cé a bhainistíonn cé';
 
   @override
@@ -9076,10 +9031,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get readyToSignIn => 'Réidh le síniú isteach';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Athraigh go \"Réamhshocrú\" nó \"Iarr i gcónaí\" chun seiceálacha formheasa a athchumasú.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13710,4 +13661,121 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get runKindAutomated => 'Uathoibríoch';
+
+  @override
+  String get approvalMode => 'Ceaduithe';
+
+  @override
+  String get approvalModeDescription =>
+      'Conas a fhiafraíonn gach gníomhaire sula ritheann uirlisí íogaire.';
+
+  @override
+  String get approvalModeManual => 'Fiafraigh díom';
+
+  @override
+  String get approvalModeSmart => 'Cliste';
+
+  @override
+  String get approvalModeOff => 'As';
+
+  @override
+  String get approvalModeManualHint => 'Ceadaíonn tusa gach gníomh íogair.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Ceadaíonn samhail thapa an méid atá soiléir sábháilte; socraíonn tusa an chuid eile.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Ritheann gan fiafraí, ach amháin le comhaid chosanta agus spriocanna contúirteacha.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Teastaíonn samhail thapa faoi Socruithe › Múnlaí.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Baineann sé seo le comhad cosanta, mar eochracha nó dintiúir.';
+
+  @override
+  String get approvalRuleAdd => 'Cuir riail leis';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return 'Ceadaigh $tool as seo amach';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Gach gníomhaire';
+
+  @override
+  String get approvalRuleEveryCall => 'Gach glao';
+
+  @override
+  String get approvalRulePattern => 'Patrún ordaithe nó cosáin';
+
+  @override
+  String get approvalRuleSave => 'Sábháil an riail';
+
+  @override
+  String get approvalRuleTool => 'Uirlis';
+
+  @override
+  String get approvalRules => 'Rialacha';
+
+  @override
+  String get approvalRulesDescription =>
+      'Ceadaigh nó blocáil uirlis d’orduithe nó cosáin a mheaitseálann. Buann rialacha blocála.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Níl rialacha ann fós. Roghnaigh “Ceadaigh i gcónaí” ar iarratas chun ceann a chur leis.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Ní raibh an tsamhail thapa cinnte go bhfuil sé seo sábháilte.';
+
+  @override
+  String get dictate => 'Deachtaigh';
+
+  @override
+  String get effortLow => 'Íseal';
+
+  @override
+  String get effortMedium => 'Meánach';
+
+  @override
+  String get effortHigh => 'Ard';
+
+  @override
+  String get reasoningEffort => 'Iarracht smaointeoireachta';
+
+  @override
+  String get logins => 'Logálacha isteach';
+
+  @override
+  String get passwordManagers => 'Bainisteoirí pasfhocal';
+
+  @override
+  String get savedLoginAdd => 'Cuir logáil isteach leis';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Fág folamh chun an pasfhocal sábháilte a choinneáil.';
+
+  @override
+  String get savedLoginName => 'Ainm (roghnach)';
+
+  @override
+  String get savedLoginSite => 'Suíomh gréasáin';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Is féidir le do ghníomhairí logáil isteach ar an suíomh seo gan an pasfhocal a fheiceáil riamh.';
+
+  @override
+  String get savedLogins => 'Logálacha isteach sábháilte';
+
+  @override
+  String get savedLoginsEmpty => 'Níl aon logáil isteach sábháilte fós.';
 }

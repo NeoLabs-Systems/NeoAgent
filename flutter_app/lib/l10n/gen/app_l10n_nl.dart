@@ -535,10 +535,6 @@ class AppL10nNl extends AppL10n {
   String get allTime => 'Altijd';
 
   @override
-  String get allToolsAreAllowedTheAgent =>
-      'Alle tools zijn toegestaan; de agent kan elke mogelijkheid gebruiken zonder te vragen. ';
-
-  @override
   String get allow => 'Toestaan';
 
   @override
@@ -594,13 +590,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get alwaysAllow => 'Altijd toestaan';
-
-  @override
-  String get alwaysAllowSavesThePolicyPermanently =>
-      'Met \'Altijd toestaan\' wordt het beleid permanent opgeslagen. Je kunt dit wijzigen in Instellingen.';
-
-  @override
-  String get alwaysAsk => 'Vraag het altijd';
 
   @override
   String get alwaysEngage => 'Altijd betrokken';
@@ -2768,9 +2757,6 @@ class AppL10nNl extends AppL10n {
   String get defaultRateLimitsSaved => 'Standaard tarieflimieten opgeslagen.';
 
   @override
-  String get defaultRecommended => 'Standaard (aanbevolen)';
-
-  @override
   String get defaultRouting => 'Standaardroutering';
 
   @override
@@ -3272,14 +3258,6 @@ class AppL10nNl extends AppL10n {
   String get everyRunOnThisServerAll => 'Elke run op deze server, altijd.';
 
   @override
-  String get everySensitiveToolRequiresApprovalEvery =>
-      'Elk gevoelig gereedschap vereist elke keer goedkeuring.';
-
-  @override
-  String get everyToolRunsWithoutAskingExcept =>
-      'Elke tool werkt zonder te vragen, behalve degene die de persoon is ';
-
-  @override
   String everyoneInTheseGroupsChannelsOr(Object? arg1) {
     return 'Iedereen in deze groepen, kanalen of kamers kan met $arg1 praten.';
   }
@@ -3654,9 +3632,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get githubUsernameThatOpenedTheIssue =>
       'GitHub-gebruikersnaam waarmee het probleem is geopend';
-
-  @override
-  String get globalSecurityMode => 'Globale beveiligingsmodus';
 
   @override
   String get gmailMessageReceived => 'Gmail-bericht ontvangen';
@@ -5079,10 +5054,6 @@ class AppL10nNl extends AppL10n {
       'Er is geen AI-provider geconfigureerd, dus chat en berichtenuitwisseling ';
 
   @override
-  String get noApprovalPromptsAgentRunsWithout =>
-      'Geen goedkeuringsprompts: de agent werkt zonder onderbrekingen.';
-
-  @override
   String noArg1ReleaseAssetMatchedThis(Object? arg1) {
     return 'Geen enkel $arg1-release-item kwam overeen met dit platform.';
   }
@@ -6184,10 +6155,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get refuseToSendUnlessTheConnection =>
       'Weigeren om te verzenden, tenzij de verbinding wordt geüpgraded naar TLS.';
-
-  @override
-  String get regardlessOfPerCategorySettingsBelow =>
-      'ongeacht de onderstaande instellingen per categorie.';
 
   @override
   String registerArg1ForTheAssistantSummon(Object? arg1) {
@@ -7529,10 +7496,6 @@ class AppL10nNl extends AppL10n {
       'De agent leest de door u genoemde tijden en voert geplande routines uit in deze tijdzone.';
 
   @override
-  String get theAgentWillAskBeforeEvery =>
-      'De agent zal vóór elk gevoelig hulpmiddel vragen: ';
-
-  @override
   String get theAgentWillIgnoreThisSkill =>
       'De agent zal deze vaardigheid negeren.';
 
@@ -8502,10 +8465,6 @@ class AppL10nNl extends AppL10n {
       'gebruiken, of doe hetzelfde voor je teamgenoten.';
 
   @override
-  String get usePerCategorySettingsBelow =>
-      'Gebruik onderstaande instellingen per categorie.';
-
-  @override
   String useSettingsDefaultArg1(Object? arg1) {
     return 'Standaardinstellingen gebruiken ($arg1)';
   }
@@ -8811,10 +8770,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get whoManagesThisAccountTurnedOff =>
-      'wie dit account beheert, staat uitgeschakeld: ';
-
-  @override
   String get whoManagesWhom => 'Wie beheert wie';
 
   @override
@@ -9044,10 +8999,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get readyToSignIn => 'Klaar om in te loggen';
-
-  @override
-  String get switchToDefaultOrAlwaysAskTo =>
-      'Schakel over naar \'Standaard\' of \'Altijd vragen\' om goedkeuringscontroles opnieuw in te schakelen.';
 
   @override
   String get sendASteeringUpdateOrNextUp =>
@@ -13678,4 +13629,121 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get runKindAutomated => 'Automatisch';
+
+  @override
+  String get approvalMode => 'Goedkeuringen';
+
+  @override
+  String get approvalModeDescription =>
+      'Hoe elke agent vraagt voordat gevoelige tools draaien.';
+
+  @override
+  String get approvalModeManual => 'Vraag het mij';
+
+  @override
+  String get approvalModeSmart => 'Slim';
+
+  @override
+  String get approvalModeOff => 'Uit';
+
+  @override
+  String get approvalModeManualHint => 'Je keurt elke gevoelige actie goed.';
+
+  @override
+  String get approvalModeSmartHint =>
+      'Een snel model keurt het duidelijk veilige goed; de rest beslis jij.';
+
+  @override
+  String get approvalModeOffHint =>
+      'Draait zonder te vragen, behalve bij beschermde bestanden en riskante doelen.';
+
+  @override
+  String get approvalModeSmartNeedsModel =>
+      'Vereist een snel model onder Instellingen › Modellen.';
+
+  @override
+  String get approvalProtectedFile =>
+      'Dit raakt een beschermd bestand, zoals sleutels of inloggegevens.';
+
+  @override
+  String get approvalRuleAdd => 'Regel toevoegen';
+
+  @override
+  String approvalRuleAllowFromNowOn(String tool) {
+    return '$tool voortaan toestaan';
+  }
+
+  @override
+  String get approvalRuleEveryAgent => 'Elke agent';
+
+  @override
+  String get approvalRuleEveryCall => 'Elke aanroep';
+
+  @override
+  String get approvalRulePattern => 'Opdracht- of padpatroon';
+
+  @override
+  String get approvalRuleSave => 'Regel opslaan';
+
+  @override
+  String get approvalRuleTool => 'Tool';
+
+  @override
+  String get approvalRules => 'Regels';
+
+  @override
+  String get approvalRulesDescription =>
+      'Sta een tool toe of blokkeer hem voor overeenkomende opdrachten of paden. Blokkeerregels gaan voor.';
+
+  @override
+  String get approvalRulesEmpty =>
+      'Nog geen regels. Kies ‘Altijd toestaan’ bij een verzoek om er een toe te voegen.';
+
+  @override
+  String get approvalSmartUnsure =>
+      'Het snelle model wist niet zeker of dit veilig is.';
+
+  @override
+  String get dictate => 'Dicteren';
+
+  @override
+  String get effortLow => 'Laag';
+
+  @override
+  String get effortMedium => 'Gemiddeld';
+
+  @override
+  String get effortHigh => 'Hoog';
+
+  @override
+  String get reasoningEffort => 'Denkinspanning';
+
+  @override
+  String get logins => 'Logins';
+
+  @override
+  String get passwordManagers => 'Wachtwoordmanagers';
+
+  @override
+  String get savedLoginAdd => 'Login toevoegen';
+
+  @override
+  String get savedLoginKeepPassword =>
+      'Laat leeg om het opgeslagen wachtwoord te houden.';
+
+  @override
+  String get savedLoginName => 'Naam (optioneel)';
+
+  @override
+  String get savedLoginSite => 'Website';
+
+  @override
+  String get savedLoginSubtitle =>
+      'Je agents kunnen op deze site inloggen zonder het wachtwoord ooit te zien.';
+
+  @override
+  String get savedLogins => 'Opgeslagen logins';
+
+  @override
+  String get savedLoginsEmpty => 'Nog geen opgeslagen logins.';
 }
