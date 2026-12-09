@@ -372,6 +372,10 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 	}
 	select {
 	case r := <-results:
+		if r.err != nil && flow == nil && errors.Is(dialCtx.Err(), context.DeadlineExceeded) {
+			// The dial ran out at the same moment as wait; same failure.
+			r.err = m.timeoutErr(fmt.Sprintf("Connecting to MCP server %q", s.name))
+		}
 		if r.err != nil {
 			return fail(s, r.err, false)
 		}

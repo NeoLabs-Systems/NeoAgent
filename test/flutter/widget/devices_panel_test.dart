@@ -279,7 +279,7 @@ void main() {
     expect(find.widgetWithText(OutlinedButton, 'Terminal'), findsNothing);
     expect(find.text('Computer'), findsOneWidget);
     expect(find.text('Android'), findsOneWidget);
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
 
   testWidgets('storage errors are not presented as a capacity queue', (
     tester,
