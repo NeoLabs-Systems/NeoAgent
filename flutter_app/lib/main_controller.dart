@@ -3983,6 +3983,14 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Re-reads this device's OS permissions, for example after one was
+  /// repaired, so the panel and the server see the change.
+  Future<void> refreshLocalComputerStatus() async {
+    if (!_desktopCompanion.enabled) return;
+    await _desktopCompanion.refreshLocalStatus();
+    notifyListeners();
+  }
+
   Future<void> openLocalComputerSystemPermission(String capability) async {
     final key = capability == 'screen' ? 'screencapture' : 'inputcontrol';
     try {

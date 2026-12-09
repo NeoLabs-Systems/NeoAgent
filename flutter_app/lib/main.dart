@@ -24,6 +24,9 @@ import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
         NeoBootSplash,
+        NeoSystemGrant,
+        NeoSystemGrantNotice,
+        NeoSystemGrants,
         NeoSidebarButton,
         NeoAuthQrPlate,
         NeoAuthBackdrop,

@@ -1260,6 +1260,15 @@ class _LocalComputerPermissionPanel extends StatelessWidget {
     ),
   };
 
+  /// The macOS permission behind each in-app capability. On macOS the shared
+  /// notice explains a missing one and repairs a switch left over from a
+  /// previous build; elsewhere the gap text below says what to allow.
+  static const Map<String, NeoSystemGrant> _macSystemGrants =
+      <String, NeoSystemGrant>{
+        'screen': NeoSystemGrant.screenRecording,
+        'input': NeoSystemGrant.accessibility,
+      };
+
   /// OS-level grants the app permission depends on but cannot give itself.
   /// macOS applies a Screen Recording grant only after the app reopens, so
   /// the hint says so instead of leaving the user re-granting in a loop.
@@ -1387,19 +1396,37 @@ class _LocalComputerPermissionPanel extends StatelessWidget {
         childrenPadding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         children: <Widget>[
           Align(alignment: Alignment.centerLeft, child: permissionControls),
-          for (final gap in systemGaps) ...<Widget>[
-            const SizedBox(height: 8),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                gap,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.error,
-                  height: 1.4,
+          if (NeoSystemGrants.isSupported)
+            ...<Widget>[
+              for (final entry in _macSystemGrants.entries)
+                if (permissions.contains(entry.key))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: NeoSystemGrantNotice(
+                        grant: entry.value,
+                        appName: 'NeoAgent',
+                        onStatusChanged: (_) =>
+                            controller.refreshLocalComputerStatus(),
+                      ),
+                    ),
+                  ),
+            ]
+          else
+            for (final gap in systemGaps) ...<Widget>[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  gap,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.error,
+                    height: 1.4,
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
           if (controller.localComputerError?.isNotEmpty == true) ...<Widget>[
             const SizedBox(height: 8),
             Align(
@@ -1410,7 +1437,10 @@ class _LocalComputerPermissionPanel extends StatelessWidget {
               ),
             ),
           ],
-          if (permissions.contains('screen') || permissions.contains('input'))
+          // The macOS notice brings its own way into System Settings.
+          if ((permissions.contains('screen') ||
+                  permissions.contains('input')) &&
+              !(NeoSystemGrants.isSupported && systemGaps.isNotEmpty))
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
