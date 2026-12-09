@@ -143,7 +143,9 @@ func (p *Platform) Connect(ctx context.Context) error {
 		p.stop()
 	}
 	run, stop := context.WithCancel(context.WithoutCancel(ctx))
-	p.stop, p.done, p.status = stop, make(chan struct{}), messaging.StatusConnected
+	// Connected once the receiver has the inbox open and knows where new mail
+	// starts; until then mail that arrives would count as already there.
+	p.stop, p.done = stop, make(chan struct{})
 	done := p.done
 	p.mu.Unlock()
 	go func() {
