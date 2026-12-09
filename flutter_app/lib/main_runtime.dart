@@ -178,15 +178,15 @@ class _NeoAgentAppState extends State<NeoAgentApp>
     final statusItem = agentActive
         ? MenuItem(
             key: 'stop_agent_control',
-            label: 'Agent is using this computer — Stop',
+            label: appStrings.trayAgentUsingComputerStop,
           )
         : MenuItem(
             key: 'status_line',
             label: paused
-                ? 'Paused'
+                ? appStrings.paused
                 : (connected
-                    ? 'Connected · agent can use this computer'
-                    : 'Reconnecting…'),
+                    ? appStrings.trayConnectedAgentCanUse
+                    : appStrings.reconnectingCall),
             disabled: true,
           );
     _trayMenu = Menu(
@@ -195,10 +195,12 @@ class _NeoAgentAppState extends State<NeoAgentApp>
         if (supported)
           MenuItem(
             key: 'toggle_pause_control',
-            label: paused ? 'Resume agent control' : 'Pause agent control',
+            label: paused
+                ? appStrings.trayResumeAgentControl
+                : appStrings.trayPauseAgentControl,
           ),
         MenuItem.separator(),
-        MenuItem(key: 'open', label: 'Open'),
+        MenuItem(key: 'open', label: appStrings.open),
         MenuItem(
           key: 'open_voice_assistant',
           label: appStrings.openVoiceAssistant,

@@ -2175,7 +2175,7 @@ List<_ModelPickerOption> _taskModelOverrideOptions({
   final options = <_ModelPickerOption>[
     _ModelPickerOption(
       value: 'default',
-      label: 'Default',
+      label: appStrings.settingsTaskModelDefault,
       subtitle: appStrings.usesTheChatModelConfiguredIn,
       icon: Icons.tune_rounded,
     ),
@@ -2925,7 +2925,7 @@ class _TasksPanelState extends State<TasksPanel> {
           ? selectedConnectionId.value
           : null,
       isExpanded: true,
-      decoration: const InputDecoration(labelText: 'Account'),
+      decoration: InputDecoration(labelText: appStrings.account),
       items: accounts
           .map(
             (account) => DropdownMenuItem<int>(
@@ -3081,22 +3081,11 @@ class _TasksPanelState extends State<TasksPanel> {
                       mainAxisSize: MainAxisSize.min,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: <Widget>[
-                        TextFormField(
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          controller: nameController,
-                          autofocus: true,
-                          validator: (value) =>
-                              value == null || value.trim().isEmpty
-                              ? appStrings.pleaseEnterATaskName
-                              : null,
-                          decoration: InputDecoration(
-                            labelText: appStrings.name,
-                            isDense: true,
-                          ),
-                        ),
+                        // A new routine can start from an example, offered
+                        // first rather than squeezed between the fields.
                         if (task == null) ...<Widget>[
                           Align(
-                            alignment: Alignment.centerRight,
+                            alignment: Alignment.centerLeft,
                             child: TaskInspirationButton(
                               onPicked: (recommendation) => setLocalState(() {
                                 _applyTaskInspiration(
@@ -3113,8 +3102,22 @@ class _TasksPanelState extends State<TasksPanel> {
                               }),
                             ),
                           ),
-                        ] else
-                          const SizedBox(height: 12),
+                          const SizedBox(height: 16),
+                        ],
+                        TextFormField(
+                          autovalidateMode: AutovalidateMode.onUserInteraction,
+                          controller: nameController,
+                          autofocus: true,
+                          validator: (value) =>
+                              value == null || value.trim().isEmpty
+                              ? appStrings.pleaseEnterATaskName
+                              : null,
+                          decoration: InputDecoration(
+                            labelText: appStrings.name,
+                            isDense: true,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
                         TextFormField(
                           autovalidateMode: AutovalidateMode.onUserInteraction,
                           controller: promptController,
@@ -3218,8 +3221,11 @@ class _TasksPanelState extends State<TasksPanel> {
                             }
                             if (selectedTriggerType == 'schedule') {
                               return Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: <Widget>[
                                   SegmentedButton<String>(
+                                    // As wide as the fields above it.
+                                    expandedInsets: EdgeInsets.zero,
                                     segments: <ButtonSegment<String>>[
                                       ButtonSegment<String>(
                                         value: 'recurring',

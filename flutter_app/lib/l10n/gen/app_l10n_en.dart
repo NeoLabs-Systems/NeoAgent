@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -13669,4 +13670,464 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'No saved logins yet.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Resume live updates';
+
+  @override
+  String get runHealth => 'Run health';
+
+  @override
+  String get runsTabTimeline => 'Timeline';
+
+  @override
+  String get runsTabResponse => 'Response';
+
+  @override
+  String get runsTabTelemetry => 'Telemetry';
+
+  @override
+  String get runStatDuration => 'Duration';
+
+  @override
+  String get runStatTokens => 'Tokens';
+
+  @override
+  String get runStatSteps => 'Steps';
+
+  @override
+  String get runStatTrigger => 'Trigger';
+
+  @override
+  String get runStatStarted => 'Started';
+
+  @override
+  String get runStatFirstAction => 'First action';
+
+  @override
+  String get runStatTurns => 'Turns';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 suppressed';
+  }
+
+  @override
+  String get runStatInOut => 'In / out';
+
+  @override
+  String get runStatDelivery => 'Delivery';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 duplicate stopped';
+  }
+
+  @override
+  String get runStepKindVerify => 'Verify';
+
+  @override
+  String get runStepKindNote => 'Note';
+
+  @override
+  String get runPromptsNotKept =>
+      'Prompts are kept for failed runs, a sample of the others, and any run you ask for. This one was not kept.';
+
+  @override
+  String get runPromptsNextKept => 'The next run\'s prompts will be kept';
+
+  @override
+  String get runKeepNextPrompts => 'Keep the next run\'s prompts';
+
+  @override
+  String get runNoTelemetry => 'This run has no telemetry yet.';
+
+  @override
+  String get runTraceContextBuild => 'Context build';
+
+  @override
+  String get runTraceMemoryRecall => 'Memory recall';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'skipped ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Model request #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 suppressed';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 denied';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'by $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent => 'run had read outside content';
+
+  @override
+  String get runTraceRecoveryNote => 'Recovery note';
+
+  @override
+  String get runTraceContextCompacted => 'Context compacted';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Workspace checkpoint';
+
+  @override
+  String get runTraceCheckpointDetail => 'snapshot before the first change';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Workspace rolled back';
+
+  @override
+  String get runTraceRolledBackDetail => 'restored to the checkpoint';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Delivered: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplicate stopped: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Delivery failed: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'may have arrived, so it will not be sent again';
+
+  @override
+  String get runTraceNotDelivered => 'not delivered';
+
+  @override
+  String get runTraceToolSearch => 'Tool search';
+
+  @override
+  String get runTraceToolsActivated => 'Tools activated';
+
+  @override
+  String get runTraceToolSelection => 'Tool selection';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 known · $arg2 eligible · $arg3 active';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count calls',
+      one: '1 call',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'The last action failed';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'The run ended right after a change that did not work.';
+
+  @override
+  String get runDiagTestsFailing => 'The last test run failed';
+
+  @override
+  String get runDiagTestsFailingDetail => 'The run ended with failing tests.';
+
+  @override
+  String get runDiagUnverified => 'Changed, not tested';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'No passing test run was seen after the last change.';
+
+  @override
+  String get runDiagRolledBack => 'Changes were undone';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'The run ended by rolling back what it had changed.';
+
+  @override
+  String get runDiagNotTracked => 'Changes not tracked';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return '$arg1 changed things that rollback and this report cannot see.';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'A message may have arrived';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'The send failed in a way that leaves it unclear, so it was not sent again.';
+
+  @override
+  String get runDiagSuppressionOverruled => 'A skipped call ran anyway';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return '$arg1 the repeat guard skipped ran later.';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Same call repeated';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return '$arg1 ran again with nothing changed.';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Tools failed';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Tool not on the first turn';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 had to be found first, which cost a turn.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Mostly model time';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 of the run was spent waiting on the model.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Tools fill the context';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 of the first prompt ($arg2 tokens) was tool definitions.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Queue';
+
+  @override
+  String get runLatencySandbox => 'Sandbox';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Outcome $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files changed',
+      one: '1 file changed',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count test runs',
+      one: '1 test run',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count compactions',
+      one: '1 compaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count recovery notes',
+      one: '1 recovery note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 tokens from cache';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Task ledger';
+
+  @override
+  String get runHealthLast7Days => 'Run health, last 7 days';
+
+  @override
+  String get runHealthNoRuns => 'No runs with telemetry in this period yet.';
+
+  @override
+  String get runHealthTime => 'Time p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'First action p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Tool calls p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Input tokens p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Prompt cache hit';
+
+  @override
+  String get runHealthNoToolRuns => 'Runs with no tool';
+
+  @override
+  String get runHealthFailedToolCalls => 'Failed tool calls';
+
+  @override
+  String get runHealthToolRecall => 'Tools already there on the first turn';
+
+  @override
+  String get runHealthRepeatedCalls => 'Repeated tool calls';
+
+  @override
+  String get runHealthSuppressed => 'Tool calls suppressed';
+
+  @override
+  String get runHealthSuppressedRanLater => 'Suppressed calls that ran later';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Duplicate messages stopped /1000 runs';
+
+  @override
+  String get runHealthDeliveryFailures => 'Delivery failures /1000 runs';
+
+  @override
+  String get runHealthAmbiguous => 'Possibly delivered, not resent /1000 runs';
+
+  @override
+  String get runHealthRecoveries => 'Recovery notes per run';
+
+  @override
+  String get runHealthCompactions => 'Compactions per run';
+
+  @override
+  String get adminAllPassing => 'All passing';
+
+  @override
+  String get noExpiry => 'No expiry';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Working on $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Talk';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'The latest sync completed successfully but did not find any new Health Connect records. Stored metrics below came from earlier syncs.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Agent is using this computer — Stop';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Connected · agent can use this computer';
+
+  @override
+  String get trayResumeAgentControl => 'Resume agent control';
+
+  @override
+  String get trayPauseAgentControl => 'Pause agent control';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Connected so calls and approvals can reach you';
+
+  @override
+  String get allowedHttpsOrigin => 'Allowed HTTPS origin';
+
+  @override
+  String get addComputerTitle => 'Add a computer';
+
+  @override
+  String get addComputerIntro =>
+      'Any Mac or Linux machine, such as a server or a build box. NeoAgent can run commands and work with files there; to see and click a screen, use the desktop app instead.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Could not create a code: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired => 'That code expired before it was used.';
+
+  @override
+  String get addComputerFallbackName => 'The computer';
+
+  @override
+  String get addComputerConnectedHint =>
+      'It starts with that machine and shows up under your computers. Pause or remove it there at any time.';
+
+  @override
+  String get addComputerNewMachine => 'New machine';
+
+  @override
+  String get addComputerHasNeoagent => 'Has neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Run this in a terminal there. It installs neoagent and connects.';
+
+  @override
+  String get addComputerRun => 'Run this in a terminal there.';
+
+  @override
+  String get addComputerWaiting => 'Waiting for the computer';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'code expires in $arg1';
+  }
 }

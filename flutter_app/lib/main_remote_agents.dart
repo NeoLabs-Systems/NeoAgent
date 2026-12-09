@@ -335,6 +335,7 @@ class _A2AAccessCardState extends State<_A2AAccessCard> {
       barrierDismissible: false,
       builder: (context) => _IntegrationDialog(
         title: appStrings.apiKey,
+        onClose: () => Navigator.of(context).pop(),
         body: <Widget>[
           _CopyableValue(value: key, copiedMessage: appStrings.a2aCopied),
           const SizedBox(height: 10),

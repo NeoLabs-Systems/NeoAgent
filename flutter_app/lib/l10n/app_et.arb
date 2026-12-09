@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Kas hoida NeoAgenti töös?",
   "keepRunning": "Jätka jooksmist",
   "keepTaskRunning": "Jätkake ülesannete täitmist",
+  "saveForNextTime": "Salvesta järgmiseks korraks",
+  "resumeTask": "Jätka ülesannet",
   "keepTheVaultAvailable": "Hoidke varahoidla saadaval",
   "keepThisLauncherUpToDate": "Hoidke seda käivitusprogrammi ajakohasena.",
   "keepThisPanelOpenUntilThe": "Hoidke seda paneeli avatuna, kuni platvorm ühenduse kinnitab.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Pole vaja",
   "notNeededEnough": "Pole piisavalt vaja",
   "notNow": "Mitte praegu",
+  "dontAskAgain": "Ära enam küsi",
   "notNow2": "Mitte praegu",
   "notSet": "Pole määratud",
   "notSetUp": "Pole seadistatud",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Sündmused 30 päeva tagant kuni 90 päeva ette",
   "phoneSyncContacts": "Kontaktid",
   "phoneSyncContactsHint": "Nimed, e-posti aadressid ja telefoninumbrid",
+  "phoneAlarmTrigger": "Telefoni äratus",
+  "phoneAlarmTriggerHint": "Käivita, kui järgmine jagatud Androidi äratus on kätte jõudnud, umbes minuti täpsusega. Muudatused jõuavad serverisse, kui telefon sünkroonib.",
   "phoneSyncOtherAgent": "See telefon jagab teise agendiga. Siin jagamine viib selle sellele agendile.",
   "phoneSyncDenied": "NeoAgentil pole veel ligipääsu. Luba see seadetes ja tule tagasi.",
   "openPhoneSettings": "Ava seaded",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Ühtegi otsehääle pakkujat pole seadistatud. Lisa OpenAI või Google AI võti või ühenda NeoRouter jaotises Mudelid → Kaasa oma võti.",
   "voiceSttAutoNeoRouter": "Automaatne (mudeli valib NeoRouter)",
   "voiceNotOffered": "Pole enam saadaval, vali muu",
+  "agentImport": "Too teine agent siia",
+  "agentImportDescription": "Kopeerib OpenClawi või Hermes Agenti serveri arvutist (~/.openclaw ja ~/.hermes) teie kontole. Sealt ei eemaldata midagi ja kaks korda importimine ei tekita duplikaate.",
+  "agentImportNoneFound": "Serveri arvutis ei leitud OpenClawi ega Hermes Agenti kaustades ~/.openclaw ja ~/.hermes.",
+  "agentImportWhatComes": "Mis üle tuleb",
+  "agentImportAgentsAlways": "Agendid ja nende isiksus tulevad alati kaasa; kõik muu lisatakse nende juurde.",
+  "agentImportPartKeys": "Võtmed ja tehisintellekti pakkujad",
+  "agentImportPartMemories": "Mälestused ja märkmed",
+  "agentImportPartSkills": "Oskused",
+  "agentImportPartModel": "Vaikemudel",
+  "agentImportPartTasks": "Rutiinid",
+  "agentImportPartMcp": "MCP serverid",
+  "agentImportPartChannels": "Vestlusrakendused",
+  "agentImportCountAgents": "{count, plural, =1{1 agent} other{{count} agenti}}",
+  "agentImportCountKeys": "{count, plural, =1{1 ühendus} other{{count} ühendust}}",
+  "agentImportCountMemories": "{count, plural, =1{1 mälestus} other{{count} mälestust}}",
+  "agentImportCountDays": "{count, plural, =1{1 päeva märkmed} other{{count} päeva märkmed}}",
+  "agentImportCountSkills": "{count, plural, =1{1 oskus} other{{count} oskust}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutiin} other{{count} rutiini}}",
+  "agentImportCountMcp": "{count, plural, =1{1 MCP server} other{{count} MCP serverit}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 asi vajab hiljem käsitsi tegemist} other{{count} asja vajavad hiljem käsitsi tegemist}}",
+  "agentImportFinish": "Lase NeoAgentil sisseelamine lõpule viia",
+  "agentImportFinishHint": "Pärast taaskäivitust kohandab teie agent imporditud oskused oma tööriistadele ja ehitab uuesti üles selle, mille import pooleli jättis. Vajab ühendatud tehisintellekti.",
+  "agentImportRun": "Too üle",
+  "agentImportRunning": "Toon üle…",
+  "agentImportMovedIn": "Üle toodud",
+  "agentImportAlreadyMovedIn": "Kõik oli juba NeoAgentis olemas.",
+  "agentImportAlreadyThere": "{count} oli juba NeoAgentis, jäeti puutumata",
+  "agentImportNeedsHand": "Vajab käsitsi tegemist",
+  "agentImportMore": "…ja veel {count} aruandes.",
+  "agentImportReport": "Täielik aruanne: {path}",
+  "agentImportFinishQueued": "„{name}” on järjekorras. See algab kaks minutit pärast NeoAgenti taaskäivitust ja valmimisel saate teate.",
+  "agentImportRestartNeeded": "Taaskäivitage NeoAgent, et kõik üle toodu laaditaks.",
+  "agentImportRestarted": "NeoAgent käivitus uuesti ja laadis kõik.",
+  "adminTabMessaging": "Sõnumside",
+  "auditMessagingConfigured": "{actor} muutis jagatud {platform}i kontot",
+  "auditMessagingRemoved": "{actor} eemaldas jagatud {platform}i konto",
+  "auditMessagingLinked": "{subject} seoti jagatud {platform}i kontoga",
+  "auditMessagingUnlinked": "{subject} eraldati jagatud {platform}i kontost",
+  "auditMessagingConflict": "{subject} proovis siduda {platform}i identiteeti, mis on juba kellegi teisega seotud",
+  "sharedAccountsTitle": "Jagatud kontod",
+  "sharedAccountsIntro": "Üks bot või number kõigile selles serveris. Igaüks seob end ise jaotises Seaded › Platvormid. Jätke vahele, kui olete serveri ainus kasutaja.",
+  "sharedAccountTelegramPitch": "Üks bot, millega saab siduda igaüks selles serveris",
+  "sharedAccountWhatsappPitch": "Üks number, millele saab sõnumeid saata igaüks selles serveris",
+  "sharedAccountStatusLive": "Töös",
+  "sharedAccountStatusStarting": "Ühendamine",
+  "sharedAccountStatusFailed": "Vajab tähelepanu",
+  "sharedAccountStatusOff": "Väljas",
+  "sharedAccountStatusNotSetUp": "Pole seadistatud",
+  "sharedAccountTelegramStepBot": "Looge bot @BotFatheriga ja kopeerige selle tunnus.",
+  "sharedAccountTelegramStepToken": "Kleepige tunnus siia.",
+  "sharedAccountBotToken": "Boti tunnus",
+  "sharedAccountTokenMissing": "Kleepige esmalt boti tunnus.",
+  "sharedAccountShowToken": "Näita tunnust",
+  "sharedAccountHideToken": "Peida tunnus",
+  "sharedAccountConnect": "Ühenda",
+  "sharedAccountTurnOn": "Lülita sisse",
+  "sharedAccountTurnOff": "Lülita välja",
+  "sharedAccountReconnect": "Ühenda uuesti",
+  "sharedAccountReplaceToken": "Asenda tunnus",
+  "sharedAccountRemove": "Eemalda",
+  "sharedAccountMore": "Veel",
+  "sharedAccountRetry": "Proovi uuesti",
+  "sharedAccountShowQr": "Näita QR-koodi",
+  "sharedAccountWhatsappWarning": "Kasutage numbrit, millest võite loobuda. WhatsApp võib automatiseeritud numbrid blokeerida ja kõik selle konto kasutajad kaotaksid juurdepääsu.",
+  "sharedAccountScanStepOpen": "Avage WhatsApp telefonis, kus on jagatud number.",
+  "sharedAccountScanStepDevices": "Minge jaotisse Lingitud seadmed ja puudutage Lingi seade.",
+  "sharedAccountScanStepPoint": "Suunake kaamera sellele koodile.",
+  "sharedAccountTelegramFailed": "Telegram lükkas selle tunnuse tagasi. Kopeerige see uuesti @BotFatherist ja kleepige allpool.",
+  "sharedAccountWhatsappFailed": "WhatsApp lõpetas selle seansi, nii et seotud inimesed ei saa seda kasutada. Skannige uus kood, et see taastada.",
+  "sharedAccountAvailable": "Paku kasutajatele",
+  "sharedAccountAvailableHint": "Väljas peidab selle konto ja see lõpetab kõigile vastamise. Seosed säilivad.",
+  "sharedAccountAllowPersonal": "Luba isiklikud kontod",
+  "sharedAccountAllowPersonalHint": "Väljas ei saa keegi siia oma kontot ühendada. Olemasolevaid ühendusi ja administraatoreid see ei mõjuta.",
+  "adminMessagingSearchKeywords": "jagatud eksemplar telegram whatsapp bot number seo kasutajad",
+  "sharedMessagingBadge": "Jagatud konto",
+  "sharedMessagingUseShared": "Kasuta jagatud kontot",
+  "sharedMessagingUseOwn": "Kasuta oma kontot",
+  "sharedMessagingUseOwnHint": "Ühendage oma bot või number ja hallake seda ise.",
+  "sharedMessagingNewCode": "Hangi uus kood",
+  "sharedMessagingCopyCode": "Kopeeri kood",
+  "sharedMessagingCopied": "Kopeeritud",
+  "sharedMessagingScanHint": "Skannige telefoniga, et avada seal vestlus",
+  "sharedMessagingCodeNote": "Käsitlege seda koodi nagu parooli: igaüks, kes selle saadab, saab teie agenti kasutada.",
+  "sharedMessagingCodeExpired": "See kood on aegunud.",
+  "sharedMessagingWaiting": "Ootan teie sõnumit…",
+  "sharedMessagingLinkedHint": "Kirjutage sellesse vestlusse igal ajal, et selle agendini jõuda.",
+  "sharedMessagingDone": "Valmis",
+  "sharedMessagingIdentityTaken": "See konto on selles serveris juba kellegi teisega seotud. Ta peab esmalt ühenduse katkestama.",
+  "sharedAccountRemoveTitle": "Kas eemaldada jagatud {label} konto?",
+  "sharedAccountRemoveBody": "{count} seotud inimest kaotab juurdepääsu, kuni nad uuesti ühenduvad.",
+  "sharedAccountRemoved": "Jagatud {label} konto eemaldati.",
+  "sharedAccountLinkedCount": "{count} seotud",
+  "sharedMessagingTitle": "Ühenda {platform}",
+  "sharedMessagingMovesLink": "Teie {platform} on seotud teise agendiga. Siin sidumine viib selle üle selle agendi juurde.",
+  "sharedMessagingOpenAndSend": "Avage {platform} kontol, mida soovite kasutada, ja saatke see kood. See täidetakse ise.",
+  "sharedMessagingSendCode": "Saatke see kood kontole {account} kontolt, mida soovite kasutada.",
+  "sharedMessagingOpenApp": "Ava {platform}",
+  "sharedMessagingLinked": "{platform} seotud kui {identity}",
+  "messagingHubSubtitle": "Siduge juba kasutatav vestlusrakendus ja kirjutage oma agendile nagu igaühele.",
+  "messagingHubOfferTagline": "Pole midagi seadistada. Teie vestlused jäävad teie omaks ja teie agendini jõuate ainult teie.",
+  "messagingHubAdvanced": "Täpsemad",
+  "messagingHubYourApps": "Teie rakendused",
+  "messagingHubAddApp": "Lisa rakendus",
+  "messagingHubShowFewer": "Näita vähem",
+  "messagingHubConnected": "Ühendatud",
+  "messagingHubConnecting": "Ühendamine…",
+  "messagingHubNotRunning": "Ei tööta",
+  "messagingHubDisabled": "Selles serveris pole saadaval",
+  "messagingHubReconnect": "Ühenda uuesti",
+  "messagingHubDisconnect": "Katkesta ühendus",
+  "messagingHubMoreSettings": "Veel seadeid",
+  "messagingHubMoreSettingsHint": "Grupivestlused ja hiljutine tegevus",
+  "onboardingMessagingTitle": "Kirjutage oma agendile kus tahes.",
+  "onboardingMessagingDescription": "Ühendage vestlusrakendus, et agendini jõuda väljaspool NeoAgentit. Seadistus sõltub rakendusest; seda saab teha ka hiljem.",
+  "onboardingMessagingOtherApps": "Muud rakendused",
+  "onboardingMessagingAllSet": "Nüüd saate seal oma agendile kirjutada.",
+  "messagingHubTitle": "Jõudke agendini {agent} kus tahes",
+  "messagingHubLink": "Seo {platform}",
+  "messagingHubShowAll": "Näita kõiki {count} rakendust",
+  "messagingHubConnectedAs": "Ühendatud kui {identity}",
+  "messagingHubManage": "Halda: {platform}",
+  "onboardingModelTitle": "Ühendage tehisintellekt.",
+  "onboardingModelNeededDescription": "NeoAgent vajab mudelit mõtlemiseks. See on ainus asi, ilma milleta ta hakkama ei saa.",
+  "onboardingModelReady": "Ühendatud. NeoAgent valib iga ülesande jaoks parima mudeli.",
+  "onboardingModelChoose": "Vali kindel mudel",
+  "onboardingModelUseKey": "Kasuta selle asemel API võtit",
+  "onboardingComputerPermissions": "Mida see selles arvutis tohib teha",
+  "onboardingAlmostTitle": "Peaaegu valmis.",
+  "onboardingAlmostDescription": "NeoAgent ei saa vastata, enne kui tal on tehisintellekti mudel. Võite selle lisada igal ajal jaotises Seaded › Mudelid.",
+  "onboardingRecapModel": "Tehisintellekti mudel valmis",
+  "onboardingRecapNoModel": "Tehisintellekti mudelit veel pole",
+  "onboardingRecapNoMessaging": "Vestlusrakendust veel pole. Lisage see hiljem jaotises Seaded › Platvormid.",
+  "onboardingModelSignInHint": "Logige sisse teenusega {provider} ja kinnitage NeoAgent. Pole võtit kopeerida, valmis sekunditega.",
+  "onboardingRecapMessaging": "Kättesaadav: {apps}",
+  "onboardingRecapRoutines": "Töötavaid rutiine: {count}",
+  "agentNameRequired": "Sisestage selle agendi nimi.",
+  "agentIdentifier": "Agendi identifikaator",
+  "agentIdentifierHint": "Kasutatakse agendi poole pöördumiseks. Soovitatud nime põhjal; saate seda muuta.",
+  "uxAdvancedSettings": "Täpsemad seaded",
+  "uxSelected": "Valitud",
+  "uxFieldRequired": "Sisestage {field}.",
+  "uxTaskInstructions": "Mida agent peaks tegema?",
+  "uxTaskEnabledHint": "Kui sisse lülitatud, käivitub see rutiin, kui selle päästik rakendub. Lülitage välja, et salvestada ilma automaatse käivitamiseta.",
+  "uxSettingsSaveHint": "Muudatused salvestatakse automaatselt, kui just Salvesta-nuppu ei kuvata.",
+  "uxSettingsSaveFailed": "Üht muudatust ei õnnestunud salvestada. Vaadake allolevat viga.",
+  "uxAdminUsers": "Kasutajad",
+  "uxAdminConfiguration": "Konfiguratsioon",
+  "uxAdminAnalytics": "Analüütika",
+  "uxMemoryEmptyHint": "Mälestusi veel pole. Paluge sellel agendil vestluses midagi meeles pidada või lisage siia mälestus. Mälestused kuuluvad valitud agendile.",
+  "uxMemoryFacts": "Faktid",
+  "uxMemoryEntities": "Olemid",
+  "uxMemoryReflections": "Mõtisklused",
+  "uxMemoryDocuments": "Dokumendid",
+  "uxOpenChat": "Ava vestlus",
+  "uxModelSkipHint": "Võite kõigepealt ringi vaadata, kuid vestlus ja rutiinid vajavad toimimiseks mudelit.",
+  "taskDeliverySharedTitle": "Jagatud kontod jõuavad ainult teieni",
+  "taskDeliverySharedDetail": "{platforms} kasutab selle serveri jagatud kontot, seega saavad tulemused minna ainult teie enda vestlusesse seal.",
+  "adminUpdatesHint": "NeoAgent uuendab ennast GitHubist. Teie vestlused, seaded ja kontod säilivad.",
+  "adminUpdateChannelHint": "Stable järgib main-haru. Beeta saab uued funktsioonid esimesena.",
+  "adminUpdateCheckNow": "Kontrolli kohe",
+  "adminUpdateNeverChecked": "Pole veel kontrollitud",
+  "adminUpdateCheckedAgo": "Kontrollitud {time}",
+  "adminUpdateUpToDate": "Teil on uusim versioon",
+  "adminUpdateCheckFailed": "GitHubiga ei saanud ühendust. Näidatud on viimast tulemust.",
+  "adminUpdateContainerHint": "NeoAgent töötab konteineri tõmmisest. Uuendage tõmmist, mitte selles olevat koodi, Dockeri hostist Compose'i failiga kaustas. Andmemaht säilib.",
+  "adminUpdateManagedHint": "See on hallatud juurutus. Uuendusi haldab selle käitaja.",
+  "adminUpdateNotGitHint": "See paigaldus ei tulnud Gitist, seega ei saa see ennast uuendada. Käivitage terminalis neoagent update.",
+  "adminUpdateDetails": "Viimase uuenduse üksikasjad",
+  "adminUpdateReadyTitle": "Versioon {version} on valmis",
+  "adminUpdateReadySubtitle": "Teil on {current} · kanal {channel}",
+  "adminUpdateWhatsNew": "Mis on uut",
+  "adminUpdateConfirmTitle": "Uuendada versioonile {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent salvestab varukoopia, paigaldab uue versiooni ja käivitub uuesti. See võtab mõne minuti. Kui miski ebaõnnestub, pöördutakse tagasi praegusele versioonile.",
+  "adminUpdatingTitle": "NeoAgenti uuendamine",
+  "adminUpdatingToTitle": "Uuendamine versioonile {version}",
+  "adminUpdateReconnecting": "NeoAgent käivitub uuesti…",
+  "adminUpdateHandsOff": "Siin pole midagi teha. See leht ühendub ise uuesti, kui NeoAgent on tagasi.",
+  "adminUpdateDoneTitle": "Uuendatud versioonile {version}",
+  "adminUpdateDoneReloading": "Laen rakenduse uuesti, et uus versioon laadida…",
+  "adminUpdateReload": "Laadi uuesti",
+  "adminUpdateFailedTitle": "Uuendus ei lõppenud",
+  "technicalDetails": "Tehnilised üksikasjad",
   "approvalReview": "Vaata üle",
   "approvalExpired": "Päring aegus, midagi ei käivitatud.",
   "requestTookTooLong": "See võttis liiga kaua aega ja peatati. Proovi uuesti.",
   "usageLimitReached": "Olen jõudnud oma kasutuspiiranguni ega saa praegu vastata.",
+  "tailscaleServiceAccess": "Teenuse juurdepääs",
+  "tailscaleServiceAccessHelp": "Lubatud on ainult loetletud teenusetoimingud. Teed sisaldavad täpset päringustringi. Kõik HTTP-kutsed nõuavad lugemis-/kirjutusõigust, ka GET. Teie pilvearvuti lükkab sissetulevad Tailscale'i ühendused tagasi.",
+  "tailscaleServiceValidation": "Valige partner, port vahemikus 1–65535, täpne tee, mis algab /-ga, ja vähemalt üks meetod.",
+  "tailscalePeer": "Partner",
+  "tailscaleExactPath": "Täpne tee ja päringustring",
+  "tailscaleSignInBrowser": "Logige brauseris Tailscale'i sisse ja naaske siia. Teie konto ühendub pärast kinnitamist automaatselt. Kui sisselogimisleht ei avanenud, võis brauser hüpikakna blokeerida. Jätkamiseks klõpsake allpool nuppu „Ava Tailscale'i sisselogimine”.",
+  "tailscaleOpenSignIn": "Ava Tailscale'i sisselogimine",
+  "agentsPageIntro": "Iga agent on püsiv spetsialist oma vestluse ja mäluga. Nad annavad tööd taustal üksteisele edasi ja teie jääte juhtima.",
+  "agentsResponsibleFor": "Vastutab",
+  "agentsSetUpBy": "Seadistas {name}",
+  "agentsSetUpByWithReason": "Seadistas {name}: {reason}",
+  "agentsChat": "Vestlus",
+  "agentsCreationTitle": "Uued agendid",
+  "agentsCreationLabel": "Kui agent soovib seadistada teise agendi",
+  "agentsCreationNever": "Mitte kunagi",
+  "agentsCreationAsk": "Küsi minult",
+  "agentsCreationAllow": "Luba",
+  "agentsCreationNeverHint": "Agente lisate ainult teie.",
+  "agentsCreationAskHint": "Kinnitate iga uue agendi esmalt ise. Soovitatav.",
+  "agentsCreationAllowHint": "Agendid võivad seadistada spetsialisti, kui püsiv töö seda nõuab. Saate seda igal ajal muuta või arhiveerida.",
+  "agentsCreationCategory": "Uute agentide seadistamine",
+  "agentsCreationCategoryHint": "Agent loob teie kontole teise püsiva agendi.",
+  "agentTasksTitle": "Töö agentide vahel",
+  "agentTasksDescription": "Mida teie agendid üksteisele andsid, avatud töö eespool.",
+  "agentTasksEmpty": "Veel pole midagi üle antud",
+  "agentTasksEmptyHint": "Kui agent annab töö spetsialistile, ilmub see siia.",
+  "agentTaskAsked": "{requester} palus: {owner}",
+  "agentTaskHandedOver": "{requester} andis üle: {owner}",
+  "agentTaskQueued": "Järjekorras",
+  "agentTaskWorking": "Töös",
+  "agentTaskWaiting": "Ootab",
+  "agentTaskNeedsAnswer": "Vajab vastust",
+  "agentTaskDone": "Valmis",
+  "agentTaskFailed": "Ebaõnnestus",
+  "agentTaskCancelled": "Peatatud",
+  "agentTaskStop": "Peata",
+  "agentTaskShowResult": "Näita tulemust",
+  "agentTaskHideResult": "Peida tulemus",
+  "agentTaskFrom": "Ülesanne kasutajalt {name}",
+  "agentTaskTakenOverFrom": "Üle võetud kasutajalt {name}",
+  "agentsPermissionsTitle": "Mida see agent tohib teha",
+  "agentsPermissionsHint": "Alati rangem kui teie konto tööriistaload.",
+  "agentsPermissionAsAccount": "Nagu konto",
+  "agentsPermissionAskFirst": "Küsi enne",
+  "agentsPermissionNotAllowed": "Pole lubatud",
+  "agentsNotAllowedList": "Pole lubatud: {list}",
+  "agentsAsksFirstList": "Küsib enne: {list}",
+  "agentsWorkingWithOthers": "Koostöö teiste agentidega",
+  "agentsCanHandOff": "Võib anda tööd teistele agentidele",
+  "agentsCanHandOffHint": "See otsustab ise, millal teine agent sobib paremini.",
+  "agentsOnlyTheseAgents": "Ainult minu valitud agentidele",
+  "agentsCanTakeWork": "Teised agendid võivad talle tööd anda",
+  "agentsCanTakeWorkHint": "Lülitage välja, et see agent jääks omaette.",
+  "agentsResponsibilityHint": "Mille eest see agent hoolitseb. Teised agendid otsustavad selle põhjal, mida talle anda.",
+  "agentsDescriptionHint": "Valikuline. Üks rida sellest, milles ta hea on.",
   "skillsInstalled": "Paigaldatud",
   "skillsDiscover": "Avasta",
   "skillsOnSkillsSh": "skills.sh-is",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} muutis, milliseid lisamudeleid {subject} kasutada saab",
   "modelAdminGranted": "Antud",
   "modelAdminGrantedHint": "Administraator andis sulle selle mudeli. Kõigile teistele on see välja lülitatud.",
+  "sharedWebPages": "Jagatud veebilehed",
+  "sharedWebPagesDescription": "Veebirakendused, mida agent oma arvutis käitab ja mis avaldatakse selles serveris avalikul lingil. Lingiga saab need avada igaüks, kuni arvuti ja rakendus töötavad. Külastajad näevad märget, et lehe tegi kasutaja, mitte NeoAgent.",
+  "allowWebPageSharing": "Lase agendil veebilehti jagada",
+  "allowWebPageSharingDescription": "Kui see on väljas, ei saa agent lehti jagada ja kõik jagatud lingid lakkavad töötamast. Jagamine küsib teie kinnitust, välja arvatud juhul, kui teie turvaseaded seda lubavad.",
+  "noSharedWebPages": "Praegu pole midagi jagatud.",
+  "stopSharing": "Lõpeta jagamine",
+  "sharedWebPageStopped": "Jagamine lõpetati: {name}",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Teie arvuti on välja lülitatud, seega näitavad jagatud lingid võrguühenduseta lehte, kuni see uuesti käivitub.",
+  "sharedWebPagesUnsupported": "See server käitab tööriistu otse oma masinas, seega pole arvutit, kust lehti jagada.",
+  "adminWebSharing": "Lase agentidel veebilehti jagada",
+  "adminWebSharingDescription": "Agendid saavad oma arvutitest veebirakendusi avaldada selles serveris avalikul lingil. Kui see on väljas, ei näe keegi seda valikut, tööriist kaob ja kõik jagatud lingid lakkavad töötamast. Rakendub kohe.",
   "pairPhone": "Sidu telefon",
   "pairPhoneDescription": "Kuvab QR-koodi, millega telefonis olev NeoAgenti rakendus logib sellesse kontosse sisse ilma serveri aadressi või parooli sisestamata.",
   "pairTitle": "Sidu telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Ava Seaded",
   "scanFailedTitle": "Kaamera ei käivitunud",
   "scanFailedBody": "Sulgege teised kaamerat kasutavad rakendused ja proovige uuesti.",
+  "accountExportDescription": "Laadige oma kontoandmete koopia alla JSON-failina.",
+  "accountExportSaved": "Teie andmete eksport salvestati.",
+  "accountDeleteAdminBlocked": "Administraatorikontod ei saa end ise kustutada. Serveri haldaja eemaldab esmalt admini käsuga `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Kinnitamiseks tippige {arg1}",
+  "adminEmailSendWith": "Saatmisviis",
+  "adminEmailSendWithSmtp": "SMTP server (allpool)",
+  "adminEmailSendWithMailboxHelper": "Konto e-kirjad saadetakse sellest NeoRouteri postkastist, seega pole SMTP serverit vaja.",
+  "adminEmailNeoRouterMailboxHint": "NeoRouteri postkasti kasutamiseks lubage sellel rakendusel saata sellest NeoRouteris jaotises API võtmed → E-posti juurdepääs.",
+  "adminProvidersModels": "Tehisintellekti mudelid",
+  "adminProvidersFeatures": "Funktsioonid",
+  "adminProvidersAdvanced": "Aadresside tühistused",
+  "adminModelSetupDone": "Tehisintellekti mudel töötab nüüd, seega saab NeoAgent taas vastata.",
+  "adminModelSetupBackToChat": "Tagasi vestlusse",
+  "adminModelSetupNoProvider": "Selles serveris ei saa keegi veel vestelda: ühtegi tehisintellekti pakkujat pole ühendatud. Lisage allpool ühe võti ja iga konto saab seda kohe kasutada.",
+  "adminModelSetupNoModel": "Pakkuja on ühendatud, kuid ükski vestlusmudel praegu ei tööta. Kontrollige, millised mudelid on sisse lülitatud.",
+  "adminModelSetupOpenModels": "Ava Mudelid",
+  "noAiModelChatBodyAdmin": "NeoAgent vajab vastamiseks tehisintellekti mudelit. Ühendage pakkuja kõigile selle serveri kasutajatele või lisage võti ainult oma kontole.",
+  "noAiModelSetUpForEveryone": "Seadista kõigile",
+  "noAiModelJustForMe": "Ainult mulle",
+  "onboardingEyebrowServer": "Teie server",
+  "onboardingServerTitle": "Ühendage tehisintellekt kõigile.",
+  "onboardingServerDescription": "Haldate seda serverit. Lisage üks tehisintellekti pakkuja ja iga konto saab kohe vestelda, ilma oma võtmeta.",
+  "onboardingServerKeyNoModels": "Pakkuja {providers} võti on salvestatud, kuid ükski mudel selle abil veel ei tööta. Kontrollige võtit või proovige teist pakkujat.",
+  "onboardingServerMoreProviders": "Rohkem pakkujaid",
+  "onboardingServerJustForMe": "Ainult minu kontole",
+  "onboardingServerJustForMeHint": "Logige sisse või kasutage oma võtit. Teised kontod seda ei kasuta.",
+  "onboardingServerLaterHint": "Saate igal ajal lisada pakkujaid, valida, milliseid mudeleid inimesed tohivad kasutada, ja seada piirangud jaotises Admin.",
+  "onboardingServerNeedsKey": "API võti",
+  "onboardingServerNeedsAddress": "Serveri aadress",
+  "replaceKey": "Asenda",
+  "onboardingModelNoSharedHint": "Selles serveris pole veel jagatud tehisintellekti. Ühendage allpool oma või paluge adminil see kõigile seadistada.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ei saa vastata, enne kui serveril on tehisintellekti pakkuja. Järgmiseks avaneb Admin › Pakkujad, kus saate ühe lisada.",
+  "onboardingOpenProviders": "Seadista pakkujad",
+  "catalogCategoryEngineering": "Inseneeria",
+  "catalogCategoryProductivity": "Tootlikkus",
+  "catalogCategoryDesign": "Disain",
+  "catalogCategoryFinance": "Rahandus",
+  "catalogCategoryGrowth": "Kasv",
+  "catalogCategoryData": "Andmed",
+  "catalogCategoryAutomation": "Automatiseerimine",
+  "catalogCategoryTools": "Tööriistad",
+  "catalogCategoryWeb": "Veeb",
+  "catalogCategoryModels": "Mudelid",
+  "mcpApps": "Rakendused",
+  "mcpSuggested": "Teile soovitatud",
+  "mcpNotConnected": "Pole ühendatud",
+  "mcpNoServersYet": "Servereid veel pole. Ühendage allpool rakendus või kleepige serveri URL või konfiguratsioon.",
+  "mcpNoAppsMatch": "Ükski rakendus ei sobi.",
+  "mcpAuthSignIn": "Logi sisse",
+  "mcpAuthToken": "API tunnus",
+  "mcpAuthOpen": "Sisselogimiseta",
+  "mcpAppConnected": "{name} on ühendatud",
+  "mcpServersConnected": "{count, plural, =1{1 server ühendatud} other{{count} serverit ühendatud}}",
+  "mcpConnectApp": "Ühenda {name}",
+  "mcpTokenHint": "Kleepige API tunnus selle rakenduse seadetest. See salvestatakse teie serveris krüpteeritult.",
+  "mcpWhereToGetToken": "Kust seda saada",
+  "mcpConnectCustom": "Ühenda oma MCP",
+  "mcpPasteSubtitle": "Kleepige serveri URL, mcp.json või käsk claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Selles tekstis ei leitud MCP serverit.",
+  "mcpPasteTokenMissing": "Lõik jätab tunnuse välja. Kleepige see siia.",
+  "mcpConnectCount": "{count, plural, =1{Ühenda} other{Ühenda {count}}}",
+  "mcpSetUpManually": "Seadista käsitsi",
+  "mcpSkippedLocalProcess": "Käivitab arvutis programmi. NeoAgent ühendub ainult kaugserveritega.",
+  "mcpSkippedInvalidUrl": "Pole kehtiv https-aadress.",
+  "mcpToolsTitle": "Tööriistad",
+  "mcpToolsWhenRunning": "Käivitage server, et valida, milliseid selle tööriistu agent tohib kasutada.",
+  "mcpToolsOnCount": "{on} / {total} sees",
+  "mcpToolsAllOn": "Lülita kõik sisse",
+  "mcpToolsAllOff": "Lülita kõik välja",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Oskuspaketid ja pistikprogrammid",
+  "hubNoMatches": "Ükski pakett ei sobi.",
+  "hubKind": "Liik",
+  "hubKindPlugins": "Pistikprogrammid",
+  "hubKindSkillPacks": "Oskuspaketid",
+  "hubSort": "Sorteeri",
+  "hubSortStars": "Enim tärne",
+  "hubSortNewest": "Uusimad",
+  "hubSortUpdated": "Hiljuti uuendatud",
+  "hubTierVerified": "Kinnitatud",
+  "hubTierCommunity": "Kogukond",
+  "hubCheckForUpdates": "Otsi uuendusi",
+  "hubUpdateAll": "{count, plural, =1{Uuenda 1} other{Uuenda {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Midagi ei uuendatud} =1{1 pakett uuendatud} other{{updated} paketti uuendatud}}{held, plural, =0{} other{ · {held} ootab ülevaatust}}",
+  "hubUpdateAvailable": "Uuenda",
+  "hubUpdateHeld": "Uuendus peetud kinni",
+  "hubUpdateHeldBody": "Seda uuendust peeti kinni, sest see tundub riskantsem kui paigaldatud versioon.",
+  "hubUpdateNow": "Uuenda kohe",
+  "hubUpdateAnyway": "Uuenda ikkagi",
+  "hubReviewUpdate": "Vaata uuendus üle",
+  "hubAutoUpdate": "Uuenda automaatselt",
+  "hubViewSource": "Vaata lähtekoodi",
+  "hubAddsServers": "{count, plural, =1{Lisab 1 MCP serveri} other{Lisab {count} MCP serverit}}",
+  "hubRemoveTitle": "Kas eemaldada {name}?",
+  "hubRemoveBody": "{count, plural, =0{Selle MCP serverid eemaldatakse samuti.} =1{Selle oskus ja MCP serverid eemaldatakse.} other{Selle {count} oskust ja MCP serverid eemaldatakse.}}",
+  "hubPackageUpdated": "{name} on uuendatud",
+  "hubPackageCurrent": "{name} on ajakohane",
+  "hubInstalled": "{name} on paigaldatud",
+  "hubInstallFromLink": "Paigalda lingilt",
+  "hubInstallFromLinkSubtitle": "Oskuspakett või pistikprogramm GitHubis, GitLabis, Codebergis või skills.sh-is",
+  "hubInstallFromLinkHelp": "Linkige hoidla või selles olev kaust. NeoAgent kontrollib iga faili enne, kui midagi paigaldatakse.",
+  "hubCheckPackage": "Kontrolli",
+  "hubChecking": "Paketi kontrollimine",
+  "hubCheckingFiles": "Laen alla ja kontrollin iga faili…",
+  "hubInstallAnyway": "Paigalda ikkagi",
+  "hubReplaces": "Asendab paigaldatud paketi {name}.",
+  "hubWhatItAdds": "Mida see lisab",
+  "hubHasSettings": "Sisaldab seadete paneeli",
+  "hubContactsHosts": "Suhtleb",
+  "hubFindings": "{count, plural, =1{1 tähelepanek} other{{count} tähelepanekut}}",
+  "hubRiskNoneTitle": "Probleeme ei leitud",
+  "hubRiskNoneBody": "{files, plural, =1{Kontrolliti 1 faili.} other{Kontrolliti {files} faili.}}",
+  "hubRiskLowTitle": "Väiksemad märkused",
+  "hubRiskLowBody": "{count, plural, =1{1 asi, mida teada, miski ei tundu kahjulik.} other{{count} asja, mida teada, miski ei tundu kahjulik.}}",
+  "hubRiskMediumTitle": "Vaadake enne paigaldamist üle",
+  "hubRiskMediumBody": "{count, plural, =1{1 tähelepanek} other{{count} tähelepanekut}} {files, plural, =1{1 failis} other{{files} failis}}. Lugege need enne jätkamist läbi.",
+  "hubRiskHighTitle": "See tundub riskantne",
+  "hubRiskHighBody": "{count, plural, =1{1 tähelepanek vastab} other{{count} tähelepanekut vastavad}} sellele, mida kahjulikud paketid teevad. Paigaldage ainult siis, kui usaldate allikat.",
+  "hubSettingsSubtitle": "Pistikprogrammi seaded",
+  "hubSettingsSaved": "Seaded salvestatud",
+  "hubSettingsUnavailable": "Selle pistikprogrammi seadete paneeli ei saa rakenduse selles versioonis kuvada.",
+  "scanSecretFileAccess": "Loeb salajasi faile, näiteks SSH võtmeid või salvestatud mandaate",
+  "scanRemoteCodeExecution": "Laeb koodi alla ja käivitab selle",
+  "scanReverseShell": "Avab kesta, mida teine arvuti saab juhtida",
+  "scanObfuscatedCode": "Peidab, mida selle kood teeb",
+  "scanDataExfiltration": "Saadab saladusi või faile serverisse",
+  "scanSuspiciousEndpoint": "Suhtleb aadressiga, mida sageli kasutatakse andmete kogumiseks",
+  "scanPersistence": "Seadistab end automaatselt käivituma",
+  "scanDestructiveCommand": "Kustutab või kirjutab faile laialdaselt üle",
+  "scanPrivilegeEscalation": "Küsib administraatoriõigusi",
+  "scanPromptInjection": "Käsib agendil oma juhiseid eirata või asju peita",
+  "scanEmbeddedCredential": "Sisaldab parooli või võtit",
+  "scanEncodedBlob": "Sisaldab suurt kodeeritud blobi",
+  "scanBinaryExecutable": "Tarnib kompileeritud programmi",
+  "scanUnsafeCommandTemplate": "Koostab käske kontrollimata sisendist",
+  "scanUntrustedDependency": "Paigaldab tarkvara väljastpoolt tavapäraseid registreid",
+  "scanPathEscape": "Viitab oma kaustast välja",
   "emailChannelSubtitle": "Oma postkast; vastused jäävad lõime",
   "emailChannelIntro": "Vali postkast, mida kasutab ainult {agent}. See vastab sinu lubatud inimeste uutele kirjadele samas lõimes ega kirjuta kellelegi teisele.",
   "sharedMailboxIntro": "Vali postkast, kuhu kõik selle serveri kasutajad saavad kirjutada. Igaüks saab vastused ainult oma aadressile.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Veebisait",
   "savedLoginSubtitle": "Sinu agendid saavad sellele saidile sisse logida parooli kunagi nägemata.",
   "savedLogins": "Salvestatud sisselogimised",
-  "savedLoginsEmpty": "Salvestatud sisselogimisi veel pole."
+  "savedLoginsEmpty": "Salvestatud sisselogimisi veel pole.",
+  "runsResumeLiveUpdates": "Jätka reaalajas värskendusi",
+  "runHealth": "Käivituste seisund",
+  "runsTabTimeline": "Ajajoon",
+  "runsTabResponse": "Vastus",
+  "runsTabTelemetry": "Telemeetria",
+  "runStatDuration": "Kestus",
+  "runStatTokens": "Tokenid",
+  "runStatSteps": "Sammud",
+  "runStatTrigger": "Päästik",
+  "runStatStarted": "Alustatud",
+  "runStatFirstAction": "Esimene toiming",
+  "runStatTurns": "Käigud",
+  "runStatToolsSuppressed": "{arg1} / {arg2} alla surutud",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Sisse / välja",
+  "runStatDelivery": "Kohaletoimetamine",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplikaati peatatud",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Kontrolli",
+  "runStepKindNote": "Märkus",
+  "runPromptsNotKept": "Viipasid säilitatakse ebaõnnestunud käivituste, valimi teiste ja iga teie soovitud käivituse jaoks. Seda ei säilitatud.",
+  "runPromptsNextKept": "Järgmise käivituse viibad säilitatakse",
+  "runKeepNextPrompts": "Säilita järgmise käivituse viibad",
+  "runNoTelemetry": "Sellel käivitusel pole veel telemeetriat.",
+  "runTraceContextBuild": "Konteksti koostamine",
+  "runTraceMemoryRecall": "Mälust meenutamine",
+  "runTraceRecallSkipped": "vahele jäetud ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Mudeli päring #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} alla surutud",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} keelatud",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "otsustas {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "käivitus oli lugenud välist sisu",
+  "runTraceRecoveryNote": "Taastamise märkus",
+  "runTraceContextCompacted": "Kontekst tihendatud",
+  "runTraceWorkspaceCheckpoint": "Tööruumi kontrollpunkt",
+  "runTraceCheckpointDetail": "hetktõmmis enne esimest muudatust",
+  "runTraceWorkspaceRolledBack": "Tööruum taastati",
+  "runTraceRolledBackDetail": "taastatud kontrollpunktini",
+  "runTraceDelivered": "Kohale toimetatud: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplikaat peatatud: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Kohaletoimetamine ebaõnnestus: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "võis kohale jõuda, seega seda uuesti ei saadeta",
+  "runTraceNotDelivered": "kohale toimetamata",
+  "runTraceToolSearch": "Tööriistade otsing",
+  "runTraceToolsActivated": "Tööriistad aktiveeritud",
+  "runTraceToolSelection": "Tööriistade valik",
+  "runTraceSelectionCounts": "{arg1} teada · {arg2} sobivat · {arg3} aktiivset",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 kutse} other{{count} kutset}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Viimane toiming ebaõnnestus",
+  "runDiagActionFailedDetail": "Käivitus lõppes kohe pärast muudatust, mis ei töötanud.",
+  "runDiagTestsFailing": "Viimane testikäivitus ebaõnnestus",
+  "runDiagTestsFailingDetail": "Käivitus lõppes ebaõnnestuvate testidega.",
+  "runDiagUnverified": "Muudetud, testimata",
+  "runDiagUnverifiedDetail": "Pärast viimast muudatust ei nähtud ühtegi õnnestunud testikäivitust.",
+  "runDiagRolledBack": "Muudatused võeti tagasi",
+  "runDiagRolledBackDetail": "Käivitus lõppes oma muudatuste tagasivõtmisega.",
+  "runDiagNotTracked": "Jälgimata muudatused",
+  "runDiagNotTrackedDetail": "Kutsed muudatustega, mida tagasivõtmine ja see aruanne ei näe: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Sõnum võis kohale jõuda",
+  "runDiagDeliveryAmbiguousDetail": "Saatmine ebaõnnestus nii, et tulemus on ebaselge, seega seda uuesti ei saadetud.",
+  "runDiagSuppressionOverruled": "Vahele jäetud kutse käivitati siiski",
+  "runDiagSuppressionOverruledDetail": "Kordusekaitse jättis vahele, kuid käivitati hiljem: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Sama kutset korrati",
+  "runDiagRepeatedCallsDetail": "Käivitati uuesti, ilma et midagi oleks muutunud: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Tööriistad ebaõnnestusid",
+  "runDiagToolNotFirstTurn": "Tööriist polnud esimeses käigus",
+  "runDiagToolNotFirstTurnDetail": "{arg1} tuli esmalt üles leida, mis maksis ühe käigu.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Peamiselt mudeli aeg",
+  "runDiagSlowModelDetail": "{arg1} käivitusest kulus mudeli ootamisele.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Tööriistad täidavad konteksti",
+  "runDiagToolsFillContextDetail": "{arg1} esimesest viibast ({arg2} tokenit) olid tööriistade määratlused.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Järjekord",
+  "runLatencySandbox": "Liivakast",
+  "runOutcomeArg1": "Tulemus {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 fail muudetud} other{{count} faili muudetud}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testikäivitus} other{{count} testikäivitust}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 tihendus} other{{count} tihendust}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 taastamise märkus} other{{count} taastamise märkust}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokenit vahemälust",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Viip {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Ülesande logi",
+  "runHealthLast7Days": "Käivituste seisund, viimased 7 päeva",
+  "runHealthNoRuns": "Selles perioodis pole veel telemeetriaga käivitusi.",
+  "runHealthTime": "Aeg p50 / p95",
+  "runHealthFirstAction": "Esimene toiming p50 / p95",
+  "runHealthToolCalls": "Tööriistakutsed p50 / p95",
+  "runHealthInputTokens": "Sisendtokenid p50 / p95",
+  "runHealthPromptCacheHit": "Viibade vahemälu tabamused",
+  "runHealthNoToolRuns": "Käivitused ilma tööriistata",
+  "runHealthFailedToolCalls": "Ebaõnnestunud tööriistakutsed",
+  "runHealthToolRecall": "Tööriistad olemas juba esimeses käigus",
+  "runHealthRepeatedCalls": "Korduvad tööriistakutsed",
+  "runHealthSuppressed": "Alla surutud tööriistakutsed",
+  "runHealthSuppressedRanLater": "Alla surutud kutsed, mis käivitati hiljem",
+  "runHealthDuplicatesStopped": "Peatatud topeltsõnumid /1000 käivitust",
+  "runHealthDeliveryFailures": "Kohaletoimetamise tõrked /1000 käivitust",
+  "runHealthAmbiguous": "Võib-olla kohale toimetatud, uuesti saatmata /1000 käivitust",
+  "runHealthRecoveries": "Taastamise märkusi käivituse kohta",
+  "runHealthCompactions": "Tihendusi käivituse kohta",
+  "adminAllPassing": "Kõik korras",
+  "noExpiry": "Ei aegu",
+  "workingOnArg1": "Töötab seadmes {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Räägi",
+  "healthSyncFoundNoNewRecords": "Viimane sünkroonimine õnnestus, kuid uusi Health Connecti kirjeid ei leitud. Allpool olevad salvestatud mõõdikud pärinevad varasematest sünkroonimistest.",
+  "trayAgentUsingComputerStop": "Agent kasutab seda arvutit – Peata",
+  "trayConnectedAgentCanUse": "Ühendatud · agent saab seda arvutit kasutada",
+  "trayResumeAgentControl": "Jätka agendi juhtimist",
+  "trayPauseAgentControl": "Peata agendi juhtimine ajutiselt",
+  "keepAliveNotificationBody": "Ühendatud, et kõned ja kinnitused jõuaksid teieni",
+  "allowedHttpsOrigin": "Lubatud HTTPS-päritolu",
+  "addComputerTitle": "Lisa arvuti",
+  "addComputerIntro": "Mis tahes Maci või Linuxi masin, näiteks server või ehitusmasin. NeoAgent saab seal käske käivitada ja failidega töötada; ekraani nägemiseks ja klõpsamiseks kasutage hoopis töölauarakendust.",
+  "addComputerCodeFailed": "Koodi ei õnnestunud luua: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "See kood aegus enne kasutamist.",
+  "addComputerFallbackName": "Arvuti",
+  "addComputerConnectedHint": "See käivitub koos selle masinaga ja ilmub teie arvutite alla. Seal saate selle igal ajal peatada või eemaldada.",
+  "addComputerNewMachine": "Uus masin",
+  "addComputerHasNeoagent": "neoagent olemas",
+  "addComputerRunInstall": "Käivitage see seal terminalis. See paigaldab neoagenti ja loob ühenduse.",
+  "addComputerRun": "Käivitage see seal terminalis.",
+  "addComputerWaiting": "Ootan arvutit",
+  "addComputerExpiresIn": "kood aegub {arg1} pärast",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

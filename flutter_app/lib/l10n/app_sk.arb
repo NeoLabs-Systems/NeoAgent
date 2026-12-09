@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Nechať NeoAgent spustený?",
   "keepRunning": "Bež ďalej",
   "keepTaskRunning": "Udržujte úlohu spustenú",
+  "saveForNextTime": "Uložiť pre nabudúce",
+  "resumeTask": "Obnoviť úlohu",
   "keepTheVaultAvailable": "Nechajte k dispozícii trezor",
   "keepThisLauncherUpToDate": "Udržujte tento spúšťač aktuálny.",
   "keepThisPanelOpenUntilThe": "Nechajte tento panel otvorený, kým platforma nepotvrdí pripojenie.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nie je potrebné",
   "notNeededEnough": "Nie je to dosť potrebné",
   "notNow": "Teraz nie",
+  "dontAskAgain": "Nepýtať sa znova",
   "notNow2": "Teraz nie",
   "notSet": "Nie je nastavené",
   "notSetUp": "Nie je nastavené",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Udalosti od 30 dní dozadu do 90 dní dopredu",
   "phoneSyncContacts": "Kontakty",
   "phoneSyncContactsHint": "Mená, e-mailové adresy a telefónne čísla",
+  "phoneAlarmTrigger": "Budík v telefóne",
+  "phoneAlarmTriggerHint": "Spustí sa, keď sa blíži ďalší zdieľaný budík Androidu, približne minútu vopred. Zmeny sa dostanú na server pri synchronizácii telefónu.",
   "phoneSyncOtherAgent": "Tento telefón zdieľa s iným agentom. Zdieľaním tu sa presunie k tomuto agentovi.",
   "phoneSyncDenied": "NeoAgent zatiaľ nemá prístup. Povoľte ho v Nastaveniach a vráťte sa.",
   "openPhoneSettings": "Otvoriť Nastavenia",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Nie je nastavený žiadny poskytovateľ živého hlasu. Pridajte kľúč OpenAI alebo Google AI, alebo pripojte NeoRouter (Modelky → Prineste si vlastný kľúč).",
   "voiceSttAutoNeoRouter": "Automaticky (model vyberá NeoRouter)",
   "voiceNotOffered": "Už nie je k dispozícii, vyberte iné",
+  "agentImport": "Preniesť iného agenta",
+  "agentImportDescription": "Skopíruje OpenClaw alebo Hermes Agent z počítača servera (~/.openclaw a ~/.hermes) do vášho účtu. Nič sa tam neodstráni a opakovaný import nič neduplikuje.",
+  "agentImportNoneFound": "V ~/.openclaw ani ~/.hermes na počítači servera sa nenašiel žiadny OpenClaw ani Hermes Agent.",
+  "agentImportWhatComes": "Čo sa prenesie",
+  "agentImportAgentsAlways": "Agenti a ich osobnosť sa prenesú vždy; všetko ostatné sa k nim pripojí.",
+  "agentImportPartKeys": "Kľúče a poskytovatelia AI",
+  "agentImportPartMemories": "Spomienky a poznámky",
+  "agentImportPartSkills": "Skilly",
+  "agentImportPartModel": "Predvolený model",
+  "agentImportPartTasks": "Rutiny",
+  "agentImportPartMcp": "Servery MCP",
+  "agentImportPartChannels": "Chatovacie aplikácie",
+  "agentImportCountAgents": "{count, plural, =1{1 agent} few{{count} agenti} other{{count} agentov}}",
+  "agentImportCountKeys": "{count, plural, =1{1 pripojenie} few{{count} pripojenia} other{{count} pripojení}}",
+  "agentImportCountMemories": "{count, plural, =1{1 spomienka} few{{count} spomienky} other{{count} spomienok}}",
+  "agentImportCountDays": "{count, plural, =1{1 deň poznámok} few{{count} dni poznámok} other{{count} dní poznámok}}",
+  "agentImportCountSkills": "{count, plural, =1{1 skill} few{{count} skilly} other{{count} skillov}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutina} few{{count} rutiny} other{{count} rutín}}",
+  "agentImportCountMcp": "{count, plural, =1{1 server MCP} few{{count} servery MCP} other{{count} serverov MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 vec potrebuje následne pomoc} few{{count} veci potrebujú následne pomoc} other{{count} vecí potrebuje následne pomoc}}",
+  "agentImportFinish": "Nechať NeoAgent dokončiť sťahovanie",
+  "agentImportFinishHint": "Po reštarte váš agent prepracuje importované skilly pre vlastné nástroje a znovu zostaví, čo importér nechal nedokončené. Vyžaduje pripojenú AI.",
+  "agentImportRun": "Preniesť",
+  "agentImportRunning": "Prenáša sa…",
+  "agentImportMovedIn": "Prenesené",
+  "agentImportAlreadyMovedIn": "Všetko už v NeoAgent bolo.",
+  "agentImportAlreadyThere": "{count} už v NeoAgent, ponechané tak, ako boli",
+  "agentImportNeedsHand": "Potrebuje pomoc",
+  "agentImportMore": "…a ďalších {count} v správe.",
+  "agentImportReport": "Úplná správa: {path}",
+  "agentImportFinishQueued": "Úloha „{name}“ je zaradená do frontu. Spustí sa dve minúty po reštarte NeoAgent a po dokončení dostanete správu.",
+  "agentImportRestartNeeded": "Reštartujte NeoAgent, aby sa načítalo všetko prenesené.",
+  "agentImportRestarted": "NeoAgent sa reštartoval a načítal všetko.",
+  "adminTabMessaging": "Správy",
+  "auditMessagingConfigured": "{actor} zmenil zdieľaný účet {platform}",
+  "auditMessagingRemoved": "{actor} odstránil zdieľaný účet {platform}",
+  "auditMessagingLinked": "{subject} sa prepojil so zdieľaným účtom {platform}",
+  "auditMessagingUnlinked": "{subject} sa odpojil od zdieľaného účtu {platform}",
+  "auditMessagingConflict": "{subject} sa pokúsil prepojiť identitu {platform}, ktorá je už prepojená s niekým iným",
+  "sharedAccountsTitle": "Zdieľané účty",
+  "sharedAccountsIntro": "Jeden bot alebo číslo pre všetkých na tomto serveri. Ľudia sa prepájajú sami v Nastavenia › Platformy. Ak tento server používate len vy, preskočte to.",
+  "sharedAccountTelegramPitch": "Jeden bot, s ktorým sa môže prepojiť ktokoľvek na tomto serveri",
+  "sharedAccountWhatsappPitch": "Jedno číslo, na ktoré môže písať ktokoľvek na tomto serveri",
+  "sharedAccountStatusLive": "Aktívny",
+  "sharedAccountStatusStarting": "Pripája sa",
+  "sharedAccountStatusFailed": "Vyžaduje pozornosť",
+  "sharedAccountStatusOff": "Vypnutý",
+  "sharedAccountStatusNotSetUp": "Nenastavený",
+  "sharedAccountTelegramStepBot": "Vytvorte bota cez @BotFather a skopírujte jeho token.",
+  "sharedAccountTelegramStepToken": "Vložte token sem.",
+  "sharedAccountBotToken": "Token bota",
+  "sharedAccountTokenMissing": "Najprv vložte token bota.",
+  "sharedAccountShowToken": "Zobraziť token",
+  "sharedAccountHideToken": "Skryť token",
+  "sharedAccountConnect": "Pripojiť",
+  "sharedAccountTurnOn": "Zapnúť",
+  "sharedAccountTurnOff": "Vypnúť",
+  "sharedAccountReconnect": "Pripojiť znova",
+  "sharedAccountReplaceToken": "Nahradiť token",
+  "sharedAccountRemove": "Odstrániť",
+  "sharedAccountMore": "Viac",
+  "sharedAccountRetry": "Skúsiť znova",
+  "sharedAccountShowQr": "Zobraziť QR kód",
+  "sharedAccountWhatsappWarning": "Použite číslo, ktoré môžete postrádať. WhatsApp môže automatizované čísla zablokovať a všetci na tomto účte by stratili prístup.",
+  "sharedAccountScanStepOpen": "Otvorte WhatsApp v telefóne so zdieľaným číslom.",
+  "sharedAccountScanStepDevices": "Prejdite do Prepojené zariadenia a ťuknite na Prepojiť zariadenie.",
+  "sharedAccountScanStepPoint": "Namierte fotoaparát na tento kód.",
+  "sharedAccountTelegramFailed": "Telegram tento token odmietol. Skopírujte ho znova od @BotFather a vložte ho nižšie.",
+  "sharedAccountWhatsappFailed": "WhatsApp ukončil túto reláciu, takže prepojení ľudia ju nemôžu používať. Naskenujte nový kód, aby sa obnovila.",
+  "sharedAccountAvailable": "Ponúknuť používateľom",
+  "sharedAccountAvailableHint": "Vypnuté tento účet skryje a prestane komukoľvek odpovedať. Prepojenia zostanú zachované.",
+  "sharedAccountAllowPersonal": "Povoliť osobné účty",
+  "sharedAccountAllowPersonalHint": "Vypnuté ľuďom zabráni pripojiť si tu vlastný účet. Existujúce pripojenia a správcov sa to netýka.",
+  "adminMessagingSearchKeywords": "zdieľaný inštancia telegram whatsapp bot číslo prepojenie používatelia",
+  "sharedMessagingBadge": "Zdieľaný účet",
+  "sharedMessagingUseShared": "Použiť zdieľaný účet",
+  "sharedMessagingUseOwn": "Použiť môj vlastný účet",
+  "sharedMessagingUseOwnHint": "Pripojte si vlastného bota alebo číslo a spravujte ho sami.",
+  "sharedMessagingNewCode": "Získať nový kód",
+  "sharedMessagingCopyCode": "Kopírovať kód",
+  "sharedMessagingCopied": "Skopírované",
+  "sharedMessagingScanHint": "Naskenujte telefónom a otvorte tam chat",
+  "sharedMessagingCodeNote": "S týmto kódom zaobchádzajte ako s heslom: kto ho pošle, môže používať vášho agenta.",
+  "sharedMessagingCodeExpired": "Platnosť tohto kódu vypršala.",
+  "sharedMessagingWaiting": "Čaká sa na vašu správu…",
+  "sharedMessagingLinkedHint": "Napíšte do tohto chatu kedykoľvek a oslovíte tohto agenta.",
+  "sharedMessagingDone": "Hotovo",
+  "sharedMessagingIdentityTaken": "Tento účet je už prepojený s niekým iným na tomto serveri. Ten ho musí najprv odpojiť.",
+  "sharedAccountRemoveTitle": "Odstrániť zdieľaný účet {label}?",
+  "sharedAccountRemoveBody": "{count} prepojených ľudí stratí prístup, kým sa znova nepripoja.",
+  "sharedAccountRemoved": "Zdieľaný účet {label} bol odstránený.",
+  "sharedAccountLinkedCount": "{count} prepojených",
+  "sharedMessagingTitle": "Pripojiť {platform}",
+  "sharedMessagingMovesLink": "Váš {platform} je prepojený s iným agentom. Prepojením tu sa presunie k tomuto.",
+  "sharedMessagingOpenAndSend": "Otvorte {platform} na účte, ktorý chcete použiť, a pošlite tento kód. Vyplní sa samo.",
+  "sharedMessagingSendCode": "Pošlite tento kód na {account} z účtu, ktorý chcete použiť.",
+  "sharedMessagingOpenApp": "Otvoriť {platform}",
+  "sharedMessagingLinked": "{platform} prepojený ako {identity}",
+  "messagingHubSubtitle": "Prepojte chatovaciu aplikáciu, ktorú už používate, a píšte svojmu agentovi ako komukoľvek inému.",
+  "messagingHubOfferTagline": "Nič na nastavovanie. Vaše chaty zostávajú vaše a k agentovi sa dostanete len vy.",
+  "messagingHubAdvanced": "Rozšírené",
+  "messagingHubYourApps": "Vaše aplikácie",
+  "messagingHubAddApp": "Pridať aplikáciu",
+  "messagingHubShowFewer": "Zobraziť menej",
+  "messagingHubConnected": "Pripojené",
+  "messagingHubConnecting": "Pripája sa…",
+  "messagingHubNotRunning": "Nebeží",
+  "messagingHubDisabled": "Na tomto serveri nie je dostupné",
+  "messagingHubReconnect": "Pripojiť znova",
+  "messagingHubDisconnect": "Odpojiť",
+  "messagingHubMoreSettings": "Ďalšie nastavenia",
+  "messagingHubMoreSettingsHint": "Skupinové chaty a nedávna aktivita",
+  "onboardingMessagingTitle": "Píšte svojmu agentovi odkiaľkoľvek.",
+  "onboardingMessagingDescription": "Pripojte chatovaciu aplikáciu, aby ste agenta oslovili aj mimo NeoAgent. Nastavenie závisí od aplikácie; môžete ho urobiť neskôr.",
+  "onboardingMessagingOtherApps": "Ďalšie aplikácie",
+  "onboardingMessagingAllSet": "Teraz môžete agentovi písať tam.",
+  "messagingHubTitle": "Oslovte {agent} kdekoľvek",
+  "messagingHubLink": "Prepojiť {platform}",
+  "messagingHubShowAll": "Zobraziť všetkých {count} aplikácií",
+  "messagingHubConnectedAs": "Pripojené ako {identity}",
+  "messagingHubManage": "Spravovať {platform}",
+  "onboardingModelTitle": "Pripojte AI.",
+  "onboardingModelNeededDescription": "NeoAgent potrebuje model, s ktorým premýšľa. Je to jediná vec, bez ktorej to nejde.",
+  "onboardingModelReady": "Pripojené. NeoAgent vyberie pre každú úlohu najlepší model.",
+  "onboardingModelChoose": "Vybrať konkrétny model",
+  "onboardingModelUseKey": "Použiť radšej kľúč API",
+  "onboardingComputerPermissions": "Čo môže robiť na tomto počítači",
+  "onboardingAlmostTitle": "Skoro hotovo.",
+  "onboardingAlmostDescription": "NeoAgent nemôže odpovedať, kým nemá model AI. Môžete ho pridať kedykoľvek v Nastavenia › Modely.",
+  "onboardingRecapModel": "Model AI je pripravený",
+  "onboardingRecapNoModel": "Zatiaľ žiadny model AI",
+  "onboardingRecapNoMessaging": "Zatiaľ žiadna chatovacia aplikácia. Pridajte ju neskôr v Nastavenia › Platformy.",
+  "onboardingModelSignInHint": "Prihláste sa k {provider} a schváľte NeoAgent. Žiadny kľúč na kopírovanie, hotovo za pár sekúnd.",
+  "onboardingRecapMessaging": "K dispozícii na {apps}",
+  "onboardingRecapRoutines": "Bežiace rutiny: {count}",
+  "agentNameRequired": "Zadajte názov tohto agenta.",
+  "agentIdentifier": "Identifikátor agenta",
+  "agentIdentifierHint": "Používa sa na oslovenie tohto agenta. Navrhnutý z názvu; môžete ho upraviť.",
+  "uxAdvancedSettings": "Rozšírené nastavenia",
+  "uxSelected": "Vybrané",
+  "uxFieldRequired": "Zadajte {field}.",
+  "uxTaskInstructions": "Čo má agent robiť?",
+  "uxTaskEnabledHint": "Keď je zapnutá, táto rutina sa spustí po aktivácii jej spúšťača. Vypnite ju, ak ju chcete uložiť bez automatického spúšťania.",
+  "uxSettingsSaveHint": "Zmeny sa ukladajú automaticky, pokiaľ sa nezobrazuje tlačidlo Uložiť.",
+  "uxSettingsSaveFailed": "Zmenu sa nepodarilo uložiť. Pozrite si chybu nižšie.",
+  "uxAdminUsers": "Používatelia",
+  "uxAdminConfiguration": "Konfigurácia",
+  "uxAdminAnalytics": "Analytika",
+  "uxMemoryEmptyHint": "Zatiaľ žiadne spomienky. Požiadajte tohto agenta v chate, aby si niečo zapamätal, alebo tu pridajte spomienku. Spomienky patria vybranému agentovi.",
+  "uxMemoryFacts": "Fakty",
+  "uxMemoryEntities": "Entity",
+  "uxMemoryReflections": "Úvahy",
+  "uxMemoryDocuments": "Dokumenty",
+  "uxOpenChat": "Otvoriť chat",
+  "uxModelSkipHint": "Môžete si najprv všetko prezrieť, ale chat a rutiny potrebujú model, aby mohli bežať.",
+  "taskDeliverySharedTitle": "Zdieľané účty sa dostanú len k vám",
+  "taskDeliverySharedDetail": "{platforms} používa zdieľaný účet tohto servera, preto môžu výsledky ísť len do vášho vlastného chatu tam.",
+  "adminUpdatesHint": "NeoAgent sa aktualizuje sám z GitHubu. Vaše chaty, nastavenia a účty zostanú zachované.",
+  "adminUpdateChannelHint": "Stable sleduje main. Beta dostáva nové funkcie ako prvá.",
+  "adminUpdateCheckNow": "Skontrolovať teraz",
+  "adminUpdateNeverChecked": "Zatiaľ nekontrolované",
+  "adminUpdateCheckedAgo": "Skontrolované {time}",
+  "adminUpdateUpToDate": "Máte najnovšiu verziu",
+  "adminUpdateCheckFailed": "GitHub sa nepodarilo kontaktovať. Zobrazuje sa posledný výsledok.",
+  "adminUpdateContainerHint": "NeoAgent beží z obrazu kontajnera. Aktualizujte obraz, nie kód v ňom, z hostiteľa Docker v priečinku so súborom Compose. Dátový zväzok zostane zachovaný.",
+  "adminUpdateManagedHint": "Toto je spravované nasadenie. Aktualizácie rieši ten, kto ho prevádzkuje.",
+  "adminUpdateNotGitHint": "Táto inštalácia nepochádza z Gitu, takže sa nevie sama aktualizovať. Spustite v termináli neoagent update.",
+  "adminUpdateDetails": "Podrobnosti o poslednej aktualizácii",
+  "adminUpdateReadyTitle": "Verzia {version} je pripravená",
+  "adminUpdateReadySubtitle": "Máte {current} · kanál {channel}",
+  "adminUpdateWhatsNew": "Čo je nové",
+  "adminUpdateConfirmTitle": "Aktualizovať na {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent uloží zálohu, nainštaluje novú verziu a reštartuje sa. Trvá to pár minút. Ak niečo zlyhá, vráti sa na aktuálnu verziu.",
+  "adminUpdatingTitle": "Aktualizuje sa NeoAgent",
+  "adminUpdatingToTitle": "Aktualizuje sa na {version}",
+  "adminUpdateReconnecting": "NeoAgent sa reštartuje…",
+  "adminUpdateHandsOff": "Tu nemusíte nič robiť. Táto stránka sa sama znova pripojí, keď bude NeoAgent späť.",
+  "adminUpdateDoneTitle": "Aktualizované na {version}",
+  "adminUpdateDoneReloading": "Aplikácia sa načítava znova, aby sa načítala nová verzia…",
+  "adminUpdateReload": "Načítať znova",
+  "adminUpdateFailedTitle": "Aktualizácia sa nedokončila",
+  "technicalDetails": "Technické podrobnosti",
   "approvalReview": "Zobraziť",
   "approvalExpired": "Platnosť žiadosti vypršala, nič sa nespustilo.",
   "requestTookTooLong": "Trvalo to príliš dlho, a tak sa to zastavilo. Skús to znova.",
   "usageLimitReached": "Dosiahol som limit využitia a teraz nemôžem odpovedať.",
+  "tailscaleServiceAccess": "Prístup k službám",
+  "tailscaleServiceAccessHelp": "Povolené sú len uvedené operácie služby. Cesty zahŕňajú presný reťazec dopytu. Všetky volania HTTP vyžadujú prístup na čítanie aj zápis, vrátane GET. Váš cloudový počítač odmieta prichádzajúce pripojenia Tailscale.",
+  "tailscaleServiceValidation": "Vyberte uzol, port od 1 do 65535, presnú cestu začínajúcu znakom / a aspoň jednu metódu.",
+  "tailscalePeer": "Uzol",
+  "tailscaleExactPath": "Presná cesta a reťazec dopytu",
+  "tailscaleSignInBrowser": "Prihláste sa do Tailscale v prehliadači a vráťte sa sem. Váš účet sa po schválení pripojí automaticky. Ak sa prihlasovacia stránka neotvorila, prehliadač mohol vyskakovacie okno zablokovať. Pokračujte kliknutím na „Otvoriť prihlásenie do Tailscale“ nižšie.",
+  "tailscaleOpenSignIn": "Otvoriť prihlásenie do Tailscale",
+  "agentsPageIntro": "Každý agent je trvalý špecialista s vlastným chatom a pamäťou. Úlohy si medzi sebou odovzdávajú na pozadí a vy zostávate pri kormidle.",
+  "agentsResponsibleFor": "Zodpovedný za",
+  "agentsSetUpBy": "Vytvoril {name}",
+  "agentsSetUpByWithReason": "Vytvoril {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Noví agenti",
+  "agentsCreationLabel": "Keď chce agent vytvoriť iného agenta",
+  "agentsCreationNever": "Nikdy",
+  "agentsCreationAsk": "Opýtať sa ma",
+  "agentsCreationAllow": "Povoliť",
+  "agentsCreationNeverHint": "Agentov pridávate len vy.",
+  "agentsCreationAskHint": "Každého nového agenta najprv schválite. Odporúča sa.",
+  "agentsCreationAllowHint": "Agenti môžu vytvoriť špecialistu, keď si to trvalá úloha vyžaduje. Môžete ho kedykoľvek zmeniť alebo archivovať.",
+  "agentsCreationCategory": "Vytvárať nových agentov",
+  "agentsCreationCategoryHint": "Agent vytvorí vo vašom účte ďalšieho trvalého agenta.",
+  "agentTasksTitle": "Práca medzi agentmi",
+  "agentTasksDescription": "Čo si vaši agenti odovzdali, otvorená práca ako prvá.",
+  "agentTasksEmpty": "Zatiaľ nič odovzdané",
+  "agentTasksEmptyHint": "Keď agent odovzdá prácu špecialistovi, zobrazí sa tu.",
+  "agentTaskAsked": "{requester} požiadal {owner}",
+  "agentTaskHandedOver": "{requester} odovzdal {owner}",
+  "agentTaskQueued": "Vo fronte",
+  "agentTaskWorking": "Pracuje sa",
+  "agentTaskWaiting": "Čaká",
+  "agentTaskNeedsAnswer": "Potrebuje odpoveď",
+  "agentTaskDone": "Hotovo",
+  "agentTaskFailed": "Zlyhalo",
+  "agentTaskCancelled": "Zastavené",
+  "agentTaskStop": "Zastaviť",
+  "agentTaskShowResult": "Zobraziť výsledok",
+  "agentTaskHideResult": "Skryť výsledok",
+  "agentTaskFrom": "Úloha od {name}",
+  "agentTaskTakenOverFrom": "Prevzaté od {name}",
+  "agentsPermissionsTitle": "Čo môže tento agent robiť",
+  "agentsPermissionsHint": "Vždy len prísnejšie ako oprávnenia nástrojov vášho účtu.",
+  "agentsPermissionAsAccount": "Ako účet",
+  "agentsPermissionAskFirst": "Najprv sa opýtať",
+  "agentsPermissionNotAllowed": "Nepovolené",
+  "agentsNotAllowedList": "Nepovolené: {list}",
+  "agentsAsksFirstList": "Pýta sa vopred: {list}",
+  "agentsWorkingWithOthers": "Spolupráca s inými agentmi",
+  "agentsCanHandOff": "Môže odovzdávať prácu iným agentom",
+  "agentsCanHandOffHint": "Sám rozhodne, kedy sa iný agent hodí lepšie.",
+  "agentsOnlyTheseAgents": "Len agentom, ktorých vyberiem",
+  "agentsCanTakeWork": "Iní agenti mu môžu zadávať prácu",
+  "agentsCanTakeWorkHint": "Vypnite, ak má tento agent zostať len pre vás.",
+  "agentsResponsibilityHint": "O čo sa tento agent stará. Ostatní agenti podľa toho rozhodujú, čo mu zadať.",
+  "agentsDescriptionHint": "Voliteľné. Jeden riadok o tom, v čom je dobrý.",
   "skillsInstalled": "Nainštalované",
   "skillsDiscover": "Objaviť",
   "skillsOnSkillsSh": "Na skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} zmenil, ktoré ďalšie modely môže {subject} používať",
   "modelAdminGranted": "Povolené",
   "modelAdminGrantedHint": "Správca vám povolil tento model. Pre všetkých ostatných je vypnutý.",
+  "sharedWebPages": "Zdieľané webové stránky",
+  "sharedWebPagesDescription": "Webové aplikácie, ktoré agent spúšťa na svojom počítači, zverejnené na verejnom odkaze na tomto serveri. Otvoriť ich môže každý s odkazom, kým beží počítač a aplikácia. Návštevníci uvidia upozornenie, že stránku vytvoril používateľ, nie NeoAgent.",
+  "allowWebPageSharing": "Nechať agenta zdieľať webové stránky",
+  "allowWebPageSharingDescription": "Keď je vypnuté, agent nemôže zdieľať stránky a všetky zdieľané odkazy prestanú fungovať. Zdieľanie si vyžaduje vaše schválenie, pokiaľ ho vaše bezpečnostné nastavenia nepovoľujú.",
+  "noSharedWebPages": "Momentálne sa nič nezdieľa.",
+  "stopSharing": "Prestať zdieľať",
+  "sharedWebPageStopped": "Zdieľanie {name} sa zastavilo",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Váš počítač je vypnutý, takže zdieľané odkazy zobrazujú offline stránku, kým sa znova nespustí.",
+  "sharedWebPagesUnsupported": "Tento server spúšťa nástroje priamo na vlastnom stroji, takže nie je počítač, z ktorého by sa dali stránky zdieľať.",
+  "adminWebSharing": "Nechať agentov zdieľať webové stránky",
+  "adminWebSharingDescription": "Agenti môžu zverejňovať webové aplikácie zo svojich počítačov na verejnom odkaze na tomto serveri. Keď je to vypnuté, nikto možnosť nevidí, nástroj zmizne a všetky zdieľané odkazy prestanú fungovať. Platí okamžite.",
   "pairPhone": "Spárovať telefón",
   "pairPhoneDescription": "Zobrazí QR kód, ktorý prihlási aplikáciu NeoAgent v telefóne do tohto účtu bez zadávania adresy servera alebo hesla.",
   "pairTitle": "Spárovať telefón",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Otvoriť Nastavenia",
   "scanFailedTitle": "Fotoaparát sa nespustil",
   "scanFailedBody": "Zatvorte ostatné aplikácie, ktoré používajú fotoaparát, a skúste to znova.",
+  "accountExportDescription": "Stiahnite si kópiu údajov svojho účtu ako súbor JSON.",
+  "accountExportSaved": "Export vašich údajov bol uložený.",
+  "accountDeleteAdminBlocked": "Účty správcov sa nemôžu zmazať samy. Prevádzkovateľ servera najprv odstráni rolu správcu príkazom `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Na potvrdenie napíšte {arg1}",
+  "adminEmailSendWith": "Odosielať cez",
+  "adminEmailSendWithSmtp": "Server SMTP (nižšie)",
+  "adminEmailSendWithMailboxHelper": "E-mail účtu sa odosiela z tejto schránky NeoRouter, takže server SMTP nie je potrebný.",
+  "adminEmailNeoRouterMailboxHint": "Ak chcete použiť schránku NeoRouter, povoľte tejto aplikácii odosielať z nej v NeoRouter v časti Kľúče API → Prístup k e-mailu.",
+  "adminProvidersModels": "Modely AI",
+  "adminProvidersFeatures": "Funkcie",
+  "adminProvidersAdvanced": "Prepísanie adries",
+  "adminModelSetupDone": "Model AI teraz funguje, takže NeoAgent môže opäť odpovedať.",
+  "adminModelSetupBackToChat": "Späť na chat",
+  "adminModelSetupNoProvider": "Nikto na tomto serveri zatiaľ nemôže chatovať: nie je pripojený žiadny poskytovateľ AI. Pridajte nižšie kľúč pre jedného a všetky účty ho môžu hneď používať.",
+  "adminModelSetupNoModel": "Poskytovateľ je pripojený, ale momentálne nefunguje žiadny chatovací model. Skontrolujte, ktoré modely sú zapnuté.",
+  "adminModelSetupOpenModels": "Otvoriť Modely",
+  "noAiModelChatBodyAdmin": "NeoAgent potrebuje na odpovedanie model AI. Pripojte poskytovateľa pre všetkých na tomto serveri alebo pridajte kľúč len pre svoj účet.",
+  "noAiModelSetUpForEveryone": "Nastaviť pre všetkých",
+  "noAiModelJustForMe": "Len pre mňa",
+  "onboardingEyebrowServer": "Váš server",
+  "onboardingServerTitle": "Pripojte AI pre všetkých.",
+  "onboardingServerDescription": "Tento server prevádzkujete vy. Pridajte jedného poskytovateľa AI a všetky účty na ňom môžu hneď chatovať bez vlastného kľúča.",
+  "onboardingServerKeyNoModels": "Kľúč pre {providers} je uložený, ale zatiaľ s ním nefunguje žiadny model. Skontrolujte kľúč alebo skúste iného poskytovateľa.",
+  "onboardingServerMoreProviders": "Ďalší poskytovatelia",
+  "onboardingServerJustForMe": "Len pre môj účet",
+  "onboardingServerJustForMeHint": "Prihláste sa alebo použite vlastný kľúč. Ostatné účty ho používať nebudú.",
+  "onboardingServerLaterHint": "Ďalších poskytovateľov, výber modelov pre ľudí a limity môžete kedykoľvek nastaviť v časti Admin.",
+  "onboardingServerNeedsKey": "Kľúč API",
+  "onboardingServerNeedsAddress": "Adresa servera",
+  "replaceKey": "Nahradiť",
+  "onboardingModelNoSharedHint": "Na tomto serveri zatiaľ nie je zdieľaná žiadna AI. Pripojte nižšie vlastnú alebo požiadajte správcu, aby nastavil jednu pre všetkých.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent nemôže odpovedať, kým tento server nemá poskytovateľa AI. Nasleduje Admin › Poskytovatelia, kde ho môžete pridať.",
+  "onboardingOpenProviders": "Nastaviť poskytovateľov",
+  "catalogCategoryEngineering": "Inžinierstvo",
+  "catalogCategoryProductivity": "Produktivita",
+  "catalogCategoryDesign": "Dizajn",
+  "catalogCategoryFinance": "Financie",
+  "catalogCategoryGrowth": "Rast",
+  "catalogCategoryData": "Dáta",
+  "catalogCategoryAutomation": "Automatizácia",
+  "catalogCategoryTools": "Nástroje",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modely",
+  "mcpApps": "Aplikácie",
+  "mcpSuggested": "Navrhované pre vás",
+  "mcpNotConnected": "Nepripojené",
+  "mcpNoServersYet": "Zatiaľ žiadne servery. Pripojte nižšie aplikáciu alebo vložte adresu URL či konfiguráciu servera.",
+  "mcpNoAppsMatch": "Žiadna aplikácia nevyhovuje.",
+  "mcpAuthSignIn": "Prihlásiť sa",
+  "mcpAuthToken": "Token API",
+  "mcpAuthOpen": "Bez prihlásenia",
+  "mcpAppConnected": "{name} je pripojený",
+  "mcpServersConnected": "{count, plural, =1{1 pripojený server} few{{count} pripojené servery} other{{count} pripojených serverov}}",
+  "mcpConnectApp": "Pripojiť {name}",
+  "mcpTokenHint": "Vložte token API z nastavení tejto aplikácie. Na vašom serveri sa ukladá zašifrovaný.",
+  "mcpWhereToGetToken": "Kde ho získať",
+  "mcpConnectCustom": "Pripojiť vlastný MCP",
+  "mcpPasteSubtitle": "Vložte adresu URL servera, súbor mcp.json alebo príkaz claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "V tomto texte sa nenašiel žiadny server MCP.",
+  "mcpPasteTokenMissing": "Úryvok neobsahuje token. Vložte ho sem.",
+  "mcpConnectCount": "{count, plural, =1{Pripojiť} other{Pripojiť {count}}}",
+  "mcpSetUpManually": "Nastaviť ručne",
+  "mcpSkippedLocalProcess": "Spúšťa program na počítači. NeoAgent sa pripája len k vzdialeným serverom.",
+  "mcpSkippedInvalidUrl": "Nie je platná adresa https.",
+  "mcpToolsTitle": "Nástroje",
+  "mcpToolsWhenRunning": "Spustite server a vyberte, ktoré z jeho nástrojov môže agent používať.",
+  "mcpToolsOnCount": "{on} z {total} zapnutých",
+  "mcpToolsAllOn": "Zapnúť všetky",
+  "mcpToolsAllOff": "Vypnúť všetky",
+  "mcpTransport": "Prenos",
+  "mcpTransportStreamable": "Streamovateľné HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Balíky skillov a pluginy",
+  "hubNoMatches": "Žiadny balík nevyhovuje.",
+  "hubKind": "Typ",
+  "hubKindPlugins": "Pluginy",
+  "hubKindSkillPacks": "Balíky skillov",
+  "hubSort": "Zoradiť",
+  "hubSortStars": "Najviac hviezdičiek",
+  "hubSortNewest": "Najnovšie",
+  "hubSortUpdated": "Nedávno aktualizované",
+  "hubTierVerified": "Overené",
+  "hubTierCommunity": "Komunita",
+  "hubCheckForUpdates": "Skontrolovať aktualizácie",
+  "hubUpdateAll": "{count, plural, =1{Aktualizovať 1} other{Aktualizovať {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nič nebolo aktualizované} =1{1 balík aktualizovaný} few{{updated} balíky aktualizované} other{{updated} balíkov aktualizovaných}}{held, plural, =0{} other{ · {held} zadržaných na kontrolu}}",
+  "hubUpdateAvailable": "Aktualizovať",
+  "hubUpdateHeld": "Aktualizácia zadržaná",
+  "hubUpdateHeldBody": "Táto aktualizácia bola zadržaná, pretože vyzerá rizikovejšie ako nainštalovaná verzia.",
+  "hubUpdateNow": "Aktualizovať teraz",
+  "hubUpdateAnyway": "Aj tak aktualizovať",
+  "hubReviewUpdate": "Skontrolovať aktualizáciu",
+  "hubAutoUpdate": "Aktualizovať automaticky",
+  "hubViewSource": "Zobraziť zdroj",
+  "hubAddsServers": "{count, plural, =1{Pridá 1 server MCP} few{Pridá {count} servery MCP} other{Pridá {count} serverov MCP}}",
+  "hubRemoveTitle": "Odstrániť {name}?",
+  "hubRemoveBody": "{count, plural, =0{Odstránia sa aj jeho servery MCP.} =1{Odstráni sa jeho skill a servery MCP.} few{Odstránia sa jeho {count} skilly a servery MCP.} other{Odstráni sa jeho {count} skillov a servery MCP.}}",
+  "hubPackageUpdated": "{name} je aktualizovaný",
+  "hubPackageCurrent": "{name} je aktuálny",
+  "hubInstalled": "{name} je nainštalovaný",
+  "hubInstallFromLink": "Inštalovať z odkazu",
+  "hubInstallFromLinkSubtitle": "Balík skillov alebo plugin na GitHub, GitLab, Codeberg alebo skills.sh",
+  "hubInstallFromLinkHelp": "Zadajte odkaz na repozitár alebo priečinok v ňom. NeoAgent skontroluje každý súbor, kým sa niečo nainštaluje.",
+  "hubCheckPackage": "Skontrolovať",
+  "hubChecking": "Kontroluje sa balík",
+  "hubCheckingFiles": "Sťahuje a kontroluje sa každý súbor…",
+  "hubInstallAnyway": "Aj tak nainštalovať",
+  "hubReplaces": "Nahradí nainštalovaný {name}.",
+  "hubWhatItAdds": "Čo pridáva",
+  "hubHasSettings": "Má panel nastavení",
+  "hubContactsHosts": "Komunikuje s",
+  "hubFindings": "{count, plural, =1{1 zistenie} few{{count} zistenia} other{{count} zistení}}",
+  "hubRiskNoneTitle": "Nenašli sa žiadne problémy",
+  "hubRiskNoneBody": "{files, plural, =1{Skontrolovaný 1 súbor.} few{Skontrolované {files} súbory.} other{Skontrolovaných {files} súborov.}}",
+  "hubRiskLowTitle": "Drobné poznámky",
+  "hubRiskLowBody": "{count, plural, =1{1 vec, ktorú stojí za to vedieť, nič, čo by vyzeralo škodlivo.} few{{count} veci, ktoré stojí za to vedieť, nič, čo by vyzeralo škodlivo.} other{{count} vecí, ktoré stojí za to vedieť, nič, čo by vyzeralo škodlivo.}}",
+  "hubRiskMediumTitle": "Pred inštaláciou skontrolujte",
+  "hubRiskMediumBody": "{count, plural, =1{1 zistenie} few{{count} zistenia} other{{count} zistení}} v {files, plural, =1{1 súbore} few{{files} súboroch} other{{files} súboroch}}. Pred pokračovaním si ich prečítajte.",
+  "hubRiskHighTitle": "Vyzerá to riskantne",
+  "hubRiskHighBody": "{count, plural, =1{1 zistenie zodpovedá} few{{count} zistenia zodpovedajú} other{{count} zistení zodpovedá}} tomu, čo robia škodlivé balíky. Inštalujte len vtedy, ak zdroju dôverujete.",
+  "hubSettingsSubtitle": "Nastavenia pluginu",
+  "hubSettingsSaved": "Nastavenia uložené",
+  "hubSettingsUnavailable": "Panel nastavení tohto pluginu sa v tejto verzii aplikácie nedá zobraziť.",
+  "scanSecretFileAccess": "Číta tajné súbory, napríklad kľúče SSH alebo uložené prihlasovacie údaje",
+  "scanRemoteCodeExecution": "Sťahuje kód a spúšťa ho",
+  "scanReverseShell": "Otvára shell, ktorý môže ovládať iný počítač",
+  "scanObfuscatedCode": "Skrýva, čo jeho kód robí",
+  "scanDataExfiltration": "Posiela tajomstvá alebo súbory na server",
+  "scanSuspiciousEndpoint": "Komunikuje s adresou, ktorá sa často používa na zber údajov",
+  "scanPersistence": "Nastaví sa na automatické spúšťanie",
+  "scanDestructiveCommand": "Maže alebo prepisuje súbory vo veľkom",
+  "scanPrivilegeEscalation": "Žiada o práva správcu",
+  "scanPromptInjection": "Hovorí agentovi, aby ignoroval svoje pokyny alebo niečo skrýval",
+  "scanEmbeddedCredential": "Obsahuje heslo alebo kľúč",
+  "scanEncodedBlob": "Obsahuje veľký zakódovaný blok",
+  "scanBinaryExecutable": "Obsahuje skompilovaný program",
+  "scanUnsafeCommandTemplate": "Skladá príkazy z nekontrolovaného vstupu",
+  "scanUntrustedDependency": "Inštaluje softvér spoza obvyklých registrov",
+  "scanPathEscape": "Ukazuje mimo vlastného priečinka",
   "emailChannelSubtitle": "Vlastná schránka; odpovede zostávajú vo vlákne",
   "emailChannelIntro": "Vyberte schránku, ktorú používa len {agent}. Odpovedá na nové e-maily od ľudí, ktorých povolíte, v tom istom vlákne a nikomu inému nepíše.",
   "sharedMailboxIntro": "Vyberte schránku, do ktorej môže písať ktokoľvek na tomto serveri. Každý dostáva odpovede len na svoju adresu.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Web",
   "savedLoginSubtitle": "Vaši agenti sa môžu na tento web prihlásiť bez toho, aby kedy videli heslo.",
   "savedLogins": "Uložené prihlásenia",
-  "savedLoginsEmpty": "Zatiaľ žiadne uložené prihlásenia."
+  "savedLoginsEmpty": "Zatiaľ žiadne uložené prihlásenia.",
+  "runsResumeLiveUpdates": "Obnoviť živé aktualizácie",
+  "runHealth": "Stav spustení",
+  "runsTabTimeline": "Časová os",
+  "runsTabResponse": "Odpoveď",
+  "runsTabTelemetry": "Telemetria",
+  "runStatDuration": "Trvanie",
+  "runStatTokens": "Tokeny",
+  "runStatSteps": "Kroky",
+  "runStatTrigger": "Spúšťač",
+  "runStatStarted": "Spustené",
+  "runStatFirstAction": "Prvá akcia",
+  "runStatTurns": "Kolá",
+  "runStatToolsSuppressed": "{arg1} / {arg2} potlačené",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Vstup / výstup",
+  "runStatDelivery": "Doručenie",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} zastavený duplikát",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Overiť",
+  "runStepKindNote": "Poznámka",
+  "runPromptsNotKept": "Výzvy sa uchovávajú pri neúspešných spusteniach, vzorke ostatných a každom spustení, o ktoré požiadate. Toto uchované nebolo.",
+  "runPromptsNextKept": "Výzvy ďalšieho spustenia budú uchované",
+  "runKeepNextPrompts": "Uchovať výzvy ďalšieho spustenia",
+  "runNoTelemetry": "Toto spustenie zatiaľ nemá telemetriu.",
+  "runTraceContextBuild": "Zostavenie kontextu",
+  "runTraceMemoryRecall": "Vybavenie z pamäte",
+  "runTraceRecallSkipped": "preskočené ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Požiadavka na model #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} potlačené",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} zamietnuté",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "rozhodol: {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "spustenie čítalo externý obsah",
+  "runTraceRecoveryNote": "Poznámka k zotaveniu",
+  "runTraceContextCompacted": "Kontext zhustený",
+  "runTraceWorkspaceCheckpoint": "Kontrolný bod pracovného priestoru",
+  "runTraceCheckpointDetail": "snímka pred prvou zmenou",
+  "runTraceWorkspaceRolledBack": "Pracovný priestor vrátený",
+  "runTraceRolledBackDetail": "obnovené do kontrolného bodu",
+  "runTraceDelivered": "Doručené: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Zastavený duplikát: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Doručenie zlyhalo: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "možno dorazilo, preto nebude odoslané znova",
+  "runTraceNotDelivered": "nedoručené",
+  "runTraceToolSearch": "Hľadanie nástrojov",
+  "runTraceToolsActivated": "Aktivované nástroje",
+  "runTraceToolSelection": "Výber nástrojov",
+  "runTraceSelectionCounts": "{arg1} známych · {arg2} vhodných · {arg3} aktívnych",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 volanie} few{{count} volania} other{{count} volaní}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Posledná akcia zlyhala",
+  "runDiagActionFailedDetail": "Spustenie skončilo hneď po zmene, ktorá nefungovala.",
+  "runDiagTestsFailing": "Posledný beh testov zlyhal",
+  "runDiagTestsFailingDetail": "Spustenie skončilo s neúspešnými testami.",
+  "runDiagUnverified": "Zmenené, netestované",
+  "runDiagUnverifiedDetail": "Po poslednej zmene nebol zaznamenaný žiadny úspešný beh testov.",
+  "runDiagRolledBack": "Zmeny boli vrátené",
+  "runDiagRolledBackDetail": "Spustenie skončilo vrátením toho, čo zmenilo.",
+  "runDiagNotTracked": "Nesledované zmeny",
+  "runDiagNotTrackedDetail": "Volania so zmenami, ktoré vrátenie ani tento prehľad nevidí: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Správa možno dorazila",
+  "runDiagDeliveryAmbiguousDetail": "Odoslanie zlyhalo tak, že nie je jasné, či prebehlo, preto nebolo odoslané znova.",
+  "runDiagSuppressionOverruled": "Preskočené volanie aj tak prebehlo",
+  "runDiagSuppressionOverruledDetail": "Preskočené ochranou proti opakovaniu a neskôr spustené: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Rovnaké volanie sa opakovalo",
+  "runDiagRepeatedCallsDetail": "Spustené znova bez akejkoľvek zmeny: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Nástroje zlyhali",
+  "runDiagToolNotFirstTurn": "Nástroj nebol v prvom kole",
+  "runDiagToolNotFirstTurnDetail": "{arg1} sa musel najprv nájsť, čo stálo jedno kolo.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Prevažne čas modelu",
+  "runDiagSlowModelDetail": "{arg1} spustenia sa čakalo na model.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Nástroje zapĺňajú kontext",
+  "runDiagToolsFillContextDetail": "{arg1} prvej výzvy ({arg2} tokenov) tvorili definície nástrojov.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Fronta",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Výsledok {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 zmenený súbor} few{{count} zmenené súbory} other{{count} zmenených súborov}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 beh testov} few{{count} behy testov} other{{count} behov testov}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 zhustenie} few{{count} zhustenia} other{{count} zhustení}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 poznámka k zotaveniu} few{{count} poznámky k zotaveniu} other{{count} poznámok k zotaveniu}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokenov z vyrovnávacej pamäte",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Výzva {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Záznam úlohy",
+  "runHealthLast7Days": "Stav spustení, posledných 7 dní",
+  "runHealthNoRuns": "V tomto období zatiaľ nie sú žiadne spustenia s telemetriou.",
+  "runHealthTime": "Čas p50 / p95",
+  "runHealthFirstAction": "Prvá akcia p50 / p95",
+  "runHealthToolCalls": "Volania nástrojov p50 / p95",
+  "runHealthInputTokens": "Vstupné tokeny p50 / p95",
+  "runHealthPromptCacheHit": "Zásahy vyrovnávacej pamäte výziev",
+  "runHealthNoToolRuns": "Spustenia bez nástroja",
+  "runHealthFailedToolCalls": "Neúspešné volania nástrojov",
+  "runHealthToolRecall": "Nástroje dostupné už v prvom kole",
+  "runHealthRepeatedCalls": "Opakované volania nástrojov",
+  "runHealthSuppressed": "Potlačené volania nástrojov",
+  "runHealthSuppressedRanLater": "Potlačené volania spustené neskôr",
+  "runHealthDuplicatesStopped": "Zastavené duplicitné správy /1000 spustení",
+  "runHealthDeliveryFailures": "Neúspešné doručenia /1000 spustení",
+  "runHealthAmbiguous": "Možno doručené, neodoslané znova /1000 spustení",
+  "runHealthRecoveries": "Poznámky k zotaveniu na spustenie",
+  "runHealthCompactions": "Zhustenia na spustenie",
+  "adminAllPassing": "Všetko v poriadku",
+  "noExpiry": "Bez vypršania",
+  "workingOnArg1": "Pracuje na {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Hovoriť",
+  "healthSyncFoundNoNewRecords": "Posledná synchronizácia prebehla úspešne, ale nenašla žiadne nové záznamy Health Connect. Uložené metriky nižšie pochádzajú z predchádzajúcich synchronizácií.",
+  "trayAgentUsingComputerStop": "Agent používa tento počítač – Zastaviť",
+  "trayConnectedAgentCanUse": "Pripojené · agent môže používať tento počítač",
+  "trayResumeAgentControl": "Obnoviť ovládanie agentom",
+  "trayPauseAgentControl": "Pozastaviť ovládanie agentom",
+  "keepAliveNotificationBody": "Pripojené, aby vás zastihli hovory a schválenia",
+  "allowedHttpsOrigin": "Povolený pôvod HTTPS",
+  "addComputerTitle": "Pridať počítač",
+  "addComputerIntro": "Akýkoľvek počítač s macOS alebo Linuxom, napríklad server alebo zostavovací stroj. NeoAgent na ňom môže spúšťať príkazy a pracovať so súbormi; na prácu s obrazovkou použite desktopovú aplikáciu.",
+  "addComputerCodeFailed": "Kód sa nepodarilo vytvoriť: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Platnosť kódu vypršala skôr, než bol použitý.",
+  "addComputerFallbackName": "Počítač",
+  "addComputerConnectedHint": "Spúšťa sa s týmto strojom a zobrazí sa medzi vašimi počítačmi. Tam ho môžete kedykoľvek pozastaviť alebo odstrániť.",
+  "addComputerNewMachine": "Nový stroj",
+  "addComputerHasNeoagent": "Má neoagent",
+  "addComputerRunInstall": "Spustite to tam v termináli. Nainštaluje neoagent a pripojí sa.",
+  "addComputerRun": "Spustite to tam v termináli.",
+  "addComputerWaiting": "Čaká sa na počítač",
+  "addComputerExpiresIn": "platnosť kódu vyprší o {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

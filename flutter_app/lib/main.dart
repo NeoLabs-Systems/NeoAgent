@@ -74,6 +74,7 @@ import 'src/app_launch_bridge.dart';
 import 'src/app_link.dart';
 import 'src/app_release_updater.dart' as app_release_updater;
 import 'src/background_keepalive.dart';
+import 'src/scroll_edge_fade.dart';
 import 'src/call/call_bridge.dart';
 import 'src/client_snapshot.dart';
 import 'src/backend_client.dart';

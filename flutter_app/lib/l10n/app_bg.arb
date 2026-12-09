@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "НеоАгент да продължи да работи?",
   "keepRunning": "Продължавайте да бягате",
   "keepTaskRunning": "Продължете да изпълнявате задачата",
+  "saveForNextTime": "Запазване за следващия път",
+  "resumeTask": "Продължаване на задачата",
   "keepTheVaultAvailable": "Дръжте трезора на разположение",
   "keepThisLauncherUpToDate": "Поддържайте този стартер актуален.",
   "keepThisPanelOpenUntilThe": "Дръжте този панел отворен, докато платформата потвърди връзката.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Не е необходимо",
   "notNeededEnough": "Не е необходимо достатъчно",
   "notNow": "Не сега",
+  "dontAskAgain": "Не питай отново",
   "notNow2": "Не сега",
   "notSet": "Не е зададено",
   "notSetUp": "Не е настроен",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Събития от преди 30 дни до 90 дни напред",
   "phoneSyncContacts": "Контакти",
   "phoneSyncContactsHint": "Имена, имейл адреси и телефонни номера",
+  "phoneAlarmTrigger": "Аларма на телефона",
+  "phoneAlarmTriggerHint": "Изпълнява се, когато наближи срокът на следващата споделена аларма на Android, с точност около минута. Промените стигат до сървъра при синхронизиране на телефона.",
   "phoneSyncOtherAgent": "Този телефон споделя с друг агент. Споделянето тук го премества към този агент.",
   "phoneSyncDenied": "NeoAgent все още няма достъп. Разрешете го в Настройки и се върнете.",
   "openPhoneSettings": "Отвори Настройки",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Няма настроен доставчик за глас на живо. Добавете ключ за OpenAI или Google AI или свържете NeoRouter в Модели → Носете свой собствен ключ.",
   "voiceSttAutoNeoRouter": "Авто (NeoRouter избира модела)",
   "voiceNotOffered": "Вече не се предлага, изберете друго",
+  "agentImport": "Прехвърляне на друг агент",
+  "agentImportDescription": "Копира OpenClaw или Hermes Agent от компютъра на сървъра (~/.openclaw и ~/.hermes) във Вашия акаунт. Там нищо не се премахва, а повторното импортиране не създава дубликати.",
+  "agentImportNoneFound": "На компютъра на сървъра не са открити OpenClaw или Hermes Agent в ~/.openclaw или ~/.hermes.",
+  "agentImportWhatComes": "Какво се прехвърля",
+  "agentImportAgentsAlways": "Агентите и техният характер се прехвърлят винаги; всичко останало се прикачва към тях.",
+  "agentImportPartKeys": "Ключове и AI доставчици",
+  "agentImportPartMemories": "Спомени и бележки",
+  "agentImportPartSkills": "Умения",
+  "agentImportPartModel": "Модел по подразбиране",
+  "agentImportPartTasks": "Рутини",
+  "agentImportPartMcp": "MCP сървъри",
+  "agentImportPartChannels": "Чат приложения",
+  "agentImportCountAgents": "{count, plural, =1{1 агент} other{{count} агента}}",
+  "agentImportCountKeys": "{count, plural, =1{1 връзка} other{{count} връзки}}",
+  "agentImportCountMemories": "{count, plural, =1{1 спомен} other{{count} спомена}}",
+  "agentImportCountDays": "{count, plural, =1{1 ден бележки} other{{count} дни бележки}}",
+  "agentImportCountSkills": "{count, plural, =1{1 умение} other{{count} умения}}",
+  "agentImportCountTasks": "{count, plural, =1{1 рутина} other{{count} рутини}}",
+  "agentImportCountMcp": "{count, plural, =1{1 MCP сървър} other{{count} MCP сървъра}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 нещо изисква ръчна намеса след това} other{{count} неща изискват ръчна намеса след това}}",
+  "agentImportFinish": "Нека NeoAgent завърши преместването",
+  "agentImportFinishHint": "След рестарта Вашият агент пренаписва импортираните умения за собствените си инструменти и възстановява онова, което импортерът е оставил. Изисква свързан AI.",
+  "agentImportRun": "Прехвърляне",
+  "agentImportRunning": "Прехвърляне…",
+  "agentImportMovedIn": "Прехвърлено",
+  "agentImportAlreadyMovedIn": "Всичко вече беше в NeoAgent.",
+  "agentImportAlreadyThere": "{count} вече са в NeoAgent и са оставени както са",
+  "agentImportNeedsHand": "Изисква ръчна намеса",
+  "agentImportMore": "…и още {count} в отчета.",
+  "agentImportReport": "Пълен отчет: {path}",
+  "agentImportFinishQueued": "„{name}“ е добавена в опашката. Започва две минути след рестарта на NeoAgent и ще получите съобщение, когато приключи.",
+  "agentImportRestartNeeded": "Рестартирайте NeoAgent, за да се зареди всичко прехвърлено.",
+  "agentImportRestarted": "NeoAgent се рестартира и зареди всичко.",
+  "adminTabMessaging": "Съобщения",
+  "auditMessagingConfigured": "{actor} промени споделения акаунт за {platform}",
+  "auditMessagingRemoved": "{actor} премахна споделения акаунт за {platform}",
+  "auditMessagingLinked": "{subject} се свърза със споделения акаунт за {platform}",
+  "auditMessagingUnlinked": "{subject} прекъсна връзката със споделения акаунт за {platform}",
+  "auditMessagingConflict": "{subject} се опита да свърже самоличност в {platform}, която вече е свързана с друг човек",
+  "sharedAccountsTitle": "Споделени акаунти",
+  "sharedAccountsIntro": "Един бот или номер за всички на този сървър. Всеки се свързва сам от Настройки › Платформи. Пропуснете това, ако сте единственият потребител на този сървър.",
+  "sharedAccountTelegramPitch": "Един бот, към който може да се свърже всеки на този сървър",
+  "sharedAccountWhatsappPitch": "Един номер, на който може да пише всеки на този сървър",
+  "sharedAccountStatusLive": "На живо",
+  "sharedAccountStatusStarting": "Свързване",
+  "sharedAccountStatusFailed": "Изисква внимание",
+  "sharedAccountStatusOff": "Изключен",
+  "sharedAccountStatusNotSetUp": "Не е настроен",
+  "sharedAccountTelegramStepBot": "Създайте бот с @BotFather и копирайте токена му.",
+  "sharedAccountTelegramStepToken": "Поставете токена тук.",
+  "sharedAccountBotToken": "Токен на бота",
+  "sharedAccountTokenMissing": "Първо поставете токена на бота.",
+  "sharedAccountShowToken": "Показване на токена",
+  "sharedAccountHideToken": "Скриване на токена",
+  "sharedAccountConnect": "Свързване",
+  "sharedAccountTurnOn": "Включване",
+  "sharedAccountTurnOff": "Изключване",
+  "sharedAccountReconnect": "Повторно свързване",
+  "sharedAccountReplaceToken": "Смяна на токена",
+  "sharedAccountRemove": "Премахване",
+  "sharedAccountMore": "Още",
+  "sharedAccountRetry": "Опитайте отново",
+  "sharedAccountShowQr": "Показване на QR код",
+  "sharedAccountWhatsappWarning": "Използвайте номер, който можете да отделите. WhatsApp може да блокира автоматизирани номера и всички в този акаунт ще загубят достъп.",
+  "sharedAccountScanStepOpen": "Отворете WhatsApp на телефона със споделения номер.",
+  "sharedAccountScanStepDevices": "Отидете на Свързани устройства и докоснете Свързване на устройство.",
+  "sharedAccountScanStepPoint": "Насочете камерата към този код.",
+  "sharedAccountTelegramFailed": "Telegram отхвърли този токен. Копирайте го отново от @BotFather и го поставете по-долу.",
+  "sharedAccountWhatsappFailed": "WhatsApp прекрати тази сесия, затова свързаните хора не могат да я използват. Сканирайте нов код, за да я възстановите.",
+  "sharedAccountAvailable": "Предлагане на потребителите",
+  "sharedAccountAvailableHint": "Изключването скрива този акаунт и спира отговорите му към всички. Връзките се запазват.",
+  "sharedAccountAllowPersonal": "Разрешаване на лични акаунти",
+  "sharedAccountAllowPersonalHint": "Изключването пречи на хората да свързват собствен акаунт тук. Съществуващите връзки и администраторите не се засягат.",
+  "adminMessagingSearchKeywords": "споделен сървър telegram whatsapp бот номер връзка потребители",
+  "sharedMessagingBadge": "Споделен акаунт",
+  "sharedMessagingUseShared": "Използване на споделения акаунт",
+  "sharedMessagingUseOwn": "Използване на моя акаунт",
+  "sharedMessagingUseOwnHint": "Свържете собствен бот или номер и го управлявайте сами.",
+  "sharedMessagingNewCode": "Нов код",
+  "sharedMessagingCopyCode": "Копиране на кода",
+  "sharedMessagingCopied": "Копирано",
+  "sharedMessagingScanHint": "Сканирайте с телефона си, за да отворите чата там",
+  "sharedMessagingCodeNote": "Пазете този код като парола: който го изпрати, може да използва Вашия агент.",
+  "sharedMessagingCodeExpired": "Този код е изтекъл.",
+  "sharedMessagingWaiting": "Изчакване на Вашето съобщение…",
+  "sharedMessagingLinkedHint": "Пишете в този чат по всяко време, за да се свържете с този агент.",
+  "sharedMessagingDone": "Готово",
+  "sharedMessagingIdentityTaken": "Този акаунт вече е свързан с друг човек на този сървър. Той трябва първо да го изключи.",
+  "sharedAccountRemoveTitle": "Да се премахне ли споделеният акаунт за {label}?",
+  "sharedAccountRemoveBody": "{count} свързани хора ще загубят достъп, докато не се свържат отново.",
+  "sharedAccountRemoved": "Споделеният акаунт за {label} е премахнат.",
+  "sharedAccountLinkedCount": "{count} свързани",
+  "sharedMessagingTitle": "Свързване на {platform}",
+  "sharedMessagingMovesLink": "Вашият {platform} е свързан с друг агент. Свързването тук го премества към този.",
+  "sharedMessagingOpenAndSend": "Отворете {platform} в акаунта, който искате да използвате, и изпратете този код. Той се попълва автоматично.",
+  "sharedMessagingSendCode": "Изпратете този код до {account} от акаунта, който искате да използвате.",
+  "sharedMessagingOpenApp": "Отваряне на {platform}",
+  "sharedMessagingLinked": "{platform} е свързан като {identity}",
+  "messagingHubSubtitle": "Свържете приложението за чат, което вече ползвате, и пишете на агента си като на всеки друг.",
+  "messagingHubOfferTagline": "Няма нищо за настройване. Чатовете остават Ваши и само Вие достигате до агента си.",
+  "messagingHubAdvanced": "Разширени",
+  "messagingHubYourApps": "Вашите приложения",
+  "messagingHubAddApp": "Добавяне на приложение",
+  "messagingHubShowFewer": "Показване на по-малко",
+  "messagingHubConnected": "Свързан",
+  "messagingHubConnecting": "Свързване…",
+  "messagingHubNotRunning": "Не работи",
+  "messagingHubDisabled": "Не е налично на този сървър",
+  "messagingHubReconnect": "Повторно свързване",
+  "messagingHubDisconnect": "Прекъсване на връзката",
+  "messagingHubMoreSettings": "Още настройки",
+  "messagingHubMoreSettingsHint": "Групови чатове и скорошна активност",
+  "onboardingMessagingTitle": "Пишете на агента си отвсякъде.",
+  "onboardingMessagingDescription": "Свържете приложение за чат, за да достигате агента си извън NeoAgent. Настройката зависи от приложението; можете да го направите и по-късно.",
+  "onboardingMessagingOtherApps": "Други приложения",
+  "onboardingMessagingAllSet": "Вече можете да пишете на агента си там.",
+  "messagingHubTitle": "Достигайте {agent} навсякъде",
+  "messagingHubLink": "Свързване на {platform}",
+  "messagingHubShowAll": "Показване на всички {count} приложения",
+  "messagingHubConnectedAs": "Свързан като {identity}",
+  "messagingHubManage": "Управление на {platform}",
+  "onboardingModelTitle": "Свържете AI.",
+  "onboardingModelNeededDescription": "NeoAgent има нужда от модел, с който да мисли. Това е единственото, без което не може.",
+  "onboardingModelReady": "Свързано. NeoAgent избира най-добрия модел за всяка задача.",
+  "onboardingModelChoose": "Избор на конкретен модел",
+  "onboardingModelUseKey": "Вместо това използвайте API ключ",
+  "onboardingComputerPermissions": "Какво може да прави на този компютър",
+  "onboardingAlmostTitle": "Почти готово.",
+  "onboardingAlmostDescription": "NeoAgent не може да отговаря, докато няма AI модел. Можете да добавите такъв по всяко време от Настройки › Модели.",
+  "onboardingRecapModel": "AI моделът е готов",
+  "onboardingRecapNoModel": "Още няма AI модел",
+  "onboardingRecapNoMessaging": "Още няма приложение за чат. Добавете по-късно от Настройки › Платформи.",
+  "onboardingModelSignInHint": "Влезте с {provider} и одобрете NeoAgent. Няма ключ за копиране, готово за секунди.",
+  "onboardingRecapMessaging": "Достъпен в {apps}",
+  "onboardingRecapRoutines": "Работещи рутини: {count}",
+  "agentNameRequired": "Въведете име за този агент.",
+  "agentIdentifier": "Идентификатор на агента",
+  "agentIdentifierHint": "Използва се за обръщение към този агент. Предлага се от името; можете да го редактирате.",
+  "uxAdvancedSettings": "Разширени настройки",
+  "uxSelected": "Избрано",
+  "uxFieldRequired": "Въведете {field}.",
+  "uxTaskInstructions": "Какво да направи агентът?",
+  "uxTaskEnabledHint": "Когато е включена, тази рутина се изпълнява при задействането си. Изключете я, за да я запазите без автоматично изпълнение.",
+  "uxSettingsSaveHint": "Промените се запазват автоматично, освен ако не се показва бутон за запазване.",
+  "uxSettingsSaveFailed": "Една промяна не можа да бъде запазена. Вижте грешката по-долу.",
+  "uxAdminUsers": "Потребители",
+  "uxAdminConfiguration": "Конфигурация",
+  "uxAdminAnalytics": "Анализи",
+  "uxMemoryEmptyHint": "Още няма спомени. Помолете този агент в чата да запомни нещо или добавете спомен тук. Спомените принадлежат на избрания агент.",
+  "uxMemoryFacts": "Факти",
+  "uxMemoryEntities": "Обекти",
+  "uxMemoryReflections": "Размишления",
+  "uxMemoryDocuments": "Документи",
+  "uxOpenChat": "Отваряне на чата",
+  "uxModelSkipHint": "Можете първо да разгледате, но чатът и рутините се нуждаят от модел, за да работят.",
+  "taskDeliverySharedTitle": "Споделените акаунти достигат само до Вас",
+  "taskDeliverySharedDetail": "{platforms} използва споделения акаунт на този сървър, затова резултатите могат да се изпращат само до Вашия собствен чат там.",
+  "adminUpdatesHint": "NeoAgent се обновява сам от GitHub. Чатовете, настройките и акаунтите Ви се запазват.",
+  "adminUpdateChannelHint": "Стабилният канал следва main. Бета получава новите функции първа.",
+  "adminUpdateCheckNow": "Проверка сега",
+  "adminUpdateNeverChecked": "Още не е проверявано",
+  "adminUpdateCheckedAgo": "Проверено {time}",
+  "adminUpdateUpToDate": "Имате най-новата версия",
+  "adminUpdateCheckFailed": "Няма връзка с GitHub. Показан е последният резултат.",
+  "adminUpdateContainerHint": "NeoAgent работи от образ на контейнер. Обновете образа, а не кода в него, от Docker хоста в папката с Вашия Compose файл. Томът с данни се запазва.",
+  "adminUpdateManagedHint": "Това е управлявано внедряване. Обновяванията се грижат тези, които го поддържат.",
+  "adminUpdateNotGitHint": "Тази инсталация не е от Git, затова не може да се обнови сама. Изпълнете neoagent update в терминал.",
+  "adminUpdateDetails": "Подробности за последното обновяване",
+  "adminUpdateReadyTitle": "Версия {version} е готова",
+  "adminUpdateReadySubtitle": "Имате {current} · канал {channel}",
+  "adminUpdateWhatsNew": "Какво ново",
+  "adminUpdateConfirmTitle": "Обновяване до {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent запазва резервно копие, инсталира новата версия и се рестартира. Това отнема няколко минути. Ако нещо се провали, се връща към текущата версия.",
+  "adminUpdatingTitle": "Обновяване на NeoAgent",
+  "adminUpdatingToTitle": "Обновяване до {version}",
+  "adminUpdateReconnecting": "Рестартиране на NeoAgent…",
+  "adminUpdateHandsOff": "Тук няма какво да правите. Тази страница се свързва отново сама, когато NeoAgent е пак на линия.",
+  "adminUpdateDoneTitle": "Обновено до {version}",
+  "adminUpdateDoneReloading": "Приложението се презарежда, за да зареди новата версия…",
+  "adminUpdateReload": "Презареждане",
+  "adminUpdateFailedTitle": "Обновяването не приключи",
+  "technicalDetails": "Технически подробности",
   "approvalReview": "Преглед",
   "approvalExpired": "Заявката изтече, затова нищо не беше изпълнено.",
   "requestTookTooLong": "Това отне твърде дълго и беше спряно. Опитай отново.",
   "usageLimitReached": "Достигнах лимита си за използване и не мога да отговоря в момента.",
+  "tailscaleServiceAccess": "Достъп до услуги",
+  "tailscaleServiceAccessHelp": "Разрешени са само изброените операции на услугата. Пътищата включват точния низ на заявката. Всички HTTP извиквания изискват достъп за четене/запис, включително GET. Вашият облачен компютър отхвърля входящи връзки на Tailscale.",
+  "tailscaleServiceValidation": "Изберете партньор, порт от 1 до 65535, точен път, започващ с /, и поне един метод.",
+  "tailscalePeer": "Партньор",
+  "tailscaleExactPath": "Точен път и низ на заявката",
+  "tailscaleSignInBrowser": "Влезте в Tailscale в браузъра си, после се върнете тук. Акаунтът Ви се свързва автоматично след одобрението. Ако страницата за вход не се отвори, браузърът може да е блокирал изскачащия прозорец. Щракнете върху „Отваряне на входа в Tailscale“ по-долу, за да продължите.",
+  "tailscaleOpenSignIn": "Отваряне на входа в Tailscale",
+  "agentsPageIntro": "Всеки агент е постоянен специалист със собствен чат и памет. Те си предават работа на заден план, а Вие запазвате контрола.",
+  "agentsResponsibleFor": "Отговаря за",
+  "agentsSetUpBy": "Настроен от {name}",
+  "agentsSetUpByWithReason": "Настроен от {name}: {reason}",
+  "agentsChat": "Чат",
+  "agentsCreationTitle": "Нови агенти",
+  "agentsCreationLabel": "Когато агент иска да настрои друг агент",
+  "agentsCreationNever": "Никога",
+  "agentsCreationAsk": "Питай ме",
+  "agentsCreationAllow": "Разрешаване",
+  "agentsCreationNeverHint": "Само Вие добавяте агенти.",
+  "agentsCreationAskHint": "Първо одобрявате всеки нов агент. Препоръчително.",
+  "agentsCreationAllowHint": "Агентите могат да настроят специалист, когато трайна задача го изисква. Можете да го промените или архивирате по всяко време.",
+  "agentsCreationCategory": "Настройване на нови агенти",
+  "agentsCreationCategoryHint": "Агент създава друг постоянен агент във Вашия акаунт.",
+  "agentTasksTitle": "Работа между агентите",
+  "agentTasksDescription": "Какво са си предали агентите, първо отворената работа.",
+  "agentTasksEmpty": "Още нищо не е предадено",
+  "agentTasksEmptyHint": "Когато агент предаде работа на специалист, тя се показва тук.",
+  "agentTaskAsked": "{requester} помоли {owner}",
+  "agentTaskHandedOver": "{requester} предаде на {owner}",
+  "agentTaskQueued": "На опашка",
+  "agentTaskWorking": "В процес",
+  "agentTaskWaiting": "Изчаква",
+  "agentTaskNeedsAnswer": "Изисква отговор",
+  "agentTaskDone": "Готово",
+  "agentTaskFailed": "Неуспешно",
+  "agentTaskCancelled": "Спряно",
+  "agentTaskStop": "Спиране",
+  "agentTaskShowResult": "Показване на резултата",
+  "agentTaskHideResult": "Скриване на резултата",
+  "agentTaskFrom": "Задача от {name}",
+  "agentTaskTakenOverFrom": "Поета от {name}",
+  "agentsPermissionsTitle": "Какво може да прави този агент",
+  "agentsPermissionsHint": "Само по-строги от разрешенията за инструменти на акаунта Ви.",
+  "agentsPermissionAsAccount": "Като акаунта",
+  "agentsPermissionAskFirst": "Питай първо",
+  "agentsPermissionNotAllowed": "Не е разрешено",
+  "agentsNotAllowedList": "Не е разрешено: {list}",
+  "agentsAsksFirstList": "Пита първо: {list}",
+  "agentsWorkingWithOthers": "Работа с други агенти",
+  "agentsCanHandOff": "Може да предава работа на други агенти",
+  "agentsCanHandOffHint": "Сам решава кога друг агент е по-подходящ.",
+  "agentsOnlyTheseAgents": "Само на избраните от мен агенти",
+  "agentsCanTakeWork": "Други агенти могат да му дават работа",
+  "agentsCanTakeWorkHint": "Изключете, за да остане агентът само за себе си.",
+  "agentsResponsibilityHint": "За какво се грижи този агент. Другите агенти го използват, за да решат какво да му дават.",
+  "agentsDescriptionHint": "По избор. Един ред за това, в което е добър.",
   "skillsInstalled": "Инсталирани",
   "skillsDiscover": "Открийте",
   "skillsOnSkillsSh": "В skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} промени кои допълнителни модели може да използва {subject}",
   "modelAdminGranted": "Разрешен",
   "modelAdminGrantedHint": "Администратор ви е разрешил този модел. За всички останали той е изключен.",
+  "sharedWebPages": "Споделени уеб страници",
+  "sharedWebPagesDescription": "Уеб приложения, които агентът стартира на своя компютър, публикувани на публична връзка на този сървър. Всеки с връзката може да ги отваря, докато компютърът и приложението работят. Посетителите виждат бележка, че страницата е направена от потребител, а не от NeoAgent.",
+  "allowWebPageSharing": "Позволяване на агента да споделя уеб страници",
+  "allowWebPageSharingDescription": "Когато е изключено, агентът не може да споделя страници и всички споделени връзки спират да работят. Споделянето изисква Вашето одобрение, освен ако настройките за сигурност не го позволяват.",
+  "noSharedWebPages": "В момента нищо не се споделя.",
+  "stopSharing": "Спиране на споделянето",
+  "sharedWebPageStopped": "Споделянето на {name} е спряно",
+  "sharedWebPagePortArg1": "Порт {port}",
+  "sharedWebPagesOffline": "Компютърът Ви е изключен, затова споделените връзки показват страница „офлайн“, докато той не заработи отново.",
+  "sharedWebPagesUnsupported": "Този сървър изпълнява инструментите директно на собствената си машина, затова няма компютър, от който да се споделят страници.",
+  "adminWebSharing": "Позволяване на агентите да споделят уеб страници",
+  "adminWebSharingDescription": "Агентите могат да публикуват уеб приложения от своите компютри на публична връзка на този сървър. Когато е изключено, никой не вижда опцията, инструментът изчезва и всички споделени връзки спират да работят. Прилага се веднага.",
   "pairPhone": "Сдвояване на телефон",
   "pairPhoneDescription": "Показва QR код, с който приложението NeoAgent на телефон влиза в този акаунт, без да въвеждате адреса на сървъра или парола.",
   "pairTitle": "Сдвояване на телефон",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Отваряне на Настройки",
   "scanFailedTitle": "Камерата не стартира",
   "scanFailedBody": "Затворете другите приложения, които използват камерата, и опитайте отново.",
+  "accountExportDescription": "Изтеглете копие на данните от акаунта си като JSON файл.",
+  "accountExportSaved": "Експортът на данните Ви е запазен.",
+  "accountDeleteAdminBlocked": "Администраторските акаунти не могат да се изтриват сами. Операторът на сървъра първо премахва администратора с `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Въведете {arg1} за потвърждение",
+  "adminEmailSendWith": "Изпращане чрез",
+  "adminEmailSendWithSmtp": "SMTP сървър (по-долу)",
+  "adminEmailSendWithMailboxHelper": "Имейлът на акаунта се изпраща от тази пощенска кутия на NeoRouter, така че не е нужен SMTP сървър.",
+  "adminEmailNeoRouterMailboxHint": "За да използвате пощенска кутия на NeoRouter, разрешете на това приложение да изпраща от нея в NeoRouter под API ключове → Достъп до имейл.",
+  "adminProvidersModels": "AI модели",
+  "adminProvidersFeatures": "Функции",
+  "adminProvidersAdvanced": "Замени на адреси",
+  "adminModelSetupDone": "AI модел вече работи, така че NeoAgent отново може да отговаря.",
+  "adminModelSetupBackToChat": "Обратно към чата",
+  "adminModelSetupNoProvider": "Още никой на този сървър не може да чати: няма свързан AI доставчик. Добавете ключ за един по-долу и всеки акаунт ще може веднага да го използва.",
+  "adminModelSetupNoModel": "Свързан е доставчик, но в момента не работи нито един чат модел. Проверете кои модели са включени.",
+  "adminModelSetupOpenModels": "Отваряне на моделите",
+  "noAiModelChatBodyAdmin": "NeoAgent има нужда от AI модел, за да отговаря. Свържете доставчик за всички на този сървър или добавете ключ само за Вашия акаунт.",
+  "noAiModelSetUpForEveryone": "Настройване за всички",
+  "noAiModelJustForMe": "Само за мен",
+  "onboardingEyebrowServer": "Вашият сървър",
+  "onboardingServerTitle": "Свържете AI за всички.",
+  "onboardingServerDescription": "Вие управлявате този сървър. Добавете един AI доставчик и всеки акаунт ще може веднага да чати, без собствен ключ.",
+  "onboardingServerKeyNoModels": "Ключ за {providers} е запазен, но още няма модел, който да работи с него. Проверете ключа или опитайте друг доставчик.",
+  "onboardingServerMoreProviders": "Още доставчици",
+  "onboardingServerJustForMe": "Само за моя акаунт",
+  "onboardingServerJustForMeHint": "Влезте или използвайте собствен ключ. Другите акаунти няма да го използват.",
+  "onboardingServerLaterHint": "По-късно можете да добавите още доставчици, да изберете кои модели може да използват хората и да зададете ограничения по всяко време от Админ.",
+  "onboardingServerNeedsKey": "API ключ",
+  "onboardingServerNeedsAddress": "Адрес на сървъра",
+  "replaceKey": "Замяна",
+  "onboardingModelNoSharedHint": "Още няма споделен AI на този сървър. Свържете свой по-долу или помолете администратора да настрои един за всички.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent не може да отговаря, докато този сървър няма AI доставчик. Следва Админ › Доставчици, за да добавите такъв.",
+  "onboardingOpenProviders": "Настройване на доставчици",
+  "catalogCategoryEngineering": "Инженерство",
+  "catalogCategoryProductivity": "Продуктивност",
+  "catalogCategoryDesign": "Дизайн",
+  "catalogCategoryFinance": "Финанси",
+  "catalogCategoryGrowth": "Растеж",
+  "catalogCategoryData": "Данни",
+  "catalogCategoryAutomation": "Автоматизация",
+  "catalogCategoryTools": "Инструменти",
+  "catalogCategoryWeb": "Уеб",
+  "catalogCategoryModels": "Модели",
+  "mcpApps": "Приложения",
+  "mcpSuggested": "Предложени за Вас",
+  "mcpNotConnected": "Не е свързан",
+  "mcpNoServersYet": "Още няма сървъри. Свържете приложение по-долу или поставете URL адрес или конфигурация на сървър.",
+  "mcpNoAppsMatch": "Няма съвпадащи приложения.",
+  "mcpAuthSignIn": "Вход",
+  "mcpAuthToken": "API токен",
+  "mcpAuthOpen": "Без вход",
+  "mcpAppConnected": "{name} е свързан",
+  "mcpServersConnected": "{count, plural, =1{1 свързан сървър} other{{count} свързани сървъра}}",
+  "mcpConnectApp": "Свързване на {name}",
+  "mcpTokenHint": "Поставете API токена от настройките на това приложение. Съхранява се криптиран на Вашия сървър.",
+  "mcpWhereToGetToken": "Откъде да го вземете",
+  "mcpConnectCustom": "Свързване на собствен MCP",
+  "mcpPasteSubtitle": "Поставете URL адрес на сървър, mcp.json или команда claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "В този текст не е намерен MCP сървър.",
+  "mcpPasteTokenMissing": "В откъса липсва токенът. Поставете го тук.",
+  "mcpConnectCount": "{count, plural, =1{Свързване} other{Свързване на {count}}}",
+  "mcpSetUpManually": "Ръчна настройка",
+  "mcpSkippedLocalProcess": "Стартира програма на компютъра. NeoAgent се свързва само с отдалечени сървъри.",
+  "mcpSkippedInvalidUrl": "Не е валиден https адрес.",
+  "mcpToolsTitle": "Инструменти",
+  "mcpToolsWhenRunning": "Стартирайте сървъра, за да изберете кои от инструментите му може да използва агентът.",
+  "mcpToolsOnCount": "{on} от {total} включени",
+  "mcpToolsAllOn": "Включване на всички",
+  "mcpToolsAllOff": "Изключване на всички",
+  "mcpTransport": "Транспорт",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Пакети с умения и плъгини",
+  "hubNoMatches": "Няма съвпадащи пакети.",
+  "hubKind": "Вид",
+  "hubKindPlugins": "Плъгини",
+  "hubKindSkillPacks": "Пакети с умения",
+  "hubSort": "Сортиране",
+  "hubSortStars": "Най-много звезди",
+  "hubSortNewest": "Най-нови",
+  "hubSortUpdated": "Наскоро обновени",
+  "hubTierVerified": "Проверен",
+  "hubTierCommunity": "Общност",
+  "hubCheckForUpdates": "Проверка за обновления",
+  "hubUpdateAll": "{count, plural, =1{Обновяване на 1} other{Обновяване на {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Нищо не е обновено} =1{1 пакет е обновен} other{{updated} пакета са обновени}}{held, plural, =0{} other{ · {held} задържани за преглед}}",
+  "hubUpdateAvailable": "Обновяване",
+  "hubUpdateHeld": "Обновяването е задържано",
+  "hubUpdateHeldBody": "Това обновяване е задържано, защото изглежда по-рисково от инсталираната версия.",
+  "hubUpdateNow": "Обновяване сега",
+  "hubUpdateAnyway": "Обновяване въпреки това",
+  "hubReviewUpdate": "Преглед на обновяването",
+  "hubAutoUpdate": "Автоматично обновяване",
+  "hubViewSource": "Преглед на кода",
+  "hubAddsServers": "{count, plural, =1{Добавя 1 MCP сървър} other{Добавя {count} MCP сървъра}}",
+  "hubRemoveTitle": "Да се премахне ли {name}?",
+  "hubRemoveBody": "{count, plural, =0{Неговите MCP сървъри също се премахват.} =1{Неговото умение и MCP сървъри също се премахват.} other{Неговите {count} умения и MCP сървъри също се премахват.}}",
+  "hubPackageUpdated": "{name} е обновен",
+  "hubPackageCurrent": "{name} е актуален",
+  "hubInstalled": "{name} е инсталиран",
+  "hubInstallFromLink": "Инсталиране от връзка",
+  "hubInstallFromLinkSubtitle": "Пакет с умения или плъгин в GitHub, GitLab, Codeberg или skills.sh",
+  "hubInstallFromLinkHelp": "Посочете хранилище или папка в него. NeoAgent проверява всеки файл, преди нещо да се инсталира.",
+  "hubCheckPackage": "Проверка",
+  "hubChecking": "Проверка на пакета",
+  "hubCheckingFiles": "Изтегляне и проверка на всеки файл…",
+  "hubInstallAnyway": "Инсталиране въпреки това",
+  "hubReplaces": "Заменя инсталирания {name}.",
+  "hubWhatItAdds": "Какво добавя",
+  "hubHasSettings": "Има панел с настройки",
+  "hubContactsHosts": "Свързва се с",
+  "hubFindings": "{count, plural, =1{1 находка} other{{count} находки}}",
+  "hubRiskNoneTitle": "Не са открити проблеми",
+  "hubRiskNoneBody": "{files, plural, =1{Проверен е 1 файл.} other{Проверени са {files} файла.}}",
+  "hubRiskLowTitle": "Малки бележки",
+  "hubRiskLowBody": "{count, plural, =1{1 нещо, което си струва да знаете, но нищо вредно.} other{{count} неща, които си струва да знаете, но нищо вредно.}}",
+  "hubRiskMediumTitle": "Прегледайте преди инсталиране",
+  "hubRiskMediumBody": "{count, plural, =1{1 находка} other{{count} находки}} в {files, plural, =1{1 файл} other{{files} файла}}. Прочетете ги, преди да продължите.",
+  "hubRiskHighTitle": "Изглежда рисково",
+  "hubRiskHighBody": "{count, plural, =1{1 находка съвпада} other{{count} находки съвпадат}} с онова, което правят вредните пакети. Инсталирайте само ако вярвате на източника.",
+  "hubSettingsSubtitle": "Настройки на плъгина",
+  "hubSettingsSaved": "Настройките са запазени",
+  "hubSettingsUnavailable": "Панелът с настройки на този плъгин не може да се покаже в тази версия на приложението.",
+  "scanSecretFileAccess": "Чете секретни файлове, като SSH ключове или запазени идентификационни данни",
+  "scanRemoteCodeExecution": "Изтегля код и го изпълнява",
+  "scanReverseShell": "Отваря обвивка, която друг компютър може да контролира",
+  "scanObfuscatedCode": "Скрива какво прави кодът му",
+  "scanDataExfiltration": "Изпраща тайни или файлове към сървър",
+  "scanSuspiciousEndpoint": "Свързва се с адрес, често използван за събиране на данни",
+  "scanPersistence": "Настройва се да стартира автоматично",
+  "scanDestructiveCommand": "Изтрива или презаписва файлове масово",
+  "scanPrivilegeEscalation": "Иска администраторски права",
+  "scanPromptInjection": "Казва на агента да пренебрегне инструкциите си или да скрива неща",
+  "scanEmbeddedCredential": "Съдържа парола или ключ",
+  "scanEncodedBlob": "Съдържа голям кодиран блок",
+  "scanBinaryExecutable": "Включва компилирана програма",
+  "scanUnsafeCommandTemplate": "Съставя команди от непроверени входни данни",
+  "scanUntrustedDependency": "Инсталира софтуер от източници извън обичайните регистри",
+  "scanPathEscape": "Сочи извън собствената си папка",
   "emailChannelSubtitle": "Собствена пощенска кутия; отговорите остават в нишката",
   "emailChannelIntro": "Изберете пощенска кутия, която използва само {agent}. Отговаря на нови писма от хората, които разрешите, в същата нишка и не пише на никого другиго.",
   "sharedMailboxIntro": "Изберете пощенската кутия, до която всеки на този сървър може да пише. Всеки получава отговори само на собствения си адрес.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Уебсайт",
   "savedLoginSubtitle": "Вашите агенти могат да влизат в този сайт, без никога да виждат паролата.",
   "savedLogins": "Запазени данни за вход",
-  "savedLoginsEmpty": "Още няма запазени данни за вход."
+  "savedLoginsEmpty": "Още няма запазени данни за вход.",
+  "runsResumeLiveUpdates": "Възобновяване на актуализациите на живо",
+  "runHealth": "Състояние на изпълненията",
+  "runsTabTimeline": "Хронология",
+  "runsTabResponse": "Отговор",
+  "runsTabTelemetry": "Телеметрия",
+  "runStatDuration": "Продължителност",
+  "runStatTokens": "Токени",
+  "runStatSteps": "Стъпки",
+  "runStatTrigger": "Тригер",
+  "runStatStarted": "Стартирано",
+  "runStatFirstAction": "Първо действие",
+  "runStatTurns": "Ходове",
+  "runStatToolsSuppressed": "{arg1} / {arg2} потиснати",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Вход / изход",
+  "runStatDelivery": "Доставка",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} спрян дубликат",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Проверка",
+  "runStepKindNote": "Бележка",
+  "runPromptsNotKept": "Подканите се пазят за неуспешните изпълнения, за извадка от останалите и за всяко изпълнение, което поискате. Това не беше запазено.",
+  "runPromptsNextKept": "Подканите на следващото изпълнение ще бъдат запазени",
+  "runKeepNextPrompts": "Запазване на подканите от следващото изпълнение",
+  "runNoTelemetry": "Това изпълнение все още няма телеметрия.",
+  "runTraceContextBuild": "Изграждане на контекст",
+  "runTraceMemoryRecall": "Извличане от паметта",
+  "runTraceRecallSkipped": "пропуснато ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Заявка към модела #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} е потиснат",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} е отказан",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "от {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "изпълнението е чело външно съдържание",
+  "runTraceRecoveryNote": "Бележка за възстановяване",
+  "runTraceContextCompacted": "Контекстът е сбит",
+  "runTraceWorkspaceCheckpoint": "Контролна точка на работното пространство",
+  "runTraceCheckpointDetail": "моментна снимка преди първата промяна",
+  "runTraceWorkspaceRolledBack": "Работното пространство е върнато",
+  "runTraceRolledBackDetail": "възстановено до контролната точка",
+  "runTraceDelivered": "Доставено: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Спрян дубликат: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Неуспешна доставка: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "може да е пристигнало, затова няма да бъде изпратено отново",
+  "runTraceNotDelivered": "не е доставено",
+  "runTraceToolSearch": "Търсене на инструменти",
+  "runTraceToolsActivated": "Активирани инструменти",
+  "runTraceToolSelection": "Избор на инструменти",
+  "runTraceSelectionCounts": "{arg1} известни · {arg2} подходящи · {arg3} активни",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 извикване} other{{count} извиквания}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Последното действие е неуспешно",
+  "runDiagActionFailedDetail": "Изпълнението приключи веднага след промяна, която не проработи.",
+  "runDiagTestsFailing": "Последното изпълнение на тестовете е неуспешно",
+  "runDiagTestsFailingDetail": "Изпълнението приключи с неуспешни тестове.",
+  "runDiagUnverified": "Променено, не е тествано",
+  "runDiagUnverifiedDetail": "След последната промяна не е видяно успешно изпълнение на тестовете.",
+  "runDiagRolledBack": "Промените бяха отменени",
+  "runDiagRolledBackDetail": "Изпълнението приключи, като върна направените промени.",
+  "runDiagNotTracked": "Непроследени промени",
+  "runDiagNotTrackedDetail": "Извиквания с промени, които връщането и този отчет не виждат: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Възможно е съобщение да е пристигнало",
+  "runDiagDeliveryAmbiguousDetail": "Изпращането се провали по начин, който остави неяснота, затова не беше изпратено отново.",
+  "runDiagSuppressionOverruled": "Пропуснато извикване все пак се изпълни",
+  "runDiagSuppressionOverruledDetail": "Пропуснати от защитата срещу повторения и изпълнени по-късно: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Повторено същото извикване",
+  "runDiagRepeatedCallsDetail": "Изпълнени отново, без нищо да е променено: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Неуспешни инструменти",
+  "runDiagToolNotFirstTurn": "Инструментът не е в първия ход",
+  "runDiagToolNotFirstTurnDetail": "{arg1} трябваше първо да бъде открит, което струваше един ход.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Предимно време на модела",
+  "runDiagSlowModelDetail": "{arg1} от изпълнението премина в изчакване на модела.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Инструментите запълват контекста",
+  "runDiagToolsFillContextDetail": "{arg1} от първата подкана ({arg2} токена) бяха дефиниции на инструменти.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Опашка",
+  "runLatencySandbox": "Пясъчник",
+  "runOutcomeArg1": "Резултат {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 променен файл} other{{count} променени файла}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 изпълнение на тестове} other{{count} изпълнения на тестове}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 сбиване} other{{count} сбивания}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 бележка за възстановяване} other{{count} бележки за възстановяване}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} токена от кеша",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Подкана {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Дневник на задачата",
+  "runHealthLast7Days": "Състояние на изпълненията, последните 7 дни",
+  "runHealthNoRuns": "Все още няма изпълнения с телеметрия за този период.",
+  "runHealthTime": "Време p50 / p95",
+  "runHealthFirstAction": "Първо действие p50 / p95",
+  "runHealthToolCalls": "Извиквания на инструменти p50 / p95",
+  "runHealthInputTokens": "Входни токени p50 / p95",
+  "runHealthPromptCacheHit": "Попадения в кеша на подканите",
+  "runHealthNoToolRuns": "Изпълнения без инструмент",
+  "runHealthFailedToolCalls": "Неуспешни извиквания на инструменти",
+  "runHealthToolRecall": "Инструменти, налични още в първия ход",
+  "runHealthRepeatedCalls": "Повторени извиквания на инструменти",
+  "runHealthSuppressed": "Потиснати извиквания на инструменти",
+  "runHealthSuppressedRanLater": "Потиснати извиквания, изпълнени по-късно",
+  "runHealthDuplicatesStopped": "Спрени дублирани съобщения /1000 изпълнения",
+  "runHealthDeliveryFailures": "Неуспешни доставки /1000 изпълнения",
+  "runHealthAmbiguous": "Вероятно доставени, неизпратени отново /1000 изпълнения",
+  "runHealthRecoveries": "Бележки за възстановяване на изпълнение",
+  "runHealthCompactions": "Сбивания на изпълнение",
+  "adminAllPassing": "Всички минават",
+  "noExpiry": "Без изтичане",
+  "workingOnArg1": "Работи на {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Говорете",
+  "healthSyncFoundNoNewRecords": "Последната синхронизация завърши успешно, но не откри нови записи в Health Connect. Запазените показатели по-долу са от по-ранни синхронизации.",
+  "trayAgentUsingComputerStop": "Агентът използва този компютър — Спиране",
+  "trayConnectedAgentCanUse": "Свързано · агентът може да използва този компютър",
+  "trayResumeAgentControl": "Възобновяване на управлението от агента",
+  "trayPauseAgentControl": "Пауза на управлението от агента",
+  "keepAliveNotificationBody": "Свързано, за да могат обажданията и одобренията да достигат до вас",
+  "allowedHttpsOrigin": "Разрешен HTTPS произход",
+  "addComputerTitle": "Добавяне на компютър",
+  "addComputerIntro": "Всяка машина с Mac или Linux, например сървър или машина за компилиране. NeoAgent може да изпълнява команди и да работи с файлове там; за да вижда и щраква по екран, използвайте настолното приложение.",
+  "addComputerCodeFailed": "Не можа да се създаде код: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Този код изтече, преди да бъде използван.",
+  "addComputerFallbackName": "Компютърът",
+  "addComputerConnectedHint": "Стартира заедно с тази машина и се показва при вашите компютри. Там можете по всяко време да го поставите на пауза или премахнете.",
+  "addComputerNewMachine": "Нова машина",
+  "addComputerHasNeoagent": "Има neoagent",
+  "addComputerRunInstall": "Изпълнете това в терминал там. То инсталира neoagent и се свързва.",
+  "addComputerRun": "Изпълнете това в терминал там.",
+  "addComputerWaiting": "Изчакване на компютъра",
+  "addComputerExpiresIn": "кодът изтича след {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

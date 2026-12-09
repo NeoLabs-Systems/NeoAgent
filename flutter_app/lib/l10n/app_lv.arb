@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Vai turpināt darboties NeoAgent?",
   "keepRunning": "Turpini skriet",
   "keepTaskRunning": "Turpiniet darboties",
+  "saveForNextTime": "Saglabāt nākamajai reizei",
+  "resumeTask": "Atsākt uzdevumu",
   "keepTheVaultAvailable": "Saglabājiet glabātuvi pieejamu",
   "keepThisLauncherUpToDate": "Atjauniniet šo palaišanas programmu.",
   "keepThisPanelOpenUntilThe": "Turiet šo paneli atvērtu, līdz platforma apstiprina savienojumu.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nav vajadzīgs",
   "notNeededEnough": "Nepietiekami vajadzīgs",
   "notNow": "Ne tagad",
+  "dontAskAgain": "Vairs nejautāt",
   "notNow2": "Ne tagad",
   "notSet": "Nav iestatīts",
   "notSetUp": "Nav iestatīts",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Notikumi no 30 dienām atpakaļ līdz 90 dienām uz priekšu",
   "phoneSyncContacts": "Kontakti",
   "phoneSyncContactsHint": "Vārdi, e-pasta adreses un tālruņa numuri",
+  "phoneAlarmTrigger": "Tālruņa modinātājs",
+  "phoneAlarmTriggerHint": "Izpilda, kad pienāk nākamā koplietotā Android modinātāja laiks (aptuveni minūtes laikā). Izmaiņas sasniedz serveri, kad tālrunis sinhronizējas.",
   "phoneSyncOtherAgent": "Šis tālrunis kopīgo ar citu aģentu. Kopīgojot šeit, tas pāriet pie šī aģenta.",
   "phoneSyncDenied": "NeoAgent vēl nav piekļuves. Atļaujiet to iestatījumos un atgriezieties.",
   "openPhoneSettings": "Atvērt iestatījumus",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Nav iestatīts neviens tiešraides balss nodrošinātājs. Pievienojiet OpenAI vai Google AI atslēgu vai pievienojiet NeoRouter sadaļā Modeļi → Paņemiet līdzi savu atslēgu.",
   "voiceSttAutoNeoRouter": "Automātiski (modeli izvēlas NeoRouter)",
   "voiceNotOffered": "Vairs netiek piedāvāts, izvēlieties citu",
+  "agentImport": "Pārnest citu aģentu",
+  "agentImportDescription": "Nokopē OpenClaw vai Hermes Agent no servera datora (~/.openclaw un ~/.hermes) uz jūsu kontu. Tur nekas netiek dzēsts, un importēšana divas reizes neko nedublē.",
+  "agentImportNoneFound": "Servera datorā mapēs ~/.openclaw vai ~/.hermes nav atrasts ne OpenClaw, ne Hermes Agent.",
+  "agentImportWhatComes": "Kas tiks pārnests",
+  "agentImportAgentsAlways": "Aģenti un viņu personība tiek pārnesti vienmēr; viss pārējais tiek piesaistīts tiem.",
+  "agentImportPartKeys": "Atslēgas un MI nodrošinātāji",
+  "agentImportPartMemories": "Atmiņas un piezīmes",
+  "agentImportPartSkills": "Prasmes",
+  "agentImportPartModel": "Noklusējuma modelis",
+  "agentImportPartTasks": "Rutīnas",
+  "agentImportPartMcp": "MCP serveri",
+  "agentImportPartChannels": "Tērzēšanas lietotnes",
+  "agentImportCountAgents": "{count, plural, zero{{count} aģentu} one{{count} aģents} other{{count} aģenti}}",
+  "agentImportCountKeys": "{count, plural, zero{{count} savienojumu} one{{count} savienojums} other{{count} savienojumi}}",
+  "agentImportCountMemories": "{count, plural, zero{{count} atmiņu} one{{count} atmiņa} other{{count} atmiņas}}",
+  "agentImportCountDays": "{count, plural, zero{{count} dienu piezīmes} one{{count} dienas piezīmes} other{{count} dienu piezīmes}}",
+  "agentImportCountSkills": "{count, plural, zero{{count} prasmju} one{{count} prasme} other{{count} prasmes}}",
+  "agentImportCountTasks": "{count, plural, zero{{count} rutīnu} one{{count} rutīna} other{{count} rutīnas}}",
+  "agentImportCountMcp": "{count, plural, zero{{count} MCP serveru} one{{count} MCP serveris} other{{count} MCP serveri}}",
+  "agentImportNeedsHandCount": "{count, plural, zero{{count} lietu pēc tam vajag ar roku} one{{count} lietu pēc tam vajag ar roku} other{{count} lietas pēc tam vajag ar roku}}",
+  "agentImportFinish": "Ļaut NeoAgent pabeigt pārcelšanos",
+  "agentImportFinishHint": "Pēc restartēšanas jūsu aģents pielāgos pārnestās prasmes saviem rīkiem un atjaunos to, ko importētājs atstāja neizdarītu. Nepieciešams pievienots MI.",
+  "agentImportRun": "Pārnest",
+  "agentImportRunning": "Pārnes…",
+  "agentImportMovedIn": "Pārnests",
+  "agentImportAlreadyMovedIn": "Viss jau bija NeoAgent.",
+  "agentImportAlreadyThere": "{count} jau ir NeoAgent, atstāts nemainīts",
+  "agentImportNeedsHand": "Vajadzīga palīdzība",
+  "agentImportMore": "…un vēl {count} pārskatā.",
+  "agentImportReport": "Pilns pārskats: {path}",
+  "agentImportFinishQueued": "“{name}” ir ievietots rindā. Tas sāksies divas minūtes pēc NeoAgent restartēšanas, un, kad tas būs gatavs, saņemsiet ziņojumu.",
+  "agentImportRestartNeeded": "Restartējiet NeoAgent, lai ielādētu visu pārnesto.",
+  "agentImportRestarted": "NeoAgent restartējās un ielādēja visu.",
+  "adminTabMessaging": "Ziņojumapmaiņa",
+  "auditMessagingConfigured": "{actor} mainīja koplietoto {platform} kontu",
+  "auditMessagingRemoved": "{actor} noņēma koplietoto {platform} kontu",
+  "auditMessagingLinked": "{subject} piesaistīja koplietoto {platform} kontu",
+  "auditMessagingUnlinked": "{subject} atsaistīja koplietoto {platform} kontu",
+  "auditMessagingConflict": "{subject} mēģināja piesaistīt {platform} identitāti, kas jau ir piesaistīta citam lietotājam",
+  "sharedAccountsTitle": "Koplietotie konti",
+  "sharedAccountsIntro": "Viens bots vai numurs visiem šī servera lietotājiem. Cilvēki piesaista sevi sadaļā Iestatījumi › Platformas. Izlaidiet, ja serveri izmantojat tikai jūs.",
+  "sharedAccountTelegramPitch": "Viens bots, kuram var piesaistīties jebkurš šī servera lietotājs",
+  "sharedAccountWhatsappPitch": "Viens numurs, kuram var rakstīt jebkurš šī servera lietotājs",
+  "sharedAccountStatusLive": "Darbojas",
+  "sharedAccountStatusStarting": "Savienojas",
+  "sharedAccountStatusFailed": "Nepieciešama uzmanība",
+  "sharedAccountStatusOff": "Izslēgts",
+  "sharedAccountStatusNotSetUp": "Nav iestatīts",
+  "sharedAccountTelegramStepBot": "Izveidojiet botu ar @BotFather un nokopējiet tā pilnvaru.",
+  "sharedAccountTelegramStepToken": "Ielīmējiet pilnvaru šeit.",
+  "sharedAccountBotToken": "Bota pilnvara",
+  "sharedAccountTokenMissing": "Vispirms ielīmējiet bota pilnvaru.",
+  "sharedAccountShowToken": "Rādīt pilnvaru",
+  "sharedAccountHideToken": "Paslēpt pilnvaru",
+  "sharedAccountConnect": "Savienot",
+  "sharedAccountTurnOn": "Ieslēgt",
+  "sharedAccountTurnOff": "Izslēgt",
+  "sharedAccountReconnect": "Savienot atkārtoti",
+  "sharedAccountReplaceToken": "Aizstāt pilnvaru",
+  "sharedAccountRemove": "Noņemt",
+  "sharedAccountMore": "Vairāk",
+  "sharedAccountRetry": "Mēģināt vēlreiz",
+  "sharedAccountShowQr": "Rādīt QR kodu",
+  "sharedAccountWhatsappWarning": "Izmantojiet numuru, bez kura varat iztikt. WhatsApp var bloķēt automatizētus numurus, un visi šī konta lietotāji zaudētu piekļuvi.",
+  "sharedAccountScanStepOpen": "Atveriet WhatsApp tālrunī ar koplietoto numuru.",
+  "sharedAccountScanStepDevices": "Atveriet Saistītās ierīces un pieskarieties Saistīt ierīci.",
+  "sharedAccountScanStepPoint": "Pavērsiet kameru uz šo kodu.",
+  "sharedAccountTelegramFailed": "Telegram noraidīja šo pilnvaru. Vēlreiz nokopējiet to no @BotFather un ielīmējiet zemāk.",
+  "sharedAccountWhatsappFailed": "WhatsApp beidza šo sesiju, tāpēc piesaistītie cilvēki to nevar izmantot. Skenējiet jaunu kodu, lai to atjaunotu.",
+  "sharedAccountAvailable": "Piedāvāt lietotājiem",
+  "sharedAccountAvailableHint": "Izslēgšana paslēpj šo kontu un pārtrauc tā atbildes. Saites tiek saglabātas.",
+  "sharedAccountAllowPersonal": "Atļaut personiskos kontus",
+  "sharedAccountAllowPersonalHint": "Izslēgšana neļauj cilvēkiem šeit pievienot savu kontu. Esošie savienojumi un administratori netiek ietekmēti.",
+  "adminMessagingSearchKeywords": "koplietots serveris telegram whatsapp bots numurs piesaistīt lietotāji",
+  "sharedMessagingBadge": "Koplietots konts",
+  "sharedMessagingUseShared": "Izmantot koplietoto kontu",
+  "sharedMessagingUseOwn": "Izmantot savu kontu",
+  "sharedMessagingUseOwnHint": "Pievienojiet savu botu vai numuru un pārvaldiet to paši.",
+  "sharedMessagingNewCode": "Saņemt jaunu kodu",
+  "sharedMessagingCopyCode": "Kopēt kodu",
+  "sharedMessagingCopied": "Nokopēts",
+  "sharedMessagingScanHint": "Skenējiet ar tālruni, lai tur atvērtu tērzēšanu",
+  "sharedMessagingCodeNote": "Izturieties pret šo kodu kā pret paroli: ikviens, kas to nosūtīs, varēs izmantot jūsu aģentu.",
+  "sharedMessagingCodeExpired": "Šī koda derīgums ir beidzies.",
+  "sharedMessagingWaiting": "Gaida jūsu ziņu…",
+  "sharedMessagingLinkedHint": "Rakstiet uz to tērzēšanu jebkurā laikā, lai sazinātos ar šo aģentu.",
+  "sharedMessagingDone": "Gatavs",
+  "sharedMessagingIdentityTaken": "Šis konts jau ir piesaistīts citam šī servera lietotājam. Viņam tas vispirms jāatvieno.",
+  "sharedAccountRemoveTitle": "Noņemt koplietoto {label} kontu?",
+  "sharedAccountRemoveBody": "{count} piesaistīto cilvēku zaudēs piekļuvi, kamēr atkal pieslēgsies.",
+  "sharedAccountRemoved": "Koplietotais {label} konts noņemts.",
+  "sharedAccountLinkedCount": "Piesaistīti: {count}",
+  "sharedMessagingTitle": "Savienot {platform}",
+  "sharedMessagingMovesLink": "Jūsu {platform} ir piesaistīts citam aģentam. Piesaistot šeit, tas tiks pārcelts uz šo.",
+  "sharedMessagingOpenAndSend": "Atveriet {platform} kontā, kuru vēlaties izmantot, un nosūtiet šo kodu. Tas aizpildās pats.",
+  "sharedMessagingSendCode": "Nosūtiet šo kodu uz {account} no konta, kuru vēlaties izmantot.",
+  "sharedMessagingOpenApp": "Atvērt {platform}",
+  "sharedMessagingLinked": "{platform} piesaistīts kā {identity}",
+  "messagingHubSubtitle": "Piesaistiet tērzēšanas lietotni, ko jau izmantojat, un rakstiet savam aģentam kā jebkuram citam.",
+  "messagingHubOfferTagline": "Nekas nav jāiestata. Jūsu tērzēšanas paliek jūsu, un aģentu sasniedzat tikai jūs.",
+  "messagingHubAdvanced": "Papildu",
+  "messagingHubYourApps": "Jūsu lietotnes",
+  "messagingHubAddApp": "Pievienot lietotni",
+  "messagingHubShowFewer": "Rādīt mazāk",
+  "messagingHubConnected": "Savienots",
+  "messagingHubConnecting": "Savienojas…",
+  "messagingHubNotRunning": "Nedarbojas",
+  "messagingHubDisabled": "Šajā serverī nav pieejams",
+  "messagingHubReconnect": "Savienot atkārtoti",
+  "messagingHubDisconnect": "Atvienot",
+  "messagingHubMoreSettings": "Citi iestatījumi",
+  "messagingHubMoreSettingsHint": "Grupu tērzēšanas un nesenā darbība",
+  "onboardingMessagingTitle": "Rakstiet savam aģentam jebkur.",
+  "onboardingMessagingDescription": "Savienojiet tērzēšanas lietotni, lai sasniegtu aģentu arī ārpus NeoAgent. Iestatīšana atkarīga no lietotnes; to varat izdarīt arī vēlāk.",
+  "onboardingMessagingOtherApps": "Citas lietotnes",
+  "onboardingMessagingAllSet": "Tagad varat tur rakstīt savam aģentam.",
+  "messagingHubTitle": "Sazinieties ar {agent} jebkur",
+  "messagingHubLink": "Piesaistīt {platform}",
+  "messagingHubShowAll": "Rādīt visas {count} lietotnes",
+  "messagingHubConnectedAs": "Savienots kā {identity}",
+  "messagingHubManage": "Pārvaldīt {platform}",
+  "onboardingModelTitle": "Pievienojiet MI.",
+  "onboardingModelNeededDescription": "NeoAgent vajag modeli, ar ko domāt. Tas ir vienīgais, bez kā tas nevar iztikt.",
+  "onboardingModelReady": "Savienots. NeoAgent katram uzdevumam izvēlas labāko modeli.",
+  "onboardingModelChoose": "Izvēlēties konkrētu modeli",
+  "onboardingModelUseKey": "Tā vietā izmantot API atslēgu",
+  "onboardingComputerPermissions": "Ko tas drīkst darīt šajā datorā",
+  "onboardingAlmostTitle": "Gandrīz gatavs.",
+  "onboardingAlmostDescription": "NeoAgent nevar atbildēt, kamēr tam nav MI modeļa. To varat pievienot jebkurā laikā sadaļā Iestatījumi › Modeļi.",
+  "onboardingRecapModel": "MI modelis gatavs",
+  "onboardingRecapNoModel": "MI modeļa vēl nav",
+  "onboardingRecapNoMessaging": "Tērzēšanas lietotnes vēl nav. Pievienojiet to vēlāk sadaļā Iestatījumi › Platformas.",
+  "onboardingModelSignInHint": "Pierakstieties pakalpojumā {provider} un apstipriniet NeoAgent. Nav jākopē atslēga, gatavs dažās sekundēs.",
+  "onboardingRecapMessaging": "Sasniedzams: {apps}",
+  "onboardingRecapRoutines": "Darbojošās rutīnas: {count}",
+  "agentNameRequired": "Ievadiet šī aģenta nosaukumu.",
+  "agentIdentifier": "Aģenta identifikators",
+  "agentIdentifierHint": "Izmanto, lai uzrunātu šo aģentu. Ieteikts pēc nosaukuma; varat to rediģēt.",
+  "uxAdvancedSettings": "Papildu iestatījumi",
+  "uxSelected": "Atlasīts",
+  "uxFieldRequired": "Ievadiet: {field}.",
+  "uxTaskInstructions": "Kas aģentam jādara?",
+  "uxTaskEnabledHint": "Kad ieslēgta, šī rutīna darbojas, kad aktivizējas tās trigeris. Izslēdziet, lai saglabātu to bez automātiskas palaišanas.",
+  "uxSettingsSaveHint": "Izmaiņas saglabājas automātiski, ja vien nav redzama poga Saglabāt.",
+  "uxSettingsSaveFailed": "Izmaiņu neizdevās saglabāt. Skatiet kļūdu zemāk.",
+  "uxAdminUsers": "Lietotāji",
+  "uxAdminConfiguration": "Konfigurācija",
+  "uxAdminAnalytics": "Analītika",
+  "uxMemoryEmptyHint": "Atmiņu vēl nav. Palūdziet aģentam tērzēšanā kaut ko atcerēties vai pievienojiet atmiņu šeit. Atmiņas pieder atlasītajam aģentam.",
+  "uxMemoryFacts": "Fakti",
+  "uxMemoryEntities": "Entītijas",
+  "uxMemoryReflections": "Pārdomas",
+  "uxMemoryDocuments": "Dokumenti",
+  "uxOpenChat": "Atvērt tērzēšanu",
+  "uxModelSkipHint": "Vispirms varat paskatīties apkārt, taču tērzēšanai un rutīnām, lai tās darbotos, vajadzīgs modelis.",
+  "taskDeliverySharedTitle": "Koplietotie konti sasniedz tikai jūs",
+  "taskDeliverySharedDetail": "{platforms} izmanto šī servera koplietoto kontu, tāpēc rezultātus var nosūtīt tikai uz jūsu personīgo tērzēšanu tur.",
+  "adminUpdatesHint": "NeoAgent atjaunina sevi no GitHub. Jūsu tērzēšanas, iestatījumi un konti tiek saglabāti.",
+  "adminUpdateChannelHint": "Stabilais seko main. Beta jaunās funkcijas saņem pirmā.",
+  "adminUpdateCheckNow": "Pārbaudīt tagad",
+  "adminUpdateNeverChecked": "Vēl nav pārbaudīts",
+  "adminUpdateCheckedAgo": "Pārbaudīts {time}",
+  "adminUpdateUpToDate": "Jums ir jaunākā versija",
+  "adminUpdateCheckFailed": "Neizdevās sasniegt GitHub. Rāda pēdējo rezultātu.",
+  "adminUpdateContainerHint": "NeoAgent darbojas no konteinera attēla. Atjauniniet attēlu, nevis kodu tajā, no Docker resursdatora mapē ar jūsu Compose failu. Datu sējums tiek saglabāts.",
+  "adminUpdateManagedHint": "Šī ir pārvaldīta izvietošana. Atjauninājumus nodrošina tas, kas to uztur.",
+  "adminUpdateNotGitHint": "Šī instalācija nav nākusi no Git, tāpēc nevar atjaunināties pati. Palaidiet neoagent update terminālī.",
+  "adminUpdateDetails": "Pēdējā atjauninājuma informācija",
+  "adminUpdateReadyTitle": "Versija {version} ir gatava",
+  "adminUpdateReadySubtitle": "Jums ir {current} · kanāls {channel}",
+  "adminUpdateWhatsNew": "Kas jauns",
+  "adminUpdateConfirmTitle": "Atjaunināt uz {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent saglabā dublējumu, instalē jauno versiju un restartējas. Tas aizņem dažas minūtes. Ja kaut kas neizdosies, tiks atjaunota pašreizējā versija.",
+  "adminUpdatingTitle": "Atjaunina NeoAgent",
+  "adminUpdatingToTitle": "Atjaunina uz {version}",
+  "adminUpdateReconnecting": "Restartē NeoAgent…",
+  "adminUpdateHandsOff": "Šeit nekas nav jādara. Šī lapa pieslēgsies pati, kad NeoAgent atkal darbosies.",
+  "adminUpdateDoneTitle": "Atjaunināts uz {version}",
+  "adminUpdateDoneReloading": "Pārlādē lietotni, lai ielādētu jauno versiju…",
+  "adminUpdateReload": "Pārlādēt",
+  "adminUpdateFailedTitle": "Atjaunināšana netika pabeigta",
+  "technicalDetails": "Tehniskā informācija",
   "approvalReview": "Pārskatīt",
   "approvalExpired": "Pieprasījuma termiņš beidzās, nekas netika izpildīts.",
   "requestTookTooLong": "Tas aizņēma pārāk ilgu laiku un tika apturēts. Mēģini vēlreiz.",
   "usageLimitReached": "Esmu sasniedzis lietošanas limitu un šobrīd nevaru atbildēt.",
+  "tailscaleServiceAccess": "Piekļuve pakalpojumiem",
+  "tailscaleServiceAccessHelp": "Atļautas tikai uzskaitītās pakalpojumu darbības. Ceļi ietver precīzu vaicājuma virkni. Visiem HTTP izsaukumiem, arī GET, nepieciešama lasīšanas/rakstīšanas piekļuve. Jūsu mākoņdators noraida ienākošos Tailscale savienojumus.",
+  "tailscaleServiceValidation": "Atlasiet vienādrangu mezglu, portu no 1 līdz 65535, precīzu ceļu, kas sākas ar /, un vismaz vienu metodi.",
+  "tailscalePeer": "Vienādrangu mezgls",
+  "tailscaleExactPath": "Precīzs ceļš un vaicājuma virkne",
+  "tailscaleSignInBrowser": "Pierakstieties Tailscale savā pārlūkprogrammā un atgriezieties šeit. Jūsu konts pieslēgsies automātiski pēc apstiprināšanas. Ja pierakstīšanās lapa neatvērās, pārlūkprogramma, iespējams, bloķēja uznirstošo logu. Lai turpinātu, tālāk noklikšķiniet uz “Atvērt Tailscale pierakstīšanos”.",
+  "tailscaleOpenSignIn": "Atvērt Tailscale pierakstīšanos",
+  "agentsPageIntro": "Katrs aģents ir pastāvīgs speciālists ar savu tērzēšanu un atmiņu. Viņi fonā nodod darbu cits citam, un jūs paliekat vadībā.",
+  "agentsResponsibleFor": "Atbildīgs par",
+  "agentsSetUpBy": "Izveidoja {name}",
+  "agentsSetUpByWithReason": "Izveidoja {name}: {reason}",
+  "agentsChat": "Tērzēšana",
+  "agentsCreationTitle": "Jauni aģenti",
+  "agentsCreationLabel": "Kad aģents vēlas izveidot citu aģentu",
+  "agentsCreationNever": "Nekad",
+  "agentsCreationAsk": "Jautāt man",
+  "agentsCreationAllow": "Atļaut",
+  "agentsCreationNeverHint": "Aģentus pievienojat tikai jūs.",
+  "agentsCreationAskHint": "Katru jauno aģentu vispirms apstiprināt jums. Ieteicams.",
+  "agentsCreationAllowHint": "Aģenti drīkst izveidot speciālistu, kad pastāvīgam darbam tāds vajadzīgs. Varat to jebkurā laikā mainīt vai arhivēt.",
+  "agentsCreationCategory": "Veidot jaunus aģentus",
+  "agentsCreationCategoryHint": "Aģents jūsu kontā izveido citu pastāvīgu aģentu.",
+  "agentTasksTitle": "Darbs starp aģentiem",
+  "agentTasksDescription": "Ko jūsu aģenti nodevuši cits citam, vispirms atvērtais darbs.",
+  "agentTasksEmpty": "Vēl nekas nav nodots",
+  "agentTasksEmptyHint": "Kad aģents nodod darbu speciālistam, tas parādās šeit.",
+  "agentTaskAsked": "{requester} lūdza {owner}",
+  "agentTaskHandedOver": "{requester} nodeva {owner}",
+  "agentTaskQueued": "Rindā",
+  "agentTaskWorking": "Darbojas",
+  "agentTaskWaiting": "Gaida",
+  "agentTaskNeedsAnswer": "Vajadzīga atbilde",
+  "agentTaskDone": "Gatavs",
+  "agentTaskFailed": "Neizdevās",
+  "agentTaskCancelled": "Apturēts",
+  "agentTaskStop": "Apturēt",
+  "agentTaskShowResult": "Rādīt rezultātu",
+  "agentTaskHideResult": "Paslēpt rezultātu",
+  "agentTaskFrom": "Uzdevums no {name}",
+  "agentTaskTakenOverFrom": "Pārņemts no {name}",
+  "agentsPermissionsTitle": "Ko šis aģents drīkst darīt",
+  "agentsPermissionsHint": "Vienmēr tikai stingrāk nekā jūsu konta rīku atļaujas.",
+  "agentsPermissionAsAccount": "Kā kontam",
+  "agentsPermissionAskFirst": "Vispirms jautāt",
+  "agentsPermissionNotAllowed": "Nav atļauts",
+  "agentsNotAllowedList": "Nav atļauts: {list}",
+  "agentsAsksFirstList": "Vispirms jautā: {list}",
+  "agentsWorkingWithOthers": "Darbs ar citiem aģentiem",
+  "agentsCanHandOff": "Var nodot darbu citiem aģentiem",
+  "agentsCanHandOffHint": "Pats izlemj, kad cits aģents ir piemērotāks.",
+  "agentsOnlyTheseAgents": "Tikai manis izvēlētiem aģentiem",
+  "agentsCanTakeWork": "Citi aģenti var tam dot darbu",
+  "agentsCanTakeWorkHint": "Izslēdziet, lai šis aģents strādātu tikai pats.",
+  "agentsResponsibilityHint": "Par ko šis aģents rūpējas. Citi aģenti pēc tā izlemj, ko tam dot.",
+  "agentsDescriptionHint": "Neobligāti. Viena rindiņa par to, ko tas prot vislabāk.",
   "skillsInstalled": "Instalētas",
   "skillsDiscover": "Atklāt",
   "skillsOnSkillsSh": "Vietnē skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} mainīja, kurus papildu modeļus var izmantot {subject}",
   "modelAdminGranted": "Piešķirts",
   "modelAdminGrantedHint": "Administrators jums piešķīra šo modeli. Visiem pārējiem tas ir izslēgts.",
+  "sharedWebPages": "Koplietotās tīmekļa lapas",
+  "sharedWebPagesDescription": "Tīmekļa lietotnes, ko aģents palaiž savā datorā, publicētas publiskā saitē šajā serverī. Ikviens ar saiti var tās atvērt, kamēr darbojas dators un lietotne. Apmeklētāji redz paziņojumu, ka lapu izveidojis lietotājs, nevis NeoAgent.",
+  "allowWebPageSharing": "Ļaut aģentam koplietot tīmekļa lapas",
+  "allowWebPageSharingDescription": "Kad tas ir izslēgts, aģents nevar koplietot lapas un visas koplietotās saites pārstāj darboties. Koplietošanai nepieciešams jūsu apstiprinājums, ja vien drošības iestatījumi to neatļauj.",
+  "noSharedWebPages": "Pašlaik nekas netiek koplietots.",
+  "stopSharing": "Beigt koplietošanu",
+  "sharedWebPageStopped": "{name} koplietošana beigta",
+  "sharedWebPagePortArg1": "Ports {port}",
+  "sharedWebPagesOffline": "Jūsu dators ir izslēgts, tāpēc koplietotās saites rāda bezsaistes lapu, līdz tas atkal darbosies.",
+  "sharedWebPagesUnsupported": "Šis serveris palaiž rīkus tieši savā datorā, tāpēc nav datora, no kura koplietot lapas.",
+  "adminWebSharing": "Ļaut aģentiem koplietot tīmekļa lapas",
+  "adminWebSharingDescription": "Aģenti var publicēt tīmekļa lietotnes no saviem datoriem publiskā saitē šajā serverī. Kad tas ir izslēgts, neviens neredz šo opciju, rīks pazūd un visas koplietotās saites pārstāj darboties. Stājas spēkā uzreiz.",
   "pairPhone": "Savienot pārī tālruni",
   "pairPhoneDescription": "Parāda QR kodu, ar kuru tālruņa lietotne NeoAgent pierakstās šajā kontā, neievadot servera adresi vai paroli.",
   "pairTitle": "Savienot pārī tālruni",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Atvērt iestatījumus",
   "scanFailedTitle": "Kamera netika palaista",
   "scanFailedBody": "Aizveriet citas lietotnes, kas izmanto kameru, un mēģiniet vēlreiz.",
+  "accountExportDescription": "Lejupielādējiet sava konta datu kopiju kā JSON failu.",
+  "accountExportSaved": "Jūsu datu eksports ir saglabāts.",
+  "accountDeleteAdminBlocked": "Administratoru konti nevar dzēst paši sevi. Servera operators vispirms noņem administratora tiesības ar `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Ierakstiet {arg1}, lai apstiprinātu",
+  "adminEmailSendWith": "Sūtīt, izmantojot",
+  "adminEmailSendWithSmtp": "SMTP serveris (zemāk)",
+  "adminEmailSendWithMailboxHelper": "Konta e-pasti tiek sūtīti no šīs NeoRouter pastkastes, tāpēc SMTP serveris nav vajadzīgs.",
+  "adminEmailNeoRouterMailboxHint": "Lai izmantotu NeoRouter pastkasti, NeoRouter sadaļā API atslēgas → E-pasta piekļuve atļaujiet šai lietotnei sūtīt no tās.",
+  "adminProvidersModels": "MI modeļi",
+  "adminProvidersFeatures": "Funkcijas",
+  "adminProvidersAdvanced": "Adrešu aizvietošana",
+  "adminModelSetupDone": "MI modelis tagad darbojas, tāpēc NeoAgent atkal var atbildēt.",
+  "adminModelSetupBackToChat": "Atpakaļ uz tērzēšanu",
+  "adminModelSetupNoProvider": "Šajā serverī neviens vēl nevar tērzēt: nav pievienots neviens MI nodrošinātājs. Pievienojiet kāda atslēgu zemāk, un katrs konts to varēs izmantot uzreiz.",
+  "adminModelSetupNoModel": "Nodrošinātājs ir pievienots, bet pašlaik nedarbojas neviens tērzēšanas modelis. Pārbaudiet, kuri modeļi ir ieslēgti.",
+  "adminModelSetupOpenModels": "Atvērt modeļus",
+  "noAiModelChatBodyAdmin": "NeoAgent vajag MI modeli, lai varētu atbildēt. Pievienojiet nodrošinātāju visiem šī servera lietotājiem vai pievienojiet atslēgu tikai savam kontam.",
+  "noAiModelSetUpForEveryone": "Iestatīt visiem",
+  "noAiModelJustForMe": "Tikai man",
+  "onboardingEyebrowServer": "Jūsu serveris",
+  "onboardingServerTitle": "Pievienojiet MI visiem.",
+  "onboardingServerDescription": "Jūs pārvaldāt šo serveri. Pievienojiet vienu MI nodrošinātāju, un katrs tā konts varēs uzreiz tērzēt bez savas atslēgas.",
+  "onboardingServerKeyNoModels": "Atslēga nodrošinātājam {providers} ir saglabāta, bet ar to vēl nedarbojas neviens modelis. Pārbaudiet atslēgu vai izmēģiniet citu nodrošinātāju.",
+  "onboardingServerMoreProviders": "Vairāk nodrošinātāju",
+  "onboardingServerJustForMe": "Tikai manam kontam",
+  "onboardingServerJustForMeHint": "Pierakstieties vai izmantojiet savu atslēgu. Citi konti to neizmantos.",
+  "onboardingServerLaterHint": "Vairāk nodrošinātāju, atļauto modeļu izvēli un ierobežojumus varat iestatīt jebkurā laikā sadaļā Administrēšana.",
+  "onboardingServerNeedsKey": "API atslēga",
+  "onboardingServerNeedsAddress": "Servera adrese",
+  "replaceKey": "Aizstāt",
+  "onboardingModelNoSharedHint": "Šajā serverī vēl nav koplietota MI. Pievienojiet savu zemāk vai palūdziet administratoram iestatīt vienu visiem.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent nevar atbildēt, kamēr šajā serverī nav MI nodrošinātāja. Tālāk atvērsies Administrēšana › Nodrošinātāji, lai varētu to pievienot.",
+  "onboardingOpenProviders": "Iestatīt nodrošinātājus",
+  "catalogCategoryEngineering": "Inženierija",
+  "catalogCategoryProductivity": "Produktivitāte",
+  "catalogCategoryDesign": "Dizains",
+  "catalogCategoryFinance": "Finanses",
+  "catalogCategoryGrowth": "Izaugsme",
+  "catalogCategoryData": "Dati",
+  "catalogCategoryAutomation": "Automatizācija",
+  "catalogCategoryTools": "Rīki",
+  "catalogCategoryWeb": "Tīmeklis",
+  "catalogCategoryModels": "Modeļi",
+  "mcpApps": "Lietotnes",
+  "mcpSuggested": "Ieteikts jums",
+  "mcpNotConnected": "Nav savienots",
+  "mcpNoServersYet": "Serveru vēl nav. Savienojiet lietotni zemāk vai ielīmējiet servera URL vai konfigurāciju.",
+  "mcpNoAppsMatch": "Neviena lietotne neatbilst.",
+  "mcpAuthSignIn": "Pierakstīties",
+  "mcpAuthToken": "API pilnvara",
+  "mcpAuthOpen": "Bez pierakstīšanās",
+  "mcpAppConnected": "{name} ir savienots",
+  "mcpServersConnected": "{count, plural, zero{Savienoti {count} serveru} one{Savienots {count} serveris} other{Savienoti {count} serveri}}",
+  "mcpConnectApp": "Savienot {name}",
+  "mcpTokenHint": "Ielīmējiet API pilnvaru no šīs lietotnes iestatījumiem. Tā tiek glabāta šifrēta jūsu serverī.",
+  "mcpWhereToGetToken": "Kur to iegūt",
+  "mcpConnectCustom": "Savienot pielāgotu MCP",
+  "mcpPasteSubtitle": "Ielīmējiet servera URL, mcp.json vai komandu claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Šajā tekstā nav atrasts neviens MCP serveris.",
+  "mcpPasteTokenMissing": "Fragmentā pilnvara nav iekļauta. Ielīmējiet to šeit.",
+  "mcpConnectCount": "{count, plural, one{Savienot {count}} other{Savienot {count}}}",
+  "mcpSetUpManually": "Iestatīt manuāli",
+  "mcpSkippedLocalProcess": "Palaiž programmu datorā. NeoAgent savienojas tikai ar attāliem serveriem.",
+  "mcpSkippedInvalidUrl": "Nederīga https adrese.",
+  "mcpToolsTitle": "Rīki",
+  "mcpToolsWhenRunning": "Palaidiet serveri, lai izvēlētos, kurus tā rīkus aģents drīkst izmantot.",
+  "mcpToolsOnCount": "Ieslēgti {on} no {total}",
+  "mcpToolsAllOn": "Ieslēgt visus",
+  "mcpToolsAllOff": "Izslēgt visus",
+  "mcpTransport": "Transports",
+  "mcpTransportStreamable": "Straumējams HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Prasmju komplekti un spraudņi",
+  "hubNoMatches": "Neviena pakotne neatbilst.",
+  "hubKind": "Veids",
+  "hubKindPlugins": "Spraudņi",
+  "hubKindSkillPacks": "Prasmju komplekti",
+  "hubSort": "Kārtot",
+  "hubSortStars": "Visvairāk atzīmēto",
+  "hubSortNewest": "Jaunākie",
+  "hubSortUpdated": "Nesen atjaunināti",
+  "hubTierVerified": "Pārbaudīts",
+  "hubTierCommunity": "Kopienas",
+  "hubCheckForUpdates": "Meklēt atjauninājumus",
+  "hubUpdateAll": "{count, plural, one{Atjaunināt {count}} other{Atjaunināt {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nekas netika atjaunināts} one{Atjaunināta {updated} pakotne} other{Atjauninātas {updated} pakotnes}}{held, plural, =0{} other{ · {held} aizturētas pārskatīšanai}}",
+  "hubUpdateAvailable": "Atjaunināt",
+  "hubUpdateHeld": "Atjauninājums aizturēts",
+  "hubUpdateHeldBody": "Šis atjauninājums tika aizturēts, jo šķiet riskantāks par instalēto versiju.",
+  "hubUpdateNow": "Atjaunināt tagad",
+  "hubUpdateAnyway": "Tomēr atjaunināt",
+  "hubReviewUpdate": "Pārskatīt atjauninājumu",
+  "hubAutoUpdate": "Atjaunināt automātiski",
+  "hubViewSource": "Skatīt avotu",
+  "hubAddsServers": "{count, plural, one{Pievieno {count} MCP serveri} other{Pievieno {count} MCP serverus}}",
+  "hubRemoveTitle": "Noņemt {name}?",
+  "hubRemoveBody": "{count, plural, =0{Tiks noņemti arī tā MCP serveri.} one{Tiks noņemta tā prasme un MCP serveri.} other{Tiks noņemtas tā {count} prasmes un MCP serveri.}}",
+  "hubPackageUpdated": "{name} ir atjaunināts",
+  "hubPackageCurrent": "{name} ir atjaunināts līdz jaunākajai versijai",
+  "hubInstalled": "{name} ir instalēts",
+  "hubInstallFromLink": "Instalēt no saites",
+  "hubInstallFromLinkSubtitle": "Prasmju komplekts vai spraudnis vietnē GitHub, GitLab, Codeberg vai skills.sh",
+  "hubInstallFromLinkHelp": "Norādiet repozitorija vai tajā esošas mapes saiti. NeoAgent pārbauda katru failu, pirms kaut kas tiek instalēts.",
+  "hubCheckPackage": "Pārbaudīt",
+  "hubChecking": "Pārbauda pakotni",
+  "hubCheckingFiles": "Lejupielādē un pārbauda katru failu…",
+  "hubInstallAnyway": "Tomēr instalēt",
+  "hubReplaces": "Aizstāj instalēto {name}.",
+  "hubWhatItAdds": "Ko tas pievieno",
+  "hubHasSettings": "Ir iestatījumu panelis",
+  "hubContactsHosts": "Sazinās ar",
+  "hubFindings": "{count, plural, one{{count} atklājums} other{{count} atklājumi}}",
+  "hubRiskNoneTitle": "Problēmu nav atrasts",
+  "hubRiskNoneBody": "{files, plural, one{Pārbaudīts {files} fails.} other{Pārbaudīti {files} faili.}}",
+  "hubRiskLowTitle": "Nelielas piezīmes",
+  "hubRiskLowBody": "{count, plural, one{{count} lieta, ko ir vērts zināt, nekas kaitīgs.} other{{count} lietas, ko ir vērts zināt, nekas kaitīgs.}}",
+  "hubRiskMediumTitle": "Pārskatiet pirms instalēšanas",
+  "hubRiskMediumBody": "{count, plural, one{{count} atklājums} other{{count} atklājumi}} {files, plural, one{{files} failā} other{{files} failos}}. Izlasiet tos pirms turpināšanas.",
+  "hubRiskHighTitle": "Šķiet riskanti",
+  "hubRiskHighBody": "{count, plural, one{{count} atklājums atbilst} other{{count} atklājumi atbilst}} tam, ko dara kaitīgas pakotnes. Instalējiet tikai tad, ja uzticaties avotam.",
+  "hubSettingsSubtitle": "Spraudņa iestatījumi",
+  "hubSettingsSaved": "Iestatījumi saglabāti",
+  "hubSettingsUnavailable": "Šī spraudņa iestatījumu paneli šajā lietotnes versijā nevar parādīt.",
+  "scanSecretFileAccess": "Lasa slepenus failus, piemēram, SSH atslēgas vai saglabātos akreditācijas datus",
+  "scanRemoteCodeExecution": "Lejupielādē kodu un to palaiž",
+  "scanReverseShell": "Atver čaulu, ko var vadīt cits dators",
+  "scanObfuscatedCode": "Slēpj, ko dara tā kods",
+  "scanDataExfiltration": "Sūta noslēpumus vai failus uz serveri",
+  "scanSuspiciousEndpoint": "Sazinās ar adresi, ko bieži izmanto datu vākšanai",
+  "scanPersistence": "Iestata sevi automātiskai palaišanai",
+  "scanDestructiveCommand": "Plaši dzēš vai pārraksta failus",
+  "scanPrivilegeEscalation": "Pieprasa administratora tiesības",
+  "scanPromptInjection": "Liek aģentam ignorēt savus norādījumus vai kaut ko slēpt",
+  "scanEmbeddedCredential": "Satur paroli vai atslēgu",
+  "scanEncodedBlob": "Satur lielu kodētu datu bloku",
+  "scanBinaryExecutable": "Piegādā kompilētu programmu",
+  "scanUnsafeCommandTemplate": "Veido komandas no nepārbaudītas ievades",
+  "scanUntrustedDependency": "Instalē programmatūru ārpus ierastajiem reģistriem",
+  "scanPathEscape": "Norāda ārpus savas mapes",
   "emailChannelSubtitle": "Sava pastkaste; atbildes paliek pavedienā",
   "emailChannelIntro": "Izvēlieties pastkasti, ko izmanto tikai {agent}. Tā atbild uz jauniem e-pastiem no jūsu atļautām personām tajā pašā pavedienā un nekad neraksta nevienam citam.",
   "sharedMailboxIntro": "Izvēlieties pastkasti, uz kuru var rakstīt ikviens šajā serverī. Katrs saņem atbildes tikai uz savu adresi.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Vietne",
   "savedLoginSubtitle": "Jūsu aģenti var pieteikties šajā vietnē, nekad neredzot paroli.",
   "savedLogins": "Saglabātie pieteikšanās dati",
-  "savedLoginsEmpty": "Saglabātu pieteikšanās datu vēl nav."
+  "savedLoginsEmpty": "Saglabātu pieteikšanās datu vēl nav.",
+  "runsResumeLiveUpdates": "Atsākt tiešraides atjauninājumus",
+  "runHealth": "Izpilžu stāvoklis",
+  "runsTabTimeline": "Laika skala",
+  "runsTabResponse": "Atbilde",
+  "runsTabTelemetry": "Telemetrija",
+  "runStatDuration": "Ilgums",
+  "runStatTokens": "Žetoni",
+  "runStatSteps": "Soļi",
+  "runStatTrigger": "Trigeris",
+  "runStatStarted": "Sākts",
+  "runStatFirstAction": "Pirmā darbība",
+  "runStatTurns": "Gājieni",
+  "runStatToolsSuppressed": "{arg1} / {arg2} apspiesti",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Ievade / izvade",
+  "runStatDelivery": "Piegāde",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} dublikāts apturēts",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Pārbaudīt",
+  "runStepKindNote": "Piezīme",
+  "runPromptsNotKept": "Uzvednes tiek saglabātas neizdevušās izpildēm, daļai pārējo un katrai izpildei, ko pieprasāt. Šī netika saglabāta.",
+  "runPromptsNextKept": "Nākamās izpildes uzvednes tiks saglabātas",
+  "runKeepNextPrompts": "Saglabāt nākamās izpildes uzvednes",
+  "runNoTelemetry": "Šai izpildei vēl nav telemetrijas.",
+  "runTraceContextBuild": "Konteksta veidošana",
+  "runTraceMemoryRecall": "Atmiņas izgūšana",
+  "runTraceRecallSkipped": "izlaists ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Modeļa pieprasījums #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} apspiests",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} noraidīts",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "izlēma {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "izpilde bija lasījusi ārēju saturu",
+  "runTraceRecoveryNote": "Atkopšanas piezīme",
+  "runTraceContextCompacted": "Konteksts saspiests",
+  "runTraceWorkspaceCheckpoint": "Darba vietas kontrolpunkts",
+  "runTraceCheckpointDetail": "momentuzņēmums pirms pirmās izmaiņas",
+  "runTraceWorkspaceRolledBack": "Darba vieta atjaunota",
+  "runTraceRolledBackDetail": "atjaunots līdz kontrolpunktam",
+  "runTraceDelivered": "Piegādāts: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Dublikāts apturēts: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Piegāde neizdevās: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "iespējams, ir piegādāts, tāpēc netiks sūtīts vēlreiz",
+  "runTraceNotDelivered": "nav piegādāts",
+  "runTraceToolSearch": "Rīku meklēšana",
+  "runTraceToolsActivated": "Rīki aktivizēti",
+  "runTraceToolSelection": "Rīku atlase",
+  "runTraceSelectionCounts": "{arg1} zināmi · {arg2} piemēroti · {arg3} aktīvi",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 izsaukums} other{{count} izsaukumi}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Pēdējā darbība neizdevās",
+  "runDiagActionFailedDetail": "Izpilde beidzās tūlīt pēc izmaiņas, kas nedarbojās.",
+  "runDiagTestsFailing": "Pēdējā testu izpilde neizdevās",
+  "runDiagTestsFailingDetail": "Izpilde beidzās ar neizdevušamies testiem.",
+  "runDiagUnverified": "Mainīts, nav testēts",
+  "runDiagUnverifiedDetail": "Pēc pēdējās izmaiņas netika redzēta neviena veiksmīga testu izpilde.",
+  "runDiagRolledBack": "Izmaiņas tika atsauktas",
+  "runDiagRolledBackDetail": "Izpilde beidzās, atsaucot veiktās izmaiņas.",
+  "runDiagNotTracked": "Neizsekotas izmaiņas",
+  "runDiagNotTrackedDetail": "Izsaukumi ar izmaiņām, ko atsaukšana un šis pārskats neredz: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Ziņojums, iespējams, ir piegādāts",
+  "runDiagDeliveryAmbiguousDetail": "Sūtīšana neizdevās tā, ka rezultāts nav skaidrs, tāpēc tas netika sūtīts vēlreiz.",
+  "runDiagSuppressionOverruled": "Izlaists izsaukums tomēr tika izpildīts",
+  "runDiagSuppressionOverruledDetail": "Atkārtojumu aizsardzības izlaisti, bet vēlāk izpildīti: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Tas pats izsaukums atkārtots",
+  "runDiagRepeatedCallsDetail": "Izpildīti vēlreiz bez jebkādām izmaiņām: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Rīki neizdevās",
+  "runDiagToolNotFirstTurn": "Rīka nebija pirmajā gājienā",
+  "runDiagToolNotFirstTurnDetail": "{arg1} vispirms bija jāatrod, kas izmaksāja vienu gājienu.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Galvenokārt modeļa laiks",
+  "runDiagSlowModelDetail": "{arg1} izpildes laika pagāja, gaidot modeli.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Rīki aizpilda kontekstu",
+  "runDiagToolsFillContextDetail": "{arg1} no pirmās uzvednes ({arg2} žetoni) bija rīku definīcijas.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Rinda",
+  "runLatencySandbox": "Smilšu kaste",
+  "runOutcomeArg1": "Rezultāts {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 mainīts fails} other{{count} mainīti faili}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testu izpilde} other{{count} testu izpildes}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 saspiešana} other{{count} saspiešanas}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 atkopšanas piezīme} other{{count} atkopšanas piezīmes}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} žetoni no kešatmiņas",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Uzvedne {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Uzdevuma žurnāls",
+  "runHealthLast7Days": "Izpilžu stāvoklis, pēdējās 7 dienas",
+  "runHealthNoRuns": "Šajā periodā vēl nav izpilžu ar telemetriju.",
+  "runHealthTime": "Laiks p50 / p95",
+  "runHealthFirstAction": "Pirmā darbība p50 / p95",
+  "runHealthToolCalls": "Rīku izsaukumi p50 / p95",
+  "runHealthInputTokens": "Ievades žetoni p50 / p95",
+  "runHealthPromptCacheHit": "Uzvedņu kešatmiņas trāpījumi",
+  "runHealthNoToolRuns": "Izpildes bez rīka",
+  "runHealthFailedToolCalls": "Neizdevušies rīku izsaukumi",
+  "runHealthToolRecall": "Rīki, kas bija jau pirmajā gājienā",
+  "runHealthRepeatedCalls": "Atkārtoti rīku izsaukumi",
+  "runHealthSuppressed": "Apspiesti rīku izsaukumi",
+  "runHealthSuppressedRanLater": "Apspiesti izsaukumi, kas izpildīti vēlāk",
+  "runHealthDuplicatesStopped": "Apturēti dublēti ziņojumi /1000 izpilžu",
+  "runHealthDeliveryFailures": "Piegādes kļūmes /1000 izpilžu",
+  "runHealthAmbiguous": "Iespējams, piegādāti, nav sūtīti atkārtoti /1000 izpilžu",
+  "runHealthRecoveries": "Atkopšanas piezīmes uz izpildi",
+  "runHealthCompactions": "Saspiešanas uz izpildi",
+  "adminAllPassing": "Visi veiksmīgi",
+  "noExpiry": "Bez termiņa",
+  "workingOnArg1": "Strādā ierīcē {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Runāt",
+  "healthSyncFoundNoNewRecords": "Pēdējā sinhronizācija izdevās, taču jauni Health Connect ieraksti netika atrasti. Tālāk redzamie saglabātie rādītāji ir no iepriekšējām sinhronizācijām.",
+  "trayAgentUsingComputerStop": "Aģents izmanto šo datoru — Apturēt",
+  "trayConnectedAgentCanUse": "Savienots · aģents var izmantot šo datoru",
+  "trayResumeAgentControl": "Atsākt aģenta vadību",
+  "trayPauseAgentControl": "Pauzēt aģenta vadību",
+  "keepAliveNotificationBody": "Savienots, lai zvani un apstiprinājumi jūs sasniegtu",
+  "allowedHttpsOrigin": "Atļautā HTTPS izcelsme",
+  "addComputerTitle": "Pievienot datoru",
+  "addComputerIntro": "Jebkura Mac vai Linux mašīna, piemēram, serveris vai būvēšanas mašīna. NeoAgent tur var izpildīt komandas un strādāt ar failiem; lai redzētu ekrānu un klikšķinātu, izmantojiet darbvirsmas lietotni.",
+  "addComputerCodeFailed": "Neizdevās izveidot kodu: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Kods beidzās, pirms tika izmantots.",
+  "addComputerFallbackName": "Dators",
+  "addComputerConnectedHint": "Tas startē kopā ar šo mašīnu un parādās jūsu datoru sarakstā. Tur to jebkurā laikā var pauzēt vai noņemt.",
+  "addComputerNewMachine": "Jauna mašīna",
+  "addComputerHasNeoagent": "Ir neoagent",
+  "addComputerRunInstall": "Palaidiet to tur terminālī. Tas instalē neoagent un izveido savienojumu.",
+  "addComputerRun": "Palaidiet to tur terminālī.",
+  "addComputerWaiting": "Gaida datoru",
+  "addComputerExpiresIn": "kods beigsies pēc {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

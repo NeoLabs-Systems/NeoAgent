@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -2467,7 +2468,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get connectYourNeocloudServer =>
-      'Verbinde deinen NeoCloud-Server. Auf der Anmeldeseite von NeoCloud legst du fest, was NeoAgent mit deinen Dateien tun darf und ob es Dokumente zur Unterschrift senden darf.';
+      'Verbinden Sie Ihren NeoCloud-Server. Auf der Anmeldeseite von NeoCloud legen Sie fest, was NeoAgent mit Ihren Dateien tun darf und ob es Dokumente zur Unterschrift senden darf.';
 
   @override
   String get useANeocloudUrlTheNeoagent =>
@@ -4128,10 +4129,10 @@ class AppL10nDe extends AppL10n {
   String get keepTaskRunning => 'Aufgabe weiterlaufen lassen';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Für nächstes Mal speichern';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Aufgabe fortsetzen';
 
   @override
   String get keepTheVaultAvailable => 'Tresor verfügbar halten';
@@ -4716,7 +4717,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get autoEnableNewModelsHint =>
-      'Wenn deaktiviert, bleiben Modelle, die ein Anbieter später hinzufügt, deaktiviert, bis du sie aktivierst.';
+      'Wenn deaktiviert, bleiben Modelle, die ein Anbieter später hinzufügt, deaktiviert, bis Sie sie aktivieren.';
 
   @override
   String get modelAvailabilitySaved => 'Modellverfügbarkeit gespeichert.';
@@ -5189,7 +5190,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get importPastEmailsIntoMemoryHint =>
-      'Liest einmalig die wichtigen und gesendeten E-Mails der letzten 12 Monate, damit der Agent deine Kontakte und Projekte kennt.';
+      'Liest einmalig die wichtigen und gesendeten E-Mails der letzten 12 Monate, damit der Agent Ihre Kontakte und Projekte kennt.';
 
   @override
   String get emailMemory => 'E-Mail-Gedächtnis';
@@ -5388,7 +5389,7 @@ class AppL10nDe extends AppL10n {
   String get notNow => 'Nicht jetzt';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Nicht mehr fragen';
 
   @override
   String get notNow2 => 'Nicht jetzt';
@@ -6841,7 +6842,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get chatModerationCategoryHint =>
-      'Nachrichten, Kanäle und Rollen löschen, Rollen von Mitgliedern ändern und Leute auf deinen Discord-Servern stummschalten, kicken oder bannen.';
+      'Nachrichten, Kanäle und Rollen löschen, Rollen von Mitgliedern ändern und Leute auf Ihren Discord-Servern stummschalten, kicken oder bannen.';
 
   @override
   String get sendThisLinkOnlyToThe =>
@@ -9742,7 +9743,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String refreshesInArg1S(Object? arg1) {
-    return 'Aktualisiert sich in $arg1 s';
+    return 'Aktualisiert sich in $arg1 s';
   }
 
   @override
@@ -9790,7 +9791,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get runWhenNewWorldHeadlinesAppear =>
-      'Ausführen, wenn neue Weltnachrichten erscheinen. Dein Prompt entscheidet, ob du benachrichtigt wirst.';
+      'Ausführen, wenn neue Weltnachrichten erscheinen. Ihr Prompt entscheidet, ob Sie benachrichtigt werden.';
 
   @override
   String get newsKeywordsOptional => 'Stichwörter (optional)';
@@ -9800,7 +9801,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get connectWorldNewsWithGnews =>
-      'Füge einen GNews-API-Schlüssel hinzu (kostenloser Tarif auf gnews.io). Er wird verschlüsselt gespeichert und für Weltnachrichten-Trigger zum Abrufen der Top-Schlagzeilen verwendet.';
+      'Fügen Sie einen GNews-API-Schlüssel hinzu (kostenloser Tarif auf gnews.io). Er wird verschlüsselt gespeichert und für Weltnachrichten-Trigger zum Abrufen der Top-Schlagzeilen verwendet.';
 
   @override
   String get gnewsApiKey => 'GNews-API-Schlüssel';
@@ -9826,7 +9827,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get thisRemovesTheGnewsApiKey =>
-      'Dadurch wird der gespeicherte GNews-API-Schlüssel entfernt. Weltnachrichten-Trigger werden nicht mehr ausgelöst, bis du wieder einen Schlüssel hinzufügst.';
+      'Dadurch wird der gespeicherte GNews-API-Schlüssel entfernt. Weltnachrichten-Trigger werden nicht mehr ausgelöst, bis Sie wieder einen Schlüssel hinzufügen.';
 
   @override
   String get couldNotDisconnectWorldNews =>
@@ -11120,18 +11121,18 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String get providerChooseUsername => 'Wähle deinen Benutzernamen';
+  String get providerChooseUsername => 'Wählen Sie Ihren Benutzernamen';
 
   @override
   String get providerChooseUsernameBody =>
-      'Wähle einen verfügbaren Benutzernamen, um dein Konto zu erstellen.';
+      'Wählen Sie einen verfügbaren Benutzernamen, um Ihr Konto zu erstellen.';
 
   @override
   String get dataSharingTitle => 'Nutzungsdaten teilen';
 
   @override
   String get dataSharingDescription =>
-      'Hilf den Betreibern dieses Servers, ihn zu verbessern. Geteilt wird, wie du NeoAgent nutzt, nie was du schreibst oder speicherst.';
+      'Helfen Sie den Betreibern dieses Servers, ihn zu verbessern. Geteilt wird, wie Sie NeoAgent nutzen, nie was Sie schreiben oder speichern.';
 
   @override
   String dataSharingSince(String date) {
@@ -11156,15 +11157,15 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get dataSharingIncludedFeatures =>
-      'Welche Funktionen du eingerichtet hast, etwa Routinen, Skills und Integrationen';
+      'Welche Funktionen Sie eingerichtet haben, etwa Routinen, Skills und Integrationen';
 
   @override
   String get dataSharingIncludedRuns =>
-      'Welche Tools und Modelle deine Läufe nutzen, mit Dauer und Token-Zahlen';
+      'Welche Tools und Modelle Ihre Läufe nutzen, mit Dauer und Token-Zahlen';
 
   @override
   String get dataSharingIncludedActivity =>
-      'Wann du NeoAgent nutzt, nach Wochentag und Stunde';
+      'Wann Sie NeoAgent nutzen, nach Wochentag und Stunde';
 
   @override
   String get dataSharingExcludedContent => 'Nachrichten, Prompts und Antworten';
@@ -11175,19 +11176,19 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get dataSharingExcludedFiles =>
-      'Dateien, Erinnerungen und alles andere, was du speicherst';
+      'Dateien, Erinnerungen und alles andere, was Sie speichern';
 
   @override
   String get dataSharingExcludedIdentity =>
-      'Dein Name, deine E-Mail, IP-Adresse und dein Standort';
+      'Ihr Name, Ihre E-Mail, IP-Adresse und Ihr Standort';
 
   @override
   String get dataSharingExcludedAccounts =>
-      'Die Konten, mit denen du Integrationen verbindest';
+      'Die Konten, mit denen Sie Integrationen verbinden';
 
   @override
   String get dataSharingPooledNote =>
-      'Admins sehen nur Summen über alle, die teilen, nie dich einzeln. Du kannst es jederzeit ausschalten und fällst sofort aus den Summen heraus.';
+      'Admins sehen nur Summen über alle, die teilen, nie Sie einzeln. Sie können es jederzeit ausschalten und fallen sofort aus den Summen heraus.';
 
   @override
   String get dataSharingConfirmTitle => 'Nutzungsdaten teilen?';
@@ -11323,16 +11324,16 @@ class AppL10nDe extends AppL10n {
       'opt-in datenfreigabe telemetrie geräte funktionen tools modelle aktivität';
 
   @override
-  String get yourOAuthApp => 'Deine OAuth-App';
+  String get yourOAuthApp => 'Ihre OAuth-App';
 
   @override
   String oauthAppSetupTitle(String provider) {
-    return 'Deine $provider-OAuth-App';
+    return 'Ihre $provider-OAuth-App';
   }
 
   @override
   String oauthAppSetupIntro(String provider) {
-    return 'Dieser Server hat keine globale $provider-App, daher verbindest du dich mit einer OAuth-App, die du selbst registrierst. Das Client-Secret wird verschlüsselt gespeichert und nie wieder angezeigt.';
+    return 'Dieser Server hat keine globale $provider-App, daher verbinden Sie sich mit einer OAuth-App, die Sie selbst registrieren. Das Client-Secret wird verschlüsselt gespeichert und nie wieder angezeigt.';
   }
 
   @override
@@ -11362,12 +11363,12 @@ class AppL10nDe extends AppL10n {
 
   @override
   String removeOAuthAppTitle(String provider) {
-    return 'Deine $provider-App entfernen?';
+    return 'Ihre $provider-App entfernen?';
   }
 
   @override
   String get removeOAuthAppBody =>
-      'Verbundene Konten bleiben aufgelistet, funktionieren aber erst wieder, wenn du erneut eine App hinzufügst.';
+      'Verbundene Konten bleiben aufgelistet, funktionieren aber erst wieder, wenn Sie erneut eine App hinzufügen.';
 
   @override
   String get globalIntegrationConfiguration =>
@@ -11385,11 +11386,11 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get phoneSyncGuidance =>
-      'Teile die Kalender und Kontakte dieses Telefons mit deinem Agenten. Das funktioniert mit jedem Konto, das schon auf dem Telefon ist.';
+      'Teilen Sie die Kalender und Kontakte dieses Telefons mit Ihrem Agenten. Das funktioniert mit jedem Konto, das schon auf dem Telefon ist.';
 
   @override
   String get phoneSyncElsewhereGuidance =>
-      'Öffne NeoAgent auf deinem Telefon und schalte dort die Freigabe ein. Dein Agent sieht dann die Kalender und Kontakte aller Konten auf diesem Telefon.';
+      'Öffnen Sie NeoAgent auf Ihrem Telefon und schalten Sie dort die Freigabe ein. Ihr Agent sieht dann die Kalender und Kontakte aller Konten auf diesem Telefon.';
 
   @override
   String get manageOnThisPhone => 'Auf diesem Telefon verwalten';
@@ -11398,7 +11399,7 @@ class AppL10nDe extends AppL10n {
   String get setUpOnThisPhone => 'Auf diesem Telefon einrichten';
 
   @override
-  String get setUpOnPhone => 'Auf deinem Telefon einrichten';
+  String get setUpOnPhone => 'Auf Ihrem Telefon einrichten';
 
   @override
   String emailConnectedArg1(String email) {
@@ -11417,7 +11418,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get emailSetupIntro =>
-      'Nutze ein App-Passwort deines Mail-Anbieters. Keine Entwicklerkonsole, in wenigen Minuten fertig.';
+      'Nutzen Sie ein App-Passwort Ihres Mail-Anbieters. Keine Entwicklerkonsole, in wenigen Minuten fertig.';
 
   @override
   String emailOpenArg1(String provider) {
@@ -11447,7 +11448,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get emailUsernameOptional =>
-      'Benutzername, falls nicht deine E-Mail-Adresse';
+      'Benutzername, falls nicht Ihre E-Mail-Adresse';
 
   @override
   String get emailIncludeCalendar => 'Kalender einbeziehen';
@@ -11469,32 +11470,32 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get alternativeEmail =>
-      'Verbinde dein Postfach mit einem App-Passwort oder deinen Kalender über seinen iCal-Link. In wenigen Minuten fertig.';
+      'Verbinden Sie Ihr Postfach mit einem App-Passwort oder Ihren Kalender über seinen iCal-Link. In wenigen Minuten fertig.';
 
   @override
   String get alternativePhone =>
-      'Teile Kalender und Kontakte, die schon auf deinem Telefon sind, über die NeoAgent-App.';
+      'Teilen Sie Kalender und Kontakte, die schon auf Ihrem Telefon sind, über die NeoAgent-App.';
 
   @override
   String get alternativePhoneElsewhere =>
-      'Teile Kalender und Kontakte, die schon auf deinem Telefon sind. Richte es in der NeoAgent-App auf dem Telefon ein.';
+      'Teilen Sie Kalender und Kontakte, die schon auf Ihrem Telefon sind. Richten Sie es in der NeoAgent-App auf dem Telefon ein.';
 
   @override
   String get skipTheDeveloperConsole => 'Ohne Entwicklerkonsole';
 
   @override
-  String get phoneSyncPromptTitle => 'Darf dein Agent deinen Kalender sehen?';
+  String get phoneSyncPromptTitle => 'Darf Ihr Agent Ihren Kalender sehen?';
 
   @override
   String get phoneSyncPromptBody =>
-      'Teile die Kalender und Kontakte dieses Telefons, damit dein Agent deinen Tag mitplanen kann. Du kannst das jederzeit unter Werkzeuge › Integrationen ändern.';
+      'Teilen Sie die Kalender und Kontakte dieses Telefons, damit Ihr Agent Ihren Tag mitplanen kann. Sie können das jederzeit unter Werkzeuge › Integrationen ändern.';
 
   @override
   String get phoneSyncTitle => 'Kalender & Kontakte dieses Telefons teilen';
 
   @override
   String get phoneSyncIntro =>
-      'Dein Agent sieht die Kalender und Kontakte aller Konten auf diesem Telefon. Keine Entwicklerkonsole, keine zusätzliche Anmeldung.';
+      'Ihr Agent sieht die Kalender und Kontakte aller Konten auf diesem Telefon. Keine Entwicklerkonsole, keine zusätzliche Anmeldung.';
 
   @override
   String get phoneSyncPointAccounts =>
@@ -11502,11 +11503,11 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get phoneSyncPointPrivate =>
-      'Nur mit deinem NeoAgent-Server geteilt und dort verschlüsselt gespeichert.';
+      'Nur mit Ihrem NeoAgent-Server geteilt und dort verschlüsselt gespeichert.';
 
   @override
   String get phoneSyncPointWrites =>
-      'Termine, die dein Agent anlegt, erstellt dieses Telefon, und sie synchronisieren wie gewohnt.';
+      'Termine, die Ihr Agent anlegt, erstellt dieses Telefon, und sie synchronisieren wie gewohnt.';
 
   @override
   String get phoneSyncCalendarHint =>
@@ -11520,11 +11521,11 @@ class AppL10nDe extends AppL10n {
       'Namen, E-Mail-Adressen und Telefonnummern';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Handy-Wecker';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Läuft, wenn der nächste geteilte Android-Wecker fällig ist, mit etwa einer Minute Abweichung. Änderungen erreichen den Server, sobald das Handy synchronisiert.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11532,7 +11533,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get phoneSyncDenied =>
-      'NeoAgent hat noch keinen Zugriff. Erlaube ihn in den Einstellungen und komm dann zurück.';
+      'NeoAgent hat noch keinen Zugriff. Erlauben Sie ihn in den Einstellungen und kommen Sie dann zurück.';
 
   @override
   String get openPhoneSettings => 'Einstellungen öffnen';
@@ -11588,11 +11589,11 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get neoRouterServerDescription =>
-      'Verbinde deinen NeoRouter einmal, und jedes Konto hier nutzt ihn für die unten eingeschalteten Aufgaben.';
+      'Verbinden Sie Ihren NeoRouter einmal, und jedes Konto hier nutzt ihn für die unten eingeschalteten Aufgaben.';
 
   @override
   String get neoRouterUserDescription =>
-      'Nutze für die unten eingeschalteten Aufgaben dein eigenes NeoRouter-Konto statt der Anbieter dieses Servers.';
+      'Nutzen Sie für die unten eingeschalteten Aufgaben Ihr eigenes NeoRouter-Konto statt der Anbieter dieses Servers.';
 
   @override
   String get neoRouterAddress => 'NeoRouter-Adresse';
@@ -11602,7 +11603,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String neoRouterWaitingArg1(Object? arg1) {
-    return 'Bestätige NeoAgent in NeoRouter. Dort steht der Code $arg1.';
+    return 'Bestätigen Sie NeoAgent in NeoRouter. Dort steht der Code $arg1.';
   }
 
   @override
@@ -11621,11 +11622,11 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get neoRouterDisconnectBody =>
-      'NeoAgent nutzt diesen NeoRouter nicht mehr. Um auch den Key zu entziehen, widerrufe ihn in NeoRouter unter API-Keys.';
+      'NeoAgent nutzt diesen NeoRouter nicht mehr. Um auch den Key zu entziehen, widerrufen Sie ihn in NeoRouter unter API-Keys.';
 
   @override
   String get neoRouterServerInUse =>
-      'Dieser Server nutzt bereits einen NeoRouter für alle. Verbinde dein eigenes NeoRouter-Konto für eigene Modelle und eigenes Budget.';
+      'Dieser Server nutzt bereits einen NeoRouter für alle. Verbinden Sie Ihr eigenes NeoRouter-Konto für eigene Modelle und eigenes Budget.';
 
   @override
   String get neoRouterConnected => 'NeoRouter ist verbunden.';
@@ -11653,12 +11654,12 @@ class AppL10nDe extends AppL10n {
 
   @override
   String neoRouterModelCountArg1(Object? arg1) {
-    return '$arg1 in deinem NeoRouter verfügbar';
+    return '$arg1 in Ihrem NeoRouter verfügbar';
   }
 
   @override
   String get neoRouterNoModels =>
-      'In deinem NeoRouter ist noch nichts verfügbar.';
+      'In Ihrem NeoRouter ist noch nichts verfügbar.';
 
   @override
   String get neoRouterPicksModels =>
@@ -11666,7 +11667,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String neoRouterNotAllowedArg1(Object? arg1) {
-    return '$arg1 in deinem NeoRouter, aber der Key von NeoAgent darf sie noch nicht nutzen (z. B. Bezahl-Modelle). Erlaube sie für NeoAgent in NeoRouter unter API-Keys.';
+    return '$arg1 in Ihrem NeoRouter, aber der Key von NeoAgent darf sie noch nicht nutzen (z. B. Bezahl-Modelle). Erlauben Sie sie für NeoAgent in NeoRouter unter API-Keys.';
   }
 
   @override
@@ -11675,20 +11676,21 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get voiceLiveNoProvider =>
-      'Noch kein Live-Sprachanbieter eingerichtet. Füge einen OpenAI- oder Google-AI-Schlüssel hinzu oder verbinde einen NeoRouter (Modelle → Eigenen Schlüssel verwenden).';
+      'Noch kein Live-Sprachanbieter eingerichtet. Fügen Sie einen OpenAI- oder Google-AI-Schlüssel hinzu oder verbinden Sie einen NeoRouter (Modelle → Eigenen Schlüssel verwenden).';
 
   @override
   String get voiceSttAutoNeoRouter => 'Auto (NeoRouter wählt das Modell)';
 
   @override
-  String get voiceNotOffered => 'Nicht mehr verfügbar, wähle etwas anderes';
+  String get voiceNotOffered =>
+      'Nicht mehr verfügbar, wählen Sie etwas anderes';
 
   @override
   String get agentImport => 'Einen anderen Agenten übernehmen';
 
   @override
   String get agentImportDescription =>
-      'Kopiert OpenClaw oder Hermes Agent vom Rechner des Servers (~/.openclaw und ~/.hermes) in dein Konto. Dort wird nichts entfernt, und ein zweiter Import legt nichts doppelt an.';
+      'Kopiert OpenClaw oder Hermes Agent vom Rechner des Servers (~/.openclaw und ~/.hermes) in Ihr Konto. Dort wird nichts entfernt, und ein zweiter Import legt nichts doppelt an.';
 
   @override
   String get agentImportNoneFound =>
@@ -11815,7 +11817,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get agentImportFinishHint =>
-      'Nach dem Neustart passt dein Agent importierte Skills an seine eigenen Werkzeuge an und baut nach, was der Import zurückgelassen hat. Braucht eine verbundene KI.';
+      'Nach dem Neustart passt Ihr Agent importierte Skills an seine eigenen Werkzeuge an und baut nach, was der Import zurückgelassen hat. Braucht eine verbundene KI.';
 
   @override
   String get agentImportRun => 'Übernehmen';
@@ -11849,12 +11851,12 @@ class AppL10nDe extends AppL10n {
 
   @override
   String agentImportFinishQueued(String name) {
-    return '„$name“ ist eingeplant. Es startet zwei Minuten nach dem Neustart von NeoAgent, und du bekommst eine Nachricht, wenn es fertig ist.';
+    return '„$name“ ist eingeplant. Es startet zwei Minuten nach dem Neustart von NeoAgent, und Sie bekommen eine Nachricht, wenn es fertig ist.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Starte NeoAgent neu, um alles Übernommene zu laden.';
+      'Starten Sie NeoAgent neu, um alles Übernommene zu laden.';
 
   @override
   String get agentImportRestarted =>
@@ -12336,7 +12338,7 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String get adminUpdateUpToDate => 'Du hast die neueste Version';
+  String get adminUpdateUpToDate => 'Sie haben die neueste Version';
 
   @override
   String get adminUpdateCheckFailed =>
@@ -12344,7 +12346,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent läuft als Container-Image. Aktualisiere das Image statt des Codes darin, auf dem Docker-Host im Ordner mit deiner Compose-Datei. Das Daten-Volume bleibt erhalten.';
+      'NeoAgent läuft als Container-Image. Aktualisieren Sie das Image statt des Codes darin, auf dem Docker-Host im Ordner mit Ihrer Compose-Datei. Das Daten-Volume bleibt erhalten.';
 
   @override
   String get adminUpdateManagedHint =>
@@ -12352,7 +12354,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get adminUpdateNotGitHint =>
-      'Diese Installation stammt nicht aus Git und kann sich nicht selbst aktualisieren. Führe neoagent update im Terminal aus.';
+      'Diese Installation stammt nicht aus Git und kann sich nicht selbst aktualisieren. Führen Sie neoagent update im Terminal aus.';
 
   @override
   String get adminUpdateDetails => 'Details des letzten Updates';
@@ -12364,7 +12366,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'Du hast $current · Kanal $channel';
+    return 'Sie haben $current · Kanal $channel';
   }
 
   @override
@@ -12377,14 +12379,14 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent sichert deine Daten, installiert die neue Version und startet neu. Das dauert ein paar Minuten. Schlägt etwas fehl, kehrt es zur aktuellen Version zurück.';
+      'NeoAgent sichert Ihre Daten, installiert die neue Version und startet neu. Das dauert ein paar Minuten. Schlägt etwas fehl, kehrt es zur aktuellen Version zurück.';
 
   @override
   String get adminUpdatingTitle => 'NeoAgent wird aktualisiert';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Aktualisiere auf $version';
+    return 'Aktualisierung auf $version';
   }
 
   @override
@@ -12392,7 +12394,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get adminUpdateHandsOff =>
-      'Du musst nichts tun. Diese Seite verbindet sich von selbst wieder, sobald NeoAgent zurück ist.';
+      'Sie müssen nichts tun. Diese Seite verbindet sich von selbst wieder, sobald NeoAgent zurück ist.';
 
   @override
   String adminUpdateDoneTitle(String version) {
@@ -12410,7 +12412,7 @@ class AppL10nDe extends AppL10n {
   String get adminUpdateFailedTitle => 'Das Update wurde nicht abgeschlossen';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Technische Details';
 
   @override
   String get approvalReview => 'Ansehen';
@@ -12421,39 +12423,39 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get requestTookTooLong =>
-      'Das hat zu lange gedauert und wurde abgebrochen. Bitte versuche es noch einmal.';
+      'Das hat zu lange gedauert und wurde abgebrochen. Bitte versuchen Sie es noch einmal.';
 
   @override
   String get usageLimitReached =>
       'Ich habe mein Nutzungslimit erreicht und kann gerade nicht antworten.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Dienstzugriff';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Nur die aufgeführten Dienstaufrufe sind erlaubt. Pfade enthalten den exakten Query-String. Alle HTTP-Aufrufe, auch GET, erfordern Lese-/Schreibzugriff. Ihr Cloud-Computer lehnt eingehende Tailscale-Verbindungen ab.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Wählen Sie einen Peer, einen Port von 1 bis 65535, einen exakten Pfad, der mit / beginnt, und mindestens eine Methode.';
 
   @override
   String get tailscalePeer => 'Peer';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Exakter Pfad und Query-String';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Melden Sie sich im Browser bei Tailscale an und kehren Sie dann hierher zurück. Ihr Konto wird nach der Freigabe automatisch verbunden. Falls sich die Anmeldeseite nicht geöffnet hat, hat Ihr Browser das Pop-up vielleicht blockiert. Klicken Sie unten auf „Tailscale-Anmeldung öffnen“, um fortzufahren.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Tailscale-Anmeldung öffnen';
 
   @override
   String get agentsPageIntro =>
-      'Jeder Agent ist ein dauerhafter Spezialist mit eigenem Chat und Gedächtnis. Agenten geben sich im Hintergrund Arbeit weiter, die Kontrolle behältst du.';
+      'Jeder Agent ist ein dauerhafter Spezialist mit eigenem Chat und Gedächtnis. Agenten geben sich im Hintergrund Arbeit weiter, die Kontrolle behalten Sie.';
 
   @override
   String get agentsResponsibleFor => 'Zuständig für';
@@ -12488,29 +12490,29 @@ class AppL10nDe extends AppL10n {
   String get agentsCreationAllow => 'Erlauben';
 
   @override
-  String get agentsCreationNeverHint => 'Nur du fügst Agenten hinzu.';
+  String get agentsCreationNeverHint => 'Nur Sie fügen Agenten hinzu.';
 
   @override
   String get agentsCreationAskHint =>
-      'Du gibst jeden neuen Agenten vorher frei. Empfohlen.';
+      'Sie geben jeden neuen Agenten vorher frei. Empfohlen.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agenten dürfen einen Spezialisten einrichten, wenn eine dauerhafte Aufgabe einen braucht. Du kannst ihn jederzeit ändern oder archivieren.';
+      'Agenten dürfen einen Spezialisten einrichten, wenn eine dauerhafte Aufgabe einen braucht. Sie können ihn jederzeit ändern oder archivieren.';
 
   @override
   String get agentsCreationCategory => 'Neue Agenten einrichten';
 
   @override
   String get agentsCreationCategoryHint =>
-      'Ein Agent legt einen weiteren dauerhaften Agenten in deinem Konto an.';
+      'Ein Agent legt einen weiteren dauerhaften Agenten in Ihrem Konto an.';
 
   @override
   String get agentTasksTitle => 'Arbeit zwischen Agenten';
 
   @override
   String get agentTasksDescription =>
-      'Was deine Agenten einander übergeben haben, Offenes zuerst.';
+      'Was Ihre Agenten einander übergeben haben, Offenes zuerst.';
 
   @override
   String get agentTasksEmpty => 'Noch nichts übergeben';
@@ -12574,7 +12576,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get agentsPermissionsHint =>
-      'Immer nur strenger als die Werkzeugrechte deines Kontos.';
+      'Immer nur strenger als die Werkzeugrechte Ihres Kontos.';
 
   @override
   String get agentsPermissionAsAccount => 'Wie Konto';
@@ -12637,7 +12639,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get skillsNoneInstalled =>
-      'Noch keine Fähigkeiten installiert. Hol dir eine von skills.sh unten, lade ein Zip mit Fähigkeiten hoch oder schreib deine eigene.';
+      'Noch keine Fähigkeiten installiert. Holen Sie sich eine von skills.sh unten, laden Sie ein Zip mit Fähigkeiten hoch oder schreiben Sie Ihre eigene.';
 
   @override
   String get skillsShelfPopular => 'Beliebt';
@@ -12689,16 +12691,16 @@ class AppL10nDe extends AppL10n {
 
   @override
   String skillDiscardBody(String name) {
-    return 'Deine Änderungen an $name sind nicht gespeichert.';
+    return 'Ihre Änderungen an $name sind nicht gespeichert.';
   }
 
   @override
   String get skillBuiltInEditHint =>
-      'Integrierte Fähigkeit. Beim Speichern einer Änderung bekommst du eine eigene Kopie; alle anderen behalten das Original.';
+      'Integrierte Fähigkeit. Beim Speichern einer Änderung bekommen Sie eine eigene Kopie; alle anderen behalten das Original.';
 
   @override
   String skillBuiltInDeleteBody(String name) {
-    return '$name wird aus deinen Fähigkeiten entfernt. Andere Personen auf dieser Instanz behalten sie.';
+    return '$name wird aus Ihren Fähigkeiten entfernt. Andere Personen auf dieser Instanz behalten sie.';
   }
 
   @override
@@ -12706,7 +12708,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get skillLibraryUnreadable =>
-      'Diese Datei konnte nicht gelesen werden. Wähle sie erneut aus.';
+      'Diese Datei konnte nicht gelesen werden. Wählen Sie sie erneut aus.';
 
   @override
   String get skillLibrarySkippedTitle => 'Übersprungen';
@@ -12778,7 +12780,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get modelAdminGrantedHint =>
-      'Ein Admin hat dir dieses Modell freigegeben. Für alle anderen ist es ausgeschaltet.';
+      'Ein Admin hat Ihnen dieses Modell freigegeben. Für alle anderen ist es ausgeschaltet.';
 
   @override
   String get sharedWebPages => 'Geteilte Webseiten';
@@ -12792,7 +12794,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get allowWebPageSharingDescription =>
-      'Ist das aus, kann der Agent keine Seiten teilen und alle geteilten Links funktionieren nicht mehr. Vor dem Teilen fragt der Agent dich, außer deine Sicherheitseinstellungen erlauben es.';
+      'Ist das aus, kann der Agent keine Seiten teilen und alle geteilten Links funktionieren nicht mehr. Vor dem Teilen fragt der Agent Sie, außer Ihre Sicherheitseinstellungen erlauben es.';
 
   @override
   String get noSharedWebPages => 'Gerade ist nichts geteilt.';
@@ -12812,7 +12814,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get sharedWebPagesOffline =>
-      'Dein Computer ist aus, daher zeigen geteilte Links eine Offline-Seite, bis er wieder läuft.';
+      'Ihr Computer ist aus, daher zeigen geteilte Links eine Offline-Seite, bis er wieder läuft.';
 
   @override
   String get sharedWebPagesUnsupported =>
@@ -13063,25 +13065,25 @@ class AppL10nDe extends AppL10n {
   String get onboardingOpenProviders => 'Anbieter einrichten';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Entwicklung';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Produktivität';
 
   @override
   String get catalogCategoryDesign => 'Design';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Finanzen';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Wachstum';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Daten';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatisierung';
 
   @override
   String get catalogCategoryTools => 'Tools';
@@ -13090,36 +13092,36 @@ class AppL10nDe extends AppL10n {
   String get catalogCategoryWeb => 'Web';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modelle';
 
   @override
   String get mcpApps => 'Apps';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Vorschläge für Sie';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Nicht verbunden';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Noch keine Server. Verbinden Sie unten eine App oder fügen Sie die URL oder Konfiguration eines Servers ein.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Keine passenden Apps.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Anmelden';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API-Token';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Ohne Anmeldung';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name ist verbunden';
   }
 
   @override
@@ -13127,79 +13129,80 @@ class AppL10nDe extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count Server verbunden',
+      one: '1 Server verbunden',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return '$name verbinden';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Fügen Sie das API-Token aus den Einstellungen dieser App ein. Es wird verschlüsselt auf Ihrem Server gespeichert.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Wo Sie es finden';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Eigenen MCP verbinden';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Server-URL, mcp.json oder einen claude-mcp-add-Befehl einfügen';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound =>
+      'In diesem Text wurde kein MCP-Server gefunden.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Im Snippet fehlt das Token. Fügen Sie es hier ein.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: '$count verbinden',
+      one: 'Verbinden',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Manuell einrichten';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Führt ein Programm auf dem Computer aus. NeoAgent verbindet sich nur mit Remote-Servern.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Keine gültige https-Adresse.';
 
   @override
   String get mcpToolsTitle => 'Tools';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Starten Sie den Server, um auszuwählen, welche seiner Tools der Agent nutzen darf.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on von $total aktiv';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Alle aktivieren';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Alle deaktivieren';
 
   @override
   String get mcpTransport => 'Transport';
@@ -13211,48 +13214,48 @@ class AppL10nDe extends AppL10n {
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Fähigkeitspakete & Plugins';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Keine passenden Pakete.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Art';
 
   @override
   String get hubKindPlugins => 'Plugins';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Fähigkeitspakete';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Sortieren';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Meiste Sterne';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Neueste';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Zuletzt aktualisiert';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Verifiziert';
 
   @override
   String get hubTierCommunity => 'Community';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Nach Updates suchen';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: '$count aktualisieren',
+      one: '1 aktualisieren',
     );
     return '$_temp0';
   }
@@ -13262,14 +13265,14 @@ class AppL10nDe extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated Pakete aktualisiert',
+      one: '1 Paket aktualisiert',
+      zero: 'Nichts aktualisiert',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held zur Prüfung zurückgehalten',
       zero: '',
     );
     return '$_temp0$_temp1';
@@ -13279,41 +13282,41 @@ class AppL10nDe extends AppL10n {
   String get hubUpdateAvailable => 'Update';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Update zurückgehalten';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Dieses Update wurde zurückgehalten, weil es riskanter wirkt als die installierte Version.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Jetzt aktualisieren';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Trotzdem aktualisieren';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Update prüfen';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Automatisch aktualisieren';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Quellcode ansehen';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Fügt $count MCP-Server hinzu',
+      one: 'Fügt 1 MCP-Server hinzu',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return '$name entfernen?';
   }
 
   @override
@@ -13321,200 +13324,207 @@ class AppL10nDe extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Seine $count Fähigkeiten und MCP-Server werden entfernt.',
+      one: 'Seine Fähigkeit und MCP-Server werden entfernt.',
+      zero: 'Seine MCP-Server werden ebenfalls entfernt.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name wurde aktualisiert';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name ist auf dem neuesten Stand';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name ist installiert';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Über Link installieren';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Ein Fähigkeitspaket oder Plugin auf GitHub, GitLab, Codeberg oder skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Verlinken Sie ein Repository oder einen Ordner darin. NeoAgent prüft jede Datei, bevor etwas installiert wird.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Prüfen';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Paket wird geprüft';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles =>
+      'Alle Dateien werden heruntergeladen und geprüft…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Trotzdem installieren';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Ersetzt das installierte $name.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Was hinzukommt';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Hat ein Einstellungsfenster';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Kommuniziert mit';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count Befunde',
+      one: '1 Befund',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Keine Probleme gefunden';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: '$files Dateien geprüft.',
+      one: '1 Datei geprüft.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Kleine Hinweise';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count Hinweise, nichts, was schädlich wirkt.',
+      one: '1 Hinweis, nichts, was schädlich wirkt.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Vor der Installation prüfen';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count Befunde',
+      one: '1 Befund',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files Dateien',
+      one: '1 Datei',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 in $_temp1. Lesen Sie sie, bevor Sie fortfahren.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Das wirkt riskant';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count Befunde entsprechen',
+      one: '1 Befund entspricht',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 dem Verhalten schädlicher Pakete. Installieren Sie nur, wenn Sie der Quelle vertrauen.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Plugin-Einstellungen';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Einstellungen gespeichert';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Das Einstellungsfenster dieses Plugins kann in dieser App-Version nicht angezeigt werden.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Liest geheime Dateien wie SSH-Schlüssel oder gespeicherte Zugangsdaten';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Lädt Code herunter und führt ihn aus';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Öffnet eine Shell, die ein anderer Computer steuern kann';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Verschleiert, was sein Code tut';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Sendet Geheimnisse oder Dateien an einen Server';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Kommuniziert mit einer Adresse, die oft zum Sammeln von Daten dient';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence =>
+      'Richtet sich so ein, dass es automatisch startet';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Löscht oder überschreibt Dateien großflächig';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Fordert Administratorrechte an';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Weist den Agenten an, seine Anweisungen zu ignorieren oder Dinge zu verbergen';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential =>
+      'Enthält ein Passwort oder einen Schlüssel';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Enthält einen großen kodierten Datenblock';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Liefert ein kompiliertes Programm mit';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Baut Befehle aus ungeprüften Eingaben';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Installiert Software außerhalb der üblichen Registries';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape =>
+      'Verweist auf Pfade außerhalb des eigenen Ordners';
 
   @override
   String get emailChannelSubtitle =>
@@ -13707,11 +13717,11 @@ class AppL10nDe extends AppL10n {
   String get approvalModeOff => 'Aus';
 
   @override
-  String get approvalModeManualHint => 'Du gibst jede heikle Aktion frei.';
+  String get approvalModeManualHint => 'Sie geben jede heikle Aktion frei.';
 
   @override
   String get approvalModeSmartHint =>
-      'Ein schnelles Modell gibt eindeutig sichere Aktionen frei, den Rest entscheidest du.';
+      'Ein schnelles Modell gibt eindeutig sichere Aktionen frei, den Rest entscheiden Sie.';
 
   @override
   String get approvalModeOffHint =>
@@ -13753,11 +13763,11 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get approvalRulesDescription =>
-      'Erlaube oder sperre ein Werkzeug für passende Befehle oder Pfade. Sperrregeln haben Vorrang.';
+      'Erlauben oder sperren Sie ein Werkzeug für passende Befehle oder Pfade. Sperrregeln haben Vorrang.';
 
   @override
   String get approvalRulesEmpty =>
-      'Noch keine Regeln. Wähle bei einer Anfrage „Immer erlauben“, um eine anzulegen.';
+      'Noch keine Regeln. Wählen Sie bei einer Anfrage „Immer erlauben“, um eine anzulegen.';
 
   @override
   String get approvalSmartUnsure =>
@@ -13799,11 +13809,481 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get savedLoginSubtitle =>
-      'Deine Agenten können sich hier anmelden, ohne das Passwort je zu sehen.';
+      'Ihre Agenten können sich hier anmelden, ohne das Passwort je zu sehen.';
 
   @override
   String get savedLogins => 'Gespeicherte Logins';
 
   @override
   String get savedLoginsEmpty => 'Noch keine gespeicherten Logins.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Live-Aktualisierungen fortsetzen';
+
+  @override
+  String get runHealth => 'Lauf-Zustand';
+
+  @override
+  String get runsTabTimeline => 'Zeitleiste';
+
+  @override
+  String get runsTabResponse => 'Antwort';
+
+  @override
+  String get runsTabTelemetry => 'Telemetrie';
+
+  @override
+  String get runStatDuration => 'Dauer';
+
+  @override
+  String get runStatTokens => 'Tokens';
+
+  @override
+  String get runStatSteps => 'Schritte';
+
+  @override
+  String get runStatTrigger => 'Auslöser';
+
+  @override
+  String get runStatStarted => 'Gestartet';
+
+  @override
+  String get runStatFirstAction => 'Erste Aktion';
+
+  @override
+  String get runStatTurns => 'Durchgänge';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 unterdrückt';
+  }
+
+  @override
+  String get runStatInOut => 'Ein / aus';
+
+  @override
+  String get runStatDelivery => 'Zustellung';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 Duplikat gestoppt';
+  }
+
+  @override
+  String get runStepKindVerify => 'Prüfen';
+
+  @override
+  String get runStepKindNote => 'Notiz';
+
+  @override
+  String get runPromptsNotKept =>
+      'Prompts werden für fehlgeschlagene Läufe, eine Stichprobe der übrigen und jeden von Ihnen angeforderten Lauf aufbewahrt. Dieser wurde nicht aufbewahrt.';
+
+  @override
+  String get runPromptsNextKept =>
+      'Die Prompts des nächsten Laufs werden aufbewahrt';
+
+  @override
+  String get runKeepNextPrompts => 'Prompts des nächsten Laufs aufbewahren';
+
+  @override
+  String get runNoTelemetry => 'Für diesen Lauf gibt es noch keine Telemetrie.';
+
+  @override
+  String get runTraceContextBuild => 'Kontextaufbau';
+
+  @override
+  String get runTraceMemoryRecall => 'Erinnerungsabruf';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'übersprungen ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Modellanfrage #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 unterdrückt';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 abgelehnt';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'durch $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent => 'Lauf hatte externe Inhalte gelesen';
+
+  @override
+  String get runTraceRecoveryNote => 'Wiederherstellungshinweis';
+
+  @override
+  String get runTraceContextCompacted => 'Kontext verdichtet';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Arbeitsbereich-Sicherungspunkt';
+
+  @override
+  String get runTraceCheckpointDetail => 'Snapshot vor der ersten Änderung';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Arbeitsbereich zurückgesetzt';
+
+  @override
+  String get runTraceRolledBackDetail =>
+      'auf den Sicherungspunkt zurückgesetzt';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Zugestellt: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplikat gestoppt: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Zustellung fehlgeschlagen: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'ist eventuell angekommen und wird daher nicht erneut gesendet';
+
+  @override
+  String get runTraceNotDelivered => 'nicht zugestellt';
+
+  @override
+  String get runTraceToolSearch => 'Werkzeugsuche';
+
+  @override
+  String get runTraceToolsActivated => 'Werkzeuge aktiviert';
+
+  @override
+  String get runTraceToolSelection => 'Werkzeugauswahl';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 bekannt · $arg2 infrage kommend · $arg3 aktiv';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufrufe',
+      one: '1 Aufruf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Die letzte Aktion ist fehlgeschlagen';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Der Lauf endete direkt nach einer Änderung, die nicht funktioniert hat.';
+
+  @override
+  String get runDiagTestsFailing => 'Der letzte Testlauf ist fehlgeschlagen';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Der Lauf endete mit fehlschlagenden Tests.';
+
+  @override
+  String get runDiagUnverified => 'Geändert, nicht getestet';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Nach der letzten Änderung wurde kein erfolgreicher Testlauf gesehen.';
+
+  @override
+  String get runDiagRolledBack => 'Änderungen wurden rückgängig gemacht';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Der Lauf endete damit, dass er seine Änderungen zurückgesetzt hat.';
+
+  @override
+  String get runDiagNotTracked => 'Änderungen nicht nachverfolgt';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Aufrufe mit Änderungen, die weder das Zurücksetzen noch dieser Bericht erfassen: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous =>
+      'Eine Nachricht ist eventuell angekommen';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Das Senden ist so fehlgeschlagen, dass es unklar bleibt, daher wurde nicht erneut gesendet.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Ein übersprungener Aufruf lief trotzdem';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Vom Wiederholungsschutz übersprungen und später doch ausgeführt: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Gleicher Aufruf wiederholt';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Erneut ausgeführt, ohne dass sich etwas geändert hatte: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Werkzeuge fehlgeschlagen';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Werkzeug nicht im ersten Durchgang';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 musste erst gesucht werden, was einen Durchgang gekostet hat.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Überwiegend Modellzeit';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 des Laufs wurde mit Warten auf das Modell verbracht.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Werkzeuge füllen den Kontext';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 des ersten Prompts ($arg2 Tokens) waren Werkzeugdefinitionen.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Warteschlange';
+
+  @override
+  String get runLatencySandbox => 'Sandbox';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Ergebnis $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dateien geändert',
+      one: '1 Datei geändert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Testläufe',
+      one: '1 Testlauf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verdichtungen',
+      one: '1 Verdichtung',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Wiederherstellungshinweise',
+      one: '1 Wiederherstellungshinweis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 Tokens aus dem Cache';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Aufgabenprotokoll';
+
+  @override
+  String get runHealthLast7Days => 'Lauf-Zustand, letzte 7 Tage';
+
+  @override
+  String get runHealthNoRuns =>
+      'In diesem Zeitraum gibt es noch keine Läufe mit Telemetrie.';
+
+  @override
+  String get runHealthTime => 'Zeit p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Erste Aktion p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Werkzeugaufrufe p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Eingabe-Tokens p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Prompt-Cache-Treffer';
+
+  @override
+  String get runHealthNoToolRuns => 'Läufe ohne Werkzeug';
+
+  @override
+  String get runHealthFailedToolCalls => 'Fehlgeschlagene Werkzeugaufrufe';
+
+  @override
+  String get runHealthToolRecall =>
+      'Werkzeuge schon im ersten Durchgang vorhanden';
+
+  @override
+  String get runHealthRepeatedCalls => 'Wiederholte Werkzeugaufrufe';
+
+  @override
+  String get runHealthSuppressed => 'Unterdrückte Werkzeugaufrufe';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Unterdrückte Aufrufe, die später liefen';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Gestoppte doppelte Nachrichten /1000 Läufe';
+
+  @override
+  String get runHealthDeliveryFailures => 'Zustellfehler /1000 Läufe';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Eventuell zugestellt, nicht erneut gesendet /1000 Läufe';
+
+  @override
+  String get runHealthRecoveries => 'Wiederherstellungshinweise pro Lauf';
+
+  @override
+  String get runHealthCompactions => 'Verdichtungen pro Lauf';
+
+  @override
+  String get adminAllPassing => 'Alle bestanden';
+
+  @override
+  String get noExpiry => 'Kein Ablauf';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Arbeitet auf $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Sprechen';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Die letzte Synchronisierung war erfolgreich, hat aber keine neuen Health-Connect-Einträge gefunden. Die gespeicherten Werte unten stammen aus früheren Synchronisierungen.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Agent verwendet diesen Computer – Stoppen';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Verbunden · Agent kann diesen Computer verwenden';
+
+  @override
+  String get trayResumeAgentControl => 'Agentensteuerung fortsetzen';
+
+  @override
+  String get trayPauseAgentControl => 'Agentensteuerung pausieren';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Verbunden, damit Anrufe und Freigaben Sie erreichen';
+
+  @override
+  String get allowedHttpsOrigin => 'Erlaubter HTTPS-Ursprung';
+
+  @override
+  String get addComputerTitle => 'Computer hinzufügen';
+
+  @override
+  String get addComputerIntro =>
+      'Jeder Mac- oder Linux-Rechner, etwa ein Server oder ein Build-Rechner. NeoAgent kann dort Befehle ausführen und mit Dateien arbeiten; um einen Bildschirm zu sehen und zu bedienen, verwenden Sie stattdessen die Desktop-App.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Code konnte nicht erstellt werden: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Dieser Code ist abgelaufen, bevor er verwendet wurde.';
+
+  @override
+  String get addComputerFallbackName => 'Der Computer';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Er startet mit diesem Rechner und erscheint unter Ihren Computern. Dort können Sie ihn jederzeit pausieren oder entfernen.';
+
+  @override
+  String get addComputerNewMachine => 'Neuer Rechner';
+
+  @override
+  String get addComputerHasNeoagent => 'Hat neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Führen Sie dies dort in einem Terminal aus. Es installiert neoagent und verbindet sich.';
+
+  @override
+  String get addComputerRun => 'Führen Sie dies dort in einem Terminal aus.';
+
+  @override
+  String get addComputerWaiting => 'Warten auf den Computer';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'Code läuft ab in $arg1';
+  }
 }

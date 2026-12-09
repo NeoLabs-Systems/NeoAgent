@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4106,10 +4107,10 @@ class AppL10nRo extends AppL10n {
   String get keepTaskRunning => 'Continuați să ruleze sarcina';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Salvează pentru data viitoare';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Reia sarcina';
 
   @override
   String get keepTheVaultAvailable => 'Păstrați seiful disponibil';
@@ -5365,7 +5366,7 @@ class AppL10nRo extends AppL10n {
   String get notNow => 'Nu acum';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Nu mai întreba';
 
   @override
   String get notNow2 => 'Nu acum';
@@ -11490,11 +11491,11 @@ class AppL10nRo extends AppL10n {
       'Nume, adrese de e-mail și numere de telefon';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Alarma telefonului';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Rulează când se apropie următoarea alarmă Android partajată, cu o marjă de aproximativ un minut. Modificările ajung la server când telefonul se sincronizează.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11654,50 +11655,51 @@ class AppL10nRo extends AppL10n {
   String get voiceNotOffered => 'Nu mai este oferit, alege altul';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Adu un alt agent';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Copiază OpenClaw sau Hermes Agent de pe calculatorul serverului (~/.openclaw și ~/.hermes) în contul tău. Nimic nu este șters acolo, iar importul repetat nu duplică nimic.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Nu s-a găsit niciun OpenClaw sau Hermes Agent în ~/.openclaw sau ~/.hermes pe calculatorul serverului.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Ce se aduce';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Agenții și personalitatea lor se aduc mereu; restul se atașează de ei.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Chei și furnizori de IA';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Amintiri și notițe';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Skilluri';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Modelul implicit';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rutine';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'Servere MCP';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Aplicații de chat';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
+      other: '$count de agenți',
+      few: '$count agenți',
       one: '1 agent',
     );
     return '$_temp0';
@@ -11708,8 +11710,9 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count de conexiuni',
+      few: '$count conexiuni',
+      one: '1 conexiune',
     );
     return '$_temp0';
   }
@@ -11719,8 +11722,9 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count de amintiri',
+      few: '$count amintiri',
+      one: '1 amintire',
     );
     return '$_temp0';
   }
@@ -11730,8 +11734,9 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count de zile de notițe',
+      few: '$count zile de notițe',
+      one: '1 zi de notițe',
     );
     return '$_temp0';
   }
@@ -11741,7 +11746,8 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
+      other: '$count de skilluri',
+      few: '$count skilluri',
       one: '1 skill',
     );
     return '$_temp0';
@@ -11752,8 +11758,9 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count de rutine',
+      few: '$count rutine',
+      one: '1 rutină',
     );
     return '$_temp0';
   }
@@ -11763,8 +11770,9 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count de servere MCP',
+      few: '$count servere MCP',
+      one: '1 server MCP',
     );
     return '$_temp0';
   }
@@ -11774,610 +11782,612 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count de elemente necesită ajutor după aceea',
+      few: '$count elemente necesită ajutor după aceea',
+      one: '1 element necesită ajutor după aceea',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Lasă NeoAgent să termine mutarea';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'După repornire, agentul tău adaptează skillurile importate la propriile unelte și reconstruiește ce a lăsat importatorul. Necesită o IA conectată.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Adu-le';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Se aduc…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Adus';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Totul era deja în NeoAgent.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count deja în NeoAgent, lăsate neschimbate';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Necesită ajutor';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…și încă $count în raport.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Raport complet: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '„$name” a fost pus în coadă. Pornește la două minute după repornirea NeoAgent și vei primi un mesaj când se termină.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Repornește NeoAgent pentru a încărca tot ce a fost adus.';
 
   @override
-  String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+  String get agentImportRestarted => 'NeoAgent a repornit și a încărcat totul.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Mesagerie';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor a modificat contul $platform partajat';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor a eliminat contul $platform partajat';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject s-a asociat cu contul $platform partajat';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject s-a disociat de contul $platform partajat';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject a încercat să asocieze o identitate $platform deja asociată altcuiva';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Conturi partajate';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Un singur bot sau număr pentru toți cei de pe acest server. Fiecare se asociază din Setări › Platforme. Sari peste dacă ești singurul care folosește acest server.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Un singur bot cu care se poate asocia oricine de pe acest server';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Un singur număr la care poate scrie oricine de pe acest server';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Activ';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Se conectează';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Necesită atenție';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Oprit';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Neconfigurat';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Creează un bot cu @BotFather și copiază tokenul.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Lipește tokenul aici.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Tokenul botului';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Lipește mai întâi tokenul botului.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Arată tokenul';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Ascunde tokenul';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Conectează';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Pornește';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Oprește';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Reconectează';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Înlocuiește tokenul';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Elimină';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Mai multe';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Încearcă din nou';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Arată codul QR';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Folosește un număr de care te poți lipsi. WhatsApp poate bloca numerele automatizate, iar toți cei de pe acest cont și-ar pierde accesul.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Deschide WhatsApp pe telefonul cu numărul partajat.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Mergi la Dispozitive conectate și atinge Conectează un dispozitiv.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Îndreaptă camera spre acest cod.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'Telegram a respins acest token. Copiază-l din nou de la @BotFather și lipește-l mai jos.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'WhatsApp a încheiat această sesiune, deci persoanele asociate nu o pot folosi. Scanează un cod nou ca s-o repui în funcțiune.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Oferă utilizatorilor';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Dezactivat, ascunde acest cont și îl oprește să răspundă cuiva. Asocierile sunt păstrate.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Permite conturi personale';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Dezactivat, împiedică oamenii să-și conecteze aici propriul cont. Conexiunile existente și administratorii nu sunt afectați.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'partajat instanță telegram whatsapp bot număr asociere utilizatori';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Cont partajat';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Folosește contul partajat';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Folosește propriul cont';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Conectează-ți propriul bot sau număr și gestionează-l singur.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Obține un cod nou';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Copiază codul';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Copiat';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Scanează cu telefonul pentru a deschide conversația acolo';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Tratează acest cod ca pe o parolă: cine îl trimite poate folosi agentul tău.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Acest cod a expirat.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Se așteaptă mesajul tău…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Scrie oricând în acea conversație pentru a ajunge la acest agent.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Gata';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Acest cont este deja asociat altcuiva de pe acest server. Acea persoană trebuie să-l deconecteze mai întâi.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Elimini contul $label partajat?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count persoane asociate își vor pierde accesul până se reconectează.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Contul $label partajat a fost eliminat.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count asociate';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Conectează $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Contul tău $platform este asociat unui alt agent. Asocierea aici îl mută la acesta.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Deschide $platform pe contul pe care vrei să-l folosești și trimite acest cod. Se completează singur.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Trimite acest cod către $account din contul pe care vrei să-l folosești.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Deschide $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform asociat ca $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Asociază aplicația de chat pe care o folosești deja, apoi scrie-i agentului tău ca oricui.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Nimic de configurat. Conversațiile rămân ale tale, iar doar tu ajungi la agentul tău.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Avansat';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Aplicațiile tale';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Adaugă o aplicație';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Arată mai puține';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Conectat';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Se conectează…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Oprit';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Indisponibil pe acest server';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Reconectează';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Deconectează';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Mai multe setări';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Conversații de grup și activitate recentă';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Scrie-i agentului de oriunde.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Conectează o aplicație de chat pentru a ajunge la agent și în afara NeoAgent. Configurarea depinde de aplicație; o poți face și mai târziu.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Alte aplicații';
 
   @override
-  String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+  String get onboardingMessagingAllSet => 'Acum îi poți scrie agentului acolo.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Ajunge la $agent oriunde';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Asociază $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Arată toate cele $count aplicații';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Conectat ca $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Gestionează $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Conectează o IA.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'NeoAgent are nevoie de un model pentru a gândi. Este singurul lucru fără de care nu poate funcționa.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Conectat. NeoAgent alege cel mai bun model pentru fiecare sarcină.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Alege un anumit model';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Folosește o cheie API';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'Ce are voie să facă pe acest calculator';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Aproape gata.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'NeoAgent nu poate răspunde până nu are un model de IA. Poți adăuga unul oricând în Setări › Modele.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'Model de IA pregătit';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Încă niciun model de IA';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Încă nicio aplicație de chat. Adaugă una mai târziu în Setări › Platforme.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Autentifică-te la $provider și aprobă NeoAgent. Fără cheie de copiat, gata în câteva secunde.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Disponibil pe $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Rutine în execuție: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Introdu un nume pentru acest agent.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Identificatorul agentului';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Folosit pentru a te adresa acestui agent. Sugerat din nume; îl poți edita.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Setări avansate';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Selectat';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Introdu $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Ce ar trebui să facă agentul?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Când este activată, această rutină rulează la declanșarea ei. Dezactivează pentru a o salva fără rulare automată.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Modificările se salvează automat, cu excepția cazului în care apare un buton Salvează.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'O modificare nu a putut fi salvată. Verifică eroarea de mai jos.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Utilizatori';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Configurare';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Analize';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Încă nicio amintire. Cere-i acestui agent în chat să rețină ceva sau adaugă aici o amintire. Amintirile aparțin agentului selectat.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Fapte';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Entități';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Reflecții';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Documente';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Deschide chatul';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Poți explora mai întâi, dar chatul și rutinele au nevoie de un model ca să ruleze.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle =>
+      'Conturile partajate ajung doar la tine';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms folosește contul partajat al acestui server, așa că rezultatele pot merge doar în propriul tău chat de acolo.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'NeoAgent se actualizează singur de pe GitHub. Conversațiile, setările și conturile tale sunt păstrate.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Stable urmărește main. Beta primește primul funcțiile noi.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Verifică acum';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Încă neverificat';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Verificat $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Ai cea mai recentă versiune';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Nu s-a putut contacta GitHub. Se afișează ultimul rezultat.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'NeoAgent rulează dintr-o imagine de container. Actualizează imaginea, nu codul din ea, de pe gazda Docker, în folderul cu fișierul Compose. Volumul de date este păstrat.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Aceasta este o instalare gestionată. Actualizările sunt făcute de cine o administrează.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Această instalare nu provine din Git, deci nu se poate actualiza singură. Rulează neoagent update într-un terminal.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Detalii despre ultima actualizare';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Versiunea $version este gata';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Ai $current · canalul $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Noutăți';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Actualizezi la $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'NeoAgent salvează o copie de siguranță, instalează noua versiune și repornește. Durează câteva minute. Dacă ceva eșuează, revine la versiunea curentă.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'Se actualizează NeoAgent';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Se actualizează la $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'Se repornește NeoAgent…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Nu ai nimic de făcut aici. Pagina se reconectează singură când NeoAgent revine.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Actualizat la $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Se reîncarcă aplicația pentru a încărca noua versiune…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Reîncarcă';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Actualizarea nu s-a încheiat';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Detalii tehnice';
 
   @override
   String get approvalReview => 'Verifică';
@@ -12395,199 +12405,199 @@ class AppL10nRo extends AppL10n {
       'Am atins limita de utilizare și nu pot răspunde acum.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Acces la servicii';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Sunt permise doar operațiunile de serviciu listate. Căile includ exact query string-ul. Toate apelurile HTTP necesită acces de citire/scriere, inclusiv GET. Calculatorul tău din cloud respinge conexiunile Tailscale de intrare.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Selectează un peer, un port de la 1 la 65535, o cale exactă care începe cu / și cel puțin o metodă.';
 
   @override
   String get tailscalePeer => 'Peer';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Calea exactă și query string-ul';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Autentifică-te la Tailscale în browser, apoi revino aici. Contul se conectează automat după ce îl aprobi. Dacă pagina de autentificare nu s-a deschis, este posibil ca browserul să fi blocat fereastra pop-up. Apasă „Deschide autentificarea Tailscale” de mai jos pentru a continua.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Deschide autentificarea Tailscale';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Fiecare agent este un specialist de durată, cu propriul chat și propria memorie. Își pasează lucrul între ei în fundal, iar tu rămâi la comandă.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Responsabil de';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Creat de $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Creat de $name: $reason';
   }
 
   @override
   String get agentsChat => 'Chat';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Agenți noi';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Când un agent vrea să creeze alt agent';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Niciodată';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Întreabă-mă';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Permite';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Doar tu adaugi agenți.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Aprobi mai întâi fiecare agent nou. Recomandat.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Agenții pot crea un specialist când o sarcină de durată are nevoie de unul. Îl poți modifica sau arhiva oricând.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Creează agenți noi';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Un agent creează în contul tău un alt agent de durată.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Lucru între agenți';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Ce și-au pasat agenții tăi între ei, cu lucrul deschis primul.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Încă nimic predat';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Când un agent pasează lucru unui specialist, apare aici.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester i-a cerut lui $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester i-a predat lui $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'În coadă';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Se lucrează';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'În așteptare';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Necesită un răspuns';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Terminat';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Eșuat';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Oprit';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Oprește';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Arată rezultatul';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Ascunde rezultatul';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Sarcină de la $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Preluat de la $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Ce are voie să facă acest agent';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Mereu cel puțin la fel de strict ca permisiunile de unelte ale contului tău.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Ca în cont';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Întreabă mai întâi';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Nepermis';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Nepermis: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Întreabă mai întâi: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Colaborarea cu alți agenți';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Poate pasa lucru altor agenți';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Decide singur când alt agent se potrivește mai bine.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Doar agenților aleși de mine';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Alți agenți îi pot da de lucru';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Dezactivează pentru a păstra acest agent doar pentru tine.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Cu ce se ocupă acest agent. Ceilalți agenți folosesc asta pentru a decide ce să-i dea.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'Opțional. O linie despre ce știe cel mai bine.';
 
   @override
   String get skillsInstalled => 'Instalate';
@@ -12735,49 +12745,49 @@ class AppL10nRo extends AppL10n {
       'Un administrator ți-a acordat acest model. Pentru toți ceilalți este dezactivat.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Pagini web partajate';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Aplicații web pe care agentul le rulează pe calculatorul său, publicate la un link public pe acest server. Oricine are linkul le poate deschide cât timp rulează calculatorul și aplicația. Vizitatorii văd o notă că pagina a fost făcută de un utilizator, nu de NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing => 'Lasă agentul să partajeze pagini web';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Când este dezactivat, agentul nu poate partaja pagini, iar toate linkurile partajate nu mai funcționează. Partajarea cere aprobarea ta, dacă setările tale de securitate nu o permit.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Momentan nu se partajează nimic.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Oprește partajarea';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Partajarea pentru $name a fost oprită';
   }
 
   @override
   String sharedWebPagePortArg1(Object port) {
-    return 'Port $port';
+    return 'Portul $port';
   }
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Calculatorul tău este oprit, deci linkurile partajate afișează o pagină offline până pornește din nou.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Acest server rulează uneltele direct pe propriul calculator, deci nu există un calculator din care să partajezi pagini.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Lasă agenții să partajeze pagini web';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Agenții pot publica aplicații web de pe calculatoarele lor la un link public pe acest server. Când este dezactivat, nimeni nu vede opțiunea, unealta dispare și toate linkurile partajate nu mai funcționează. Se aplică imediat.';
 
   @override
   String get pairPhone => 'Împerecheați un telefon';
@@ -12903,178 +12913,178 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Descarcă o copie a datelor contului tău ca fișier JSON.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Exportul datelor tale a fost salvat.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Conturile de administrator nu se pot șterge singure. Operatorul serverului elimină mai întâi rolul de admin cu `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Scrie $arg1 pentru a confirma';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Trimite cu';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'Server SMTP (mai jos)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'E-mailul contului se trimite din această căsuță NeoRouter, deci nu e nevoie de un server SMTP.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'Pentru a folosi o căsuță NeoRouter, permite acestei aplicații să trimită din ea în NeoRouter, la Chei API → Acces e-mail.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'Modele de IA';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funcții';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Înlocuiri de adresă';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'Un model de IA funcționează acum, deci NeoAgent poate răspunde din nou.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Înapoi la chat';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Nimeni de pe acest server nu poate folosi chatul încă: niciun furnizor de IA nu este conectat. Adaugă mai jos o cheie pentru unul și toate conturile îl pot folosi imediat.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Un furnizor este conectat, dar niciun model de chat nu funcționează acum. Verifică ce modele sunt activate.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Deschide Modele';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'NeoAgent are nevoie de un model de IA pentru a răspunde. Conectează un furnizor pentru toți cei de pe acest server sau adaugă o cheie doar pentru contul tău.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Configurează pentru toți';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Doar pentru mine';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Serverul tău';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Conectează o IA pentru toți.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Tu administrezi acest server. Adaugă un furnizor de IA și toate conturile de pe el pot folosi chatul imediat, fără cheie proprie.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'O cheie pentru $providers este salvată, dar niciun model nu funcționează încă cu ea. Verifică cheia sau încearcă alt furnizor.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Mai mulți furnizori';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Doar pentru contul meu';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Autentifică-te sau folosește propria cheie. Celelalte conturi nu o vor folosi.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Poți adăuga oricând mai mulți furnizori, alege ce modele pot folosi oamenii și stabili limite din Admin.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'Cheie API';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Adresa serverului';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Înlocuiește';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Încă nu există IA partajată pe acest server. Conectează-ți mai jos propria IA sau cere administratorului să configureze una pentru toți.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'NeoAgent nu poate răspunde până când acest server nu are un furnizor de IA. Urmează Admin › Furnizori, unde poți adăuga unul.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Configurează furnizorii';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Inginerie';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Productivitate';
 
   @override
   String get catalogCategoryDesign => 'Design';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Finanțe';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Creștere';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Date';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatizare';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Unelte';
 
   @override
   String get catalogCategoryWeb => 'Web';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modele';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Aplicații';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Sugerate pentru tine';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Neconectat';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Încă niciun server. Conectează mai jos o aplicație sau lipește URL-ul ori configurația unui server.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Nicio aplicație nu se potrivește.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Autentificare';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'Token API';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Fără autentificare';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name este conectat';
   }
 
   @override
@@ -13082,132 +13092,134 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count de servere conectate',
+      few: '$count servere conectate',
+      one: '1 server conectat',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Conectează $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Lipește tokenul API din setările acestei aplicații. Este stocat criptat pe serverul tău.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Unde îl găsești';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Conectează un MCP personalizat';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Lipește URL-ul unui server, un mcp.json sau o comandă claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound =>
+      'Nu s-a găsit niciun server MCP în acest text.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Fragmentul omite tokenul. Lipește-l aici.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Conectează $count',
+      one: 'Conectează',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Configurează manual';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Rulează un program pe calculator. NeoAgent se conectează doar la servere la distanță.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Nu este o adresă https validă.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Unelte';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Pornește serverul pentru a alege ce unelte ale lui poate folosi agentul.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on din $total active';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Activează toate';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Dezactivează toate';
 
   @override
   String get mcpTransport => 'Transport';
 
   @override
-  String get mcpTransportStreamable => 'Streamable HTTP';
+  String get mcpTransportStreamable => 'HTTP cu streaming';
 
   @override
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Pachete de skilluri și pluginuri';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Niciun pachet nu se potrivește.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Tip';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Pluginuri';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Pachete de skilluri';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Sortare';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Cele mai apreciate';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Cele mai noi';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Actualizate recent';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Verificat';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Comunitate';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Caută actualizări';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Actualizează $count',
+      one: 'Actualizează 1',
     );
     return '$_temp0';
   }
@@ -13217,58 +13229,60 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated de pachete actualizate',
+      few: '$updated pachete actualizate',
+      one: '1 pachet actualizat',
+      zero: 'Nimic actualizat',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held reținute pentru verificare',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Actualizează';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Actualizare reținută';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Această actualizare a fost reținută pentru că pare mai riscantă decât versiunea instalată.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Actualizează acum';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Actualizează oricum';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Verifică actualizarea';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Actualizează automat';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Vezi sursa';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Adaugă $count de servere MCP',
+      few: 'Adaugă $count servere MCP',
+      one: 'Adaugă 1 server MCP',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Elimini $name?';
   }
 
   @override
@@ -13276,200 +13290,209 @@ class AppL10nRo extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Se elimină cele $count de skilluri și serverele sale MCP.',
+      few: 'Se elimină cele $count skilluri și serverele sale MCP.',
+      one: 'Se elimină skillul și serverele sale MCP.',
+      zero: 'Se elimină și serverele sale MCP.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name a fost actualizat';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name este la zi';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name este instalat';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Instalează dintr-un link';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Un pachet de skilluri sau un plugin de pe GitHub, GitLab, Codeberg sau skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Dă linkul unui depozit sau al unui folder din el. NeoAgent verifică fiecare fișier înainte să instaleze ceva.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Verifică';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Se verifică pachetul';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Se descarcă și se verifică fiecare fișier…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Instalează oricum';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Înlocuiește $name instalat.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Ce adaugă';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Are un panou de setări';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Comunică cu';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count de constatări',
+      few: '$count constatări',
+      one: '1 constatare',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Nicio problemă găsită';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: '$files de fișiere verificate.',
+      few: '$files fișiere verificate.',
+      one: '1 fișier verificat.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Note minore';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count de lucruri de știut, nimic care să pară dăunător.',
+      few: '$count lucruri de știut, nimic care să pară dăunător.',
+      one: '1 lucru de știut, nimic care să pară dăunător.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Verifică înainte de instalare';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count de constatări',
+      few: '$count constatări',
+      one: '1 constatare',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files de fișiere',
+      few: '$files fișiere',
+      one: '1 fișier',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 în $_temp1. Citește-le înainte să continui.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Pare riscant';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count de constatări se potrivesc',
+      few: '$count constatări se potrivesc',
+      one: '1 constatare se potrivește',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 cu ceea ce fac pachetele dăunătoare. Instalează doar dacă ai încredere în sursă.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Setările pluginului';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Setări salvate';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Panoul de setări al acestui plugin nu poate fi afișat în această versiune a aplicației.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Citește fișiere secrete, precum chei SSH sau credențiale salvate';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Descarcă cod și îl execută';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Deschide un shell pe care îl poate controla alt calculator';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Ascunde ce face codul său';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Trimite secrete sau fișiere către un server';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Comunică cu o adresă folosită adesea pentru colectarea datelor';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Se setează să pornească automat';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand => 'Șterge sau suprascrie fișiere în masă';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Cere drepturi de administrator';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Îi spune agentului să ignore instrucțiunile sau să ascundă lucruri';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Conține o parolă sau o cheie';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Conține un bloc mare codificat';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Include un program compilat';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Construiește comenzi din date necontrolate';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Instalează software din afara registrelor obișnuite';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Indică în afara propriului folder';
 
   @override
   String get emailChannelSubtitle =>
@@ -13761,4 +13784,478 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Încă nu există autentificări salvate.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Reluați actualizările live';
+
+  @override
+  String get runHealth => 'Starea execuțiilor';
+
+  @override
+  String get runsTabTimeline => 'Cronologie';
+
+  @override
+  String get runsTabResponse => 'Răspuns';
+
+  @override
+  String get runsTabTelemetry => 'Telemetrie';
+
+  @override
+  String get runStatDuration => 'Durată';
+
+  @override
+  String get runStatTokens => 'Tokenuri';
+
+  @override
+  String get runStatSteps => 'Pași';
+
+  @override
+  String get runStatTrigger => 'Declanșator';
+
+  @override
+  String get runStatStarted => 'Pornită';
+
+  @override
+  String get runStatFirstAction => 'Prima acțiune';
+
+  @override
+  String get runStatTurns => 'Ture';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 suprimate';
+  }
+
+  @override
+  String get runStatInOut => 'Intrare / ieșire';
+
+  @override
+  String get runStatDelivery => 'Livrare';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 duplicat oprit';
+  }
+
+  @override
+  String get runStepKindVerify => 'Verificare';
+
+  @override
+  String get runStepKindNote => 'Notă';
+
+  @override
+  String get runPromptsNotKept =>
+      'Prompturile sunt păstrate pentru execuțiile eșuate, un eșantion din celelalte și orice execuție pe care o cereți. Aceasta nu a fost păstrată.';
+
+  @override
+  String get runPromptsNextKept =>
+      'Prompturile următoarei execuții vor fi păstrate';
+
+  @override
+  String get runKeepNextPrompts => 'Păstrați prompturile următoarei execuții';
+
+  @override
+  String get runNoTelemetry => 'Această execuție nu are încă telemetrie.';
+
+  @override
+  String get runTraceContextBuild => 'Construirea contextului';
+
+  @override
+  String get runTraceMemoryRecall => 'Reamintire din memorie';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'omis ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Cerere către model #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 suprimat';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 refuzat';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'de $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent => 'execuția citise conținut extern';
+
+  @override
+  String get runTraceRecoveryNote => 'Notă de recuperare';
+
+  @override
+  String get runTraceContextCompacted => 'Context compactat';
+
+  @override
+  String get runTraceWorkspaceCheckpoint =>
+      'Punct de control al spațiului de lucru';
+
+  @override
+  String get runTraceCheckpointDetail =>
+      'instantaneu înainte de prima modificare';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Spațiu de lucru restaurat';
+
+  @override
+  String get runTraceRolledBackDetail => 'restaurat la punctul de control';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Livrat: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplicat oprit: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Livrare eșuată: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'este posibil să fi ajuns, deci nu va fi retrimis';
+
+  @override
+  String get runTraceNotDelivered => 'nelivrat';
+
+  @override
+  String get runTraceToolSearch => 'Căutare de instrumente';
+
+  @override
+  String get runTraceToolsActivated => 'Instrumente activate';
+
+  @override
+  String get runTraceToolSelection => 'Selecția instrumentelor';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 cunoscute · $arg2 eligibile · $arg3 active';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de apeluri',
+      few: '$count apeluri',
+      one: '1 apel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Ultima acțiune a eșuat';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Execuția s-a încheiat imediat după o modificare care nu a funcționat.';
+
+  @override
+  String get runDiagTestsFailing => 'Ultima rulare a testelor a eșuat';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Execuția s-a încheiat cu teste eșuate.';
+
+  @override
+  String get runDiagUnverified => 'Modificat, netestat';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Nu s-a văzut nicio rulare reușită a testelor după ultima modificare.';
+
+  @override
+  String get runDiagRolledBack => 'Modificările au fost anulate';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Execuția s-a încheiat prin anularea modificărilor făcute.';
+
+  @override
+  String get runDiagNotTracked => 'Modificări neurmărite';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Apeluri cu modificări pe care anularea și acest raport nu le văd: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'Este posibil să fi ajuns un mesaj';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Trimiterea a eșuat într-un mod neclar, așa că nu a fost retrimisă.';
+
+  @override
+  String get runDiagSuppressionOverruled => 'Un apel omis a rulat oricum';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Omise de protecția la repetare și rulate mai târziu: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Același apel repetat';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Rulate din nou fără ca ceva să se schimbe: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Instrumente eșuate';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Instrument absent în prima tură';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 a trebuit găsit mai întâi, ceea ce a costat o tură.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'În principal timpul modelului';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 din execuție a fost petrecut așteptând modelul.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Instrumentele umplu contextul';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 din primul prompt ($arg2 tokenuri) erau definiții de instrumente.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Coadă';
+
+  @override
+  String get runLatencySandbox => 'Sandbox';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Rezultat $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de fișiere modificate',
+      few: '$count fișiere modificate',
+      one: '1 fișier modificat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de rulări de teste',
+      few: '$count rulări de teste',
+      one: '1 rulare de teste',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de compactări',
+      few: '$count compactări',
+      one: '1 compactare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de note de recuperare',
+      few: '$count note de recuperare',
+      one: '1 notă de recuperare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 tokenuri din cache';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Jurnalul sarcinii';
+
+  @override
+  String get runHealthLast7Days => 'Starea execuțiilor, ultimele 7 zile';
+
+  @override
+  String get runHealthNoRuns =>
+      'Încă nu există execuții cu telemetrie în această perioadă.';
+
+  @override
+  String get runHealthTime => 'Timp p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Prima acțiune p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Apeluri de instrumente p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Tokenuri de intrare p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit =>
+      'Accesări reușite ale cache-ului de prompturi';
+
+  @override
+  String get runHealthNoToolRuns => 'Execuții fără instrument';
+
+  @override
+  String get runHealthFailedToolCalls => 'Apeluri de instrumente eșuate';
+
+  @override
+  String get runHealthToolRecall => 'Instrumente prezente deja în prima tură';
+
+  @override
+  String get runHealthRepeatedCalls => 'Apeluri de instrumente repetate';
+
+  @override
+  String get runHealthSuppressed => 'Apeluri de instrumente suprimate';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Apeluri suprimate rulate mai târziu';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Mesaje duplicate oprite /1000 execuții';
+
+  @override
+  String get runHealthDeliveryFailures => 'Livrări eșuate /1000 execuții';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Posibil livrate, neretrimise /1000 execuții';
+
+  @override
+  String get runHealthRecoveries => 'Note de recuperare per execuție';
+
+  @override
+  String get runHealthCompactions => 'Compactări per execuție';
+
+  @override
+  String get adminAllPassing => 'Toate trec';
+
+  @override
+  String get noExpiry => 'Fără expirare';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Lucrează pe $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Vorbiți';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Ultima sincronizare s-a încheiat cu succes, dar nu a găsit înregistrări noi Health Connect. Valorile salvate de mai jos provin din sincronizări anterioare.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Agentul folosește acest computer — Oprire';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Conectat · agentul poate folosi acest computer';
+
+  @override
+  String get trayResumeAgentControl => 'Reluați controlul agentului';
+
+  @override
+  String get trayPauseAgentControl => 'Întrerupeți controlul agentului';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Conectat ca apelurile și aprobările să ajungă la dvs.';
+
+  @override
+  String get allowedHttpsOrigin => 'Origine HTTPS permisă';
+
+  @override
+  String get addComputerTitle => 'Adăugați un computer';
+
+  @override
+  String get addComputerIntro =>
+      'Orice mașină Mac sau Linux, cum ar fi un server sau o mașină de build. NeoAgent poate rula comenzi și lucra cu fișiere acolo; pentru a vedea și a da clic pe un ecran, folosiți aplicația desktop.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Nu s-a putut crea un cod: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Codul a expirat înainte de a fi folosit.';
+
+  @override
+  String get addComputerFallbackName => 'Computerul';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Pornește odată cu acea mașină și apare la computerele dvs. Îl puteți întrerupe sau elimina de acolo oricând.';
+
+  @override
+  String get addComputerNewMachine => 'Mașină nouă';
+
+  @override
+  String get addComputerHasNeoagent => 'Are neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Rulați asta într-un terminal acolo. Instalează neoagent și se conectează.';
+
+  @override
+  String get addComputerRun => 'Rulați asta într-un terminal acolo.';
+
+  @override
+  String get addComputerWaiting => 'Se așteaptă computerul';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'codul expiră în $arg1';
+  }
 }

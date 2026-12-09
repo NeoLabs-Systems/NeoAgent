@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Pitääkö NeoAgent käynnissä?",
   "keepRunning": "Jatka juoksemista",
   "keepTaskRunning": "Pidä tehtävä käynnissä",
+  "saveForNextTime": "Tallenna seuraavaa kertaa varten",
+  "resumeTask": "Jatka tehtävää",
   "keepTheVaultAvailable": "Pidä holvi saatavilla",
   "keepThisLauncherUpToDate": "Pidä tämä käynnistysohjelma ajan tasalla.",
   "keepThisPanelOpenUntilThe": "Pidä tämä paneeli auki, kunnes alusta vahvistaa yhteyden.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Ei tarvita",
   "notNeededEnough": "Ei tarvittu tarpeeksi",
   "notNow": "Ei nyt",
+  "dontAskAgain": "Älä kysy uudelleen",
   "notNow2": "Ei nyt",
   "notSet": "Ei asetettu",
   "notSetUp": "Ei asetettu",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Tapahtumat 30 päivää taaksepäin ja 90 päivää eteenpäin",
   "phoneSyncContacts": "Yhteystiedot",
   "phoneSyncContactsHint": "Nimet, sähköpostiosoitteet ja puhelinnumerot",
+  "phoneAlarmTrigger": "Puhelimen herätys",
+  "phoneAlarmTriggerHint": "Suorita, kun seuraava jaettu Android-herätys erääntyy, noin minuutin tarkkuudella. Muutokset tulevat palvelimelle, kun puhelin synkronoi.",
   "phoneSyncOtherAgent": "Tämä puhelin jakaa toiselle agentille. Jakaminen tässä siirtää sen tälle agentille.",
   "phoneSyncDenied": "NeoAgentilla ei ole vielä käyttöoikeutta. Salli se asetuksissa ja palaa takaisin.",
   "openPhoneSettings": "Avaa asetukset",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Live-äänen palveluntarjoajaa ei ole määritetty. Lisää OpenAI- tai Google AI -avain tai yhdistä NeoRouter kohdassa Mallit → Oma avain mukaan.",
   "voiceSttAutoNeoRouter": "Automaattinen (NeoRouter valitsee mallin)",
   "voiceNotOffered": "Ei enää tarjolla, valitse toinen",
+  "agentImport": "Tuo toinen agentti",
+  "agentImportDescription": "Kopioi OpenClaw- tai Hermes Agent -agentin palvelimen tietokoneelta (~/.openclaw ja ~/.hermes) tilillesi. Sieltä ei poisteta mitään, eikä kaksi tuontia luo kaksoiskappaleita.",
+  "agentImportNoneFound": "OpenClaw- tai Hermes Agent -agenttia ei löytynyt kansioista ~/.openclaw tai ~/.hermes palvelimen tietokoneelta.",
+  "agentImportWhatComes": "Mitä tuodaan",
+  "agentImportAgentsAlways": "Agentit ja niiden persoonallisuus tulevat aina mukaan; kaikki muu liitetään niihin.",
+  "agentImportPartKeys": "Avaimet ja tekoälypalveluntarjoajat",
+  "agentImportPartMemories": "Muistot ja muistiinpanot",
+  "agentImportPartSkills": "Taidot",
+  "agentImportPartModel": "Oletusmalli",
+  "agentImportPartTasks": "Rutiinit",
+  "agentImportPartMcp": "MCP-palvelimet",
+  "agentImportPartChannels": "Chat-sovellukset",
+  "agentImportCountAgents": "{count, plural, =1{1 agentti} other{{count} agenttia}}",
+  "agentImportCountKeys": "{count, plural, =1{1 yhteys} other{{count} yhteyttä}}",
+  "agentImportCountMemories": "{count, plural, =1{1 muisto} other{{count} muistoa}}",
+  "agentImportCountDays": "{count, plural, =1{1 päivä muistiinpanoja} other{{count} päivää muistiinpanoja}}",
+  "agentImportCountSkills": "{count, plural, =1{1 taito} other{{count} taitoa}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutiini} other{{count} rutiinia}}",
+  "agentImportCountMcp": "{count, plural, =1{1 MCP-palvelin} other{{count} MCP-palvelinta}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 asia vaatii käsin tehtävää jälkeenpäin} other{{count} asiaa vaatii käsin tehtävää jälkeenpäin}}",
+  "agentImportFinish": "Anna NeoAgentin viimeistellä muutto",
+  "agentImportFinishHint": "Uudelleenkäynnistyksen jälkeen agenttisi muokkaa tuodut taidot omille työkaluilleen ja rakentaa uudelleen sen, minkä tuonti jätti kesken. Vaatii yhdistetyn tekoälyn.",
+  "agentImportRun": "Tuo",
+  "agentImportRunning": "Tuodaan…",
+  "agentImportMovedIn": "Tuotu",
+  "agentImportAlreadyMovedIn": "Kaikki oli jo NeoAgentissa.",
+  "agentImportAlreadyThere": "{count} oli jo NeoAgentissa, jätetty ennalleen",
+  "agentImportNeedsHand": "Vaatii käsin tehtävää",
+  "agentImportMore": "…ja {count} lisää raportissa.",
+  "agentImportReport": "Koko raportti: {path}",
+  "agentImportFinishQueued": "\"{name}\" jonossa. Se alkaa kaksi minuuttia NeoAgentin uudelleenkäynnistyksen jälkeen, ja saat viestin, kun se on valmis.",
+  "agentImportRestartNeeded": "Käynnistä NeoAgent uudelleen, jotta kaikki tuotu latautuu.",
+  "agentImportRestarted": "NeoAgent käynnistyi uudelleen ja latasi kaiken.",
+  "adminTabMessaging": "Viestintä",
+  "auditMessagingConfigured": "{actor} muutti jaettua {platform}-tiliä",
+  "auditMessagingRemoved": "{actor} poisti jaetun {platform}-tilin",
+  "auditMessagingLinked": "{subject} yhdistettiin jaettuun {platform}-tiliin",
+  "auditMessagingUnlinked": "{subject} irrotettiin jaetusta {platform}-tilistä",
+  "auditMessagingConflict": "{subject} yritti yhdistää {platform}-identiteetin, joka on jo yhdistetty toiselle",
+  "sharedAccountsTitle": "Jaetut tilit",
+  "sharedAccountsIntro": "Yksi botti tai numero kaikille tällä palvelimella. Jokainen yhdistää itsensä kohdassa Asetukset › Alustat. Ohita tämä, jos olet palvelimen ainoa käyttäjä.",
+  "sharedAccountTelegramPitch": "Yksi botti, johon kuka tahansa tällä palvelimella voi yhdistää",
+  "sharedAccountWhatsappPitch": "Yksi numero, johon kuka tahansa tällä palvelimella voi lähettää viestin",
+  "sharedAccountStatusLive": "Käynnissä",
+  "sharedAccountStatusStarting": "Yhdistetään",
+  "sharedAccountStatusFailed": "Vaatii huomiota",
+  "sharedAccountStatusOff": "Pois päältä",
+  "sharedAccountStatusNotSetUp": "Ei määritetty",
+  "sharedAccountTelegramStepBot": "Luo botti @BotFatherilla ja kopioi sen tunnus.",
+  "sharedAccountTelegramStepToken": "Liitä tunnus tähän.",
+  "sharedAccountBotToken": "Botin tunnus",
+  "sharedAccountTokenMissing": "Liitä ensin botin tunnus.",
+  "sharedAccountShowToken": "Näytä tunnus",
+  "sharedAccountHideToken": "Piilota tunnus",
+  "sharedAccountConnect": "Yhdistä",
+  "sharedAccountTurnOn": "Ota käyttöön",
+  "sharedAccountTurnOff": "Poista käytöstä",
+  "sharedAccountReconnect": "Yhdistä uudelleen",
+  "sharedAccountReplaceToken": "Vaihda tunnus",
+  "sharedAccountRemove": "Poista",
+  "sharedAccountMore": "Lisää",
+  "sharedAccountRetry": "Yritä uudelleen",
+  "sharedAccountShowQr": "Näytä QR-koodi",
+  "sharedAccountWhatsappWarning": "Käytä numeroa, jonka voit luopua. WhatsApp voi estää automaattiset numerot, ja kaikki tämän tilin käyttäjät menettäisivät pääsyn.",
+  "sharedAccountScanStepOpen": "Avaa WhatsApp puhelimessa, jossa on jaettu numero.",
+  "sharedAccountScanStepDevices": "Siirry kohtaan Yhdistetyt laitteet ja napauta Yhdistä laite.",
+  "sharedAccountScanStepPoint": "Osoita kameralla tätä koodia.",
+  "sharedAccountTelegramFailed": "Telegram hylkäsi tämän tunnuksen. Kopioi se uudelleen @BotFatherilta ja liitä se alle.",
+  "sharedAccountWhatsappFailed": "WhatsApp päätti tämän istunnon, joten yhdistetyt henkilöt eivät voi käyttää sitä. Skannaa uusi koodi palauttaaksesi sen.",
+  "sharedAccountAvailable": "Tarjoa käyttäjille",
+  "sharedAccountAvailableHint": "Kun pois päältä, tämä tili piilotetaan eikä se vastaa kenellekään. Yhdistykset säilyvät.",
+  "sharedAccountAllowPersonal": "Salli henkilökohtaiset tilit",
+  "sharedAccountAllowPersonalHint": "Kun pois päältä, kukaan ei voi yhdistää omaa tiliään tänne. Nykyiset yhteydet ja ylläpitäjät eivät muutu.",
+  "adminMessagingSearchKeywords": "jaettu instanssi telegram whatsapp botti numero yhdistä käyttäjät",
+  "sharedMessagingBadge": "Jaettu tili",
+  "sharedMessagingUseShared": "Käytä jaettua tiliä",
+  "sharedMessagingUseOwn": "Käytä omaa tiliäni",
+  "sharedMessagingUseOwnHint": "Yhdistä oma bottisi tai numerosi ja hallitse sitä itse.",
+  "sharedMessagingNewCode": "Hae uusi koodi",
+  "sharedMessagingCopyCode": "Kopioi koodi",
+  "sharedMessagingCopied": "Kopioitu",
+  "sharedMessagingScanHint": "Skannaa puhelimella avataksesi keskustelun siellä",
+  "sharedMessagingCodeNote": "Käsittele tätä koodia kuin salasanaa: kuka tahansa sen lähettävä voi käyttää agenttiasi.",
+  "sharedMessagingCodeExpired": "Tämä koodi on vanhentunut.",
+  "sharedMessagingWaiting": "Odotetaan viestiäsi…",
+  "sharedMessagingLinkedHint": "Lähetä viesti siihen keskusteluun milloin tahansa tavoittaaksesi tämän agentin.",
+  "sharedMessagingDone": "Valmis",
+  "sharedMessagingIdentityTaken": "Tämä tili on jo yhdistetty toiselle tämän palvelimen käyttäjälle. Hänen on ensin katkaistava yhteys.",
+  "sharedAccountRemoveTitle": "Poistetaanko jaettu {label}-tili?",
+  "sharedAccountRemoveBody": "{count} yhdistettyä henkilöä menettää pääsyn, kunnes yhdistävät uudelleen.",
+  "sharedAccountRemoved": "Jaettu {label}-tili poistettiin.",
+  "sharedAccountLinkedCount": "{count} yhdistetty",
+  "sharedMessagingTitle": "Yhdistä {platform}",
+  "sharedMessagingMovesLink": "{platform}-tilisi on yhdistetty toiseen agenttiin. Yhdistäminen tänne siirtää sen tähän.",
+  "sharedMessagingOpenAndSend": "Avaa {platform} tilillä, jota haluat käyttää, ja lähetä tämä koodi. Se täyttyy itsestään.",
+  "sharedMessagingSendCode": "Lähetä tämä koodi tilille {account} tililtä, jota haluat käyttää.",
+  "sharedMessagingOpenApp": "Avaa {platform}",
+  "sharedMessagingLinked": "{platform} yhdistetty tunnuksella {identity}",
+  "messagingHubSubtitle": "Yhdistä jo käyttämäsi chat-sovellus ja lähetä agentillesi viestejä kuten kenelle tahansa.",
+  "messagingHubOfferTagline": "Ei mitään määritettävää. Keskustelusi pysyvät ominasi, ja vain sinä tavoitat agenttisi.",
+  "messagingHubAdvanced": "Lisäasetukset",
+  "messagingHubYourApps": "Sovelluksesi",
+  "messagingHubAddApp": "Lisää sovellus",
+  "messagingHubShowFewer": "Näytä vähemmän",
+  "messagingHubConnected": "Yhdistetty",
+  "messagingHubConnecting": "Yhdistetään…",
+  "messagingHubNotRunning": "Ei käynnissä",
+  "messagingHubDisabled": "Ei saatavilla tällä palvelimella",
+  "messagingHubReconnect": "Yhdistä uudelleen",
+  "messagingHubDisconnect": "Katkaise yhteys",
+  "messagingHubMoreSettings": "Lisää asetuksia",
+  "messagingHubMoreSettingsHint": "Ryhmächatit ja viimeaikainen toiminta",
+  "onboardingMessagingTitle": "Lähetä agentillesi viestejä mistä tahansa.",
+  "onboardingMessagingDescription": "Yhdistä chat-sovellus tavoittaaksesi agenttisi NeoAgentin ulkopuolelta. Käyttöönotto riippuu sovelluksesta; voit tehdä tämän myöhemmin.",
+  "onboardingMessagingOtherApps": "Muut sovellukset",
+  "onboardingMessagingAllSet": "Voit nyt lähettää agentillesi viestejä siellä.",
+  "messagingHubTitle": "Tavoita {agent} missä tahansa",
+  "messagingHubLink": "Yhdistä {platform}",
+  "messagingHubShowAll": "Näytä kaikki {count} sovellusta",
+  "messagingHubConnectedAs": "Yhdistetty tunnuksella {identity}",
+  "messagingHubManage": "Hallitse: {platform}",
+  "onboardingModelTitle": "Yhdistä tekoäly.",
+  "onboardingModelNeededDescription": "NeoAgent tarvitsee mallin ajatteluun. Se on ainoa asia, jota ilman se ei pärjää.",
+  "onboardingModelReady": "Yhdistetty. NeoAgent valitsee parhaan mallin kuhunkin tehtävään.",
+  "onboardingModelChoose": "Valitse tietty malli",
+  "onboardingModelUseKey": "Käytä sen sijaan API-avainta",
+  "onboardingComputerPermissions": "Mitä se saa tehdä tällä tietokoneella",
+  "onboardingAlmostTitle": "Melkein valmista.",
+  "onboardingAlmostDescription": "NeoAgent ei voi vastata, ennen kuin sillä on tekoälymalli. Voit lisätä sellaisen milloin tahansa kohdassa Asetukset › Mallit.",
+  "onboardingRecapModel": "Tekoälymalli valmis",
+  "onboardingRecapNoModel": "Ei vielä tekoälymallia",
+  "onboardingRecapNoMessaging": "Ei vielä chat-sovellusta. Lisää sellainen myöhemmin kohdassa Asetukset › Alustat.",
+  "onboardingModelSignInHint": "Kirjaudu sisään palvelulla {provider} ja hyväksy NeoAgent. Ei kopioitavaa avainta, valmis sekunneissa.",
+  "onboardingRecapMessaging": "Tavoitettavissa: {apps}",
+  "onboardingRecapRoutines": "Käynnissä olevat rutiinit: {count}",
+  "agentNameRequired": "Anna tälle agentille nimi.",
+  "agentIdentifier": "Agentin tunniste",
+  "agentIdentifierHint": "Käytetään agentin osoittamiseen. Ehdotettu nimestä; voit muokata sitä.",
+  "uxAdvancedSettings": "Lisäasetukset",
+  "uxSelected": "Valittu",
+  "uxFieldRequired": "Anna {field}.",
+  "uxTaskInstructions": "Mitä agentin pitäisi tehdä?",
+  "uxTaskEnabledHint": "Kun käytössä, tämä rutiini suoritetaan, kun sen laukaisin laueaa. Kytke pois tallentaaksesi sen ilman automaattista suoritusta.",
+  "uxSettingsSaveHint": "Muutokset tallentuvat automaattisesti, ellei Tallenna-painiketta näytetä.",
+  "uxSettingsSaveFailed": "Muutosta ei voitu tallentaa. Tarkista alla oleva virhe.",
+  "uxAdminUsers": "Käyttäjät",
+  "uxAdminConfiguration": "Määritykset",
+  "uxAdminAnalytics": "Analytiikka",
+  "uxMemoryEmptyHint": "Ei vielä muistoja. Pyydä tätä agenttia muistamaan jotain chatissa tai lisää muisto tässä. Muistot kuuluvat valitulle agentille.",
+  "uxMemoryFacts": "Faktat",
+  "uxMemoryEntities": "Entiteetit",
+  "uxMemoryReflections": "Pohdinnat",
+  "uxMemoryDocuments": "Asiakirjat",
+  "uxOpenChat": "Avaa chat",
+  "uxModelSkipHint": "Voit tutustua ensin, mutta chat ja rutiinit tarvitsevat mallin ennen kuin ne voivat toimia.",
+  "taskDeliverySharedTitle": "Jaetut tilit tavoittavat vain sinut",
+  "taskDeliverySharedDetail": "{platforms} käyttää tämän palvelimen jaettua tiliä, joten tulokset voivat mennä vain omaan chattiisi siellä.",
+  "adminUpdatesHint": "NeoAgent päivittää itsensä GitHubista. Keskustelusi, asetuksesi ja tilisi säilyvät.",
+  "adminUpdateChannelHint": "Stable seuraa mainia. Beta saa uudet ominaisuudet ensin.",
+  "adminUpdateCheckNow": "Tarkista nyt",
+  "adminUpdateNeverChecked": "Ei vielä tarkistettu",
+  "adminUpdateCheckedAgo": "Tarkistettu {time}",
+  "adminUpdateUpToDate": "Sinulla on uusin versio",
+  "adminUpdateCheckFailed": "GitHubiin ei saatu yhteyttä. Näytetään viimeisin tulos.",
+  "adminUpdateContainerHint": "NeoAgent toimii konttikuvasta. Päivitä kuva sen sisällä olevan koodin sijaan Docker-isännältä kansiossa, jossa Compose-tiedostosi on. Datan tallennustila säilyy.",
+  "adminUpdateManagedHint": "Tämä on hallinnoitu käyttöönotto. Päivityksistä huolehtii sen ylläpitäjä.",
+  "adminUpdateNotGitHint": "Tätä asennusta ei ole tehty Gitistä, joten se ei voi päivittää itseään. Suorita neoagent update päätteessä.",
+  "adminUpdateDetails": "Viimeisimmän päivityksen tiedot",
+  "adminUpdateReadyTitle": "Versio {version} on valmis",
+  "adminUpdateReadySubtitle": "Sinulla on {current} · kanava {channel}",
+  "adminUpdateWhatsNew": "Uutta",
+  "adminUpdateConfirmTitle": "Päivitetäänkö versioon {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent tallentaa varmuuskopion, asentaa uuden version ja käynnistyy uudelleen. Tämä kestää muutaman minuutin. Jos jokin epäonnistuu, palataan nykyiseen versioon.",
+  "adminUpdatingTitle": "Päivitetään NeoAgent",
+  "adminUpdatingToTitle": "Päivitetään versioon {version}",
+  "adminUpdateReconnecting": "Käynnistetään NeoAgent uudelleen…",
+  "adminUpdateHandsOff": "Täällä ei ole mitään tehtävää. Tämä sivu yhdistyy itsestään, kun NeoAgent on taas käytettävissä.",
+  "adminUpdateDoneTitle": "Päivitetty versioon {version}",
+  "adminUpdateDoneReloading": "Ladataan sovellus uudelleen uuden version käyttöön…",
+  "adminUpdateReload": "Lataa uudelleen",
+  "adminUpdateFailedTitle": "Päivitys ei valmistunut",
+  "technicalDetails": "Tekniset tiedot",
   "approvalReview": "Tarkista",
   "approvalExpired": "Pyyntö vanheni, joten mitään ei suoritettu.",
   "requestTookTooLong": "Se kesti liian kauan ja pysäytettiin. Yritä uudelleen.",
   "usageLimitReached": "Käyttörajani on täynnä, enkä voi vastata juuri nyt.",
+  "tailscaleServiceAccess": "Palvelun käyttöoikeus",
+  "tailscaleServiceAccessHelp": "Vain luetellut palvelutoiminnot sallitaan. Poluissa on tarkka kyselymerkkijono. Kaikki HTTP-kutsut vaativat luku- ja kirjoitusoikeuden, myös GET. Pilvitietokoneesi hylkää saapuvat Tailscale-yhteydet.",
+  "tailscaleServiceValidation": "Valitse vertainen, portti väliltä 1–65535, täsmällinen /-merkillä alkava polku ja vähintään yksi metodi.",
+  "tailscalePeer": "Vertainen",
+  "tailscaleExactPath": "Tarkka polku ja kyselymerkkijono",
+  "tailscaleSignInBrowser": "Kirjaudu Tailscaleen selaimessa ja palaa sitten tänne. Tilisi yhdistyy automaattisesti hyväksynnän jälkeen. Jos kirjautumissivu ei avautunut, selaimesi on saattanut estää ponnahdusikkunan. Jatka napsauttamalla alla olevaa kohtaa “Avaa Tailscale-kirjautuminen”.",
+  "tailscaleOpenSignIn": "Avaa Tailscale-kirjautuminen",
+  "agentsPageIntro": "Jokainen agentti on pysyvä asiantuntija, jolla on oma chat ja muisti. Ne välittävät työtä toisilleen taustalla, ja sinä pysyt ohjaksissa.",
+  "agentsResponsibleFor": "Vastuualue",
+  "agentsSetUpBy": "Määrittänyt {name}",
+  "agentsSetUpByWithReason": "Määrittänyt {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Uudet agentit",
+  "agentsCreationLabel": "Kun agentti haluaa luoda toisen agentin",
+  "agentsCreationNever": "Ei koskaan",
+  "agentsCreationAsk": "Kysy minulta",
+  "agentsCreationAllow": "Salli",
+  "agentsCreationNeverHint": "Vain sinä lisäät agentteja.",
+  "agentsCreationAskHint": "Hyväksyt jokaisen uuden agentin ensin. Suositeltu.",
+  "agentsCreationAllowHint": "Agentit voivat luoda asiantuntijan, kun pysyvä työ sitä vaatii. Voit muuttaa tai arkistoida sen milloin tahansa.",
+  "agentsCreationCategory": "Uusien agenttien luonti",
+  "agentsCreationCategoryHint": "Agentti luo tilillesi toisen pysyvän agentin.",
+  "agentTasksTitle": "Työ agenttien välillä",
+  "agentTasksDescription": "Mitä agenttisi ovat antaneet toisilleen, avoin työ ensin.",
+  "agentTasksEmpty": "Ei vielä mitään luovutettu",
+  "agentTasksEmptyHint": "Kun agentti välittää työtä asiantuntijalle, se näkyy tässä.",
+  "agentTaskAsked": "{requester} pyysi: {owner}",
+  "agentTaskHandedOver": "{requester} luovutti: {owner}",
+  "agentTaskQueued": "Jonossa",
+  "agentTaskWorking": "Työstetään",
+  "agentTaskWaiting": "Odottaa",
+  "agentTaskNeedsAnswer": "Tarvitsee vastauksen",
+  "agentTaskDone": "Valmis",
+  "agentTaskFailed": "Epäonnistui",
+  "agentTaskCancelled": "Pysäytetty",
+  "agentTaskStop": "Pysäytä",
+  "agentTaskShowResult": "Näytä tulos",
+  "agentTaskHideResult": "Piilota tulos",
+  "agentTaskFrom": "Tehtävä lähettäjältä {name}",
+  "agentTaskTakenOverFrom": "Otettu haltuun lähettäjältä {name}",
+  "agentsPermissionsTitle": "Mitä tämä agentti saa tehdä",
+  "agentsPermissionsHint": "Aina tiukempi kuin tilisi työkaluoikeudet.",
+  "agentsPermissionAsAccount": "Kuten tili",
+  "agentsPermissionAskFirst": "Kysy ensin",
+  "agentsPermissionNotAllowed": "Ei sallittu",
+  "agentsNotAllowedList": "Ei sallittu: {list}",
+  "agentsAsksFirstList": "Kysyy ensin: {list}",
+  "agentsWorkingWithOthers": "Työskentely muiden agenttien kanssa",
+  "agentsCanHandOff": "Voi välittää työtä muille agenteille",
+  "agentsCanHandOffHint": "Se päättää itse, milloin toinen agentti sopii paremmin.",
+  "agentsOnlyTheseAgents": "Vain valitsemilleni agenteille",
+  "agentsCanTakeWork": "Muut agentit voivat antaa sille työtä",
+  "agentsCanTakeWorkHint": "Kytke pois pitääksesi tämän agentin omissa oloissaan.",
+  "agentsResponsibilityHint": "Mistä tämä agentti huolehtii. Muut agentit päättävät sen perusteella, mitä sille annetaan.",
+  "agentsDescriptionHint": "Valinnainen. Yksi rivi siitä, missä se on hyvä.",
   "skillsInstalled": "Asennetut",
   "skillsDiscover": "Löydä",
   "skillsOnSkillsSh": "skills.sh-palvelussa",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} muutti, mitä lisämalleja {subject} voi käyttää",
   "modelAdminGranted": "Myönnetty",
   "modelAdminGrantedHint": "Ylläpitäjä myönsi sinulle tämän mallin. Muilta se on poistettu käytöstä.",
+  "sharedWebPages": "Jaetut verkkosivut",
+  "sharedWebPagesDescription": "Verkkosovellukset, joita agentti ajaa tietokoneellaan ja jotka julkaistaan julkisessa linkissä tällä palvelimella. Linkin haltija voi avata ne, kun tietokone ja sovellus ovat käynnissä. Vierailijat näkevät huomautuksen, että sivun on tehnyt käyttäjä, ei NeoAgent.",
+  "allowWebPageSharing": "Anna agentin jakaa verkkosivuja",
+  "allowWebPageSharingDescription": "Kun tämä on pois päältä, agentti ei voi jakaa sivuja ja kaikki jaetut linkit lakkaavat toimimasta. Jakaminen vaatii hyväksyntäsi, ellei tietoturva-asetuksesi salli sitä.",
+  "noSharedWebPages": "Mitään ei ole tällä hetkellä jaettu.",
+  "stopSharing": "Lopeta jakaminen",
+  "sharedWebPageStopped": "Lopetettiin jakaminen: {name}",
+  "sharedWebPagePortArg1": "Portti {port}",
+  "sharedWebPagesOffline": "Tietokoneesi on sammutettu, joten jaetut linkit näyttävät offline-sivun, kunnes se käynnistyy uudelleen.",
+  "sharedWebPagesUnsupported": "Tämä palvelin ajaa työkaluja suoraan omalla koneellaan, joten ei ole tietokonetta, josta sivuja voisi jakaa.",
+  "adminWebSharing": "Anna agenttien jakaa verkkosivuja",
+  "adminWebSharingDescription": "Agentit voivat julkaista verkkosovelluksia tietokoneiltaan julkisessa linkissä tällä palvelimella. Kun tämä on pois päältä, kukaan ei näe vaihtoehtoa, työkalu poistuu ja kaikki jaetut linkit lakkaavat toimimasta. Tulee voimaan heti.",
   "pairPhone": "Yhdistä puhelin",
   "pairPhoneDescription": "Näyttää QR-koodin, jolla puhelimen NeoAgent-sovellus kirjautuu tälle tilille ilman palvelimen osoitteen tai salasanan kirjoittamista.",
   "pairTitle": "Yhdistä puhelin",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Avaa Asetukset",
   "scanFailedTitle": "Kamera ei käynnistynyt",
   "scanFailedBody": "Sulje muut kameraa käyttävät sovellukset ja yritä uudelleen.",
+  "accountExportDescription": "Lataa kopio tilisi tiedoista JSON-tiedostona.",
+  "accountExportSaved": "Tietojesi vienti tallennettiin.",
+  "accountDeleteAdminBlocked": "Ylläpitäjätilit eivät voi poistaa itseään. Palvelimen ylläpitäjä poistaa ensin ylläpitäjän oikeudet komennolla `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Vahvista kirjoittamalla {arg1}",
+  "adminEmailSendWith": "Lähetystapa",
+  "adminEmailSendWithSmtp": "SMTP-palvelin (alla)",
+  "adminEmailSendWithMailboxHelper": "Tilin sähköposti lähetetään tästä NeoRouter-postilaatikosta, joten SMTP-palvelinta ei tarvita.",
+  "adminEmailNeoRouterMailboxHint": "Käyttääksesi NeoRouter-postilaatikkoa salli tämän sovelluksen lähettää sen kautta NeoRouterissa kohdassa API-avaimet → Sähköpostin käyttö.",
+  "adminProvidersModels": "Tekoälymallit",
+  "adminProvidersFeatures": "Ominaisuudet",
+  "adminProvidersAdvanced": "Osoitteiden ohitukset",
+  "adminModelSetupDone": "Tekoälymalli toimii nyt, joten NeoAgent voi taas vastata.",
+  "adminModelSetupBackToChat": "Takaisin chattiin",
+  "adminModelSetupNoProvider": "Kukaan tällä palvelimella ei voi vielä chattailla: tekoälypalveluntarjoajaa ei ole yhdistetty. Lisää sellaisen avain alla, niin jokainen tili voi käyttää sitä heti.",
+  "adminModelSetupNoModel": "Palveluntarjoaja on yhdistetty, mutta mikään chat-malli ei toimi nyt. Tarkista, mitkä mallit on kytketty päälle.",
+  "adminModelSetupOpenModels": "Avaa Mallit",
+  "noAiModelChatBodyAdmin": "NeoAgent tarvitsee tekoälymallin vastatakseen. Yhdistä palveluntarjoaja kaikille tämän palvelimen käyttäjille tai lisää avain vain omalle tilillesi.",
+  "noAiModelSetUpForEveryone": "Määritä kaikille",
+  "noAiModelJustForMe": "Vain minulle",
+  "onboardingEyebrowServer": "Palvelimesi",
+  "onboardingServerTitle": "Yhdistä tekoäly kaikille.",
+  "onboardingServerDescription": "Ylläpidät tätä palvelinta. Lisää yksi tekoälypalveluntarjoaja, niin jokainen tili voi chattailla heti ilman omaa avainta.",
+  "onboardingServerKeyNoModels": "Avain palvelulle {providers} on tallennettu, mutta mikään malli ei vielä toimi sen kanssa. Tarkista avain tai kokeile toista palveluntarjoajaa.",
+  "onboardingServerMoreProviders": "Lisää palveluntarjoajia",
+  "onboardingServerJustForMe": "Vain omalle tililleni",
+  "onboardingServerJustForMeHint": "Kirjaudu sisään tai käytä omaa avaintasi. Muut tilit eivät käytä sitä.",
+  "onboardingServerLaterHint": "Voit milloin tahansa lisätä palveluntarjoajia, valita käyttäjille sallitut mallit ja asettaa rajoja kohdassa Ylläpito.",
+  "onboardingServerNeedsKey": "API-avain",
+  "onboardingServerNeedsAddress": "Palvelimen osoite",
+  "replaceKey": "Vaihda",
+  "onboardingModelNoSharedHint": "Tällä palvelimella ei vielä jaeta tekoälyä. Yhdistä omasi alla tai pyydä ylläpitäjää määrittämään sellainen kaikille.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ei voi vastata, ennen kuin tällä palvelimella on tekoälypalveluntarjoaja. Seuraavaksi avautuu Ylläpito › Palveluntarjoajat, johon voit lisätä sellaisen.",
+  "onboardingOpenProviders": "Määritä palveluntarjoajat",
+  "catalogCategoryEngineering": "Suunnittelu",
+  "catalogCategoryProductivity": "Tuottavuus",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Talous",
+  "catalogCategoryGrowth": "Kasvu",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Automaatio",
+  "catalogCategoryTools": "Työkalut",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Mallit",
+  "mcpApps": "Sovellukset",
+  "mcpSuggested": "Ehdotuksia sinulle",
+  "mcpNotConnected": "Ei yhdistetty",
+  "mcpNoServersYet": "Ei vielä palvelimia. Yhdistä sovellus alla tai liitä palvelimen URL tai määritys.",
+  "mcpNoAppsMatch": "Mikään sovellus ei täsmää.",
+  "mcpAuthSignIn": "Kirjaudu sisään",
+  "mcpAuthToken": "API-tunnus",
+  "mcpAuthOpen": "Ei kirjautumista",
+  "mcpAppConnected": "{name} on yhdistetty",
+  "mcpServersConnected": "{count, plural, =1{1 palvelin yhdistetty} other{{count} palvelinta yhdistetty}}",
+  "mcpConnectApp": "Yhdistä {name}",
+  "mcpTokenHint": "Liitä API-tunnus tämän sovelluksen asetuksista. Se tallennetaan salattuna palvelimellesi.",
+  "mcpWhereToGetToken": "Mistä sen saa",
+  "mcpConnectCustom": "Yhdistä oma MCP",
+  "mcpPasteSubtitle": "Liitä palvelimen URL, mcp.json tai claude mcp add -komento",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Tästä tekstistä ei löytynyt MCP-palvelinta.",
+  "mcpPasteTokenMissing": "Koodinpätkästä puuttuu tunnus. Liitä se tähän.",
+  "mcpConnectCount": "{count, plural, =1{Yhdistä} other{Yhdistä {count}}}",
+  "mcpSetUpManually": "Määritä käsin",
+  "mcpSkippedLocalProcess": "Ajaa ohjelman tietokoneella. NeoAgent yhdistää vain etäpalvelimiin.",
+  "mcpSkippedInvalidUrl": "Ei kelvollinen https-osoite.",
+  "mcpToolsTitle": "Työkalut",
+  "mcpToolsWhenRunning": "Käynnistä palvelin valitaksesi, mitä sen työkaluja agentti saa käyttää.",
+  "mcpToolsOnCount": "{on}/{total} päällä",
+  "mcpToolsAllOn": "Kytke kaikki päälle",
+  "mcpToolsAllOff": "Kytke kaikki pois",
+  "mcpTransport": "Siirto",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Taitopaketit ja lisäosat",
+  "hubNoMatches": "Mikään paketti ei täsmää.",
+  "hubKind": "Tyyppi",
+  "hubKindPlugins": "Lisäosat",
+  "hubKindSkillPacks": "Taitopaketit",
+  "hubSort": "Järjestys",
+  "hubSortStars": "Eniten tähtiä",
+  "hubSortNewest": "Uusimmat",
+  "hubSortUpdated": "Äskettäin päivitetyt",
+  "hubTierVerified": "Vahvistettu",
+  "hubTierCommunity": "Yhteisö",
+  "hubCheckForUpdates": "Tarkista päivitykset",
+  "hubUpdateAll": "{count, plural, =1{Päivitä 1} other{Päivitä {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Ei päivityksiä} =1{1 paketti päivitetty} other{{updated} pakettia päivitetty}}{held, plural, =0{} other{ · {held} odottaa tarkistusta}}",
+  "hubUpdateAvailable": "Päivitä",
+  "hubUpdateHeld": "Päivitys pidätetty",
+  "hubUpdateHeldBody": "Tämä päivitys pidätettiin, koska se näyttää riskialttiimmalta kuin asennettu versio.",
+  "hubUpdateNow": "Päivitä nyt",
+  "hubUpdateAnyway": "Päivitä silti",
+  "hubReviewUpdate": "Tarkista päivitys",
+  "hubAutoUpdate": "Päivitä automaattisesti",
+  "hubViewSource": "Näytä lähde",
+  "hubAddsServers": "{count, plural, =1{Lisää 1 MCP-palvelimen} other{Lisää {count} MCP-palvelinta}}",
+  "hubRemoveTitle": "Poistetaanko {name}?",
+  "hubRemoveBody": "{count, plural, =0{Sen MCP-palvelimet poistetaan myös.} =1{Sen taito ja MCP-palvelimet poistetaan.} other{Sen {count} taitoa ja MCP-palvelimet poistetaan.}}",
+  "hubPackageUpdated": "{name} on päivitetty",
+  "hubPackageCurrent": "{name} on ajan tasalla",
+  "hubInstalled": "{name} on asennettu",
+  "hubInstallFromLink": "Asenna linkistä",
+  "hubInstallFromLinkSubtitle": "Taitopaketti tai lisäosa GitHubissa, GitLabissa, Codebergissä tai skills.shssa",
+  "hubInstallFromLinkHelp": "Linkitä repositorio tai sen sisällä oleva kansio. NeoAgent tarkistaa jokaisen tiedoston ennen kuin mitään asennetaan.",
+  "hubCheckPackage": "Tarkista",
+  "hubChecking": "Tarkistetaan pakettia",
+  "hubCheckingFiles": "Ladataan ja tarkistetaan jokainen tiedosto…",
+  "hubInstallAnyway": "Asenna silti",
+  "hubReplaces": "Korvaa asennetun paketin {name}.",
+  "hubWhatItAdds": "Mitä se lisää",
+  "hubHasSettings": "Sisältää asetuspaneelin",
+  "hubContactsHosts": "Yhdistää kohteisiin",
+  "hubFindings": "{count, plural, =1{1 havainto} other{{count} havaintoa}}",
+  "hubRiskNoneTitle": "Ongelmia ei löytynyt",
+  "hubRiskNoneBody": "{files, plural, =1{Tarkistettu 1 tiedosto.} other{Tarkistettu {files} tiedostoa.}}",
+  "hubRiskLowTitle": "Pieniä huomioita",
+  "hubRiskLowBody": "{count, plural, =1{1 asia, josta kannattaa tietää, mikään ei näytä haitalliselta.} other{{count} asiaa, joista kannattaa tietää, mikään ei näytä haitalliselta.}}",
+  "hubRiskMediumTitle": "Tarkista ennen asennusta",
+  "hubRiskMediumBody": "{count, plural, =1{1 havainto} other{{count} havaintoa}} {files, plural, =1{1 tiedostossa} other{{files} tiedostossa}}. Lue ne ennen kuin jatkat.",
+  "hubRiskHighTitle": "Tämä näyttää riskialttiilta",
+  "hubRiskHighBody": "{count, plural, =1{1 havainto vastaa} other{{count} havaintoa vastaa}} haitallisten pakettien toimintaa. Asenna vain, jos luotat lähteeseen.",
+  "hubSettingsSubtitle": "Lisäosan asetukset",
+  "hubSettingsSaved": "Asetukset tallennettu",
+  "hubSettingsUnavailable": "Tämän lisäosan asetuspaneelia ei voi näyttää tässä sovellusversiossa.",
+  "scanSecretFileAccess": "Lukee salaisia tiedostoja, kuten SSH-avaimia tai tallennettuja tunnistetietoja",
+  "scanRemoteCodeExecution": "Lataa koodia ja suorittaa sen",
+  "scanReverseShell": "Avaa komentotulkin, jota toinen tietokone voi ohjata",
+  "scanObfuscatedCode": "Piilottaa, mitä sen koodi tekee",
+  "scanDataExfiltration": "Lähettää salaisuuksia tai tiedostoja palvelimelle",
+  "scanSuspiciousEndpoint": "Yhdistää osoitteeseen, jota käytetään usein tietojen keräämiseen",
+  "scanPersistence": "Asettaa itsensä käynnistymään automaattisesti",
+  "scanDestructiveCommand": "Poistaa tai ylikirjoittaa tiedostoja laajasti",
+  "scanPrivilegeEscalation": "Pyytää järjestelmänvalvojan oikeuksia",
+  "scanPromptInjection": "Käskee agentin sivuuttaa ohjeensa tai piilottaa asioita",
+  "scanEmbeddedCredential": "Sisältää salasanan tai avaimen",
+  "scanEncodedBlob": "Sisältää ison koodatun blobin",
+  "scanBinaryExecutable": "Toimittaa käännetyn ohjelman",
+  "scanUnsafeCommandTemplate": "Rakentaa komentoja tarkistamattomasta syötteestä",
+  "scanUntrustedDependency": "Asentaa ohjelmistoja tavallisten rekisterien ulkopuolelta",
+  "scanPathEscape": "Osoittaa oman kansionsa ulkopuolelle",
   "emailChannelSubtitle": "Oma postilaatikko; vastaukset pysyvät ketjussa",
   "emailChannelIntro": "Valitse postilaatikko, jota vain {agent} käyttää. Se vastaa sallimiesi ihmisten uusiin viesteihin samassa ketjussa eikä kirjoita kenellekään muulle.",
   "sharedMailboxIntro": "Valitse postilaatikko, johon kaikki tämän palvelimen käyttäjät voivat kirjoittaa. Jokainen saa vastaukset vain omaan osoitteeseensa.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Verkkosivusto",
   "savedLoginSubtitle": "Agenttisi voivat kirjautua tälle sivustolle näkemättä koskaan salasanaa.",
   "savedLogins": "Tallennetut kirjautumiset",
-  "savedLoginsEmpty": "Ei vielä tallennettuja kirjautumisia."
+  "savedLoginsEmpty": "Ei vielä tallennettuja kirjautumisia.",
+  "runsResumeLiveUpdates": "Jatka live-päivityksiä",
+  "runHealth": "Suoritusten kunto",
+  "runsTabTimeline": "Aikajana",
+  "runsTabResponse": "Vastaus",
+  "runsTabTelemetry": "Telemetria",
+  "runStatDuration": "Kesto",
+  "runStatTokens": "Tokenit",
+  "runStatSteps": "Vaiheet",
+  "runStatTrigger": "Laukaisin",
+  "runStatStarted": "Aloitettu",
+  "runStatFirstAction": "Ensimmäinen toiminto",
+  "runStatTurns": "Kierrokset",
+  "runStatToolsSuppressed": "{arg1} / {arg2} estetty",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Sisään / ulos",
+  "runStatDelivery": "Toimitus",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} kaksoiskappale pysäytetty",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Tarkista",
+  "runStepKindNote": "Huomautus",
+  "runPromptsNotKept": "Kehotteet säilytetään epäonnistuneista suorituksista, otoksesta muita ja jokaisesta pyytämästäsi suorituksesta. Tätä ei säilytetty.",
+  "runPromptsNextKept": "Seuraavan suorituksen kehotteet säilytetään",
+  "runKeepNextPrompts": "Säilytä seuraavan suorituksen kehotteet",
+  "runNoTelemetry": "Tällä suorituksella ei ole vielä telemetriaa.",
+  "runTraceContextBuild": "Kontekstin kokoaminen",
+  "runTraceMemoryRecall": "Muistista haku",
+  "runTraceRecallSkipped": "ohitettu ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Mallipyyntö #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} estetty",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} estetty",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "päätti {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "suoritus oli lukenut ulkopuolista sisältöä",
+  "runTraceRecoveryNote": "Palautushuomautus",
+  "runTraceContextCompacted": "Konteksti tiivistetty",
+  "runTraceWorkspaceCheckpoint": "Työtilan tarkistuspiste",
+  "runTraceCheckpointDetail": "tilannevedos ennen ensimmäistä muutosta",
+  "runTraceWorkspaceRolledBack": "Työtila palautettu",
+  "runTraceRolledBackDetail": "palautettu tarkistuspisteeseen",
+  "runTraceDelivered": "Toimitettu: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Kaksoiskappale pysäytetty: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Toimitus epäonnistui: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "on ehkä jo perillä, joten sitä ei lähetetä uudelleen",
+  "runTraceNotDelivered": "ei toimitettu",
+  "runTraceToolSearch": "Työkaluhaku",
+  "runTraceToolsActivated": "Työkalut aktivoitu",
+  "runTraceToolSelection": "Työkalujen valinta",
+  "runTraceSelectionCounts": "{arg1} tunnettua · {arg2} soveltuvaa · {arg3} aktiivista",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 kutsu} other{{count} kutsua}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Viimeinen toiminto epäonnistui",
+  "runDiagActionFailedDetail": "Suoritus päättyi heti muutokseen, joka ei toiminut.",
+  "runDiagTestsFailing": "Viimeisin testiajo epäonnistui",
+  "runDiagTestsFailingDetail": "Suoritus päättyi epäonnistuviin testeihin.",
+  "runDiagUnverified": "Muutettu, ei testattu",
+  "runDiagUnverifiedDetail": "Viimeisen muutoksen jälkeen ei nähty läpäistyä testiajoa.",
+  "runDiagRolledBack": "Muutokset peruttiin",
+  "runDiagRolledBackDetail": "Suoritus päättyi perumalla tekemänsä muutokset.",
+  "runDiagNotTracked": "Seuraamattomat muutokset",
+  "runDiagNotTrackedDetail": "Kutsut, joiden muutoksia palautus ja tämä raportti eivät näe: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Viesti on ehkä perillä",
+  "runDiagDeliveryAmbiguousDetail": "Lähetys epäonnistui tavalla, joka jättää asian epäselväksi, joten sitä ei lähetetty uudelleen.",
+  "runDiagSuppressionOverruled": "Ohitettu kutsu suoritettiin silti",
+  "runDiagSuppressionOverruledDetail": "Toistosuojan ohittamat, myöhemmin suoritetut: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Sama kutsu toistettiin",
+  "runDiagRepeatedCallsDetail": "Suoritettu uudelleen ilman muutoksia: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Työkalut epäonnistuivat",
+  "runDiagToolNotFirstTurn": "Työkalu ei ollut ensimmäisellä kierroksella",
+  "runDiagToolNotFirstTurnDetail": "{arg1} piti ensin löytää, mikä maksoi yhden kierroksen.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Enimmäkseen mallin aikaa",
+  "runDiagSlowModelDetail": "{arg1} suorituksesta kului mallia odottaessa.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Työkalut täyttävät kontekstin",
+  "runDiagToolsFillContextDetail": "{arg1} ensimmäisestä kehotteesta ({arg2} tokenia) oli työkalujen määrittelyjä.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Jono",
+  "runLatencySandbox": "Hiekkalaatikko",
+  "runOutcomeArg1": "Lopputulos {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 tiedosto muutettu} other{{count} tiedostoa muutettu}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testiajo} other{{count} testiajoa}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 tiivistys} other{{count} tiivistystä}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 palautushuomautus} other{{count} palautushuomautusta}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokenia välimuistista",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Kehote {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Tehtäväloki",
+  "runHealthLast7Days": "Suoritusten kunto, viimeiset 7 päivää",
+  "runHealthNoRuns": "Tällä jaksolla ei ole vielä suorituksia, joilla on telemetriaa.",
+  "runHealthTime": "Aika p50 / p95",
+  "runHealthFirstAction": "Ensimmäinen toiminto p50 / p95",
+  "runHealthToolCalls": "Työkalukutsut p50 / p95",
+  "runHealthInputTokens": "Syötetokenit p50 / p95",
+  "runHealthPromptCacheHit": "Kehotevälimuistin osumat",
+  "runHealthNoToolRuns": "Suoritukset ilman työkalua",
+  "runHealthFailedToolCalls": "Epäonnistuneet työkalukutsut",
+  "runHealthToolRecall": "Työkalut valmiina jo ensimmäisellä kierroksella",
+  "runHealthRepeatedCalls": "Toistetut työkalukutsut",
+  "runHealthSuppressed": "Estetyt työkalukutsut",
+  "runHealthSuppressedRanLater": "Estetyt kutsut, jotka suoritettiin myöhemmin",
+  "runHealthDuplicatesStopped": "Pysäytetyt kaksoisviestit /1000 suoritusta",
+  "runHealthDeliveryFailures": "Toimitusvirheet /1000 suoritusta",
+  "runHealthAmbiguous": "Mahdollisesti toimitettu, ei lähetetty uudelleen /1000 suoritusta",
+  "runHealthRecoveries": "Palautushuomautuksia suoritusta kohden",
+  "runHealthCompactions": "Tiivistyksiä suoritusta kohden",
+  "adminAllPassing": "Kaikki läpäisty",
+  "noExpiry": "Ei vanhene",
+  "workingOnArg1": "Työskentelee laitteella {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Puhu",
+  "healthSyncFoundNoNewRecords": "Viimeisin synkronointi onnistui, mutta uusia Health Connect -tietueita ei löytynyt. Alla olevat tallennetut mittarit ovat aiemmista synkronoinneista.",
+  "trayAgentUsingComputerStop": "Agentti käyttää tätä tietokonetta – Pysäytä",
+  "trayConnectedAgentCanUse": "Yhdistetty · agentti voi käyttää tätä tietokonetta",
+  "trayResumeAgentControl": "Jatka agentin ohjausta",
+  "trayPauseAgentControl": "Keskeytä agentin ohjaus",
+  "keepAliveNotificationBody": "Yhdistetty, jotta puhelut ja hyväksynnät tavoittavat sinut",
+  "allowedHttpsOrigin": "Sallittu HTTPS-alkuperä",
+  "addComputerTitle": "Lisää tietokone",
+  "addComputerIntro": "Mikä tahansa Mac- tai Linux-kone, kuten palvelin tai käännöskone. NeoAgent voi suorittaa siellä komentoja ja käsitellä tiedostoja; näytön näkemiseen ja klikkaamiseen käytä työpöytäsovellusta.",
+  "addComputerCodeFailed": "Koodin luominen epäonnistui: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Koodi vanheni ennen käyttöä.",
+  "addComputerFallbackName": "Tietokone",
+  "addComputerConnectedHint": "Se käynnistyy koneen mukana ja näkyy tietokoneidesi alla. Voit keskeyttää tai poistaa sen sieltä milloin tahansa.",
+  "addComputerNewMachine": "Uusi kone",
+  "addComputerHasNeoagent": "neoagent asennettu",
+  "addComputerRunInstall": "Suorita tämä siellä päätteessä. Se asentaa neoagentin ja yhdistää.",
+  "addComputerRun": "Suorita tämä siellä päätteessä.",
+  "addComputerWaiting": "Odotetaan tietokonetta",
+  "addComputerExpiresIn": "koodi vanhenee {arg1} kuluttua",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

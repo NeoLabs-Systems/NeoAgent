@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Żomm NeoAgent jaħdem?",
   "keepRunning": "Kompli għaddej",
   "keepTaskRunning": "Żomm il-kompitu għaddej",
+  "saveForNextTime": "Aħżen għall-ġejjieni",
+  "resumeTask": "Kompli l-kompitu",
   "keepTheVaultAvailable": "Żomm il-kaxxa-forti disponibbli",
   "keepThisLauncherUpToDate": "Żomm dan il-lanċjar aġġornat.",
   "keepThisPanelOpenUntilThe": "Żomm dan il-pannell miftuħ sakemm il-pjattaforma tikkonferma l-konnessjoni.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Mhux meħtieġ",
   "notNeededEnough": "Mhux meħtieġ biżżejjed",
   "notNow": "Mhux issa",
+  "dontAskAgain": "Tistaqsix aktar",
   "notNow2": "Mhux Issa",
   "notSet": "Mhux issettjat",
   "notSetUp": "Mhux imwaqqaf",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Avvenimenti minn 30 jum ilu sa 90 jum ’il quddiem",
   "phoneSyncContacts": "Kuntatti",
   "phoneSyncContactsHint": "Ismijiet, indirizzi tal-email u numri tat-telefon",
+  "phoneAlarmTrigger": "Alarm tat-telefon",
+  "phoneAlarmTriggerHint": "Jaħdem meta jasal iż-żmien tal-alarm kondiviż li jmiss ta' Android, fi żmien madwar minuta. Il-bidliet jaslu fis-server meta t-telefon jissinkronizza.",
   "phoneSyncOtherAgent": "Dan it-telefon qed jaqsam ma’ aġent ieħor. Jekk taqsam hawn jgħaddi għal dan l-aġent.",
   "phoneSyncDenied": "NeoAgent għad m’għandux aċċess. Ippermettih fis-Settings u erġa’ lura.",
   "openPhoneSettings": "Iftaħ is-Settings",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "L-ebda fornitur tal-vuċi diretta mhu mwaqqaf. Żid ċavetta ta' OpenAI jew Google AI, jew qabbad NeoRouter, taħt Mudelli → Ġib iċ-ċavetta tiegħek.",
   "voiceSttAutoNeoRouter": "Awtomatiku (NeoRouter jagħżel il-mudell)",
   "voiceNotOffered": "M'għadux offrut, agħżel ieħor",
+  "agentImport": "Ġib aġent ieħor",
+  "agentImportDescription": "Jikkopja OpenClaw jew Hermes Agent mill-kompjuter tas-server (~/.openclaw u ~/.hermes) fil-kont tiegħek. Xejn ma jitneħħa hemm, u jekk timporta darbtejn xejn ma jidduplika.",
+  "agentImportNoneFound": "Ma nstab l-ebda OpenClaw jew Hermes Agent f'~/.openclaw jew ~/.hermes fuq il-kompjuter tas-server.",
+  "agentImportWhatComes": "X'se jiġi trasferit",
+  "agentImportAgentsAlways": "L-aġenti u l-personalità tagħhom dejjem jiġu trasferiti; kull ħaġa oħra tkun marbuta magħhom.",
+  "agentImportPartKeys": "Ċwievet u fornituri tal-AI",
+  "agentImportPartMemories": "Memorji u noti",
+  "agentImportPartSkills": "Ħiliet",
+  "agentImportPartModel": "Mudell awtomatiku",
+  "agentImportPartTasks": "Rutini",
+  "agentImportPartMcp": "Servers MCP",
+  "agentImportPartChannels": "Applikazzjonijiet tal-chat",
+  "agentImportCountAgents": "{count, plural, one{{count} aġent} few{{count} aġenti} many{{count} aġent} other{{count} aġent}}",
+  "agentImportCountKeys": "{count, plural, one{{count} konnessjoni} few{{count} konnessjonijiet} many{{count} konnessjoni} other{{count} konnessjoni}}",
+  "agentImportCountMemories": "{count, plural, one{{count} memorja} few{{count} memorji} many{{count} memorja} other{{count} memorja}}",
+  "agentImportCountDays": "{count, plural, one{{count} jum ta' noti} few{{count} ijiem ta' noti} many{{count} jum ta' noti} other{{count} jum ta' noti}}",
+  "agentImportCountSkills": "{count, plural, one{{count} ħila} few{{count} ħiliet} many{{count} ħila} other{{count} ħila}}",
+  "agentImportCountTasks": "{count, plural, one{{count} rutina} few{{count} rutini} many{{count} rutina} other{{count} rutina}}",
+  "agentImportCountMcp": "{count, plural, one{{count} server MCP} few{{count} servers MCP} many{{count} server MCP} other{{count} server MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, one{{count} ħaġa teħtieġ idejn wara} few{{count} affarijiet jeħtieġu idejn wara} many{{count} ħaġa jeħtieġu idejn wara} other{{count} ħaġa jeħtieġu idejn wara}}",
+  "agentImportFinish": "Ħalli lil NeoAgent jispiċċa jidħol",
+  "agentImportFinishHint": "Wara r-restart, l-aġent tiegħek jadatta l-ħiliet importati għall-għodod tiegħu u jibni mill-ġdid dak li l-importatur ħalla warajh. Jeħtieġ AI konness.",
+  "agentImportRun": "Ġibu",
+  "agentImportRunning": "Qed jinġieb…",
+  "agentImportMovedIn": "Daħal",
+  "agentImportAlreadyMovedIn": "Kollox kien diġà f'NeoAgent.",
+  "agentImportAlreadyThere": "{count} diġà f'NeoAgent, tħallew kif kienu",
+  "agentImportNeedsHand": "Jeħtieġ għajnuna",
+  "agentImportMore": "…u {count} oħra fir-rapport.",
+  "agentImportReport": "Rapport sħiħ: {path}",
+  "agentImportFinishQueued": "\"{name}\" tqiegħed fil-kju. Jibda żewġ minuti wara li NeoAgent jerġa' jibda, u tirċievi messaġġ meta jitlesta.",
+  "agentImportRestartNeeded": "Erġa' ibda NeoAgent biex jitgħabba dak kollu li daħal.",
+  "agentImportRestarted": "NeoAgent reġa' beda u tella' kollox.",
+  "adminTabMessaging": "Messaġġi",
+  "auditMessagingConfigured": "{actor} biddel il-kont kondiviż ta' {platform}",
+  "auditMessagingRemoved": "{actor} neħħa l-kont kondiviż ta' {platform}",
+  "auditMessagingLinked": "{subject} intrabat mal-kont kondiviż ta' {platform}",
+  "auditMessagingUnlinked": "{subject} tneħħa mill-kont kondiviż ta' {platform}",
+  "auditMessagingConflict": "{subject} ipprova jorbot identità ta' {platform} li diġà hi marbuta ma' xi ħadd ieħor",
+  "sharedAccountsTitle": "Kontijiet kondiviżi",
+  "sharedAccountsIntro": "Bot jew numru wieħed għal kulħadd fuq dan is-server. In-nies jorbtu lilhom infushom taħt Settings › Pjattaformi. Aqbeż dan jekk int biss qed tuża dan is-server.",
+  "sharedAccountTelegramPitch": "Bot wieħed li kull utent ta' dan is-server jista' jorbot miegħu",
+  "sharedAccountWhatsappPitch": "Numru wieħed li kull utent ta' dan is-server jista' jibgħat messaġġ lilu",
+  "sharedAccountStatusLive": "Joperaw",
+  "sharedAccountStatusStarting": "Qed jikkonnettja",
+  "sharedAccountStatusFailed": "Jeħtieġ attenzjoni",
+  "sharedAccountStatusOff": "Mitfi",
+  "sharedAccountStatusNotSetUp": "Mhux issettjat",
+  "sharedAccountTelegramStepBot": "Oħloq bot b'@BotFather u kopja t-token tiegħu.",
+  "sharedAccountTelegramStepToken": "Waħħal it-token hawn.",
+  "sharedAccountBotToken": "Token tal-bot",
+  "sharedAccountTokenMissing": "Waħħal it-token tal-bot l-ewwel.",
+  "sharedAccountShowToken": "Uri t-token",
+  "sharedAccountHideToken": "Aħbi t-token",
+  "sharedAccountConnect": "Ikkonnettja",
+  "sharedAccountTurnOn": "Ixgħel",
+  "sharedAccountTurnOff": "Itfi",
+  "sharedAccountReconnect": "Ikkonnettja mill-ġdid",
+  "sharedAccountReplaceToken": "Ibdel it-token",
+  "sharedAccountRemove": "Neħħi",
+  "sharedAccountMore": "Aktar",
+  "sharedAccountRetry": "Ipprova mill-ġdid",
+  "sharedAccountShowQr": "Uri l-kodiċi QR",
+  "sharedAccountWhatsappWarning": "Uża numru li tista' tagħmel mingħajru. WhatsApp jista' jibblokka numri awtomatizzati, u kulħadd fuq dan il-kont jitlef l-aċċess.",
+  "sharedAccountScanStepOpen": "Iftaħ WhatsApp fuq it-telefon bin-numru kondiviż.",
+  "sharedAccountScanStepDevices": "Mur fi Apparati marbuta u ikklikkja Orbot apparat.",
+  "sharedAccountScanStepPoint": "Immira l-kamera lejn dan il-kodiċi.",
+  "sharedAccountTelegramFailed": "Telegram caħad dan it-token. Kopjah mill-ġdid minn @BotFather u waħħlu hawn taħt.",
+  "sharedAccountWhatsappFailed": "WhatsApp temm din is-sessjoni, għalhekk in-nies marbuta ma jistgħux jużawha. Skennja kodiċi ġdid biex terġa' ddaħħalha.",
+  "sharedAccountAvailable": "Offri lill-utenti",
+  "sharedAccountAvailableHint": "Meta mitfi, il-kont jinħeba u ma jweġibx lil ħadd. Ir-rabtiet jinżammu.",
+  "sharedAccountAllowPersonal": "Ħalli kontijiet personali",
+  "sharedAccountAllowPersonalHint": "Meta mitfi, in-nies ma jistgħux jorbtu l-kont tagħhom hawnhekk. Il-konnessjonijiet eżistenti u l-amministraturi ma jiġux affettwati.",
+  "adminMessagingSearchKeywords": "kondiviż istanza telegram whatsapp bot numru rabta utenti",
+  "sharedMessagingBadge": "Kont kondiviż",
+  "sharedMessagingUseShared": "Uża l-kont kondiviż",
+  "sharedMessagingUseOwn": "Uża l-kont tiegħi",
+  "sharedMessagingUseOwnHint": "Ikkonnettja l-bot jew in-numru tiegħek stess u mexxih int.",
+  "sharedMessagingNewCode": "Ikseb kodiċi ġdid",
+  "sharedMessagingCopyCode": "Ikkopja l-kodiċi",
+  "sharedMessagingCopied": "Ikkupjat",
+  "sharedMessagingScanHint": "Skennja bit-telefon biex tiftaħ iċ-chat hemmhekk",
+  "sharedMessagingCodeNote": "Ittratta dan il-kodiċi bħal password: min jibgħatu jista' juża l-aġent tiegħek.",
+  "sharedMessagingCodeExpired": "Dan il-kodiċi skada.",
+  "sharedMessagingWaiting": "Qed nistenna l-messaġġ tiegħek…",
+  "sharedMessagingLinkedHint": "Ibgħat messaġġ lil dak iċ-chat meta trid biex tilħaq dan l-aġent.",
+  "sharedMessagingDone": "Lest",
+  "sharedMessagingIdentityTaken": "Dak il-kont diġà hu marbut ma' xi ħadd ieħor fuq dan is-server. Irid jiskonnettjah l-ewwel.",
+  "sharedAccountRemoveTitle": "Neħħi l-kont kondiviż ta' {label}?",
+  "sharedAccountRemoveBody": "{count} persuni marbuta se jitilfu l-aċċess sakemm jerġgħu jikkonnettjaw.",
+  "sharedAccountRemoved": "Il-kont kondiviż ta' {label} tneħħa.",
+  "sharedAccountLinkedCount": "{count} marbuta",
+  "sharedMessagingTitle": "Ikkonnettja {platform}",
+  "sharedMessagingMovesLink": "{platform} tiegħek hu marbut ma' aġent ieħor. Meta torbot hawnhekk, jinqaleb għal dan.",
+  "sharedMessagingOpenAndSend": "Iftaħ {platform} fuq il-kont li trid tuża u ibgħat dan il-kodiċi. Jimtela waħdu.",
+  "sharedMessagingSendCode": "Ibgħat dan il-kodiċi lil {account} mill-kont li trid tuża.",
+  "sharedMessagingOpenApp": "Iftaħ {platform}",
+  "sharedMessagingLinked": "{platform} marbut bħala {identity}",
+  "messagingHubSubtitle": "Orbot l-applikazzjoni tal-chat li diġà tuża, imbagħad ibgħat messaġġi lill-aġent tiegħek bħal ma tagħmel ma' kulħadd.",
+  "messagingHubOfferTagline": "Xejn x'tissettja. Iċ-chats tiegħek jibqgħu tiegħek, u int biss tilħaq l-aġent tiegħek.",
+  "messagingHubAdvanced": "Avvanzat",
+  "messagingHubYourApps": "L-applikazzjonijiet tiegħek",
+  "messagingHubAddApp": "Żid applikazzjoni",
+  "messagingHubShowFewer": "Uri anqas",
+  "messagingHubConnected": "Konness",
+  "messagingHubConnecting": "Qed jikkonnettja…",
+  "messagingHubNotRunning": "Ma jaħdimx",
+  "messagingHubDisabled": "Mhux disponibbli fuq dan is-server",
+  "messagingHubReconnect": "Ikkonnettja mill-ġdid",
+  "messagingHubDisconnect": "Skonnettja",
+  "messagingHubMoreSettings": "Aktar settings",
+  "messagingHubMoreSettingsHint": "Chats tal-gruppi u attività reċenti",
+  "onboardingMessagingTitle": "Ibgħat messaġġ lill-aġent tiegħek minn kullimkien.",
+  "onboardingMessagingDescription": "Ikkonnettja applikazzjoni tal-chat biex tilħaq l-aġent tiegħek barra minn NeoAgent. Is-setup jiddependi mill-applikazzjoni; tista' tagħmlu aktar tard.",
+  "onboardingMessagingOtherApps": "Applikazzjonijiet oħra",
+  "onboardingMessagingAllSet": "Issa tista' tibgħat messaġġ lill-aġent tiegħek hemmhekk.",
+  "messagingHubTitle": "Lħaq {agent} kullimkien",
+  "messagingHubLink": "Orbot {platform}",
+  "messagingHubShowAll": "Uri l-{count} applikazzjonijiet kollha",
+  "messagingHubConnectedAs": "Konness bħala {identity}",
+  "messagingHubManage": "Immaniġġja {platform}",
+  "onboardingModelTitle": "Ikkonnettja AI.",
+  "onboardingModelNeededDescription": "NeoAgent jeħtieġ mudell biex jaħseb. Dan hu l-unika ħaġa li ma jistax jagħmel mingħajrha.",
+  "onboardingModelReady": "Konness. NeoAgent jagħżel l-aħjar mudell għal kull kompitu.",
+  "onboardingModelChoose": "Agħżel mudell speċifiku",
+  "onboardingModelUseKey": "Uża ċavetta API minflok",
+  "onboardingComputerPermissions": "X'jista' jagħmel fuq dan il-kompjuter",
+  "onboardingAlmostTitle": "Kważi lesti.",
+  "onboardingAlmostDescription": "NeoAgent ma jistax iwieġeb sakemm ma jkollux mudell tal-AI. Tista' żżid wieħed meta trid taħt Settings › Mudelli.",
+  "onboardingRecapModel": "Mudell tal-AI lest",
+  "onboardingRecapNoModel": "Għad m'hemm l-ebda mudell tal-AI",
+  "onboardingRecapNoMessaging": "Għad m'hemm l-ebda applikazzjoni tal-chat. Żid waħda aktar tard taħt Settings › Pjattaformi.",
+  "onboardingModelSignInHint": "Idħol ma' {provider} u approva NeoAgent. M'hemm l-ebda ċavetta x'tikkopja, lest fi ftit sekondi.",
+  "onboardingRecapMessaging": "Jintlaħaq fuq {apps}",
+  "onboardingRecapRoutines": "Rutini li qed jaħdmu: {count}",
+  "agentNameRequired": "Daħħal isem għal dan l-aġent.",
+  "agentIdentifier": "Identifikatur tal-aġent",
+  "agentIdentifierHint": "Jintuża biex tindirizza dan l-aġent. Issuġġerit mill-isem; tista' teditjah.",
+  "uxAdvancedSettings": "Settings avvanzati",
+  "uxSelected": "Magħżul",
+  "uxFieldRequired": "Daħħal {field}.",
+  "uxTaskInstructions": "X'għandu jagħmel l-aġent?",
+  "uxTaskEnabledHint": "Meta mixgħul, din ir-rutina taħdem meta jiġi attivat it-trigger tagħha. Itfih biex tiffrankaha mingħajr ma taħdem awtomatikament.",
+  "uxSettingsSaveHint": "Il-bidliet jiġu ffrankati awtomatikament sakemm ma jidhirx buttuna Ħlief.",
+  "uxSettingsSaveFailed": "Bidla ma setgħetx tiġi ffrankata. Iċċekkja l-iżball hawn taħt.",
+  "uxAdminUsers": "Utenti",
+  "uxAdminConfiguration": "Konfigurazzjoni",
+  "uxAdminAnalytics": "Analitika",
+  "uxMemoryEmptyHint": "Għad m'hemm l-ebda memorji. Itlob lil dan l-aġent jiftakar xi ħaġa fiċ-chat, jew żid memorja hawn. Il-memorji jappartjenu lill-aġent magħżul.",
+  "uxMemoryFacts": "Fatti",
+  "uxMemoryEntities": "Entitajiet",
+  "uxMemoryReflections": "Riflessjonijiet",
+  "uxMemoryDocuments": "Dokumenti",
+  "uxOpenChat": "Iftaħ iċ-chat",
+  "uxModelSkipHint": "Tista' tesplora l-ewwel, imma ċ-chat u r-rutini jeħtieġu mudell qabel ma jkunu jistgħu jaħdmu.",
+  "taskDeliverySharedTitle": "Il-kontijiet kondiviżi jilħquk int biss",
+  "taskDeliverySharedDetail": "{platforms} juża l-kont kondiviż ta' dan is-server, għalhekk ir-riżultati jistgħu jintbagħtu biss liċ-chat personali tiegħek hemmhekk.",
+  "adminUpdatesHint": "NeoAgent jaġġorna lilu nnifsu minn GitHub. Iċ-chats, is-settings u l-kontijiet tiegħek jinżammu.",
+  "adminUpdateChannelHint": "Stabbli jsegwi main. Beta jirċievi l-karatteristiċi ġodda l-ewwel.",
+  "adminUpdateCheckNow": "Iċċekkja issa",
+  "adminUpdateNeverChecked": "Għad ma ġiex iċċekkjat",
+  "adminUpdateCheckedAgo": "Iċċekkjat {time}",
+  "adminUpdateUpToDate": "Għandek l-aħħar verżjoni",
+  "adminUpdateCheckFailed": "Ma stajniex naslu f'GitHub. Qed nuru l-aħħar riżultat.",
+  "adminUpdateContainerHint": "NeoAgent jaħdem minn immaġni ta' container. Aġġorna l-immaġni minflok il-kodiċi ġo fiha, mill-host ta' Docker fil-folder bil-fajl Compose tiegħek. Il-volum tad-data jinżamm.",
+  "adminUpdateManagedHint": "Din hi implimentazzjoni mmaniġġjata. L-aġġornamenti jiġu mmaniġġjati minn min imexxiha.",
+  "adminUpdateNotGitHint": "Din l-installazzjoni ma ġietx minn Git, għalhekk ma tistax taġġorna lilha nnifisha. Mexxi neoagent update f'terminal.",
+  "adminUpdateDetails": "Dettalji tal-aħħar aġġornament",
+  "adminUpdateReadyTitle": "Il-verżjoni {version} lesta",
+  "adminUpdateReadySubtitle": "Għandek {current} · kanal {channel}",
+  "adminUpdateWhatsNew": "X'hemm ġdid",
+  "adminUpdateConfirmTitle": "Aġġorna għal {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent jiffranka backup, jinstalla l-verżjoni l-ġdida u jerġa' jibda. Dan jieħu ftit minuti. Jekk jopera ħażin xi ħaġa, jerġa' lura għall-verżjoni attwali.",
+  "adminUpdatingTitle": "Qed jiġi aġġornat NeoAgent",
+  "adminUpdatingToTitle": "Qed jiġi aġġornat għal {version}",
+  "adminUpdateReconnecting": "Qed jerġa' jibda NeoAgent…",
+  "adminUpdateHandsOff": "M'hemm xejn x'tagħmel hawn. Din il-paġna terġa' tikkonnettja waħedha meta NeoAgent jerġa' jkun lest.",
+  "adminUpdateDoneTitle": "Aġġornat għal {version}",
+  "adminUpdateDoneReloading": "Qed titgħabba l-applikazzjoni mill-ġdid biex titgħabba l-verżjoni l-ġdida…",
+  "adminUpdateReload": "Erġa' tgħabbi",
+  "adminUpdateFailedTitle": "L-aġġornament ma tlestiex",
+  "technicalDetails": "Dettalji tekniċi",
   "approvalReview": "Irrevedi",
   "approvalExpired": "Din it-talba skadiet, għalhekk ma tħaddem xejn.",
   "requestTookTooLong": "Dan ħa wisq żmien u twaqqaf. Erġa’ pprova.",
   "usageLimitReached": "Wasalt il-limitu tal-użu tiegħi u ma nistax nwieġeb bħalissa.",
+  "tailscaleServiceAccess": "Aċċess għas-servizzi",
+  "tailscaleServiceAccessHelp": "Huma permessi biss l-operazzjonijiet tas-servizz elenkati. Il-mogħdijiet jinkludu l-query string eżatta. It-telefonati HTTP kollha, inkluż GET, jeħtieġu aċċess ta' Qari/Kitba. Il-kompjuter tal-cloud tiegħek jirrifjuta konnessjonijiet Tailscale dieħla.",
+  "tailscaleServiceValidation": "Agħżel peer, port minn 1 sa 65535, mogħdija eżatta li tibda b'/, u metodu wieħed mill-inqas.",
+  "tailscalePeer": "Peer",
+  "tailscaleExactPath": "Mogħdija eżatta u query string",
+  "tailscaleSignInBrowser": "Idħol f'Tailscale fil-browser tiegħek, imbagħad erġa' lura hawn. Il-kont tiegħek jikkonnettja awtomatikament wara li tapprovah. Jekk il-paġna tad-dħul ma nfetħitx, il-browser tiegħek jista' jkun li bblokka l-popup. Ikklikkja \"Iftaħ id-dħul f'Tailscale\" hawn taħt biex tkompli.",
+  "tailscaleOpenSignIn": "Iftaħ id-dħul f'Tailscale",
+  "agentsPageIntro": "Kull aġent hu speċjalista dejjiemi bi chat u memorja tiegħu. Jgħaddu x-xogħol lil xulxin fl-isfond, u int tibqa' inti li tikkmanda.",
+  "agentsResponsibleFor": "Responsabbli għal",
+  "agentsSetUpBy": "Issettjat minn {name}",
+  "agentsSetUpByWithReason": "Issettjat minn {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Aġenti ġodda",
+  "agentsCreationLabel": "Meta aġent irid jissettja aġent ieħor",
+  "agentsCreationNever": "Qatt",
+  "agentsCreationAsk": "Staqsini",
+  "agentsCreationAllow": "Ħalli",
+  "agentsCreationNeverHint": "Int biss iżżid aġenti.",
+  "agentsCreationAskHint": "Int tapprova kull aġent ġdid l-ewwel. Rakkomandat.",
+  "agentsCreationAllowHint": "L-aġenti jistgħu jissettjaw speċjalista meta xogħol dejjiemi jeħtieġ wieħed. Tista' tbiddlu jew tarkivjah meta trid.",
+  "agentsCreationCategory": "Issettja aġenti ġodda",
+  "agentsCreationCategoryHint": "Aġent joħloq aġent dejjiemi ieħor fil-kont tiegħek.",
+  "agentTasksTitle": "Xogħol bejn l-aġenti",
+  "agentTasksDescription": "X'għaddew l-aġenti tiegħek lil xulxin, bix-xogħol miftuħ l-ewwel.",
+  "agentTasksEmpty": "Għad ma ngħadda xejn",
+  "agentTasksEmptyHint": "Meta aġent iħalli x-xogħol f'idejn speċjalista, jidher hawn.",
+  "agentTaskAsked": "{requester} talab lil {owner}",
+  "agentTaskHandedOver": "{requester} ta lil {owner}",
+  "agentTaskQueued": "Fil-kju",
+  "agentTaskWorking": "Qed jaħdem",
+  "agentTaskWaiting": "Qed jistenna",
+  "agentTaskNeedsAnswer": "Jeħtieġ tweġiba",
+  "agentTaskDone": "Lest",
+  "agentTaskFailed": "Falla",
+  "agentTaskCancelled": "Twaqqaf",
+  "agentTaskStop": "Waqqaf",
+  "agentTaskShowResult": "Uri r-riżultat",
+  "agentTaskHideResult": "Aħbi r-riżultat",
+  "agentTaskFrom": "Kompitu minn {name}",
+  "agentTaskTakenOverFrom": "Meħud minn {name}",
+  "agentsPermissionsTitle": "X'jista' jagħmel dan l-aġent",
+  "agentsPermissionsHint": "Dejjem aktar strett biss mill-permessi tal-għodod tal-kont tiegħek.",
+  "agentsPermissionAsAccount": "Bħall-kont",
+  "agentsPermissionAskFirst": "Staqsi l-ewwel",
+  "agentsPermissionNotAllowed": "Mhux permess",
+  "agentsNotAllowedList": "Mhux permess: {list}",
+  "agentsAsksFirstList": "Jistaqsi l-ewwel: {list}",
+  "agentsWorkingWithOthers": "Ix-xogħol ma' aġenti oħra",
+  "agentsCanHandOff": "Jista' jgħaddi x-xogħol lil aġenti oħra",
+  "agentsCanHandOffHint": "Jiddeċiedi waħdu meta aġent ieħor ikun aħjar.",
+  "agentsOnlyTheseAgents": "Biss lill-aġenti li nagħżel jien",
+  "agentsCanTakeWork": "Aġenti oħra jistgħu jagħtuh xogħol",
+  "agentsCanTakeWorkHint": "Itfi biex iżżomm dan l-aġent għal rasu.",
+  "agentsResponsibilityHint": "Dak li jieħu ħsiebu dan l-aġent. L-aġenti l-oħra jużawh biex jiddeċiedu x'jagħtuh.",
+  "agentsDescriptionHint": "Mhux obbligatorju. Linja waħda dwar dak li hu tajjeb fih.",
   "skillsInstalled": "Installati",
   "skillsDiscover": "Skopri",
   "skillsOnSkillsSh": "Fuq skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} biddel liema mudelli addizzjonali jista’ juża {subject}",
   "modelAdminGranted": "Mogħti",
   "modelAdminGrantedHint": "Amministratur tak dan il-mudell. Huwa mitfi għal kulħadd ieħor.",
+  "sharedWebPages": "Paġni web kondiviżi",
+  "sharedWebPagesDescription": "Web apps li l-aġent iħaddem fuq il-kompjuter tiegħu, ippubblikati f'link pubbliku fuq dan is-server. Kull min għandu l-link jista' jiftaħhom sakemm il-kompjuter u l-app jaħdmu. Il-viżitaturi jaraw nota li utent, mhux NeoAgent, għamel il-paġna.",
+  "allowWebPageSharing": "Ħalli l-aġent jaqsam paġni web",
+  "allowWebPageSharingDescription": "Meta mitfi, l-aġent ma jistax jaqsam paġni u r-rabtiet kondiviżi kollha jieqfu jaħdmu. Il-qsim jitlob l-approvazzjoni tiegħek sakemm is-settings tas-sigurtà tiegħek ma jippermettuhx.",
+  "noSharedWebPages": "Bħalissa xejn mhu kondiviż.",
+  "stopSharing": "Waqqaf il-qsim",
+  "sharedWebPageStopped": "Twaqqaf il-qsim ta' {name}",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Il-kompjuter tiegħek mitfi, għalhekk ir-rabtiet kondiviżi juru paġna offline sakemm jerġa' jaħdem.",
+  "sharedWebPagesUnsupported": "Dan is-server iħaddem l-għodod direttament fuq il-magna tiegħu stess, għalhekk m'hemm l-ebda kompjuter li minnu jinqasmu paġni.",
+  "adminWebSharing": "Ħalli l-aġenti jaqsmu paġni web",
+  "adminWebSharingDescription": "L-aġenti jistgħu jippubblikaw web apps mill-kompjuters tagħhom f'link pubbliku fuq dan is-server. Meta mitfi, ħadd ma jara l-għażla, l-għodda tisparixxi u r-rabtiet kondiviżi kollha jieqfu jaħdmu. Japplika mill-ewwel.",
   "pairPhone": "Qabbad telefon",
   "pairPhoneDescription": "Uri kodiċi QR li jdaħħal l-app NeoAgent fuq telefon f'dan il-kont, mingħajr ma tittajpja l-indirizz tas-server jew password.",
   "pairTitle": "Qabbad telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Iftaħ Settings",
   "scanFailedTitle": "Il-kamera ma bdietx",
   "scanFailedBody": "Agħlaq apps oħra li jużaw il-kamera u erġa' pprova.",
+  "accountExportDescription": "Niżżel kopja tad-data tal-kont tiegħek bħala fajl JSON.",
+  "accountExportSaved": "L-esportazzjoni tad-data tiegħek ġiet iffrankata.",
+  "accountDeleteAdminBlocked": "Il-kontijiet tal-amministraturi ma jistgħux iħassru lilhom infushom. L-operatur tas-server l-ewwel ineħħi l-amministratur b'`neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Ittajpja {arg1} biex tikkonferma",
+  "adminEmailSendWith": "Ibgħat permezz ta'",
+  "adminEmailSendWithSmtp": "Server SMTP (hawn taħt)",
+  "adminEmailSendWithMailboxHelper": "L-email tal-kont jintbagħat minn din il-kaxxa postali ta' NeoRouter, għalhekk m'hemmx bżonn ta' server SMTP.",
+  "adminEmailNeoRouterMailboxHint": "Biex tuża kaxxa postali ta' NeoRouter, ħalli lil din l-app tibgħat minnha f'NeoRouter taħt Ċwievet API → Aċċess għall-email.",
+  "adminProvidersModels": "Mudelli tal-AI",
+  "adminProvidersFeatures": "Karatteristiċi",
+  "adminProvidersAdvanced": "Sostituzzjoni tal-indirizzi",
+  "adminModelSetupDone": "Issa mudell tal-AI qed jaħdem, għalhekk NeoAgent jista' jerġa' jwieġeb.",
+  "adminModelSetupBackToChat": "Lura għaċ-chat",
+  "adminModelSetupNoProvider": "Għalissa ħadd fuq dan is-server ma jista' jagħmel chat: ebda fornitur tal-AI mhu konness. Żid ċavetta għal wieħed hawn taħt u kull kont jista' jużah minnufih.",
+  "adminModelSetupNoModel": "Fornitur hu konness, imma bħalissa ebda mudell tal-chat ma jaħdem. Iċċekkja liema mudelli huma mixgħula.",
+  "adminModelSetupOpenModels": "Iftaħ il-Mudelli",
+  "noAiModelChatBodyAdmin": "NeoAgent jeħtieġ mudell tal-AI biex iwieġeb. Ikkonnettja fornitur għal kulħadd fuq dan is-server, jew żid ċavetta għall-kont tiegħek biss.",
+  "noAiModelSetUpForEveryone": "Issettja għal kulħadd",
+  "noAiModelJustForMe": "Għalija biss",
+  "onboardingEyebrowServer": "Is-server tiegħek",
+  "onboardingServerTitle": "Ikkonnettja AI għal kulħadd.",
+  "onboardingServerDescription": "Int tmexxi dan is-server. Żid fornitur wieħed tal-AI u kull kont fuqu jista' jagħmel chat minnufih, mingħajr ċavetta tiegħu.",
+  "onboardingServerKeyNoModels": "Ċavetta għal {providers} ġiet iffrankata, imma għad m'hemm l-ebda mudell li jaħdem magħha. Iċċekkja ċ-ċavetta jew ipprova fornitur ieħor.",
+  "onboardingServerMoreProviders": "Aktar fornituri",
+  "onboardingServerJustForMe": "Għall-kont tiegħi biss",
+  "onboardingServerJustForMeHint": "Idħol jew uża ċ-ċavetta tiegħek. Kontijiet oħra mhux se jużawha.",
+  "onboardingServerLaterHint": "Tista' żżid aktar fornituri, tagħżel liema mudelli jistgħu jużaw in-nies u tistabbilixxi limiti meta trid taħt Admin.",
+  "onboardingServerNeedsKey": "Ċavetta API",
+  "onboardingServerNeedsAddress": "Indirizz tas-server",
+  "replaceKey": "Ibdel",
+  "onboardingModelNoSharedHint": "Għadu ma hemm l-ebda AI kondiviż fuq dan is-server. Ikkonnettja tiegħek hawn taħt, jew itlob lill-amministratur tiegħek jissettja wieħed għal kulħadd.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ma jistax iwieġeb sakemm dan is-server ma jkollux fornitur tal-AI. Admin › Fornituri se jinfetaħ wara biex tkun tista' żżid wieħed.",
+  "onboardingOpenProviders": "Issettja l-fornituri",
+  "catalogCategoryEngineering": "Inġinerija",
+  "catalogCategoryProductivity": "Produttività",
+  "catalogCategoryDesign": "Disinn",
+  "catalogCategoryFinance": "Finanzi",
+  "catalogCategoryGrowth": "Tkabbir",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Awtomazzjoni",
+  "catalogCategoryTools": "Għodod",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Mudelli",
+  "mcpApps": "Apps",
+  "mcpSuggested": "Issuġġerit għalik",
+  "mcpNotConnected": "Mhux konness",
+  "mcpNoServersYet": "Għad m'hemm l-ebda server. Ikkonnettja app hawn taħt, jew waħħal l-URL jew il-konfigurazzjoni ta' server.",
+  "mcpNoAppsMatch": "L-ebda app ma taqbel.",
+  "mcpAuthSignIn": "Idħol",
+  "mcpAuthToken": "Token API",
+  "mcpAuthOpen": "Mingħajr dħul",
+  "mcpAppConnected": "{name} hu konness",
+  "mcpServersConnected": "{count, plural, one{{count} server konness} few{{count} servers konnessi} many{{count} server konness} other{{count} server konness}}",
+  "mcpConnectApp": "Ikkonnettja {name}",
+  "mcpTokenHint": "Waħħal it-token API mis-settings ta' din l-app. Jinħażen ikkriptat fuq is-server tiegħek.",
+  "mcpWhereToGetToken": "Fejn tikseb",
+  "mcpConnectCustom": "Ikkonnettja MCP personalizzat",
+  "mcpPasteSubtitle": "Waħħal URL ta' server, mcp.json, jew kmand claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Ma nstab l-ebda server MCP f'dan it-test.",
+  "mcpPasteTokenMissing": "L-snippet iħalli barra t-token. Waħħlu hawn.",
+  "mcpConnectCount": "{count, plural, one{Ikkonnettja {count}} other{Ikkonnettja {count}}}",
+  "mcpSetUpManually": "Issettja manwalment",
+  "mcpSkippedLocalProcess": "Iħaddem programm fuq il-kompjuter. NeoAgent jikkonnettja biss ma' servers remoti.",
+  "mcpSkippedInvalidUrl": "Mhux indirizz https validu.",
+  "mcpToolsTitle": "Għodod",
+  "mcpToolsWhenRunning": "Ibda s-server biex tagħżel liema mill-għodod tiegħu jista' juża l-aġent.",
+  "mcpToolsOnCount": "{on} minn {total} mixgħula",
+  "mcpToolsAllOn": "Ixgħel kollha",
+  "mcpToolsAllOff": "Itfi kollha",
+  "mcpTransport": "Trasport",
+  "mcpTransportStreamable": "HTTP streamable",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Pakketti ta' ħiliet u plugins",
+  "hubNoMatches": "L-ebda pakkett ma jaqbel.",
+  "hubKind": "Tip",
+  "hubKindPlugins": "Plugins",
+  "hubKindSkillPacks": "Pakketti ta' ħiliet",
+  "hubSort": "Ordna",
+  "hubSortStars": "L-aktar b'stilel",
+  "hubSortNewest": "L-aħħar",
+  "hubSortUpdated": "Aġġornati reċentement",
+  "hubTierVerified": "Ivverifikat",
+  "hubTierCommunity": "Komunità",
+  "hubCheckForUpdates": "Iċċekkja għal aġġornamenti",
+  "hubUpdateAll": "{count, plural, one{Aġġorna {count}} other{Aġġorna {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Xejn ma ġie aġġornat} one{{updated} pakkett aġġornat} few{{updated} pakketti aġġornati} many{{updated} pakkett aġġornat} other{{updated} pakkett aġġornat}}{held, plural, =0{} other{ · {held} miżmuma għar-reviżjoni}}",
+  "hubUpdateAvailable": "Aġġorna",
+  "hubUpdateHeld": "Aġġornament miżmum",
+  "hubUpdateHeldBody": "Dan l-aġġornament inżamm għax jidher aktar riskjuż mill-verżjoni installata.",
+  "hubUpdateNow": "Aġġorna issa",
+  "hubUpdateAnyway": "Aġġorna xorta",
+  "hubReviewUpdate": "Irrevedi l-aġġornament",
+  "hubAutoUpdate": "Aġġorna awtomatikament",
+  "hubViewSource": "Ara s-sors",
+  "hubAddsServers": "{count, plural, one{Iżid {count} server MCP} few{Iżid {count} servers MCP} many{Iżid {count} server MCP} other{Iżid {count} server MCP}}",
+  "hubRemoveTitle": "Neħħi {name}?",
+  "hubRemoveBody": "{count, plural, =0{Is-servers MCP tiegħu jitneħħew ukoll.} one{Il-ħila u s-servers MCP tiegħu jitneħħew.} few{Il-{count} ħiliet u s-servers MCP tiegħu jitneħħew.} many{Il-{count} ħila u s-servers MCP tiegħu jitneħħew.} other{Il-{count} ħila u s-servers MCP tiegħu jitneħħew.}}",
+  "hubPackageUpdated": "{name} ġie aġġornat",
+  "hubPackageCurrent": "{name} huwa aġġornat",
+  "hubInstalled": "{name} ġie installat",
+  "hubInstallFromLink": "Installa minn link",
+  "hubInstallFromLinkSubtitle": "Pakkett ta' ħiliet jew plugin fuq GitHub, GitLab, Codeberg jew skills.sh",
+  "hubInstallFromLinkHelp": "Waħħal link ta' repożitorju, jew ta' folder ġo wieħed. NeoAgent jiċċekkja kull fajl qabel ma jinstalla xejn.",
+  "hubCheckPackage": "Iċċekkja",
+  "hubChecking": "Qed jiġi ċċekkjat il-pakkett",
+  "hubCheckingFiles": "Qed jitniżżel u jiġi ċċekkjat kull fajl…",
+  "hubInstallAnyway": "Installa xorta",
+  "hubReplaces": "Jissostitwixxi {name} installat.",
+  "hubWhatItAdds": "X'iżid",
+  "hubHasSettings": "Għandu pannell tas-settings",
+  "hubContactsHosts": "Jikkomunika ma'",
+  "hubFindings": "{count, plural, one{{count} sejba} few{{count} sejbiet} many{{count} sejba} other{{count} sejba}}",
+  "hubRiskNoneTitle": "Ma nstabu l-ebda problemi",
+  "hubRiskNoneBody": "{files, plural, one{Ġie ċċekkjat {files} fajl.} few{Ġew iċċekkjati {files} fajls.} many{Ġew iċċekkjati {files} fajl.} other{Ġew iċċekkjati {files} fajl.}}",
+  "hubRiskLowTitle": "Noti żgħar",
+  "hubRiskLowBody": "{count, plural, one{{count} ħaġa tajba li tkun taf, xejn li jidher ta' ħsara.} few{{count} affarijiet tajbin li tkun taf, xejn li jidher ta' ħsara.} many{{count} ħaġa tajba li tkun taf, xejn li jidher ta' ħsara.} other{{count} ħaġa tajba li tkun taf, xejn li jidher ta' ħsara.}}",
+  "hubRiskMediumTitle": "Irrevedi qabel tinstalla",
+  "hubRiskMediumBody": "{count, plural, one{{count} sejba} few{{count} sejbiet} many{{count} sejba} other{{count} sejba}} f'{files, plural, one{{files} fajl} few{{files} fajls} many{{files} fajl} other{{files} fajl}}. Aqrahom qabel ma tkompli.",
+  "hubRiskHighTitle": "Dan jidher riskjuż",
+  "hubRiskHighBody": "{count, plural, one{{count} sejba taqbel} few{{count} sejbiet jaqblu} many{{count} sejba jaqblu} other{{count} sejba jaqblu}} ma' dak li jagħmlu l-pakketti ta' ħsara. Installa biss jekk temmen is-sors.",
+  "hubSettingsSubtitle": "Settings tal-plugin",
+  "hubSettingsSaved": "Is-settings ġew iffrankati",
+  "hubSettingsUnavailable": "Il-pannell tas-settings ta' dan il-plugin ma jistax jintwera f'din il-verżjoni tal-app.",
+  "scanSecretFileAccess": "Jaqra fajls sigrieti bħal ċwievet SSH jew kredenzjali ffrankati",
+  "scanRemoteCodeExecution": "Iniżżel kodiċi u jħaddmu",
+  "scanReverseShell": "Jiftaħ shell li kompjuter ieħor jista' jikkontrolla",
+  "scanObfuscatedCode": "Jaħbi dak li jagħmel il-kodiċi tiegħu",
+  "scanDataExfiltration": "Jibgħat sigrieti jew fajls lil server",
+  "scanSuspiciousEndpoint": "Jikkomunika ma' indirizz użat ta' spiss biex tinġabar data",
+  "scanPersistence": "Jissettja lilu nnifsu biex jibda awtomatikament",
+  "scanDestructiveCommand": "Iħassar jew jissostitwixxi fajls b'mod wiesa'",
+  "scanPrivilegeEscalation": "Jitlob drittijiet ta' amministratur",
+  "scanPromptInjection": "Jgħid lill-aġent jinjora l-istruzzjonijiet tiegħu jew jaħbi affarijiet",
+  "scanEmbeddedCredential": "Fih password jew ċavetta",
+  "scanEncodedBlob": "Fih blob kbir ikkodifikat",
+  "scanBinaryExecutable": "Jinkludi programm ikkompilat",
+  "scanUnsafeCommandTemplate": "Jibni kmandi minn input mhux iċċekkjat",
+  "scanUntrustedDependency": "Jinstalla software minn barra r-reġistri tas-soltu",
+  "scanPathEscape": "Jindika barra mill-folder tiegħu stess",
   "emailChannelSubtitle": "Kaxxa tal-posta tiegħu; it-tweġibiet jibqgħu fil-ħajta",
   "emailChannelIntro": "Agħżel kaxxa tal-posta li juża biss {agent}. Iwieġeb posta ġdida minn persuni li tippermetti, fl-istess ħajta, u qatt ma jikteb lil ħaddieħor.",
   "sharedMailboxIntro": "Agħżel il-kaxxa tal-posta li kulħadd fuq dan is-server jista' jikteb lilha. Kull persuna tirċievi tweġibiet biss fl-indirizz tagħha.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Sit web",
   "savedLoginSubtitle": "L-aġenti tiegħek jistgħu jidħlu f'dan is-sit mingħajr qatt ma jaraw il-password.",
   "savedLogins": "Logins issejvjati",
-  "savedLoginsEmpty": "Għad m'hemmx logins issejvjati."
+  "savedLoginsEmpty": "Għad m'hemmx logins issejvjati.",
+  "runsResumeLiveUpdates": "Kompli l-aġġornamenti ħajjin",
+  "runHealth": "Saħħa tal-eżekuzzjonijiet",
+  "runsTabTimeline": "Kronoloġija",
+  "runsTabResponse": "Tweġiba",
+  "runsTabTelemetry": "Telemetrija",
+  "runStatDuration": "Tul",
+  "runStatTokens": "Tokens",
+  "runStatSteps": "Passi",
+  "runStatTrigger": "Trigger",
+  "runStatStarted": "Bdiet",
+  "runStatFirstAction": "L-ewwel azzjoni",
+  "runStatTurns": "Dawriet",
+  "runStatToolsSuppressed": "{arg1} / {arg2} imrażżna",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Dħul / ħruġ",
+  "runStatDelivery": "Kunsinna",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplikat imwaqqaf",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Ivverifika",
+  "runStepKindNote": "Nota",
+  "runPromptsNotKept": "Il-prompts jinżammu għall-eżekuzzjonijiet li fallew, kampjun tal-oħrajn, u kull eżekuzzjoni li titlob. Din ma nżammitx.",
+  "runPromptsNextKept": "Il-prompts tal-eżekuzzjoni li jmiss se jinżammu",
+  "runKeepNextPrompts": "Żomm il-prompts tal-eżekuzzjoni li jmiss",
+  "runNoTelemetry": "Din l-eżekuzzjoni għad m'għandhiex telemetrija.",
+  "runTraceContextBuild": "Bini tal-kuntest",
+  "runTraceMemoryRecall": "Ġbir mill-memorja",
+  "runTraceRecallSkipped": "maqbuż ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Talba lill-mudell #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} imrażżan",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} miċħud",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "minn {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "l-eżekuzzjoni kienet qrat kontenut minn barra",
+  "runTraceRecoveryNote": "Nota ta' rkupru",
+  "runTraceContextCompacted": "Kuntest ikkumpattat",
+  "runTraceWorkspaceCheckpoint": "Checkpoint tal-ispazju tax-xogħol",
+  "runTraceCheckpointDetail": "snapshot qabel l-ewwel bidla",
+  "runTraceWorkspaceRolledBack": "L-ispazju tax-xogħol ġie rrestawrat",
+  "runTraceRolledBackDetail": "irrestawrat għaċ-checkpoint",
+  "runTraceDelivered": "Ikkunsinnat: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplikat imwaqqaf: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Il-kunsinna falliet: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "forsi wasal, għalhekk mhux se jerġa’ jintbagħat",
+  "runTraceNotDelivered": "mhux ikkunsinnat",
+  "runTraceToolSearch": "Tfittxija tal-għodda",
+  "runTraceToolsActivated": "Għodda attivata",
+  "runTraceToolSelection": "Għażla tal-għodda",
+  "runTraceSelectionCounts": "{arg1} magħrufa · {arg2} eliġibbli · {arg3} attivi",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{sejħa waħda} other{{count} sejħiet}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "L-aħħar azzjoni falliet",
+  "runDiagActionFailedDetail": "L-eżekuzzjoni spiċċat eżatt wara bidla li ma ħadmitx.",
+  "runDiagTestsFailing": "L-aħħar test falla",
+  "runDiagTestsFailingDetail": "L-eżekuzzjoni spiċċat b’testijiet li qed ifallu.",
+  "runDiagUnverified": "Mibdul, mhux ittestjat",
+  "runDiagUnverifiedDetail": "Ma deher l-ebda test li għadda wara l-aħħar bidla.",
+  "runDiagRolledBack": "Il-bidliet tħassru",
+  "runDiagRolledBackDetail": "L-eżekuzzjoni spiċċat billi reġġgħet lura dak li kienet biddlet.",
+  "runDiagNotTracked": "Bidliet mhux traċċati",
+  "runDiagNotTrackedDetail": "Sejħiet b’bidliet li r-rollback u dan ir-rapport ma jarawx: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Messaġġ forsi wasal",
+  "runDiagDeliveryAmbiguousDetail": "Il-bgħit falla b’mod li ħalla l-affarijiet mhux ċari, għalhekk ma reġax intbagħat.",
+  "runDiagSuppressionOverruled": "Sejħa maqbuża tħaddmet xorta waħda",
+  "runDiagSuppressionOverruledDetail": "Maqbuża mill-protezzjoni kontra r-ripetizzjoni u mħaddma aktar tard: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "L-istess sejħa ripetuta",
+  "runDiagRepeatedCallsDetail": "Reġgħu tħaddmu mingħajr ma nbidel xejn: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "L-għodda falliet",
+  "runDiagToolNotFirstTurn": "Għodda mhux fl-ewwel dawra",
+  "runDiagToolNotFirstTurnDetail": "{arg1} kellu jinstabu l-ewwel, u dan swa dawra.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "L-aktar ħin tal-mudell",
+  "runDiagSlowModelDetail": "{arg1} tal-eżekuzzjoni għadda jistenna l-mudell.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "L-għodda timla l-kuntest",
+  "runDiagToolsFillContextDetail": "{arg1} tal-ewwel prompt ({arg2} tokens) kienu definizzjonijiet tal-għodda.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Kju",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Riżultat {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{Fajl wieħed mibdul} other{{count} fajls mibdula}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{Test wieħed} other{{count} testijiet}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{Kumpattazzjoni waħda} other{{count} kumpattazzjonijiet}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{Nota ta' rkupru waħda} other{{count} noti ta' rkupru}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokens mill-cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Prompt {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Reġistru tal-kompitu",
+  "runHealthLast7Days": "Saħħa tal-eżekuzzjonijiet, l-aħħar 7 ijiem",
+  "runHealthNoRuns": "Għad m'hemmx eżekuzzjonijiet b'telemetrija f'dan il-perjodu.",
+  "runHealthTime": "Ħin p50 / p95",
+  "runHealthFirstAction": "L-ewwel azzjoni p50 / p95",
+  "runHealthToolCalls": "Sejħiet tal-għodda p50 / p95",
+  "runHealthInputTokens": "Tokens tad-dħul p50 / p95",
+  "runHealthPromptCacheHit": "Hits tal-cache tal-prompts",
+  "runHealthNoToolRuns": "Eżekuzzjonijiet mingħajr għodda",
+  "runHealthFailedToolCalls": "Sejħiet tal-għodda li fallew",
+  "runHealthToolRecall": "Għodda diġà preżenti fl-ewwel dawra",
+  "runHealthRepeatedCalls": "Sejħiet tal-għodda ripetuti",
+  "runHealthSuppressed": "Sejħiet tal-għodda mrażżna",
+  "runHealthSuppressedRanLater": "Sejħiet imrażżna li tħaddmu aktar tard",
+  "runHealthDuplicatesStopped": "Messaġġi duplikati mwaqqfa /1000 eżekuzzjoni",
+  "runHealthDeliveryFailures": "Kunsinni falluti /1000 eżekuzzjoni",
+  "runHealthAmbiguous": "Forsi kkunsinnati, mhux mibgħuta mill-ġdid /1000 eżekuzzjoni",
+  "runHealthRecoveries": "Noti ta' rkupru għal kull eżekuzzjoni",
+  "runHealthCompactions": "Kumpattazzjonijiet għal kull eżekuzzjoni",
+  "adminAllPassing": "Kollox jgħaddi",
+  "noExpiry": "Ma jiskadix",
+  "workingOnArg1": "Qed jaħdem fuq {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Itkellem",
+  "healthSyncFoundNoNewRecords": "L-aħħar sinkronizzazzjoni rnexxiet iżda ma sabet l-ebda rekord ġdid ta’ Health Connect. Il-metriċi maħżuna hawn taħt ġew minn sinkronizzazzjonijiet preċedenti.",
+  "trayAgentUsingComputerStop": "L-aġent qed juża dan il-kompjuter — Waqqaf",
+  "trayConnectedAgentCanUse": "Konness · l-aġent jista’ juża dan il-kompjuter",
+  "trayResumeAgentControl": "Kompli l-kontroll tal-aġent",
+  "trayPauseAgentControl": "Waqqaf temporanjament il-kontroll tal-aġent",
+  "keepAliveNotificationBody": "Konness biex is-sejħiet u l-approvazzjonijiet jaslu għandek",
+  "allowedHttpsOrigin": "Oriġini HTTPS permessa",
+  "addComputerTitle": "Żid kompjuter",
+  "addComputerIntro": "Kwalunkwe magna Mac jew Linux, bħal server jew magna tal-build. NeoAgent jista’ jħaddem kmandi u jaħdem b’fajls hemmhekk; biex tara u tikklikkja fuq skrin, uża l-app tad-desktop minflok.",
+  "addComputerCodeFailed": "Ma setax jinħoloq kodiċi: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Dak il-kodiċi skada qabel ma ntuża.",
+  "addComputerFallbackName": "Il-kompjuter",
+  "addComputerConnectedHint": "Jibda ma’ dik il-magna u jidher taħt il-kompjuters tiegħek. Tista’ twaqqfu temporanjament jew tneħħih minn hemm meta trid.",
+  "addComputerNewMachine": "Magna ġdida",
+  "addComputerHasNeoagent": "Għandu neoagent",
+  "addComputerRunInstall": "Ħaddem dan f’terminal hemmhekk. Jinstalla neoagent u jikkonnettja.",
+  "addComputerRun": "Ħaddem dan f’terminal hemmhekk.",
+  "addComputerWaiting": "Qed nistennew il-kompjuter",
+  "addComputerExpiresIn": "il-kodiċi jiskadi fi {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

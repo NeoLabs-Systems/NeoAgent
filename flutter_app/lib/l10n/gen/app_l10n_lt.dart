@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4101,10 +4102,10 @@ class AppL10nLt extends AppL10n {
   String get keepTaskRunning => 'Vykdykite užduotį';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Išsaugoti kitam kartui';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Tęsti užduotį';
 
   @override
   String get keepTheVaultAvailable => 'Laikykite saugyklą prieinamą';
@@ -5355,7 +5356,7 @@ class AppL10nLt extends AppL10n {
   String get notNow => 'Ne dabar';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Daugiau neklausti';
 
   @override
   String get notNow2 => 'Ne dabar';
@@ -11462,11 +11463,11 @@ class AppL10nLt extends AppL10n {
       'Vardai, el. pašto adresai ir telefono numeriai';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Telefono žadintuvas';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Vykdoma, kai ateina kito bendrinamo „Android“ žadintuvo laikas (maždaug per minutę). Pakeitimai pasiekia serverį, kai telefonas sinchronizuojasi.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11625,51 +11626,52 @@ class AppL10nLt extends AppL10n {
   String get voiceNotOffered => 'Nebesiūloma, pasirinkite kitą';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Perkelti kitą agentą';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Nukopijuoja „OpenClaw“ arba „Hermes Agent“ iš serverio kompiuterio (~/.openclaw ir ~/.hermes) į jūsų paskyrą. Ten nieko nepašalinama, o importavus du kartus niekas nesidubliuoja.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Serverio kompiuteryje aplankuose ~/.openclaw ar ~/.hermes nerasta nei „OpenClaw“, nei „Hermes Agent“.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Kas bus perkelta';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Agentai ir jų asmenybė perkeliami visada; visa kita prijungiama prie jų.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Raktai ir DI teikėjai';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Prisiminimai ir užrašai';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Įgūdžiai';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Numatytasis modelis';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rutinos';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'MCP serveriai';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Pokalbių programos';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
+      other: '$count agentų',
+      few: '$count agentai',
+      one: '$count agentas',
     );
     return '$_temp0';
   }
@@ -11679,8 +11681,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count ryšių',
+      few: '$count ryšiai',
+      one: '$count ryšys',
     );
     return '$_temp0';
   }
@@ -11690,8 +11693,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count prisiminimų',
+      few: '$count prisiminimai',
+      one: '$count prisiminimas',
     );
     return '$_temp0';
   }
@@ -11701,8 +11705,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count dienų užrašų',
+      few: '$count dienų užrašai',
+      one: '$count dienos užrašai',
     );
     return '$_temp0';
   }
@@ -11712,8 +11717,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count įgūdžių',
+      few: '$count įgūdžiai',
+      one: '$count įgūdis',
     );
     return '$_temp0';
   }
@@ -11723,8 +11729,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count rutinų',
+      few: '$count rutinos',
+      one: '$count rutina',
     );
     return '$_temp0';
   }
@@ -11734,8 +11741,9 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count MCP serverių',
+      few: '$count MCP serveriai',
+      one: '$count MCP serveris',
     );
     return '$_temp0';
   }
@@ -11745,610 +11753,613 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count dalykų vėliau reikia jūsų pagalbos',
+      few: '$count dalykams vėliau reikia jūsų pagalbos',
+      one: '$count dalykui vėliau reikia jūsų pagalbos',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Leisti NeoAgent užbaigti persikėlimą';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Po paleidimo iš naujo agentas pritaikys perkeltus įgūdžius savo įrankiams ir atkurs tai, ko importavimo priemonė nepadarė. Reikalingas prijungtas DI.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Perkelti';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Keliama…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Perkelta';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Viskas jau buvo NeoAgent.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count jau yra NeoAgent, palikta kaip buvo';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Reikia pagalbos';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…ir dar $count ataskaitoje.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Visa ataskaita: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '„$name“ įtraukta į eilę. Ji prasidės praėjus dviem minutėms po NeoAgent paleidimo iš naujo, o baigus gausite žinutę.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Paleiskite NeoAgent iš naujo, kad būtų įkelta viskas, kas buvo perkelta.';
 
   @override
   String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+      'NeoAgent paleistas iš naujo ir viską įkėlė.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Susirašinėjimas';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor pakeitė bendrinamą $platform paskyrą';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor pašalino bendrinamą $platform paskyrą';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject susiejo su bendrinama $platform paskyra';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject atsiejo nuo bendrinamos $platform paskyros';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject bandė susieti $platform tapatybę, kuri jau susieta su kitu asmeniu';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Bendrinamos paskyros';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Vienas botas ar numeris visiems šio serverio naudotojams. Žmonės patys susiejasi skiltyje Nustatymai › Platformos. Praleiskite, jei serverį naudojate tik jūs.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Vienas botas, prie kurio gali prisijungti bet kuris šio serverio naudotojas';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Vienas numeris, kuriuo gali rašyti bet kuris šio serverio naudotojas';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Veikia';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Jungiamasi';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Reikia dėmesio';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Išjungta';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Nenustatyta';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Sukurkite botą su @BotFather ir nukopijuokite jo raktą.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Įklijuokite raktą čia.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Boto raktas';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Pirmiausia įklijuokite boto raktą.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Rodyti raktą';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Slėpti raktą';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Prisijungti';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Įjungti';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Išjungti';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Prisijungti iš naujo';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Pakeisti raktą';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Pašalinti';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Daugiau';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Bandyti dar kartą';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Rodyti QR kodą';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Naudokite numerį, be kurio galite apsieiti. „WhatsApp“ gali užblokuoti automatizuotus numerius, ir visi šios paskyros naudotojai prarastų prieigą.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Atidarykite „WhatsApp“ telefone su bendrinamu numeriu.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Eikite į Susietus įrenginius ir bakstelėkite Susieti įrenginį.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Nukreipkite kamerą į šį kodą.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      '„Telegram“ atmetė šį raktą. Dar kartą nukopijuokite jį iš @BotFather ir įklijuokite žemiau.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      '„WhatsApp“ nutraukė šį seansą, todėl susieti žmonės negali jo naudoti. Nuskaitykite naują kodą, kad jį atkurtumėte.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Siūlyti naudotojams';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Išjungus paskyra paslepiama ir nustoja kam nors atsakinėti. Ryšiai išsaugomi.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Leisti asmenines paskyras';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Išjungus žmonės nebegali čia prijungti savo paskyros. Esami ryšiai ir administratoriai nepaveikiami.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'bendrinama serveris telegram whatsapp botas numeris susieti naudotojai';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Bendrinama paskyra';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Naudoti bendrinamą paskyrą';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Naudoti savo paskyrą';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Prijunkite savo botą ar numerį ir tvarkykite jį patys.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Gauti naują kodą';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Kopijuoti kodą';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Nukopijuota';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Nuskaitykite telefonu, kad ten atidarytumėte pokalbį';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Su šiuo kodu elkitės kaip su slaptažodžiu: kas jį atsiųs, galės naudotis jūsų agentu.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Šio kodo galiojimas baigėsi.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Laukiama jūsų žinutės…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Bet kada parašykite į tą pokalbį, kad pasiektumėte šį agentą.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Atlikta';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Ši paskyra jau susieta su kitu šio serverio naudotoju. Pirmiausia jis turi ją atsieti.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Pašalinti bendrinamą $label paskyrą?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count susietų žmonių praras prieigą, kol vėl prisijungs.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Bendrinama $label paskyra pašalinta.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return 'Susieta: $count';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Prijungti $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Jūsų $platform susieta su kitu agentu. Susiejus čia, ji bus perkelta prie šio.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Atidarykite $platform paskyroje, kurią norite naudoti, ir išsiųskite šį kodą. Jis įsivedamas pats.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Išsiųskite šį kodą į $account iš paskyros, kurią norite naudoti.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Atidaryti $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform susieta kaip $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Susiekite jau naudojamą pokalbių programą ir rašykite savo agentui kaip bet kuriam kitam.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Nieko nereikia nustatinėti. Jūsų pokalbiai lieka jūsų, o agentą pasiekiate tik jūs.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Papildomai';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Jūsų programos';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Pridėti programą';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Rodyti mažiau';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Prisijungta';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Jungiamasi…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Neveikia';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Šiame serveryje nepasiekiama';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Prisijungti iš naujo';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Atsijungti';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Daugiau nustatymų';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Grupių pokalbiai ir paskutinė veikla';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Rašykite savo agentui iš bet kur.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Prijunkite pokalbių programą, kad pasiektumėte agentą ir už NeoAgent ribų. Nustatymas priklauso nuo programos; tai galite padaryti ir vėliau.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Kitos programos';
 
   @override
   String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+      'Dabar galite rašyti savo agentui ten.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Pasiekite $agent bet kur';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Susieti $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Rodyti visas $count programas';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Prisijungta kaip $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Tvarkyti $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Prijunkite DI.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'NeoAgent reikia modelio, kad galėtų mąstyti. Tai vienintelis dalykas, be kurio jis neapsieina.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Prijungta. NeoAgent kiekvienai užduočiai parenka geriausią modelį.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Pasirinkti konkretų modelį';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Vietoj to naudoti API raktą';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'Ką jis gali daryti šiame kompiuteryje';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Beveik baigta.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'NeoAgent negali atsakyti, kol neturi DI modelio. Pridėti jį galite bet kada skiltyje Nustatymai › Modeliai.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'DI modelis paruoštas';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'DI modelio dar nėra';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Pokalbių programos dar nėra. Pridėkite vėliau skiltyje Nustatymai › Platformos.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Prisijunkite prie $provider ir patvirtinkite NeoAgent. Rakto kopijuoti nereikia, paruošta per kelias sekundes.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Pasiekiama per $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Veikiančios rutinos: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Įveskite šio agento pavadinimą.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Agento identifikatorius';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Naudojamas kreipiantis į šį agentą. Pasiūlytas pagal pavadinimą; galite jį keisti.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Išplėstiniai nustatymai';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Pasirinkta';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Įveskite: $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Ką turėtų daryti agentas?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Kai įjungta, ši rutina vykdoma, kai suveikia jos trigeris. Išjunkite, kad išsaugotumėte ją be automatinio vykdymo.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Pakeitimai įrašomi automatiškai, nebent rodomas mygtukas Išsaugoti.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Nepavyko išsaugoti pakeitimo. Žr. klaidą žemiau.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Naudotojai';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Konfigūracija';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Analitika';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Prisiminimų dar nėra. Paprašykite agento pokalbyje ką nors prisiminti arba pridėkite prisiminimą čia. Prisiminimai priklauso pasirinktam agentui.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Faktai';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Objektai';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Apmąstymai';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Dokumentai';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Atidaryti pokalbį';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Pirmiausia galite apsidairyti, bet pokalbiams ir rutinoms reikia modelio, kad jie galėtų veikti.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle => 'Bendrinamos paskyros pasiekia tik jus';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms naudoja šio serverio bendrinamą paskyrą, todėl rezultatai gali būti siunčiami tik į jūsų asmeninį pokalbį ten.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'NeoAgent atnaujina save iš „GitHub“. Jūsų pokalbiai, nustatymai ir paskyros išsaugomi.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Stabilus seka main šaką. Beta gauna naujas funkcijas pirmas.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Tikrinti dabar';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Dar netikrinta';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Tikrinta $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Turite naujausią versiją';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Nepavyko pasiekti „GitHub“. Rodomas paskutinis rezultatas.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'NeoAgent veikia iš konteinerio vaizdo. Atnaujinkite vaizdą, o ne kodą jo viduje, iš „Docker“ pagrindinio kompiuterio aplanke su jūsų „Compose“ failu. Duomenų tomas išsaugomas.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Tai valdomas diegimas. Atnaujinimus tvarko jį paleidęs asmuo.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Šis diegimas nebuvo gautas per „Git“, todėl negali atsinaujinti pats. Paleiskite neoagent update terminale.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Paskutinio atnaujinimo išsami informacija';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Versija $version paruošta';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Turite $current · $channel kanalas';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Kas naujo';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Atnaujinti į $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'NeoAgent sukuria atsarginę kopiją, įdiegia naują versiją ir persileidžia. Tai užtrunka kelias minutes. Jei kas nors nepavyks, grįšite prie dabartinės versijos.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'Atnaujinamas NeoAgent';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Atnaujinama į $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'Paleidžiama iš naujo NeoAgent…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Čia nieko daryti nereikia. Šis puslapis prisijungs pats, kai NeoAgent vėl veiks.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Atnaujinta į $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Programa įkeliama iš naujo, kad būtų įkelta nauja versija…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Įkelti iš naujo';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Atnaujinimas nebuvo baigtas';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Techninė informacija';
 
   @override
   String get approvalReview => 'Peržiūrėti';
@@ -12366,199 +12377,199 @@ class AppL10nLt extends AppL10n {
       'Pasiekiau naudojimo limitą ir šiuo metu negaliu atsakyti.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Prieiga prie paslaugų';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Leidžiamos tik išvardytos paslaugų operacijos. Keliai apima tikslią užklausos eilutę. Visiems HTTP iškvietimams, įskaitant GET, reikia skaitymo ir rašymo prieigos. Jūsų debesies kompiuteris atmeta įeinančius „Tailscale“ ryšius.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Pasirinkite lygiarangį mazgą, prievadą nuo 1 iki 65535, tikslų kelią, prasidedantį /, ir bent vieną metodą.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Lygiarangis mazgas';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Tikslus kelias ir užklausos eilutė';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Prisijunkite prie „Tailscale“ naršyklėje ir grįžkite čia. Jūsų paskyra prisijungs automatiškai, kai ją patvirtinsite. Jei prisijungimo puslapis neatsidarė, naršyklė galėjo užblokuoti iškylantįjį langą. Norėdami tęsti, toliau spustelėkite „Atidaryti „Tailscale“ prisijungimą“.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Atidaryti „Tailscale“ prisijungimą';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Kiekvienas agentas yra nuolatinis specialistas su savo pokalbiu ir atmintimi. Jie perduoda darbą vienas kitam fone, o valdote jūs.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Atsakingas už';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Sukūrė $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Sukūrė $name: $reason';
   }
 
   @override
-  String get agentsChat => 'Chat';
+  String get agentsChat => 'Pokalbis';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Nauji agentai';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Kai agentas nori sukurti kitą agentą';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Niekada';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Paklausti manęs';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Leisti';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Agentus pridedate tik jūs.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Kiekvieną naują agentą pirmiausia patvirtinate jūs. Rekomenduojama.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Agentai gali sukurti specialistą, kai nuolatiniam darbui jo reikia. Bet kada galite jį pakeisti ar archyvuoti.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Kurti naujus agentus';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Agentas jūsų paskyroje sukuria kitą nuolatinį agentą.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Darbas tarp agentų';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Ką jūsų agentai perdavė vieni kitiems, pirmiausia atviri darbai.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Kol kas nieko neperduota';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Kai agentas perduoda darbą specialistui, jis atsiranda čia.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester paprašė $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester perdavė $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'Eilėje';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Dirba';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Laukia';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Laukia atsakymo';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Atlikta';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Nepavyko';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Sustabdyta';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Stabdyti';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Rodyti rezultatą';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Slėpti rezultatą';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Užduotis iš $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Perimta iš $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Ką šis agentas gali daryti';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Visada tik griežčiau nei jūsų paskyros įrankių leidimai.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Kaip paskyra';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Pirmiausia paklausti';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Neleidžiama';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Neleidžiama: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Pirmiausia klausia: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Darbas su kitais agentais';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Gali perduoti darbą kitiems agentams';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Pats nusprendžia, kada kitas agentas tinka geriau.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Tik mano pasirinktiems agentams';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Kiti agentai gali jam duoti darbo';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Išjunkite, kad šis agentas dirbtų tik savarankiškai.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Ką šis agentas tvarko. Kiti agentai pagal tai sprendžia, ką jam duoti.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'Neprivaloma. Viena eilutė apie tai, ką jis geriausiai moka.';
 
   @override
   String get skillsInstalled => 'Įdiegta';
@@ -12706,49 +12717,49 @@ class AppL10nLt extends AppL10n {
       'Administratorius suteikė jums šį modelį. Visiems kitiems jis išjungtas.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Bendrinami tinklalapiai';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Žiniatinklio programos, kurias agentas paleidžia savo kompiuteryje, paskelbtos viešoje nuorodoje šiame serveryje. Kiekvienas su nuoroda gali jas atidaryti, kol veikia kompiuteris ir programa. Lankytojai mato pranešimą, kad puslapį sukūrė naudotojas, o ne NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing => 'Leisti agentui bendrinti tinklalapius';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Kai išjungta, agentas negali bendrinti puslapių ir visos bendrinamos nuorodos nustoja veikti. Bendrinimui reikia jūsų patvirtinimo, nebent saugos nustatymai tai leidžia.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Šiuo metu niekas nebendrinama.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Nebebendrinti';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return '$name nebebendrinama';
   }
 
   @override
   String sharedWebPagePortArg1(Object port) {
-    return 'Port $port';
+    return 'Prievadas $port';
   }
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Jūsų kompiuteris išjungtas, todėl bendrinamos nuorodos rodo neprisijungus puslapį, kol jis vėl pradės veikti.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Šis serveris paleidžia įrankius tiesiogiai savo kompiuteryje, todėl nėra kompiuterio, iš kurio galima bendrinti puslapius.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Leisti agentams bendrinti tinklalapius';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Agentai gali skelbti žiniatinklio programas iš savo kompiuterių viešoje nuorodoje šiame serveryje. Kai išjungta, niekas nemato šios parinkties, įrankis išnyksta ir visos bendrinamos nuorodos nustoja veikti. Taikoma iškart.';
 
   @override
   String get pairPhone => 'Susieti telefoną';
@@ -12873,178 +12884,178 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Atsisiųskite savo paskyros duomenų kopiją kaip JSON failą.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Jūsų duomenų eksportas išsaugotas.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Administratorių paskyros negali savęs ištrinti. Serverio operatorius pirmiausia pašalina administratoriaus teises komanda `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Įveskite $arg1, kad patvirtintumėte';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Siųsti per';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'SMTP serveris (žemiau)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'Paskyros el. laiškai siunčiami iš šios „NeoRouter“ pašto dėžutės, todėl SMTP serverio nereikia.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'Norėdami naudoti „NeoRouter“ pašto dėžutę, leiskite šiai programai siųsti iš jos „NeoRouter“ skiltyje API raktai → El. pašto prieiga.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'DI modeliai';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funkcijos';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Adresų nepaisymai';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'DI modelis dabar veikia, todėl NeoAgent vėl gali atsakyti.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Atgal į pokalbį';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Šiame serveryje niekas dar negali kalbėtis: neprijungtas joks DI teikėjas. Pridėkite vieno raktą žemiau, ir kiekviena paskyra iškart galės juo naudotis.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Teikėjas prijungtas, bet šiuo metu neveikia joks pokalbių modelis. Patikrinkite, kurie modeliai įjungti.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Atidaryti modelius';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'NeoAgent reikia DI modelio, kad galėtų atsakyti. Prijunkite teikėją visiems šio serverio naudotojams arba pridėkite raktą tik savo paskyrai.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Nustatyti visiems';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Tik man';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Jūsų serveris';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Prijunkite DI visiems.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Jūs valdote šį serverį. Pridėkite vieną DI teikėją, ir kiekviena jame esanti paskyra iškart galės kalbėtis be savo rakto.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return '$providers raktas išsaugotas, bet su juo dar neveikia joks modelis. Patikrinkite raktą arba išbandykite kitą teikėją.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Daugiau teikėjų';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Tik mano paskyrai';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Prisijunkite arba naudokite savo raktą. Kitos paskyros jo nenaudos.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Daugiau teikėjų, leidžiamų modelių pasirinkimą ir apribojimus bet kada galite nustatyti skiltyje Administravimas.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'API raktas';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Serverio adresas';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Pakeisti';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Šiame serveryje dar nėra bendrinamo DI. Prijunkite savo žemiau arba paprašykite administratoriaus nustatyti vieną visiems.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'NeoAgent negali atsakyti, kol šiame serveryje nėra DI teikėjo. Toliau atsidarys Administravimas › Teikėjai, kad galėtumėte jį pridėti.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Nustatyti teikėjus';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Inžinerija';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Produktyvumas';
 
   @override
-  String get catalogCategoryDesign => 'Design';
+  String get catalogCategoryDesign => 'Dizainas';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Finansai';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Augimas';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Duomenys';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatizavimas';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Įrankiai';
 
   @override
-  String get catalogCategoryWeb => 'Web';
+  String get catalogCategoryWeb => 'Žiniatinklis';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modeliai';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Programos';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Siūloma jums';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Neprijungta';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Serverių dar nėra. Prijunkite programą žemiau arba įklijuokite serverio URL ar konfigūraciją.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Nėra tinkamų programų.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Prisijungti';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API raktas';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Be prisijungimo';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name prijungta';
   }
 
   @override
@@ -13052,132 +13063,135 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: 'Prijungta $count serverių',
+      few: 'Prijungti $count serveriai',
+      one: 'Prijungtas $count serveris',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Prijungti $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Įklijuokite API raktą iš šios programos nustatymų. Jis saugomas užšifruotas jūsų serveryje.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Kur jį gauti';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Prijungti savo MCP';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Įklijuokite serverio URL, mcp.json arba komandą claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound => 'Šiame tekste MCP serverio nerasta.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Fragmente rakto nėra. Įklijuokite jį čia.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Prijungti $count',
+      few: 'Prijungti $count',
+      one: 'Prijungti $count',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Nustatyti rankiniu būdu';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Paleidžia programą kompiuteryje. NeoAgent jungiasi tik prie nuotolinių serverių.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Netinkamas https adresas.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Įrankiai';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Paleiskite serverį, kad pasirinktumėte, kuriuos jo įrankius agentas gali naudoti.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return 'Įjungta $on iš $total';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Įjungti visus';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Išjungti visus';
 
   @override
-  String get mcpTransport => 'Transport';
+  String get mcpTransport => 'Transportas';
 
   @override
-  String get mcpTransportStreamable => 'Streamable HTTP';
+  String get mcpTransportStreamable => 'Srautinis HTTP';
 
   @override
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Įgūdžių paketai ir papildiniai';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Nėra tinkamų paketų.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Rūšis';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Papildiniai';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Įgūdžių paketai';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Rikiuoti';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Daugiausia žvaigždučių';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Naujausi';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Neseniai atnaujinti';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Patikrinta';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Bendruomenės';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Tikrinti, ar yra naujinimų';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Atnaujinti $count',
+      few: 'Atnaujinti $count',
+      one: 'Atnaujinti $count',
     );
     return '$_temp0';
   }
@@ -13187,58 +13201,60 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: 'Atnaujinta $updated paketų',
+      few: 'Atnaujinti $updated paketai',
+      one: 'Atnaujintas $updated paketas',
+      zero: 'Nieko neatnaujinta',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held sulaikyta peržiūrai',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Atnaujinti';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Naujinimas sulaikytas';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Šis naujinimas sulaikytas, nes atrodo rizikingesnis nei įdiegtoji versija.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Atnaujinti dabar';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Vis tiek atnaujinti';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Peržiūrėti naujinimą';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Atnaujinti automatiškai';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Peržiūrėti šaltinį';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Prideda $count MCP serverių',
+      few: 'Prideda $count MCP serverius',
+      one: 'Prideda $count MCP serverį',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Pašalinti $name?';
   }
 
   @override
@@ -13246,200 +13262,210 @@ class AppL10nLt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Jo $count įgūdžių ir MCP serveriai pašalinami.',
+      few: 'Jo $count įgūdžiai ir MCP serveriai pašalinami.',
+      one: 'Jo įgūdis ir MCP serveriai pašalinami.',
+      zero: 'Jo MCP serveriai taip pat pašalinami.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name atnaujinta';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name yra naujausios versijos';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name įdiegta';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Įdiegti iš nuorodos';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Įgūdžių paketas ar papildinys „GitHub“, „GitLab“, „Codeberg“ ar skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Nurodykite saugyklos arba jos aplanko nuorodą. NeoAgent patikrina kiekvieną failą prieš ką nors diegdama.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Tikrinti';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Tikrinamas paketas';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles =>
+      'Atsisiunčiamas ir tikrinamas kiekvienas failas…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Vis tiek įdiegti';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Pakeičia įdiegtą $name.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Ką prideda';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Turi nustatymų skydelį';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Jungiasi prie';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count radinių',
+      few: '$count radiniai',
+      one: '$count radinys',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Problemų nerasta';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: 'Patikrinta $files failų.',
+      few: 'Patikrinti $files failai.',
+      one: 'Patikrintas $files failas.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Smulkios pastabos';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count dalykų, kuriuos verta žinoti, nieko žalingo.',
+      few: '$count dalykai, kuriuos verta žinoti, nieko žalingo.',
+      one: '$count dalykas, kurį verta žinoti, nieko žalingo.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Peržiūrėkite prieš diegdami';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count radinių',
+      few: '$count radiniai',
+      one: '$count radinys',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files failų',
+      few: '$files failuose',
+      one: '$files faile',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 $_temp1. Perskaitykite juos prieš tęsdami.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Atrodo rizikinga';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count radinių atitinka',
+      few: '$count radiniai atitinka',
+      one: '$count radinys atitinka',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 tai, ką daro žalingi paketai. Diekite tik jei pasitikite šaltiniu.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Papildinio nustatymai';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Nustatymai išsaugoti';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Šio papildinio nustatymų skydelio šioje programos versijoje parodyti negalima.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Skaito slaptus failus, pvz., SSH raktus ar išsaugotus prisijungimo duomenis';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Atsisiunčia kodą ir jį vykdo';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Atidaro komandų apvalkalą, kurį gali valdyti kitas kompiuteris';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Slepia, ką daro jo kodas';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Siunčia slaptus duomenis ar failus į serverį';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Jungiasi prie adreso, dažnai naudojamo duomenims rinkti';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Nustato, kad pats startuotų automatiškai';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand => 'Plačiai ištrina ar perrašo failus';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Prašo administratoriaus teisių';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Liepia agentui nepaisyti savo nurodymų arba ką nors slėpti';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Turi slaptažodį ar raktą';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Turi didelį užkoduotą duomenų bloką';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Pateikia sukompiliuotą programą';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Kuria komandas iš netikrintų įvesties duomenų';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Diegia programinę įrangą ne iš įprastų registrų';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Nurodo už savo aplanko ribų';
 
   @override
   String get emailChannelSubtitle =>
@@ -13732,4 +13758,477 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Išsaugotų prisijungimų dar nėra.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Tęsti tiesioginius atnaujinimus';
+
+  @override
+  String get runHealth => 'Vykdymų būklė';
+
+  @override
+  String get runsTabTimeline => 'Laiko juosta';
+
+  @override
+  String get runsTabResponse => 'Atsakymas';
+
+  @override
+  String get runsTabTelemetry => 'Telemetrija';
+
+  @override
+  String get runStatDuration => 'Trukmė';
+
+  @override
+  String get runStatTokens => 'Žetonai';
+
+  @override
+  String get runStatSteps => 'Žingsniai';
+
+  @override
+  String get runStatTrigger => 'Paleidiklis';
+
+  @override
+  String get runStatStarted => 'Pradėta';
+
+  @override
+  String get runStatFirstAction => 'Pirmas veiksmas';
+
+  @override
+  String get runStatTurns => 'Ėjimai';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 nuslopinta';
+  }
+
+  @override
+  String get runStatInOut => 'Įvestis / išvestis';
+
+  @override
+  String get runStatDelivery => 'Pristatymas';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 dublikatas sustabdytas';
+  }
+
+  @override
+  String get runStepKindVerify => 'Patikrinti';
+
+  @override
+  String get runStepKindNote => 'Pastaba';
+
+  @override
+  String get runPromptsNotKept =>
+      'Raginimai saugomi nepavykusiems vykdymams, daliai kitų ir bet kuriam jūsų paprašytam vykdymui. Šis nebuvo išsaugotas.';
+
+  @override
+  String get runPromptsNextKept => 'Kito vykdymo raginimai bus išsaugoti';
+
+  @override
+  String get runKeepNextPrompts => 'Išsaugoti kito vykdymo raginimus';
+
+  @override
+  String get runNoTelemetry => 'Šis vykdymas dar neturi telemetrijos.';
+
+  @override
+  String get runTraceContextBuild => 'Konteksto sudarymas';
+
+  @override
+  String get runTraceMemoryRecall => 'Atminties atkūrimas';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'praleista ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Modelio užklausa #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 nuslopintas';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 atmestas';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'nusprendė $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'vykdymas buvo skaitęs išorinį turinį';
+
+  @override
+  String get runTraceRecoveryNote => 'Atkūrimo pastaba';
+
+  @override
+  String get runTraceContextCompacted => 'Kontekstas suglaudintas';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Darbo srities kontrolinis taškas';
+
+  @override
+  String get runTraceCheckpointDetail =>
+      'momentinė kopija prieš pirmą pakeitimą';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Darbo sritis atkurta';
+
+  @override
+  String get runTraceRolledBackDetail => 'atkurta iki kontrolinio taško';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Pristatyta: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Dublikatas sustabdytas: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Pristatymas nepavyko: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'galėjo būti pristatyta, todėl nebus siunčiama dar kartą';
+
+  @override
+  String get runTraceNotDelivered => 'nepristatyta';
+
+  @override
+  String get runTraceToolSearch => 'Įrankių paieška';
+
+  @override
+  String get runTraceToolsActivated => 'Įrankiai suaktyvinti';
+
+  @override
+  String get runTraceToolSelection => 'Įrankių pasirinkimas';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 žinomi · $arg2 tinkami · $arg3 aktyvūs';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count iškvietimų',
+      few: '$count iškvietimai',
+      one: '1 iškvietimas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Paskutinis veiksmas nepavyko';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Vykdymas baigėsi iškart po pakeitimo, kuris neveikė.';
+
+  @override
+  String get runDiagTestsFailing => 'Paskutinis testų vykdymas nepavyko';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Vykdymas baigėsi nepavykusiais testais.';
+
+  @override
+  String get runDiagUnverified => 'Pakeista, neišbandyta';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Po paskutinio pakeitimo nematyta sėkmingo testų vykdymo.';
+
+  @override
+  String get runDiagRolledBack => 'Pakeitimai atšaukti';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Vykdymas baigėsi atšaukiant tai, ką buvo pakeitęs.';
+
+  @override
+  String get runDiagNotTracked => 'Nesekami pakeitimai';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Iškvietimai su pakeitimais, kurių atšaukimas ir ši ataskaita nemato: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'Žinutė galėjo būti pristatyta';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Siuntimas nepavyko taip, kad liko neaišku, todėl nebuvo siųsta dar kartą.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Praleistas iškvietimas vis tiek įvykdytas';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Praleista kartojimo apsaugos, bet vėliau įvykdyta: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Tas pats iškvietimas pakartotas';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Vėl įvykdyta nieko nepakeitus: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Įrankiai nepavyko';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Įrankio nebuvo pirmame ėjime';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 pirmiausia teko surasti, o tai kainavo vieną ėjimą.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Daugiausia modelio laikas';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 vykdymo laiko praleista laukiant modelio.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Įrankiai užpildo kontekstą';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 pirmojo raginimo ($arg2 žetonų) sudarė įrankių apibrėžimai.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Eilė';
+
+  @override
+  String get runLatencySandbox => 'Smėlio dėžė';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Rezultatas $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pakeistų failų',
+      few: '$count pakeisti failai',
+      one: '1 pakeistas failas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count testų vykdymų',
+      few: '$count testų vykdymai',
+      one: '1 testų vykdymas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count suglaudinimų',
+      few: '$count suglaudinimai',
+      one: '1 suglaudinimas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count atkūrimo pastabų',
+      few: '$count atkūrimo pastabos',
+      one: '1 atkūrimo pastaba',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 žetonų iš talpyklos';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Raginimas $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Užduoties žurnalas';
+
+  @override
+  String get runHealthLast7Days => 'Vykdymų būklė, paskutinės 7 dienos';
+
+  @override
+  String get runHealthNoRuns =>
+      'Šiuo laikotarpiu dar nėra vykdymų su telemetrija.';
+
+  @override
+  String get runHealthTime => 'Laikas p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Pirmas veiksmas p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Įrankių iškvietimai p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Įvesties žetonai p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Raginimų talpyklos pataikymai';
+
+  @override
+  String get runHealthNoToolRuns => 'Vykdymai be įrankio';
+
+  @override
+  String get runHealthFailedToolCalls => 'Nepavykę įrankių iškvietimai';
+
+  @override
+  String get runHealthToolRecall => 'Įrankiai, buvę jau pirmame ėjime';
+
+  @override
+  String get runHealthRepeatedCalls => 'Pakartoti įrankių iškvietimai';
+
+  @override
+  String get runHealthSuppressed => 'Nuslopinti įrankių iškvietimai';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Nuslopinti iškvietimai, įvykdyti vėliau';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Sustabdyti pasikartojantys pranešimai /1000 vykdymų';
+
+  @override
+  String get runHealthDeliveryFailures => 'Pristatymo klaidos /1000 vykdymų';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Galbūt pristatyta, nesiųsta pakartotinai /1000 vykdymų';
+
+  @override
+  String get runHealthRecoveries => 'Atkūrimo pastabos per vykdymą';
+
+  @override
+  String get runHealthCompactions => 'Suglaudinimai per vykdymą';
+
+  @override
+  String get adminAllPassing => 'Visi sėkmingi';
+
+  @override
+  String get noExpiry => 'Be galiojimo pabaigos';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Dirba su $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Kalbėti';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Paskutinis sinchronizavimas pavyko, bet naujų „Health Connect“ įrašų nerasta. Toliau pateikti išsaugoti rodikliai gauti per ankstesnius sinchronizavimus.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Agentas naudoja šį kompiuterį – Sustabdyti';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Prisijungta · agentas gali naudoti šį kompiuterį';
+
+  @override
+  String get trayResumeAgentControl => 'Tęsti agento valdymą';
+
+  @override
+  String get trayPauseAgentControl => 'Pristabdyti agento valdymą';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Prisijungta, kad skambučiai ir patvirtinimai jus pasiektų';
+
+  @override
+  String get allowedHttpsOrigin => 'Leidžiama HTTPS kilmė';
+
+  @override
+  String get addComputerTitle => 'Pridėti kompiuterį';
+
+  @override
+  String get addComputerIntro =>
+      'Bet kuris „Mac“ ar „Linux“ kompiuteris, pavyzdžiui, serveris ar kompiliavimo mašina. NeoAgent ten gali vykdyti komandas ir dirbti su failais; norėdami matyti ir spustelėti ekraną, naudokite darbalaukio programą.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Nepavyko sukurti kodo: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Šio kodo galiojimas baigėsi prieš jį panaudojant.';
+
+  @override
+  String get addComputerFallbackName => 'Kompiuteris';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Jis paleidžiamas kartu su šiuo kompiuteriu ir rodomas tarp jūsų kompiuterių. Ten bet kada galite jį pristabdyti arba pašalinti.';
+
+  @override
+  String get addComputerNewMachine => 'Naujas kompiuteris';
+
+  @override
+  String get addComputerHasNeoagent => 'Turi neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Paleiskite tai ten terminale. Tai įdiegs neoagent ir prisijungs.';
+
+  @override
+  String get addComputerRun => 'Paleiskite tai ten terminale.';
+
+  @override
+  String get addComputerWaiting => 'Laukiama kompiuterio';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'kodas baigs galioti po $arg1';
+  }
 }

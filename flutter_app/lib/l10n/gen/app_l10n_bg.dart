@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4100,10 +4101,10 @@ class AppL10nBg extends AppL10n {
   String get keepTaskRunning => 'Продължете да изпълнявате задачата';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Запазване за следващия път';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Продължаване на задачата';
 
   @override
   String get keepTheVaultAvailable => 'Дръжте трезора на разположение';
@@ -5361,7 +5362,7 @@ class AppL10nBg extends AppL10n {
   String get notNow => 'Не сега';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Не питай отново';
 
   @override
   String get notNow2 => 'Не сега';
@@ -11484,11 +11485,11 @@ class AppL10nBg extends AppL10n {
   String get phoneSyncContactsHint => 'Имена, имейл адреси и телефонни номера';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Аларма на телефона';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Изпълнява се, когато наближи срокът на следващата споделена аларма на Android, с точност около минута. Промените стигат до сървъра при синхронизиране на телефона.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11647,51 +11648,51 @@ class AppL10nBg extends AppL10n {
   String get voiceNotOffered => 'Вече не се предлага, изберете друго';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Прехвърляне на друг агент';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Копира OpenClaw или Hermes Agent от компютъра на сървъра (~/.openclaw и ~/.hermes) във Вашия акаунт. Там нищо не се премахва, а повторното импортиране не създава дубликати.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'На компютъра на сървъра не са открити OpenClaw или Hermes Agent в ~/.openclaw или ~/.hermes.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Какво се прехвърля';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Агентите и техният характер се прехвърлят винаги; всичко останало се прикачва към тях.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Ключове и AI доставчици';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Спомени и бележки';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Умения';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Модел по подразбиране';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Рутини';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'MCP сървъри';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Чат приложения';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
+      other: '$count агента',
+      one: '1 агент',
     );
     return '$_temp0';
   }
@@ -11701,8 +11702,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count връзки',
+      one: '1 връзка',
     );
     return '$_temp0';
   }
@@ -11712,8 +11713,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count спомена',
+      one: '1 спомен',
     );
     return '$_temp0';
   }
@@ -11723,8 +11724,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count дни бележки',
+      one: '1 ден бележки',
     );
     return '$_temp0';
   }
@@ -11734,8 +11735,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count умения',
+      one: '1 умение',
     );
     return '$_temp0';
   }
@@ -11745,8 +11746,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count рутини',
+      one: '1 рутина',
     );
     return '$_temp0';
   }
@@ -11756,8 +11757,8 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count MCP сървъра',
+      one: '1 MCP сървър',
     );
     return '$_temp0';
   }
@@ -11767,610 +11768,612 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count неща изискват ръчна намеса след това',
+      one: '1 нещо изисква ръчна намеса след това',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Нека NeoAgent завърши преместването';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'След рестарта Вашият агент пренаписва импортираните умения за собствените си инструменти и възстановява онова, което импортерът е оставил. Изисква свързан AI.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Прехвърляне';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Прехвърляне…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Прехвърлено';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Всичко вече беше в NeoAgent.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count вече са в NeoAgent и са оставени както са';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Изисква ръчна намеса';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…и още $count в отчета.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Пълен отчет: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '„$name“ е добавена в опашката. Започва две минути след рестарта на NeoAgent и ще получите съобщение, когато приключи.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Рестартирайте NeoAgent, за да се зареди всичко прехвърлено.';
 
   @override
-  String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+  String get agentImportRestarted => 'NeoAgent се рестартира и зареди всичко.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Съобщения';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor промени споделения акаунт за $platform';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor премахна споделения акаунт за $platform';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject се свърза със споделения акаунт за $platform';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject прекъсна връзката със споделения акаунт за $platform';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject се опита да свърже самоличност в $platform, която вече е свързана с друг човек';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Споделени акаунти';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Един бот или номер за всички на този сървър. Всеки се свързва сам от Настройки › Платформи. Пропуснете това, ако сте единственият потребител на този сървър.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Един бот, към който може да се свърже всеки на този сървър';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Един номер, на който може да пише всеки на този сървър';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'На живо';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Свързване';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Изисква внимание';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Изключен';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Не е настроен';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Създайте бот с @BotFather и копирайте токена му.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Поставете токена тук.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Токен на бота';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Първо поставете токена на бота.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Показване на токена';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Скриване на токена';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Свързване';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Включване';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Изключване';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Повторно свързване';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Смяна на токена';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Премахване';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Още';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Опитайте отново';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Показване на QR код';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Използвайте номер, който можете да отделите. WhatsApp може да блокира автоматизирани номера и всички в този акаунт ще загубят достъп.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Отворете WhatsApp на телефона със споделения номер.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Отидете на Свързани устройства и докоснете Свързване на устройство.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Насочете камерата към този код.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'Telegram отхвърли този токен. Копирайте го отново от @BotFather и го поставете по-долу.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'WhatsApp прекрати тази сесия, затова свързаните хора не могат да я използват. Сканирайте нов код, за да я възстановите.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Предлагане на потребителите';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Изключването скрива този акаунт и спира отговорите му към всички. Връзките се запазват.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Разрешаване на лични акаунти';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Изключването пречи на хората да свързват собствен акаунт тук. Съществуващите връзки и администраторите не се засягат.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'споделен сървър telegram whatsapp бот номер връзка потребители';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Споделен акаунт';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Използване на споделения акаунт';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Използване на моя акаунт';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Свържете собствен бот или номер и го управлявайте сами.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Нов код';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Копиране на кода';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Копирано';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Сканирайте с телефона си, за да отворите чата там';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Пазете този код като парола: който го изпрати, може да използва Вашия агент.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Този код е изтекъл.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Изчакване на Вашето съобщение…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Пишете в този чат по всяко време, за да се свържете с този агент.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Готово';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Този акаунт вече е свързан с друг човек на този сървър. Той трябва първо да го изключи.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Да се премахне ли споделеният акаунт за $label?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count свързани хора ще загубят достъп, докато не се свържат отново.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Споделеният акаунт за $label е премахнат.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count свързани';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Свързване на $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Вашият $platform е свързан с друг агент. Свързването тук го премества към този.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Отворете $platform в акаунта, който искате да използвате, и изпратете този код. Той се попълва автоматично.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Изпратете този код до $account от акаунта, който искате да използвате.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Отваряне на $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform е свързан като $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Свържете приложението за чат, което вече ползвате, и пишете на агента си като на всеки друг.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Няма нищо за настройване. Чатовете остават Ваши и само Вие достигате до агента си.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Разширени';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Вашите приложения';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Добавяне на приложение';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Показване на по-малко';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Свързан';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Свързване…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Не работи';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Не е налично на този сървър';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Повторно свързване';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Прекъсване на връзката';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Още настройки';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Групови чатове и скорошна активност';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Пишете на агента си отвсякъде.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Свържете приложение за чат, за да достигате агента си извън NeoAgent. Настройката зависи от приложението; можете да го направите и по-късно.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Други приложения';
 
   @override
   String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+      'Вече можете да пишете на агента си там.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Достигайте $agent навсякъде';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Свързване на $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Показване на всички $count приложения';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Свързан като $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Управление на $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Свържете AI.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'NeoAgent има нужда от модел, с който да мисли. Това е единственото, без което не може.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Свързано. NeoAgent избира най-добрия модел за всяка задача.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Избор на конкретен модел';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Вместо това използвайте API ключ';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'Какво може да прави на този компютър';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Почти готово.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'NeoAgent не може да отговаря, докато няма AI модел. Можете да добавите такъв по всяко време от Настройки › Модели.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'AI моделът е готов';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Още няма AI модел';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Още няма приложение за чат. Добавете по-късно от Настройки › Платформи.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Влезте с $provider и одобрете NeoAgent. Няма ключ за копиране, готово за секунди.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Достъпен в $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Работещи рутини: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Въведете име за този агент.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Идентификатор на агента';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Използва се за обръщение към този агент. Предлага се от името; можете да го редактирате.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Разширени настройки';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Избрано';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Въведете $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Какво да направи агентът?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Когато е включена, тази рутина се изпълнява при задействането си. Изключете я, за да я запазите без автоматично изпълнение.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Промените се запазват автоматично, освен ако не се показва бутон за запазване.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Една промяна не можа да бъде запазена. Вижте грешката по-долу.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Потребители';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Конфигурация';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Анализи';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Още няма спомени. Помолете този агент в чата да запомни нещо или добавете спомен тук. Спомените принадлежат на избрания агент.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Факти';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Обекти';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Размишления';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Документи';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Отваряне на чата';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Можете първо да разгледате, но чатът и рутините се нуждаят от модел, за да работят.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle =>
+      'Споделените акаунти достигат само до Вас';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms използва споделения акаунт на този сървър, затова резултатите могат да се изпращат само до Вашия собствен чат там.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'NeoAgent се обновява сам от GitHub. Чатовете, настройките и акаунтите Ви се запазват.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Стабилният канал следва main. Бета получава новите функции първа.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Проверка сега';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Още не е проверявано';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Проверено $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Имате най-новата версия';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Няма връзка с GitHub. Показан е последният резултат.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'NeoAgent работи от образ на контейнер. Обновете образа, а не кода в него, от Docker хоста в папката с Вашия Compose файл. Томът с данни се запазва.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Това е управлявано внедряване. Обновяванията се грижат тези, които го поддържат.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Тази инсталация не е от Git, затова не може да се обнови сама. Изпълнете neoagent update в терминал.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Подробности за последното обновяване';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Версия $version е готова';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Имате $current · канал $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Какво ново';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Обновяване до $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'NeoAgent запазва резервно копие, инсталира новата версия и се рестартира. Това отнема няколко минути. Ако нещо се провали, се връща към текущата версия.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'Обновяване на NeoAgent';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Обновяване до $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'Рестартиране на NeoAgent…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Тук няма какво да правите. Тази страница се свързва отново сама, когато NeoAgent е пак на линия.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Обновено до $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Приложението се презарежда, за да зареди новата версия…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Презареждане';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Обновяването не приключи';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Технически подробности';
 
   @override
   String get approvalReview => 'Преглед';
@@ -12388,199 +12391,199 @@ class AppL10nBg extends AppL10n {
       'Достигнах лимита си за използване и не мога да отговоря в момента.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Достъп до услуги';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Разрешени са само изброените операции на услугата. Пътищата включват точния низ на заявката. Всички HTTP извиквания изискват достъп за четене/запис, включително GET. Вашият облачен компютър отхвърля входящи връзки на Tailscale.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Изберете партньор, порт от 1 до 65535, точен път, започващ с /, и поне един метод.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Партньор';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Точен път и низ на заявката';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Влезте в Tailscale в браузъра си, после се върнете тук. Акаунтът Ви се свързва автоматично след одобрението. Ако страницата за вход не се отвори, браузърът може да е блокирал изскачащия прозорец. Щракнете върху „Отваряне на входа в Tailscale“ по-долу, за да продължите.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Отваряне на входа в Tailscale';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Всеки агент е постоянен специалист със собствен чат и памет. Те си предават работа на заден план, а Вие запазвате контрола.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Отговаря за';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Настроен от $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Настроен от $name: $reason';
   }
 
   @override
-  String get agentsChat => 'Chat';
+  String get agentsChat => 'Чат';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Нови агенти';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Когато агент иска да настрои друг агент';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Никога';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Питай ме';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Разрешаване';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Само Вие добавяте агенти.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Първо одобрявате всеки нов агент. Препоръчително.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Агентите могат да настроят специалист, когато трайна задача го изисква. Можете да го промените или архивирате по всяко време.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Настройване на нови агенти';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Агент създава друг постоянен агент във Вашия акаунт.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Работа между агентите';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Какво са си предали агентите, първо отворената работа.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Още нищо не е предадено';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Когато агент предаде работа на специалист, тя се показва тук.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester помоли $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester предаде на $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'На опашка';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'В процес';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Изчаква';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Изисква отговор';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Готово';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Неуспешно';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Спряно';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Спиране';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Показване на резултата';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Скриване на резултата';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Задача от $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Поета от $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Какво може да прави този агент';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Само по-строги от разрешенията за инструменти на акаунта Ви.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Като акаунта';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Питай първо';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Не е разрешено';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Не е разрешено: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Пита първо: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Работа с други агенти';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Може да предава работа на други агенти';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Сам решава кога друг агент е по-подходящ.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Само на избраните от мен агенти';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Други агенти могат да му дават работа';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Изключете, за да остане агентът само за себе си.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'За какво се грижи този агент. Другите агенти го използват, за да решат какво да му дават.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'По избор. Един ред за това, в което е добър.';
 
   @override
   String get skillsInstalled => 'Инсталирани';
@@ -12728,49 +12731,51 @@ class AppL10nBg extends AppL10n {
       'Администратор ви е разрешил този модел. За всички останали той е изключен.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Споделени уеб страници';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Уеб приложения, които агентът стартира на своя компютър, публикувани на публична връзка на този сървър. Всеки с връзката може да ги отваря, докато компютърът и приложението работят. Посетителите виждат бележка, че страницата е направена от потребител, а не от NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing =>
+      'Позволяване на агента да споделя уеб страници';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Когато е изключено, агентът не може да споделя страници и всички споделени връзки спират да работят. Споделянето изисква Вашето одобрение, освен ако настройките за сигурност не го позволяват.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'В момента нищо не се споделя.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Спиране на споделянето';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Споделянето на $name е спряно';
   }
 
   @override
   String sharedWebPagePortArg1(Object port) {
-    return 'Port $port';
+    return 'Порт $port';
   }
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Компютърът Ви е изключен, затова споделените връзки показват страница „офлайн“, докато той не заработи отново.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Този сървър изпълнява инструментите директно на собствената си машина, затова няма компютър, от който да се споделят страници.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing =>
+      'Позволяване на агентите да споделят уеб страници';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Агентите могат да публикуват уеб приложения от своите компютри на публична връзка на този сървър. Когато е изключено, никой не вижда опцията, инструментът изчезва и всички споделени връзки спират да работят. Прилага се веднага.';
 
   @override
   String get pairPhone => 'Сдвояване на телефон';
@@ -12895,178 +12900,178 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Изтеглете копие на данните от акаунта си като JSON файл.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Експортът на данните Ви е запазен.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Администраторските акаунти не могат да се изтриват сами. Операторът на сървъра първо премахва администратора с `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Въведете $arg1 за потвърждение';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Изпращане чрез';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'SMTP сървър (по-долу)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'Имейлът на акаунта се изпраща от тази пощенска кутия на NeoRouter, така че не е нужен SMTP сървър.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'За да използвате пощенска кутия на NeoRouter, разрешете на това приложение да изпраща от нея в NeoRouter под API ключове → Достъп до имейл.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'AI модели';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Функции';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Замени на адреси';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'AI модел вече работи, така че NeoAgent отново може да отговаря.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Обратно към чата';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Още никой на този сървър не може да чати: няма свързан AI доставчик. Добавете ключ за един по-долу и всеки акаунт ще може веднага да го използва.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Свързан е доставчик, но в момента не работи нито един чат модел. Проверете кои модели са включени.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Отваряне на моделите';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'NeoAgent има нужда от AI модел, за да отговаря. Свържете доставчик за всички на този сървър или добавете ключ само за Вашия акаунт.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Настройване за всички';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Само за мен';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Вашият сървър';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Свържете AI за всички.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Вие управлявате този сървър. Добавете един AI доставчик и всеки акаунт ще може веднага да чати, без собствен ключ.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'Ключ за $providers е запазен, но още няма модел, който да работи с него. Проверете ключа или опитайте друг доставчик.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Още доставчици';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Само за моя акаунт';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Влезте или използвайте собствен ключ. Другите акаунти няма да го използват.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'По-късно можете да добавите още доставчици, да изберете кои модели може да използват хората и да зададете ограничения по всяко време от Админ.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'API ключ';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Адрес на сървъра';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Замяна';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Още няма споделен AI на този сървър. Свържете свой по-долу или помолете администратора да настрои един за всички.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'NeoAgent не може да отговаря, докато този сървър няма AI доставчик. Следва Админ › Доставчици, за да добавите такъв.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Настройване на доставчици';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Инженерство';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Продуктивност';
 
   @override
-  String get catalogCategoryDesign => 'Design';
+  String get catalogCategoryDesign => 'Дизайн';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Финанси';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Растеж';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Данни';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Автоматизация';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Инструменти';
 
   @override
-  String get catalogCategoryWeb => 'Web';
+  String get catalogCategoryWeb => 'Уеб';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Модели';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Приложения';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Предложени за Вас';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Не е свързан';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Още няма сървъри. Свържете приложение по-долу или поставете URL адрес или конфигурация на сървър.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Няма съвпадащи приложения.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Вход';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API токен';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Без вход';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name е свързан';
   }
 
   @override
@@ -13074,82 +13079,82 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count свързани сървъра',
+      one: '1 свързан сървър',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Свързване на $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Поставете API токена от настройките на това приложение. Съхранява се криптиран на Вашия сървър.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Откъде да го вземете';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Свързване на собствен MCP';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Поставете URL адрес на сървър, mcp.json или команда claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound => 'В този текст не е намерен MCP сървър.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'В откъса липсва токенът. Поставете го тук.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Свързване на $count',
+      one: 'Свързване',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Ръчна настройка';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Стартира програма на компютъра. NeoAgent се свързва само с отдалечени сървъри.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Не е валиден https адрес.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Инструменти';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Стартирайте сървъра, за да изберете кои от инструментите му може да използва агентът.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on от $total включени';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Включване на всички';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Изключване на всички';
 
   @override
-  String get mcpTransport => 'Transport';
+  String get mcpTransport => 'Транспорт';
 
   @override
   String get mcpTransportStreamable => 'Streamable HTTP';
@@ -13158,48 +13163,48 @@ class AppL10nBg extends AppL10n {
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Пакети с умения и плъгини';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Няма съвпадащи пакети.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Вид';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Плъгини';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Пакети с умения';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Сортиране';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Най-много звезди';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Най-нови';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Наскоро обновени';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Проверен';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Общност';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Проверка за обновления';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Обновяване на $count',
+      one: 'Обновяване на 1',
     );
     return '$_temp0';
   }
@@ -13209,58 +13214,58 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated пакета са обновени',
+      one: '1 пакет е обновен',
+      zero: 'Нищо не е обновено',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held задържани за преглед',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Обновяване';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Обновяването е задържано';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Това обновяване е задържано, защото изглежда по-рисково от инсталираната версия.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Обновяване сега';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Обновяване въпреки това';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Преглед на обновяването';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Автоматично обновяване';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Преглед на кода';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Добавя $count MCP сървъра',
+      one: 'Добавя 1 MCP сървър',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Да се премахне ли $name?';
   }
 
   @override
@@ -13268,200 +13273,201 @@ class AppL10nBg extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Неговите $count умения и MCP сървъри също се премахват.',
+      one: 'Неговото умение и MCP сървъри също се премахват.',
+      zero: 'Неговите MCP сървъри също се премахват.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name е обновен';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name е актуален';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name е инсталиран';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Инсталиране от връзка';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Пакет с умения или плъгин в GitHub, GitLab, Codeberg или skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Посочете хранилище или папка в него. NeoAgent проверява всеки файл, преди нещо да се инсталира.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Проверка';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Проверка на пакета';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Изтегляне и проверка на всеки файл…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Инсталиране въпреки това';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Заменя инсталирания $name.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Какво добавя';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Има панел с настройки';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Свързва се с';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count находки',
+      one: '1 находка',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Не са открити проблеми';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: 'Проверени са $files файла.',
+      one: 'Проверен е 1 файл.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Малки бележки';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count неща, които си струва да знаете, но нищо вредно.',
+      one: '1 нещо, което си струва да знаете, но нищо вредно.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Прегледайте преди инсталиране';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count находки',
+      one: '1 находка',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files файла',
+      one: '1 файл',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 в $_temp1. Прочетете ги, преди да продължите.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Изглежда рисково';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count находки съвпадат',
+      one: '1 находка съвпада',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 с онова, което правят вредните пакети. Инсталирайте само ако вярвате на източника.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Настройки на плъгина';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Настройките са запазени';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Панелът с настройки на този плъгин не може да се покаже в тази версия на приложението.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Чете секретни файлове, като SSH ключове или запазени идентификационни данни';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Изтегля код и го изпълнява';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Отваря обвивка, която друг компютър може да контролира';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Скрива какво прави кодът му';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration => 'Изпраща тайни или файлове към сървър';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Свързва се с адрес, често използван за събиране на данни';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Настройва се да стартира автоматично';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand => 'Изтрива или презаписва файлове масово';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Иска администраторски права';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Казва на агента да пренебрегне инструкциите си или да скрива неща';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Съдържа парола или ключ';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Съдържа голям кодиран блок';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Включва компилирана програма';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Съставя команди от непроверени входни данни';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Инсталира софтуер от източници извън обичайните регистри';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Сочи извън собствената си папка';
 
   @override
   String get emailChannelSubtitle =>
@@ -13754,4 +13760,479 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Още няма запазени данни за вход.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Възобновяване на актуализациите на живо';
+
+  @override
+  String get runHealth => 'Състояние на изпълненията';
+
+  @override
+  String get runsTabTimeline => 'Хронология';
+
+  @override
+  String get runsTabResponse => 'Отговор';
+
+  @override
+  String get runsTabTelemetry => 'Телеметрия';
+
+  @override
+  String get runStatDuration => 'Продължителност';
+
+  @override
+  String get runStatTokens => 'Токени';
+
+  @override
+  String get runStatSteps => 'Стъпки';
+
+  @override
+  String get runStatTrigger => 'Тригер';
+
+  @override
+  String get runStatStarted => 'Стартирано';
+
+  @override
+  String get runStatFirstAction => 'Първо действие';
+
+  @override
+  String get runStatTurns => 'Ходове';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 потиснати';
+  }
+
+  @override
+  String get runStatInOut => 'Вход / изход';
+
+  @override
+  String get runStatDelivery => 'Доставка';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 спрян дубликат';
+  }
+
+  @override
+  String get runStepKindVerify => 'Проверка';
+
+  @override
+  String get runStepKindNote => 'Бележка';
+
+  @override
+  String get runPromptsNotKept =>
+      'Подканите се пазят за неуспешните изпълнения, за извадка от останалите и за всяко изпълнение, което поискате. Това не беше запазено.';
+
+  @override
+  String get runPromptsNextKept =>
+      'Подканите на следващото изпълнение ще бъдат запазени';
+
+  @override
+  String get runKeepNextPrompts =>
+      'Запазване на подканите от следващото изпълнение';
+
+  @override
+  String get runNoTelemetry => 'Това изпълнение все още няма телеметрия.';
+
+  @override
+  String get runTraceContextBuild => 'Изграждане на контекст';
+
+  @override
+  String get runTraceMemoryRecall => 'Извличане от паметта';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'пропуснато ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Заявка към модела #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 е потиснат';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 е отказан';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'от $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'изпълнението е чело външно съдържание';
+
+  @override
+  String get runTraceRecoveryNote => 'Бележка за възстановяване';
+
+  @override
+  String get runTraceContextCompacted => 'Контекстът е сбит';
+
+  @override
+  String get runTraceWorkspaceCheckpoint =>
+      'Контролна точка на работното пространство';
+
+  @override
+  String get runTraceCheckpointDetail =>
+      'моментна снимка преди първата промяна';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Работното пространство е върнато';
+
+  @override
+  String get runTraceRolledBackDetail => 'възстановено до контролната точка';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Доставено: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Спрян дубликат: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Неуспешна доставка: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'може да е пристигнало, затова няма да бъде изпратено отново';
+
+  @override
+  String get runTraceNotDelivered => 'не е доставено';
+
+  @override
+  String get runTraceToolSearch => 'Търсене на инструменти';
+
+  @override
+  String get runTraceToolsActivated => 'Активирани инструменти';
+
+  @override
+  String get runTraceToolSelection => 'Избор на инструменти';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 известни · $arg2 подходящи · $arg3 активни';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count извиквания',
+      one: '1 извикване',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Последното действие е неуспешно';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Изпълнението приключи веднага след промяна, която не проработи.';
+
+  @override
+  String get runDiagTestsFailing =>
+      'Последното изпълнение на тестовете е неуспешно';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Изпълнението приключи с неуспешни тестове.';
+
+  @override
+  String get runDiagUnverified => 'Променено, не е тествано';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'След последната промяна не е видяно успешно изпълнение на тестовете.';
+
+  @override
+  String get runDiagRolledBack => 'Промените бяха отменени';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Изпълнението приключи, като върна направените промени.';
+
+  @override
+  String get runDiagNotTracked => 'Непроследени промени';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Извиквания с промени, които връщането и този отчет не виждат: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous =>
+      'Възможно е съобщение да е пристигнало';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Изпращането се провали по начин, който остави неяснота, затова не беше изпратено отново.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Пропуснато извикване все пак се изпълни';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Пропуснати от защитата срещу повторения и изпълнени по-късно: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Повторено същото извикване';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Изпълнени отново, без нищо да е променено: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Неуспешни инструменти';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Инструментът не е в първия ход';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 трябваше първо да бъде открит, което струваше един ход.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Предимно време на модела';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 от изпълнението премина в изчакване на модела.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Инструментите запълват контекста';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 от първата подкана ($arg2 токена) бяха дефиниции на инструменти.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Опашка';
+
+  @override
+  String get runLatencySandbox => 'Пясъчник';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Резултат $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count променени файла',
+      one: '1 променен файл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count изпълнения на тестове',
+      one: '1 изпълнение на тестове',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count сбивания',
+      one: '1 сбиване',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count бележки за възстановяване',
+      one: '1 бележка за възстановяване',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 токена от кеша';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Подкана $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Дневник на задачата';
+
+  @override
+  String get runHealthLast7Days =>
+      'Състояние на изпълненията, последните 7 дни';
+
+  @override
+  String get runHealthNoRuns =>
+      'Все още няма изпълнения с телеметрия за този период.';
+
+  @override
+  String get runHealthTime => 'Време p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Първо действие p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Извиквания на инструменти p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Входни токени p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Попадения в кеша на подканите';
+
+  @override
+  String get runHealthNoToolRuns => 'Изпълнения без инструмент';
+
+  @override
+  String get runHealthFailedToolCalls => 'Неуспешни извиквания на инструменти';
+
+  @override
+  String get runHealthToolRecall => 'Инструменти, налични още в първия ход';
+
+  @override
+  String get runHealthRepeatedCalls => 'Повторени извиквания на инструменти';
+
+  @override
+  String get runHealthSuppressed => 'Потиснати извиквания на инструменти';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Потиснати извиквания, изпълнени по-късно';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Спрени дублирани съобщения /1000 изпълнения';
+
+  @override
+  String get runHealthDeliveryFailures => 'Неуспешни доставки /1000 изпълнения';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Вероятно доставени, неизпратени отново /1000 изпълнения';
+
+  @override
+  String get runHealthRecoveries => 'Бележки за възстановяване на изпълнение';
+
+  @override
+  String get runHealthCompactions => 'Сбивания на изпълнение';
+
+  @override
+  String get adminAllPassing => 'Всички минават';
+
+  @override
+  String get noExpiry => 'Без изтичане';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Работи на $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Говорете';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Последната синхронизация завърши успешно, но не откри нови записи в Health Connect. Запазените показатели по-долу са от по-ранни синхронизации.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Агентът използва този компютър — Спиране';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Свързано · агентът може да използва този компютър';
+
+  @override
+  String get trayResumeAgentControl =>
+      'Възобновяване на управлението от агента';
+
+  @override
+  String get trayPauseAgentControl => 'Пауза на управлението от агента';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Свързано, за да могат обажданията и одобренията да достигат до вас';
+
+  @override
+  String get allowedHttpsOrigin => 'Разрешен HTTPS произход';
+
+  @override
+  String get addComputerTitle => 'Добавяне на компютър';
+
+  @override
+  String get addComputerIntro =>
+      'Всяка машина с Mac или Linux, например сървър или машина за компилиране. NeoAgent може да изпълнява команди и да работи с файлове там; за да вижда и щраква по екран, използвайте настолното приложение.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Не можа да се създаде код: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Този код изтече, преди да бъде използван.';
+
+  @override
+  String get addComputerFallbackName => 'Компютърът';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Стартира заедно с тази машина и се показва при вашите компютри. Там можете по всяко време да го поставите на пауза или премахнете.';
+
+  @override
+  String get addComputerNewMachine => 'Нова машина';
+
+  @override
+  String get addComputerHasNeoagent => 'Има neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Изпълнете това в терминал там. То инсталира neoagent и се свързва.';
+
+  @override
+  String get addComputerRun => 'Изпълнете това в терминал там.';
+
+  @override
+  String get addComputerWaiting => 'Изчакване на компютъра';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'кодът изтича след $arg1';
+  }
 }

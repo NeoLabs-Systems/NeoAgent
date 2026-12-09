@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:neolabs_flutter/neolabs_flutter.dart' show NeoQrPolling;
 
+import '../../src/l10n/app_language.dart';
+
 /// Adds another machine as a command-line computer: shows the one-line
 /// `neoagent connect` command with a fresh code and waits until the machine
 /// has used it.
@@ -178,12 +180,13 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
-              Text('Add a computer', style: theme.textTheme.titleLarge),
+              Text(
+                appStrings.addComputerTitle,
+                style: theme.textTheme.titleLarge,
+              ),
               const SizedBox(height: 6),
               Text(
-                'Any Mac or Linux machine, such as a server or a build box. '
-                'NeoAgent can run commands and work with files there; to see '
-                'and click a screen, use the desktop app instead.',
+                appStrings.addComputerIntro,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -211,7 +214,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
       case _Phase.failed:
         return <Widget>[
           Text(
-            'Could not create a code: $_error',
+            appStrings.addComputerCodeFailed(_error),
             style: TextStyle(color: theme.colorScheme.error),
           ),
           const SizedBox(height: 12),
@@ -219,14 +222,14 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
             alignment: Alignment.centerLeft,
             child: FilledButton.tonal(
               onPressed: _begin,
-              child: const Text('Try again'),
+              child: Text(appStrings.tryAgain),
             ),
           ),
         ];
       case _Phase.expired:
         return <Widget>[
           Text(
-            'That code expired before it was used.',
+            appStrings.addComputerCodeExpired,
             style: theme.textTheme.bodyMedium,
           ),
           const SizedBox(height: 12),
@@ -234,12 +237,14 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
             alignment: Alignment.centerLeft,
             child: FilledButton(
               onPressed: _begin,
-              child: const Text('New code'),
+              child: Text(appStrings.pairNewCode),
             ),
           ),
         ];
       case _Phase.connected:
-        final name = _deviceName.isEmpty ? 'The computer' : _deviceName;
+        final name = _deviceName.isEmpty
+            ? appStrings.addComputerFallbackName
+            : _deviceName;
         return <Widget>[
           Row(
             children: <Widget>[
@@ -247,7 +252,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  '$name is connected',
+                  appStrings.mcpAppConnected(name),
                   style: theme.textTheme.titleMedium,
                 ),
               ),
@@ -255,8 +260,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
           ),
           const SizedBox(height: 6),
           Text(
-            'It starts with that machine and shows up under your computers. '
-            'Pause or remove it there at any time.',
+            appStrings.addComputerConnectedHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -266,7 +270,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
             alignment: Alignment.centerRight,
             child: FilledButton(
               onPressed: () => Navigator.of(context).maybePop(),
-              child: const Text('Done'),
+              child: Text(appStrings.done),
             ),
           ),
         ];
@@ -279,19 +283,19 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
     final left = _remaining;
     final countdown = left == null || left.isNegative
         ? ''
-        : ' · code expires in ${left.inMinutes}:${(left.inSeconds % 60).toString().padLeft(2, '0')}';
+        : ' · ${appStrings.addComputerExpiresIn('${left.inMinutes}:${(left.inSeconds % 60).toString().padLeft(2, '0')}')}';
     return <Widget>[
       SegmentedButton<_Machine>(
-        segments: const <ButtonSegment<_Machine>>[
+        segments: <ButtonSegment<_Machine>>[
           ButtonSegment(
             value: _Machine.fresh,
-            label: Text('New machine'),
-            icon: Icon(Icons.download_rounded),
+            label: Text(appStrings.addComputerNewMachine),
+            icon: const Icon(Icons.download_rounded),
           ),
           ButtonSegment(
             value: _Machine.installed,
-            label: Text('Has neoagent'),
-            icon: Icon(Icons.terminal_rounded),
+            label: Text(appStrings.addComputerHasNeoagent),
+            icon: const Icon(Icons.terminal_rounded),
           ),
         ],
         selected: <_Machine>{_machine},
@@ -304,8 +308,8 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
       const SizedBox(height: 12),
       Text(
         _machine == _Machine.fresh
-            ? 'Run this in a terminal there. It installs neoagent and connects.'
-            : 'Run this in a terminal there.',
+            ? appStrings.addComputerRunInstall
+            : appStrings.addComputerRun,
         style: theme.textTheme.bodySmall?.copyWith(
           color: theme.colorScheme.onSurfaceVariant,
         ),
@@ -330,7 +334,9 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
               ),
             ),
             IconButton(
-              tooltip: _copied ? 'Copied' : 'Copy',
+              tooltip: _copied
+                  ? appStrings.sharedMessagingCopied
+                  : appStrings.copy,
               icon: Icon(
                 _copied ? Icons.check_rounded : Icons.copy_rounded,
                 size: 18,
@@ -351,7 +357,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Waiting for the computer$countdown',
+              '${appStrings.addComputerWaiting}$countdown',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),

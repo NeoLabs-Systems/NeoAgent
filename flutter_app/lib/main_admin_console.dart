@@ -371,7 +371,7 @@ class _AdminPanelState extends State<AdminPanel> {
       padding: _pagePadding(context),
       children: <Widget>[
         _PageTitle(
-          title: 'Admin',
+          title: appStrings.admin,
           subtitle:
               appStrings.runThisServerAccountsUpdatesProviders +
               appStrings.andAnalyticsTeamLinksLiveOn,

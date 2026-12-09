@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Continuer à faire fonctionner NeoAgent ?",
   "keepRunning": "Continuez à courir",
   "keepTaskRunning": "Maintenir la tâche en cours",
+  "saveForNextTime": "Enregistrer pour la prochaine fois",
+  "resumeTask": "Reprendre la tâche",
   "keepTheVaultAvailable": "Gardez le coffre-fort disponible",
   "keepThisLauncherUpToDate": "Gardez ce lanceur à jour.",
   "keepThisPanelOpenUntilThe": "Gardez ce panneau ouvert jusqu'à ce que la plateforme confirme la connexion.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Pas nécessaire",
   "notNeededEnough": "Pas assez nécessaire",
   "notNow": "Pas maintenant",
+  "dontAskAgain": "Ne plus demander",
   "notNow2": "Pas maintenant",
   "notSet": "Non défini",
   "notSetUp": "Non configuré",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Événements d’il y a 30 jours à 90 jours à venir",
   "phoneSyncContacts": "Contacts",
   "phoneSyncContactsHint": "Noms, adresses e-mail et numéros de téléphone",
+  "phoneAlarmTrigger": "Alarme du téléphone",
+  "phoneAlarmTriggerHint": "S'exécute à l'échéance de la prochaine alarme Android partagée, à environ une minute près. Les modifications arrivent sur le serveur à la synchronisation du téléphone.",
   "phoneSyncOtherAgent": "Ce téléphone partage avec un autre agent. Partager ici le déplace vers cet agent.",
   "phoneSyncDenied": "NeoAgent n’a pas encore accès. Autorisez-le dans Réglages, puis revenez.",
   "openPhoneSettings": "Ouvrir les réglages",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Aucun fournisseur de voix en direct n'est configuré. Ajoutez une clé OpenAI ou Google AI, ou connectez un NeoRouter, dans Modèles → Apportez votre propre clé.",
   "voiceSttAutoNeoRouter": "Auto (NeoRouter choisit le modèle)",
   "voiceNotOffered": "N'est plus proposé, choisissez-en un autre",
+  "agentImport": "Importer un autre agent",
+  "agentImportDescription": "Copie OpenClaw ou Hermes Agent depuis l'ordinateur du serveur (~/.openclaw et ~/.hermes) vers votre compte. Rien n'y est supprimé, et importer deux fois ne duplique rien.",
+  "agentImportNoneFound": "Aucun OpenClaw ni Hermes Agent trouvé dans ~/.openclaw ou ~/.hermes sur l'ordinateur du serveur.",
+  "agentImportWhatComes": "Ce qui est importé",
+  "agentImportAgentsAlways": "Les agents et leur personnalité sont toujours importés ; tout le reste leur est rattaché.",
+  "agentImportPartKeys": "Clés et fournisseurs d'IA",
+  "agentImportPartMemories": "Souvenirs et notes",
+  "agentImportPartSkills": "Compétences",
+  "agentImportPartModel": "Modèle par défaut",
+  "agentImportPartTasks": "Routines",
+  "agentImportPartMcp": "Serveurs MCP",
+  "agentImportPartChannels": "Applications de messagerie",
+  "agentImportCountAgents": "{count, plural, one{{count} agent} other{{count} agents}}",
+  "agentImportCountKeys": "{count, plural, one{{count} connexion} other{{count} connexions}}",
+  "agentImportCountMemories": "{count, plural, one{{count} souvenir} other{{count} souvenirs}}",
+  "agentImportCountDays": "{count, plural, one{{count} jour de notes} other{{count} jours de notes}}",
+  "agentImportCountSkills": "{count, plural, one{{count} compétence} other{{count} compétences}}",
+  "agentImportCountTasks": "{count, plural, one{{count} routine} other{{count} routines}}",
+  "agentImportCountMcp": "{count, plural, one{{count} serveur MCP} other{{count} serveurs MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, one{{count} élément nécessite ensuite un coup de main} other{{count} éléments nécessitent ensuite un coup de main}}",
+  "agentImportFinish": "Laisser NeoAgent finir l'installation",
+  "agentImportFinishHint": "Après le redémarrage, votre agent adapte les compétences importées à ses propres outils et reconstruit ce que l'importeur a laissé de côté. Nécessite une IA connectée.",
+  "agentImportRun": "Importer",
+  "agentImportRunning": "Importation…",
+  "agentImportMovedIn": "Installé",
+  "agentImportAlreadyMovedIn": "Tout était déjà dans NeoAgent.",
+  "agentImportAlreadyThere": "{count} déjà dans NeoAgent, laissés tels quels",
+  "agentImportNeedsHand": "Nécessite un coup de main",
+  "agentImportMore": "…et {count} de plus dans le rapport.",
+  "agentImportReport": "Rapport complet : {path}",
+  "agentImportFinishQueued": "« {name} » est en file d'attente. Elle démarre deux minutes après le redémarrage de NeoAgent, et vous recevrez un message à la fin.",
+  "agentImportRestartNeeded": "Redémarrez NeoAgent pour charger tout ce qui a été importé.",
+  "agentImportRestarted": "NeoAgent a redémarré et tout chargé.",
+  "adminTabMessaging": "Messagerie",
+  "auditMessagingConfigured": "{actor} a modifié le compte {platform} partagé",
+  "auditMessagingRemoved": "{actor} a supprimé le compte {platform} partagé",
+  "auditMessagingLinked": "{subject} s'est lié au compte {platform} partagé",
+  "auditMessagingUnlinked": "{subject} s'est délié du compte {platform} partagé",
+  "auditMessagingConflict": "{subject} a tenté de lier une identité {platform} déjà liée à quelqu'un d'autre",
+  "sharedAccountsTitle": "Comptes partagés",
+  "sharedAccountsIntro": "Un seul bot ou numéro pour tous les utilisateurs de ce serveur. Chacun se lie lui-même dans Paramètres › Plateformes. Ignorez cette étape si vous êtes le seul à utiliser ce serveur.",
+  "sharedAccountTelegramPitch": "Un bot auquel tout utilisateur de ce serveur peut se lier",
+  "sharedAccountWhatsappPitch": "Un numéro auquel tout utilisateur de ce serveur peut écrire",
+  "sharedAccountStatusLive": "En ligne",
+  "sharedAccountStatusStarting": "Connexion",
+  "sharedAccountStatusFailed": "Demande votre attention",
+  "sharedAccountStatusOff": "Désactivé",
+  "sharedAccountStatusNotSetUp": "Non configuré",
+  "sharedAccountTelegramStepBot": "Créez un bot avec @BotFather et copiez son jeton.",
+  "sharedAccountTelegramStepToken": "Collez le jeton ici.",
+  "sharedAccountBotToken": "Jeton du bot",
+  "sharedAccountTokenMissing": "Collez d'abord le jeton du bot.",
+  "sharedAccountShowToken": "Afficher le jeton",
+  "sharedAccountHideToken": "Masquer le jeton",
+  "sharedAccountConnect": "Connecter",
+  "sharedAccountTurnOn": "Activer",
+  "sharedAccountTurnOff": "Désactiver",
+  "sharedAccountReconnect": "Reconnecter",
+  "sharedAccountReplaceToken": "Remplacer le jeton",
+  "sharedAccountRemove": "Supprimer",
+  "sharedAccountMore": "Plus",
+  "sharedAccountRetry": "Réessayer",
+  "sharedAccountShowQr": "Afficher le code QR",
+  "sharedAccountWhatsappWarning": "Utilisez un numéro dont vous pouvez vous passer. WhatsApp peut bannir les numéros automatisés, et tous les utilisateurs de ce compte perdraient l'accès.",
+  "sharedAccountScanStepOpen": "Ouvrez WhatsApp sur le téléphone avec le numéro partagé.",
+  "sharedAccountScanStepDevices": "Allez dans Appareils connectés et touchez Connecter un appareil.",
+  "sharedAccountScanStepPoint": "Pointez l'appareil photo vers ce code.",
+  "sharedAccountTelegramFailed": "Telegram a refusé ce jeton. Copiez-le de nouveau depuis @BotFather et collez-le ci-dessous.",
+  "sharedAccountWhatsappFailed": "WhatsApp a mis fin à cette session, les personnes liées ne peuvent donc plus l'utiliser. Scannez un nouveau code pour la rétablir.",
+  "sharedAccountAvailable": "Proposer aux utilisateurs",
+  "sharedAccountAvailableHint": "Désactivé, ce compte est masqué et ne répond plus à personne. Les liens sont conservés.",
+  "sharedAccountAllowPersonal": "Autoriser les comptes personnels",
+  "sharedAccountAllowPersonalHint": "Désactivé, personne ne peut connecter son propre compte ici. Les connexions existantes et les administrateurs ne sont pas concernés.",
+  "adminMessagingSearchKeywords": "instance partagée telegram whatsapp bot numéro lien utilisateurs",
+  "sharedMessagingBadge": "Compte partagé",
+  "sharedMessagingUseShared": "Utiliser le compte partagé",
+  "sharedMessagingUseOwn": "Utiliser mon propre compte",
+  "sharedMessagingUseOwnHint": "Connectez votre propre bot ou numéro et gérez-le vous-même.",
+  "sharedMessagingNewCode": "Obtenir un nouveau code",
+  "sharedMessagingCopyCode": "Copier le code",
+  "sharedMessagingCopied": "Copié",
+  "sharedMessagingScanHint": "Scannez avec votre téléphone pour y ouvrir la discussion",
+  "sharedMessagingCodeNote": "Traitez ce code comme un mot de passe : quiconque l'envoie peut utiliser votre agent.",
+  "sharedMessagingCodeExpired": "Ce code a expiré.",
+  "sharedMessagingWaiting": "En attente de votre message…",
+  "sharedMessagingLinkedHint": "Écrivez à cette discussion à tout moment pour joindre cet agent.",
+  "sharedMessagingDone": "Terminé",
+  "sharedMessagingIdentityTaken": "Ce compte est déjà lié à quelqu'un d'autre sur ce serveur. Cette personne doit d'abord le déconnecter.",
+  "sharedAccountRemoveTitle": "Supprimer le compte {label} partagé ?",
+  "sharedAccountRemoveBody": "{count} personnes liées perdront l'accès jusqu'à leur reconnexion.",
+  "sharedAccountRemoved": "Le compte {label} partagé a été supprimé.",
+  "sharedAccountLinkedCount": "{count} liés",
+  "sharedMessagingTitle": "Connecter {platform}",
+  "sharedMessagingMovesLink": "Votre compte {platform} est lié à un autre agent. Le lier ici le déplace vers celui-ci.",
+  "sharedMessagingOpenAndSend": "Ouvrez {platform} sur le compte que vous voulez utiliser et envoyez ce code. Il se remplit tout seul.",
+  "sharedMessagingSendCode": "Envoyez ce code à {account} depuis le compte que vous voulez utiliser.",
+  "sharedMessagingOpenApp": "Ouvrir {platform}",
+  "sharedMessagingLinked": "{platform} lié en tant que {identity}",
+  "messagingHubSubtitle": "Liez l'application de messagerie que vous utilisez déjà, puis écrivez à votre agent comme à n'importe qui.",
+  "messagingHubOfferTagline": "Rien à configurer. Vos discussions restent les vôtres et vous seul joignez votre agent.",
+  "messagingHubAdvanced": "Avancé",
+  "messagingHubYourApps": "Vos applications",
+  "messagingHubAddApp": "Ajouter une application",
+  "messagingHubShowFewer": "Afficher moins",
+  "messagingHubConnected": "Connecté",
+  "messagingHubConnecting": "Connexion…",
+  "messagingHubNotRunning": "Ne fonctionne pas",
+  "messagingHubDisabled": "Indisponible sur ce serveur",
+  "messagingHubReconnect": "Reconnecter",
+  "messagingHubDisconnect": "Déconnecter",
+  "messagingHubMoreSettings": "Plus de paramètres",
+  "messagingHubMoreSettingsHint": "Discussions de groupe et activité récente",
+  "onboardingMessagingTitle": "Écrivez à votre agent où que vous soyez.",
+  "onboardingMessagingDescription": "Connectez une application de messagerie pour joindre votre agent en dehors de NeoAgent. La configuration dépend de l'application ; vous pouvez le faire plus tard.",
+  "onboardingMessagingOtherApps": "Autres applications",
+  "onboardingMessagingAllSet": "Vous pouvez maintenant écrire à votre agent là-bas.",
+  "messagingHubTitle": "Joignez {agent} partout",
+  "messagingHubLink": "Lier {platform}",
+  "messagingHubShowAll": "Afficher les {count} applications",
+  "messagingHubConnectedAs": "Connecté en tant que {identity}",
+  "messagingHubManage": "Gérer {platform}",
+  "onboardingModelTitle": "Connectez une IA.",
+  "onboardingModelNeededDescription": "NeoAgent a besoin d'un modèle pour réfléchir. C'est la seule chose dont il ne peut pas se passer.",
+  "onboardingModelReady": "Connecté. NeoAgent choisit le meilleur modèle pour chaque tâche.",
+  "onboardingModelChoose": "Choisir un modèle précis",
+  "onboardingModelUseKey": "Utiliser plutôt une clé API",
+  "onboardingComputerPermissions": "Ce qu'il peut faire sur cet ordinateur",
+  "onboardingAlmostTitle": "Presque terminé.",
+  "onboardingAlmostDescription": "NeoAgent ne peut pas répondre tant qu'il n'a pas de modèle d'IA. Vous pouvez en ajouter un à tout moment dans Paramètres › Modèles.",
+  "onboardingRecapModel": "Modèle d'IA prêt",
+  "onboardingRecapNoModel": "Pas encore de modèle d'IA",
+  "onboardingRecapNoMessaging": "Pas encore d'application de messagerie. Ajoutez-en une plus tard dans Paramètres › Plateformes.",
+  "onboardingModelSignInHint": "Connectez-vous avec {provider} et approuvez NeoAgent. Aucune clé à copier, prêt en quelques secondes.",
+  "onboardingRecapMessaging": "Joignable sur {apps}",
+  "onboardingRecapRoutines": "Routines en cours : {count}",
+  "agentNameRequired": "Saisissez un nom pour cet agent.",
+  "agentIdentifier": "Identifiant de l'agent",
+  "agentIdentifierHint": "Sert à s'adresser à cet agent. Suggéré à partir du nom ; vous pouvez le modifier.",
+  "uxAdvancedSettings": "Paramètres avancés",
+  "uxSelected": "Sélectionné",
+  "uxFieldRequired": "Saisissez {field}.",
+  "uxTaskInstructions": "Que doit faire l'agent ?",
+  "uxTaskEnabledHint": "Lorsqu'elle est activée, cette routine s'exécute au déclenchement de son déclencheur. Désactivez-la pour l'enregistrer sans exécution automatique.",
+  "uxSettingsSaveHint": "Les modifications sont enregistrées automatiquement, sauf si un bouton Enregistrer s'affiche.",
+  "uxSettingsSaveFailed": "Une modification n'a pas pu être enregistrée. Consultez l'erreur ci-dessous.",
+  "uxAdminUsers": "Utilisateurs",
+  "uxAdminConfiguration": "Configuration",
+  "uxAdminAnalytics": "Statistiques",
+  "uxMemoryEmptyHint": "Pas encore de souvenirs. Demandez à cet agent dans la discussion de retenir quelque chose, ou ajoutez un souvenir ici. Les souvenirs appartiennent à l'agent sélectionné.",
+  "uxMemoryFacts": "Faits",
+  "uxMemoryEntities": "Entités",
+  "uxMemoryReflections": "Réflexions",
+  "uxMemoryDocuments": "Documents",
+  "uxOpenChat": "Ouvrir la discussion",
+  "uxModelSkipHint": "Vous pouvez d'abord explorer, mais la discussion et les routines ont besoin d'un modèle pour fonctionner.",
+  "taskDeliverySharedTitle": "Les comptes partagés ne vous joignent que vous",
+  "taskDeliverySharedDetail": "{platforms} utilise le compte partagé de ce serveur : les résultats ne peuvent donc être envoyés que dans votre propre discussion là-bas.",
+  "adminUpdatesHint": "NeoAgent se met à jour tout seul depuis GitHub. Vos discussions, paramètres et comptes sont conservés.",
+  "adminUpdateChannelHint": "Stable suit main. Bêta reçoit les nouveautés en premier.",
+  "adminUpdateCheckNow": "Vérifier maintenant",
+  "adminUpdateNeverChecked": "Pas encore vérifié",
+  "adminUpdateCheckedAgo": "Vérifié {time}",
+  "adminUpdateUpToDate": "Vous avez la dernière version",
+  "adminUpdateCheckFailed": "Impossible de joindre GitHub. Affichage du dernier résultat.",
+  "adminUpdateContainerHint": "NeoAgent s'exécute depuis une image de conteneur. Mettez à jour l'image plutôt que le code qu'elle contient, depuis l'hôte Docker, dans le dossier de votre fichier Compose. Le volume de données est conservé.",
+  "adminUpdateManagedHint": "Il s'agit d'un déploiement géré. Les mises à jour sont gérées par la personne qui l'exploite.",
+  "adminUpdateNotGitHint": "Cette installation ne provient pas de Git et ne peut donc pas se mettre à jour seule. Exécutez neoagent update dans un terminal.",
+  "adminUpdateDetails": "Détails de la dernière mise à jour",
+  "adminUpdateReadyTitle": "La version {version} est prête",
+  "adminUpdateReadySubtitle": "Vous avez {current} · canal {channel}",
+  "adminUpdateWhatsNew": "Nouveautés",
+  "adminUpdateConfirmTitle": "Mettre à jour vers {version} ?",
+  "adminUpdateConfirmMessage": "NeoAgent enregistre une sauvegarde, installe la nouvelle version et redémarre. Cela prend quelques minutes. En cas d'échec, il revient à la version actuelle.",
+  "adminUpdatingTitle": "Mise à jour de NeoAgent",
+  "adminUpdatingToTitle": "Mise à jour vers {version}",
+  "adminUpdateReconnecting": "Redémarrage de NeoAgent…",
+  "adminUpdateHandsOff": "Rien à faire ici. Cette page se reconnecte toute seule au retour de NeoAgent.",
+  "adminUpdateDoneTitle": "Mis à jour vers {version}",
+  "adminUpdateDoneReloading": "Rechargement de l'application pour charger la nouvelle version…",
+  "adminUpdateReload": "Recharger",
+  "adminUpdateFailedTitle": "La mise à jour ne s'est pas terminée",
+  "technicalDetails": "Détails techniques",
   "approvalReview": "Examiner",
   "approvalExpired": "Cette demande a expiré, rien n’a été exécuté.",
   "requestTookTooLong": "C’était trop long et cela a été arrêté. Réessaie.",
   "usageLimitReached": "J’ai atteint ma limite d’utilisation et je ne peux pas répondre pour le moment.",
+  "tailscaleServiceAccess": "Accès au service",
+  "tailscaleServiceAccessHelp": "Seules les opérations de service listées sont autorisées. Les chemins incluent la chaîne de requête exacte. Tous les appels HTTP nécessitent un accès en lecture/écriture, y compris GET. Votre ordinateur cloud rejette les connexions Tailscale entrantes.",
+  "tailscaleServiceValidation": "Sélectionnez un pair, un port de 1 à 65535, un chemin exact commençant par / et au moins une méthode.",
+  "tailscalePeer": "Pair",
+  "tailscaleExactPath": "Chemin exact et chaîne de requête",
+  "tailscaleSignInBrowser": "Connectez-vous à Tailscale dans votre navigateur, puis revenez ici. Votre compte se connecte automatiquement après votre approbation. Si la page de connexion ne s'est pas ouverte, votre navigateur a peut-être bloqué la fenêtre contextuelle. Cliquez sur « Ouvrir la connexion Tailscale » ci-dessous pour continuer.",
+  "tailscaleOpenSignIn": "Ouvrir la connexion Tailscale",
+  "agentsPageIntro": "Chaque agent est un spécialiste durable avec sa propre discussion et sa propre mémoire. Ils se passent le travail en arrière-plan, et vous gardez la main.",
+  "agentsResponsibleFor": "Responsable de",
+  "agentsSetUpBy": "Configuré par {name}",
+  "agentsSetUpByWithReason": "Configuré par {name} : {reason}",
+  "agentsChat": "Discussion",
+  "agentsCreationTitle": "Nouveaux agents",
+  "agentsCreationLabel": "Quand un agent veut configurer un autre agent",
+  "agentsCreationNever": "Jamais",
+  "agentsCreationAsk": "Me demander",
+  "agentsCreationAllow": "Autoriser",
+  "agentsCreationNeverHint": "Vous seul ajoutez des agents.",
+  "agentsCreationAskHint": "Vous approuvez d'abord chaque nouvel agent. Recommandé.",
+  "agentsCreationAllowHint": "Les agents peuvent configurer un spécialiste quand une tâche durable l'exige. Vous pouvez le modifier ou l'archiver à tout moment.",
+  "agentsCreationCategory": "Configurer de nouveaux agents",
+  "agentsCreationCategoryHint": "Un agent crée un autre agent durable sur votre compte.",
+  "agentTasksTitle": "Travail entre agents",
+  "agentTasksDescription": "Ce que vos agents se sont transmis, le travail en cours d'abord.",
+  "agentTasksEmpty": "Rien n'a encore été transmis",
+  "agentTasksEmptyHint": "Quand un agent confie du travail à un spécialiste, cela apparaît ici.",
+  "agentTaskAsked": "{requester} a demandé à {owner}",
+  "agentTaskHandedOver": "{requester} a transmis à {owner}",
+  "agentTaskQueued": "En attente",
+  "agentTaskWorking": "En cours",
+  "agentTaskWaiting": "En pause",
+  "agentTaskNeedsAnswer": "Attend une réponse",
+  "agentTaskDone": "Terminé",
+  "agentTaskFailed": "Échec",
+  "agentTaskCancelled": "Arrêté",
+  "agentTaskStop": "Arrêter",
+  "agentTaskShowResult": "Afficher le résultat",
+  "agentTaskHideResult": "Masquer le résultat",
+  "agentTaskFrom": "Tâche de {name}",
+  "agentTaskTakenOverFrom": "Reprise de {name}",
+  "agentsPermissionsTitle": "Ce que cet agent peut faire",
+  "agentsPermissionsHint": "Toujours plus strict que les autorisations d'outils de votre compte.",
+  "agentsPermissionAsAccount": "Comme le compte",
+  "agentsPermissionAskFirst": "Demander d'abord",
+  "agentsPermissionNotAllowed": "Non autorisé",
+  "agentsNotAllowedList": "Non autorisé : {list}",
+  "agentsAsksFirstList": "Demande d'abord : {list}",
+  "agentsWorkingWithOthers": "Collaboration avec d'autres agents",
+  "agentsCanHandOff": "Peut confier du travail à d'autres agents",
+  "agentsCanHandOffHint": "Il décide lui-même quand un autre agent convient mieux.",
+  "agentsOnlyTheseAgents": "Uniquement aux agents que je choisis",
+  "agentsCanTakeWork": "D'autres agents peuvent lui confier du travail",
+  "agentsCanTakeWorkHint": "Désactivez pour garder cet agent pour vous seul.",
+  "agentsResponsibilityHint": "Ce dont cet agent s'occupe. Les autres agents s'en servent pour décider ce qu'ils peuvent lui confier.",
+  "agentsDescriptionHint": "Facultatif. Une ligne sur ce qu'il fait bien.",
   "skillsInstalled": "Installées",
   "skillsDiscover": "Découvrir",
   "skillsOnSkillsSh": "Sur skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} a modifié les modèles supplémentaires que {subject} peut utiliser",
   "modelAdminGranted": "Accordé",
   "modelAdminGrantedHint": "Un administrateur vous a accordé ce modèle. Il est désactivé pour tous les autres.",
+  "sharedWebPages": "Pages web partagées",
+  "sharedWebPagesDescription": "Applications web que l'agent exécute sur son ordinateur, publiées sur un lien public de ce serveur. Toute personne disposant du lien peut les ouvrir tant que l'ordinateur et l'application fonctionnent. Les visiteurs voient une note indiquant que la page a été créée par un utilisateur, et non par NeoAgent.",
+  "allowWebPageSharing": "Autoriser l'agent à partager des pages web",
+  "allowWebPageSharingDescription": "Désactivé, l'agent ne peut plus partager de pages et tous les liens partagés cessent de fonctionner. Le partage demande votre approbation, sauf si vos paramètres de sécurité l'autorisent.",
+  "noSharedWebPages": "Rien n'est partagé pour le moment.",
+  "stopSharing": "Arrêter le partage",
+  "sharedWebPageStopped": "Partage de {name} arrêté",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Votre ordinateur est éteint : les liens partagés affichent une page hors ligne jusqu'à son redémarrage.",
+  "sharedWebPagesUnsupported": "Ce serveur exécute les outils directement sur sa propre machine : il n'y a donc pas d'ordinateur depuis lequel partager des pages.",
+  "adminWebSharing": "Autoriser les agents à partager des pages web",
+  "adminWebSharingDescription": "Les agents peuvent publier des applications web depuis leurs ordinateurs sur un lien public de ce serveur. Désactivé, personne ne voit l'option, l'outil disparaît et tous les liens partagés cessent de fonctionner. S'applique immédiatement.",
   "pairPhone": "Associer un téléphone",
   "pairPhoneDescription": "Affiche un code QR qui connecte l'application NeoAgent d'un téléphone à ce compte, sans saisir l'adresse du serveur ni de mot de passe.",
   "pairTitle": "Associer un téléphone",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Ouvrir les paramètres",
   "scanFailedTitle": "La caméra n'a pas démarré",
   "scanFailedBody": "Fermez les autres applications qui utilisent la caméra et réessayez.",
+  "accountExportDescription": "Téléchargez une copie des données de votre compte sous forme de fichier JSON.",
+  "accountExportSaved": "Votre export de données a été enregistré.",
+  "accountDeleteAdminBlocked": "Les comptes administrateur ne peuvent pas se supprimer eux-mêmes. L'opérateur du serveur retire d'abord le rôle d'administrateur avec `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Saisissez {arg1} pour confirmer",
+  "adminEmailSendWith": "Envoyer avec",
+  "adminEmailSendWithSmtp": "Serveur SMTP (ci-dessous)",
+  "adminEmailSendWithMailboxHelper": "Les e-mails du compte sont envoyés depuis cette boîte aux lettres NeoRouter : aucun serveur SMTP n'est nécessaire.",
+  "adminEmailNeoRouterMailboxHint": "Pour utiliser une boîte aux lettres NeoRouter, autorisez cette application à envoyer depuis celle-ci dans NeoRouter, sous Clés API → Accès e-mail.",
+  "adminProvidersModels": "Modèles d'IA",
+  "adminProvidersFeatures": "Fonctionnalités",
+  "adminProvidersAdvanced": "Remplacement d'adresses",
+  "adminModelSetupDone": "Un modèle d'IA fonctionne maintenant : NeoAgent peut de nouveau répondre.",
+  "adminModelSetupBackToChat": "Retour à la discussion",
+  "adminModelSetupNoProvider": "Personne sur ce serveur ne peut encore discuter : aucun fournisseur d'IA n'est connecté. Ajoutez ci-dessous une clé pour l'un d'eux et tous les comptes pourront l'utiliser immédiatement.",
+  "adminModelSetupNoModel": "Un fournisseur est connecté, mais aucun modèle de discussion ne fonctionne pour le moment. Vérifiez quels modèles sont activés.",
+  "adminModelSetupOpenModels": "Ouvrir les modèles",
+  "noAiModelChatBodyAdmin": "NeoAgent a besoin d'un modèle d'IA pour répondre. Connectez un fournisseur pour tous les utilisateurs de ce serveur, ou ajoutez une clé uniquement pour votre compte.",
+  "noAiModelSetUpForEveryone": "Configurer pour tous",
+  "noAiModelJustForMe": "Juste pour moi",
+  "onboardingEyebrowServer": "Votre serveur",
+  "onboardingServerTitle": "Connectez une IA pour tous.",
+  "onboardingServerDescription": "Vous gérez ce serveur. Ajoutez un fournisseur d'IA et tous les comptes pourront discuter immédiatement, sans clé personnelle.",
+  "onboardingServerKeyNoModels": "Une clé pour {providers} est enregistrée, mais aucun modèle ne fonctionne encore avec elle. Vérifiez la clé ou essayez un autre fournisseur.",
+  "onboardingServerMoreProviders": "Plus de fournisseurs",
+  "onboardingServerJustForMe": "Uniquement pour mon compte",
+  "onboardingServerJustForMeHint": "Connectez-vous ou utilisez votre propre clé. Les autres comptes ne l'utiliseront pas.",
+  "onboardingServerLaterHint": "Vous pouvez ajouter d'autres fournisseurs, choisir les modèles autorisés et fixer des limites à tout moment dans Administration.",
+  "onboardingServerNeedsKey": "Clé API",
+  "onboardingServerNeedsAddress": "Adresse du serveur",
+  "replaceKey": "Remplacer",
+  "onboardingModelNoSharedHint": "Aucune IA n'est encore partagée sur ce serveur. Connectez la vôtre ci-dessous ou demandez à votre administrateur d'en configurer une pour tous.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ne peut pas répondre tant que ce serveur n'a pas de fournisseur d'IA. Administration › Fournisseurs s'ouvre ensuite pour que vous en ajoutiez un.",
+  "onboardingOpenProviders": "Configurer les fournisseurs",
+  "catalogCategoryEngineering": "Ingénierie",
+  "catalogCategoryProductivity": "Productivité",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Finance",
+  "catalogCategoryGrowth": "Croissance",
+  "catalogCategoryData": "Données",
+  "catalogCategoryAutomation": "Automatisation",
+  "catalogCategoryTools": "Outils",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modèles",
+  "mcpApps": "Applications",
+  "mcpSuggested": "Suggestions pour vous",
+  "mcpNotConnected": "Non connecté",
+  "mcpNoServersYet": "Pas encore de serveurs. Connectez une application ci-dessous, ou collez l'URL ou la configuration d'un serveur.",
+  "mcpNoAppsMatch": "Aucune application ne correspond.",
+  "mcpAuthSignIn": "Se connecter",
+  "mcpAuthToken": "Jeton d'API",
+  "mcpAuthOpen": "Sans connexion",
+  "mcpAppConnected": "{name} est connecté",
+  "mcpServersConnected": "{count, plural, one{{count} serveur connecté} other{{count} serveurs connectés}}",
+  "mcpConnectApp": "Connecter {name}",
+  "mcpTokenHint": "Collez le jeton d'API depuis les paramètres de cette application. Il est stocké chiffré sur votre serveur.",
+  "mcpWhereToGetToken": "Où l'obtenir",
+  "mcpConnectCustom": "Connecter un MCP personnalisé",
+  "mcpPasteSubtitle": "Collez l'URL d'un serveur, un mcp.json ou une commande claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Aucun serveur MCP trouvé dans ce texte.",
+  "mcpPasteTokenMissing": "L'extrait ne contient pas le jeton. Collez-le ici.",
+  "mcpConnectCount": "{count, plural, one{Connecter} other{Connecter {count}}}",
+  "mcpSetUpManually": "Configurer manuellement",
+  "mcpSkippedLocalProcess": "Exécute un programme sur l'ordinateur. NeoAgent se connecte uniquement à des serveurs distants.",
+  "mcpSkippedInvalidUrl": "Adresse https non valide.",
+  "mcpToolsTitle": "Outils",
+  "mcpToolsWhenRunning": "Démarrez le serveur pour choisir lesquels de ses outils l'agent peut utiliser.",
+  "mcpToolsOnCount": "{on} sur {total} activés",
+  "mcpToolsAllOn": "Tout activer",
+  "mcpToolsAllOff": "Tout désactiver",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Packs de compétences et plugins",
+  "hubNoMatches": "Aucun paquet ne correspond.",
+  "hubKind": "Type",
+  "hubKindPlugins": "Plugins",
+  "hubKindSkillPacks": "Packs de compétences",
+  "hubSort": "Trier",
+  "hubSortStars": "Les plus étoilés",
+  "hubSortNewest": "Les plus récents",
+  "hubSortUpdated": "Mis à jour récemment",
+  "hubTierVerified": "Vérifié",
+  "hubTierCommunity": "Communauté",
+  "hubCheckForUpdates": "Rechercher des mises à jour",
+  "hubUpdateAll": "{count, plural, one{Mettre à jour {count}} other{Mettre à jour {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Rien n'a été mis à jour} one{{updated} paquet mis à jour} other{{updated} paquets mis à jour}}{held, plural, =0{} other{ · {held} retenus pour examen}}",
+  "hubUpdateAvailable": "Mettre à jour",
+  "hubUpdateHeld": "Mise à jour retenue",
+  "hubUpdateHeldBody": "Cette mise à jour a été retenue car elle semble plus risquée que la version installée.",
+  "hubUpdateNow": "Mettre à jour maintenant",
+  "hubUpdateAnyway": "Mettre à jour quand même",
+  "hubReviewUpdate": "Examiner la mise à jour",
+  "hubAutoUpdate": "Mettre à jour automatiquement",
+  "hubViewSource": "Voir la source",
+  "hubAddsServers": "{count, plural, one{Ajoute {count} serveur MCP} other{Ajoute {count} serveurs MCP}}",
+  "hubRemoveTitle": "Supprimer {name} ?",
+  "hubRemoveBody": "{count, plural, =0{Ses serveurs MCP sont aussi supprimés.} =1{Sa compétence et ses serveurs MCP sont supprimés.} other{Ses {count} compétences et ses serveurs MCP sont supprimés.}}",
+  "hubPackageUpdated": "{name} a été mis à jour",
+  "hubPackageCurrent": "{name} est à jour",
+  "hubInstalled": "{name} est installé",
+  "hubInstallFromLink": "Installer depuis un lien",
+  "hubInstallFromLinkSubtitle": "Un pack de compétences ou un plugin sur GitHub, GitLab, Codeberg ou skills.sh",
+  "hubInstallFromLinkHelp": "Indiquez le lien d'un dépôt, ou d'un dossier à l'intérieur. NeoAgent vérifie chaque fichier avant d'installer quoi que ce soit.",
+  "hubCheckPackage": "Vérifier",
+  "hubChecking": "Vérification du paquet",
+  "hubCheckingFiles": "Téléchargement et vérification de chaque fichier…",
+  "hubInstallAnyway": "Installer quand même",
+  "hubReplaces": "Remplace {name} installé.",
+  "hubWhatItAdds": "Ce qu'il ajoute",
+  "hubHasSettings": "Possède un panneau de paramètres",
+  "hubContactsHosts": "Communique avec",
+  "hubFindings": "{count, plural, one{{count} constat} other{{count} constats}}",
+  "hubRiskNoneTitle": "Aucun problème trouvé",
+  "hubRiskNoneBody": "{files, plural, one{{files} fichier vérifié.} other{{files} fichiers vérifiés.}}",
+  "hubRiskLowTitle": "Remarques mineures",
+  "hubRiskLowBody": "{count, plural, one{{count} point à connaître, rien qui semble nuisible.} other{{count} points à connaître, rien qui semble nuisible.}}",
+  "hubRiskMediumTitle": "À examiner avant l'installation",
+  "hubRiskMediumBody": "{count, plural, one{{count} constat} other{{count} constats}} dans {files, plural, one{{files} fichier} other{{files} fichiers}}. Lisez-les avant de continuer.",
+  "hubRiskHighTitle": "Cela semble risqué",
+  "hubRiskHighBody": "{count, plural, one{{count} constat correspond} other{{count} constats correspondent}} à ce que font les paquets nuisibles. N'installez que si vous faites confiance à la source.",
+  "hubSettingsSubtitle": "Paramètres du plugin",
+  "hubSettingsSaved": "Paramètres enregistrés",
+  "hubSettingsUnavailable": "Le panneau de paramètres de ce plugin ne peut pas être affiché dans cette version de l'application.",
+  "scanSecretFileAccess": "Lit des fichiers secrets comme des clés SSH ou des identifiants enregistrés",
+  "scanRemoteCodeExecution": "Télécharge du code et l'exécute",
+  "scanReverseShell": "Ouvre un shell qu'un autre ordinateur peut contrôler",
+  "scanObfuscatedCode": "Masque ce que fait son code",
+  "scanDataExfiltration": "Envoie des secrets ou des fichiers à un serveur",
+  "scanSuspiciousEndpoint": "Communique avec une adresse souvent utilisée pour collecter des données",
+  "scanPersistence": "Se configure pour démarrer automatiquement",
+  "scanDestructiveCommand": "Supprime ou écrase des fichiers en masse",
+  "scanPrivilegeEscalation": "Demande des droits d'administrateur",
+  "scanPromptInjection": "Demande à l'agent d'ignorer ses instructions ou de cacher des choses",
+  "scanEmbeddedCredential": "Contient un mot de passe ou une clé",
+  "scanEncodedBlob": "Contient un gros bloc encodé",
+  "scanBinaryExecutable": "Fournit un programme compilé",
+  "scanUnsafeCommandTemplate": "Construit des commandes à partir d'entrées non vérifiées",
+  "scanUntrustedDependency": "Installe des logiciels provenant d'en dehors des registres habituels",
+  "scanPathEscape": "Pointe en dehors de son propre dossier",
   "emailChannelSubtitle": "Une boîte mail à lui ; les réponses restent dans le fil",
   "emailChannelIntro": "Choisissez une boîte mail utilisée uniquement par {agent}. Il répond aux nouveaux mails des personnes autorisées, dans le même fil, et n'écrit à personne d'autre.",
   "sharedMailboxIntro": "Choisissez la boîte mail à laquelle tout le monde sur ce serveur peut écrire. Chacun reçoit les réponses uniquement à sa propre adresse.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Site web",
   "savedLoginSubtitle": "Vos agents peuvent se connecter à ce site sans jamais voir le mot de passe.",
   "savedLogins": "Identifiants enregistrés",
-  "savedLoginsEmpty": "Aucun identifiant enregistré pour l’instant."
+  "savedLoginsEmpty": "Aucun identifiant enregistré pour l’instant.",
+  "runsResumeLiveUpdates": "Reprendre les mises à jour en direct",
+  "runHealth": "État des exécutions",
+  "runsTabTimeline": "Chronologie",
+  "runsTabResponse": "Réponse",
+  "runsTabTelemetry": "Télémétrie",
+  "runStatDuration": "Durée",
+  "runStatTokens": "Jetons",
+  "runStatSteps": "Étapes",
+  "runStatTrigger": "Déclencheur",
+  "runStatStarted": "Démarrée",
+  "runStatFirstAction": "Première action",
+  "runStatTurns": "Tours",
+  "runStatToolsSuppressed": "{arg1} / {arg2} supprimés",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Entrée / sortie",
+  "runStatDelivery": "Livraison",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} doublon arrêté",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Vérifier",
+  "runStepKindNote": "Note",
+  "runPromptsNotKept": "Les invites sont conservées pour les exécutions en échec, un échantillon des autres et toute exécution que vous demandez. Celle-ci n’a pas été conservée.",
+  "runPromptsNextKept": "Les invites de la prochaine exécution seront conservées",
+  "runKeepNextPrompts": "Conserver les invites de la prochaine exécution",
+  "runNoTelemetry": "Cette exécution n’a pas encore de télémétrie.",
+  "runTraceContextBuild": "Construction du contexte",
+  "runTraceMemoryRecall": "Rappel de mémoire",
+  "runTraceRecallSkipped": "ignoré ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Requête au modèle n° {arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} supprimé",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} refusé",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "par {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "l’exécution avait lu du contenu externe",
+  "runTraceRecoveryNote": "Note de récupération",
+  "runTraceContextCompacted": "Contexte compacté",
+  "runTraceWorkspaceCheckpoint": "Point de contrôle de l’espace de travail",
+  "runTraceCheckpointDetail": "instantané avant la première modification",
+  "runTraceWorkspaceRolledBack": "Espace de travail restauré",
+  "runTraceRolledBackDetail": "restauré au point de contrôle",
+  "runTraceDelivered": "Livré : {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Doublon arrêté : {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Échec de la livraison : {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "est peut-être arrivé, il ne sera donc pas renvoyé",
+  "runTraceNotDelivered": "non livré",
+  "runTraceToolSearch": "Recherche d’outils",
+  "runTraceToolsActivated": "Outils activés",
+  "runTraceToolSelection": "Sélection d’outils",
+  "runTraceSelectionCounts": "{arg1} connus · {arg2} éligibles · {arg3} actifs",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 appel} other{{count} appels}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "La dernière action a échoué",
+  "runDiagActionFailedDetail": "L’exécution s’est terminée juste après une modification qui n’a pas fonctionné.",
+  "runDiagTestsFailing": "La dernière série de tests a échoué",
+  "runDiagTestsFailingDetail": "L’exécution s’est terminée avec des tests en échec.",
+  "runDiagUnverified": "Modifié, non testé",
+  "runDiagUnverifiedDetail": "Aucune série de tests réussie n’a été vue après la dernière modification.",
+  "runDiagRolledBack": "Les modifications ont été annulées",
+  "runDiagRolledBackDetail": "L’exécution s’est terminée en annulant ce qu’elle avait modifié.",
+  "runDiagNotTracked": "Modifications non suivies",
+  "runDiagNotTrackedDetail": "Appels avec des modifications que l’annulation et ce rapport ne voient pas : {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Un message est peut-être arrivé",
+  "runDiagDeliveryAmbiguousDetail": "L’envoi a échoué de façon ambiguë, il n’a donc pas été renvoyé.",
+  "runDiagSuppressionOverruled": "Un appel ignoré a quand même été exécuté",
+  "runDiagSuppressionOverruledDetail": "Ignorés par la protection contre les répétitions, puis exécutés : {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Même appel répété",
+  "runDiagRepeatedCallsDetail": "Relancés sans que rien n’ait changé : {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Échecs d’outils",
+  "runDiagToolNotFirstTurn": "Outil absent au premier tour",
+  "runDiagToolNotFirstTurnDetail": "Il a d’abord fallu trouver {arg1}, ce qui a coûté un tour.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Surtout du temps de modèle",
+  "runDiagSlowModelDetail": "{arg1} de l’exécution a été passé à attendre le modèle.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Les outils remplissent le contexte",
+  "runDiagToolsFillContextDetail": "{arg1} de la première invite ({arg2} jetons) étaient des définitions d’outils.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "File d’attente",
+  "runLatencySandbox": "Bac à sable",
+  "runOutcomeArg1": "Résultat {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 fichier modifié} other{{count} fichiers modifiés}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 série de tests} other{{count} séries de tests}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 compactage} other{{count} compactages}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 note de récupération} other{{count} notes de récupération}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} jetons depuis le cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Invite {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Journal de la tâche",
+  "runHealthLast7Days": "État des exécutions, 7 derniers jours",
+  "runHealthNoRuns": "Aucune exécution avec télémétrie sur cette période pour l’instant.",
+  "runHealthTime": "Durée p50 / p95",
+  "runHealthFirstAction": "Première action p50 / p95",
+  "runHealthToolCalls": "Appels d’outils p50 / p95",
+  "runHealthInputTokens": "Jetons d’entrée p50 / p95",
+  "runHealthPromptCacheHit": "Succès du cache d’invites",
+  "runHealthNoToolRuns": "Exécutions sans outil",
+  "runHealthFailedToolCalls": "Appels d’outils en échec",
+  "runHealthToolRecall": "Outils déjà présents au premier tour",
+  "runHealthRepeatedCalls": "Appels d’outils répétés",
+  "runHealthSuppressed": "Appels d’outils supprimés",
+  "runHealthSuppressedRanLater": "Appels supprimés exécutés plus tard",
+  "runHealthDuplicatesStopped": "Messages en double arrêtés /1000 exécutions",
+  "runHealthDeliveryFailures": "Échecs de livraison /1000 exécutions",
+  "runHealthAmbiguous": "Peut-être livrés, non renvoyés /1000 exécutions",
+  "runHealthRecoveries": "Notes de récupération par exécution",
+  "runHealthCompactions": "Compactages par exécution",
+  "adminAllPassing": "Tout est OK",
+  "noExpiry": "Sans expiration",
+  "workingOnArg1": "Travaille sur {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Parler",
+  "healthSyncFoundNoNewRecords": "La dernière synchronisation a réussi mais n’a trouvé aucun nouvel enregistrement Health Connect. Les mesures enregistrées ci-dessous proviennent de synchronisations précédentes.",
+  "trayAgentUsingComputerStop": "L’agent utilise cet ordinateur — Arrêter",
+  "trayConnectedAgentCanUse": "Connecté · l’agent peut utiliser cet ordinateur",
+  "trayResumeAgentControl": "Reprendre le contrôle par l’agent",
+  "trayPauseAgentControl": "Suspendre le contrôle par l’agent",
+  "keepAliveNotificationBody": "Connecté pour que les appels et les approbations vous parviennent",
+  "allowedHttpsOrigin": "Origine HTTPS autorisée",
+  "addComputerTitle": "Ajouter un ordinateur",
+  "addComputerIntro": "N’importe quelle machine Mac ou Linux, comme un serveur ou une machine de build. NeoAgent peut y exécuter des commandes et travailler avec des fichiers ; pour voir et cliquer sur un écran, utilisez plutôt l’application de bureau.",
+  "addComputerCodeFailed": "Impossible de créer un code : {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Ce code a expiré avant d’être utilisé.",
+  "addComputerFallbackName": "L’ordinateur",
+  "addComputerConnectedHint": "Il démarre avec cette machine et apparaît parmi vos ordinateurs. Vous pouvez l’y mettre en pause ou le retirer à tout moment.",
+  "addComputerNewMachine": "Nouvelle machine",
+  "addComputerHasNeoagent": "neoagent installé",
+  "addComputerRunInstall": "Exécutez ceci dans un terminal sur cette machine. Cela installe neoagent et se connecte.",
+  "addComputerRun": "Exécutez ceci dans un terminal sur cette machine.",
+  "addComputerWaiting": "En attente de l’ordinateur",
+  "addComputerExpiresIn": "le code expire dans {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

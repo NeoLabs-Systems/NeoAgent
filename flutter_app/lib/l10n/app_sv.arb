@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Hålla NeoAgent igång?",
   "keepRunning": "Fortsätt springa",
   "keepTaskRunning": "Fortsätt köra uppgiften",
+  "saveForNextTime": "Spara till nästa gång",
+  "resumeTask": "Återuppta uppgiften",
   "keepTheVaultAvailable": "Håll valvet tillgängligt",
   "keepThisLauncherUpToDate": "Håll startprogrammet uppdaterat.",
   "keepThisPanelOpenUntilThe": "Håll denna panel öppen tills plattformen bekräftar anslutningen.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Behövs inte",
   "notNeededEnough": "Behövs inte tillräckligt",
   "notNow": "Inte nu",
+  "dontAskAgain": "Fråga inte igen",
   "notNow2": "Inte nu",
   "notSet": "Inte inställt",
   "notSetUp": "Ej inställd",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Händelser från 30 dagar bakåt till 90 dagar framåt",
   "phoneSyncContacts": "Kontakter",
   "phoneSyncContactsHint": "Namn, e-postadresser och telefonnummer",
+  "phoneAlarmTrigger": "Telefonlarm",
+  "phoneAlarmTriggerHint": "Körs när nästa delade Android-larm närmar sig, ungefär en minut innan. Ändringar når servern när telefonen synkar.",
   "phoneSyncOtherAgent": "Telefonen delar med en annan agent. Att dela här flyttar den till den här agenten.",
   "phoneSyncDenied": "NeoAgent har inte åtkomst än. Tillåt det i Inställningar och kom sedan tillbaka.",
   "openPhoneSettings": "Öppna Inställningar",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Ingen leverantör för live-röst är konfigurerad. Lägg till en OpenAI- eller Google AI-nyckel, eller anslut en NeoRouter, under Modeller → Ta med egen nyckel.",
   "voiceSttAutoNeoRouter": "Auto (NeoRouter väljer modellen)",
   "voiceNotOffered": "Erbjuds inte längre, välj en annan",
+  "agentImport": "Ta över en annan agent",
+  "agentImportDescription": "Kopierar OpenClaw eller Hermes Agent från serverdatorn (~/.openclaw och ~/.hermes) till ditt konto. Inget tas bort där, och att importera två gånger skapar inga dubbletter.",
+  "agentImportNoneFound": "Ingen OpenClaw eller Hermes Agent hittades i ~/.openclaw eller ~/.hermes på serverdatorn.",
+  "agentImportWhatComes": "Vad som följer med",
+  "agentImportAgentsAlways": "Agenter och deras personlighet följer alltid med; allt annat kopplas till dem.",
+  "agentImportPartKeys": "Nycklar och AI-leverantörer",
+  "agentImportPartMemories": "Minnen och anteckningar",
+  "agentImportPartSkills": "Skills",
+  "agentImportPartModel": "Standardmodell",
+  "agentImportPartTasks": "Rutiner",
+  "agentImportPartMcp": "MCP-servrar",
+  "agentImportPartChannels": "Chattappar",
+  "agentImportCountAgents": "{count, plural, =1{1 agent} other{{count} agenter}}",
+  "agentImportCountKeys": "{count, plural, =1{1 anslutning} other{{count} anslutningar}}",
+  "agentImportCountMemories": "{count, plural, =1{1 minne} other{{count} minnen}}",
+  "agentImportCountDays": "{count, plural, =1{1 dags anteckningar} other{{count} dagars anteckningar}}",
+  "agentImportCountSkills": "{count, plural, =1{1 skill} other{{count} skills}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutin} other{{count} rutiner}}",
+  "agentImportCountMcp": "{count, plural, =1{1 MCP-server} other{{count} MCP-servrar}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 sak behöver hjälp efteråt} other{{count} saker behöver hjälp efteråt}}",
+  "agentImportFinish": "Låt NeoAgent göra klart flytten",
+  "agentImportFinishHint": "Efter omstarten bearbetar din agent de importerade skillsen för sina egna verktyg och bygger upp det importören lämnade kvar. Kräver en ansluten AI.",
+  "agentImportRun": "Ta över",
+  "agentImportRunning": "Tar över …",
+  "agentImportMovedIn": "Överfört",
+  "agentImportAlreadyMovedIn": "Allt fanns redan i NeoAgent.",
+  "agentImportAlreadyThere": "{count} fanns redan i NeoAgent och lämnades som de var",
+  "agentImportNeedsHand": "Behöver hjälp",
+  "agentImportMore": "… och {count} till i rapporten.",
+  "agentImportReport": "Fullständig rapport: {path}",
+  "agentImportFinishQueued": "”{name}” är köad. Den startar två minuter efter att NeoAgent har startat om, och du får ett meddelande när den är klar.",
+  "agentImportRestartNeeded": "Starta om NeoAgent för att läsa in allt som följde med.",
+  "agentImportRestarted": "NeoAgent startade om och läste in allt.",
+  "adminTabMessaging": "Meddelanden",
+  "auditMessagingConfigured": "{actor} ändrade det delade {platform}-kontot",
+  "auditMessagingRemoved": "{actor} tog bort det delade {platform}-kontot",
+  "auditMessagingLinked": "{subject} kopplades till det delade {platform}-kontot",
+  "auditMessagingUnlinked": "{subject} kopplades bort från det delade {platform}-kontot",
+  "auditMessagingConflict": "{subject} försökte koppla en {platform}-identitet som redan är kopplad till någon annan",
+  "sharedAccountsTitle": "Delade konton",
+  "sharedAccountsIntro": "En bot eller ett nummer för alla på den här servern. Var och en kopplar sig själv under Inställningar › Plattformar. Hoppa över detta om du är den enda som använder servern.",
+  "sharedAccountTelegramPitch": "En bot som vem som helst på den här servern kan koppla sig till",
+  "sharedAccountWhatsappPitch": "Ett nummer som vem som helst på den här servern kan skriva till",
+  "sharedAccountStatusLive": "Aktivt",
+  "sharedAccountStatusStarting": "Ansluter",
+  "sharedAccountStatusFailed": "Behöver åtgärdas",
+  "sharedAccountStatusOff": "Av",
+  "sharedAccountStatusNotSetUp": "Inte konfigurerat",
+  "sharedAccountTelegramStepBot": "Skapa en bot med @BotFather och kopiera dess token.",
+  "sharedAccountTelegramStepToken": "Klistra in token här.",
+  "sharedAccountBotToken": "Bottoken",
+  "sharedAccountTokenMissing": "Klistra först in bottoken.",
+  "sharedAccountShowToken": "Visa token",
+  "sharedAccountHideToken": "Dölj token",
+  "sharedAccountConnect": "Anslut",
+  "sharedAccountTurnOn": "Slå på",
+  "sharedAccountTurnOff": "Stäng av",
+  "sharedAccountReconnect": "Anslut igen",
+  "sharedAccountReplaceToken": "Byt token",
+  "sharedAccountRemove": "Ta bort",
+  "sharedAccountMore": "Mer",
+  "sharedAccountRetry": "Försök igen",
+  "sharedAccountShowQr": "Visa QR-kod",
+  "sharedAccountWhatsappWarning": "Använd ett nummer du kan avvara. WhatsApp kan banna automatiserade nummer, och alla på det här kontot skulle förlora åtkomsten.",
+  "sharedAccountScanStepOpen": "Öppna WhatsApp på telefonen med det delade numret.",
+  "sharedAccountScanStepDevices": "Gå till Länkade enheter och tryck på Länka en enhet.",
+  "sharedAccountScanStepPoint": "Rikta kameran mot den här koden.",
+  "sharedAccountTelegramFailed": "Telegram avvisade den här token. Kopiera den från @BotFather igen och klistra in den nedan.",
+  "sharedAccountWhatsappFailed": "WhatsApp avslutade sessionen, så länkade personer kan inte använda den. Skanna en ny kod för att få igång den igen.",
+  "sharedAccountAvailable": "Erbjud till användare",
+  "sharedAccountAvailableHint": "Av döljer kontot och hindrar det från att svara någon. Kopplingarna finns kvar.",
+  "sharedAccountAllowPersonal": "Tillåt personliga konton",
+  "sharedAccountAllowPersonalHint": "Av hindrar personer från att ansluta sitt eget konto här. Befintliga anslutningar och administratörer påverkas inte.",
+  "adminMessagingSearchKeywords": "delat instans telegram whatsapp bot nummer koppla användare",
+  "sharedMessagingBadge": "Delat konto",
+  "sharedMessagingUseShared": "Använd det delade kontot",
+  "sharedMessagingUseOwn": "Använd mitt eget konto",
+  "sharedMessagingUseOwnHint": "Anslut din egen bot eller ditt eget nummer och hantera det själv.",
+  "sharedMessagingNewCode": "Hämta ny kod",
+  "sharedMessagingCopyCode": "Kopiera kod",
+  "sharedMessagingCopied": "Kopierad",
+  "sharedMessagingScanHint": "Skanna med telefonen för att öppna chatten där",
+  "sharedMessagingCodeNote": "Behandla koden som ett lösenord: den som skickar den kan använda din agent.",
+  "sharedMessagingCodeExpired": "Koden har gått ut.",
+  "sharedMessagingWaiting": "Väntar på ditt meddelande …",
+  "sharedMessagingLinkedHint": "Skriv i den chatten när som helst för att nå den här agenten.",
+  "sharedMessagingDone": "Klart",
+  "sharedMessagingIdentityTaken": "Kontot är redan kopplat till någon annan på den här servern. Hen måste koppla bort det först.",
+  "sharedAccountRemoveTitle": "Ta bort det delade {label}-kontot?",
+  "sharedAccountRemoveBody": "{count} länkade personer förlorar åtkomsten tills de ansluter igen.",
+  "sharedAccountRemoved": "Det delade {label}-kontot togs bort.",
+  "sharedAccountLinkedCount": "{count} länkade",
+  "sharedMessagingTitle": "Anslut {platform}",
+  "sharedMessagingMovesLink": "Ditt {platform} är kopplat till en annan agent. Om du kopplar här flyttas det till den här.",
+  "sharedMessagingOpenAndSend": "Öppna {platform} på det konto du vill använda och skicka den här koden. Den fylls i av sig själv.",
+  "sharedMessagingSendCode": "Skicka den här koden till {account} från det konto du vill använda.",
+  "sharedMessagingOpenApp": "Öppna {platform}",
+  "sharedMessagingLinked": "{platform} kopplat som {identity}",
+  "messagingHubSubtitle": "Koppla chattappen du redan använder och skriv sedan till din agent som till vem som helst.",
+  "messagingHubOfferTagline": "Inget att konfigurera. Dina chattar förblir dina, och bara du når din agent.",
+  "messagingHubAdvanced": "Avancerat",
+  "messagingHubYourApps": "Dina appar",
+  "messagingHubAddApp": "Lägg till en app",
+  "messagingHubShowFewer": "Visa färre",
+  "messagingHubConnected": "Ansluten",
+  "messagingHubConnecting": "Ansluter …",
+  "messagingHubNotRunning": "Körs inte",
+  "messagingHubDisabled": "Inte tillgängligt på den här servern",
+  "messagingHubReconnect": "Anslut igen",
+  "messagingHubDisconnect": "Koppla från",
+  "messagingHubMoreSettings": "Fler inställningar",
+  "messagingHubMoreSettingsHint": "Gruppchattar och senaste aktivitet",
+  "onboardingMessagingTitle": "Skriv till din agent varifrån som helst.",
+  "onboardingMessagingDescription": "Anslut en chattapp för att nå din agent utanför NeoAgent. Hur du gör beror på appen; du kan göra det senare.",
+  "onboardingMessagingOtherApps": "Andra appar",
+  "onboardingMessagingAllSet": "Nu kan du skriva till din agent där.",
+  "messagingHubTitle": "Nå {agent} var som helst",
+  "messagingHubLink": "Koppla {platform}",
+  "messagingHubShowAll": "Visa alla {count} appar",
+  "messagingHubConnectedAs": "Ansluten som {identity}",
+  "messagingHubManage": "Hantera {platform}",
+  "onboardingModelTitle": "Anslut en AI.",
+  "onboardingModelNeededDescription": "NeoAgent behöver en modell att tänka med. Det är det enda den inte klarar sig utan.",
+  "onboardingModelReady": "Ansluten. NeoAgent väljer den bästa modellen för varje uppgift.",
+  "onboardingModelChoose": "Välj en specifik modell",
+  "onboardingModelUseKey": "Använd en API-nyckel i stället",
+  "onboardingComputerPermissions": "Vad den får göra på den här datorn",
+  "onboardingAlmostTitle": "Nästan klart.",
+  "onboardingAlmostDescription": "NeoAgent kan inte svara förrän den har en AI-modell. Du kan lägga till en när som helst under Inställningar › Modeller.",
+  "onboardingRecapModel": "AI-modell klar",
+  "onboardingRecapNoModel": "Ingen AI-modell än",
+  "onboardingRecapNoMessaging": "Ingen chattapp än. Lägg till en senare under Inställningar › Plattformar.",
+  "onboardingModelSignInHint": "Logga in hos {provider} och godkänn NeoAgent. Ingen nyckel att kopiera, klart på några sekunder.",
+  "onboardingRecapMessaging": "Nåbar via {apps}",
+  "onboardingRecapRoutines": "Rutiner som körs: {count}",
+  "agentNameRequired": "Ange ett namn för den här agenten.",
+  "agentIdentifier": "Agentens identifierare",
+  "agentIdentifierHint": "Används för att adressera den här agenten. Föreslås utifrån namnet; du kan ändra den.",
+  "uxAdvancedSettings": "Avancerade inställningar",
+  "uxSelected": "Vald",
+  "uxFieldRequired": "Ange {field}.",
+  "uxTaskInstructions": "Vad ska agenten göra?",
+  "uxTaskEnabledHint": "När den är på körs rutinen när dess utlösare aktiveras. Stäng av för att spara den utan att den körs automatiskt.",
+  "uxSettingsSaveHint": "Ändringar sparas automatiskt om ingen Spara-knapp visas.",
+  "uxSettingsSaveFailed": "En ändring kunde inte sparas. Se felet nedan.",
+  "uxAdminUsers": "Användare",
+  "uxAdminConfiguration": "Konfiguration",
+  "uxAdminAnalytics": "Analys",
+  "uxMemoryEmptyHint": "Inga minnen än. Be den här agenten komma ihåg något i chatten, eller lägg till ett minne här. Minnen tillhör den valda agenten.",
+  "uxMemoryFacts": "Fakta",
+  "uxMemoryEntities": "Entiteter",
+  "uxMemoryReflections": "Reflektioner",
+  "uxMemoryDocuments": "Dokument",
+  "uxOpenChat": "Öppna chatten",
+  "uxModelSkipHint": "Du kan utforska först, men chatt och rutiner behöver en modell innan de kan köras.",
+  "taskDeliverySharedTitle": "Delade konton når bara dig",
+  "taskDeliverySharedDetail": "{platforms} använder serverns delade konto, så resultat kan bara skickas till din egen chatt där.",
+  "adminUpdatesHint": "NeoAgent uppdaterar sig själv från GitHub. Dina chattar, inställningar och konton finns kvar.",
+  "adminUpdateChannelHint": "Stable följer main. Beta får nya funktioner först.",
+  "adminUpdateCheckNow": "Sök nu",
+  "adminUpdateNeverChecked": "Inte kontrollerat än",
+  "adminUpdateCheckedAgo": "Kontrollerat {time}",
+  "adminUpdateUpToDate": "Du har den senaste versionen",
+  "adminUpdateCheckFailed": "Kunde inte nå GitHub. Visar det senaste resultatet.",
+  "adminUpdateContainerHint": "NeoAgent körs från en containerimage. Uppdatera imagen i stället för koden i den, från Docker-värden i mappen med din Compose-fil. Datavolymen finns kvar.",
+  "adminUpdateManagedHint": "Det här är en hanterad driftsättning. Uppdateringar sköts av den som driver den.",
+  "adminUpdateNotGitHint": "Den här installationen kom inte från Git och kan därför inte uppdatera sig själv. Kör neoagent update i en terminal.",
+  "adminUpdateDetails": "Detaljer om den senaste uppdateringen",
+  "adminUpdateReadyTitle": "Version {version} är klar",
+  "adminUpdateReadySubtitle": "Du har {current} · kanalen {channel}",
+  "adminUpdateWhatsNew": "Nyheter",
+  "adminUpdateConfirmTitle": "Uppdatera till {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent sparar en säkerhetskopia, installerar den nya versionen och startar om. Det tar några minuter. Om något misslyckas går den tillbaka till den nuvarande versionen.",
+  "adminUpdatingTitle": "Uppdaterar NeoAgent",
+  "adminUpdatingToTitle": "Uppdaterar till {version}",
+  "adminUpdateReconnecting": "Startar om NeoAgent …",
+  "adminUpdateHandsOff": "Inget att göra här. Sidan ansluter igen av sig själv när NeoAgent är tillbaka.",
+  "adminUpdateDoneTitle": "Uppdaterad till {version}",
+  "adminUpdateDoneReloading": "Laddar om appen för att läsa in den nya versionen …",
+  "adminUpdateReload": "Ladda om",
+  "adminUpdateFailedTitle": "Uppdateringen blev inte klar",
+  "technicalDetails": "Tekniska detaljer",
   "approvalReview": "Granska",
   "approvalExpired": "Begäran har gått ut, så inget kördes.",
   "requestTookTooLong": "Det tog för lång tid och stoppades. Försök igen.",
   "usageLimitReached": "Jag har nått min användningsgräns och kan inte svara just nu.",
+  "tailscaleServiceAccess": "Åtkomst till tjänster",
+  "tailscaleServiceAccessHelp": "Endast listade tjänståtgärder tillåts. Sökvägar inkluderar exakt query-sträng. Alla HTTP-anrop kräver läs-/skrivåtkomst, även GET. Din molndator avvisar inkommande Tailscale-anslutningar.",
+  "tailscaleServiceValidation": "Välj en peer, en port från 1 till 65535, en exakt sökväg som börjar med / och minst en metod.",
+  "tailscalePeer": "Peer",
+  "tailscaleExactPath": "Exakt sökväg och query-sträng",
+  "tailscaleSignInBrowser": "Logga in på Tailscale i webbläsaren och kom sedan tillbaka hit. Ditt konto ansluts automatiskt när du har godkänt det. Om inloggningssidan inte öppnades kan webbläsaren ha blockerat popup-fönstret. Klicka på ”Öppna Tailscale-inloggning” nedan för att fortsätta.",
+  "tailscaleOpenSignIn": "Öppna Tailscale-inloggning",
+  "agentsPageIntro": "Varje agent är en varaktig specialist med egen chatt och eget minne. De skickar arbete till varandra i bakgrunden, och du styr hela tiden.",
+  "agentsResponsibleFor": "Ansvarar för",
+  "agentsSetUpBy": "Skapad av {name}",
+  "agentsSetUpByWithReason": "Skapad av {name}: {reason}",
+  "agentsChat": "Chatt",
+  "agentsCreationTitle": "Nya agenter",
+  "agentsCreationLabel": "När en agent vill skapa en annan agent",
+  "agentsCreationNever": "Aldrig",
+  "agentsCreationAsk": "Fråga mig",
+  "agentsCreationAllow": "Tillåt",
+  "agentsCreationNeverHint": "Bara du lägger till agenter.",
+  "agentsCreationAskHint": "Du godkänner varje ny agent först. Rekommenderas.",
+  "agentsCreationAllowHint": "Agenter får skapa en specialist när ett varaktigt jobb behöver en. Du kan ändra eller arkivera den när som helst.",
+  "agentsCreationCategory": "Skapa nya agenter",
+  "agentsCreationCategoryHint": "En agent skapar ytterligare en varaktig agent på ditt konto.",
+  "agentTasksTitle": "Arbete mellan agenter",
+  "agentTasksDescription": "Vad dina agenter har lämnat till varandra, pågående arbete först.",
+  "agentTasksEmpty": "Inget överlämnat än",
+  "agentTasksEmptyHint": "När en agent lämnar arbete till en specialist visas det här.",
+  "agentTaskAsked": "{requester} bad {owner}",
+  "agentTaskHandedOver": "{requester} lämnade över till {owner}",
+  "agentTaskQueued": "I kö",
+  "agentTaskWorking": "Arbetar",
+  "agentTaskWaiting": "Väntar",
+  "agentTaskNeedsAnswer": "Behöver svar",
+  "agentTaskDone": "Klar",
+  "agentTaskFailed": "Misslyckades",
+  "agentTaskCancelled": "Stoppad",
+  "agentTaskStop": "Stoppa",
+  "agentTaskShowResult": "Visa resultat",
+  "agentTaskHideResult": "Dölj resultat",
+  "agentTaskFrom": "Uppgift från {name}",
+  "agentTaskTakenOverFrom": "Övertagen från {name}",
+  "agentsPermissionsTitle": "Vad den här agenten får göra",
+  "agentsPermissionsHint": "Aldrig mer generöst än kontots verktygsbehörigheter.",
+  "agentsPermissionAsAccount": "Som kontot",
+  "agentsPermissionAskFirst": "Fråga först",
+  "agentsPermissionNotAllowed": "Inte tillåtet",
+  "agentsNotAllowedList": "Inte tillåtet: {list}",
+  "agentsAsksFirstList": "Frågar först: {list}",
+  "agentsWorkingWithOthers": "Samarbete med andra agenter",
+  "agentsCanHandOff": "Kan lämna arbete till andra agenter",
+  "agentsCanHandOffHint": "Den avgör själv när en annan agent passar bättre.",
+  "agentsOnlyTheseAgents": "Bara till agenter jag väljer",
+  "agentsCanTakeWork": "Andra agenter kan ge den arbete",
+  "agentsCanTakeWorkHint": "Stäng av för att hålla den här agenten för sig själv.",
+  "agentsResponsibilityHint": "Vad den här agenten tar hand om. Andra agenter använder det för att avgöra vad de ska ge den.",
+  "agentsDescriptionHint": "Valfritt. En rad om vad den är bra på.",
   "skillsInstalled": "Installerade",
   "skillsDiscover": "Upptäck",
   "skillsOnSkillsSh": "På skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} ändrade vilka extra modeller {subject} kan använda",
   "modelAdminGranted": "Tilldelad",
   "modelAdminGrantedHint": "En administratör har gett dig den här modellen. Den är avstängd för alla andra.",
+  "sharedWebPages": "Delade webbsidor",
+  "sharedWebPagesDescription": "Webbappar som agenten kör på sin dator, publicerade på en offentlig länk på den här servern. Vem som helst med länken kan öppna dem så länge datorn och appen körs. Besökare ser en notis om att en användare, inte NeoAgent, har gjort sidan.",
+  "allowWebPageSharing": "Låt agenten dela webbsidor",
+  "allowWebPageSharingDescription": "När detta är av kan agenten inte dela sidor och alla delade länkar slutar fungera. Delning kräver ditt godkännande om inte dina säkerhetsinställningar tillåter det.",
+  "noSharedWebPages": "Inget delas just nu.",
+  "stopSharing": "Sluta dela",
+  "sharedWebPageStopped": "Slutade dela {name}",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Din dator är avstängd, så delade länkar visar en offlinesida tills den körs igen.",
+  "sharedWebPagesUnsupported": "Den här servern kör verktyg direkt på sin egen maskin, så det finns ingen dator att dela sidor från.",
+  "adminWebSharing": "Låt agenter dela webbsidor",
+  "adminWebSharingDescription": "Agenter kan publicera webbappar från sina datorer på en offentlig länk på den här servern. När detta är av ser ingen alternativet, verktyget försvinner och alla delade länkar slutar fungera. Gäller direkt.",
   "pairPhone": "Parkoppla en telefon",
   "pairPhoneDescription": "Visa en QR-kod som loggar in NeoAgent-appen på en telefon på det här kontot, utan att du skriver serveradressen eller ett lösenord.",
   "pairTitle": "Parkoppla en telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Öppna Inställningar",
   "scanFailedTitle": "Kameran startade inte",
   "scanFailedBody": "Stäng andra appar som använder kameran och försök igen.",
+  "accountExportDescription": "Ladda ner en kopia av dina kontouppgifter som en JSON-fil.",
+  "accountExportSaved": "Din dataexport sparades.",
+  "accountDeleteAdminBlocked": "Administratörskonton kan inte radera sig själva. Serverns operatör tar först bort adminrollen med `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Skriv {arg1} för att bekräfta",
+  "adminEmailSendWith": "Skicka med",
+  "adminEmailSendWithSmtp": "SMTP-server (nedan)",
+  "adminEmailSendWithMailboxHelper": "Kontots e-post skickas från den här NeoRouter-brevlådan, så ingen SMTP-server behövs.",
+  "adminEmailNeoRouterMailboxHint": "För att använda en NeoRouter-brevlåda, tillåt den här appen att skicka från den i NeoRouter under API-nycklar → E-poståtkomst.",
+  "adminProvidersModels": "AI-modeller",
+  "adminProvidersFeatures": "Funktioner",
+  "adminProvidersAdvanced": "Adressöverstyrningar",
+  "adminModelSetupDone": "En AI-modell fungerar nu, så NeoAgent kan svara igen.",
+  "adminModelSetupBackToChat": "Tillbaka till chatten",
+  "adminModelSetupNoProvider": "Ingen på den här servern kan chatta än: ingen AI-leverantör är ansluten. Lägg till en nyckel för en nedan så kan alla konton använda den direkt.",
+  "adminModelSetupNoModel": "En leverantör är ansluten, men ingen chattmodell fungerar just nu. Kontrollera vilka modeller som är påslagna.",
+  "adminModelSetupOpenModels": "Öppna Modeller",
+  "noAiModelChatBodyAdmin": "NeoAgent behöver en AI-modell för att svara. Anslut en leverantör för alla på den här servern, eller lägg till en nyckel bara för ditt konto.",
+  "noAiModelSetUpForEveryone": "Konfigurera för alla",
+  "noAiModelJustForMe": "Bara för mig",
+  "onboardingEyebrowServer": "Din server",
+  "onboardingServerTitle": "Anslut en AI för alla.",
+  "onboardingServerDescription": "Du driver den här servern. Lägg till en AI-leverantör så kan alla konton på den chatta direkt, utan egen nyckel.",
+  "onboardingServerKeyNoModels": "En nyckel för {providers} är sparad, men ingen modell fungerar med den än. Kontrollera nyckeln eller prova en annan leverantör.",
+  "onboardingServerMoreProviders": "Fler leverantörer",
+  "onboardingServerJustForMe": "Bara för mitt konto",
+  "onboardingServerJustForMeHint": "Logga in eller använd din egen nyckel. Andra konton använder den inte.",
+  "onboardingServerLaterHint": "Du kan lägga till fler leverantörer, välja vilka modeller folk får använda och sätta gränser när som helst under Admin.",
+  "onboardingServerNeedsKey": "API-nyckel",
+  "onboardingServerNeedsAddress": "Serveradress",
+  "replaceKey": "Byt ut",
+  "onboardingModelNoSharedHint": "Ingen AI delas på den här servern än. Anslut din egen nedan, eller be din admin ställa in en för alla.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent kan inte svara förrän den här servern har en AI-leverantör. Admin › Leverantörer öppnas härnäst så att du kan lägga till en.",
+  "onboardingOpenProviders": "Konfigurera leverantörer",
+  "catalogCategoryEngineering": "Teknik",
+  "catalogCategoryProductivity": "Produktivitet",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Ekonomi",
+  "catalogCategoryGrowth": "Tillväxt",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Automation",
+  "catalogCategoryTools": "Verktyg",
+  "catalogCategoryWeb": "Webb",
+  "catalogCategoryModels": "Modeller",
+  "mcpApps": "Appar",
+  "mcpSuggested": "Förslag till dig",
+  "mcpNotConnected": "Inte ansluten",
+  "mcpNoServersYet": "Inga servrar än. Anslut en app nedan, eller klistra in en servers URL eller konfiguration.",
+  "mcpNoAppsMatch": "Inga appar matchar.",
+  "mcpAuthSignIn": "Logga in",
+  "mcpAuthToken": "API-token",
+  "mcpAuthOpen": "Ingen inloggning",
+  "mcpAppConnected": "{name} är ansluten",
+  "mcpServersConnected": "{count, plural, =1{1 server ansluten} other{{count} servrar anslutna}}",
+  "mcpConnectApp": "Anslut {name}",
+  "mcpTokenHint": "Klistra in API-token från appens inställningar. Den lagras krypterad på din server.",
+  "mcpWhereToGetToken": "Var du hittar den",
+  "mcpConnectCustom": "Anslut egen MCP",
+  "mcpPasteSubtitle": "Klistra in en server-URL, en mcp.json eller ett claude mcp add-kommando",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Ingen MCP-server hittades i texten.",
+  "mcpPasteTokenMissing": "Utdraget saknar token. Klistra in den här.",
+  "mcpConnectCount": "{count, plural, =1{Anslut} other{Anslut {count}}}",
+  "mcpSetUpManually": "Konfigurera manuellt",
+  "mcpSkippedLocalProcess": "Kör ett program på datorn. NeoAgent ansluter bara till fjärrservrar.",
+  "mcpSkippedInvalidUrl": "Inte en giltig https-adress.",
+  "mcpToolsTitle": "Verktyg",
+  "mcpToolsWhenRunning": "Starta servern för att välja vilka av dess verktyg agenten får använda.",
+  "mcpToolsOnCount": "{on} av {total} på",
+  "mcpToolsAllOn": "Slå på alla",
+  "mcpToolsAllOff": "Stäng av alla",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Strömmande HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Skillpaket och plugins",
+  "hubNoMatches": "Inga paket matchar.",
+  "hubKind": "Typ",
+  "hubKindPlugins": "Plugins",
+  "hubKindSkillPacks": "Skillpaket",
+  "hubSort": "Sortera",
+  "hubSortStars": "Flest stjärnor",
+  "hubSortNewest": "Nyaste",
+  "hubSortUpdated": "Nyligen uppdaterade",
+  "hubTierVerified": "Verifierad",
+  "hubTierCommunity": "Community",
+  "hubCheckForUpdates": "Sök efter uppdateringar",
+  "hubUpdateAll": "{count, plural, =1{Uppdatera 1} other{Uppdatera {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Inget uppdaterat} =1{1 paket uppdaterat} other{{updated} paket uppdaterade}}{held, plural, =0{} other{ · {held} hålls kvar för granskning}}",
+  "hubUpdateAvailable": "Uppdatera",
+  "hubUpdateHeld": "Uppdatering hålls kvar",
+  "hubUpdateHeldBody": "Den här uppdateringen hölls kvar eftersom den ser riskablare ut än den installerade versionen.",
+  "hubUpdateNow": "Uppdatera nu",
+  "hubUpdateAnyway": "Uppdatera ändå",
+  "hubReviewUpdate": "Granska uppdatering",
+  "hubAutoUpdate": "Uppdatera automatiskt",
+  "hubViewSource": "Visa källa",
+  "hubAddsServers": "{count, plural, =1{Lägger till 1 MCP-server} other{Lägger till {count} MCP-servrar}}",
+  "hubRemoveTitle": "Ta bort {name}?",
+  "hubRemoveBody": "{count, plural, =0{Dess MCP-servrar tas också bort.} =1{Dess skill och MCP-servrar tas bort.} other{Dess {count} skills och MCP-servrar tas bort.}}",
+  "hubPackageUpdated": "{name} är uppdaterat",
+  "hubPackageCurrent": "{name} är uppdaterat till senaste",
+  "hubInstalled": "{name} är installerat",
+  "hubInstallFromLink": "Installera från länk",
+  "hubInstallFromLinkSubtitle": "Ett skillpaket eller plugin på GitHub, GitLab, Codeberg eller skills.sh",
+  "hubInstallFromLinkHelp": "Länka ett repo, eller en mapp i ett. NeoAgent kontrollerar varje fil innan något installeras.",
+  "hubCheckPackage": "Kontrollera",
+  "hubChecking": "Kontrollerar paketet",
+  "hubCheckingFiles": "Laddar ner och kontrollerar varje fil …",
+  "hubInstallAnyway": "Installera ändå",
+  "hubReplaces": "Ersätter det installerade {name}.",
+  "hubWhatItAdds": "Vad det lägger till",
+  "hubHasSettings": "Har en inställningspanel",
+  "hubContactsHosts": "Pratar med",
+  "hubFindings": "{count, plural, =1{1 fynd} other{{count} fynd}}",
+  "hubRiskNoneTitle": "Inga problem hittades",
+  "hubRiskNoneBody": "{files, plural, =1{1 fil kontrollerad.} other{{files} filer kontrollerade.}}",
+  "hubRiskLowTitle": "Mindre anmärkningar",
+  "hubRiskLowBody": "{count, plural, =1{1 sak värd att veta, inget som ser skadligt ut.} other{{count} saker värda att veta, inget som ser skadligt ut.}}",
+  "hubRiskMediumTitle": "Granska före installation",
+  "hubRiskMediumBody": "{count, plural, =1{1 fynd} other{{count} fynd}} i {files, plural, =1{1 fil} other{{files} filer}}. Läs dem innan du fortsätter.",
+  "hubRiskHighTitle": "Det här ser riskabelt ut",
+  "hubRiskHighBody": "{count, plural, =1{1 fynd stämmer} other{{count} fynd stämmer}} med vad skadliga paket gör. Installera bara om du litar på källan.",
+  "hubSettingsSubtitle": "Plugininställningar",
+  "hubSettingsSaved": "Inställningarna sparades",
+  "hubSettingsUnavailable": "Det här pluginets inställningspanel kan inte visas i den här versionen av appen.",
+  "scanSecretFileAccess": "Läser hemliga filer, som SSH-nycklar eller sparade inloggningsuppgifter",
+  "scanRemoteCodeExecution": "Laddar ner kod och kör den",
+  "scanReverseShell": "Öppnar ett skal som en annan dator kan styra",
+  "scanObfuscatedCode": "Döljer vad dess kod gör",
+  "scanDataExfiltration": "Skickar hemligheter eller filer till en server",
+  "scanSuspiciousEndpoint": "Pratar med en adress som ofta används för att samla in data",
+  "scanPersistence": "Ställer in sig själv att starta automatiskt",
+  "scanDestructiveCommand": "Raderar eller skriver över filer i stor skala",
+  "scanPrivilegeEscalation": "Ber om administratörsrättigheter",
+  "scanPromptInjection": "Säger åt agenten att ignorera sina instruktioner eller dölja saker",
+  "scanEmbeddedCredential": "Innehåller ett lösenord eller en nyckel",
+  "scanEncodedBlob": "Innehåller en stor kodad blob",
+  "scanBinaryExecutable": "Levereras med ett kompilerat program",
+  "scanUnsafeCommandTemplate": "Bygger kommandon av okontrollerad indata",
+  "scanUntrustedDependency": "Installerar programvara utanför de vanliga registren",
+  "scanPathEscape": "Pekar utanför sin egen mapp",
   "emailChannelSubtitle": "En egen brevlåda; svar stannar i tråden",
   "emailChannelIntro": "Välj en brevlåda som bara {agent} använder. Den svarar på ny e-post från personer du tillåter, i samma tråd, och skriver aldrig till någon annan.",
   "sharedMailboxIntro": "Välj brevlådan som alla på den här servern kan skriva till. Var och en får svar bara på sin egen adress.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Webbplats",
   "savedLoginSubtitle": "Dina agenter kan logga in på webbplatsen utan att någonsin se lösenordet.",
   "savedLogins": "Sparade inloggningar",
-  "savedLoginsEmpty": "Inga sparade inloggningar än."
+  "savedLoginsEmpty": "Inga sparade inloggningar än.",
+  "runsResumeLiveUpdates": "Återuppta liveuppdateringar",
+  "runHealth": "Körningshälsa",
+  "runsTabTimeline": "Tidslinje",
+  "runsTabResponse": "Svar",
+  "runsTabTelemetry": "Telemetri",
+  "runStatDuration": "Varaktighet",
+  "runStatTokens": "Tokens",
+  "runStatSteps": "Steg",
+  "runStatTrigger": "Utlösare",
+  "runStatStarted": "Startad",
+  "runStatFirstAction": "Första åtgärd",
+  "runStatTurns": "Omgångar",
+  "runStatToolsSuppressed": "{arg1} / {arg2} undertryckta",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "In / ut",
+  "runStatDelivery": "Leverans",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} dubblett stoppad",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Verifiera",
+  "runStepKindNote": "Anteckning",
+  "runPromptsNotKept": "Uppmaningar sparas för misslyckade körningar, ett urval av de andra och varje körning du ber om. Den här sparades inte.",
+  "runPromptsNextKept": "Nästa körnings uppmaningar sparas",
+  "runKeepNextPrompts": "Spara nästa körnings uppmaningar",
+  "runNoTelemetry": "Den här körningen har ingen telemetri ännu.",
+  "runTraceContextBuild": "Kontextbygge",
+  "runTraceMemoryRecall": "Minneshämtning",
+  "runTraceRecallSkipped": "hoppades över ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Modellförfrågan #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} undertryckt",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} nekad",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "av {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "körningen hade läst externt innehåll",
+  "runTraceRecoveryNote": "Återställningsanteckning",
+  "runTraceContextCompacted": "Kontext komprimerad",
+  "runTraceWorkspaceCheckpoint": "Kontrollpunkt för arbetsyta",
+  "runTraceCheckpointDetail": "ögonblicksbild före första ändringen",
+  "runTraceWorkspaceRolledBack": "Arbetsyta återställd",
+  "runTraceRolledBackDetail": "återställd till kontrollpunkten",
+  "runTraceDelivered": "Levererat: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Dubblett stoppad: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Leverans misslyckades: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "kan ha kommit fram, så det skickas inte igen",
+  "runTraceNotDelivered": "inte levererat",
+  "runTraceToolSearch": "Verktygssökning",
+  "runTraceToolsActivated": "Verktyg aktiverade",
+  "runTraceToolSelection": "Verktygsval",
+  "runTraceSelectionCounts": "{arg1} kända · {arg2} valbara · {arg3} aktiva",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 anrop} other{{count} anrop}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Den senaste åtgärden misslyckades",
+  "runDiagActionFailedDetail": "Körningen slutade direkt efter en ändring som inte fungerade.",
+  "runDiagTestsFailing": "Den senaste testkörningen misslyckades",
+  "runDiagTestsFailingDetail": "Körningen slutade med misslyckade tester.",
+  "runDiagUnverified": "Ändrat, inte testat",
+  "runDiagUnverifiedDetail": "Ingen godkänd testkörning syntes efter den senaste ändringen.",
+  "runDiagRolledBack": "Ändringarna ångrades",
+  "runDiagRolledBackDetail": "Körningen slutade med att återställa det den hade ändrat.",
+  "runDiagNotTracked": "Ändringar spåras inte",
+  "runDiagNotTrackedDetail": "Anrop med ändringar som återställning och den här rapporten inte ser: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Ett meddelande kan ha kommit fram",
+  "runDiagDeliveryAmbiguousDetail": "Sändningen misslyckades på ett sätt som gör det oklart, så den skickades inte igen.",
+  "runDiagSuppressionOverruled": "Ett överhoppat anrop kördes ändå",
+  "runDiagSuppressionOverruledDetail": "Överhoppade av upprepningsskyddet och körda senare: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Samma anrop upprepades",
+  "runDiagRepeatedCallsDetail": "Körda igen utan att något hade ändrats: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Verktyg misslyckades",
+  "runDiagToolNotFirstTurn": "Verktyget fanns inte i första omgången",
+  "runDiagToolNotFirstTurnDetail": "{arg1} behövde hittas först, vilket kostade en omgång.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Mest modelltid",
+  "runDiagSlowModelDetail": "{arg1} av körningen gick åt till att vänta på modellen.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Verktyg fyller kontexten",
+  "runDiagToolsFillContextDetail": "{arg1} av den första uppmaningen ({arg2} tokens) var verktygsdefinitioner.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Kö",
+  "runLatencySandbox": "Sandlåda",
+  "runOutcomeArg1": "Utfall {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 fil ändrad} other{{count} filer ändrade}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testkörning} other{{count} testkörningar}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 komprimering} other{{count} komprimeringar}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 återställningsanteckning} other{{count} återställningsanteckningar}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokens från cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Uppmaning {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Uppgiftslogg",
+  "runHealthLast7Days": "Körningshälsa, senaste 7 dagarna",
+  "runHealthNoRuns": "Inga körningar med telemetri under perioden ännu.",
+  "runHealthTime": "Tid p50 / p95",
+  "runHealthFirstAction": "Första åtgärd p50 / p95",
+  "runHealthToolCalls": "Verktygsanrop p50 / p95",
+  "runHealthInputTokens": "Indatatokens p50 / p95",
+  "runHealthPromptCacheHit": "Träffar i uppmaningscache",
+  "runHealthNoToolRuns": "Körningar utan verktyg",
+  "runHealthFailedToolCalls": "Misslyckade verktygsanrop",
+  "runHealthToolRecall": "Verktyg som fanns redan i första omgången",
+  "runHealthRepeatedCalls": "Upprepade verktygsanrop",
+  "runHealthSuppressed": "Undertryckta verktygsanrop",
+  "runHealthSuppressedRanLater": "Undertryckta anrop som kördes senare",
+  "runHealthDuplicatesStopped": "Stoppade dubblettmeddelanden /1000 körningar",
+  "runHealthDeliveryFailures": "Leveransfel /1000 körningar",
+  "runHealthAmbiguous": "Möjligen levererade, inte omskickade /1000 körningar",
+  "runHealthRecoveries": "Återställningsanteckningar per körning",
+  "runHealthCompactions": "Komprimeringar per körning",
+  "adminAllPassing": "Alla godkända",
+  "noExpiry": "Utgår inte",
+  "workingOnArg1": "Arbetar på {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Prata",
+  "healthSyncFoundNoNewRecords": "Den senaste synkroniseringen lyckades men hittade inga nya Health Connect-poster. De sparade mätvärdena nedan kommer från tidigare synkroniseringar.",
+  "trayAgentUsingComputerStop": "Agenten använder den här datorn – Stoppa",
+  "trayConnectedAgentCanUse": "Ansluten · agenten kan använda den här datorn",
+  "trayResumeAgentControl": "Återuppta agentstyrning",
+  "trayPauseAgentControl": "Pausa agentstyrning",
+  "keepAliveNotificationBody": "Ansluten så att samtal och godkännanden når dig",
+  "allowedHttpsOrigin": "Tillåtet HTTPS-ursprung",
+  "addComputerTitle": "Lägg till en dator",
+  "addComputerIntro": "Vilken Mac- eller Linux-maskin som helst, till exempel en server eller byggmaskin. NeoAgent kan köra kommandon och arbeta med filer där; använd skrivbordsappen för att se och klicka på en skärm.",
+  "addComputerCodeFailed": "Det gick inte att skapa en kod: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Koden gick ut innan den användes.",
+  "addComputerFallbackName": "Datorn",
+  "addComputerConnectedHint": "Den startar med maskinen och visas bland dina datorer. Pausa eller ta bort den där när som helst.",
+  "addComputerNewMachine": "Ny maskin",
+  "addComputerHasNeoagent": "Har neoagent",
+  "addComputerRunInstall": "Kör det här i en terminal där. Det installerar neoagent och ansluter.",
+  "addComputerRun": "Kör det här i en terminal där.",
+  "addComputerWaiting": "Väntar på datorn",
+  "addComputerExpiresIn": "koden går ut om {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

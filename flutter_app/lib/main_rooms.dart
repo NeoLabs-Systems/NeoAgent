@@ -49,7 +49,9 @@ class RoomItem {
       members.where((member) => member.agentId == agentId).firstOrNull;
 }
 
-/// The members' letter badges, overlapping.
+/// The members' letter badges, overlapping. The badges are tinted, so where
+/// the next one overlaps, a gap is cut out of the one behind instead of
+/// letting the two tints blend; this needs no knowledge of the background.
 class _RoomBadges extends StatelessWidget {
   const _RoomBadges({required this.members, this.size = 26});
 
@@ -59,7 +61,8 @@ class _RoomBadges extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shown = members.take(3).toList();
-    final step = size * 0.62;
+    final step = size * 0.7;
+    final radius = size * 0.3; // _ToolIconTile's corner
     return SizedBox(
       width: size + step * (shown.length - 1).clamp(0, 2),
       height: size,
@@ -68,18 +71,54 @@ class _RoomBadges extends StatelessWidget {
           for (final (index, member) in shown.indexed)
             Positioned(
               left: step * index,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(size * 0.32),
-                  border: Border.all(color: _bgCard, width: 1.5),
-                ),
-                child: _ToolLetterBadge(name: member.name, size: size),
-              ),
+              child: index == shown.length - 1
+                  ? _ToolLetterBadge(name: member.name, size: size)
+                  : ClipPath(
+                      clipper: _BadgeNotch(
+                        offset: step,
+                        radius: radius,
+                        gap: size * 0.08,
+                      ),
+                      child: _ToolLetterBadge(name: member.name, size: size),
+                    ),
             ),
         ],
       ),
     );
   }
+}
+
+/// A badge's shape minus the badge [offset] to its right, widened by [gap].
+class _BadgeNotch extends CustomClipper<Path> {
+  const _BadgeNotch({
+    required this.offset,
+    required this.radius,
+    required this.gap,
+  });
+
+  final double offset;
+  final double radius;
+  final double gap;
+
+  @override
+  Path getClip(Size size) {
+    final own = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
+      );
+    final next = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(
+          (Offset(offset, 0) & size).inflate(gap),
+          Radius.circular(radius + gap),
+        ),
+      );
+    return Path.combine(PathOperation.difference, own, next);
+  }
+
+  @override
+  bool shouldReclip(_BadgeNotch old) =>
+      old.offset != offset || old.radius != radius || old.gap != gap;
 }
 
 /// The rooms part of the agent switcher's menu.

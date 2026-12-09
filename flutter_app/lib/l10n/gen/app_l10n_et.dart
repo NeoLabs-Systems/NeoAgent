@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4103,10 +4104,10 @@ class AppL10nEt extends AppL10n {
   String get keepTaskRunning => 'Jätkake ülesannete täitmist';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Salvesta järgmiseks korraks';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Jätka ülesannet';
 
   @override
   String get keepTheVaultAvailable => 'Hoidke varahoidla saadaval';
@@ -5352,7 +5353,7 @@ class AppL10nEt extends AppL10n {
   String get notNow => 'Mitte praegu';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Ära enam küsi';
 
   @override
   String get notNow2 => 'Mitte praegu';
@@ -11435,11 +11436,11 @@ class AppL10nEt extends AppL10n {
       'Nimed, e-posti aadressid ja telefoninumbrid';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Telefoni äratus';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Käivita, kui järgmine jagatud Androidi äratus on kätte jõudnud, umbes minuti täpsusega. Muudatused jõuavad serverisse, kui telefon sünkroonib.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11598,50 +11599,50 @@ class AppL10nEt extends AppL10n {
   String get voiceNotOffered => 'Pole enam saadaval, vali muu';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Too teine agent siia';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Kopeerib OpenClawi või Hermes Agenti serveri arvutist (~/.openclaw ja ~/.hermes) teie kontole. Sealt ei eemaldata midagi ja kaks korda importimine ei tekita duplikaate.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Serveri arvutis ei leitud OpenClawi ega Hermes Agenti kaustades ~/.openclaw ja ~/.hermes.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Mis üle tuleb';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Agendid ja nende isiksus tulevad alati kaasa; kõik muu lisatakse nende juurde.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Võtmed ja tehisintellekti pakkujad';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Mälestused ja märkmed';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Oskused';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Vaikemudel';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rutiinid';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'MCP serverid';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Vestlusrakendused';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
+      other: '$count agenti',
       one: '1 agent',
     );
     return '$_temp0';
@@ -11652,8 +11653,8 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count ühendust',
+      one: '1 ühendus',
     );
     return '$_temp0';
   }
@@ -11663,8 +11664,8 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count mälestust',
+      one: '1 mälestus',
     );
     return '$_temp0';
   }
@@ -11674,8 +11675,8 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count päeva märkmed',
+      one: '1 päeva märkmed',
     );
     return '$_temp0';
   }
@@ -11685,8 +11686,8 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count oskust',
+      one: '1 oskus',
     );
     return '$_temp0';
   }
@@ -11696,8 +11697,8 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count rutiini',
+      one: '1 rutiin',
     );
     return '$_temp0';
   }
@@ -11707,7 +11708,7 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
+      other: '$count MCP serverit',
       one: '1 MCP server',
     );
     return '$_temp0';
@@ -11718,610 +11719,611 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count asja vajavad hiljem käsitsi tegemist',
+      one: '1 asi vajab hiljem käsitsi tegemist',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Lase NeoAgentil sisseelamine lõpule viia';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Pärast taaskäivitust kohandab teie agent imporditud oskused oma tööriistadele ja ehitab uuesti üles selle, mille import pooleli jättis. Vajab ühendatud tehisintellekti.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Too üle';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Toon üle…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Üle toodud';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Kõik oli juba NeoAgentis olemas.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count oli juba NeoAgentis, jäeti puutumata';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Vajab käsitsi tegemist';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…ja veel $count aruandes.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Täielik aruanne: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '„$name” on järjekorras. See algab kaks minutit pärast NeoAgenti taaskäivitust ja valmimisel saate teate.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Taaskäivitage NeoAgent, et kõik üle toodu laaditaks.';
 
   @override
-  String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+  String get agentImportRestarted => 'NeoAgent käivitus uuesti ja laadis kõik.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Sõnumside';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor muutis jagatud ${platform}i kontot';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor eemaldas jagatud ${platform}i konto';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject seoti jagatud ${platform}i kontoga';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject eraldati jagatud ${platform}i kontost';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject proovis siduda ${platform}i identiteeti, mis on juba kellegi teisega seotud';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Jagatud kontod';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Üks bot või number kõigile selles serveris. Igaüks seob end ise jaotises Seaded › Platvormid. Jätke vahele, kui olete serveri ainus kasutaja.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Üks bot, millega saab siduda igaüks selles serveris';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Üks number, millele saab sõnumeid saata igaüks selles serveris';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Töös';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Ühendamine';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Vajab tähelepanu';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Väljas';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Pole seadistatud';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Looge bot @BotFatheriga ja kopeerige selle tunnus.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Kleepige tunnus siia.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Boti tunnus';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Kleepige esmalt boti tunnus.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Näita tunnust';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Peida tunnus';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Ühenda';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Lülita sisse';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Lülita välja';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Ühenda uuesti';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Asenda tunnus';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Eemalda';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Veel';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Proovi uuesti';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Näita QR-koodi';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Kasutage numbrit, millest võite loobuda. WhatsApp võib automatiseeritud numbrid blokeerida ja kõik selle konto kasutajad kaotaksid juurdepääsu.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Avage WhatsApp telefonis, kus on jagatud number.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Minge jaotisse Lingitud seadmed ja puudutage Lingi seade.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Suunake kaamera sellele koodile.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'Telegram lükkas selle tunnuse tagasi. Kopeerige see uuesti @BotFatherist ja kleepige allpool.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'WhatsApp lõpetas selle seansi, nii et seotud inimesed ei saa seda kasutada. Skannige uus kood, et see taastada.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Paku kasutajatele';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Väljas peidab selle konto ja see lõpetab kõigile vastamise. Seosed säilivad.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Luba isiklikud kontod';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Väljas ei saa keegi siia oma kontot ühendada. Olemasolevaid ühendusi ja administraatoreid see ei mõjuta.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'jagatud eksemplar telegram whatsapp bot number seo kasutajad';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Jagatud konto';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Kasuta jagatud kontot';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Kasuta oma kontot';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Ühendage oma bot või number ja hallake seda ise.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Hangi uus kood';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Kopeeri kood';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Kopeeritud';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Skannige telefoniga, et avada seal vestlus';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Käsitlege seda koodi nagu parooli: igaüks, kes selle saadab, saab teie agenti kasutada.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'See kood on aegunud.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Ootan teie sõnumit…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Kirjutage sellesse vestlusse igal ajal, et selle agendini jõuda.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Valmis';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'See konto on selles serveris juba kellegi teisega seotud. Ta peab esmalt ühenduse katkestama.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Kas eemaldada jagatud $label konto?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count seotud inimest kaotab juurdepääsu, kuni nad uuesti ühenduvad.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Jagatud $label konto eemaldati.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count seotud';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Ühenda $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Teie $platform on seotud teise agendiga. Siin sidumine viib selle üle selle agendi juurde.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Avage $platform kontol, mida soovite kasutada, ja saatke see kood. See täidetakse ise.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Saatke see kood kontole $account kontolt, mida soovite kasutada.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Ava $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform seotud kui $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Siduge juba kasutatav vestlusrakendus ja kirjutage oma agendile nagu igaühele.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Pole midagi seadistada. Teie vestlused jäävad teie omaks ja teie agendini jõuate ainult teie.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Täpsemad';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Teie rakendused';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Lisa rakendus';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Näita vähem';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Ühendatud';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Ühendamine…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Ei tööta';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Selles serveris pole saadaval';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Ühenda uuesti';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Katkesta ühendus';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Veel seadeid';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Grupivestlused ja hiljutine tegevus';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Kirjutage oma agendile kus tahes.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Ühendage vestlusrakendus, et agendini jõuda väljaspool NeoAgentit. Seadistus sõltub rakendusest; seda saab teha ka hiljem.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Muud rakendused';
 
   @override
   String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+      'Nüüd saate seal oma agendile kirjutada.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Jõudke agendini $agent kus tahes';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Seo $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Näita kõiki $count rakendust';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Ühendatud kui $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Halda: $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Ühendage tehisintellekt.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'NeoAgent vajab mudelit mõtlemiseks. See on ainus asi, ilma milleta ta hakkama ei saa.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Ühendatud. NeoAgent valib iga ülesande jaoks parima mudeli.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Vali kindel mudel';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Kasuta selle asemel API võtit';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'Mida see selles arvutis tohib teha';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Peaaegu valmis.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'NeoAgent ei saa vastata, enne kui tal on tehisintellekti mudel. Võite selle lisada igal ajal jaotises Seaded › Mudelid.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'Tehisintellekti mudel valmis';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Tehisintellekti mudelit veel pole';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Vestlusrakendust veel pole. Lisage see hiljem jaotises Seaded › Platvormid.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Logige sisse teenusega $provider ja kinnitage NeoAgent. Pole võtit kopeerida, valmis sekunditega.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Kättesaadav: $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Töötavaid rutiine: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Sisestage selle agendi nimi.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Agendi identifikaator';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Kasutatakse agendi poole pöördumiseks. Soovitatud nime põhjal; saate seda muuta.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Täpsemad seaded';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Valitud';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Sisestage $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Mida agent peaks tegema?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Kui sisse lülitatud, käivitub see rutiin, kui selle päästik rakendub. Lülitage välja, et salvestada ilma automaatse käivitamiseta.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Muudatused salvestatakse automaatselt, kui just Salvesta-nuppu ei kuvata.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Üht muudatust ei õnnestunud salvestada. Vaadake allolevat viga.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Kasutajad';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Konfiguratsioon';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Analüütika';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Mälestusi veel pole. Paluge sellel agendil vestluses midagi meeles pidada või lisage siia mälestus. Mälestused kuuluvad valitud agendile.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Faktid';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Olemid';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Mõtisklused';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Dokumendid';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Ava vestlus';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Võite kõigepealt ringi vaadata, kuid vestlus ja rutiinid vajavad toimimiseks mudelit.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle => 'Jagatud kontod jõuavad ainult teieni';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms kasutab selle serveri jagatud kontot, seega saavad tulemused minna ainult teie enda vestlusesse seal.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'NeoAgent uuendab ennast GitHubist. Teie vestlused, seaded ja kontod säilivad.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Stable järgib main-haru. Beeta saab uued funktsioonid esimesena.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Kontrolli kohe';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Pole veel kontrollitud';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Kontrollitud $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Teil on uusim versioon';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'GitHubiga ei saanud ühendust. Näidatud on viimast tulemust.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'NeoAgent töötab konteineri tõmmisest. Uuendage tõmmist, mitte selles olevat koodi, Dockeri hostist Compose\'i failiga kaustas. Andmemaht säilib.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'See on hallatud juurutus. Uuendusi haldab selle käitaja.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'See paigaldus ei tulnud Gitist, seega ei saa see ennast uuendada. Käivitage terminalis neoagent update.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Viimase uuenduse üksikasjad';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Versioon $version on valmis';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Teil on $current · kanal $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Mis on uut';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Uuendada versioonile $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'NeoAgent salvestab varukoopia, paigaldab uue versiooni ja käivitub uuesti. See võtab mõne minuti. Kui miski ebaõnnestub, pöördutakse tagasi praegusele versioonile.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'NeoAgenti uuendamine';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Uuendamine versioonile $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'NeoAgent käivitub uuesti…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Siin pole midagi teha. See leht ühendub ise uuesti, kui NeoAgent on tagasi.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Uuendatud versioonile $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Laen rakenduse uuesti, et uus versioon laadida…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Laadi uuesti';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Uuendus ei lõppenud';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Tehnilised üksikasjad';
 
   @override
   String get approvalReview => 'Vaata üle';
@@ -12338,199 +12340,199 @@ class AppL10nEt extends AppL10n {
       'Olen jõudnud oma kasutuspiiranguni ega saa praegu vastata.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Teenuse juurdepääs';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Lubatud on ainult loetletud teenusetoimingud. Teed sisaldavad täpset päringustringi. Kõik HTTP-kutsed nõuavad lugemis-/kirjutusõigust, ka GET. Teie pilvearvuti lükkab sissetulevad Tailscale\'i ühendused tagasi.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Valige partner, port vahemikus 1–65535, täpne tee, mis algab /-ga, ja vähemalt üks meetod.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Partner';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Täpne tee ja päringustring';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Logige brauseris Tailscale\'i sisse ja naaske siia. Teie konto ühendub pärast kinnitamist automaatselt. Kui sisselogimisleht ei avanenud, võis brauser hüpikakna blokeerida. Jätkamiseks klõpsake allpool nuppu „Ava Tailscale\'i sisselogimine”.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Ava Tailscale\'i sisselogimine';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Iga agent on püsiv spetsialist oma vestluse ja mäluga. Nad annavad tööd taustal üksteisele edasi ja teie jääte juhtima.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Vastutab';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Seadistas $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Seadistas $name: $reason';
   }
 
   @override
-  String get agentsChat => 'Chat';
+  String get agentsChat => 'Vestlus';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Uued agendid';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Kui agent soovib seadistada teise agendi';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Mitte kunagi';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Küsi minult';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Luba';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Agente lisate ainult teie.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Kinnitate iga uue agendi esmalt ise. Soovitatav.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Agendid võivad seadistada spetsialisti, kui püsiv töö seda nõuab. Saate seda igal ajal muuta või arhiveerida.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Uute agentide seadistamine';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Agent loob teie kontole teise püsiva agendi.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Töö agentide vahel';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Mida teie agendid üksteisele andsid, avatud töö eespool.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Veel pole midagi üle antud';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Kui agent annab töö spetsialistile, ilmub see siia.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester palus: $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester andis üle: $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'Järjekorras';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Töös';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Ootab';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Vajab vastust';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Valmis';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Ebaõnnestus';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Peatatud';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Peata';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Näita tulemust';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Peida tulemus';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Ülesanne kasutajalt $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Üle võetud kasutajalt $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Mida see agent tohib teha';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Alati rangem kui teie konto tööriistaload.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Nagu konto';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Küsi enne';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Pole lubatud';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Pole lubatud: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Küsib enne: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Koostöö teiste agentidega';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Võib anda tööd teistele agentidele';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'See otsustab ise, millal teine agent sobib paremini.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Ainult minu valitud agentidele';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Teised agendid võivad talle tööd anda';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Lülitage välja, et see agent jääks omaette.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Mille eest see agent hoolitseb. Teised agendid otsustavad selle põhjal, mida talle anda.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'Valikuline. Üks rida sellest, milles ta hea on.';
 
   @override
   String get skillsInstalled => 'Paigaldatud';
@@ -12678,28 +12680,28 @@ class AppL10nEt extends AppL10n {
       'Administraator andis sulle selle mudeli. Kõigile teistele on see välja lülitatud.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Jagatud veebilehed';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Veebirakendused, mida agent oma arvutis käitab ja mis avaldatakse selles serveris avalikul lingil. Lingiga saab need avada igaüks, kuni arvuti ja rakendus töötavad. Külastajad näevad märget, et lehe tegi kasutaja, mitte NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing => 'Lase agendil veebilehti jagada';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Kui see on väljas, ei saa agent lehti jagada ja kõik jagatud lingid lakkavad töötamast. Jagamine küsib teie kinnitust, välja arvatud juhul, kui teie turvaseaded seda lubavad.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Praegu pole midagi jagatud.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Lõpeta jagamine';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Jagamine lõpetati: $name';
   }
 
   @override
@@ -12709,18 +12711,18 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Teie arvuti on välja lülitatud, seega näitavad jagatud lingid võrguühenduseta lehte, kuni see uuesti käivitub.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'See server käitab tööriistu otse oma masinas, seega pole arvutit, kust lehti jagada.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Lase agentidel veebilehti jagada';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Agendid saavad oma arvutitest veebirakendusi avaldada selles serveris avalikul lingil. Kui see on väljas, ei näe keegi seda valikut, tööriist kaob ja kõik jagatud lingid lakkavad töötamast. Rakendub kohe.';
 
   @override
   String get pairPhone => 'Sidu telefon';
@@ -12844,178 +12846,178 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Laadige oma kontoandmete koopia alla JSON-failina.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Teie andmete eksport salvestati.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Administraatorikontod ei saa end ise kustutada. Serveri haldaja eemaldab esmalt admini käsuga `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Kinnitamiseks tippige $arg1';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Saatmisviis';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'SMTP server (allpool)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'Konto e-kirjad saadetakse sellest NeoRouteri postkastist, seega pole SMTP serverit vaja.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'NeoRouteri postkasti kasutamiseks lubage sellel rakendusel saata sellest NeoRouteris jaotises API võtmed → E-posti juurdepääs.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'Tehisintellekti mudelid';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funktsioonid';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Aadresside tühistused';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'Tehisintellekti mudel töötab nüüd, seega saab NeoAgent taas vastata.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Tagasi vestlusse';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Selles serveris ei saa keegi veel vestelda: ühtegi tehisintellekti pakkujat pole ühendatud. Lisage allpool ühe võti ja iga konto saab seda kohe kasutada.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Pakkuja on ühendatud, kuid ükski vestlusmudel praegu ei tööta. Kontrollige, millised mudelid on sisse lülitatud.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Ava Mudelid';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'NeoAgent vajab vastamiseks tehisintellekti mudelit. Ühendage pakkuja kõigile selle serveri kasutajatele või lisage võti ainult oma kontole.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Seadista kõigile';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Ainult mulle';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Teie server';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Ühendage tehisintellekt kõigile.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Haldate seda serverit. Lisage üks tehisintellekti pakkuja ja iga konto saab kohe vestelda, ilma oma võtmeta.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'Pakkuja $providers võti on salvestatud, kuid ükski mudel selle abil veel ei tööta. Kontrollige võtit või proovige teist pakkujat.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Rohkem pakkujaid';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Ainult minu kontole';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Logige sisse või kasutage oma võtit. Teised kontod seda ei kasuta.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Saate igal ajal lisada pakkujaid, valida, milliseid mudeleid inimesed tohivad kasutada, ja seada piirangud jaotises Admin.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'API võti';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Serveri aadress';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Asenda';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Selles serveris pole veel jagatud tehisintellekti. Ühendage allpool oma või paluge adminil see kõigile seadistada.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'NeoAgent ei saa vastata, enne kui serveril on tehisintellekti pakkuja. Järgmiseks avaneb Admin › Pakkujad, kus saate ühe lisada.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Seadista pakkujad';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Inseneeria';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Tootlikkus';
 
   @override
-  String get catalogCategoryDesign => 'Design';
+  String get catalogCategoryDesign => 'Disain';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Rahandus';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Kasv';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Andmed';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatiseerimine';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Tööriistad';
 
   @override
-  String get catalogCategoryWeb => 'Web';
+  String get catalogCategoryWeb => 'Veeb';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Mudelid';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Rakendused';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Teile soovitatud';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Pole ühendatud';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Servereid veel pole. Ühendage allpool rakendus või kleepige serveri URL või konfiguratsioon.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Ükski rakendus ei sobi.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Logi sisse';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API tunnus';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Sisselogimiseta';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name on ühendatud';
   }
 
   @override
@@ -13023,79 +13025,79 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count serverit ühendatud',
+      one: '1 server ühendatud',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Ühenda $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Kleepige API tunnus selle rakenduse seadetest. See salvestatakse teie serveris krüpteeritult.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Kust seda saada';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Ühenda oma MCP';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Kleepige serveri URL, mcp.json või käsk claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound => 'Selles tekstis ei leitud MCP serverit.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Lõik jätab tunnuse välja. Kleepige see siia.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Ühenda $count',
+      one: 'Ühenda',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Seadista käsitsi';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Käivitab arvutis programmi. NeoAgent ühendub ainult kaugserveritega.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Pole kehtiv https-aadress.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Tööriistad';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Käivitage server, et valida, milliseid selle tööriistu agent tohib kasutada.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on / $total sees';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Lülita kõik sisse';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Lülita kõik välja';
 
   @override
   String get mcpTransport => 'Transport';
@@ -13107,48 +13109,48 @@ class AppL10nEt extends AppL10n {
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Oskuspaketid ja pistikprogrammid';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Ükski pakett ei sobi.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Liik';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Pistikprogrammid';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Oskuspaketid';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Sorteeri';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Enim tärne';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Uusimad';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Hiljuti uuendatud';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Kinnitatud';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Kogukond';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Otsi uuendusi';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Uuenda $count',
+      one: 'Uuenda 1',
     );
     return '$_temp0';
   }
@@ -13158,58 +13160,58 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated paketti uuendatud',
+      one: '1 pakett uuendatud',
+      zero: 'Midagi ei uuendatud',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held ootab ülevaatust',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Uuenda';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Uuendus peetud kinni';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Seda uuendust peeti kinni, sest see tundub riskantsem kui paigaldatud versioon.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Uuenda kohe';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Uuenda ikkagi';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Vaata uuendus üle';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Uuenda automaatselt';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Vaata lähtekoodi';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Lisab $count MCP serverit',
+      one: 'Lisab 1 MCP serveri',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Kas eemaldada $name?';
   }
 
   @override
@@ -13217,200 +13219,201 @@ class AppL10nEt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Selle $count oskust ja MCP serverid eemaldatakse.',
+      one: 'Selle oskus ja MCP serverid eemaldatakse.',
+      zero: 'Selle MCP serverid eemaldatakse samuti.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name on uuendatud';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name on ajakohane';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name on paigaldatud';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Paigalda lingilt';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Oskuspakett või pistikprogramm GitHubis, GitLabis, Codebergis või skills.sh-is';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Linkige hoidla või selles olev kaust. NeoAgent kontrollib iga faili enne, kui midagi paigaldatakse.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Kontrolli';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Paketi kontrollimine';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Laen alla ja kontrollin iga faili…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Paigalda ikkagi';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Asendab paigaldatud paketi $name.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Mida see lisab';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Sisaldab seadete paneeli';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Suhtleb';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count tähelepanekut',
+      one: '1 tähelepanek',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Probleeme ei leitud';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: 'Kontrolliti $files faili.',
+      one: 'Kontrolliti 1 faili.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Väiksemad märkused';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count asja, mida teada, miski ei tundu kahjulik.',
+      one: '1 asi, mida teada, miski ei tundu kahjulik.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Vaadake enne paigaldamist üle';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count tähelepanekut',
+      one: '1 tähelepanek',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files failis',
+      one: '1 failis',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 $_temp1. Lugege need enne jätkamist läbi.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'See tundub riskantne';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count tähelepanekut vastavad',
+      one: '1 tähelepanek vastab',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 sellele, mida kahjulikud paketid teevad. Paigaldage ainult siis, kui usaldate allikat.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Pistikprogrammi seaded';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Seaded salvestatud';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Selle pistikprogrammi seadete paneeli ei saa rakenduse selles versioonis kuvada.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Loeb salajasi faile, näiteks SSH võtmeid või salvestatud mandaate';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Laeb koodi alla ja käivitab selle';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell => 'Avab kesta, mida teine arvuti saab juhtida';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Peidab, mida selle kood teeb';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration => 'Saadab saladusi või faile serverisse';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Suhtleb aadressiga, mida sageli kasutatakse andmete kogumiseks';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Seadistab end automaatselt käivituma';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Kustutab või kirjutab faile laialdaselt üle';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Küsib administraatoriõigusi';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Käsib agendil oma juhiseid eirata või asju peita';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Sisaldab parooli või võtit';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Sisaldab suurt kodeeritud blobi';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Tarnib kompileeritud programmi';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Koostab käske kontrollimata sisendist';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Paigaldab tarkvara väljastpoolt tavapäraseid registreid';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Viitab oma kaustast välja';
 
   @override
   String get emailChannelSubtitle => 'Oma postkast; vastused jäävad lõime';
@@ -13701,4 +13704,469 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Salvestatud sisselogimisi veel pole.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Jätka reaalajas värskendusi';
+
+  @override
+  String get runHealth => 'Käivituste seisund';
+
+  @override
+  String get runsTabTimeline => 'Ajajoon';
+
+  @override
+  String get runsTabResponse => 'Vastus';
+
+  @override
+  String get runsTabTelemetry => 'Telemeetria';
+
+  @override
+  String get runStatDuration => 'Kestus';
+
+  @override
+  String get runStatTokens => 'Tokenid';
+
+  @override
+  String get runStatSteps => 'Sammud';
+
+  @override
+  String get runStatTrigger => 'Päästik';
+
+  @override
+  String get runStatStarted => 'Alustatud';
+
+  @override
+  String get runStatFirstAction => 'Esimene toiming';
+
+  @override
+  String get runStatTurns => 'Käigud';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 alla surutud';
+  }
+
+  @override
+  String get runStatInOut => 'Sisse / välja';
+
+  @override
+  String get runStatDelivery => 'Kohaletoimetamine';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 duplikaati peatatud';
+  }
+
+  @override
+  String get runStepKindVerify => 'Kontrolli';
+
+  @override
+  String get runStepKindNote => 'Märkus';
+
+  @override
+  String get runPromptsNotKept =>
+      'Viipasid säilitatakse ebaõnnestunud käivituste, valimi teiste ja iga teie soovitud käivituse jaoks. Seda ei säilitatud.';
+
+  @override
+  String get runPromptsNextKept => 'Järgmise käivituse viibad säilitatakse';
+
+  @override
+  String get runKeepNextPrompts => 'Säilita järgmise käivituse viibad';
+
+  @override
+  String get runNoTelemetry => 'Sellel käivitusel pole veel telemeetriat.';
+
+  @override
+  String get runTraceContextBuild => 'Konteksti koostamine';
+
+  @override
+  String get runTraceMemoryRecall => 'Mälust meenutamine';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'vahele jäetud ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Mudeli päring #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 alla surutud';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 keelatud';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'otsustas $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent => 'käivitus oli lugenud välist sisu';
+
+  @override
+  String get runTraceRecoveryNote => 'Taastamise märkus';
+
+  @override
+  String get runTraceContextCompacted => 'Kontekst tihendatud';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Tööruumi kontrollpunkt';
+
+  @override
+  String get runTraceCheckpointDetail => 'hetktõmmis enne esimest muudatust';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Tööruum taastati';
+
+  @override
+  String get runTraceRolledBackDetail => 'taastatud kontrollpunktini';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Kohale toimetatud: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplikaat peatatud: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Kohaletoimetamine ebaõnnestus: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'võis kohale jõuda, seega seda uuesti ei saadeta';
+
+  @override
+  String get runTraceNotDelivered => 'kohale toimetamata';
+
+  @override
+  String get runTraceToolSearch => 'Tööriistade otsing';
+
+  @override
+  String get runTraceToolsActivated => 'Tööriistad aktiveeritud';
+
+  @override
+  String get runTraceToolSelection => 'Tööriistade valik';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 teada · $arg2 sobivat · $arg3 aktiivset';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kutset',
+      one: '1 kutse',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Viimane toiming ebaõnnestus';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Käivitus lõppes kohe pärast muudatust, mis ei töötanud.';
+
+  @override
+  String get runDiagTestsFailing => 'Viimane testikäivitus ebaõnnestus';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Käivitus lõppes ebaõnnestuvate testidega.';
+
+  @override
+  String get runDiagUnverified => 'Muudetud, testimata';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Pärast viimast muudatust ei nähtud ühtegi õnnestunud testikäivitust.';
+
+  @override
+  String get runDiagRolledBack => 'Muudatused võeti tagasi';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Käivitus lõppes oma muudatuste tagasivõtmisega.';
+
+  @override
+  String get runDiagNotTracked => 'Jälgimata muudatused';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Kutsed muudatustega, mida tagasivõtmine ja see aruanne ei näe: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'Sõnum võis kohale jõuda';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Saatmine ebaõnnestus nii, et tulemus on ebaselge, seega seda uuesti ei saadetud.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Vahele jäetud kutse käivitati siiski';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Kordusekaitse jättis vahele, kuid käivitati hiljem: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Sama kutset korrati';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Käivitati uuesti, ilma et midagi oleks muutunud: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Tööriistad ebaõnnestusid';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Tööriist polnud esimeses käigus';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 tuli esmalt üles leida, mis maksis ühe käigu.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Peamiselt mudeli aeg';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 käivitusest kulus mudeli ootamisele.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Tööriistad täidavad konteksti';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 esimesest viibast ($arg2 tokenit) olid tööriistade määratlused.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Järjekord';
+
+  @override
+  String get runLatencySandbox => 'Liivakast';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Tulemus $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count faili muudetud',
+      one: '1 fail muudetud',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count testikäivitust',
+      one: '1 testikäivitus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tihendust',
+      one: '1 tihendus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count taastamise märkust',
+      one: '1 taastamise märkus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 tokenit vahemälust';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Viip $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Ülesande logi';
+
+  @override
+  String get runHealthLast7Days => 'Käivituste seisund, viimased 7 päeva';
+
+  @override
+  String get runHealthNoRuns =>
+      'Selles perioodis pole veel telemeetriaga käivitusi.';
+
+  @override
+  String get runHealthTime => 'Aeg p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Esimene toiming p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Tööriistakutsed p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Sisendtokenid p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Viibade vahemälu tabamused';
+
+  @override
+  String get runHealthNoToolRuns => 'Käivitused ilma tööriistata';
+
+  @override
+  String get runHealthFailedToolCalls => 'Ebaõnnestunud tööriistakutsed';
+
+  @override
+  String get runHealthToolRecall => 'Tööriistad olemas juba esimeses käigus';
+
+  @override
+  String get runHealthRepeatedCalls => 'Korduvad tööriistakutsed';
+
+  @override
+  String get runHealthSuppressed => 'Alla surutud tööriistakutsed';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Alla surutud kutsed, mis käivitati hiljem';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Peatatud topeltsõnumid /1000 käivitust';
+
+  @override
+  String get runHealthDeliveryFailures =>
+      'Kohaletoimetamise tõrked /1000 käivitust';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Võib-olla kohale toimetatud, uuesti saatmata /1000 käivitust';
+
+  @override
+  String get runHealthRecoveries => 'Taastamise märkusi käivituse kohta';
+
+  @override
+  String get runHealthCompactions => 'Tihendusi käivituse kohta';
+
+  @override
+  String get adminAllPassing => 'Kõik korras';
+
+  @override
+  String get noExpiry => 'Ei aegu';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Töötab seadmes $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Räägi';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Viimane sünkroonimine õnnestus, kuid uusi Health Connecti kirjeid ei leitud. Allpool olevad salvestatud mõõdikud pärinevad varasematest sünkroonimistest.';
+
+  @override
+  String get trayAgentUsingComputerStop => 'Agent kasutab seda arvutit – Peata';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Ühendatud · agent saab seda arvutit kasutada';
+
+  @override
+  String get trayResumeAgentControl => 'Jätka agendi juhtimist';
+
+  @override
+  String get trayPauseAgentControl => 'Peata agendi juhtimine ajutiselt';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Ühendatud, et kõned ja kinnitused jõuaksid teieni';
+
+  @override
+  String get allowedHttpsOrigin => 'Lubatud HTTPS-päritolu';
+
+  @override
+  String get addComputerTitle => 'Lisa arvuti';
+
+  @override
+  String get addComputerIntro =>
+      'Mis tahes Maci või Linuxi masin, näiteks server või ehitusmasin. NeoAgent saab seal käske käivitada ja failidega töötada; ekraani nägemiseks ja klõpsamiseks kasutage hoopis töölauarakendust.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Koodi ei õnnestunud luua: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired => 'See kood aegus enne kasutamist.';
+
+  @override
+  String get addComputerFallbackName => 'Arvuti';
+
+  @override
+  String get addComputerConnectedHint =>
+      'See käivitub koos selle masinaga ja ilmub teie arvutite alla. Seal saate selle igal ajal peatada või eemaldada.';
+
+  @override
+  String get addComputerNewMachine => 'Uus masin';
+
+  @override
+  String get addComputerHasNeoagent => 'neoagent olemas';
+
+  @override
+  String get addComputerRunInstall =>
+      'Käivitage see seal terminalis. See paigaldab neoagenti ja loob ühenduse.';
+
+  @override
+  String get addComputerRun => 'Käivitage see seal terminalis.';
+
+  @override
+  String get addComputerWaiting => 'Ootan arvutit';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'kood aegub $arg1 pärast';
+  }
 }

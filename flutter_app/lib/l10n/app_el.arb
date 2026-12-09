@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Να συνεχίσει να λειτουργεί το NeoAgent;",
   "keepRunning": "Συνέχισε να τρέχεις",
   "keepTaskRunning": "Συνεχίστε την εκτέλεση της εργασίας",
+  "saveForNextTime": "Αποθήκευση για την επόμενη φορά",
+  "resumeTask": "Συνέχιση εργασίας",
   "keepTheVaultAvailable": "Κρατήστε το θησαυροφυλάκιο διαθέσιμο",
   "keepThisLauncherUpToDate": "Διατηρήστε αυτό το πρόγραμμα εκκίνησης ενημερωμένο.",
   "keepThisPanelOpenUntilThe": "Διατηρήστε αυτό το πλαίσιο ανοιχτό έως ότου η πλατφόρμα επιβεβαιώσει τη σύνδεση.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Δεν χρειάζεται",
   "notNeededEnough": "Δεν χρειάζεται αρκετά",
   "notNow": "Όχι τώρα",
+  "dontAskAgain": "Να μην ερωτηθώ ξανά",
   "notNow2": "Όχι τώρα",
   "notSet": "Δεν έχει οριστεί",
   "notSetUp": "Δεν έχει ρυθμιστεί",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Συμβάντα από 30 ημέρες πριν έως 90 ημέρες μετά",
   "phoneSyncContacts": "Επαφές",
   "phoneSyncContactsHint": "Ονόματα, διευθύνσεις email και αριθμοί τηλεφώνου",
+  "phoneAlarmTrigger": "Ξυπνητήρι τηλεφώνου",
+  "phoneAlarmTriggerHint": "Εκτελείται όταν πλησιάζει το επόμενο κοινόχρηστο ξυπνητήρι Android, με ακρίβεια περίπου ενός λεπτού. Οι αλλαγές φτάνουν στον διακομιστή όταν συγχρονιστεί το τηλέφωνο.",
   "phoneSyncOtherAgent": "Αυτό το τηλέφωνο μοιράζεται με άλλον πράκτορα. Η κοινή χρήση εδώ το μεταφέρει σε αυτόν.",
   "phoneSyncDenied": "Το NeoAgent δεν έχει ακόμη πρόσβαση. Επιτρέψτε την στις Ρυθμίσεις και επιστρέψτε.",
   "openPhoneSettings": "Άνοιγμα Ρυθμίσεων",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Δεν έχει ρυθμιστεί πάροχος ζωντανής φωνής. Προσθέστε κλειδί OpenAI ή Google AI ή συνδέστε ένα NeoRouter στα Μοντέλα → Φέρτε το δικό σας κλειδί.",
   "voiceSttAutoNeoRouter": "Αυτόματα (το NeoRouter επιλέγει το μοντέλο)",
   "voiceNotOffered": "Δεν προσφέρεται πλέον, επιλέξτε άλλο",
+  "agentImport": "Μεταφορά άλλου πράκτορα",
+  "agentImportDescription": "Αντιγράφει το OpenClaw ή το Hermes Agent από τον υπολογιστή του διακομιστή (~/.openclaw και ~/.hermes) στον λογαριασμό σας. Εκεί δεν αφαιρείται τίποτα και η διπλή εισαγωγή δεν δημιουργεί διπλότυπα.",
+  "agentImportNoneFound": "Δεν βρέθηκε OpenClaw ή Hermes Agent στο ~/.openclaw ή στο ~/.hermes στον υπολογιστή του διακομιστή.",
+  "agentImportWhatComes": "Τι μεταφέρεται",
+  "agentImportAgentsAlways": "Οι πράκτορες και η προσωπικότητά τους μεταφέρονται πάντα· όλα τα υπόλοιπα συνδέονται με αυτούς.",
+  "agentImportPartKeys": "Κλειδιά και πάροχοι AI",
+  "agentImportPartMemories": "Αναμνήσεις και σημειώσεις",
+  "agentImportPartSkills": "Δεξιότητες",
+  "agentImportPartModel": "Προεπιλεγμένο μοντέλο",
+  "agentImportPartTasks": "Ρουτίνες",
+  "agentImportPartMcp": "Διακομιστές MCP",
+  "agentImportPartChannels": "Εφαρμογές συνομιλίας",
+  "agentImportCountAgents": "{count, plural, =1{1 πράκτορας} other{{count} πράκτορες}}",
+  "agentImportCountKeys": "{count, plural, =1{1 σύνδεση} other{{count} συνδέσεις}}",
+  "agentImportCountMemories": "{count, plural, =1{1 ανάμνηση} other{{count} αναμνήσεις}}",
+  "agentImportCountDays": "{count, plural, =1{1 ημέρα σημειώσεων} other{{count} ημέρες σημειώσεων}}",
+  "agentImportCountSkills": "{count, plural, =1{1 δεξιότητα} other{{count} δεξιότητες}}",
+  "agentImportCountTasks": "{count, plural, =1{1 ρουτίνα} other{{count} ρουτίνες}}",
+  "agentImportCountMcp": "{count, plural, =1{1 διακομιστής MCP} other{{count} διακομιστές MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 στοιχείο χρειάζεται βοήθεια αργότερα} other{{count} στοιχεία χρειάζονται βοήθεια αργότερα}}",
+  "agentImportFinish": "Αφήστε το NeoAgent να ολοκληρώσει τη μετακόμιση",
+  "agentImportFinishHint": "Μετά την επανεκκίνηση, ο πράκτοράς σας προσαρμόζει τις εισαγμένες δεξιότητες στα δικά του εργαλεία και ξαναχτίζει ό,τι άφησε πίσω ο εισαγωγέας. Απαιτεί συνδεδεμένο AI.",
+  "agentImportRun": "Μεταφορά",
+  "agentImportRunning": "Μεταφορά…",
+  "agentImportMovedIn": "Μεταφέρθηκε",
+  "agentImportAlreadyMovedIn": "Όλα υπήρχαν ήδη στο NeoAgent.",
+  "agentImportAlreadyThere": "{count} υπάρχουν ήδη στο NeoAgent και έμειναν ως είχαν",
+  "agentImportNeedsHand": "Χρειάζεται βοήθεια",
+  "agentImportMore": "…και {count} ακόμη στην αναφορά.",
+  "agentImportReport": "Πλήρης αναφορά: {path}",
+  "agentImportFinishQueued": "Η εργασία «{name}» μπήκε στην ουρά. Ξεκινά δύο λεπτά μετά την επανεκκίνηση του NeoAgent και θα λάβετε μήνυμα όταν τελειώσει.",
+  "agentImportRestartNeeded": "Επανεκκινήστε το NeoAgent για να φορτωθούν όλα όσα μεταφέρθηκαν.",
+  "agentImportRestarted": "Το NeoAgent επανεκκινήθηκε και φόρτωσε τα πάντα.",
+  "adminTabMessaging": "Μηνύματα",
+  "auditMessagingConfigured": "Ο/Η {actor} άλλαξε τον κοινόχρηστο λογαριασμό {platform}",
+  "auditMessagingRemoved": "Ο/Η {actor} αφαίρεσε τον κοινόχρηστο λογαριασμό {platform}",
+  "auditMessagingLinked": "Ο/Η {subject} συνδέθηκε με τον κοινόχρηστο λογαριασμό {platform}",
+  "auditMessagingUnlinked": "Ο/Η {subject} αποσυνδέθηκε από τον κοινόχρηστο λογαριασμό {platform}",
+  "auditMessagingConflict": "Ο/Η {subject} προσπάθησε να συνδέσει ταυτότητα {platform} που είναι ήδη συνδεδεμένη με κάποιον άλλον",
+  "sharedAccountsTitle": "Κοινόχρηστοι λογαριασμοί",
+  "sharedAccountsIntro": "Ένα bot ή ένας αριθμός για όλους σε αυτόν τον διακομιστή. Οι χρήστες συνδέονται μόνοι τους από τις Ρυθμίσεις › Πλατφόρμες. Παραλείψτε το αν είστε ο μόνος που χρησιμοποιεί αυτόν τον διακομιστή.",
+  "sharedAccountTelegramPitch": "Ένα bot με το οποίο μπορεί να συνδεθεί οποιοσδήποτε σε αυτόν τον διακομιστή",
+  "sharedAccountWhatsappPitch": "Ένας αριθμός στον οποίο μπορεί να στείλει μήνυμα οποιοσδήποτε σε αυτόν τον διακομιστή",
+  "sharedAccountStatusLive": "Ενεργό",
+  "sharedAccountStatusStarting": "Σύνδεση",
+  "sharedAccountStatusFailed": "Χρειάζεται προσοχή",
+  "sharedAccountStatusOff": "Ανενεργό",
+  "sharedAccountStatusNotSetUp": "Δεν έχει ρυθμιστεί",
+  "sharedAccountTelegramStepBot": "Δημιουργήστε ένα bot με το @BotFather και αντιγράψτε το διακριτικό του.",
+  "sharedAccountTelegramStepToken": "Επικολλήστε το διακριτικό εδώ.",
+  "sharedAccountBotToken": "Διακριτικό bot",
+  "sharedAccountTokenMissing": "Επικολλήστε πρώτα το διακριτικό του bot.",
+  "sharedAccountShowToken": "Εμφάνιση διακριτικού",
+  "sharedAccountHideToken": "Απόκρυψη διακριτικού",
+  "sharedAccountConnect": "Σύνδεση",
+  "sharedAccountTurnOn": "Ενεργοποίηση",
+  "sharedAccountTurnOff": "Απενεργοποίηση",
+  "sharedAccountReconnect": "Επανασύνδεση",
+  "sharedAccountReplaceToken": "Αντικατάσταση διακριτικού",
+  "sharedAccountRemove": "Αφαίρεση",
+  "sharedAccountMore": "Περισσότερα",
+  "sharedAccountRetry": "Δοκιμή ξανά",
+  "sharedAccountShowQr": "Εμφάνιση κωδικού QR",
+  "sharedAccountWhatsappWarning": "Χρησιμοποιήστε έναν αριθμό που μπορείτε να διαθέσετε. Το WhatsApp μπορεί να αποκλείσει αυτοματοποιημένους αριθμούς και όλοι σε αυτόν τον λογαριασμό θα χάσουν την πρόσβαση.",
+  "sharedAccountScanStepOpen": "Ανοίξτε το WhatsApp στο τηλέφωνο με τον κοινόχρηστο αριθμό.",
+  "sharedAccountScanStepDevices": "Μεταβείτε στις Συνδεδεμένες συσκευές και πατήστε Σύνδεση συσκευής.",
+  "sharedAccountScanStepPoint": "Στρέψτε την κάμερα σε αυτόν τον κωδικό.",
+  "sharedAccountTelegramFailed": "Το Telegram απέρριψε αυτό το διακριτικό. Αντιγράψτε το ξανά από το @BotFather και επικολλήστε το παρακάτω.",
+  "sharedAccountWhatsappFailed": "Το WhatsApp τερμάτισε αυτή τη συνεδρία, οπότε οι συνδεδεμένοι χρήστες δεν μπορούν να τη χρησιμοποιήσουν. Σαρώστε νέο κωδικό για να την επαναφέρετε.",
+  "sharedAccountAvailable": "Προσφορά στους χρήστες",
+  "sharedAccountAvailableHint": "Όταν είναι ανενεργό, ο λογαριασμός κρύβεται και δεν απαντά σε κανέναν. Οι συνδέσεις διατηρούνται.",
+  "sharedAccountAllowPersonal": "Να επιτρέπονται προσωπικοί λογαριασμοί",
+  "sharedAccountAllowPersonalHint": "Όταν είναι ανενεργό, οι χρήστες δεν μπορούν να συνδέσουν εδώ τον δικό τους λογαριασμό. Οι υπάρχουσες συνδέσεις και οι διαχειριστές δεν επηρεάζονται.",
+  "adminMessagingSearchKeywords": "κοινόχρηστο στιγμιότυπο telegram whatsapp bot αριθμός σύνδεση χρήστες",
+  "sharedMessagingBadge": "Κοινόχρηστος λογαριασμός",
+  "sharedMessagingUseShared": "Χρήση του κοινόχρηστου λογαριασμού",
+  "sharedMessagingUseOwn": "Χρήση του δικού μου λογαριασμού",
+  "sharedMessagingUseOwnHint": "Συνδέστε το δικό σας bot ή αριθμό και διαχειριστείτε τον μόνοι σας.",
+  "sharedMessagingNewCode": "Λήψη νέου κωδικού",
+  "sharedMessagingCopyCode": "Αντιγραφή κωδικού",
+  "sharedMessagingCopied": "Αντιγράφηκε",
+  "sharedMessagingScanHint": "Σαρώστε με το τηλέφωνό σας για να ανοίξετε εκεί τη συνομιλία",
+  "sharedMessagingCodeNote": "Αντιμετωπίστε αυτόν τον κωδικό σαν κωδικό πρόσβασης: όποιος τον στείλει μπορεί να χρησιμοποιήσει τον πράκτορά σας.",
+  "sharedMessagingCodeExpired": "Αυτός ο κωδικός έχει λήξει.",
+  "sharedMessagingWaiting": "Αναμονή για το μήνυμά σας…",
+  "sharedMessagingLinkedHint": "Στείλτε μήνυμα σε εκείνη τη συνομιλία οποιαδήποτε στιγμή για να επικοινωνήσετε με αυτόν τον πράκτορα.",
+  "sharedMessagingDone": "Τέλος",
+  "sharedMessagingIdentityTaken": "Αυτός ο λογαριασμός είναι ήδη συνδεδεμένος με κάποιον άλλον σε αυτόν τον διακομιστή. Πρέπει πρώτα να τον αποσυνδέσει.",
+  "sharedAccountRemoveTitle": "Να αφαιρεθεί ο κοινόχρηστος λογαριασμός {label};",
+  "sharedAccountRemoveBody": "{count} συνδεδεμένοι χρήστες θα χάσουν την πρόσβαση μέχρι να συνδεθούν ξανά.",
+  "sharedAccountRemoved": "Ο κοινόχρηστος λογαριασμός {label} αφαιρέθηκε.",
+  "sharedAccountLinkedCount": "{count} συνδεδεμένοι",
+  "sharedMessagingTitle": "Σύνδεση {platform}",
+  "sharedMessagingMovesLink": "Το {platform} σας είναι συνδεδεμένο με άλλον πράκτορα. Η σύνδεση εδώ το μεταφέρει σε αυτόν.",
+  "sharedMessagingOpenAndSend": "Ανοίξτε το {platform} στον λογαριασμό που θέλετε να χρησιμοποιήσετε και στείλτε αυτόν τον κωδικό. Συμπληρώνεται αυτόματα.",
+  "sharedMessagingSendCode": "Στείλτε αυτόν τον κωδικό στο {account} από τον λογαριασμό που θέλετε να χρησιμοποιήσετε.",
+  "sharedMessagingOpenApp": "Άνοιγμα {platform}",
+  "sharedMessagingLinked": "Το {platform} συνδέθηκε ως {identity}",
+  "messagingHubSubtitle": "Συνδέστε την εφαρμογή συνομιλίας που ήδη χρησιμοποιείτε και στείλτε μήνυμα στον πράκτορά σας όπως σε οποιονδήποτε άλλον.",
+  "messagingHubOfferTagline": "Δεν χρειάζεται ρύθμιση. Οι συνομιλίες σας μένουν δικές σας και μόνο εσείς φτάνετε στον πράκτορά σας.",
+  "messagingHubAdvanced": "Για προχωρημένους",
+  "messagingHubYourApps": "Οι εφαρμογές σας",
+  "messagingHubAddApp": "Προσθήκη εφαρμογής",
+  "messagingHubShowFewer": "Εμφάνιση λιγότερων",
+  "messagingHubConnected": "Συνδεδεμένο",
+  "messagingHubConnecting": "Σύνδεση…",
+  "messagingHubNotRunning": "Δεν εκτελείται",
+  "messagingHubDisabled": "Δεν είναι διαθέσιμο σε αυτόν τον διακομιστή",
+  "messagingHubReconnect": "Επανασύνδεση",
+  "messagingHubDisconnect": "Αποσύνδεση",
+  "messagingHubMoreSettings": "Περισσότερες ρυθμίσεις",
+  "messagingHubMoreSettingsHint": "Ομαδικές συνομιλίες και πρόσφατη δραστηριότητα",
+  "onboardingMessagingTitle": "Στείλτε μήνυμα στον πράκτορά σας από παντού.",
+  "onboardingMessagingDescription": "Συνδέστε μια εφαρμογή συνομιλίας για να φτάνετε στον πράκτορά σας εκτός NeoAgent. Η ρύθμιση εξαρτάται από την εφαρμογή· μπορείτε να το κάνετε αργότερα.",
+  "onboardingMessagingOtherApps": "Άλλες εφαρμογές",
+  "onboardingMessagingAllSet": "Τώρα μπορείτε να στέλνετε μήνυμα στον πράκτορά σας εκεί.",
+  "messagingHubTitle": "Φτάστε στον/στην {agent} παντού",
+  "messagingHubLink": "Σύνδεση {platform}",
+  "messagingHubShowAll": "Εμφάνιση και των {count} εφαρμογών",
+  "messagingHubConnectedAs": "Συνδεδεμένο ως {identity}",
+  "messagingHubManage": "Διαχείριση {platform}",
+  "onboardingModelTitle": "Συνδέστε ένα AI.",
+  "onboardingModelNeededDescription": "Το NeoAgent χρειάζεται ένα μοντέλο για να σκέφτεται. Είναι το μόνο πράγμα χωρίς το οποίο δεν μπορεί.",
+  "onboardingModelReady": "Συνδέθηκε. Το NeoAgent επιλέγει το καλύτερο μοντέλο για κάθε εργασία.",
+  "onboardingModelChoose": "Επιλογή συγκεκριμένου μοντέλου",
+  "onboardingModelUseKey": "Χρήση κλειδιού API αντί για αυτό",
+  "onboardingComputerPermissions": "Τι επιτρέπεται να κάνει σε αυτόν τον υπολογιστή",
+  "onboardingAlmostTitle": "Σχεδόν έτοιμο.",
+  "onboardingAlmostDescription": "Το NeoAgent δεν μπορεί να απαντήσει μέχρι να έχει μοντέλο AI. Μπορείτε να προσθέσετε ένα οποιαδήποτε στιγμή στις Ρυθμίσεις › Μοντέλα.",
+  "onboardingRecapModel": "Το μοντέλο AI είναι έτοιμο",
+  "onboardingRecapNoModel": "Δεν υπάρχει ακόμη μοντέλο AI",
+  "onboardingRecapNoMessaging": "Δεν υπάρχει ακόμη εφαρμογή συνομιλίας. Προσθέστε μία αργότερα στις Ρυθμίσεις › Πλατφόρμες.",
+  "onboardingModelSignInHint": "Συνδεθείτε με το {provider} και εγκρίνετε το NeoAgent. Χωρίς κλειδί για αντιγραφή, έτοιμο σε δευτερόλεπτα.",
+  "onboardingRecapMessaging": "Διαθέσιμο σε {apps}",
+  "onboardingRecapRoutines": "Ρουτίνες σε εκτέλεση: {count}",
+  "agentNameRequired": "Εισαγάγετε ένα όνομα για αυτόν τον πράκτορα.",
+  "agentIdentifier": "Αναγνωριστικό πράκτορα",
+  "agentIdentifierHint": "Χρησιμοποιείται για την αναφορά σε αυτόν τον πράκτορα. Προτείνεται από το όνομα· μπορείτε να το επεξεργαστείτε.",
+  "uxAdvancedSettings": "Σύνθετες ρυθμίσεις",
+  "uxSelected": "Επιλεγμένο",
+  "uxFieldRequired": "Εισαγάγετε {field}.",
+  "uxTaskInstructions": "Τι πρέπει να κάνει ο πράκτορας;",
+  "uxTaskEnabledHint": "Όταν είναι ενεργοποιημένη, αυτή η ρουτίνα εκτελείται όταν ενεργοποιηθεί ο σκανδάλης της. Απενεργοποιήστε την για να την αποθηκεύσετε χωρίς αυτόματη εκτέλεση.",
+  "uxSettingsSaveHint": "Οι αλλαγές αποθηκεύονται αυτόματα, εκτός αν εμφανίζεται κουμπί Αποθήκευσης.",
+  "uxSettingsSaveFailed": "Μια αλλαγή δεν μπόρεσε να αποθηκευτεί. Δείτε το σφάλμα παρακάτω.",
+  "uxAdminUsers": "Χρήστες",
+  "uxAdminConfiguration": "Διαμόρφωση",
+  "uxAdminAnalytics": "Αναλυτικά στοιχεία",
+  "uxMemoryEmptyHint": "Δεν υπάρχουν ακόμη αναμνήσεις. Ζητήστε από αυτόν τον πράκτορα στη συνομιλία να θυμηθεί κάτι ή προσθέστε μια ανάμνηση εδώ. Οι αναμνήσεις ανήκουν στον επιλεγμένο πράκτορα.",
+  "uxMemoryFacts": "Γεγονότα",
+  "uxMemoryEntities": "Οντότητες",
+  "uxMemoryReflections": "Στοχασμοί",
+  "uxMemoryDocuments": "Έγγραφα",
+  "uxOpenChat": "Άνοιγμα συνομιλίας",
+  "uxModelSkipHint": "Μπορείτε πρώτα να εξερευνήσετε, αλλά η συνομιλία και οι ρουτίνες χρειάζονται μοντέλο για να λειτουργήσουν.",
+  "taskDeliverySharedTitle": "Οι κοινόχρηστοι λογαριασμοί φτάνουν μόνο σε εσάς",
+  "taskDeliverySharedDetail": "Το {platforms} χρησιμοποιεί τον κοινόχρηστο λογαριασμό αυτού του διακομιστή, οπότε τα αποτελέσματα μπορούν να σταλούν μόνο στη δική σας συνομιλία εκεί.",
+  "adminUpdatesHint": "Το NeoAgent ενημερώνεται μόνο του από το GitHub. Οι συνομιλίες, οι ρυθμίσεις και οι λογαριασμοί σας διατηρούνται.",
+  "adminUpdateChannelHint": "Το σταθερό κανάλι ακολουθεί το main. Το beta παίρνει πρώτο τις νέες λειτουργίες.",
+  "adminUpdateCheckNow": "Έλεγχος τώρα",
+  "adminUpdateNeverChecked": "Δεν έχει γίνει ακόμη έλεγχος",
+  "adminUpdateCheckedAgo": "Ελέγχθηκε {time}",
+  "adminUpdateUpToDate": "Έχετε την πιο πρόσφατη έκδοση",
+  "adminUpdateCheckFailed": "Δεν ήταν δυνατή η επικοινωνία με το GitHub. Εμφανίζεται το τελευταίο αποτέλεσμα.",
+  "adminUpdateContainerHint": "Το NeoAgent εκτελείται από εικόνα κοντέινερ. Ενημερώστε την εικόνα και όχι τον κώδικα μέσα σε αυτήν, από τον κεντρικό υπολογιστή Docker, στον φάκελο με το αρχείο Compose. Ο τόμος δεδομένων διατηρείται.",
+  "adminUpdateManagedHint": "Αυτή είναι διαχειριζόμενη εγκατάσταση. Οι ενημερώσεις γίνονται από όποιον την τρέχει.",
+  "adminUpdateNotGitHint": "Αυτή η εγκατάσταση δεν προήλθε από το Git, οπότε δεν μπορεί να ενημερωθεί μόνη της. Εκτελέστε neoagent update σε τερματικό.",
+  "adminUpdateDetails": "Λεπτομέρειες της τελευταίας ενημέρωσης",
+  "adminUpdateReadyTitle": "Η έκδοση {version} είναι έτοιμη",
+  "adminUpdateReadySubtitle": "Έχετε {current} · κανάλι {channel}",
+  "adminUpdateWhatsNew": "Τι νέο υπάρχει",
+  "adminUpdateConfirmTitle": "Ενημέρωση στην {version};",
+  "adminUpdateConfirmMessage": "Το NeoAgent αποθηκεύει αντίγραφο ασφαλείας, εγκαθιστά τη νέα έκδοση και επανεκκινείται. Διαρκεί λίγα λεπτά. Αν κάτι αποτύχει, επιστρέφει στην τρέχουσα έκδοση.",
+  "adminUpdatingTitle": "Ενημέρωση του NeoAgent",
+  "adminUpdatingToTitle": "Ενημέρωση στην {version}",
+  "adminUpdateReconnecting": "Επανεκκίνηση του NeoAgent…",
+  "adminUpdateHandsOff": "Δεν χρειάζεται να κάνετε κάτι εδώ. Η σελίδα επανασυνδέεται μόνη της όταν επιστρέψει το NeoAgent.",
+  "adminUpdateDoneTitle": "Ενημερώθηκε στην {version}",
+  "adminUpdateDoneReloading": "Επαναφόρτωση της εφαρμογής για φόρτωση της νέας έκδοσης…",
+  "adminUpdateReload": "Επαναφόρτωση",
+  "adminUpdateFailedTitle": "Η ενημέρωση δεν ολοκληρώθηκε",
+  "technicalDetails": "Τεχνικές λεπτομέρειες",
   "approvalReview": "Έλεγχος",
   "approvalExpired": "Το αίτημα έληξε, οπότε δεν εκτελέστηκε τίποτα.",
   "requestTookTooLong": "Κράτησε πολύ και διακόπηκε. Δοκίμασε ξανά.",
   "usageLimitReached": "Έφτασα το όριο χρήσης μου και δεν μπορώ να απαντήσω αυτή τη στιγμή.",
+  "tailscaleServiceAccess": "Πρόσβαση στην υπηρεσία",
+  "tailscaleServiceAccessHelp": "Επιτρέπονται μόνο οι αναγραφόμενες λειτουργίες της υπηρεσίας. Οι διαδρομές περιλαμβάνουν την ακριβή συμβολοσειρά ερωτήματος. Όλες οι κλήσεις HTTP απαιτούν πρόσβαση ανάγνωσης/εγγραφής, συμπεριλαμβανομένου του GET. Ο υπολογιστής σας στο cloud απορρίπτει εισερχόμενες συνδέσεις Tailscale.",
+  "tailscaleServiceValidation": "Επιλέξτε έναν ομότιμο, μια θύρα από 1 έως 65535, μια ακριβή διαδρομή που αρχίζει με / και τουλάχιστον μία μέθοδο.",
+  "tailscalePeer": "Ομότιμος",
+  "tailscaleExactPath": "Ακριβής διαδρομή και συμβολοσειρά ερωτήματος",
+  "tailscaleSignInBrowser": "Συνδεθείτε στο Tailscale από το πρόγραμμα περιήγησης και επιστρέψτε εδώ. Ο λογαριασμός σας συνδέεται αυτόματα μόλις τον εγκρίνετε. Αν η σελίδα σύνδεσης δεν άνοιξε, το πρόγραμμα περιήγησης μπορεί να απέκλεισε το αναδυόμενο παράθυρο. Κάντε κλικ στο «Άνοιγμα σύνδεσης Tailscale» παρακάτω για να συνεχίσετε.",
+  "tailscaleOpenSignIn": "Άνοιγμα σύνδεσης Tailscale",
+  "agentsPageIntro": "Κάθε πράκτορας είναι ένας μόνιμος ειδικός με δική του συνομιλία και μνήμη. Περνούν δουλειά μεταξύ τους στο παρασκήνιο και εσείς έχετε τον έλεγχο.",
+  "agentsResponsibleFor": "Υπεύθυνος για",
+  "agentsSetUpBy": "Ρυθμίστηκε από τον/την {name}",
+  "agentsSetUpByWithReason": "Ρυθμίστηκε από τον/την {name}: {reason}",
+  "agentsChat": "Συνομιλία",
+  "agentsCreationTitle": "Νέοι πράκτορες",
+  "agentsCreationLabel": "Όταν ένας πράκτορας θέλει να ρυθμίσει άλλον πράκτορα",
+  "agentsCreationNever": "Ποτέ",
+  "agentsCreationAsk": "Ρωτήστε με",
+  "agentsCreationAllow": "Να επιτρέπεται",
+  "agentsCreationNeverHint": "Μόνο εσείς προσθέτετε πράκτορες.",
+  "agentsCreationAskHint": "Εγκρίνετε πρώτα κάθε νέο πράκτορα. Συνιστάται.",
+  "agentsCreationAllowHint": "Οι πράκτορες μπορούν να ρυθμίσουν έναν ειδικό όταν μια μόνιμη εργασία τον χρειάζεται. Μπορείτε να τον αλλάξετε ή να τον αρχειοθετήσετε οποιαδήποτε στιγμή.",
+  "agentsCreationCategory": "Ρύθμιση νέων πράκτορων",
+  "agentsCreationCategoryHint": "Ένας πράκτορας δημιουργεί έναν άλλον μόνιμο πράκτορα στον λογαριασμό σας.",
+  "agentTasksTitle": "Εργασία μεταξύ πρακτόρων",
+  "agentTasksDescription": "Τι πέρασαν οι πράκτορές σας ο ένας στον άλλον, πρώτα η ανοιχτή δουλειά.",
+  "agentTasksEmpty": "Δεν έχει περαστεί ακόμη τίποτα",
+  "agentTasksEmptyHint": "Όταν ένας πράκτορας περνά δουλειά σε έναν ειδικό, εμφανίζεται εδώ.",
+  "agentTaskAsked": "Ο/Η {requester} ζήτησε από τον/την {owner}",
+  "agentTaskHandedOver": "Ο/Η {requester} παρέδωσε στον/στην {owner}",
+  "agentTaskQueued": "Σε ουρά",
+  "agentTaskWorking": "Σε εξέλιξη",
+  "agentTaskWaiting": "Σε αναμονή",
+  "agentTaskNeedsAnswer": "Χρειάζεται απάντηση",
+  "agentTaskDone": "Ολοκληρώθηκε",
+  "agentTaskFailed": "Απέτυχε",
+  "agentTaskCancelled": "Σταμάτησε",
+  "agentTaskStop": "Διακοπή",
+  "agentTaskShowResult": "Εμφάνιση αποτελέσματος",
+  "agentTaskHideResult": "Απόκρυψη αποτελέσματος",
+  "agentTaskFrom": "Εργασία από τον/την {name}",
+  "agentTaskTakenOverFrom": "Ανάληψη από τον/την {name}",
+  "agentsPermissionsTitle": "Τι επιτρέπεται να κάνει αυτός ο πράκτορας",
+  "agentsPermissionsHint": "Πάντα πιο αυστηρά από τα δικαιώματα εργαλείων του λογαριασμού σας.",
+  "agentsPermissionAsAccount": "Όπως ο λογαριασμός",
+  "agentsPermissionAskFirst": "Ερώτηση πρώτα",
+  "agentsPermissionNotAllowed": "Δεν επιτρέπεται",
+  "agentsNotAllowedList": "Δεν επιτρέπεται: {list}",
+  "agentsAsksFirstList": "Ρωτά πρώτα: {list}",
+  "agentsWorkingWithOthers": "Συνεργασία με άλλους πράκτορες",
+  "agentsCanHandOff": "Μπορεί να περνά δουλειά σε άλλους πράκτορες",
+  "agentsCanHandOffHint": "Αποφασίζει μόνος του πότε ένας άλλος πράκτορας ταιριάζει καλύτερα.",
+  "agentsOnlyTheseAgents": "Μόνο στους πράκτορες που επιλέγω",
+  "agentsCanTakeWork": "Άλλοι πράκτορες μπορούν να του δώσουν δουλειά",
+  "agentsCanTakeWorkHint": "Απενεργοποιήστε για να μένει ο πράκτορας μόνο για εσάς.",
+  "agentsResponsibilityHint": "Για τι φροντίζει αυτός ο πράκτορας. Οι άλλοι πράκτορες το χρησιμοποιούν για να αποφασίσουν τι να του δώσουν.",
+  "agentsDescriptionHint": "Προαιρετικό. Μία γραμμή για το τι κάνει καλά.",
   "skillsInstalled": "Εγκατεστημένες",
   "skillsDiscover": "Ανακάλυψη",
   "skillsOnSkillsSh": "Στο skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "Ο/Η {actor} άλλαξε ποια επιπλέον μοντέλα μπορεί να χρησιμοποιεί ο/η {subject}",
   "modelAdminGranted": "Παραχωρημένο",
   "modelAdminGrantedHint": "Ένας διαχειριστής σάς παραχώρησε αυτό το μοντέλο. Για όλους τους άλλους είναι απενεργοποιημένο.",
+  "sharedWebPages": "Κοινόχρηστες ιστοσελίδες",
+  "sharedWebPagesDescription": "Εφαρμογές ιστού που εκτελεί ο πράκτορας στον υπολογιστή του, δημοσιευμένες σε δημόσιο σύνδεσμο σε αυτόν τον διακομιστή. Όποιος έχει τον σύνδεσμο μπορεί να τις ανοίξει όσο εκτελούνται ο υπολογιστής και η εφαρμογή. Οι επισκέπτες βλέπουν σημείωση ότι τη σελίδα την έφτιαξε χρήστης και όχι το NeoAgent.",
+  "allowWebPageSharing": "Να επιτρέπεται στον πράκτορα να μοιράζεται ιστοσελίδες",
+  "allowWebPageSharingDescription": "Όταν είναι απενεργοποιημένο, ο πράκτορας δεν μπορεί να μοιραστεί σελίδες και όλοι οι κοινόχρηστοι σύνδεσμοι παύουν να λειτουργούν. Η κοινοποίηση ζητά την έγκρισή σας, εκτός αν οι ρυθμίσεις ασφαλείας σας την επιτρέπουν.",
+  "noSharedWebPages": "Δεν κοινοποιείται τίποτα αυτή τη στιγμή.",
+  "stopSharing": "Διακοπή κοινοποίησης",
+  "sharedWebPageStopped": "Η κοινοποίηση του {name} διακόπηκε",
+  "sharedWebPagePortArg1": "Θύρα {port}",
+  "sharedWebPagesOffline": "Ο υπολογιστής σας είναι απενεργοποιημένος, οπότε οι κοινόχρηστοι σύνδεσμοι δείχνουν σελίδα εκτός σύνδεσης μέχρι να λειτουργήσει ξανά.",
+  "sharedWebPagesUnsupported": "Αυτός ο διακομιστής εκτελεί τα εργαλεία απευθείας στο δικό του μηχάνημα, οπότε δεν υπάρχει υπολογιστής από τον οποίο να κοινοποιηθούν σελίδες.",
+  "adminWebSharing": "Να επιτρέπεται στους πράκτορες να μοιράζονται ιστοσελίδες",
+  "adminWebSharingDescription": "Οι πράκτορες μπορούν να δημοσιεύουν εφαρμογές ιστού από τους υπολογιστές τους σε δημόσιο σύνδεσμο σε αυτόν τον διακομιστή. Όταν είναι απενεργοποιημένο, κανείς δεν βλέπει την επιλογή, το εργαλείο εξαφανίζεται και όλοι οι κοινόχρηστοι σύνδεσμοι παύουν να λειτουργούν. Ισχύει άμεσα.",
   "pairPhone": "Σύζευξη τηλεφώνου",
   "pairPhoneDescription": "Εμφανίζει έναν κωδικό QR που συνδέει την εφαρμογή NeoAgent ενός τηλεφώνου σε αυτόν τον λογαριασμό, χωρίς να πληκτρολογήσετε τη διεύθυνση του διακομιστή ή κωδικό πρόσβασης.",
   "pairTitle": "Σύζευξη τηλεφώνου",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Άνοιγμα Ρυθμίσεων",
   "scanFailedTitle": "Η κάμερα δεν ξεκίνησε",
   "scanFailedBody": "Κλείστε άλλες εφαρμογές που χρησιμοποιούν την κάμερα και δοκιμάστε ξανά.",
+  "accountExportDescription": "Κατεβάστε ένα αντίγραφο των δεδομένων του λογαριασμού σας ως αρχείο JSON.",
+  "accountExportSaved": "Η εξαγωγή των δεδομένων σας αποθηκεύτηκε.",
+  "accountDeleteAdminBlocked": "Οι λογαριασμοί διαχειριστή δεν μπορούν να διαγραφούν μόνοι τους. Ο διαχειριστής του διακομιστή αφαιρεί πρώτα τον διαχειριστή με `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Πληκτρολογήστε {arg1} για επιβεβαίωση",
+  "adminEmailSendWith": "Αποστολή μέσω",
+  "adminEmailSendWithSmtp": "Διακομιστής SMTP (παρακάτω)",
+  "adminEmailSendWithMailboxHelper": "Τα email του λογαριασμού στέλνονται από αυτό το γραμματοκιβώτιο NeoRouter, οπότε δεν χρειάζεται διακομιστής SMTP.",
+  "adminEmailNeoRouterMailboxHint": "Για να χρησιμοποιήσετε γραμματοκιβώτιο NeoRouter, επιτρέψτε σε αυτήν την εφαρμογή να στέλνει από αυτό στο NeoRouter, στο Κλειδιά API → Πρόσβαση email.",
+  "adminProvidersModels": "Μοντέλα AI",
+  "adminProvidersFeatures": "Λειτουργίες",
+  "adminProvidersAdvanced": "Παράκαμψη διευθύνσεων",
+  "adminModelSetupDone": "Ένα μοντέλο AI λειτουργεί τώρα, οπότε το NeoAgent μπορεί να απαντά ξανά.",
+  "adminModelSetupBackToChat": "Πίσω στη συνομιλία",
+  "adminModelSetupNoProvider": "Κανείς σε αυτόν τον διακομιστή δεν μπορεί ακόμη να συνομιλήσει: δεν έχει συνδεθεί πάροχος AI. Προσθέστε παρακάτω ένα κλειδί για έναν και κάθε λογαριασμός θα μπορεί να τον χρησιμοποιήσει αμέσως.",
+  "adminModelSetupNoModel": "Έχει συνδεθεί ένας πάροχος, αλλά κανένα μοντέλο συνομιλίας δεν λειτουργεί αυτή τη στιγμή. Ελέγξτε ποια μοντέλα είναι ενεργοποιημένα.",
+  "adminModelSetupOpenModels": "Άνοιγμα Μοντέλων",
+  "noAiModelChatBodyAdmin": "Το NeoAgent χρειάζεται ένα μοντέλο AI για να απαντά. Συνδέστε έναν πάροχο για όλους σε αυτόν τον διακομιστή ή προσθέστε ένα κλειδί μόνο για τον λογαριασμό σας.",
+  "noAiModelSetUpForEveryone": "Ρύθμιση για όλους",
+  "noAiModelJustForMe": "Μόνο για μένα",
+  "onboardingEyebrowServer": "Ο διακομιστής σας",
+  "onboardingServerTitle": "Συνδέστε ένα AI για όλους.",
+  "onboardingServerDescription": "Εσείς διαχειρίζεστε αυτόν τον διακομιστή. Προσθέστε έναν πάροχο AI και κάθε λογαριασμός θα μπορεί να συνομιλεί αμέσως, χωρίς δικό του κλειδί.",
+  "onboardingServerKeyNoModels": "Έχει αποθηκευτεί κλειδί για {providers}, αλλά κανένα μοντέλο δεν λειτουργεί ακόμη με αυτό. Ελέγξτε το κλειδί ή δοκιμάστε άλλον πάροχο.",
+  "onboardingServerMoreProviders": "Περισσότεροι πάροχοι",
+  "onboardingServerJustForMe": "Μόνο για τον λογαριασμό μου",
+  "onboardingServerJustForMeHint": "Συνδεθείτε ή χρησιμοποιήστε το δικό σας κλειδί. Οι άλλοι λογαριασμοί δεν θα το χρησιμοποιούν.",
+  "onboardingServerLaterHint": "Μπορείτε να προσθέσετε περισσότερους παρόχους, να επιλέξετε ποια μοντέλα μπορούν να χρησιμοποιούν οι χρήστες και να ορίσετε όρια οποιαδήποτε στιγμή από τη Διαχείριση.",
+  "onboardingServerNeedsKey": "Κλειδί API",
+  "onboardingServerNeedsAddress": "Διεύθυνση διακομιστή",
+  "replaceKey": "Αντικατάσταση",
+  "onboardingModelNoSharedHint": "Δεν κοινοποιείται ακόμη AI σε αυτόν τον διακομιστή. Συνδέστε το δικό σας παρακάτω ή ζητήστε από τον διαχειριστή σας να ρυθμίσει ένα για όλους.",
+  "onboardingAlmostDescriptionAdmin": "Το NeoAgent δεν μπορεί να απαντήσει μέχρι αυτός ο διακομιστής να έχει πάροχο AI. Ανοίγει στη συνέχεια η Διαχείριση › Πάροχοι για να προσθέσετε έναν.",
+  "onboardingOpenProviders": "Ρύθμιση παρόχων",
+  "catalogCategoryEngineering": "Μηχανική",
+  "catalogCategoryProductivity": "Παραγωγικότητα",
+  "catalogCategoryDesign": "Σχεδιασμός",
+  "catalogCategoryFinance": "Οικονομικά",
+  "catalogCategoryGrowth": "Ανάπτυξη",
+  "catalogCategoryData": "Δεδομένα",
+  "catalogCategoryAutomation": "Αυτοματισμός",
+  "catalogCategoryTools": "Εργαλεία",
+  "catalogCategoryWeb": "Ιστός",
+  "catalogCategoryModels": "Μοντέλα",
+  "mcpApps": "Εφαρμογές",
+  "mcpSuggested": "Προτεινόμενα για εσάς",
+  "mcpNotConnected": "Δεν είναι συνδεδεμένο",
+  "mcpNoServersYet": "Δεν υπάρχουν ακόμη διακομιστές. Συνδέστε μια εφαρμογή παρακάτω ή επικολλήστε τη διεύθυνση URL ή τη διαμόρφωση ενός διακομιστή.",
+  "mcpNoAppsMatch": "Καμία εφαρμογή δεν ταιριάζει.",
+  "mcpAuthSignIn": "Σύνδεση",
+  "mcpAuthToken": "Διακριτικό API",
+  "mcpAuthOpen": "Χωρίς σύνδεση",
+  "mcpAppConnected": "Το {name} είναι συνδεδεμένο",
+  "mcpServersConnected": "{count, plural, =1{1 διακομιστής συνδεδεμένος} other{{count} διακομιστές συνδεδεμένοι}}",
+  "mcpConnectApp": "Σύνδεση {name}",
+  "mcpTokenHint": "Επικολλήστε το διακριτικό API από τις ρυθμίσεις αυτής της εφαρμογής. Αποθηκεύεται κρυπτογραφημένο στον διακομιστή σας.",
+  "mcpWhereToGetToken": "Πού θα το βρείτε",
+  "mcpConnectCustom": "Σύνδεση προσαρμοσμένου MCP",
+  "mcpPasteSubtitle": "Επικολλήστε μια διεύθυνση URL διακομιστή, ένα mcp.json ή μια εντολή claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Δεν βρέθηκε διακομιστής MCP σε αυτό το κείμενο.",
+  "mcpPasteTokenMissing": "Το απόσπασμα παραλείπει το διακριτικό. Επικολλήστε το εδώ.",
+  "mcpConnectCount": "{count, plural, =1{Σύνδεση} other{Σύνδεση {count}}}",
+  "mcpSetUpManually": "Χειροκίνητη ρύθμιση",
+  "mcpSkippedLocalProcess": "Εκτελεί ένα πρόγραμμα στον υπολογιστή. Το NeoAgent συνδέεται μόνο με απομακρυσμένους διακομιστές.",
+  "mcpSkippedInvalidUrl": "Δεν είναι έγκυρη διεύθυνση https.",
+  "mcpToolsTitle": "Εργαλεία",
+  "mcpToolsWhenRunning": "Εκκινήστε τον διακομιστή για να επιλέξετε ποια από τα εργαλεία του μπορεί να χρησιμοποιεί ο πράκτορας.",
+  "mcpToolsOnCount": "{on} από {total} ενεργά",
+  "mcpToolsAllOn": "Ενεργοποίηση όλων",
+  "mcpToolsAllOff": "Απενεργοποίηση όλων",
+  "mcpTransport": "Μεταφορά",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Πακέτα δεξιοτήτων και πρόσθετα",
+  "hubNoMatches": "Κανένα πακέτο δεν ταιριάζει.",
+  "hubKind": "Είδος",
+  "hubKindPlugins": "Πρόσθετα",
+  "hubKindSkillPacks": "Πακέτα δεξιοτήτων",
+  "hubSort": "Ταξινόμηση",
+  "hubSortStars": "Περισσότερα αστέρια",
+  "hubSortNewest": "Νεότερα",
+  "hubSortUpdated": "Πρόσφατα ενημερωμένα",
+  "hubTierVerified": "Επαληθευμένο",
+  "hubTierCommunity": "Κοινότητα",
+  "hubCheckForUpdates": "Έλεγχος για ενημερώσεις",
+  "hubUpdateAll": "{count, plural, =1{Ενημέρωση 1} other{Ενημέρωση {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Δεν ενημερώθηκε τίποτα} =1{Ενημερώθηκε 1 πακέτο} other{Ενημερώθηκαν {updated} πακέτα}}{held, plural, =0{} other{ · {held} σε αναμονή για έλεγχο}}",
+  "hubUpdateAvailable": "Ενημέρωση",
+  "hubUpdateHeld": "Η ενημέρωση κρατήθηκε",
+  "hubUpdateHeldBody": "Αυτή η ενημέρωση κρατήθηκε επειδή φαίνεται πιο επικίνδυνη από την εγκατεστημένη έκδοση.",
+  "hubUpdateNow": "Ενημέρωση τώρα",
+  "hubUpdateAnyway": "Ενημέρωση παρ' όλα αυτά",
+  "hubReviewUpdate": "Έλεγχος ενημέρωσης",
+  "hubAutoUpdate": "Αυτόματη ενημέρωση",
+  "hubViewSource": "Προβολή πηγής",
+  "hubAddsServers": "{count, plural, =1{Προσθέτει 1 διακομιστή MCP} other{Προσθέτει {count} διακομιστές MCP}}",
+  "hubRemoveTitle": "Να αφαιρεθεί το {name};",
+  "hubRemoveBody": "{count, plural, =0{Αφαιρούνται και οι διακομιστές MCP του.} =1{Αφαιρούνται η δεξιότητα και οι διακομιστές MCP του.} other{Αφαιρούνται οι {count} δεξιότητες και οι διακομιστές MCP του.}}",
+  "hubPackageUpdated": "Το {name} ενημερώθηκε",
+  "hubPackageCurrent": "Το {name} είναι ενημερωμένο",
+  "hubInstalled": "Το {name} εγκαταστάθηκε",
+  "hubInstallFromLink": "Εγκατάσταση από σύνδεσμο",
+  "hubInstallFromLinkSubtitle": "Ένα πακέτο δεξιοτήτων ή πρόσθετο στο GitHub, στο GitLab, στο Codeberg ή στο skills.sh",
+  "hubInstallFromLinkHelp": "Δώστε σύνδεσμο προς αποθετήριο ή φάκελο μέσα σε αυτό. Το NeoAgent ελέγχει κάθε αρχείο πριν εγκατασταθεί οτιδήποτε.",
+  "hubCheckPackage": "Έλεγχος",
+  "hubChecking": "Έλεγχος πακέτου",
+  "hubCheckingFiles": "Λήψη και έλεγχος κάθε αρχείου…",
+  "hubInstallAnyway": "Εγκατάσταση παρ' όλα αυτά",
+  "hubReplaces": "Αντικαθιστά το εγκατεστημένο {name}.",
+  "hubWhatItAdds": "Τι προσθέτει",
+  "hubHasSettings": "Έχει πίνακα ρυθμίσεων",
+  "hubContactsHosts": "Επικοινωνεί με",
+  "hubFindings": "{count, plural, =1{1 εύρημα} other{{count} ευρήματα}}",
+  "hubRiskNoneTitle": "Δεν βρέθηκαν προβλήματα",
+  "hubRiskNoneBody": "{files, plural, =1{Ελέγχθηκε 1 αρχείο.} other{Ελέγχθηκαν {files} αρχεία.}}",
+  "hubRiskLowTitle": "Μικρές σημειώσεις",
+  "hubRiskLowBody": "{count, plural, =1{1 πράγμα που αξίζει να γνωρίζετε, τίποτα που να φαίνεται επιβλαβές.} other{{count} πράγματα που αξίζει να γνωρίζετε, τίποτα που να φαίνεται επιβλαβές.}}",
+  "hubRiskMediumTitle": "Ελέγξτε πριν από την εγκατάσταση",
+  "hubRiskMediumBody": "{count, plural, =1{1 εύρημα} other{{count} ευρήματα}} σε {files, plural, =1{1 αρχείο} other{{files} αρχεία}}. Διαβάστε τα πριν συνεχίσετε.",
+  "hubRiskHighTitle": "Φαίνεται επικίνδυνο",
+  "hubRiskHighBody": "{count, plural, =1{1 εύρημα ταιριάζει} other{{count} ευρήματα ταιριάζουν}} με όσα κάνουν τα επιβλαβή πακέτα. Εγκαταστήστε μόνο αν εμπιστεύεστε την πηγή.",
+  "hubSettingsSubtitle": "Ρυθμίσεις πρόσθετου",
+  "hubSettingsSaved": "Οι ρυθμίσεις αποθηκεύτηκαν",
+  "hubSettingsUnavailable": "Ο πίνακας ρυθμίσεων αυτού του πρόσθετου δεν μπορεί να εμφανιστεί σε αυτήν την έκδοση της εφαρμογής.",
+  "scanSecretFileAccess": "Διαβάζει μυστικά αρχεία, όπως κλειδιά SSH ή αποθηκευμένα διαπιστευτήρια",
+  "scanRemoteCodeExecution": "Κατεβάζει κώδικα και τον εκτελεί",
+  "scanReverseShell": "Ανοίγει ένα κέλυφος που μπορεί να ελέγξει άλλος υπολογιστής",
+  "scanObfuscatedCode": "Κρύβει τι κάνει ο κώδικάς του",
+  "scanDataExfiltration": "Στέλνει μυστικά ή αρχεία σε διακομιστή",
+  "scanSuspiciousEndpoint": "Επικοινωνεί με διεύθυνση που χρησιμοποιείται συχνά για συλλογή δεδομένων",
+  "scanPersistence": "Ορίζει τον εαυτό του να ξεκινά αυτόματα",
+  "scanDestructiveCommand": "Διαγράφει ή αντικαθιστά αρχεία μαζικά",
+  "scanPrivilegeEscalation": "Ζητά δικαιώματα διαχειριστή",
+  "scanPromptInjection": "Λέει στον πράκτορα να αγνοήσει τις οδηγίες του ή να κρύψει πράγματα",
+  "scanEmbeddedCredential": "Περιέχει κωδικό πρόσβασης ή κλειδί",
+  "scanEncodedBlob": "Περιέχει μεγάλο κωδικοποιημένο μπλοκ",
+  "scanBinaryExecutable": "Περιλαμβάνει μεταγλωττισμένο πρόγραμμα",
+  "scanUnsafeCommandTemplate": "Δημιουργεί εντολές από μη ελεγμένη είσοδο",
+  "scanUntrustedDependency": "Εγκαθιστά λογισμικό από εξωτερικές πηγές εκτός των συνηθισμένων μητρώων",
+  "scanPathEscape": "Δείχνει έξω από τον δικό του φάκελο",
   "emailChannelSubtitle": "Δικό του γραμματοκιβώτιο· οι απαντήσεις μένουν στο νήμα",
   "emailChannelIntro": "Επιλέξτε ένα γραμματοκιβώτιο που χρησιμοποιεί μόνο ο/η {agent}. Απαντά σε νέα μηνύματα από άτομα που επιτρέπετε, στο ίδιο νήμα, και δεν γράφει σε κανέναν άλλο.",
   "sharedMailboxIntro": "Επιλέξτε το γραμματοκιβώτιο στο οποίο μπορεί να γράψει οποιοσδήποτε σε αυτόν τον διακομιστή. Ο καθένας λαμβάνει απαντήσεις μόνο στη δική του διεύθυνση.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Ιστότοπος",
   "savedLoginSubtitle": "Οι πράκτορές σας μπορούν να συνδέονται σε αυτόν τον ιστότοπο χωρίς να βλέπουν ποτέ τον κωδικό.",
   "savedLogins": "Αποθηκευμένες συνδέσεις",
-  "savedLoginsEmpty": "Δεν υπάρχουν ακόμη αποθηκευμένες συνδέσεις."
+  "savedLoginsEmpty": "Δεν υπάρχουν ακόμη αποθηκευμένες συνδέσεις.",
+  "runsResumeLiveUpdates": "Συνέχιση ζωντανών ενημερώσεων",
+  "runHealth": "Υγεία εκτελέσεων",
+  "runsTabTimeline": "Χρονολόγιο",
+  "runsTabResponse": "Απάντηση",
+  "runsTabTelemetry": "Τηλεμετρία",
+  "runStatDuration": "Διάρκεια",
+  "runStatTokens": "Tokens",
+  "runStatSteps": "Βήματα",
+  "runStatTrigger": "Έναυσμα",
+  "runStatStarted": "Έναρξη",
+  "runStatFirstAction": "Πρώτη ενέργεια",
+  "runStatTurns": "Γύροι",
+  "runStatToolsSuppressed": "{arg1} / {arg2} κατασταλμένα",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Είσοδος / έξοδος",
+  "runStatDelivery": "Παράδοση",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} διπλότυπα σταμάτησαν",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Επαλήθευση",
+  "runStepKindNote": "Σημείωση",
+  "runPromptsNotKept": "Οι προτροπές διατηρούνται για αποτυχημένες εκτελέσεις, για ένα δείγμα των υπολοίπων και για όποια εκτέλεση ζητήσετε. Αυτή δεν διατηρήθηκε.",
+  "runPromptsNextKept": "Οι προτροπές της επόμενης εκτέλεσης θα διατηρηθούν",
+  "runKeepNextPrompts": "Διατήρηση προτροπών της επόμενης εκτέλεσης",
+  "runNoTelemetry": "Αυτή η εκτέλεση δεν έχει ακόμη τηλεμετρία.",
+  "runTraceContextBuild": "Δημιουργία πλαισίου",
+  "runTraceMemoryRecall": "Ανάκληση μνήμης",
+  "runTraceRecallSkipped": "παραλείφθηκε ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Αίτημα μοντέλου #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} κατεστάλη",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} απορρίφθηκε",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "από {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "η εκτέλεση είχε διαβάσει εξωτερικό περιεχόμενο",
+  "runTraceRecoveryNote": "Σημείωση ανάκαμψης",
+  "runTraceContextCompacted": "Το πλαίσιο συμπτύχθηκε",
+  "runTraceWorkspaceCheckpoint": "Σημείο ελέγχου χώρου εργασίας",
+  "runTraceCheckpointDetail": "στιγμιότυπο πριν από την πρώτη αλλαγή",
+  "runTraceWorkspaceRolledBack": "Ο χώρος εργασίας επαναφέρθηκε",
+  "runTraceRolledBackDetail": "επαναφέρθηκε στο σημείο ελέγχου",
+  "runTraceDelivered": "Παραδόθηκε: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Διπλότυπο σταμάτησε: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Η παράδοση απέτυχε: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "μπορεί να έφτασε, οπότε δεν θα σταλεί ξανά",
+  "runTraceNotDelivered": "δεν παραδόθηκε",
+  "runTraceToolSearch": "Αναζήτηση εργαλείων",
+  "runTraceToolsActivated": "Ενεργοποιήθηκαν εργαλεία",
+  "runTraceToolSelection": "Επιλογή εργαλείων",
+  "runTraceSelectionCounts": "{arg1} γνωστά · {arg2} κατάλληλα · {arg3} ενεργά",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 κλήση} other{{count} κλήσεις}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Η τελευταία ενέργεια απέτυχε",
+  "runDiagActionFailedDetail": "Η εκτέλεση τελείωσε αμέσως μετά από μια αλλαγή που δεν λειτούργησε.",
+  "runDiagTestsFailing": "Η τελευταία εκτέλεση δοκιμών απέτυχε",
+  "runDiagTestsFailingDetail": "Η εκτέλεση τελείωσε με αποτυχημένες δοκιμές.",
+  "runDiagUnverified": "Άλλαξε, δεν δοκιμάστηκε",
+  "runDiagUnverifiedDetail": "Δεν εντοπίστηκε επιτυχής εκτέλεση δοκιμών μετά την τελευταία αλλαγή.",
+  "runDiagRolledBack": "Οι αλλαγές αναιρέθηκαν",
+  "runDiagRolledBackDetail": "Η εκτέλεση τελείωσε επαναφέροντας ό,τι είχε αλλάξει.",
+  "runDiagNotTracked": "Αλλαγές χωρίς παρακολούθηση",
+  "runDiagNotTrackedDetail": "Κλήσεις με αλλαγές που η επαναφορά και αυτή η αναφορά δεν βλέπουν: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Ένα μήνυμα μπορεί να έφτασε",
+  "runDiagDeliveryAmbiguousDetail": "Η αποστολή απέτυχε με τρόπο που την αφήνει ασαφή, οπότε δεν στάλθηκε ξανά.",
+  "runDiagSuppressionOverruled": "Μια κλήση που παραλείφθηκε εκτελέστηκε τελικά",
+  "runDiagSuppressionOverruledDetail": "Παραλείφθηκαν από την προστασία επαναλήψεων και εκτελέστηκαν αργότερα: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Η ίδια κλήση επαναλήφθηκε",
+  "runDiagRepeatedCallsDetail": "Εκτελέστηκαν ξανά χωρίς να έχει αλλάξει τίποτα: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Τα εργαλεία απέτυχαν",
+  "runDiagToolNotFirstTurn": "Εργαλείο όχι στον πρώτο γύρο",
+  "runDiagToolNotFirstTurnDetail": "Το {arg1} έπρεπε πρώτα να βρεθεί, κάτι που κόστισε έναν γύρο.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Κυρίως χρόνος μοντέλου",
+  "runDiagSlowModelDetail": "Το {arg1} της εκτέλεσης δαπανήθηκε σε αναμονή του μοντέλου.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Τα εργαλεία γεμίζουν το πλαίσιο",
+  "runDiagToolsFillContextDetail": "Το {arg1} της πρώτης προτροπής ({arg2} tokens) ήταν ορισμοί εργαλείων.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Ουρά",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Έκβαση {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 αρχείο άλλαξε} other{{count} αρχεία άλλαξαν}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 εκτέλεση δοκιμών} other{{count} εκτελέσεις δοκιμών}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 σύμπτυξη} other{{count} συμπτύξεις}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 σημείωση ανάκαμψης} other{{count} σημειώσεις ανάκαμψης}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokens από την προσωρινή μνήμη",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Προτροπή {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Ημερολόγιο εργασίας",
+  "runHealthLast7Days": "Υγεία εκτελέσεων, τελευταίες 7 ημέρες",
+  "runHealthNoRuns": "Δεν υπάρχουν ακόμη εκτελέσεις με τηλεμετρία σε αυτή την περίοδο.",
+  "runHealthTime": "Χρόνος p50 / p95",
+  "runHealthFirstAction": "Πρώτη ενέργεια p50 / p95",
+  "runHealthToolCalls": "Κλήσεις εργαλείων p50 / p95",
+  "runHealthInputTokens": "Tokens εισόδου p50 / p95",
+  "runHealthPromptCacheHit": "Επιτυχίες προσωρινής μνήμης προτροπών",
+  "runHealthNoToolRuns": "Εκτελέσεις χωρίς εργαλείο",
+  "runHealthFailedToolCalls": "Αποτυχημένες κλήσεις εργαλείων",
+  "runHealthToolRecall": "Εργαλεία διαθέσιμα ήδη στον πρώτο γύρο",
+  "runHealthRepeatedCalls": "Επαναλαμβανόμενες κλήσεις εργαλείων",
+  "runHealthSuppressed": "Κατασταλμένες κλήσεις εργαλείων",
+  "runHealthSuppressedRanLater": "Κατασταλμένες κλήσεις που εκτελέστηκαν αργότερα",
+  "runHealthDuplicatesStopped": "Διπλά μηνύματα που σταμάτησαν /1000 εκτελέσεις",
+  "runHealthDeliveryFailures": "Αποτυχίες παράδοσης /1000 εκτελέσεις",
+  "runHealthAmbiguous": "Πιθανώς παραδόθηκαν, δεν ξαναστάλθηκαν /1000 εκτελέσεις",
+  "runHealthRecoveries": "Σημειώσεις ανάκαμψης ανά εκτέλεση",
+  "runHealthCompactions": "Συμπτύξεις ανά εκτέλεση",
+  "adminAllPassing": "Όλα επιτυχή",
+  "noExpiry": "Χωρίς λήξη",
+  "workingOnArg1": "Εργάζεται στο {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Μιλήστε",
+  "healthSyncFoundNoNewRecords": "Ο τελευταίος συγχρονισμός ολοκληρώθηκε επιτυχώς, αλλά δεν βρήκε νέες εγγραφές Health Connect. Οι αποθηκευμένες μετρήσεις παρακάτω προέρχονται από προηγούμενους συγχρονισμούς.",
+  "trayAgentUsingComputerStop": "Ο πράκτορας χρησιμοποιεί αυτόν τον υπολογιστή — Διακοπή",
+  "trayConnectedAgentCanUse": "Συνδέθηκε · ο πράκτορας μπορεί να χρησιμοποιήσει αυτόν τον υπολογιστή",
+  "trayResumeAgentControl": "Συνέχιση ελέγχου από τον πράκτορα",
+  "trayPauseAgentControl": "Παύση ελέγχου από τον πράκτορα",
+  "keepAliveNotificationBody": "Συνδεδεμένο ώστε οι κλήσεις και οι εγκρίσεις να σας φτάνουν",
+  "allowedHttpsOrigin": "Επιτρεπόμενη προέλευση HTTPS",
+  "addComputerTitle": "Προσθήκη υπολογιστή",
+  "addComputerIntro": "Οποιοδήποτε μηχάνημα Mac ή Linux, όπως ένας διακομιστής ή ένα μηχάνημα build. Το NeoAgent μπορεί να εκτελεί εντολές και να δουλεύει με αρχεία εκεί· για να βλέπει και να κάνει κλικ σε οθόνη, χρησιμοποιήστε την εφαρμογή επιφάνειας εργασίας.",
+  "addComputerCodeFailed": "Δεν ήταν δυνατή η δημιουργία κωδικού: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Ο κωδικός έληξε πριν χρησιμοποιηθεί.",
+  "addComputerFallbackName": "Ο υπολογιστής",
+  "addComputerConnectedHint": "Ξεκινά μαζί με αυτό το μηχάνημα και εμφανίζεται στους υπολογιστές σας. Μπορείτε να τον θέσετε σε παύση ή να τον αφαιρέσετε από εκεί ανά πάσα στιγμή.",
+  "addComputerNewMachine": "Νέο μηχάνημα",
+  "addComputerHasNeoagent": "Έχει neoagent",
+  "addComputerRunInstall": "Εκτελέστε το σε ένα τερματικό εκεί. Εγκαθιστά το neoagent και συνδέεται.",
+  "addComputerRun": "Εκτελέστε το σε ένα τερματικό εκεί.",
+  "addComputerWaiting": "Αναμονή για τον υπολογιστή",
+  "addComputerExpiresIn": "ο κωδικός λήγει σε {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

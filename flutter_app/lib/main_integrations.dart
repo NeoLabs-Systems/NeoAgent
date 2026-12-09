@@ -967,7 +967,7 @@ Future<void> _showBitwardenBindingDialog(
               keyboardType: TextInputType.url,
               decoration: InputDecoration(
                 labelText: usageType == 'browser'
-                    ? 'Allowed HTTPS origin'
+                    ? appStrings.allowedHttpsOrigin
                     : appStrings.apiHttpsOrigin,
                 border: const OutlineInputBorder(),
               ),

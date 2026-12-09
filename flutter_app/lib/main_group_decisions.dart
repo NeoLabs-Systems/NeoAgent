@@ -85,7 +85,7 @@ class _GroupDecisionsDialogState extends State<_GroupDecisionsDialog> {
             ),
           ),
           IconButton(
-            tooltip: 'Refresh',
+            tooltip: appStrings.refresh,
             onPressed: _refresh,
             icon: Icon(Icons.refresh_rounded),
           ),

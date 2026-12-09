@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4116,10 +4117,10 @@ class AppL10nPt extends AppL10n {
   String get keepTaskRunning => 'Mantenha a tarefa em execução';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Guardar para a próxima vez';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Retomar tarefa';
 
   @override
   String get keepTheVaultAvailable => 'Mantenha o cofre disponível';
@@ -5374,7 +5375,7 @@ class AppL10nPt extends AppL10n {
   String get notNow => 'Agora não';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Não perguntar novamente';
 
   @override
   String get notNow2 => 'Agora não';
@@ -11482,11 +11483,11 @@ class AppL10nPt extends AppL10n {
       'Nomes, endereços de e-mail e números de telefone';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Alarme do telefone';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Executa quando o próximo alarme Android partilhado estiver para tocar, com cerca de um minuto de margem. As alterações chegam ao servidor quando o telefone sincroniza.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11648,51 +11649,51 @@ class AppL10nPt extends AppL10n {
   String get voiceNotOffered => 'Já não está disponível, escolhe outro';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Trazer outro agente';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Copia o OpenClaw ou o Hermes Agent do computador do servidor (~/.openclaw e ~/.hermes) para a sua conta. Nada é removido lá e importar duas vezes não duplica nada.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Nenhum OpenClaw ou Hermes Agent encontrado em ~/.openclaw ou ~/.hermes no computador do servidor.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'O que é trazido';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Os agentes e a sua personalidade vêm sempre; tudo o resto fica associado a eles.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Chaves e fornecedores de IA';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Memórias e notas';
 
   @override
   String get agentImportPartSkills => 'Skills';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Modelo predefinido';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rotinas';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'Servidores MCP';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Apps de chat';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
+      other: '$count agentes',
+      one: '1 agente',
     );
     return '$_temp0';
   }
@@ -11702,8 +11703,8 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count ligações',
+      one: '1 ligação',
     );
     return '$_temp0';
   }
@@ -11713,8 +11714,8 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count memórias',
+      one: '1 memória',
     );
     return '$_temp0';
   }
@@ -11724,8 +11725,8 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count dias de notas',
+      one: '1 dia de notas',
     );
     return '$_temp0';
   }
@@ -11746,8 +11747,8 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count rotinas',
+      one: '1 rotina',
     );
     return '$_temp0';
   }
@@ -11757,8 +11758,8 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count servidores MCP',
+      one: '1 servidor MCP',
     );
     return '$_temp0';
   }
@@ -11768,610 +11769,611 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count itens precisam de ajuda depois',
+      one: '1 item precisa de ajuda depois',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Deixar o NeoAgent concluir a mudança';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Após o reinício, o seu agente adapta as skills importadas às suas próprias ferramentas e reconstrói o que o importador deixou para trás. Requer uma IA ligada.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Trazer';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'A trazer…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Trazido';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Tudo já estava no NeoAgent.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count já no NeoAgent, deixados como estavam';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Precisa de ajuda';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…e mais $count no relatório.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Relatório completo: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '“$name” na fila. Começa dois minutos após o reinício do NeoAgent e receberá uma mensagem quando terminar.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Reinicie o NeoAgent para carregar tudo o que foi trazido.';
 
   @override
-  String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+  String get agentImportRestarted => 'O NeoAgent reiniciou e carregou tudo.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Mensagens';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor alterou a conta $platform partilhada';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor removeu a conta $platform partilhada';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject associou-se à conta $platform partilhada';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject desassociou-se da conta $platform partilhada';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject tentou associar uma identidade $platform já associada a outra pessoa';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Contas partilhadas';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Um bot ou número para todos neste servidor. Cada pessoa associa-se em Definições › Plataformas. Ignore isto se for a única pessoa a usar este servidor.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Um bot ao qual qualquer pessoa neste servidor pode se associar';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Um número para o qual qualquer pessoa neste servidor pode escrever';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Ativa';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'A ligar';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Requer atenção';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Desativada';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Não configurada';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Crie um bot com o @BotFather e copie o token.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Cole o token aqui.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Token do bot';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Cole primeiro o token do bot.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Mostrar token';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Ocultar token';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Ligar';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Ativar';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Desativar';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Religar';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Substituir token';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Remover';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Mais';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Tentar novamente';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Mostrar código QR';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Use um número que possa dispensar. O WhatsApp pode banir números automatizados e todos nesta conta perderiam o acesso.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Abra o WhatsApp no telefone com o número partilhado.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Vá a Dispositivos associados e toque em Associar um dispositivo.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Aponte a câmara para este código.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'O Telegram rejeitou este token. Copie-o novamente do @BotFather e cole-o abaixo.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'O WhatsApp terminou esta sessão, por isso as pessoas associadas não a podem usar. Leia um novo código para a restaurar.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Oferecer aos utilizadores';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Desativado, oculta esta conta e impede-a de responder a quem quer que seja. As associações são mantidas.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Permitir contas pessoais';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Desativado, impede as pessoas de ligar aqui a sua própria conta. As ligações existentes e os administradores não são afetados.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'partilhada instância telegram whatsapp bot número associar utilizadores';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Conta partilhada';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Usar a conta partilhada';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Usar a minha própria conta';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Ligue o seu próprio bot ou número e giva-o você mesmo.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Obter novo código';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Copiar código';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Copiado';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Leia com o telefone para abrir a conversa lá';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Trate este código como uma palavra-passe: quem o enviar pode usar o seu agente.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Este código expirou.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'A aguardar a sua mensagem…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Escreva nessa conversa a qualquer momento para falar com este agente.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Concluído';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Essa conta já está associada a outra pessoa neste servidor. Ela precisa de a desassociar primeiro.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Remover a conta $label partilhada?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count pessoas associadas perderão o acesso até se ligarem novamente.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Conta $label partilhada removida.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count associadas';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Ligar $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'O seu $platform está associado a outro agente. Associar aqui move-o para este.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Abra o $platform na conta que quer usar e envie este código. Ele é preenchido automaticamente.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Envie este código para $account a partir da conta que quer usar.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Abrir $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform associado como $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Associe a app de chat que já usa e depois escreva ao seu agente como a qualquer pessoa.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Nada para configurar. As suas conversas continuam suas e só você fala com o seu agente.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Avançado';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'As suas apps';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Adicionar app';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Mostrar menos';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Ligada';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'A ligar…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Parada';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Indisponível neste servidor';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Religar';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Desligar';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Mais definições';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Conversas de grupo e atividade recente';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle =>
+      'Fale com o seu agente de qualquer lugar.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Ligue uma app de chat para falar com o seu agente fora do NeoAgent. A configuração depende da app; pode fazê-lo mais tarde.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Outras apps';
 
   @override
-  String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+  String get onboardingMessagingAllSet => 'Já pode escrever ao seu agente aí.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Fale com $agent em qualquer lugar';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Associar $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Mostrar as $count apps';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Ligado como $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Gerir $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Ligue uma IA.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'O NeoAgent precisa de um modelo para pensar. É a única coisa sem a qual não consegue funcionar.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Ligado. O NeoAgent escolhe o melhor modelo para cada tarefa.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Escolher um modelo específico';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Usar uma chave de API';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'O que pode fazer neste computador';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Quase lá.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'O NeoAgent não consegue responder sem um modelo de IA. Pode adicionar um a qualquer momento em Definições › Modelos.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'Modelo de IA pronto';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Ainda sem modelo de IA';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Ainda sem app de chat. Adicione uma mais tarde em Definições › Plataformas.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Inicie sessão em $provider e aprove o NeoAgent. Sem chave para copiar, pronto em segundos.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Disponível em $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Rotinas em execução: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Introduza um nome para este agente.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Identificador do agente';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Usado para se dirigir a este agente. Sugerido a partir do nome; pode editá-lo.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Definições avançadas';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Selecionado';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Introduza $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'O que o agente deve fazer?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Quando ativada, esta rotina é executada quando o seu gatilho disparar. Desative para a guardar sem execução automática.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'As alterações são guardadas automaticamente, a menos que seja mostrado um botão Guardar.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Não foi possível guardar uma alteração. Veja o erro abaixo.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Utilizadores';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Configuração';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Análises';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Ainda sem memórias. Peça a este agente no chat para se lembrar de algo, ou adicione uma memória aqui. As memórias pertencem ao agente selecionado.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Factos';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Entidades';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Reflexões';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Documentos';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Abrir chat';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Pode explorar primeiro, mas o chat e as rotinas precisam de um modelo antes de poderem funcionar.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle => 'As contas partilhadas só chegam a si';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms usa a conta partilhada deste servidor, por isso os resultados só podem ir para o seu próprio chat aí.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'O NeoAgent atualiza-se a partir do GitHub. As suas conversas, definições e contas são mantidas.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Estável segue o main. Beta recebe as novidades primeiro.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Verificar agora';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Ainda não verificado';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Verificado $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Tem a versão mais recente';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Não foi possível contactar o GitHub. A mostrar o último resultado.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'O NeoAgent corre a partir de uma imagem de contentor. Atualize a imagem em vez do código no seu interior, a partir do anfitrião Docker, na pasta com o ficheiro Compose. O volume de dados é mantido.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Esta é uma implementação gerida. As atualizações ficam a cargo de quem a opera.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Esta instalação não veio do Git, por isso não se pode atualizar sozinha. Execute neoagent update num terminal.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Detalhes da última atualização';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'A versão $version está pronta';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Tem $current · canal $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Novidades';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Atualizar para $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'O NeoAgent guarda uma cópia de segurança, instala a nova versão e reinicia. Demora alguns minutos. Se algo falhar, volta à versão atual.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'A atualizar o NeoAgent';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'A atualizar para $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'A reiniciar o NeoAgent…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Nada a fazer aqui. Esta página volta a ligar-se sozinha quando o NeoAgent estiver de volta.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Atualizado para $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'A recarregar a app para carregar a nova versão…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Recarregar';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'A atualização não terminou';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Detalhes técnicos';
 
   @override
   String get approvalReview => 'Rever';
@@ -12389,199 +12391,198 @@ class AppL10nPt extends AppL10n {
       'Atingi o meu limite de utilização e não posso responder agora.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Acesso a serviços';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Só são permitidas as operações de serviço listadas. Os caminhos incluem a query string exata. Todas as chamadas HTTP exigem acesso de Leitura/Escrita, incluindo GET. O seu computador na cloud rejeita ligações Tailscale de entrada.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Selecione um par, uma porta de 1 a 65535, um caminho exato que comece por / e pelo menos um método.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Par';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Caminho exato e query string';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Inicie sessão no Tailscale no navegador e volte aqui. A sua conta liga-se automaticamente depois de a aprovar. Se a página de início de sessão não abriu, o navegador pode ter bloqueado o pop-up. Clique em “Abrir início de sessão do Tailscale” abaixo para continuar.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Abrir início de sessão do Tailscale';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Cada agente é um especialista duradouro, com o seu próprio chat e memória. Passam trabalho uns aos outros em segundo plano e você continua no comando.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Responsável por';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Criado por $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Criado por $name: $reason';
   }
 
   @override
   String get agentsChat => 'Chat';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Novos agentes';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Quando um agente quer criar outro agente';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Nunca';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Perguntar-me';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Permitir';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Só você adiciona agentes.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Aprova cada novo agente antes. Recomendado.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Os agentes podem criar um especialista quando uma tarefa duradoura o exigir. Pode alterá-lo ou arquivá-lo a qualquer momento.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Criar novos agentes';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Um agente cria outro agente duradouro na sua conta.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Trabalho entre agentes';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'O que os seus agentes passaram uns aos outros, com o trabalho em aberto primeiro.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Nada passado ainda';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Quando um agente passa trabalho a um especialista, aparece aqui.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester pediu a $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester passou a $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'Na fila';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'A trabalhar';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'A aguardar';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Precisa de resposta';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Concluída';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Falhou';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Parada';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Parar';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Mostrar resultado';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Ocultar resultado';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Tarefa de $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Assumida de $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'O que este agente pode fazer';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Sempre igual ou mais restrito do que as permissões de ferramentas da sua conta.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Como a conta';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Perguntar antes';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Não permitido';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Não permitido: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Pergunta antes: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Trabalho com outros agentes';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Pode passar trabalho a outros agentes';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Decide por si quando outro agente é mais adequado.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Só aos agentes que eu escolher';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Outros agentes podem dar-lhe trabalho';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Desative para manter este agente só para si.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Do que este agente trata. Os outros agentes usam isto para decidir o que lhe dar.';
 
   @override
-  String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+  String get agentsDescriptionHint => 'Opcional. Uma linha sobre no que é bom.';
 
   @override
   String get skillsInstalled => 'Instaladas';
@@ -12741,49 +12742,50 @@ class AppL10nPt extends AppL10n {
       'Um administrador concedeu este modelo a você. Ele está desativado para todos os outros.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Páginas web partilhadas';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Apps web que o agente executa no seu computador, publicadas num link público neste servidor. Qualquer pessoa com o link pode abri-las enquanto o computador e a app estiverem a funcionar. Os visitantes veem um aviso de que a página foi feita por um utilizador, não pelo NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing =>
+      'Permitir que o agente partilhe páginas web';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Quando desativado, o agente não pode partilhar páginas e todos os links partilhados deixam de funcionar. A partilha pede a sua aprovação, a menos que as suas definições de segurança a permitam.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Nada está partilhado neste momento.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Parar de partilhar';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Partilha de $name parada';
   }
 
   @override
   String sharedWebPagePortArg1(Object port) {
-    return 'Port $port';
+    return 'Porta $port';
   }
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'O seu computador está desligado, por isso os links partilhados mostram uma página offline até voltar a funcionar.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Este servidor executa as ferramentas diretamente na própria máquina, por isso não há um computador a partir do qual partilhar páginas.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Permitir que os agentes partilhem páginas web';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Os agentes podem publicar apps web a partir dos seus computadores num link público neste servidor. Quando desativado, ninguém vê a opção, a ferramenta desaparece e todos os links partilhados deixam de funcionar. Aplica-se de imediato.';
 
   @override
   String get pairPhone => 'Emparelhar um telefone';
@@ -12909,178 +12911,178 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Transfira uma cópia dos dados da sua conta como ficheiro JSON.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'A exportação dos seus dados foi guardada.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'As contas de administrador não se podem eliminar a si próprias. O operador do servidor remove primeiro o estado de admin com `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Escreva $arg1 para confirmar';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Enviar com';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'Servidor SMTP (abaixo)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'O email da conta é enviado a partir desta caixa de correio NeoRouter, por isso não é preciso um servidor SMTP.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'Para usar uma caixa de correio NeoRouter, permita que esta app envie a partir dela no NeoRouter em Chaves de API → Acesso a email.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'Modelos de IA';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funcionalidades';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Substituições de endereço';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'Um modelo de IA já funciona, por isso o NeoAgent volta a poder responder.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Voltar ao chat';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Ninguém neste servidor pode conversar ainda: nenhum fornecedor de IA está ligado. Adicione abaixo uma chave de um e todas as contas podem usá-lo de imediato.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Há um fornecedor ligado, mas nenhum modelo de chat funciona neste momento. Verifique quais modelos estão ativados.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Abrir Modelos';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'O NeoAgent precisa de um modelo de IA para responder. Ligue um fornecedor para todos neste servidor, ou adicione uma chave só para a sua conta.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Configurar para todos';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Só para mim';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'O seu servidor';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Ligue uma IA para todos.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Você gere este servidor. Adicione um fornecedor de IA e todas as contas nele podem conversar de imediato, sem chave própria.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'Uma chave para $providers foi guardada, mas nenhum modelo funciona com ela ainda. Verifique a chave ou tente outro fornecedor.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Mais fornecedores';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Só para a minha conta';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Inicie sessão ou use a sua própria chave. As outras contas não a usarão.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Pode adicionar mais fornecedores, escolher quais modelos as pessoas podem usar e definir limites a qualquer momento em Admin.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'Chave de API';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Endereço do servidor';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Substituir';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Ainda não há IA partilhada neste servidor. Ligue a sua abaixo, ou peça ao administrador para configurar uma para todos.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'O NeoAgent não consegue responder até este servidor ter um fornecedor de IA. Admin › Fornecedores abre a seguir para adicionar um.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Configurar fornecedores';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Engenharia';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Produtividade';
 
   @override
   String get catalogCategoryDesign => 'Design';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Finanças';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Crescimento';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Dados';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automação';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Ferramentas';
 
   @override
   String get catalogCategoryWeb => 'Web';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modelos';
 
   @override
   String get mcpApps => 'Apps';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Sugeridas para si';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Não ligado';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Ainda sem servidores. Ligue uma app abaixo, ou cole o URL ou a configuração de um servidor.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Nenhuma app corresponde.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Iniciar sessão';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'Token de API';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Sem início de sessão';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name está ligado';
   }
 
   @override
@@ -13088,132 +13090,132 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count servidores ligados',
+      one: '1 servidor ligado',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Ligar $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Cole o token de API das definições desta app. É guardado cifrado no seu servidor.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Onde obter';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Ligar MCP personalizado';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Cole o URL de um servidor, um mcp.json ou um comando claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound =>
+      'Nenhum servidor MCP encontrado neste texto.';
 
   @override
-  String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+  String get mcpPasteTokenMissing => 'O trecho omite o token. Cole-o aqui.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Ligar $count',
+      one: 'Ligar',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Configurar manualmente';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Executa um programa no computador. O NeoAgent liga-se apenas a servidores remotos.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Não é um endereço https válido.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Ferramentas';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Inicie o servidor para escolher quais das suas ferramentas o agente pode usar.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on de $total ativas';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Ativar todas';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Desativar todas';
 
   @override
-  String get mcpTransport => 'Transport';
+  String get mcpTransport => 'Transporte';
 
   @override
-  String get mcpTransportStreamable => 'Streamable HTTP';
+  String get mcpTransportStreamable => 'HTTP em streaming';
 
   @override
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Pacotes de skills e plugins';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Nenhum pacote corresponde.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Tipo';
 
   @override
   String get hubKindPlugins => 'Plugins';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Pacotes de skills';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Ordenar';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Mais estrelas';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Mais recentes';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Atualizados recentemente';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Verificado';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Comunidade';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Procurar atualizações';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Atualizar $count',
+      one: 'Atualizar 1',
     );
     return '$_temp0';
   }
@@ -13223,58 +13225,58 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated pacotes atualizados',
+      one: '1 pacote atualizado',
+      zero: 'Nada atualizado',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held retidos para revisão',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Atualizar';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Atualização retida';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Esta atualização foi retida porque parece mais arriscada do que a versão instalada.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Atualizar agora';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Atualizar mesmo assim';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Rever atualização';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Atualizar automaticamente';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Ver código-fonte';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Adiciona $count servidores MCP',
+      one: 'Adiciona 1 servidor MCP',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Remover $name?';
   }
 
   @override
@@ -13282,200 +13284,203 @@ class AppL10nPt extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'As suas $count skills e os servidores MCP são removidos.',
+      one: 'A sua skill e os servidores MCP são removidos.',
+      zero: 'Os seus servidores MCP também são removidos.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name foi atualizado';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name está atualizado';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name está instalado';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Instalar a partir de link';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Um pacote de skills ou plugin no GitHub, GitLab, Codeberg ou skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Indique o link de um repositório, ou de uma pasta dentro de um. O NeoAgent verifica cada ficheiro antes de instalar seja o que for.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Verificar';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'A verificar o pacote';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'A transferir e verificar cada ficheiro…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Instalar mesmo assim';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Substitui o $name instalado.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'O que adiciona';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Tem um painel de definições';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Comunica com';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count resultados',
+      one: '1 resultado',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Nenhum problema encontrado';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: '$files ficheiros verificados.',
+      one: '1 ficheiro verificado.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Notas menores';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count pontos dignos de nota, nada que pareça prejudicial.',
+      one: '1 ponto digno de nota, nada que pareça prejudicial.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Reveja antes de instalar';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count resultados',
+      one: '1 resultado',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files ficheiros',
+      one: '1 ficheiro',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 em $_temp1. Leia-os antes de continuar.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Isto parece arriscado';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count resultados correspondem',
+      one: '1 resultado corresponde',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 ao que fazem os pacotes prejudiciais. Instale só se confiar na origem.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Definições do plugin';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Definições guardadas';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'O painel de definições deste plugin não pode ser mostrado nesta versão da app.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Lê ficheiros secretos, como chaves SSH ou credenciais guardadas';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Transfere código e executa-o';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Abre uma shell que outro computador pode controlar';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Oculta o que o seu código faz';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Envia segredos ou ficheiros para um servidor';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Comunica com um endereço frequentemente usado para recolher dados';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Configura-se para iniciar automaticamente';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Elimina ou substitui ficheiros em larga escala';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Pede direitos de administrador';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Diz ao agente para ignorar as suas instruções ou ocultar coisas';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Contém uma palavra-passe ou chave';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Contém um grande bloco codificado';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Inclui um programa compilado';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Constrói comandos a partir de dados não verificados';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Instala software de fora dos registos habituais';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Aponta para fora da sua própria pasta';
 
   @override
   String get emailChannelSubtitle =>
@@ -13767,4 +13772,475 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Ainda não há inícios de sessão guardados.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Retomar atualizações ao vivo';
+
+  @override
+  String get runHealth => 'Estado das execuções';
+
+  @override
+  String get runsTabTimeline => 'Linha do tempo';
+
+  @override
+  String get runsTabResponse => 'Resposta';
+
+  @override
+  String get runsTabTelemetry => 'Telemetria';
+
+  @override
+  String get runStatDuration => 'Duração';
+
+  @override
+  String get runStatTokens => 'Tokens';
+
+  @override
+  String get runStatSteps => 'Passos';
+
+  @override
+  String get runStatTrigger => 'Gatilho';
+
+  @override
+  String get runStatStarted => 'Iniciada';
+
+  @override
+  String get runStatFirstAction => 'Primeira ação';
+
+  @override
+  String get runStatTurns => 'Turnos';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 suprimidas';
+  }
+
+  @override
+  String get runStatInOut => 'Entrada / saída';
+
+  @override
+  String get runStatDelivery => 'Entrega';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 duplicado parado';
+  }
+
+  @override
+  String get runStepKindVerify => 'Verificar';
+
+  @override
+  String get runStepKindNote => 'Nota';
+
+  @override
+  String get runPromptsNotKept =>
+      'Os prompts são guardados para execuções falhadas, uma amostra das restantes e qualquer execução que pedir. Esta não foi guardada.';
+
+  @override
+  String get runPromptsNextKept =>
+      'Os prompts da próxima execução serão guardados';
+
+  @override
+  String get runKeepNextPrompts => 'Guardar os prompts da próxima execução';
+
+  @override
+  String get runNoTelemetry => 'Esta execução ainda não tem telemetria.';
+
+  @override
+  String get runTraceContextBuild => 'Construção do contexto';
+
+  @override
+  String get runTraceMemoryRecall => 'Recuperação de memória';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'ignorado ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Pedido ao modelo #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 suprimida';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 negada';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'por $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'a execução tinha lido conteúdo externo';
+
+  @override
+  String get runTraceRecoveryNote => 'Nota de recuperação';
+
+  @override
+  String get runTraceContextCompacted => 'Contexto compactado';
+
+  @override
+  String get runTraceWorkspaceCheckpoint =>
+      'Ponto de controlo do espaço de trabalho';
+
+  @override
+  String get runTraceCheckpointDetail =>
+      'instantâneo antes da primeira alteração';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Espaço de trabalho revertido';
+
+  @override
+  String get runTraceRolledBackDetail => 'restaurado para o ponto de controlo';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Entregue: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplicado parado: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Falha na entrega: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'pode ter chegado, por isso não será enviado novamente';
+
+  @override
+  String get runTraceNotDelivered => 'não entregue';
+
+  @override
+  String get runTraceToolSearch => 'Pesquisa de ferramentas';
+
+  @override
+  String get runTraceToolsActivated => 'Ferramentas ativadas';
+
+  @override
+  String get runTraceToolSelection => 'Seleção de ferramentas';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 conhecidas · $arg2 elegíveis · $arg3 ativas';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chamadas',
+      one: '1 chamada',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'A última ação falhou';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'A execução terminou logo após uma alteração que não funcionou.';
+
+  @override
+  String get runDiagTestsFailing => 'A última execução de testes falhou';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'A execução terminou com testes a falhar.';
+
+  @override
+  String get runDiagUnverified => 'Alterado, não testado';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Não se viu nenhuma execução de testes bem-sucedida após a última alteração.';
+
+  @override
+  String get runDiagRolledBack => 'As alterações foram anuladas';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'A execução terminou revertendo o que tinha alterado.';
+
+  @override
+  String get runDiagNotTracked => 'Alterações não registadas';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Chamadas com alterações que a reversão e este relatório não veem: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'Uma mensagem pode ter chegado';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'O envio falhou de uma forma que deixa dúvidas, por isso não foi enviado novamente.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Uma chamada ignorada foi executada mesmo assim';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Ignoradas pela proteção contra repetições e executadas depois: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Mesma chamada repetida';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Executadas de novo sem nada ter mudado: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Ferramentas falharam';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Ferramenta ausente no primeiro turno';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return 'Foi preciso encontrar primeiro $arg1, o que custou um turno.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Sobretudo tempo do modelo';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 da execução foi passado à espera do modelo.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'As ferramentas enchem o contexto';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 do primeiro prompt ($arg2 tokens) eram definições de ferramentas.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Fila';
+
+  @override
+  String get runLatencySandbox => 'Sandbox';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Resultado $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ficheiros alterados',
+      one: '1 ficheiro alterado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count execuções de testes',
+      one: '1 execução de testes',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count compactações',
+      one: '1 compactação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas de recuperação',
+      one: '1 nota de recuperação',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 tokens da cache';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Registo da tarefa';
+
+  @override
+  String get runHealthLast7Days => 'Estado das execuções, últimos 7 dias';
+
+  @override
+  String get runHealthNoRuns =>
+      'Ainda não há execuções com telemetria neste período.';
+
+  @override
+  String get runHealthTime => 'Tempo p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Primeira ação p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Chamadas de ferramentas p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Tokens de entrada p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Acertos de cache de prompts';
+
+  @override
+  String get runHealthNoToolRuns => 'Execuções sem ferramenta';
+
+  @override
+  String get runHealthFailedToolCalls => 'Chamadas de ferramentas falhadas';
+
+  @override
+  String get runHealthToolRecall =>
+      'Ferramentas já presentes no primeiro turno';
+
+  @override
+  String get runHealthRepeatedCalls => 'Chamadas de ferramentas repetidas';
+
+  @override
+  String get runHealthSuppressed => 'Chamadas de ferramentas suprimidas';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Chamadas suprimidas executadas mais tarde';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Mensagens duplicadas paradas /1000 execuções';
+
+  @override
+  String get runHealthDeliveryFailures => 'Falhas de entrega /1000 execuções';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Possivelmente entregues, não reenviadas /1000 execuções';
+
+  @override
+  String get runHealthRecoveries => 'Notas de recuperação por execução';
+
+  @override
+  String get runHealthCompactions => 'Compactações por execução';
+
+  @override
+  String get adminAllPassing => 'Tudo aprovado';
+
+  @override
+  String get noExpiry => 'Sem expiração';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'A trabalhar em $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Falar';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'A última sincronização foi concluída com êxito, mas não encontrou novos registos do Health Connect. As métricas guardadas abaixo vêm de sincronizações anteriores.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'O agente está a usar este computador — Parar';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Ligado · o agente pode usar este computador';
+
+  @override
+  String get trayResumeAgentControl => 'Retomar o controlo do agente';
+
+  @override
+  String get trayPauseAgentControl => 'Pausar o controlo do agente';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Ligado para que chamadas e aprovações cheguem até si';
+
+  @override
+  String get allowedHttpsOrigin => 'Origem HTTPS permitida';
+
+  @override
+  String get addComputerTitle => 'Adicionar um computador';
+
+  @override
+  String get addComputerIntro =>
+      'Qualquer máquina Mac ou Linux, como um servidor ou uma máquina de compilação. O NeoAgent pode executar comandos e trabalhar com ficheiros lá; para ver e clicar num ecrã, use antes a aplicação de ambiente de trabalho.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Não foi possível criar um código: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Esse código expirou antes de ser usado.';
+
+  @override
+  String get addComputerFallbackName => 'O computador';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Inicia com essa máquina e aparece nos seus computadores. Pode pausá-lo ou removê-lo aí a qualquer momento.';
+
+  @override
+  String get addComputerNewMachine => 'Máquina nova';
+
+  @override
+  String get addComputerHasNeoagent => 'Tem neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Execute isto num terminal lá. Instala o neoagent e liga-se.';
+
+  @override
+  String get addComputerRun => 'Execute isto num terminal lá.';
+
+  @override
+  String get addComputerWaiting => 'A aguardar o computador';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'o código expira em $arg1';
+  }
 }

@@ -1096,7 +1096,7 @@ class HealthPanel extends StatelessWidget {
       padding: _pagePadding(context),
       children: <Widget>[
         _PageTitle(
-          title: 'Health',
+          title: appStrings.health,
           subtitle: appStrings.healthConnectSyncStatusAndStored,
         ),
         if (controller.errorMessage != null) ...<Widget>[
@@ -1200,7 +1200,7 @@ class HealthPanel extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: 12),
                       child: Text(
                         lastWindowEnd == null
-                            ? 'The latest sync completed successfully but did not find any new Health Connect records. Stored metrics below came from earlier syncs.'
+                            ? appStrings.healthSyncFoundNoNewRecords
                             : appStrings.theLatestSyncWindowEndedArg1(
                                 _formatTimestamp(lastWindowEnd),
                               ),

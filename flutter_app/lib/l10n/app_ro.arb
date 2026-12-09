@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Păstrați NeoAgent să ruleze?",
   "keepRunning": "Continuă să alergi",
   "keepTaskRunning": "Continuați să ruleze sarcina",
+  "saveForNextTime": "Salvează pentru data viitoare",
+  "resumeTask": "Reia sarcina",
   "keepTheVaultAvailable": "Păstrați seiful disponibil",
   "keepThisLauncherUpToDate": "Țineți acest lansator la zi.",
   "keepThisPanelOpenUntilThe": "Țineți acest panou deschis până când platforma confirmă conexiunea.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nu este necesar",
   "notNeededEnough": "Nu este suficient",
   "notNow": "Nu acum",
+  "dontAskAgain": "Nu mai întreba",
   "notNow2": "Nu acum",
   "notSet": "Nu setat",
   "notSetUp": "Nu este configurat",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Evenimente de acum 30 de zile până peste 90 de zile",
   "phoneSyncContacts": "Contacte",
   "phoneSyncContactsHint": "Nume, adrese de e-mail și numere de telefon",
+  "phoneAlarmTrigger": "Alarma telefonului",
+  "phoneAlarmTriggerHint": "Rulează când se apropie următoarea alarmă Android partajată, cu o marjă de aproximativ un minut. Modificările ajung la server când telefonul se sincronizează.",
   "phoneSyncOtherAgent": "Acest telefon partajează cu alt agent. Partajarea aici îl mută la acest agent.",
   "phoneSyncDenied": "NeoAgent nu are încă acces. Permite-l în Setări, apoi revino.",
   "openPhoneSettings": "Deschide Setările",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Niciun furnizor de voce live nu este configurat. Adaugă o cheie OpenAI sau Google AI ori conectează un NeoRouter din Modele → Adu-ți propria cheie.",
   "voiceSttAutoNeoRouter": "Automat (NeoRouter alege modelul)",
   "voiceNotOffered": "Nu mai este oferit, alege altul",
+  "agentImport": "Adu un alt agent",
+  "agentImportDescription": "Copiază OpenClaw sau Hermes Agent de pe calculatorul serverului (~/.openclaw și ~/.hermes) în contul tău. Nimic nu este șters acolo, iar importul repetat nu duplică nimic.",
+  "agentImportNoneFound": "Nu s-a găsit niciun OpenClaw sau Hermes Agent în ~/.openclaw sau ~/.hermes pe calculatorul serverului.",
+  "agentImportWhatComes": "Ce se aduce",
+  "agentImportAgentsAlways": "Agenții și personalitatea lor se aduc mereu; restul se atașează de ei.",
+  "agentImportPartKeys": "Chei și furnizori de IA",
+  "agentImportPartMemories": "Amintiri și notițe",
+  "agentImportPartSkills": "Skilluri",
+  "agentImportPartModel": "Modelul implicit",
+  "agentImportPartTasks": "Rutine",
+  "agentImportPartMcp": "Servere MCP",
+  "agentImportPartChannels": "Aplicații de chat",
+  "agentImportCountAgents": "{count, plural, =1{1 agent} few{{count} agenți} other{{count} de agenți}}",
+  "agentImportCountKeys": "{count, plural, =1{1 conexiune} few{{count} conexiuni} other{{count} de conexiuni}}",
+  "agentImportCountMemories": "{count, plural, =1{1 amintire} few{{count} amintiri} other{{count} de amintiri}}",
+  "agentImportCountDays": "{count, plural, =1{1 zi de notițe} few{{count} zile de notițe} other{{count} de zile de notițe}}",
+  "agentImportCountSkills": "{count, plural, =1{1 skill} few{{count} skilluri} other{{count} de skilluri}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutină} few{{count} rutine} other{{count} de rutine}}",
+  "agentImportCountMcp": "{count, plural, =1{1 server MCP} few{{count} servere MCP} other{{count} de servere MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 element necesită ajutor după aceea} few{{count} elemente necesită ajutor după aceea} other{{count} de elemente necesită ajutor după aceea}}",
+  "agentImportFinish": "Lasă NeoAgent să termine mutarea",
+  "agentImportFinishHint": "După repornire, agentul tău adaptează skillurile importate la propriile unelte și reconstruiește ce a lăsat importatorul. Necesită o IA conectată.",
+  "agentImportRun": "Adu-le",
+  "agentImportRunning": "Se aduc…",
+  "agentImportMovedIn": "Adus",
+  "agentImportAlreadyMovedIn": "Totul era deja în NeoAgent.",
+  "agentImportAlreadyThere": "{count} deja în NeoAgent, lăsate neschimbate",
+  "agentImportNeedsHand": "Necesită ajutor",
+  "agentImportMore": "…și încă {count} în raport.",
+  "agentImportReport": "Raport complet: {path}",
+  "agentImportFinishQueued": "„{name}” a fost pus în coadă. Pornește la două minute după repornirea NeoAgent și vei primi un mesaj când se termină.",
+  "agentImportRestartNeeded": "Repornește NeoAgent pentru a încărca tot ce a fost adus.",
+  "agentImportRestarted": "NeoAgent a repornit și a încărcat totul.",
+  "adminTabMessaging": "Mesagerie",
+  "auditMessagingConfigured": "{actor} a modificat contul {platform} partajat",
+  "auditMessagingRemoved": "{actor} a eliminat contul {platform} partajat",
+  "auditMessagingLinked": "{subject} s-a asociat cu contul {platform} partajat",
+  "auditMessagingUnlinked": "{subject} s-a disociat de contul {platform} partajat",
+  "auditMessagingConflict": "{subject} a încercat să asocieze o identitate {platform} deja asociată altcuiva",
+  "sharedAccountsTitle": "Conturi partajate",
+  "sharedAccountsIntro": "Un singur bot sau număr pentru toți cei de pe acest server. Fiecare se asociază din Setări › Platforme. Sari peste dacă ești singurul care folosește acest server.",
+  "sharedAccountTelegramPitch": "Un singur bot cu care se poate asocia oricine de pe acest server",
+  "sharedAccountWhatsappPitch": "Un singur număr la care poate scrie oricine de pe acest server",
+  "sharedAccountStatusLive": "Activ",
+  "sharedAccountStatusStarting": "Se conectează",
+  "sharedAccountStatusFailed": "Necesită atenție",
+  "sharedAccountStatusOff": "Oprit",
+  "sharedAccountStatusNotSetUp": "Neconfigurat",
+  "sharedAccountTelegramStepBot": "Creează un bot cu @BotFather și copiază tokenul.",
+  "sharedAccountTelegramStepToken": "Lipește tokenul aici.",
+  "sharedAccountBotToken": "Tokenul botului",
+  "sharedAccountTokenMissing": "Lipește mai întâi tokenul botului.",
+  "sharedAccountShowToken": "Arată tokenul",
+  "sharedAccountHideToken": "Ascunde tokenul",
+  "sharedAccountConnect": "Conectează",
+  "sharedAccountTurnOn": "Pornește",
+  "sharedAccountTurnOff": "Oprește",
+  "sharedAccountReconnect": "Reconectează",
+  "sharedAccountReplaceToken": "Înlocuiește tokenul",
+  "sharedAccountRemove": "Elimină",
+  "sharedAccountMore": "Mai multe",
+  "sharedAccountRetry": "Încearcă din nou",
+  "sharedAccountShowQr": "Arată codul QR",
+  "sharedAccountWhatsappWarning": "Folosește un număr de care te poți lipsi. WhatsApp poate bloca numerele automatizate, iar toți cei de pe acest cont și-ar pierde accesul.",
+  "sharedAccountScanStepOpen": "Deschide WhatsApp pe telefonul cu numărul partajat.",
+  "sharedAccountScanStepDevices": "Mergi la Dispozitive conectate și atinge Conectează un dispozitiv.",
+  "sharedAccountScanStepPoint": "Îndreaptă camera spre acest cod.",
+  "sharedAccountTelegramFailed": "Telegram a respins acest token. Copiază-l din nou de la @BotFather și lipește-l mai jos.",
+  "sharedAccountWhatsappFailed": "WhatsApp a încheiat această sesiune, deci persoanele asociate nu o pot folosi. Scanează un cod nou ca s-o repui în funcțiune.",
+  "sharedAccountAvailable": "Oferă utilizatorilor",
+  "sharedAccountAvailableHint": "Dezactivat, ascunde acest cont și îl oprește să răspundă cuiva. Asocierile sunt păstrate.",
+  "sharedAccountAllowPersonal": "Permite conturi personale",
+  "sharedAccountAllowPersonalHint": "Dezactivat, împiedică oamenii să-și conecteze aici propriul cont. Conexiunile existente și administratorii nu sunt afectați.",
+  "adminMessagingSearchKeywords": "partajat instanță telegram whatsapp bot număr asociere utilizatori",
+  "sharedMessagingBadge": "Cont partajat",
+  "sharedMessagingUseShared": "Folosește contul partajat",
+  "sharedMessagingUseOwn": "Folosește propriul cont",
+  "sharedMessagingUseOwnHint": "Conectează-ți propriul bot sau număr și gestionează-l singur.",
+  "sharedMessagingNewCode": "Obține un cod nou",
+  "sharedMessagingCopyCode": "Copiază codul",
+  "sharedMessagingCopied": "Copiat",
+  "sharedMessagingScanHint": "Scanează cu telefonul pentru a deschide conversația acolo",
+  "sharedMessagingCodeNote": "Tratează acest cod ca pe o parolă: cine îl trimite poate folosi agentul tău.",
+  "sharedMessagingCodeExpired": "Acest cod a expirat.",
+  "sharedMessagingWaiting": "Se așteaptă mesajul tău…",
+  "sharedMessagingLinkedHint": "Scrie oricând în acea conversație pentru a ajunge la acest agent.",
+  "sharedMessagingDone": "Gata",
+  "sharedMessagingIdentityTaken": "Acest cont este deja asociat altcuiva de pe acest server. Acea persoană trebuie să-l deconecteze mai întâi.",
+  "sharedAccountRemoveTitle": "Elimini contul {label} partajat?",
+  "sharedAccountRemoveBody": "{count} persoane asociate își vor pierde accesul până se reconectează.",
+  "sharedAccountRemoved": "Contul {label} partajat a fost eliminat.",
+  "sharedAccountLinkedCount": "{count} asociate",
+  "sharedMessagingTitle": "Conectează {platform}",
+  "sharedMessagingMovesLink": "Contul tău {platform} este asociat unui alt agent. Asocierea aici îl mută la acesta.",
+  "sharedMessagingOpenAndSend": "Deschide {platform} pe contul pe care vrei să-l folosești și trimite acest cod. Se completează singur.",
+  "sharedMessagingSendCode": "Trimite acest cod către {account} din contul pe care vrei să-l folosești.",
+  "sharedMessagingOpenApp": "Deschide {platform}",
+  "sharedMessagingLinked": "{platform} asociat ca {identity}",
+  "messagingHubSubtitle": "Asociază aplicația de chat pe care o folosești deja, apoi scrie-i agentului tău ca oricui.",
+  "messagingHubOfferTagline": "Nimic de configurat. Conversațiile rămân ale tale, iar doar tu ajungi la agentul tău.",
+  "messagingHubAdvanced": "Avansat",
+  "messagingHubYourApps": "Aplicațiile tale",
+  "messagingHubAddApp": "Adaugă o aplicație",
+  "messagingHubShowFewer": "Arată mai puține",
+  "messagingHubConnected": "Conectat",
+  "messagingHubConnecting": "Se conectează…",
+  "messagingHubNotRunning": "Oprit",
+  "messagingHubDisabled": "Indisponibil pe acest server",
+  "messagingHubReconnect": "Reconectează",
+  "messagingHubDisconnect": "Deconectează",
+  "messagingHubMoreSettings": "Mai multe setări",
+  "messagingHubMoreSettingsHint": "Conversații de grup și activitate recentă",
+  "onboardingMessagingTitle": "Scrie-i agentului de oriunde.",
+  "onboardingMessagingDescription": "Conectează o aplicație de chat pentru a ajunge la agent și în afara NeoAgent. Configurarea depinde de aplicație; o poți face și mai târziu.",
+  "onboardingMessagingOtherApps": "Alte aplicații",
+  "onboardingMessagingAllSet": "Acum îi poți scrie agentului acolo.",
+  "messagingHubTitle": "Ajunge la {agent} oriunde",
+  "messagingHubLink": "Asociază {platform}",
+  "messagingHubShowAll": "Arată toate cele {count} aplicații",
+  "messagingHubConnectedAs": "Conectat ca {identity}",
+  "messagingHubManage": "Gestionează {platform}",
+  "onboardingModelTitle": "Conectează o IA.",
+  "onboardingModelNeededDescription": "NeoAgent are nevoie de un model pentru a gândi. Este singurul lucru fără de care nu poate funcționa.",
+  "onboardingModelReady": "Conectat. NeoAgent alege cel mai bun model pentru fiecare sarcină.",
+  "onboardingModelChoose": "Alege un anumit model",
+  "onboardingModelUseKey": "Folosește o cheie API",
+  "onboardingComputerPermissions": "Ce are voie să facă pe acest calculator",
+  "onboardingAlmostTitle": "Aproape gata.",
+  "onboardingAlmostDescription": "NeoAgent nu poate răspunde până nu are un model de IA. Poți adăuga unul oricând în Setări › Modele.",
+  "onboardingRecapModel": "Model de IA pregătit",
+  "onboardingRecapNoModel": "Încă niciun model de IA",
+  "onboardingRecapNoMessaging": "Încă nicio aplicație de chat. Adaugă una mai târziu în Setări › Platforme.",
+  "onboardingModelSignInHint": "Autentifică-te la {provider} și aprobă NeoAgent. Fără cheie de copiat, gata în câteva secunde.",
+  "onboardingRecapMessaging": "Disponibil pe {apps}",
+  "onboardingRecapRoutines": "Rutine în execuție: {count}",
+  "agentNameRequired": "Introdu un nume pentru acest agent.",
+  "agentIdentifier": "Identificatorul agentului",
+  "agentIdentifierHint": "Folosit pentru a te adresa acestui agent. Sugerat din nume; îl poți edita.",
+  "uxAdvancedSettings": "Setări avansate",
+  "uxSelected": "Selectat",
+  "uxFieldRequired": "Introdu {field}.",
+  "uxTaskInstructions": "Ce ar trebui să facă agentul?",
+  "uxTaskEnabledHint": "Când este activată, această rutină rulează la declanșarea ei. Dezactivează pentru a o salva fără rulare automată.",
+  "uxSettingsSaveHint": "Modificările se salvează automat, cu excepția cazului în care apare un buton Salvează.",
+  "uxSettingsSaveFailed": "O modificare nu a putut fi salvată. Verifică eroarea de mai jos.",
+  "uxAdminUsers": "Utilizatori",
+  "uxAdminConfiguration": "Configurare",
+  "uxAdminAnalytics": "Analize",
+  "uxMemoryEmptyHint": "Încă nicio amintire. Cere-i acestui agent în chat să rețină ceva sau adaugă aici o amintire. Amintirile aparțin agentului selectat.",
+  "uxMemoryFacts": "Fapte",
+  "uxMemoryEntities": "Entități",
+  "uxMemoryReflections": "Reflecții",
+  "uxMemoryDocuments": "Documente",
+  "uxOpenChat": "Deschide chatul",
+  "uxModelSkipHint": "Poți explora mai întâi, dar chatul și rutinele au nevoie de un model ca să ruleze.",
+  "taskDeliverySharedTitle": "Conturile partajate ajung doar la tine",
+  "taskDeliverySharedDetail": "{platforms} folosește contul partajat al acestui server, așa că rezultatele pot merge doar în propriul tău chat de acolo.",
+  "adminUpdatesHint": "NeoAgent se actualizează singur de pe GitHub. Conversațiile, setările și conturile tale sunt păstrate.",
+  "adminUpdateChannelHint": "Stable urmărește main. Beta primește primul funcțiile noi.",
+  "adminUpdateCheckNow": "Verifică acum",
+  "adminUpdateNeverChecked": "Încă neverificat",
+  "adminUpdateCheckedAgo": "Verificat {time}",
+  "adminUpdateUpToDate": "Ai cea mai recentă versiune",
+  "adminUpdateCheckFailed": "Nu s-a putut contacta GitHub. Se afișează ultimul rezultat.",
+  "adminUpdateContainerHint": "NeoAgent rulează dintr-o imagine de container. Actualizează imaginea, nu codul din ea, de pe gazda Docker, în folderul cu fișierul Compose. Volumul de date este păstrat.",
+  "adminUpdateManagedHint": "Aceasta este o instalare gestionată. Actualizările sunt făcute de cine o administrează.",
+  "adminUpdateNotGitHint": "Această instalare nu provine din Git, deci nu se poate actualiza singură. Rulează neoagent update într-un terminal.",
+  "adminUpdateDetails": "Detalii despre ultima actualizare",
+  "adminUpdateReadyTitle": "Versiunea {version} este gata",
+  "adminUpdateReadySubtitle": "Ai {current} · canalul {channel}",
+  "adminUpdateWhatsNew": "Noutăți",
+  "adminUpdateConfirmTitle": "Actualizezi la {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent salvează o copie de siguranță, instalează noua versiune și repornește. Durează câteva minute. Dacă ceva eșuează, revine la versiunea curentă.",
+  "adminUpdatingTitle": "Se actualizează NeoAgent",
+  "adminUpdatingToTitle": "Se actualizează la {version}",
+  "adminUpdateReconnecting": "Se repornește NeoAgent…",
+  "adminUpdateHandsOff": "Nu ai nimic de făcut aici. Pagina se reconectează singură când NeoAgent revine.",
+  "adminUpdateDoneTitle": "Actualizat la {version}",
+  "adminUpdateDoneReloading": "Se reîncarcă aplicația pentru a încărca noua versiune…",
+  "adminUpdateReload": "Reîncarcă",
+  "adminUpdateFailedTitle": "Actualizarea nu s-a încheiat",
+  "technicalDetails": "Detalii tehnice",
   "approvalReview": "Verifică",
   "approvalExpired": "Această cerere a expirat, așa că nu s-a rulat nimic.",
   "requestTookTooLong": "A durat prea mult și a fost oprit. Încearcă din nou.",
   "usageLimitReached": "Am atins limita de utilizare și nu pot răspunde acum.",
+  "tailscaleServiceAccess": "Acces la servicii",
+  "tailscaleServiceAccessHelp": "Sunt permise doar operațiunile de serviciu listate. Căile includ exact query string-ul. Toate apelurile HTTP necesită acces de citire/scriere, inclusiv GET. Calculatorul tău din cloud respinge conexiunile Tailscale de intrare.",
+  "tailscaleServiceValidation": "Selectează un peer, un port de la 1 la 65535, o cale exactă care începe cu / și cel puțin o metodă.",
+  "tailscalePeer": "Peer",
+  "tailscaleExactPath": "Calea exactă și query string-ul",
+  "tailscaleSignInBrowser": "Autentifică-te la Tailscale în browser, apoi revino aici. Contul se conectează automat după ce îl aprobi. Dacă pagina de autentificare nu s-a deschis, este posibil ca browserul să fi blocat fereastra pop-up. Apasă „Deschide autentificarea Tailscale” de mai jos pentru a continua.",
+  "tailscaleOpenSignIn": "Deschide autentificarea Tailscale",
+  "agentsPageIntro": "Fiecare agent este un specialist de durată, cu propriul chat și propria memorie. Își pasează lucrul între ei în fundal, iar tu rămâi la comandă.",
+  "agentsResponsibleFor": "Responsabil de",
+  "agentsSetUpBy": "Creat de {name}",
+  "agentsSetUpByWithReason": "Creat de {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Agenți noi",
+  "agentsCreationLabel": "Când un agent vrea să creeze alt agent",
+  "agentsCreationNever": "Niciodată",
+  "agentsCreationAsk": "Întreabă-mă",
+  "agentsCreationAllow": "Permite",
+  "agentsCreationNeverHint": "Doar tu adaugi agenți.",
+  "agentsCreationAskHint": "Aprobi mai întâi fiecare agent nou. Recomandat.",
+  "agentsCreationAllowHint": "Agenții pot crea un specialist când o sarcină de durată are nevoie de unul. Îl poți modifica sau arhiva oricând.",
+  "agentsCreationCategory": "Creează agenți noi",
+  "agentsCreationCategoryHint": "Un agent creează în contul tău un alt agent de durată.",
+  "agentTasksTitle": "Lucru între agenți",
+  "agentTasksDescription": "Ce și-au pasat agenții tăi între ei, cu lucrul deschis primul.",
+  "agentTasksEmpty": "Încă nimic predat",
+  "agentTasksEmptyHint": "Când un agent pasează lucru unui specialist, apare aici.",
+  "agentTaskAsked": "{requester} i-a cerut lui {owner}",
+  "agentTaskHandedOver": "{requester} i-a predat lui {owner}",
+  "agentTaskQueued": "În coadă",
+  "agentTaskWorking": "Se lucrează",
+  "agentTaskWaiting": "În așteptare",
+  "agentTaskNeedsAnswer": "Necesită un răspuns",
+  "agentTaskDone": "Terminat",
+  "agentTaskFailed": "Eșuat",
+  "agentTaskCancelled": "Oprit",
+  "agentTaskStop": "Oprește",
+  "agentTaskShowResult": "Arată rezultatul",
+  "agentTaskHideResult": "Ascunde rezultatul",
+  "agentTaskFrom": "Sarcină de la {name}",
+  "agentTaskTakenOverFrom": "Preluat de la {name}",
+  "agentsPermissionsTitle": "Ce are voie să facă acest agent",
+  "agentsPermissionsHint": "Mereu cel puțin la fel de strict ca permisiunile de unelte ale contului tău.",
+  "agentsPermissionAsAccount": "Ca în cont",
+  "agentsPermissionAskFirst": "Întreabă mai întâi",
+  "agentsPermissionNotAllowed": "Nepermis",
+  "agentsNotAllowedList": "Nepermis: {list}",
+  "agentsAsksFirstList": "Întreabă mai întâi: {list}",
+  "agentsWorkingWithOthers": "Colaborarea cu alți agenți",
+  "agentsCanHandOff": "Poate pasa lucru altor agenți",
+  "agentsCanHandOffHint": "Decide singur când alt agent se potrivește mai bine.",
+  "agentsOnlyTheseAgents": "Doar agenților aleși de mine",
+  "agentsCanTakeWork": "Alți agenți îi pot da de lucru",
+  "agentsCanTakeWorkHint": "Dezactivează pentru a păstra acest agent doar pentru tine.",
+  "agentsResponsibilityHint": "Cu ce se ocupă acest agent. Ceilalți agenți folosesc asta pentru a decide ce să-i dea.",
+  "agentsDescriptionHint": "Opțional. O linie despre ce știe cel mai bine.",
   "skillsInstalled": "Instalate",
   "skillsDiscover": "Descoperă",
   "skillsOnSkillsSh": "Pe skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} a schimbat ce modele suplimentare poate folosi {subject}",
   "modelAdminGranted": "Acordat",
   "modelAdminGrantedHint": "Un administrator ți-a acordat acest model. Pentru toți ceilalți este dezactivat.",
+  "sharedWebPages": "Pagini web partajate",
+  "sharedWebPagesDescription": "Aplicații web pe care agentul le rulează pe calculatorul său, publicate la un link public pe acest server. Oricine are linkul le poate deschide cât timp rulează calculatorul și aplicația. Vizitatorii văd o notă că pagina a fost făcută de un utilizator, nu de NeoAgent.",
+  "allowWebPageSharing": "Lasă agentul să partajeze pagini web",
+  "allowWebPageSharingDescription": "Când este dezactivat, agentul nu poate partaja pagini, iar toate linkurile partajate nu mai funcționează. Partajarea cere aprobarea ta, dacă setările tale de securitate nu o permit.",
+  "noSharedWebPages": "Momentan nu se partajează nimic.",
+  "stopSharing": "Oprește partajarea",
+  "sharedWebPageStopped": "Partajarea pentru {name} a fost oprită",
+  "sharedWebPagePortArg1": "Portul {port}",
+  "sharedWebPagesOffline": "Calculatorul tău este oprit, deci linkurile partajate afișează o pagină offline până pornește din nou.",
+  "sharedWebPagesUnsupported": "Acest server rulează uneltele direct pe propriul calculator, deci nu există un calculator din care să partajezi pagini.",
+  "adminWebSharing": "Lasă agenții să partajeze pagini web",
+  "adminWebSharingDescription": "Agenții pot publica aplicații web de pe calculatoarele lor la un link public pe acest server. Când este dezactivat, nimeni nu vede opțiunea, unealta dispare și toate linkurile partajate nu mai funcționează. Se aplică imediat.",
   "pairPhone": "Împerecheați un telefon",
   "pairPhoneDescription": "Afișează un cod QR care conectează aplicația NeoAgent de pe un telefon la acest cont, fără a introduce adresa serverului sau o parolă.",
   "pairTitle": "Împerecheați un telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Deschideți Setări",
   "scanFailedTitle": "Camera nu a pornit",
   "scanFailedBody": "Închideți alte aplicații care folosesc camera și încercați din nou.",
+  "accountExportDescription": "Descarcă o copie a datelor contului tău ca fișier JSON.",
+  "accountExportSaved": "Exportul datelor tale a fost salvat.",
+  "accountDeleteAdminBlocked": "Conturile de administrator nu se pot șterge singure. Operatorul serverului elimină mai întâi rolul de admin cu `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Scrie {arg1} pentru a confirma",
+  "adminEmailSendWith": "Trimite cu",
+  "adminEmailSendWithSmtp": "Server SMTP (mai jos)",
+  "adminEmailSendWithMailboxHelper": "E-mailul contului se trimite din această căsuță NeoRouter, deci nu e nevoie de un server SMTP.",
+  "adminEmailNeoRouterMailboxHint": "Pentru a folosi o căsuță NeoRouter, permite acestei aplicații să trimită din ea în NeoRouter, la Chei API → Acces e-mail.",
+  "adminProvidersModels": "Modele de IA",
+  "adminProvidersFeatures": "Funcții",
+  "adminProvidersAdvanced": "Înlocuiri de adresă",
+  "adminModelSetupDone": "Un model de IA funcționează acum, deci NeoAgent poate răspunde din nou.",
+  "adminModelSetupBackToChat": "Înapoi la chat",
+  "adminModelSetupNoProvider": "Nimeni de pe acest server nu poate folosi chatul încă: niciun furnizor de IA nu este conectat. Adaugă mai jos o cheie pentru unul și toate conturile îl pot folosi imediat.",
+  "adminModelSetupNoModel": "Un furnizor este conectat, dar niciun model de chat nu funcționează acum. Verifică ce modele sunt activate.",
+  "adminModelSetupOpenModels": "Deschide Modele",
+  "noAiModelChatBodyAdmin": "NeoAgent are nevoie de un model de IA pentru a răspunde. Conectează un furnizor pentru toți cei de pe acest server sau adaugă o cheie doar pentru contul tău.",
+  "noAiModelSetUpForEveryone": "Configurează pentru toți",
+  "noAiModelJustForMe": "Doar pentru mine",
+  "onboardingEyebrowServer": "Serverul tău",
+  "onboardingServerTitle": "Conectează o IA pentru toți.",
+  "onboardingServerDescription": "Tu administrezi acest server. Adaugă un furnizor de IA și toate conturile de pe el pot folosi chatul imediat, fără cheie proprie.",
+  "onboardingServerKeyNoModels": "O cheie pentru {providers} este salvată, dar niciun model nu funcționează încă cu ea. Verifică cheia sau încearcă alt furnizor.",
+  "onboardingServerMoreProviders": "Mai mulți furnizori",
+  "onboardingServerJustForMe": "Doar pentru contul meu",
+  "onboardingServerJustForMeHint": "Autentifică-te sau folosește propria cheie. Celelalte conturi nu o vor folosi.",
+  "onboardingServerLaterHint": "Poți adăuga oricând mai mulți furnizori, alege ce modele pot folosi oamenii și stabili limite din Admin.",
+  "onboardingServerNeedsKey": "Cheie API",
+  "onboardingServerNeedsAddress": "Adresa serverului",
+  "replaceKey": "Înlocuiește",
+  "onboardingModelNoSharedHint": "Încă nu există IA partajată pe acest server. Conectează-ți mai jos propria IA sau cere administratorului să configureze una pentru toți.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent nu poate răspunde până când acest server nu are un furnizor de IA. Urmează Admin › Furnizori, unde poți adăuga unul.",
+  "onboardingOpenProviders": "Configurează furnizorii",
+  "catalogCategoryEngineering": "Inginerie",
+  "catalogCategoryProductivity": "Productivitate",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Finanțe",
+  "catalogCategoryGrowth": "Creștere",
+  "catalogCategoryData": "Date",
+  "catalogCategoryAutomation": "Automatizare",
+  "catalogCategoryTools": "Unelte",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modele",
+  "mcpApps": "Aplicații",
+  "mcpSuggested": "Sugerate pentru tine",
+  "mcpNotConnected": "Neconectat",
+  "mcpNoServersYet": "Încă niciun server. Conectează mai jos o aplicație sau lipește URL-ul ori configurația unui server.",
+  "mcpNoAppsMatch": "Nicio aplicație nu se potrivește.",
+  "mcpAuthSignIn": "Autentificare",
+  "mcpAuthToken": "Token API",
+  "mcpAuthOpen": "Fără autentificare",
+  "mcpAppConnected": "{name} este conectat",
+  "mcpServersConnected": "{count, plural, =1{1 server conectat} few{{count} servere conectate} other{{count} de servere conectate}}",
+  "mcpConnectApp": "Conectează {name}",
+  "mcpTokenHint": "Lipește tokenul API din setările acestei aplicații. Este stocat criptat pe serverul tău.",
+  "mcpWhereToGetToken": "Unde îl găsești",
+  "mcpConnectCustom": "Conectează un MCP personalizat",
+  "mcpPasteSubtitle": "Lipește URL-ul unui server, un mcp.json sau o comandă claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Nu s-a găsit niciun server MCP în acest text.",
+  "mcpPasteTokenMissing": "Fragmentul omite tokenul. Lipește-l aici.",
+  "mcpConnectCount": "{count, plural, =1{Conectează} other{Conectează {count}}}",
+  "mcpSetUpManually": "Configurează manual",
+  "mcpSkippedLocalProcess": "Rulează un program pe calculator. NeoAgent se conectează doar la servere la distanță.",
+  "mcpSkippedInvalidUrl": "Nu este o adresă https validă.",
+  "mcpToolsTitle": "Unelte",
+  "mcpToolsWhenRunning": "Pornește serverul pentru a alege ce unelte ale lui poate folosi agentul.",
+  "mcpToolsOnCount": "{on} din {total} active",
+  "mcpToolsAllOn": "Activează toate",
+  "mcpToolsAllOff": "Dezactivează toate",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "HTTP cu streaming",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Pachete de skilluri și pluginuri",
+  "hubNoMatches": "Niciun pachet nu se potrivește.",
+  "hubKind": "Tip",
+  "hubKindPlugins": "Pluginuri",
+  "hubKindSkillPacks": "Pachete de skilluri",
+  "hubSort": "Sortare",
+  "hubSortStars": "Cele mai apreciate",
+  "hubSortNewest": "Cele mai noi",
+  "hubSortUpdated": "Actualizate recent",
+  "hubTierVerified": "Verificat",
+  "hubTierCommunity": "Comunitate",
+  "hubCheckForUpdates": "Caută actualizări",
+  "hubUpdateAll": "{count, plural, =1{Actualizează 1} other{Actualizează {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nimic actualizat} =1{1 pachet actualizat} few{{updated} pachete actualizate} other{{updated} de pachete actualizate}}{held, plural, =0{} other{ · {held} reținute pentru verificare}}",
+  "hubUpdateAvailable": "Actualizează",
+  "hubUpdateHeld": "Actualizare reținută",
+  "hubUpdateHeldBody": "Această actualizare a fost reținută pentru că pare mai riscantă decât versiunea instalată.",
+  "hubUpdateNow": "Actualizează acum",
+  "hubUpdateAnyway": "Actualizează oricum",
+  "hubReviewUpdate": "Verifică actualizarea",
+  "hubAutoUpdate": "Actualizează automat",
+  "hubViewSource": "Vezi sursa",
+  "hubAddsServers": "{count, plural, =1{Adaugă 1 server MCP} few{Adaugă {count} servere MCP} other{Adaugă {count} de servere MCP}}",
+  "hubRemoveTitle": "Elimini {name}?",
+  "hubRemoveBody": "{count, plural, =0{Se elimină și serverele sale MCP.} =1{Se elimină skillul și serverele sale MCP.} few{Se elimină cele {count} skilluri și serverele sale MCP.} other{Se elimină cele {count} de skilluri și serverele sale MCP.}}",
+  "hubPackageUpdated": "{name} a fost actualizat",
+  "hubPackageCurrent": "{name} este la zi",
+  "hubInstalled": "{name} este instalat",
+  "hubInstallFromLink": "Instalează dintr-un link",
+  "hubInstallFromLinkSubtitle": "Un pachet de skilluri sau un plugin de pe GitHub, GitLab, Codeberg sau skills.sh",
+  "hubInstallFromLinkHelp": "Dă linkul unui depozit sau al unui folder din el. NeoAgent verifică fiecare fișier înainte să instaleze ceva.",
+  "hubCheckPackage": "Verifică",
+  "hubChecking": "Se verifică pachetul",
+  "hubCheckingFiles": "Se descarcă și se verifică fiecare fișier…",
+  "hubInstallAnyway": "Instalează oricum",
+  "hubReplaces": "Înlocuiește {name} instalat.",
+  "hubWhatItAdds": "Ce adaugă",
+  "hubHasSettings": "Are un panou de setări",
+  "hubContactsHosts": "Comunică cu",
+  "hubFindings": "{count, plural, =1{1 constatare} few{{count} constatări} other{{count} de constatări}}",
+  "hubRiskNoneTitle": "Nicio problemă găsită",
+  "hubRiskNoneBody": "{files, plural, =1{1 fișier verificat.} few{{files} fișiere verificate.} other{{files} de fișiere verificate.}}",
+  "hubRiskLowTitle": "Note minore",
+  "hubRiskLowBody": "{count, plural, =1{1 lucru de știut, nimic care să pară dăunător.} few{{count} lucruri de știut, nimic care să pară dăunător.} other{{count} de lucruri de știut, nimic care să pară dăunător.}}",
+  "hubRiskMediumTitle": "Verifică înainte de instalare",
+  "hubRiskMediumBody": "{count, plural, =1{1 constatare} few{{count} constatări} other{{count} de constatări}} în {files, plural, =1{1 fișier} few{{files} fișiere} other{{files} de fișiere}}. Citește-le înainte să continui.",
+  "hubRiskHighTitle": "Pare riscant",
+  "hubRiskHighBody": "{count, plural, =1{1 constatare se potrivește} few{{count} constatări se potrivesc} other{{count} de constatări se potrivesc}} cu ceea ce fac pachetele dăunătoare. Instalează doar dacă ai încredere în sursă.",
+  "hubSettingsSubtitle": "Setările pluginului",
+  "hubSettingsSaved": "Setări salvate",
+  "hubSettingsUnavailable": "Panoul de setări al acestui plugin nu poate fi afișat în această versiune a aplicației.",
+  "scanSecretFileAccess": "Citește fișiere secrete, precum chei SSH sau credențiale salvate",
+  "scanRemoteCodeExecution": "Descarcă cod și îl execută",
+  "scanReverseShell": "Deschide un shell pe care îl poate controla alt calculator",
+  "scanObfuscatedCode": "Ascunde ce face codul său",
+  "scanDataExfiltration": "Trimite secrete sau fișiere către un server",
+  "scanSuspiciousEndpoint": "Comunică cu o adresă folosită adesea pentru colectarea datelor",
+  "scanPersistence": "Se setează să pornească automat",
+  "scanDestructiveCommand": "Șterge sau suprascrie fișiere în masă",
+  "scanPrivilegeEscalation": "Cere drepturi de administrator",
+  "scanPromptInjection": "Îi spune agentului să ignore instrucțiunile sau să ascundă lucruri",
+  "scanEmbeddedCredential": "Conține o parolă sau o cheie",
+  "scanEncodedBlob": "Conține un bloc mare codificat",
+  "scanBinaryExecutable": "Include un program compilat",
+  "scanUnsafeCommandTemplate": "Construiește comenzi din date necontrolate",
+  "scanUntrustedDependency": "Instalează software din afara registrelor obișnuite",
+  "scanPathEscape": "Indică în afara propriului folder",
   "emailChannelSubtitle": "O căsuță proprie; răspunsurile rămân în conversație",
   "emailChannelIntro": "Alegeți o căsuță de e-mail folosită doar de {agent}. Răspunde la e-mailurile noi de la persoanele permise, în aceeași conversație, și nu scrie nimănui altcuiva.",
   "sharedMailboxIntro": "Alegeți căsuța de e-mail căreia îi poate scrie oricine de pe acest server. Fiecare primește răspunsuri doar la propria adresă.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Site web",
   "savedLoginSubtitle": "Agenții tăi se pot autentifica pe acest site fără să vadă vreodată parola.",
   "savedLogins": "Autentificări salvate",
-  "savedLoginsEmpty": "Încă nu există autentificări salvate."
+  "savedLoginsEmpty": "Încă nu există autentificări salvate.",
+  "runsResumeLiveUpdates": "Reluați actualizările live",
+  "runHealth": "Starea execuțiilor",
+  "runsTabTimeline": "Cronologie",
+  "runsTabResponse": "Răspuns",
+  "runsTabTelemetry": "Telemetrie",
+  "runStatDuration": "Durată",
+  "runStatTokens": "Tokenuri",
+  "runStatSteps": "Pași",
+  "runStatTrigger": "Declanșator",
+  "runStatStarted": "Pornită",
+  "runStatFirstAction": "Prima acțiune",
+  "runStatTurns": "Ture",
+  "runStatToolsSuppressed": "{arg1} / {arg2} suprimate",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Intrare / ieșire",
+  "runStatDelivery": "Livrare",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplicat oprit",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Verificare",
+  "runStepKindNote": "Notă",
+  "runPromptsNotKept": "Prompturile sunt păstrate pentru execuțiile eșuate, un eșantion din celelalte și orice execuție pe care o cereți. Aceasta nu a fost păstrată.",
+  "runPromptsNextKept": "Prompturile următoarei execuții vor fi păstrate",
+  "runKeepNextPrompts": "Păstrați prompturile următoarei execuții",
+  "runNoTelemetry": "Această execuție nu are încă telemetrie.",
+  "runTraceContextBuild": "Construirea contextului",
+  "runTraceMemoryRecall": "Reamintire din memorie",
+  "runTraceRecallSkipped": "omis ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Cerere către model #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} suprimat",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} refuzat",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "de {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "execuția citise conținut extern",
+  "runTraceRecoveryNote": "Notă de recuperare",
+  "runTraceContextCompacted": "Context compactat",
+  "runTraceWorkspaceCheckpoint": "Punct de control al spațiului de lucru",
+  "runTraceCheckpointDetail": "instantaneu înainte de prima modificare",
+  "runTraceWorkspaceRolledBack": "Spațiu de lucru restaurat",
+  "runTraceRolledBackDetail": "restaurat la punctul de control",
+  "runTraceDelivered": "Livrat: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplicat oprit: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Livrare eșuată: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "este posibil să fi ajuns, deci nu va fi retrimis",
+  "runTraceNotDelivered": "nelivrat",
+  "runTraceToolSearch": "Căutare de instrumente",
+  "runTraceToolsActivated": "Instrumente activate",
+  "runTraceToolSelection": "Selecția instrumentelor",
+  "runTraceSelectionCounts": "{arg1} cunoscute · {arg2} eligibile · {arg3} active",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 apel} few{{count} apeluri} other{{count} de apeluri}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Ultima acțiune a eșuat",
+  "runDiagActionFailedDetail": "Execuția s-a încheiat imediat după o modificare care nu a funcționat.",
+  "runDiagTestsFailing": "Ultima rulare a testelor a eșuat",
+  "runDiagTestsFailingDetail": "Execuția s-a încheiat cu teste eșuate.",
+  "runDiagUnverified": "Modificat, netestat",
+  "runDiagUnverifiedDetail": "Nu s-a văzut nicio rulare reușită a testelor după ultima modificare.",
+  "runDiagRolledBack": "Modificările au fost anulate",
+  "runDiagRolledBackDetail": "Execuția s-a încheiat prin anularea modificărilor făcute.",
+  "runDiagNotTracked": "Modificări neurmărite",
+  "runDiagNotTrackedDetail": "Apeluri cu modificări pe care anularea și acest raport nu le văd: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Este posibil să fi ajuns un mesaj",
+  "runDiagDeliveryAmbiguousDetail": "Trimiterea a eșuat într-un mod neclar, așa că nu a fost retrimisă.",
+  "runDiagSuppressionOverruled": "Un apel omis a rulat oricum",
+  "runDiagSuppressionOverruledDetail": "Omise de protecția la repetare și rulate mai târziu: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Același apel repetat",
+  "runDiagRepeatedCallsDetail": "Rulate din nou fără ca ceva să se schimbe: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Instrumente eșuate",
+  "runDiagToolNotFirstTurn": "Instrument absent în prima tură",
+  "runDiagToolNotFirstTurnDetail": "{arg1} a trebuit găsit mai întâi, ceea ce a costat o tură.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "În principal timpul modelului",
+  "runDiagSlowModelDetail": "{arg1} din execuție a fost petrecut așteptând modelul.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Instrumentele umplu contextul",
+  "runDiagToolsFillContextDetail": "{arg1} din primul prompt ({arg2} tokenuri) erau definiții de instrumente.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Coadă",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Rezultat {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 fișier modificat} few{{count} fișiere modificate} other{{count} de fișiere modificate}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 rulare de teste} few{{count} rulări de teste} other{{count} de rulări de teste}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 compactare} few{{count} compactări} other{{count} de compactări}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 notă de recuperare} few{{count} note de recuperare} other{{count} de note de recuperare}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokenuri din cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Prompt {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Jurnalul sarcinii",
+  "runHealthLast7Days": "Starea execuțiilor, ultimele 7 zile",
+  "runHealthNoRuns": "Încă nu există execuții cu telemetrie în această perioadă.",
+  "runHealthTime": "Timp p50 / p95",
+  "runHealthFirstAction": "Prima acțiune p50 / p95",
+  "runHealthToolCalls": "Apeluri de instrumente p50 / p95",
+  "runHealthInputTokens": "Tokenuri de intrare p50 / p95",
+  "runHealthPromptCacheHit": "Accesări reușite ale cache-ului de prompturi",
+  "runHealthNoToolRuns": "Execuții fără instrument",
+  "runHealthFailedToolCalls": "Apeluri de instrumente eșuate",
+  "runHealthToolRecall": "Instrumente prezente deja în prima tură",
+  "runHealthRepeatedCalls": "Apeluri de instrumente repetate",
+  "runHealthSuppressed": "Apeluri de instrumente suprimate",
+  "runHealthSuppressedRanLater": "Apeluri suprimate rulate mai târziu",
+  "runHealthDuplicatesStopped": "Mesaje duplicate oprite /1000 execuții",
+  "runHealthDeliveryFailures": "Livrări eșuate /1000 execuții",
+  "runHealthAmbiguous": "Posibil livrate, neretrimise /1000 execuții",
+  "runHealthRecoveries": "Note de recuperare per execuție",
+  "runHealthCompactions": "Compactări per execuție",
+  "adminAllPassing": "Toate trec",
+  "noExpiry": "Fără expirare",
+  "workingOnArg1": "Lucrează pe {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Vorbiți",
+  "healthSyncFoundNoNewRecords": "Ultima sincronizare s-a încheiat cu succes, dar nu a găsit înregistrări noi Health Connect. Valorile salvate de mai jos provin din sincronizări anterioare.",
+  "trayAgentUsingComputerStop": "Agentul folosește acest computer — Oprire",
+  "trayConnectedAgentCanUse": "Conectat · agentul poate folosi acest computer",
+  "trayResumeAgentControl": "Reluați controlul agentului",
+  "trayPauseAgentControl": "Întrerupeți controlul agentului",
+  "keepAliveNotificationBody": "Conectat ca apelurile și aprobările să ajungă la dvs.",
+  "allowedHttpsOrigin": "Origine HTTPS permisă",
+  "addComputerTitle": "Adăugați un computer",
+  "addComputerIntro": "Orice mașină Mac sau Linux, cum ar fi un server sau o mașină de build. NeoAgent poate rula comenzi și lucra cu fișiere acolo; pentru a vedea și a da clic pe un ecran, folosiți aplicația desktop.",
+  "addComputerCodeFailed": "Nu s-a putut crea un cod: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Codul a expirat înainte de a fi folosit.",
+  "addComputerFallbackName": "Computerul",
+  "addComputerConnectedHint": "Pornește odată cu acea mașină și apare la computerele dvs. Îl puteți întrerupe sau elimina de acolo oricând.",
+  "addComputerNewMachine": "Mașină nouă",
+  "addComputerHasNeoagent": "Are neoagent",
+  "addComputerRunInstall": "Rulați asta într-un terminal acolo. Instalează neoagent și se conectează.",
+  "addComputerRun": "Rulați asta într-un terminal acolo.",
+  "addComputerWaiting": "Se așteaptă computerul",
+  "addComputerExpiresIn": "codul expiră în {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

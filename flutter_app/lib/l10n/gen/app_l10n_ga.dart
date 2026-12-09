@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4123,10 +4124,10 @@ class AppL10nGa extends AppL10n {
   String get keepTaskRunning => 'Coinnigh an tasc ar siúl';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Sábháil don chéad uair eile';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Lean leis an tasc';
 
   @override
   String get keepTheVaultAvailable => 'Coinnigh an cruinneachán ar fáil';
@@ -5378,7 +5379,7 @@ class AppL10nGa extends AppL10n {
   String get notNow => 'Ní anois';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Ná fiafraigh arís';
 
   @override
   String get notNow2 => 'Ní Anois';
@@ -11506,11 +11507,11 @@ class AppL10nGa extends AppL10n {
       'Ainmneacha, seoltaí ríomhphoist agus uimhreacha gutháin';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Aláram an fhóin';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Rith nuair a bheidh an chéad aláram Android comhroinnte dlite, laistigh de thart ar nóiméad. Sroicheann athruithe an freastalaí nuair a shioncronaíonn an fón.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11672,51 +11673,51 @@ class AppL10nGa extends AppL10n {
       'Níl sé ar fáil a thuilleadh, roghnaigh ceann eile';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Tabhair isteach gníomhaire eile';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Cóipeálann sé OpenClaw nó Hermes Agent ó ríomhaire an fhreastalaí (~/.openclaw agus ~/.hermes) isteach i do chuntas. Ní bhaintear aon rud ansin, agus ní chruthaíonn allmhairiú faoi dhó dúblaigh.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Ní bhfuarthas OpenClaw ná Hermes Agent in ~/.openclaw ná in ~/.hermes ar ríomhaire an fhreastalaí.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Cad a thagann leis';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Tagann gníomhairí agus a bpearsantacht i gcónaí; ceanglaítear gach rud eile leo.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Eochracha agus soláthraithe AI';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Cuimhní agus nótaí';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Scileanna';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Réamhshamhail';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Gnáthaimh';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'Freastalaithe MCP';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Aipeanna comhrá';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
+      other: '$count gníomhaire',
+      one: '1 ghníomhaire',
     );
     return '$_temp0';
   }
@@ -11726,8 +11727,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count nasc',
+      one: '1 nasc',
     );
     return '$_temp0';
   }
@@ -11737,8 +11738,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count cuimhne',
+      one: '1 chuimhne',
     );
     return '$_temp0';
   }
@@ -11748,8 +11749,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count lá nótaí',
+      one: '1 lá nótaí',
     );
     return '$_temp0';
   }
@@ -11759,8 +11760,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count scil',
+      one: '1 scil',
     );
     return '$_temp0';
   }
@@ -11770,8 +11771,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count gnáthamh',
+      one: '1 ghnáthamh',
     );
     return '$_temp0';
   }
@@ -11781,8 +11782,8 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count freastalaí MCP',
+      one: '1 fhreastalaí MCP',
     );
     return '$_temp0';
   }
@@ -11792,610 +11793,617 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count rud a bhfuil lámh de dhíth orthu ina ndiaidh',
+      one: '1 rud a bhfuil lámh de dhíth air ina dhiaidh',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish =>
+      'Lig do NeoAgent an bhogadh isteach a chríochnú';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Tar éis an atosaithe, athoibríonn do ghníomhaire na scileanna allmhairithe dá uirlisí féin agus atógann sé an méid a d\'fhág an t-allmhaireoir ina dhiaidh. Teastaíonn AI nasctha.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Tabhair isteach é';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Á thabhairt isteach…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Tugtha isteach';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn =>
+      'Bhí gach rud i NeoAgent cheana féin.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count i NeoAgent cheana féin, fágtha mar a bhí';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Tá lámh de dhíth';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…agus $count eile sa tuarascáil.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Tuarascáil iomlán: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return 'Cuireadh \"$name\" i scuaine. Tosaíonn sé dhá nóiméad tar éis NeoAgent a atosú, agus gheobhaidh tú teachtaireacht nuair a bheidh sé déanta.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Atosaigh NeoAgent chun gach a tháinig isteach a luchtú.';
 
   @override
   String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+      'Atosaíodh NeoAgent agus luchtaíodh gach rud.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Teachtaireachtaí';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return 'D\'athraigh $actor an cuntas $platform comhroinnte';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return 'Bhain $actor an cuntas $platform comhroinnte';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return 'Nascadh $subject leis an gcuntas $platform comhroinnte';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return 'Dínascadh $subject ón gcuntas $platform comhroinnte';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return 'Rinne $subject iarracht aitheantas $platform a nascadh atá nasctha le duine eile cheana';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Cuntais chomhroinnte';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Bot nó uimhir amháin do gach duine ar an bhfreastalaí seo. Nascann daoine iad féin faoi Socruithe › Ardáin. Léim thar seo mura bhfuil ach tusa ag úsáid an fhreastalaí seo.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Bot amháin ar féidir le duine ar bith ar an bhfreastalaí seo nasc leis';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Uimhir amháin ar féidir le duine ar bith ar an bhfreastalaí seo teachtaireacht a chur chuici';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Beo';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Ag nascadh';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Tá aird de dhíth';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'As';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Gan socrú';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Cruthaigh bot le @BotFather agus cóipeáil a chomhartha.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Greamaigh an comhartha anseo.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Comhartha an bhoit';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing =>
+      'Greamaigh comhartha an bhoit ar dtús.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Taispeáin an comhartha';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Folaigh an comhartha';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Ceangail';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Cuir air';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Cuir as';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Athcheangail';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Athsholáthair an comhartha';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Bain';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Tuilleadh';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Bain triail eile as';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Taispeáin cód QR';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Úsáid uimhir nach miste leat a chailleadh. Is féidir le WhatsApp uimhreacha uathoibrithe a thoirmeasc, agus chaillfeadh gach duine ar an gcuntas seo rochtain.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Oscail WhatsApp ar an bhfón leis an uimhir chomhroinnte.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Téigh go Gléasanna nasctha agus tapáil Nasc gléas.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Díriú an ceamara ar an gcód seo.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'Dhiúltaigh Telegram don chomhartha seo. Cóipeáil arís ó @BotFather é agus greamaigh thíos é.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'Chuir WhatsApp deireadh leis an seisiún seo, mar sin ní féidir leis na daoine nasctha é a úsáid. Scan cód nua chun é a thabhairt ar ais.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Tairg d\'úsáideoirí';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Má tá sé as, folaítear an cuntas seo agus scoireann sé de fhreagairt do dhuine ar bith. Coinnítear na naisc.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Ceadaigh cuntais phearsanta';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Má tá sé as, ní féidir le duine ar bith a gcuntas féin a nascadh anseo. Ní théann sé i bhfeidhm ar naisc atá ann cheana ná ar riarthóirí.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'comhroinnte sampla telegram whatsapp bot uimhir nasc úsáideoirí';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Cuntas comhroinnte';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Úsáid an cuntas comhroinnte';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Úsáid mo chuntas féin';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Ceangail do bhot nó d\'uimhir féin agus bainistigh é tú féin.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Faigh cód nua';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Cóipeáil an cód';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Cóipeáilte';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Scan le do ghuthán chun an comhrá a oscailt ansin';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Caith leis an gcód seo mar a chaithfeá le focal faire: is féidir le haon duine a sheolann é do ghníomhaire a úsáid.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Tá an cód seo imithe in éag.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Ag fanacht le do theachtaireacht…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Cuir teachtaireacht chuig an gcomhrá sin am ar bith chun teacht ar an ngníomhaire seo.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Déanta';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Tá an cuntas sin nasctha le duine eile ar an bhfreastalaí seo cheana. Caithfidh siad é a dhínascadh ar dtús.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'An mbainfear an cuntas $label comhroinnte?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return 'Caillfidh $count duine nasctha rochtain go dtí go nascfaidh siad arís.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Baineadh an cuntas $label comhroinnte.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count nasctha';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Ceangail $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Tá do $platform nasctha le gníomhaire eile. Má nascann tú anseo é, aistrítear chuig an gceann seo é.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Oscail $platform ar an gcuntas is mian leat a úsáid agus seol an cód seo. Líonann sé isteach go huathoibríoch.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Seol an cód seo chuig $account ón gcuntas is mian leat a úsáid.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Oscail $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform nasctha mar $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Nasc an aip comhrá a úsáideann tú cheana, ansin seol teachtaireacht chuig do ghníomhaire mar a dhéanfá le duine ar bith.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Níl aon rud le socrú. Fanann do chomhráite mar do chuid féin, agus ní féidir ach leatsa teacht ar do ghníomhaire.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Ardroghanna';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Do chuid aipeanna';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Cuir aip leis';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Taispeáin níos lú';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Nasctha';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Ag nascadh…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Níl sé ag rith';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Níl sé ar fáil ar an bhfreastalaí seo';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Athcheangail';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Dícheangail';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Tuilleadh socruithe';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Comhráite grúpa agus gníomhaíocht le déanaí';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle =>
+      'Seol teachtaireacht chuig do ghníomhaire ó áit ar bith.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Nasc aip comhrá chun teacht ar do ghníomhaire taobh amuigh de NeoAgent. Braitheann an socrú ar an aip; is féidir leat é seo a dhéanamh níos déanaí.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Aipeanna eile';
 
   @override
   String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+      'Is féidir leat teachtaireacht a sheoladh chuig do ghníomhaire ansin anois.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Faigh $agent áit ar bith';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Nasc $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Taispeáin gach $count aip';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Nasctha mar $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Bainistigh $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Ceangail AI.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'Teastaíonn múnla ó NeoAgent chun smaoineamh. Is é seo an t-aon rud nach féidir leis a dhéanamh gan é.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Nasctha. Roghnaíonn NeoAgent an múnla is fearr do gach tasc.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Roghnaigh múnla ar leith';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Úsáid eochair API ina áit';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions =>
+      'Cad a fhéadfaidh sé a dhéanamh ar an ríomhaire seo';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Beagnach ann.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'Ní féidir le NeoAgent freagra a thabhairt go dtí go mbeidh múnla AI aige. Is féidir leat ceann a chur leis am ar bith faoi Socruithe › Múnlaí.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'Múnla AI réidh';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Níl múnla AI ann fós';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Níl aip comhrá ann fós. Cuir ceann leis níos déanaí faoi Socruithe › Ardáin.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Sínigh isteach le $provider agus ceadaigh NeoAgent. Níl eochair le cóipeáil, réidh i gceann soicindí.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Ar fáil ar $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Gnáthaimh ag rith: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Cuir isteach ainm don ghníomhaire seo.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Aitheantóir an ghníomhaire';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Úsáidtear é chun an gníomhaire seo a ghlaoch. Molta ón ainm; is féidir leat é a chur in eagar.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Ardsocruithe';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Roghnaithe';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Cuir isteach $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Cad ba cheart don ghníomhaire a dhéanamh?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Nuair a bhíonn sé cumasaithe, ritheann an gnáthamh seo nuair a scaoiltear a chúis. Cuir as é chun é a shábháil gan rith go huathoibríoch.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Sábháiltear athruithe go huathoibríoch mura dtaispeántar cnaipe Sábháil.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Níorbh fhéidir athrú a shábháil. Seiceáil an earráid thíos.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Úsáideoirí';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Cumraíocht';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Anailísíocht';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Níl aon chuimhní ann fós. Iarr ar an ngníomhaire seo rud éigin a mheabhrú sa chomhrá, nó cuir cuimhne leis anseo. Baineann cuimhní leis an ngníomhaire roghnaithe.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Fíricí';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Eintitis';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Machnaimh';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Cáipéisí';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Oscail an comhrá';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Is féidir leat féachaint thart ar dtús, ach teastaíonn múnla ó chomhrá agus ó ghnáthaimh sula bhféadfaidh siad rith.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle =>
+      'Ní shroicheann cuntais chomhroinnte ach tusa';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return 'Úsáideann $platforms cuntas comhroinnte an fhreastalaí seo, mar sin ní féidir torthaí a sheoladh ach chuig do chomhrá féin ansin.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'Nuashonraíonn NeoAgent é féin ó GitHub. Coinnítear do chomhráite, do shocruithe agus do chuntais.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Leanann Stable main. Faigheann Beta gnéithe nua ar dtús.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Seiceáil anois';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Níor seiceáladh fós';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Seiceáilte $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Tá an leagan is déanaí agat';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Níorbh fhéidir teacht ar GitHub. Á thaispeáint an toradh is déanaí.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'Ritheann NeoAgent ó íomhá coimeádáin. Nuashonraigh an íomhá in ionad an chóid atá laistigh di, ón óstach Docker sa fhillteán a bhfuil do chomhad Compose ann. Coinnítear an imleabhar sonraí.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Imscaradh bainistithe é seo. Láimhseálann an té a reáchtálann é na nuashonruithe.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Ní ó Git a tháinig an suiteáil seo, mar sin ní féidir léi í féin a nuashonrú. Rith neoagent update i dteirminéal.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Sonraí na nuashonraithe is déanaí';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Tá leagan $version réidh';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Tá $current agat · cainéal $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Cad atá nua';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'An nuashonrú go $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'Sábhálann NeoAgent cúltaca, suiteálann sé an leagan nua agus atosaíonn sé. Tógann sé seo cúpla nóiméad. Má theipeann ar rud ar bith, filleann sé ar an leagan reatha.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'NeoAgent á nuashonrú';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Ag nuashonrú go $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'NeoAgent á atosú…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Níl aon rud le déanamh anseo. Athnascann an leathanach seo é féin nuair a bheidh NeoAgent ar ais.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Nuashonraithe go $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'An aip á hathluchtú chun an leagan nua a luchtú…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Athluchtaigh';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Níor críochnaíodh an nuashonrú';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Sonraí teicniúla';
 
   @override
   String get approvalReview => 'Athbhreithnigh';
@@ -12413,199 +12421,204 @@ class AppL10nGa extends AppL10n {
       'Tá mo theorainn úsáide bainte amach agam agus ní féidir liom freagra a thabhairt anois.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Rochtain ar sheirbhísí';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Ní cheadaítear ach na hoibríochtaí seirbhíse atá liostaithe. Cuimsíonn cosáin an teaghrán ceisteanna cruinn. Éilíonn gach glao HTTP rochtain Léamh/Scríobh, GET san áireamh. Diúltaíonn do ríomhaire scamall do naisc isteach Tailscale.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Roghnaigh piaraí, port ó 1 go 65535, cosán cruinn a thosaíonn le / agus modh amháin ar a laghad.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Piaraí';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Cosán cruinn agus teaghrán ceisteanna';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Sínigh isteach i Tailscale i do bhrabhsálaí, ansin fill anseo. Nascann do chuntas go huathoibríoch tar éis duit é a cheadú. Mura n-osclaíodh an leathanach sínithe isteach, b\'fhéidir gur bhac do bhrabhsálaí an preabfhuinneog. Cliceáil “Oscail síniú isteach Tailscale” thíos chun leanúint ar aghaidh.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Oscail síniú isteach Tailscale';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Is speisialtóir buan é gach gníomhaire le comhrá agus cuimhne dá chuid féin. Seolann siad obair chuig a chéile sa chúlra, agus fanann tusa i gceannas.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Freagrach as';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Socraithe ag $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Socraithe ag $name: $reason';
   }
 
   @override
-  String get agentsChat => 'Chat';
+  String get agentsChat => 'Comhrá';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Gníomhairí nua';
 
   @override
   String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+      'Nuair is mian le gníomhaire gníomhaire eile a shocrú';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Choíche';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Fiafraigh díom';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Ceadaigh';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint =>
+      'Ní chuireann ach tusa gníomhairí leis.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Ceadaíonn tú gach gníomhaire nua ar dtús. Molta.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Féadfaidh gníomhairí speisialtóir a shocrú nuair a theastaíonn ceann d\'obair bhuan. Is féidir leat é a athrú nó a chartlannú am ar bith.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Gníomhairí nua a shocrú';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Cruthaíonn gníomhaire gníomhaire buan eile ar do chuntas.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Obair idir gníomhairí';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'An méid a thug do ghníomhairí dá chéile, obair oscailte ar dtús.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Níor tugadh aon rud thar fóin fós';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Nuair a sheolann gníomhaire obair chuig speisialtóir, taispeánfar anseo é.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return 'D\'iarr $requester ar $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return 'Thug $requester chuig $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'I scuaine';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Ag obair';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Ag fanacht';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Freagra de dhíth';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Déanta';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Theip air';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Stoptha';
 
   @override
   String get agentTaskStop => 'Stop';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Taispeáin an toradh';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Folaigh an toradh';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Tasc ó $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Tógtha ar láimh ó $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle =>
+      'Cad a fhéadfaidh an gníomhaire seo a dhéanamh';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'I gcónaí níos déine ná ceadanna uirlisí do chuntais.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Mar an cuntas';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Fiafraigh ar dtús';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Ní cheadaítear';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Ní cheadaítear: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Fiafraíonn ar dtús: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Ag obair le gníomhairí eile';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff =>
+      'Is féidir leis obair a sheoladh chuig gníomhairí eile';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Socraíonn sé féin cén uair is fearr gníomhaire eile.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Do na gníomhairí a roghnaím amháin';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork =>
+      'Is féidir le gníomhairí eile obair a thabhairt dó';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Cuir as chun an gníomhaire seo a choinneáil dó féin.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'An rud a dhéanann an gníomhaire seo cúram de. Úsáideann gníomhairí eile é chun cinneadh a dhéanamh cad a thabhairt dó.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'Roghnach. Líne amháin faoin méid ina bhfuil sé go maith.';
 
   @override
   String get skillsInstalled => 'Suiteáilte';
@@ -12753,28 +12766,29 @@ class AppL10nGa extends AppL10n {
       'Dheonaigh riarthóir an tsamhail seo duit. Tá sí múchta do gach duine eile.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Leathanaigh ghréasáin chomhroinnte';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Aipeanna gréasáin a ritheann an gníomhaire ar a ríomhaire, foilsithe ag nasc poiblí ar an bhfreastalaí seo. Is féidir le duine ar bith a bhfuil an nasc aige iad a oscailt fad a bhíonn an ríomhaire agus an aip ag rith. Feiceann cuairteoirí nóta gur úsáideoir, ní NeoAgent, a rinne an leathanach.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing =>
+      'Lig don ghníomhaire leathanaigh ghréasáin a chomhroinnt';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Nuair a bhíonn sé seo as, ní féidir leis an ngníomhaire leathanaigh a chomhroinnt agus scoirfidh gach nasc comhroinnte de bheith ag obair. Iarrann comhroinnt do cheadú mura gceadaíonn do shocruithe slándála é.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Níl aon rud comhroinnte faoi láthair.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Stop de chomhroinnt';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Stopadh de $name a chomhroinnt';
   }
 
   @override
@@ -12784,18 +12798,19 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Tá do ríomhaire múchta, mar sin taispeánann naisc chomhroinnte leathanach as líne go dtí go rithfidh sé arís.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Ritheann an freastalaí seo uirlisí go díreach ar a mheaisín féin, mar sin níl aon ríomhaire ann as a bhféadfaí leathanaigh a chomhroinnt.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing =>
+      'Lig do ghníomhairí leathanaigh ghréasáin a chomhroinnt';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Is féidir le gníomhairí aipeanna gréasáin a fhoilsiú óna ríomhairí ag nasc poiblí ar an bhfreastalaí seo. Nuair a bhíonn sé seo as, ní fheiceann aon duine an rogha, imíonn an uirlis agus scoirfidh gach nasc comhroinnte de bheith ag obair. Cuirtear i bhfeidhm láithreach é.';
 
   @override
   String get pairPhone => 'Péireáil fón';
@@ -12920,178 +12935,178 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Íoslódáil cóip de shonraí do chuntais mar chomhad JSON.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Sábháladh onnmhairiú do shonraí.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Ní féidir le cuntais riarthóra iad féin a scriosadh. Baineann oibreoir an fhreastalaí an ceadanna riarthóra ar dtús le `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Clóscríobh $arg1 chun deimhniú';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Seol le';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'Freastalaí SMTP (thíos)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'Seoltar ríomhphost an chuntais ón bhosca poist NeoRouter seo, mar sin níl freastalaí SMTP de dhíth.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'Chun bosca poist NeoRouter a úsáid, ceadaigh don aip seo seoladh uaidh i NeoRouter faoi Eochracha API → Rochtain ríomhphoist.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'Múnlaí AI';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Gnéithe';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Sáruithe seolta';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'Oibríonn múnla AI anois, mar sin is féidir le NeoAgent freagra a thabhairt arís.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Ar ais go dtí an comhrá';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Ní féidir le duine ar bith ar an bhfreastalaí seo comhrá a dhéanamh fós: níl aon soláthraí AI nasctha. Cuir eochair do cheann amháin thíos agus is féidir le gach cuntas é a úsáid láithreach.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Tá soláthraí nasctha, ach níl aon mhúnla comhrá ag obair faoi láthair. Seiceáil cé na múnlaí atá cumasaithe.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Oscail Múnlaí';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'Teastaíonn múnla AI ó NeoAgent chun freagra a thabhairt. Ceangail soláthraí do gach duine ar an bhfreastalaí seo, nó cuir eochair le do chuntas féin amháin.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Socraigh do gach duine';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Domsa amháin';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Do fhreastalaí';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Ceangail AI do gach duine.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Reáchtálann tusa an freastalaí seo. Cuir soláthraí AI amháin leis agus is féidir le gach cuntas comhrá a dhéanamh láithreach, gan eochair dá gcuid féin.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'Tá eochair do $providers sábháilte, ach níl aon mhúnla ag obair léi fós. Seiceáil an eochair nó bain triail as soláthraí eile.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Tuilleadh soláthraithe';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Do mo chuntas féin amháin';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Sínigh isteach nó úsáid d\'eochair féin. Ní úsáidfidh cuntais eile é.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Is féidir leat tuilleadh soláthraithe a chur leis, na múnlaí a fhéadfaidh daoine a úsáid a roghnú agus teorainneacha a shocrú am ar bith faoi Riarthóir.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'Eochair API';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Seoladh an fhreastalaí';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Athsholáthair';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Níl aon AI comhroinnte ar an bhfreastalaí seo fós. Ceangail do cheann féin thíos, nó iarr ar do riarthóir ceann a shocrú do gach duine.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'Ní féidir le NeoAgent freagra a thabhairt go dtí go mbeidh soláthraí AI ag an bhfreastalaí seo. Osclaítear Riarthóir › Soláthraithe ina dhiaidh seo chun ceann a chur leis.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Socraigh soláthraithe';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Innealtóireacht';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Táirgiúlacht';
 
   @override
-  String get catalogCategoryDesign => 'Design';
+  String get catalogCategoryDesign => 'Dearadh';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Airgeadas';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Fás';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Sonraí';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Uathoibriú';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Uirlisí';
 
   @override
-  String get catalogCategoryWeb => 'Web';
+  String get catalogCategoryWeb => 'Gréasán';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Múnlaí';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Aipeanna';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Molta duit';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Gan nasc';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Níl aon fhreastalaithe ann fós. Ceangail aip thíos, nó greamaigh URL nó cumraíocht freastalaí.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Ní hionann aon aip.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Sínigh isteach';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'Comhartha API';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Gan síniú isteach';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return 'Tá $name nasctha';
   }
 
   @override
@@ -13099,132 +13114,133 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count freastalaí nasctha',
+      one: '1 fhreastalaí nasctha',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Ceangail $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Greamaigh an comhartha API ó shocruithe na haipe seo. Stóráiltear criptithe ar do fhreastalaí é.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Cá bhfaighidh tú é';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Ceangail MCP saincheaptha';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Greamaigh URL freastalaí, mcp.json nó ordú claude mcp add';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound =>
+      'Ní bhfuarthas aon fhreastalaí MCP sa téacs seo.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Fágann an giota an comhartha ar lár. Greamaigh anseo é.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Ceangail $count',
+      one: 'Ceangail',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Socraigh de láimh';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Ritheann sé clár ar an ríomhaire. Ní nascann NeoAgent ach le freastalaithe cianda.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Ní seoladh https bailí é.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Uirlisí';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Tosaigh an freastalaí chun roghnú cé na huirlisí de a fhéadfaidh an gníomhaire a úsáid.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on as $total air';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Cuir uile air';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Cuir uile as';
 
   @override
-  String get mcpTransport => 'Transport';
+  String get mcpTransport => 'Iompar';
 
   @override
-  String get mcpTransportStreamable => 'Streamable HTTP';
+  String get mcpTransportStreamable => 'HTTP inshruthaithe';
 
   @override
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Pacáistí scileanna agus breiseáin';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Ní hionann aon phacáiste.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Cineál';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Breiseáin';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Pacáistí scileanna';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Sórtáil';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Is mó réalta';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Is nuaí';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Nuashonraithe le déanaí';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Fíoraithe';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Pobal';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Seiceáil le haghaidh nuashonruithe';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Nuashonraigh $count',
+      one: 'Nuashonraigh 1',
     );
     return '$_temp0';
   }
@@ -13234,58 +13250,58 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: 'Nuashonraíodh $updated pacáiste',
+      one: 'Nuashonraíodh 1 phacáiste',
+      zero: 'Níor nuashonraíodh aon rud',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held á gcoinneáil le haghaidh athbhreithnithe',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Nuashonraigh';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Nuashonrú coinnithe siar';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Coinníodh an nuashonrú seo siar toisc go bhfuil cuma níos contúirtí air ná an leagan suiteáilte.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Nuashonraigh anois';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Nuashonraigh mar sin féin';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Athbhreithnigh an nuashonrú';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Nuashonraigh go huathoibríoch';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Féach ar an bhfoinse';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Cuireann sé $count freastalaí MCP leis',
+      one: 'Cuireann sé 1 fhreastalaí MCP leis',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'An mbainfear $name?';
   }
 
   @override
@@ -13293,200 +13309,206 @@ class AppL10nGa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Baintear a $count scil agus a fhreastalaithe MCP.',
+      one: 'Baintear a scil agus a fhreastalaithe MCP.',
+      zero: 'Baintear a fhreastalaithe MCP freisin.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return 'Tá $name nuashonraithe';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return 'Tá $name cothrom le dáta';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return 'Tá $name suiteáilte';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Suiteáil ó nasc';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Pacáiste scileanna nó breiseán ar GitHub, GitLab, Codeberg nó skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Nasc le stóras, nó le fillteán laistigh de. Seiceálann NeoAgent gach comhad sula suiteáiltear aon rud.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Seiceáil';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Pacáiste á sheiceáil';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Gach comhad á íoslódáil agus á sheiceáil…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Suiteáil mar sin féin';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Cuireann sé an $name suiteáilte ina áit.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Cad a chuireann sé leis';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Tá painéal socruithe aige';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Cumarsáideann sé le';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count fionnachtain',
+      one: '1 fhionnachtain',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Níor aimsíodh aon fhadhbanna';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: 'Seiceáladh $files comhad.',
+      one: 'Seiceáladh 1 chomhad.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Nótaí beaga';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other:
+          '$count rud is fiú a fháil amach, aon rud nach bhfuil cuma dhochrach air.',
+      one:
+          '1 rud is fiú a fháil amach, aon rud nach bhfuil cuma dhochrach air.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Athbhreithnigh sula suiteáiltear';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count fionnachtain',
+      one: '1 fhionnachtain',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files comhad',
+      one: '1 chomhad',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 i $_temp1. Léigh iad sula leanann tú ar aghaidh.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Tá cuma chontúirteach air seo';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: 'Meaitseálann $count fionnachtain',
+      one: 'Meaitseálann 1 fhionnachtain',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 an méid a dhéanann pacáistí dochracha. Ná suiteáil ach má tá muinín agat as an bhfoinse.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Socruithe an bhreiseáin';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Socruithe sábháilte';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Ní féidir painéal socruithe an bhreiseáin seo a thaispeáint sa leagan seo den aip.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Léann sé comhaid rúnda ar nós eochracha SSH nó dintiúir shábháilte';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Íoslódálann sé cód agus ritheann sé é';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Osclaíonn sé blaosc ar féidir le ríomhaire eile smacht a fháil uirthi';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Folaíonn sé an méid a dhéanann a chód';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Seolann sé rúin nó comhaid chuig freastalaí';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Cumarsáideann sé le seoladh a úsáidtear go minic chun sonraí a bhailiú';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence =>
+      'Socraíonn sé é féin chun tosú go huathoibríoch';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Scriosann nó forscríobhann sé comhaid go forleathan';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Iarrann sé cearta riarthóra';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Deir sé leis an ngníomhaire neamhaird a dhéanamh dá threoracha nó rudaí a fholach';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Tá focal faire nó eochair ann';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Tá blob mór ionchódaithe ann';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Seolann sé clár tiomsaithe';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Tógann sé orduithe ó ionchur gan seiceáil';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Suiteálann sé bogearraí ó lasmuigh de na clárlanna is gnách';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Pointeálann sé amach as a fhillteán féin';
 
   @override
   String get emailChannelSubtitle =>
@@ -13778,4 +13800,471 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Níl aon logáil isteach sábháilte fós.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Atosaigh nuashonruithe beo';
+
+  @override
+  String get runHealth => 'Sláinte na ritheanna';
+
+  @override
+  String get runsTabTimeline => 'Amlíne';
+
+  @override
+  String get runsTabResponse => 'Freagra';
+
+  @override
+  String get runsTabTelemetry => 'Teiliméadracht';
+
+  @override
+  String get runStatDuration => 'Fad';
+
+  @override
+  String get runStatTokens => 'Comharthaí';
+
+  @override
+  String get runStatSteps => 'Céimeanna';
+
+  @override
+  String get runStatTrigger => 'Truicear';
+
+  @override
+  String get runStatStarted => 'Tosaithe';
+
+  @override
+  String get runStatFirstAction => 'An chéad ghníomh';
+
+  @override
+  String get runStatTurns => 'Seala';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 curtha faoi chois';
+  }
+
+  @override
+  String get runStatInOut => 'Isteach / amach';
+
+  @override
+  String get runStatDelivery => 'Seachadadh';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 dúblach stoptha';
+  }
+
+  @override
+  String get runStepKindVerify => 'Fíoraigh';
+
+  @override
+  String get runStepKindNote => 'Nóta';
+
+  @override
+  String get runPromptsNotKept =>
+      'Coinnítear leideanna do ritheanna ar theip orthu, sampla de na cinn eile, agus aon rith a iarrann tú. Níor coinníodh an ceann seo.';
+
+  @override
+  String get runPromptsNextKept => 'Coinneofar leideanna an chéad rith eile';
+
+  @override
+  String get runKeepNextPrompts => 'Coinnigh leideanna an chéad rith eile';
+
+  @override
+  String get runNoTelemetry => 'Níl aon teiliméadracht ag an rith seo fós.';
+
+  @override
+  String get runTraceContextBuild => 'Tógáil comhthéacs';
+
+  @override
+  String get runTraceMemoryRecall => 'Aisghabháil cuimhne';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'scipeáilte ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Iarratas múnla #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 curtha faoi chois';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 diúltaithe';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'ag $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'bhí ábhar seachtrach léite ag an rith';
+
+  @override
+  String get runTraceRecoveryNote => 'Nóta téarnaimh';
+
+  @override
+  String get runTraceContextCompacted => 'Comhthéacs dlúthaithe';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Seicphointe spás oibre';
+
+  @override
+  String get runTraceCheckpointDetail => 'léargas roimh an gcéad athrú';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Spás oibre rollaithe siar';
+
+  @override
+  String get runTraceRolledBackDetail => 'athchóirithe go dtí an seicphointe';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Seachadta: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Dúblach stoptha: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Theip ar sheachadadh: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'b’fhéidir gur shroich sé, mar sin ní sheolfar arís é';
+
+  @override
+  String get runTraceNotDelivered => 'níor seachadadh';
+
+  @override
+  String get runTraceToolSearch => 'Cuardach uirlisí';
+
+  @override
+  String get runTraceToolsActivated => 'Uirlisí gníomhachtaithe';
+
+  @override
+  String get runTraceToolSelection => 'Roghnú uirlisí';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 ar eolas · $arg2 incháilithe · $arg3 gníomhach';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count glao',
+      one: '1 glao',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Theip ar an ngníomh deireanach';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Chríochnaigh an rith díreach i ndiaidh athraithe nár oibrigh.';
+
+  @override
+  String get runDiagTestsFailing => 'Theip ar an rith tástála deireanach';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Chríochnaigh an rith le tástálacha ag teip.';
+
+  @override
+  String get runDiagUnverified => 'Athraithe, gan tástáil';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Ní fhacthas aon rith tástála a d’éirigh leis tar éis an athraithe dheireanaigh.';
+
+  @override
+  String get runDiagRolledBack => 'Cealaíodh na hathruithe';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Chríochnaigh an rith trí na hathruithe a rinne sé a rolladh siar.';
+
+  @override
+  String get runDiagNotTracked => 'Athruithe gan rianú';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Glaonna le hathruithe nach bhfeiceann an rolladh siar ná an tuairisc seo: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'B’fhéidir gur shroich teachtaireacht';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Theip ar an seoladh ar bhealach a fhágann éiginnte é, mar sin níor seoladh arís é.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Ritheadh glao scipeáilte ar aon nós';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Scipeáilte ag an ngarda athuair agus rite níos déanaí: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Glao céanna athdhéanta';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Rite arís gan aon athrú: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Theip ar uirlisí';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Uirlis nach raibh sa chéad seal';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return 'B’éigean $arg1 a aimsiú ar dtús, rud a chosain seal.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Am an mhúnla den chuid is mó';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return 'Caitheadh $arg1 den rith ag fanacht ar an múnla.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Líonann uirlisí an comhthéacs';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return 'Ba shainmhínithe uirlisí iad $arg1 den chéad leid ($arg2 comhartha).';
+  }
+
+  @override
+  String get runLatencyQueue => 'Scuaine';
+
+  @override
+  String get runLatencySandbox => 'Bosca gainimh';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Toradh $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comhad athraithe',
+      one: '1 chomhad athraithe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rith tástála',
+      one: '1 rith tástála',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dlúthú',
+      one: '1 dlúthú',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nóta téarnaimh',
+      one: '1 nóta téarnaimh',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 comhartha ón taisce';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Leid $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Mórleabhar tasc';
+
+  @override
+  String get runHealthLast7Days => 'Sláinte na ritheanna, na 7 lá seo caite';
+
+  @override
+  String get runHealthNoRuns =>
+      'Níl aon ritheanna le teiliméadracht sa tréimhse seo fós.';
+
+  @override
+  String get runHealthTime => 'Am p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'An chéad ghníomh p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Glaonna uirlisí p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Comharthaí ionchuir p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Amais taisce leideanna';
+
+  @override
+  String get runHealthNoToolRuns => 'Ritheanna gan uirlis';
+
+  @override
+  String get runHealthFailedToolCalls => 'Glaonna uirlisí ar theip orthu';
+
+  @override
+  String get runHealthToolRecall => 'Uirlisí ann cheana sa chéad seal';
+
+  @override
+  String get runHealthRepeatedCalls => 'Glaonna uirlisí athdhéanta';
+
+  @override
+  String get runHealthSuppressed => 'Glaonna uirlisí curtha faoi chois';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Glaonna faoi chois a ritheadh níos déanaí';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Teachtaireachtaí dúblacha stoptha /1000 rith';
+
+  @override
+  String get runHealthDeliveryFailures => 'Teipeanna seachadta /1000 rith';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Seachadta b’fhéidir, gan athsheoladh /1000 rith';
+
+  @override
+  String get runHealthRecoveries => 'Nótaí téarnaimh in aghaidh an rith';
+
+  @override
+  String get runHealthCompactions => 'Dlúthuithe in aghaidh an rith';
+
+  @override
+  String get adminAllPassing => 'Gach rud ag éirí leis';
+
+  @override
+  String get noExpiry => 'Gan dul in éag';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Ag obair ar $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Labhair';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'D’éirigh leis an sioncronú is déanaí ach níor aimsíodh aon taifid nua Health Connect. Tháinig na méadrachtaí stóráilte thíos ó shioncronuithe níos luaithe.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Tá an gníomhaire ag úsáid an ríomhaire seo — Stop';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Ceangailte · is féidir leis an ngníomhaire an ríomhaire seo a úsáid';
+
+  @override
+  String get trayResumeAgentControl => 'Atosaigh rialú an ghníomhaire';
+
+  @override
+  String get trayPauseAgentControl => 'Cuir rialú an ghníomhaire ar sos';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Ceangailte ionas gur féidir le glaonna agus formheasanna teacht ort';
+
+  @override
+  String get allowedHttpsOrigin => 'Bunús HTTPS ceadaithe';
+
+  @override
+  String get addComputerTitle => 'Cuir ríomhaire leis';
+
+  @override
+  String get addComputerIntro =>
+      'Aon mheaisín Mac nó Linux, mar fhreastalaí nó meaisín tógála. Is féidir le NeoAgent orduithe a rith agus oibriú le comhaid ansin; chun scáileán a fheiceáil agus cliceáil air, úsáid an aip deisce ina ionad.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Níorbh fhéidir cód a chruthú: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'Chuaigh an cód sin in éag sular úsáideadh é.';
+
+  @override
+  String get addComputerFallbackName => 'An ríomhaire';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Tosaíonn sé leis an meaisín sin agus taispeántar é faoi do ríomhairí. Is féidir é a chur ar sos nó a bhaint ansin am ar bith.';
+
+  @override
+  String get addComputerNewMachine => 'Meaisín nua';
+
+  @override
+  String get addComputerHasNeoagent => 'Tá neoagent air';
+
+  @override
+  String get addComputerRunInstall =>
+      'Rith é seo i dteirminéal ansin. Suiteálann sé neoagent agus ceanglaíonn sé.';
+
+  @override
+  String get addComputerRun => 'Rith é seo i dteirminéal ansin.';
+
+  @override
+  String get addComputerWaiting => 'Ag fanacht leis an ríomhaire';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'rachaidh an cód in éag i $arg1';
+  }
 }

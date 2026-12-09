@@ -280,7 +280,7 @@ List<MessagingPlatformDescriptor> get messagingPlatforms =>
         configFields: <MessagingConfigField>[
           MessagingConfigField(
             key: 'server',
-            label: 'Server',
+            label: appStrings.server,
             hint: appStrings.hostnameOfTheIrcNetworkFor,
           ),
           MessagingConfigField(

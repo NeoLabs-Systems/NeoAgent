@@ -8428,5 +8428,336 @@
   "savedLoginSite": "Website",
   "savedLoginSubtitle": "Your agents can sign in to this site without ever seeing the password.",
   "savedLogins": "Saved logins",
-  "savedLoginsEmpty": "No saved logins yet."
+  "savedLoginsEmpty": "No saved logins yet.",
+  "runsResumeLiveUpdates": "Resume live updates",
+  "runHealth": "Run health",
+  "runsTabTimeline": "Timeline",
+  "runsTabResponse": "Response",
+  "runsTabTelemetry": "Telemetry",
+  "runStatDuration": "Duration",
+  "runStatTokens": "Tokens",
+  "runStatSteps": "Steps",
+  "runStatTrigger": "Trigger",
+  "runStatStarted": "Started",
+  "runStatFirstAction": "First action",
+  "runStatTurns": "Turns",
+  "runStatToolsSuppressed": "{arg1} / {arg2} suppressed",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "In / out",
+  "runStatDelivery": "Delivery",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplicate stopped",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Verify",
+  "runStepKindNote": "Note",
+  "runPromptsNotKept": "Prompts are kept for failed runs, a sample of the others, and any run you ask for. This one was not kept.",
+  "runPromptsNextKept": "The next run's prompts will be kept",
+  "runKeepNextPrompts": "Keep the next run's prompts",
+  "runNoTelemetry": "This run has no telemetry yet.",
+  "runTraceContextBuild": "Context build",
+  "runTraceMemoryRecall": "Memory recall",
+  "runTraceRecallSkipped": "skipped ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Model request #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} suppressed",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} denied",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "by {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "run had read outside content",
+  "runTraceRecoveryNote": "Recovery note",
+  "runTraceContextCompacted": "Context compacted",
+  "runTraceWorkspaceCheckpoint": "Workspace checkpoint",
+  "runTraceCheckpointDetail": "snapshot before the first change",
+  "runTraceWorkspaceRolledBack": "Workspace rolled back",
+  "runTraceRolledBackDetail": "restored to the checkpoint",
+  "runTraceDelivered": "Delivered: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplicate stopped: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Delivery failed: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "may have arrived, so it will not be sent again",
+  "runTraceNotDelivered": "not delivered",
+  "runTraceToolSearch": "Tool search",
+  "runTraceToolsActivated": "Tools activated",
+  "runTraceToolSelection": "Tool selection",
+  "runTraceSelectionCounts": "{arg1} known · {arg2} eligible · {arg3} active",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 call} other{{count} calls}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "The last action failed",
+  "runDiagActionFailedDetail": "The run ended right after a change that did not work.",
+  "runDiagTestsFailing": "The last test run failed",
+  "runDiagTestsFailingDetail": "The run ended with failing tests.",
+  "runDiagUnverified": "Changed, not tested",
+  "runDiagUnverifiedDetail": "No passing test run was seen after the last change.",
+  "runDiagRolledBack": "Changes were undone",
+  "runDiagRolledBackDetail": "The run ended by rolling back what it had changed.",
+  "runDiagNotTracked": "Changes not tracked",
+  "runDiagNotTrackedDetail": "{arg1} changed things that rollback and this report cannot see.",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "A message may have arrived",
+  "runDiagDeliveryAmbiguousDetail": "The send failed in a way that leaves it unclear, so it was not sent again.",
+  "runDiagSuppressionOverruled": "A skipped call ran anyway",
+  "runDiagSuppressionOverruledDetail": "{arg1} the repeat guard skipped ran later.",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Same call repeated",
+  "runDiagRepeatedCallsDetail": "{arg1} ran again with nothing changed.",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Tools failed",
+  "runDiagToolNotFirstTurn": "Tool not on the first turn",
+  "runDiagToolNotFirstTurnDetail": "{arg1} had to be found first, which cost a turn.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Mostly model time",
+  "runDiagSlowModelDetail": "{arg1} of the run was spent waiting on the model.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Tools fill the context",
+  "runDiagToolsFillContextDetail": "{arg1} of the first prompt ({arg2} tokens) was tool definitions.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Queue",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Outcome {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 file changed} other{{count} files changed}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 test run} other{{count} test runs}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 compaction} other{{count} compactions}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 recovery note} other{{count} recovery notes}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokens from cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Prompt {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Task ledger",
+  "runHealthLast7Days": "Run health, last 7 days",
+  "runHealthNoRuns": "No runs with telemetry in this period yet.",
+  "runHealthTime": "Time p50 / p95",
+  "runHealthFirstAction": "First action p50 / p95",
+  "runHealthToolCalls": "Tool calls p50 / p95",
+  "runHealthInputTokens": "Input tokens p50 / p95",
+  "runHealthPromptCacheHit": "Prompt cache hit",
+  "runHealthNoToolRuns": "Runs with no tool",
+  "runHealthFailedToolCalls": "Failed tool calls",
+  "runHealthToolRecall": "Tools already there on the first turn",
+  "runHealthRepeatedCalls": "Repeated tool calls",
+  "runHealthSuppressed": "Tool calls suppressed",
+  "runHealthSuppressedRanLater": "Suppressed calls that ran later",
+  "runHealthDuplicatesStopped": "Duplicate messages stopped /1000 runs",
+  "runHealthDeliveryFailures": "Delivery failures /1000 runs",
+  "runHealthAmbiguous": "Possibly delivered, not resent /1000 runs",
+  "runHealthRecoveries": "Recovery notes per run",
+  "runHealthCompactions": "Compactions per run",
+  "adminAllPassing": "All passing",
+  "noExpiry": "No expiry",
+  "workingOnArg1": "Working on {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Talk",
+  "healthSyncFoundNoNewRecords": "The latest sync completed successfully but did not find any new Health Connect records. Stored metrics below came from earlier syncs.",
+  "trayAgentUsingComputerStop": "Agent is using this computer — Stop",
+  "trayConnectedAgentCanUse": "Connected · agent can use this computer",
+  "trayResumeAgentControl": "Resume agent control",
+  "trayPauseAgentControl": "Pause agent control",
+  "keepAliveNotificationBody": "Connected so calls and approvals can reach you",
+  "allowedHttpsOrigin": "Allowed HTTPS origin",
+  "addComputerTitle": "Add a computer",
+  "addComputerIntro": "Any Mac or Linux machine, such as a server or a build box. NeoAgent can run commands and work with files there; to see and click a screen, use the desktop app instead.",
+  "addComputerCodeFailed": "Could not create a code: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "That code expired before it was used.",
+  "addComputerFallbackName": "The computer",
+  "addComputerConnectedHint": "It starts with that machine and shows up under your computers. Pause or remove it there at any time.",
+  "addComputerNewMachine": "New machine",
+  "addComputerHasNeoagent": "Has neoagent",
+  "addComputerRunInstall": "Run this in a terminal there. It installs neoagent and connects.",
+  "addComputerRun": "Run this in a terminal there.",
+  "addComputerWaiting": "Waiting for the computer",
+  "addComputerExpiresIn": "code expires in {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

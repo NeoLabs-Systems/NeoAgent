@@ -214,8 +214,10 @@ class _ToolsPanelState extends State<ToolsPanel> {
     );
   }
 
-  /// One slim bar: title, tabs, search, add. On narrow windows it folds into
-  /// two rows, never three blocks of chrome above the list.
+  /// One slim bar: title, tabs, search, add, when the tabs fit beside the
+  /// rest at their full width (which depends on the language). Otherwise the
+  /// tabs get a row of their own under it, and on narrow windows the search
+  /// does too; a tab is never cut off behind the search.
   Widget _buildHeader(
     NeoAgentController controller,
     Map<_ToolsSegment, int> counts,
@@ -230,20 +232,35 @@ class _ToolsPanelState extends State<ToolsPanel> {
       counts: counts,
       onSelected: _selectSegment,
     );
+    // Drawn like the tabs beside it: a filled pill that takes the accent
+    // edge while focused.
+    OutlineInputBorder searchEdge(Color color) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(AppRadius.pill),
+      borderSide: BorderSide(color: color),
+    );
     final search = SizedBox(
-      height: 40,
+      height: _ToolsSegmentBar.controlHeight,
       child: TextField(
         controller: _searchController,
         focusNode: _searchFocus,
         textInputAction: TextInputAction.search,
-        style: const TextStyle(fontSize: 13.5),
+        textAlignVertical: TextAlignVertical.center,
+        style: TextStyle(fontSize: 13.5, color: _textPrimary),
         decoration: InputDecoration(
           isDense: true,
+          filled: true,
+          fillColor: _bgSecondary,
           hintText: _segment == _ToolsSegment.skills
               ? appStrings.skillsSearchHint
               : appStrings.searchToolsIntegrationsAndSkills,
-          contentPadding: const EdgeInsets.symmetric(vertical: 10),
-          prefixIcon: Icon(Icons.search_rounded, size: 18),
+          hintStyle: TextStyle(fontSize: 13.5, color: _textMuted),
+          // The outline wraps the text and this padding: one 13.5 px line
+          // plus 11 above and below makes it as tall as the tabs.
+          contentPadding: const EdgeInsets.fromLTRB(0, 11, 14, 11),
+          border: searchEdge(_border),
+          enabledBorder: searchEdge(_border),
+          focusedBorder: searchEdge(_accent.withValues(alpha: 0.45)),
+          prefixIcon: Icon(Icons.search_rounded, size: 18, color: _textMuted),
           prefixIconConstraints: const BoxConstraints(minWidth: 40),
           suffixIcon: _searchController.text.isEmpty
               ? null
@@ -258,7 +275,10 @@ class _ToolsPanelState extends State<ToolsPanel> {
     );
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth >= 820) {
+        // Title and add button take about this much beside the tabs.
+        const besideTabs = 22 + 12 + 300 + 8 + 300.0;
+        if (constraints.maxWidth >=
+            besideTabs + _ToolsSegmentBar.naturalWidth(context, counts)) {
           return Row(
             children: <Widget>[
               title,
@@ -268,6 +288,24 @@ class _ToolsPanelState extends State<ToolsPanel> {
               SizedBox(width: 300, child: search),
               const SizedBox(width: 8),
               addMenu,
+            ],
+          );
+        }
+        if (constraints.maxWidth >= 640) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              Row(
+                children: <Widget>[
+                  title,
+                  const Spacer(),
+                  SizedBox(width: 300, child: search),
+                  const SizedBox(width: 8),
+                  addMenu,
+                ],
+              ),
+              const SizedBox(height: 14),
+              segments,
             ],
           );
         }
@@ -346,6 +384,12 @@ class _ToolsAddMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return MenuAnchor(
       builder: (context, menuController, child) => FilledButton.icon(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, _ToolsSegmentBar.controlHeight),
+          fixedSize: const Size.fromHeight(_ToolsSegmentBar.controlHeight),
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          shape: const StadiumBorder(),
+        ),
         onPressed: () => menuController.isOpen
             ? menuController.close()
             : menuController.open(),
@@ -399,6 +443,52 @@ class _ToolsSegmentBar extends StatelessWidget {
   final Map<_ToolsSegment, int> counts;
   final ValueChanged<_ToolsSegment> onSelected;
 
+  static const double _chipPadding = 14;
+
+  /// The header's controls (tabs, search, add) share one height, so a row
+  /// of them lines up.
+  static const double controlHeight = 40;
+  static const double _chipGap = 8;
+  static const TextStyle _labelStyle = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontSize: 13,
+  );
+  static const TextStyle _countStyle = TextStyle(
+    fontWeight: FontWeight.w700,
+    fontSize: 12,
+  );
+
+  /// The width all tabs need side by side, so the header can tell whether
+  /// they fit in one row without being clipped.
+  static double naturalWidth(
+    BuildContext context,
+    Map<_ToolsSegment, int> counts,
+  ) {
+    final scaler = MediaQuery.textScalerOf(context);
+    double measure(String text, TextStyle style) {
+      final painter = TextPainter(
+        text: TextSpan(text: text, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
+    var total = 0.0;
+    for (final segment in _ToolsSegment.values) {
+      total +=
+          measure(_label(segment), _labelStyle) +
+          8 +
+          measure('${counts[segment] ?? 0}', _countStyle) +
+          _chipPadding * 2 +
+          2 +
+          _chipGap;
+    }
+    return total;
+  }
+
   static String _label(_ToolsSegment segment) => switch (segment) {
     _ToolsSegment.integrations => appStrings.integrations,
     _ToolsSegment.skills => appStrings.skills,
@@ -409,13 +499,14 @@ class _ToolsSegmentBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
+    return ScrollEdgeFade(
+      child: SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: <Widget>[
           for (final segment in _ToolsSegment.values)
             Padding(
-              padding: const EdgeInsets.only(right: 8),
+              padding: const EdgeInsets.only(right: _chipGap),
               child: _ToolsSegmentChip(
                 label: _label(segment),
                 count: counts[segment] ?? 0,
@@ -424,6 +515,7 @@ class _ToolsSegmentBar extends StatelessWidget {
               ),
             ),
         ],
+      ),
       ),
     );
   }
@@ -452,7 +544,10 @@ class _ToolsSegmentChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
         onTap: onTap,
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+          height: _ToolsSegmentBar.controlHeight,
+          padding: const EdgeInsets.symmetric(
+            horizontal: _ToolsSegmentBar._chipPadding,
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppRadius.pill),
             border: Border.all(
@@ -464,19 +559,15 @@ class _ToolsSegmentChip extends StatelessWidget {
             children: <Widget>[
               Text(
                 label,
-                style: TextStyle(
+                style: _ToolsSegmentBar._labelStyle.copyWith(
                   color: foreground,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
                 ),
               ),
               const SizedBox(width: 8),
               Text(
                 '$count',
-                style: TextStyle(
+                style: _ToolsSegmentBar._countStyle.copyWith(
                   color: foreground.withValues(alpha: 0.7),
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
                 ),
               ),
             ],

@@ -2407,6 +2407,16 @@ class NeoAgentController extends ChangeNotifier {
     if (section != AppSection.admin) adminReturnToChat = false;
     selectedSection = section;
     unawaited(_prefs?.setString(_selectedSectionPrefsKey, section.name));
+    // A room has several agents but these pages edit one: leave the room
+    // for one of its members, so the switcher names whose page this is.
+    if (activeRoom case final room?
+        when section != AppSection.chat && section.isAgentScoped) {
+      final member =
+          room.member(selectedAgentId ?? '')?.agentId ??
+          room.members.firstOrNull?.agentId ??
+          selectedAgentId;
+      if (member != null) unawaited(switchAgent(member));
+    }
     if (section == AppSection.devices) {
       unawaited(refreshDevices());
     }
@@ -3812,6 +3822,11 @@ class NeoAgentController extends ChangeNotifier {
 
   /// Opens a room in the chat.
   Future<void> openRoom(String id) async {
+    // A room is a conversation: it opens in the chat, never on a page that
+    // belongs to a single agent.
+    if (selectedSection != AppSection.chat) {
+      setSelectedSection(AppSection.chat);
+    }
     if (activeRoomId == id) return;
     activeRoomId = id;
     _roomMessages = const <ChatEntry>[];
@@ -8981,7 +8996,7 @@ class NeoAgentController extends ChangeNotifier {
     unawaited(
       BackgroundKeepAlive.start(
         title: 'NeoAgent',
-        body: 'Connected so calls and approvals can reach you',
+        body: appStrings.keepAliveNotificationBody,
       ),
     );
     final origin = _socketOrigin();

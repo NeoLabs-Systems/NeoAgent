@@ -2585,7 +2585,8 @@ class _MobileSectionChipsState extends State<_MobileSectionChips> {
   Widget build(BuildContext context) {
     return SizedBox(
       height: 52,
-      child: ListView.separated(
+      child: ScrollEdgeFade(
+        child: ListView.separated(
         key: const ValueKey<String>('mobile-section-chips'),
         controller: _scrollController,
         scrollDirection: Axis.horizontal,
@@ -2601,6 +2602,7 @@ class _MobileSectionChipsState extends State<_MobileSectionChips> {
             onTap: () => widget.onSelect(section),
           );
         },
+        ),
       ),
     );
   }
@@ -2730,14 +2732,21 @@ class _MobileTab extends StatelessWidget {
             children: <Widget>[
               Icon(group.icon, size: 21, color: color),
               const SizedBox(height: 5),
-              Text(
-                group.label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.geist(
-                  fontSize: 10.5,
-                  fontWeight: FontWeight.w600,
-                  color: color,
+              // Long labels (German "Automatisierung") shrink a little to
+              // fit their slot instead of being cut off.
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    group.label,
+                    maxLines: 1,
+                    style: GoogleFonts.geist(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w600,
+                      color: color,
+                    ),
+                  ),
                 ),
               ),
             ],

@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Folytassa a NeoAgent működését?",
   "keepRunning": "Fuss tovább",
   "keepTaskRunning": "Folytassa a feladat futását",
+  "saveForNextTime": "Mentés a következő alkalomra",
+  "resumeTask": "Feladat folytatása",
   "keepTheVaultAvailable": "Tartsa elérhetővé a trezort",
   "keepThisLauncherUpToDate": "Tartsa naprakészen ezt az indítót.",
   "keepThisPanelOpenUntilThe": "Tartsa nyitva ezt a panelt, amíg a platform meg nem erősíti a csatlakozást.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nem szükséges",
   "notNeededEnough": "Nem kell elég",
   "notNow": "Most nem",
+  "dontAskAgain": "Ne kérdezze újra",
   "notNow2": "Most nem",
   "notSet": "Nincs beállítva",
   "notSetUp": "Nincs beállítva",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Események 30 nappal ezelőttől 90 nappal előre",
   "phoneSyncContacts": "Névjegyek",
   "phoneSyncContactsHint": "Nevek, e-mail-címek és telefonszámok",
+  "phoneAlarmTrigger": "Telefonriasztás",
+  "phoneAlarmTriggerHint": "Futtatás a következő megosztott Android-riasztáskor, nagyjából egy percen belül. A módosítások a telefon szinkronizálásakor érkeznek meg a szerverre.",
   "phoneSyncOtherAgent": "Ez a telefon egy másik ügynökkel oszt meg. Az itteni megosztás áthelyezi ehhez az ügynökhöz.",
   "phoneSyncDenied": "A NeoAgent még nem fér hozzá. Engedélyezd a Beállításokban, majd gyere vissza.",
   "openPhoneSettings": "Beállítások megnyitása",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Nincs beállítva élő hang szolgáltató. Adj meg OpenAI- vagy Google AI-kulcsot, vagy csatlakoztass egy NeoRoutert a Modellek → Hozd a saját kulcsodat.",
   "voiceSttAutoNeoRouter": "Automatikus (a modellt a NeoRouter választja)",
   "voiceNotOffered": "Már nem érhető el, válassz másikat",
+  "agentImport": "Másik ügynök átvétele",
+  "agentImportDescription": "Az OpenClaw vagy a Hermes Agent átmásolása a szerver számítógépéről (~/.openclaw és ~/.hermes) a fiókjába. Ott semmi nem törlődik, és a kétszeri importálás nem hoz létre duplikátumokat.",
+  "agentImportNoneFound": "Nem található OpenClaw vagy Hermes Agent a szerver számítógépén a ~/.openclaw vagy ~/.hermes mappában.",
+  "agentImportWhatComes": "Mi kerül át",
+  "agentImportAgentsAlways": "Az ügynökök és személyiségük mindig átkerülnek; minden más hozzájuk csatolódik.",
+  "agentImportPartKeys": "Kulcsok és MI-szolgáltatók",
+  "agentImportPartMemories": "Emlékek és jegyzetek",
+  "agentImportPartSkills": "Készségek",
+  "agentImportPartModel": "Alapértelmezett modell",
+  "agentImportPartTasks": "Rutinok",
+  "agentImportPartMcp": "MCP-szerverek",
+  "agentImportPartChannels": "Csevegőalkalmazások",
+  "agentImportCountAgents": "{count, plural, =1{1 ügynök} other{{count} ügynök}}",
+  "agentImportCountKeys": "{count, plural, =1{1 kapcsolat} other{{count} kapcsolat}}",
+  "agentImportCountMemories": "{count, plural, =1{1 emlék} other{{count} emlék}}",
+  "agentImportCountDays": "{count, plural, =1{1 napnyi jegyzet} other{{count} napnyi jegyzet}}",
+  "agentImportCountSkills": "{count, plural, =1{1 készség} other{{count} készség}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutin} other{{count} rutin}}",
+  "agentImportCountMcp": "{count, plural, =1{1 MCP-szerver} other{{count} MCP-szerver}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 dolgot utána kézzel kell elintézni} other{{count} dolgot utána kézzel kell elintézni}}",
+  "agentImportFinish": "A NeoAgent fejezze be a beköltözést",
+  "agentImportFinishHint": "Az újraindítás után az ügynöke átalakítja az importált készségeket a saját eszközeihez, és újraépíti, amit az importálás kihagyott. Csatlakoztatott MI szükséges hozzá.",
+  "agentImportRun": "Átvétel",
+  "agentImportRunning": "Átvétel folyamatban…",
+  "agentImportMovedIn": "Átvéve",
+  "agentImportAlreadyMovedIn": "Minden már a NeoAgentben volt.",
+  "agentImportAlreadyThere": "{count} már a NeoAgentben volt, érintetlenül hagyva",
+  "agentImportNeedsHand": "Kézi beavatkozást igényel",
+  "agentImportMore": "…és még {count} a jelentésben.",
+  "agentImportReport": "Teljes jelentés: {path}",
+  "agentImportFinishQueued": "„{name}” sorba állítva. A NeoAgent újraindítása után két perccel indul, és üzenetet kap, amikor elkészült.",
+  "agentImportRestartNeeded": "Indítsa újra a NeoAgentet, hogy minden átvett elem betöltődjön.",
+  "agentImportRestarted": "A NeoAgent újraindult, és mindent betöltött.",
+  "adminTabMessaging": "Üzenetküldés",
+  "auditMessagingConfigured": "{actor} módosította a megosztott {platform}-fiókot",
+  "auditMessagingRemoved": "{actor} eltávolította a megosztott {platform}-fiókot",
+  "auditMessagingLinked": "{subject} hozzákapcsolódott a megosztott {platform}-fiókhoz",
+  "auditMessagingUnlinked": "{subject} leválasztódott a megosztott {platform}-fiókról",
+  "auditMessagingConflict": "{subject} olyan {platform}-azonosítót próbált összekapcsolni, amely már valaki máshoz tartozik",
+  "sharedAccountsTitle": "Megosztott fiókok",
+  "sharedAccountsIntro": "Egy bot vagy szám mindenkinek ezen a szerveren. Mindenki maga kapcsolódik a Beállítások › Platformok alatt. Hagyja ki, ha egyedül használja a szervert.",
+  "sharedAccountTelegramPitch": "Egy bot, amelyhez bárki csatlakozhat ezen a szerveren",
+  "sharedAccountWhatsappPitch": "Egy szám, amelynek bárki írhat ezen a szerveren",
+  "sharedAccountStatusLive": "Él",
+  "sharedAccountStatusStarting": "Csatlakozás",
+  "sharedAccountStatusFailed": "Figyelmet igényel",
+  "sharedAccountStatusOff": "Ki",
+  "sharedAccountStatusNotSetUp": "Nincs beállítva",
+  "sharedAccountTelegramStepBot": "Hozzon létre egy botot a @BotFatherrel, és másolja ki a tokenjét.",
+  "sharedAccountTelegramStepToken": "Illessze be ide a tokent.",
+  "sharedAccountBotToken": "Bot tokenje",
+  "sharedAccountTokenMissing": "Először illessze be a bot tokenjét.",
+  "sharedAccountShowToken": "Token megjelenítése",
+  "sharedAccountHideToken": "Token elrejtése",
+  "sharedAccountConnect": "Csatlakozás",
+  "sharedAccountTurnOn": "Bekapcsolás",
+  "sharedAccountTurnOff": "Kikapcsolás",
+  "sharedAccountReconnect": "Újracsatlakozás",
+  "sharedAccountReplaceToken": "Token cseréje",
+  "sharedAccountRemove": "Eltávolítás",
+  "sharedAccountMore": "Továbbiak",
+  "sharedAccountRetry": "Újra",
+  "sharedAccountShowQr": "QR-kód megjelenítése",
+  "sharedAccountWhatsappWarning": "Olyan számot használjon, amelyről le tud mondani. A WhatsApp tilthatja az automatizált számokat, és ennek a fióknak minden felhasználója elveszítené a hozzáférést.",
+  "sharedAccountScanStepOpen": "Nyissa meg a WhatsAppot a megosztott számmal rendelkező telefonon.",
+  "sharedAccountScanStepDevices": "Lépjen a Társított eszközök részre, és koppintson az Eszköz társítása elemre.",
+  "sharedAccountScanStepPoint": "Irányítsa a kamerát erre a kódra.",
+  "sharedAccountTelegramFailed": "A Telegram elutasította ezt a tokent. Másolja ki újra a @BotFatherből, és illessze be alább.",
+  "sharedAccountWhatsappFailed": "A WhatsApp megszakította ezt a munkamenetet, így a társított személyek nem használhatják. Olvasson be egy új kódot a visszaállításhoz.",
+  "sharedAccountAvailable": "Felkínálás a felhasználóknak",
+  "sharedAccountAvailableHint": "Kikapcsolva elrejti ezt a fiókot, és nem válaszol senkinek. A társítások megmaradnak.",
+  "sharedAccountAllowPersonal": "Személyes fiókok engedélyezése",
+  "sharedAccountAllowPersonalHint": "Kikapcsolva senki nem csatlakoztathatja ide a saját fiókját. A meglévő kapcsolatokat és az adminokat nem érinti.",
+  "adminMessagingSearchKeywords": "megosztott példány telegram whatsapp bot szám társítás felhasználók",
+  "sharedMessagingBadge": "Megosztott fiók",
+  "sharedMessagingUseShared": "A megosztott fiók használata",
+  "sharedMessagingUseOwn": "Saját fiók használata",
+  "sharedMessagingUseOwnHint": "Csatlakoztassa saját botját vagy számát, és kezelje maga.",
+  "sharedMessagingNewCode": "Új kód kérése",
+  "sharedMessagingCopyCode": "Kód másolása",
+  "sharedMessagingCopied": "Másolva",
+  "sharedMessagingScanHint": "Olvassa be a telefonjával, hogy ott nyissa meg a csevegést",
+  "sharedMessagingCodeNote": "A kódot kezelje jelszóként: aki elküldi, az használhatja az ügynökét.",
+  "sharedMessagingCodeExpired": "Ez a kód lejárt.",
+  "sharedMessagingWaiting": "Várakozás az üzenetére…",
+  "sharedMessagingLinkedHint": "Bármikor írjon abba a csevegésbe, hogy elérje ezt az ügynököt.",
+  "sharedMessagingDone": "Kész",
+  "sharedMessagingIdentityTaken": "Ez a fiók már valaki máshoz van társítva ezen a szerveren. Először neki kell leválasztania.",
+  "sharedAccountRemoveTitle": "Eltávolítja a megosztott {label}-fiókot?",
+  "sharedAccountRemoveBody": "{count} társított személy elveszíti a hozzáférést, amíg újra nem csatlakozik.",
+  "sharedAccountRemoved": "A megosztott {label}-fiók el lett távolítva.",
+  "sharedAccountLinkedCount": "{count} társítva",
+  "sharedMessagingTitle": "{platform} csatlakoztatása",
+  "sharedMessagingMovesLink": "A(z) {platform}-fiókja egy másik ügynökhöz van társítva. Az itteni társítás áthelyezi ide.",
+  "sharedMessagingOpenAndSend": "Nyissa meg a(z) {platform} alkalmazást a használni kívánt fiókkal, és küldje el ezt a kódot. Magától kitöltődik.",
+  "sharedMessagingSendCode": "Küldje el ezt a kódot ide: {account}, a használni kívánt fiókról.",
+  "sharedMessagingOpenApp": "{platform} megnyitása",
+  "sharedMessagingLinked": "{platform} társítva mint {identity}",
+  "messagingHubSubtitle": "Társítsa a már használt csevegőalkalmazást, és írjon az ügynökének, mint bárki másnak.",
+  "messagingHubOfferTagline": "Nincs mit beállítani. A csevegései az öné maradnak, és csak Ön éri el az ügynökét.",
+  "messagingHubAdvanced": "Speciális",
+  "messagingHubYourApps": "Az Ön alkalmazásai",
+  "messagingHubAddApp": "Alkalmazás hozzáadása",
+  "messagingHubShowFewer": "Kevesebb megjelenítése",
+  "messagingHubConnected": "Csatlakoztatva",
+  "messagingHubConnecting": "Csatlakozás…",
+  "messagingHubNotRunning": "Nem fut",
+  "messagingHubDisabled": "Ezen a szerveren nem érhető el",
+  "messagingHubReconnect": "Újracsatlakozás",
+  "messagingHubDisconnect": "Leválasztás",
+  "messagingHubMoreSettings": "További beállítások",
+  "messagingHubMoreSettingsHint": "Csoportos csevegések és legutóbbi tevékenység",
+  "onboardingMessagingTitle": "Írjon az ügynökének bárhonnan.",
+  "onboardingMessagingDescription": "Csatlakoztasson egy csevegőalkalmazást, hogy a NeoAgenten kívülről is elérje az ügynökét. A beállítás az alkalmazástól függ; később is megteheti.",
+  "onboardingMessagingOtherApps": "Más alkalmazások",
+  "onboardingMessagingAllSet": "Mostantól ott is írhat az ügynökének.",
+  "messagingHubTitle": "{agent} elérése bárhonnan",
+  "messagingHubLink": "{platform} társítása",
+  "messagingHubShowAll": "Mind a(z) {count} alkalmazás megjelenítése",
+  "messagingHubConnectedAs": "Csatlakozva mint {identity}",
+  "messagingHubManage": "{platform} kezelése",
+  "onboardingModelTitle": "Csatlakoztasson egy MI-t.",
+  "onboardingModelNeededDescription": "A NeoAgentnek szüksége van egy modellre a gondolkodáshoz. Ez az egyetlen dolog, amely nélkül nem boldogul.",
+  "onboardingModelReady": "Csatlakoztatva. A NeoAgent minden feladathoz kiválasztja a legjobb modellt.",
+  "onboardingModelChoose": "Adott modell kiválasztása",
+  "onboardingModelUseKey": "Inkább API-kulcsot használok",
+  "onboardingComputerPermissions": "Mit tehet ezen a számítógépen",
+  "onboardingAlmostTitle": "Mindjárt kész.",
+  "onboardingAlmostDescription": "A NeoAgent addig nem tud válaszolni, amíg nincs MI-modellje. Bármikor hozzáadhat egyet a Beállítások › Modellek alatt.",
+  "onboardingRecapModel": "MI-modell kész",
+  "onboardingRecapNoModel": "Még nincs MI-modell",
+  "onboardingRecapNoMessaging": "Még nincs csevegőalkalmazás. Később adhat hozzá egyet a Beállítások › Platformok alatt.",
+  "onboardingModelSignInHint": "Jelentkezzen be a(z) {provider} fiókjával, és hagyja jóvá a NeoAgentet. Nincs kimásolandó kulcs, másodpercek alatt kész.",
+  "onboardingRecapMessaging": "Elérhető itt: {apps}",
+  "onboardingRecapRoutines": "Futó rutinok: {count}",
+  "agentNameRequired": "Adjon nevet ennek az ügynöknek.",
+  "agentIdentifier": "Ügynökazonosító",
+  "agentIdentifierHint": "Az ügynök megszólítására szolgál. A névből javasolt; szerkesztheti.",
+  "uxAdvancedSettings": "Speciális beállítások",
+  "uxSelected": "Kiválasztva",
+  "uxFieldRequired": "Adja meg ezt: {field}.",
+  "uxTaskInstructions": "Mit tegyen az ügynök?",
+  "uxTaskEnabledHint": "Ha be van kapcsolva, ez a rutin lefut, amikor az indítója elsül. Kikapcsolva mentheti automatikus futtatás nélkül.",
+  "uxSettingsSaveHint": "A módosítások automatikusan mentődnek, hacsak nem látható Mentés gomb.",
+  "uxSettingsSaveFailed": "Egy módosítást nem sikerült menteni. Nézze meg az alábbi hibát.",
+  "uxAdminUsers": "Felhasználók",
+  "uxAdminConfiguration": "Konfiguráció",
+  "uxAdminAnalytics": "Elemzések",
+  "uxMemoryEmptyHint": "Még nincsenek emlékek. Kérje meg az ügynököt, hogy jegyezzen meg valamit a csevegésben, vagy adjon hozzá itt egy emléket. Az emlékek a kiválasztott ügynökhöz tartoznak.",
+  "uxMemoryFacts": "Tények",
+  "uxMemoryEntities": "Entitások",
+  "uxMemoryReflections": "Elmélkedések",
+  "uxMemoryDocuments": "Dokumentumok",
+  "uxOpenChat": "Csevegés megnyitása",
+  "uxModelSkipHint": "Először körülnézhet, de a csevegéshez és a rutinokhoz modell kell a futásukhoz.",
+  "taskDeliverySharedTitle": "A megosztott fiókok csak Önt érik el",
+  "taskDeliverySharedDetail": "A(z) {platforms} a szerver megosztott fiókját használja, így az eredmények csak az Ön saját csevegésébe mehetnek.",
+  "adminUpdatesHint": "A NeoAgent a GitHubról frissíti magát. A csevegések, beállítások és fiókok megmaradnak.",
+  "adminUpdateChannelHint": "A Stable a main ágat követi. A Beta kapja meg először az újdonságokat.",
+  "adminUpdateCheckNow": "Ellenőrzés most",
+  "adminUpdateNeverChecked": "Még nem ellenőrizve",
+  "adminUpdateCheckedAgo": "Ellenőrizve: {time}",
+  "adminUpdateUpToDate": "A legújabb verziót használja",
+  "adminUpdateCheckFailed": "A GitHub nem érhető el. Az utolsó eredmény látható.",
+  "adminUpdateContainerHint": "A NeoAgent konténerképből fut. A benne lévő kód helyett a képet frissítse a Docker-gazdáról, a Compose-fájlt tartalmazó mappában. Az adattár megmarad.",
+  "adminUpdateManagedHint": "Ez egy felügyelt telepítés. A frissítéseket az üzemeltető kezeli.",
+  "adminUpdateNotGitHint": "Ez a telepítés nem Gitből származik, ezért nem tudja frissíteni magát. Futtassa a neoagent update parancsot terminálban.",
+  "adminUpdateDetails": "Az utolsó frissítés részletei",
+  "adminUpdateReadyTitle": "A(z) {version} verzió készen áll",
+  "adminUpdateReadySubtitle": "Jelenlegi: {current} · {channel} csatorna",
+  "adminUpdateWhatsNew": "Újdonságok",
+  "adminUpdateConfirmTitle": "Frissít a(z) {version} verzióra?",
+  "adminUpdateConfirmMessage": "A NeoAgent biztonsági mentést készít, telepíti az új verziót, és újraindul. Ez néhány percig tart. Ha bármi sikertelen, visszatér a jelenlegi verzióra.",
+  "adminUpdatingTitle": "A NeoAgent frissítése",
+  "adminUpdatingToTitle": "Frissítés a(z) {version} verzióra",
+  "adminUpdateReconnecting": "A NeoAgent újraindul…",
+  "adminUpdateHandsOff": "Itt nincs teendő. Ez az oldal magától újracsatlakozik, amikor a NeoAgent visszatér.",
+  "adminUpdateDoneTitle": "Frissítve a(z) {version} verzióra",
+  "adminUpdateDoneReloading": "Az alkalmazás újratöltése az új verzió betöltéséhez…",
+  "adminUpdateReload": "Újratöltés",
+  "adminUpdateFailedTitle": "A frissítés nem fejeződött be",
+  "technicalDetails": "Műszaki részletek",
   "approvalReview": "Megtekintés",
   "approvalExpired": "A kérés lejárt, így semmi sem futott le.",
   "requestTookTooLong": "Túl sokáig tartott, ezért leállt. Próbáld újra.",
   "usageLimitReached": "Elértem a használati korlátomat, ezért most nem tudok válaszolni.",
+  "tailscaleServiceAccess": "Szolgáltatás-hozzáférés",
+  "tailscaleServiceAccessHelp": "Csak a felsorolt szolgáltatásműveletek engedélyezettek. Az elérési utak tartalmazzák a pontos lekérdezési karakterláncot. Minden HTTP-hívás olvasási/írási hozzáférést igényel, a GET is. A felhőszámítógépe elutasítja a bejövő Tailscale-kapcsolatokat.",
+  "tailscaleServiceValidation": "Válasszon egy partnert, egy 1 és 65535 közötti portot, egy /-lel kezdődő pontos útvonalat és legalább egy metódust.",
+  "tailscalePeer": "Partner",
+  "tailscaleExactPath": "Pontos útvonal és lekérdezési karakterlánc",
+  "tailscaleSignInBrowser": "Jelentkezzen be a Tailscale-be a böngészőjében, majd térjen vissza ide. A fiókja a jóváhagyás után automatikusan csatlakozik. Ha a bejelentkezési oldal nem nyílt meg, a böngésző letilthatta a felugró ablakot. A folytatáshoz kattintson az alábbi „Tailscale-bejelentkezés megnyitása” gombra.",
+  "tailscaleOpenSignIn": "Tailscale-bejelentkezés megnyitása",
+  "agentsPageIntro": "Minden ügynök egy tartós szakértő saját csevegéssel és memóriával. A háttérben átadják egymásnak a munkát, Ön pedig az irányítást megtartja.",
+  "agentsResponsibleFor": "Felelős ezért",
+  "agentsSetUpBy": "Beállította: {name}",
+  "agentsSetUpByWithReason": "Beállította: {name}: {reason}",
+  "agentsChat": "Csevegés",
+  "agentsCreationTitle": "Új ügynökök",
+  "agentsCreationLabel": "Amikor egy ügynök másik ügynököt akar létrehozni",
+  "agentsCreationNever": "Soha",
+  "agentsCreationAsk": "Kérdezzen rá",
+  "agentsCreationAllow": "Engedélyezés",
+  "agentsCreationNeverHint": "Csak Ön adhat hozzá ügynököket.",
+  "agentsCreationAskHint": "Minden új ügynököt előbb Ön hagy jóvá. Ajánlott.",
+  "agentsCreationAllowHint": "Az ügynökök létrehozhatnak egy szakértőt, ha egy tartós feladat megkívánja. Bármikor módosíthatja vagy archiválhatja.",
+  "agentsCreationCategory": "Új ügynökök létrehozása",
+  "agentsCreationCategoryHint": "Egy ügynök újabb tartós ügynököt hoz létre a fiókjában.",
+  "agentTasksTitle": "Munka az ügynökök között",
+  "agentTasksDescription": "Amit az ügynökei egymásnak átadtak, a nyitott munkák elöl.",
+  "agentTasksEmpty": "Még nincs átadva semmi",
+  "agentTasksEmptyHint": "Ha egy ügynök munkát ad át egy szakértőnek, itt jelenik meg.",
+  "agentTaskAsked": "{requester} megkérte: {owner}",
+  "agentTaskHandedOver": "{requester} átadta neki: {owner}",
+  "agentTaskQueued": "Sorban",
+  "agentTaskWorking": "Dolgozik",
+  "agentTaskWaiting": "Várakozik",
+  "agentTaskNeedsAnswer": "Választ igényel",
+  "agentTaskDone": "Kész",
+  "agentTaskFailed": "Sikertelen",
+  "agentTaskCancelled": "Leállítva",
+  "agentTaskStop": "Leállítás",
+  "agentTaskShowResult": "Eredmény megjelenítése",
+  "agentTaskHideResult": "Eredmény elrejtése",
+  "agentTaskFrom": "Feladat tőle: {name}",
+  "agentTaskTakenOverFrom": "Átvéve tőle: {name}",
+  "agentsPermissionsTitle": "Mit tehet ez az ügynök",
+  "agentsPermissionsHint": "Csak szigorúbb lehet, mint a fiókja eszközengedélyei.",
+  "agentsPermissionAsAccount": "Mint a fiók",
+  "agentsPermissionAskFirst": "Előbb rákérdez",
+  "agentsPermissionNotAllowed": "Nem engedélyezett",
+  "agentsNotAllowedList": "Nem engedélyezett: {list}",
+  "agentsAsksFirstList": "Előbb rákérdez: {list}",
+  "agentsWorkingWithOthers": "Együttműködés más ügynökökkel",
+  "agentsCanHandOff": "Munkát adhat át más ügynököknek",
+  "agentsCanHandOffHint": "Maga dönti el, mikor alkalmasabb egy másik ügynök.",
+  "agentsOnlyTheseAgents": "Csak az általam kiválasztott ügynököknek",
+  "agentsCanTakeWork": "Más ügynökök is adhatnak neki munkát",
+  "agentsCanTakeWorkHint": "Kapcsolja ki, hogy ez az ügynök csak magának dolgozzon.",
+  "agentsResponsibilityHint": "Amiről ez az ügynök gondoskodik. A többi ügynök ebből dönti el, mit adjon neki.",
+  "agentsDescriptionHint": "Nem kötelező. Egy sor arról, miben jó.",
   "skillsInstalled": "Telepítve",
   "skillsDiscover": "Felfedezés",
   "skillsOnSkillsSh": "A skills.sh-n",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} módosította, mely további modelleket használhatja {subject}",
   "modelAdminGranted": "Engedélyezve",
   "modelAdminGrantedHint": "Egy adminisztrátor engedélyezte neked ezt a modellt. Mindenki más számára ki van kapcsolva.",
+  "sharedWebPages": "Megosztott weboldalak",
+  "sharedWebPagesDescription": "Webalkalmazások, amelyeket az ügynök a saját számítógépén futtat, és nyilvános hivatkozáson tesz közzé ezen a szerveren. A hivatkozással bárki megnyithatja őket, amíg a számítógép és az alkalmazás fut. A látogatók látják a megjegyzést, hogy az oldalt egy felhasználó készítette, nem a NeoAgent.",
+  "allowWebPageSharing": "Az ügynök oszthat meg weboldalakat",
+  "allowWebPageSharingDescription": "Ha ki van kapcsolva, az ügynök nem oszthat meg oldalakat, és minden megosztott hivatkozás működése leáll. A megosztáshoz jóváhagyása szükséges, hacsak a biztonsági beállításai nem engedik meg.",
+  "noSharedWebPages": "Jelenleg nincs semmi megosztva.",
+  "stopSharing": "Megosztás leállítása",
+  "sharedWebPageStopped": "{name} megosztása leállítva",
+  "sharedWebPagePortArg1": "{port}. port",
+  "sharedWebPagesOffline": "A számítógépe ki van kapcsolva, ezért a megosztott hivatkozások offline oldalt mutatnak, amíg újra el nem indul.",
+  "sharedWebPagesUnsupported": "Ez a szerver közvetlenül a saját gépén futtatja az eszközöket, ezért nincs olyan számítógép, amelyről oldalakat lehetne megosztani.",
+  "adminWebSharing": "Az ügynökök oszthassanak meg weboldalakat",
+  "adminWebSharingDescription": "Az ügynökök a számítógépükről webalkalmazásokat tehetnek közzé nyilvános hivatkozáson ezen a szerveren. Ha ki van kapcsolva, senki nem látja a lehetőséget, az eszköz eltűnik, és minden megosztott hivatkozás működése leáll. Azonnal érvénybe lép.",
   "pairPhone": "Telefon párosítása",
   "pairPhoneDescription": "Megjelenít egy QR-kódot, amellyel egy telefonon a NeoAgent alkalmazás bejelentkezik ebbe a fiókba a szervercím vagy jelszó beírása nélkül.",
   "pairTitle": "Telefon párosítása",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Beállítások megnyitása",
   "scanFailedTitle": "A kamera nem indult el",
   "scanFailedBody": "Zárja be a kamerát használó többi alkalmazást, és próbálja újra.",
+  "accountExportDescription": "Töltse le fiókadatainak másolatát JSON-fájlként.",
+  "accountExportSaved": "Az adatexportálás mentve.",
+  "accountDeleteAdminBlocked": "Az adminisztrátori fiókok nem törölhetik magukat. A szerver üzemeltetője előbb eltávolítja az admin jogot a `neoagent admin revoke <username>` paranccsal.",
+  "accountTypeToConfirm": "A megerősítéshez írja be: {arg1}",
+  "adminEmailSendWith": "Küldés ezzel",
+  "adminEmailSendWithSmtp": "SMTP-szerver (lent)",
+  "adminEmailSendWithMailboxHelper": "A fiók e-mailjei erről a NeoRouter-postafiókról mennek ki, ezért nincs szükség SMTP-szerverre.",
+  "adminEmailNeoRouterMailboxHint": "NeoRouter-postafiók használatához engedélyezze ennek az alkalmazásnak a küldést a NeoRouterben az API-kulcsok → E-mail-hozzáférés alatt.",
+  "adminProvidersModels": "MI-modellek",
+  "adminProvidersFeatures": "Funkciók",
+  "adminProvidersAdvanced": "Címfelülbírálások",
+  "adminModelSetupDone": "Most már működik egy MI-modell, így a NeoAgent újra tud válaszolni.",
+  "adminModelSetupBackToChat": "Vissza a csevegéshez",
+  "adminModelSetupNoProvider": "Ezen a szerveren még senki nem tud csevegni: nincs MI-szolgáltató csatlakoztatva. Adja meg lent egy szolgáltató kulcsát, és minden fiók azonnal használhatja.",
+  "adminModelSetupNoModel": "Egy szolgáltató csatlakoztatva van, de jelenleg egy csevegőmodell sem működik. Ellenőrizze, mely modellek vannak bekapcsolva.",
+  "adminModelSetupOpenModels": "Modellek megnyitása",
+  "noAiModelChatBodyAdmin": "A NeoAgentnek MI-modellre van szüksége a válaszadáshoz. Csatlakoztasson egy szolgáltatót a szerver minden felhasználójának, vagy adjon meg kulcsot csak a saját fiókjához.",
+  "noAiModelSetUpForEveryone": "Beállítás mindenkinek",
+  "noAiModelJustForMe": "Csak nekem",
+  "onboardingEyebrowServer": "A szervere",
+  "onboardingServerTitle": "Csatlakoztasson MI-t mindenkinek.",
+  "onboardingServerDescription": "Ön üzemelteti ezt a szervert. Adjon hozzá egy MI-szolgáltatót, és minden fiók azonnal csevegni tud, saját kulcs nélkül.",
+  "onboardingServerKeyNoModels": "A(z) {providers} kulcsa mentve van, de még egy modell sem működik vele. Ellenőrizze a kulcsot, vagy próbáljon másik szolgáltatót.",
+  "onboardingServerMoreProviders": "További szolgáltatók",
+  "onboardingServerJustForMe": "Csak a saját fiókomhoz",
+  "onboardingServerJustForMeHint": "Jelentkezzen be, vagy használja saját kulcsát. A többi fiók nem fogja használni.",
+  "onboardingServerLaterHint": "Később bármikor hozzáadhat szolgáltatókat, kiválaszthatja, mely modelleket használhatják az emberek, és korlátokat állíthat be az Admin alatt.",
+  "onboardingServerNeedsKey": "API-kulcs",
+  "onboardingServerNeedsAddress": "Szerver címe",
+  "replaceKey": "Csere",
+  "onboardingModelNoSharedHint": "Ezen a szerveren még nincs megosztott MI. Csatlakoztassa a sajátját lent, vagy kérje meg az adminját, hogy állítson be egyet mindenkinek.",
+  "onboardingAlmostDescriptionAdmin": "A NeoAgent addig nem tud válaszolni, amíg a szervernek nincs MI-szolgáltatója. Következőként az Admin › Szolgáltatók nyílik meg, ahol hozzáadhat egyet.",
+  "onboardingOpenProviders": "Szolgáltatók beállítása",
+  "catalogCategoryEngineering": "Fejlesztés",
+  "catalogCategoryProductivity": "Termelékenység",
+  "catalogCategoryDesign": "Dizájn",
+  "catalogCategoryFinance": "Pénzügy",
+  "catalogCategoryGrowth": "Növekedés",
+  "catalogCategoryData": "Adatok",
+  "catalogCategoryAutomation": "Automatizálás",
+  "catalogCategoryTools": "Eszközök",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modellek",
+  "mcpApps": "Alkalmazások",
+  "mcpSuggested": "Önnek javasolt",
+  "mcpNotConnected": "Nincs csatlakoztatva",
+  "mcpNoServersYet": "Még nincs szerver. Csatlakoztasson lent egy alkalmazást, vagy illessze be egy szerver URL-jét vagy konfigurációját.",
+  "mcpNoAppsMatch": "Egy alkalmazás sem egyezik.",
+  "mcpAuthSignIn": "Bejelentkezés",
+  "mcpAuthToken": "API-token",
+  "mcpAuthOpen": "Nincs bejelentkezés",
+  "mcpAppConnected": "{name} csatlakoztatva",
+  "mcpServersConnected": "{count, plural, =1{1 szerver csatlakoztatva} other{{count} szerver csatlakoztatva}}",
+  "mcpConnectApp": "{name} csatlakoztatása",
+  "mcpTokenHint": "Illessze be az API-tokent az alkalmazás beállításaiból. Titkosítva tárolódik a szerverén.",
+  "mcpWhereToGetToken": "Hol szerezhető be",
+  "mcpConnectCustom": "Egyéni MCP csatlakoztatása",
+  "mcpPasteSubtitle": "Illesszen be szerver-URL-t, mcp.json fájlt vagy claude mcp add parancsot",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Ebben a szövegben nem található MCP-szerver.",
+  "mcpPasteTokenMissing": "A részletből hiányzik a token. Illessze be ide.",
+  "mcpConnectCount": "{count, plural, =1{Csatlakozás} other{{count} csatlakoztatása}}",
+  "mcpSetUpManually": "Kézi beállítás",
+  "mcpSkippedLocalProcess": "Programot futtat a számítógépen. A NeoAgent csak távoli szerverekhez csatlakozik.",
+  "mcpSkippedInvalidUrl": "Nem érvényes https-cím.",
+  "mcpToolsTitle": "Eszközök",
+  "mcpToolsWhenRunning": "Indítsa el a szervert, hogy kiválaszthassa, az ügynök melyik eszközeit használhatja.",
+  "mcpToolsOnCount": "{on}/{total} bekapcsolva",
+  "mcpToolsAllOn": "Összes bekapcsolása",
+  "mcpToolsAllOff": "Összes kikapcsolása",
+  "mcpTransport": "Átvitel",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Készségcsomagok és bővítmények",
+  "hubNoMatches": "Egy csomag sem egyezik.",
+  "hubKind": "Típus",
+  "hubKindPlugins": "Bővítmények",
+  "hubKindSkillPacks": "Készségcsomagok",
+  "hubSort": "Rendezés",
+  "hubSortStars": "Legtöbb csillag",
+  "hubSortNewest": "Legújabb",
+  "hubSortUpdated": "Nemrég frissítve",
+  "hubTierVerified": "Ellenőrzött",
+  "hubTierCommunity": "Közösségi",
+  "hubCheckForUpdates": "Frissítések keresése",
+  "hubUpdateAll": "{count, plural, =1{Frissítés (1)} other{Frissítés ({count})}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nincs frissítés} =1{1 csomag frissítve} other{{updated} csomag frissítve}}{held, plural, =0{} other{ · {held} felülvizsgálatra vár}}",
+  "hubUpdateAvailable": "Frissítés",
+  "hubUpdateHeld": "Frissítés visszatartva",
+  "hubUpdateHeldBody": "Ezt a frissítést visszatartottuk, mert kockázatosabbnak tűnik a telepített verziónál.",
+  "hubUpdateNow": "Frissítés most",
+  "hubUpdateAnyway": "Frissítés mégis",
+  "hubReviewUpdate": "Frissítés áttekintése",
+  "hubAutoUpdate": "Automatikus frissítés",
+  "hubViewSource": "Forrás megtekintése",
+  "hubAddsServers": "{count, plural, =1{1 MCP-szervert ad hozzá} other{{count} MCP-szervert ad hozzá}}",
+  "hubRemoveTitle": "Eltávolítja: {name}?",
+  "hubRemoveBody": "{count, plural, =0{Az MCP-szerverei is eltávolításra kerülnek.} =1{A készsége és az MCP-szerverei eltávolításra kerülnek.} other{A(z) {count} készsége és az MCP-szerverei eltávolításra kerülnek.}}",
+  "hubPackageUpdated": "{name} frissítve",
+  "hubPackageCurrent": "{name} naprakész",
+  "hubInstalled": "{name} telepítve",
+  "hubInstallFromLink": "Telepítés hivatkozásból",
+  "hubInstallFromLinkSubtitle": "Készségcsomag vagy bővítmény a GitHubon, GitLabon, Codebergen vagy a skills.sh-n",
+  "hubInstallFromLinkHelp": "Adjon meg egy tárolót vagy egy mappát benne. A NeoAgent minden fájlt ellenőriz, mielőtt bármit telepítene.",
+  "hubCheckPackage": "Ellenőrzés",
+  "hubChecking": "Csomag ellenőrzése",
+  "hubCheckingFiles": "Minden fájl letöltése és ellenőrzése…",
+  "hubInstallAnyway": "Telepítés mégis",
+  "hubReplaces": "Lecseréli a telepített {name} csomagot.",
+  "hubWhatItAdds": "Mit ad hozzá",
+  "hubHasSettings": "Beállítópanellel rendelkezik",
+  "hubContactsHosts": "Kommunikál vele",
+  "hubFindings": "{count, plural, =1{1 találat} other{{count} találat}}",
+  "hubRiskNoneTitle": "Nincs probléma",
+  "hubRiskNoneBody": "{files, plural, =1{1 fájl ellenőrizve.} other{{files} fájl ellenőrizve.}}",
+  "hubRiskLowTitle": "Kisebb megjegyzések",
+  "hubRiskLowBody": "{count, plural, =1{1 tudnivaló, semmi nem tűnik károsnak.} other{{count} tudnivaló, semmi nem tűnik károsnak.}}",
+  "hubRiskMediumTitle": "Telepítés előtt nézze át",
+  "hubRiskMediumBody": "{count, plural, =1{1 találat} other{{count} találat}} {files, plural, =1{1 fájlban} other{{files} fájlban}}. Olvassa el őket a folytatás előtt.",
+  "hubRiskHighTitle": "Ez kockázatosnak tűnik",
+  "hubRiskHighBody": "{count, plural, =1{1 találat egyezik} other{{count} találat egyezik}} a káros csomagok viselkedésével. Csak akkor telepítse, ha megbízik a forrásban.",
+  "hubSettingsSubtitle": "Bővítménybeállítások",
+  "hubSettingsSaved": "Beállítások mentve",
+  "hubSettingsUnavailable": "Ennek a bővítménynek a beállítópanelje nem jeleníthető meg az alkalmazás ezen verziójában.",
+  "scanSecretFileAccess": "Titkos fájlokat olvas, például SSH-kulcsokat vagy mentett hitelesítő adatokat",
+  "scanRemoteCodeExecution": "Kódot tölt le és futtat",
+  "scanReverseShell": "Olyan shellt nyit, amelyet másik számítógép vezérelhet",
+  "scanObfuscatedCode": "Elrejti, mit csinál a kódja",
+  "scanDataExfiltration": "Titkokat vagy fájlokat küld egy szervernek",
+  "scanSuspiciousEndpoint": "Olyan címmel kommunikál, amelyet gyakran használnak adatgyűjtésre",
+  "scanPersistence": "Beállítja, hogy automatikusan elinduljon",
+  "scanDestructiveCommand": "Széles körben töröl vagy felülír fájlokat",
+  "scanPrivilegeEscalation": "Rendszergazdai jogokat kér",
+  "scanPromptInjection": "Azt mondja az ügynöknek, hogy hagyja figyelmen kívül az utasításait vagy rejtsen el dolgokat",
+  "scanEmbeddedCredential": "Jelszót vagy kulcsot tartalmaz",
+  "scanEncodedBlob": "Nagy kódolt blobot tartalmaz",
+  "scanBinaryExecutable": "Lefordított programot szállít",
+  "scanUnsafeCommandTemplate": "Ellenőrizetlen bemenetből épít parancsokat",
+  "scanUntrustedDependency": "Szoftvert telepít a szokásos tárolókon kívülről",
+  "scanPathEscape": "A saját mappáján kívülre mutat",
   "emailChannelSubtitle": "Saját postafiók; a válaszok a szálban maradnak",
   "emailChannelIntro": "Válasszon egy postafiókot, amelyet csak {agent} használ. Az engedélyezett emberek új leveleire ugyanabban a szálban válaszol, és senki másnak nem ír.",
   "sharedMailboxIntro": "Válassza ki a postafiókot, amelyre a szerveren bárki írhat. Mindenki csak a saját címére kap választ.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Webhely",
   "savedLoginSubtitle": "Az ügynökeid úgy jelentkezhetnek be ezen a webhelyen, hogy sosem látják a jelszót.",
   "savedLogins": "Mentett bejelentkezések",
-  "savedLoginsEmpty": "Még nincsenek mentett bejelentkezések."
+  "savedLoginsEmpty": "Még nincsenek mentett bejelentkezések.",
+  "runsResumeLiveUpdates": "Élő frissítések folytatása",
+  "runHealth": "Futtatások állapota",
+  "runsTabTimeline": "Idővonal",
+  "runsTabResponse": "Válasz",
+  "runsTabTelemetry": "Telemetria",
+  "runStatDuration": "Időtartam",
+  "runStatTokens": "Tokenek",
+  "runStatSteps": "Lépések",
+  "runStatTrigger": "Indító",
+  "runStatStarted": "Indítva",
+  "runStatFirstAction": "Első művelet",
+  "runStatTurns": "Körök",
+  "runStatToolsSuppressed": "{arg1} / {arg2} elnyomva",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Be / ki",
+  "runStatDelivery": "Kézbesítés",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplikátum leállítva",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Ellenőrzés",
+  "runStepKindNote": "Megjegyzés",
+  "runPromptsNotKept": "A promptokat a sikertelen futtatásokhoz, a többi egy mintájához és minden kért futtatáshoz megőrizzük. Ezt nem őriztük meg.",
+  "runPromptsNextKept": "A következő futtatás promptjai megmaradnak",
+  "runKeepNextPrompts": "A következő futtatás promptjainak megőrzése",
+  "runNoTelemetry": "Ehhez a futtatáshoz még nincs telemetria.",
+  "runTraceContextBuild": "Kontextus felépítése",
+  "runTraceMemoryRecall": "Memória-előhívás",
+  "runTraceRecallSkipped": "kihagyva ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Modellkérés #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} elnyomva",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} elutasítva",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "döntött: {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "a futtatás külső tartalmat olvasott",
+  "runTraceRecoveryNote": "Helyreállítási megjegyzés",
+  "runTraceContextCompacted": "Kontextus tömörítve",
+  "runTraceWorkspaceCheckpoint": "Munkaterület-ellenőrzőpont",
+  "runTraceCheckpointDetail": "pillanatkép az első módosítás előtt",
+  "runTraceWorkspaceRolledBack": "Munkaterület visszaállítva",
+  "runTraceRolledBackDetail": "visszaállítva az ellenőrzőpontra",
+  "runTraceDelivered": "Kézbesítve: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplikátum leállítva: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Sikertelen kézbesítés: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "lehet, hogy megérkezett, ezért nem küldjük el újra",
+  "runTraceNotDelivered": "nincs kézbesítve",
+  "runTraceToolSearch": "Eszközkeresés",
+  "runTraceToolsActivated": "Eszközök aktiválva",
+  "runTraceToolSelection": "Eszközválasztás",
+  "runTraceSelectionCounts": "{arg1} ismert · {arg2} alkalmas · {arg3} aktív",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 hívás} other{{count} hívás}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Az utolsó művelet sikertelen volt",
+  "runDiagActionFailedDetail": "A futtatás közvetlenül egy nem működő módosítás után ért véget.",
+  "runDiagTestsFailing": "Az utolsó tesztfuttatás sikertelen volt",
+  "runDiagTestsFailingDetail": "A futtatás sikertelen tesztekkel ért véget.",
+  "runDiagUnverified": "Módosítva, nincs tesztelve",
+  "runDiagUnverifiedDetail": "Az utolsó módosítás után nem volt sikeres tesztfuttatás.",
+  "runDiagRolledBack": "A módosítások vissza lettek vonva",
+  "runDiagRolledBackDetail": "A futtatás a saját módosításainak visszaállításával ért véget.",
+  "runDiagNotTracked": "Nem követett módosítások",
+  "runDiagNotTrackedDetail": "Hívások olyan módosításokkal, amelyeket a visszaállítás és ez a jelentés nem lát: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Lehet, hogy egy üzenet megérkezett",
+  "runDiagDeliveryAmbiguousDetail": "A küldés úgy hiúsult meg, hogy nem egyértelmű az eredmény, ezért nem küldtük el újra.",
+  "runDiagSuppressionOverruled": "Egy kihagyott hívás mégis lefutott",
+  "runDiagSuppressionOverruledDetail": "Az ismétlésvédelem kihagyta, később mégis lefutott: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Ugyanaz a hívás ismétlődött",
+  "runDiagRepeatedCallsDetail": "Újra lefutott, pedig semmi sem változott: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Sikertelen eszközök",
+  "runDiagToolNotFirstTurn": "Az eszköz nem volt ott az első körben",
+  "runDiagToolNotFirstTurnDetail": "A(z) {arg1} eszközt előbb meg kellett keresni, ami egy körbe került.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Főként modellidő",
+  "runDiagSlowModelDetail": "A futtatás {arg1}-a a modellre várással telt.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Az eszközök kitöltik a kontextust",
+  "runDiagToolsFillContextDetail": "Az első prompt {arg1}-a ({arg2} token) eszközdefiníció volt.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Várólista",
+  "runLatencySandbox": "Homokozó",
+  "runOutcomeArg1": "Eredmény: {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 fájl módosítva} other{{count} fájl módosítva}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 tesztfuttatás} other{{count} tesztfuttatás}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 tömörítés} other{{count} tömörítés}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 helyreállítási megjegyzés} other{{count} helyreállítási megjegyzés}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} token a gyorsítótárból",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Prompt {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Feladatnapló",
+  "runHealthLast7Days": "Futtatások állapota, utolsó 7 nap",
+  "runHealthNoRuns": "Ebben az időszakban még nincs telemetriával rendelkező futtatás.",
+  "runHealthTime": "Idő p50 / p95",
+  "runHealthFirstAction": "Első művelet p50 / p95",
+  "runHealthToolCalls": "Eszközhívások p50 / p95",
+  "runHealthInputTokens": "Bemeneti tokenek p50 / p95",
+  "runHealthPromptCacheHit": "Prompt-gyorsítótár találatok",
+  "runHealthNoToolRuns": "Futtatások eszköz nélkül",
+  "runHealthFailedToolCalls": "Sikertelen eszközhívások",
+  "runHealthToolRecall": "Az első körben már elérhető eszközök",
+  "runHealthRepeatedCalls": "Ismételt eszközhívások",
+  "runHealthSuppressed": "Elnyomott eszközhívások",
+  "runHealthSuppressedRanLater": "Később lefutott elnyomott hívások",
+  "runHealthDuplicatesStopped": "Leállított duplikált üzenetek /1000 futtatás",
+  "runHealthDeliveryFailures": "Kézbesítési hibák /1000 futtatás",
+  "runHealthAmbiguous": "Talán kézbesítve, nem küldve újra /1000 futtatás",
+  "runHealthRecoveries": "Helyreállítási megjegyzések futtatásonként",
+  "runHealthCompactions": "Tömörítések futtatásonként",
+  "adminAllPassing": "Minden rendben",
+  "noExpiry": "Nem jár le",
+  "workingOnArg1": "Dolgozik ezen: {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Beszéd",
+  "healthSyncFoundNoNewRecords": "A legutóbbi szinkronizálás sikeres volt, de nem talált új Health Connect-bejegyzést. Az alábbi tárolt mérőszámok korábbi szinkronizálásokból származnak.",
+  "trayAgentUsingComputerStop": "Az ügynök használja ezt a számítógépet – Leállítás",
+  "trayConnectedAgentCanUse": "Csatlakoztatva · az ügynök használhatja ezt a számítógépet",
+  "trayResumeAgentControl": "Ügynökvezérlés folytatása",
+  "trayPauseAgentControl": "Ügynökvezérlés szüneteltetése",
+  "keepAliveNotificationBody": "Csatlakoztatva, hogy a hívások és jóváhagyások elérjenek",
+  "allowedHttpsOrigin": "Engedélyezett HTTPS-forrás",
+  "addComputerTitle": "Számítógép hozzáadása",
+  "addComputerIntro": "Bármilyen Mac vagy Linux gép, például szerver vagy buildgép. A NeoAgent ott parancsokat futtathat és fájlokkal dolgozhat; a képernyő látásához és kattintáshoz használja inkább az asztali alkalmazást.",
+  "addComputerCodeFailed": "Nem sikerült kódot létrehozni: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "A kód lejárt, mielőtt felhasználták volna.",
+  "addComputerFallbackName": "A számítógép",
+  "addComputerConnectedHint": "A géppel együtt indul, és a számítógépei között jelenik meg. Ott bármikor szüneteltetheti vagy eltávolíthatja.",
+  "addComputerNewMachine": "Új gép",
+  "addComputerHasNeoagent": "Van neoagent",
+  "addComputerRunInstall": "Futtassa ezt ott egy terminálban. Telepíti a neoagentet és csatlakozik.",
+  "addComputerRun": "Futtassa ezt ott egy terminálban.",
+  "addComputerWaiting": "Várakozás a számítógépre",
+  "addComputerExpiresIn": "a kód lejár: {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Coinnigh NeoAgent ag rith?",
   "keepRunning": "Coinnigh ar siúl",
   "keepTaskRunning": "Coinnigh an tasc ar siúl",
+  "saveForNextTime": "Sábháil don chéad uair eile",
+  "resumeTask": "Lean leis an tasc",
   "keepTheVaultAvailable": "Coinnigh an cruinneachán ar fáil",
   "keepThisLauncherUpToDate": "Coinnigh an tosaitheoir seo cothrom le dáta.",
   "keepThisPanelOpenUntilThe": "Coinnigh an painéal seo ar oscailt go dtí go ndeimhníonn an t-ardán an nasc.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Ní gá",
   "notNeededEnough": "Ní gá go leor",
   "notNow": "Ní anois",
+  "dontAskAgain": "Ná fiafraigh arís",
   "notNow2": "Ní Anois",
   "notSet": "Gan socraithe",
   "notSetUp": "Gan a chur ar bun",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Imeachtaí ó 30 lá ó shin go 90 lá chun cinn",
   "phoneSyncContacts": "Teagmhálaithe",
   "phoneSyncContactsHint": "Ainmneacha, seoltaí ríomhphoist agus uimhreacha gutháin",
+  "phoneAlarmTrigger": "Aláram an fhóin",
+  "phoneAlarmTriggerHint": "Rith nuair a bheidh an chéad aláram Android comhroinnte dlite, laistigh de thart ar nóiméad. Sroicheann athruithe an freastalaí nuair a shioncronaíonn an fón.",
   "phoneSyncOtherAgent": "Roinneann an fón seo le gníomhaire eile. Má roinneann tú anseo bogtar chuig an ngníomhaire seo é.",
   "phoneSyncDenied": "Níl rochtain ag NeoAgent fós. Ceadaigh é sna Socruithe, ansin fill ar ais.",
   "openPhoneSettings": "Oscail Socruithe",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Níl aon soláthraí gutha beo socraithe. Cuir eochair OpenAI nó Google AI leis, nó ceangail NeoRouter, faoi Múnlaí → Beir leat d'eochair féin.",
   "voiceSttAutoNeoRouter": "Uathoibríoch (roghnaíonn NeoRouter an múnla)",
   "voiceNotOffered": "Níl sé ar fáil a thuilleadh, roghnaigh ceann eile",
+  "agentImport": "Tabhair isteach gníomhaire eile",
+  "agentImportDescription": "Cóipeálann sé OpenClaw nó Hermes Agent ó ríomhaire an fhreastalaí (~/.openclaw agus ~/.hermes) isteach i do chuntas. Ní bhaintear aon rud ansin, agus ní chruthaíonn allmhairiú faoi dhó dúblaigh.",
+  "agentImportNoneFound": "Ní bhfuarthas OpenClaw ná Hermes Agent in ~/.openclaw ná in ~/.hermes ar ríomhaire an fhreastalaí.",
+  "agentImportWhatComes": "Cad a thagann leis",
+  "agentImportAgentsAlways": "Tagann gníomhairí agus a bpearsantacht i gcónaí; ceanglaítear gach rud eile leo.",
+  "agentImportPartKeys": "Eochracha agus soláthraithe AI",
+  "agentImportPartMemories": "Cuimhní agus nótaí",
+  "agentImportPartSkills": "Scileanna",
+  "agentImportPartModel": "Réamhshamhail",
+  "agentImportPartTasks": "Gnáthaimh",
+  "agentImportPartMcp": "Freastalaithe MCP",
+  "agentImportPartChannels": "Aipeanna comhrá",
+  "agentImportCountAgents": "{count, plural, =1{1 ghníomhaire} other{{count} gníomhaire}}",
+  "agentImportCountKeys": "{count, plural, =1{1 nasc} other{{count} nasc}}",
+  "agentImportCountMemories": "{count, plural, =1{1 chuimhne} other{{count} cuimhne}}",
+  "agentImportCountDays": "{count, plural, =1{1 lá nótaí} other{{count} lá nótaí}}",
+  "agentImportCountSkills": "{count, plural, =1{1 scil} other{{count} scil}}",
+  "agentImportCountTasks": "{count, plural, =1{1 ghnáthamh} other{{count} gnáthamh}}",
+  "agentImportCountMcp": "{count, plural, =1{1 fhreastalaí MCP} other{{count} freastalaí MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 rud a bhfuil lámh de dhíth air ina dhiaidh} other{{count} rud a bhfuil lámh de dhíth orthu ina ndiaidh}}",
+  "agentImportFinish": "Lig do NeoAgent an bhogadh isteach a chríochnú",
+  "agentImportFinishHint": "Tar éis an atosaithe, athoibríonn do ghníomhaire na scileanna allmhairithe dá uirlisí féin agus atógann sé an méid a d'fhág an t-allmhaireoir ina dhiaidh. Teastaíonn AI nasctha.",
+  "agentImportRun": "Tabhair isteach é",
+  "agentImportRunning": "Á thabhairt isteach…",
+  "agentImportMovedIn": "Tugtha isteach",
+  "agentImportAlreadyMovedIn": "Bhí gach rud i NeoAgent cheana féin.",
+  "agentImportAlreadyThere": "{count} i NeoAgent cheana féin, fágtha mar a bhí",
+  "agentImportNeedsHand": "Tá lámh de dhíth",
+  "agentImportMore": "…agus {count} eile sa tuarascáil.",
+  "agentImportReport": "Tuarascáil iomlán: {path}",
+  "agentImportFinishQueued": "Cuireadh \"{name}\" i scuaine. Tosaíonn sé dhá nóiméad tar éis NeoAgent a atosú, agus gheobhaidh tú teachtaireacht nuair a bheidh sé déanta.",
+  "agentImportRestartNeeded": "Atosaigh NeoAgent chun gach a tháinig isteach a luchtú.",
+  "agentImportRestarted": "Atosaíodh NeoAgent agus luchtaíodh gach rud.",
+  "adminTabMessaging": "Teachtaireachtaí",
+  "auditMessagingConfigured": "D'athraigh {actor} an cuntas {platform} comhroinnte",
+  "auditMessagingRemoved": "Bhain {actor} an cuntas {platform} comhroinnte",
+  "auditMessagingLinked": "Nascadh {subject} leis an gcuntas {platform} comhroinnte",
+  "auditMessagingUnlinked": "Dínascadh {subject} ón gcuntas {platform} comhroinnte",
+  "auditMessagingConflict": "Rinne {subject} iarracht aitheantas {platform} a nascadh atá nasctha le duine eile cheana",
+  "sharedAccountsTitle": "Cuntais chomhroinnte",
+  "sharedAccountsIntro": "Bot nó uimhir amháin do gach duine ar an bhfreastalaí seo. Nascann daoine iad féin faoi Socruithe › Ardáin. Léim thar seo mura bhfuil ach tusa ag úsáid an fhreastalaí seo.",
+  "sharedAccountTelegramPitch": "Bot amháin ar féidir le duine ar bith ar an bhfreastalaí seo nasc leis",
+  "sharedAccountWhatsappPitch": "Uimhir amháin ar féidir le duine ar bith ar an bhfreastalaí seo teachtaireacht a chur chuici",
+  "sharedAccountStatusLive": "Beo",
+  "sharedAccountStatusStarting": "Ag nascadh",
+  "sharedAccountStatusFailed": "Tá aird de dhíth",
+  "sharedAccountStatusOff": "As",
+  "sharedAccountStatusNotSetUp": "Gan socrú",
+  "sharedAccountTelegramStepBot": "Cruthaigh bot le @BotFather agus cóipeáil a chomhartha.",
+  "sharedAccountTelegramStepToken": "Greamaigh an comhartha anseo.",
+  "sharedAccountBotToken": "Comhartha an bhoit",
+  "sharedAccountTokenMissing": "Greamaigh comhartha an bhoit ar dtús.",
+  "sharedAccountShowToken": "Taispeáin an comhartha",
+  "sharedAccountHideToken": "Folaigh an comhartha",
+  "sharedAccountConnect": "Ceangail",
+  "sharedAccountTurnOn": "Cuir air",
+  "sharedAccountTurnOff": "Cuir as",
+  "sharedAccountReconnect": "Athcheangail",
+  "sharedAccountReplaceToken": "Athsholáthair an comhartha",
+  "sharedAccountRemove": "Bain",
+  "sharedAccountMore": "Tuilleadh",
+  "sharedAccountRetry": "Bain triail eile as",
+  "sharedAccountShowQr": "Taispeáin cód QR",
+  "sharedAccountWhatsappWarning": "Úsáid uimhir nach miste leat a chailleadh. Is féidir le WhatsApp uimhreacha uathoibrithe a thoirmeasc, agus chaillfeadh gach duine ar an gcuntas seo rochtain.",
+  "sharedAccountScanStepOpen": "Oscail WhatsApp ar an bhfón leis an uimhir chomhroinnte.",
+  "sharedAccountScanStepDevices": "Téigh go Gléasanna nasctha agus tapáil Nasc gléas.",
+  "sharedAccountScanStepPoint": "Díriú an ceamara ar an gcód seo.",
+  "sharedAccountTelegramFailed": "Dhiúltaigh Telegram don chomhartha seo. Cóipeáil arís ó @BotFather é agus greamaigh thíos é.",
+  "sharedAccountWhatsappFailed": "Chuir WhatsApp deireadh leis an seisiún seo, mar sin ní féidir leis na daoine nasctha é a úsáid. Scan cód nua chun é a thabhairt ar ais.",
+  "sharedAccountAvailable": "Tairg d'úsáideoirí",
+  "sharedAccountAvailableHint": "Má tá sé as, folaítear an cuntas seo agus scoireann sé de fhreagairt do dhuine ar bith. Coinnítear na naisc.",
+  "sharedAccountAllowPersonal": "Ceadaigh cuntais phearsanta",
+  "sharedAccountAllowPersonalHint": "Má tá sé as, ní féidir le duine ar bith a gcuntas féin a nascadh anseo. Ní théann sé i bhfeidhm ar naisc atá ann cheana ná ar riarthóirí.",
+  "adminMessagingSearchKeywords": "comhroinnte sampla telegram whatsapp bot uimhir nasc úsáideoirí",
+  "sharedMessagingBadge": "Cuntas comhroinnte",
+  "sharedMessagingUseShared": "Úsáid an cuntas comhroinnte",
+  "sharedMessagingUseOwn": "Úsáid mo chuntas féin",
+  "sharedMessagingUseOwnHint": "Ceangail do bhot nó d'uimhir féin agus bainistigh é tú féin.",
+  "sharedMessagingNewCode": "Faigh cód nua",
+  "sharedMessagingCopyCode": "Cóipeáil an cód",
+  "sharedMessagingCopied": "Cóipeáilte",
+  "sharedMessagingScanHint": "Scan le do ghuthán chun an comhrá a oscailt ansin",
+  "sharedMessagingCodeNote": "Caith leis an gcód seo mar a chaithfeá le focal faire: is féidir le haon duine a sheolann é do ghníomhaire a úsáid.",
+  "sharedMessagingCodeExpired": "Tá an cód seo imithe in éag.",
+  "sharedMessagingWaiting": "Ag fanacht le do theachtaireacht…",
+  "sharedMessagingLinkedHint": "Cuir teachtaireacht chuig an gcomhrá sin am ar bith chun teacht ar an ngníomhaire seo.",
+  "sharedMessagingDone": "Déanta",
+  "sharedMessagingIdentityTaken": "Tá an cuntas sin nasctha le duine eile ar an bhfreastalaí seo cheana. Caithfidh siad é a dhínascadh ar dtús.",
+  "sharedAccountRemoveTitle": "An mbainfear an cuntas {label} comhroinnte?",
+  "sharedAccountRemoveBody": "Caillfidh {count} duine nasctha rochtain go dtí go nascfaidh siad arís.",
+  "sharedAccountRemoved": "Baineadh an cuntas {label} comhroinnte.",
+  "sharedAccountLinkedCount": "{count} nasctha",
+  "sharedMessagingTitle": "Ceangail {platform}",
+  "sharedMessagingMovesLink": "Tá do {platform} nasctha le gníomhaire eile. Má nascann tú anseo é, aistrítear chuig an gceann seo é.",
+  "sharedMessagingOpenAndSend": "Oscail {platform} ar an gcuntas is mian leat a úsáid agus seol an cód seo. Líonann sé isteach go huathoibríoch.",
+  "sharedMessagingSendCode": "Seol an cód seo chuig {account} ón gcuntas is mian leat a úsáid.",
+  "sharedMessagingOpenApp": "Oscail {platform}",
+  "sharedMessagingLinked": "{platform} nasctha mar {identity}",
+  "messagingHubSubtitle": "Nasc an aip comhrá a úsáideann tú cheana, ansin seol teachtaireacht chuig do ghníomhaire mar a dhéanfá le duine ar bith.",
+  "messagingHubOfferTagline": "Níl aon rud le socrú. Fanann do chomhráite mar do chuid féin, agus ní féidir ach leatsa teacht ar do ghníomhaire.",
+  "messagingHubAdvanced": "Ardroghanna",
+  "messagingHubYourApps": "Do chuid aipeanna",
+  "messagingHubAddApp": "Cuir aip leis",
+  "messagingHubShowFewer": "Taispeáin níos lú",
+  "messagingHubConnected": "Nasctha",
+  "messagingHubConnecting": "Ag nascadh…",
+  "messagingHubNotRunning": "Níl sé ag rith",
+  "messagingHubDisabled": "Níl sé ar fáil ar an bhfreastalaí seo",
+  "messagingHubReconnect": "Athcheangail",
+  "messagingHubDisconnect": "Dícheangail",
+  "messagingHubMoreSettings": "Tuilleadh socruithe",
+  "messagingHubMoreSettingsHint": "Comhráite grúpa agus gníomhaíocht le déanaí",
+  "onboardingMessagingTitle": "Seol teachtaireacht chuig do ghníomhaire ó áit ar bith.",
+  "onboardingMessagingDescription": "Nasc aip comhrá chun teacht ar do ghníomhaire taobh amuigh de NeoAgent. Braitheann an socrú ar an aip; is féidir leat é seo a dhéanamh níos déanaí.",
+  "onboardingMessagingOtherApps": "Aipeanna eile",
+  "onboardingMessagingAllSet": "Is féidir leat teachtaireacht a sheoladh chuig do ghníomhaire ansin anois.",
+  "messagingHubTitle": "Faigh {agent} áit ar bith",
+  "messagingHubLink": "Nasc {platform}",
+  "messagingHubShowAll": "Taispeáin gach {count} aip",
+  "messagingHubConnectedAs": "Nasctha mar {identity}",
+  "messagingHubManage": "Bainistigh {platform}",
+  "onboardingModelTitle": "Ceangail AI.",
+  "onboardingModelNeededDescription": "Teastaíonn múnla ó NeoAgent chun smaoineamh. Is é seo an t-aon rud nach féidir leis a dhéanamh gan é.",
+  "onboardingModelReady": "Nasctha. Roghnaíonn NeoAgent an múnla is fearr do gach tasc.",
+  "onboardingModelChoose": "Roghnaigh múnla ar leith",
+  "onboardingModelUseKey": "Úsáid eochair API ina áit",
+  "onboardingComputerPermissions": "Cad a fhéadfaidh sé a dhéanamh ar an ríomhaire seo",
+  "onboardingAlmostTitle": "Beagnach ann.",
+  "onboardingAlmostDescription": "Ní féidir le NeoAgent freagra a thabhairt go dtí go mbeidh múnla AI aige. Is féidir leat ceann a chur leis am ar bith faoi Socruithe › Múnlaí.",
+  "onboardingRecapModel": "Múnla AI réidh",
+  "onboardingRecapNoModel": "Níl múnla AI ann fós",
+  "onboardingRecapNoMessaging": "Níl aip comhrá ann fós. Cuir ceann leis níos déanaí faoi Socruithe › Ardáin.",
+  "onboardingModelSignInHint": "Sínigh isteach le {provider} agus ceadaigh NeoAgent. Níl eochair le cóipeáil, réidh i gceann soicindí.",
+  "onboardingRecapMessaging": "Ar fáil ar {apps}",
+  "onboardingRecapRoutines": "Gnáthaimh ag rith: {count}",
+  "agentNameRequired": "Cuir isteach ainm don ghníomhaire seo.",
+  "agentIdentifier": "Aitheantóir an ghníomhaire",
+  "agentIdentifierHint": "Úsáidtear é chun an gníomhaire seo a ghlaoch. Molta ón ainm; is féidir leat é a chur in eagar.",
+  "uxAdvancedSettings": "Ardsocruithe",
+  "uxSelected": "Roghnaithe",
+  "uxFieldRequired": "Cuir isteach {field}.",
+  "uxTaskInstructions": "Cad ba cheart don ghníomhaire a dhéanamh?",
+  "uxTaskEnabledHint": "Nuair a bhíonn sé cumasaithe, ritheann an gnáthamh seo nuair a scaoiltear a chúis. Cuir as é chun é a shábháil gan rith go huathoibríoch.",
+  "uxSettingsSaveHint": "Sábháiltear athruithe go huathoibríoch mura dtaispeántar cnaipe Sábháil.",
+  "uxSettingsSaveFailed": "Níorbh fhéidir athrú a shábháil. Seiceáil an earráid thíos.",
+  "uxAdminUsers": "Úsáideoirí",
+  "uxAdminConfiguration": "Cumraíocht",
+  "uxAdminAnalytics": "Anailísíocht",
+  "uxMemoryEmptyHint": "Níl aon chuimhní ann fós. Iarr ar an ngníomhaire seo rud éigin a mheabhrú sa chomhrá, nó cuir cuimhne leis anseo. Baineann cuimhní leis an ngníomhaire roghnaithe.",
+  "uxMemoryFacts": "Fíricí",
+  "uxMemoryEntities": "Eintitis",
+  "uxMemoryReflections": "Machnaimh",
+  "uxMemoryDocuments": "Cáipéisí",
+  "uxOpenChat": "Oscail an comhrá",
+  "uxModelSkipHint": "Is féidir leat féachaint thart ar dtús, ach teastaíonn múnla ó chomhrá agus ó ghnáthaimh sula bhféadfaidh siad rith.",
+  "taskDeliverySharedTitle": "Ní shroicheann cuntais chomhroinnte ach tusa",
+  "taskDeliverySharedDetail": "Úsáideann {platforms} cuntas comhroinnte an fhreastalaí seo, mar sin ní féidir torthaí a sheoladh ach chuig do chomhrá féin ansin.",
+  "adminUpdatesHint": "Nuashonraíonn NeoAgent é féin ó GitHub. Coinnítear do chomhráite, do shocruithe agus do chuntais.",
+  "adminUpdateChannelHint": "Leanann Stable main. Faigheann Beta gnéithe nua ar dtús.",
+  "adminUpdateCheckNow": "Seiceáil anois",
+  "adminUpdateNeverChecked": "Níor seiceáladh fós",
+  "adminUpdateCheckedAgo": "Seiceáilte {time}",
+  "adminUpdateUpToDate": "Tá an leagan is déanaí agat",
+  "adminUpdateCheckFailed": "Níorbh fhéidir teacht ar GitHub. Á thaispeáint an toradh is déanaí.",
+  "adminUpdateContainerHint": "Ritheann NeoAgent ó íomhá coimeádáin. Nuashonraigh an íomhá in ionad an chóid atá laistigh di, ón óstach Docker sa fhillteán a bhfuil do chomhad Compose ann. Coinnítear an imleabhar sonraí.",
+  "adminUpdateManagedHint": "Imscaradh bainistithe é seo. Láimhseálann an té a reáchtálann é na nuashonruithe.",
+  "adminUpdateNotGitHint": "Ní ó Git a tháinig an suiteáil seo, mar sin ní féidir léi í féin a nuashonrú. Rith neoagent update i dteirminéal.",
+  "adminUpdateDetails": "Sonraí na nuashonraithe is déanaí",
+  "adminUpdateReadyTitle": "Tá leagan {version} réidh",
+  "adminUpdateReadySubtitle": "Tá {current} agat · cainéal {channel}",
+  "adminUpdateWhatsNew": "Cad atá nua",
+  "adminUpdateConfirmTitle": "An nuashonrú go {version}?",
+  "adminUpdateConfirmMessage": "Sábhálann NeoAgent cúltaca, suiteálann sé an leagan nua agus atosaíonn sé. Tógann sé seo cúpla nóiméad. Má theipeann ar rud ar bith, filleann sé ar an leagan reatha.",
+  "adminUpdatingTitle": "NeoAgent á nuashonrú",
+  "adminUpdatingToTitle": "Ag nuashonrú go {version}",
+  "adminUpdateReconnecting": "NeoAgent á atosú…",
+  "adminUpdateHandsOff": "Níl aon rud le déanamh anseo. Athnascann an leathanach seo é féin nuair a bheidh NeoAgent ar ais.",
+  "adminUpdateDoneTitle": "Nuashonraithe go {version}",
+  "adminUpdateDoneReloading": "An aip á hathluchtú chun an leagan nua a luchtú…",
+  "adminUpdateReload": "Athluchtaigh",
+  "adminUpdateFailedTitle": "Níor críochnaíodh an nuashonrú",
+  "technicalDetails": "Sonraí teicniúla",
   "approvalReview": "Athbhreithnigh",
   "approvalExpired": "Chuaigh an t-iarratas seo in éag, mar sin níor ritheadh tada.",
   "requestTookTooLong": "Thóg sé sin rófhada agus stopadh é. Bain triail eile as.",
   "usageLimitReached": "Tá mo theorainn úsáide bainte amach agam agus ní féidir liom freagra a thabhairt anois.",
+  "tailscaleServiceAccess": "Rochtain ar sheirbhísí",
+  "tailscaleServiceAccessHelp": "Ní cheadaítear ach na hoibríochtaí seirbhíse atá liostaithe. Cuimsíonn cosáin an teaghrán ceisteanna cruinn. Éilíonn gach glao HTTP rochtain Léamh/Scríobh, GET san áireamh. Diúltaíonn do ríomhaire scamall do naisc isteach Tailscale.",
+  "tailscaleServiceValidation": "Roghnaigh piaraí, port ó 1 go 65535, cosán cruinn a thosaíonn le / agus modh amháin ar a laghad.",
+  "tailscalePeer": "Piaraí",
+  "tailscaleExactPath": "Cosán cruinn agus teaghrán ceisteanna",
+  "tailscaleSignInBrowser": "Sínigh isteach i Tailscale i do bhrabhsálaí, ansin fill anseo. Nascann do chuntas go huathoibríoch tar éis duit é a cheadú. Mura n-osclaíodh an leathanach sínithe isteach, b'fhéidir gur bhac do bhrabhsálaí an preabfhuinneog. Cliceáil “Oscail síniú isteach Tailscale” thíos chun leanúint ar aghaidh.",
+  "tailscaleOpenSignIn": "Oscail síniú isteach Tailscale",
+  "agentsPageIntro": "Is speisialtóir buan é gach gníomhaire le comhrá agus cuimhne dá chuid féin. Seolann siad obair chuig a chéile sa chúlra, agus fanann tusa i gceannas.",
+  "agentsResponsibleFor": "Freagrach as",
+  "agentsSetUpBy": "Socraithe ag {name}",
+  "agentsSetUpByWithReason": "Socraithe ag {name}: {reason}",
+  "agentsChat": "Comhrá",
+  "agentsCreationTitle": "Gníomhairí nua",
+  "agentsCreationLabel": "Nuair is mian le gníomhaire gníomhaire eile a shocrú",
+  "agentsCreationNever": "Choíche",
+  "agentsCreationAsk": "Fiafraigh díom",
+  "agentsCreationAllow": "Ceadaigh",
+  "agentsCreationNeverHint": "Ní chuireann ach tusa gníomhairí leis.",
+  "agentsCreationAskHint": "Ceadaíonn tú gach gníomhaire nua ar dtús. Molta.",
+  "agentsCreationAllowHint": "Féadfaidh gníomhairí speisialtóir a shocrú nuair a theastaíonn ceann d'obair bhuan. Is féidir leat é a athrú nó a chartlannú am ar bith.",
+  "agentsCreationCategory": "Gníomhairí nua a shocrú",
+  "agentsCreationCategoryHint": "Cruthaíonn gníomhaire gníomhaire buan eile ar do chuntas.",
+  "agentTasksTitle": "Obair idir gníomhairí",
+  "agentTasksDescription": "An méid a thug do ghníomhairí dá chéile, obair oscailte ar dtús.",
+  "agentTasksEmpty": "Níor tugadh aon rud thar fóin fós",
+  "agentTasksEmptyHint": "Nuair a sheolann gníomhaire obair chuig speisialtóir, taispeánfar anseo é.",
+  "agentTaskAsked": "D'iarr {requester} ar {owner}",
+  "agentTaskHandedOver": "Thug {requester} chuig {owner}",
+  "agentTaskQueued": "I scuaine",
+  "agentTaskWorking": "Ag obair",
+  "agentTaskWaiting": "Ag fanacht",
+  "agentTaskNeedsAnswer": "Freagra de dhíth",
+  "agentTaskDone": "Déanta",
+  "agentTaskFailed": "Theip air",
+  "agentTaskCancelled": "Stoptha",
+  "agentTaskStop": "Stop",
+  "agentTaskShowResult": "Taispeáin an toradh",
+  "agentTaskHideResult": "Folaigh an toradh",
+  "agentTaskFrom": "Tasc ó {name}",
+  "agentTaskTakenOverFrom": "Tógtha ar láimh ó {name}",
+  "agentsPermissionsTitle": "Cad a fhéadfaidh an gníomhaire seo a dhéanamh",
+  "agentsPermissionsHint": "I gcónaí níos déine ná ceadanna uirlisí do chuntais.",
+  "agentsPermissionAsAccount": "Mar an cuntas",
+  "agentsPermissionAskFirst": "Fiafraigh ar dtús",
+  "agentsPermissionNotAllowed": "Ní cheadaítear",
+  "agentsNotAllowedList": "Ní cheadaítear: {list}",
+  "agentsAsksFirstList": "Fiafraíonn ar dtús: {list}",
+  "agentsWorkingWithOthers": "Ag obair le gníomhairí eile",
+  "agentsCanHandOff": "Is féidir leis obair a sheoladh chuig gníomhairí eile",
+  "agentsCanHandOffHint": "Socraíonn sé féin cén uair is fearr gníomhaire eile.",
+  "agentsOnlyTheseAgents": "Do na gníomhairí a roghnaím amháin",
+  "agentsCanTakeWork": "Is féidir le gníomhairí eile obair a thabhairt dó",
+  "agentsCanTakeWorkHint": "Cuir as chun an gníomhaire seo a choinneáil dó féin.",
+  "agentsResponsibilityHint": "An rud a dhéanann an gníomhaire seo cúram de. Úsáideann gníomhairí eile é chun cinneadh a dhéanamh cad a thabhairt dó.",
+  "agentsDescriptionHint": "Roghnach. Líne amháin faoin méid ina bhfuil sé go maith.",
   "skillsInstalled": "Suiteáilte",
   "skillsDiscover": "Faigh amach",
   "skillsOnSkillsSh": "Ar skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "D’athraigh {actor} na samhlacha breise is féidir le {subject} a úsáid",
   "modelAdminGranted": "Deonaithe",
   "modelAdminGrantedHint": "Dheonaigh riarthóir an tsamhail seo duit. Tá sí múchta do gach duine eile.",
+  "sharedWebPages": "Leathanaigh ghréasáin chomhroinnte",
+  "sharedWebPagesDescription": "Aipeanna gréasáin a ritheann an gníomhaire ar a ríomhaire, foilsithe ag nasc poiblí ar an bhfreastalaí seo. Is féidir le duine ar bith a bhfuil an nasc aige iad a oscailt fad a bhíonn an ríomhaire agus an aip ag rith. Feiceann cuairteoirí nóta gur úsáideoir, ní NeoAgent, a rinne an leathanach.",
+  "allowWebPageSharing": "Lig don ghníomhaire leathanaigh ghréasáin a chomhroinnt",
+  "allowWebPageSharingDescription": "Nuair a bhíonn sé seo as, ní féidir leis an ngníomhaire leathanaigh a chomhroinnt agus scoirfidh gach nasc comhroinnte de bheith ag obair. Iarrann comhroinnt do cheadú mura gceadaíonn do shocruithe slándála é.",
+  "noSharedWebPages": "Níl aon rud comhroinnte faoi láthair.",
+  "stopSharing": "Stop de chomhroinnt",
+  "sharedWebPageStopped": "Stopadh de {name} a chomhroinnt",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Tá do ríomhaire múchta, mar sin taispeánann naisc chomhroinnte leathanach as líne go dtí go rithfidh sé arís.",
+  "sharedWebPagesUnsupported": "Ritheann an freastalaí seo uirlisí go díreach ar a mheaisín féin, mar sin níl aon ríomhaire ann as a bhféadfaí leathanaigh a chomhroinnt.",
+  "adminWebSharing": "Lig do ghníomhairí leathanaigh ghréasáin a chomhroinnt",
+  "adminWebSharingDescription": "Is féidir le gníomhairí aipeanna gréasáin a fhoilsiú óna ríomhairí ag nasc poiblí ar an bhfreastalaí seo. Nuair a bhíonn sé seo as, ní fheiceann aon duine an rogha, imíonn an uirlis agus scoirfidh gach nasc comhroinnte de bheith ag obair. Cuirtear i bhfeidhm láithreach é.",
   "pairPhone": "Péireáil fón",
   "pairPhoneDescription": "Taispeáin cód QR a shíníonn aip NeoAgent ar fhón isteach sa chuntas seo, gan seoladh an fhreastalaí ná pasfhocal a chlóscríobh.",
   "pairTitle": "Péireáil fón",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Oscail Socruithe",
   "scanFailedTitle": "Níor thosaigh an ceamara",
   "scanFailedBody": "Dún aipeanna eile a úsáideann an ceamara agus bain triail eile as.",
+  "accountExportDescription": "Íoslódáil cóip de shonraí do chuntais mar chomhad JSON.",
+  "accountExportSaved": "Sábháladh onnmhairiú do shonraí.",
+  "accountDeleteAdminBlocked": "Ní féidir le cuntais riarthóra iad féin a scriosadh. Baineann oibreoir an fhreastalaí an ceadanna riarthóra ar dtús le `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Clóscríobh {arg1} chun deimhniú",
+  "adminEmailSendWith": "Seol le",
+  "adminEmailSendWithSmtp": "Freastalaí SMTP (thíos)",
+  "adminEmailSendWithMailboxHelper": "Seoltar ríomhphost an chuntais ón bhosca poist NeoRouter seo, mar sin níl freastalaí SMTP de dhíth.",
+  "adminEmailNeoRouterMailboxHint": "Chun bosca poist NeoRouter a úsáid, ceadaigh don aip seo seoladh uaidh i NeoRouter faoi Eochracha API → Rochtain ríomhphoist.",
+  "adminProvidersModels": "Múnlaí AI",
+  "adminProvidersFeatures": "Gnéithe",
+  "adminProvidersAdvanced": "Sáruithe seolta",
+  "adminModelSetupDone": "Oibríonn múnla AI anois, mar sin is féidir le NeoAgent freagra a thabhairt arís.",
+  "adminModelSetupBackToChat": "Ar ais go dtí an comhrá",
+  "adminModelSetupNoProvider": "Ní féidir le duine ar bith ar an bhfreastalaí seo comhrá a dhéanamh fós: níl aon soláthraí AI nasctha. Cuir eochair do cheann amháin thíos agus is féidir le gach cuntas é a úsáid láithreach.",
+  "adminModelSetupNoModel": "Tá soláthraí nasctha, ach níl aon mhúnla comhrá ag obair faoi láthair. Seiceáil cé na múnlaí atá cumasaithe.",
+  "adminModelSetupOpenModels": "Oscail Múnlaí",
+  "noAiModelChatBodyAdmin": "Teastaíonn múnla AI ó NeoAgent chun freagra a thabhairt. Ceangail soláthraí do gach duine ar an bhfreastalaí seo, nó cuir eochair le do chuntas féin amháin.",
+  "noAiModelSetUpForEveryone": "Socraigh do gach duine",
+  "noAiModelJustForMe": "Domsa amháin",
+  "onboardingEyebrowServer": "Do fhreastalaí",
+  "onboardingServerTitle": "Ceangail AI do gach duine.",
+  "onboardingServerDescription": "Reáchtálann tusa an freastalaí seo. Cuir soláthraí AI amháin leis agus is féidir le gach cuntas comhrá a dhéanamh láithreach, gan eochair dá gcuid féin.",
+  "onboardingServerKeyNoModels": "Tá eochair do {providers} sábháilte, ach níl aon mhúnla ag obair léi fós. Seiceáil an eochair nó bain triail as soláthraí eile.",
+  "onboardingServerMoreProviders": "Tuilleadh soláthraithe",
+  "onboardingServerJustForMe": "Do mo chuntas féin amháin",
+  "onboardingServerJustForMeHint": "Sínigh isteach nó úsáid d'eochair féin. Ní úsáidfidh cuntais eile é.",
+  "onboardingServerLaterHint": "Is féidir leat tuilleadh soláthraithe a chur leis, na múnlaí a fhéadfaidh daoine a úsáid a roghnú agus teorainneacha a shocrú am ar bith faoi Riarthóir.",
+  "onboardingServerNeedsKey": "Eochair API",
+  "onboardingServerNeedsAddress": "Seoladh an fhreastalaí",
+  "replaceKey": "Athsholáthair",
+  "onboardingModelNoSharedHint": "Níl aon AI comhroinnte ar an bhfreastalaí seo fós. Ceangail do cheann féin thíos, nó iarr ar do riarthóir ceann a shocrú do gach duine.",
+  "onboardingAlmostDescriptionAdmin": "Ní féidir le NeoAgent freagra a thabhairt go dtí go mbeidh soláthraí AI ag an bhfreastalaí seo. Osclaítear Riarthóir › Soláthraithe ina dhiaidh seo chun ceann a chur leis.",
+  "onboardingOpenProviders": "Socraigh soláthraithe",
+  "catalogCategoryEngineering": "Innealtóireacht",
+  "catalogCategoryProductivity": "Táirgiúlacht",
+  "catalogCategoryDesign": "Dearadh",
+  "catalogCategoryFinance": "Airgeadas",
+  "catalogCategoryGrowth": "Fás",
+  "catalogCategoryData": "Sonraí",
+  "catalogCategoryAutomation": "Uathoibriú",
+  "catalogCategoryTools": "Uirlisí",
+  "catalogCategoryWeb": "Gréasán",
+  "catalogCategoryModels": "Múnlaí",
+  "mcpApps": "Aipeanna",
+  "mcpSuggested": "Molta duit",
+  "mcpNotConnected": "Gan nasc",
+  "mcpNoServersYet": "Níl aon fhreastalaithe ann fós. Ceangail aip thíos, nó greamaigh URL nó cumraíocht freastalaí.",
+  "mcpNoAppsMatch": "Ní hionann aon aip.",
+  "mcpAuthSignIn": "Sínigh isteach",
+  "mcpAuthToken": "Comhartha API",
+  "mcpAuthOpen": "Gan síniú isteach",
+  "mcpAppConnected": "Tá {name} nasctha",
+  "mcpServersConnected": "{count, plural, =1{1 fhreastalaí nasctha} other{{count} freastalaí nasctha}}",
+  "mcpConnectApp": "Ceangail {name}",
+  "mcpTokenHint": "Greamaigh an comhartha API ó shocruithe na haipe seo. Stóráiltear criptithe ar do fhreastalaí é.",
+  "mcpWhereToGetToken": "Cá bhfaighidh tú é",
+  "mcpConnectCustom": "Ceangail MCP saincheaptha",
+  "mcpPasteSubtitle": "Greamaigh URL freastalaí, mcp.json nó ordú claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Ní bhfuarthas aon fhreastalaí MCP sa téacs seo.",
+  "mcpPasteTokenMissing": "Fágann an giota an comhartha ar lár. Greamaigh anseo é.",
+  "mcpConnectCount": "{count, plural, =1{Ceangail} other{Ceangail {count}}}",
+  "mcpSetUpManually": "Socraigh de láimh",
+  "mcpSkippedLocalProcess": "Ritheann sé clár ar an ríomhaire. Ní nascann NeoAgent ach le freastalaithe cianda.",
+  "mcpSkippedInvalidUrl": "Ní seoladh https bailí é.",
+  "mcpToolsTitle": "Uirlisí",
+  "mcpToolsWhenRunning": "Tosaigh an freastalaí chun roghnú cé na huirlisí de a fhéadfaidh an gníomhaire a úsáid.",
+  "mcpToolsOnCount": "{on} as {total} air",
+  "mcpToolsAllOn": "Cuir uile air",
+  "mcpToolsAllOff": "Cuir uile as",
+  "mcpTransport": "Iompar",
+  "mcpTransportStreamable": "HTTP inshruthaithe",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Pacáistí scileanna agus breiseáin",
+  "hubNoMatches": "Ní hionann aon phacáiste.",
+  "hubKind": "Cineál",
+  "hubKindPlugins": "Breiseáin",
+  "hubKindSkillPacks": "Pacáistí scileanna",
+  "hubSort": "Sórtáil",
+  "hubSortStars": "Is mó réalta",
+  "hubSortNewest": "Is nuaí",
+  "hubSortUpdated": "Nuashonraithe le déanaí",
+  "hubTierVerified": "Fíoraithe",
+  "hubTierCommunity": "Pobal",
+  "hubCheckForUpdates": "Seiceáil le haghaidh nuashonruithe",
+  "hubUpdateAll": "{count, plural, =1{Nuashonraigh 1} other{Nuashonraigh {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Níor nuashonraíodh aon rud} =1{Nuashonraíodh 1 phacáiste} other{Nuashonraíodh {updated} pacáiste}}{held, plural, =0{} other{ · {held} á gcoinneáil le haghaidh athbhreithnithe}}",
+  "hubUpdateAvailable": "Nuashonraigh",
+  "hubUpdateHeld": "Nuashonrú coinnithe siar",
+  "hubUpdateHeldBody": "Coinníodh an nuashonrú seo siar toisc go bhfuil cuma níos contúirtí air ná an leagan suiteáilte.",
+  "hubUpdateNow": "Nuashonraigh anois",
+  "hubUpdateAnyway": "Nuashonraigh mar sin féin",
+  "hubReviewUpdate": "Athbhreithnigh an nuashonrú",
+  "hubAutoUpdate": "Nuashonraigh go huathoibríoch",
+  "hubViewSource": "Féach ar an bhfoinse",
+  "hubAddsServers": "{count, plural, =1{Cuireann sé 1 fhreastalaí MCP leis} other{Cuireann sé {count} freastalaí MCP leis}}",
+  "hubRemoveTitle": "An mbainfear {name}?",
+  "hubRemoveBody": "{count, plural, =0{Baintear a fhreastalaithe MCP freisin.} =1{Baintear a scil agus a fhreastalaithe MCP.} other{Baintear a {count} scil agus a fhreastalaithe MCP.}}",
+  "hubPackageUpdated": "Tá {name} nuashonraithe",
+  "hubPackageCurrent": "Tá {name} cothrom le dáta",
+  "hubInstalled": "Tá {name} suiteáilte",
+  "hubInstallFromLink": "Suiteáil ó nasc",
+  "hubInstallFromLinkSubtitle": "Pacáiste scileanna nó breiseán ar GitHub, GitLab, Codeberg nó skills.sh",
+  "hubInstallFromLinkHelp": "Nasc le stóras, nó le fillteán laistigh de. Seiceálann NeoAgent gach comhad sula suiteáiltear aon rud.",
+  "hubCheckPackage": "Seiceáil",
+  "hubChecking": "Pacáiste á sheiceáil",
+  "hubCheckingFiles": "Gach comhad á íoslódáil agus á sheiceáil…",
+  "hubInstallAnyway": "Suiteáil mar sin féin",
+  "hubReplaces": "Cuireann sé an {name} suiteáilte ina áit.",
+  "hubWhatItAdds": "Cad a chuireann sé leis",
+  "hubHasSettings": "Tá painéal socruithe aige",
+  "hubContactsHosts": "Cumarsáideann sé le",
+  "hubFindings": "{count, plural, =1{1 fhionnachtain} other{{count} fionnachtain}}",
+  "hubRiskNoneTitle": "Níor aimsíodh aon fhadhbanna",
+  "hubRiskNoneBody": "{files, plural, =1{Seiceáladh 1 chomhad.} other{Seiceáladh {files} comhad.}}",
+  "hubRiskLowTitle": "Nótaí beaga",
+  "hubRiskLowBody": "{count, plural, =1{1 rud is fiú a fháil amach, aon rud nach bhfuil cuma dhochrach air.} other{{count} rud is fiú a fháil amach, aon rud nach bhfuil cuma dhochrach air.}}",
+  "hubRiskMediumTitle": "Athbhreithnigh sula suiteáiltear",
+  "hubRiskMediumBody": "{count, plural, =1{1 fhionnachtain} other{{count} fionnachtain}} i {files, plural, =1{1 chomhad} other{{files} comhad}}. Léigh iad sula leanann tú ar aghaidh.",
+  "hubRiskHighTitle": "Tá cuma chontúirteach air seo",
+  "hubRiskHighBody": "{count, plural, =1{Meaitseálann 1 fhionnachtain} other{Meaitseálann {count} fionnachtain}} an méid a dhéanann pacáistí dochracha. Ná suiteáil ach má tá muinín agat as an bhfoinse.",
+  "hubSettingsSubtitle": "Socruithe an bhreiseáin",
+  "hubSettingsSaved": "Socruithe sábháilte",
+  "hubSettingsUnavailable": "Ní féidir painéal socruithe an bhreiseáin seo a thaispeáint sa leagan seo den aip.",
+  "scanSecretFileAccess": "Léann sé comhaid rúnda ar nós eochracha SSH nó dintiúir shábháilte",
+  "scanRemoteCodeExecution": "Íoslódálann sé cód agus ritheann sé é",
+  "scanReverseShell": "Osclaíonn sé blaosc ar féidir le ríomhaire eile smacht a fháil uirthi",
+  "scanObfuscatedCode": "Folaíonn sé an méid a dhéanann a chód",
+  "scanDataExfiltration": "Seolann sé rúin nó comhaid chuig freastalaí",
+  "scanSuspiciousEndpoint": "Cumarsáideann sé le seoladh a úsáidtear go minic chun sonraí a bhailiú",
+  "scanPersistence": "Socraíonn sé é féin chun tosú go huathoibríoch",
+  "scanDestructiveCommand": "Scriosann nó forscríobhann sé comhaid go forleathan",
+  "scanPrivilegeEscalation": "Iarrann sé cearta riarthóra",
+  "scanPromptInjection": "Deir sé leis an ngníomhaire neamhaird a dhéanamh dá threoracha nó rudaí a fholach",
+  "scanEmbeddedCredential": "Tá focal faire nó eochair ann",
+  "scanEncodedBlob": "Tá blob mór ionchódaithe ann",
+  "scanBinaryExecutable": "Seolann sé clár tiomsaithe",
+  "scanUnsafeCommandTemplate": "Tógann sé orduithe ó ionchur gan seiceáil",
+  "scanUntrustedDependency": "Suiteálann sé bogearraí ó lasmuigh de na clárlanna is gnách",
+  "scanPathEscape": "Pointeálann sé amach as a fhillteán féin",
   "emailChannelSubtitle": "Bosca poist dá chuid féin; fanann freagraí sa snáithe",
   "emailChannelIntro": "Roghnaigh bosca poist nach n-úsáideann ach {agent}. Freagraíonn sé ríomhphost nua ó dhaoine a cheadaíonn tú, sa snáithe céanna, agus ní scríobhann sé chuig aon duine eile.",
   "sharedMailboxIntro": "Roghnaigh an bosca poist ar féidir le gach duine ar an bhfreastalaí seo scríobh chuige. Ní fhaigheann gach duine freagraí ach ag a sheoladh féin.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Suíomh gréasáin",
   "savedLoginSubtitle": "Is féidir le do ghníomhairí logáil isteach ar an suíomh seo gan an pasfhocal a fheiceáil riamh.",
   "savedLogins": "Logálacha isteach sábháilte",
-  "savedLoginsEmpty": "Níl aon logáil isteach sábháilte fós."
+  "savedLoginsEmpty": "Níl aon logáil isteach sábháilte fós.",
+  "runsResumeLiveUpdates": "Atosaigh nuashonruithe beo",
+  "runHealth": "Sláinte na ritheanna",
+  "runsTabTimeline": "Amlíne",
+  "runsTabResponse": "Freagra",
+  "runsTabTelemetry": "Teiliméadracht",
+  "runStatDuration": "Fad",
+  "runStatTokens": "Comharthaí",
+  "runStatSteps": "Céimeanna",
+  "runStatTrigger": "Truicear",
+  "runStatStarted": "Tosaithe",
+  "runStatFirstAction": "An chéad ghníomh",
+  "runStatTurns": "Seala",
+  "runStatToolsSuppressed": "{arg1} / {arg2} curtha faoi chois",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Isteach / amach",
+  "runStatDelivery": "Seachadadh",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} dúblach stoptha",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Fíoraigh",
+  "runStepKindNote": "Nóta",
+  "runPromptsNotKept": "Coinnítear leideanna do ritheanna ar theip orthu, sampla de na cinn eile, agus aon rith a iarrann tú. Níor coinníodh an ceann seo.",
+  "runPromptsNextKept": "Coinneofar leideanna an chéad rith eile",
+  "runKeepNextPrompts": "Coinnigh leideanna an chéad rith eile",
+  "runNoTelemetry": "Níl aon teiliméadracht ag an rith seo fós.",
+  "runTraceContextBuild": "Tógáil comhthéacs",
+  "runTraceMemoryRecall": "Aisghabháil cuimhne",
+  "runTraceRecallSkipped": "scipeáilte ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Iarratas múnla #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} curtha faoi chois",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} diúltaithe",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "ag {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "bhí ábhar seachtrach léite ag an rith",
+  "runTraceRecoveryNote": "Nóta téarnaimh",
+  "runTraceContextCompacted": "Comhthéacs dlúthaithe",
+  "runTraceWorkspaceCheckpoint": "Seicphointe spás oibre",
+  "runTraceCheckpointDetail": "léargas roimh an gcéad athrú",
+  "runTraceWorkspaceRolledBack": "Spás oibre rollaithe siar",
+  "runTraceRolledBackDetail": "athchóirithe go dtí an seicphointe",
+  "runTraceDelivered": "Seachadta: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Dúblach stoptha: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Theip ar sheachadadh: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "b’fhéidir gur shroich sé, mar sin ní sheolfar arís é",
+  "runTraceNotDelivered": "níor seachadadh",
+  "runTraceToolSearch": "Cuardach uirlisí",
+  "runTraceToolsActivated": "Uirlisí gníomhachtaithe",
+  "runTraceToolSelection": "Roghnú uirlisí",
+  "runTraceSelectionCounts": "{arg1} ar eolas · {arg2} incháilithe · {arg3} gníomhach",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 glao} other{{count} glao}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Theip ar an ngníomh deireanach",
+  "runDiagActionFailedDetail": "Chríochnaigh an rith díreach i ndiaidh athraithe nár oibrigh.",
+  "runDiagTestsFailing": "Theip ar an rith tástála deireanach",
+  "runDiagTestsFailingDetail": "Chríochnaigh an rith le tástálacha ag teip.",
+  "runDiagUnverified": "Athraithe, gan tástáil",
+  "runDiagUnverifiedDetail": "Ní fhacthas aon rith tástála a d’éirigh leis tar éis an athraithe dheireanaigh.",
+  "runDiagRolledBack": "Cealaíodh na hathruithe",
+  "runDiagRolledBackDetail": "Chríochnaigh an rith trí na hathruithe a rinne sé a rolladh siar.",
+  "runDiagNotTracked": "Athruithe gan rianú",
+  "runDiagNotTrackedDetail": "Glaonna le hathruithe nach bhfeiceann an rolladh siar ná an tuairisc seo: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "B’fhéidir gur shroich teachtaireacht",
+  "runDiagDeliveryAmbiguousDetail": "Theip ar an seoladh ar bhealach a fhágann éiginnte é, mar sin níor seoladh arís é.",
+  "runDiagSuppressionOverruled": "Ritheadh glao scipeáilte ar aon nós",
+  "runDiagSuppressionOverruledDetail": "Scipeáilte ag an ngarda athuair agus rite níos déanaí: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Glao céanna athdhéanta",
+  "runDiagRepeatedCallsDetail": "Rite arís gan aon athrú: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Theip ar uirlisí",
+  "runDiagToolNotFirstTurn": "Uirlis nach raibh sa chéad seal",
+  "runDiagToolNotFirstTurnDetail": "B’éigean {arg1} a aimsiú ar dtús, rud a chosain seal.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Am an mhúnla den chuid is mó",
+  "runDiagSlowModelDetail": "Caitheadh {arg1} den rith ag fanacht ar an múnla.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Líonann uirlisí an comhthéacs",
+  "runDiagToolsFillContextDetail": "Ba shainmhínithe uirlisí iad {arg1} den chéad leid ({arg2} comhartha).",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Scuaine",
+  "runLatencySandbox": "Bosca gainimh",
+  "runOutcomeArg1": "Toradh {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 chomhad athraithe} other{{count} comhad athraithe}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 rith tástála} other{{count} rith tástála}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 dlúthú} other{{count} dlúthú}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 nóta téarnaimh} other{{count} nóta téarnaimh}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} comhartha ón taisce",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Leid {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Mórleabhar tasc",
+  "runHealthLast7Days": "Sláinte na ritheanna, na 7 lá seo caite",
+  "runHealthNoRuns": "Níl aon ritheanna le teiliméadracht sa tréimhse seo fós.",
+  "runHealthTime": "Am p50 / p95",
+  "runHealthFirstAction": "An chéad ghníomh p50 / p95",
+  "runHealthToolCalls": "Glaonna uirlisí p50 / p95",
+  "runHealthInputTokens": "Comharthaí ionchuir p50 / p95",
+  "runHealthPromptCacheHit": "Amais taisce leideanna",
+  "runHealthNoToolRuns": "Ritheanna gan uirlis",
+  "runHealthFailedToolCalls": "Glaonna uirlisí ar theip orthu",
+  "runHealthToolRecall": "Uirlisí ann cheana sa chéad seal",
+  "runHealthRepeatedCalls": "Glaonna uirlisí athdhéanta",
+  "runHealthSuppressed": "Glaonna uirlisí curtha faoi chois",
+  "runHealthSuppressedRanLater": "Glaonna faoi chois a ritheadh níos déanaí",
+  "runHealthDuplicatesStopped": "Teachtaireachtaí dúblacha stoptha /1000 rith",
+  "runHealthDeliveryFailures": "Teipeanna seachadta /1000 rith",
+  "runHealthAmbiguous": "Seachadta b’fhéidir, gan athsheoladh /1000 rith",
+  "runHealthRecoveries": "Nótaí téarnaimh in aghaidh an rith",
+  "runHealthCompactions": "Dlúthuithe in aghaidh an rith",
+  "adminAllPassing": "Gach rud ag éirí leis",
+  "noExpiry": "Gan dul in éag",
+  "workingOnArg1": "Ag obair ar {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Labhair",
+  "healthSyncFoundNoNewRecords": "D’éirigh leis an sioncronú is déanaí ach níor aimsíodh aon taifid nua Health Connect. Tháinig na méadrachtaí stóráilte thíos ó shioncronuithe níos luaithe.",
+  "trayAgentUsingComputerStop": "Tá an gníomhaire ag úsáid an ríomhaire seo — Stop",
+  "trayConnectedAgentCanUse": "Ceangailte · is féidir leis an ngníomhaire an ríomhaire seo a úsáid",
+  "trayResumeAgentControl": "Atosaigh rialú an ghníomhaire",
+  "trayPauseAgentControl": "Cuir rialú an ghníomhaire ar sos",
+  "keepAliveNotificationBody": "Ceangailte ionas gur féidir le glaonna agus formheasanna teacht ort",
+  "allowedHttpsOrigin": "Bunús HTTPS ceadaithe",
+  "addComputerTitle": "Cuir ríomhaire leis",
+  "addComputerIntro": "Aon mheaisín Mac nó Linux, mar fhreastalaí nó meaisín tógála. Is féidir le NeoAgent orduithe a rith agus oibriú le comhaid ansin; chun scáileán a fheiceáil agus cliceáil air, úsáid an aip deisce ina ionad.",
+  "addComputerCodeFailed": "Níorbh fhéidir cód a chruthú: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Chuaigh an cód sin in éag sular úsáideadh é.",
+  "addComputerFallbackName": "An ríomhaire",
+  "addComputerConnectedHint": "Tosaíonn sé leis an meaisín sin agus taispeántar é faoi do ríomhairí. Is féidir é a chur ar sos nó a bhaint ansin am ar bith.",
+  "addComputerNewMachine": "Meaisín nua",
+  "addComputerHasNeoagent": "Tá neoagent air",
+  "addComputerRunInstall": "Rith é seo i dteirminéal ansin. Suiteálann sé neoagent agus ceanglaíonn sé.",
+  "addComputerRun": "Rith é seo i dteirminéal ansin.",
+  "addComputerWaiting": "Ag fanacht leis an ríomhaire",
+  "addComputerExpiresIn": "rachaidh an cód in éag i {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

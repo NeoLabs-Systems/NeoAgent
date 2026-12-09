@@ -14,10 +14,10 @@ const Duration _runsSafetyPoll = Duration(seconds: 10);
 enum _RunFilter { all, live, failed, completed }
 
 String _runFilterLabel(_RunFilter filter) => switch (filter) {
-  _RunFilter.all => 'All',
-  _RunFilter.live => 'Live',
-  _RunFilter.failed => 'Failed',
-  _RunFilter.completed => 'Done',
+  _RunFilter.all => appStrings.all,
+  _RunFilter.live => appStrings.sharedAccountStatusLive,
+  _RunFilter.failed => appStrings.failed,
+  _RunFilter.completed => appStrings.done,
 };
 
 Color? _runFilterColor(_RunFilter filter) => switch (filter) {
@@ -570,7 +570,7 @@ List<_RunListEntry> _groupRuns(List<RunSummary> runs) {
   final yesterday = today.subtract(const Duration(days: 1));
   String groupOf(RunSummary run) {
     if (run.isActive) {
-      return 'Live';
+      return appStrings.sharedAccountStatusLive;
     }
     final created = run.createdAt;
     final day = DateTime(created.year, created.month, created.day);
@@ -634,10 +634,10 @@ class _RunsLiveControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, label) = paused
-        ? (_textMuted, 'Paused')
+        ? (_textMuted, appStrings.paused)
         : connected
-        ? (_success, 'Live')
-        : (_warning, 'Reconnecting');
+        ? (_success, appStrings.sharedAccountStatusLive)
+        : (_warning, appStrings.reconnectingCall);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
@@ -690,7 +690,9 @@ class _RunsLiveControls extends StatelessWidget {
         ),
         const SizedBox(width: 6),
         IconButton(
-          tooltip: paused ? 'Resume live updates' : appStrings.pauseLiveUpdates,
+          tooltip: paused
+              ? appStrings.runsResumeLiveUpdates
+              : appStrings.pauseLiveUpdates,
           onPressed: onTogglePaused,
           icon: AnimatedSwitcher(
             duration: const Duration(milliseconds: 200),
@@ -703,7 +705,7 @@ class _RunsLiveControls extends StatelessWidget {
           ),
         ),
         IconButton(
-          tooltip: 'Run health',
+          tooltip: appStrings.runHealth,
           onPressed: onShowHealth,
           icon: const Icon(Icons.monitor_heart_outlined),
         ),
@@ -1649,10 +1651,10 @@ class _RunDetailViewState extends State<_RunDetailView>
             dividerColor: _border,
             labelStyle: const TextStyle(fontWeight: FontWeight.w700),
             tabs: <Widget>[
-              Tab(text: 'Timeline'),
-              Tab(text: 'Response'),
+              Tab(text: appStrings.runsTabTimeline),
+              Tab(text: appStrings.runsTabResponse),
               Tab(text: appStrings.flowGraph),
-              const Tab(text: 'Telemetry'),
+              Tab(text: appStrings.runsTabTelemetry),
             ],
           ),
           const SizedBox(height: 14),
@@ -1951,7 +1953,7 @@ class _RunStatsStrip extends StatelessWidget {
     final failed = detail?.failedTools ?? 0;
     final cells = <(String, Widget)>[
       (
-        'Duration',
+        appStrings.runStatDuration,
         run.isActive
             ? ValueListenableBuilder<DateTime>(
                 valueListenable: clock,
@@ -1962,9 +1964,9 @@ class _RunStatsStrip extends StatelessWidget {
               )
             : _value(run.durationLabel),
       ),
-      ('Tokens', _RunCountUp(value: run.totalTokens)),
+      (appStrings.runStatTokens, _RunCountUp(value: run.totalTokens)),
       (
-        'Steps',
+        appStrings.runStatSteps,
         steps == null
             ? _value('—')
             : Row(
@@ -1980,44 +1982,53 @@ class _RunStatsStrip extends StatelessWidget {
                 ],
               ),
       ),
-      ('Model', _value(run.modelLabel)),
-      ('Trigger', _value(run.triggerLabel)),
-      ('Started', _value(_formatTimestamp(run.createdAt))),
+      (appStrings.model, _value(run.modelLabel)),
+      (appStrings.runStatTrigger, _value(run.triggerLabel)),
+      (appStrings.runStatStarted, _value(_formatTimestamp(run.createdAt))),
       if (detail?.metrics case final metrics?) ...<(String, Widget)>[
         (
-          'First action',
+          appStrings.runStatFirstAction,
           _value(
             metrics.firstActionMs == null
                 ? '—'
                 : _formatDuration(metrics.firstActionMs!),
           ),
         ),
-        ('Turns', _value('${metrics.turns}')),
+        (appStrings.runStatTurns, _value('${metrics.turns}')),
         (
-          'Tools',
+          appStrings.tools,
           _value(
             metrics.toolsSuppressed > 0
-                ? '${metrics.toolCalls} / ${metrics.toolsSuppressed} suppressed'
+                ? appStrings.runStatToolsSuppressed(
+                    '${metrics.toolCalls}',
+                    '${metrics.toolsSuppressed}',
+                  )
                 : '${metrics.toolCalls}',
           ),
         ),
         (
-          'In / out',
+          appStrings.runStatInOut,
           _value(
             '${_formatCompactCount(metrics.inputTokens)} / ${_formatCompactCount(metrics.outputTokens)}',
           ),
         ),
         (
-          'Memory',
+          appStrings.memory,
           _value(
-            '${metrics.memoryRecalls} / ${_formatCompactCount(metrics.memoryTokens)} tokens',
+            appStrings.arg1Arg2Tokens3(
+              '${metrics.memoryRecalls}',
+              _formatCompactCount(metrics.memoryTokens),
+            ),
           ),
         ),
         (
-          'Delivery',
+          appStrings.runStatDelivery,
           _value(
             metrics.deliverySuppressed > 0
-                ? '${metrics.deliverySent} / ${metrics.deliverySuppressed} duplicate stopped'
+                ? appStrings.runStatDeliveryDuplicates(
+                    '${metrics.deliverySent}',
+                    '${metrics.deliverySuppressed}',
+                  )
                 : '${metrics.deliverySent}',
           ),
         ),
@@ -2176,12 +2187,12 @@ Color _runStepKindColor(String kind) => switch (kind) {
 };
 
 String _runStepKindLabel(String kind) => switch (kind) {
-  'model' => 'Model',
-  'plan' => 'Plan',
-  'subagent' => 'Agent',
-  'verify' => 'Verify',
-  'note' => 'Note',
-  _ => 'Tool',
+  'model' => appStrings.model,
+  'plan' => appStrings.plan,
+  'subagent' => appStrings.agent,
+  'verify' => appStrings.runStepKindVerify,
+  'note' => appStrings.runStepKindNote,
+  _ => appStrings.tool,
 };
 
 typedef _RunStepSpan = ({RunStepItem step, Duration start, Duration end});
@@ -2301,7 +2312,7 @@ class _RunWaterfall extends StatelessWidget {
                     color: _runStepKindColor(kind),
                     label: _runStepKindLabel(kind),
                   ),
-                _GraphLegendChip(color: _danger, label: 'Failed'),
+                _GraphLegendChip(color: _danger, label: appStrings.failed),
               ],
             ),
           ],
@@ -2830,7 +2841,7 @@ class _RunPromptDialogState extends State<_RunPromptDialog> {
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
             Text(
-              'Prompts are kept for failed runs, a sample of the others, and any run you ask for. This one was not kept.',
+              appStrings.runPromptsNotKept,
               textAlign: TextAlign.center,
               style: TextStyle(color: _textSecondary),
             ),
@@ -2839,8 +2850,8 @@ class _RunPromptDialogState extends State<_RunPromptDialog> {
               onPressed: _captureRequested ? null : _requestCapture,
               child: Text(
                 _captureRequested
-                    ? "The next run's prompts will be kept"
-                    : "Keep the next run's prompts",
+                    ? appStrings.runPromptsNextKept
+                    : appStrings.runKeepNextPrompts,
               ),
             ),
           ],
@@ -3226,7 +3237,7 @@ List<_FlowNode> _buildRunFlowNodes(RunDetailSnapshot detail) {
   nodes.add(
     _FlowNode(
       id: '__start__',
-      label: 'Start',
+      label: appStrings.start,
       nodeType: 'start',
       status: 'completed',
     ),
@@ -3250,7 +3261,7 @@ List<_FlowNode> _buildRunFlowNodes(RunDetailSnapshot detail) {
   nodes.add(
     _FlowNode(
       id: '__end__',
-      label: detail.run.isFailure ? 'Failed' : 'Done',
+      label: detail.run.isFailure ? appStrings.failed : appStrings.done,
       nodeType: detail.run.isFailure ? 'fail' : 'end',
       status: detail.run.isFailure ? 'failed' : 'completed',
     ),
@@ -3649,7 +3660,7 @@ class _RunFlowGraphCanvasState extends State<_RunFlowGraphCanvas> {
                   color: _accentHover,
                   label: appStrings.subAgent,
                 ),
-                _GraphLegendChip(color: _danger, label: 'Failed'),
+                _GraphLegendChip(color: _danger, label: appStrings.failed),
               ],
             ),
           ),
@@ -3834,7 +3845,7 @@ class RunTelemetryView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Text(
-              'This run has no telemetry yet.',
+              appStrings.runNoTelemetry,
               style: TextStyle(color: _textSecondary),
             ),
           )
@@ -3889,7 +3900,7 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Context build',
+              title: appStrings.runTraceContextBuild,
               durationMs: _asInt(payload['startup_ms']),
               detail:
                   '${_formatCompactCount(_asInt(sections['total_tokens']))} tokens · system ${_formatCompactCount(_asInt(sections['system_tokens']))} · tools ${_formatCompactCount(_asInt(sections['tool_schema_tokens']) + _asInt(sections['tool_catalog_tokens']))} · history ${_formatCompactCount(_asInt(sections['history_tokens']))} · memory ${_formatCompactCount(_asInt(sections['memory_tokens']))}',
@@ -3901,10 +3912,10 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Memory recall',
+              title: appStrings.runTraceMemoryRecall,
               durationMs: event.durationMs,
               detail: payload['recalled'] == false
-                  ? 'skipped (${payload['trigger']})'
+                  ? appStrings.runTraceRecallSkipped('${payload['trigger']}')
                   : '${payload['trigger']} · kept ${_asInt(payload['kept'])} of ${_asInt(payload['candidates'])} · ${_asInt(payload['tokens'])} tokens',
             ),
           );
@@ -3919,7 +3930,9 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: isTurn ? 'Model request #$modelRequest' : phase.replaceAll('_', ' '),
+              title: isTurn
+                  ? appStrings.runTraceModelRequest('$modelRequest')
+                  : phase.replaceAll('_', ' '),
               durationMs: event.durationMs,
               failed: failed,
               detail: failed
@@ -3948,7 +3961,7 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: '${event.toolName} suppressed',
+              title: appStrings.runTraceToolSuppressed(event.toolName),
               indent: true,
               muted: true,
               detail: payload['reason']?.toString().replaceAll('_', ' ') ?? '',
@@ -3959,10 +3972,11 @@ class RunTelemetryView extends StatelessWidget {
             rows.add(
               _RunTelemetryRow(
               expanded: _details(payload),
-                title: '${payload['tool']} denied',
+                title: appStrings.runTraceToolDenied('${payload['tool']}'),
                 indent: true,
                 failed: true,
-                detail: 'by ${payload['by']}${payload['tainted'] == true ? ' · run had read outside content' : ''}',
+                detail:
+                    '${appStrings.runTraceDeniedBy('${payload['by']}')}${payload['tainted'] == true ? ' · ${appStrings.runTraceReadOutsideContent}' : ''}',
               ),
             );
           }
@@ -3970,7 +3984,7 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Recovery note',
+              title: appStrings.runTraceRecoveryNote,
               detail: payload['reason']?.toString().replaceAll('_', ' ') ?? '',
             ),
           );
@@ -3978,7 +3992,7 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Context compacted',
+              title: appStrings.runTraceContextCompacted,
               detail:
                   '${_formatCompactCount(_asInt(payload['before_tokens']))} → ${_formatCompactCount(_asInt(payload['after_tokens']))} tokens',
             ),
@@ -3988,9 +4002,9 @@ class RunTelemetryView extends StatelessWidget {
             rows.add(
               _RunTelemetryRow(
               expanded: _details(payload),
-                title: 'Workspace checkpoint',
+                title: appStrings.runTraceWorkspaceCheckpoint,
                 durationMs: event.durationMs,
-                detail: 'snapshot before the first change',
+                detail: appStrings.runTraceCheckpointDetail,
               ),
             );
           }
@@ -3998,15 +4012,15 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Workspace rolled back',
-              detail: 'restored to the checkpoint',
+              title: appStrings.runTraceWorkspaceRolledBack,
+              detail: appStrings.runTraceRolledBackDetail,
             ),
           );
         case 'delivery.sent':
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Delivered: ${payload['purpose']}',
+              title: appStrings.runTraceDelivered('${payload['purpose']}'),
               durationMs: event.durationMs,
               detail: payload['channel']?.toString() ?? '',
             ),
@@ -4015,7 +4029,7 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Duplicate stopped: ${payload['purpose']}',
+              title: appStrings.runTraceDuplicateStopped('${payload['purpose']}'),
               muted: true,
               detail: payload['reason']?.toString().replaceAll('_', ' ') ?? '',
             ),
@@ -4024,12 +4038,12 @@ class RunTelemetryView extends StatelessWidget {
           rows.add(
             _RunTelemetryRow(
               expanded: _details(payload),
-              title: 'Delivery failed: ${payload['purpose']}',
+              title: appStrings.runTraceDeliveryFailed('${payload['purpose']}'),
               failed: true,
               durationMs: event.durationMs,
               detail: payload['ambiguous'] == true
-                  ? 'may have arrived, so it will not be sent again'
-                  : 'not delivered',
+                  ? appStrings.runTraceMayHaveArrived
+                  : appStrings.runTraceNotDelivered,
             ),
           );
       }
@@ -4041,14 +4055,14 @@ class RunTelemetryView extends StatelessWidget {
     final kind = payload['kind']?.toString() ?? 'initial';
     if (kind == 'search') {
       return _RunTelemetryRow(
-        title: 'Tool search',
+        title: appStrings.runTraceToolSearch,
         indent: true,
         detail: _stringList(payload['result_names']).join(', '),
       );
     }
     if (kind == 'activate') {
       return _RunTelemetryRow(
-        title: 'Tools activated',
+        title: appStrings.runTraceToolsActivated,
         indent: true,
         detail: _stringList(payload['activated']).join(', '),
       );
@@ -4056,10 +4070,14 @@ class RunTelemetryView extends StatelessWidget {
     final selection = _jsonMap(payload['selection']);
     final candidates = _jsonMapList(payload['candidates']);
     return _RunTelemetryRow(
-      title: 'Tool selection',
+      title: appStrings.runTraceToolSelection,
       durationMs: _asInt(payload['duration_ms']),
       detail:
-          '${_asInt(selection['catalog_size'])} known · ${_asInt(selection['eligible_count'])} eligible · ${_asInt(selection['active_count'])} active',
+          appStrings.runTraceSelectionCounts(
+            '${_asInt(selection['catalog_size'])}',
+            '${_asInt(selection['eligible_count'])}',
+            '${_asInt(selection['active_count'])}',
+          ),
       expanded: candidates.isEmpty
           ? null
           : Column(
@@ -4187,40 +4205,46 @@ class _RunDiagnosticsCard extends StatelessWidget {
 
   static (String, String) _explain(RunDiagnostic entry) {
     final percent = '${(entry.share * 100).round()}%';
-    final times = '${entry.count} ${entry.count == 1 ? 'call' : 'calls'}';
+    final times = appStrings.runCallCount(entry.count);
     switch (entry.code) {
       case 'outcome_action_failed':
-        return ('The last action failed', 'The run ended right after a change that did not work.');
+        return (appStrings.runDiagActionFailed, appStrings.runDiagActionFailedDetail);
       case 'outcome_tests_failing':
-        return ('The last test run failed', 'The run ended with failing tests.');
+        return (appStrings.runDiagTestsFailing, appStrings.runDiagTestsFailingDetail);
       case 'outcome_unverified':
-        return ('Changed, not tested', 'No passing test run was seen after the last change.');
+        return (appStrings.runDiagUnverified, appStrings.runDiagUnverifiedDetail);
       case 'outcome_rolled_back':
-        return ('Changes were undone', 'The run ended by rolling back what it had changed.');
+        return (appStrings.runDiagRolledBack, appStrings.runDiagRolledBackDetail);
       case 'changes_not_tracked':
-        return ('Changes not tracked', '$times changed things rollback and this report cannot see.');
+        return (appStrings.runDiagNotTracked, appStrings.runDiagNotTrackedDetail(times));
       case 'delivery_ambiguous':
         return (
-          'A message may have arrived',
-          'The send failed in a way that leaves it unclear, so it was not sent again.',
+          appStrings.runDiagDeliveryAmbiguous,
+          appStrings.runDiagDeliveryAmbiguousDetail,
         );
       case 'suppression_overruled':
-        return ('A skipped call ran anyway', '$times the repeat guard skipped ran later.');
+        return (
+          appStrings.runDiagSuppressionOverruled,
+          appStrings.runDiagSuppressionOverruledDetail(times),
+        );
       case 'repeated_calls':
-        return ('Same call repeated', '$times ran again with nothing changed.');
+        return (appStrings.runDiagRepeatedCalls, appStrings.runDiagRepeatedCallsDetail(times));
       case 'failed_tools':
-        return ('Tools failed', '$times failed.');
+        return (appStrings.runDiagFailedTools, appStrings.arg1Failed2(times));
       case 'tool_not_on_first_turn':
         return (
-          'Tool not on the first turn',
-          '${entry.tools.join(', ')} had to be found first, which cost a turn.',
+          appStrings.runDiagToolNotFirstTurn,
+          appStrings.runDiagToolNotFirstTurnDetail(entry.tools.join(', ')),
         );
       case 'slow_model_loop':
-        return ('Mostly model time', '$percent of the run was spent waiting on the model.');
+        return (appStrings.runDiagSlowModel, appStrings.runDiagSlowModelDetail(percent));
       case 'tools_fill_context':
         return (
-          'Tools fill the context',
-          '$percent of the first prompt (${_formatCompactCount(entry.tokens)} tokens) was tool definitions.',
+          appStrings.runDiagToolsFillContext,
+          appStrings.runDiagToolsFillContextDetail(
+            percent,
+            _formatCompactCount(entry.tokens),
+          ),
         );
       default:
         return (entry.code.replaceAll('_', ' '), '');
@@ -4252,11 +4276,11 @@ class _RunLatencyBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final parts = <(String, int, Color)>[
-      ('Queue', metrics.queueMs, _textMuted),
-      ('Model', metrics.modelMs, _info),
-      ('Tools', metrics.toolMs, _success),
-      ('Sandbox', metrics.sandboxMs, _warning),
-      ('Delivery', metrics.deliveryMs, _accent),
+      (appStrings.runLatencyQueue, metrics.queueMs, _textMuted),
+      (appStrings.model, metrics.modelMs, _info),
+      (appStrings.tools, metrics.toolMs, _success),
+      (appStrings.runLatencySandbox, metrics.sandboxMs, _warning),
+      (appStrings.runStatDelivery, metrics.deliveryMs, _accent),
     ].where((part) => part.$2 > 0).toList();
     if (parts.isEmpty) {
       return const SizedBox.shrink();
@@ -4287,17 +4311,19 @@ class _RunLatencyBar extends StatelessWidget {
           children: <Widget>[
             if (metrics.taskOutcome.isNotEmpty)
               Text(
-                'Outcome ${metrics.taskOutcome.replaceAll('_', ' ')}',
+                appStrings.runOutcomeArg1(
+                  metrics.taskOutcome.replaceAll('_', ' '),
+                ),
                 style: _runMonoStyle(size: 11.5, color: _textPrimary),
               ),
             if (metrics.filesChanged > 0)
               Text(
-                '${metrics.filesChanged} file${metrics.filesChanged == 1 ? '' : 's'} changed',
+                appStrings.runFilesChanged(metrics.filesChanged),
                 style: _runMonoStyle(size: 11.5),
               ),
             if (metrics.testsRun > 0)
               Text(
-                '${metrics.testsRun} test run${metrics.testsRun == 1 ? '' : 's'}',
+                appStrings.runTestRuns(metrics.testsRun),
                 style: _runMonoStyle(size: 11.5),
               ),
             for (final part in parts)
@@ -4307,22 +4333,31 @@ class _RunLatencyBar extends StatelessWidget {
               ),
             if (metrics.compactions > 0)
               Text(
-                '${metrics.compactions} compaction${metrics.compactions == 1 ? '' : 's'}',
+                appStrings.runCompactions(metrics.compactions),
                 style: _runMonoStyle(size: 11.5),
               ),
             if (metrics.recoveries > 0)
               Text(
-                '${metrics.recoveries} recovery note${metrics.recoveries == 1 ? '' : 's'}',
+                appStrings.runRecoveryNotes(metrics.recoveries),
                 style: _runMonoStyle(size: 11.5),
               ),
             if (metrics.cachedTokens > 0)
               Text(
-                '${_formatCompactCount(metrics.cachedTokens)} tokens from cache',
+                appStrings.runTokensFromCache(
+                  _formatCompactCount(metrics.cachedTokens),
+                ),
                 style: _runMonoStyle(size: 11.5),
               ),
             if (metrics.promptVersion.isNotEmpty)
               Text(
-                'Prompt ${metrics.promptVersion.substring(0, metrics.promptVersion.length < 8 ? metrics.promptVersion.length : 8)}',
+                appStrings.runPromptVersion(
+                  metrics.promptVersion.substring(
+                    0,
+                    metrics.promptVersion.length < 8
+                        ? metrics.promptVersion.length
+                        : 8,
+                  ),
+                ),
                 style: _runMonoStyle(size: 11.5),
               ),
           ],
@@ -4350,7 +4385,7 @@ class _RunLedgerCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: <Widget>[
           Text(
-            'TASK LEDGER',
+            appStrings.runTaskLedger.toUpperCase(),
             style: TextStyle(
               fontSize: 10.5,
               letterSpacing: 0.8,
@@ -4439,7 +4474,7 @@ class _RunHealthDialogState extends State<_RunHealthDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       backgroundColor: _bgCard,
-      title: const Text('Run health, last 7 days'),
+      title: Text(appStrings.runHealthLast7Days),
       content: SizedBox(width: 460, child: _buildBody()),
       actions: <Widget>[
         TextButton(
@@ -4474,7 +4509,7 @@ class RunHealthReportView extends StatelessWidget {
   Widget build(BuildContext context) {
     if (_asInt(report['runs']) == 0) {
       return Text(
-        'No runs with telemetry in this period yet.',
+        appStrings.runHealthNoRuns,
         style: TextStyle(color: _textSecondary),
       );
     }
@@ -4491,24 +4526,24 @@ class RunHealthReportView extends StatelessWidget {
     }
 
     final rows = <(String, String)>[
-      ('Runs', '${_asInt(report['runs'])}'),
-      ('Completed', percent(report['success_rate'])),
-      ('Time p50 / p95', spread(total, _formatDuration)),
-      ('First action p50 / p95', spread(first, _formatDuration)),
-      ('Tool calls p50 / p95', spread(_jsonMap(perRun['tool_calls']), (v) => '$v')),
-      ('Input tokens p50 / p95', spread(_jsonMap(perRun['input_tokens']), _formatCompactCount)),
-      ('Prompt cache hit', percent(rates['prompt_cache_hit'])),
-      ('Runs with no tool', percent(rates['no_tool_runs'])),
-      ('Failed tool calls', percent(rates['tool_failure'])),
-      ('Tools already there on the first turn', rates['tool_selection_recall'] == null ? '—' : percent(rates['tool_selection_recall'])),
-      ('Repeated tool calls', percent(rates['duplicate_tool_calls'])),
-      ('Tool calls suppressed', percent(rates['tool_suppressed'])),
-      ('Suppressed calls that ran later', percent(rates['suppressed_calls_that_ran_later'])),
-      ('Duplicate messages stopped /1000 runs', '${rates['duplicate_deliveries_stopped_per_1000_runs'] ?? 0}'),
-      ('Delivery failures /1000 runs', '${rates['delivery_failures_per_1000_runs'] ?? 0}'),
-      ('Possibly delivered, not resent /1000 runs', '${rates['ambiguous_deliveries_per_1000_runs'] ?? 0}'),
-      ('Recovery notes per run', '${rates['recoveries_per_run'] ?? 0}'),
-      ('Compactions per run', '${rates['compactions_per_run'] ?? 0}'),
+      (appStrings.runs, '${_asInt(report['runs'])}'),
+      (appStrings.completed, percent(report['success_rate'])),
+      (appStrings.runHealthTime, spread(total, _formatDuration)),
+      (appStrings.runHealthFirstAction, spread(first, _formatDuration)),
+      (appStrings.runHealthToolCalls, spread(_jsonMap(perRun['tool_calls']), (v) => '$v')),
+      (appStrings.runHealthInputTokens, spread(_jsonMap(perRun['input_tokens']), _formatCompactCount)),
+      (appStrings.runHealthPromptCacheHit, percent(rates['prompt_cache_hit'])),
+      (appStrings.runHealthNoToolRuns, percent(rates['no_tool_runs'])),
+      (appStrings.runHealthFailedToolCalls, percent(rates['tool_failure'])),
+      (appStrings.runHealthToolRecall, rates['tool_selection_recall'] == null ? '—' : percent(rates['tool_selection_recall'])),
+      (appStrings.runHealthRepeatedCalls, percent(rates['duplicate_tool_calls'])),
+      (appStrings.runHealthSuppressed, percent(rates['tool_suppressed'])),
+      (appStrings.runHealthSuppressedRanLater, percent(rates['suppressed_calls_that_ran_later'])),
+      (appStrings.runHealthDuplicatesStopped, '${rates['duplicate_deliveries_stopped_per_1000_runs'] ?? 0}'),
+      (appStrings.runHealthDeliveryFailures, '${rates['delivery_failures_per_1000_runs'] ?? 0}'),
+      (appStrings.runHealthAmbiguous, '${rates['ambiguous_deliveries_per_1000_runs'] ?? 0}'),
+      (appStrings.runHealthRecoveries, '${rates['recoveries_per_run'] ?? 0}'),
+      (appStrings.runHealthCompactions, '${rates['compactions_per_run'] ?? 0}'),
     ];
     return SingleChildScrollView(
       child: Column(

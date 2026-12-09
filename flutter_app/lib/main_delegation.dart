@@ -456,7 +456,7 @@ class _TeamPanelState extends State<TeamPanel> {
       padding: _pagePadding(context),
       children: <Widget>[
         _PageTitle(
-          title: 'Team',
+          title: appStrings.team,
           subtitle:
               appStrings.letSomeoneYouWorkWithDecide +
               appStrings.useOrDoTheSameFor,
@@ -845,10 +845,10 @@ class _InviteRow extends StatelessWidget {
           ? appStrings.noTools
           : invite.permissions.map(_permissionLabel).join(', '),
       invite.singleUse
-          ? 'Single use'
+          ? appStrings.singleUse
           : appStrings.reusableUsedArg1(invite.useCount),
       expiresAt == null
-          ? 'No expiry'
+          ? appStrings.noExpiry
           : appStrings.expiresArg1(_formatDate(expiresAt)),
     ];
     return Padding(

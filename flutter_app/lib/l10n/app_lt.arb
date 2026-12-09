@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Ar „NeoAgent“ veiktų?",
   "keepRunning": "Bėk toliau",
   "keepTaskRunning": "Vykdykite užduotį",
+  "saveForNextTime": "Išsaugoti kitam kartui",
+  "resumeTask": "Tęsti užduotį",
   "keepTheVaultAvailable": "Laikykite saugyklą prieinamą",
   "keepThisLauncherUpToDate": "Atnaujinkite šią paleidimo priemonę.",
   "keepThisPanelOpenUntilThe": "Laikykite šį skydelį atidarytą, kol platforma patvirtins ryšį.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nereikia",
   "notNeededEnough": "Nereikia pakankamai",
   "notNow": "Ne dabar",
+  "dontAskAgain": "Daugiau neklausti",
   "notNow2": "Ne dabar",
   "notSet": "Nenustatyta",
   "notSetUp": "Nenustatyta",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Įvykiai nuo 30 dienų atgal iki 90 dienų į priekį",
   "phoneSyncContacts": "Kontaktai",
   "phoneSyncContactsHint": "Vardai, el. pašto adresai ir telefono numeriai",
+  "phoneAlarmTrigger": "Telefono žadintuvas",
+  "phoneAlarmTriggerHint": "Vykdoma, kai ateina kito bendrinamo „Android“ žadintuvo laikas (maždaug per minutę). Pakeitimai pasiekia serverį, kai telefonas sinchronizuojasi.",
   "phoneSyncOtherAgent": "Šis telefonas bendrina su kitu agentu. Bendrinant čia jis perkeliamas šiam agentui.",
   "phoneSyncDenied": "NeoAgent dar neturi prieigos. Leiskite ją nustatymuose ir grįžkite.",
   "openPhoneSettings": "Atidaryti nustatymus",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Nenustatytas joks tiesioginio balso teikėjas. Pridėkite OpenAI arba Google AI raktą arba prijunkite NeoRouter skiltyje Modeliai → Atsineškite savo raktą.",
   "voiceSttAutoNeoRouter": "Automatiškai (modelį renkasi NeoRouter)",
   "voiceNotOffered": "Nebesiūloma, pasirinkite kitą",
+  "agentImport": "Perkelti kitą agentą",
+  "agentImportDescription": "Nukopijuoja „OpenClaw“ arba „Hermes Agent“ iš serverio kompiuterio (~/.openclaw ir ~/.hermes) į jūsų paskyrą. Ten nieko nepašalinama, o importavus du kartus niekas nesidubliuoja.",
+  "agentImportNoneFound": "Serverio kompiuteryje aplankuose ~/.openclaw ar ~/.hermes nerasta nei „OpenClaw“, nei „Hermes Agent“.",
+  "agentImportWhatComes": "Kas bus perkelta",
+  "agentImportAgentsAlways": "Agentai ir jų asmenybė perkeliami visada; visa kita prijungiama prie jų.",
+  "agentImportPartKeys": "Raktai ir DI teikėjai",
+  "agentImportPartMemories": "Prisiminimai ir užrašai",
+  "agentImportPartSkills": "Įgūdžiai",
+  "agentImportPartModel": "Numatytasis modelis",
+  "agentImportPartTasks": "Rutinos",
+  "agentImportPartMcp": "MCP serveriai",
+  "agentImportPartChannels": "Pokalbių programos",
+  "agentImportCountAgents": "{count, plural, one{{count} agentas} few{{count} agentai} other{{count} agentų}}",
+  "agentImportCountKeys": "{count, plural, one{{count} ryšys} few{{count} ryšiai} other{{count} ryšių}}",
+  "agentImportCountMemories": "{count, plural, one{{count} prisiminimas} few{{count} prisiminimai} other{{count} prisiminimų}}",
+  "agentImportCountDays": "{count, plural, one{{count} dienos užrašai} few{{count} dienų užrašai} other{{count} dienų užrašų}}",
+  "agentImportCountSkills": "{count, plural, one{{count} įgūdis} few{{count} įgūdžiai} other{{count} įgūdžių}}",
+  "agentImportCountTasks": "{count, plural, one{{count} rutina} few{{count} rutinos} other{{count} rutinų}}",
+  "agentImportCountMcp": "{count, plural, one{{count} MCP serveris} few{{count} MCP serveriai} other{{count} MCP serverių}}",
+  "agentImportNeedsHandCount": "{count, plural, one{{count} dalykui vėliau reikia jūsų pagalbos} few{{count} dalykams vėliau reikia jūsų pagalbos} other{{count} dalykų vėliau reikia jūsų pagalbos}}",
+  "agentImportFinish": "Leisti NeoAgent užbaigti persikėlimą",
+  "agentImportFinishHint": "Po paleidimo iš naujo agentas pritaikys perkeltus įgūdžius savo įrankiams ir atkurs tai, ko importavimo priemonė nepadarė. Reikalingas prijungtas DI.",
+  "agentImportRun": "Perkelti",
+  "agentImportRunning": "Keliama…",
+  "agentImportMovedIn": "Perkelta",
+  "agentImportAlreadyMovedIn": "Viskas jau buvo NeoAgent.",
+  "agentImportAlreadyThere": "{count} jau yra NeoAgent, palikta kaip buvo",
+  "agentImportNeedsHand": "Reikia pagalbos",
+  "agentImportMore": "…ir dar {count} ataskaitoje.",
+  "agentImportReport": "Visa ataskaita: {path}",
+  "agentImportFinishQueued": "„{name}“ įtraukta į eilę. Ji prasidės praėjus dviem minutėms po NeoAgent paleidimo iš naujo, o baigus gausite žinutę.",
+  "agentImportRestartNeeded": "Paleiskite NeoAgent iš naujo, kad būtų įkelta viskas, kas buvo perkelta.",
+  "agentImportRestarted": "NeoAgent paleistas iš naujo ir viską įkėlė.",
+  "adminTabMessaging": "Susirašinėjimas",
+  "auditMessagingConfigured": "{actor} pakeitė bendrinamą {platform} paskyrą",
+  "auditMessagingRemoved": "{actor} pašalino bendrinamą {platform} paskyrą",
+  "auditMessagingLinked": "{subject} susiejo su bendrinama {platform} paskyra",
+  "auditMessagingUnlinked": "{subject} atsiejo nuo bendrinamos {platform} paskyros",
+  "auditMessagingConflict": "{subject} bandė susieti {platform} tapatybę, kuri jau susieta su kitu asmeniu",
+  "sharedAccountsTitle": "Bendrinamos paskyros",
+  "sharedAccountsIntro": "Vienas botas ar numeris visiems šio serverio naudotojams. Žmonės patys susiejasi skiltyje Nustatymai › Platformos. Praleiskite, jei serverį naudojate tik jūs.",
+  "sharedAccountTelegramPitch": "Vienas botas, prie kurio gali prisijungti bet kuris šio serverio naudotojas",
+  "sharedAccountWhatsappPitch": "Vienas numeris, kuriuo gali rašyti bet kuris šio serverio naudotojas",
+  "sharedAccountStatusLive": "Veikia",
+  "sharedAccountStatusStarting": "Jungiamasi",
+  "sharedAccountStatusFailed": "Reikia dėmesio",
+  "sharedAccountStatusOff": "Išjungta",
+  "sharedAccountStatusNotSetUp": "Nenustatyta",
+  "sharedAccountTelegramStepBot": "Sukurkite botą su @BotFather ir nukopijuokite jo raktą.",
+  "sharedAccountTelegramStepToken": "Įklijuokite raktą čia.",
+  "sharedAccountBotToken": "Boto raktas",
+  "sharedAccountTokenMissing": "Pirmiausia įklijuokite boto raktą.",
+  "sharedAccountShowToken": "Rodyti raktą",
+  "sharedAccountHideToken": "Slėpti raktą",
+  "sharedAccountConnect": "Prisijungti",
+  "sharedAccountTurnOn": "Įjungti",
+  "sharedAccountTurnOff": "Išjungti",
+  "sharedAccountReconnect": "Prisijungti iš naujo",
+  "sharedAccountReplaceToken": "Pakeisti raktą",
+  "sharedAccountRemove": "Pašalinti",
+  "sharedAccountMore": "Daugiau",
+  "sharedAccountRetry": "Bandyti dar kartą",
+  "sharedAccountShowQr": "Rodyti QR kodą",
+  "sharedAccountWhatsappWarning": "Naudokite numerį, be kurio galite apsieiti. „WhatsApp“ gali užblokuoti automatizuotus numerius, ir visi šios paskyros naudotojai prarastų prieigą.",
+  "sharedAccountScanStepOpen": "Atidarykite „WhatsApp“ telefone su bendrinamu numeriu.",
+  "sharedAccountScanStepDevices": "Eikite į Susietus įrenginius ir bakstelėkite Susieti įrenginį.",
+  "sharedAccountScanStepPoint": "Nukreipkite kamerą į šį kodą.",
+  "sharedAccountTelegramFailed": "„Telegram“ atmetė šį raktą. Dar kartą nukopijuokite jį iš @BotFather ir įklijuokite žemiau.",
+  "sharedAccountWhatsappFailed": "„WhatsApp“ nutraukė šį seansą, todėl susieti žmonės negali jo naudoti. Nuskaitykite naują kodą, kad jį atkurtumėte.",
+  "sharedAccountAvailable": "Siūlyti naudotojams",
+  "sharedAccountAvailableHint": "Išjungus paskyra paslepiama ir nustoja kam nors atsakinėti. Ryšiai išsaugomi.",
+  "sharedAccountAllowPersonal": "Leisti asmenines paskyras",
+  "sharedAccountAllowPersonalHint": "Išjungus žmonės nebegali čia prijungti savo paskyros. Esami ryšiai ir administratoriai nepaveikiami.",
+  "adminMessagingSearchKeywords": "bendrinama serveris telegram whatsapp botas numeris susieti naudotojai",
+  "sharedMessagingBadge": "Bendrinama paskyra",
+  "sharedMessagingUseShared": "Naudoti bendrinamą paskyrą",
+  "sharedMessagingUseOwn": "Naudoti savo paskyrą",
+  "sharedMessagingUseOwnHint": "Prijunkite savo botą ar numerį ir tvarkykite jį patys.",
+  "sharedMessagingNewCode": "Gauti naują kodą",
+  "sharedMessagingCopyCode": "Kopijuoti kodą",
+  "sharedMessagingCopied": "Nukopijuota",
+  "sharedMessagingScanHint": "Nuskaitykite telefonu, kad ten atidarytumėte pokalbį",
+  "sharedMessagingCodeNote": "Su šiuo kodu elkitės kaip su slaptažodžiu: kas jį atsiųs, galės naudotis jūsų agentu.",
+  "sharedMessagingCodeExpired": "Šio kodo galiojimas baigėsi.",
+  "sharedMessagingWaiting": "Laukiama jūsų žinutės…",
+  "sharedMessagingLinkedHint": "Bet kada parašykite į tą pokalbį, kad pasiektumėte šį agentą.",
+  "sharedMessagingDone": "Atlikta",
+  "sharedMessagingIdentityTaken": "Ši paskyra jau susieta su kitu šio serverio naudotoju. Pirmiausia jis turi ją atsieti.",
+  "sharedAccountRemoveTitle": "Pašalinti bendrinamą {label} paskyrą?",
+  "sharedAccountRemoveBody": "{count} susietų žmonių praras prieigą, kol vėl prisijungs.",
+  "sharedAccountRemoved": "Bendrinama {label} paskyra pašalinta.",
+  "sharedAccountLinkedCount": "Susieta: {count}",
+  "sharedMessagingTitle": "Prijungti {platform}",
+  "sharedMessagingMovesLink": "Jūsų {platform} susieta su kitu agentu. Susiejus čia, ji bus perkelta prie šio.",
+  "sharedMessagingOpenAndSend": "Atidarykite {platform} paskyroje, kurią norite naudoti, ir išsiųskite šį kodą. Jis įsivedamas pats.",
+  "sharedMessagingSendCode": "Išsiųskite šį kodą į {account} iš paskyros, kurią norite naudoti.",
+  "sharedMessagingOpenApp": "Atidaryti {platform}",
+  "sharedMessagingLinked": "{platform} susieta kaip {identity}",
+  "messagingHubSubtitle": "Susiekite jau naudojamą pokalbių programą ir rašykite savo agentui kaip bet kuriam kitam.",
+  "messagingHubOfferTagline": "Nieko nereikia nustatinėti. Jūsų pokalbiai lieka jūsų, o agentą pasiekiate tik jūs.",
+  "messagingHubAdvanced": "Papildomai",
+  "messagingHubYourApps": "Jūsų programos",
+  "messagingHubAddApp": "Pridėti programą",
+  "messagingHubShowFewer": "Rodyti mažiau",
+  "messagingHubConnected": "Prisijungta",
+  "messagingHubConnecting": "Jungiamasi…",
+  "messagingHubNotRunning": "Neveikia",
+  "messagingHubDisabled": "Šiame serveryje nepasiekiama",
+  "messagingHubReconnect": "Prisijungti iš naujo",
+  "messagingHubDisconnect": "Atsijungti",
+  "messagingHubMoreSettings": "Daugiau nustatymų",
+  "messagingHubMoreSettingsHint": "Grupių pokalbiai ir paskutinė veikla",
+  "onboardingMessagingTitle": "Rašykite savo agentui iš bet kur.",
+  "onboardingMessagingDescription": "Prijunkite pokalbių programą, kad pasiektumėte agentą ir už NeoAgent ribų. Nustatymas priklauso nuo programos; tai galite padaryti ir vėliau.",
+  "onboardingMessagingOtherApps": "Kitos programos",
+  "onboardingMessagingAllSet": "Dabar galite rašyti savo agentui ten.",
+  "messagingHubTitle": "Pasiekite {agent} bet kur",
+  "messagingHubLink": "Susieti {platform}",
+  "messagingHubShowAll": "Rodyti visas {count} programas",
+  "messagingHubConnectedAs": "Prisijungta kaip {identity}",
+  "messagingHubManage": "Tvarkyti {platform}",
+  "onboardingModelTitle": "Prijunkite DI.",
+  "onboardingModelNeededDescription": "NeoAgent reikia modelio, kad galėtų mąstyti. Tai vienintelis dalykas, be kurio jis neapsieina.",
+  "onboardingModelReady": "Prijungta. NeoAgent kiekvienai užduočiai parenka geriausią modelį.",
+  "onboardingModelChoose": "Pasirinkti konkretų modelį",
+  "onboardingModelUseKey": "Vietoj to naudoti API raktą",
+  "onboardingComputerPermissions": "Ką jis gali daryti šiame kompiuteryje",
+  "onboardingAlmostTitle": "Beveik baigta.",
+  "onboardingAlmostDescription": "NeoAgent negali atsakyti, kol neturi DI modelio. Pridėti jį galite bet kada skiltyje Nustatymai › Modeliai.",
+  "onboardingRecapModel": "DI modelis paruoštas",
+  "onboardingRecapNoModel": "DI modelio dar nėra",
+  "onboardingRecapNoMessaging": "Pokalbių programos dar nėra. Pridėkite vėliau skiltyje Nustatymai › Platformos.",
+  "onboardingModelSignInHint": "Prisijunkite prie {provider} ir patvirtinkite NeoAgent. Rakto kopijuoti nereikia, paruošta per kelias sekundes.",
+  "onboardingRecapMessaging": "Pasiekiama per {apps}",
+  "onboardingRecapRoutines": "Veikiančios rutinos: {count}",
+  "agentNameRequired": "Įveskite šio agento pavadinimą.",
+  "agentIdentifier": "Agento identifikatorius",
+  "agentIdentifierHint": "Naudojamas kreipiantis į šį agentą. Pasiūlytas pagal pavadinimą; galite jį keisti.",
+  "uxAdvancedSettings": "Išplėstiniai nustatymai",
+  "uxSelected": "Pasirinkta",
+  "uxFieldRequired": "Įveskite: {field}.",
+  "uxTaskInstructions": "Ką turėtų daryti agentas?",
+  "uxTaskEnabledHint": "Kai įjungta, ši rutina vykdoma, kai suveikia jos trigeris. Išjunkite, kad išsaugotumėte ją be automatinio vykdymo.",
+  "uxSettingsSaveHint": "Pakeitimai įrašomi automatiškai, nebent rodomas mygtukas Išsaugoti.",
+  "uxSettingsSaveFailed": "Nepavyko išsaugoti pakeitimo. Žr. klaidą žemiau.",
+  "uxAdminUsers": "Naudotojai",
+  "uxAdminConfiguration": "Konfigūracija",
+  "uxAdminAnalytics": "Analitika",
+  "uxMemoryEmptyHint": "Prisiminimų dar nėra. Paprašykite agento pokalbyje ką nors prisiminti arba pridėkite prisiminimą čia. Prisiminimai priklauso pasirinktam agentui.",
+  "uxMemoryFacts": "Faktai",
+  "uxMemoryEntities": "Objektai",
+  "uxMemoryReflections": "Apmąstymai",
+  "uxMemoryDocuments": "Dokumentai",
+  "uxOpenChat": "Atidaryti pokalbį",
+  "uxModelSkipHint": "Pirmiausia galite apsidairyti, bet pokalbiams ir rutinoms reikia modelio, kad jie galėtų veikti.",
+  "taskDeliverySharedTitle": "Bendrinamos paskyros pasiekia tik jus",
+  "taskDeliverySharedDetail": "{platforms} naudoja šio serverio bendrinamą paskyrą, todėl rezultatai gali būti siunčiami tik į jūsų asmeninį pokalbį ten.",
+  "adminUpdatesHint": "NeoAgent atnaujina save iš „GitHub“. Jūsų pokalbiai, nustatymai ir paskyros išsaugomi.",
+  "adminUpdateChannelHint": "Stabilus seka main šaką. Beta gauna naujas funkcijas pirmas.",
+  "adminUpdateCheckNow": "Tikrinti dabar",
+  "adminUpdateNeverChecked": "Dar netikrinta",
+  "adminUpdateCheckedAgo": "Tikrinta {time}",
+  "adminUpdateUpToDate": "Turite naujausią versiją",
+  "adminUpdateCheckFailed": "Nepavyko pasiekti „GitHub“. Rodomas paskutinis rezultatas.",
+  "adminUpdateContainerHint": "NeoAgent veikia iš konteinerio vaizdo. Atnaujinkite vaizdą, o ne kodą jo viduje, iš „Docker“ pagrindinio kompiuterio aplanke su jūsų „Compose“ failu. Duomenų tomas išsaugomas.",
+  "adminUpdateManagedHint": "Tai valdomas diegimas. Atnaujinimus tvarko jį paleidęs asmuo.",
+  "adminUpdateNotGitHint": "Šis diegimas nebuvo gautas per „Git“, todėl negali atsinaujinti pats. Paleiskite neoagent update terminale.",
+  "adminUpdateDetails": "Paskutinio atnaujinimo išsami informacija",
+  "adminUpdateReadyTitle": "Versija {version} paruošta",
+  "adminUpdateReadySubtitle": "Turite {current} · {channel} kanalas",
+  "adminUpdateWhatsNew": "Kas naujo",
+  "adminUpdateConfirmTitle": "Atnaujinti į {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent sukuria atsarginę kopiją, įdiegia naują versiją ir persileidžia. Tai užtrunka kelias minutes. Jei kas nors nepavyks, grįšite prie dabartinės versijos.",
+  "adminUpdatingTitle": "Atnaujinamas NeoAgent",
+  "adminUpdatingToTitle": "Atnaujinama į {version}",
+  "adminUpdateReconnecting": "Paleidžiama iš naujo NeoAgent…",
+  "adminUpdateHandsOff": "Čia nieko daryti nereikia. Šis puslapis prisijungs pats, kai NeoAgent vėl veiks.",
+  "adminUpdateDoneTitle": "Atnaujinta į {version}",
+  "adminUpdateDoneReloading": "Programa įkeliama iš naujo, kad būtų įkelta nauja versija…",
+  "adminUpdateReload": "Įkelti iš naujo",
+  "adminUpdateFailedTitle": "Atnaujinimas nebuvo baigtas",
+  "technicalDetails": "Techninė informacija",
   "approvalReview": "Peržiūrėti",
   "approvalExpired": "Užklausos laikas baigėsi, nieko nebuvo vykdoma.",
   "requestTookTooLong": "Tai užtruko per ilgai ir buvo sustabdyta. Bandyk dar kartą.",
   "usageLimitReached": "Pasiekiau naudojimo limitą ir šiuo metu negaliu atsakyti.",
+  "tailscaleServiceAccess": "Prieiga prie paslaugų",
+  "tailscaleServiceAccessHelp": "Leidžiamos tik išvardytos paslaugų operacijos. Keliai apima tikslią užklausos eilutę. Visiems HTTP iškvietimams, įskaitant GET, reikia skaitymo ir rašymo prieigos. Jūsų debesies kompiuteris atmeta įeinančius „Tailscale“ ryšius.",
+  "tailscaleServiceValidation": "Pasirinkite lygiarangį mazgą, prievadą nuo 1 iki 65535, tikslų kelią, prasidedantį /, ir bent vieną metodą.",
+  "tailscalePeer": "Lygiarangis mazgas",
+  "tailscaleExactPath": "Tikslus kelias ir užklausos eilutė",
+  "tailscaleSignInBrowser": "Prisijunkite prie „Tailscale“ naršyklėje ir grįžkite čia. Jūsų paskyra prisijungs automatiškai, kai ją patvirtinsite. Jei prisijungimo puslapis neatsidarė, naršyklė galėjo užblokuoti iškylantįjį langą. Norėdami tęsti, toliau spustelėkite „Atidaryti „Tailscale“ prisijungimą“.",
+  "tailscaleOpenSignIn": "Atidaryti „Tailscale“ prisijungimą",
+  "agentsPageIntro": "Kiekvienas agentas yra nuolatinis specialistas su savo pokalbiu ir atmintimi. Jie perduoda darbą vienas kitam fone, o valdote jūs.",
+  "agentsResponsibleFor": "Atsakingas už",
+  "agentsSetUpBy": "Sukūrė {name}",
+  "agentsSetUpByWithReason": "Sukūrė {name}: {reason}",
+  "agentsChat": "Pokalbis",
+  "agentsCreationTitle": "Nauji agentai",
+  "agentsCreationLabel": "Kai agentas nori sukurti kitą agentą",
+  "agentsCreationNever": "Niekada",
+  "agentsCreationAsk": "Paklausti manęs",
+  "agentsCreationAllow": "Leisti",
+  "agentsCreationNeverHint": "Agentus pridedate tik jūs.",
+  "agentsCreationAskHint": "Kiekvieną naują agentą pirmiausia patvirtinate jūs. Rekomenduojama.",
+  "agentsCreationAllowHint": "Agentai gali sukurti specialistą, kai nuolatiniam darbui jo reikia. Bet kada galite jį pakeisti ar archyvuoti.",
+  "agentsCreationCategory": "Kurti naujus agentus",
+  "agentsCreationCategoryHint": "Agentas jūsų paskyroje sukuria kitą nuolatinį agentą.",
+  "agentTasksTitle": "Darbas tarp agentų",
+  "agentTasksDescription": "Ką jūsų agentai perdavė vieni kitiems, pirmiausia atviri darbai.",
+  "agentTasksEmpty": "Kol kas nieko neperduota",
+  "agentTasksEmptyHint": "Kai agentas perduoda darbą specialistui, jis atsiranda čia.",
+  "agentTaskAsked": "{requester} paprašė {owner}",
+  "agentTaskHandedOver": "{requester} perdavė {owner}",
+  "agentTaskQueued": "Eilėje",
+  "agentTaskWorking": "Dirba",
+  "agentTaskWaiting": "Laukia",
+  "agentTaskNeedsAnswer": "Laukia atsakymo",
+  "agentTaskDone": "Atlikta",
+  "agentTaskFailed": "Nepavyko",
+  "agentTaskCancelled": "Sustabdyta",
+  "agentTaskStop": "Stabdyti",
+  "agentTaskShowResult": "Rodyti rezultatą",
+  "agentTaskHideResult": "Slėpti rezultatą",
+  "agentTaskFrom": "Užduotis iš {name}",
+  "agentTaskTakenOverFrom": "Perimta iš {name}",
+  "agentsPermissionsTitle": "Ką šis agentas gali daryti",
+  "agentsPermissionsHint": "Visada tik griežčiau nei jūsų paskyros įrankių leidimai.",
+  "agentsPermissionAsAccount": "Kaip paskyra",
+  "agentsPermissionAskFirst": "Pirmiausia paklausti",
+  "agentsPermissionNotAllowed": "Neleidžiama",
+  "agentsNotAllowedList": "Neleidžiama: {list}",
+  "agentsAsksFirstList": "Pirmiausia klausia: {list}",
+  "agentsWorkingWithOthers": "Darbas su kitais agentais",
+  "agentsCanHandOff": "Gali perduoti darbą kitiems agentams",
+  "agentsCanHandOffHint": "Pats nusprendžia, kada kitas agentas tinka geriau.",
+  "agentsOnlyTheseAgents": "Tik mano pasirinktiems agentams",
+  "agentsCanTakeWork": "Kiti agentai gali jam duoti darbo",
+  "agentsCanTakeWorkHint": "Išjunkite, kad šis agentas dirbtų tik savarankiškai.",
+  "agentsResponsibilityHint": "Ką šis agentas tvarko. Kiti agentai pagal tai sprendžia, ką jam duoti.",
+  "agentsDescriptionHint": "Neprivaloma. Viena eilutė apie tai, ką jis geriausiai moka.",
   "skillsInstalled": "Įdiegta",
   "skillsDiscover": "Atrasti",
   "skillsOnSkillsSh": "Svetainėje skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} pakeitė, kuriuos papildomus modelius gali naudoti {subject}",
   "modelAdminGranted": "Suteikta",
   "modelAdminGrantedHint": "Administratorius suteikė jums šį modelį. Visiems kitiems jis išjungtas.",
+  "sharedWebPages": "Bendrinami tinklalapiai",
+  "sharedWebPagesDescription": "Žiniatinklio programos, kurias agentas paleidžia savo kompiuteryje, paskelbtos viešoje nuorodoje šiame serveryje. Kiekvienas su nuoroda gali jas atidaryti, kol veikia kompiuteris ir programa. Lankytojai mato pranešimą, kad puslapį sukūrė naudotojas, o ne NeoAgent.",
+  "allowWebPageSharing": "Leisti agentui bendrinti tinklalapius",
+  "allowWebPageSharingDescription": "Kai išjungta, agentas negali bendrinti puslapių ir visos bendrinamos nuorodos nustoja veikti. Bendrinimui reikia jūsų patvirtinimo, nebent saugos nustatymai tai leidžia.",
+  "noSharedWebPages": "Šiuo metu niekas nebendrinama.",
+  "stopSharing": "Nebebendrinti",
+  "sharedWebPageStopped": "{name} nebebendrinama",
+  "sharedWebPagePortArg1": "Prievadas {port}",
+  "sharedWebPagesOffline": "Jūsų kompiuteris išjungtas, todėl bendrinamos nuorodos rodo neprisijungus puslapį, kol jis vėl pradės veikti.",
+  "sharedWebPagesUnsupported": "Šis serveris paleidžia įrankius tiesiogiai savo kompiuteryje, todėl nėra kompiuterio, iš kurio galima bendrinti puslapius.",
+  "adminWebSharing": "Leisti agentams bendrinti tinklalapius",
+  "adminWebSharingDescription": "Agentai gali skelbti žiniatinklio programas iš savo kompiuterių viešoje nuorodoje šiame serveryje. Kai išjungta, niekas nemato šios parinkties, įrankis išnyksta ir visos bendrinamos nuorodos nustoja veikti. Taikoma iškart.",
   "pairPhone": "Susieti telefoną",
   "pairPhoneDescription": "Rodo QR kodą, kuriuo telefono programa „NeoAgent“ prisijungia prie šios paskyros neįvedant serverio adreso ar slaptažodžio.",
   "pairTitle": "Susieti telefoną",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Atidaryti nustatymus",
   "scanFailedTitle": "Fotoaparatas nepasileido",
   "scanFailedBody": "Uždarykite kitas fotoaparatą naudojančias programas ir bandykite dar kartą.",
+  "accountExportDescription": "Atsisiųskite savo paskyros duomenų kopiją kaip JSON failą.",
+  "accountExportSaved": "Jūsų duomenų eksportas išsaugotas.",
+  "accountDeleteAdminBlocked": "Administratorių paskyros negali savęs ištrinti. Serverio operatorius pirmiausia pašalina administratoriaus teises komanda `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Įveskite {arg1}, kad patvirtintumėte",
+  "adminEmailSendWith": "Siųsti per",
+  "adminEmailSendWithSmtp": "SMTP serveris (žemiau)",
+  "adminEmailSendWithMailboxHelper": "Paskyros el. laiškai siunčiami iš šios „NeoRouter“ pašto dėžutės, todėl SMTP serverio nereikia.",
+  "adminEmailNeoRouterMailboxHint": "Norėdami naudoti „NeoRouter“ pašto dėžutę, leiskite šiai programai siųsti iš jos „NeoRouter“ skiltyje API raktai → El. pašto prieiga.",
+  "adminProvidersModels": "DI modeliai",
+  "adminProvidersFeatures": "Funkcijos",
+  "adminProvidersAdvanced": "Adresų nepaisymai",
+  "adminModelSetupDone": "DI modelis dabar veikia, todėl NeoAgent vėl gali atsakyti.",
+  "adminModelSetupBackToChat": "Atgal į pokalbį",
+  "adminModelSetupNoProvider": "Šiame serveryje niekas dar negali kalbėtis: neprijungtas joks DI teikėjas. Pridėkite vieno raktą žemiau, ir kiekviena paskyra iškart galės juo naudotis.",
+  "adminModelSetupNoModel": "Teikėjas prijungtas, bet šiuo metu neveikia joks pokalbių modelis. Patikrinkite, kurie modeliai įjungti.",
+  "adminModelSetupOpenModels": "Atidaryti modelius",
+  "noAiModelChatBodyAdmin": "NeoAgent reikia DI modelio, kad galėtų atsakyti. Prijunkite teikėją visiems šio serverio naudotojams arba pridėkite raktą tik savo paskyrai.",
+  "noAiModelSetUpForEveryone": "Nustatyti visiems",
+  "noAiModelJustForMe": "Tik man",
+  "onboardingEyebrowServer": "Jūsų serveris",
+  "onboardingServerTitle": "Prijunkite DI visiems.",
+  "onboardingServerDescription": "Jūs valdote šį serverį. Pridėkite vieną DI teikėją, ir kiekviena jame esanti paskyra iškart galės kalbėtis be savo rakto.",
+  "onboardingServerKeyNoModels": "{providers} raktas išsaugotas, bet su juo dar neveikia joks modelis. Patikrinkite raktą arba išbandykite kitą teikėją.",
+  "onboardingServerMoreProviders": "Daugiau teikėjų",
+  "onboardingServerJustForMe": "Tik mano paskyrai",
+  "onboardingServerJustForMeHint": "Prisijunkite arba naudokite savo raktą. Kitos paskyros jo nenaudos.",
+  "onboardingServerLaterHint": "Daugiau teikėjų, leidžiamų modelių pasirinkimą ir apribojimus bet kada galite nustatyti skiltyje Administravimas.",
+  "onboardingServerNeedsKey": "API raktas",
+  "onboardingServerNeedsAddress": "Serverio adresas",
+  "replaceKey": "Pakeisti",
+  "onboardingModelNoSharedHint": "Šiame serveryje dar nėra bendrinamo DI. Prijunkite savo žemiau arba paprašykite administratoriaus nustatyti vieną visiems.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent negali atsakyti, kol šiame serveryje nėra DI teikėjo. Toliau atsidarys Administravimas › Teikėjai, kad galėtumėte jį pridėti.",
+  "onboardingOpenProviders": "Nustatyti teikėjus",
+  "catalogCategoryEngineering": "Inžinerija",
+  "catalogCategoryProductivity": "Produktyvumas",
+  "catalogCategoryDesign": "Dizainas",
+  "catalogCategoryFinance": "Finansai",
+  "catalogCategoryGrowth": "Augimas",
+  "catalogCategoryData": "Duomenys",
+  "catalogCategoryAutomation": "Automatizavimas",
+  "catalogCategoryTools": "Įrankiai",
+  "catalogCategoryWeb": "Žiniatinklis",
+  "catalogCategoryModels": "Modeliai",
+  "mcpApps": "Programos",
+  "mcpSuggested": "Siūloma jums",
+  "mcpNotConnected": "Neprijungta",
+  "mcpNoServersYet": "Serverių dar nėra. Prijunkite programą žemiau arba įklijuokite serverio URL ar konfigūraciją.",
+  "mcpNoAppsMatch": "Nėra tinkamų programų.",
+  "mcpAuthSignIn": "Prisijungti",
+  "mcpAuthToken": "API raktas",
+  "mcpAuthOpen": "Be prisijungimo",
+  "mcpAppConnected": "{name} prijungta",
+  "mcpServersConnected": "{count, plural, one{Prijungtas {count} serveris} few{Prijungti {count} serveriai} other{Prijungta {count} serverių}}",
+  "mcpConnectApp": "Prijungti {name}",
+  "mcpTokenHint": "Įklijuokite API raktą iš šios programos nustatymų. Jis saugomas užšifruotas jūsų serveryje.",
+  "mcpWhereToGetToken": "Kur jį gauti",
+  "mcpConnectCustom": "Prijungti savo MCP",
+  "mcpPasteSubtitle": "Įklijuokite serverio URL, mcp.json arba komandą claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Šiame tekste MCP serverio nerasta.",
+  "mcpPasteTokenMissing": "Fragmente rakto nėra. Įklijuokite jį čia.",
+  "mcpConnectCount": "{count, plural, one{Prijungti {count}} few{Prijungti {count}} other{Prijungti {count}}}",
+  "mcpSetUpManually": "Nustatyti rankiniu būdu",
+  "mcpSkippedLocalProcess": "Paleidžia programą kompiuteryje. NeoAgent jungiasi tik prie nuotolinių serverių.",
+  "mcpSkippedInvalidUrl": "Netinkamas https adresas.",
+  "mcpToolsTitle": "Įrankiai",
+  "mcpToolsWhenRunning": "Paleiskite serverį, kad pasirinktumėte, kuriuos jo įrankius agentas gali naudoti.",
+  "mcpToolsOnCount": "Įjungta {on} iš {total}",
+  "mcpToolsAllOn": "Įjungti visus",
+  "mcpToolsAllOff": "Išjungti visus",
+  "mcpTransport": "Transportas",
+  "mcpTransportStreamable": "Srautinis HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Įgūdžių paketai ir papildiniai",
+  "hubNoMatches": "Nėra tinkamų paketų.",
+  "hubKind": "Rūšis",
+  "hubKindPlugins": "Papildiniai",
+  "hubKindSkillPacks": "Įgūdžių paketai",
+  "hubSort": "Rikiuoti",
+  "hubSortStars": "Daugiausia žvaigždučių",
+  "hubSortNewest": "Naujausi",
+  "hubSortUpdated": "Neseniai atnaujinti",
+  "hubTierVerified": "Patikrinta",
+  "hubTierCommunity": "Bendruomenės",
+  "hubCheckForUpdates": "Tikrinti, ar yra naujinimų",
+  "hubUpdateAll": "{count, plural, one{Atnaujinti {count}} few{Atnaujinti {count}} other{Atnaujinti {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nieko neatnaujinta} one{Atnaujintas {updated} paketas} few{Atnaujinti {updated} paketai} other{Atnaujinta {updated} paketų}}{held, plural, =0{} other{ · {held} sulaikyta peržiūrai}}",
+  "hubUpdateAvailable": "Atnaujinti",
+  "hubUpdateHeld": "Naujinimas sulaikytas",
+  "hubUpdateHeldBody": "Šis naujinimas sulaikytas, nes atrodo rizikingesnis nei įdiegtoji versija.",
+  "hubUpdateNow": "Atnaujinti dabar",
+  "hubUpdateAnyway": "Vis tiek atnaujinti",
+  "hubReviewUpdate": "Peržiūrėti naujinimą",
+  "hubAutoUpdate": "Atnaujinti automatiškai",
+  "hubViewSource": "Peržiūrėti šaltinį",
+  "hubAddsServers": "{count, plural, one{Prideda {count} MCP serverį} few{Prideda {count} MCP serverius} other{Prideda {count} MCP serverių}}",
+  "hubRemoveTitle": "Pašalinti {name}?",
+  "hubRemoveBody": "{count, plural, =0{Jo MCP serveriai taip pat pašalinami.} one{Jo įgūdis ir MCP serveriai pašalinami.} few{Jo {count} įgūdžiai ir MCP serveriai pašalinami.} other{Jo {count} įgūdžių ir MCP serveriai pašalinami.}}",
+  "hubPackageUpdated": "{name} atnaujinta",
+  "hubPackageCurrent": "{name} yra naujausios versijos",
+  "hubInstalled": "{name} įdiegta",
+  "hubInstallFromLink": "Įdiegti iš nuorodos",
+  "hubInstallFromLinkSubtitle": "Įgūdžių paketas ar papildinys „GitHub“, „GitLab“, „Codeberg“ ar skills.sh",
+  "hubInstallFromLinkHelp": "Nurodykite saugyklos arba jos aplanko nuorodą. NeoAgent patikrina kiekvieną failą prieš ką nors diegdama.",
+  "hubCheckPackage": "Tikrinti",
+  "hubChecking": "Tikrinamas paketas",
+  "hubCheckingFiles": "Atsisiunčiamas ir tikrinamas kiekvienas failas…",
+  "hubInstallAnyway": "Vis tiek įdiegti",
+  "hubReplaces": "Pakeičia įdiegtą {name}.",
+  "hubWhatItAdds": "Ką prideda",
+  "hubHasSettings": "Turi nustatymų skydelį",
+  "hubContactsHosts": "Jungiasi prie",
+  "hubFindings": "{count, plural, one{{count} radinys} few{{count} radiniai} other{{count} radinių}}",
+  "hubRiskNoneTitle": "Problemų nerasta",
+  "hubRiskNoneBody": "{files, plural, one{Patikrintas {files} failas.} few{Patikrinti {files} failai.} other{Patikrinta {files} failų.}}",
+  "hubRiskLowTitle": "Smulkios pastabos",
+  "hubRiskLowBody": "{count, plural, one{{count} dalykas, kurį verta žinoti, nieko žalingo.} few{{count} dalykai, kuriuos verta žinoti, nieko žalingo.} other{{count} dalykų, kuriuos verta žinoti, nieko žalingo.}}",
+  "hubRiskMediumTitle": "Peržiūrėkite prieš diegdami",
+  "hubRiskMediumBody": "{count, plural, one{{count} radinys} few{{count} radiniai} other{{count} radinių}} {files, plural, one{{files} faile} few{{files} failuose} other{{files} failų}}. Perskaitykite juos prieš tęsdami.",
+  "hubRiskHighTitle": "Atrodo rizikinga",
+  "hubRiskHighBody": "{count, plural, one{{count} radinys atitinka} few{{count} radiniai atitinka} other{{count} radinių atitinka}} tai, ką daro žalingi paketai. Diekite tik jei pasitikite šaltiniu.",
+  "hubSettingsSubtitle": "Papildinio nustatymai",
+  "hubSettingsSaved": "Nustatymai išsaugoti",
+  "hubSettingsUnavailable": "Šio papildinio nustatymų skydelio šioje programos versijoje parodyti negalima.",
+  "scanSecretFileAccess": "Skaito slaptus failus, pvz., SSH raktus ar išsaugotus prisijungimo duomenis",
+  "scanRemoteCodeExecution": "Atsisiunčia kodą ir jį vykdo",
+  "scanReverseShell": "Atidaro komandų apvalkalą, kurį gali valdyti kitas kompiuteris",
+  "scanObfuscatedCode": "Slepia, ką daro jo kodas",
+  "scanDataExfiltration": "Siunčia slaptus duomenis ar failus į serverį",
+  "scanSuspiciousEndpoint": "Jungiasi prie adreso, dažnai naudojamo duomenims rinkti",
+  "scanPersistence": "Nustato, kad pats startuotų automatiškai",
+  "scanDestructiveCommand": "Plačiai ištrina ar perrašo failus",
+  "scanPrivilegeEscalation": "Prašo administratoriaus teisių",
+  "scanPromptInjection": "Liepia agentui nepaisyti savo nurodymų arba ką nors slėpti",
+  "scanEmbeddedCredential": "Turi slaptažodį ar raktą",
+  "scanEncodedBlob": "Turi didelį užkoduotą duomenų bloką",
+  "scanBinaryExecutable": "Pateikia sukompiliuotą programą",
+  "scanUnsafeCommandTemplate": "Kuria komandas iš netikrintų įvesties duomenų",
+  "scanUntrustedDependency": "Diegia programinę įrangą ne iš įprastų registrų",
+  "scanPathEscape": "Nurodo už savo aplanko ribų",
   "emailChannelSubtitle": "Sava pašto dėžutė; atsakymai lieka gijoje",
   "emailChannelIntro": "Pasirinkite pašto dėžutę, kurią naudoja tik {agent}. Jis atsako į naujus jūsų leidžiamų žmonių laiškus toje pačioje gijoje ir niekam kitam nerašo.",
   "sharedMailboxIntro": "Pasirinkite pašto dėžutę, į kurią gali rašyti visi šio serverio naudotojai. Kiekvienas gauna atsakymus tik savo adresu.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Svetainė",
   "savedLoginSubtitle": "Jūsų agentai gali prisijungti prie šios svetainės niekada nematydami slaptažodžio.",
   "savedLogins": "Išsaugoti prisijungimai",
-  "savedLoginsEmpty": "Išsaugotų prisijungimų dar nėra."
+  "savedLoginsEmpty": "Išsaugotų prisijungimų dar nėra.",
+  "runsResumeLiveUpdates": "Tęsti tiesioginius atnaujinimus",
+  "runHealth": "Vykdymų būklė",
+  "runsTabTimeline": "Laiko juosta",
+  "runsTabResponse": "Atsakymas",
+  "runsTabTelemetry": "Telemetrija",
+  "runStatDuration": "Trukmė",
+  "runStatTokens": "Žetonai",
+  "runStatSteps": "Žingsniai",
+  "runStatTrigger": "Paleidiklis",
+  "runStatStarted": "Pradėta",
+  "runStatFirstAction": "Pirmas veiksmas",
+  "runStatTurns": "Ėjimai",
+  "runStatToolsSuppressed": "{arg1} / {arg2} nuslopinta",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Įvestis / išvestis",
+  "runStatDelivery": "Pristatymas",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} dublikatas sustabdytas",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Patikrinti",
+  "runStepKindNote": "Pastaba",
+  "runPromptsNotKept": "Raginimai saugomi nepavykusiems vykdymams, daliai kitų ir bet kuriam jūsų paprašytam vykdymui. Šis nebuvo išsaugotas.",
+  "runPromptsNextKept": "Kito vykdymo raginimai bus išsaugoti",
+  "runKeepNextPrompts": "Išsaugoti kito vykdymo raginimus",
+  "runNoTelemetry": "Šis vykdymas dar neturi telemetrijos.",
+  "runTraceContextBuild": "Konteksto sudarymas",
+  "runTraceMemoryRecall": "Atminties atkūrimas",
+  "runTraceRecallSkipped": "praleista ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Modelio užklausa #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} nuslopintas",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} atmestas",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "nusprendė {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "vykdymas buvo skaitęs išorinį turinį",
+  "runTraceRecoveryNote": "Atkūrimo pastaba",
+  "runTraceContextCompacted": "Kontekstas suglaudintas",
+  "runTraceWorkspaceCheckpoint": "Darbo srities kontrolinis taškas",
+  "runTraceCheckpointDetail": "momentinė kopija prieš pirmą pakeitimą",
+  "runTraceWorkspaceRolledBack": "Darbo sritis atkurta",
+  "runTraceRolledBackDetail": "atkurta iki kontrolinio taško",
+  "runTraceDelivered": "Pristatyta: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Dublikatas sustabdytas: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Pristatymas nepavyko: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "galėjo būti pristatyta, todėl nebus siunčiama dar kartą",
+  "runTraceNotDelivered": "nepristatyta",
+  "runTraceToolSearch": "Įrankių paieška",
+  "runTraceToolsActivated": "Įrankiai suaktyvinti",
+  "runTraceToolSelection": "Įrankių pasirinkimas",
+  "runTraceSelectionCounts": "{arg1} žinomi · {arg2} tinkami · {arg3} aktyvūs",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 iškvietimas} few{{count} iškvietimai} other{{count} iškvietimų}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Paskutinis veiksmas nepavyko",
+  "runDiagActionFailedDetail": "Vykdymas baigėsi iškart po pakeitimo, kuris neveikė.",
+  "runDiagTestsFailing": "Paskutinis testų vykdymas nepavyko",
+  "runDiagTestsFailingDetail": "Vykdymas baigėsi nepavykusiais testais.",
+  "runDiagUnverified": "Pakeista, neišbandyta",
+  "runDiagUnverifiedDetail": "Po paskutinio pakeitimo nematyta sėkmingo testų vykdymo.",
+  "runDiagRolledBack": "Pakeitimai atšaukti",
+  "runDiagRolledBackDetail": "Vykdymas baigėsi atšaukiant tai, ką buvo pakeitęs.",
+  "runDiagNotTracked": "Nesekami pakeitimai",
+  "runDiagNotTrackedDetail": "Iškvietimai su pakeitimais, kurių atšaukimas ir ši ataskaita nemato: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Žinutė galėjo būti pristatyta",
+  "runDiagDeliveryAmbiguousDetail": "Siuntimas nepavyko taip, kad liko neaišku, todėl nebuvo siųsta dar kartą.",
+  "runDiagSuppressionOverruled": "Praleistas iškvietimas vis tiek įvykdytas",
+  "runDiagSuppressionOverruledDetail": "Praleista kartojimo apsaugos, bet vėliau įvykdyta: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Tas pats iškvietimas pakartotas",
+  "runDiagRepeatedCallsDetail": "Vėl įvykdyta nieko nepakeitus: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Įrankiai nepavyko",
+  "runDiagToolNotFirstTurn": "Įrankio nebuvo pirmame ėjime",
+  "runDiagToolNotFirstTurnDetail": "{arg1} pirmiausia teko surasti, o tai kainavo vieną ėjimą.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Daugiausia modelio laikas",
+  "runDiagSlowModelDetail": "{arg1} vykdymo laiko praleista laukiant modelio.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Įrankiai užpildo kontekstą",
+  "runDiagToolsFillContextDetail": "{arg1} pirmojo raginimo ({arg2} žetonų) sudarė įrankių apibrėžimai.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Eilė",
+  "runLatencySandbox": "Smėlio dėžė",
+  "runOutcomeArg1": "Rezultatas {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 pakeistas failas} few{{count} pakeisti failai} other{{count} pakeistų failų}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testų vykdymas} few{{count} testų vykdymai} other{{count} testų vykdymų}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 suglaudinimas} few{{count} suglaudinimai} other{{count} suglaudinimų}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 atkūrimo pastaba} few{{count} atkūrimo pastabos} other{{count} atkūrimo pastabų}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} žetonų iš talpyklos",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Raginimas {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Užduoties žurnalas",
+  "runHealthLast7Days": "Vykdymų būklė, paskutinės 7 dienos",
+  "runHealthNoRuns": "Šiuo laikotarpiu dar nėra vykdymų su telemetrija.",
+  "runHealthTime": "Laikas p50 / p95",
+  "runHealthFirstAction": "Pirmas veiksmas p50 / p95",
+  "runHealthToolCalls": "Įrankių iškvietimai p50 / p95",
+  "runHealthInputTokens": "Įvesties žetonai p50 / p95",
+  "runHealthPromptCacheHit": "Raginimų talpyklos pataikymai",
+  "runHealthNoToolRuns": "Vykdymai be įrankio",
+  "runHealthFailedToolCalls": "Nepavykę įrankių iškvietimai",
+  "runHealthToolRecall": "Įrankiai, buvę jau pirmame ėjime",
+  "runHealthRepeatedCalls": "Pakartoti įrankių iškvietimai",
+  "runHealthSuppressed": "Nuslopinti įrankių iškvietimai",
+  "runHealthSuppressedRanLater": "Nuslopinti iškvietimai, įvykdyti vėliau",
+  "runHealthDuplicatesStopped": "Sustabdyti pasikartojantys pranešimai /1000 vykdymų",
+  "runHealthDeliveryFailures": "Pristatymo klaidos /1000 vykdymų",
+  "runHealthAmbiguous": "Galbūt pristatyta, nesiųsta pakartotinai /1000 vykdymų",
+  "runHealthRecoveries": "Atkūrimo pastabos per vykdymą",
+  "runHealthCompactions": "Suglaudinimai per vykdymą",
+  "adminAllPassing": "Visi sėkmingi",
+  "noExpiry": "Be galiojimo pabaigos",
+  "workingOnArg1": "Dirba su {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Kalbėti",
+  "healthSyncFoundNoNewRecords": "Paskutinis sinchronizavimas pavyko, bet naujų „Health Connect“ įrašų nerasta. Toliau pateikti išsaugoti rodikliai gauti per ankstesnius sinchronizavimus.",
+  "trayAgentUsingComputerStop": "Agentas naudoja šį kompiuterį – Sustabdyti",
+  "trayConnectedAgentCanUse": "Prisijungta · agentas gali naudoti šį kompiuterį",
+  "trayResumeAgentControl": "Tęsti agento valdymą",
+  "trayPauseAgentControl": "Pristabdyti agento valdymą",
+  "keepAliveNotificationBody": "Prisijungta, kad skambučiai ir patvirtinimai jus pasiektų",
+  "allowedHttpsOrigin": "Leidžiama HTTPS kilmė",
+  "addComputerTitle": "Pridėti kompiuterį",
+  "addComputerIntro": "Bet kuris „Mac“ ar „Linux“ kompiuteris, pavyzdžiui, serveris ar kompiliavimo mašina. NeoAgent ten gali vykdyti komandas ir dirbti su failais; norėdami matyti ir spustelėti ekraną, naudokite darbalaukio programą.",
+  "addComputerCodeFailed": "Nepavyko sukurti kodo: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Šio kodo galiojimas baigėsi prieš jį panaudojant.",
+  "addComputerFallbackName": "Kompiuteris",
+  "addComputerConnectedHint": "Jis paleidžiamas kartu su šiuo kompiuteriu ir rodomas tarp jūsų kompiuterių. Ten bet kada galite jį pristabdyti arba pašalinti.",
+  "addComputerNewMachine": "Naujas kompiuteris",
+  "addComputerHasNeoagent": "Turi neoagent",
+  "addComputerRunInstall": "Paleiskite tai ten terminale. Tai įdiegs neoagent ir prisijungs.",
+  "addComputerRun": "Paleiskite tai ten terminale.",
+  "addComputerWaiting": "Laukiama kompiuterio",
+  "addComputerExpiresIn": "kodas baigs galioti po {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

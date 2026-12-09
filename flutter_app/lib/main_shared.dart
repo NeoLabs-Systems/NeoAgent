@@ -576,7 +576,7 @@ class _RunStatusPanel extends StatelessWidget {
                 runSpacing: 6,
                 children: <Widget>[
                   _MetaPill(
-                    label: 'Working on ${activeDeviceLabel!.trim()}',
+                    label: appStrings.workingOnArg1(activeDeviceLabel!.trim()),
                     icon: Icons.laptop_mac_outlined,
                     color: _info,
                   ),
@@ -2589,7 +2589,7 @@ class _RefreshButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: 'Refresh',
+      tooltip: appStrings.refresh,
       onPressed: busy ? null : onPressed,
       icon: busy
           ? const SizedBox.square(
@@ -3470,12 +3470,14 @@ class _DesktopAssistantPopupShell extends StatelessWidget {
                           size: 16,
                         ),
                         label: Text(
-                          assistantUi.isCapturing ? 'Send' : 'Talk',
+                          assistantUi.isCapturing
+                              ? appStrings.send2
+                              : appStrings.assistantTalk,
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Cancel',
+                        tooltip: appStrings.cancel,
                         onPressed: () {
                           unawaited(onCancel());
                         },

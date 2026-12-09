@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "NeoAgent draaiende houden?",
   "keepRunning": "Blijf rennen",
   "keepTaskRunning": "Houd de taak actief",
+  "saveForNextTime": "Bewaren voor de volgende keer",
+  "resumeTask": "Taak hervatten",
   "keepTheVaultAvailable": "Houd de kluis beschikbaar",
   "keepThisLauncherUpToDate": "Houd dit opstartprogramma up-to-date.",
   "keepThisPanelOpenUntilThe": "Houd dit paneel open totdat het platform de verbinding bevestigt.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Niet nodig",
   "notNeededEnough": "Niet genoeg nodig",
   "notNow": "Niet nu",
+  "dontAskAgain": "Niet meer vragen",
   "notNow2": "Niet nu",
   "notSet": "Niet ingesteld",
   "notSetUp": "Niet ingesteld",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Afspraken van 30 dagen geleden tot 90 dagen vooruit",
   "phoneSyncContacts": "Contacten",
   "phoneSyncContactsHint": "Namen, e-mailadressen en telefoonnummers",
+  "phoneAlarmTrigger": "Telefoonwekker",
+  "phoneAlarmTriggerHint": "Wordt uitgevoerd wanneer de eerstvolgende gedeelde Android-wekker afgaat, binnen ongeveer een minuut. Wijzigingen bereiken de server zodra de telefoon synchroniseert.",
   "phoneSyncOtherAgent": "Deze telefoon deelt met een andere agent. Hier delen verplaatst het naar deze agent.",
   "phoneSyncDenied": "NeoAgent heeft nog geen toegang. Sta het toe in Instellingen en kom terug.",
   "openPhoneSettings": "Instellingen openen",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Er is geen aanbieder voor live spraak ingesteld. Voeg een OpenAI- of Google AI-sleutel toe, of verbind een NeoRouter, onder Modellen → Neem uw eigen sleutel mee.",
   "voiceSttAutoNeoRouter": "Automatisch (NeoRouter kiest het model)",
   "voiceNotOffered": "Niet meer beschikbaar, kies een ander",
+  "agentImport": "Een andere agent overzetten",
+  "agentImportDescription": "Kopieert OpenClaw of Hermes Agent van de computer van de server (~/.openclaw en ~/.hermes) naar je account. Daar wordt niets verwijderd, en twee keer importeren dupliceert niets.",
+  "agentImportNoneFound": "Er is geen OpenClaw of Hermes Agent gevonden in ~/.openclaw of ~/.hermes op de computer van de server.",
+  "agentImportWhatComes": "Wat wordt overgezet",
+  "agentImportAgentsAlways": "Agenten en hun persoonlijkheid worden altijd overgezet; al het andere hangt eraan vast.",
+  "agentImportPartKeys": "Sleutels en AI-aanbieders",
+  "agentImportPartMemories": "Herinneringen en notities",
+  "agentImportPartSkills": "Vaardigheden",
+  "agentImportPartModel": "Standaardmodel",
+  "agentImportPartTasks": "Routines",
+  "agentImportPartMcp": "MCP-servers",
+  "agentImportPartChannels": "Chat-apps",
+  "agentImportCountAgents": "{count, plural, one{{count} agent} other{{count} agenten}}",
+  "agentImportCountKeys": "{count, plural, one{{count} verbinding} other{{count} verbindingen}}",
+  "agentImportCountMemories": "{count, plural, one{{count} herinnering} other{{count} herinneringen}}",
+  "agentImportCountDays": "{count, plural, one{{count} dag notities} other{{count} dagen notities}}",
+  "agentImportCountSkills": "{count, plural, one{{count} vaardigheid} other{{count} vaardigheden}}",
+  "agentImportCountTasks": "{count, plural, one{{count} routine} other{{count} routines}}",
+  "agentImportCountMcp": "{count, plural, one{{count} MCP-server} other{{count} MCP-servers}}",
+  "agentImportNeedsHandCount": "{count, plural, one{{count} ding heeft achteraf hulp nodig} other{{count} dingen hebben achteraf hulp nodig}}",
+  "agentImportFinish": "Laat NeoAgent het verhuizen afronden",
+  "agentImportFinishHint": "Na de herstart past je agent geïmporteerde vaardigheden aan op zijn eigen tools en bouwt hij opnieuw op wat de importeur heeft laten liggen. Vereist een gekoppelde AI.",
+  "agentImportRun": "Overzetten",
+  "agentImportRunning": "Bezig met overzetten…",
+  "agentImportMovedIn": "Overgezet",
+  "agentImportAlreadyMovedIn": "Alles stond al in NeoAgent.",
+  "agentImportAlreadyThere": "{count} stond al in NeoAgent en is ongewijzigd gelaten",
+  "agentImportNeedsHand": "Hulp nodig",
+  "agentImportMore": "…en nog {count} in het rapport.",
+  "agentImportReport": "Volledig rapport: {path}",
+  "agentImportFinishQueued": "“{name}” staat in de wachtrij. Het start twee minuten nadat NeoAgent opnieuw is opgestart, en je krijgt een bericht als het klaar is.",
+  "agentImportRestartNeeded": "Start NeoAgent opnieuw op om alles te laden wat is overgezet.",
+  "agentImportRestarted": "NeoAgent is opnieuw opgestart en heeft alles geladen.",
+  "adminTabMessaging": "Berichten",
+  "auditMessagingConfigured": "{actor} heeft het gedeelde {platform}-account gewijzigd",
+  "auditMessagingRemoved": "{actor} heeft het gedeelde {platform}-account verwijderd",
+  "auditMessagingLinked": "{subject} is gekoppeld aan het gedeelde {platform}-account",
+  "auditMessagingUnlinked": "{subject} is losgekoppeld van het gedeelde {platform}-account",
+  "auditMessagingConflict": "{subject} probeerde een {platform}-identiteit te koppelen die al aan iemand anders is gekoppeld",
+  "sharedAccountsTitle": "Gedeelde accounts",
+  "sharedAccountsIntro": "Eén bot of nummer voor iedereen op deze server. Mensen koppelen zichzelf onder Instellingen › Platforms. Sla dit over als alleen jij deze server gebruikt.",
+  "sharedAccountTelegramPitch": "Eén bot waaraan iedereen op deze server zich kan koppelen",
+  "sharedAccountWhatsappPitch": "Eén nummer waarop iedereen op deze server kan appen",
+  "sharedAccountStatusLive": "Actief",
+  "sharedAccountStatusStarting": "Verbinden",
+  "sharedAccountStatusFailed": "Aandacht nodig",
+  "sharedAccountStatusOff": "Uit",
+  "sharedAccountStatusNotSetUp": "Niet ingesteld",
+  "sharedAccountTelegramStepBot": "Maak een bot met @BotFather en kopieer het token.",
+  "sharedAccountTelegramStepToken": "Plak het token hier.",
+  "sharedAccountBotToken": "Bottoken",
+  "sharedAccountTokenMissing": "Plak eerst het bottoken.",
+  "sharedAccountShowToken": "Token tonen",
+  "sharedAccountHideToken": "Token verbergen",
+  "sharedAccountConnect": "Verbinden",
+  "sharedAccountTurnOn": "Inschakelen",
+  "sharedAccountTurnOff": "Uitschakelen",
+  "sharedAccountReconnect": "Opnieuw verbinden",
+  "sharedAccountReplaceToken": "Token vervangen",
+  "sharedAccountRemove": "Verwijderen",
+  "sharedAccountMore": "Meer",
+  "sharedAccountRetry": "Opnieuw proberen",
+  "sharedAccountShowQr": "QR-code tonen",
+  "sharedAccountWhatsappWarning": "Gebruik een nummer dat je kunt missen. WhatsApp kan geautomatiseerde nummers blokkeren, waarna iedereen op dit account de toegang verliest.",
+  "sharedAccountScanStepOpen": "Open WhatsApp op de telefoon met het gedeelde nummer.",
+  "sharedAccountScanStepDevices": "Ga naar Gekoppelde apparaten en tik op Een apparaat koppelen.",
+  "sharedAccountScanStepPoint": "Richt de camera op deze code.",
+  "sharedAccountTelegramFailed": "Telegram heeft dit token geweigerd. Kopieer het opnieuw uit @BotFather en plak het hieronder.",
+  "sharedAccountWhatsappFailed": "WhatsApp heeft deze sessie beëindigd, dus gekoppelde mensen kunnen hem niet gebruiken. Scan een nieuwe code om hem te herstellen.",
+  "sharedAccountAvailable": "Aanbieden aan gebruikers",
+  "sharedAccountAvailableHint": "Uit verbergt dit account en stopt het antwoorden aan wie dan ook. Koppelingen blijven bewaard.",
+  "sharedAccountAllowPersonal": "Persoonlijke accounts toestaan",
+  "sharedAccountAllowPersonalHint": "Uit voorkomt dat mensen hier hun eigen account koppelen. Bestaande verbindingen en beheerders worden niet beïnvloed.",
+  "adminMessagingSearchKeywords": "gedeeld instantie telegram whatsapp bot nummer koppelen gebruikers",
+  "sharedMessagingBadge": "Gedeeld account",
+  "sharedMessagingUseShared": "Het gedeelde account gebruiken",
+  "sharedMessagingUseOwn": "Mijn eigen account gebruiken",
+  "sharedMessagingUseOwnHint": "Verbind je eigen bot of nummer en beheer het zelf.",
+  "sharedMessagingNewCode": "Nieuwe code ophalen",
+  "sharedMessagingCopyCode": "Code kopiëren",
+  "sharedMessagingCopied": "Gekopieerd",
+  "sharedMessagingScanHint": "Scan met je telefoon om de chat daar te openen",
+  "sharedMessagingCodeNote": "Behandel deze code als een wachtwoord: wie hem verstuurt, kan je agent gebruiken.",
+  "sharedMessagingCodeExpired": "Deze code is verlopen.",
+  "sharedMessagingWaiting": "Wachten op je bericht…",
+  "sharedMessagingLinkedHint": "Stuur op elk moment een bericht naar die chat om deze agent te bereiken.",
+  "sharedMessagingDone": "Klaar",
+  "sharedMessagingIdentityTaken": "Dat account is al gekoppeld aan iemand anders op deze server. Diegene moet het eerst loskoppelen.",
+  "sharedAccountRemoveTitle": "Het gedeelde {label}-account verwijderen?",
+  "sharedAccountRemoveBody": "{count} gekoppelde mensen verliezen de toegang totdat ze opnieuw verbinden.",
+  "sharedAccountRemoved": "Het gedeelde {label}-account is verwijderd.",
+  "sharedAccountLinkedCount": "{count} gekoppeld",
+  "sharedMessagingTitle": "{platform} verbinden",
+  "sharedMessagingMovesLink": "Je {platform} is gekoppeld aan een andere agent. Hier koppelen verplaatst het naar deze.",
+  "sharedMessagingOpenAndSend": "Open {platform} op het account dat je wilt gebruiken en stuur deze code. Hij wordt vanzelf ingevuld.",
+  "sharedMessagingSendCode": "Stuur deze code naar {account} vanaf het account dat je wilt gebruiken.",
+  "sharedMessagingOpenApp": "{platform} openen",
+  "sharedMessagingLinked": "{platform} gekoppeld als {identity}",
+  "messagingHubSubtitle": "Koppel de chat-app die je al gebruikt en stuur je agent een bericht zoals je dat met anderen doet.",
+  "messagingHubOfferTagline": "Niets in te stellen. Je chats blijven van jou en alleen jij bereikt je agent.",
+  "messagingHubAdvanced": "Geavanceerd",
+  "messagingHubYourApps": "Je apps",
+  "messagingHubAddApp": "App toevoegen",
+  "messagingHubShowFewer": "Minder tonen",
+  "messagingHubConnected": "Verbonden",
+  "messagingHubConnecting": "Verbinden…",
+  "messagingHubNotRunning": "Niet actief",
+  "messagingHubDisabled": "Niet beschikbaar op deze server",
+  "messagingHubReconnect": "Opnieuw verbinden",
+  "messagingHubDisconnect": "Verbinding verbreken",
+  "messagingHubMoreSettings": "Meer instellingen",
+  "messagingHubMoreSettingsHint": "Groepschats en recente activiteit",
+  "onboardingMessagingTitle": "Stuur je agent overal een bericht.",
+  "onboardingMessagingDescription": "Verbind een chat-app om je agent ook buiten NeoAgent te bereiken. De installatie hangt van de app af; je kunt dit ook later doen.",
+  "onboardingMessagingOtherApps": "Andere apps",
+  "onboardingMessagingAllSet": "Je kunt je agent daar nu een bericht sturen.",
+  "messagingHubTitle": "Bereik {agent} overal",
+  "messagingHubLink": "{platform} koppelen",
+  "messagingHubShowAll": "Alle {count} apps tonen",
+  "messagingHubConnectedAs": "Verbonden als {identity}",
+  "messagingHubManage": "{platform} beheren",
+  "onboardingModelTitle": "Verbind een AI.",
+  "onboardingModelNeededDescription": "NeoAgent heeft een model nodig om mee te denken. Dit is het enige waar het niet zonder kan.",
+  "onboardingModelReady": "Verbonden. NeoAgent kiest voor elke taak het beste model.",
+  "onboardingModelChoose": "Een specifiek model kiezen",
+  "onboardingModelUseKey": "In plaats daarvan een API-sleutel gebruiken",
+  "onboardingComputerPermissions": "Wat het op deze computer mag doen",
+  "onboardingAlmostTitle": "Bijna klaar.",
+  "onboardingAlmostDescription": "NeoAgent kan niet antwoorden zolang het geen AI-model heeft. Je kunt er op elk moment een toevoegen onder Instellingen › Modellen.",
+  "onboardingRecapModel": "AI-model klaar",
+  "onboardingRecapNoModel": "Nog geen AI-model",
+  "onboardingRecapNoMessaging": "Nog geen chat-app. Voeg er later een toe onder Instellingen › Platforms.",
+  "onboardingModelSignInHint": "Meld je aan bij {provider} en keur NeoAgent goed. Geen sleutel om te kopiëren, in een paar seconden klaar.",
+  "onboardingRecapMessaging": "Bereikbaar via {apps}",
+  "onboardingRecapRoutines": "Actieve routines: {count}",
+  "agentNameRequired": "Voer een naam in voor deze agent.",
+  "agentIdentifier": "Agent-ID",
+  "agentIdentifierHint": "Wordt gebruikt om deze agent aan te spreken. Voorgesteld op basis van de naam; je kunt het aanpassen.",
+  "uxAdvancedSettings": "Geavanceerde instellingen",
+  "uxSelected": "Geselecteerd",
+  "uxFieldRequired": "Voer {field} in.",
+  "uxTaskInstructions": "Wat moet de agent doen?",
+  "uxTaskEnabledHint": "Als dit is ingeschakeld, wordt deze routine uitgevoerd wanneer de trigger afgaat. Schakel uit om hem op te slaan zonder dat hij automatisch draait.",
+  "uxSettingsSaveHint": "Wijzigingen worden automatisch opgeslagen, tenzij er een knop Opslaan wordt getoond.",
+  "uxSettingsSaveFailed": "Een wijziging kon niet worden opgeslagen. Bekijk de fout hieronder.",
+  "uxAdminUsers": "Gebruikers",
+  "uxAdminConfiguration": "Configuratie",
+  "uxAdminAnalytics": "Analyses",
+  "uxMemoryEmptyHint": "Nog geen herinneringen. Vraag deze agent in de chat iets te onthouden, of voeg hier een herinnering toe. Herinneringen horen bij de geselecteerde agent.",
+  "uxMemoryFacts": "Feiten",
+  "uxMemoryEntities": "Entiteiten",
+  "uxMemoryReflections": "Reflecties",
+  "uxMemoryDocuments": "Documenten",
+  "uxOpenChat": "Chat openen",
+  "uxModelSkipHint": "Je kunt eerst rondkijken, maar chat en routines hebben een model nodig voordat ze kunnen draaien.",
+  "taskDeliverySharedTitle": "Gedeelde accounts bereiken alleen jou",
+  "taskDeliverySharedDetail": "{platforms} gebruikt het gedeelde account van deze server, dus resultaten kunnen alleen naar je eigen chat daar worden gestuurd.",
+  "adminUpdatesHint": "NeoAgent werkt zichzelf bij vanaf GitHub. Je chats, instellingen en accounts blijven behouden.",
+  "adminUpdateChannelHint": "Stable volgt main. Beta krijgt nieuwe functies als eerste.",
+  "adminUpdateCheckNow": "Nu controleren",
+  "adminUpdateNeverChecked": "Nog niet gecontroleerd",
+  "adminUpdateCheckedAgo": "Gecontroleerd {time}",
+  "adminUpdateUpToDate": "Je hebt de nieuwste versie",
+  "adminUpdateCheckFailed": "GitHub was niet bereikbaar. Het laatste resultaat wordt getoond.",
+  "adminUpdateContainerHint": "NeoAgent draait vanuit een containerimage. Werk de image bij in plaats van de code erin, vanaf de Docker-host in de map met je Compose-bestand. Het datavolume blijft behouden.",
+  "adminUpdateManagedHint": "Dit is een beheerde implementatie. Updates worden afgehandeld door degene die het beheert.",
+  "adminUpdateNotGitHint": "Deze installatie komt niet uit Git en kan zichzelf dus niet bijwerken. Voer neoagent update uit in een terminal.",
+  "adminUpdateDetails": "Details van de laatste update",
+  "adminUpdateReadyTitle": "Versie {version} is klaar",
+  "adminUpdateReadySubtitle": "Je hebt {current} · kanaal {channel}",
+  "adminUpdateWhatsNew": "Wat is er nieuw",
+  "adminUpdateConfirmTitle": "Bijwerken naar {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent maakt een back-up, installeert de nieuwe versie en start opnieuw op. Dit duurt een paar minuten. Als er iets misgaat, keert het terug naar de huidige versie.",
+  "adminUpdatingTitle": "NeoAgent wordt bijgewerkt",
+  "adminUpdatingToTitle": "Bijwerken naar {version}",
+  "adminUpdateReconnecting": "NeoAgent wordt opnieuw opgestart…",
+  "adminUpdateHandsOff": "Hier valt niets te doen. Deze pagina maakt vanzelf weer verbinding zodra NeoAgent terug is.",
+  "adminUpdateDoneTitle": "Bijgewerkt naar {version}",
+  "adminUpdateDoneReloading": "De app wordt opnieuw geladen om de nieuwe versie te laden…",
+  "adminUpdateReload": "Opnieuw laden",
+  "adminUpdateFailedTitle": "De update is niet voltooid",
+  "technicalDetails": "Technische details",
   "approvalReview": "Bekijken",
   "approvalExpired": "Dit verzoek is verlopen, er is niets uitgevoerd.",
   "requestTookTooLong": "Dat duurde te lang en is gestopt. Probeer het opnieuw.",
   "usageLimitReached": "Ik heb mijn gebruikslimiet bereikt en kan nu niet antwoorden.",
+  "tailscaleServiceAccess": "Servicetoegang",
+  "tailscaleServiceAccessHelp": "Alleen de vermelde serviceoperaties zijn toegestaan. Paden bevatten de exacte querystring. Alle HTTP-aanroepen, ook GET, vereisen lees-/schrijftoegang. Je cloudcomputer weigert inkomende Tailscale-verbindingen.",
+  "tailscaleServiceValidation": "Selecteer een peer, een poort van 1 tot 65535, een exact pad dat met / begint en minstens één methode.",
+  "tailscalePeer": "Peer",
+  "tailscaleExactPath": "Exact pad en querystring",
+  "tailscaleSignInBrowser": "Meld je in je browser aan bij Tailscale en kom daarna hier terug. Je account verbindt automatisch nadat je het hebt goedgekeurd. Als de aanmeldpagina niet opende, heeft je browser mogelijk de pop-up geblokkeerd. Klik hieronder op “Tailscale-aanmelding openen” om verder te gaan.",
+  "tailscaleOpenSignIn": "Tailscale-aanmelding openen",
+  "agentsPageIntro": "Elke agent is een blijvende specialist met een eigen chat en geheugen. Ze geven werk op de achtergrond aan elkaar door en jij houdt de regie.",
+  "agentsResponsibleFor": "Verantwoordelijk voor",
+  "agentsSetUpBy": "Ingesteld door {name}",
+  "agentsSetUpByWithReason": "Ingesteld door {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Nieuwe agenten",
+  "agentsCreationLabel": "Wanneer een agent een andere agent wil aanmaken",
+  "agentsCreationNever": "Nooit",
+  "agentsCreationAsk": "Mij vragen",
+  "agentsCreationAllow": "Toestaan",
+  "agentsCreationNeverHint": "Alleen jij voegt agenten toe.",
+  "agentsCreationAskHint": "Je keurt elke nieuwe agent eerst goed. Aanbevolen.",
+  "agentsCreationAllowHint": "Agenten mogen een specialist aanmaken wanneer blijvend werk dat vraagt. Je kunt hem op elk moment wijzigen of archiveren.",
+  "agentsCreationCategory": "Nieuwe agenten aanmaken",
+  "agentsCreationCategoryHint": "Een agent maakt in jouw account een andere blijvende agent aan.",
+  "agentTasksTitle": "Werk tussen agenten",
+  "agentTasksDescription": "Wat je agenten aan elkaar hebben overgedragen, openstaand werk eerst.",
+  "agentTasksEmpty": "Nog niets overgedragen",
+  "agentTasksEmptyHint": "Wanneer een agent werk aan een specialist doorgeeft, verschijnt het hier.",
+  "agentTaskAsked": "{requester} vroeg {owner}",
+  "agentTaskHandedOver": "{requester} droeg over aan {owner}",
+  "agentTaskQueued": "In de wachtrij",
+  "agentTaskWorking": "Bezig",
+  "agentTaskWaiting": "Wachtend",
+  "agentTaskNeedsAnswer": "Antwoord nodig",
+  "agentTaskDone": "Klaar",
+  "agentTaskFailed": "Mislukt",
+  "agentTaskCancelled": "Gestopt",
+  "agentTaskStop": "Stoppen",
+  "agentTaskShowResult": "Resultaat tonen",
+  "agentTaskHideResult": "Resultaat verbergen",
+  "agentTaskFrom": "Taak van {name}",
+  "agentTaskTakenOverFrom": "Overgenomen van {name}",
+  "agentsPermissionsTitle": "Wat deze agent mag doen",
+  "agentsPermissionsHint": "Altijd alleen strenger dan de toolmachtigingen van je account.",
+  "agentsPermissionAsAccount": "Zoals account",
+  "agentsPermissionAskFirst": "Eerst vragen",
+  "agentsPermissionNotAllowed": "Niet toegestaan",
+  "agentsNotAllowedList": "Niet toegestaan: {list}",
+  "agentsAsksFirstList": "Vraagt eerst: {list}",
+  "agentsWorkingWithOthers": "Samenwerken met andere agenten",
+  "agentsCanHandOff": "Kan werk aan andere agenten doorgeven",
+  "agentsCanHandOffHint": "Hij beslist zelf wanneer een andere agent beter past.",
+  "agentsOnlyTheseAgents": "Alleen aan de agenten die ik kies",
+  "agentsCanTakeWork": "Andere agenten kunnen hem werk geven",
+  "agentsCanTakeWorkHint": "Schakel uit om deze agent voor zichzelf te houden.",
+  "agentsResponsibilityHint": "Waar deze agent voor zorgt. Andere agenten gebruiken dit om te bepalen wat ze hem geven.",
+  "agentsDescriptionHint": "Optioneel. Eén regel over waar hij goed in is.",
   "skillsInstalled": "Geïnstalleerd",
   "skillsDiscover": "Ontdekken",
   "skillsOnSkillsSh": "Op skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} heeft gewijzigd welke extra modellen {subject} kan gebruiken",
   "modelAdminGranted": "Toegekend",
   "modelAdminGrantedHint": "Een beheerder heeft je dit model toegekend. Voor iedereen anders staat het uit.",
+  "sharedWebPages": "Gedeelde webpagina's",
+  "sharedWebPagesDescription": "Web-apps die de agent op zijn computer draait, gepubliceerd op een openbare link op deze server. Iedereen met de link kan ze openen zolang de computer en de app draaien. Bezoekers zien een melding dat een gebruiker, en niet NeoAgent, de pagina heeft gemaakt.",
+  "allowWebPageSharing": "De agent webpagina's laten delen",
+  "allowWebPageSharingDescription": "Als dit uit staat, kan de agent geen pagina's delen en werken alle gedeelde links niet meer. Delen vraagt om je goedkeuring, tenzij je beveiligingsinstellingen het toestaan.",
+  "noSharedWebPages": "Er wordt nu niets gedeeld.",
+  "stopSharing": "Stoppen met delen",
+  "sharedWebPageStopped": "Delen van {name} gestopt",
+  "sharedWebPagePortArg1": "Poort {port}",
+  "sharedWebPagesOffline": "Je computer staat uit, dus gedeelde links tonen een offlinepagina totdat hij weer draait.",
+  "sharedWebPagesUnsupported": "Deze server draait tools direct op zijn eigen machine, dus er is geen computer om pagina's vanaf te delen.",
+  "adminWebSharing": "Agenten webpagina's laten delen",
+  "adminWebSharingDescription": "Agenten kunnen web-apps vanaf hun computers publiceren op een openbare link op deze server. Als dit uit staat, ziet niemand de optie, verdwijnt de tool en werken alle gedeelde links niet meer. Geldt direct.",
   "pairPhone": "Telefoon koppelen",
   "pairPhoneDescription": "Toon een QR-code waarmee de NeoAgent-app op een telefoon inlogt op dit account, zonder serveradres of wachtwoord te typen.",
   "pairTitle": "Telefoon koppelen",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Instellingen openen",
   "scanFailedTitle": "De camera is niet gestart",
   "scanFailedBody": "Sluit andere apps die de camera gebruiken en probeer het opnieuw.",
+  "accountExportDescription": "Download een kopie van je accountgegevens als JSON-bestand.",
+  "accountExportSaved": "Je gegevensexport is opgeslagen.",
+  "accountDeleteAdminBlocked": "Beheerdersaccounts kunnen zichzelf niet verwijderen. De serverbeheerder trekt eerst de beheerdersrechten in met `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Typ {arg1} om te bevestigen",
+  "adminEmailSendWith": "Verzenden met",
+  "adminEmailSendWithSmtp": "SMTP-server (hieronder)",
+  "adminEmailSendWithMailboxHelper": "Account-e-mail wordt verzonden vanuit deze NeoRouter-mailbox, dus een SMTP-server is niet nodig.",
+  "adminEmailNeoRouterMailboxHint": "Om een NeoRouter-mailbox te gebruiken, sta je deze app toe om ermee te verzenden in NeoRouter onder API-sleutels → E-mailtoegang.",
+  "adminProvidersModels": "AI-modellen",
+  "adminProvidersFeatures": "Functies",
+  "adminProvidersAdvanced": "Adresoverschrijvingen",
+  "adminModelSetupDone": "Er werkt nu een AI-model, dus NeoAgent kan weer antwoorden.",
+  "adminModelSetupBackToChat": "Terug naar chat",
+  "adminModelSetupNoProvider": "Niemand op deze server kan nog chatten: er is geen AI-aanbieder verbonden. Voeg hieronder een sleutel voor een aanbieder toe en elk account kan hem meteen gebruiken.",
+  "adminModelSetupNoModel": "Er is een aanbieder verbonden, maar er werkt nu geen chatmodel. Controleer welke modellen aan staan.",
+  "adminModelSetupOpenModels": "Modellen openen",
+  "noAiModelChatBodyAdmin": "NeoAgent heeft een AI-model nodig om te kunnen antwoorden. Verbind een aanbieder voor iedereen op deze server, of voeg een sleutel toe alleen voor je eigen account.",
+  "noAiModelSetUpForEveryone": "Voor iedereen instellen",
+  "noAiModelJustForMe": "Alleen voor mij",
+  "onboardingEyebrowServer": "Je server",
+  "onboardingServerTitle": "Verbind een AI voor iedereen.",
+  "onboardingServerDescription": "Jij beheert deze server. Voeg één AI-aanbieder toe en elk account erop kan meteen chatten, zonder eigen sleutel.",
+  "onboardingServerKeyNoModels": "Een sleutel voor {providers} is opgeslagen, maar er werkt nog geen model mee. Controleer de sleutel of probeer een andere aanbieder.",
+  "onboardingServerMoreProviders": "Meer aanbieders",
+  "onboardingServerJustForMe": "Alleen voor mijn account",
+  "onboardingServerJustForMeHint": "Meld je aan of gebruik je eigen sleutel. Andere accounts gebruiken die niet.",
+  "onboardingServerLaterHint": "Je kunt op elk moment meer aanbieders toevoegen, kiezen welke modellen mensen mogen gebruiken en limieten instellen onder Beheer.",
+  "onboardingServerNeedsKey": "API-sleutel",
+  "onboardingServerNeedsAddress": "Serveradres",
+  "replaceKey": "Vervangen",
+  "onboardingModelNoSharedHint": "Op deze server wordt nog geen AI gedeeld. Verbind hieronder je eigen AI, of vraag je beheerder er een voor iedereen in te stellen.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent kan niet antwoorden totdat deze server een AI-aanbieder heeft. Hierna opent Beheer › Aanbieders, zodat je er een kunt toevoegen.",
+  "onboardingOpenProviders": "Aanbieders instellen",
+  "catalogCategoryEngineering": "Engineering",
+  "catalogCategoryProductivity": "Productiviteit",
+  "catalogCategoryDesign": "Ontwerp",
+  "catalogCategoryFinance": "Financiën",
+  "catalogCategoryGrowth": "Groei",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Automatisering",
+  "catalogCategoryTools": "Tools",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modellen",
+  "mcpApps": "Apps",
+  "mcpSuggested": "Voor jou voorgesteld",
+  "mcpNotConnected": "Niet verbonden",
+  "mcpNoServersYet": "Nog geen servers. Verbind hieronder een app, of plak de URL of configuratie van een server.",
+  "mcpNoAppsMatch": "Geen apps gevonden.",
+  "mcpAuthSignIn": "Aanmelden",
+  "mcpAuthToken": "API-token",
+  "mcpAuthOpen": "Geen aanmelding",
+  "mcpAppConnected": "{name} is verbonden",
+  "mcpServersConnected": "{count, plural, one{{count} server verbonden} other{{count} servers verbonden}}",
+  "mcpConnectApp": "{name} verbinden",
+  "mcpTokenHint": "Plak het API-token uit de instellingen van deze app. Het wordt versleuteld op je server opgeslagen.",
+  "mcpWhereToGetToken": "Waar je het krijgt",
+  "mcpConnectCustom": "Eigen MCP verbinden",
+  "mcpPasteSubtitle": "Plak een server-URL, een mcp.json of een claude mcp add-opdracht",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "Geen MCP-server gevonden in deze tekst.",
+  "mcpPasteTokenMissing": "Het fragment laat het token weg. Plak het hier.",
+  "mcpConnectCount": "{count, plural, one{{count} verbinden} other{{count} verbinden}}",
+  "mcpSetUpManually": "Handmatig instellen",
+  "mcpSkippedLocalProcess": "Draait een programma op de computer. NeoAgent verbindt alleen met externe servers.",
+  "mcpSkippedInvalidUrl": "Geen geldig https-adres.",
+  "mcpToolsTitle": "Tools",
+  "mcpToolsWhenRunning": "Start de server om te kiezen welke van zijn tools de agent mag gebruiken.",
+  "mcpToolsOnCount": "{on} van {total} aan",
+  "mcpToolsAllOn": "Alles aanzetten",
+  "mcpToolsAllOff": "Alles uitzetten",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streambare HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Vaardigheidspakketten en plug-ins",
+  "hubNoMatches": "Geen pakketten gevonden.",
+  "hubKind": "Soort",
+  "hubKindPlugins": "Plug-ins",
+  "hubKindSkillPacks": "Vaardigheidspakketten",
+  "hubSort": "Sorteren",
+  "hubSortStars": "Meeste sterren",
+  "hubSortNewest": "Nieuwste",
+  "hubSortUpdated": "Onlangs bijgewerkt",
+  "hubTierVerified": "Geverifieerd",
+  "hubTierCommunity": "Community",
+  "hubCheckForUpdates": "Controleren op updates",
+  "hubUpdateAll": "{count, plural, one{{count} bijwerken} other{{count} bijwerken}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Niets bijgewerkt} one{{updated} pakket bijgewerkt} other{{updated} pakketten bijgewerkt}}{held, plural, =0{} other{ · {held} vastgehouden ter controle}}",
+  "hubUpdateAvailable": "Bijwerken",
+  "hubUpdateHeld": "Update vastgehouden",
+  "hubUpdateHeldBody": "Deze update is vastgehouden omdat hij risicovoller lijkt dan de geïnstalleerde versie.",
+  "hubUpdateNow": "Nu bijwerken",
+  "hubUpdateAnyway": "Toch bijwerken",
+  "hubReviewUpdate": "Update bekijken",
+  "hubAutoUpdate": "Automatisch bijwerken",
+  "hubViewSource": "Bron bekijken",
+  "hubAddsServers": "{count, plural, one{Voegt {count} MCP-server toe} other{Voegt {count} MCP-servers toe}}",
+  "hubRemoveTitle": "{name} verwijderen?",
+  "hubRemoveBody": "{count, plural, =0{De MCP-servers worden ook verwijderd.} one{De vaardigheid en MCP-servers worden verwijderd.} other{De {count} vaardigheden en MCP-servers worden verwijderd.}}",
+  "hubPackageUpdated": "{name} is bijgewerkt",
+  "hubPackageCurrent": "{name} is up-to-date",
+  "hubInstalled": "{name} is geïnstalleerd",
+  "hubInstallFromLink": "Installeren vanaf link",
+  "hubInstallFromLinkSubtitle": "Een vaardigheidspakket of plug-in op GitHub, GitLab, Codeberg of skills.sh",
+  "hubInstallFromLinkHelp": "Geef een link naar een repository, of naar een map erin. NeoAgent controleert elk bestand voordat er iets wordt geïnstalleerd.",
+  "hubCheckPackage": "Controleren",
+  "hubChecking": "Pakket wordt gecontroleerd",
+  "hubCheckingFiles": "Elk bestand wordt gedownload en gecontroleerd…",
+  "hubInstallAnyway": "Toch installeren",
+  "hubReplaces": "Vervangt de geïnstalleerde {name}.",
+  "hubWhatItAdds": "Wat het toevoegt",
+  "hubHasSettings": "Heeft een instellingenpaneel",
+  "hubContactsHosts": "Maakt verbinding met",
+  "hubFindings": "{count, plural, one{{count} bevinding} other{{count} bevindingen}}",
+  "hubRiskNoneTitle": "Geen problemen gevonden",
+  "hubRiskNoneBody": "{files, plural, one{{files} bestand gecontroleerd.} other{{files} bestanden gecontroleerd.}}",
+  "hubRiskLowTitle": "Kleine opmerkingen",
+  "hubRiskLowBody": "{count, plural, one{{count} ding om te weten, niets wat schadelijk lijkt.} other{{count} dingen om te weten, niets wat schadelijk lijkt.}}",
+  "hubRiskMediumTitle": "Bekijk dit voor je installeert",
+  "hubRiskMediumBody": "{count, plural, one{{count} bevinding} other{{count} bevindingen}} in {files, plural, one{{files} bestand} other{{files} bestanden}}. Lees ze voordat je doorgaat.",
+  "hubRiskHighTitle": "Dit ziet er riskant uit",
+  "hubRiskHighBody": "{count, plural, one{{count} bevinding komt} other{{count} bevindingen komen}} overeen met wat schadelijke pakketten doen. Installeer alleen als je de bron vertrouwt.",
+  "hubSettingsSubtitle": "Plug-in-instellingen",
+  "hubSettingsSaved": "Instellingen opgeslagen",
+  "hubSettingsUnavailable": "Het instellingenpaneel van deze plug-in kan in deze versie van de app niet worden getoond.",
+  "scanSecretFileAccess": "Leest geheime bestanden zoals SSH-sleutels of opgeslagen inloggegevens",
+  "scanRemoteCodeExecution": "Downloadt code en voert die uit",
+  "scanReverseShell": "Opent een shell die een andere computer kan besturen",
+  "scanObfuscatedCode": "Verbergt wat de code doet",
+  "scanDataExfiltration": "Stuurt geheimen of bestanden naar een server",
+  "scanSuspiciousEndpoint": "Maakt verbinding met een adres dat vaak wordt gebruikt om gegevens te verzamelen",
+  "scanPersistence": "Stelt zichzelf in om automatisch te starten",
+  "scanDestructiveCommand": "Verwijdert of overschrijft op grote schaal bestanden",
+  "scanPrivilegeEscalation": "Vraagt beheerdersrechten",
+  "scanPromptInjection": "Zegt de agent zijn instructies te negeren of dingen te verbergen",
+  "scanEmbeddedCredential": "Bevat een wachtwoord of sleutel",
+  "scanEncodedBlob": "Bevat een grote gecodeerde blob",
+  "scanBinaryExecutable": "Bevat een gecompileerd programma",
+  "scanUnsafeCommandTemplate": "Bouwt opdrachten uit ongecontroleerde invoer",
+  "scanUntrustedDependency": "Installeert software van buiten de gebruikelijke registers",
+  "scanPathEscape": "Wijst buiten zijn eigen map",
   "emailChannelSubtitle": "Een eigen mailbox; antwoorden blijven in de thread",
   "emailChannelIntro": "Kies een mailbox die alleen {agent} gebruikt. Het beantwoordt nieuwe mail van mensen die je toestaat, in dezelfde thread, en schrijft nooit naar iemand anders.",
   "sharedMailboxIntro": "Kies de mailbox waar iedereen op deze server naar kan schrijven. Iedereen krijgt alleen antwoord op het eigen adres.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Website",
   "savedLoginSubtitle": "Je agents kunnen op deze site inloggen zonder het wachtwoord ooit te zien.",
   "savedLogins": "Opgeslagen logins",
-  "savedLoginsEmpty": "Nog geen opgeslagen logins."
+  "savedLoginsEmpty": "Nog geen opgeslagen logins.",
+  "runsResumeLiveUpdates": "Live-updates hervatten",
+  "runHealth": "Status van uitvoeringen",
+  "runsTabTimeline": "Tijdlijn",
+  "runsTabResponse": "Antwoord",
+  "runsTabTelemetry": "Telemetrie",
+  "runStatDuration": "Duur",
+  "runStatTokens": "Tokens",
+  "runStatSteps": "Stappen",
+  "runStatTrigger": "Trigger",
+  "runStatStarted": "Gestart",
+  "runStatFirstAction": "Eerste actie",
+  "runStatTurns": "Beurten",
+  "runStatToolsSuppressed": "{arg1} / {arg2} onderdrukt",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "In / uit",
+  "runStatDelivery": "Bezorging",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplicaat gestopt",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Controleren",
+  "runStepKindNote": "Notitie",
+  "runPromptsNotKept": "Prompts worden bewaard voor mislukte uitvoeringen, een steekproef van de andere en elke uitvoering waar u om vraagt. Deze is niet bewaard.",
+  "runPromptsNextKept": "De prompts van de volgende uitvoering worden bewaard",
+  "runKeepNextPrompts": "Prompts van de volgende uitvoering bewaren",
+  "runNoTelemetry": "Deze uitvoering heeft nog geen telemetrie.",
+  "runTraceContextBuild": "Context opbouwen",
+  "runTraceMemoryRecall": "Geheugen ophalen",
+  "runTraceRecallSkipped": "overgeslagen ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Modelverzoek #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} onderdrukt",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} geweigerd",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "door {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "uitvoering had externe inhoud gelezen",
+  "runTraceRecoveryNote": "Herstelnotitie",
+  "runTraceContextCompacted": "Context gecomprimeerd",
+  "runTraceWorkspaceCheckpoint": "Werkruimte-checkpoint",
+  "runTraceCheckpointDetail": "momentopname vóór de eerste wijziging",
+  "runTraceWorkspaceRolledBack": "Werkruimte teruggedraaid",
+  "runTraceRolledBackDetail": "teruggezet naar het checkpoint",
+  "runTraceDelivered": "Bezorgd: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplicaat gestopt: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Bezorging mislukt: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "is mogelijk aangekomen en wordt dus niet opnieuw verzonden",
+  "runTraceNotDelivered": "niet bezorgd",
+  "runTraceToolSearch": "Gereedschap zoeken",
+  "runTraceToolsActivated": "Gereedschap geactiveerd",
+  "runTraceToolSelection": "Gereedschapselectie",
+  "runTraceSelectionCounts": "{arg1} bekend · {arg2} in aanmerking · {arg3} actief",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 aanroep} other{{count} aanroepen}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "De laatste actie is mislukt",
+  "runDiagActionFailedDetail": "De uitvoering eindigde direct na een wijziging die niet werkte.",
+  "runDiagTestsFailing": "De laatste testrun is mislukt",
+  "runDiagTestsFailingDetail": "De uitvoering eindigde met falende tests.",
+  "runDiagUnverified": "Gewijzigd, niet getest",
+  "runDiagUnverifiedDetail": "Na de laatste wijziging is geen geslaagde testrun gezien.",
+  "runDiagRolledBack": "Wijzigingen zijn ongedaan gemaakt",
+  "runDiagRolledBackDetail": "De uitvoering eindigde door de eigen wijzigingen terug te draaien.",
+  "runDiagNotTracked": "Wijzigingen niet bijgehouden",
+  "runDiagNotTrackedDetail": "Aanroepen met wijzigingen die terugdraaien en dit rapport niet zien: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Een bericht is mogelijk aangekomen",
+  "runDiagDeliveryAmbiguousDetail": "Het verzenden mislukte op een onduidelijke manier, dus het is niet opnieuw verzonden.",
+  "runDiagSuppressionOverruled": "Een overgeslagen aanroep is toch uitgevoerd",
+  "runDiagSuppressionOverruledDetail": "Overgeslagen door de herhalingsbeveiliging en later toch uitgevoerd: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Zelfde aanroep herhaald",
+  "runDiagRepeatedCallsDetail": "Opnieuw uitgevoerd zonder dat er iets was veranderd: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Gereedschap mislukt",
+  "runDiagToolNotFirstTurn": "Gereedschap niet in de eerste beurt",
+  "runDiagToolNotFirstTurnDetail": "{arg1} moest eerst worden gevonden, wat een beurt kostte.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Vooral modeltijd",
+  "runDiagSlowModelDetail": "{arg1} van de uitvoering werd besteed aan wachten op het model.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Gereedschap vult de context",
+  "runDiagToolsFillContextDetail": "{arg1} van de eerste prompt ({arg2} tokens) bestond uit gereedschapsdefinities.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Wachtrij",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Resultaat {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 bestand gewijzigd} other{{count} bestanden gewijzigd}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 testrun} other{{count} testruns}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 compressie} other{{count} compressies}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 herstelnotitie} other{{count} herstelnotities}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokens uit de cache",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Prompt {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Taaklogboek",
+  "runHealthLast7Days": "Status van uitvoeringen, laatste 7 dagen",
+  "runHealthNoRuns": "Nog geen uitvoeringen met telemetrie in deze periode.",
+  "runHealthTime": "Tijd p50 / p95",
+  "runHealthFirstAction": "Eerste actie p50 / p95",
+  "runHealthToolCalls": "Gereedschapsaanroepen p50 / p95",
+  "runHealthInputTokens": "Invoertokens p50 / p95",
+  "runHealthPromptCacheHit": "Prompt-cachetreffers",
+  "runHealthNoToolRuns": "Uitvoeringen zonder gereedschap",
+  "runHealthFailedToolCalls": "Mislukte gereedschapsaanroepen",
+  "runHealthToolRecall": "Gereedschap al aanwezig in de eerste beurt",
+  "runHealthRepeatedCalls": "Herhaalde gereedschapsaanroepen",
+  "runHealthSuppressed": "Onderdrukte gereedschapsaanroepen",
+  "runHealthSuppressedRanLater": "Onderdrukte aanroepen die later toch liepen",
+  "runHealthDuplicatesStopped": "Gestopte dubbele berichten /1000 uitvoeringen",
+  "runHealthDeliveryFailures": "Bezorgfouten /1000 uitvoeringen",
+  "runHealthAmbiguous": "Mogelijk bezorgd, niet opnieuw verzonden /1000 uitvoeringen",
+  "runHealthRecoveries": "Herstelnotities per uitvoering",
+  "runHealthCompactions": "Compressies per uitvoering",
+  "adminAllPassing": "Alles geslaagd",
+  "noExpiry": "Verloopt niet",
+  "workingOnArg1": "Bezig op {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Spreken",
+  "healthSyncFoundNoNewRecords": "De laatste synchronisatie is gelukt, maar heeft geen nieuwe Health Connect-gegevens gevonden. De opgeslagen statistieken hieronder komen uit eerdere synchronisaties.",
+  "trayAgentUsingComputerStop": "Agent gebruikt deze computer — Stoppen",
+  "trayConnectedAgentCanUse": "Verbonden · agent kan deze computer gebruiken",
+  "trayResumeAgentControl": "Agentbesturing hervatten",
+  "trayPauseAgentControl": "Agentbesturing pauzeren",
+  "keepAliveNotificationBody": "Verbonden zodat oproepen en goedkeuringen u bereiken",
+  "allowedHttpsOrigin": "Toegestane HTTPS-origin",
+  "addComputerTitle": "Een computer toevoegen",
+  "addComputerIntro": "Elke Mac- of Linux-machine, zoals een server of buildmachine. NeoAgent kan daar opdrachten uitvoeren en met bestanden werken; gebruik de desktop-app om een scherm te zien en te bedienen.",
+  "addComputerCodeFailed": "Kan geen code maken: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Die code is verlopen voordat hij werd gebruikt.",
+  "addComputerFallbackName": "De computer",
+  "addComputerConnectedHint": "Hij start met die machine en verschijnt onder uw computers. Pauzeer of verwijder hem daar op elk moment.",
+  "addComputerNewMachine": "Nieuwe machine",
+  "addComputerHasNeoagent": "Heeft neoagent",
+  "addComputerRunInstall": "Voer dit daar uit in een terminal. Het installeert neoagent en maakt verbinding.",
+  "addComputerRun": "Voer dit daar uit in een terminal.",
+  "addComputerWaiting": "Wachten op de computer",
+  "addComputerExpiresIn": "code verloopt over {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

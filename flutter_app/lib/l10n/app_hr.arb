@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Nastaviti raditi NeoAgent?",
   "keepRunning": "Keep running",
   "keepTaskRunning": "Neka zadatak radi",
+  "saveForNextTime": "Spremi za sljedeći put",
+  "resumeTask": "Nastavi zadatak",
   "keepTheVaultAvailable": "Neka trezor bude dostupan",
   "keepThisLauncherUpToDate": "Održavajte ovaj pokretač ažuriranim.",
   "keepThisPanelOpenUntilThe": "Držite ovu ploču otvorenom dok platforma ne potvrdi vezu.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Nije potrebno",
   "notNeededEnough": "Nije dovoljno potrebno",
   "notNow": "Ne sad",
+  "dontAskAgain": "Ne pitaj ponovno",
   "notNow2": "Ne sada",
   "notSet": "Nije postavljeno",
   "notSetUp": "Nije postavljeno",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Događaji od prije 30 dana do 90 dana unaprijed",
   "phoneSyncContacts": "Kontakti",
   "phoneSyncContactsHint": "Imena, adrese e-pošte i telefonski brojevi",
+  "phoneAlarmTrigger": "Alarm telefona",
+  "phoneAlarmTriggerHint": "Pokreni kad dođe sljedeći dijeljeni Android alarm, u roku od oko minute. Promjene stižu na poslužitelj kad se telefon sinkronizira.",
   "phoneSyncOtherAgent": "Ovaj telefon dijeli s drugim agentom. Dijeljenje ovdje premješta ga ovom agentu.",
   "phoneSyncDenied": "NeoAgent još nema pristup. Dopustite ga u Postavkama i vratite se.",
   "openPhoneSettings": "Otvori Postavke",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Nijedan pružatelj glasa uživo nije postavljen. Dodajte OpenAI ili Google AI ključ ili povežite NeoRouter pod Modeli → Ponesite svoj ključ.",
   "voiceSttAutoNeoRouter": "Automatski (NeoRouter bira model)",
   "voiceNotOffered": "Više nije dostupno, odaberite drugo",
+  "agentImport": "Prenesi drugog agenta",
+  "agentImportDescription": "Kopira OpenClaw ili Hermes Agent s računala poslužitelja (~/.openclaw i ~/.hermes) u tvoj račun. Tamo se ništa ne uklanja, a dvostruki uvoz ne stvara duplikate.",
+  "agentImportNoneFound": "OpenClaw ni Hermes Agent nisu pronađeni u ~/.openclaw ili ~/.hermes na računalu poslužitelja.",
+  "agentImportWhatComes": "Što se prenosi",
+  "agentImportAgentsAlways": "Agenti i njihova osobnost uvijek se prenose; sve ostalo veže se uz njih.",
+  "agentImportPartKeys": "Ključevi i AI pružatelji",
+  "agentImportPartMemories": "Sjećanja i bilješke",
+  "agentImportPartSkills": "Vještine",
+  "agentImportPartModel": "Zadani model",
+  "agentImportPartTasks": "Rutine",
+  "agentImportPartMcp": "MCP poslužitelji",
+  "agentImportPartChannels": "Aplikacije za chat",
+  "agentImportCountAgents": "{count, plural, one{{count} agent} few{{count} agenta} other{{count} agenata}}",
+  "agentImportCountKeys": "{count, plural, one{{count} veza} few{{count} veze} other{{count} veza}}",
+  "agentImportCountMemories": "{count, plural, one{{count} sjećanje} few{{count} sjećanja} other{{count} sjećanja}}",
+  "agentImportCountDays": "{count, plural, one{{count} dan bilješki} few{{count} dana bilješki} other{{count} dana bilješki}}",
+  "agentImportCountSkills": "{count, plural, one{{count} vještina} few{{count} vještine} other{{count} vještina}}",
+  "agentImportCountTasks": "{count, plural, one{{count} rutina} few{{count} rutine} other{{count} rutina}}",
+  "agentImportCountMcp": "{count, plural, one{{count} MCP poslužitelj} few{{count} MCP poslužitelja} other{{count} MCP poslužitelja}}",
+  "agentImportNeedsHandCount": "{count, plural, one{{count} stvar poslije treba ručno riješiti} few{{count} stvari poslije treba ručno riješiti} other{{count} stvari poslije treba ručno riješiti}}",
+  "agentImportFinish": "Pusti NeoAgent da završi useljenje",
+  "agentImportFinishHint": "Nakon ponovnog pokretanja tvoj agent prilagođava uvezene vještine svojim alatima i obnavlja ono što uvoz nije prenio. Potrebna je povezana umjetna inteligencija.",
+  "agentImportRun": "Prenesi",
+  "agentImportRunning": "Prenosim…",
+  "agentImportMovedIn": "Preneseno",
+  "agentImportAlreadyMovedIn": "Sve je već bilo u NeoAgentu.",
+  "agentImportAlreadyThere": "{count} već u NeoAgentu, ostavljeno kakvo jest",
+  "agentImportNeedsHand": "Treba ručnu pomoć",
+  "agentImportMore": "…i još {count} u izvješću.",
+  "agentImportReport": "Cijelo izvješće: {path}",
+  "agentImportFinishQueued": "„{name}” je u redu čekanja. Počinje dvije minute nakon ponovnog pokretanja NeoAgenta, a kad završi, dobit ćeš poruku.",
+  "agentImportRestartNeeded": "Ponovno pokreni NeoAgent da se učita sve preneseno.",
+  "agentImportRestarted": "NeoAgent se ponovno pokrenuo i učitao sve.",
+  "adminTabMessaging": "Poruke",
+  "auditMessagingConfigured": "{actor} je promijenio/la zajednički račun {platform}",
+  "auditMessagingRemoved": "{actor} je uklonio/la zajednički račun {platform}",
+  "auditMessagingLinked": "{subject} je povezan/a sa zajedničkim računom {platform}",
+  "auditMessagingUnlinked": "{subject} je odvojen/a od zajedničkog računa {platform}",
+  "auditMessagingConflict": "{subject} je pokušao/la povezati identitet {platform} koji je već povezan s nekim drugim",
+  "sharedAccountsTitle": "Zajednički računi",
+  "sharedAccountsIntro": "Jedan bot ili broj za sve na ovom poslužitelju. Svatko se povezuje sam u Postavke › Platforme. Preskoči ako si jedini korisnik ovog poslužitelja.",
+  "sharedAccountTelegramPitch": "Jedan bot s kojim se može povezati bilo tko na ovom poslužitelju",
+  "sharedAccountWhatsappPitch": "Jedan broj kojem može pisati bilo tko na ovom poslužitelju",
+  "sharedAccountStatusLive": "Aktivan",
+  "sharedAccountStatusStarting": "Povezivanje",
+  "sharedAccountStatusFailed": "Treba pažnju",
+  "sharedAccountStatusOff": "Isključeno",
+  "sharedAccountStatusNotSetUp": "Nije postavljeno",
+  "sharedAccountTelegramStepBot": "Napravi bota preko @BotFather i kopiraj njegov token.",
+  "sharedAccountTelegramStepToken": "Zalijepi token ovdje.",
+  "sharedAccountBotToken": "Token bota",
+  "sharedAccountTokenMissing": "Prvo zalijepi token bota.",
+  "sharedAccountShowToken": "Prikaži token",
+  "sharedAccountHideToken": "Sakrij token",
+  "sharedAccountConnect": "Poveži",
+  "sharedAccountTurnOn": "Uključi",
+  "sharedAccountTurnOff": "Isključi",
+  "sharedAccountReconnect": "Ponovno poveži",
+  "sharedAccountReplaceToken": "Zamijeni token",
+  "sharedAccountRemove": "Ukloni",
+  "sharedAccountMore": "Više",
+  "sharedAccountRetry": "Pokušaj ponovno",
+  "sharedAccountShowQr": "Prikaži QR kod",
+  "sharedAccountWhatsappWarning": "Koristi broj koji možeš žrtvovati. WhatsApp može zabraniti automatizirane brojeve, a svi na ovom računu izgubili bi pristup.",
+  "sharedAccountScanStepOpen": "Otvori WhatsApp na telefonu sa zajedničkim brojem.",
+  "sharedAccountScanStepDevices": "Idi na Povezani uređaji i dodirni Poveži uređaj.",
+  "sharedAccountScanStepPoint": "Usmjeri kameru na ovaj kod.",
+  "sharedAccountTelegramFailed": "Telegram je odbio ovaj token. Ponovno ga kopiraj iz @BotFather i zalijepi ispod.",
+  "sharedAccountWhatsappFailed": "WhatsApp je prekinuo ovu sesiju pa je povezane osobe ne mogu koristiti. Skeniraj novi kod da je vratiš.",
+  "sharedAccountAvailable": "Ponudi korisnicima",
+  "sharedAccountAvailableHint": "Kad je isključeno, ovaj se račun skriva i ne odgovara nikome. Veze ostaju.",
+  "sharedAccountAllowPersonal": "Dopusti osobne račune",
+  "sharedAccountAllowPersonalHint": "Kad je isključeno, nitko ne može ovdje povezati svoj račun. Postojeće veze i administratori nisu zahvaćeni.",
+  "adminMessagingSearchKeywords": "zajednički instanca telegram whatsapp bot broj poveži korisnici",
+  "sharedMessagingBadge": "Zajednički račun",
+  "sharedMessagingUseShared": "Koristi zajednički račun",
+  "sharedMessagingUseOwn": "Koristi moj račun",
+  "sharedMessagingUseOwnHint": "Poveži vlastitog bota ili broj i upravljaj njime sam.",
+  "sharedMessagingNewCode": "Dohvati novi kod",
+  "sharedMessagingCopyCode": "Kopiraj kod",
+  "sharedMessagingCopied": "Kopirano",
+  "sharedMessagingScanHint": "Skeniraj telefonom da ondje otvoriš chat",
+  "sharedMessagingCodeNote": "Kod tretiraj kao lozinku: tko ga pošalje, može koristiti tvog agenta.",
+  "sharedMessagingCodeExpired": "Ovaj je kod istekao.",
+  "sharedMessagingWaiting": "Čekam tvoju poruku…",
+  "sharedMessagingLinkedHint": "Piši u taj chat kad god želiš doći do ovog agenta.",
+  "sharedMessagingDone": "Gotovo",
+  "sharedMessagingIdentityTaken": "Taj je račun već povezan s nekim drugim na ovom poslužitelju. Ta osoba prvo mora prekinuti vezu.",
+  "sharedAccountRemoveTitle": "Ukloniti zajednički račun {label}?",
+  "sharedAccountRemoveBody": "Povezane osobe ({count}) gube pristup dok se ponovno ne povežu.",
+  "sharedAccountRemoved": "Zajednički račun {label} je uklonjen.",
+  "sharedAccountLinkedCount": "Povezano: {count}",
+  "sharedMessagingTitle": "Poveži {platform}",
+  "sharedMessagingMovesLink": "Tvoj {platform} povezan je s drugim agentom. Povezivanje ovdje premješta ga na ovog.",
+  "sharedMessagingOpenAndSend": "Otvori {platform} na računu koji želiš koristiti i pošalji ovaj kod. Popunjava se sam.",
+  "sharedMessagingSendCode": "Pošalji ovaj kod na {account} s računa koji želiš koristiti.",
+  "sharedMessagingOpenApp": "Otvori {platform}",
+  "sharedMessagingLinked": "{platform} povezan kao {identity}",
+  "messagingHubSubtitle": "Poveži aplikaciju za chat koju već koristiš, pa piši svom agentu kao bilo kome drugome.",
+  "messagingHubOfferTagline": "Ništa za postavljanje. Tvoji razgovori ostaju tvoji i samo ti dopireš do svog agenta.",
+  "messagingHubAdvanced": "Napredno",
+  "messagingHubYourApps": "Tvoje aplikacije",
+  "messagingHubAddApp": "Dodaj aplikaciju",
+  "messagingHubShowFewer": "Prikaži manje",
+  "messagingHubConnected": "Povezano",
+  "messagingHubConnecting": "Povezivanje…",
+  "messagingHubNotRunning": "Ne radi",
+  "messagingHubDisabled": "Nije dostupno na ovom poslužitelju",
+  "messagingHubReconnect": "Ponovno poveži",
+  "messagingHubDisconnect": "Prekini vezu",
+  "messagingHubMoreSettings": "Više postavki",
+  "messagingHubMoreSettingsHint": "Grupni razgovori i nedavna aktivnost",
+  "onboardingMessagingTitle": "Piši svom agentu odasvud.",
+  "onboardingMessagingDescription": "Poveži aplikaciju za chat da dopreš do agenta izvan NeoAgenta. Postavljanje ovisi o aplikaciji; možeš to učiniti poslije.",
+  "onboardingMessagingOtherApps": "Druge aplikacije",
+  "onboardingMessagingAllSet": "Sad mu možeš pisati ondje.",
+  "messagingHubTitle": "Dopri do agenta {agent} bilo gdje",
+  "messagingHubLink": "Poveži {platform}",
+  "messagingHubShowAll": "Prikaži svih {count} aplikacija",
+  "messagingHubConnectedAs": "Povezano kao {identity}",
+  "messagingHubManage": "Upravljaj: {platform}",
+  "onboardingModelTitle": "Poveži AI.",
+  "onboardingModelNeededDescription": "NeoAgentu treba model da bi razmišljao. To je jedino bez čega ne može.",
+  "onboardingModelReady": "Povezano. NeoAgent bira najbolji model za svaki zadatak.",
+  "onboardingModelChoose": "Odaberi određeni model",
+  "onboardingModelUseKey": "Umjesto toga koristi API ključ",
+  "onboardingComputerPermissions": "Što smije raditi na ovom računalu",
+  "onboardingAlmostTitle": "Skoro gotovo.",
+  "onboardingAlmostDescription": "NeoAgent ne može odgovarati dok nema AI model. Možeš ga dodati kad god u Postavke › Modeli.",
+  "onboardingRecapModel": "AI model spreman",
+  "onboardingRecapNoModel": "Još nema AI modela",
+  "onboardingRecapNoMessaging": "Još nema aplikacije za chat. Dodaj je poslije u Postavke › Platforme.",
+  "onboardingModelSignInHint": "Prijavi se preko {provider} i odobri NeoAgent. Nema ključa za kopiranje, gotovo za nekoliko sekundi.",
+  "onboardingRecapMessaging": "Dostupno na: {apps}",
+  "onboardingRecapRoutines": "Rutine koje rade: {count}",
+  "agentNameRequired": "Unesi ime za ovog agenta.",
+  "agentIdentifier": "Identifikator agenta",
+  "agentIdentifierHint": "Služi za obraćanje ovom agentu. Predloženo prema imenu; možeš ga urediti.",
+  "uxAdvancedSettings": "Napredne postavke",
+  "uxSelected": "Odabrano",
+  "uxFieldRequired": "Unesi {field}.",
+  "uxTaskInstructions": "Što agent treba učiniti?",
+  "uxTaskEnabledHint": "Kad je uključena, ova se rutina pokreće kad se aktivira njezin okidač. Isključi je da je spremiš bez automatskog pokretanja.",
+  "uxSettingsSaveHint": "Promjene se spremaju automatski, osim ako je prikazan gumb Spremi.",
+  "uxSettingsSaveFailed": "Jedna promjena nije spremljena. Provjeri pogrešku ispod.",
+  "uxAdminUsers": "Korisnici",
+  "uxAdminConfiguration": "Konfiguracija",
+  "uxAdminAnalytics": "Analitika",
+  "uxMemoryEmptyHint": "Još nema sjećanja. Zamoli ovog agenta da nešto zapamti u chatu ili dodaj sjećanje ovdje. Sjećanja pripadaju odabranom agentu.",
+  "uxMemoryFacts": "Činjenice",
+  "uxMemoryEntities": "Entiteti",
+  "uxMemoryReflections": "Promišljanja",
+  "uxMemoryDocuments": "Dokumenti",
+  "uxOpenChat": "Otvori chat",
+  "uxModelSkipHint": "Možeš prvo istražiti, ali chat i rutine trebaju model da bi radili.",
+  "taskDeliverySharedTitle": "Zajednički računi dopiru samo do tebe",
+  "taskDeliverySharedDetail": "{platforms} koristi zajednički račun ovog poslužitelja, pa rezultati mogu stići samo u tvoj osobni chat ondje.",
+  "adminUpdatesHint": "NeoAgent se sam ažurira s GitHuba. Tvoji razgovori, postavke i računi se čuvaju.",
+  "adminUpdateChannelHint": "Stable prati main. Beta prva dobiva nove značajke.",
+  "adminUpdateCheckNow": "Provjeri sada",
+  "adminUpdateNeverChecked": "Još nije provjereno",
+  "adminUpdateCheckedAgo": "Provjereno {time}",
+  "adminUpdateUpToDate": "Imaš najnoviju verziju",
+  "adminUpdateCheckFailed": "GitHub nije dostupan. Prikazan je zadnji rezultat.",
+  "adminUpdateContainerHint": "NeoAgent radi iz slike kontejnera. Ažuriraj sliku umjesto koda u njoj, s Docker hosta u mapi s tvojom Compose datotekom. Volumen s podacima se čuva.",
+  "adminUpdateManagedHint": "Ovo je upravljana instalacija. Ažuriranja obavlja onaj tko njome upravlja.",
+  "adminUpdateNotGitHint": "Ova instalacija nije došla iz Gita pa se ne može sama ažurirati. Pokreni neoagent update u terminalu.",
+  "adminUpdateDetails": "Detalji zadnjeg ažuriranja",
+  "adminUpdateReadyTitle": "Verzija {version} je spremna",
+  "adminUpdateReadySubtitle": "Imaš {current} · kanal {channel}",
+  "adminUpdateWhatsNew": "Što je novo",
+  "adminUpdateConfirmTitle": "Ažurirati na {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent sprema sigurnosnu kopiju, instalira novu verziju i ponovno se pokreće. To traje nekoliko minuta. Ako nešto ne uspije, vraća se na trenutnu verziju.",
+  "adminUpdatingTitle": "Ažuriranje NeoAgenta",
+  "adminUpdatingToTitle": "Ažuriranje na {version}",
+  "adminUpdateReconnecting": "Ponovno pokretanje NeoAgenta…",
+  "adminUpdateHandsOff": "Ovdje nema ništa za napraviti. Ova se stranica sama ponovno povezuje kad se NeoAgent vrati.",
+  "adminUpdateDoneTitle": "Ažurirano na {version}",
+  "adminUpdateDoneReloading": "Ponovno učitavam aplikaciju radi nove verzije…",
+  "adminUpdateReload": "Ponovno učitaj",
+  "adminUpdateFailedTitle": "Ažuriranje nije završeno",
+  "technicalDetails": "Tehnički detalji",
   "approvalReview": "Pregledaj",
   "approvalExpired": "Zahtjev je istekao pa ništa nije pokrenuto.",
   "requestTookTooLong": "To je trajalo predugo pa je zaustavljeno. Pokušaj ponovno.",
   "usageLimitReached": "Dosegnuo sam ograničenje korištenja i trenutno ne mogu odgovoriti.",
+  "tailscaleServiceAccess": "Pristup uslugama",
+  "tailscaleServiceAccessHelp": "Dopuštene su samo navedene operacije usluge. Putanje uključuju točan niz upita. Svi HTTP pozivi zahtijevaju pristup za čitanje/pisanje, uključujući GET. Tvoje računalo u oblaku odbija dolazne Tailscale veze.",
+  "tailscaleServiceValidation": "Odaberi peer, port od 1 do 65535, točnu putanju koja počinje s / i barem jednu metodu.",
+  "tailscalePeer": "Peer",
+  "tailscaleExactPath": "Točna putanja i niz upita",
+  "tailscaleSignInBrowser": "Prijavi se na Tailscale u pregledniku, a zatim se vrati ovamo. Tvoj se račun povezuje automatski nakon odobrenja. Ako se stranica za prijavu nije otvorila, preglednik je možda blokirao skočni prozor. Za nastavak klikni „Otvori prijavu na Tailscale” ispod.",
+  "tailscaleOpenSignIn": "Otvori prijavu na Tailscale",
+  "agentsPageIntro": "Svaki je agent trajni stručnjak sa svojim chatom i memorijom. Posao si prosljeđuju u pozadini, a ti ostaješ glavni.",
+  "agentsResponsibleFor": "Odgovoran za",
+  "agentsSetUpBy": "Postavio/la {name}",
+  "agentsSetUpByWithReason": "Postavio/la {name}: {reason}",
+  "agentsChat": "Chat",
+  "agentsCreationTitle": "Novi agenti",
+  "agentsCreationLabel": "Kad agent želi postaviti drugog agenta",
+  "agentsCreationNever": "Nikad",
+  "agentsCreationAsk": "Pitaj me",
+  "agentsCreationAllow": "Dopusti",
+  "agentsCreationNeverHint": "Agente dodaješ samo ti.",
+  "agentsCreationAskHint": "Svakog novog agenta prvo odobravaš ti. Preporučeno.",
+  "agentsCreationAllowHint": "Agenti mogu postaviti stručnjaka kad ga trajni posao zahtijeva. Možeš ga promijeniti ili arhivirati kad god.",
+  "agentsCreationCategory": "Postavljanje novih agenata",
+  "agentsCreationCategoryHint": "Agent stvara drugog trajnog agenta na tvom računu.",
+  "agentTasksTitle": "Rad među agentima",
+  "agentTasksDescription": "Što su si tvoji agenti predali, otvoreni poslovi prvi.",
+  "agentTasksEmpty": "Još ništa nije predano",
+  "agentTasksEmptyHint": "Kad agent preda posao stručnjaku, pojavit će se ovdje.",
+  "agentTaskAsked": "{requester} je zatražio/la od: {owner}",
+  "agentTaskHandedOver": "{requester} je predao/la: {owner}",
+  "agentTaskQueued": "U redu čekanja",
+  "agentTaskWorking": "Radi",
+  "agentTaskWaiting": "Čeka",
+  "agentTaskNeedsAnswer": "Treba odgovor",
+  "agentTaskDone": "Gotovo",
+  "agentTaskFailed": "Neuspjelo",
+  "agentTaskCancelled": "Zaustavljeno",
+  "agentTaskStop": "Zaustavi",
+  "agentTaskShowResult": "Prikaži rezultat",
+  "agentTaskHideResult": "Sakrij rezultat",
+  "agentTaskFrom": "Zadatak od: {name}",
+  "agentTaskTakenOverFrom": "Preuzeto od: {name}",
+  "agentsPermissionsTitle": "Što ovaj agent smije raditi",
+  "agentsPermissionsHint": "Uvijek stroža pravila od dopuštenja alata tvog računa.",
+  "agentsPermissionAsAccount": "Kao račun",
+  "agentsPermissionAskFirst": "Prvo pitaj",
+  "agentsPermissionNotAllowed": "Nije dopušteno",
+  "agentsNotAllowedList": "Nije dopušteno: {list}",
+  "agentsAsksFirstList": "Prvo pita: {list}",
+  "agentsWorkingWithOthers": "Rad s drugim agentima",
+  "agentsCanHandOff": "Može prosljeđivati posao drugim agentima",
+  "agentsCanHandOffHint": "Sam odlučuje kad je drugi agent bolji izbor.",
+  "agentsOnlyTheseAgents": "Samo agentima koje odaberem",
+  "agentsCanTakeWork": "Drugi agenti mu mogu davati posao",
+  "agentsCanTakeWorkHint": "Isključi da ovaj agent radi samo za sebe.",
+  "agentsResponsibilityHint": "Za što je ovaj agent zadužen. Drugi agenti po tome odlučuju što će mu dati.",
+  "agentsDescriptionHint": "Neobavezno. Jedan redak o tome u čemu je dobar.",
   "skillsInstalled": "Instalirano",
   "skillsDiscover": "Otkrij",
   "skillsOnSkillsSh": "Na skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} je promijenio koje dodatne modele {subject} može koristiti",
   "modelAdminGranted": "Dodijeljeno",
   "modelAdminGrantedHint": "Administrator vam je dodijelio ovaj model. Za sve ostale je isključen.",
+  "sharedWebPages": "Dijeljene web-stranice",
+  "sharedWebPagesDescription": "Web-aplikacije koje agent pokreće na svom računalu, objavljene na javnoj poveznici na ovom poslužitelju. Svatko s poveznicom može ih otvoriti dok računalo i aplikacija rade. Posjetitelji vide napomenu da je stranicu napravio korisnik, a ne NeoAgent.",
+  "allowWebPageSharing": "Dopusti agentu dijeljenje web-stranica",
+  "allowWebPageSharingDescription": "Kad je isključeno, agent ne može dijeliti stranice i sve dijeljene poveznice prestaju raditi. Dijeljenje traži tvoje odobrenje, osim ako ga tvoje sigurnosne postavke ne dopuštaju.",
+  "noSharedWebPages": "Trenutno se ništa ne dijeli.",
+  "stopSharing": "Prestani dijeliti",
+  "sharedWebPageStopped": "Dijeljenje stranice {name} je zaustavljeno",
+  "sharedWebPagePortArg1": "Port {port}",
+  "sharedWebPagesOffline": "Tvoje je računalo isključeno pa dijeljene poveznice prikazuju offline stranicu dok se ne pokrene.",
+  "sharedWebPagesUnsupported": "Ovaj poslužitelj izvršava alate izravno na svom stroju, pa nema računala s kojeg bi se stranice dijelile.",
+  "adminWebSharing": "Dopusti agentima dijeljenje web-stranica",
+  "adminWebSharingDescription": "Agenti mogu objavljivati web-aplikacije sa svojih računala na javnoj poveznici na ovom poslužitelju. Kad je isključeno, nitko ne vidi opciju, alat nestaje i sve dijeljene poveznice prestaju raditi. Primjenjuje se odmah.",
   "pairPhone": "Upari telefon",
   "pairPhoneDescription": "Prikazuje QR kod kojim se aplikacija NeoAgent na telefonu prijavljuje u ovaj račun, bez upisivanja adrese poslužitelja ili lozinke.",
   "pairTitle": "Upari telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Otvori Postavke",
   "scanFailedTitle": "Kamera se nije pokrenula",
   "scanFailedBody": "Zatvorite druge aplikacije koje koriste kameru i pokušajte ponovno.",
+  "accountExportDescription": "Preuzmi kopiju podataka svog računa kao JSON datoteku.",
+  "accountExportSaved": "Izvoz tvojih podataka je spremljen.",
+  "accountDeleteAdminBlocked": "Administratorski računi ne mogu sami sebe izbrisati. Operater poslužitelja prvo uklanja admina naredbom `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Upiši {arg1} za potvrdu",
+  "adminEmailSendWith": "Slanje putem",
+  "adminEmailSendWithSmtp": "SMTP poslužitelj (ispod)",
+  "adminEmailSendWithMailboxHelper": "E-pošta računa šalje se s ovog NeoRouter poštanskog sandučića, pa SMTP poslužitelj nije potreban.",
+  "adminEmailNeoRouterMailboxHint": "Za korištenje NeoRouter sandučića dopusti ovoj aplikaciji slanje s njega u NeoRouteru pod API ključevi → Pristup e-pošti.",
+  "adminProvidersModels": "AI modeli",
+  "adminProvidersFeatures": "Značajke",
+  "adminProvidersAdvanced": "Zamjene adresa",
+  "adminModelSetupDone": "AI model sada radi pa NeoAgent opet može odgovarati.",
+  "adminModelSetupBackToChat": "Natrag na chat",
+  "adminModelSetupNoProvider": "Na ovom poslužitelju još nitko ne može chatati: nijedan AI pružatelj nije povezan. Dodaj ključ za jednog ispod i svaki će račun moći koristiti odmah.",
+  "adminModelSetupNoModel": "Pružatelj je povezan, ali trenutno nijedan chat model ne radi. Provjeri koji su modeli uključeni.",
+  "adminModelSetupOpenModels": "Otvori Modele",
+  "noAiModelChatBodyAdmin": "NeoAgentu treba AI model da bi odgovarao. Poveži pružatelja za sve na ovom poslužitelju ili dodaj ključ samo za svoj račun.",
+  "noAiModelSetUpForEveryone": "Postavi za sve",
+  "noAiModelJustForMe": "Samo za mene",
+  "onboardingEyebrowServer": "Tvoj poslužitelj",
+  "onboardingServerTitle": "Poveži AI za sve.",
+  "onboardingServerDescription": "Ti upravljaš ovim poslužiteljem. Dodaj jednog AI pružatelja i svaki račun može odmah chatati, bez vlastitog ključa.",
+  "onboardingServerKeyNoModels": "Ključ za {providers} je spremljen, ali još nijedan model ne radi s njim. Provjeri ključ ili probaj drugog pružatelja.",
+  "onboardingServerMoreProviders": "Više pružatelja",
+  "onboardingServerJustForMe": "Samo za moj račun",
+  "onboardingServerJustForMeHint": "Prijavi se ili koristi vlastiti ključ. Drugi računi ga neće koristiti.",
+  "onboardingServerLaterHint": "Bilo kad možeš dodati još pružatelja, odabrati koje modele ljudi smiju koristiti i postaviti ograničenja pod Admin.",
+  "onboardingServerNeedsKey": "API ključ",
+  "onboardingServerNeedsAddress": "Adresa poslužitelja",
+  "replaceKey": "Zamijeni",
+  "onboardingModelNoSharedHint": "Na ovom poslužitelju još nema zajedničkog AI-ja. Poveži svoj ispod ili zamoli administratora da ga postavi za sve.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ne može odgovarati dok ovaj poslužitelj nema AI pružatelja. Zatim se otvara Admin › Pružatelji da ga dodaš.",
+  "onboardingOpenProviders": "Postavi pružatelje",
+  "catalogCategoryEngineering": "Inženjerstvo",
+  "catalogCategoryProductivity": "Produktivnost",
+  "catalogCategoryDesign": "Dizajn",
+  "catalogCategoryFinance": "Financije",
+  "catalogCategoryGrowth": "Rast",
+  "catalogCategoryData": "Podaci",
+  "catalogCategoryAutomation": "Automatizacija",
+  "catalogCategoryTools": "Alati",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Modeli",
+  "mcpApps": "Aplikacije",
+  "mcpSuggested": "Predloženo za tebe",
+  "mcpNotConnected": "Nije povezano",
+  "mcpNoServersYet": "Još nema poslužitelja. Poveži aplikaciju ispod ili zalijepi URL ili konfiguraciju poslužitelja.",
+  "mcpNoAppsMatch": "Nijedna aplikacija ne odgovara.",
+  "mcpAuthSignIn": "Prijava",
+  "mcpAuthToken": "API token",
+  "mcpAuthOpen": "Bez prijave",
+  "mcpAppConnected": "{name} je povezan",
+  "mcpServersConnected": "{count, plural, one{{count} poslužitelj povezan} few{{count} poslužitelja povezana} other{{count} poslužitelja povezano}}",
+  "mcpConnectApp": "Poveži {name}",
+  "mcpTokenHint": "Zalijepi API token iz postavki ove aplikacije. Pohranjen je šifriran na tvom poslužitelju.",
+  "mcpWhereToGetToken": "Gdje ga nabaviti",
+  "mcpConnectCustom": "Poveži prilagođeni MCP",
+  "mcpPasteSubtitle": "Zalijepi URL poslužitelja, mcp.json ili naredbu claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "U ovom tekstu nije pronađen MCP poslužitelj.",
+  "mcpPasteTokenMissing": "Isječku nedostaje token. Zalijepi ga ovdje.",
+  "mcpConnectCount": "{count, plural, one{Poveži} other{Poveži ({count})}}",
+  "mcpSetUpManually": "Postavi ručno",
+  "mcpSkippedLocalProcess": "Pokreće program na računalu. NeoAgent se povezuje samo s udaljenim poslužiteljima.",
+  "mcpSkippedInvalidUrl": "Nije važeća https adresa.",
+  "mcpToolsTitle": "Alati",
+  "mcpToolsWhenRunning": "Pokreni poslužitelj da odabereš koje njegove alate agent smije koristiti.",
+  "mcpToolsOnCount": "Uključeno {on} od {total}",
+  "mcpToolsAllOn": "Uključi sve",
+  "mcpToolsAllOff": "Isključi sve",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Paketi vještina i dodaci",
+  "hubNoMatches": "Nijedan paket ne odgovara.",
+  "hubKind": "Vrsta",
+  "hubKindPlugins": "Dodaci",
+  "hubKindSkillPacks": "Paketi vještina",
+  "hubSort": "Poredaj",
+  "hubSortStars": "Najviše zvjezdica",
+  "hubSortNewest": "Najnovije",
+  "hubSortUpdated": "Nedavno ažurirano",
+  "hubTierVerified": "Provjereno",
+  "hubTierCommunity": "Zajednica",
+  "hubCheckForUpdates": "Provjeri ažuriranja",
+  "hubUpdateAll": "{count, plural, one{Ažuriraj {count}} other{Ažuriraj ({count})}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Ništa nije ažurirano} one{{updated} paket ažuriran} few{{updated} paketa ažurirana} other{{updated} paketa ažurirano}}{held, plural, =0{} other{ · {held} čeka pregled}}",
+  "hubUpdateAvailable": "Ažuriraj",
+  "hubUpdateHeld": "Ažuriranje zadržano",
+  "hubUpdateHeldBody": "Ovo je ažuriranje zadržano jer izgleda rizičnije od instalirane verzije.",
+  "hubUpdateNow": "Ažuriraj sada",
+  "hubUpdateAnyway": "Ipak ažuriraj",
+  "hubReviewUpdate": "Pregledaj ažuriranje",
+  "hubAutoUpdate": "Ažuriraj automatski",
+  "hubViewSource": "Prikaži izvor",
+  "hubAddsServers": "{count, plural, one{Dodaje {count} MCP poslužitelj} few{Dodaje {count} MCP poslužitelja} other{Dodaje {count} MCP poslužitelja}}",
+  "hubRemoveTitle": "Ukloniti {name}?",
+  "hubRemoveBody": "{count, plural, =0{Uklanjaju se i njegovi MCP poslužitelji.} one{Uklanjaju se njegova vještina i MCP poslužitelji.} few{Uklanjaju se njegove {count} vještine i MCP poslužitelji.} other{Uklanja se njegovih {count} vještina i MCP poslužitelji.}}",
+  "hubPackageUpdated": "{name} je ažuriran",
+  "hubPackageCurrent": "{name} je ažuran",
+  "hubInstalled": "{name} je instaliran",
+  "hubInstallFromLink": "Instaliraj s poveznice",
+  "hubInstallFromLinkSubtitle": "Paket vještina ili dodatak na GitHubu, GitLabu, Codebergu ili skills.sh",
+  "hubInstallFromLinkHelp": "Poveži repozitorij ili mapu u njemu. NeoAgent provjerava svaku datoteku prije nego što se bilo što instalira.",
+  "hubCheckPackage": "Provjeri",
+  "hubChecking": "Provjera paketa",
+  "hubCheckingFiles": "Preuzimanje i provjera svake datoteke…",
+  "hubInstallAnyway": "Ipak instaliraj",
+  "hubReplaces": "Zamjenjuje instalirani paket {name}.",
+  "hubWhatItAdds": "Što dodaje",
+  "hubHasSettings": "Ima ploču s postavkama",
+  "hubContactsHosts": "Komunicira s",
+  "hubFindings": "{count, plural, one{{count} nalaz} few{{count} nalaza} other{{count} nalaza}}",
+  "hubRiskNoneTitle": "Nema problema",
+  "hubRiskNoneBody": "{files, plural, one{Provjerena {files} datoteka.} few{Provjerene {files} datoteke.} other{Provjereno {files} datoteka.}}",
+  "hubRiskLowTitle": "Manje napomene",
+  "hubRiskLowBody": "{count, plural, one{{count} stvar vrijedna znanja, ništa što izgleda štetno.} few{{count} stvari vrijedne znanja, ništa što izgleda štetno.} other{{count} stvari vrijednih znanja, ništa što izgleda štetno.}}",
+  "hubRiskMediumTitle": "Pregledaj prije instalacije",
+  "hubRiskMediumBody": "{count, plural, one{{count} nalaz} few{{count} nalaza} other{{count} nalaza}} u {files, plural, one{{files} datoteci} other{{files} datoteka}}. Pročitaj ih prije nastavka.",
+  "hubRiskHighTitle": "Ovo izgleda rizično",
+  "hubRiskHighBody": "{count, plural, one{{count} nalaz odgovara} few{{count} nalaza odgovaraju} other{{count} nalaza odgovara}} onome što rade štetni paketi. Instaliraj samo ako vjeruješ izvoru.",
+  "hubSettingsSubtitle": "Postavke dodatka",
+  "hubSettingsSaved": "Postavke spremljene",
+  "hubSettingsUnavailable": "Ploča s postavkama ovog dodatka ne može se prikazati u ovoj verziji aplikacije.",
+  "scanSecretFileAccess": "Čita tajne datoteke poput SSH ključeva ili spremljenih vjerodajnica",
+  "scanRemoteCodeExecution": "Preuzima kod i pokreće ga",
+  "scanReverseShell": "Otvara ljusku koju može kontrolirati drugo računalo",
+  "scanObfuscatedCode": "Skriva što njegov kod radi",
+  "scanDataExfiltration": "Šalje tajne ili datoteke na poslužitelj",
+  "scanSuspiciousEndpoint": "Komunicira s adresom koja se često koristi za prikupljanje podataka",
+  "scanPersistence": "Postavlja se da se automatski pokreće",
+  "scanDestructiveCommand": "Široko briše ili prepisuje datoteke",
+  "scanPrivilegeEscalation": "Traži administratorska prava",
+  "scanPromptInjection": "Govori agentu da zanemari svoje upute ili nešto sakrije",
+  "scanEmbeddedCredential": "Sadrži lozinku ili ključ",
+  "scanEncodedBlob": "Sadrži veliki kodirani blob",
+  "scanBinaryExecutable": "Isporučuje kompilirani program",
+  "scanUnsafeCommandTemplate": "Gradi naredbe iz neprovjerenog unosa",
+  "scanUntrustedDependency": "Instalira softver izvan uobičajenih registara",
+  "scanPathEscape": "Pokazuje izvan vlastite mape",
   "emailChannelSubtitle": "Vlastiti poštanski sandučić; odgovori ostaju u niti",
   "emailChannelIntro": "Odaberite sandučić koji koristi samo {agent}. Odgovara na novu poštu ljudi kojima dopustite, u istoj niti, i nikome drugome ne piše.",
   "sharedMailboxIntro": "Odaberite sandučić kojemu svi na ovom poslužitelju mogu pisati. Svatko dobiva odgovore samo na svoju adresu.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Web-mjesto",
   "savedLoginSubtitle": "Vaši agenti mogu se prijaviti na ovo web-mjesto, a da nikada ne vide lozinku.",
   "savedLogins": "Spremljene prijave",
-  "savedLoginsEmpty": "Još nema spremljenih prijava."
+  "savedLoginsEmpty": "Još nema spremljenih prijava.",
+  "runsResumeLiveUpdates": "Nastavi ažuriranja uživo",
+  "runHealth": "Stanje izvršavanja",
+  "runsTabTimeline": "Vremenska crta",
+  "runsTabResponse": "Odgovor",
+  "runsTabTelemetry": "Telemetrija",
+  "runStatDuration": "Trajanje",
+  "runStatTokens": "Tokeni",
+  "runStatSteps": "Koraci",
+  "runStatTrigger": "Okidač",
+  "runStatStarted": "Pokrenuto",
+  "runStatFirstAction": "Prva radnja",
+  "runStatTurns": "Krugovi",
+  "runStatToolsSuppressed": "{arg1} / {arg2} potisnuto",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Ulaz / izlaz",
+  "runStatDelivery": "Isporuka",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} duplikat zaustavljen",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Provjeri",
+  "runStepKindNote": "Bilješka",
+  "runPromptsNotKept": "Upiti se čuvaju za neuspjela izvršavanja, uzorak ostalih i svako izvršavanje koje zatražite. Ovo nije sačuvano.",
+  "runPromptsNextKept": "Upiti sljedećeg izvršavanja bit će sačuvani",
+  "runKeepNextPrompts": "Sačuvaj upite sljedećeg izvršavanja",
+  "runNoTelemetry": "Ovo izvršavanje još nema telemetriju.",
+  "runTraceContextBuild": "Izgradnja konteksta",
+  "runTraceMemoryRecall": "Dohvat iz memorije",
+  "runTraceRecallSkipped": "preskočeno ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Zahtjev modelu #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} potisnut",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} odbijen",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "odlučio: {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "izvršavanje je čitalo vanjski sadržaj",
+  "runTraceRecoveryNote": "Bilješka o oporavku",
+  "runTraceContextCompacted": "Kontekst sažet",
+  "runTraceWorkspaceCheckpoint": "Kontrolna točka radnog prostora",
+  "runTraceCheckpointDetail": "snimka prije prve promjene",
+  "runTraceWorkspaceRolledBack": "Radni prostor vraćen",
+  "runTraceRolledBackDetail": "vraćeno na kontrolnu točku",
+  "runTraceDelivered": "Isporučeno: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Duplikat zaustavljen: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Isporuka nije uspjela: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "možda je stiglo pa se neće ponovno slati",
+  "runTraceNotDelivered": "nije isporučeno",
+  "runTraceToolSearch": "Pretraga alata",
+  "runTraceToolsActivated": "Alati aktivirani",
+  "runTraceToolSelection": "Odabir alata",
+  "runTraceSelectionCounts": "{arg1} poznatih · {arg2} prikladnih · {arg3} aktivnih",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 poziv} few{{count} poziva} other{{count} poziva}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Posljednja radnja nije uspjela",
+  "runDiagActionFailedDetail": "Izvršavanje je završilo odmah nakon promjene koja nije uspjela.",
+  "runDiagTestsFailing": "Posljednje pokretanje testova nije uspjelo",
+  "runDiagTestsFailingDetail": "Izvršavanje je završilo s neuspjelim testovima.",
+  "runDiagUnverified": "Promijenjeno, nije testirano",
+  "runDiagUnverifiedDetail": "Nakon posljednje promjene nije viđeno uspješno pokretanje testova.",
+  "runDiagRolledBack": "Promjene su poništene",
+  "runDiagRolledBackDetail": "Izvršavanje je završilo vraćanjem onoga što je promijenilo.",
+  "runDiagNotTracked": "Nepraćene promjene",
+  "runDiagNotTrackedDetail": "Pozivi s promjenama koje vraćanje i ovo izvješće ne vide: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Poruka je možda stigla",
+  "runDiagDeliveryAmbiguousDetail": "Slanje nije uspjelo na nejasan način pa nije ponovno poslano.",
+  "runDiagSuppressionOverruled": "Preskočeni poziv ipak je izvršen",
+  "runDiagSuppressionOverruledDetail": "Preskočeno zaštitom od ponavljanja i kasnije izvršeno: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Isti poziv ponovljen",
+  "runDiagRepeatedCallsDetail": "Ponovno izvršeno bez ikakve promjene: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Alati nisu uspjeli",
+  "runDiagToolNotFirstTurn": "Alat nije bio u prvom krugu",
+  "runDiagToolNotFirstTurnDetail": "{arg1} je prvo trebalo pronaći, što je stajalo jedan krug.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Uglavnom vrijeme modela",
+  "runDiagSlowModelDetail": "{arg1} izvršavanja provedeno je čekajući model.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Alati pune kontekst",
+  "runDiagToolsFillContextDetail": "{arg1} prvog upita ({arg2} tokena) bile su definicije alata.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Red čekanja",
+  "runLatencySandbox": "Sandbox",
+  "runOutcomeArg1": "Ishod {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 promijenjena datoteka} few{{count} promijenjene datoteke} other{{count} promijenjenih datoteka}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 pokretanje testova} other{{count} pokretanja testova}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 sažimanje} other{{count} sažimanja}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 bilješka o oporavku} few{{count} bilješke o oporavku} other{{count} bilješki o oporavku}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} tokena iz predmemorije",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Upit {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Dnevnik zadatka",
+  "runHealthLast7Days": "Stanje izvršavanja, zadnjih 7 dana",
+  "runHealthNoRuns": "U ovom razdoblju još nema izvršavanja s telemetrijom.",
+  "runHealthTime": "Vrijeme p50 / p95",
+  "runHealthFirstAction": "Prva radnja p50 / p95",
+  "runHealthToolCalls": "Pozivi alata p50 / p95",
+  "runHealthInputTokens": "Ulazni tokeni p50 / p95",
+  "runHealthPromptCacheHit": "Pogoci predmemorije upita",
+  "runHealthNoToolRuns": "Izvršavanja bez alata",
+  "runHealthFailedToolCalls": "Neuspjeli pozivi alata",
+  "runHealthToolRecall": "Alati dostupni već u prvom krugu",
+  "runHealthRepeatedCalls": "Ponovljeni pozivi alata",
+  "runHealthSuppressed": "Potisnuti pozivi alata",
+  "runHealthSuppressedRanLater": "Potisnuti pozivi izvršeni kasnije",
+  "runHealthDuplicatesStopped": "Zaustavljene duplicirane poruke /1000 izvršavanja",
+  "runHealthDeliveryFailures": "Neuspjele isporuke /1000 izvršavanja",
+  "runHealthAmbiguous": "Možda isporučeno, nije ponovno poslano /1000 izvršavanja",
+  "runHealthRecoveries": "Bilješke o oporavku po izvršavanju",
+  "runHealthCompactions": "Sažimanja po izvršavanju",
+  "adminAllPassing": "Sve prolazi",
+  "noExpiry": "Bez isteka",
+  "workingOnArg1": "Radi na {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Govori",
+  "healthSyncFoundNoNewRecords": "Posljednja sinkronizacija uspješno je dovršena, ali nije pronašla nove zapise Health Connecta. Spremljeni podaci u nastavku potječu iz ranijih sinkronizacija.",
+  "trayAgentUsingComputerStop": "Agent koristi ovo računalo – Zaustavi",
+  "trayConnectedAgentCanUse": "Povezano · agent može koristiti ovo računalo",
+  "trayResumeAgentControl": "Nastavi upravljanje agentom",
+  "trayPauseAgentControl": "Pauziraj upravljanje agentom",
+  "keepAliveNotificationBody": "Povezano kako bi vas pozivi i odobrenja mogli dosegnuti",
+  "allowedHttpsOrigin": "Dopušteno HTTPS podrijetlo",
+  "addComputerTitle": "Dodaj računalo",
+  "addComputerIntro": "Bilo koje Mac ili Linux računalo, poput poslužitelja ili računala za izgradnju. NeoAgent ondje može izvršavati naredbe i raditi s datotekama; za gledanje i klikanje po zaslonu koristite aplikaciju za stolna računala.",
+  "addComputerCodeFailed": "Kod nije moguće izraditi: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Taj je kod istekao prije nego što je upotrijebljen.",
+  "addComputerFallbackName": "Računalo",
+  "addComputerConnectedHint": "Pokreće se s tim računalom i prikazuje se među vašim računalima. Ondje ga u bilo kojem trenutku možete pauzirati ili ukloniti.",
+  "addComputerNewMachine": "Novo računalo",
+  "addComputerHasNeoagent": "Ima neoagent",
+  "addComputerRunInstall": "Pokrenite ovo ondje u terminalu. Instalira neoagent i povezuje se.",
+  "addComputerRun": "Pokrenite ovo ondje u terminalu.",
+  "addComputerWaiting": "Čeka se računalo",
+  "addComputerExpiresIn": "kod istječe za {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

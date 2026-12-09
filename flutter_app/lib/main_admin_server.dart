@@ -159,7 +159,7 @@ class _AdminServerTabState extends State<_AdminServerTab> {
     return _SectionStack(
       children: <Widget>[
         _SectionCard(
-          title: 'Server',
+          title: appStrings.server,
           description: appStrings.theNeoagentInstanceThisAppIs,
           trailing: _RefreshButton(busy: _loading, onPressed: _reloadOverview),
           child: Column(
@@ -288,7 +288,7 @@ class _AdminOpsHealthCard extends StatelessWidget {
           ? null
           : _StatusPill(
               label: failing == 0
-                  ? 'All passing'
+                  ? appStrings.adminAllPassing
                   : appStrings.arg1Failing(failing),
               color: failing == 0 ? _success : _danger,
             ),
@@ -677,7 +677,7 @@ class _AdminOpsLogsPanelState extends State<_AdminOpsLogsPanel> {
               onPressed: () => setState(() => _showAllIssues = !_showAllIssues),
               child: Text(
                 _showAllIssues
-                    ? 'Show fewer'
+                    ? appStrings.messagingHubShowFewer
                     : appStrings.showAllArg1(_issues.length),
               ),
             ),
@@ -1258,7 +1258,7 @@ class _AdminOpsUserRow extends StatelessWidget {
                           ),
                         ),
                         if (user.isAdmin)
-                          _StatusPill(label: 'Admin', color: _accentHover),
+                          _StatusPill(label: appStrings.admin, color: _accentHover),
                       ],
                     ),
                     const SizedBox(height: 2),
@@ -2327,7 +2327,7 @@ class _AdminAnalyticsTabState extends State<_AdminAnalyticsTab> {
       ),
       _AdminOpsPair(
         first: _SectionCard(
-          title: 'Models',
+          title: appStrings.models,
           description: appStrings.mostUsedModelsInTheLast(_rangeLabel),
           child: _AdminOpsRankedList(
             emptyText: appStrings.noRunsInThisRange,

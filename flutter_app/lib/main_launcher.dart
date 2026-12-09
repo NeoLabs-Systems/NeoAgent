@@ -681,7 +681,7 @@ class _LauncherHomeViewState extends State<LauncherHomeView> {
             ),
             NavigationDestination(
               icon: Icon(Icons.tune_outlined),
-              label: 'Settings',
+              label: appStrings.settings,
             ),
           ],
           onDestinationSelected: (index) {

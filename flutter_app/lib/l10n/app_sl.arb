@@ -3165,6 +3165,8 @@
   "keepNeoagentRunning": "Naj NeoAgent še naprej deluje?",
   "keepRunning": "Teci naprej",
   "keepTaskRunning": "Opravilo naj teče",
+  "saveForNextTime": "Shrani za naslednjič",
+  "resumeTask": "Nadaljuj nalogo",
   "keepTheVaultAvailable": "Naj bo trezor na voljo",
   "keepThisLauncherUpToDate": "Posodabljajte ta zaganjalnik.",
   "keepThisPanelOpenUntilThe": "To ploščo pustite odprto, dokler platforma ne potrdi povezave.",
@@ -3883,6 +3885,7 @@
   "notNeeded": "Ni potrebno",
   "notNeededEnough": "Ne potrebujem dovolj",
   "notNow": "Ne zdaj",
+  "dontAskAgain": "Ne sprašuj več",
   "notNow2": "Ne zdaj",
   "notSet": "Ni nastavljeno",
   "notSetUp": "Ni nastavljeno",
@@ -7009,6 +7012,8 @@
   "phoneSyncCalendarHint": "Dogodki od 30 dni nazaj do 90 dni naprej",
   "phoneSyncContacts": "Stiki",
   "phoneSyncContactsHint": "Imena, e-poštni naslovi in telefonske številke",
+  "phoneAlarmTrigger": "Budilka v telefonu",
+  "phoneAlarmTriggerHint": "Zažene se, ko se približa naslednja deljena budilka Androida, približno minuto prej. Spremembe pridejo na strežnik ob sinhronizaciji telefona.",
   "phoneSyncOtherAgent": "Ta telefon deli z drugim agentom. Deljenje tukaj ga prestavi k temu agentu.",
   "phoneSyncDenied": "NeoAgent še nima dostopa. Dovolite ga v Nastavitvah in se vrnite.",
   "openPhoneSettings": "Odpri Nastavitve",
@@ -7088,10 +7093,247 @@
   "voiceLiveNoProvider": "Ponudnik glasu v živo ni nastavljen. Dodajte ključ OpenAI ali Google AI ali povežite NeoRouter v Modeli → Prinesite svoj ključ.",
   "voiceSttAutoNeoRouter": "Samodejno (model izbere NeoRouter)",
   "voiceNotOffered": "Ni več na voljo, izberite drugo",
+  "agentImport": "Prenesi drugega agenta",
+  "agentImportDescription": "Kopira OpenClaw ali Hermes Agent z računalnika strežnika (~/.openclaw in ~/.hermes) v vaš račun. Tam se nič ne odstrani, večkratni uvoz pa ničesar ne podvoji.",
+  "agentImportNoneFound": "V ~/.openclaw ali ~/.hermes na računalniku strežnika ni bilo najdenega OpenClaw ali Hermes Agent.",
+  "agentImportWhatComes": "Kaj se prenese",
+  "agentImportAgentsAlways": "Agenti in njihova osebnost se prenesejo vedno; vse ostalo je pripeto nanje.",
+  "agentImportPartKeys": "Ključi in ponudniki UI",
+  "agentImportPartMemories": "Spomini in zapiski",
+  "agentImportPartSkills": "Skilli",
+  "agentImportPartModel": "Privzeti model",
+  "agentImportPartTasks": "Rutine",
+  "agentImportPartMcp": "Strežniki MCP",
+  "agentImportPartChannels": "Klepetalne aplikacije",
+  "agentImportCountAgents": "{count, plural, =1{1 agent} two{{count} agenta} few{{count} agenti} other{{count} agentov}}",
+  "agentImportCountKeys": "{count, plural, =1{1 povezava} two{{count} povezavi} few{{count} povezave} other{{count} povezav}}",
+  "agentImportCountMemories": "{count, plural, =1{1 spomin} two{{count} spomina} few{{count} spomini} other{{count} spominov}}",
+  "agentImportCountDays": "{count, plural, =1{1 dan zapiskov} two{{count} dneva zapiskov} few{{count} dnevi zapiskov} other{{count} dni zapiskov}}",
+  "agentImportCountSkills": "{count, plural, =1{1 skill} two{{count} skilla} few{{count} skilli} other{{count} skillov}}",
+  "agentImportCountTasks": "{count, plural, =1{1 rutina} two{{count} rutini} few{{count} rutine} other{{count} rutin}}",
+  "agentImportCountMcp": "{count, plural, =1{1 strežnik MCP} two{{count} strežnika MCP} few{{count} strežniki MCP} other{{count} strežnikov MCP}}",
+  "agentImportNeedsHandCount": "{count, plural, =1{1 stvar potrebuje pozneje pomoč} two{{count} stvari potrebujeta pozneje pomoč} few{{count} stvari potrebujejo pozneje pomoč} other{{count} stvari potrebuje pozneje pomoč}}",
+  "agentImportFinish": "Naj NeoAgent dokonča selitev",
+  "agentImportFinishHint": "Po ponovnem zagonu vaš agent predela uvožene skille za svoja orodja in znova zgradi, kar je uvoznik pustil nedokončano. Potrebuje povezan UI.",
+  "agentImportRun": "Prenesi",
+  "agentImportRunning": "Prenašanje …",
+  "agentImportMovedIn": "Preneseno",
+  "agentImportAlreadyMovedIn": "Vse je že bilo v NeoAgent.",
+  "agentImportAlreadyThere": "{count} že v NeoAgent, puščeno nespremenjeno",
+  "agentImportNeedsHand": "Potrebuje pomoč",
+  "agentImportMore": "… in še {count} v poročilu.",
+  "agentImportReport": "Celotno poročilo: {path}",
+  "agentImportFinishQueued": "Naloga „{name}“ je v čakalni vrsti. Začne se dve minuti po ponovnem zagonu NeoAgent, o koncu pa boste dobili sporočilo.",
+  "agentImportRestartNeeded": "Znova zaženite NeoAgent, da se naloži vse preneseno.",
+  "agentImportRestarted": "NeoAgent se je znova zagnal in naložil vse.",
+  "adminTabMessaging": "Sporočanje",
+  "auditMessagingConfigured": "{actor} je spremenil deljeni račun {platform}",
+  "auditMessagingRemoved": "{actor} je odstranil deljeni račun {platform}",
+  "auditMessagingLinked": "{subject} se je povezal z deljenim računom {platform}",
+  "auditMessagingUnlinked": "{subject} se je odklopil od deljenega računa {platform}",
+  "auditMessagingConflict": "{subject} je poskusil povezati identiteto {platform}, ki je že povezana z nekom drugim",
+  "sharedAccountsTitle": "Deljeni računi",
+  "sharedAccountsIntro": "En bot ali številka za vse na tem strežniku. Ljudje se povežejo sami v Nastavitve › Platforme. Preskočite, če strežnik uporabljate samo vi.",
+  "sharedAccountTelegramPitch": "En bot, s katerim se lahko poveže kdor koli na tem strežniku",
+  "sharedAccountWhatsappPitch": "Ena številka, na katero lahko piše kdor koli na tem strežniku",
+  "sharedAccountStatusLive": "Aktiven",
+  "sharedAccountStatusStarting": "Povezovanje",
+  "sharedAccountStatusFailed": "Potrebuje pozornost",
+  "sharedAccountStatusOff": "Izklopljen",
+  "sharedAccountStatusNotSetUp": "Ni nastavljen",
+  "sharedAccountTelegramStepBot": "Ustvarite bota z @BotFather in kopirajte njegov žeton.",
+  "sharedAccountTelegramStepToken": "Tukaj prilepite žeton.",
+  "sharedAccountBotToken": "Žeton bota",
+  "sharedAccountTokenMissing": "Najprej prilepite žeton bota.",
+  "sharedAccountShowToken": "Pokaži žeton",
+  "sharedAccountHideToken": "Skrij žeton",
+  "sharedAccountConnect": "Poveži",
+  "sharedAccountTurnOn": "Vklopi",
+  "sharedAccountTurnOff": "Izklopi",
+  "sharedAccountReconnect": "Znova poveži",
+  "sharedAccountReplaceToken": "Zamenjaj žeton",
+  "sharedAccountRemove": "Odstrani",
+  "sharedAccountMore": "Več",
+  "sharedAccountRetry": "Poskusi znova",
+  "sharedAccountShowQr": "Pokaži kodo QR",
+  "sharedAccountWhatsappWarning": "Uporabite številko, ki jo lahko pogrešite. WhatsApp lahko avtomatizirane številke prepove, vsi na tem računu pa bi izgubili dostop.",
+  "sharedAccountScanStepOpen": "Odprite WhatsApp v telefonu z deljeno številko.",
+  "sharedAccountScanStepDevices": "Pojdite v Povezane naprave in tapnite Poveži napravo.",
+  "sharedAccountScanStepPoint": "Usmerite kamero v to kodo.",
+  "sharedAccountTelegramFailed": "Telegram je ta žeton zavrnil. Znova ga kopirajte od @BotFather in prilepite spodaj.",
+  "sharedAccountWhatsappFailed": "WhatsApp je to sejo končal, zato je povezani ljudje ne morejo uporabljati. Skenirajte novo kodo, da jo obnovite.",
+  "sharedAccountAvailable": "Ponudi uporabnikom",
+  "sharedAccountAvailableHint": "Izklopljeno skrije ta račun in mu prepreči odgovarjanje komur koli. Povezave ostanejo.",
+  "sharedAccountAllowPersonal": "Dovoli osebne račune",
+  "sharedAccountAllowPersonalHint": "Izklopljeno ljudem prepreči, da bi tu povezali lasten račun. Obstoječe povezave in skrbniki niso prizadeti.",
+  "adminMessagingSearchKeywords": "deljeni instanca telegram whatsapp bot številka povezava uporabniki",
+  "sharedMessagingBadge": "Deljeni račun",
+  "sharedMessagingUseShared": "Uporabi deljeni račun",
+  "sharedMessagingUseOwn": "Uporabi moj račun",
+  "sharedMessagingUseOwnHint": "Povežite svojega bota ali številko in ju upravljajte sami.",
+  "sharedMessagingNewCode": "Pridobi novo kodo",
+  "sharedMessagingCopyCode": "Kopiraj kodo",
+  "sharedMessagingCopied": "Kopirano",
+  "sharedMessagingScanHint": "Skenirajte s telefonom, da tam odprete klepet",
+  "sharedMessagingCodeNote": "S to kodo ravnajte kot z geslom: kdor jo pošlje, lahko uporablja vašega agenta.",
+  "sharedMessagingCodeExpired": "Ta koda je potekla.",
+  "sharedMessagingWaiting": "Čakanje na vaše sporočilo …",
+  "sharedMessagingLinkedHint": "Kadar koli pišite v ta klepet in dosegli boste tega agenta.",
+  "sharedMessagingDone": "Končano",
+  "sharedMessagingIdentityTaken": "Ta račun je na tem strežniku že povezan z nekom drugim. Ta ga mora najprej odklopiti.",
+  "sharedAccountRemoveTitle": "Odstranim deljeni račun {label}?",
+  "sharedAccountRemoveBody": "{count} povezanih ljudi bo izgubilo dostop, dokler se ne povežejo znova.",
+  "sharedAccountRemoved": "Deljeni račun {label} je odstranjen.",
+  "sharedAccountLinkedCount": "{count} povezanih",
+  "sharedMessagingTitle": "Poveži {platform}",
+  "sharedMessagingMovesLink": "Vaš {platform} je povezan z drugim agentom. S povezavo tukaj ga premaknete k temu.",
+  "sharedMessagingOpenAndSend": "Odprite {platform} v računu, ki ga želite uporabiti, in pošljite to kodo. Izpolni se samodejno.",
+  "sharedMessagingSendCode": "Pošljite to kodo na {account} iz računa, ki ga želite uporabiti.",
+  "sharedMessagingOpenApp": "Odpri {platform}",
+  "sharedMessagingLinked": "{platform} povezan kot {identity}",
+  "messagingHubSubtitle": "Povežite klepetalno aplikacijo, ki jo že uporabljate, in nato pišite agentu kot komur koli drugemu.",
+  "messagingHubOfferTagline": "Nič za nastavljanje. Vaši klepeti ostanejo vaši, agenta pa dosežete samo vi.",
+  "messagingHubAdvanced": "Napredno",
+  "messagingHubYourApps": "Vaše aplikacije",
+  "messagingHubAddApp": "Dodaj aplikacijo",
+  "messagingHubShowFewer": "Pokaži manj",
+  "messagingHubConnected": "Povezano",
+  "messagingHubConnecting": "Povezovanje …",
+  "messagingHubNotRunning": "Ne teče",
+  "messagingHubDisabled": "Na tem strežniku ni na voljo",
+  "messagingHubReconnect": "Znova poveži",
+  "messagingHubDisconnect": "Prekini povezavo",
+  "messagingHubMoreSettings": "Več nastavitev",
+  "messagingHubMoreSettingsHint": "Skupinski klepeti in nedavna dejavnost",
+  "onboardingMessagingTitle": "Pišite agentu od koder koli.",
+  "onboardingMessagingDescription": "Povežite klepetalno aplikacijo, da dosežete agenta tudi zunaj NeoAgent. Nastavitev je odvisna od aplikacije; lahko jo opravite pozneje.",
+  "onboardingMessagingOtherApps": "Druge aplikacije",
+  "onboardingMessagingAllSet": "Zdaj lahko tam pišete agentu.",
+  "messagingHubTitle": "Dosezite {agent} kjer koli",
+  "messagingHubLink": "Poveži {platform}",
+  "messagingHubShowAll": "Pokaži vseh {count} aplikacij",
+  "messagingHubConnectedAs": "Povezano kot {identity}",
+  "messagingHubManage": "Upravljaj {platform}",
+  "onboardingModelTitle": "Povežite UI.",
+  "onboardingModelNeededDescription": "NeoAgent potrebuje model, s katerim razmišlja. To je edino, brez česar ne more delovati.",
+  "onboardingModelReady": "Povezano. NeoAgent za vsako nalogo izbere najboljši model.",
+  "onboardingModelChoose": "Izberi določen model",
+  "onboardingModelUseKey": "Raje uporabi ključ API",
+  "onboardingComputerPermissions": "Kaj sme početi na tem računalniku",
+  "onboardingAlmostTitle": "Skoraj končano.",
+  "onboardingAlmostDescription": "NeoAgent ne more odgovarjati, dokler nima modela UI. Dodate ga lahko kadar koli v Nastavitve › Modeli.",
+  "onboardingRecapModel": "Model UI je pripravljen",
+  "onboardingRecapNoModel": "Še ni modela UI",
+  "onboardingRecapNoMessaging": "Še ni klepetalne aplikacije. Dodajte jo pozneje v Nastavitve › Platforme.",
+  "onboardingModelSignInHint": "Prijavite se pri {provider} in odobrite NeoAgent. Brez ključa za kopiranje, pripravljeno v nekaj sekundah.",
+  "onboardingRecapMessaging": "Dosegljivo na {apps}",
+  "onboardingRecapRoutines": "Rutine v teku: {count}",
+  "agentNameRequired": "Vnesite ime tega agenta.",
+  "agentIdentifier": "Identifikator agenta",
+  "agentIdentifierHint": "Uporablja se za nagovor tega agenta. Predlagano iz imena; lahko ga uredite.",
+  "uxAdvancedSettings": "Napredne nastavitve",
+  "uxSelected": "Izbrano",
+  "uxFieldRequired": "Vnesite {field}.",
+  "uxTaskInstructions": "Kaj naj naredi agent?",
+  "uxTaskEnabledHint": "Ko je vklopljena, se ta rutina zažene ob sprožilcu. Izklopite, če jo želite shraniti brez samodejnega izvajanja.",
+  "uxSettingsSaveHint": "Spremembe se shranijo samodejno, razen če je prikazan gumb Shrani.",
+  "uxSettingsSaveFailed": "Spremembe ni bilo mogoče shraniti. Preverite napako spodaj.",
+  "uxAdminUsers": "Uporabniki",
+  "uxAdminConfiguration": "Konfiguracija",
+  "uxAdminAnalytics": "Analitika",
+  "uxMemoryEmptyHint": "Še ni spominov. V klepetu prosite tega agenta, naj si kaj zapomni, ali tu dodajte spomin. Spomini pripadajo izbranemu agentu.",
+  "uxMemoryFacts": "Dejstva",
+  "uxMemoryEntities": "Entitete",
+  "uxMemoryReflections": "Razmisleki",
+  "uxMemoryDocuments": "Dokumenti",
+  "uxOpenChat": "Odpri klepet",
+  "uxModelSkipHint": "Najprej lahko raziščete, a klepet in rutine potrebujejo model, preden se lahko izvajajo.",
+  "taskDeliverySharedTitle": "Deljeni računi dosežejo samo vas",
+  "taskDeliverySharedDetail": "{platforms} uporablja deljeni račun tega strežnika, zato gredo rezultati lahko samo v vaš lastni klepet tam.",
+  "adminUpdatesHint": "NeoAgent se posodablja sam z GitHuba. Vaši klepeti, nastavitve in računi se ohranijo.",
+  "adminUpdateChannelHint": "Stable sledi veji main. Beta prejme nove funkcije prva.",
+  "adminUpdateCheckNow": "Preveri zdaj",
+  "adminUpdateNeverChecked": "Še ni preverjeno",
+  "adminUpdateCheckedAgo": "Preverjeno {time}",
+  "adminUpdateUpToDate": "Imate najnovejšo različico",
+  "adminUpdateCheckFailed": "GitHuba ni bilo mogoče doseči. Prikazan je zadnji rezultat.",
+  "adminUpdateContainerHint": "NeoAgent teče iz slike vsebnika. Posodobite sliko, ne kode v njej, iz gostitelja Docker v mapi z datoteko Compose. Podatkovni nosilec se ohrani.",
+  "adminUpdateManagedHint": "To je upravljana namestitev. Posodobitve opravi tisti, ki jo upravlja.",
+  "adminUpdateNotGitHint": "Ta namestitev ni iz Gita, zato se ne more posodobiti sama. V terminalu zaženite neoagent update.",
+  "adminUpdateDetails": "Podrobnosti zadnje posodobitve",
+  "adminUpdateReadyTitle": "Različica {version} je pripravljena",
+  "adminUpdateReadySubtitle": "Imate {current} · kanal {channel}",
+  "adminUpdateWhatsNew": "Novosti",
+  "adminUpdateConfirmTitle": "Posodobim na {version}?",
+  "adminUpdateConfirmMessage": "NeoAgent shrani varnostno kopijo, namesti novo različico in se znova zažene. To traja nekaj minut. Če kaj spodleti, se vrne na trenutno različico.",
+  "adminUpdatingTitle": "Posodabljanje NeoAgent",
+  "adminUpdatingToTitle": "Posodabljanje na {version}",
+  "adminUpdateReconnecting": "Ponovni zagon NeoAgent …",
+  "adminUpdateHandsOff": "Tu vam ni treba storiti ničesar. Stran se sama znova poveže, ko je NeoAgent spet tu.",
+  "adminUpdateDoneTitle": "Posodobljeno na {version}",
+  "adminUpdateDoneReloading": "Ponovno nalaganje aplikacije za nalaganje nove različice …",
+  "adminUpdateReload": "Znova naloži",
+  "adminUpdateFailedTitle": "Posodobitev se ni končala",
+  "technicalDetails": "Tehnične podrobnosti",
   "approvalReview": "Preglej",
   "approvalExpired": "Zahteva je potekla, zato se ni nič izvedlo.",
   "requestTookTooLong": "To je trajalo predolgo in je bilo ustavljeno. Poskusi znova.",
   "usageLimitReached": "Dosegel sem omejitev uporabe in trenutno ne morem odgovoriti.",
+  "tailscaleServiceAccess": "Dostop do storitev",
+  "tailscaleServiceAccessHelp": "Dovoljene so samo navedene operacije storitve. Poti vključujejo natančen poizvedbeni niz. Vsi klici HTTP zahtevajo dostop za branje/pisanje, vključno z GET. Vaš oblačni računalnik zavrača dohodne povezave Tailscale.",
+  "tailscaleServiceValidation": "Izberite soležnika, vrata od 1 do 65535, natančno pot, ki se začne z /, in vsaj eno metodo.",
+  "tailscalePeer": "Soležnik",
+  "tailscaleExactPath": "Natančna pot in poizvedbeni niz",
+  "tailscaleSignInBrowser": "Prijavite se v Tailscale v brskalniku in se vrnite sem. Račun se po vaši odobritvi poveže samodejno. Če se prijavna stran ni odprla, je brskalnik morda blokiral pojavno okno. Za nadaljevanje kliknite „Odpri prijavo v Tailscale“ spodaj.",
+  "tailscaleOpenSignIn": "Odpri prijavo v Tailscale",
+  "agentsPageIntro": "Vsak agent je trajen specialist z lastnim klepetom in spominom. Delo si v ozadju predajajo med seboj, vi pa ostajate pri krmilu.",
+  "agentsResponsibleFor": "Odgovoren za",
+  "agentsSetUpBy": "Ustvaril {name}",
+  "agentsSetUpByWithReason": "Ustvaril {name}: {reason}",
+  "agentsChat": "Klepet",
+  "agentsCreationTitle": "Novi agenti",
+  "agentsCreationLabel": "Ko agent želi ustvariti drugega agenta",
+  "agentsCreationNever": "Nikoli",
+  "agentsCreationAsk": "Vprašaj me",
+  "agentsCreationAllow": "Dovoli",
+  "agentsCreationNeverHint": "Agente dodajate samo vi.",
+  "agentsCreationAskHint": "Vsakega novega agenta najprej odobrite. Priporočeno.",
+  "agentsCreationAllowHint": "Agenti lahko ustvarijo specialista, kadar ga trajna naloga potrebuje. Kadar koli ga lahko spremenite ali arhivirate.",
+  "agentsCreationCategory": "Ustvarjanje novih agentov",
+  "agentsCreationCategoryHint": "Agent v vašem računu ustvari drugega trajnega agenta.",
+  "agentTasksTitle": "Delo med agenti",
+  "agentTasksDescription": "Kaj so si vaši agenti predali, odprto delo na vrhu.",
+  "agentTasksEmpty": "Še nič predanega",
+  "agentTasksEmptyHint": "Ko agent preda delo specialistu, se prikaže tukaj.",
+  "agentTaskAsked": "{requester} je prosil {owner}",
+  "agentTaskHandedOver": "{requester} je predal {owner}",
+  "agentTaskQueued": "V čakalni vrsti",
+  "agentTaskWorking": "Dela",
+  "agentTaskWaiting": "Čaka",
+  "agentTaskNeedsAnswer": "Potrebuje odgovor",
+  "agentTaskDone": "Končano",
+  "agentTaskFailed": "Spodletelo",
+  "agentTaskCancelled": "Ustavljeno",
+  "agentTaskStop": "Ustavi",
+  "agentTaskShowResult": "Pokaži rezultat",
+  "agentTaskHideResult": "Skrij rezultat",
+  "agentTaskFrom": "Naloga od {name}",
+  "agentTaskTakenOverFrom": "Prevzeto od {name}",
+  "agentsPermissionsTitle": "Kaj sme ta agent početi",
+  "agentsPermissionsHint": "Vedno le strožje od dovoljenj za orodja vašega računa.",
+  "agentsPermissionAsAccount": "Kot račun",
+  "agentsPermissionAskFirst": "Najprej vprašaj",
+  "agentsPermissionNotAllowed": "Ni dovoljeno",
+  "agentsNotAllowedList": "Ni dovoljeno: {list}",
+  "agentsAsksFirstList": "Najprej vpraša: {list}",
+  "agentsWorkingWithOthers": "Delo z drugimi agenti",
+  "agentsCanHandOff": "Lahko predaja delo drugim agentom",
+  "agentsCanHandOffHint": "Sam presodi, kdaj je primernejši drug agent.",
+  "agentsOnlyTheseAgents": "Samo agentom, ki jih izberem",
+  "agentsCanTakeWork": "Drugi agenti mu lahko dajejo delo",
+  "agentsCanTakeWorkHint": "Izklopite, če naj ta agent ostane samo vaš.",
+  "agentsResponsibilityHint": "Za kaj skrbi ta agent. Drugi agenti po tem odločajo, kaj mu dati.",
+  "agentsDescriptionHint": "Neobvezno. Ena vrstica o tem, v čem je dober.",
   "skillsInstalled": "Nameščeno",
   "skillsDiscover": "Odkrijte",
   "skillsOnSkillsSh": "Na skills.sh",
@@ -7134,6 +7376,18 @@
   "auditModelsChanged": "{actor} je spremenil, katere dodatne modele lahko uporablja {subject}",
   "modelAdminGranted": "Dodeljeno",
   "modelAdminGrantedHint": "Skrbnik vam je dodelil ta model. Za vse druge je izklopljen.",
+  "sharedWebPages": "Deljene spletne strani",
+  "sharedWebPagesDescription": "Spletne aplikacije, ki jih agent izvaja na svojem računalniku, objavljene na javni povezavi na tem strežniku. Odpre jih lahko vsak s povezavo, dokler računalnik in aplikacija tečeta. Obiskovalci vidijo opombo, da je stran naredil uporabnik, ne NeoAgent.",
+  "allowWebPageSharing": "Dovoli agentu deljenje spletnih strani",
+  "allowWebPageSharingDescription": "Ko je izklopljeno, agent ne more deliti strani in vse deljene povezave prenehajo delovati. Deljenje zahteva vašo odobritev, razen če jo dovolijo vaše varnostne nastavitve.",
+  "noSharedWebPages": "Trenutno se nič ne deli.",
+  "stopSharing": "Prenehaj deliti",
+  "sharedWebPageStopped": "Deljenje {name} ustavljeno",
+  "sharedWebPagePortArg1": "Vrata {port}",
+  "sharedWebPagesOffline": "Vaš računalnik je izklopljen, zato deljene povezave kažejo stran brez povezave, dokler spet ne teče.",
+  "sharedWebPagesUnsupported": "Ta strežnik izvaja orodja neposredno na lastnem računalniku, zato ni računalnika, iz katerega bi lahko delili strani.",
+  "adminWebSharing": "Dovoli agentom deljenje spletnih strani",
+  "adminWebSharingDescription": "Agenti lahko objavljajo spletne aplikacije s svojih računalnikov na javni povezavi na tem strežniku. Ko je izklopljeno, možnosti nihče ne vidi, orodje izgine in vse deljene povezave prenehajo delovati. Velja takoj.",
   "pairPhone": "Seznani telefon",
   "pairPhoneDescription": "Prikaže kodo QR, s katero se aplikacija NeoAgent v telefonu prijavi v ta račun brez vnosa naslova strežnika ali gesla.",
   "pairTitle": "Seznani telefon",
@@ -7169,6 +7423,146 @@
   "scanOpenSettings": "Odpri Nastavitve",
   "scanFailedTitle": "Kamera se ni zagnala",
   "scanFailedBody": "Zaprite druge aplikacije, ki uporabljajo kamero, in poskusite znova.",
+  "accountExportDescription": "Prenesite kopijo podatkov svojega računa kot datoteko JSON.",
+  "accountExportSaved": "Izvoz vaših podatkov je shranjen.",
+  "accountDeleteAdminBlocked": "Skrbniški računi se ne morejo izbrisati sami. Upravljavec strežnika najprej odstrani skrbniško vlogo z ukazom `neoagent admin revoke <username>`.",
+  "accountTypeToConfirm": "Za potrditev vnesite {arg1}",
+  "adminEmailSendWith": "Pošlji prek",
+  "adminEmailSendWithSmtp": "Strežnik SMTP (spodaj)",
+  "adminEmailSendWithMailboxHelper": "E-pošta računa se pošlje iz tega nabiralnika NeoRouter, zato strežnik SMTP ni potreben.",
+  "adminEmailNeoRouterMailboxHint": "Za uporabo nabiralnika NeoRouter v NeoRouter pod Ključi API → Dostop do e-pošte dovolite tej aplikaciji pošiljanje iz njega.",
+  "adminProvidersModels": "Modeli UI",
+  "adminProvidersFeatures": "Funkcije",
+  "adminProvidersAdvanced": "Preglasitve naslovov",
+  "adminModelSetupDone": "Model UI zdaj deluje, zato lahko NeoAgent spet odgovarja.",
+  "adminModelSetupBackToChat": "Nazaj v klepet",
+  "adminModelSetupNoProvider": "Nihče na tem strežniku še ne more klepetati: noben ponudnik UI ni povezan. Spodaj dodajte ključ za enega in vsi računi ga lahko takoj uporabljajo.",
+  "adminModelSetupNoModel": "Ponudnik je povezan, a trenutno ne deluje noben klepetalni model. Preverite, kateri modeli so vklopljeni.",
+  "adminModelSetupOpenModels": "Odpri Modele",
+  "noAiModelChatBodyAdmin": "NeoAgent za odgovarjanje potrebuje model UI. Povežite ponudnika za vse na tem strežniku ali dodajte ključ samo za svoj račun.",
+  "noAiModelSetUpForEveryone": "Nastavi za vse",
+  "noAiModelJustForMe": "Samo zame",
+  "onboardingEyebrowServer": "Vaš strežnik",
+  "onboardingServerTitle": "Povežite UI za vse.",
+  "onboardingServerDescription": "Ta strežnik upravljate vi. Dodajte enega ponudnika UI in vsi računi na njem lahko takoj klepetajo brez lastnega ključa.",
+  "onboardingServerKeyNoModels": "Ključ za {providers} je shranjen, a z njim še ne deluje noben model. Preverite ključ ali poskusite drugega ponudnika.",
+  "onboardingServerMoreProviders": "Več ponudnikov",
+  "onboardingServerJustForMe": "Samo za moj račun",
+  "onboardingServerJustForMeHint": "Prijavite se ali uporabite lasten ključ. Drugi računi ga ne bodo uporabljali.",
+  "onboardingServerLaterHint": "Več ponudnikov, izbiro modelov za ljudi in omejitve lahko kadar koli nastavite v Admin.",
+  "onboardingServerNeedsKey": "Ključ API",
+  "onboardingServerNeedsAddress": "Naslov strežnika",
+  "replaceKey": "Zamenjaj",
+  "onboardingModelNoSharedHint": "Na tem strežniku še ni deljenega UI. Spodaj povežite svojega ali prosite skrbnika, naj ga nastavi za vse.",
+  "onboardingAlmostDescriptionAdmin": "NeoAgent ne more odgovarjati, dokler ta strežnik nima ponudnika UI. Odpre se Admin › Ponudniki, kjer ga lahko dodate.",
+  "onboardingOpenProviders": "Nastavi ponudnike",
+  "catalogCategoryEngineering": "Inženirstvo",
+  "catalogCategoryProductivity": "Produktivnost",
+  "catalogCategoryDesign": "Oblikovanje",
+  "catalogCategoryFinance": "Finance",
+  "catalogCategoryGrowth": "Rast",
+  "catalogCategoryData": "Podatki",
+  "catalogCategoryAutomation": "Avtomatizacija",
+  "catalogCategoryTools": "Orodja",
+  "catalogCategoryWeb": "Splet",
+  "catalogCategoryModels": "Modeli",
+  "mcpApps": "Aplikacije",
+  "mcpSuggested": "Predlagano za vas",
+  "mcpNotConnected": "Ni povezano",
+  "mcpNoServersYet": "Še ni strežnikov. Spodaj povežite aplikacijo ali prilepite URL ali konfiguracijo strežnika.",
+  "mcpNoAppsMatch": "Nobena aplikacija se ne ujema.",
+  "mcpAuthSignIn": "Prijava",
+  "mcpAuthToken": "Žeton API",
+  "mcpAuthOpen": "Brez prijave",
+  "mcpAppConnected": "{name} je povezan",
+  "mcpServersConnected": "{count, plural, =1{1 povezan strežnik} two{{count} povezana strežnika} few{{count} povezani strežniki} other{{count} povezanih strežnikov}}",
+  "mcpConnectApp": "Poveži {name}",
+  "mcpTokenHint": "Prilepite žeton API iz nastavitev te aplikacije. Na vašem strežniku je shranjen šifrirano.",
+  "mcpWhereToGetToken": "Kje ga dobiti",
+  "mcpConnectCustom": "Poveži lasten MCP",
+  "mcpPasteSubtitle": "Prilepite URL strežnika, mcp.json ali ukaz claude mcp add",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "V tem besedilu ni najdenega strežnika MCP.",
+  "mcpPasteTokenMissing": "V izseku manjka žeton. Prilepite ga tukaj.",
+  "mcpConnectCount": "{count, plural, =1{Poveži} other{Poveži {count}}}",
+  "mcpSetUpManually": "Nastavi ročno",
+  "mcpSkippedLocalProcess": "Zaganja program na računalniku. NeoAgent se povezuje samo z oddaljenimi strežniki.",
+  "mcpSkippedInvalidUrl": "Ni veljaven naslov https.",
+  "mcpToolsTitle": "Orodja",
+  "mcpToolsWhenRunning": "Zaženite strežnik, da izberete, katera njegova orodja sme agent uporabljati.",
+  "mcpToolsOnCount": "{on} od {total} vklopljenih",
+  "mcpToolsAllOn": "Vklopi vse",
+  "mcpToolsAllOff": "Izklopi vse",
+  "mcpTransport": "Prenos",
+  "mcpTransportStreamable": "Pretočni HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Paketi skillov in vtičniki",
+  "hubNoMatches": "Noben paket se ne ujema.",
+  "hubKind": "Vrsta",
+  "hubKindPlugins": "Vtičniki",
+  "hubKindSkillPacks": "Paketi skillov",
+  "hubSort": "Razvrsti",
+  "hubSortStars": "Največ zvezdic",
+  "hubSortNewest": "Najnovejši",
+  "hubSortUpdated": "Nedavno posodobljeni",
+  "hubTierVerified": "Preverjeno",
+  "hubTierCommunity": "Skupnost",
+  "hubCheckForUpdates": "Preveri posodobitve",
+  "hubUpdateAll": "{count, plural, =1{Posodobi 1} other{Posodobi {count}}}",
+  "hubUpdateAllDone": "{updated, plural, =0{Nič ni posodobljeno} =1{1 paket posodobljen} two{{updated} paketa posodobljena} few{{updated} paketi posodobljeni} other{{updated} paketov posodobljenih}}{held, plural, =0{} other{ · {held} zadržanih za pregled}}",
+  "hubUpdateAvailable": "Posodobi",
+  "hubUpdateHeld": "Posodobitev zadržana",
+  "hubUpdateHeldBody": "Ta posodobitev je bila zadržana, ker je videti bolj tvegana kot nameščena različica.",
+  "hubUpdateNow": "Posodobi zdaj",
+  "hubUpdateAnyway": "Vseeno posodobi",
+  "hubReviewUpdate": "Preglej posodobitev",
+  "hubAutoUpdate": "Posodobi samodejno",
+  "hubViewSource": "Poglej vir",
+  "hubAddsServers": "{count, plural, =1{Doda 1 strežnik MCP} two{Doda {count} strežnika MCP} few{Doda {count} strežnike MCP} other{Doda {count} strežnikov MCP}}",
+  "hubRemoveTitle": "Odstranim {name}?",
+  "hubRemoveBody": "{count, plural, =0{Odstranijo se tudi njegovi strežniki MCP.} =1{Odstranita se njegov skill in strežniki MCP.} two{Odstranijo se njegova {count} skilla in strežniki MCP.} few{Odstranijo se njegovi {count} skilli in strežniki MCP.} other{Odstranijo se njegovi {count} skilli in strežniki MCP.}}",
+  "hubPackageUpdated": "{name} je posodobljen",
+  "hubPackageCurrent": "{name} je posodobljen na najnovejše",
+  "hubInstalled": "{name} je nameščen",
+  "hubInstallFromLink": "Namesti iz povezave",
+  "hubInstallFromLinkSubtitle": "Paket skillov ali vtičnik na GitHub, GitLab, Codeberg ali skills.sh",
+  "hubInstallFromLinkHelp": "Vnesite povezavo do repozitorija ali mape v njem. NeoAgent preveri vsako datoteko, preden se karkoli namesti.",
+  "hubCheckPackage": "Preveri",
+  "hubChecking": "Preverjanje paketa",
+  "hubCheckingFiles": "Prenašanje in preverjanje vsake datoteke …",
+  "hubInstallAnyway": "Vseeno namesti",
+  "hubReplaces": "Zamenja nameščeni {name}.",
+  "hubWhatItAdds": "Kaj doda",
+  "hubHasSettings": "Ima ploščo z nastavitvami",
+  "hubContactsHosts": "Komunicira z",
+  "hubFindings": "{count, plural, =1{1 ugotovitev} two{{count} ugotovitvi} few{{count} ugotovitve} other{{count} ugotovitev}}",
+  "hubRiskNoneTitle": "Težav ni najdenih",
+  "hubRiskNoneBody": "{files, plural, =1{Preverjena 1 datoteka.} two{Preverjeni {files} datoteki.} few{Preverjene {files} datoteke.} other{Preverjenih {files} datotek.}}",
+  "hubRiskLowTitle": "Manjše opombe",
+  "hubRiskLowBody": "{count, plural, =1{1 stvar, vredna omembe, nič, kar bi bilo videti škodljivo.} two{{count} stvari, vredni omembe, nič, kar bi bilo videti škodljivo.} few{{count} stvari, vredne omembe, nič, kar bi bilo videti škodljivo.} other{{count} stvari, vrednih omembe, nič, kar bi bilo videti škodljivo.}}",
+  "hubRiskMediumTitle": "Preglejte pred namestitvijo",
+  "hubRiskMediumBody": "{count, plural, =1{1 ugotovitev} two{{count} ugotovitvi} few{{count} ugotovitve} other{{count} ugotovitev}} v {files, plural, =1{1 datoteki} two{{files} datotekah} few{{files} datotekah} other{{files} datotekah}}. Preberite jih, preden nadaljujete.",
+  "hubRiskHighTitle": "To je videti tvegano",
+  "hubRiskHighBody": "{count, plural, =1{1 ugotovitev ustreza} two{{count} ugotovitvi ustrezata} few{{count} ugotovitve ustrezajo} other{{count} ugotovitev ustreza}} temu, kar počnejo škodljivi paketi. Namestite le, če viru zaupate.",
+  "hubSettingsSubtitle": "Nastavitve vtičnika",
+  "hubSettingsSaved": "Nastavitve shranjene",
+  "hubSettingsUnavailable": "Plošče z nastavitvami tega vtičnika v tej različici aplikacije ni mogoče prikazati.",
+  "scanSecretFileAccess": "Bere skrivne datoteke, kot so ključi SSH ali shranjene poverilnice",
+  "scanRemoteCodeExecution": "Prenese kodo in jo zažene",
+  "scanReverseShell": "Odpre lupino, ki jo lahko nadzoruje drug računalnik",
+  "scanObfuscatedCode": "Skriva, kaj počne njegova koda",
+  "scanDataExfiltration": "Pošilja skrivnosti ali datoteke na strežnik",
+  "scanSuspiciousEndpoint": "Komunicira z naslovom, ki se pogosto uporablja za zbiranje podatkov",
+  "scanPersistence": "Nastavi se za samodejni zagon",
+  "scanDestructiveCommand": "Množično briše ali prepisuje datoteke",
+  "scanPrivilegeEscalation": "Zahteva skrbniške pravice",
+  "scanPromptInjection": "Agentu naroči, naj prezre svoja navodila ali kaj skrije",
+  "scanEmbeddedCredential": "Vsebuje geslo ali ključ",
+  "scanEncodedBlob": "Vsebuje velik kodiran blok",
+  "scanBinaryExecutable": "Vsebuje prevedeni program",
+  "scanUnsafeCommandTemplate": "Sestavlja ukaze iz nepreverjenega vnosa",
+  "scanUntrustedDependency": "Namešča programje izven običajnih registrov",
+  "scanPathEscape": "Kaže zunaj lastne mape",
   "emailChannelSubtitle": "Lasten poštni predal; odgovori ostanejo v niti",
   "emailChannelIntro": "Izberite predal, ki ga uporablja samo {agent}. Na novo pošto oseb, ki jih dovolite, odgovarja v isti niti in nikomur drugemu ne piše.",
   "sharedMailboxIntro": "Izberite predal, v katerega lahko piše vsak na tem strežniku. Vsak prejme odgovore samo na svoj naslov.",
@@ -7251,5 +7645,336 @@
   "savedLoginSite": "Spletno mesto",
   "savedLoginSubtitle": "Vaši agenti se lahko prijavijo na to spletno mesto, ne da bi kdaj videli geslo.",
   "savedLogins": "Shranjene prijave",
-  "savedLoginsEmpty": "Še ni shranjenih prijav."
+  "savedLoginsEmpty": "Še ni shranjenih prijav.",
+  "runsResumeLiveUpdates": "Nadaljuj posodobitve v živo",
+  "runHealth": "Stanje izvajanj",
+  "runsTabTimeline": "Časovnica",
+  "runsTabResponse": "Odgovor",
+  "runsTabTelemetry": "Telemetrija",
+  "runStatDuration": "Trajanje",
+  "runStatTokens": "Žetoni",
+  "runStatSteps": "Koraki",
+  "runStatTrigger": "Sprožilec",
+  "runStatStarted": "Začeto",
+  "runStatFirstAction": "Prvo dejanje",
+  "runStatTurns": "Krogi",
+  "runStatToolsSuppressed": "{arg1} / {arg2} zatrtih",
+  "@runStatToolsSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStatInOut": "Vhod / izhod",
+  "runStatDelivery": "Dostava",
+  "runStatDeliveryDuplicates": "{arg1} / {arg2} ustavljen dvojnik",
+  "@runStatDeliveryDuplicates": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runStepKindVerify": "Preveri",
+  "runStepKindNote": "Opomba",
+  "runPromptsNotKept": "Pozivi se hranijo za neuspela izvajanja, vzorec drugih in vsako izvajanje, ki ga zahtevate. To ni bilo shranjeno.",
+  "runPromptsNextKept": "Pozivi naslednjega izvajanja bodo shranjeni",
+  "runKeepNextPrompts": "Shrani pozive naslednjega izvajanja",
+  "runNoTelemetry": "To izvajanje še nima telemetrije.",
+  "runTraceContextBuild": "Gradnja konteksta",
+  "runTraceMemoryRecall": "Priklic iz spomina",
+  "runTraceRecallSkipped": "preskočeno ({arg1})",
+  "@runTraceRecallSkipped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceModelRequest": "Zahteva modelu #{arg1}",
+  "@runTraceModelRequest": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolSuppressed": "{arg1} zatrto",
+  "@runTraceToolSuppressed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceToolDenied": "{arg1} zavrnjeno",
+  "@runTraceToolDenied": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeniedBy": "odločil: {arg1}",
+  "@runTraceDeniedBy": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceReadOutsideContent": "izvajanje je bralo zunanjo vsebino",
+  "runTraceRecoveryNote": "Opomba o obnovitvi",
+  "runTraceContextCompacted": "Kontekst strnjen",
+  "runTraceWorkspaceCheckpoint": "Kontrolna točka delovnega prostora",
+  "runTraceCheckpointDetail": "posnetek pred prvo spremembo",
+  "runTraceWorkspaceRolledBack": "Delovni prostor povrnjen",
+  "runTraceRolledBackDetail": "obnovljeno na kontrolno točko",
+  "runTraceDelivered": "Dostavljeno: {arg1}",
+  "@runTraceDelivered": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDuplicateStopped": "Ustavljen dvojnik: {arg1}",
+  "@runTraceDuplicateStopped": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceDeliveryFailed": "Dostava ni uspela: {arg1}",
+  "@runTraceDeliveryFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTraceMayHaveArrived": "morda je prispelo, zato ne bo poslano znova",
+  "runTraceNotDelivered": "ni dostavljeno",
+  "runTraceToolSearch": "Iskanje orodij",
+  "runTraceToolsActivated": "Orodja aktivirana",
+  "runTraceToolSelection": "Izbira orodij",
+  "runTraceSelectionCounts": "{arg1} znanih · {arg2} ustreznih · {arg3} aktivnih",
+  "@runTraceSelectionCounts": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      },
+      "arg3": {
+        "type": "String"
+      }
+    }
+  },
+  "runCallCount": "{count, plural, =1{1 klic} =2{2 klica} few{{count} klici} other{{count} klicev}}",
+  "@runCallCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runDiagActionFailed": "Zadnje dejanje ni uspelo",
+  "runDiagActionFailedDetail": "Izvajanje se je končalo takoj po spremembi, ki ni delovala.",
+  "runDiagTestsFailing": "Zadnji zagon testov ni uspel",
+  "runDiagTestsFailingDetail": "Izvajanje se je končalo z neuspešnimi testi.",
+  "runDiagUnverified": "Spremenjeno, ni preizkušeno",
+  "runDiagUnverifiedDetail": "Po zadnji spremembi ni bilo uspešnega zagona testov.",
+  "runDiagRolledBack": "Spremembe so bile razveljavljene",
+  "runDiagRolledBackDetail": "Izvajanje se je končalo z razveljavitvijo svojih sprememb.",
+  "runDiagNotTracked": "Nesledene spremembe",
+  "runDiagNotTrackedDetail": "Klici s spremembami, ki jih razveljavitev in to poročilo ne vidita: {arg1}",
+  "@runDiagNotTrackedDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagDeliveryAmbiguous": "Sporočilo je morda prispelo",
+  "runDiagDeliveryAmbiguousDetail": "Pošiljanje ni uspelo na nejasen način, zato ni bilo poslano znova.",
+  "runDiagSuppressionOverruled": "Preskočeni klic se je vseeno izvedel",
+  "runDiagSuppressionOverruledDetail": "Preskočeno z zaščito pred ponavljanjem in pozneje izvedeno: {arg1}",
+  "@runDiagSuppressionOverruledDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagRepeatedCalls": "Isti klic ponovljen",
+  "runDiagRepeatedCallsDetail": "Znova izvedeno brez sprememb: {arg1}",
+  "@runDiagRepeatedCallsDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagFailedTools": "Orodja niso uspela",
+  "runDiagToolNotFirstTurn": "Orodja ni bilo v prvem krogu",
+  "runDiagToolNotFirstTurnDetail": "{arg1} je bilo treba najprej najti, kar je stalo en krog.",
+  "@runDiagToolNotFirstTurnDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagSlowModel": "Večinoma čas modela",
+  "runDiagSlowModelDetail": "{arg1} izvajanja je minilo v čakanju na model.",
+  "@runDiagSlowModelDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runDiagToolsFillContext": "Orodja zapolnijo kontekst",
+  "runDiagToolsFillContextDetail": "{arg1} prvega poziva ({arg2} žetonov) so bile definicije orodij.",
+  "@runDiagToolsFillContextDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      },
+      "arg2": {
+        "type": "String"
+      }
+    }
+  },
+  "runLatencyQueue": "Čakalna vrsta",
+  "runLatencySandbox": "Peskovnik",
+  "runOutcomeArg1": "Izid {arg1}",
+  "@runOutcomeArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runFilesChanged": "{count, plural, =1{1 spremenjena datoteka} =2{2 spremenjeni datoteki} few{{count} spremenjene datoteke} other{{count} spremenjenih datotek}}",
+  "@runFilesChanged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTestRuns": "{count, plural, =1{1 zagon testov} =2{2 zagona testov} few{{count} zagoni testov} other{{count} zagonov testov}}",
+  "@runTestRuns": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runCompactions": "{count, plural, =1{1 strnitev} =2{2 strnitvi} few{{count} strnitve} other{{count} strnitev}}",
+  "@runCompactions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runRecoveryNotes": "{count, plural, =1{1 opomba o obnovitvi} =2{2 opombi o obnovitvi} few{{count} opombe o obnovitvi} other{{count} opomb o obnovitvi}}",
+  "@runRecoveryNotes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "runTokensFromCache": "{arg1} žetonov iz predpomnilnika",
+  "@runTokensFromCache": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runPromptVersion": "Poziv {arg1}",
+  "@runPromptVersion": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "runTaskLedger": "Dnevnik naloge",
+  "runHealthLast7Days": "Stanje izvajanj, zadnjih 7 dni",
+  "runHealthNoRuns": "V tem obdobju še ni izvajanj s telemetrijo.",
+  "runHealthTime": "Čas p50 / p95",
+  "runHealthFirstAction": "Prvo dejanje p50 / p95",
+  "runHealthToolCalls": "Klici orodij p50 / p95",
+  "runHealthInputTokens": "Vhodni žetoni p50 / p95",
+  "runHealthPromptCacheHit": "Zadetki predpomnilnika pozivov",
+  "runHealthNoToolRuns": "Izvajanja brez orodja",
+  "runHealthFailedToolCalls": "Neuspeli klici orodij",
+  "runHealthToolRecall": "Orodja na voljo že v prvem krogu",
+  "runHealthRepeatedCalls": "Ponovljeni klici orodij",
+  "runHealthSuppressed": "Zatrti klici orodij",
+  "runHealthSuppressedRanLater": "Zatrti klici, izvedeni pozneje",
+  "runHealthDuplicatesStopped": "Ustavljena podvojena sporočila /1000 izvajanj",
+  "runHealthDeliveryFailures": "Neuspele dostave /1000 izvajanj",
+  "runHealthAmbiguous": "Morda dostavljeno, ni poslano znova /1000 izvajanj",
+  "runHealthRecoveries": "Opombe o obnovitvi na izvajanje",
+  "runHealthCompactions": "Strnitve na izvajanje",
+  "adminAllPassing": "Vse uspešno",
+  "noExpiry": "Brez poteka",
+  "workingOnArg1": "Dela na {arg1}",
+  "@workingOnArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "assistantTalk": "Govori",
+  "healthSyncFoundNoNewRecords": "Zadnja sinhronizacija je uspela, vendar ni našla novih zapisov Health Connect. Shranjene meritve spodaj izvirajo iz prejšnjih sinhronizacij.",
+  "trayAgentUsingComputerStop": "Agent uporablja ta računalnik – Ustavi",
+  "trayConnectedAgentCanUse": "Povezano · agent lahko uporablja ta računalnik",
+  "trayResumeAgentControl": "Nadaljuj upravljanje z agentom",
+  "trayPauseAgentControl": "Začasno ustavi upravljanje z agentom",
+  "keepAliveNotificationBody": "Povezano, da vas klici in odobritve dosežejo",
+  "allowedHttpsOrigin": "Dovoljen izvor HTTPS",
+  "addComputerTitle": "Dodaj računalnik",
+  "addComputerIntro": "Katerikoli računalnik Mac ali Linux, na primer strežnik ali računalnik za gradnjo. NeoAgent lahko tam izvaja ukaze in dela z datotekami; za ogled zaslona in klikanje uporabite namizno aplikacijo.",
+  "addComputerCodeFailed": "Kode ni bilo mogoče ustvariti: {arg1}",
+  "@addComputerCodeFailed": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  },
+  "addComputerCodeExpired": "Koda je potekla, preden je bila uporabljena.",
+  "addComputerFallbackName": "Računalnik",
+  "addComputerConnectedHint": "Zažene se s tem računalnikom in se prikaže med vašimi računalniki. Tam ga lahko kadar koli začasno ustavite ali odstranite.",
+  "addComputerNewMachine": "Nov računalnik",
+  "addComputerHasNeoagent": "Ima neoagent",
+  "addComputerRunInstall": "To zaženite tam v terminalu. Namesti neoagent in se poveže.",
+  "addComputerRun": "To zaženite tam v terminalu.",
+  "addComputerWaiting": "Čakanje na računalnik",
+  "addComputerExpiresIn": "koda poteče čez {arg1}",
+  "@addComputerExpiresIn": {
+    "placeholders": {
+      "arg1": {
+        "type": "String"
+      }
+    }
+  }
 }

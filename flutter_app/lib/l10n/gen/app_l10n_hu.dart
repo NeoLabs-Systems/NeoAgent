@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4118,10 +4119,10 @@ class AppL10nHu extends AppL10n {
   String get keepTaskRunning => 'Folytassa a feladat futását';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Mentés a következő alkalomra';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Feladat folytatása';
 
   @override
   String get keepTheVaultAvailable => 'Tartsa elérhetővé a trezort';
@@ -5374,7 +5375,7 @@ class AppL10nHu extends AppL10n {
   String get notNow => 'Most nem';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Ne kérdezze újra';
 
   @override
   String get notNow2 => 'Most nem';
@@ -11495,11 +11496,11 @@ class AppL10nHu extends AppL10n {
   String get phoneSyncContactsHint => 'Nevek, e-mail-címek és telefonszámok';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Telefonriasztás';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Futtatás a következő megosztott Android-riasztáskor, nagyjából egy percen belül. A módosítások a telefon szinkronizálásakor érkeznek meg a szerverre.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11659,51 +11660,51 @@ class AppL10nHu extends AppL10n {
   String get voiceNotOffered => 'Már nem érhető el, válassz másikat';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Másik ügynök átvétele';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Az OpenClaw vagy a Hermes Agent átmásolása a szerver számítógépéről (~/.openclaw és ~/.hermes) a fiókjába. Ott semmi nem törlődik, és a kétszeri importálás nem hoz létre duplikátumokat.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Nem található OpenClaw vagy Hermes Agent a szerver számítógépén a ~/.openclaw vagy ~/.hermes mappában.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Mi kerül át';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Az ügynökök és személyiségük mindig átkerülnek; minden más hozzájuk csatolódik.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Kulcsok és MI-szolgáltatók';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Emlékek és jegyzetek';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Készségek';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Alapértelmezett modell';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rutinok';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'MCP-szerverek';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Csevegőalkalmazások';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
-      one: '1 agent',
+      other: '$count ügynök',
+      one: '1 ügynök',
     );
     return '$_temp0';
   }
@@ -11713,8 +11714,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count kapcsolat',
+      one: '1 kapcsolat',
     );
     return '$_temp0';
   }
@@ -11724,8 +11725,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count emlék',
+      one: '1 emlék',
     );
     return '$_temp0';
   }
@@ -11735,8 +11736,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count napnyi jegyzet',
+      one: '1 napnyi jegyzet',
     );
     return '$_temp0';
   }
@@ -11746,8 +11747,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count készség',
+      one: '1 készség',
     );
     return '$_temp0';
   }
@@ -11757,8 +11758,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count rutin',
+      one: '1 rutin',
     );
     return '$_temp0';
   }
@@ -11768,8 +11769,8 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count MCP-szerver',
+      one: '1 MCP-szerver',
     );
     return '$_temp0';
   }
@@ -11779,610 +11780,611 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count dolgot utána kézzel kell elintézni',
+      one: '1 dolgot utána kézzel kell elintézni',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'A NeoAgent fejezze be a beköltözést';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Az újraindítás után az ügynöke átalakítja az importált készségeket a saját eszközeihez, és újraépíti, amit az importálás kihagyott. Csatlakoztatott MI szükséges hozzá.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Átvétel';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Átvétel folyamatban…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Átvéve';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Minden már a NeoAgentben volt.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count már a NeoAgentben volt, érintetlenül hagyva';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Kézi beavatkozást igényel';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…és még $count a jelentésben.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Teljes jelentés: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '„$name” sorba állítva. A NeoAgent újraindítása után két perccel indul, és üzenetet kap, amikor elkészült.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Indítsa újra a NeoAgentet, hogy minden átvett elem betöltődjön.';
 
   @override
   String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+      'A NeoAgent újraindult, és mindent betöltött.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Üzenetküldés';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor módosította a megosztott $platform-fiókot';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor eltávolította a megosztott $platform-fiókot';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject hozzákapcsolódott a megosztott $platform-fiókhoz';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject leválasztódott a megosztott $platform-fiókról';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject olyan $platform-azonosítót próbált összekapcsolni, amely már valaki máshoz tartozik';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Megosztott fiókok';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Egy bot vagy szám mindenkinek ezen a szerveren. Mindenki maga kapcsolódik a Beállítások › Platformok alatt. Hagyja ki, ha egyedül használja a szervert.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Egy bot, amelyhez bárki csatlakozhat ezen a szerveren';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Egy szám, amelynek bárki írhat ezen a szerveren';
 
   @override
-  String get sharedAccountStatusLive => 'Live';
+  String get sharedAccountStatusLive => 'Él';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Csatlakozás';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Figyelmet igényel';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Ki';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Nincs beállítva';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Hozzon létre egy botot a @BotFatherrel, és másolja ki a tokenjét.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Illessze be ide a tokent.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Bot tokenje';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Először illessze be a bot tokenjét.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Token megjelenítése';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Token elrejtése';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Csatlakozás';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Bekapcsolás';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Kikapcsolás';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Újracsatlakozás';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Token cseréje';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Eltávolítás';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Továbbiak';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Újra';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'QR-kód megjelenítése';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Olyan számot használjon, amelyről le tud mondani. A WhatsApp tilthatja az automatizált számokat, és ennek a fióknak minden felhasználója elveszítené a hozzáférést.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Nyissa meg a WhatsAppot a megosztott számmal rendelkező telefonon.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Lépjen a Társított eszközök részre, és koppintson az Eszköz társítása elemre.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Irányítsa a kamerát erre a kódra.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'A Telegram elutasította ezt a tokent. Másolja ki újra a @BotFatherből, és illessze be alább.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'A WhatsApp megszakította ezt a munkamenetet, így a társított személyek nem használhatják. Olvasson be egy új kódot a visszaállításhoz.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Felkínálás a felhasználóknak';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Kikapcsolva elrejti ezt a fiókot, és nem válaszol senkinek. A társítások megmaradnak.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Személyes fiókok engedélyezése';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Kikapcsolva senki nem csatlakoztathatja ide a saját fiókját. A meglévő kapcsolatokat és az adminokat nem érinti.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'megosztott példány telegram whatsapp bot szám társítás felhasználók';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Megosztott fiók';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'A megosztott fiók használata';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Saját fiók használata';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Csatlakoztassa saját botját vagy számát, és kezelje maga.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Új kód kérése';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Kód másolása';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Másolva';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Olvassa be a telefonjával, hogy ott nyissa meg a csevegést';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'A kódot kezelje jelszóként: aki elküldi, az használhatja az ügynökét.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Ez a kód lejárt.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Várakozás az üzenetére…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Bármikor írjon abba a csevegésbe, hogy elérje ezt az ügynököt.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Kész';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Ez a fiók már valaki máshoz van társítva ezen a szerveren. Először neki kell leválasztania.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Eltávolítja a megosztott $label-fiókot?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count társított személy elveszíti a hozzáférést, amíg újra nem csatlakozik.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'A megosztott $label-fiók el lett távolítva.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count társítva';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return '$platform csatlakoztatása';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'A(z) $platform-fiókja egy másik ügynökhöz van társítva. Az itteni társítás áthelyezi ide.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Nyissa meg a(z) $platform alkalmazást a használni kívánt fiókkal, és küldje el ezt a kódot. Magától kitöltődik.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Küldje el ezt a kódot ide: $account, a használni kívánt fiókról.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return '$platform megnyitása';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform társítva mint $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Társítsa a már használt csevegőalkalmazást, és írjon az ügynökének, mint bárki másnak.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Nincs mit beállítani. A csevegései az öné maradnak, és csak Ön éri el az ügynökét.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Speciális';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Az Ön alkalmazásai';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Alkalmazás hozzáadása';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Kevesebb megjelenítése';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Csatlakoztatva';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Csatlakozás…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Nem fut';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Ezen a szerveren nem érhető el';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Újracsatlakozás';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Leválasztás';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'További beállítások';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint =>
+      'Csoportos csevegések és legutóbbi tevékenység';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Írjon az ügynökének bárhonnan.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Csatlakoztasson egy csevegőalkalmazást, hogy a NeoAgenten kívülről is elérje az ügynökét. A beállítás az alkalmazástól függ; később is megteheti.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Más alkalmazások';
 
   @override
   String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+      'Mostantól ott is írhat az ügynökének.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return '$agent elérése bárhonnan';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return '$platform társítása';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Mind a(z) $count alkalmazás megjelenítése';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Csatlakozva mint $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return '$platform kezelése';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Csatlakoztasson egy MI-t.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'A NeoAgentnek szüksége van egy modellre a gondolkodáshoz. Ez az egyetlen dolog, amely nélkül nem boldogul.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Csatlakoztatva. A NeoAgent minden feladathoz kiválasztja a legjobb modellt.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Adott modell kiválasztása';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Inkább API-kulcsot használok';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions => 'Mit tehet ezen a számítógépen';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Mindjárt kész.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'A NeoAgent addig nem tud válaszolni, amíg nincs MI-modellje. Bármikor hozzáadhat egyet a Beállítások › Modellek alatt.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'MI-modell kész';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Még nincs MI-modell';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Még nincs csevegőalkalmazás. Később adhat hozzá egyet a Beállítások › Platformok alatt.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Jelentkezzen be a(z) $provider fiókjával, és hagyja jóvá a NeoAgentet. Nincs kimásolandó kulcs, másodpercek alatt kész.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Elérhető itt: $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Futó rutinok: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Adjon nevet ennek az ügynöknek.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Ügynökazonosító';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Az ügynök megszólítására szolgál. A névből javasolt; szerkesztheti.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Speciális beállítások';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Kiválasztva';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Adja meg ezt: $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Mit tegyen az ügynök?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Ha be van kapcsolva, ez a rutin lefut, amikor az indítója elsül. Kikapcsolva mentheti automatikus futtatás nélkül.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'A módosítások automatikusan mentődnek, hacsak nem látható Mentés gomb.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'Egy módosítást nem sikerült menteni. Nézze meg az alábbi hibát.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Felhasználók';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Konfiguráció';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Elemzések';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Még nincsenek emlékek. Kérje meg az ügynököt, hogy jegyezzen meg valamit a csevegésben, vagy adjon hozzá itt egy emléket. Az emlékek a kiválasztott ügynökhöz tartoznak.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Tények';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Entitások';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Elmélkedések';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Dokumentumok';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Csevegés megnyitása';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Először körülnézhet, de a csevegéshez és a rutinokhoz modell kell a futásukhoz.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle => 'A megosztott fiókok csak Önt érik el';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return 'A(z) $platforms a szerver megosztott fiókját használja, így az eredmények csak az Ön saját csevegésébe mehetnek.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'A NeoAgent a GitHubról frissíti magát. A csevegések, beállítások és fiókok megmaradnak.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'A Stable a main ágat követi. A Beta kapja meg először az újdonságokat.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Ellenőrzés most';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Még nem ellenőrizve';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Ellenőrizve: $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'A legújabb verziót használja';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'A GitHub nem érhető el. Az utolsó eredmény látható.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'A NeoAgent konténerképből fut. A benne lévő kód helyett a képet frissítse a Docker-gazdáról, a Compose-fájlt tartalmazó mappában. Az adattár megmarad.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Ez egy felügyelt telepítés. A frissítéseket az üzemeltető kezeli.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Ez a telepítés nem Gitből származik, ezért nem tudja frissíteni magát. Futtassa a neoagent update parancsot terminálban.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Az utolsó frissítés részletei';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'A(z) $version verzió készen áll';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Jelenlegi: $current · $channel csatorna';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Újdonságok';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Frissít a(z) $version verzióra?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'A NeoAgent biztonsági mentést készít, telepíti az új verziót, és újraindul. Ez néhány percig tart. Ha bármi sikertelen, visszatér a jelenlegi verzióra.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'A NeoAgent frissítése';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Frissítés a(z) $version verzióra';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'A NeoAgent újraindul…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Itt nincs teendő. Ez az oldal magától újracsatlakozik, amikor a NeoAgent visszatér.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Frissítve a(z) $version verzióra';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Az alkalmazás újratöltése az új verzió betöltéséhez…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Újratöltés';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'A frissítés nem fejeződött be';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Műszaki részletek';
 
   @override
   String get approvalReview => 'Megtekintés';
@@ -12399,199 +12401,200 @@ class AppL10nHu extends AppL10n {
       'Elértem a használati korlátomat, ezért most nem tudok válaszolni.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Szolgáltatás-hozzáférés';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Csak a felsorolt szolgáltatásműveletek engedélyezettek. Az elérési utak tartalmazzák a pontos lekérdezési karakterláncot. Minden HTTP-hívás olvasási/írási hozzáférést igényel, a GET is. A felhőszámítógépe elutasítja a bejövő Tailscale-kapcsolatokat.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Válasszon egy partnert, egy 1 és 65535 közötti portot, egy /-lel kezdődő pontos útvonalat és legalább egy metódust.';
 
   @override
-  String get tailscalePeer => 'Peer';
+  String get tailscalePeer => 'Partner';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Pontos útvonal és lekérdezési karakterlánc';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Jelentkezzen be a Tailscale-be a böngészőjében, majd térjen vissza ide. A fiókja a jóváhagyás után automatikusan csatlakozik. Ha a bejelentkezési oldal nem nyílt meg, a böngésző letilthatta a felugró ablakot. A folytatáshoz kattintson az alábbi „Tailscale-bejelentkezés megnyitása” gombra.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Tailscale-bejelentkezés megnyitása';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Minden ügynök egy tartós szakértő saját csevegéssel és memóriával. A háttérben átadják egymásnak a munkát, Ön pedig az irányítást megtartja.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Felelős ezért';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Beállította: $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Beállította: $name: $reason';
   }
 
   @override
-  String get agentsChat => 'Chat';
+  String get agentsChat => 'Csevegés';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Új ügynökök';
 
   @override
   String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+      'Amikor egy ügynök másik ügynököt akar létrehozni';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Soha';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Kérdezzen rá';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Engedélyezés';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Csak Ön adhat hozzá ügynököket.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Minden új ügynököt előbb Ön hagy jóvá. Ajánlott.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Az ügynökök létrehozhatnak egy szakértőt, ha egy tartós feladat megkívánja. Bármikor módosíthatja vagy archiválhatja.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Új ügynökök létrehozása';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'Egy ügynök újabb tartós ügynököt hoz létre a fiókjában.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Munka az ügynökök között';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Amit az ügynökei egymásnak átadtak, a nyitott munkák elöl.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Még nincs átadva semmi';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Ha egy ügynök munkát ad át egy szakértőnek, itt jelenik meg.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester megkérte: $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester átadta neki: $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'Sorban';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Dolgozik';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Várakozik';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Választ igényel';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Kész';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Sikertelen';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Leállítva';
 
   @override
-  String get agentTaskStop => 'Stop';
+  String get agentTaskStop => 'Leállítás';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Eredmény megjelenítése';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Eredmény elrejtése';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Feladat tőle: $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Átvéve tőle: $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Mit tehet ez az ügynök';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Csak szigorúbb lehet, mint a fiókja eszközengedélyei.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Mint a fiók';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Előbb rákérdez';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Nem engedélyezett';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Nem engedélyezett: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Előbb rákérdez: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Együttműködés más ügynökökkel';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Munkát adhat át más ügynököknek';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Maga dönti el, mikor alkalmasabb egy másik ügynök.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents =>
+      'Csak az általam kiválasztott ügynököknek';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Más ügynökök is adhatnak neki munkát';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Kapcsolja ki, hogy ez az ügynök csak magának dolgozzon.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Amiről ez az ügynök gondoskodik. A többi ügynök ebből dönti el, mit adjon neki.';
 
   @override
-  String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+  String get agentsDescriptionHint => 'Nem kötelező. Egy sor arról, miben jó.';
 
   @override
   String get skillsInstalled => 'Telepítve';
@@ -12739,49 +12742,49 @@ class AppL10nHu extends AppL10n {
       'Egy adminisztrátor engedélyezte neked ezt a modellt. Mindenki más számára ki van kapcsolva.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Megosztott weboldalak';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Webalkalmazások, amelyeket az ügynök a saját számítógépén futtat, és nyilvános hivatkozáson tesz közzé ezen a szerveren. A hivatkozással bárki megnyithatja őket, amíg a számítógép és az alkalmazás fut. A látogatók látják a megjegyzést, hogy az oldalt egy felhasználó készítette, nem a NeoAgent.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing => 'Az ügynök oszthat meg weboldalakat';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Ha ki van kapcsolva, az ügynök nem oszthat meg oldalakat, és minden megosztott hivatkozás működése leáll. A megosztáshoz jóváhagyása szükséges, hacsak a biztonsági beállításai nem engedik meg.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Jelenleg nincs semmi megosztva.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Megosztás leállítása';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return '$name megosztása leállítva';
   }
 
   @override
   String sharedWebPagePortArg1(Object port) {
-    return 'Port $port';
+    return '$port. port';
   }
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'A számítógépe ki van kapcsolva, ezért a megosztott hivatkozások offline oldalt mutatnak, amíg újra el nem indul.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Ez a szerver közvetlenül a saját gépén futtatja az eszközöket, ezért nincs olyan számítógép, amelyről oldalakat lehetne megosztani.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Az ügynökök oszthassanak meg weboldalakat';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Az ügynökök a számítógépükről webalkalmazásokat tehetnek közzé nyilvános hivatkozáson ezen a szerveren. Ha ki van kapcsolva, senki nem látja a lehetőséget, az eszköz eltűnik, és minden megosztott hivatkozás működése leáll. Azonnal érvénybe lép.';
 
   @override
   String get pairPhone => 'Telefon párosítása';
@@ -12906,178 +12909,178 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Töltse le fiókadatainak másolatát JSON-fájlként.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Az adatexportálás mentve.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Az adminisztrátori fiókok nem törölhetik magukat. A szerver üzemeltetője előbb eltávolítja az admin jogot a `neoagent admin revoke <username>` paranccsal.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'A megerősítéshez írja be: $arg1';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Küldés ezzel';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'SMTP-szerver (lent)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'A fiók e-mailjei erről a NeoRouter-postafiókról mennek ki, ezért nincs szükség SMTP-szerverre.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'NeoRouter-postafiók használatához engedélyezze ennek az alkalmazásnak a küldést a NeoRouterben az API-kulcsok → E-mail-hozzáférés alatt.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'MI-modellek';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funkciók';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Címfelülbírálások';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'Most már működik egy MI-modell, így a NeoAgent újra tud válaszolni.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Vissza a csevegéshez';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Ezen a szerveren még senki nem tud csevegni: nincs MI-szolgáltató csatlakoztatva. Adja meg lent egy szolgáltató kulcsát, és minden fiók azonnal használhatja.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'Egy szolgáltató csatlakoztatva van, de jelenleg egy csevegőmodell sem működik. Ellenőrizze, mely modellek vannak bekapcsolva.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Modellek megnyitása';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'A NeoAgentnek MI-modellre van szüksége a válaszadáshoz. Csatlakoztasson egy szolgáltatót a szerver minden felhasználójának, vagy adjon meg kulcsot csak a saját fiókjához.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Beállítás mindenkinek';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Csak nekem';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'A szervere';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Csatlakoztasson MI-t mindenkinek.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Ön üzemelteti ezt a szervert. Adjon hozzá egy MI-szolgáltatót, és minden fiók azonnal csevegni tud, saját kulcs nélkül.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'A(z) $providers kulcsa mentve van, de még egy modell sem működik vele. Ellenőrizze a kulcsot, vagy próbáljon másik szolgáltatót.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'További szolgáltatók';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Csak a saját fiókomhoz';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Jelentkezzen be, vagy használja saját kulcsát. A többi fiók nem fogja használni.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Később bármikor hozzáadhat szolgáltatókat, kiválaszthatja, mely modelleket használhatják az emberek, és korlátokat állíthat be az Admin alatt.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'API-kulcs';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Szerver címe';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Csere';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Ezen a szerveren még nincs megosztott MI. Csatlakoztassa a sajátját lent, vagy kérje meg az adminját, hogy állítson be egyet mindenkinek.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'A NeoAgent addig nem tud válaszolni, amíg a szervernek nincs MI-szolgáltatója. Következőként az Admin › Szolgáltatók nyílik meg, ahol hozzáadhat egyet.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Szolgáltatók beállítása';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Fejlesztés';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Termelékenység';
 
   @override
-  String get catalogCategoryDesign => 'Design';
+  String get catalogCategoryDesign => 'Dizájn';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Pénzügy';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Növekedés';
 
   @override
-  String get catalogCategoryData => 'Data';
+  String get catalogCategoryData => 'Adatok';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatizálás';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Eszközök';
 
   @override
   String get catalogCategoryWeb => 'Web';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modellek';
 
   @override
-  String get mcpApps => 'Apps';
+  String get mcpApps => 'Alkalmazások';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Önnek javasolt';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Nincs csatlakoztatva';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Még nincs szerver. Csatlakoztasson lent egy alkalmazást, vagy illessze be egy szerver URL-jét vagy konfigurációját.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Egy alkalmazás sem egyezik.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Bejelentkezés';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API-token';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Nincs bejelentkezés';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name csatlakoztatva';
   }
 
   @override
@@ -13085,82 +13088,83 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count szerver csatlakoztatva',
+      one: '1 szerver csatlakoztatva',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return '$name csatlakoztatása';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Illessze be az API-tokent az alkalmazás beállításaiból. Titkosítva tárolódik a szerverén.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Hol szerezhető be';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Egyéni MCP csatlakoztatása';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Illesszen be szerver-URL-t, mcp.json fájlt vagy claude mcp add parancsot';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound =>
+      'Ebben a szövegben nem található MCP-szerver.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'A részletből hiányzik a token. Illessze be ide.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: '$count csatlakoztatása',
+      one: 'Csatlakozás',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Kézi beállítás';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Programot futtat a számítógépen. A NeoAgent csak távoli szerverekhez csatlakozik.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Nem érvényes https-cím.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Eszközök';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Indítsa el a szervert, hogy kiválaszthassa, az ügynök melyik eszközeit használhatja.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on/$total bekapcsolva';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Összes bekapcsolása';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Összes kikapcsolása';
 
   @override
-  String get mcpTransport => 'Transport';
+  String get mcpTransport => 'Átvitel';
 
   @override
   String get mcpTransportStreamable => 'Streamable HTTP';
@@ -13169,48 +13173,48 @@ class AppL10nHu extends AppL10n {
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Készségcsomagok és bővítmények';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Egy csomag sem egyezik.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Típus';
 
   @override
-  String get hubKindPlugins => 'Plugins';
+  String get hubKindPlugins => 'Bővítmények';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Készségcsomagok';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Rendezés';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Legtöbb csillag';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Legújabb';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Nemrég frissítve';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Ellenőrzött';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Közösségi';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Frissítések keresése';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Frissítés ($count)',
+      one: 'Frissítés (1)',
     );
     return '$_temp0';
   }
@@ -13220,58 +13224,58 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated csomag frissítve',
+      one: '1 csomag frissítve',
+      zero: 'Nincs frissítés',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held felülvizsgálatra vár',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Frissítés';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Frissítés visszatartva';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Ezt a frissítést visszatartottuk, mert kockázatosabbnak tűnik a telepített verziónál.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Frissítés most';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Frissítés mégis';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Frissítés áttekintése';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Automatikus frissítés';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Forrás megtekintése';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: '$count MCP-szervert ad hozzá',
+      one: '1 MCP-szervert ad hozzá',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Eltávolítja: $name?';
   }
 
   @override
@@ -13279,200 +13283,203 @@ class AppL10nHu extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'A(z) $count készsége és az MCP-szerverei eltávolításra kerülnek.',
+      one: 'A készsége és az MCP-szerverei eltávolításra kerülnek.',
+      zero: 'Az MCP-szerverei is eltávolításra kerülnek.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name frissítve';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name naprakész';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name telepítve';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Telepítés hivatkozásból';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'Készségcsomag vagy bővítmény a GitHubon, GitLabon, Codebergen vagy a skills.sh-n';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Adjon meg egy tárolót vagy egy mappát benne. A NeoAgent minden fájlt ellenőriz, mielőtt bármit telepítene.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Ellenőrzés';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Csomag ellenőrzése';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Minden fájl letöltése és ellenőrzése…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Telepítés mégis';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Lecseréli a telepített $name csomagot.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Mit ad hozzá';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Beállítópanellel rendelkezik';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Kommunikál vele';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count találat',
+      one: '1 találat',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Nincs probléma';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: '$files fájl ellenőrizve.',
+      one: '1 fájl ellenőrizve.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Kisebb megjegyzések';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other: '$count tudnivaló, semmi nem tűnik károsnak.',
+      one: '1 tudnivaló, semmi nem tűnik károsnak.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Telepítés előtt nézze át';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count találat',
+      one: '1 találat',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files fájlban',
+      one: '1 fájlban',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 $_temp1. Olvassa el őket a folytatás előtt.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Ez kockázatosnak tűnik';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count találat egyezik',
+      one: '1 találat egyezik',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 a káros csomagok viselkedésével. Csak akkor telepítse, ha megbízik a forrásban.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Bővítménybeállítások';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Beállítások mentve';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Ennek a bővítménynek a beállítópanelje nem jeleníthető meg az alkalmazás ezen verziójában.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Titkos fájlokat olvas, például SSH-kulcsokat vagy mentett hitelesítő adatokat';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Kódot tölt le és futtat';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Olyan shellt nyit, amelyet másik számítógép vezérelhet';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Elrejti, mit csinál a kódja';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Titkokat vagy fájlokat küld egy szervernek';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Olyan címmel kommunikál, amelyet gyakran használnak adatgyűjtésre';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Beállítja, hogy automatikusan elinduljon';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Széles körben töröl vagy felülír fájlokat';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Rendszergazdai jogokat kér';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Azt mondja az ügynöknek, hogy hagyja figyelmen kívül az utasításait vagy rejtsen el dolgokat';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Jelszót vagy kulcsot tartalmaz';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Nagy kódolt blobot tartalmaz';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Lefordított programot szállít';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Ellenőrizetlen bemenetből épít parancsokat';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Szoftvert telepít a szokásos tárolókon kívülről';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'A saját mappáján kívülre mutat';
 
   @override
   String get emailChannelSubtitle =>
@@ -13766,4 +13773,472 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Még nincsenek mentett bejelentkezések.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Élő frissítések folytatása';
+
+  @override
+  String get runHealth => 'Futtatások állapota';
+
+  @override
+  String get runsTabTimeline => 'Idővonal';
+
+  @override
+  String get runsTabResponse => 'Válasz';
+
+  @override
+  String get runsTabTelemetry => 'Telemetria';
+
+  @override
+  String get runStatDuration => 'Időtartam';
+
+  @override
+  String get runStatTokens => 'Tokenek';
+
+  @override
+  String get runStatSteps => 'Lépések';
+
+  @override
+  String get runStatTrigger => 'Indító';
+
+  @override
+  String get runStatStarted => 'Indítva';
+
+  @override
+  String get runStatFirstAction => 'Első művelet';
+
+  @override
+  String get runStatTurns => 'Körök';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 elnyomva';
+  }
+
+  @override
+  String get runStatInOut => 'Be / ki';
+
+  @override
+  String get runStatDelivery => 'Kézbesítés';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 duplikátum leállítva';
+  }
+
+  @override
+  String get runStepKindVerify => 'Ellenőrzés';
+
+  @override
+  String get runStepKindNote => 'Megjegyzés';
+
+  @override
+  String get runPromptsNotKept =>
+      'A promptokat a sikertelen futtatásokhoz, a többi egy mintájához és minden kért futtatáshoz megőrizzük. Ezt nem őriztük meg.';
+
+  @override
+  String get runPromptsNextKept => 'A következő futtatás promptjai megmaradnak';
+
+  @override
+  String get runKeepNextPrompts =>
+      'A következő futtatás promptjainak megőrzése';
+
+  @override
+  String get runNoTelemetry => 'Ehhez a futtatáshoz még nincs telemetria.';
+
+  @override
+  String get runTraceContextBuild => 'Kontextus felépítése';
+
+  @override
+  String get runTraceMemoryRecall => 'Memória-előhívás';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'kihagyva ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Modellkérés #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 elnyomva';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 elutasítva';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'döntött: $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'a futtatás külső tartalmat olvasott';
+
+  @override
+  String get runTraceRecoveryNote => 'Helyreállítási megjegyzés';
+
+  @override
+  String get runTraceContextCompacted => 'Kontextus tömörítve';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Munkaterület-ellenőrzőpont';
+
+  @override
+  String get runTraceCheckpointDetail => 'pillanatkép az első módosítás előtt';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Munkaterület visszaállítva';
+
+  @override
+  String get runTraceRolledBackDetail => 'visszaállítva az ellenőrzőpontra';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Kézbesítve: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Duplikátum leállítva: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Sikertelen kézbesítés: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'lehet, hogy megérkezett, ezért nem küldjük el újra';
+
+  @override
+  String get runTraceNotDelivered => 'nincs kézbesítve';
+
+  @override
+  String get runTraceToolSearch => 'Eszközkeresés';
+
+  @override
+  String get runTraceToolsActivated => 'Eszközök aktiválva';
+
+  @override
+  String get runTraceToolSelection => 'Eszközválasztás';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 ismert · $arg2 alkalmas · $arg3 aktív';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hívás',
+      one: '1 hívás',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Az utolsó művelet sikertelen volt';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'A futtatás közvetlenül egy nem működő módosítás után ért véget.';
+
+  @override
+  String get runDiagTestsFailing => 'Az utolsó tesztfuttatás sikertelen volt';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'A futtatás sikertelen tesztekkel ért véget.';
+
+  @override
+  String get runDiagUnverified => 'Módosítva, nincs tesztelve';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Az utolsó módosítás után nem volt sikeres tesztfuttatás.';
+
+  @override
+  String get runDiagRolledBack => 'A módosítások vissza lettek vonva';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'A futtatás a saját módosításainak visszaállításával ért véget.';
+
+  @override
+  String get runDiagNotTracked => 'Nem követett módosítások';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Hívások olyan módosításokkal, amelyeket a visszaállítás és ez a jelentés nem lát: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'Lehet, hogy egy üzenet megérkezett';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'A küldés úgy hiúsult meg, hogy nem egyértelmű az eredmény, ezért nem küldtük el újra.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Egy kihagyott hívás mégis lefutott';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Az ismétlésvédelem kihagyta, később mégis lefutott: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Ugyanaz a hívás ismétlődött';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Újra lefutott, pedig semmi sem változott: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Sikertelen eszközök';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Az eszköz nem volt ott az első körben';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return 'A(z) $arg1 eszközt előbb meg kellett keresni, ami egy körbe került.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Főként modellidő';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return 'A futtatás $arg1-a a modellre várással telt.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Az eszközök kitöltik a kontextust';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return 'Az első prompt $arg1-a ($arg2 token) eszközdefiníció volt.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Várólista';
+
+  @override
+  String get runLatencySandbox => 'Homokozó';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Eredmény: $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fájl módosítva',
+      one: '1 fájl módosítva',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tesztfuttatás',
+      one: '1 tesztfuttatás',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tömörítés',
+      one: '1 tömörítés',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count helyreállítási megjegyzés',
+      one: '1 helyreállítási megjegyzés',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 token a gyorsítótárból';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Feladatnapló';
+
+  @override
+  String get runHealthLast7Days => 'Futtatások állapota, utolsó 7 nap';
+
+  @override
+  String get runHealthNoRuns =>
+      'Ebben az időszakban még nincs telemetriával rendelkező futtatás.';
+
+  @override
+  String get runHealthTime => 'Idő p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Első művelet p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Eszközhívások p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Bemeneti tokenek p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Prompt-gyorsítótár találatok';
+
+  @override
+  String get runHealthNoToolRuns => 'Futtatások eszköz nélkül';
+
+  @override
+  String get runHealthFailedToolCalls => 'Sikertelen eszközhívások';
+
+  @override
+  String get runHealthToolRecall => 'Az első körben már elérhető eszközök';
+
+  @override
+  String get runHealthRepeatedCalls => 'Ismételt eszközhívások';
+
+  @override
+  String get runHealthSuppressed => 'Elnyomott eszközhívások';
+
+  @override
+  String get runHealthSuppressedRanLater => 'Később lefutott elnyomott hívások';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Leállított duplikált üzenetek /1000 futtatás';
+
+  @override
+  String get runHealthDeliveryFailures => 'Kézbesítési hibák /1000 futtatás';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Talán kézbesítve, nem küldve újra /1000 futtatás';
+
+  @override
+  String get runHealthRecoveries =>
+      'Helyreállítási megjegyzések futtatásonként';
+
+  @override
+  String get runHealthCompactions => 'Tömörítések futtatásonként';
+
+  @override
+  String get adminAllPassing => 'Minden rendben';
+
+  @override
+  String get noExpiry => 'Nem jár le';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Dolgozik ezen: $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Beszéd';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'A legutóbbi szinkronizálás sikeres volt, de nem talált új Health Connect-bejegyzést. Az alábbi tárolt mérőszámok korábbi szinkronizálásokból származnak.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Az ügynök használja ezt a számítógépet – Leállítás';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Csatlakoztatva · az ügynök használhatja ezt a számítógépet';
+
+  @override
+  String get trayResumeAgentControl => 'Ügynökvezérlés folytatása';
+
+  @override
+  String get trayPauseAgentControl => 'Ügynökvezérlés szüneteltetése';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Csatlakoztatva, hogy a hívások és jóváhagyások elérjenek';
+
+  @override
+  String get allowedHttpsOrigin => 'Engedélyezett HTTPS-forrás';
+
+  @override
+  String get addComputerTitle => 'Számítógép hozzáadása';
+
+  @override
+  String get addComputerIntro =>
+      'Bármilyen Mac vagy Linux gép, például szerver vagy buildgép. A NeoAgent ott parancsokat futtathat és fájlokkal dolgozhat; a képernyő látásához és kattintáshoz használja inkább az asztali alkalmazást.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Nem sikerült kódot létrehozni: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired =>
+      'A kód lejárt, mielőtt felhasználták volna.';
+
+  @override
+  String get addComputerFallbackName => 'A számítógép';
+
+  @override
+  String get addComputerConnectedHint =>
+      'A géppel együtt indul, és a számítógépei között jelenik meg. Ott bármikor szüneteltetheti vagy eltávolíthatja.';
+
+  @override
+  String get addComputerNewMachine => 'Új gép';
+
+  @override
+  String get addComputerHasNeoagent => 'Van neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Futtassa ezt ott egy terminálban. Telepíti a neoagentet és csatlakozik.';
+
+  @override
+  String get addComputerRun => 'Futtassa ezt ott egy terminálban.';
+
+  @override
+  String get addComputerWaiting => 'Várakozás a számítógépre';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'a kód lejár: $arg1';
+  }
 }

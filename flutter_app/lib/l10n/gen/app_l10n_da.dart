@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -4086,10 +4087,10 @@ class AppL10nDa extends AppL10n {
   String get keepTaskRunning => 'Hold opgaven kørende';
 
   @override
-  String get saveForNextTime => 'Save for next time';
+  String get saveForNextTime => 'Gem til næste gang';
 
   @override
-  String get resumeTask => 'Resume task';
+  String get resumeTask => 'Genoptag opgave';
 
   @override
   String get keepTheVaultAvailable => 'Hold boksen tilgængelig';
@@ -5336,7 +5337,7 @@ class AppL10nDa extends AppL10n {
   String get notNow => 'Ikke nu';
 
   @override
-  String get dontAskAgain => 'Don\'t ask again';
+  String get dontAskAgain => 'Spørg ikke igen';
 
   @override
   String get notNow2 => 'Ikke nu';
@@ -11421,11 +11422,11 @@ class AppL10nDa extends AppL10n {
   String get phoneSyncContactsHint => 'Navne, e-mailadresser og telefonnumre';
 
   @override
-  String get phoneAlarmTrigger => 'Phone alarm';
+  String get phoneAlarmTrigger => 'Telefonalarm';
 
   @override
   String get phoneAlarmTriggerHint =>
-      'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.';
+      'Kør, når den næste delte Android-alarm er ved at lyde, inden for omkring et minut. Ændringer når serveren, når telefonen synkroniserer.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -11585,50 +11586,50 @@ class AppL10nDa extends AppL10n {
   String get voiceNotOffered => 'Tilbydes ikke længere, vælg en anden';
 
   @override
-  String get agentImport => 'Bring over another agent';
+  String get agentImport => 'Overfør en anden agent';
 
   @override
   String get agentImportDescription =>
-      'Copies OpenClaw or Hermes Agent from the server\'s computer (~/.openclaw and ~/.hermes) into your account. Nothing is removed there, and importing twice does not duplicate anything.';
+      'Kopierer OpenClaw eller Hermes Agent fra serverens computer (~/.openclaw og ~/.hermes) til din konto. Intet fjernes dér, og hvis du importerer to gange, duplikeres intet.';
 
   @override
   String get agentImportNoneFound =>
-      'No OpenClaw or Hermes Agent was found in ~/.openclaw or ~/.hermes on the server\'s computer.';
+      'Der blev ikke fundet nogen OpenClaw eller Hermes Agent i ~/.openclaw eller ~/.hermes på serverens computer.';
 
   @override
-  String get agentImportWhatComes => 'What comes over';
+  String get agentImportWhatComes => 'Hvad der overføres';
 
   @override
   String get agentImportAgentsAlways =>
-      'Agents and their personality always come over; everything else is attached to them.';
+      'Agenter og deres personlighed overføres altid; alt andet knyttes til dem.';
 
   @override
-  String get agentImportPartKeys => 'Keys and AI providers';
+  String get agentImportPartKeys => 'Nøgler og AI-udbydere';
 
   @override
-  String get agentImportPartMemories => 'Memories and notes';
+  String get agentImportPartMemories => 'Minder og noter';
 
   @override
-  String get agentImportPartSkills => 'Skills';
+  String get agentImportPartSkills => 'Færdigheder';
 
   @override
-  String get agentImportPartModel => 'Default model';
+  String get agentImportPartModel => 'Standardmodel';
 
   @override
-  String get agentImportPartTasks => 'Routines';
+  String get agentImportPartTasks => 'Rutiner';
 
   @override
-  String get agentImportPartMcp => 'MCP servers';
+  String get agentImportPartMcp => 'MCP-servere';
 
   @override
-  String get agentImportPartChannels => 'Chat apps';
+  String get agentImportPartChannels => 'Chat-apps';
 
   @override
   String agentImportCountAgents(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count agents',
+      other: '$count agenter',
       one: '1 agent',
     );
     return '$_temp0';
@@ -11639,8 +11640,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count connections',
-      one: '1 connection',
+      other: '$count forbindelser',
+      one: '1 forbindelse',
     );
     return '$_temp0';
   }
@@ -11650,8 +11651,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count memories',
-      one: '1 memory',
+      other: '$count minder',
+      one: '1 minde',
     );
     return '$_temp0';
   }
@@ -11661,8 +11662,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count days of notes',
-      one: '1 day of notes',
+      other: '$count dages noter',
+      one: '1 dags noter',
     );
     return '$_temp0';
   }
@@ -11672,8 +11673,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count skills',
-      one: '1 skill',
+      other: '$count færdigheder',
+      one: '1 færdighed',
     );
     return '$_temp0';
   }
@@ -11683,8 +11684,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count routines',
-      one: '1 routine',
+      other: '$count rutiner',
+      one: '1 rutine',
     );
     return '$_temp0';
   }
@@ -11694,8 +11695,8 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count MCP servers',
-      one: '1 MCP server',
+      other: '$count MCP-servere',
+      one: '1 MCP-server',
     );
     return '$_temp0';
   }
@@ -11705,610 +11706,609 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things need a hand afterwards',
-      one: '1 thing needs a hand afterwards',
+      other: '$count ting kræver bagefter en hånd',
+      one: '1 ting kræver bagefter en hånd',
     );
     return '$_temp0';
   }
 
   @override
-  String get agentImportFinish => 'Let NeoAgent finish moving in';
+  String get agentImportFinish => 'Lad NeoAgent gøre flytningen færdig';
 
   @override
   String get agentImportFinishHint =>
-      'After the restart, your agent reworks imported skills for its own tools and rebuilds what the importer left behind. Needs a connected AI.';
+      'Efter genstarten omarbejder din agent de importerede færdigheder til sine egne værktøjer og genopbygger det, importeren efterlod. Kræver en tilsluttet AI.';
 
   @override
-  String get agentImportRun => 'Bring it over';
+  String get agentImportRun => 'Overfør';
 
   @override
-  String get agentImportRunning => 'Bringing it over…';
+  String get agentImportRunning => 'Overfører…';
 
   @override
-  String get agentImportMovedIn => 'Moved in';
+  String get agentImportMovedIn => 'Flyttet ind';
 
   @override
-  String get agentImportAlreadyMovedIn => 'Everything was already in NeoAgent.';
+  String get agentImportAlreadyMovedIn => 'Alt lå allerede i NeoAgent.';
 
   @override
   String agentImportAlreadyThere(int count) {
-    return '$count already in NeoAgent, left as they were';
+    return '$count findes allerede i NeoAgent og blev ladt urørt';
   }
 
   @override
-  String get agentImportNeedsHand => 'Needs a hand';
+  String get agentImportNeedsHand => 'Kræver en hånd';
 
   @override
   String agentImportMore(int count) {
-    return '…and $count more in the report.';
+    return '…og $count mere i rapporten.';
   }
 
   @override
   String agentImportReport(String path) {
-    return 'Full report: $path';
+    return 'Fuld rapport: $path';
   }
 
   @override
   String agentImportFinishQueued(String name) {
-    return 'Queued \"$name\". It starts two minutes after NeoAgent restarts, and you\'ll get a message when it\'s done.';
+    return '\"$name\" er sat i kø. Den starter to minutter efter, at NeoAgent er genstartet, og du får en besked, når den er færdig.';
   }
 
   @override
   String get agentImportRestartNeeded =>
-      'Restart NeoAgent to load everything that came over.';
+      'Genstart NeoAgent for at indlæse alt det overførte.';
 
   @override
   String get agentImportRestarted =>
-      'NeoAgent restarted and loaded everything.';
+      'NeoAgent blev genstartet og indlæste alt.';
 
   @override
-  String get adminTabMessaging => 'Messaging';
+  String get adminTabMessaging => 'Beskeder';
 
   @override
   String auditMessagingConfigured(Object? actor, Object? platform) {
-    return '$actor changed the shared $platform account';
+    return '$actor ændrede den delte $platform-konto';
   }
 
   @override
   String auditMessagingRemoved(Object? actor, Object? platform) {
-    return '$actor removed the shared $platform account';
+    return '$actor fjernede den delte $platform-konto';
   }
 
   @override
   String auditMessagingLinked(Object? subject, Object? platform) {
-    return '$subject linked to the shared $platform account';
+    return '$subject knyttede sig til den delte $platform-konto';
   }
 
   @override
   String auditMessagingUnlinked(Object? subject, Object? platform) {
-    return '$subject unlinked from the shared $platform account';
+    return '$subject fjernede sin tilknytning til den delte $platform-konto';
   }
 
   @override
   String auditMessagingConflict(Object? subject, Object? platform) {
-    return '$subject tried to link a $platform identity already linked to someone else';
+    return '$subject forsøgte at knytte en $platform-identitet, der allerede er knyttet til en anden';
   }
 
   @override
-  String get sharedAccountsTitle => 'Shared accounts';
+  String get sharedAccountsTitle => 'Delte konti';
 
   @override
   String get sharedAccountsIntro =>
-      'One bot or number for everyone on this server. People link themselves under Settings › Platforms. Skip this if you\'re the only one using this server.';
+      'Én bot eller ét nummer til alle på denne server. Folk knytter sig selv under Indstillinger › Platforme. Spring det over, hvis du er den eneste, der bruger serveren.';
 
   @override
   String get sharedAccountTelegramPitch =>
-      'One bot that anyone on this server can link to';
+      'Én bot, som alle på denne server kan knytte sig til';
 
   @override
   String get sharedAccountWhatsappPitch =>
-      'One number that anyone on this server can message';
+      'Ét nummer, som alle på denne server kan skrive til';
 
   @override
   String get sharedAccountStatusLive => 'Live';
 
   @override
-  String get sharedAccountStatusStarting => 'Connecting';
+  String get sharedAccountStatusStarting => 'Opretter forbindelse';
 
   @override
-  String get sharedAccountStatusFailed => 'Needs attention';
+  String get sharedAccountStatusFailed => 'Kræver opmærksomhed';
 
   @override
-  String get sharedAccountStatusOff => 'Off';
+  String get sharedAccountStatusOff => 'Slået fra';
 
   @override
-  String get sharedAccountStatusNotSetUp => 'Not set up';
+  String get sharedAccountStatusNotSetUp => 'Ikke sat op';
 
   @override
   String get sharedAccountTelegramStepBot =>
-      'Create a bot with @BotFather and copy its token.';
+      'Opret en bot med @BotFather, og kopiér dens token.';
 
   @override
-  String get sharedAccountTelegramStepToken => 'Paste the token here.';
+  String get sharedAccountTelegramStepToken => 'Indsæt tokenet her.';
 
   @override
-  String get sharedAccountBotToken => 'Bot token';
+  String get sharedAccountBotToken => 'Bot-token';
 
   @override
-  String get sharedAccountTokenMissing => 'Paste the bot token first.';
+  String get sharedAccountTokenMissing => 'Indsæt først bot-tokenet.';
 
   @override
-  String get sharedAccountShowToken => 'Show token';
+  String get sharedAccountShowToken => 'Vis token';
 
   @override
-  String get sharedAccountHideToken => 'Hide token';
+  String get sharedAccountHideToken => 'Skjul token';
 
   @override
-  String get sharedAccountConnect => 'Connect';
+  String get sharedAccountConnect => 'Forbind';
 
   @override
-  String get sharedAccountTurnOn => 'Turn on';
+  String get sharedAccountTurnOn => 'Slå til';
 
   @override
-  String get sharedAccountTurnOff => 'Turn off';
+  String get sharedAccountTurnOff => 'Slå fra';
 
   @override
-  String get sharedAccountReconnect => 'Reconnect';
+  String get sharedAccountReconnect => 'Forbind igen';
 
   @override
-  String get sharedAccountReplaceToken => 'Replace token';
+  String get sharedAccountReplaceToken => 'Udskift token';
 
   @override
-  String get sharedAccountRemove => 'Remove';
+  String get sharedAccountRemove => 'Fjern';
 
   @override
-  String get sharedAccountMore => 'More';
+  String get sharedAccountMore => 'Mere';
 
   @override
-  String get sharedAccountRetry => 'Try again';
+  String get sharedAccountRetry => 'Prøv igen';
 
   @override
-  String get sharedAccountShowQr => 'Show QR code';
+  String get sharedAccountShowQr => 'Vis QR-kode';
 
   @override
   String get sharedAccountWhatsappWarning =>
-      'Use a number you can spare. WhatsApp can ban automated numbers, and everyone on this account would lose access.';
+      'Brug et nummer, du kan undvære. WhatsApp kan udelukke automatiserede numre, og alle på denne konto ville miste adgangen.';
 
   @override
   String get sharedAccountScanStepOpen =>
-      'Open WhatsApp on the phone with the shared number.';
+      'Åbn WhatsApp på telefonen med det delte nummer.';
 
   @override
   String get sharedAccountScanStepDevices =>
-      'Go to Linked devices and tap Link a device.';
+      'Gå til Tilknyttede enheder, og tryk på Tilknyt en enhed.';
 
   @override
-  String get sharedAccountScanStepPoint => 'Point the camera at this code.';
+  String get sharedAccountScanStepPoint => 'Ret kameraet mod denne kode.';
 
   @override
   String get sharedAccountTelegramFailed =>
-      'Telegram rejected this token. Copy it from @BotFather again and paste it below.';
+      'Telegram afviste dette token. Kopiér det igen fra @BotFather, og indsæt det nedenfor.';
 
   @override
   String get sharedAccountWhatsappFailed =>
-      'WhatsApp ended this session, so linked people can\'t use it. Scan a new code to bring it back.';
+      'WhatsApp afsluttede denne session, så tilknyttede personer kan ikke bruge den. Scan en ny kode for at få den tilbage.';
 
   @override
-  String get sharedAccountAvailable => 'Offer to users';
+  String get sharedAccountAvailable => 'Tilbyd til brugere';
 
   @override
   String get sharedAccountAvailableHint =>
-      'Off hides this account and stops it answering anyone. Links are kept.';
+      'Slået fra skjuler denne konto og stopper den med at svare nogen. Tilknytninger bevares.';
 
   @override
-  String get sharedAccountAllowPersonal => 'Allow personal accounts';
+  String get sharedAccountAllowPersonal => 'Tillad personlige konti';
 
   @override
   String get sharedAccountAllowPersonalHint =>
-      'Off stops people connecting their own account here. Existing connections and admins aren\'t affected.';
+      'Slået fra forhindrer folk i at tilslutte deres egen konto her. Eksisterende forbindelser og administratorer berøres ikke.';
 
   @override
   String get adminMessagingSearchKeywords =>
-      'shared instance telegram whatsapp bot number link users';
+      'delt instans telegram whatsapp bot nummer tilknytning brugere';
 
   @override
-  String get sharedMessagingBadge => 'Shared account';
+  String get sharedMessagingBadge => 'Delt konto';
 
   @override
-  String get sharedMessagingUseShared => 'Use the shared account';
+  String get sharedMessagingUseShared => 'Brug den delte konto';
 
   @override
-  String get sharedMessagingUseOwn => 'Use my own account';
+  String get sharedMessagingUseOwn => 'Brug min egen konto';
 
   @override
   String get sharedMessagingUseOwnHint =>
-      'Connect your own bot or number and manage it yourself.';
+      'Tilslut din egen bot eller dit eget nummer, og administrer det selv.';
 
   @override
-  String get sharedMessagingNewCode => 'Get a new code';
+  String get sharedMessagingNewCode => 'Få en ny kode';
 
   @override
-  String get sharedMessagingCopyCode => 'Copy code';
+  String get sharedMessagingCopyCode => 'Kopiér kode';
 
   @override
-  String get sharedMessagingCopied => 'Copied';
+  String get sharedMessagingCopied => 'Kopieret';
 
   @override
   String get sharedMessagingScanHint =>
-      'Scan with your phone to open the chat there';
+      'Scan med din telefon for at åbne chatten dér';
 
   @override
   String get sharedMessagingCodeNote =>
-      'Treat this code like a password: whoever sends it can use your agent.';
+      'Behandl denne kode som en adgangskode: den, der sender den, kan bruge din agent.';
 
   @override
-  String get sharedMessagingCodeExpired => 'This code has expired.';
+  String get sharedMessagingCodeExpired => 'Denne kode er udløbet.';
 
   @override
-  String get sharedMessagingWaiting => 'Waiting for your message…';
+  String get sharedMessagingWaiting => 'Venter på din besked…';
 
   @override
   String get sharedMessagingLinkedHint =>
-      'Message that chat any time to reach this agent.';
+      'Skriv til den chat når som helst for at nå denne agent.';
 
   @override
-  String get sharedMessagingDone => 'Done';
+  String get sharedMessagingDone => 'Færdig';
 
   @override
   String get sharedMessagingIdentityTaken =>
-      'That account is already linked to someone else on this server. They need to disconnect it first.';
+      'Den konto er allerede knyttet til en anden på denne server. Vedkommende skal først afbryde den.';
 
   @override
   String sharedAccountRemoveTitle(Object? label) {
-    return 'Remove the shared $label account?';
+    return 'Fjern den delte $label-konto?';
   }
 
   @override
   String sharedAccountRemoveBody(Object? count) {
-    return '$count linked people will lose access until they connect again.';
+    return '$count tilknyttede personer mister adgangen, indtil de forbinder igen.';
   }
 
   @override
   String sharedAccountRemoved(Object? label) {
-    return 'Removed the shared $label account.';
+    return 'Den delte $label-konto er fjernet.';
   }
 
   @override
   String sharedAccountLinkedCount(Object? count) {
-    return '$count linked';
+    return '$count tilknyttet';
   }
 
   @override
   String sharedMessagingTitle(Object? platform) {
-    return 'Connect $platform';
+    return 'Forbind $platform';
   }
 
   @override
   String sharedMessagingMovesLink(Object? platform) {
-    return 'Your $platform is linked to another agent. Linking here moves it to this one.';
+    return 'Din $platform er knyttet til en anden agent. Hvis du knytter den her, flyttes den til denne.';
   }
 
   @override
   String sharedMessagingOpenAndSend(Object? platform) {
-    return 'Open $platform on the account you want to use and send this code. It fills in by itself.';
+    return 'Åbn $platform på den konto, du vil bruge, og send denne kode. Den udfyldes automatisk.';
   }
 
   @override
   String sharedMessagingSendCode(Object? account) {
-    return 'Send this code to $account from the account you want to use.';
+    return 'Send denne kode til $account fra den konto, du vil bruge.';
   }
 
   @override
   String sharedMessagingOpenApp(Object? platform) {
-    return 'Open $platform';
+    return 'Åbn $platform';
   }
 
   @override
   String sharedMessagingLinked(Object? platform, Object? identity) {
-    return '$platform linked as $identity';
+    return '$platform knyttet som $identity';
   }
 
   @override
   String get messagingHubSubtitle =>
-      'Link the chat app you already use, then message your agent like anyone else.';
+      'Knyt den chat-app, du allerede bruger, og skriv til din agent som til alle andre.';
 
   @override
   String get messagingHubOfferTagline =>
-      'Nothing to set up. Your chats stay yours, and only you reach your agent.';
+      'Intet at sætte op. Dine chats forbliver dine, og kun du kan nå din agent.';
 
   @override
-  String get messagingHubAdvanced => 'Advanced';
+  String get messagingHubAdvanced => 'Avanceret';
 
   @override
-  String get messagingHubYourApps => 'Your apps';
+  String get messagingHubYourApps => 'Dine apps';
 
   @override
-  String get messagingHubAddApp => 'Add an app';
+  String get messagingHubAddApp => 'Tilføj en app';
 
   @override
-  String get messagingHubShowFewer => 'Show fewer';
+  String get messagingHubShowFewer => 'Vis færre';
 
   @override
-  String get messagingHubConnected => 'Connected';
+  String get messagingHubConnected => 'Forbundet';
 
   @override
-  String get messagingHubConnecting => 'Connecting…';
+  String get messagingHubConnecting => 'Opretter forbindelse…';
 
   @override
-  String get messagingHubNotRunning => 'Not running';
+  String get messagingHubNotRunning => 'Kører ikke';
 
   @override
-  String get messagingHubDisabled => 'Not available on this server';
+  String get messagingHubDisabled => 'Ikke tilgængelig på denne server';
 
   @override
-  String get messagingHubReconnect => 'Reconnect';
+  String get messagingHubReconnect => 'Forbind igen';
 
   @override
-  String get messagingHubDisconnect => 'Disconnect';
+  String get messagingHubDisconnect => 'Afbryd forbindelsen';
 
   @override
-  String get messagingHubMoreSettings => 'More settings';
+  String get messagingHubMoreSettings => 'Flere indstillinger';
 
   @override
-  String get messagingHubMoreSettingsHint => 'Group chats and recent activity';
+  String get messagingHubMoreSettingsHint => 'Gruppechats og seneste aktivitet';
 
   @override
-  String get onboardingMessagingTitle => 'Message your agent from anywhere.';
+  String get onboardingMessagingTitle => 'Skriv til din agent hvor som helst.';
 
   @override
   String get onboardingMessagingDescription =>
-      'Connect a chat app to reach your agent outside NeoAgent. Setup depends on the app; you can do this later.';
+      'Forbind en chat-app for at nå din agent uden for NeoAgent. Opsætningen afhænger af appen; du kan gøre det senere.';
 
   @override
-  String get onboardingMessagingOtherApps => 'Other apps';
+  String get onboardingMessagingOtherApps => 'Andre apps';
 
   @override
-  String get onboardingMessagingAllSet =>
-      'You can now message your agent there.';
+  String get onboardingMessagingAllSet => 'Du kan nu skrive til din agent dér.';
 
   @override
   String messagingHubTitle(Object? agent) {
-    return 'Reach $agent anywhere';
+    return 'Nå $agent overalt';
   }
 
   @override
   String messagingHubLink(Object? platform) {
-    return 'Link $platform';
+    return 'Knyt $platform';
   }
 
   @override
   String messagingHubShowAll(Object? count) {
-    return 'Show all $count apps';
+    return 'Vis alle $count apps';
   }
 
   @override
   String messagingHubConnectedAs(Object? identity) {
-    return 'Connected as $identity';
+    return 'Forbundet som $identity';
   }
 
   @override
   String messagingHubManage(Object? platform) {
-    return 'Manage $platform';
+    return 'Administrer $platform';
   }
 
   @override
-  String get onboardingModelTitle => 'Connect an AI.';
+  String get onboardingModelTitle => 'Tilslut en AI.';
 
   @override
   String get onboardingModelNeededDescription =>
-      'NeoAgent needs a model to think with. This is the only thing it can\'t do without.';
+      'NeoAgent har brug for en model at tænke med. Det er det eneste, den ikke kan undvære.';
 
   @override
   String get onboardingModelReady =>
-      'Connected. NeoAgent picks the best model for each task.';
+      'Tilsluttet. NeoAgent vælger den bedste model til hver opgave.';
 
   @override
-  String get onboardingModelChoose => 'Choose a specific model';
+  String get onboardingModelChoose => 'Vælg en bestemt model';
 
   @override
-  String get onboardingModelUseKey => 'Use an API key instead';
+  String get onboardingModelUseKey => 'Brug en API-nøgle i stedet';
 
   @override
-  String get onboardingComputerPermissions => 'What it may do on this computer';
+  String get onboardingComputerPermissions => 'Hvad den må på denne computer';
 
   @override
-  String get onboardingAlmostTitle => 'Almost there.';
+  String get onboardingAlmostTitle => 'Næsten færdig.';
 
   @override
   String get onboardingAlmostDescription =>
-      'NeoAgent can\'t answer until it has an AI model. You can add one any time under Settings › Models.';
+      'NeoAgent kan ikke svare, før den har en AI-model. Du kan tilføje en når som helst under Indstillinger › Modeller.';
 
   @override
-  String get onboardingRecapModel => 'AI model ready';
+  String get onboardingRecapModel => 'AI-model klar';
 
   @override
-  String get onboardingRecapNoModel => 'No AI model yet';
+  String get onboardingRecapNoModel => 'Ingen AI-model endnu';
 
   @override
   String get onboardingRecapNoMessaging =>
-      'No chat app yet. Add one later under Settings › Platforms.';
+      'Ingen chat-app endnu. Tilføj en senere under Indstillinger › Platforme.';
 
   @override
   String onboardingModelSignInHint(Object? provider) {
-    return 'Sign in and approve NeoAgent. No key to copy, ready in seconds.';
+    return 'Log ind med $provider, og godkend NeoAgent. Ingen nøgle at kopiere, klar på få sekunder.';
   }
 
   @override
   String onboardingRecapMessaging(Object? apps) {
-    return 'Reachable on $apps';
+    return 'Kan nås på $apps';
   }
 
   @override
   String onboardingRecapRoutines(Object? count) {
-    return 'Routines running: $count';
+    return 'Kørende rutiner: $count';
   }
 
   @override
-  String get agentNameRequired => 'Enter a name for this agent.';
+  String get agentNameRequired => 'Angiv et navn til denne agent.';
 
   @override
-  String get agentIdentifier => 'Agent identifier';
+  String get agentIdentifier => 'Agentidentifikator';
 
   @override
   String get agentIdentifierHint =>
-      'Used to address this agent. Suggested from the name; you can edit it.';
+      'Bruges til at henvende sig til denne agent. Foreslås ud fra navnet; du kan redigere det.';
 
   @override
-  String get uxAdvancedSettings => 'Advanced settings';
+  String get uxAdvancedSettings => 'Avancerede indstillinger';
 
   @override
-  String get uxSelected => 'Selected';
+  String get uxSelected => 'Valgt';
 
   @override
   String uxFieldRequired(String field) {
-    return 'Enter $field.';
+    return 'Angiv $field.';
   }
 
   @override
-  String get uxTaskInstructions => 'What should the agent do?';
+  String get uxTaskInstructions => 'Hvad skal agenten gøre?';
 
   @override
   String get uxTaskEnabledHint =>
-      'When enabled, this routine runs when its trigger fires. Switch off to save it without running automatically.';
+      'Når den er slået til, kører denne rutine, når dens udløser aktiveres. Slå fra for at gemme den uden at køre automatisk.';
 
   @override
   String get uxSettingsSaveHint =>
-      'Changes save automatically unless a Save button is shown.';
+      'Ændringer gemmes automatisk, medmindre der vises en Gem-knap.';
 
   @override
   String get uxSettingsSaveFailed =>
-      'A change could not be saved. Check the error below.';
+      'En ændring kunne ikke gemmes. Se fejlen nedenfor.';
 
   @override
-  String get uxAdminUsers => 'Users';
+  String get uxAdminUsers => 'Brugere';
 
   @override
-  String get uxAdminConfiguration => 'Configuration';
+  String get uxAdminConfiguration => 'Konfiguration';
 
   @override
-  String get uxAdminAnalytics => 'Analytics';
+  String get uxAdminAnalytics => 'Analyser';
 
   @override
   String get uxMemoryEmptyHint =>
-      'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
+      'Ingen minder endnu. Bed denne agent om at huske noget i chatten, eller tilføj et minde her. Minder tilhører den valgte agent.';
 
   @override
-  String get uxMemoryFacts => 'Facts';
+  String get uxMemoryFacts => 'Fakta';
 
   @override
-  String get uxMemoryEntities => 'Entities';
+  String get uxMemoryEntities => 'Enheder';
 
   @override
-  String get uxMemoryReflections => 'Reflections';
+  String get uxMemoryReflections => 'Refleksioner';
 
   @override
-  String get uxMemoryDocuments => 'Documents';
+  String get uxMemoryDocuments => 'Dokumenter';
 
   @override
-  String get uxOpenChat => 'Open chat';
+  String get uxOpenChat => 'Åbn chat';
 
   @override
   String get uxModelSkipHint =>
-      'You can explore first, but chat and routines need a model before they can run.';
+      'Du kan udforske først, men chat og rutiner kræver en model, før de kan køre.';
 
   @override
-  String get taskDeliverySharedTitle => 'Shared accounts only reach you';
+  String get taskDeliverySharedTitle => 'Delte konti når kun dig';
 
   @override
   String taskDeliverySharedDetail(Object? platforms) {
-    return '$platforms uses this server\'s shared account, so results can only go to your own chat there.';
+    return '$platforms bruger denne servers delte konto, så resultater kan kun sendes til din egen chat dér.';
   }
 
   @override
   String get adminUpdatesHint =>
-      'NeoAgent updates itself from GitHub. Your chats, settings and accounts are kept.';
+      'NeoAgent opdaterer sig selv fra GitHub. Dine chats, indstillinger og konti bevares.';
 
   @override
   String get adminUpdateChannelHint =>
-      'Stable follows main. Beta gets new features first.';
+      'Stabil følger main. Beta får nye funktioner først.';
 
   @override
-  String get adminUpdateCheckNow => 'Check now';
+  String get adminUpdateCheckNow => 'Tjek nu';
 
   @override
-  String get adminUpdateNeverChecked => 'Not checked yet';
+  String get adminUpdateNeverChecked => 'Ikke tjekket endnu';
 
   @override
   String adminUpdateCheckedAgo(String time) {
-    return 'Checked $time';
+    return 'Tjekket $time';
   }
 
   @override
-  String get adminUpdateUpToDate => 'You have the latest version';
+  String get adminUpdateUpToDate => 'Du har den nyeste version';
 
   @override
   String get adminUpdateCheckFailed =>
-      'Couldn\'t reach GitHub. Showing the last result.';
+      'Kunne ikke få fat i GitHub. Viser det seneste resultat.';
 
   @override
   String get adminUpdateContainerHint =>
-      'NeoAgent runs from a container image. Update the image instead of the code inside it, from the Docker host in the folder with your Compose file. The data volume is kept.';
+      'NeoAgent kører fra et containerbillede. Opdater billedet i stedet for koden i det, fra Docker-værten i mappen med din Compose-fil. Datavolumenet bevares.';
 
   @override
   String get adminUpdateManagedHint =>
-      'This is a managed deployment. Updates are handled by whoever runs it.';
+      'Dette er en administreret installation. Opdateringer håndteres af dem, der driver den.';
 
   @override
   String get adminUpdateNotGitHint =>
-      'This install did not come from Git, so it cannot update itself. Run neoagent update in a terminal.';
+      'Denne installation kom ikke fra Git og kan derfor ikke opdatere sig selv. Kør neoagent update i en terminal.';
 
   @override
-  String get adminUpdateDetails => 'Details of the last update';
+  String get adminUpdateDetails => 'Detaljer om den seneste opdatering';
 
   @override
   String adminUpdateReadyTitle(String version) {
-    return 'Version $version is ready';
+    return 'Version $version er klar';
   }
 
   @override
   String adminUpdateReadySubtitle(String current, String channel) {
-    return 'You have $current · $channel channel';
+    return 'Du har $current · kanalen $channel';
   }
 
   @override
-  String get adminUpdateWhatsNew => 'What\'s new';
+  String get adminUpdateWhatsNew => 'Nyheder';
 
   @override
   String adminUpdateConfirmTitle(String version) {
-    return 'Update to $version?';
+    return 'Opdater til $version?';
   }
 
   @override
   String get adminUpdateConfirmMessage =>
-      'NeoAgent saves a backup, installs the new version and restarts. This takes a few minutes. If anything fails, it goes back to the current version.';
+      'NeoAgent gemmer en sikkerhedskopi, installerer den nye version og genstarter. Det tager et par minutter. Hvis noget fejler, vender den tilbage til den nuværende version.';
 
   @override
-  String get adminUpdatingTitle => 'Updating NeoAgent';
+  String get adminUpdatingTitle => 'Opdaterer NeoAgent';
 
   @override
   String adminUpdatingToTitle(String version) {
-    return 'Updating to $version';
+    return 'Opdaterer til $version';
   }
 
   @override
-  String get adminUpdateReconnecting => 'Restarting NeoAgent…';
+  String get adminUpdateReconnecting => 'Genstarter NeoAgent…';
 
   @override
   String get adminUpdateHandsOff =>
-      'Nothing to do here. This page reconnects by itself when NeoAgent is back.';
+      'Du skal ikke gøre noget her. Siden forbinder automatisk igen, når NeoAgent er tilbage.';
 
   @override
   String adminUpdateDoneTitle(String version) {
-    return 'Updated to $version';
+    return 'Opdateret til $version';
   }
 
   @override
   String get adminUpdateDoneReloading =>
-      'Reloading the app to load the new version…';
+      'Genindlæser appen for at indlæse den nye version…';
 
   @override
-  String get adminUpdateReload => 'Reload';
+  String get adminUpdateReload => 'Genindlæs';
 
   @override
-  String get adminUpdateFailedTitle => 'The update did not finish';
+  String get adminUpdateFailedTitle => 'Opdateringen blev ikke gennemført';
 
   @override
-  String get technicalDetails => 'Technical details';
+  String get technicalDetails => 'Tekniske detaljer';
 
   @override
   String get approvalReview => 'Gennemse';
@@ -12325,199 +12325,199 @@ class AppL10nDa extends AppL10n {
       'Jeg har nået min forbrugsgrænse og kan ikke svare lige nu.';
 
   @override
-  String get tailscaleServiceAccess => 'Service access';
+  String get tailscaleServiceAccess => 'Servicetilgang';
 
   @override
   String get tailscaleServiceAccessHelp =>
-      'Only listed service operations are allowed. Paths include the exact query string. All HTTP calls require Read/Write access, including GET. Your cloud computer rejects incoming Tailscale connections.';
+      'Kun de anførte serviceoperationer er tilladt. Stier inkluderer den præcise forespørgselsstreng. Alle HTTP-kald kræver læse-/skriveadgang, også GET. Din cloudcomputer afviser indgående Tailscale-forbindelser.';
 
   @override
   String get tailscaleServiceValidation =>
-      'Select a peer, a port from 1 to 65535, an exact path starting with /, and at least one method.';
+      'Vælg en peer, en port fra 1 til 65535, en præcis sti, der starter med /, og mindst én metode.';
 
   @override
   String get tailscalePeer => 'Peer';
 
   @override
-  String get tailscaleExactPath => 'Exact path and query string';
+  String get tailscaleExactPath => 'Præcis sti og forespørgselsstreng';
 
   @override
   String get tailscaleSignInBrowser =>
-      'Sign in to Tailscale in your browser, then return here. Your account connects automatically after you approve it. If the sign-in page didn’t open, your browser may have blocked the popup. Click “Open Tailscale sign-in” below to continue.';
+      'Log ind på Tailscale i din browser, og vend derefter tilbage hertil. Din konto forbindes automatisk, når du har godkendt den. Hvis loginsiden ikke åbnede, kan din browser have blokeret pop op-vinduet. Klik på \"Åbn Tailscale-login\" nedenfor for at fortsætte.';
 
   @override
-  String get tailscaleOpenSignIn => 'Open Tailscale sign-in';
+  String get tailscaleOpenSignIn => 'Åbn Tailscale-login';
 
   @override
   String get agentsPageIntro =>
-      'Each agent is a lasting specialist with its own chat and memory. They pass work to each other in the background, and you stay in charge.';
+      'Hver agent er en varig specialist med sin egen chat og hukommelse. De giver arbejde videre til hinanden i baggrunden, og du bestemmer.';
 
   @override
-  String get agentsResponsibleFor => 'Responsible for';
+  String get agentsResponsibleFor => 'Ansvarlig for';
 
   @override
   String agentsSetUpBy(Object? name) {
-    return 'Set up by $name';
+    return 'Sat op af $name';
   }
 
   @override
   String agentsSetUpByWithReason(Object? name, Object? reason) {
-    return 'Set up by $name: $reason';
+    return 'Sat op af $name: $reason';
   }
 
   @override
   String get agentsChat => 'Chat';
 
   @override
-  String get agentsCreationTitle => 'New agents';
+  String get agentsCreationTitle => 'Nye agenter';
 
   @override
-  String get agentsCreationLabel =>
-      'When an agent wants to set up another agent';
+  String get agentsCreationLabel => 'Når en agent vil sætte en anden agent op';
 
   @override
-  String get agentsCreationNever => 'Never';
+  String get agentsCreationNever => 'Aldrig';
 
   @override
-  String get agentsCreationAsk => 'Ask me';
+  String get agentsCreationAsk => 'Spørg mig';
 
   @override
-  String get agentsCreationAllow => 'Allow';
+  String get agentsCreationAllow => 'Tillad';
 
   @override
-  String get agentsCreationNeverHint => 'Only you add agents.';
+  String get agentsCreationNeverHint => 'Kun du tilføjer agenter.';
 
   @override
   String get agentsCreationAskHint =>
-      'You approve each new agent first. Recommended.';
+      'Du godkender hver ny agent først. Anbefalet.';
 
   @override
   String get agentsCreationAllowHint =>
-      'Agents may set up a specialist when a lasting job needs one. You can change or archive it any time.';
+      'Agenter må sætte en specialist op, når et varigt job kræver det. Du kan ændre eller arkivere den når som helst.';
 
   @override
-  String get agentsCreationCategory => 'Set up new agents';
+  String get agentsCreationCategory => 'Sæt nye agenter op';
 
   @override
   String get agentsCreationCategoryHint =>
-      'An agent creates another lasting agent on your account.';
+      'En agent opretter en anden varig agent på din konto.';
 
   @override
-  String get agentTasksTitle => 'Work between agents';
+  String get agentTasksTitle => 'Arbejde mellem agenter';
 
   @override
   String get agentTasksDescription =>
-      'What your agents handed to each other, open work first.';
+      'Hvad dine agenter har givet videre til hinanden, åbent arbejde først.';
 
   @override
-  String get agentTasksEmpty => 'Nothing handed over yet';
+  String get agentTasksEmpty => 'Intet givet videre endnu';
 
   @override
   String get agentTasksEmptyHint =>
-      'When an agent passes work to a specialist, it shows up here.';
+      'Når en agent giver arbejde videre til en specialist, vises det her.';
 
   @override
   String agentTaskAsked(Object? requester, Object? owner) {
-    return '$requester asked $owner';
+    return '$requester bad $owner';
   }
 
   @override
   String agentTaskHandedOver(Object? requester, Object? owner) {
-    return '$requester handed over to $owner';
+    return '$requester gav videre til $owner';
   }
 
   @override
-  String get agentTaskQueued => 'Queued';
+  String get agentTaskQueued => 'I kø';
 
   @override
-  String get agentTaskWorking => 'Working';
+  String get agentTaskWorking => 'Arbejder';
 
   @override
-  String get agentTaskWaiting => 'Waiting';
+  String get agentTaskWaiting => 'Venter';
 
   @override
-  String get agentTaskNeedsAnswer => 'Needs an answer';
+  String get agentTaskNeedsAnswer => 'Skal have et svar';
 
   @override
-  String get agentTaskDone => 'Done';
+  String get agentTaskDone => 'Færdig';
 
   @override
-  String get agentTaskFailed => 'Failed';
+  String get agentTaskFailed => 'Mislykkedes';
 
   @override
-  String get agentTaskCancelled => 'Stopped';
+  String get agentTaskCancelled => 'Stoppet';
 
   @override
   String get agentTaskStop => 'Stop';
 
   @override
-  String get agentTaskShowResult => 'Show result';
+  String get agentTaskShowResult => 'Vis resultat';
 
   @override
-  String get agentTaskHideResult => 'Hide result';
+  String get agentTaskHideResult => 'Skjul resultat';
 
   @override
   String agentTaskFrom(Object? name) {
-    return 'Task from $name';
+    return 'Opgave fra $name';
   }
 
   @override
   String agentTaskTakenOverFrom(Object? name) {
-    return 'Taken over from $name';
+    return 'Overtaget fra $name';
   }
 
   @override
-  String get agentsPermissionsTitle => 'What this agent may do';
+  String get agentsPermissionsTitle => 'Hvad denne agent må';
 
   @override
   String get agentsPermissionsHint =>
-      'Only ever stricter than your account\'s tool permissions.';
+      'Altid kun strengere end din kontos værktøjstilladelser.';
 
   @override
-  String get agentsPermissionAsAccount => 'As account';
+  String get agentsPermissionAsAccount => 'Som kontoen';
 
   @override
-  String get agentsPermissionAskFirst => 'Ask first';
+  String get agentsPermissionAskFirst => 'Spørg først';
 
   @override
-  String get agentsPermissionNotAllowed => 'Not allowed';
+  String get agentsPermissionNotAllowed => 'Ikke tilladt';
 
   @override
   String agentsNotAllowedList(Object? list) {
-    return 'Not allowed: $list';
+    return 'Ikke tilladt: $list';
   }
 
   @override
   String agentsAsksFirstList(Object? list) {
-    return 'Asks first: $list';
+    return 'Spørger først: $list';
   }
 
   @override
-  String get agentsWorkingWithOthers => 'Working with other agents';
+  String get agentsWorkingWithOthers => 'Samarbejde med andre agenter';
 
   @override
-  String get agentsCanHandOff => 'Can pass work to other agents';
+  String get agentsCanHandOff => 'Kan give arbejde videre til andre agenter';
 
   @override
   String get agentsCanHandOffHint =>
-      'It decides for itself when another agent is the better fit.';
+      'Den afgør selv, hvornår en anden agent passer bedre.';
 
   @override
-  String get agentsOnlyTheseAgents => 'Only to the agents I pick';
+  String get agentsOnlyTheseAgents => 'Kun til de agenter, jeg vælger';
 
   @override
-  String get agentsCanTakeWork => 'Other agents can give it work';
+  String get agentsCanTakeWork => 'Andre agenter kan give den arbejde';
 
   @override
-  String get agentsCanTakeWorkHint => 'Turn off to keep this agent to itself.';
+  String get agentsCanTakeWorkHint =>
+      'Slå fra for at holde denne agent for sig selv.';
 
   @override
   String get agentsResponsibilityHint =>
-      'What this agent takes care of. Other agents use it to decide what to give it.';
+      'Hvad denne agent tager sig af. Andre agenter bruger det til at afgøre, hvad de skal give den.';
 
   @override
   String get agentsDescriptionHint =>
-      'Optional. One line on what it is good at.';
+      'Valgfrit. Én linje om, hvad den er god til.';
 
   @override
   String get skillsInstalled => 'Installeret';
@@ -12671,28 +12671,28 @@ class AppL10nDa extends AppL10n {
       'En administrator har givet dig adgang til denne model. Den er slået fra for alle andre.';
 
   @override
-  String get sharedWebPages => 'Shared web pages';
+  String get sharedWebPages => 'Delte websider';
 
   @override
   String get sharedWebPagesDescription =>
-      'Web apps the agent runs on its computer, published at a public link on this server. Anyone with the link can open them while the computer and the app run. Visitors see a note that a user, not NeoAgent, made the page.';
+      'Webapps, som agenten kører på sin computer, udgivet på et offentligt link på denne server. Alle med linket kan åbne dem, mens computeren og appen kører. Besøgende ser en note om, at en bruger, ikke NeoAgent, har lavet siden.';
 
   @override
-  String get allowWebPageSharing => 'Let the agent share web pages';
+  String get allowWebPageSharing => 'Lad agenten dele websider';
 
   @override
   String get allowWebPageSharingDescription =>
-      'When this is off, the agent cannot share pages and every shared link stops working. Sharing asks for your approval unless your security settings allow it.';
+      'Når dette er slået fra, kan agenten ikke dele sider, og alle delte links holder op med at virke. Deling beder om din godkendelse, medmindre dine sikkerhedsindstillinger tillader det.';
 
   @override
-  String get noSharedWebPages => 'Nothing is shared right now.';
+  String get noSharedWebPages => 'Intet deles lige nu.';
 
   @override
-  String get stopSharing => 'Stop sharing';
+  String get stopSharing => 'Stop deling';
 
   @override
   String sharedWebPageStopped(String name) {
-    return 'Stopped sharing $name';
+    return 'Delingen af $name er stoppet';
   }
 
   @override
@@ -12702,18 +12702,18 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get sharedWebPagesOffline =>
-      'Your computer is off, so shared links show an offline page until it runs again.';
+      'Din computer er slukket, så delte links viser en offlineside, indtil den kører igen.';
 
   @override
   String get sharedWebPagesUnsupported =>
-      'This server runs tools directly on its own machine, so there is no computer to share pages from.';
+      'Denne server kører værktøjer direkte på sin egen maskine, så der er ingen computer at dele sider fra.';
 
   @override
-  String get adminWebSharing => 'Let agents share web pages';
+  String get adminWebSharing => 'Lad agenter dele websider';
 
   @override
   String get adminWebSharingDescription =>
-      'Agents can publish web apps from their computers at a public link on this server. When this is off, nobody sees the option, the tool is gone and every shared link stops working. Applies right away.';
+      'Agenter kan udgive webapps fra deres computere på et offentligt link på denne server. Når dette er slået fra, kan ingen se muligheden, værktøjet er væk, og alle delte links holder op med at virke. Gælder med det samme.';
 
   @override
   String get pairPhone => 'Par en telefon';
@@ -12837,178 +12837,178 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get accountExportDescription =>
-      'Download a copy of your account data as a JSON file.';
+      'Download en kopi af dine kontodata som en JSON-fil.';
 
   @override
-  String get accountExportSaved => 'Your data export was saved.';
+  String get accountExportSaved => 'Din dataeksport blev gemt.';
 
   @override
   String get accountDeleteAdminBlocked =>
-      'Admin accounts can’t delete themselves. The server operator removes admin first with `neoagent admin revoke <username>`.';
+      'Administratorkonti kan ikke slette sig selv. Serverens driftsansvarlige fjerner først administratoren med `neoagent admin revoke <username>`.';
 
   @override
   String accountTypeToConfirm(String arg1) {
-    return 'Type $arg1 to confirm';
+    return 'Skriv $arg1 for at bekræfte';
   }
 
   @override
-  String get adminEmailSendWith => 'Send with';
+  String get adminEmailSendWith => 'Send med';
 
   @override
-  String get adminEmailSendWithSmtp => 'SMTP server (below)';
+  String get adminEmailSendWithSmtp => 'SMTP-server (nedenfor)';
 
   @override
   String get adminEmailSendWithMailboxHelper =>
-      'Account email is sent from this NeoRouter mailbox, so no SMTP server is needed.';
+      'Konto-e-mail sendes fra denne NeoRouter-postkasse, så der er ikke brug for en SMTP-server.';
 
   @override
   String get adminEmailNeoRouterMailboxHint =>
-      'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.';
+      'For at bruge en NeoRouter-postkasse skal du i NeoRouter under API-nøgler → E-mailadgang tillade, at denne app sender fra den.';
 
   @override
-  String get adminProvidersModels => 'AI models';
+  String get adminProvidersModels => 'AI-modeller';
 
   @override
-  String get adminProvidersFeatures => 'Features';
+  String get adminProvidersFeatures => 'Funktioner';
 
   @override
-  String get adminProvidersAdvanced => 'Address overrides';
+  String get adminProvidersAdvanced => 'Adressetilsidesættelser';
 
   @override
   String get adminModelSetupDone =>
-      'An AI model works now, so NeoAgent can answer again.';
+      'En AI-model virker nu, så NeoAgent kan svare igen.';
 
   @override
-  String get adminModelSetupBackToChat => 'Back to chat';
+  String get adminModelSetupBackToChat => 'Tilbage til chat';
 
   @override
   String get adminModelSetupNoProvider =>
-      'Nobody on this server can chat yet: no AI provider is connected. Add a key for one below and every account can use it right away.';
+      'Ingen på denne server kan chatte endnu: ingen AI-udbyder er tilsluttet. Tilføj en nøgle til en nedenfor, så kan alle konti bruge den med det samme.';
 
   @override
   String get adminModelSetupNoModel =>
-      'A provider is connected, but no chat model works right now. Check which models are switched on.';
+      'En udbyder er tilsluttet, men ingen chatmodel virker lige nu. Tjek, hvilke modeller der er slået til.';
 
   @override
-  String get adminModelSetupOpenModels => 'Open Models';
+  String get adminModelSetupOpenModels => 'Åbn Modeller';
 
   @override
   String get noAiModelChatBodyAdmin =>
-      'NeoAgent needs an AI model to answer. Connect a provider for everyone on this server, or add a key just for your account.';
+      'NeoAgent har brug for en AI-model for at svare. Tilslut en udbyder til alle på denne server, eller tilføj en nøgle kun til din konto.';
 
   @override
-  String get noAiModelSetUpForEveryone => 'Set up for everyone';
+  String get noAiModelSetUpForEveryone => 'Sæt op til alle';
 
   @override
-  String get noAiModelJustForMe => 'Just for me';
+  String get noAiModelJustForMe => 'Kun til mig';
 
   @override
-  String get onboardingEyebrowServer => 'Your server';
+  String get onboardingEyebrowServer => 'Din server';
 
   @override
-  String get onboardingServerTitle => 'Connect an AI for everyone.';
+  String get onboardingServerTitle => 'Tilslut en AI til alle.';
 
   @override
   String get onboardingServerDescription =>
-      'You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.';
+      'Du driver denne server. Tilføj én AI-udbyder, så kan alle konti på den chatte med det samme uden en egen nøgle.';
 
   @override
   String onboardingServerKeyNoModels(String providers) {
-    return 'A key for $providers is saved, but no model works with it yet. Check the key or try another provider.';
+    return 'En nøgle til $providers er gemt, men ingen model virker med den endnu. Tjek nøglen, eller prøv en anden udbyder.';
   }
 
   @override
-  String get onboardingServerMoreProviders => 'More providers';
+  String get onboardingServerMoreProviders => 'Flere udbydere';
 
   @override
-  String get onboardingServerJustForMe => 'Only for my account';
+  String get onboardingServerJustForMe => 'Kun til min konto';
 
   @override
   String get onboardingServerJustForMeHint =>
-      'Sign in or use your own key. Other accounts won\'t use it.';
+      'Log ind, eller brug din egen nøgle. Andre konti bruger den ikke.';
 
   @override
   String get onboardingServerLaterHint =>
-      'You can add more providers, choose which models people may use and set limits any time under Admin.';
+      'Du kan når som helst tilføje flere udbydere, vælge hvilke modeller folk må bruge og sætte grænser under Admin.';
 
   @override
-  String get onboardingServerNeedsKey => 'API key';
+  String get onboardingServerNeedsKey => 'API-nøgle';
 
   @override
-  String get onboardingServerNeedsAddress => 'Server address';
+  String get onboardingServerNeedsAddress => 'Serveradresse';
 
   @override
-  String get replaceKey => 'Replace';
+  String get replaceKey => 'Udskift';
 
   @override
   String get onboardingModelNoSharedHint =>
-      'No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.';
+      'Ingen AI deles på denne server endnu. Tilslut din egen nedenfor, eller bed din administrator sætte en op til alle.';
 
   @override
   String get onboardingAlmostDescriptionAdmin =>
-      'NeoAgent can\'t answer until this server has an AI provider. Admin › Providers opens next so you can add one.';
+      'NeoAgent kan ikke svare, før denne server har en AI-udbyder. Admin › Udbydere åbnes næste, så du kan tilføje en.';
 
   @override
-  String get onboardingOpenProviders => 'Set up providers';
+  String get onboardingOpenProviders => 'Sæt udbydere op';
 
   @override
-  String get catalogCategoryEngineering => 'Engineering';
+  String get catalogCategoryEngineering => 'Udvikling';
 
   @override
-  String get catalogCategoryProductivity => 'Productivity';
+  String get catalogCategoryProductivity => 'Produktivitet';
 
   @override
   String get catalogCategoryDesign => 'Design';
 
   @override
-  String get catalogCategoryFinance => 'Finance';
+  String get catalogCategoryFinance => 'Økonomi';
 
   @override
-  String get catalogCategoryGrowth => 'Growth';
+  String get catalogCategoryGrowth => 'Vækst';
 
   @override
   String get catalogCategoryData => 'Data';
 
   @override
-  String get catalogCategoryAutomation => 'Automation';
+  String get catalogCategoryAutomation => 'Automatisering';
 
   @override
-  String get catalogCategoryTools => 'Tools';
+  String get catalogCategoryTools => 'Værktøjer';
 
   @override
   String get catalogCategoryWeb => 'Web';
 
   @override
-  String get catalogCategoryModels => 'Models';
+  String get catalogCategoryModels => 'Modeller';
 
   @override
   String get mcpApps => 'Apps';
 
   @override
-  String get mcpSuggested => 'Suggested for you';
+  String get mcpSuggested => 'Foreslået til dig';
 
   @override
-  String get mcpNotConnected => 'Not connected';
+  String get mcpNotConnected => 'Ikke forbundet';
 
   @override
   String get mcpNoServersYet =>
-      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+      'Ingen servere endnu. Forbind en app nedenfor, eller indsæt en servers URL eller konfiguration.';
 
   @override
-  String get mcpNoAppsMatch => 'No apps match.';
+  String get mcpNoAppsMatch => 'Ingen apps matcher.';
 
   @override
-  String get mcpAuthSignIn => 'Sign in';
+  String get mcpAuthSignIn => 'Log ind';
 
   @override
-  String get mcpAuthToken => 'API token';
+  String get mcpAuthToken => 'API-token';
 
   @override
-  String get mcpAuthOpen => 'No sign-in';
+  String get mcpAuthOpen => 'Ingen login';
 
   @override
   String mcpAppConnected(String name) {
-    return '$name is connected';
+    return '$name er forbundet';
   }
 
   @override
@@ -13016,79 +13016,79 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count servers connected',
-      one: '1 server connected',
+      other: '$count servere forbundet',
+      one: '1 server forbundet',
     );
     return '$_temp0';
   }
 
   @override
   String mcpConnectApp(String name) {
-    return 'Connect $name';
+    return 'Forbind $name';
   }
 
   @override
   String get mcpTokenHint =>
-      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+      'Indsæt API-tokenet fra denne apps indstillinger. Det gemmes krypteret på din server.';
 
   @override
-  String get mcpWhereToGetToken => 'Where to get it';
+  String get mcpWhereToGetToken => 'Hvor du får det';
 
   @override
-  String get mcpConnectCustom => 'Connect custom MCP';
+  String get mcpConnectCustom => 'Forbind tilpasset MCP';
 
   @override
   String get mcpPasteSubtitle =>
-      'Paste a server URL, an mcp.json, or a claude mcp add command';
+      'Indsæt en server-URL, en mcp.json eller en claude mcp add-kommando';
 
   @override
   String get mcpPasteHint => 'https://mcp.example.com/mcp';
 
   @override
-  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+  String get mcpPasteNothingFound => 'Ingen MCP-server fundet i denne tekst.';
 
   @override
   String get mcpPasteTokenMissing =>
-      'The snippet leaves the token out. Paste it here.';
+      'Uddraget udelader tokenet. Indsæt det her.';
 
   @override
   String mcpConnectCount(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Connect $count',
-      one: 'Connect',
+      other: 'Forbind $count',
+      one: 'Forbind',
     );
     return '$_temp0';
   }
 
   @override
-  String get mcpSetUpManually => 'Set up manually';
+  String get mcpSetUpManually => 'Sæt op manuelt';
 
   @override
   String get mcpSkippedLocalProcess =>
-      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+      'Kører et program på computeren. NeoAgent forbinder kun til eksterne servere.';
 
   @override
-  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+  String get mcpSkippedInvalidUrl => 'Ikke en gyldig https-adresse.';
 
   @override
-  String get mcpToolsTitle => 'Tools';
+  String get mcpToolsTitle => 'Værktøjer';
 
   @override
   String get mcpToolsWhenRunning =>
-      'Start the server to choose which of its tools the agent may use.';
+      'Start serveren for at vælge, hvilke af dens værktøjer agenten må bruge.';
 
   @override
   String mcpToolsOnCount(int on, int total) {
-    return '$on of $total on';
+    return '$on af $total slået til';
   }
 
   @override
-  String get mcpToolsAllOn => 'Turn all on';
+  String get mcpToolsAllOn => 'Slå alle til';
 
   @override
-  String get mcpToolsAllOff => 'Turn all off';
+  String get mcpToolsAllOff => 'Slå alle fra';
 
   @override
   String get mcpTransport => 'Transport';
@@ -13100,48 +13100,48 @@ class AppL10nDa extends AppL10n {
   String get mcpTransportSse => 'SSE';
 
   @override
-  String get hubDiscoverTitle => 'Skill packs & plugins';
+  String get hubDiscoverTitle => 'Færdighedspakker og plugins';
 
   @override
-  String get hubNoMatches => 'No packages match.';
+  String get hubNoMatches => 'Ingen pakker matcher.';
 
   @override
-  String get hubKind => 'Kind';
+  String get hubKind => 'Type';
 
   @override
   String get hubKindPlugins => 'Plugins';
 
   @override
-  String get hubKindSkillPacks => 'Skill packs';
+  String get hubKindSkillPacks => 'Færdighedspakker';
 
   @override
-  String get hubSort => 'Sort';
+  String get hubSort => 'Sortér';
 
   @override
-  String get hubSortStars => 'Most starred';
+  String get hubSortStars => 'Flest stjerner';
 
   @override
-  String get hubSortNewest => 'Newest';
+  String get hubSortNewest => 'Nyeste';
 
   @override
-  String get hubSortUpdated => 'Recently updated';
+  String get hubSortUpdated => 'Senest opdateret';
 
   @override
-  String get hubTierVerified => 'Verified';
+  String get hubTierVerified => 'Verificeret';
 
   @override
-  String get hubTierCommunity => 'Community';
+  String get hubTierCommunity => 'Fællesskab';
 
   @override
-  String get hubCheckForUpdates => 'Check for updates';
+  String get hubCheckForUpdates => 'Søg efter opdateringer';
 
   @override
   String hubUpdateAll(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Update $count',
-      one: 'Update 1',
+      other: 'Opdater $count',
+      one: 'Opdater 1',
     );
     return '$_temp0';
   }
@@ -13151,58 +13151,58 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       updated,
       locale: localeName,
-      other: '$updated packages updated',
-      one: '1 package updated',
-      zero: 'Nothing updated',
+      other: '$updated pakker opdateret',
+      one: '1 pakke opdateret',
+      zero: 'Intet opdateret',
     );
     String _temp1 = intl.Intl.pluralLogic(
       held,
       locale: localeName,
-      other: ' · $held held for review',
+      other: ' · $held tilbageholdt til gennemgang',
       zero: '',
     );
     return '$_temp0$_temp1';
   }
 
   @override
-  String get hubUpdateAvailable => 'Update';
+  String get hubUpdateAvailable => 'Opdater';
 
   @override
-  String get hubUpdateHeld => 'Update held';
+  String get hubUpdateHeld => 'Opdatering tilbageholdt';
 
   @override
   String get hubUpdateHeldBody =>
-      'This update was held because it looks riskier than the installed version.';
+      'Denne opdatering blev tilbageholdt, fordi den ser mere risikabel ud end den installerede version.';
 
   @override
-  String get hubUpdateNow => 'Update now';
+  String get hubUpdateNow => 'Opdater nu';
 
   @override
-  String get hubUpdateAnyway => 'Update anyway';
+  String get hubUpdateAnyway => 'Opdater alligevel';
 
   @override
-  String get hubReviewUpdate => 'Review update';
+  String get hubReviewUpdate => 'Gennemgå opdatering';
 
   @override
-  String get hubAutoUpdate => 'Update automatically';
+  String get hubAutoUpdate => 'Opdater automatisk';
 
   @override
-  String get hubViewSource => 'View source';
+  String get hubViewSource => 'Se kilde';
 
   @override
   String hubAddsServers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Adds $count MCP servers',
-      one: 'Adds 1 MCP server',
+      other: 'Tilføjer $count MCP-servere',
+      one: 'Tilføjer 1 MCP-server',
     );
     return '$_temp0';
   }
 
   @override
   String hubRemoveTitle(String name) {
-    return 'Remove $name?';
+    return 'Fjern $name?';
   }
 
   @override
@@ -13210,200 +13210,204 @@ class AppL10nDa extends AppL10n {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Its $count skills and MCP servers are removed.',
-      one: 'Its skill and MCP servers are removed.',
-      zero: 'Its MCP servers are removed too.',
+      other: 'Dens $count færdigheder og MCP-servere fjernes.',
+      one: 'Dens færdighed og MCP-servere fjernes.',
+      zero: 'Dens MCP-servere fjernes også.',
     );
     return '$_temp0';
   }
 
   @override
   String hubPackageUpdated(String name) {
-    return '$name is updated';
+    return '$name er opdateret';
   }
 
   @override
   String hubPackageCurrent(String name) {
-    return '$name is up to date';
+    return '$name er opdateret til den nyeste version';
   }
 
   @override
   String hubInstalled(String name) {
-    return '$name is installed';
+    return '$name er installeret';
   }
 
   @override
-  String get hubInstallFromLink => 'Install from link';
+  String get hubInstallFromLink => 'Installer fra link';
 
   @override
   String get hubInstallFromLinkSubtitle =>
-      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+      'En færdighedspakke eller et plugin på GitHub, GitLab, Codeberg eller skills.sh';
 
   @override
   String get hubInstallFromLinkHelp =>
-      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+      'Link til et repository eller en mappe i et. NeoAgent tjekker hver fil, før noget installeres.';
 
   @override
-  String get hubCheckPackage => 'Check';
+  String get hubCheckPackage => 'Tjek';
 
   @override
-  String get hubChecking => 'Checking package';
+  String get hubChecking => 'Tjekker pakke';
 
   @override
-  String get hubCheckingFiles => 'Downloading and checking every file…';
+  String get hubCheckingFiles => 'Henter og tjekker hver fil…';
 
   @override
-  String get hubInstallAnyway => 'Install anyway';
+  String get hubInstallAnyway => 'Installer alligevel';
 
   @override
   String hubReplaces(String name) {
-    return 'Replaces the installed $name.';
+    return 'Erstatter den installerede $name.';
   }
 
   @override
-  String get hubWhatItAdds => 'What it adds';
+  String get hubWhatItAdds => 'Hvad den tilføjer';
 
   @override
-  String get hubHasSettings => 'Has a settings panel';
+  String get hubHasSettings => 'Har et indstillingspanel';
 
   @override
-  String get hubContactsHosts => 'Talks to';
+  String get hubContactsHosts => 'Kommunikerer med';
 
   @override
   String hubFindings(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count fund',
+      one: '1 fund',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskNoneTitle => 'No issues found';
+  String get hubRiskNoneTitle => 'Ingen problemer fundet';
 
   @override
   String hubRiskNoneBody(int files) {
     String _temp0 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: 'Checked $files files.',
-      one: 'Checked 1 file.',
+      other: '$files filer tjekket.',
+      one: '1 fil tjekket.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskLowTitle => 'Minor notes';
+  String get hubRiskLowTitle => 'Små bemærkninger';
 
   @override
   String hubRiskLowBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count things worth knowing, nothing that looks harmful.',
-      one: '1 thing worth knowing, nothing that looks harmful.',
+      other:
+          '$count ting, det er værd at vide, men intet der ser skadeligt ud.',
+      one: '1 ting, det er værd at vide, men intet der ser skadeligt ud.',
     );
     return '$_temp0';
   }
 
   @override
-  String get hubRiskMediumTitle => 'Review before installing';
+  String get hubRiskMediumTitle => 'Gennemgå før installation';
 
   @override
   String hubRiskMediumBody(int count, int files) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings',
-      one: '1 finding',
+      other: '$count fund',
+      one: '1 fund',
     );
     String _temp1 = intl.Intl.pluralLogic(
       files,
       locale: localeName,
-      other: '$files files',
-      one: '1 file',
+      other: '$files filer',
+      one: '1 fil',
     );
-    return '$_temp0 in $_temp1. Read them before you continue.';
+    return '$_temp0 i $_temp1. Læs dem, før du fortsætter.';
   }
 
   @override
-  String get hubRiskHighTitle => 'This looks risky';
+  String get hubRiskHighTitle => 'Det ser risikabelt ud';
 
   @override
   String hubRiskHighBody(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count findings match',
-      one: '1 finding matches',
+      other: '$count fund svarer',
+      one: '1 fund svarer',
     );
-    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+    return '$_temp0 til det, skadelige pakker gør. Installer kun, hvis du stoler på kilden.';
   }
 
   @override
-  String get hubSettingsSubtitle => 'Plugin settings';
+  String get hubSettingsSubtitle => 'Plugin-indstillinger';
 
   @override
-  String get hubSettingsSaved => 'Settings saved';
+  String get hubSettingsSaved => 'Indstillinger gemt';
 
   @override
   String get hubSettingsUnavailable =>
-      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+      'Dette plugins indstillingspanel kan ikke vises i denne version af appen.';
 
   @override
   String get scanSecretFileAccess =>
-      'Reads secret files such as SSH keys or saved credentials';
+      'Læser hemmelige filer som SSH-nøgler eller gemte legitimationsoplysninger';
 
   @override
-  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+  String get scanRemoteCodeExecution => 'Henter kode og kører den';
 
   @override
-  String get scanReverseShell => 'Opens a shell another computer can control';
+  String get scanReverseShell =>
+      'Åbner en shell, som en anden computer kan styre';
 
   @override
-  String get scanObfuscatedCode => 'Hides what its code does';
+  String get scanObfuscatedCode => 'Skjuler, hvad dens kode gør';
 
   @override
-  String get scanDataExfiltration => 'Sends secrets or files to a server';
+  String get scanDataExfiltration =>
+      'Sender hemmeligheder eller filer til en server';
 
   @override
   String get scanSuspiciousEndpoint =>
-      'Talks to an address often used to collect data';
+      'Kommunikerer med en adresse, der ofte bruges til at indsamle data';
 
   @override
-  String get scanPersistence => 'Sets itself to start automatically';
+  String get scanPersistence => 'Sætter sig selv til at starte automatisk';
 
   @override
-  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+  String get scanDestructiveCommand =>
+      'Sletter eller overskriver filer i stor stil';
 
   @override
-  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+  String get scanPrivilegeEscalation => 'Beder om administratorrettigheder';
 
   @override
   String get scanPromptInjection =>
-      'Tells the agent to ignore its instructions or hide things';
+      'Fortæller agenten, at den skal ignorere sine instruktioner eller skjule ting';
 
   @override
-  String get scanEmbeddedCredential => 'Contains a password or key';
+  String get scanEmbeddedCredential => 'Indeholder en adgangskode eller nøgle';
 
   @override
-  String get scanEncodedBlob => 'Contains a large encoded blob';
+  String get scanEncodedBlob => 'Indeholder en stor kodet blob';
 
   @override
-  String get scanBinaryExecutable => 'Ships a compiled program';
+  String get scanBinaryExecutable => 'Leverer et kompileret program';
 
   @override
   String get scanUnsafeCommandTemplate =>
-      'Builds commands from unchecked input';
+      'Bygger kommandoer ud fra ukontrolleret input';
 
   @override
   String get scanUntrustedDependency =>
-      'Installs software from outside the usual registries';
+      'Installerer software uden for de sædvanlige registre';
 
   @override
-  String get scanPathEscape => 'Points outside its own folder';
+  String get scanPathEscape => 'Peger uden for sin egen mappe';
 
   @override
   String get emailChannelSubtitle =>
@@ -13695,4 +13699,471 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get savedLoginsEmpty => 'Ingen gemte logins endnu.';
+
+  @override
+  String get runsResumeLiveUpdates => 'Genoptag liveopdateringer';
+
+  @override
+  String get runHealth => 'Kørselstilstand';
+
+  @override
+  String get runsTabTimeline => 'Tidslinje';
+
+  @override
+  String get runsTabResponse => 'Svar';
+
+  @override
+  String get runsTabTelemetry => 'Telemetri';
+
+  @override
+  String get runStatDuration => 'Varighed';
+
+  @override
+  String get runStatTokens => 'Tokens';
+
+  @override
+  String get runStatSteps => 'Trin';
+
+  @override
+  String get runStatTrigger => 'Udløser';
+
+  @override
+  String get runStatStarted => 'Startet';
+
+  @override
+  String get runStatFirstAction => 'Første handling';
+
+  @override
+  String get runStatTurns => 'Omgange';
+
+  @override
+  String runStatToolsSuppressed(String arg1, String arg2) {
+    return '$arg1 / $arg2 undertrykt';
+  }
+
+  @override
+  String get runStatInOut => 'Ind / ud';
+
+  @override
+  String get runStatDelivery => 'Levering';
+
+  @override
+  String runStatDeliveryDuplicates(String arg1, String arg2) {
+    return '$arg1 / $arg2 dublet stoppet';
+  }
+
+  @override
+  String get runStepKindVerify => 'Verificér';
+
+  @override
+  String get runStepKindNote => 'Note';
+
+  @override
+  String get runPromptsNotKept =>
+      'Prompts gemmes for mislykkede kørsler, et udsnit af de andre og enhver kørsel, du beder om. Denne blev ikke gemt.';
+
+  @override
+  String get runPromptsNextKept => 'Den næste kørsels prompts gemmes';
+
+  @override
+  String get runKeepNextPrompts => 'Gem den næste kørsels prompts';
+
+  @override
+  String get runNoTelemetry => 'Denne kørsel har endnu ingen telemetri.';
+
+  @override
+  String get runTraceContextBuild => 'Kontekstopbygning';
+
+  @override
+  String get runTraceMemoryRecall => 'Hukommelsesopslag';
+
+  @override
+  String runTraceRecallSkipped(String arg1) {
+    return 'sprunget over ($arg1)';
+  }
+
+  @override
+  String runTraceModelRequest(String arg1) {
+    return 'Modelforespørgsel #$arg1';
+  }
+
+  @override
+  String runTraceToolSuppressed(String arg1) {
+    return '$arg1 undertrykt';
+  }
+
+  @override
+  String runTraceToolDenied(String arg1) {
+    return '$arg1 afvist';
+  }
+
+  @override
+  String runTraceDeniedBy(String arg1) {
+    return 'af $arg1';
+  }
+
+  @override
+  String get runTraceReadOutsideContent =>
+      'kørslen havde læst eksternt indhold';
+
+  @override
+  String get runTraceRecoveryNote => 'Gendannelsesnote';
+
+  @override
+  String get runTraceContextCompacted => 'Kontekst komprimeret';
+
+  @override
+  String get runTraceWorkspaceCheckpoint => 'Kontrolpunkt for arbejdsområde';
+
+  @override
+  String get runTraceCheckpointDetail =>
+      'øjebliksbillede før den første ændring';
+
+  @override
+  String get runTraceWorkspaceRolledBack => 'Arbejdsområde rullet tilbage';
+
+  @override
+  String get runTraceRolledBackDetail => 'gendannet til kontrolpunktet';
+
+  @override
+  String runTraceDelivered(String arg1) {
+    return 'Leveret: $arg1';
+  }
+
+  @override
+  String runTraceDuplicateStopped(String arg1) {
+    return 'Dublet stoppet: $arg1';
+  }
+
+  @override
+  String runTraceDeliveryFailed(String arg1) {
+    return 'Levering mislykkedes: $arg1';
+  }
+
+  @override
+  String get runTraceMayHaveArrived =>
+      'er muligvis nået frem og sendes derfor ikke igen';
+
+  @override
+  String get runTraceNotDelivered => 'ikke leveret';
+
+  @override
+  String get runTraceToolSearch => 'Værktøjssøgning';
+
+  @override
+  String get runTraceToolsActivated => 'Værktøjer aktiveret';
+
+  @override
+  String get runTraceToolSelection => 'Værktøjsvalg';
+
+  @override
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3) {
+    return '$arg1 kendte · $arg2 relevante · $arg3 aktive';
+  }
+
+  @override
+  String runCallCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kald',
+      one: '1 kald',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get runDiagActionFailed => 'Den sidste handling mislykkedes';
+
+  @override
+  String get runDiagActionFailedDetail =>
+      'Kørslen sluttede lige efter en ændring, der ikke virkede.';
+
+  @override
+  String get runDiagTestsFailing => 'Den sidste testkørsel mislykkedes';
+
+  @override
+  String get runDiagTestsFailingDetail =>
+      'Kørslen sluttede med fejlende tests.';
+
+  @override
+  String get runDiagUnverified => 'Ændret, ikke testet';
+
+  @override
+  String get runDiagUnverifiedDetail =>
+      'Der blev ikke set nogen bestået testkørsel efter den sidste ændring.';
+
+  @override
+  String get runDiagRolledBack => 'Ændringerne blev fortrudt';
+
+  @override
+  String get runDiagRolledBackDetail =>
+      'Kørslen sluttede med at rulle sine ændringer tilbage.';
+
+  @override
+  String get runDiagNotTracked => 'Ændringer ikke sporet';
+
+  @override
+  String runDiagNotTrackedDetail(String arg1) {
+    return 'Kald med ændringer, som tilbagerulning og denne rapport ikke kan se: $arg1';
+  }
+
+  @override
+  String get runDiagDeliveryAmbiguous => 'En besked er muligvis nået frem';
+
+  @override
+  String get runDiagDeliveryAmbiguousDetail =>
+      'Afsendelsen mislykkedes på en måde, der gør det uklart, så den blev ikke sendt igen.';
+
+  @override
+  String get runDiagSuppressionOverruled =>
+      'Et oversprunget kald kørte alligevel';
+
+  @override
+  String runDiagSuppressionOverruledDetail(String arg1) {
+    return 'Sprunget over af gentagelsesvagten og kørt senere: $arg1';
+  }
+
+  @override
+  String get runDiagRepeatedCalls => 'Samme kald gentaget';
+
+  @override
+  String runDiagRepeatedCallsDetail(String arg1) {
+    return 'Kørt igen, uden at noget var ændret: $arg1';
+  }
+
+  @override
+  String get runDiagFailedTools => 'Værktøjer mislykkedes';
+
+  @override
+  String get runDiagToolNotFirstTurn => 'Værktøj ikke med i første omgang';
+
+  @override
+  String runDiagToolNotFirstTurnDetail(String arg1) {
+    return '$arg1 skulle først findes, hvilket kostede en omgang.';
+  }
+
+  @override
+  String get runDiagSlowModel => 'Mest modeltid';
+
+  @override
+  String runDiagSlowModelDetail(String arg1) {
+    return '$arg1 af kørslen gik med at vente på modellen.';
+  }
+
+  @override
+  String get runDiagToolsFillContext => 'Værktøjer fylder konteksten';
+
+  @override
+  String runDiagToolsFillContextDetail(String arg1, String arg2) {
+    return '$arg1 af den første prompt ($arg2 tokens) var værktøjsdefinitioner.';
+  }
+
+  @override
+  String get runLatencyQueue => 'Kø';
+
+  @override
+  String get runLatencySandbox => 'Sandkasse';
+
+  @override
+  String runOutcomeArg1(String arg1) {
+    return 'Resultat $arg1';
+  }
+
+  @override
+  String runFilesChanged(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filer ændret',
+      one: '1 fil ændret',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTestRuns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count testkørsler',
+      one: '1 testkørsel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runCompactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count komprimeringer',
+      one: '1 komprimering',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runRecoveryNotes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gendannelsesnoter',
+      one: '1 gendannelsesnote',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String runTokensFromCache(String arg1) {
+    return '$arg1 tokens fra cache';
+  }
+
+  @override
+  String runPromptVersion(String arg1) {
+    return 'Prompt $arg1';
+  }
+
+  @override
+  String get runTaskLedger => 'Opgavelog';
+
+  @override
+  String get runHealthLast7Days => 'Kørselstilstand, de sidste 7 dage';
+
+  @override
+  String get runHealthNoRuns =>
+      'Ingen kørsler med telemetri i denne periode endnu.';
+
+  @override
+  String get runHealthTime => 'Tid p50 / p95';
+
+  @override
+  String get runHealthFirstAction => 'Første handling p50 / p95';
+
+  @override
+  String get runHealthToolCalls => 'Værktøjskald p50 / p95';
+
+  @override
+  String get runHealthInputTokens => 'Input-tokens p50 / p95';
+
+  @override
+  String get runHealthPromptCacheHit => 'Prompt-cachehits';
+
+  @override
+  String get runHealthNoToolRuns => 'Kørsler uden værktøj';
+
+  @override
+  String get runHealthFailedToolCalls => 'Mislykkede værktøjskald';
+
+  @override
+  String get runHealthToolRecall => 'Værktøjer allerede med i første omgang';
+
+  @override
+  String get runHealthRepeatedCalls => 'Gentagne værktøjskald';
+
+  @override
+  String get runHealthSuppressed => 'Undertrykte værktøjskald';
+
+  @override
+  String get runHealthSuppressedRanLater =>
+      'Undertrykte kald, der kørte senere';
+
+  @override
+  String get runHealthDuplicatesStopped =>
+      'Stoppede dobbeltbeskeder /1000 kørsler';
+
+  @override
+  String get runHealthDeliveryFailures => 'Leveringsfejl /1000 kørsler';
+
+  @override
+  String get runHealthAmbiguous =>
+      'Muligvis leveret, ikke sendt igen /1000 kørsler';
+
+  @override
+  String get runHealthRecoveries => 'Gendannelsesnoter pr. kørsel';
+
+  @override
+  String get runHealthCompactions => 'Komprimeringer pr. kørsel';
+
+  @override
+  String get adminAllPassing => 'Alle bestået';
+
+  @override
+  String get noExpiry => 'Udløber ikke';
+
+  @override
+  String workingOnArg1(String arg1) {
+    return 'Arbejder på $arg1';
+  }
+
+  @override
+  String get assistantTalk => 'Tal';
+
+  @override
+  String get healthSyncFoundNoNewRecords =>
+      'Den seneste synkronisering lykkedes, men fandt ingen nye Health Connect-poster. De gemte målinger nedenfor stammer fra tidligere synkroniseringer.';
+
+  @override
+  String get trayAgentUsingComputerStop =>
+      'Agenten bruger denne computer – Stop';
+
+  @override
+  String get trayConnectedAgentCanUse =>
+      'Forbundet · agenten kan bruge denne computer';
+
+  @override
+  String get trayResumeAgentControl => 'Genoptag agentstyring';
+
+  @override
+  String get trayPauseAgentControl => 'Sæt agentstyring på pause';
+
+  @override
+  String get keepAliveNotificationBody =>
+      'Forbundet, så opkald og godkendelser kan nå dig';
+
+  @override
+  String get allowedHttpsOrigin => 'Tilladt HTTPS-oprindelse';
+
+  @override
+  String get addComputerTitle => 'Tilføj en computer';
+
+  @override
+  String get addComputerIntro =>
+      'Enhver Mac- eller Linux-maskine, f.eks. en server eller en byggemaskine. NeoAgent kan køre kommandoer og arbejde med filer der; brug skrivebordsappen i stedet for at se og klikke på en skærm.';
+
+  @override
+  String addComputerCodeFailed(String arg1) {
+    return 'Kunne ikke oprette en kode: $arg1';
+  }
+
+  @override
+  String get addComputerCodeExpired => 'Koden udløb, før den blev brugt.';
+
+  @override
+  String get addComputerFallbackName => 'Computeren';
+
+  @override
+  String get addComputerConnectedHint =>
+      'Den starter med maskinen og vises under dine computere. Sæt den på pause eller fjern den der når som helst.';
+
+  @override
+  String get addComputerNewMachine => 'Ny maskine';
+
+  @override
+  String get addComputerHasNeoagent => 'Har neoagent';
+
+  @override
+  String get addComputerRunInstall =>
+      'Kør dette i en terminal der. Det installerer neoagent og forbinder.';
+
+  @override
+  String get addComputerRun => 'Kør dette i en terminal der.';
+
+  @override
+  String get addComputerWaiting => 'Venter på computeren';
+
+  @override
+  String addComputerExpiresIn(String arg1) {
+    return 'koden udløber om $arg1';
+  }
 }

@@ -237,7 +237,8 @@ ThemeData _buildNeoAgentTheme(NeoAgentPalette palette, Brightness brightness) {
       ),
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: palette.bgCard.withValues(alpha: 0.96),
+      // Opaque: a see-through dialog shows the page's text behind its fields.
+      backgroundColor: palette.bgCard,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.panel),

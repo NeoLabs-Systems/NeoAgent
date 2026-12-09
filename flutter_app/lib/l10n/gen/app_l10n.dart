@@ -99,8 +99,7 @@ abstract class AppL10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -108,9 +107,7 @@ abstract class AppL10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -22740,6 +22737,726 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No saved logins yet.'**
   String get savedLoginsEmpty;
+
+  /// No description provided for @runsResumeLiveUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume live updates'**
+  String get runsResumeLiveUpdates;
+
+  /// No description provided for @runHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Run health'**
+  String get runHealth;
+
+  /// No description provided for @runsTabTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Timeline'**
+  String get runsTabTimeline;
+
+  /// No description provided for @runsTabResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Response'**
+  String get runsTabResponse;
+
+  /// No description provided for @runsTabTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Telemetry'**
+  String get runsTabTelemetry;
+
+  /// No description provided for @runStatDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get runStatDuration;
+
+  /// No description provided for @runStatTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Tokens'**
+  String get runStatTokens;
+
+  /// No description provided for @runStatSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get runStatSteps;
+
+  /// No description provided for @runStatTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Trigger'**
+  String get runStatTrigger;
+
+  /// No description provided for @runStatStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get runStatStarted;
+
+  /// No description provided for @runStatFirstAction.
+  ///
+  /// In en, this message translates to:
+  /// **'First action'**
+  String get runStatFirstAction;
+
+  /// No description provided for @runStatTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns'**
+  String get runStatTurns;
+
+  /// No description provided for @runStatToolsSuppressed.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} / {arg2} suppressed'**
+  String runStatToolsSuppressed(String arg1, String arg2);
+
+  /// No description provided for @runStatInOut.
+  ///
+  /// In en, this message translates to:
+  /// **'In / out'**
+  String get runStatInOut;
+
+  /// No description provided for @runStatDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get runStatDelivery;
+
+  /// No description provided for @runStatDeliveryDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} / {arg2} duplicate stopped'**
+  String runStatDeliveryDuplicates(String arg1, String arg2);
+
+  /// No description provided for @runStepKindVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get runStepKindVerify;
+
+  /// No description provided for @runStepKindNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get runStepKindNote;
+
+  /// No description provided for @runPromptsNotKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompts are kept for failed runs, a sample of the others, and any run you ask for. This one was not kept.'**
+  String get runPromptsNotKept;
+
+  /// No description provided for @runPromptsNextKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The next run\'s prompts will be kept'**
+  String get runPromptsNextKept;
+
+  /// No description provided for @runKeepNextPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the next run\'s prompts'**
+  String get runKeepNextPrompts;
+
+  /// No description provided for @runNoTelemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'This run has no telemetry yet.'**
+  String get runNoTelemetry;
+
+  /// No description provided for @runTraceContextBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Context build'**
+  String get runTraceContextBuild;
+
+  /// No description provided for @runTraceMemoryRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory recall'**
+  String get runTraceMemoryRecall;
+
+  /// No description provided for @runTraceRecallSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'skipped ({arg1})'**
+  String runTraceRecallSkipped(String arg1);
+
+  /// No description provided for @runTraceModelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Model request #{arg1}'**
+  String runTraceModelRequest(String arg1);
+
+  /// No description provided for @runTraceToolSuppressed.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} suppressed'**
+  String runTraceToolSuppressed(String arg1);
+
+  /// No description provided for @runTraceToolDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} denied'**
+  String runTraceToolDenied(String arg1);
+
+  /// No description provided for @runTraceDeniedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {arg1}'**
+  String runTraceDeniedBy(String arg1);
+
+  /// No description provided for @runTraceReadOutsideContent.
+  ///
+  /// In en, this message translates to:
+  /// **'run had read outside content'**
+  String get runTraceReadOutsideContent;
+
+  /// No description provided for @runTraceRecoveryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery note'**
+  String get runTraceRecoveryNote;
+
+  /// No description provided for @runTraceContextCompacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Context compacted'**
+  String get runTraceContextCompacted;
+
+  /// No description provided for @runTraceWorkspaceCheckpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace checkpoint'**
+  String get runTraceWorkspaceCheckpoint;
+
+  /// No description provided for @runTraceCheckpointDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'snapshot before the first change'**
+  String get runTraceCheckpointDetail;
+
+  /// No description provided for @runTraceWorkspaceRolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Workspace rolled back'**
+  String get runTraceWorkspaceRolledBack;
+
+  /// No description provided for @runTraceRolledBackDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'restored to the checkpoint'**
+  String get runTraceRolledBackDetail;
+
+  /// No description provided for @runTraceDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered: {arg1}'**
+  String runTraceDelivered(String arg1);
+
+  /// No description provided for @runTraceDuplicateStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate stopped: {arg1}'**
+  String runTraceDuplicateStopped(String arg1);
+
+  /// No description provided for @runTraceDeliveryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery failed: {arg1}'**
+  String runTraceDeliveryFailed(String arg1);
+
+  /// No description provided for @runTraceMayHaveArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'may have arrived, so it will not be sent again'**
+  String get runTraceMayHaveArrived;
+
+  /// No description provided for @runTraceNotDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'not delivered'**
+  String get runTraceNotDelivered;
+
+  /// No description provided for @runTraceToolSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool search'**
+  String get runTraceToolSearch;
+
+  /// No description provided for @runTraceToolsActivated.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools activated'**
+  String get runTraceToolsActivated;
+
+  /// No description provided for @runTraceToolSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool selection'**
+  String get runTraceToolSelection;
+
+  /// No description provided for @runTraceSelectionCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} known · {arg2} eligible · {arg3} active'**
+  String runTraceSelectionCounts(String arg1, String arg2, String arg3);
+
+  /// No description provided for @runCallCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 call} other{{count} calls}}'**
+  String runCallCount(int count);
+
+  /// No description provided for @runDiagActionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The last action failed'**
+  String get runDiagActionFailed;
+
+  /// No description provided for @runDiagActionFailedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The run ended right after a change that did not work.'**
+  String get runDiagActionFailedDetail;
+
+  /// No description provided for @runDiagTestsFailing.
+  ///
+  /// In en, this message translates to:
+  /// **'The last test run failed'**
+  String get runDiagTestsFailing;
+
+  /// No description provided for @runDiagTestsFailingDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The run ended with failing tests.'**
+  String get runDiagTestsFailingDetail;
+
+  /// No description provided for @runDiagUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed, not tested'**
+  String get runDiagUnverified;
+
+  /// No description provided for @runDiagUnverifiedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'No passing test run was seen after the last change.'**
+  String get runDiagUnverifiedDetail;
+
+  /// No description provided for @runDiagRolledBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes were undone'**
+  String get runDiagRolledBack;
+
+  /// No description provided for @runDiagRolledBackDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The run ended by rolling back what it had changed.'**
+  String get runDiagRolledBackDetail;
+
+  /// No description provided for @runDiagNotTracked.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not tracked'**
+  String get runDiagNotTracked;
+
+  /// No description provided for @runDiagNotTrackedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} changed things that rollback and this report cannot see.'**
+  String runDiagNotTrackedDetail(String arg1);
+
+  /// No description provided for @runDiagDeliveryAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'A message may have arrived'**
+  String get runDiagDeliveryAmbiguous;
+
+  /// No description provided for @runDiagDeliveryAmbiguousDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'The send failed in a way that leaves it unclear, so it was not sent again.'**
+  String get runDiagDeliveryAmbiguousDetail;
+
+  /// No description provided for @runDiagSuppressionOverruled.
+  ///
+  /// In en, this message translates to:
+  /// **'A skipped call ran anyway'**
+  String get runDiagSuppressionOverruled;
+
+  /// No description provided for @runDiagSuppressionOverruledDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} the repeat guard skipped ran later.'**
+  String runDiagSuppressionOverruledDetail(String arg1);
+
+  /// No description provided for @runDiagRepeatedCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Same call repeated'**
+  String get runDiagRepeatedCalls;
+
+  /// No description provided for @runDiagRepeatedCallsDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} ran again with nothing changed.'**
+  String runDiagRepeatedCallsDetail(String arg1);
+
+  /// No description provided for @runDiagFailedTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools failed'**
+  String get runDiagFailedTools;
+
+  /// No description provided for @runDiagToolNotFirstTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool not on the first turn'**
+  String get runDiagToolNotFirstTurn;
+
+  /// No description provided for @runDiagToolNotFirstTurnDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} had to be found first, which cost a turn.'**
+  String runDiagToolNotFirstTurnDetail(String arg1);
+
+  /// No description provided for @runDiagSlowModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mostly model time'**
+  String get runDiagSlowModel;
+
+  /// No description provided for @runDiagSlowModelDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} of the run was spent waiting on the model.'**
+  String runDiagSlowModelDetail(String arg1);
+
+  /// No description provided for @runDiagToolsFillContext.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools fill the context'**
+  String get runDiagToolsFillContext;
+
+  /// No description provided for @runDiagToolsFillContextDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} of the first prompt ({arg2} tokens) was tool definitions.'**
+  String runDiagToolsFillContextDetail(String arg1, String arg2);
+
+  /// No description provided for @runLatencyQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Queue'**
+  String get runLatencyQueue;
+
+  /// No description provided for @runLatencySandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox'**
+  String get runLatencySandbox;
+
+  /// No description provided for @runOutcomeArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Outcome {arg1}'**
+  String runOutcomeArg1(String arg1);
+
+  /// No description provided for @runFilesChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file changed} other{{count} files changed}}'**
+  String runFilesChanged(int count);
+
+  /// No description provided for @runTestRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 test run} other{{count} test runs}}'**
+  String runTestRuns(int count);
+
+  /// No description provided for @runCompactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 compaction} other{{count} compactions}}'**
+  String runCompactions(int count);
+
+  /// No description provided for @runRecoveryNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 recovery note} other{{count} recovery notes}}'**
+  String runRecoveryNotes(int count);
+
+  /// No description provided for @runTokensFromCache.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} tokens from cache'**
+  String runTokensFromCache(String arg1);
+
+  /// No description provided for @runPromptVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt {arg1}'**
+  String runPromptVersion(String arg1);
+
+  /// No description provided for @runTaskLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Task ledger'**
+  String get runTaskLedger;
+
+  /// No description provided for @runHealthLast7Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Run health, last 7 days'**
+  String get runHealthLast7Days;
+
+  /// No description provided for @runHealthNoRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'No runs with telemetry in this period yet.'**
+  String get runHealthNoRuns;
+
+  /// No description provided for @runHealthTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time p50 / p95'**
+  String get runHealthTime;
+
+  /// No description provided for @runHealthFirstAction.
+  ///
+  /// In en, this message translates to:
+  /// **'First action p50 / p95'**
+  String get runHealthFirstAction;
+
+  /// No description provided for @runHealthToolCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool calls p50 / p95'**
+  String get runHealthToolCalls;
+
+  /// No description provided for @runHealthInputTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'Input tokens p50 / p95'**
+  String get runHealthInputTokens;
+
+  /// No description provided for @runHealthPromptCacheHit.
+  ///
+  /// In en, this message translates to:
+  /// **'Prompt cache hit'**
+  String get runHealthPromptCacheHit;
+
+  /// No description provided for @runHealthNoToolRuns.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs with no tool'**
+  String get runHealthNoToolRuns;
+
+  /// No description provided for @runHealthFailedToolCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed tool calls'**
+  String get runHealthFailedToolCalls;
+
+  /// No description provided for @runHealthToolRecall.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools already there on the first turn'**
+  String get runHealthToolRecall;
+
+  /// No description provided for @runHealthRepeatedCalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated tool calls'**
+  String get runHealthRepeatedCalls;
+
+  /// No description provided for @runHealthSuppressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool calls suppressed'**
+  String get runHealthSuppressed;
+
+  /// No description provided for @runHealthSuppressedRanLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppressed calls that ran later'**
+  String get runHealthSuppressedRanLater;
+
+  /// No description provided for @runHealthDuplicatesStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate messages stopped /1000 runs'**
+  String get runHealthDuplicatesStopped;
+
+  /// No description provided for @runHealthDeliveryFailures.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery failures /1000 runs'**
+  String get runHealthDeliveryFailures;
+
+  /// No description provided for @runHealthAmbiguous.
+  ///
+  /// In en, this message translates to:
+  /// **'Possibly delivered, not resent /1000 runs'**
+  String get runHealthAmbiguous;
+
+  /// No description provided for @runHealthRecoveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovery notes per run'**
+  String get runHealthRecoveries;
+
+  /// No description provided for @runHealthCompactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Compactions per run'**
+  String get runHealthCompactions;
+
+  /// No description provided for @adminAllPassing.
+  ///
+  /// In en, this message translates to:
+  /// **'All passing'**
+  String get adminAllPassing;
+
+  /// No description provided for @noExpiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry'**
+  String get noExpiry;
+
+  /// No description provided for @workingOnArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on {arg1}'**
+  String workingOnArg1(String arg1);
+
+  /// No description provided for @assistantTalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk'**
+  String get assistantTalk;
+
+  /// No description provided for @healthSyncFoundNoNewRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest sync completed successfully but did not find any new Health Connect records. Stored metrics below came from earlier syncs.'**
+  String get healthSyncFoundNoNewRecords;
+
+  /// No description provided for @trayAgentUsingComputerStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent is using this computer — Stop'**
+  String get trayAgentUsingComputerStop;
+
+  /// No description provided for @trayConnectedAgentCanUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected · agent can use this computer'**
+  String get trayConnectedAgentCanUse;
+
+  /// No description provided for @trayResumeAgentControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume agent control'**
+  String get trayResumeAgentControl;
+
+  /// No description provided for @trayPauseAgentControl.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause agent control'**
+  String get trayPauseAgentControl;
+
+  /// No description provided for @keepAliveNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected so calls and approvals can reach you'**
+  String get keepAliveNotificationBody;
+
+  /// No description provided for @allowedHttpsOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed HTTPS origin'**
+  String get allowedHttpsOrigin;
+
+  /// No description provided for @addComputerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a computer'**
+  String get addComputerTitle;
+
+  /// No description provided for @addComputerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Any Mac or Linux machine, such as a server or a build box. NeoAgent can run commands and work with files there; to see and click a screen, use the desktop app instead.'**
+  String get addComputerIntro;
+
+  /// No description provided for @addComputerCodeFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create a code: {arg1}'**
+  String addComputerCodeFailed(String arg1);
+
+  /// No description provided for @addComputerCodeExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code expired before it was used.'**
+  String get addComputerCodeExpired;
+
+  /// No description provided for @addComputerFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer'**
+  String get addComputerFallbackName;
+
+  /// No description provided for @addComputerConnectedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'It starts with that machine and shows up under your computers. Pause or remove it there at any time.'**
+  String get addComputerConnectedHint;
+
+  /// No description provided for @addComputerNewMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'New machine'**
+  String get addComputerNewMachine;
+
+  /// No description provided for @addComputerHasNeoagent.
+  ///
+  /// In en, this message translates to:
+  /// **'Has neoagent'**
+  String get addComputerHasNeoagent;
+
+  /// No description provided for @addComputerRunInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Run this in a terminal there. It installs neoagent and connects.'**
+  String get addComputerRunInstall;
+
+  /// No description provided for @addComputerRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run this in a terminal there.'**
+  String get addComputerRun;
+
+  /// No description provided for @addComputerWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the computer'**
+  String get addComputerWaiting;
+
+  /// No description provided for @addComputerExpiresIn.
+  ///
+  /// In en, this message translates to:
+  /// **'code expires in {arg1}'**
+  String addComputerExpiresIn(String arg1);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
