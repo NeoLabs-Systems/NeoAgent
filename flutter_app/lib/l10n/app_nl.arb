@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Niet hetzelfde als beheerder",
   "nothingFound": "Niets gevonden",
   "nothingHereYet": "Hier nog niets.",
-  "nothingHereYet2": "Hier nog niets",
   "nothingMatches": "Niets komt overeen",
   "nothingStoredYet": "Nog niets opgeslagen.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens gebruikt door de laatste run",
   "listedTheWorkspaceRoot": "Vermeld de hoofdmap van de werkruimte",
   "noOfficialIntegrationsAreAvailableYet": "Er zijn nog geen officiële integraties beschikbaar.",
-  "noMcpServersConfiguredYetAddOne": "Er zijn nog geen MCP-servers geconfigureerd. Voeg er een toe om de tools ervan zichtbaar te maken.",
   "addAnMcpServerOrInstallA": "Voeg een MCP-server toe of installeer een vaardigheid om aan de slag te gaan.",
   "setUp": "Instellen",
   "leaveBlankToKeepTheStoredValue": "Laat dit leeg om de opgeslagen waarde te behouden",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Zoek hierboven om vaardigheden te vinden op skills.sh, of plak een skills.sh-link of een `npx skills add`-commando.",
   "noSkillsShMatches": "Er zijn geen skills.sh-vaardigheden die overeenkomen met deze zoekopdracht.",
   "installingSkill": "Installeren…",
-  "installedSkillArg1": "{arg1} geïnstalleerd",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1}-installaties",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Geïnstalleerd",
   "skillsDiscover": "Ontdekken",
   "skillsOnSkillsSh": "Op skills.sh",
-  "skillsBuiltinLibraries": "Ingebouwde bibliotheken",
-  "skillsBuiltinReinstall": "Bijwerken",
   "skillsSearchHint": "Zoek vaardigheden of op skills.sh",
   "skillsNoneInstalled": "Nog geen vaardigheden geïnstalleerd. Haal er een van skills.sh hieronder, upload een zip met vaardigheden of schrijf je eigen.",
   "skillsShelfPopular": "Populair",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Ingebouwde vaardigheid. Als je een wijziging opslaat, krijg je je eigen kopie; anderen houden het origineel.",
   "skillBuiltInDeleteBody": "{name} wordt uit je vaardigheden verwijderd. Anderen op deze instantie houden hem.",
   "skillLibraryUpload": "Vaardighedenbibliotheek uploaden",
-  "skillLibraryUploadSubtitle": "Een zip met vaardigheidsmappen, elk met een SKILL.md",
-  "skillLibraryUploadHint": "Zip een map met vaardigheden, zoals een .claude/skills-map of een hele repository. Elke map met een SKILL.md wordt een vaardigheid, en de bestanden ernaast gaan mee. Een bibliotheek opnieuw uploaden vervangt hem.",
-  "skillLibraryChooseZip": "Kies een .zip-bestand",
-  "skillLibraryChangeFile": "Wijzigen",
-  "skillLibraryName": "Naam van de bibliotheek",
-  "skillLibraryNameHelp": "Laat leeg om de bestandsnaam te gebruiken.",
   "skillLibraryUnreadable": "Dit bestand kon niet worden gelezen. Probeer het opnieuw te kiezen.",
-  "skillLibraryInstalledCount": "{count, plural, =0{Geen vaardigheden geïnstalleerd} =1{1 vaardigheid geïnstalleerd} other{{count} vaardigheden geïnstalleerd}}",
-  "skillLibraryInstalledInto": "{count, plural, =0{Geen vaardigheden geïnstalleerd in {library}} =1{1 vaardigheid geïnstalleerd in {library}} other{{count} vaardigheden geïnstalleerd in {library}}}",
-  "skillLibraryRemovedTitle": "Verwijderd, niet meer in de zip",
   "skillLibrarySkippedTitle": "Overgeslagen",
   "skillLibrarySkillCount": "{count, plural, =1{1 vaardigheid} other{{count} vaardigheden}}",
-  "skillLibraryOffCount": "{count} uit",
-  "skillLibraryDelete": "Bibliotheek verwijderen",
-  "skillLibraryDeleteBody": "Alle vaardigheden uit {library} ({count}) worden verwijderd.",
   "bitwardenVault": "Kluis",
   "bitwardenLock": "Vergrendelen",
   "integrationConfigured": "Ingesteld",

@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Pas la même chose qu'un administrateur",
   "nothingFound": "Rien trouvé",
   "nothingHereYet": "Rien ici encore.",
-  "nothingHereYet2": "Rien ici encore",
   "nothingMatches": "Rien ne correspond",
   "nothingStoredYet": "Rien de stocké pour l'instant.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Jetons utilisés par la dernière exécution",
   "listedTheWorkspaceRoot": "Répertorié la racine de l'espace de travail",
   "noOfficialIntegrationsAreAvailableYet": "Aucune intégration officielle n'est encore disponible.",
-  "noMcpServersConfiguredYetAddOne": "Aucun serveur MCP configuré pour le moment. Ajoutez-en un pour exposer ses outils.",
   "addAnMcpServerOrInstallA": "Ajoutez un serveur MCP ou installez une compétence pour commencer.",
   "setUp": "Configurer",
   "leaveBlankToKeepTheStoredValue": "Laisser vide pour conserver la valeur stockée",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Recherchez ci-dessus pour trouver des compétences sur skills.sh, ou collez un lien skills.sh ou une commande « npx skills add ».",
   "noSkillsShMatches": "Aucune compétence skills.sh ne correspond à cette recherche.",
   "installingSkill": "Installation…",
-  "installedSkillArg1": "{arg1} installé",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "Installations de {arg1}",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Installées",
   "skillsDiscover": "Découvrir",
   "skillsOnSkillsSh": "Sur skills.sh",
-  "skillsBuiltinLibraries": "Bibliothèques intégrées",
-  "skillsBuiltinReinstall": "Mettre à jour",
   "skillsSearchHint": "Rechercher des compétences ou sur skills.sh",
   "skillsNoneInstalled": "Aucune compétence installée pour l’instant. Prenez-en une sur skills.sh ci-dessous, importez un zip de compétences ou écrivez la vôtre.",
   "skillsShelfPopular": "Populaires",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Compétence intégrée. Enregistrer une modification vous donne votre propre copie ; les autres gardent l’original.",
   "skillBuiltInDeleteBody": "{name} est retirée de vos compétences. Les autres personnes de cette instance la conservent.",
   "skillLibraryUpload": "Importer une bibliothèque de compétences",
-  "skillLibraryUploadSubtitle": "Un zip de dossiers de compétences, chacun avec un SKILL.md",
-  "skillLibraryUploadHint": "Compressez un dossier de compétences, comme un dossier .claude/skills ou un dépôt entier. Chaque dossier contenant un SKILL.md devient une compétence, et les fichiers à côté sont inclus. Importer à nouveau une bibliothèque la remplace.",
-  "skillLibraryChooseZip": "Choisir un fichier .zip",
-  "skillLibraryChangeFile": "Changer",
-  "skillLibraryName": "Nom de la bibliothèque",
-  "skillLibraryNameHelp": "Laissez vide pour utiliser le nom du fichier.",
   "skillLibraryUnreadable": "Impossible de lire ce fichier. Essayez de le choisir à nouveau.",
-  "skillLibraryInstalledCount": "{count, plural, =0{Aucune compétence installée} =1{1 compétence installée} other{{count} compétences installées}}",
-  "skillLibraryInstalledInto": "{count, plural, =0{Aucune compétence installée dans {library}} =1{1 compétence installée dans {library}} other{{count} compétences installées dans {library}}}",
-  "skillLibraryRemovedTitle": "Retirées, plus dans le zip",
   "skillLibrarySkippedTitle": "Ignorées",
   "skillLibrarySkillCount": "{count, plural, =1{1 compétence} other{{count} compétences}}",
-  "skillLibraryOffCount": "{count} désactivées",
-  "skillLibraryDelete": "Supprimer la bibliothèque",
-  "skillLibraryDeleteBody": "Toutes les compétences de {library} ({count}) sont retirées.",
   "bitwardenVault": "Coffre",
   "bitwardenLock": "Verrouiller",
   "integrationConfigured": "Configuré",

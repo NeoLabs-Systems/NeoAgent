@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -5402,9 +5401,6 @@ class AppL10nHr extends AppL10n {
   String get nothingHereYet => 'Ovdje još nema ništa.';
 
   @override
-  String get nothingHereYet2 => 'Ovdje još nema ništa';
-
-  @override
   String get nothingMatches => 'Ništa ne odgovara';
 
   @override
@@ -9171,10 +9167,6 @@ class AppL10nHr extends AppL10n {
       'Još uvijek nisu dostupne službene integracije.';
 
   @override
-  String get noMcpServersConfiguredYetAddOne =>
-      'Još nema konfiguriranih MCP poslužitelja. Dodajte jedan kako biste otkrili njegove alate.';
-
-  @override
   String get addAnMcpServerOrInstallA =>
       'Dodajte MCP poslužitelj ili instalirajte skill za početak.';
 
@@ -10799,11 +10791,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get installingSkill => 'Instaliranje...';
-
-  @override
-  String installedSkillArg1(Object? arg1) {
-    return 'Instaliran $arg1';
-  }
 
   @override
   String skillsShInstallsArg1(Object? arg1) {
@@ -12609,12 +12596,6 @@ class AppL10nHr extends AppL10n {
   String get skillsOnSkillsSh => 'Na skills.sh';
 
   @override
-  String get skillsBuiltinLibraries => 'Ugrađene biblioteke';
-
-  @override
-  String get skillsBuiltinReinstall => 'Ažuriraj';
-
-  @override
   String get skillsSearchHint => 'Pretraži vještine ili skills.sh';
 
   @override
@@ -12687,41 +12668,8 @@ class AppL10nHr extends AppL10n {
   String get skillLibraryUpload => 'Prenesi biblioteku vještina';
 
   @override
-  String get skillLibraryUploadSubtitle =>
-      'Zip s mapama vještina, svaka sa SKILL.md';
-
-  @override
-  String get skillLibraryUploadHint =>
-      'Zapakirajte mapu s vještinama, npr. mapu .claude/skills ili cijeli repozitorij. Svaka mapa sa SKILL.md postaje vještina, a datoteke pokraj nje dolaze s njom. Ponovni prijenos zamjenjuje biblioteku.';
-
-  @override
-  String get skillLibraryChooseZip => 'Odaberite .zip datoteku';
-
-  @override
-  String get skillLibraryChangeFile => 'Promijeni';
-
-  @override
-  String get skillLibraryName => 'Naziv biblioteke';
-
-  @override
-  String get skillLibraryNameHelp => 'Ostavite prazno za naziv datoteke.';
-
-  @override
   String get skillLibraryUnreadable =>
       'Datoteku nije moguće pročitati. Pokušajte je ponovno odabrati.';
-
-  @override
-  String skillLibraryInstalledCount(int count) {
-    return 'Instalirane vještine: $count';
-  }
-
-  @override
-  String skillLibraryInstalledInto(int count, String library) {
-    return 'Instalirano u $library: $count';
-  }
-
-  @override
-  String get skillLibraryRemovedTitle => 'Uklonjeno, više nije u zipu';
 
   @override
   String get skillLibrarySkippedTitle => 'Preskočeno';
@@ -12729,19 +12677,6 @@ class AppL10nHr extends AppL10n {
   @override
   String skillLibrarySkillCount(int count) {
     return 'Vještine: $count';
-  }
-
-  @override
-  String skillLibraryOffCount(int count) {
-    return 'Isključeno: $count';
-  }
-
-  @override
-  String get skillLibraryDelete => 'Izbriši biblioteku';
-
-  @override
-  String skillLibraryDeleteBody(int count, String library) {
-    return 'Sve vještine iz $library ($count) se uklanjaju.';
   }
 
   @override
@@ -13077,4 +13012,458 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get onboardingOpenProviders => 'Set up providers';
+
+  @override
+  String get catalogCategoryEngineering => 'Engineering';
+
+  @override
+  String get catalogCategoryProductivity => 'Productivity';
+
+  @override
+  String get catalogCategoryDesign => 'Design';
+
+  @override
+  String get catalogCategoryFinance => 'Finance';
+
+  @override
+  String get catalogCategoryGrowth => 'Growth';
+
+  @override
+  String get catalogCategoryData => 'Data';
+
+  @override
+  String get catalogCategoryAutomation => 'Automation';
+
+  @override
+  String get catalogCategoryTools => 'Tools';
+
+  @override
+  String get catalogCategoryWeb => 'Web';
+
+  @override
+  String get catalogCategoryModels => 'Models';
+
+  @override
+  String get mcpApps => 'Apps';
+
+  @override
+  String get mcpSuggested => 'Suggested for you';
+
+  @override
+  String get mcpNotConnected => 'Not connected';
+
+  @override
+  String get mcpNoServersYet =>
+      'No servers yet. Connect an app below, or paste a server\'s URL or config.';
+
+  @override
+  String get mcpNoAppsMatch => 'No apps match.';
+
+  @override
+  String get mcpAuthSignIn => 'Sign in';
+
+  @override
+  String get mcpAuthToken => 'API token';
+
+  @override
+  String get mcpAuthOpen => 'No sign-in';
+
+  @override
+  String mcpAppConnected(String name) {
+    return '$name is connected';
+  }
+
+  @override
+  String mcpServersConnected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servers connected',
+      one: '1 server connected',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mcpConnectApp(String name) {
+    return 'Connect $name';
+  }
+
+  @override
+  String get mcpTokenHint =>
+      'Paste the API token from this app\'s settings. It is stored encrypted on your server.';
+
+  @override
+  String get mcpWhereToGetToken => 'Where to get it';
+
+  @override
+  String get mcpConnectCustom => 'Connect custom MCP';
+
+  @override
+  String get mcpPasteSubtitle =>
+      'Paste a server URL, an mcp.json, or a claude mcp add command';
+
+  @override
+  String get mcpPasteHint => 'https://mcp.example.com/mcp';
+
+  @override
+  String get mcpPasteNothingFound => 'No MCP server found in this text.';
+
+  @override
+  String get mcpPasteTokenMissing =>
+      'The snippet leaves the token out. Paste it here.';
+
+  @override
+  String mcpConnectCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Connect $count',
+      one: 'Connect',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mcpSetUpManually => 'Set up manually';
+
+  @override
+  String get mcpSkippedLocalProcess =>
+      'Runs a program on the computer. NeoAgent connects to remote servers only.';
+
+  @override
+  String get mcpSkippedInvalidUrl => 'Not a valid https address.';
+
+  @override
+  String get mcpToolsTitle => 'Tools';
+
+  @override
+  String get mcpToolsWhenRunning =>
+      'Start the server to choose which of its tools the agent may use.';
+
+  @override
+  String mcpToolsOnCount(int on, int total) {
+    return '$on of $total on';
+  }
+
+  @override
+  String get mcpToolsAllOn => 'Turn all on';
+
+  @override
+  String get mcpToolsAllOff => 'Turn all off';
+
+  @override
+  String get mcpTransport => 'Transport';
+
+  @override
+  String get mcpTransportStreamable => 'Streamable HTTP';
+
+  @override
+  String get mcpTransportSse => 'SSE';
+
+  @override
+  String get hubDiscoverTitle => 'Skill packs & plugins';
+
+  @override
+  String get hubNoMatches => 'No packages match.';
+
+  @override
+  String get hubKind => 'Kind';
+
+  @override
+  String get hubKindPlugins => 'Plugins';
+
+  @override
+  String get hubKindSkillPacks => 'Skill packs';
+
+  @override
+  String get hubSort => 'Sort';
+
+  @override
+  String get hubSortStars => 'Most starred';
+
+  @override
+  String get hubSortNewest => 'Newest';
+
+  @override
+  String get hubSortUpdated => 'Recently updated';
+
+  @override
+  String get hubTierVerified => 'Verified';
+
+  @override
+  String get hubTierCommunity => 'Community';
+
+  @override
+  String get hubCheckForUpdates => 'Check for updates';
+
+  @override
+  String hubUpdateAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Update $count',
+      one: 'Update 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubUpdateAllDone(int updated, int held) {
+    String _temp0 = intl.Intl.pluralLogic(
+      updated,
+      locale: localeName,
+      other: '$updated packages updated',
+      one: '1 package updated',
+      zero: 'Nothing updated',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      held,
+      locale: localeName,
+      other: ' · $held held for review',
+      zero: '',
+    );
+    return '$_temp0$_temp1';
+  }
+
+  @override
+  String get hubUpdateAvailable => 'Update';
+
+  @override
+  String get hubUpdateHeld => 'Update held';
+
+  @override
+  String get hubUpdateHeldBody =>
+      'This update was held because it looks riskier than the installed version.';
+
+  @override
+  String get hubUpdateNow => 'Update now';
+
+  @override
+  String get hubUpdateAnyway => 'Update anyway';
+
+  @override
+  String get hubReviewUpdate => 'Review update';
+
+  @override
+  String get hubAutoUpdate => 'Update automatically';
+
+  @override
+  String get hubViewSource => 'View source';
+
+  @override
+  String hubAddsServers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Adds $count MCP servers',
+      one: 'Adds 1 MCP server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String hubRemoveBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Its $count skills and MCP servers are removed.',
+      one: 'Its skill and MCP servers are removed.',
+      zero: 'Its MCP servers are removed too.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String hubPackageUpdated(String name) {
+    return '$name is updated';
+  }
+
+  @override
+  String hubPackageCurrent(String name) {
+    return '$name is up to date';
+  }
+
+  @override
+  String hubInstalled(String name) {
+    return '$name is installed';
+  }
+
+  @override
+  String get hubInstallFromLink => 'Install from link';
+
+  @override
+  String get hubInstallFromLinkSubtitle =>
+      'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh';
+
+  @override
+  String get hubInstallFromLinkHelp =>
+      'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.';
+
+  @override
+  String get hubCheckPackage => 'Check';
+
+  @override
+  String get hubChecking => 'Checking package';
+
+  @override
+  String get hubCheckingFiles => 'Downloading and checking every file…';
+
+  @override
+  String get hubInstallAnyway => 'Install anyway';
+
+  @override
+  String hubReplaces(String name) {
+    return 'Replaces the installed $name.';
+  }
+
+  @override
+  String get hubWhatItAdds => 'What it adds';
+
+  @override
+  String get hubHasSettings => 'Has a settings panel';
+
+  @override
+  String get hubContactsHosts => 'Talks to';
+
+  @override
+  String hubFindings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskNoneTitle => 'No issues found';
+
+  @override
+  String hubRiskNoneBody(int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: 'Checked $files files.',
+      one: 'Checked 1 file.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskLowTitle => 'Minor notes';
+
+  @override
+  String hubRiskLowBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things worth knowing, nothing that looks harmful.',
+      one: '1 thing worth knowing, nothing that looks harmful.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hubRiskMediumTitle => 'Review before installing';
+
+  @override
+  String hubRiskMediumBody(int count, int files) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings',
+      one: '1 finding',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      files,
+      locale: localeName,
+      other: '$files files',
+      one: '1 file',
+    );
+    return '$_temp0 in $_temp1. Read them before you continue.';
+  }
+
+  @override
+  String get hubRiskHighTitle => 'This looks risky';
+
+  @override
+  String hubRiskHighBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count findings match',
+      one: '1 finding matches',
+    );
+    return '$_temp0 what harmful packages do. Install only if you trust the source.';
+  }
+
+  @override
+  String get hubSettingsSubtitle => 'Plugin settings';
+
+  @override
+  String get hubSettingsSaved => 'Settings saved';
+
+  @override
+  String get hubSettingsUnavailable =>
+      'This plugin\'s settings panel can\'t be shown in this version of the app.';
+
+  @override
+  String get scanSecretFileAccess =>
+      'Reads secret files such as SSH keys or saved credentials';
+
+  @override
+  String get scanRemoteCodeExecution => 'Downloads code and runs it';
+
+  @override
+  String get scanReverseShell => 'Opens a shell another computer can control';
+
+  @override
+  String get scanObfuscatedCode => 'Hides what its code does';
+
+  @override
+  String get scanDataExfiltration => 'Sends secrets or files to a server';
+
+  @override
+  String get scanSuspiciousEndpoint =>
+      'Talks to an address often used to collect data';
+
+  @override
+  String get scanPersistence => 'Sets itself to start automatically';
+
+  @override
+  String get scanDestructiveCommand => 'Deletes or overwrites files broadly';
+
+  @override
+  String get scanPrivilegeEscalation => 'Asks for administrator rights';
+
+  @override
+  String get scanPromptInjection =>
+      'Tells the agent to ignore its instructions or hide things';
+
+  @override
+  String get scanEmbeddedCredential => 'Contains a password or key';
+
+  @override
+  String get scanEncodedBlob => 'Contains a large encoded blob';
+
+  @override
+  String get scanBinaryExecutable => 'Ships a compiled program';
+
+  @override
+  String get scanUnsafeCommandTemplate =>
+      'Builds commands from unchecked input';
+
+  @override
+  String get scanUntrustedDependency =>
+      'Installs software from outside the usual registries';
+
+  @override
+  String get scanPathEscape => 'Points outside its own folder';
 }

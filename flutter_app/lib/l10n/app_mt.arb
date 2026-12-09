@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Mhux l-istess bħal admin",
   "nothingFound": "Xejn misjub",
   "nothingHereYet": "S'issa xejn hawn.",
-  "nothingHereYet2": "S'issa xejn hawn",
   "nothingMatches": "Xejn jaqbel",
   "nothingStoredYet": "S'issa xejn maħżun.",
   "notionSlackFigmaGithubSpotifyTrello": "Nozzjoni, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens użati mill-aħħar run",
   "listedTheWorkspaceRoot": "Elenkat l-għerq tal-ispazju tax-xogħol",
   "noOfficialIntegrationsAreAvailableYet": "L-ebda integrazzjoni uffiċjali għadha disponibbli.",
-  "noMcpServersConfiguredYetAddOne": "S'issa m'hemmx servers MCP konfigurati. Żid waħda biex tesponi l-għodda tagħha.",
   "addAnMcpServerOrInstallA": "Żid server MCP jew installa ħila biex tibda.",
   "setUp": "Imwaqqaf",
   "leaveBlankToKeepTheStoredValue": "Ħalli vojt biex iżżomm il-valur maħżun",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Fittex hawn fuq biex issib ħiliet fuq skills.sh, jew waħħal link ta' skills.sh jew kmand \"npx skills add\".",
   "noSkillsShMatches": "L-ebda ħiliet skills.sh ma jaqblu ma' din it-tfittxija.",
   "installingSkill": "Qed jinstalla...",
-  "installedSkillArg1": "Installat {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} jinstalla",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Installati",
   "skillsDiscover": "Skopri",
   "skillsOnSkillsSh": "Fuq skills.sh",
-  "skillsBuiltinLibraries": "Libreriji integrati",
-  "skillsBuiltinReinstall": "Aġġorna",
   "skillsSearchHint": "Fittex ħiliet jew skills.sh",
   "skillsNoneInstalled": "Għad m’hemmx ħiliet installati. Ġib waħda minn skills.sh hawn taħt, tella’ zip ta’ ħiliet, jew ikteb tiegħek.",
   "skillsShelfPopular": "Popolari",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Ħila inkorporata. Meta tissejvja bidla jkollok kopja tiegħek; ħaddieħor iżomm l-oriġinal.",
   "skillBuiltInDeleteBody": "{name} titneħħa mill-ħiliet tiegħek. Nies oħra fuq din l-istanza jżommuha.",
   "skillLibraryUpload": "Tella’ librerija ta’ ħiliet",
-  "skillLibraryUploadSubtitle": "Zip ta’ folders tal-ħiliet, kull wieħed b’SKILL.md",
-  "skillLibraryUploadHint": "Agħmel zip ta’ folder tal-ħiliet, bħal folder .claude/skills jew repożitorju sħiħ. Kull folder b’SKILL.md isir ħila, u l-fajls ħdejh jiġu miegħu. Jekk ittella’ librerija mill-ġdid, tieħu postha.",
-  "skillLibraryChooseZip": "Agħżel fajl .zip",
-  "skillLibraryChangeFile": "Biddel",
-  "skillLibraryName": "Isem il-librerija",
-  "skillLibraryNameHelp": "Ħallih vojt biex jintuża l-isem tal-fajl.",
   "skillLibraryUnreadable": "Il-fajl ma setax jinqara. Ipprova agħżlu mill-ġdid.",
-  "skillLibraryInstalledCount": "Ħiliet installati: {count}",
-  "skillLibraryInstalledInto": "Installati f’{library}: {count}",
-  "skillLibraryRemovedTitle": "Imneħħija, m’għadhomx fiz-zip",
   "skillLibrarySkippedTitle": "Maqbuża",
   "skillLibrarySkillCount": "Ħiliet: {count}",
-  "skillLibraryOffCount": "Mitfija: {count}",
-  "skillLibraryDelete": "Ħassar il-librerija",
-  "skillLibraryDeleteBody": "Il-ħiliet kollha minn {library} ({count}) jitneħħew.",
   "bitwardenVault": "Kaxxa forti",
   "bitwardenLock": "Sakkar",
   "integrationConfigured": "Konfigurat",

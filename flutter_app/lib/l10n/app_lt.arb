@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Ne tas pats, kas admin",
   "nothingFound": "Nieko nerasta",
   "nothingHereYet": "Čia dar nieko.",
-  "nothingHereYet2": "Čia dar nieko",
   "nothingMatches": "Niekas neatitinka",
   "nothingStoredYet": "Dar nieko nėra saugoma.",
   "notionSlackFigmaGithubSpotifyTrello": "„Notion“, „Slack“, „Figma“, „GitHub“, „Spotify“, „Trello“.",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Paskutiniame paleidime naudojami žetonai",
   "listedTheWorkspaceRoot": "Nurodyta darbo srities šaknis",
   "noOfficialIntegrationsAreAvailableYet": "Dar nėra oficialių integracijų.",
-  "noMcpServersConfiguredYetAddOne": "Dar nesukonfigūruota jokių MCP serverių. Pridėkite vieną, kad atskleistumėte jo įrankius.",
   "addAnMcpServerOrInstallA": "Norėdami pradėti, pridėkite MCP serverį arba įdiekite įgūdžius.",
   "setUp": "Nustatyti",
   "leaveBlankToKeepTheStoredValue": "Palikite tuščią, kad išsaugotumėte išsaugotą vertę",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Ieškokite aukščiau, kad rastumėte įgūdžių adresu skill.sh, arba įklijuokite skill.sh nuorodą arba komandą „npx skills add“.",
   "noSkillsShMatches": "Jokių įgūdžių.sh įgūdžių neatitinka šios paieškos.",
   "installingSkill": "Diegiama…",
-  "installedSkillArg1": "Įdiegtas {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} įdiegimas",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Įdiegta",
   "skillsDiscover": "Atrasti",
   "skillsOnSkillsSh": "Svetainėje skills.sh",
-  "skillsBuiltinLibraries": "Įtaisytosios bibliotekos",
-  "skillsBuiltinReinstall": "Atnaujinti",
   "skillsSearchHint": "Ieškoti įgūdžių arba skills.sh",
   "skillsNoneInstalled": "Dar neįdiegta jokių įgūdžių. Gaukite vieną iš skills.sh žemiau, įkelkite įgūdžių zip arba parašykite savo.",
   "skillsShelfPopular": "Populiarūs",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Integruotas įgūdis. Išsaugoję pakeitimą gausite savo kopiją; kiti pasilieka originalą.",
   "skillBuiltInDeleteBody": "{name} pašalinamas iš jūsų įgūdžių. Kiti šio egzemplioriaus naudotojai jį pasilieka.",
   "skillLibraryUpload": "Įkelti įgūdžių biblioteką",
-  "skillLibraryUploadSubtitle": "Įgūdžių aplankų zip, kiekviename yra SKILL.md",
-  "skillLibraryUploadHint": "Suarchyvuokite įgūdžių aplanką, pvz., .claude/skills aplanką arba visą saugyklą. Kiekvienas aplankas su SKILL.md tampa įgūdžiu, o šalia esantys failai keliauja kartu. Pakartotinai įkėlus biblioteką, ji pakeičiama.",
-  "skillLibraryChooseZip": "Pasirinkite .zip failą",
-  "skillLibraryChangeFile": "Keisti",
-  "skillLibraryName": "Bibliotekos pavadinimas",
-  "skillLibraryNameHelp": "Palikite tuščią, kad būtų naudojamas failo pavadinimas.",
   "skillLibraryUnreadable": "Nepavyko perskaityti failo. Pabandykite jį pasirinkti dar kartą.",
-  "skillLibraryInstalledCount": "Įdiegta įgūdžių: {count}",
-  "skillLibraryInstalledInto": "Įdiegta į {library}: {count}",
-  "skillLibraryRemovedTitle": "Pašalinta, nebėra zip faile",
   "skillLibrarySkippedTitle": "Praleista",
   "skillLibrarySkillCount": "Įgūdžiai: {count}",
-  "skillLibraryOffCount": "Išjungta: {count}",
-  "skillLibraryDelete": "Ištrinti biblioteką",
-  "skillLibraryDeleteBody": "Pašalinami visi {library} įgūdžiai ({count}).",
   "bitwardenVault": "Saugykla",
   "bitwardenLock": "Užrakinti",
   "integrationConfigured": "Sukonfigūruota",

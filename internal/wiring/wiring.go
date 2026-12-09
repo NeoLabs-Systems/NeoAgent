@@ -32,6 +32,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/datasharing"
 	"github.com/NeoLabs-Systems/neoagent/internal/delegation"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
+	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/figma"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/github"
@@ -67,6 +68,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/wearable"
 	"github.com/NeoLabs-Systems/neoagent/internal/webshares"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
+	"github.com/NeoLabs-Systems/neoagent/registry"
 	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/embedding"
@@ -112,6 +114,9 @@ type App struct {
 	mcp       *mcpserver.Manager
 	mcpCancel context.CancelFunc
 	mcpWG     sync.WaitGroup
+	// hub installs skill packages and plugins and keeps them updated.
+	hub       *hub.Service
+	hubCancel context.CancelFunc
 	router    *neorouterapi.Service
 	memory    *memory.Manager
 	messaging *messaging.Manager
@@ -262,6 +267,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	})
 
 	app.mcp = mcpMgr
+	catalogClient := registry.NewClient(registry.Config{HTTP: ssrf.NewClient(ssrf.Options{}), Log: d.Log})
 
 	workspaces, err := workspace.New(filepath.Join(agentDataDir, "workspaces"), false)
 	if err != nil {
@@ -440,6 +446,11 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	baseSettings.Store.Hooks.RescheduleTasks, settingsAPI.Store.Hooks.RescheduleTasks = reschedule, reschedule
 	skillRunner := skills.NewRunner(skills.RunnerConfig{DB: d.DB, Dir: skillsDir, Log: d.Log, Commands: skillCommands{app.computer.Manager}})
 	_ = skillRunner.Load(ctx)
+	skillsSh := newSkillsSh()
+	app.hub = hub.New(hub.Config{
+		DB: d.DB, Runner: skillRunner, Catalog: catalogClient, MCP: mcpMgr, Log: d.Log,
+		Fetcher: &hub.Fetcher{HTTP: ssrf.NewClient(ssrf.Options{}), GithubToken: os.Getenv("GITHUB_TOKEN"), Runner: skillRunner, SkillsSh: skillsSh},
+	})
 	app.importer = agentimport.New(agentimport.Config{Env: agentimport.Env{
 		DB: d.DB, Box: localBox, EnvFile: d.Cfg.Paths.EnvFile, RuntimeHome: d.Cfg.Paths.Home, AgentDataDir: d.Cfg.Paths.AgentDataDir, AIProviders: importAIProviders,
 		Host: importHost{db: d.DB, memory: memMgr, skills: skillRunner, settings: baseSettings.Store, tasks: taskRt},
@@ -508,7 +519,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
-		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
+		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
 	})
@@ -524,13 +535,14 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		memory.NewAPI(memory.APIConfig{Memory: memMgr, Ingestion: ingestion, Log: d.Log, TrustProxy: d.Cfg.TrustProxy}),
 		intAPI,
 		batch1Routes{api: intAPI, b: batch1},
-		mcpserver.New(mcpserver.Config{Manager: mcpMgr, Agents: agents, Log: d.Log, PublicBaseURL: d.Cfg.PublicURL}),
+		mcpserver.New(mcpserver.Config{Manager: mcpMgr, Agents: agents, Log: d.Log, PublicBaseURL: d.Cfg.PublicURL, Catalog: catalogClient}),
 		msgMgr,
 		taskRt,
 		taskwebhooks.New(taskwebhooks.Config{DB: d.DB, Box: localBox, Dispatcher: taskRt}),
 		triggers.New(triggers.Config{DB: d.DB, Tasks: triggersTasksAdapter{rt: taskRt}, Log: d.Log}),
 		nrSvc,
-		skills.New(skills.Config{DB: d.DB, Runner: skillRunner, Log: d.Log, Audit: skillRunner, SkillsSh: newSkillsSh()}),
+		skills.New(skills.Config{DB: d.DB, Runner: skillRunner, Log: d.Log, Audit: skillRunner, SkillsSh: skillsSh}),
+		hub.NewAPI(hub.APIConfig{Service: app.hub, Agents: agents, Log: d.Log}),
 		androidAPI,
 		mobilesync.New(mobilesync.Config{DB: d.DB, Box: localBox, Agents: agentScopeAdapter{r: agents}, Events: mobileSyncEventsAdapter{rt: taskRt}, Log: d.Log}),
 		accountAPI,
@@ -583,6 +595,11 @@ func (a *App) Start(ctx context.Context) error {
 	}
 	if a.memory != nil {
 		a.memory.Start(ctx)
+	}
+	if a.hub != nil {
+		var hubCtx context.Context
+		hubCtx, a.hubCancel = context.WithCancel(ctx)
+		go a.hub.RunAutoUpdates(hubCtx)
 	}
 	if a.mcp != nil {
 		rows, err := a.db.R.QueryContext(ctx, `SELECT id FROM users`)
@@ -649,6 +666,9 @@ func (a *App) Stop() {
 		a.wearables.Close()
 	}
 	a.stopEngine()
+	if a.hubCancel != nil {
+		a.hubCancel()
+	}
 	if a.ingestion != nil {
 		a.ingestion.Stop()
 	}

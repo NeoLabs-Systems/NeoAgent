@@ -3909,7 +3909,6 @@
   "notTheSameAsAdmin": "Not the same as admin",
   "nothingFound": "Nothing found",
   "nothingHereYet": "Nothing here yet.",
-  "nothingHereYet2": "Nothing here yet",
   "nothingMatches": "Nothing matches",
   "nothingStoredYet": "Nothing stored yet.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5810,7 +5809,6 @@
   "tokensUsedByTheLatestRun": "Tokens used by the latest run",
   "listedTheWorkspaceRoot": "Listed the workspace root",
   "noOfficialIntegrationsAreAvailableYet": "No official integrations are available yet.",
-  "noMcpServersConfiguredYetAddOne": "No MCP servers configured yet. Add one to expose its tools.",
   "addAnMcpServerOrInstallA": "Add an MCP server or install a skill to get started.",
   "setUp": "Set up",
   "leaveBlankToKeepTheStoredValue": "Leave blank to keep the stored value",
@@ -6682,14 +6680,6 @@
   "skillsShHint": "Search above to find skills on skills.sh, or paste a skills.sh link or an `npx skills add` command.",
   "noSkillsShMatches": "No skills.sh skills match this search.",
   "installingSkill": "Installing…",
-  "installedSkillArg1": "Installed {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} installs",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7858,8 +7848,6 @@
   "skillsInstalled": "Installed",
   "skillsDiscover": "Discover",
   "skillsOnSkillsSh": "On skills.sh",
-  "skillsBuiltinLibraries": "Built-in libraries",
-  "skillsBuiltinReinstall": "Update",
   "skillsSearchHint": "Search skills or skills.sh",
   "skillsNoneInstalled": "No skills installed yet. Get one from skills.sh below, upload a zip of skills, or write your own.",
   "skillsShelfPopular": "Popular",
@@ -7896,59 +7884,13 @@
     }
   },
   "skillLibraryUpload": "Upload skill library",
-  "skillLibraryUploadSubtitle": "A zip of skill folders, each with a SKILL.md",
-  "skillLibraryUploadHint": "Zip a folder of skills, such as a .claude/skills folder or a whole repository. Every folder with a SKILL.md becomes a skill, and the files next to it come along. Uploading a library again replaces it.",
-  "skillLibraryChooseZip": "Choose a .zip file",
-  "skillLibraryChangeFile": "Change",
-  "skillLibraryName": "Library name",
-  "skillLibraryNameHelp": "Leave empty to use the file name.",
   "skillLibraryUnreadable": "This file could not be read. Try choosing it again.",
-  "skillLibraryInstalledCount": "{count, plural, =0{No skills installed} =1{1 skill installed} other{{count} skills installed}}",
-  "@skillLibraryInstalledCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skillLibraryInstalledInto": "{count, plural, =0{No skills installed into {library}} =1{1 skill installed into {library}} other{{count} skills installed into {library}}}",
-  "@skillLibraryInstalledInto": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "library": {
-        "type": "String"
-      }
-    }
-  },
-  "skillLibraryRemovedTitle": "Removed, no longer in the zip",
   "skillLibrarySkippedTitle": "Skipped",
   "skillLibrarySkillCount": "{count, plural, =1{1 skill} other{{count} skills}}",
   "@skillLibrarySkillCount": {
     "placeholders": {
       "count": {
         "type": "int"
-      }
-    }
-  },
-  "skillLibraryOffCount": "{count} off",
-  "@skillLibraryOffCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "skillLibraryDelete": "Delete library",
-  "skillLibraryDeleteBody": "{count, plural, =1{The 1 skill from {library} is removed.} other{All {count} skills from {library} are removed.}}",
-  "@skillLibraryDeleteBody": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      },
-      "library": {
-        "type": "String"
       }
     }
   },
@@ -8102,7 +8044,13 @@
   "onboardingServerTitle": "Connect an AI for everyone.",
   "onboardingServerDescription": "You run this server. Add one AI provider and every account on it can chat right away, without a key of their own.",
   "onboardingServerKeyNoModels": "A key for {providers} is saved, but no model works with it yet. Check the key or try another provider.",
-  "@onboardingServerKeyNoModels": {"placeholders": {"providers": {"type": "String"}}},
+  "@onboardingServerKeyNoModels": {
+    "placeholders": {
+      "providers": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingServerMoreProviders": "More providers",
   "onboardingServerJustForMe": "Only for my account",
   "onboardingServerJustForMeHint": "Sign in or use your own key. Other accounts won't use it.",
@@ -8112,5 +8060,254 @@
   "replaceKey": "Replace",
   "onboardingModelNoSharedHint": "No AI is shared on this server yet. Connect your own below, or ask your admin to set one up for everyone.",
   "onboardingAlmostDescriptionAdmin": "NeoAgent can't answer until this server has an AI provider. Admin › Providers opens next so you can add one.",
-  "onboardingOpenProviders": "Set up providers"
+  "onboardingOpenProviders": "Set up providers",
+  "catalogCategoryEngineering": "Engineering",
+  "catalogCategoryProductivity": "Productivity",
+  "catalogCategoryDesign": "Design",
+  "catalogCategoryFinance": "Finance",
+  "catalogCategoryGrowth": "Growth",
+  "catalogCategoryData": "Data",
+  "catalogCategoryAutomation": "Automation",
+  "catalogCategoryTools": "Tools",
+  "catalogCategoryWeb": "Web",
+  "catalogCategoryModels": "Models",
+  "mcpApps": "Apps",
+  "mcpSuggested": "Suggested for you",
+  "mcpNotConnected": "Not connected",
+  "mcpNoServersYet": "No servers yet. Connect an app below, or paste a server's URL or config.",
+  "mcpNoAppsMatch": "No apps match.",
+  "mcpAuthSignIn": "Sign in",
+  "mcpAuthToken": "API token",
+  "mcpAuthOpen": "No sign-in",
+  "mcpAppConnected": "{name} is connected",
+  "@mcpAppConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpServersConnected": "{count, plural, =1{1 server connected} other{{count} servers connected}}",
+  "@mcpServersConnected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpConnectApp": "Connect {name}",
+  "@mcpConnectApp": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mcpTokenHint": "Paste the API token from this app's settings. It is stored encrypted on your server.",
+  "mcpWhereToGetToken": "Where to get it",
+  "mcpConnectCustom": "Connect custom MCP",
+  "mcpPasteSubtitle": "Paste a server URL, an mcp.json, or a claude mcp add command",
+  "mcpPasteHint": "https://mcp.example.com/mcp",
+  "mcpPasteNothingFound": "No MCP server found in this text.",
+  "mcpPasteTokenMissing": "The snippet leaves the token out. Paste it here.",
+  "mcpConnectCount": "{count, plural, =1{Connect} other{Connect {count}}}",
+  "@mcpConnectCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpSetUpManually": "Set up manually",
+  "mcpSkippedLocalProcess": "Runs a program on the computer. NeoAgent connects to remote servers only.",
+  "mcpSkippedInvalidUrl": "Not a valid https address.",
+  "mcpToolsTitle": "Tools",
+  "mcpToolsWhenRunning": "Start the server to choose which of its tools the agent may use.",
+  "mcpToolsOnCount": "{on} of {total} on",
+  "@mcpToolsOnCount": {
+    "placeholders": {
+      "on": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mcpToolsAllOn": "Turn all on",
+  "mcpToolsAllOff": "Turn all off",
+  "mcpTransport": "Transport",
+  "mcpTransportStreamable": "Streamable HTTP",
+  "mcpTransportSse": "SSE",
+  "hubDiscoverTitle": "Skill packs & plugins",
+  "hubNoMatches": "No packages match.",
+  "hubKind": "Kind",
+  "hubKindPlugins": "Plugins",
+  "hubKindSkillPacks": "Skill packs",
+  "hubSort": "Sort",
+  "hubSortStars": "Most starred",
+  "hubSortNewest": "Newest",
+  "hubSortUpdated": "Recently updated",
+  "hubTierVerified": "Verified",
+  "hubTierCommunity": "Community",
+  "hubCheckForUpdates": "Check for updates",
+  "hubUpdateAll": "{count, plural, =1{Update 1} other{Update {count}}}",
+  "@hubUpdateAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubUpdateAllDone": "{updated, plural, =0{Nothing updated} =1{1 package updated} other{{updated} packages updated}}{held, plural, =0{} other{ · {held} held for review}}",
+  "@hubUpdateAllDone": {
+    "placeholders": {
+      "updated": {
+        "type": "int"
+      },
+      "held": {
+        "type": "int"
+      }
+    }
+  },
+  "hubUpdateAvailable": "Update",
+  "hubUpdateHeld": "Update held",
+  "hubUpdateHeldBody": "This update was held because it looks riskier than the installed version.",
+  "hubUpdateNow": "Update now",
+  "hubUpdateAnyway": "Update anyway",
+  "hubReviewUpdate": "Review update",
+  "hubAutoUpdate": "Update automatically",
+  "hubViewSource": "View source",
+  "hubAddsServers": "{count, plural, =1{Adds 1 MCP server} other{Adds {count} MCP servers}}",
+  "@hubAddsServers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRemoveTitle": "Remove {name}?",
+  "@hubRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubRemoveBody": "{count, plural, =0{Its MCP servers are removed too.} =1{Its skill and MCP servers are removed.} other{Its {count} skills and MCP servers are removed.}}",
+  "@hubRemoveBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubPackageUpdated": "{name} is updated",
+  "@hubPackageUpdated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubPackageCurrent": "{name} is up to date",
+  "@hubPackageCurrent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInstalled": "{name} is installed",
+  "@hubInstalled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubInstallFromLink": "Install from link",
+  "hubInstallFromLinkSubtitle": "A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh",
+  "hubInstallFromLinkHelp": "Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.",
+  "hubCheckPackage": "Check",
+  "hubChecking": "Checking package",
+  "hubCheckingFiles": "Downloading and checking every file…",
+  "hubInstallAnyway": "Install anyway",
+  "hubReplaces": "Replaces the installed {name}.",
+  "@hubReplaces": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hubWhatItAdds": "What it adds",
+  "hubHasSettings": "Has a settings panel",
+  "hubContactsHosts": "Talks to",
+  "hubFindings": "{count, plural, =1{1 finding} other{{count} findings}}",
+  "@hubFindings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskNoneTitle": "No issues found",
+  "hubRiskNoneBody": "{files, plural, =1{Checked 1 file.} other{Checked {files} files.}}",
+  "@hubRiskNoneBody": {
+    "placeholders": {
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskLowTitle": "Minor notes",
+  "hubRiskLowBody": "{count, plural, =1{1 thing worth knowing, nothing that looks harmful.} other{{count} things worth knowing, nothing that looks harmful.}}",
+  "@hubRiskLowBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskMediumTitle": "Review before installing",
+  "hubRiskMediumBody": "{count, plural, =1{1 finding} other{{count} findings}} in {files, plural, =1{1 file} other{{files} files}}. Read them before you continue.",
+  "@hubRiskMediumBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "files": {
+        "type": "int"
+      }
+    }
+  },
+  "hubRiskHighTitle": "This looks risky",
+  "hubRiskHighBody": "{count, plural, =1{1 finding matches} other{{count} findings match}} what harmful packages do. Install only if you trust the source.",
+  "@hubRiskHighBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hubSettingsSubtitle": "Plugin settings",
+  "hubSettingsSaved": "Settings saved",
+  "hubSettingsUnavailable": "This plugin's settings panel can't be shown in this version of the app.",
+  "scanSecretFileAccess": "Reads secret files such as SSH keys or saved credentials",
+  "scanRemoteCodeExecution": "Downloads code and runs it",
+  "scanReverseShell": "Opens a shell another computer can control",
+  "scanObfuscatedCode": "Hides what its code does",
+  "scanDataExfiltration": "Sends secrets or files to a server",
+  "scanSuspiciousEndpoint": "Talks to an address often used to collect data",
+  "scanPersistence": "Sets itself to start automatically",
+  "scanDestructiveCommand": "Deletes or overwrites files broadly",
+  "scanPrivilegeEscalation": "Asks for administrator rights",
+  "scanPromptInjection": "Tells the agent to ignore its instructions or hide things",
+  "scanEmbeddedCredential": "Contains a password or key",
+  "scanEncodedBlob": "Contains a large encoded blob",
+  "scanBinaryExecutable": "Ships a compiled program",
+  "scanUnsafeCommandTemplate": "Builds commands from unchecked input",
+  "scanUntrustedDependency": "Installs software from outside the usual registries",
+  "scanPathEscape": "Points outside its own folder"
 }

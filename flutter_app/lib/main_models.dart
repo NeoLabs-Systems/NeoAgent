@@ -3213,83 +3213,6 @@ class SkillItem {
   );
 }
 
-/// A skill library shipped with the server, installed as one library.
-class BuiltinSkillLibrary {
-  const BuiltinSkillLibrary({
-    required this.id,
-    required this.title,
-    required this.description,
-    required this.homepage,
-    required this.license,
-    required this.skillNames,
-  });
-
-  factory BuiltinSkillLibrary.fromJson(Map<dynamic, dynamic> json) {
-    final skills = json['skills'];
-    return BuiltinSkillLibrary(
-      id: json['id']?.toString() ?? '',
-      title: json['title']?.toString() ?? '',
-      description: json['description']?.toString() ?? '',
-      homepage: json['homepage']?.toString() ?? '',
-      license: json['license']?.toString() ?? '',
-      skillNames: skills is List
-          ? skills
-                .whereType<Map>()
-                .map((skill) => skill['name']?.toString() ?? '')
-                .where((name) => name.isNotEmpty)
-                .toList()
-          : const <String>[],
-    );
-  }
-
-  /// Also the `library` tag its installed skills carry.
-  final String id;
-  final String title;
-  final String description;
-  final String homepage;
-  final String license;
-  final List<String> skillNames;
-}
-
-/// What uploading a skill library zip did.
-class SkillLibraryUploadResult {
-  const SkillLibraryUploadResult({
-    required this.library,
-    required this.installed,
-    required this.skipped,
-    required this.removed,
-  });
-
-  factory SkillLibraryUploadResult.fromJson(Map<dynamic, dynamic> json) {
-    List<String> names(Object? value) => value is List
-        ? value.map((item) => item.toString()).toList()
-        : const <String>[];
-    final skipped = json['skipped'];
-    return SkillLibraryUploadResult(
-      library: json['library']?.toString() ?? '',
-      installed: names(json['installed']),
-      removed: names(json['removed']),
-      skipped: skipped is List
-          ? skipped
-                .whereType<Map>()
-                .map(
-                  (item) => (
-                    name: item['name']?.toString() ?? '',
-                    reason: item['reason']?.toString() ?? '',
-                  ),
-                )
-                .toList()
-          : const <({String name, String reason})>[],
-    );
-  }
-
-  /// Empty when the zip held a single skill, which installs on its own.
-  final String library;
-  final List<String> installed;
-  final List<({String name, String reason})> skipped;
-  final List<String> removed;
-}
-
 /// A search hit from skills.sh. [installedName] is the local skill name when
 /// this user already installed it.
 class SkillsShItem {
@@ -3302,6 +3225,9 @@ class SkillsShItem {
     required this.installedName,
     this.official = false,
   });
+
+  /// What the hub installs this skill from.
+  String get hubSource => 'skills.sh:$source/$skillId';
 
   factory SkillsShItem.fromJson(Map<dynamic, dynamic> json) {
     return SkillsShItem(

@@ -1971,66 +1971,6 @@ class BackendClient {
     );
   }
 
-  /// Installs a zip of skill folders as one skill library. [name] defaults to
-  /// the zip's file name on the server.
-  Future<Map<String, dynamic>> uploadSkillLibrary(
-    String baseUrl, {
-    required String filename,
-    required Uint8List bytes,
-    String? name,
-  }) async {
-    final query = name == null || name.trim().isEmpty
-        ? ''
-        : '?name=${Uri.encodeQueryComponent(name.trim())}';
-    final response = await _httpClient.postMultipart(
-      _resolveUri(baseUrl, '/api/skills/library$query'),
-      fieldName: 'archive',
-      filename: filename,
-      bytes: bytes,
-    );
-    _throwIfError(response);
-    return _asMap(_decodeJson(response.body));
-  }
-
-  Future<Map<String, dynamic>> setSkillLibraryEnabled(
-    String baseUrl, {
-    required String library,
-    required bool enabled,
-  }) {
-    return putMap(
-      baseUrl,
-      '/api/skills/library/${Uri.encodeComponent(library)}',
-      <String, dynamic>{'enabled': enabled},
-    );
-  }
-
-  Future<Map<String, dynamic>> deleteSkillLibrary(
-    String baseUrl,
-    String library,
-  ) {
-    return deleteMap(
-      baseUrl,
-      '/api/skills/library/${Uri.encodeComponent(library)}',
-    );
-  }
-
-  /// Skill libraries shipped with the server.
-  Future<List<Map<String, dynamic>>> builtinSkillLibraries(String baseUrl) {
-    return getList(baseUrl, '/api/skills/builtin-libraries');
-  }
-
-  /// Installs or reinstalls every skill of a built-in library.
-  Future<Map<String, dynamic>> installBuiltinSkillLibrary(
-    String baseUrl,
-    String id,
-  ) {
-    return postMap(
-      baseUrl,
-      '/api/skills/builtin-libraries/${Uri.encodeComponent(id)}',
-      const <String, dynamic>{},
-    );
-  }
-
   /// A skills.sh leaderboard: `popular` (all time) or `trending`.
   Future<List<Map<String, dynamic>>> featuredSkillsSh(
     String baseUrl,
@@ -2042,17 +1982,117 @@ class BackendClient {
     );
   }
 
-  Future<Map<String, dynamic>> installSkillsShSkill(
-    String baseUrl, {
-    required String source,
-    required String skillId,
-    required String name,
+  // ── Skills & plugins hub ──────────────────────────────────────────────
+
+  Future<Map<String, dynamic>> fetchHubCatalog(String baseUrl) {
+    return getMap(baseUrl, '/api/hub/catalog');
+  }
+
+  Future<Map<String, dynamic>> fetchHubInstalled(String baseUrl) {
+    return getMap(baseUrl, '/api/hub/installed');
+  }
+
+  /// Asks every package's source for a newer revision.
+  Future<Map<String, dynamic>> checkHubUpdates(String baseUrl) {
+    return postMap(baseUrl, '/api/hub/check', const <String, dynamic>{});
+  }
+
+  /// Fetches and scans a package from a source (a git URL, `registry:<id>`,
+  /// `skills.sh:<ref>`) without installing it.
+  Future<Map<String, dynamic>> inspectHubSource(
+    String baseUrl,
+    String source, {
+    String? agentId,
   }) {
-    return postMap(baseUrl, '/api/skills/skills-sh/install', <String, dynamic>{
-      'source': source,
-      'skillId': skillId,
-      'name': name,
+    return postMap(
+      baseUrl,
+      '/api/hub/inspect',
+      _withAgentId(<String, dynamic>{'source': source}, agentId),
+    );
+  }
+
+  /// Scans an uploaded zip of skill folders without installing it.
+  Future<Map<String, dynamic>> inspectHubArchive(
+    String baseUrl, {
+    required String filename,
+    required Uint8List bytes,
+    String? agentId,
+  }) async {
+    final response = await _httpClient.postMultipart(
+      _resolveUri(baseUrl, _withAgentQuery('/api/hub/inspect', agentId)),
+      fieldName: 'archive',
+      filename: filename,
+      bytes: bytes,
+    );
+    _throwIfError(response);
+    return _asMap(_decodeJson(response.body));
+  }
+
+  /// Installs what an inspection staged. [accept] confirms a high-risk scan.
+  Future<Map<String, dynamic>> installHubPackage(
+    String baseUrl, {
+    required String token,
+    required bool accept,
+  }) {
+    return postMap(baseUrl, '/api/hub/install', <String, dynamic>{
+      'token': token,
+      'accept': accept,
     });
+  }
+
+  Future<Map<String, dynamic>> updateHubPackage(
+    String baseUrl,
+    String id, {
+    bool accept = false,
+  }) {
+    return postMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/update',
+      <String, dynamic>{'accept': accept},
+    );
+  }
+
+  Future<Map<String, dynamic>> updateAllHubPackages(String baseUrl) {
+    return postMap(baseUrl, '/api/hub/update-all', const <String, dynamic>{});
+  }
+
+  Future<Map<String, dynamic>> setHubPackageSwitches(
+    String baseUrl,
+    String id, {
+    bool? enabled,
+    bool? autoUpdate,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}',
+      <String, dynamic>{
+        if (enabled != null) 'enabled': enabled,
+        if (autoUpdate != null) 'autoUpdate': autoUpdate,
+      },
+    );
+  }
+
+  Future<void> removeHubPackage(String baseUrl, String id) async {
+    await deleteMap(baseUrl, '/api/hub/packages/${Uri.encodeComponent(id)}');
+  }
+
+  Future<Map<String, dynamic>> fetchHubSettings(String baseUrl, String id) {
+    return getMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/settings',
+    );
+  }
+
+  Future<Map<String, dynamic>> saveHubSettings(
+    String baseUrl,
+    String id,
+    Map<String, dynamic> values,
+  ) {
+    return putMap(
+      baseUrl,
+      '/api/hub/packages/${Uri.encodeComponent(id)}/settings',
+      <String, dynamic>{'values': values},
+    );
   }
 
   Future<Map<String, dynamic>> connectOfficialIntegration(
@@ -2699,6 +2739,34 @@ class BackendClient {
 
   Future<void> deleteMcpServer(String baseUrl, int id) async {
     await deleteMap(baseUrl, '/api/mcp/$id');
+  }
+
+  /// The registry's remote MCP apps, with the agent's connections marked.
+  Future<Map<String, dynamic>> fetchMcpCatalog(
+    String baseUrl, {
+    String? agentId,
+  }) {
+    return getMap(baseUrl, _withAgentQuery('/api/mcp/catalog', agentId));
+  }
+
+  /// The servers a pasted URL, mcp.json or CLI line names.
+  Future<Map<String, dynamic>> parseMcpPaste(String baseUrl, String text) {
+    return postMap(baseUrl, '/api/mcp/parse', <String, dynamic>{'text': text});
+  }
+
+  Future<List<Map<String, dynamic>>> fetchMcpTools(String baseUrl, int id) {
+    return getList(baseUrl, '/api/mcp/$id/tools');
+  }
+
+  /// Switches tools of a server off for the agent; the rest stay on.
+  Future<Map<String, dynamic>> setMcpDisabledTools(
+    String baseUrl,
+    int id,
+    List<String> disabled,
+  ) {
+    return putMap(baseUrl, '/api/mcp/$id/tools', <String, dynamic>{
+      'disabled': disabled,
+    });
   }
 
   Future<Map<String, dynamic>> getMap(

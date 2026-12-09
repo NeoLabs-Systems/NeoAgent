@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
+	"github.com/NeoLabs-Systems/neoagent/registry"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
@@ -40,6 +41,14 @@ type Config struct {
 	// UserID returns the signed-in account of a request. Nil reads "userId"
 	// from the session.
 	UserID func(*http.Request) (int64, bool)
+	// Catalog serves GET /api/mcp/catalog and names pasted servers it knows;
+	// nil serves the catalog shipped in the binary.
+	Catalog Catalog
+}
+
+// Catalog is the registry of MCP apps.
+type Catalog interface {
+	Index(ctx context.Context) registry.Index
 }
 
 // API serves /api/mcp.
@@ -51,6 +60,7 @@ type API struct {
 	auditor Auditor
 	origin  string
 	userID  func(*http.Request) (int64, bool)
+	catalog Catalog
 }
 
 // New builds the API.
@@ -69,7 +79,11 @@ func New(cfg Config) *API {
 	if u, err := url.Parse(cfg.PublicBaseURL); err == nil && u.Scheme != "" && u.Host != "" {
 		origin = u.Scheme + "://" + u.Host
 	}
-	return &API{mgr: cfg.Manager, store: cfg.Manager.store, agents: cfg.Agents, log: cfg.Log, auditor: cfg.Auditor, origin: origin, userID: userID}
+	catalog := cfg.Catalog
+	if catalog == nil {
+		catalog = registry.NewClient(registry.Config{Offline: true})
+	}
+	return &API{mgr: cfg.Manager, store: cfg.Manager.store, agents: cfg.Agents, log: cfg.Log, auditor: cfg.Auditor, origin: origin, userID: userID, catalog: catalog}
 }
 
 type body map[string]json.RawMessage
@@ -82,6 +96,9 @@ func (a *API) Routes(mux *http.ServeMux) {
 	if a.auditor != nil {
 		route("GET /api/mcp/audit", a.audit)
 	}
+	route("GET /api/mcp/catalog", a.catalogView)
+	route("POST /api/mcp/parse", a.parse)
+	route("PUT /api/mcp/{id}/tools", a.setTools)
 	route("GET /api/mcp/{$}", a.list)
 	route("GET /api/mcp", a.list)
 	route("POST /api/mcp/{$}", a.add)
@@ -146,17 +163,18 @@ func (a *API) audit(w http.ResponseWriter, r *http.Request, userID int64, b body
 
 // serverView is one entry of GET /api/mcp, with Node's key order.
 type serverView struct {
-	ID               int64  `json:"id"`
-	Name             string `json:"name"`
-	Command          string `json:"command"`
-	Config           any    `json:"config"`
-	AgentID          any    `json:"agentId"`
-	Enabled          bool   `json:"enabled"`
-	Status           string `json:"status"`
-	ToolCount        int    `json:"toolCount"`
-	Error            any    `json:"error"`
-	ConsecutiveFails int    `json:"consecutiveFails"`
-	NextRetryAt      any    `json:"nextRetryAt"`
+	ID               int64    `json:"id"`
+	Name             string   `json:"name"`
+	Command          string   `json:"command"`
+	Config           any      `json:"config"`
+	AgentID          any      `json:"agentId"`
+	Enabled          bool     `json:"enabled"`
+	Status           string   `json:"status"`
+	ToolCount        int      `json:"toolCount"`
+	DisabledTools    []string `json:"disabledTools"`
+	Error            any      `json:"error"`
+	ConsecutiveFails int      `json:"consecutiveFails"`
+	NextRetryAt      any      `json:"nextRetryAt"`
 }
 
 func (a *API) list(w http.ResponseWriter, r *http.Request, userID int64, b body) {
@@ -165,14 +183,8 @@ func (a *API) list(w http.ResponseWriter, r *http.Request, userID int64, b body)
 		a.fail(w, 500, err)
 		return
 	}
-	legacy, err := a.agents.IsMain(r.Context(), userID, agentID)
-	if err != nil {
-		a.fail(w, 500, err)
-		return
-	}
-	rows, err := a.store.ForAgent(r.Context(), userID, agentID, legacy)
-	if err != nil {
-		a.fail(w, 500, err)
+	rows, ok := a.agentRows(w, r, userID, b)
+	if !ok {
 		return
 	}
 	live := a.mgr.Status(userID, agentID)
@@ -203,7 +215,7 @@ func (a *API) list(w http.ResponseWriter, r *http.Request, userID int64, b body)
 		}
 		out = append(out, serverView{
 			ID: s.ID, Name: s.Name, Command: s.Command, Config: cfg, AgentID: agent, Enabled: s.Enabled, Status: status,
-			ToolCount: l.ToolCount, Error: lastErr, ConsecutiveFails: l.ConsecutiveFails, NextRetryAt: retry,
+			ToolCount: l.ToolCount, DisabledTools: s.DisabledTools, Error: lastErr, ConsecutiveFails: l.ConsecutiveFails, NextRetryAt: retry,
 		})
 	}
 	httpx.WriteJSON(w, 200, out)
@@ -408,7 +420,18 @@ func (a *API) tools(w http.ResponseWriter, r *http.Request, userID int64, _ body
 		a.fail(w, 500, err)
 		return
 	}
-	httpx.WriteJSON(w, 200, tools)
+	off := nameSet(server.DisabledTools)
+	out := make([]map[string]any, 0, len(tools))
+	for _, tool := range tools {
+		t := make(map[string]any, len(tool)+1)
+		for k, v := range tool {
+			t[k] = v
+		}
+		name, _ := tool["name"].(string)
+		t["enabled"] = !off[name]
+		out = append(out, t)
+	}
+	httpx.WriteJSON(w, 200, out)
 }
 
 func (a *API) allTools(w http.ResponseWriter, r *http.Request, userID int64, b body) {

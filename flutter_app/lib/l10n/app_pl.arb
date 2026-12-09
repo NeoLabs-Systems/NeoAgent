@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "To nie to samo co admin",
   "nothingFound": "Nic nie znaleziono",
   "nothingHereYet": "Jeszcze nic tu nie ma.",
-  "nothingHereYet2": "Jeszcze nic tu nie ma",
   "nothingMatches": "Nic nie pasuje",
   "nothingStoredYet": "Jeszcze nic nie zostało zapisane.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokeny używane w ostatnim uruchomieniu",
   "listedTheWorkspaceRoot": "Wyświetlono katalog główny obszaru roboczego",
   "noOfficialIntegrationsAreAvailableYet": "Nie są jeszcze dostępne żadne oficjalne integracje.",
-  "noMcpServersConfiguredYetAddOne": "Nie skonfigurowano jeszcze żadnych serwerów MCP. Dodaj jeden, aby odsłonić jego narzędzia.",
   "addAnMcpServerOrInstallA": "Aby rozpocząć, dodaj serwer MCP lub zainstaluj umiejętność.",
   "setUp": "Skonfiguruj",
   "leaveBlankToKeepTheStoredValue": "Pozostaw puste, aby zachować zapisaną wartość",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Wyszukaj powyżej, aby znaleźć umiejętności w pliku Skills.sh, lub wklej link Skills.sh lub polecenie `npx Skills Add`.",
   "noSkillsShMatches": "Żadne umiejętności.sh umiejętności nie pasują do tego wyszukiwania.",
   "installingSkill": "Instaluję…",
-  "installedSkillArg1": "Zainstalowano {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "Instaluje się {arg1}",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Zainstalowane",
   "skillsDiscover": "Odkrywaj",
   "skillsOnSkillsSh": "W skills.sh",
-  "skillsBuiltinLibraries": "Wbudowane biblioteki",
-  "skillsBuiltinReinstall": "Aktualizuj",
   "skillsSearchHint": "Szukaj umiejętności lub w skills.sh",
   "skillsNoneInstalled": "Nie masz jeszcze żadnych umiejętności. Pobierz jedną ze skills.sh poniżej, prześlij zip z umiejętnościami lub napisz własną.",
   "skillsShelfPopular": "Popularne",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Wbudowana umiejętność. Zapisanie zmiany tworzy Twoją własną kopię; inni zachowują oryginał.",
   "skillBuiltInDeleteBody": "{name} zostanie usunięta z Twoich umiejętności. Inne osoby w tej instancji ją zachowują.",
   "skillLibraryUpload": "Prześlij bibliotekę umiejętności",
-  "skillLibraryUploadSubtitle": "Zip z folderami umiejętności, każdy z plikiem SKILL.md",
-  "skillLibraryUploadHint": "Spakuj folder umiejętności do zip, np. folder .claude/skills lub całe repozytorium. Każdy folder z plikiem SKILL.md staje się umiejętnością, a pliki obok niego są dołączane. Ponowne przesłanie biblioteki ją zastępuje.",
-  "skillLibraryChooseZip": "Wybierz plik .zip",
-  "skillLibraryChangeFile": "Zmień",
-  "skillLibraryName": "Nazwa biblioteki",
-  "skillLibraryNameHelp": "Zostaw puste, aby użyć nazwy pliku.",
   "skillLibraryUnreadable": "Nie udało się odczytać pliku. Spróbuj wybrać go ponownie.",
-  "skillLibraryInstalledCount": "Zainstalowane umiejętności: {count}",
-  "skillLibraryInstalledInto": "Zainstalowano w {library}: {count}",
-  "skillLibraryRemovedTitle": "Usunięte, nie ma ich już w zipie",
   "skillLibrarySkippedTitle": "Pominięte",
   "skillLibrarySkillCount": "Umiejętności: {count}",
-  "skillLibraryOffCount": "Wyłączone: {count}",
-  "skillLibraryDelete": "Usuń bibliotekę",
-  "skillLibraryDeleteBody": "Wszystkie umiejętności z {library} ({count}) zostaną usunięte.",
   "bitwardenVault": "Sejf",
   "bitwardenLock": "Zablokuj",
   "integrationConfigured": "Skonfigurowano",

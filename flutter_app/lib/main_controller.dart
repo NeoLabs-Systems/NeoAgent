@@ -321,6 +321,9 @@ class NeoAgentController extends ChangeNotifier {
   final List<BlockedSenderNotice> _blockedSenderQueue = <BlockedSenderNotice>[];
   final Set<String> _ignoredChats = <String>{};
   List<SkillItem> skills = const <SkillItem>[];
+
+  /// Skill packs and plugins installed through the hub.
+  List<HubPackage> hubPackages = const <HubPackage>[];
   List<OfficialIntegrationItem> officialIntegrations =
       const <OfficialIntegrationItem>[];
   MemoryOverview memoryOverview = const MemoryOverview();
@@ -6423,70 +6426,145 @@ class NeoAgentController extends ChangeNotifier {
     return rows.map(SkillsShItem.fromJson).toList();
   }
 
-  Future<SkillLibraryUploadResult> uploadSkillLibrary({
+  // ── Skills & plugins hub ──────────────────────────────────────────────
+
+  Future<void> refreshHub() async {
+    final result = await _backendClient.fetchHubInstalled(backendUrl);
+    _setHubPackages(result['packages']);
+  }
+
+  void _setHubPackages(Object? rows) {
+    hubPackages = rows is List
+        ? rows
+              .whereType<Map>()
+              .map((row) => HubPackage.fromJson(Map<String, dynamic>.from(row)))
+              .toList()
+        : const <HubPackage>[];
+    notifyListeners();
+  }
+
+  /// Installed packages and skills both change with an install.
+  Future<void> _refreshInstalled() async {
+    await Future.wait(<Future<void>>[refreshHub(), refreshSkills()]);
+  }
+
+  Future<List<HubCatalogPackage>> fetchHubCatalog() async {
+    final result = await _backendClient.fetchHubCatalog(backendUrl);
+    final rows = result['packages'];
+    return rows is List
+        ? rows
+              .whereType<Map>()
+              .map(
+                (row) =>
+                    HubCatalogPackage.fromJson(Map<String, dynamic>.from(row)),
+              )
+              .toList()
+        : const <HubCatalogPackage>[];
+  }
+
+  Future<void> checkHubUpdates() async {
+    final result = await _backendClient.checkHubUpdates(backendUrl);
+    _setHubPackages(result['packages']);
+  }
+
+  /// Fetches and scans a package; nothing is installed until [installHub].
+  Future<HubInspection> inspectHubSource(String source) async {
+    return HubInspection.fromJson(
+      await _backendClient.inspectHubSource(
+        backendUrl,
+        source,
+        agentId: _scopedAgentId,
+      ),
+    );
+  }
+
+  Future<HubInspection> inspectHubArchive({
     required String filename,
     required Uint8List bytes,
-    String? name,
   }) async {
-    final result = await _backendClient.uploadSkillLibrary(
-      backendUrl,
-      filename: filename,
-      bytes: bytes,
-      name: name,
-    );
-    await refreshSkills();
-    return SkillLibraryUploadResult.fromJson(result);
-  }
-
-  Future<List<BuiltinSkillLibrary>> builtinSkillLibraries() async {
-    final rows = await _backendClient.builtinSkillLibraries(backendUrl);
-    return rows.map(BuiltinSkillLibrary.fromJson).toList();
-  }
-
-  Future<SkillLibraryUploadResult> installBuiltinSkillLibrary(String id) async {
-    final result = await _backendClient.installBuiltinSkillLibrary(
-      backendUrl,
-      id,
-    );
-    await refreshSkills();
-    return SkillLibraryUploadResult.fromJson(result);
-  }
-
-  /// Flips every skill of the library right away; the server settles it.
-  Future<void> setSkillLibraryEnabled(String library, bool enabled) async {
-    skills = skills
-        .map(
-          (skill) =>
-              skill.library == library ? skill.withEnabled(enabled) : skill,
-        )
-        .toList();
-    notifyListeners();
-    try {
-      await _backendClient.setSkillLibraryEnabled(
+    return HubInspection.fromJson(
+      await _backendClient.inspectHubArchive(
         backendUrl,
-        library: library,
+        filename: filename,
+        bytes: bytes,
+        agentId: _scopedAgentId,
+      ),
+    );
+  }
+
+  /// Installs an inspected package. [accept] confirms a high-risk scan.
+  Future<List<HubSkipped>> installHub(String token, {bool accept = false}) async {
+    final result = await _backendClient.installHubPackage(
+      backendUrl,
+      token: token,
+      accept: accept,
+    );
+    await _refreshInstalled();
+    await refreshMcp();
+    return HubSkipped.list(result['skipped']);
+  }
+
+  Future<HubUpdateResult> updateHubPackage(
+    String id, {
+    bool accept = false,
+  }) async {
+    final result = HubUpdateResult.fromJson(
+      await _backendClient.updateHubPackage(backendUrl, id, accept: accept),
+    );
+    await _refreshInstalled();
+    return result;
+  }
+
+  Future<List<HubUpdateResult>> updateAllHubPackages() async {
+    final result = await _backendClient.updateAllHubPackages(backendUrl);
+    await _refreshInstalled();
+    final rows = result['results'];
+    return rows is List
+        ? rows
+              .whereType<Map>()
+              .map(
+                (row) => HubUpdateResult.fromJson(Map<String, dynamic>.from(row)),
+              )
+              .toList()
+        : const <HubUpdateResult>[];
+  }
+
+  Future<void> setHubPackageSwitches(
+    String id, {
+    bool? enabled,
+    bool? autoUpdate,
+  }) async {
+    try {
+      await _backendClient.setHubPackageSwitches(
+        backendUrl,
+        id,
         enabled: enabled,
+        autoUpdate: autoUpdate,
       );
     } finally {
-      await refreshSkills();
+      await _refreshInstalled();
     }
   }
 
-  Future<void> deleteSkillLibrary(String library) async {
-    await _backendClient.deleteSkillLibrary(backendUrl, library);
-    await refreshSkills();
+  Future<void> removeHubPackage(String id) async {
+    await _backendClient.removeHubPackage(backendUrl, id);
+    await _refreshInstalled();
+    await refreshMcp();
   }
 
-  /// Installs a skills.sh skill as a user skill and returns its local name.
-  Future<String> installSkillsShSkill(SkillsShItem item) async {
-    final result = await _backendClient.installSkillsShSkill(
-      backendUrl,
-      source: item.source,
-      skillId: item.skillId,
-      name: item.name,
+  Future<HubSettings> fetchHubSettings(String id) async {
+    return HubSettings.fromJson(
+      await _backendClient.fetchHubSettings(backendUrl, id),
     );
-    await refreshSkills();
-    return result['name']?.toString() ?? item.name;
+  }
+
+  Future<HubSettings> saveHubSettings(
+    String id,
+    Map<String, dynamic> values,
+  ) async {
+    return HubSettings.fromJson(
+      await _backendClient.saveHubSettings(backendUrl, id, values),
+    );
   }
 
   Future<void> connectOfficialIntegration(
@@ -7971,9 +8049,15 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  /// Starts a server. One that signs in with OAuth answers with a sign-in
+  /// page; the server connects once the person finishes there.
   Future<void> startMcpServer(int id) async {
     try {
-      await _backendClient.startMcpServer(backendUrl, id);
+      final result = await _backendClient.startMcpServer(backendUrl, id);
+      final url = result['url']?.toString() ?? '';
+      if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
+        await _signInMcpServer(id, url);
+      }
       await refreshMcp();
     } catch (error) {
       errorMessage = _friendlyErrorMessage(error);
@@ -7991,6 +8075,81 @@ class NeoAgentController extends ChangeNotifier {
       await refreshMcp();
       notifyListeners();
     }
+  }
+
+  Future<void> _signInMcpServer(int id, String url) async {
+    final launch = await _oauthLauncher.launch(
+      url: url,
+      provider: 'mcp_$id',
+      timeout: const Duration(minutes: 5),
+    );
+    if (!launch.launched) {
+      throw Exception(launch.error ?? appStrings.failedToLaunchOauthFlow);
+    }
+    if (launch.completed) return;
+    if (launch.error != null) throw Exception(launch.error!);
+    // A sign-in in the system browser reports nothing back: watch the server.
+    for (var attempt = 0; attempt < 60; attempt++) {
+      await Future<void>.delayed(const Duration(seconds: 3));
+      await refreshMcp();
+      final server = mcpServers.where((item) => item.id == id).firstOrNull;
+      if (server == null || server.status == 'running') return;
+    }
+  }
+
+  Future<List<McpCatalogApp>> fetchMcpCatalog() async {
+    final result = await _backendClient.fetchMcpCatalog(
+      backendUrl,
+      agentId: _scopedAgentId,
+    );
+    final rows = result['entries'];
+    return rows is List
+        ? rows
+              .whereType<Map>()
+              .map((row) => McpCatalogApp.fromJson(Map<String, dynamic>.from(row)))
+              .toList()
+        : const <McpCatalogApp>[];
+  }
+
+  Future<McpPasteResult> parseMcpPaste(String text) async {
+    return McpPasteResult.fromJson(
+      await _backendClient.parseMcpPaste(backendUrl, text),
+    );
+  }
+
+  /// Adds servers from the catalog or a paste and starts each, signing in
+  /// where the server asks for it. Throws the first failure.
+  Future<void> connectMcpServers(List<McpServerDraft> drafts) async {
+    try {
+      for (final draft in drafts) {
+        final saved = await _backendClient.saveMcpServer(
+          backendUrl,
+          name: draft.name,
+          command: draft.url,
+          config: draft.config,
+          enabled: true,
+          agentId: _scopedAgentId,
+        );
+        final id = _asInt(saved['id']);
+        final result = await _backendClient.startMcpServer(backendUrl, id);
+        final url = result['url']?.toString() ?? '';
+        if (result['status'] == 'oauth_redirect' && url.isNotEmpty) {
+          await refreshMcp();
+          await _signInMcpServer(id, url);
+        }
+      }
+    } finally {
+      await refreshMcp();
+    }
+  }
+
+  Future<List<McpToolItem>> fetchMcpTools(int id) async {
+    final rows = await _backendClient.fetchMcpTools(backendUrl, id);
+    return rows.map(McpToolItem.fromJson).toList();
+  }
+
+  Future<void> setMcpDisabledTools(int id, List<String> disabled) async {
+    await _backendClient.setMcpDisabledTools(backendUrl, id, disabled);
   }
 
   Future<void> deleteMcpServer(int id) async {

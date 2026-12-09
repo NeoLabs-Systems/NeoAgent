@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Ei sama kuin admin",
   "nothingFound": "Mitään ei löytynyt",
   "nothingHereYet": "Ei täällä vielä mitään.",
-  "nothingHereYet2": "Ei täällä vielä mitään",
   "nothingMatches": "Mikään ei vastaa",
   "nothingStoredYet": "Mitään ei ole vielä tallennettu.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Viimeisimmän ajon käyttämät tunnukset",
   "listedTheWorkspaceRoot": "Luetteloi työtilan juuren",
   "noOfficialIntegrationsAreAvailableYet": "Virallisia integraatioita ei ole vielä saatavilla.",
-  "noMcpServersConfiguredYetAddOne": "MCP-palvelimia ei ole vielä määritetty. Lisää yksi paljastaaksesi sen työkalut.",
   "addAnMcpServerOrInstallA": "Aloita lisäämällä MCP-palvelin tai asentamalla taito.",
   "setUp": "Määritä",
   "leaveBlankToKeepTheStoredValue": "Jätä tyhjäksi tallennetun arvon säilyttämiseksi",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Hae ylhäältä löytääksesi taidot osoitteesta skill.sh tai liitä skill.sh-linkki tai \"npx skills add\" -komento.",
   "noSkillsShMatches": "Mikään skill.sh-taidot ei vastaa tätä hakua.",
   "installingSkill": "Asennetaan…",
-  "installedSkillArg1": "Asennettu {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} asentaa",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Asennetut",
   "skillsDiscover": "Löydä",
   "skillsOnSkillsSh": "skills.sh-palvelussa",
-  "skillsBuiltinLibraries": "Sisäänrakennetut kirjastot",
-  "skillsBuiltinReinstall": "Päivitä",
   "skillsSearchHint": "Hae taitoja tai skills.sh-palvelusta",
   "skillsNoneInstalled": "Taitoja ei ole vielä asennettu. Hae yksi alta skills.sh-palvelusta, lataa taitojen zip tai kirjoita oma.",
   "skillsShelfPopular": "Suositut",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Sisäänrakennettu taito. Kun tallennat muutoksen, saat oman kopion; muut pitävät alkuperäisen.",
   "skillBuiltInDeleteBody": "{name} poistetaan taidoistasi. Muut tämän instanssin käyttäjät pitävät sen.",
   "skillLibraryUpload": "Lataa taitokirjasto",
-  "skillLibraryUploadSubtitle": "Zip-tiedosto taitokansioista, joissa kussakin on SKILL.md",
-  "skillLibraryUploadHint": "Pakkaa taitokansio zip-tiedostoksi, esimerkiksi .claude/skills-kansio tai koko repositorio. Jokaisesta SKILL.md-tiedoston sisältävästä kansiosta tulee taito, ja sen vieressä olevat tiedostot tulevat mukana. Kirjaston lataaminen uudelleen korvaa sen.",
-  "skillLibraryChooseZip": "Valitse .zip-tiedosto",
-  "skillLibraryChangeFile": "Vaihda",
-  "skillLibraryName": "Kirjaston nimi",
-  "skillLibraryNameHelp": "Jätä tyhjäksi, niin käytetään tiedoston nimeä.",
   "skillLibraryUnreadable": "Tiedostoa ei voitu lukea. Yritä valita se uudelleen.",
-  "skillLibraryInstalledCount": "Asennettuja taitoja: {count}",
-  "skillLibraryInstalledInto": "Asennettu kirjastoon {library}: {count}",
-  "skillLibraryRemovedTitle": "Poistettu, ei enää zip-tiedostossa",
   "skillLibrarySkippedTitle": "Ohitettu",
   "skillLibrarySkillCount": "Taitoja: {count}",
-  "skillLibraryOffCount": "Pois päältä: {count}",
-  "skillLibraryDelete": "Poista kirjasto",
-  "skillLibraryDeleteBody": "Kaikki kirjaston {library} taidot ({count}) poistetaan.",
   "bitwardenVault": "Holvi",
   "bitwardenLock": "Lukitse",
   "integrationConfigured": "Määritetty",

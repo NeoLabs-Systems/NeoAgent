@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Не е същото като администратор",
   "nothingFound": "Нищо не е намерено",
   "nothingHereYet": "Тук още няма нищо.",
-  "nothingHereYet2": "Тук още няма нищо",
   "nothingMatches": "Нищо не съвпада",
   "nothingStoredYet": "Все още нищо не е съхранено.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Токени, използвани от последното изпълнение",
   "listedTheWorkspaceRoot": "Изброи корена на работното пространство",
   "noOfficialIntegrationsAreAvailableYet": "Все още няма налични официални интеграции.",
-  "noMcpServersConfiguredYetAddOne": "Все още няма конфигурирани MCP сървъри. Добавете такъв, за да разкриете неговите инструменти.",
   "addAnMcpServerOrInstallA": "Добавете MCP сървър или инсталирайте умение, за да започнете.",
   "setUp": "Настройка",
   "leaveBlankToKeepTheStoredValue": "Оставете празно, за да запазите съхранената стойност",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Търсете по-горе, за да намерите умения в Skills.sh, или поставете връзка Skills.sh или команда `npx skills add`.",
   "noSkillsShMatches": "Няма умения на skills.sh, които отговарят на това търсене.",
   "installingSkill": "Инсталиране...",
-  "installedSkillArg1": "Инсталиран {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} инсталира",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Инсталирани",
   "skillsDiscover": "Открийте",
   "skillsOnSkillsSh": "В skills.sh",
-  "skillsBuiltinLibraries": "Вградени библиотеки",
-  "skillsBuiltinReinstall": "Обнови",
   "skillsSearchHint": "Търсене на умения или skills.sh",
   "skillsNoneInstalled": "Все още няма инсталирани умения. Вземете от skills.sh по-долу, качете zip с умения или напишете свое.",
   "skillsShelfPopular": "Популярни",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Вградено умение. При запазване на промяна получавате собствено копие; другите запазват оригинала.",
   "skillBuiltInDeleteBody": "{name} се премахва от вашите умения. Другите хора в тази инстанция го запазват.",
   "skillLibraryUpload": "Качване на библиотека с умения",
-  "skillLibraryUploadSubtitle": "Zip с папки с умения, всяка със SKILL.md",
-  "skillLibraryUploadHint": "Архивирайте папка с умения, например .claude/skills или цяло хранилище. Всяка папка със SKILL.md става умение, а файловете до него се добавят заедно с него. Повторното качване заменя библиотеката.",
-  "skillLibraryChooseZip": "Изберете .zip файл",
-  "skillLibraryChangeFile": "Промяна",
-  "skillLibraryName": "Име на библиотеката",
-  "skillLibraryNameHelp": "Оставете празно, за да се използва името на файла.",
   "skillLibraryUnreadable": "Файлът не можа да бъде прочетен. Опитайте да го изберете отново.",
-  "skillLibraryInstalledCount": "Инсталирани умения: {count}",
-  "skillLibraryInstalledInto": "Инсталирани в {library}: {count}",
-  "skillLibraryRemovedTitle": "Премахнати, вече не са в zip файла",
   "skillLibrarySkippedTitle": "Пропуснати",
   "skillLibrarySkillCount": "Умения: {count}",
-  "skillLibraryOffCount": "Изключени: {count}",
-  "skillLibraryDelete": "Изтриване на библиотеката",
-  "skillLibraryDeleteBody": "Всички умения от {library} ({count}) се премахват.",
   "bitwardenVault": "Трезор",
   "bitwardenLock": "Заключване",
   "integrationConfigured": "Настроено",

@@ -86,6 +86,43 @@ func Steps() []dbx.Step {
 			_, err := tx.ExecContext(ctx, account.LoginTokensSchema)
 			return err
 		},
+		// 8: the tools of an MCP server the user switched off; agents never
+		// see them.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE mcp_servers ADD COLUMN disabled_tools TEXT NOT NULL DEFAULT '[]'`)
+			return err
+		},
+		// 9: packages installed from the Skills & Plugins hub: where each came
+		// from, what it installed, the scan it passed and a held update.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE hub_packages (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				slug TEXT NOT NULL,
+				kind TEXT NOT NULL CHECK(kind IN ('plugin', 'skills')),
+				name TEXT NOT NULL,
+				description TEXT NOT NULL DEFAULT '',
+				source TEXT NOT NULL DEFAULT '',
+				registry_id TEXT NOT NULL DEFAULT '',
+				tier TEXT NOT NULL DEFAULT 'community',
+				revision TEXT NOT NULL DEFAULT '',
+				latest_revision TEXT NOT NULL DEFAULT '',
+				skills_json TEXT NOT NULL DEFAULT '[]',
+				mcp_json TEXT NOT NULL DEFAULT '[]',
+				settings_surface TEXT NOT NULL DEFAULT '',
+				settings_json TEXT NOT NULL DEFAULT '{}',
+				scan_json TEXT NOT NULL DEFAULT '{}',
+				held_json TEXT NOT NULL DEFAULT '',
+				enabled INTEGER NOT NULL DEFAULT 1,
+				auto_update INTEGER NOT NULL DEFAULT 0,
+				checked_at TEXT,
+				installed_at TEXT NOT NULL DEFAULT (datetime('now')),
+				updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+				UNIQUE(user_id, slug)
+			)`)
+			return err
+		},
 	)
 }
 

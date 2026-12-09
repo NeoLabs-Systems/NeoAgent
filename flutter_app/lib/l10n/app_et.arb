@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Pole sama mis admin",
   "nothingFound": "Midagi ei leitud",
   "nothingHereYet": "Siin pole veel midagi.",
-  "nothingHereYet2": "Siin pole veel midagi",
   "nothingMatches": "Mitte miski ei ühti",
   "nothingStoredYet": "Midagi pole veel salvestatud.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Viimases käitamises kasutatud märgid",
   "listedTheWorkspaceRoot": "Loetletud tööruumi juur",
   "noOfficialIntegrationsAreAvailableYet": "Ametlikke integratsioone pole veel saadaval.",
-  "noMcpServersConfiguredYetAddOne": "MCP-servereid pole veel konfigureeritud. Lisage üks, et paljastada selle tööriistad.",
   "addAnMcpServerOrInstallA": "Alustamiseks lisage MCP-server või installige oskus.",
   "setUp": "Seadistage",
   "leaveBlankToKeepTheStoredValue": "Salvestatud väärtuse säilitamiseks jätke tühjaks",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Otsige ülalt, et leida oskusi saidilt skill.sh või kleepige link skill.sh või käsk „npx skills add”.",
   "noSkillsShMatches": "Sellele otsingule ei vasta ükski skill.sh oskus.",
   "installingSkill": "Installimine…",
-  "installedSkillArg1": "Paigaldatud {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} installib",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Paigaldatud",
   "skillsDiscover": "Avasta",
   "skillsOnSkillsSh": "skills.sh-is",
-  "skillsBuiltinLibraries": "Sisseehitatud teegid",
-  "skillsBuiltinReinstall": "Uuenda",
   "skillsSearchHint": "Otsi oskusi või skills.sh-st",
   "skillsNoneInstalled": "Ühtegi oskust pole veel paigaldatud. Hangi üks allpool skills.sh-st, laadi üles oskuste zip või kirjuta oma.",
   "skillsShelfPopular": "Populaarsed",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Sisseehitatud oskus. Muudatuse salvestamisel saad oma koopia; teised jäävad originaali juurde.",
   "skillBuiltInDeleteBody": "{name} eemaldatakse sinu oskuste hulgast. Teised selle eksemplari kasutajad jäävad seda kasutama.",
   "skillLibraryUpload": "Laadi üles oskuste kogu",
-  "skillLibraryUploadSubtitle": "Oskuste kaustade zip, igas kaustas SKILL.md",
-  "skillLibraryUploadHint": "Paki oskuste kaust zip-faili, näiteks .claude/skills kaust või terve hoidla. Iga SKILL.md-ga kaust muutub oskuseks ja selle kõrval olevad failid tulevad kaasa. Kogu uuesti üleslaadimine asendab selle.",
-  "skillLibraryChooseZip": "Vali .zip-fail",
-  "skillLibraryChangeFile": "Muuda",
-  "skillLibraryName": "Kogu nimi",
-  "skillLibraryNameHelp": "Jäta tühjaks, et kasutada faili nime.",
   "skillLibraryUnreadable": "Faili ei õnnestunud lugeda. Proovi see uuesti valida.",
-  "skillLibraryInstalledCount": "Paigaldatud oskusi: {count}",
-  "skillLibraryInstalledInto": "Paigaldatud kogusse {library}: {count}",
-  "skillLibraryRemovedTitle": "Eemaldatud, enam pole zip-is",
   "skillLibrarySkippedTitle": "Vahele jäetud",
   "skillLibrarySkillCount": "Oskusi: {count}",
-  "skillLibraryOffCount": "Väljas: {count}",
-  "skillLibraryDelete": "Kustuta kogu",
-  "skillLibraryDeleteBody": "Kõik kogu {library} oskused ({count}) eemaldatakse.",
   "bitwardenVault": "Hoidla",
   "bitwardenLock": "Lukusta",
   "integrationConfigured": "Seadistatud",

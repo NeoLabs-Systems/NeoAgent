@@ -65,7 +65,9 @@ class _WebOAuthLauncher extends OAuthLauncher {
           incomingProvider != provider) {
         return;
       }
-      if (type == 'integration_oauth_success' || type == 'auth_oauth_success') {
+      if (type == 'integration_oauth_success' ||
+          type == 'auth_oauth_success' ||
+          type == 'mcp_oauth_success') {
         finish(const OAuthLaunchResult(launched: true, completed: true));
       } else if (type == 'integration_oauth_error' ||
           type == 'auth_oauth_error') {

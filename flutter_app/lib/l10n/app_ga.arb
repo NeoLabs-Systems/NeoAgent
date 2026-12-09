@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Ní mar an gcéanna le admin",
   "nothingFound": "Ní bhfuarthas aon rud",
   "nothingHereYet": "Ní dhéanfaidh aon ní anseo go fóill.",
-  "nothingHereYet2": "Ní dhéanfaidh aon ní anseo go fóill",
   "nothingMatches": "Ní mheaitseálann tada",
   "nothingStoredYet": "Ní dhéanfaidh aon ní a stóráil go fóill.",
   "notionSlackFigmaGithubSpotifyTrello": "Nóisean, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Comharthaí a úsáideann an rith is déanaí",
   "listedTheWorkspaceRoot": "Liostaítear an fhréamh spás oibre",
   "noOfficialIntegrationsAreAvailableYet": "Níl aon chomhtháthú oifigiúil ar fáil go fóill.",
-  "noMcpServersConfiguredYetAddOne": "Níl aon fhreastalaí MCP cumraithe fós. Cuir ceann amháin leis chun a chuid uirlisí a nochtadh.",
   "addAnMcpServerOrInstallA": "Cuir freastalaí MCP leis nó suiteáil scil le tosú.",
   "setUp": "Socraigh suas",
   "leaveBlankToKeepTheStoredValue": "Fág bán chun an luach stóráilte a choinneáil",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Cuardaigh thuas chun scileanna a fháil ar skills.sh, nó greamaigh nasc skills.sh nó ordú `npx skills add`.",
   "noSkillsShMatches": "Níl aon scileanna scileanna.sh ag teacht leis an gcuardach seo.",
   "installingSkill": "Ag suiteáil…",
-  "installedSkillArg1": "Suiteáilte {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "Suiteáil {arg1}",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Suiteáilte",
   "skillsDiscover": "Faigh amach",
   "skillsOnSkillsSh": "Ar skills.sh",
-  "skillsBuiltinLibraries": "Leabharlanna ionsuite",
-  "skillsBuiltinReinstall": "Nuashonraigh",
   "skillsSearchHint": "Cuardaigh scileanna nó skills.sh",
   "skillsNoneInstalled": "Níl aon scileanna suiteáilte fós. Faigh ceann ó skills.sh thíos, uaslódáil zip scileanna, nó scríobh do cheann féin.",
   "skillsShelfPopular": "Coitianta",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Scil ionsuite. Nuair a shábhálann tú athrú gheobhaidh tú do chóip féin; coinníonn daoine eile an bunleagan.",
   "skillBuiltInDeleteBody": "Baintear {name} as do scileanna. Coinníonn daoine eile ar an gcás seo é.",
   "skillLibraryUpload": "Uaslódáil leabharlann scileanna",
-  "skillLibraryUploadSubtitle": "Zip d’fhillteáin scileanna, gach ceann le SKILL.md",
-  "skillLibraryUploadHint": "Cuir fillteán scileanna i zip, mar shampla fillteán .claude/skills nó stór iomlán. Déantar scil de gach fillteán a bhfuil SKILL.md ann, agus tagann na comhaid in aice leis leis. Má uaslódáiltear leabharlann arís, cuirtear í in ionad an tseanleagain.",
-  "skillLibraryChooseZip": "Roghnaigh comhad .zip",
-  "skillLibraryChangeFile": "Athraigh",
-  "skillLibraryName": "Ainm na leabharlainne",
-  "skillLibraryNameHelp": "Fág folamh chun ainm an chomhaid a úsáid.",
   "skillLibraryUnreadable": "Níorbh fhéidir an comhad a léamh. Bain triail as é a roghnú arís.",
-  "skillLibraryInstalledCount": "Scileanna suiteáilte: {count}",
-  "skillLibraryInstalledInto": "Suiteáilte i {library}: {count}",
-  "skillLibraryRemovedTitle": "Bainte, níl siad sa zip a thuilleadh",
   "skillLibrarySkippedTitle": "Scipeáilte",
   "skillLibrarySkillCount": "Scileanna: {count}",
-  "skillLibraryOffCount": "As: {count}",
-  "skillLibraryDelete": "Scrios an leabharlann",
-  "skillLibraryDeleteBody": "Baintear gach scil ó {library} ({count}).",
   "bitwardenVault": "Taisce",
   "bitwardenLock": "Glasáil",
   "integrationConfigured": "Cumraithe",

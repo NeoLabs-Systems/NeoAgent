@@ -773,6 +773,10 @@ class McpServerDetailView extends StatelessWidget {
                 ),
               ],
             ],
+            const SizedBox(height: 22),
+            _SectionTitle(appStrings.mcpToolsTitle),
+            const SizedBox(height: 8),
+            _McpToolSwitches(controller: controller, server: server),
             const SizedBox(height: 18),
             Wrap(
               spacing: 10,
@@ -832,6 +836,10 @@ Future<void> _openMcpEditor(
   final urlController = TextEditingController(text: server?.command ?? '');
   final auth = _jsonMap(server?.config['auth']);
   String authType = auth['type']?.toString().ifEmpty('none') ?? 'none';
+  // Servers saved before the transport was a choice connect over SSE.
+  var transport =
+      server?.config['transport']?.toString().ifEmpty('sse') ??
+      (server == null ? 'streamable-http' : 'sse');
   final tokenController = TextEditingController(
     text: auth['token']?.toString() ?? '',
   );
@@ -880,6 +888,28 @@ Future<void> _openMcpEditor(
                       decoration: InputDecoration(
                         labelText: appStrings.mcpServerUrl,
                       ),
+                    ),
+                    const SizedBox(height: 12),
+                    DropdownButtonFormField<String>(
+                      initialValue: transport,
+                      decoration: InputDecoration(
+                        labelText: appStrings.mcpTransport,
+                      ),
+                      items: <DropdownMenuItem<String>>[
+                        DropdownMenuItem(
+                          value: 'streamable-http',
+                          child: Text(appStrings.mcpTransportStreamable),
+                        ),
+                        DropdownMenuItem(
+                          value: 'sse',
+                          child: Text(appStrings.mcpTransportSse),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          setLocalState(() => transport = value);
+                        }
+                      },
                     ),
                     const SizedBox(height: 12),
                     DropdownButtonFormField<String>(
@@ -985,7 +1015,10 @@ Future<void> _openMcpEditor(
               ),
               FilledButton(
                 onPressed: () async {
+                  // Keys the form does not show, such as headers, stay.
                   final config = <String, dynamic>{
+                    ...?server?.config,
+                    'transport': transport,
                     'auth': <String, dynamic>{
                       'type': authType,
                       if (authType == 'bearer' &&

@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Ni isto kot admin",
   "nothingFound": "Nič najdenega",
   "nothingHereYet": "Tukaj še ni ničesar.",
-  "nothingHereYet2": "Tukaj še ni ničesar",
   "nothingMatches": "Nič se ne ujema",
   "nothingStoredYet": "Nič še ni shranjeno.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Žetoni, ki jih uporablja zadnji zagon",
   "listedTheWorkspaceRoot": "Naveden je koren delovnega prostora",
   "noOfficialIntegrationsAreAvailableYet": "Uradne integracije še niso na voljo.",
-  "noMcpServersConfiguredYetAddOne": "Noben strežnik MCP še ni konfiguriran. Dodajte enega, da razkrijete njegova orodja.",
   "addAnMcpServerOrInstallA": "Za začetek dodajte strežnik MCP ali namestite veščino.",
   "setUp": "Nastavite",
   "leaveBlankToKeepTheStoredValue": "Pustite prazno, da ohranite shranjeno vrednost",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Poiščite zgoraj, da poiščete veščine na Skills.sh, ali prilepite povezavo Skills.sh ali ukaz `npx skills add`.",
   "noSkillsShMatches": "S tem iskanjem se ne ujemajo nobene veščine.",
   "installingSkill": "Namestitev ...",
-  "installedSkillArg1": "Nameščen {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} namesti",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Nameščeno",
   "skillsDiscover": "Odkrijte",
   "skillsOnSkillsSh": "Na skills.sh",
-  "skillsBuiltinLibraries": "Vgrajene knjižnice",
-  "skillsBuiltinReinstall": "Posodobi",
   "skillsSearchHint": "Iskanje spretnosti ali po skills.sh",
   "skillsNoneInstalled": "Nameščenih spretnosti še ni. Pridobite eno s skills.sh spodaj, naložite zip s spretnostmi ali napišite svojo.",
   "skillsShelfPopular": "Priljubljeno",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Vgrajena spretnost. Ko shranite spremembo, dobite svojo kopijo; drugi obdržijo izvirnik.",
   "skillBuiltInDeleteBody": "{name} bo odstranjena iz vaših spretnosti. Drugi na tej instanci jo obdržijo.",
   "skillLibraryUpload": "Naloži knjižnico spretnosti",
-  "skillLibraryUploadSubtitle": "Zip z mapami spretnosti, vsaka z datoteko SKILL.md",
-  "skillLibraryUploadHint": "Stisnite mapo s spretnostmi, na primer mapo .claude/skills ali celoten repozitorij. Vsaka mapa z datoteko SKILL.md postane spretnost, datoteke ob njej pa so dodane zraven. Ponovno nalaganje knjižnico zamenja.",
-  "skillLibraryChooseZip": "Izberite datoteko .zip",
-  "skillLibraryChangeFile": "Spremeni",
-  "skillLibraryName": "Ime knjižnice",
-  "skillLibraryNameHelp": "Pustite prazno za ime datoteke.",
   "skillLibraryUnreadable": "Datoteke ni bilo mogoče prebrati. Poskusite jo izbrati znova.",
-  "skillLibraryInstalledCount": "Nameščene spretnosti: {count}",
-  "skillLibraryInstalledInto": "Nameščeno v {library}: {count}",
-  "skillLibraryRemovedTitle": "Odstranjeno, ni več v zipu",
   "skillLibrarySkippedTitle": "Preskočeno",
   "skillLibrarySkillCount": "Spretnosti: {count}",
-  "skillLibraryOffCount": "Izklopljeno: {count}",
-  "skillLibraryDelete": "Izbriši knjižnico",
-  "skillLibraryDeleteBody": "Vse spretnosti iz {library} ({count}) bodo odstranjene.",
   "bitwardenVault": "Trezor",
   "bitwardenLock": "Zakleni",
   "integrationConfigured": "Nastavljeno",

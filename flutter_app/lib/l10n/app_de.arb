@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Nicht dasselbe wie Admin",
   "nothingFound": "Nichts gefunden",
   "nothingHereYet": "Hier ist noch nichts.",
-  "nothingHereYet2": "Hier ist noch nichts",
   "nothingMatches": "Keine Treffer",
   "nothingStoredYet": "Noch nichts gespeichert.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens des letzten Laufs",
   "listedTheWorkspaceRoot": "Wurzel des Arbeitsbereichs aufgelistet",
   "noOfficialIntegrationsAreAvailableYet": "Noch keine offiziellen Integrationen verfügbar.",
-  "noMcpServersConfiguredYetAddOne": "Noch keine MCP-Server konfiguriert. Fügen Sie einen hinzu, um seine Werkzeuge bereitzustellen.",
   "addAnMcpServerOrInstallA": "Fügen Sie einen MCP-Server hinzu oder installieren Sie eine Fähigkeit, um zu beginnen.",
   "setUp": "Einrichten",
   "leaveBlankToKeepTheStoredValue": "Leer lassen, um den gespeicherten Wert zu behalten",
@@ -6630,14 +6628,6 @@
   "skillsShHint": "Suchen Sie oben nach Skills auf skills.sh oder fügen Sie einen skills.sh-Link oder einen `npx skills add`-Befehl ein.",
   "noSkillsShMatches": "Keine skills.sh-Skills passen zu dieser Suche.",
   "installingSkill": "Wird installiert…",
-  "installedSkillArg1": "{arg1} installiert",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} Installationen",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7377,8 +7367,6 @@
   "skillsInstalled": "Installiert",
   "skillsDiscover": "Entdecken",
   "skillsOnSkillsSh": "Auf skills.sh",
-  "skillsBuiltinLibraries": "Mitgelieferte Bibliotheken",
-  "skillsBuiltinReinstall": "Aktualisieren",
   "skillsSearchHint": "Fähigkeiten oder skills.sh durchsuchen",
   "skillsNoneInstalled": "Noch keine Fähigkeiten installiert. Hol dir eine von skills.sh unten, lade ein Zip mit Fähigkeiten hoch oder schreib deine eigene.",
   "skillsShelfPopular": "Beliebt",
@@ -7401,21 +7389,9 @@
   "skillBuiltInEditHint": "Integrierte Fähigkeit. Beim Speichern einer Änderung bekommst du eine eigene Kopie; alle anderen behalten das Original.",
   "skillBuiltInDeleteBody": "{name} wird aus deinen Fähigkeiten entfernt. Andere Personen auf dieser Instanz behalten sie.",
   "skillLibraryUpload": "Fähigkeiten-Bibliothek hochladen",
-  "skillLibraryUploadSubtitle": "Ein Zip mit Fähigkeiten-Ordnern, jeder mit einer SKILL.md",
-  "skillLibraryUploadHint": "Packe einen Ordner mit Fähigkeiten als Zip, etwa einen .claude/skills-Ordner oder ein ganzes Repository. Jeder Ordner mit einer SKILL.md wird zu einer Fähigkeit, die Dateien daneben kommen mit. Erneutes Hochladen ersetzt die Bibliothek.",
-  "skillLibraryChooseZip": "Zip-Datei auswählen",
-  "skillLibraryChangeFile": "Ändern",
-  "skillLibraryName": "Name der Bibliothek",
-  "skillLibraryNameHelp": "Leer lassen, um den Dateinamen zu verwenden.",
   "skillLibraryUnreadable": "Diese Datei konnte nicht gelesen werden. Wähle sie erneut aus.",
-  "skillLibraryInstalledCount": "{count, plural, =0{Keine Fähigkeiten installiert} =1{1 Fähigkeit installiert} other{{count} Fähigkeiten installiert}}",
-  "skillLibraryInstalledInto": "{count, plural, =0{Keine Fähigkeiten in {library} installiert} =1{1 Fähigkeit in {library} installiert} other{{count} Fähigkeiten in {library} installiert}}",
-  "skillLibraryRemovedTitle": "Entfernt, nicht mehr im Zip",
   "skillLibrarySkippedTitle": "Übersprungen",
   "skillLibrarySkillCount": "{count, plural, =1{1 Fähigkeit} other{{count} Fähigkeiten}}",
-  "skillLibraryOffCount": "{count} aus",
-  "skillLibraryDelete": "Bibliothek löschen",
-  "skillLibraryDeleteBody": "{count, plural, =1{Die eine Fähigkeit aus {library} wird entfernt.} other{Alle {count} Fähigkeiten aus {library} werden entfernt.}}",
   "bitwardenVault": "Tresor",
   "bitwardenLock": "Sperren",
   "integrationConfigured": "Eingerichtet",

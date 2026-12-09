@@ -586,7 +586,7 @@ func TestRoutesMatchNode(t *testing.T) {
 			t.Errorf("%s: %s %s\n  got  %d %.400s\n  node %d %.400s", st.Name, st.Method, st.Path, resp.StatusCode, got, st.Expect.Status, st.Expect.Raw)
 		}
 	}
-	if compared < 140 {
+	if compared < 96 {
 		t.Fatalf("only %d requests replayed", compared)
 	}
 

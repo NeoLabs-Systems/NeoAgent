@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Ikke det samme som admin",
   "nothingFound": "Intet fundet",
   "nothingHereYet": "Intet her endnu.",
-  "nothingHereYet2": "Intet her endnu",
   "nothingMatches": "Intet matcher",
   "nothingStoredYet": "Intet gemt endnu.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens brugt af den seneste kørsel",
   "listedTheWorkspaceRoot": "Opført arbejdsområdets rod",
   "noOfficialIntegrationsAreAvailableYet": "Ingen officielle integrationer er tilgængelige endnu.",
-  "noMcpServersConfiguredYetAddOne": "Ingen MCP-servere konfigureret endnu. Tilføj en for at afsløre dens værktøjer.",
   "addAnMcpServerOrInstallA": "Tilføj en MCP-server eller installer en færdighed for at komme i gang.",
   "setUp": "Indstil",
   "leaveBlankToKeepTheStoredValue": "Lad stå tomt for at beholde den gemte værdi",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Søg ovenfor for at finde færdigheder på skills.sh, eller indsæt et skills.sh-link eller en `npx skills add`-kommando.",
   "noSkillsShMatches": "Ingen skills.sh-færdigheder matcher denne søgning.",
   "installingSkill": "Installerer...",
-  "installedSkillArg1": "Installeret {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} installerer",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Installeret",
   "skillsDiscover": "Opdag",
   "skillsOnSkillsSh": "På skills.sh",
-  "skillsBuiltinLibraries": "Indbyggede biblioteker",
-  "skillsBuiltinReinstall": "Opdater",
   "skillsSearchHint": "Søg i færdigheder eller skills.sh",
   "skillsNoneInstalled": "Ingen færdigheder installeret endnu. Hent en fra skills.sh nedenfor, upload en zip med færdigheder, eller skriv din egen.",
   "skillsShelfPopular": "Populære",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Indbygget færdighed. Når du gemmer en ændring, får du din egen kopi; andre beholder originalen.",
   "skillBuiltInDeleteBody": "{name} fjernes fra dine færdigheder. Andre på denne instans beholder den.",
   "skillLibraryUpload": "Upload færdighedsbibliotek",
-  "skillLibraryUploadSubtitle": "En zip med færdighedsmapper, hver med en SKILL.md",
-  "skillLibraryUploadHint": "Zip en mappe med færdigheder, fx en .claude/skills-mappe eller et helt repository. Hver mappe med en SKILL.md bliver en færdighed, og filerne ved siden af kommer med. Upload af et bibliotek igen erstatter det.",
-  "skillLibraryChooseZip": "Vælg en .zip-fil",
-  "skillLibraryChangeFile": "Skift",
-  "skillLibraryName": "Bibliotekets navn",
-  "skillLibraryNameHelp": "Lad stå tomt for at bruge filnavnet.",
   "skillLibraryUnreadable": "Filen kunne ikke læses. Prøv at vælge den igen.",
-  "skillLibraryInstalledCount": "{count, plural, =0{Ingen færdigheder installeret} =1{1 færdighed installeret} other{{count} færdigheder installeret}}",
-  "skillLibraryInstalledInto": "{count, plural, =0{Ingen færdigheder installeret i {library}} =1{1 færdighed installeret i {library}} other{{count} færdigheder installeret i {library}}}",
-  "skillLibraryRemovedTitle": "Fjernet, ikke længere i zip-filen",
   "skillLibrarySkippedTitle": "Sprunget over",
   "skillLibrarySkillCount": "{count, plural, =1{1 færdighed} other{{count} færdigheder}}",
-  "skillLibraryOffCount": "{count} slået fra",
-  "skillLibraryDelete": "Slet bibliotek",
-  "skillLibraryDeleteBody": "Alle færdigheder fra {library} ({count}) fjernes.",
   "bitwardenVault": "Boks",
   "bitwardenLock": "Lås",
   "integrationConfigured": "Konfigureret",

@@ -18,6 +18,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
+	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -52,6 +53,7 @@ type toolSources struct {
 	Messaging    *messaging.Manager
 	Tasks        *tasks.Runtime
 	Skills       *skills.Runner
+	Hub          *hub.Service
 	MCP          *mcpserver.Manager
 	Integrations *integrations.Manager
 	Credentials  *credentials.Broker
@@ -130,7 +132,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		d.Tasks = toolTasks{r: s.Tasks}
 	}
 	if s.Skills != nil {
-		d.Skills = toolSkills{r: s.Skills}
+		d.Skills = toolSkills{r: s.Skills, hub: s.Hub}
 	}
 	if s.MCP != nil {
 		d.MCP = toolMCP{m: s.MCP}
@@ -615,8 +617,12 @@ func (t toolTasks) ConfigHint(triggerType string) string {
 	return ""
 }
 
-// toolSkills is the skill runner.
-type toolSkills struct{ r *skills.Runner }
+// toolSkills is the skill runner. A skill a plugin installed carries the
+// settings the person saved for that plugin.
+type toolSkills struct {
+	r   *skills.Runner
+	hub *hub.Service
+}
 
 func skillMeta(m dyn.Map) skills.Meta {
 	if m == nil {
@@ -639,7 +645,11 @@ func (t toolSkills) Get(userID int64, name string) (dyn.Map, bool) {
 	if !ok {
 		return nil, false
 	}
-	return dyn.Map{"name": s.Name, "description": s.Description, "metadata": toAny(s.Metadata), "instructions": s.Instructions}, true
+	instructions := s.Instructions
+	if t.hub != nil {
+		instructions += t.hub.SkillNotes(context.Background(), userID, dyn.String(s.Metadata.Value("library")))
+	}
+	return dyn.Map{"name": s.Name, "description": s.Description, "metadata": toAny(s.Metadata), "instructions": instructions}, true
 }
 
 func (t toolSkills) All(userID int64) []any {

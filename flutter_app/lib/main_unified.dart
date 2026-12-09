@@ -76,12 +76,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
   List<OfficialIntegrationItem> _visibleIntegrations() {
     final items =
         widget.controller.officialIntegrations
-            .where(
-              (item) =>
-                  item.env.configured ||
-                  item.env.setupMode == 'user' ||
-                  item.isConnected,
-            )
+            .where(_integrationOffered)
             .where(
               (item) => _matches(<String>[
                 item.label,
@@ -171,9 +166,10 @@ class _ToolsPanelState extends State<ToolsPanel> {
                     controller: controller,
                     query: _query,
                   ),
-                  _ToolsSegment.mcp => ListView(
-                    padding: const EdgeInsets.only(bottom: 24),
-                    children: _buildServers(controller, servers),
+                  _ToolsSegment.mcp => _McpTab(
+                    controller: controller,
+                    servers: servers,
+                    query: _query,
                   ),
                 },
               ),
@@ -285,7 +281,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
         .toList();
     return <Widget>[
       if (connected.isNotEmpty) ...<Widget>[
-        _ToolsSectionHeader(
+        _ToolsSectionBar(
           title: appStrings.connected,
           count: connected.length,
         ),
@@ -293,33 +289,11 @@ class _ToolsPanelState extends State<ToolsPanel> {
         const SizedBox(height: 28),
       ],
       if (available.isNotEmpty) ...<Widget>[
-        _ToolsSectionHeader(
+        _ToolsSectionBar(
           title: appStrings.available,
           count: available.length,
         ),
         _IntegrationGrid(controller: controller, items: available),
-      ],
-    ];
-  }
-
-  List<Widget> _buildServers(
-    NeoAgentController controller,
-    List<McpServerItem> servers,
-  ) {
-    if (servers.isEmpty) {
-      return <Widget>[
-        _EmptyCard(
-          title: appStrings.nothingHereYet2,
-          subtitle: _query.isEmpty
-              ? appStrings.noMcpServersConfiguredYetAddOne
-              : appStrings.noMcpServersMatchThisSearch,
-        ),
-      ];
-    }
-    return <Widget>[
-      for (var index = 0; index < servers.length; index++) ...<Widget>[
-        _McpServerTile(controller: controller, server: servers[index]),
-        if (index < servers.length - 1) const SizedBox(height: 10),
       ],
     ];
   }
@@ -347,7 +321,7 @@ class _ToolsAddMenu extends StatelessWidget {
       menuChildren: <Widget>[
         MenuItemButton(
           leadingIcon: Icon(Icons.dns_outlined, size: 18),
-          onPressed: () => _openMcpEditor(context, controller),
+          onPressed: () => _openMcpPaste(context, controller),
           child: Text(appStrings.addMcpServer),
         ),
         MenuItemButton(
@@ -361,8 +335,13 @@ class _ToolsAddMenu extends StatelessWidget {
           child: Text(appStrings.addFromSkillsSh),
         ),
         MenuItemButton(
+          leadingIcon: Icon(Icons.link_rounded, size: 18),
+          onPressed: () => _openHubLinkInstall(context, controller),
+          child: Text(appStrings.hubInstallFromLink),
+        ),
+        MenuItemButton(
           leadingIcon: Icon(Icons.drive_folder_upload_outlined, size: 18),
-          onPressed: () => _openSkillLibraryUpload(context, controller),
+          onPressed: () => _openHubUpload(context, controller),
           child: Text(appStrings.skillLibraryUpload),
         ),
       ],
@@ -474,18 +453,25 @@ class _ToolsFilterMenu extends StatelessWidget {
     required this.value,
     required this.options,
     required this.onSelected,
+    this.optionLabel,
   });
 
   final IconData icon;
   final String label;
   final String value;
+
+  /// The first option is the neutral one; any other shows as active.
   final List<String> options;
   final ValueChanged<String> onSelected;
+  final String Function(String option)? optionLabel;
 
-  static String _optionLabel(String option) {
+  String _optionLabel(String option) {
+    if (optionLabel != null) return optionLabel!(option);
     if (option == 'all') return appStrings.all;
     return option[0].toUpperCase() + option.substring(1);
   }
+
+  bool get _active => value != options.first;
 
   @override
   Widget build(BuildContext context) {
@@ -508,7 +494,7 @@ class _ToolsFilterMenu extends StatelessWidget {
           color: _bgSecondary,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
-            color: value == 'all' ? _border : _accent.withValues(alpha: 0.45),
+            color: _active ? _accent.withValues(alpha: 0.45) : _border,
           ),
         ),
         child: Row(
@@ -519,7 +505,7 @@ class _ToolsFilterMenu extends StatelessWidget {
             Text(
               appStrings.arg1Arg24(label, _optionLabel(value)),
               style: TextStyle(
-                color: value == 'all' ? _textSecondary : _accent,
+                color: _active ? _accent : _textSecondary,
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),
@@ -531,38 +517,6 @@ class _ToolsFilterMenu extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _ToolsSectionHeader extends StatelessWidget {
-  const _ToolsSectionHeader({required this.title, required this.count});
-
-  final String title;
-  final int count;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        children: <Widget>[
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.4,
-              color: _textPrimary,
-            ),
-          ),
-          const SizedBox(width: 10),
-          Text(
-            '$count',
-            style: TextStyle(color: _textMuted, fontWeight: FontWeight.w700),
-          ),
-        ],
       ),
     );
   }
@@ -922,6 +876,11 @@ class _IntegrationCard extends StatelessWidget {
   }
 }
 
+/// Whether the Tools page offers an integration at all: set up on this
+/// server, set up per person, or already connected.
+bool _integrationOffered(OfficialIntegrationItem item) =>
+    item.env.configured || item.env.setupMode == 'user' || item.isConnected;
+
 /// Distinct connected accounts across every app of an integration. One Google
 /// account connected to Gmail and Calendar is one person, not two.
 List<String> _connectedAccountLabels(OfficialIntegrationItem item) {
@@ -960,16 +919,8 @@ class _McpServerTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final running = server.status == 'running';
-    final icon = _ToolIconTile(
-      color: server.hasError ? _danger : _accentAlt,
-      child: Icon(
-        Icons.dns_rounded,
-        size: 22,
-        color: server.hasError ? _danger : _accentAlt,
-      ),
-    );
     return _ToolTile(
-      icon: icon,
+      icon: _McpServerIcon(server: server),
       title: server.name,
       subtitle: server.command.ifEmpty(appStrings.noServerUrlSet),
       statusColor: running
@@ -993,13 +944,7 @@ class _McpServerTile extends StatelessWidget {
             ? controller.stopMcpServer(server.id)
             : controller.startMcpServer(server.id),
       ),
-      onTap: () => _showToolDetail(
-        context,
-        icon: icon,
-        title: server.name,
-        subtitle: appStrings.mcpServer,
-        child: McpServerDetailView(controller: controller, serverId: server.id),
-      ),
+      onTap: () => _openMcpServerDetail(context, controller, server),
     );
   }
 }

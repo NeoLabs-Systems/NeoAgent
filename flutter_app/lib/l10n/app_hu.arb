@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Nem ugyanaz, mint az admin",
   "nothingFound": "Nem találtunk semmit",
   "nothingHereYet": "Itt még semmi.",
-  "nothingHereYet2": "Itt még semmi",
   "nothingMatches": "Semmi sem egyezik",
   "nothingStoredYet": "Még nincs tárolva semmi.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "A legutóbbi futtatás során használt tokenek",
   "listedTheWorkspaceRoot": "Felsorolta a munkaterület gyökerét",
   "noOfficialIntegrationsAreAvailableYet": "Hivatalos integrációk még nem állnak rendelkezésre.",
-  "noMcpServersConfiguredYetAddOne": "Még nincs konfigurálva MCP-kiszolgáló. Adjon hozzá egyet, hogy felfedje eszközeit.",
   "addAnMcpServerOrInstallA": "A kezdéshez adjon hozzá egy MCP-kiszolgálót, vagy telepítsen egy készséget.",
   "setUp": "Állítsa be",
   "leaveBlankToKeepTheStoredValue": "Hagyja üresen a tárolt érték megtartásához",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Keressen fent a skillek kereséséhez a skill.sh oldalon, vagy illesszen be egy skill.sh hivatkozást vagy egy „npx skill add” parancsot.",
   "noSkillsShMatches": "Egyetlen skill.sh-készség sem felel meg ennek a keresésnek.",
   "installingSkill": "Telepítés…",
-  "installedSkillArg1": "Telepített {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "A {arg1} telepítése",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Telepítve",
   "skillsDiscover": "Felfedezés",
   "skillsOnSkillsSh": "A skills.sh-n",
-  "skillsBuiltinLibraries": "Beépített könyvtárak",
-  "skillsBuiltinReinstall": "Frissítés",
   "skillsSearchHint": "Készségek keresése vagy skills.sh",
   "skillsNoneInstalled": "Még nincs telepített készség. Szerezz egyet lent a skills.sh-ról, tölts fel egy zipet készségekkel, vagy írd meg a sajátodat.",
   "skillsShelfPopular": "Népszerű",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Beépített készség. Egy módosítás mentésével saját másolatot kapsz; mások megtartják az eredetit.",
   "skillBuiltInDeleteBody": "A(z) {name} kikerül a készségeid közül. A példány többi felhasználója megtartja.",
   "skillLibraryUpload": "Készségkönyvtár feltöltése",
-  "skillLibraryUploadSubtitle": "Készségmappák zipje, mindegyikben egy SKILL.md",
-  "skillLibraryUploadHint": "Csomagolj zipbe egy készségmappát, például egy .claude/skills mappát vagy egy teljes tárolót. Minden SKILL.md-t tartalmazó mappából készség lesz, a mellette lévő fájlok is jönnek vele. A könyvtár újbóli feltöltése lecseréli azt.",
-  "skillLibraryChooseZip": "Válassz egy .zip fájlt",
-  "skillLibraryChangeFile": "Módosítás",
-  "skillLibraryName": "Könyvtár neve",
-  "skillLibraryNameHelp": "Hagyd üresen a fájlnév használatához.",
   "skillLibraryUnreadable": "A fájl nem olvasható. Próbáld meg újra kiválasztani.",
-  "skillLibraryInstalledCount": "Telepített készségek: {count}",
-  "skillLibraryInstalledInto": "Telepítve ide: {library}: {count}",
-  "skillLibraryRemovedTitle": "Eltávolítva, már nincs a zipben",
   "skillLibrarySkippedTitle": "Kihagyva",
   "skillLibrarySkillCount": "Készségek: {count}",
-  "skillLibraryOffCount": "Kikapcsolva: {count}",
-  "skillLibraryDelete": "Könyvtár törlése",
-  "skillLibraryDeleteBody": "A(z) {library} összes készsége ({count}) eltávolításra kerül.",
   "bitwardenVault": "Széf",
   "bitwardenLock": "Zárolás",
   "integrationConfigured": "Beállítva",

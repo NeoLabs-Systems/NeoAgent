@@ -166,7 +166,7 @@ var restState = []string{
 	// Built on first use or by Start.
 	"admin.API.upd", "behavior.Pipeline.Store", "behavior.Pipeline.cancel", "behavior.Pipeline.ctx",
 	"behavior.Pipeline.states", "memory.Manager.stop", "messaging.SharedConnections.cancel",
-	"socialvideo.Service.health", "tasks.Runtime.cancel", "tasks.Runtime.ctx", "wiring.App.mcpCancel",
+	"socialvideo.Service.health", "tasks.Runtime.cancel", "tasks.Runtime.ctx", "wiring.App.hubCancel", "wiring.App.mcpCancel",
 	// Not every entry of the table has the capability.
 	"ai/tools.Definition.Integration", "integrations.AccountHooks.Decorate", "integrations.AccountHooks.Disconnect",
 	"integrations.AccountHooks.Summarize", "integrations.AccountHooks.Test", "integrations.OAuthHooks.Disconnect",

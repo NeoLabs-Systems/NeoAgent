@@ -8989,12 +8989,6 @@ abstract class AppL10n {
   /// **'Nothing here yet.'**
   String get nothingHereYet;
 
-  /// No description provided for @nothingHereYet2.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing here yet'**
-  String get nothingHereYet2;
-
   /// No description provided for @nothingMatches.
   ///
   /// In en, this message translates to:
@@ -15313,12 +15307,6 @@ abstract class AppL10n {
   /// **'No official integrations are available yet.'**
   String get noOfficialIntegrationsAreAvailableYet;
 
-  /// No description provided for @noMcpServersConfiguredYetAddOne.
-  ///
-  /// In en, this message translates to:
-  /// **'No MCP servers configured yet. Add one to expose its tools.'**
-  String get noMcpServersConfiguredYetAddOne;
-
   /// No description provided for @addAnMcpServerOrInstallA.
   ///
   /// In en, this message translates to:
@@ -18078,12 +18066,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Installing…'**
   String get installingSkill;
-
-  /// No description provided for @installedSkillArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Installed {arg1}'**
-  String installedSkillArg1(Object? arg1);
 
   /// No description provided for @skillsShInstallsArg1.
   ///
@@ -20983,18 +20965,6 @@ abstract class AppL10n {
   /// **'On skills.sh'**
   String get skillsOnSkillsSh;
 
-  /// No description provided for @skillsBuiltinLibraries.
-  ///
-  /// In en, this message translates to:
-  /// **'Built-in libraries'**
-  String get skillsBuiltinLibraries;
-
-  /// No description provided for @skillsBuiltinReinstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Update'**
-  String get skillsBuiltinReinstall;
-
   /// No description provided for @skillsSearchHint.
   ///
   /// In en, this message translates to:
@@ -21127,65 +21097,11 @@ abstract class AppL10n {
   /// **'Upload skill library'**
   String get skillLibraryUpload;
 
-  /// No description provided for @skillLibraryUploadSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'A zip of skill folders, each with a SKILL.md'**
-  String get skillLibraryUploadSubtitle;
-
-  /// No description provided for @skillLibraryUploadHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Zip a folder of skills, such as a .claude/skills folder or a whole repository. Every folder with a SKILL.md becomes a skill, and the files next to it come along. Uploading a library again replaces it.'**
-  String get skillLibraryUploadHint;
-
-  /// No description provided for @skillLibraryChooseZip.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a .zip file'**
-  String get skillLibraryChooseZip;
-
-  /// No description provided for @skillLibraryChangeFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Change'**
-  String get skillLibraryChangeFile;
-
-  /// No description provided for @skillLibraryName.
-  ///
-  /// In en, this message translates to:
-  /// **'Library name'**
-  String get skillLibraryName;
-
-  /// No description provided for @skillLibraryNameHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave empty to use the file name.'**
-  String get skillLibraryNameHelp;
-
   /// No description provided for @skillLibraryUnreadable.
   ///
   /// In en, this message translates to:
   /// **'This file could not be read. Try choosing it again.'**
   String get skillLibraryUnreadable;
-
-  /// No description provided for @skillLibraryInstalledCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No skills installed} =1{1 skill installed} other{{count} skills installed}}'**
-  String skillLibraryInstalledCount(int count);
-
-  /// No description provided for @skillLibraryInstalledInto.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{No skills installed into {library}} =1{1 skill installed into {library}} other{{count} skills installed into {library}}}'**
-  String skillLibraryInstalledInto(int count, String library);
-
-  /// No description provided for @skillLibraryRemovedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Removed, no longer in the zip'**
-  String get skillLibraryRemovedTitle;
 
   /// No description provided for @skillLibrarySkippedTitle.
   ///
@@ -21198,24 +21114,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 skill} other{{count} skills}}'**
   String skillLibrarySkillCount(int count);
-
-  /// No description provided for @skillLibraryOffCount.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} off'**
-  String skillLibraryOffCount(int count);
-
-  /// No description provided for @skillLibraryDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete library'**
-  String get skillLibraryDelete;
-
-  /// No description provided for @skillLibraryDeleteBody.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{The 1 skill from {library} is removed.} other{All {count} skills from {library} are removed.}}'**
-  String skillLibraryDeleteBody(int count, String library);
 
   /// No description provided for @bitwardenVault.
   ///
@@ -21780,6 +21678,648 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Set up providers'**
   String get onboardingOpenProviders;
+
+  /// No description provided for @catalogCategoryEngineering.
+  ///
+  /// In en, this message translates to:
+  /// **'Engineering'**
+  String get catalogCategoryEngineering;
+
+  /// No description provided for @catalogCategoryProductivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Productivity'**
+  String get catalogCategoryProductivity;
+
+  /// No description provided for @catalogCategoryDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get catalogCategoryDesign;
+
+  /// No description provided for @catalogCategoryFinance.
+  ///
+  /// In en, this message translates to:
+  /// **'Finance'**
+  String get catalogCategoryFinance;
+
+  /// No description provided for @catalogCategoryGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth'**
+  String get catalogCategoryGrowth;
+
+  /// No description provided for @catalogCategoryData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get catalogCategoryData;
+
+  /// No description provided for @catalogCategoryAutomation.
+  ///
+  /// In en, this message translates to:
+  /// **'Automation'**
+  String get catalogCategoryAutomation;
+
+  /// No description provided for @catalogCategoryTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get catalogCategoryTools;
+
+  /// No description provided for @catalogCategoryWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Web'**
+  String get catalogCategoryWeb;
+
+  /// No description provided for @catalogCategoryModels.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get catalogCategoryModels;
+
+  /// No description provided for @mcpApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Apps'**
+  String get mcpApps;
+
+  /// No description provided for @mcpSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested for you'**
+  String get mcpSuggested;
+
+  /// No description provided for @mcpNotConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get mcpNotConnected;
+
+  /// No description provided for @mcpNoServersYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No servers yet. Connect an app below, or paste a server\'s URL or config.'**
+  String get mcpNoServersYet;
+
+  /// No description provided for @mcpNoAppsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No apps match.'**
+  String get mcpNoAppsMatch;
+
+  /// No description provided for @mcpAuthSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get mcpAuthSignIn;
+
+  /// No description provided for @mcpAuthToken.
+  ///
+  /// In en, this message translates to:
+  /// **'API token'**
+  String get mcpAuthToken;
+
+  /// No description provided for @mcpAuthOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'No sign-in'**
+  String get mcpAuthOpen;
+
+  /// No description provided for @mcpAppConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is connected'**
+  String mcpAppConnected(String name);
+
+  /// No description provided for @mcpServersConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 server connected} other{{count} servers connected}}'**
+  String mcpServersConnected(int count);
+
+  /// No description provided for @mcpConnectApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect {name}'**
+  String mcpConnectApp(String name);
+
+  /// No description provided for @mcpTokenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the API token from this app\'s settings. It is stored encrypted on your server.'**
+  String get mcpTokenHint;
+
+  /// No description provided for @mcpWhereToGetToken.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to get it'**
+  String get mcpWhereToGetToken;
+
+  /// No description provided for @mcpConnectCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect custom MCP'**
+  String get mcpConnectCustom;
+
+  /// No description provided for @mcpPasteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a server URL, an mcp.json, or a claude mcp add command'**
+  String get mcpPasteSubtitle;
+
+  /// No description provided for @mcpPasteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'https://mcp.example.com/mcp'**
+  String get mcpPasteHint;
+
+  /// No description provided for @mcpPasteNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No MCP server found in this text.'**
+  String get mcpPasteNothingFound;
+
+  /// No description provided for @mcpPasteTokenMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The snippet leaves the token out. Paste it here.'**
+  String get mcpPasteTokenMissing;
+
+  /// No description provided for @mcpConnectCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Connect} other{Connect {count}}}'**
+  String mcpConnectCount(int count);
+
+  /// No description provided for @mcpSetUpManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up manually'**
+  String get mcpSetUpManually;
+
+  /// No description provided for @mcpSkippedLocalProcess.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs a program on the computer. NeoAgent connects to remote servers only.'**
+  String get mcpSkippedLocalProcess;
+
+  /// No description provided for @mcpSkippedInvalidUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a valid https address.'**
+  String get mcpSkippedInvalidUrl;
+
+  /// No description provided for @mcpToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get mcpToolsTitle;
+
+  /// No description provided for @mcpToolsWhenRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the server to choose which of its tools the agent may use.'**
+  String get mcpToolsWhenRunning;
+
+  /// No description provided for @mcpToolsOnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{on} of {total} on'**
+  String mcpToolsOnCount(int on, int total);
+
+  /// No description provided for @mcpToolsAllOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn all on'**
+  String get mcpToolsAllOn;
+
+  /// No description provided for @mcpToolsAllOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn all off'**
+  String get mcpToolsAllOff;
+
+  /// No description provided for @mcpTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get mcpTransport;
+
+  /// No description provided for @mcpTransportStreamable.
+  ///
+  /// In en, this message translates to:
+  /// **'Streamable HTTP'**
+  String get mcpTransportStreamable;
+
+  /// No description provided for @mcpTransportSse.
+  ///
+  /// In en, this message translates to:
+  /// **'SSE'**
+  String get mcpTransportSse;
+
+  /// No description provided for @hubDiscoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill packs & plugins'**
+  String get hubDiscoverTitle;
+
+  /// No description provided for @hubNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'No packages match.'**
+  String get hubNoMatches;
+
+  /// No description provided for @hubKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get hubKind;
+
+  /// No description provided for @hubKindPlugins.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugins'**
+  String get hubKindPlugins;
+
+  /// No description provided for @hubKindSkillPacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Skill packs'**
+  String get hubKindSkillPacks;
+
+  /// No description provided for @hubSort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get hubSort;
+
+  /// No description provided for @hubSortStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Most starred'**
+  String get hubSortStars;
+
+  /// No description provided for @hubSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest'**
+  String get hubSortNewest;
+
+  /// No description provided for @hubSortUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently updated'**
+  String get hubSortUpdated;
+
+  /// No description provided for @hubTierVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get hubTierVerified;
+
+  /// No description provided for @hubTierCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Community'**
+  String get hubTierCommunity;
+
+  /// No description provided for @hubCheckForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get hubCheckForUpdates;
+
+  /// No description provided for @hubUpdateAll.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Update 1} other{Update {count}}}'**
+  String hubUpdateAll(int count);
+
+  /// No description provided for @hubUpdateAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{updated, plural, =0{Nothing updated} =1{1 package updated} other{{updated} packages updated}}{held, plural, =0{} other{ · {held} held for review}}'**
+  String hubUpdateAllDone(int updated, int held);
+
+  /// No description provided for @hubUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get hubUpdateAvailable;
+
+  /// No description provided for @hubUpdateHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Update held'**
+  String get hubUpdateHeld;
+
+  /// No description provided for @hubUpdateHeldBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This update was held because it looks riskier than the installed version.'**
+  String get hubUpdateHeldBody;
+
+  /// No description provided for @hubUpdateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get hubUpdateNow;
+
+  /// No description provided for @hubUpdateAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Update anyway'**
+  String get hubUpdateAnyway;
+
+  /// No description provided for @hubReviewUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Review update'**
+  String get hubReviewUpdate;
+
+  /// No description provided for @hubAutoUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update automatically'**
+  String get hubAutoUpdate;
+
+  /// No description provided for @hubViewSource.
+  ///
+  /// In en, this message translates to:
+  /// **'View source'**
+  String get hubViewSource;
+
+  /// No description provided for @hubAddsServers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Adds 1 MCP server} other{Adds {count} MCP servers}}'**
+  String hubAddsServers(int count);
+
+  /// No description provided for @hubRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String hubRemoveTitle(String name);
+
+  /// No description provided for @hubRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Its MCP servers are removed too.} =1{Its skill and MCP servers are removed.} other{Its {count} skills and MCP servers are removed.}}'**
+  String hubRemoveBody(int count);
+
+  /// No description provided for @hubPackageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is updated'**
+  String hubPackageUpdated(String name);
+
+  /// No description provided for @hubPackageCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is up to date'**
+  String hubPackageCurrent(String name);
+
+  /// No description provided for @hubInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is installed'**
+  String hubInstalled(String name);
+
+  /// No description provided for @hubInstallFromLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Install from link'**
+  String get hubInstallFromLink;
+
+  /// No description provided for @hubInstallFromLinkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A skill pack or plugin on GitHub, GitLab, Codeberg or skills.sh'**
+  String get hubInstallFromLinkSubtitle;
+
+  /// No description provided for @hubInstallFromLinkHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a repository, or a folder inside one. NeoAgent checks every file before anything installs.'**
+  String get hubInstallFromLinkHelp;
+
+  /// No description provided for @hubCheckPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get hubCheckPackage;
+
+  /// No description provided for @hubChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking package'**
+  String get hubChecking;
+
+  /// No description provided for @hubCheckingFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading and checking every file…'**
+  String get hubCheckingFiles;
+
+  /// No description provided for @hubInstallAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Install anyway'**
+  String get hubInstallAnyway;
+
+  /// No description provided for @hubReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the installed {name}.'**
+  String hubReplaces(String name);
+
+  /// No description provided for @hubWhatItAdds.
+  ///
+  /// In en, this message translates to:
+  /// **'What it adds'**
+  String get hubWhatItAdds;
+
+  /// No description provided for @hubHasSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a settings panel'**
+  String get hubHasSettings;
+
+  /// No description provided for @hubContactsHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks to'**
+  String get hubContactsHosts;
+
+  /// No description provided for @hubFindings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding} other{{count} findings}}'**
+  String hubFindings(int count);
+
+  /// No description provided for @hubRiskNoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No issues found'**
+  String get hubRiskNoneTitle;
+
+  /// No description provided for @hubRiskNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{files, plural, =1{Checked 1 file.} other{Checked {files} files.}}'**
+  String hubRiskNoneBody(int files);
+
+  /// No description provided for @hubRiskLowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Minor notes'**
+  String get hubRiskLowTitle;
+
+  /// No description provided for @hubRiskLowBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing worth knowing, nothing that looks harmful.} other{{count} things worth knowing, nothing that looks harmful.}}'**
+  String hubRiskLowBody(int count);
+
+  /// No description provided for @hubRiskMediumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review before installing'**
+  String get hubRiskMediumTitle;
+
+  /// No description provided for @hubRiskMediumBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding} other{{count} findings}} in {files, plural, =1{1 file} other{{files} files}}. Read them before you continue.'**
+  String hubRiskMediumBody(int count, int files);
+
+  /// No description provided for @hubRiskHighTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks risky'**
+  String get hubRiskHighTitle;
+
+  /// No description provided for @hubRiskHighBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 finding matches} other{{count} findings match}} what harmful packages do. Install only if you trust the source.'**
+  String hubRiskHighBody(int count);
+
+  /// No description provided for @hubSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugin settings'**
+  String get hubSettingsSubtitle;
+
+  /// No description provided for @hubSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings saved'**
+  String get hubSettingsSaved;
+
+  /// No description provided for @hubSettingsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This plugin\'s settings panel can\'t be shown in this version of the app.'**
+  String get hubSettingsUnavailable;
+
+  /// No description provided for @scanSecretFileAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads secret files such as SSH keys or saved credentials'**
+  String get scanSecretFileAccess;
+
+  /// No description provided for @scanRemoteCodeExecution.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads code and runs it'**
+  String get scanRemoteCodeExecution;
+
+  /// No description provided for @scanReverseShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens a shell another computer can control'**
+  String get scanReverseShell;
+
+  /// No description provided for @scanObfuscatedCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides what its code does'**
+  String get scanObfuscatedCode;
+
+  /// No description provided for @scanDataExfiltration.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends secrets or files to a server'**
+  String get scanDataExfiltration;
+
+  /// No description provided for @scanSuspiciousEndpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Talks to an address often used to collect data'**
+  String get scanSuspiciousEndpoint;
+
+  /// No description provided for @scanPersistence.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets itself to start automatically'**
+  String get scanPersistence;
+
+  /// No description provided for @scanDestructiveCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Deletes or overwrites files broadly'**
+  String get scanDestructiveCommand;
+
+  /// No description provided for @scanPrivilegeEscalation.
+  ///
+  /// In en, this message translates to:
+  /// **'Asks for administrator rights'**
+  String get scanPrivilegeEscalation;
+
+  /// No description provided for @scanPromptInjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells the agent to ignore its instructions or hide things'**
+  String get scanPromptInjection;
+
+  /// No description provided for @scanEmbeddedCredential.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a password or key'**
+  String get scanEmbeddedCredential;
+
+  /// No description provided for @scanEncodedBlob.
+  ///
+  /// In en, this message translates to:
+  /// **'Contains a large encoded blob'**
+  String get scanEncodedBlob;
+
+  /// No description provided for @scanBinaryExecutable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ships a compiled program'**
+  String get scanBinaryExecutable;
+
+  /// No description provided for @scanUnsafeCommandTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Builds commands from unchecked input'**
+  String get scanUnsafeCommandTemplate;
+
+  /// No description provided for @scanUntrustedDependency.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs software from outside the usual registries'**
+  String get scanUntrustedDependency;
+
+  /// No description provided for @scanPathEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Points outside its own folder'**
+  String get scanPathEscape;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

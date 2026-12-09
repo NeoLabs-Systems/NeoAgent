@@ -29,6 +29,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
+	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -1068,6 +1069,7 @@ type engineWiring struct {
 	integrations *integrations.Manager
 	mcp          *mcpserver.Manager
 	skills       *skills.Runner
+	hub          *hub.Service
 	timeline     *timeline.Service
 	artifacts    *artifacts.Store
 	tasks        *tasks.Runtime
@@ -1142,7 +1144,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	transcribe := newTranscribe(w.d.DB, w.agents, w.voiceDir)
 	backend := buildToolBackend(toolSources{
 		DB: w.d.DB, Engine: handlerEngine{link: w.link, db: w.d.DB}, Tools: registry, Computer: a.computer.Manager, Android: w.android,
-		Memory: w.memory, Messaging: w.messaging, Tasks: w.tasks, Skills: w.skills, MCP: w.mcp, Integrations: w.integrations,
+		Memory: w.memory, Messaging: w.messaging, Tasks: w.tasks, Skills: w.skills, Hub: w.hub, MCP: w.mcp, Integrations: w.integrations,
 		Workspaces: w.workspaces, Artifacts: w.artifacts, Router: w.router, SocialVideo: w.socialVideo, SocialReach: w.socialReach,
 		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage,
 		Credentials: w.credentials, Settings: w.settings, SettingsModels: assistantModels{w.catalog}, Behavior: behaviorDelivery{w.behavior}, Calls: w.calls,

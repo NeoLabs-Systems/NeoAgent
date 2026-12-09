@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Δεν είναι το ίδιο με τον διαχειριστή",
   "nothingFound": "Δεν βρέθηκε τίποτα",
   "nothingHereYet": "Τίποτα εδώ ακόμα.",
-  "nothingHereYet2": "Τίποτα εδώ ακόμα",
   "nothingMatches": "Τίποτα δεν ταιριάζει",
   "nothingStoredYet": "Δεν έχει αποθηκευτεί τίποτα ακόμα.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens που χρησιμοποιούνται από την τελευταία εκτέλεση",
   "listedTheWorkspaceRoot": "Αναφέρθηκε η ρίζα του χώρου εργασίας",
   "noOfficialIntegrationsAreAvailableYet": "Δεν υπάρχουν ακόμη διαθέσιμες επίσημες ενσωματώσεις.",
-  "noMcpServersConfiguredYetAddOne": "Δεν έχουν διαμορφωθεί ακόμη διακομιστές MCP. Προσθέστε ένα για να αποκαλύψετε τα εργαλεία του.",
   "addAnMcpServerOrInstallA": "Προσθέστε έναν διακομιστή MCP ή εγκαταστήστε μια δεξιότητα για να ξεκινήσετε.",
   "setUp": "Ρύθμιση",
   "leaveBlankToKeepTheStoredValue": "Αφήστε το κενό για να διατηρήσετε την αποθηκευμένη τιμή",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Αναζητήστε παραπάνω για να βρείτε skills στο skills.sh ή επικολλήστε έναν σύνδεσμο skills.sh ή μια εντολή \"npx skills add\".",
   "noSkillsShMatches": "Δεν υπάρχουν δεξιότητες skills.sh που να αντιστοιχούν σε αυτήν την αναζήτηση.",
   "installingSkill": "Εγκατάσταση…",
-  "installedSkillArg1": "Εγκατεστημένο το {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "Το {arg1} εγκαθιστά",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Εγκατεστημένες",
   "skillsDiscover": "Ανακάλυψη",
   "skillsOnSkillsSh": "Στο skills.sh",
-  "skillsBuiltinLibraries": "Ενσωματωμένες βιβλιοθήκες",
-  "skillsBuiltinReinstall": "Ενημέρωση",
   "skillsSearchHint": "Αναζήτηση δεξιοτήτων ή skills.sh",
   "skillsNoneInstalled": "Δεν έχουν εγκατασταθεί δεξιότητες ακόμα. Πάρτε μία από το skills.sh παρακάτω, ανεβάστε ένα zip με δεξιότητες ή γράψτε τη δική σας.",
   "skillsShelfPopular": "Δημοφιλείς",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Ενσωματωμένη δεξιότητα. Με την αποθήκευση μιας αλλαγής παίρνετε δικό σας αντίγραφο· οι άλλοι κρατούν το πρωτότυπο.",
   "skillBuiltInDeleteBody": "Το {name} αφαιρείται από τις δεξιότητές σας. Οι άλλοι σε αυτή την εγκατάσταση το διατηρούν.",
   "skillLibraryUpload": "Μεταφόρτωση βιβλιοθήκης δεξιοτήτων",
-  "skillLibraryUploadSubtitle": "Ένα zip με φακέλους δεξιοτήτων, ο καθένας με ένα SKILL.md",
-  "skillLibraryUploadHint": "Συμπιέστε έναν φάκελο δεξιοτήτων, π.χ. έναν φάκελο .claude/skills ή ένα ολόκληρο αποθετήριο. Κάθε φάκελος με SKILL.md γίνεται δεξιότητα και τα αρχεία δίπλα του έρχονται μαζί. Η εκ νέου μεταφόρτωση αντικαθιστά τη βιβλιοθήκη.",
-  "skillLibraryChooseZip": "Επιλέξτε αρχείο .zip",
-  "skillLibraryChangeFile": "Αλλαγή",
-  "skillLibraryName": "Όνομα βιβλιοθήκης",
-  "skillLibraryNameHelp": "Αφήστε κενό για να χρησιμοποιηθεί το όνομα του αρχείου.",
   "skillLibraryUnreadable": "Δεν ήταν δυνατή η ανάγνωση του αρχείου. Δοκιμάστε να το επιλέξετε ξανά.",
-  "skillLibraryInstalledCount": "Εγκατεστημένες δεξιότητες: {count}",
-  "skillLibraryInstalledInto": "Εγκαταστάθηκαν στο {library}: {count}",
-  "skillLibraryRemovedTitle": "Αφαιρέθηκαν, δεν υπάρχουν πια στο zip",
   "skillLibrarySkippedTitle": "Παραλείφθηκαν",
   "skillLibrarySkillCount": "Δεξιότητες: {count}",
-  "skillLibraryOffCount": "Ανενεργές: {count}",
-  "skillLibraryDelete": "Διαγραφή βιβλιοθήκης",
-  "skillLibraryDeleteBody": "Όλες οι δεξιότητες του {library} ({count}) αφαιρούνται.",
   "bitwardenVault": "Θησαυροφυλάκιο",
   "bitwardenLock": "Κλείδωμα",
   "integrationConfigured": "Ρυθμισμένο",

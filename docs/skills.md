@@ -8,7 +8,7 @@ description: Teach the agent repeatable workflows with Markdown skills, and add 
 
 **Skills teach the agent a workflow in Markdown; MCP servers add tools from outside NeoAgent.**
 
-Manage both under **Tools**, which has the tabs **All**, **Integrations**, **MCP**, **Skills** and **skills.sh**.
+Manage both under **Tools**, which has the tabs **Integrations**, **Skills** and **MCP servers**.
 
 ## 📄 Skills
 
@@ -27,29 +27,50 @@ description: Find unpaid invoices in the shared Drive folder and list them.
 Search the "Invoices" Drive folder for files from the last 30 days...
 ```
 
-### Install from skills.sh
+### Skill packs and plugins
 
-1. Open **Tools › skills.sh**, or **Add › Add from skills.sh**.
-2. Search the [skills.sh](https://skills.sh) library, or paste a skills.sh URL, an `owner/repo/skill` ID, or an `npx skills add` command.
-3. Press **Get**. The skill's files are fetched from GitHub and saved as your skill.
+**Tools › Skills** is the hub for everything you install. One install path serves every source:
 
-- **Limits.** Up to 200 files, 1 MB per file, 8 MB per skill.
-- **Editable.** Installed skills can be changed or removed like your own.
+- **The catalog.** **Skill packs & plugins** lists the packages in NeoAgent's registry, with categories, a trust tier (**Official**, **Verified**, **Community**), star counts and sorting.
+- **skills.sh.** Search the [skills.sh](https://skills.sh) library, or browse its leaderboards and topics.
+- **A link.** **Add › Install from link** takes a GitHub, GitLab or Codeberg repository (or a folder inside one) or a skills.sh link.
+- **A zip.** **Add › Upload skill library** takes a zip of skill folders.
 
-### Built-in libraries
+**Checked before it installs.** NeoAgent downloads the package and scans every file first. The review sheet shows what the package adds (skills, MCP servers, a settings panel), which hosts its scripts talk to, and each finding with its file and line. A package that scans as high risk installs only after **Install anyway**.
 
-**Tools › Skills › Built-in libraries** lists skill libraries that ship with NeoAgent. Each one installs as a single library card: **Get** adds all its skills, **Update** reinstalls them, and the card under **Installed** switches them on and off or deletes them together.
+**Updates.** Opening **Tools › Skills** asks git sources for new commits, at most once an hour per package. **Update all** applies pending updates; a package with **Update automatically** on updates by itself every six hours. An update that scans riskier than the installed version is held, marked **Update held** and waits for you to review it.
 
-| Library | Skills | Source |
-|---|---|---|
-| EE Workcenter (`via`) | KiCad board design, autorouting, ERC/DRC/simulation gates, procurement, verification, blog posts | [ThyFriendlyFox/via](https://github.com/ThyFriendlyFox/via/tree/main/.claude/skills) (MIT) |
+**Installed packages** fold into one card each: a switch for the whole package, its skills behind the arrow, and **Update now**, **Settings**, **View source** and **Delete** in the menu.
 
-The via skills drive that repository's `workcenter` tools, so they are useful on a machine with the via workcenter checked out.
+- **Limits.** Up to 32 MB per package.
+- **Editable.** Installed skills can be changed or switched off one by one.
 
-To add a library, see `server/catalog_sources/skill-libraries/README.md`.
+### Writing a plugin
+
+A plugin is a skill pack with a `neoagent-plugin.json` at its root. Next to its skills (folders with a `SKILL.md`, anywhere in the repository), it can bring remote MCP servers and a settings panel:
+
+```json
+{
+  "name": "triage",
+  "title": "Issue triage",
+  "description": "Sorts new issues and drafts replies.",
+  "mcp": [
+    { "name": "Linear", "url": "https://mcp.linear.app/mcp", "transport": "streamable-http", "auth": "oauth" }
+  ],
+  "settings": {
+    "surface": { "version": "1.0", "createSurface": { "surfaceId": "settings", "catalogId": "…", "components": [] } },
+    "defaults": { "team": "core" }
+  }
+}
+```
+
+- **MCP servers** must be `https://`. `auth` is `none`, `bearer` or `oauth`. They are added for the installing agent; reinstalling keeps sign-ins for servers whose URL did not change.
+- **Settings** is an [A2UI](questions.md) `createSurface` message using the basic catalog, checked when the package is inspected. The app renders it under **Settings**; the values the person saves reach the plugin's skills as a JSON block after their instructions.
+
+To list a package or MCP app in the catalog, see `registry/README.md`.
 
 :::note Old skill store removed
-The earlier one-skill-at-a-time store is gone, and skills installed from it are removed when skills load. Built-in libraries do not use it.
+The earlier one-skill-at-a-time store is gone, and skills installed from it are removed when skills load. Skill libraries installed before the hub appear as packages.
 :::
 
 ## 🧠 Auto-learned skills
@@ -81,9 +102,11 @@ Details of what is recorded: [Devices](devices.md#teach-mode).
 
 The [Model Context Protocol](https://modelcontextprotocol.io/) connects NeoAgent to external tool servers.
 
-- **Add one** under **Tools › MCP** with its URL, authentication and **Assigned Agent**.
-- **Remote only.** HTTP(S) servers over SSE. Local stdio servers are not supported.
-- **Authentication.** No auth, Bearer token, or OAuth with your own client ID. The OAuth callback is `PUBLIC_URL/api/mcp/oauth/callback`.
+- **Connect an app.** **Tools › MCP servers** lists remote MCP apps from the registry by category, with **Suggested for you** drawn from the categories you already use. **Connect** signs in with OAuth or asks for the app's API token. Apps an official integration already covers are left out while that integration is available.
+- **Connect custom MCP.** Paste a server URL, an `mcp.json` (Claude, Cursor, VS Code or Zed format) or a `claude mcp add` command. NeoAgent shows what it found before connecting. `npx mcp-remote <url>` bridges connect to their URL; other local commands are listed as unsupported. **Set up manually** opens the full form.
+- **Remote only.** HTTP(S) servers over Streamable HTTP or SSE. Local stdio servers are not supported.
+- **Authentication.** No auth, Bearer token, or OAuth with dynamic client registration or your own client ID. The OAuth callback is `PUBLIC_URL/api/mcp/oauth/callback`.
+- **Tool switches.** A running server's detail sheet lists its tools, each with a switch. A tool switched off is gone from the agent's next turn; the server stays connected.
 - **Status.** Each server shows Running, Error or Stopped, its tool count, and **Start**/**Stop**. Failed servers reconnect on their own.
 - **Approval.** MCP tools fall under **External & MCP Tools**, which asks first by default.
 - **From chat.** The agent can add a server with `mcp_add_server`; a [tainted run](security-boundaries.md#run-trust) asks you first.

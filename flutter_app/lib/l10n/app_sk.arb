@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Nie to isté ako admin",
   "nothingFound": "Nič sa nenašlo",
   "nothingHereYet": "Zatiaľ tu nič nie je.",
-  "nothingHereYet2": "Zatiaľ tu nič nie je",
   "nothingMatches": "Nič sa nezhoduje",
   "nothingStoredYet": "Zatiaľ nie je nič uložené.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokeny použité pri poslednom spustení",
   "listedTheWorkspaceRoot": "Uvedený koreň pracovného priestoru",
   "noOfficialIntegrationsAreAvailableYet": "Zatiaľ nie sú k dispozícii žiadne oficiálne integrácie.",
-  "noMcpServersConfiguredYetAddOne": "Zatiaľ nie sú nakonfigurované žiadne servery MCP. Pridajte jeden, aby ste odhalili jeho nástroje.",
   "addAnMcpServerOrInstallA": "Ak chcete začať, pridajte server MCP alebo nainštalujte zručnosť.",
   "setUp": "Nastaviť",
   "leaveBlankToKeepTheStoredValue": "Ak chcete zachovať uloženú hodnotu, nechajte prázdne",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Vyhľadaním vyššie nájdite zručnosti na skills.sh alebo vložte odkaz skills.sh alebo príkaz `npx skills add`.",
   "noSkillsShMatches": "Tomuto vyhľadávaniu nezodpovedajú žiadne zručnosti skills.sh.",
   "installingSkill": "Inštaluje sa…",
-  "installedSkillArg1": "Nainštalovaný {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "Nainštaluje sa {arg1}",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Nainštalované",
   "skillsDiscover": "Objaviť",
   "skillsOnSkillsSh": "Na skills.sh",
-  "skillsBuiltinLibraries": "Vstavané knižnice",
-  "skillsBuiltinReinstall": "Aktualizovať",
   "skillsSearchHint": "Hľadať zručnosti alebo na skills.sh",
   "skillsNoneInstalled": "Zatiaľ nemáte nainštalované žiadne zručnosti. Získajte nejakú zo skills.sh nižšie, nahrajte zip so zručnosťami alebo napíšte vlastnú.",
   "skillsShelfPopular": "Obľúbené",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Vstavaná zručnosť. Uložením úpravy získate vlastnú kópiu; ostatní si ponechajú originál.",
   "skillBuiltInDeleteBody": "{name} sa odstráni z vašich zručností. Ostatní na tejto inštancii si ju ponechajú.",
   "skillLibraryUpload": "Nahrať knižnicu zručností",
-  "skillLibraryUploadSubtitle": "Zip s priečinkami zručností, každý so súborom SKILL.md",
-  "skillLibraryUploadHint": "Zabaľte priečinok so zručnosťami, napríklad .claude/skills alebo celý repozitár. Každý priečinok so SKILL.md sa stane zručnosťou a súbory vedľa neho sa pridajú s ňou. Opätovné nahranie knižnicu nahradí.",
-  "skillLibraryChooseZip": "Vyberte súbor .zip",
-  "skillLibraryChangeFile": "Zmeniť",
-  "skillLibraryName": "Názov knižnice",
-  "skillLibraryNameHelp": "Nechajte prázdne pre použitie názvu súboru.",
   "skillLibraryUnreadable": "Súbor sa nepodarilo prečítať. Skúste ho vybrať znova.",
-  "skillLibraryInstalledCount": "Nainštalované zručnosti: {count}",
-  "skillLibraryInstalledInto": "Nainštalované do {library}: {count}",
-  "skillLibraryRemovedTitle": "Odstránené, už nie sú v zipe",
   "skillLibrarySkippedTitle": "Preskočené",
   "skillLibrarySkillCount": "Zručnosti: {count}",
-  "skillLibraryOffCount": "Vypnuté: {count}",
-  "skillLibraryDelete": "Odstrániť knižnicu",
-  "skillLibraryDeleteBody": "Všetky zručnosti z {library} ({count}) sa odstránia.",
   "bitwardenVault": "Trezor",
   "bitwardenLock": "Zamknúť",
   "integrationConfigured": "Nastavené",

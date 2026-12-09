@@ -8,7 +8,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/jsrules"
 	"io"
 	"log/slog"
-	"mime/multipart"
 	"net/http"
 	"os"
 	"sort"
@@ -21,10 +20,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
 
-const (
-	jsonBodyLimit  = 10 << 20
-	libraryMaxSize = 32 * 1024 * 1024
-)
+const jsonBodyLimit = 10 << 20
 
 // Auditor builds the capability audit of the skills.
 type Auditor interface {
@@ -99,12 +95,6 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.Handle("GET /api/skills/audit/summary", a.authed(a.auditSummary))
 	mux.Handle("GET /api/skills/skills-sh/search", a.authed(a.searchSkillsSh))
 	mux.Handle("GET /api/skills/skills-sh/featured", a.authed(a.featuredSkillsSh))
-	mux.Handle("POST /api/skills/skills-sh/install", a.authed(a.installSkillsSh))
-	mux.Handle("GET /api/skills/builtin-libraries", a.authed(a.builtinLibraries))
-	mux.Handle("POST /api/skills/builtin-libraries/{id}", a.authed(a.installBuiltin))
-	mux.Handle("POST /api/skills/library", a.authed(a.uploadLibrary))
-	mux.Handle("PUT /api/skills/library/{library}", a.authed(a.toggleLibrary))
-	mux.Handle("DELETE /api/skills/library/{library}", a.authed(a.deleteLibrary))
 	mux.Handle("GET /api/skills/{name}", a.authed(a.get))
 	mux.Handle("PUT /api/skills/{name}", a.authed(a.update))
 	mux.Handle("DELETE /api/skills/{name}", a.authed(a.remove))
@@ -285,155 +275,6 @@ func (a *API) featuredSkillsSh(w http.ResponseWriter, r *http.Request, userID in
 	}
 	// The cached list is shared, so the installed names go on a copy.
 	httpx.WriteJSON(w, 200, a.withInstalledNames(userID, append([]Listing(nil), found...)))
-}
-
-func (a *API) installSkillsSh(w http.ResponseWriter, r *http.Request, userID int64) {
-	b, err := readBody(r)
-	if err != nil {
-		httpx.Error(w, 400, err.Error())
-		return
-	}
-	name := jsrules.OrDefault(b["name"], b["skillId"])
-	result, err := a.skillsSh.Install(r.Context(), a.runner, userID, Ref{
-		Source: b.text("source"), SkillID: b.text("skillId"), Name: jsrules.OrEmpty(name),
-	})
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 201, workspace.Obj{
-		{Key: "success", Value: true}, {Key: "name", Value: result.Name}, {Key: "fileCount", Value: result.FileCount},
-	})
-}
-
-func (a *API) builtinLibraries(w http.ResponseWriter, r *http.Request, userID int64) {
-	libraries, err := a.runner.BuiltinLibraries()
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 200, libraries)
-}
-
-func installStatus(result Installed) int {
-	if len(result.Installed) > 0 {
-		return 201
-	}
-	return 200
-}
-
-func (a *API) installBuiltin(w http.ResponseWriter, r *http.Request, userID int64) {
-	result, err := a.runner.InstallBuiltin(r.Context(), userID, r.PathValue("id"))
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, installStatus(result), result)
-}
-
-// libraryUpload is the archive and the library name a multipart request carries.
-type libraryUpload struct {
-	archive  []byte
-	filename string
-	name     string
-}
-
-// readUpload reads the multipart body the way the Node upload handler did: one
-// file in the "archive" field of at most 32 MB.
-func readUpload(r *http.Request) (libraryUpload, *StatusError) {
-	var up libraryUpload
-	reader, err := r.MultipartReader()
-	if err != nil {
-		return up, nil
-	}
-	hasFile := false
-	for {
-		part, err := reader.NextPart()
-		if err == io.EOF {
-			return up, nil
-		}
-		if err != nil {
-			return up, &StatusError{Status: 400, Message: "Malformed multipart body"}
-		}
-		if part.FileName() == "" {
-			value, _ := io.ReadAll(io.LimitReader(part, 1<<20))
-			if part.FormName() == "name" {
-				up.name = string(value)
-			}
-			continue
-		}
-		if part.FormName() != "archive" {
-			return up, &StatusError{Status: 400, Message: "Unexpected field"}
-		}
-		if hasFile {
-			return up, &StatusError{Status: 400, Message: "Too many files"}
-		}
-		hasFile = true
-		data, tooLarge := readFile(part)
-		if tooLarge != nil {
-			return up, tooLarge
-		}
-		up.archive, up.filename = data, part.FileName()
-	}
-}
-
-func readFile(part *multipart.Part) ([]byte, *StatusError) {
-	data, _ := io.ReadAll(io.LimitReader(part, libraryMaxSize+1))
-	if len(data) > libraryMaxSize {
-		return nil, &StatusError{Status: 413, Message: "The zip is larger than 32 MB"}
-	}
-	return data, nil
-}
-
-func (a *API) uploadLibrary(w http.ResponseWriter, r *http.Request, userID int64) {
-	r.Body = http.MaxBytesReader(w, r.Body, libraryMaxSize+1<<20)
-	up, failure := readUpload(r)
-	if failure != nil {
-		httpx.Error(w, failure.Status, failure.Message)
-		return
-	}
-	if up.archive == nil {
-		httpx.Error(w, 400, "No zip file was uploaded")
-		return
-	}
-	name := up.name
-	if name == "" {
-		name = queryText(r, "name")
-	}
-	result, err := a.runner.InstallLibrary(r.Context(), userID, up.archive, up.filename, name)
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, installStatus(result), result)
-}
-
-func (a *API) toggleLibrary(w http.ResponseWriter, r *http.Request, userID int64) {
-	b, err := readBody(r)
-	if err != nil {
-		httpx.Error(w, 400, err.Error())
-		return
-	}
-	enabled, isBool := b["enabled"].(bool)
-	if !isBool {
-		httpx.Error(w, 400, "enabled must be true or false")
-		return
-	}
-	result, err := a.runner.SetLibraryEnabled(r.Context(), userID, r.PathValue("library"), enabled)
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 200, result)
-}
-
-func (a *API) deleteLibrary(w http.ResponseWriter, r *http.Request, userID int64) {
-	result, err := a.runner.DeleteLibrary(r.Context(), userID, r.PathValue("library"))
-	if err != nil {
-		a.fail(w, err)
-		return
-	}
-	httpx.WriteJSON(w, 200, result)
 }
 
 func (a *API) get(w http.ResponseWriter, r *http.Request, userID int64) {

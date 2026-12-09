@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "mcp": [
+    {
+      "id": "linear",
+      "name": "Linear",
+      "description": "Find, create and update issues, projects and comments.",
+      "category": "engineering",
+      "url": "https://mcp.linear.app/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://linear.app/docs/mcp"
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "description": "Look up errors, issues and releases, and ask Seer for root causes.",
+      "category": "engineering",
+      "url": "https://mcp.sentry.dev/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://docs.sentry.io/product/sentry-mcp/"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Repositories, issues, pull requests and Actions.",
+      "category": "engineering",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "transport": "streamable-http",
+      "auth": "bearer",
+      "authHint": "A GitHub personal access token with the scopes the agent should have.",
+      "docs": "https://github.com/github/github-mcp-server",
+      "integration": "github"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel",
+      "description": "Projects, deployments and build logs.",
+      "category": "engineering",
+      "url": "https://mcp.vercel.com",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://vercel.com/docs/mcp/vercel-mcp"
+    },
+    {
+      "id": "cloudflare-docs",
+      "name": "Cloudflare Docs",
+      "description": "Search Cloudflare's developer documentation.",
+      "category": "engineering",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/"
+    },
+    {
+      "id": "context7",
+      "name": "Context7",
+      "description": "Current, version-specific library documentation and code examples.",
+      "category": "engineering",
+      "url": "https://mcp.context7.com/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "docs": "https://github.com/upstash/context7"
+    },
+    {
+      "id": "deepwiki",
+      "name": "DeepWiki",
+      "description": "Ask questions about any public GitHub repository.",
+      "category": "engineering",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "docs": "https://docs.devin.ai/work-with-devin/deepwiki-mcp"
+    },
+    {
+      "id": "notion",
+      "name": "Notion",
+      "description": "Search, read and edit pages and databases.",
+      "category": "productivity",
+      "url": "https://mcp.notion.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://developers.notion.com/docs/mcp",
+      "integration": "notion"
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian",
+      "description": "Jira issues and Confluence pages.",
+      "category": "productivity",
+      "url": "https://mcp.atlassian.com/v1/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "docs": "https://support.atlassian.com/rovo/docs/getting-started-with-the-atlassian-remote-mcp-server/"
+    },
+    {
+      "id": "asana",
+      "name": "Asana",
+      "description": "Tasks, projects and goals.",
+      "category": "productivity",
+      "url": "https://mcp.asana.com/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "docs": "https://developers.asana.com/docs/using-asanas-mcp-server"
+    },
+    {
+      "id": "monday",
+      "name": "monday.com",
+      "description": "Boards, items and updates.",
+      "category": "productivity",
+      "url": "https://mcp.monday.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://developer.monday.com/apps/docs/mondaycom-mcp-integration"
+    },
+    {
+      "id": "figma",
+      "name": "Figma",
+      "description": "Design context, variables and components from Figma files.",
+      "category": "design",
+      "url": "https://mcp.figma.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://help.figma.com/hc/en-us/articles/32132100833559",
+      "integration": "figma"
+    },
+    {
+      "id": "canva",
+      "name": "Canva",
+      "description": "Create, search and export Canva designs.",
+      "category": "design",
+      "url": "https://mcp.canva.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://www.canva.dev/docs/connect/canva-mcp-server-setup/"
+    },
+    {
+      "id": "webflow",
+      "name": "Webflow",
+      "description": "Sites, pages and CMS collections.",
+      "category": "design",
+      "url": "https://mcp.webflow.com/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "docs": "https://developers.webflow.com/data/docs/ai-tools"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "description": "Customers, payments, invoices and Stripe's documentation.",
+      "category": "finance",
+      "url": "https://mcp.stripe.com",
+      "transport": "streamable-http",
+      "auth": "bearer",
+      "authHint": "A restricted Stripe API key that allows only what the agent should do.",
+      "docs": "https://docs.stripe.com/mcp"
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "description": "Invoices, orders, disputes and transactions.",
+      "category": "finance",
+      "url": "https://mcp.paypal.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://developer.paypal.com/tools/mcp-server/"
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "description": "Payments, orders, catalog and customers.",
+      "category": "finance",
+      "url": "https://mcp.squareup.com/sse",
+      "transport": "sse",
+      "auth": "oauth",
+      "docs": "https://developer.squareup.com/docs/mcp"
+    },
+    {
+      "id": "intercom",
+      "name": "Intercom",
+      "description": "Conversations, contacts and help center articles.",
+      "category": "growth",
+      "url": "https://mcp.intercom.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://developers.intercom.com/docs/guides/mcp"
+    },
+    {
+      "id": "exa",
+      "name": "Exa",
+      "description": "Web search and crawling built for agents, including company and people research.",
+      "category": "growth",
+      "url": "https://mcp.exa.ai/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "docs": "https://docs.exa.ai/reference/exa-mcp"
+    },
+    {
+      "id": "amplitude",
+      "name": "Amplitude",
+      "description": "Charts, dashboards, cohorts and experiments.",
+      "category": "data",
+      "url": "https://mcp.amplitude.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://amplitude.com/docs/analytics/amplitude-mcp"
+    },
+    {
+      "id": "posthog",
+      "name": "PostHog",
+      "description": "Product analytics, feature flags and error tracking.",
+      "category": "data",
+      "url": "https://mcp.posthog.com/mcp",
+      "transport": "streamable-http",
+      "auth": "bearer",
+      "authHint": "A PostHog personal API key.",
+      "docs": "https://posthog.com/docs/model-context-protocol"
+    },
+    {
+      "id": "supabase",
+      "name": "Supabase",
+      "description": "Databases, migrations, edge functions and logs.",
+      "category": "data",
+      "url": "https://mcp.supabase.com/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://supabase.com/docs/guides/getting-started/mcp"
+    },
+    {
+      "id": "neon",
+      "name": "Neon",
+      "description": "Serverless Postgres projects, branches and queries.",
+      "category": "data",
+      "url": "https://mcp.neon.tech/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "docs": "https://neon.com/docs/ai/neon-mcp-server"
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "description": "Search models, datasets, papers and Spaces.",
+      "category": "data",
+      "url": "https://huggingface.co/mcp",
+      "transport": "streamable-http",
+      "auth": "none",
+      "docs": "https://huggingface.co/settings/mcp"
+    }
+  ],
+  "packages": [
+    {
+      "id": "via",
+      "kind": "skills",
+      "name": "EE Workcenter",
+      "description": "Electronics design with KiCad, ngspice and FreeRouting: board design as code, routing, ERC/DRC/simulation gates, procurement and verification.",
+      "category": "tools",
+      "tier": "official",
+      "source": "builtin:via",
+      "homepage": "https://github.com/ThyFriendlyFox/via/tree/main/.claude/skills",
+      "author": "ThyFriendlyFox"
+    },
+    {
+      "id": "superpowers",
+      "kind": "skills",
+      "name": "Superpowers",
+      "description": "A software development method as skills: brainstorming, planning, test-driven development, debugging and code review.",
+      "category": "automation",
+      "tier": "verified",
+      "source": "https://github.com/obra/superpowers",
+      "homepage": "https://github.com/obra/superpowers",
+      "author": "obra",
+      "stars": 335311,
+      "createdAt": "2025-10-09T19:45:18Z",
+      "updatedAt": "2026-12-08T22:02:13Z"
+    },
+    {
+      "id": "anthropic-skills",
+      "kind": "skills",
+      "name": "Anthropic Skills",
+      "description": "Anthropic's public skills: documents, spreadsheets, presentations, PDFs, design and more.",
+      "category": "tools",
+      "tier": "verified",
+      "source": "https://github.com/anthropics/skills",
+      "homepage": "https://github.com/anthropics/skills",
+      "author": "Anthropic",
+      "stars": 206210,
+      "createdAt": "2025-09-22T15:53:31Z",
+      "updatedAt": "2026-12-04T17:29:03Z"
+    },
+    {
+      "id": "scientific-skills",
+      "kind": "skills",
+      "name": "Scientific Agent Skills",
+      "description": "Skills and database guides for biology, chemistry, medicine and drug discovery.",
+      "category": "tools",
+      "tier": "community",
+      "source": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "homepage": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "author": "K-Dense AI",
+      "stars": 60077,
+      "createdAt": "2025-10-19T20:54:15Z",
+      "updatedAt": "2026-12-07T09:22:48Z"
+    },
+    {
+      "id": "vercel-skills",
+      "kind": "skills",
+      "name": "Vercel Agent Skills",
+      "description": "Vercel's skills for building and deploying web apps: React and Next.js practices, web design review and deployment.",
+      "category": "web",
+      "tier": "verified",
+      "source": "https://github.com/vercel-labs/agent-skills",
+      "homepage": "https://github.com/vercel-labs/agent-skills",
+      "author": "Vercel",
+      "stars": 35716,
+      "createdAt": "2025-12-08T19:10:06Z",
+      "updatedAt": "2026-11-20T19:20:13Z"
+    },
+    {
+      "id": "huggingface-skills",
+      "kind": "skills",
+      "name": "Hugging Face Skills",
+      "description": "Train, evaluate and publish models and datasets on the Hugging Face Hub.",
+      "category": "models",
+      "tier": "verified",
+      "source": "https://github.com/huggingface/skills",
+      "homepage": "https://github.com/huggingface/skills",
+      "author": "Hugging Face",
+      "stars": 11493,
+      "createdAt": "2025-11-24T07:31:48Z",
+      "updatedAt": "2026-12-09T12:34:47Z"
+    },
+    {
+      "id": "trailofbits-skills",
+      "kind": "skills",
+      "name": "Trail of Bits Skills",
+      "description": "Security research, vulnerability detection and audit workflows.",
+      "category": "tools",
+      "tier": "verified",
+      "source": "https://github.com/trailofbits/skills",
+      "homepage": "https://github.com/trailofbits/skills",
+      "author": "Trail of Bits",
+      "stars": 8730,
+      "createdAt": "2026-01-14T18:23:21Z",
+      "updatedAt": "2026-12-02T16:36:49Z"
+    }
+  ]
+}

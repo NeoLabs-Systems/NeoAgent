@@ -8,7 +8,6 @@ import (
 	"io"
 	"net/http"
 	"path"
-	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -446,40 +445,6 @@ func PrependNeoAgentNotes(body string) string {
 		"",
 	}, "\n")
 	return note + "\n" + leadingNewlines.ReplaceAllString(body, "")
-}
-
-// Fetched is what installing a skills.sh skill answers, after success.
-type Fetched struct {
-	Name      string `json:"name"`
-	FileCount int    `json:"fileCount"`
-}
-
-// Install downloads a skill and its bundled files and saves them as a skill of
-// the user.
-func (s *SkillsSh) Install(ctx context.Context, runner *Runner, userID int64, ref Ref) (Fetched, error) {
-	content, files, err := s.download(ctx, ref)
-	if err != nil {
-		return Fetched{}, err
-	}
-	parsed, _ := ParseFrontmatter(content)
-	if parsed.Data["name"] == "" {
-		return Fetched{}, &StatusError{Status: 422, Message: "Skill file has no frontmatter name"}
-	}
-	meta := Meta{{Key: "source", Value: "skills.sh"}, {Key: "skills_sh_id", Value: ref.Source + "/" + ref.SkillID}}
-	saved, err := runner.Create(ctx, userID, parsed.Data["name"], collapseSpaces(parsed.Data["description"]), PrependNeoAgentNotes(parsed.Body), meta)
-	if err != nil {
-		if refusal, ok := asRefusal(err); ok {
-			return Fetched{}, &StatusError{Status: 409, Message: refusal.Message}
-		}
-		return Fetched{}, err
-	}
-	root := filepath.Dir(saved.Path)
-	for _, f := range files {
-		if err := writeBundled(root, f.relative, f.data); err != nil {
-			return Fetched{}, err
-		}
-	}
-	return Fetched{Name: saved.Name, FileCount: len(files) + 1}, nil
 }
 
 // InstalledNames maps skills.sh ids to the names the user has them under.

@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Nav tas pats, kas admins",
   "nothingFound": "Nekas netika atrasts",
   "nothingHereYet": "Šeit vēl nekas nav.",
-  "nothingHereYet2": "Šeit vēl nekas nav",
   "nothingMatches": "Nekas neatbilst",
   "nothingStoredYet": "Vēl nekas nav saglabāts.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokeni, kas izmantoti pēdējā palaišanā",
   "listedTheWorkspaceRoot": "Norādīja darbvietas sakni",
   "noOfficialIntegrationsAreAvailableYet": "Oficiāla integrācija vēl nav pieejama.",
-  "noMcpServersConfiguredYetAddOne": "Vēl nav konfigurēts neviens MCP serveris. Pievienojiet vienu, lai atklātu tā rīkus.",
   "addAnMcpServerOrInstallA": "Lai sāktu, pievienojiet MCP serveri vai instalējiet prasmi.",
   "setUp": "Iestatīt",
   "leaveBlankToKeepTheStoredValue": "Atstājiet tukšu, lai saglabātu saglabāto vērtību",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Meklējiet iepriekš, lai atrastu prasmes vietnē skill.sh, vai ielīmējiet saiti skill.sh vai komandu \"npx skills add\".",
   "noSkillsShMatches": "Šim meklēšanas vaicājumam neatbilst neviena skill.sh prasme.",
   "installingSkill": "Notiek instalēšana…",
-  "installedSkillArg1": "Uzstādīts {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} instalēšana",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Instalētas",
   "skillsDiscover": "Atklāt",
   "skillsOnSkillsSh": "Vietnē skills.sh",
-  "skillsBuiltinLibraries": "Iebūvētās bibliotēkas",
-  "skillsBuiltinReinstall": "Atjaunināt",
   "skillsSearchHint": "Meklēt prasmes vai skills.sh",
   "skillsNoneInstalled": "Vēl nav instalēta neviena prasme. Iegūstiet kādu no skills.sh zemāk, augšupielādējiet prasmju zip vai uzrakstiet savu.",
   "skillsShelfPopular": "Populāras",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Iebūvēta prasme. Saglabājot izmaiņu, jūs iegūstat savu kopiju; citi patur oriģinālu.",
   "skillBuiltInDeleteBody": "{name} tiek noņemta no jūsu prasmēm. Citi šīs instances lietotāji to patur.",
   "skillLibraryUpload": "Augšupielādēt prasmju bibliotēku",
-  "skillLibraryUploadSubtitle": "Prasmju mapju zip, katrā mapē ir SKILL.md",
-  "skillLibraryUploadHint": "Saarhivējiet prasmju mapi, piemēram, .claude/skills mapi vai visu repozitoriju. Katra mape ar SKILL.md kļūst par prasmi, un blakus esošie faili tiek pievienoti. Atkārtota bibliotēkas augšupielāde to aizstāj.",
-  "skillLibraryChooseZip": "Izvēlieties .zip failu",
-  "skillLibraryChangeFile": "Mainīt",
-  "skillLibraryName": "Bibliotēkas nosaukums",
-  "skillLibraryNameHelp": "Atstājiet tukšu, lai izmantotu faila nosaukumu.",
   "skillLibraryUnreadable": "Failu nevarēja nolasīt. Mēģiniet to izvēlēties vēlreiz.",
-  "skillLibraryInstalledCount": "Instalētās prasmes: {count}",
-  "skillLibraryInstalledInto": "Instalēts bibliotēkā {library}: {count}",
-  "skillLibraryRemovedTitle": "Noņemtas, vairs nav zip failā",
   "skillLibrarySkippedTitle": "Izlaistas",
   "skillLibrarySkillCount": "Prasmes: {count}",
-  "skillLibraryOffCount": "Izslēgtas: {count}",
-  "skillLibraryDelete": "Dzēst bibliotēku",
-  "skillLibraryDeleteBody": "Tiek noņemtas visas {library} prasmes ({count}).",
   "bitwardenVault": "Seifs",
   "bitwardenLock": "Bloķēt",
   "integrationConfigured": "Konfigurēts",

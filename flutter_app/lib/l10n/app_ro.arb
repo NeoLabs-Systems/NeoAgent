@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Nu la fel cu admin",
   "nothingFound": "Nu s-a găsit nimic",
   "nothingHereYet": "Nimic aici încă.",
-  "nothingHereYet2": "Nimic aici încă",
   "nothingMatches": "Nimic nu se potrivește",
   "nothingStoredYet": "Nimic încă stocat.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Jetoane utilizate de ultima rulare",
   "listedTheWorkspaceRoot": "A enumerat rădăcina spațiului de lucru",
   "noOfficialIntegrationsAreAvailableYet": "Nu sunt încă disponibile integrări oficiale.",
-  "noMcpServersConfiguredYetAddOne": "Nu au fost încă configurate servere MCP. Adăugați unul pentru a-și expune instrumentele.",
   "addAnMcpServerOrInstallA": "Adăugați un server MCP sau instalați o abilitate pentru a începe.",
   "setUp": "Configurați",
   "leaveBlankToKeepTheStoredValue": "Lăsați necompletat pentru a păstra valoarea stocată",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Căutați mai sus pentru a găsi competențe pe skills.sh sau inserați un link skills.sh sau o comandă „npx skills add”.",
   "noSkillsShMatches": "Nicio abilitate skills.sh nu corespunde acestei căutări.",
   "installingSkill": "Se instalează…",
-  "installedSkillArg1": "Instalat {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} se instalează",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Instalate",
   "skillsDiscover": "Descoperă",
   "skillsOnSkillsSh": "Pe skills.sh",
-  "skillsBuiltinLibraries": "Biblioteci integrate",
-  "skillsBuiltinReinstall": "Actualizează",
   "skillsSearchHint": "Caută abilități sau pe skills.sh",
   "skillsNoneInstalled": "Nu ai încă nicio abilitate instalată. Ia una de pe skills.sh mai jos, încarcă un zip cu abilități sau scrie-ți propria abilitate.",
   "skillsShelfPopular": "Populare",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Abilitate integrată. Salvarea unei modificări îți oferă propria copie; ceilalți păstrează originalul.",
   "skillBuiltInDeleteBody": "{name} este eliminată din abilitățile tale. Ceilalți de pe această instanță o păstrează.",
   "skillLibraryUpload": "Încarcă o bibliotecă de abilități",
-  "skillLibraryUploadSubtitle": "Un zip cu foldere de abilități, fiecare cu un SKILL.md",
-  "skillLibraryUploadHint": "Arhivează un folder de abilități, de exemplu un folder .claude/skills sau un întreg depozit. Fiecare folder cu un SKILL.md devine o abilitate, iar fișierele de lângă el sunt incluse. Reîncărcarea unei biblioteci o înlocuiește.",
-  "skillLibraryChooseZip": "Alege un fișier .zip",
-  "skillLibraryChangeFile": "Schimbă",
-  "skillLibraryName": "Numele bibliotecii",
-  "skillLibraryNameHelp": "Lasă gol pentru a folosi numele fișierului.",
   "skillLibraryUnreadable": "Fișierul nu a putut fi citit. Încearcă să-l alegi din nou.",
-  "skillLibraryInstalledCount": "Abilități instalate: {count}",
-  "skillLibraryInstalledInto": "Instalate în {library}: {count}",
-  "skillLibraryRemovedTitle": "Eliminate, nu mai sunt în zip",
   "skillLibrarySkippedTitle": "Omise",
   "skillLibrarySkillCount": "Abilități: {count}",
-  "skillLibraryOffCount": "Dezactivate: {count}",
-  "skillLibraryDelete": "Șterge biblioteca",
-  "skillLibraryDeleteBody": "Toate abilitățile din {library} ({count}) sunt eliminate.",
   "bitwardenVault": "Seif",
   "bitwardenLock": "Blochează",
   "integrationConfigured": "Configurat",

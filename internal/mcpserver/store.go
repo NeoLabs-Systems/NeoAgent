@@ -23,6 +23,8 @@ type Row struct {
 	Config  string
 	Enabled bool
 	Status  string
+	// DisabledTools are the tools the user switched off, by original name.
+	DisabledTools []string
 }
 
 // Store reads and writes mcp_servers. Secrets inside a server's config are
@@ -32,7 +34,7 @@ type Store struct {
 	Box *secretbox.Box // nil stores config unsealed (tests)
 }
 
-const rowColumns = `id, user_id, agent_id, name, command, config, enabled, status`
+const rowColumns = `id, user_id, agent_id, name, command, config, enabled, status, disabled_tools`
 
 type scanner interface{ Scan(...any) error }
 
@@ -40,11 +42,13 @@ func scanRow(s scanner) (Row, error) {
 	var r Row
 	var agent, config, status sql.NullString
 	var enabled sql.NullInt64
-	if err := s.Scan(&r.ID, &r.UserID, &agent, &r.Name, &r.Command, &config, &enabled, &status); err != nil {
+	var disabled string
+	if err := s.Scan(&r.ID, &r.UserID, &agent, &r.Name, &r.Command, &config, &enabled, &status, &disabled); err != nil {
 		return Row{}, err
 	}
 	r.AgentID, r.Config, r.Status = agent.String, config.String, status.String
 	r.Enabled = enabled.Int64 != 0
+	r.DisabledTools = decodeNames(disabled)
 	return r, nil
 }
 
@@ -127,6 +131,38 @@ func (s *Store) Update(ctx context.Context, id int64, agentID, name, command str
 	_, err = s.DB.W.ExecContext(ctx, `UPDATE mcp_servers SET agent_id = ?, name = ?, command = ?, config = ?, enabled = ?, status = 'stopped' WHERE id = ?`,
 		nullable(agentID), name, command, sealed, boolInt(enabled), id)
 	return err
+}
+
+// SetDisabledTools stores the tools of a server the user switched off.
+func (s *Store) SetDisabledTools(ctx context.Context, id int64, names []string) error {
+	raw, err := json.Marshal(names)
+	if err != nil {
+		return err
+	}
+	_, err = s.DB.W.ExecContext(ctx, `UPDATE mcp_servers SET disabled_tools = ? WHERE id = ?`, string(raw), id)
+	return err
+}
+
+// disabledTools reads the switched-off tools of a server; a missing row has none.
+func (s *Store) disabledTools(ctx context.Context, id int64) ([]string, error) {
+	var raw string
+	err := s.DB.W.QueryRowContext(ctx, `SELECT disabled_tools FROM mcp_servers WHERE id = ?`, id).Scan(&raw)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	return decodeNames(raw), err
+}
+
+// decodeNames reads a stored JSON list of names; anything else reads as none.
+func decodeNames(raw string) []string {
+	var names []string
+	if json.Unmarshal([]byte(raw), &names) != nil {
+		return []string{}
+	}
+	if names == nil {
+		names = []string{}
+	}
+	return names
 }
 
 // Delete removes a server.

@@ -27,7 +27,6 @@ var (
 	libraryTextExt  = setOf(".css", ".csv", ".html", ".js", ".json", ".md", ".mjs", ".py", ".sh", ".toml", ".ts", ".txt", ".xml", ".yaml", ".yml")
 	ignoredSegments = setOf("__MACOSX", ".git", "node_modules")
 	controlCharRE   = regexp.MustCompile(`[\x00-\x1f]`)
-	zipSuffixRE     = regexp.MustCompile(`(?i)\.zip$`)
 )
 
 func setOf(items ...string) map[string]bool {
@@ -45,15 +44,6 @@ type StatusError struct {
 }
 
 func (e *StatusError) Error() string { return e.Message }
-
-// libraryNameFrom turns "via-main.zip" into "via-main"; anything unusable
-// becomes "skill-library".
-func libraryNameFrom(value string) string {
-	if name := NormalizeName(jsrules.Trim(zipSuffixRE.ReplaceAllString(value, ""))); name != "" {
-		return name
-	}
-	return "skill-library"
-}
 
 // safeEntries drops entries that could escape a folder, cannot be file
 // names, or are archive clutter.
@@ -146,30 +136,9 @@ type Installed struct {
 	Removed   []string   `json:"removed"`
 }
 
-type libraryOptions struct {
-	library     string
-	rootName    string
-	keepLibrary bool
-}
-
-// InstallLibrary installs the skills of an uploaded zip for a user.
-func (r *Runner) InstallLibrary(ctx context.Context, userID int64, zip []byte, filename, name string) (Installed, error) {
-	entries, err := readZipEntries(zip)
-	if err != nil {
-		return Installed{}, err
-	}
-	if name == "" {
-		name = filename
-	}
-	return r.installEntries(ctx, userID, entries, libraryOptions{
-		library: libraryNameFrom(name), rootName: libraryNameFrom(filename),
-	})
-}
-
 // installEntries installs skill folders given as entries, whatever they were
-// read from. One skill is just a skill unless keepLibrary is set; several
-// always make a library.
-func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntry, o libraryOptions) (Installed, error) {
+// read from, as the skills of one library.
+func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntry, library string) (Installed, error) {
 	entries := safeEntries(raw)
 	found := findSkills(entries)
 	if len(found) == 0 {
@@ -179,19 +148,12 @@ func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntr
 		return Installed{}, &StatusError{Status: 413, Message: "The archive has " + strconv.Itoa(len(found)) + " skills; the limit is " + strconv.Itoa(maxLibrarySkills)}
 	}
 
-	library := ""
-	if len(found) > 1 || o.keepLibrary {
-		library = o.library
-	}
 	out := Installed{Library: library, Installed: []string{}, Skipped: []SkipNote{}, Removed: []string{}}
 	seen := map[string]bool{}
 	for _, skill := range found {
 		content := scrubInvisible(string(skill.file.data))
 		parsed, hasFront := ParseFrontmatter(content)
-		folder := o.rootName
-		if folder == "" {
-			folder = o.library
-		}
+		folder := library
 		if skill.dir != "." {
 			folder = path.Base(skill.dir)
 		}
@@ -209,7 +171,7 @@ func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntr
 		// Uploading the same library again replaces its skills; a name the
 		// user already has from anywhere else is left alone.
 		if existing, ok := r.userSkill(userID, name); ok {
-			if library == "" || existing.Metadata.Value("library") != library {
+			if existing.Metadata.Value("library") != library {
 				out.Skipped = append(out.Skipped, SkipNote{Name: name, Reason: "You already have a skill with this name"})
 				continue
 			}
@@ -222,10 +184,7 @@ func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntr
 		if hasFront {
 			body = parsed.Body
 		}
-		meta := Meta{{Key: "source", Value: "user"}}
-		if library != "" {
-			meta = Meta{{Key: "source", Value: "library"}, {Key: "library", Value: library}}
-		}
+		meta := Meta{{Key: "source", Value: "library"}, {Key: "library", Value: library}}
 		saved, err := r.Create(ctx, userID, name, collapseSpaces(parsed.Data["description"]), PrependNeoAgentNotes(body), meta)
 		if err != nil {
 			if refusal, ok := asRefusal(err); ok {
@@ -248,17 +207,15 @@ func (r *Runner) installEntries(ctx context.Context, userID int64, raw []zipEntr
 		out.Installed = append(out.Installed, saved.Name)
 	}
 
-	// A re-upload is the library's new contents: skills it no longer has go.
-	if library != "" {
-		for _, stale := range r.librarySkills(userID, library) {
-			if seen[stale.Name] {
-				continue
-			}
-			if _, err := r.Delete(ctx, userID, stale.Name); err != nil {
-				return out, err
-			}
-			out.Removed = append(out.Removed, stale.Name)
+	// A reinstall is the library's new contents: skills it no longer has go.
+	for _, stale := range r.librarySkills(userID, library) {
+		if seen[stale.Name] {
+			continue
 		}
+		if _, err := r.Delete(ctx, userID, stale.Name); err != nil {
+			return out, err
+		}
+		out.Removed = append(out.Removed, stale.Name)
 	}
 	return out, nil
 }
@@ -299,50 +256,6 @@ func (r *Runner) librarySkills(userID int64, library string) []Skill {
 		}
 	}
 	return out
-}
-
-// LibraryToggled is what switching a library answers.
-type LibraryToggled struct {
-	Success bool   `json:"success"`
-	Library string `json:"library"`
-	Count   int    `json:"count"`
-}
-
-// SetLibraryEnabled switches every skill of a library on or off.
-func (r *Runner) SetLibraryEnabled(ctx context.Context, userID int64, library string, enabled bool) (LibraryToggled, error) {
-	skills := r.librarySkills(userID, library)
-	if len(skills) == 0 {
-		return LibraryToggled{}, &StatusError{Status: 404, Message: "No skill library named '" + library + "'"}
-	}
-	for _, s := range skills {
-		if _, err := r.SetEnabled(ctx, userID, s.Name, enabled); err != nil {
-			return LibraryToggled{}, err
-		}
-	}
-	return LibraryToggled{Success: true, Library: library, Count: len(skills)}, nil
-}
-
-// LibraryDeleted is what deleting a library answers.
-type LibraryDeleted struct {
-	Success bool     `json:"success"`
-	Library string   `json:"library"`
-	Deleted []string `json:"deleted"`
-}
-
-// DeleteLibrary removes every skill of a library.
-func (r *Runner) DeleteLibrary(ctx context.Context, userID int64, library string) (LibraryDeleted, error) {
-	skills := r.librarySkills(userID, library)
-	if len(skills) == 0 {
-		return LibraryDeleted{}, &StatusError{Status: 404, Message: "No skill library named '" + library + "'"}
-	}
-	deleted := make([]string, 0, len(skills))
-	for _, s := range skills {
-		if _, err := r.Delete(ctx, userID, s.Name); err != nil {
-			return LibraryDeleted{}, err
-		}
-		deleted = append(deleted, s.Name)
-	}
-	return LibraryDeleted{Success: true, Library: library, Deleted: deleted}, nil
 }
 
 // BuiltinSkill is a skill of a shipped library.
@@ -449,31 +362,4 @@ func (r *Runner) BuiltinLibraries() ([]Builtin, error) {
 	sort.SliceStable(catalog, func(i, j int) bool { return localeLess(catalog[i].Title, catalog[j].Title) })
 	r.catalog = catalog
 	return catalog, nil
-}
-
-// InstallBuiltin installs, or reinstalls, every skill of a shipped library.
-func (r *Runner) InstallBuiltin(ctx context.Context, userID int64, id string) (Installed, error) {
-	catalog, err := r.BuiltinLibraries()
-	if err != nil {
-		return Installed{}, err
-	}
-	// Only ids from the catalog reach the file system.
-	known := false
-	for _, lib := range catalog {
-		known = known || lib.ID == id
-	}
-	if !known {
-		return Installed{}, &StatusError{Status: 404, Message: "No built-in skill library named '" + id + "'"}
-	}
-	all, err := readTree(r.libraries, id, "")
-	if err != nil {
-		return Installed{}, err
-	}
-	var entries []zipEntry
-	for _, e := range all {
-		if e.path != manifestFile {
-			entries = append(entries, e)
-		}
-	}
-	return r.installEntries(ctx, userID, entries, libraryOptions{library: id, rootName: id, keepLibrary: true})
 }

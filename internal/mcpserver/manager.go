@@ -69,6 +69,7 @@ type server struct {
 	cancel    context.CancelFunc
 	flow      *oauthFlow
 	tools     []map[string]any
+	disabled  map[string]bool
 	status    string
 	fails     int
 	lastError string
@@ -313,6 +314,10 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 	if err != nil {
 		return m.failPrevious(id, previous, err)
 	}
+	disabled, err := m.store.disabledTools(ctx, id)
+	if err != nil {
+		return m.failPrevious(id, previous, err)
+	}
 	var flow *oauthFlow
 	var handler *auth.AuthorizationCodeHandler
 	if a, _ := rawCfg["auth"].(map[string]any); a != nil && a["type"] == "oauth" {
@@ -331,7 +336,7 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 	m.mu.Lock()
 	s := &server{
 		id: id, userID: userID, agentID: agentID, url: endpoint, slug: slugFor(name, id), name: display,
-		cancel: cancel, flow: flow, status: "starting", fails: m.attempts[id],
+		cancel: cancel, flow: flow, status: "starting", fails: m.attempts[id], disabled: nameSet(disabled),
 	}
 	m.servers[id] = s
 	m.mu.Unlock()
@@ -513,6 +518,11 @@ func (m *Manager) CallTool(id int64, tool string, args map[string]any, userID in
 		m.mu.Unlock()
 		return nil, fmt.Errorf("MCP server %q is not available%s", name, hint)
 	}
+	if s.disabled[tool] {
+		name := s.name
+		m.mu.Unlock()
+		return nil, fmt.Errorf("MCP tool %q of %q is switched off", tool, name)
+	}
 	sess := s.sess
 	m.mu.Unlock()
 	if args == nil {
@@ -592,7 +602,7 @@ func (m *Manager) AllTools(userID int64, agentID string) []map[string]any {
 		for _, tool := range s.tools {
 			original, _ := tool["name"].(string)
 			original = strings.TrimSpace(original)
-			if original == "" {
+			if original == "" || s.disabled[original] {
 				continue
 			}
 			t := make(map[string]any, len(tool)+3)
@@ -609,6 +619,24 @@ func (m *Manager) AllTools(userID int64, agentID string) []map[string]any {
 		}
 	}
 	return out
+}
+
+// SetDisabledTools switches tools of a live server off (or back on) without
+// reconnecting; a server that is not connected reads them when it starts.
+func (m *Manager) SetDisabledTools(id int64, names []string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if s := m.servers[id]; s != nil {
+		s.disabled = nameSet(names)
+	}
+}
+
+func nameSet(names []string) map[string]bool {
+	set := make(map[string]bool, len(names))
+	for _, n := range names {
+		set[n] = true
+	}
+	return set
 }
 
 // LiveStatus is the state of one connected server.

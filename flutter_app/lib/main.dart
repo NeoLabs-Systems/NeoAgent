@@ -114,6 +114,7 @@ import 'src/webauthn_client.dart';
 
 import 'features/a2ui/a2ui_question.dart';
 import 'features/computer_devices/add_computer_sheet.dart';
+import 'features/hub/hub_models.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';
 import 'features/onboarding/onboarding_shell.dart';
@@ -143,7 +144,10 @@ part 'main_integrations_tailscale.dart';
 part 'main_integrations_oauth_app.dart';
 part 'main_integrations_email.dart';
 part 'main_integrations_dialog.dart';
+part 'main_tools_kit.dart';
 part 'main_skills.dart';
+part 'main_hub.dart';
+part 'main_mcp_catalog.dart';
 part 'main_phone_sync.dart';
 part 'main_phone_sync_setup.dart';
 part 'main_models.dart';

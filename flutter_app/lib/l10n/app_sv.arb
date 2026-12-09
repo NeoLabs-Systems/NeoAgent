@@ -3906,7 +3906,6 @@
   "notTheSameAsAdmin": "Inte samma sak som admin",
   "nothingFound": "Inget hittades",
   "nothingHereYet": "Inget här ännu.",
-  "nothingHereYet2": "Inget här ännu",
   "nothingMatches": "Inget matchar",
   "nothingStoredYet": "Inget lagrat ännu.",
   "notionSlackFigmaGithubSpotifyTrello": "Notion, Slack, Figma, GitHub, Spotify, Trello",
@@ -5807,7 +5806,6 @@
   "tokensUsedByTheLatestRun": "Tokens som används av den senaste körningen",
   "listedTheWorkspaceRoot": "Listade arbetsytans rot",
   "noOfficialIntegrationsAreAvailableYet": "Inga officiella integrationer är tillgängliga ännu.",
-  "noMcpServersConfiguredYetAddOne": "Inga MCP-servrar har konfigurerats ännu. Lägg till en för att exponera dess verktyg.",
   "addAnMcpServerOrInstallA": "Lägg till en MCP-server eller installera en färdighet för att komma igång.",
   "setUp": "Ställ in",
   "leaveBlankToKeepTheStoredValue": "Lämna tomt för att behålla det lagrade värdet",
@@ -6679,14 +6677,6 @@
   "skillsShHint": "Sök ovan för att hitta färdigheter på skills.sh, eller klistra in en skills.sh-länk eller ett `npx skills add`-kommando.",
   "noSkillsShMatches": "Inga skills.sh-kunskaper matchar den här sökningen.",
   "installingSkill": "Installerar...",
-  "installedSkillArg1": "Installerad {arg1}",
-  "@installedSkillArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "skillsShInstallsArg1": "{arg1} installeras",
   "@skillsShInstallsArg1": {
     "placeholders": {
@@ -7125,8 +7115,6 @@
   "skillsInstalled": "Installerade",
   "skillsDiscover": "Upptäck",
   "skillsOnSkillsSh": "På skills.sh",
-  "skillsBuiltinLibraries": "Inbyggda bibliotek",
-  "skillsBuiltinReinstall": "Uppdatera",
   "skillsSearchHint": "Sök färdigheter eller på skills.sh",
   "skillsNoneInstalled": "Inga färdigheter installerade än. Hämta en från skills.sh nedan, ladda upp en zip med färdigheter eller skriv en egen.",
   "skillsShelfPopular": "Populära",
@@ -7149,21 +7137,9 @@
   "skillBuiltInEditHint": "Inbyggd färdighet. När du sparar en ändring får du en egen kopia; andra behåller originalet.",
   "skillBuiltInDeleteBody": "{name} tas bort från dina färdigheter. Andra på den här instansen behåller den.",
   "skillLibraryUpload": "Ladda upp färdighetsbibliotek",
-  "skillLibraryUploadSubtitle": "En zip med färdighetsmappar, var och en med en SKILL.md",
-  "skillLibraryUploadHint": "Zippa en mapp med färdigheter, till exempel en .claude/skills-mapp eller ett helt repository. Varje mapp med en SKILL.md blir en färdighet, och filerna bredvid följer med. Att ladda upp ett bibliotek igen ersätter det.",
-  "skillLibraryChooseZip": "Välj en .zip-fil",
-  "skillLibraryChangeFile": "Byt",
-  "skillLibraryName": "Bibliotekets namn",
-  "skillLibraryNameHelp": "Lämna tomt för att använda filnamnet.",
   "skillLibraryUnreadable": "Filen kunde inte läsas. Försök välja den igen.",
-  "skillLibraryInstalledCount": "{count, plural, =0{Inga färdigheter installerade} =1{1 färdighet installerad} other{{count} färdigheter installerade}}",
-  "skillLibraryInstalledInto": "{count, plural, =0{Inga färdigheter installerade i {library}} =1{1 färdighet installerad i {library}} other{{count} färdigheter installerade i {library}}}",
-  "skillLibraryRemovedTitle": "Borttagna, finns inte längre i zip-filen",
   "skillLibrarySkippedTitle": "Överhoppade",
   "skillLibrarySkillCount": "{count, plural, =1{1 färdighet} other{{count} färdigheter}}",
-  "skillLibraryOffCount": "{count} av",
-  "skillLibraryDelete": "Ta bort bibliotek",
-  "skillLibraryDeleteBody": "Alla färdigheter från {library} ({count}) tas bort.",
   "bitwardenVault": "Valv",
   "bitwardenLock": "Lås",
   "integrationConfigured": "Konfigurerad",
