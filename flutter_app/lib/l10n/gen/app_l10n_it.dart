@@ -10266,6 +10266,144 @@ class AppL10nIt extends AppL10n {
       'Ricerca, lettura e sintesi delle fonti.';
 
   @override
+  String get daytonaSandbox => 'Sandbox Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disco';
+  }
+
+  @override
+  String get daytonaStarting => 'Avvio…';
+
+  @override
+  String get daytonaFailed => 'Errore della sandbox';
+
+  @override
+  String get daytonaStopped => 'Arrestata: si avvia al prossimo comando';
+
+  @override
+  String get daytonaNotCreated => 'Creata al primo comando';
+
+  @override
+  String get daytonaAgentActive => 'Agente attivo';
+
+  @override
+  String get daytonaEdit => 'Modifica connessione';
+
+  @override
+  String get daytonaRemoveTitle => 'Rimuovere Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'L\'agente non potrà più eseguire comandi nella tua sandbox Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Elimina anche la sandbox e i suoi file';
+
+  @override
+  String get daytonaConnectTitle => 'Connetti Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Esegui comandi e file dell\'agente in una sandbox cloud Daytona. Viene creata al primo utilizzo e si arresta da sola quando è inattiva.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Crea una chiave nella dashboard di Daytona, in API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Lascia vuoto per mantenere la chiave che termina con $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Regione';
+
+  @override
+  String get daytonaAdvanced => 'Avanzate';
+
+  @override
+  String get daytonaApiUrl => 'URL API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Solo per un Daytona self-hosted.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'L\'immagine da cui partono le nuove sandbox. Vuoto usa quella predefinita di Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'La chiave funziona · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Le sandbox eseguono solo comandi e file; non c\'è uno schermo da mostrare.';
+
+  @override
+  String get endpointApiMode => 'Tipo di API';
+
+  @override
+  String get endpointApiModeAuto => 'Rilevamento automatico';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Connesso in $ms ms · $count modelli';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Rilevato: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Usa per le nuove chat';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Le nuove chat partono con questo modello.';
+
+  @override
+  String get endpointAdvanced => 'Avanzate';
+
+  @override
+  String get endpointContextWindow => 'Finestra di contesto (token)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Lascia vuoto per usare il valore indicato dal modello.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Lavoro attorno a un\'esecuzione. Predefinito usa il modello dell\'esecuzione.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Compattazione del contesto';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Riassumere le conversazioni lunghe perché rientrino nella finestra di contesto.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memoria';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Distillare cosa ricordare dopo ogni chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Visione';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Descrivere immagini e screenshot.';
+
+  @override
   String get knowledgeGraphHint =>
       'Le tue entità più menzionate, colorate per cluster. Le linee collegano entità che compaiono negli stessi ricordi. Toccane uno per vederne i collegamenti e i ricordi; trascina per eseguire la panoramica, pizzica o Ctrl/⌘-scorri per ingrandire.';
 

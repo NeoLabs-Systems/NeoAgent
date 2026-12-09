@@ -10266,6 +10266,145 @@ class AppL10nEl extends AppL10n {
       'Αναζήτηση, ανάγνωση και σύνοψη πηγών.';
 
   @override
+  String get daytonaSandbox => 'Sandbox Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB δίσκος';
+  }
+
+  @override
+  String get daytonaStarting => 'Εκκίνηση…';
+
+  @override
+  String get daytonaFailed => 'Σφάλμα sandbox';
+
+  @override
+  String get daytonaStopped => 'Σταματημένο – ξεκινά με την επόμενη εντολή';
+
+  @override
+  String get daytonaNotCreated => 'Δημιουργείται με την πρώτη εντολή';
+
+  @override
+  String get daytonaAgentActive => 'Ο πράκτορας είναι ενεργός';
+
+  @override
+  String get daytonaEdit => 'Επεξεργασία σύνδεσης';
+
+  @override
+  String get daytonaRemoveTitle => 'Κατάργηση του Daytona;';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Ο πράκτορας δεν θα μπορεί πλέον να εκτελεί εντολές στο sandbox σας Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Διαγραφή και του sandbox και των αρχείων του';
+
+  @override
+  String get daytonaConnectTitle => 'Σύνδεση Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Εκτελέστε τις εντολές και τα αρχεία του πράκτορα σε ένα cloud sandbox Daytona. Δημιουργείται στην πρώτη χρήση και σταματά μόνο του όταν είναι αδρανές.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Δημιουργήστε ένα κλειδί στον πίνακα ελέγχου του Daytona, στην ενότητα API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Αφήστε κενό για να διατηρήσετε το κλειδί που λήγει σε $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Περιοχή';
+
+  @override
+  String get daytonaAdvanced => 'Για προχωρημένους';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Μόνο για αυτο-φιλοξενούμενο Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Η εικόνα από την οποία ξεκινούν τα νέα sandbox. Κενό χρησιμοποιεί την προεπιλογή του Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Το κλειδί λειτουργεί · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Τα sandbox εκτελούν μόνο εντολές και αρχεία· δεν υπάρχει οθόνη για προβολή.';
+
+  @override
+  String get endpointApiMode => 'Τύπος API';
+
+  @override
+  String get endpointApiModeAuto => 'Αυτόματος εντοπισμός';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Συνδέθηκε σε $ms ms · $count μοντέλα';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Εντοπίστηκε: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Χρήση για νέες συνομιλίες';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Οι νέες συνομιλίες ξεκινούν με αυτό το μοντέλο.';
+
+  @override
+  String get endpointAdvanced => 'Για προχωρημένους';
+
+  @override
+  String get endpointContextWindow => 'Παράθυρο περιβάλλοντος (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Αφήστε κενό για την τιμή που αναφέρει το μοντέλο.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Εργασίες γύρω από μια εκτέλεση. Η προεπιλογή χρησιμοποιεί το μοντέλο της εκτέλεσης.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Συμπίεση περιβάλλοντος';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Σύνοψη μεγάλων συνομιλιών ώστε να χωρούν στο παράθυρο περιβάλλοντος.';
+
+  @override
+  String get settingsTaskModelMemory => 'Μνήμη';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Απόσταξη του τι πρέπει να θυμάται μετά από κάθε συνομιλία.';
+
+  @override
+  String get settingsTaskModelVision => 'Όραση';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Περιγραφή εικόνων και στιγμιότυπων οθόνης.';
+
+  @override
   String get knowledgeGraphHint =>
       'Οι οντότητες που αναφέρατε περισσότερο, χρωματισμένες ανά σύμπλεγμα. Οι γραμμές συνδέουν οντότητες που εμφανίζονται στις ίδιες μνήμες. Πατήστε ένα για να δείτε τους συνδέσμους και τις αναμνήσεις του. σύρετε για μετατόπιση, τσιμπήστε ή Ctrl/⌘-κύλιση για μεγέθυνση.';
 

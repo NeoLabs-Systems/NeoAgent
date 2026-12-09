@@ -10125,6 +10125,143 @@ class AppL10nEn extends AppL10n {
       'Searching, reading and summarizing sources.';
 
   @override
+  String get daytonaSandbox => 'Daytona sandbox';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  }
+
+  @override
+  String get daytonaStarting => 'Starting…';
+
+  @override
+  String get daytonaFailed => 'Sandbox error';
+
+  @override
+  String get daytonaStopped => 'Stopped — starts with the next command';
+
+  @override
+  String get daytonaNotCreated => 'Created with the first command';
+
+  @override
+  String get daytonaAgentActive => 'Agent active';
+
+  @override
+  String get daytonaEdit => 'Edit connection';
+
+  @override
+  String get daytonaRemoveTitle => 'Remove Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'The agent can no longer run commands in your Daytona sandbox.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Also delete the sandbox and its files';
+
+  @override
+  String get daytonaConnectTitle => 'Connect Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Run the agent\'s commands and files in a Daytona cloud sandbox. It is created on first use and stops itself when idle.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Create a key in the Daytona dashboard under API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Leave empty to keep the key ending in $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Region';
+
+  @override
+  String get daytonaAdvanced => 'Advanced';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Only for a self-hosted Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'The image new sandboxes start from. Empty uses Daytona\'s default.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Key works · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxes run commands and files only; there is no screen to show.';
+
+  @override
+  String get endpointApiMode => 'API type';
+
+  @override
+  String get endpointApiModeAuto => 'Auto-detect';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Connected in $ms ms · $count models';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Detected: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Use for new chats';
+
+  @override
+  String get endpointUseForNewChatsHelp => 'New chats start on this model.';
+
+  @override
+  String get endpointAdvanced => 'Advanced';
+
+  @override
+  String get endpointContextWindow => 'Context window (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Leave empty to use what the model reports.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Work around a run. Default uses the model the run is on.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Context compaction';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Summarizing long conversations so they fit the context window.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memory';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Distilling what to remember after each chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Vision';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Describing images and screenshots.';
+
+  @override
   String get knowledgeGraphHint =>
       'Your most-mentioned entities, colored by cluster. Lines connect entities that appear in the same memories. Tap one to see its links and memories; drag to pan, pinch or Ctrl/⌘-scroll to zoom.';
 

@@ -61,18 +61,16 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 	if c.computer == nil {
 		return ""
 	}
-	reg := c.computer.LocalRegistry()
-	if reg == nil {
-		return ""
-	}
-	all := reg.ListDevices(ctx, userID)
 	var active []desktop.Device
-	for _, d := range all {
-		if d.RevokedAt == nil {
-			active = append(active, d)
+	if reg := c.computer.LocalRegistry(); reg != nil {
+		for _, d := range reg.ListDevices(ctx, userID) {
+			if d.RevokedAt == nil {
+				active = append(active, d)
+			}
 		}
 	}
-	if len(active) == 0 {
+	daytona := c.computer.DaytonaConnected(ctx, userKey(userID))
+	if len(active) == 0 && !daytona {
 		return ""
 	}
 	def := c.computer.DefaultTarget(userKey(userID))
@@ -82,6 +80,13 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		lines = append(lines, "- Cloud (cloud, default)")
 	} else {
 		lines = append(lines, "- Cloud (cloud)")
+	}
+	if daytona {
+		tags := "daytona, sandbox, commands and files only"
+		if def.IsDaytona() {
+			tags += ", default"
+		}
+		lines = append(lines, "- Daytona ("+tags+")")
 	}
 	for _, d := range active {
 		var tags []string

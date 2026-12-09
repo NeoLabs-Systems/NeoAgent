@@ -10192,6 +10192,145 @@ class AppL10nFi extends AppL10n {
       'Lähteiden etsiminen, lukeminen ja yhteenveto.';
 
   @override
+  String get daytonaSandbox => 'Daytona-hiekkalaatikko';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB levy';
+  }
+
+  @override
+  String get daytonaStarting => 'Käynnistetään…';
+
+  @override
+  String get daytonaFailed => 'Hiekkalaatikon virhe';
+
+  @override
+  String get daytonaStopped => 'Pysäytetty – käynnistyy seuraavasta komennosta';
+
+  @override
+  String get daytonaNotCreated => 'Luodaan ensimmäisestä komennosta';
+
+  @override
+  String get daytonaAgentActive => 'Agentti aktiivinen';
+
+  @override
+  String get daytonaEdit => 'Muokkaa yhteyttä';
+
+  @override
+  String get daytonaRemoveTitle => 'Poistetaanko Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agentti ei voi enää suorittaa komentoja Daytona-hiekkalaatikossasi.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Poista myös hiekkalaatikko ja sen tiedostot';
+
+  @override
+  String get daytonaConnectTitle => 'Yhdistä Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Suorita agentin komennot ja tiedostot Daytonan pilvihiekkalaatikossa. Se luodaan ensimmäisellä käyttökerralla ja pysähtyy itsestään, kun se on käyttämättä.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Luo avain Daytonan hallintapaneelin kohdassa API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Jätä tyhjäksi, niin avain, joka päättyy $hint, säilyy';
+  }
+
+  @override
+  String get daytonaRegion => 'Alue';
+
+  @override
+  String get daytonaAdvanced => 'Lisäasetukset';
+
+  @override
+  String get daytonaApiUrl => 'API-URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Vain itse ylläpidetylle Daytonalle.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Levykuva, josta uudet hiekkalaatikot käynnistyvät. Tyhjä käyttää Daytonan oletusta.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Avain toimii · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Hiekkalaatikot suorittavat vain komentoja ja tiedostoja; näyttöä ei ole.';
+
+  @override
+  String get endpointApiMode => 'API-tyyppi';
+
+  @override
+  String get endpointApiModeAuto => 'Tunnista automaattisesti';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Yhdistetty $ms ms:ssa · $count mallia';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Tunnistettu: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Käytä uusissa keskusteluissa';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Uudet keskustelut alkavat tällä mallilla.';
+
+  @override
+  String get endpointAdvanced => 'Lisäasetukset';
+
+  @override
+  String get endpointContextWindow => 'Kontekstiikkuna (tokenit)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Jätä tyhjäksi, niin käytetään mallin ilmoittamaa arvoa.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Työ ajon ympärillä. Oletus käyttää ajon mallia.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kontekstin tiivistys';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Pitkien keskustelujen tiivistäminen kontekstiikkunaan sopiviksi.';
+
+  @override
+  String get settingsTaskModelMemory => 'Muisti';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Muistettavan poimiminen jokaisen keskustelun jälkeen.';
+
+  @override
+  String get settingsTaskModelVision => 'Näkö';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Kuvien ja kuvakaappausten kuvaaminen.';
+
+  @override
   String get knowledgeGraphHint =>
       'Eniten mainitut entiteettisi klusterin mukaan väritettynä. Viivat yhdistävät entiteettejä, jotka esiintyvät samoissa muistoissa. Napauta yhtä nähdäksesi sen linkit ja muistot; vetämällä panoroidaksesi, nipistämällä tai Ctrl/⌘-vieritä zoomaaksesi.';
 

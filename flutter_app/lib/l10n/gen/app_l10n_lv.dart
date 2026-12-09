@@ -10201,6 +10201,144 @@ class AppL10nLv extends AppL10n {
       'Avotu meklēšana, lasīšana un apkopošana.';
 
   @override
+  String get daytonaSandbox => 'Daytona smilšu kaste';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disks';
+  }
+
+  @override
+  String get daytonaStarting => 'Startē…';
+
+  @override
+  String get daytonaFailed => 'Smilšu kastes kļūda';
+
+  @override
+  String get daytonaStopped => 'Apturēta – startēs ar nākamo komandu';
+
+  @override
+  String get daytonaNotCreated => 'Tiek izveidota ar pirmo komandu';
+
+  @override
+  String get daytonaAgentActive => 'Aģents aktīvs';
+
+  @override
+  String get daytonaEdit => 'Rediģēt savienojumu';
+
+  @override
+  String get daytonaRemoveTitle => 'Noņemt Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Aģents vairs nevarēs izpildīt komandas jūsu Daytona smilšu kastē.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Dzēst arī smilšu kasti un tās failus';
+
+  @override
+  String get daytonaConnectTitle => 'Savienot Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Izpildiet aģenta komandas un failus Daytona mākoņa smilšu kastē. Tā tiek izveidota pirmajā lietošanas reizē un dīkstāvē apstājas pati.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Izveidojiet atslēgu Daytona informācijas panelī sadaļā API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Atstājiet tukšu, lai saglabātu atslēgu, kas beidzas ar $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Reģions';
+
+  @override
+  String get daytonaAdvanced => 'Papildu';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Tikai pašmitinātai Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Attēls, no kura startē jaunās smilšu kastes. Tukšs izmanto Daytona noklusējumu.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Atslēga darbojas · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Smilšu kastes izpilda tikai komandas un failus; ekrāna nav.';
+
+  @override
+  String get endpointApiMode => 'API veids';
+
+  @override
+  String get endpointApiModeAuto => 'Noteikt automātiski';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Savienots $ms ms laikā · modeļi: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Noteikts: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Izmantot jaunām tērzēšanām';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Jaunās tērzēšanas sākas ar šo modeli.';
+
+  @override
+  String get endpointAdvanced => 'Papildu';
+
+  @override
+  String get endpointContextWindow => 'Konteksta logs (marķieri)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Atstājiet tukšu, lai izmantotu modeļa norādīto vērtību.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Darbs ap izpildi. Pēc noklusējuma izmanto izpildes modeli.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Konteksta saspiešana';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Garu sarunu apkopošana, lai tās ietilptu konteksta logā.';
+
+  @override
+  String get settingsTaskModelMemory => 'Atmiņa';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Noteikšana, ko atcerēties pēc katras tērzēšanas.';
+
+  @override
+  String get settingsTaskModelVision => 'Redze';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Attēlu un ekrānuzņēmumu aprakstīšana.';
+
+  @override
   String get knowledgeGraphHint =>
       'Jūsu visbiežāk pieminētās entītijas, kas iekrāsotas pēc kopas. Līnijas savieno entītijas, kas parādās tajās pašās atmiņās. Pieskarieties vienam, lai redzētu tās saites un atmiņas; velciet, lai panoramētu, savelciet vai Ctrl/⌘ - ritiniet, lai tuvinātu.';
 

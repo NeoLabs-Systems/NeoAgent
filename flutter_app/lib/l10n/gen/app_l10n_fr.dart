@@ -10280,6 +10280,145 @@ class AppL10nFr extends AppL10n {
       'Rechercher, lire et résumer des sources.';
 
   @override
+  String get daytonaSandbox => 'Bac à sable Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disque';
+  }
+
+  @override
+  String get daytonaStarting => 'Démarrage…';
+
+  @override
+  String get daytonaFailed => 'Erreur du bac à sable';
+
+  @override
+  String get daytonaStopped => 'Arrêté — démarre à la prochaine commande';
+
+  @override
+  String get daytonaNotCreated => 'Créé à la première commande';
+
+  @override
+  String get daytonaAgentActive => 'Agent actif';
+
+  @override
+  String get daytonaEdit => 'Modifier la connexion';
+
+  @override
+  String get daytonaRemoveTitle => 'Supprimer Daytona ?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'L\'agent ne pourra plus exécuter de commandes dans votre bac à sable Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Supprimer aussi le bac à sable et ses fichiers';
+
+  @override
+  String get daytonaConnectTitle => 'Connecter Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Exécutez les commandes et fichiers de l\'agent dans un bac à sable cloud Daytona. Il est créé à la première utilisation et s\'arrête seul en cas d\'inactivité.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Créez une clé dans le tableau de bord Daytona, sous API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Laissez vide pour conserver la clé se terminant par $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Région';
+
+  @override
+  String get daytonaAdvanced => 'Avancé';
+
+  @override
+  String get daytonaApiUrl => 'URL de l\'API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Uniquement pour un Daytona auto-hébergé.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'L\'image de départ des nouveaux bacs à sable. Vide : image par défaut de Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Clé valide · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Les bacs à sable n\'exécutent que des commandes et des fichiers ; aucun écran à afficher.';
+
+  @override
+  String get endpointApiMode => 'Type d\'API';
+
+  @override
+  String get endpointApiModeAuto => 'Détection automatique';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Connecté en $ms ms · $count modèles';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Détecté : $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Utiliser pour les nouveaux chats';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Les nouveaux chats démarrent avec ce modèle.';
+
+  @override
+  String get endpointAdvanced => 'Avancé';
+
+  @override
+  String get endpointContextWindow => 'Fenêtre de contexte (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Laissez vide pour utiliser la valeur indiquée par le modèle.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Travail autour d\'une exécution. Par défaut, le modèle de l\'exécution.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Compactage du contexte';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Résumer les longues conversations pour qu\'elles tiennent dans la fenêtre de contexte.';
+
+  @override
+  String get settingsTaskModelMemory => 'Mémoire';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Extraire ce qu\'il faut retenir après chaque chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Vision';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Décrire les images et captures d\'écran.';
+
+  @override
   String get knowledgeGraphHint =>
       'Vos entités les plus mentionnées, colorées par cluster. Les lignes relient des entités qui apparaissent dans les mêmes mémoires. Appuyez sur l\'un d\'entre eux pour voir ses liens et ses souvenirs ; faites glisser pour effectuer un panoramique, pincer ou Ctrl/⌘-faire défiler pour zoomer.';
 

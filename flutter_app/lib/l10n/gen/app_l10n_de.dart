@@ -10259,6 +10259,145 @@ class AppL10nDe extends AppL10n {
       'Quellen suchen, lesen und zusammenfassen.';
 
   @override
+  String get daytonaSandbox => 'Daytona-Sandbox';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB Speicher';
+  }
+
+  @override
+  String get daytonaStarting => 'Wird gestartet…';
+
+  @override
+  String get daytonaFailed => 'Sandbox-Fehler';
+
+  @override
+  String get daytonaStopped => 'Gestoppt – startet beim nächsten Befehl';
+
+  @override
+  String get daytonaNotCreated => 'Wird beim ersten Befehl erstellt';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktiv';
+
+  @override
+  String get daytonaEdit => 'Verbindung bearbeiten';
+
+  @override
+  String get daytonaRemoveTitle => 'Daytona entfernen?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Der Agent kann dann keine Befehle mehr in deiner Daytona-Sandbox ausführen.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Auch die Sandbox und ihre Dateien löschen';
+
+  @override
+  String get daytonaConnectTitle => 'Daytona verbinden';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Befehle und Dateien des Agenten in einer Daytona-Cloud-Sandbox ausführen. Sie wird bei der ersten Nutzung erstellt und stoppt sich bei Leerlauf selbst.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Erstelle einen Schlüssel im Daytona-Dashboard unter API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Leer lassen, um den Schlüssel mit Endung $hint zu behalten';
+  }
+
+  @override
+  String get daytonaRegion => 'Region';
+
+  @override
+  String get daytonaAdvanced => 'Erweitert';
+
+  @override
+  String get daytonaApiUrl => 'API-URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Nur für ein selbst gehostetes Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Das Image, von dem neue Sandboxes starten. Leer nutzt den Daytona-Standard.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Schlüssel funktioniert · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxes führen nur Befehle und Dateien aus; es gibt keinen Bildschirm.';
+
+  @override
+  String get endpointApiMode => 'API-Typ';
+
+  @override
+  String get endpointApiModeAuto => 'Automatisch erkennen';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Verbunden in $ms ms · $count Modelle';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Erkannt: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Für neue Chats verwenden';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Neue Chats starten mit diesem Modell.';
+
+  @override
+  String get endpointAdvanced => 'Erweitert';
+
+  @override
+  String get endpointContextWindow => 'Kontextfenster (Tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Leer lassen, um den vom Modell gemeldeten Wert zu nutzen.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Arbeit rund um einen Lauf. Standard nutzt das Modell des Laufs.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kontextverdichtung';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Lange Unterhaltungen zusammenfassen, damit sie ins Kontextfenster passen.';
+
+  @override
+  String get settingsTaskModelMemory => 'Erinnerungen';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Nach jedem Chat herausfiltern, was gemerkt werden soll.';
+
+  @override
+  String get settingsTaskModelVision => 'Bilderkennung';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Bilder und Screenshots beschreiben.';
+
+  @override
   String get knowledgeGraphHint =>
       'Ihre meistgenannten Entitäten, nach Clustern eingefärbt. Linien verbinden Entitäten, die in denselben Erinnerungen vorkommen. Tippen Sie auf eine, um ihre Verknüpfungen und Erinnerungen zu sehen; ziehen zum Verschieben, Pinch oder Strg/⌘-Scrollen zum Zoomen.';
 

@@ -10228,6 +10228,144 @@ class AppL10nPt extends AppL10n {
       'Pesquisando, lendo e resumindo fontes.';
 
   @override
+  String get daytonaSandbox => 'Sandbox Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disco';
+  }
+
+  @override
+  String get daytonaStarting => 'Iniciando…';
+
+  @override
+  String get daytonaFailed => 'Erro no sandbox';
+
+  @override
+  String get daytonaStopped => 'Parado — inicia no próximo comando';
+
+  @override
+  String get daytonaNotCreated => 'Criado no primeiro comando';
+
+  @override
+  String get daytonaAgentActive => 'Agente ativo';
+
+  @override
+  String get daytonaEdit => 'Editar conexão';
+
+  @override
+  String get daytonaRemoveTitle => 'Remover Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'O agente não poderá mais executar comandos no seu sandbox Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Excluir também o sandbox e seus arquivos';
+
+  @override
+  String get daytonaConnectTitle => 'Conectar Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Execute os comandos e arquivos do agente em um sandbox na nuvem Daytona. Ele é criado no primeiro uso e para sozinho quando ocioso.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Crie uma chave no painel do Daytona, em API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Deixe vazio para manter a chave terminada em $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Região';
+
+  @override
+  String get daytonaAdvanced => 'Avançado';
+
+  @override
+  String get daytonaApiUrl => 'URL da API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Apenas para um Daytona auto-hospedado.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'A imagem da qual novos sandboxes iniciam. Vazio usa o padrão do Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Chave funcionando · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxes executam apenas comandos e arquivos; não há tela para mostrar.';
+
+  @override
+  String get endpointApiMode => 'Tipo de API';
+
+  @override
+  String get endpointApiModeAuto => 'Detectar automaticamente';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Conectado em $ms ms · $count modelos';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Detectado: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Usar em novos chats';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Novos chats começam com este modelo.';
+
+  @override
+  String get endpointAdvanced => 'Avançado';
+
+  @override
+  String get endpointContextWindow => 'Janela de contexto (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Deixe vazio para usar o valor informado pelo modelo.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Trabalho em torno de uma execução. O padrão usa o modelo da execução.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Compactação de contexto';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Resumir conversas longas para caberem na janela de contexto.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memória';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Destilar o que lembrar após cada chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Visão';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Descrever imagens e capturas de tela.';
+
+  @override
   String get knowledgeGraphHint =>
       'Suas entidades mais mencionadas, coloridas por cluster. As linhas conectam entidades que aparecem nas mesmas memórias. Toque em um para ver seus links e memórias; arraste para deslocar, aperte ou Ctrl/⌘-scroll para ampliar.';
 

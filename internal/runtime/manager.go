@@ -39,7 +39,10 @@ type ManagerOptions struct {
 	Host *LocalBackend
 	// Local is the user's own device through the desktop app; nil without a
 	// companion registry.
-	Local       *LocalBackend
+	Local *LocalBackend
+	// Daytona is a sandbox in the user's own Daytona account; nil when the
+	// server cannot keep the connection secret.
+	Daytona     *DaytonaBackend
 	TerminalEnv TerminalEnv
 	Artifacts   ArtifactStore
 	DB          *dbx.DB
@@ -78,6 +81,7 @@ type Manager struct {
 	backend *VMBackend
 	cloud   computer
 	local   *LocalBackend
+	daytona *DaytonaBackend
 
 	mu       sync.Mutex
 	leases   map[string]*Lease
@@ -88,7 +92,7 @@ type Manager struct {
 
 // NewManager creates the manager.
 func NewManager(o ManagerOptions) *Manager {
-	m := &Manager{o: o, backend: o.Backend, local: o.Local, leases: map[string]*Lease{}, displays: map[string]*DisplaySession{}, startups: map[string]chan struct{}{}, modes: map[string]string{}}
+	m := &Manager{o: o, backend: o.Backend, local: o.Local, daytona: o.Daytona, leases: map[string]*Lease{}, displays: map[string]*DisplaySession{}, startups: map[string]chan struct{}{}, modes: map[string]string{}}
 	switch {
 	case o.Backend != nil:
 		m.cloud = o.Backend
@@ -128,10 +132,10 @@ func (m *Manager) DefaultTarget(key string) Target {
 		if t, err := ParseTarget(cached); err == nil && !t.IsZero() {
 			target = t
 		}
-	} else if m.o.DB != nil && m.local != nil {
+	} else if m.o.DB != nil && (m.local != nil || m.daytona != nil) {
 		var stored string
 		_ = m.o.DB.R.QueryRow(`SELECT value FROM user_settings WHERE user_id = ? AND key = 'computer_provider'`, key).Scan(&stored)
-		if t, err := ParseTarget(stored); err == nil && t.IsLocal() {
+		if t, err := ParseTarget(stored); err == nil && (t.IsLocal() || t.IsDaytona()) {
 			target = t
 		}
 		m.mu.Lock()
@@ -142,6 +146,9 @@ func (m *Manager) DefaultTarget(key string) Target {
 		if d := m.local.Registry.Device(context.Background(), userID(key), target.DeviceID); d == nil || d.RevokedAt != nil {
 			return Target{Provider: ProviderCloud}
 		}
+	}
+	if target.IsDaytona() && !m.daytona.Connected(context.Background(), key) {
+		return Target{Provider: ProviderCloud}
 	}
 	return target
 }
@@ -198,6 +205,9 @@ func (m *Manager) ResolveTarget(key, override string) (Target, error) {
 	if t.IsLocal() && m.local == nil {
 		return Target{}, localUnavailable()
 	}
+	if t.IsDaytona() && m.daytona == nil {
+		return Target{}, daytonaUnavailable()
+	}
 	return t, nil
 }
 
@@ -216,23 +226,45 @@ func (m *Manager) computerFor(key, deviceTarget string) (computer, Target, error
 	if err != nil {
 		return nil, Target{}, err
 	}
-	if t.IsLocal() {
-		return m.local.On(t.DeviceID), t, nil
-	}
-	if m.cloud == nil {
+	c := m.computerOf(t)
+	if c == nil {
 		return nil, t, unavailable()
 	}
-	return m.cloud, t, nil
+	return c, t, nil
+}
+
+// computerOf is the computer behind a resolved target, or nil.
+func (m *Manager) computerOf(t Target) computer {
+	switch {
+	case t.IsLocal():
+		return m.local.On(t.DeviceID)
+	case t.IsDaytona():
+		if m.daytona == nil {
+			return nil
+		}
+		return m.daytona
+	case m.cloud == nil:
+		return nil
+	}
+	return m.cloud
 }
 
 // SetComputerProvider stores the user's default computer ("cloud", "local", or "local:<deviceId>").
 func (m *Manager) SetComputerProvider(ctx context.Context, key, provider string) (*omap, error) {
 	t, err := ParseTarget(provider)
 	if err != nil || t.IsZero() {
-		return nil, &CodedError{Message: "Computer provider must be cloud, local, or local:<deviceId>.", Code: "INVALID_DEVICE_TARGET", Status: 400}
+		return nil, &CodedError{Message: "Computer provider must be cloud, daytona, local, or local:<deviceId>.", Code: "INVALID_DEVICE_TARGET", Status: 400}
 	}
 	if t.IsLocal() && m.local == nil {
 		return nil, localUnavailable()
+	}
+	if t.IsDaytona() {
+		if m.daytona == nil {
+			return nil, daytonaUnavailable()
+		}
+		if _, err := m.daytona.connection(ctx, key); err != nil {
+			return nil, err
+		}
 	}
 	if t.IsLocal() && t.DeviceID != "" && m.local != nil && m.local.Registry != nil {
 		d := m.local.Registry.Device(ctx, userID(key), t.DeviceID)
@@ -272,6 +304,9 @@ func computerLabel(provider string) string {
 	if provider == ProviderLocal || strings.HasPrefix(provider, ProviderLocal+":") {
 		return "Local computer"
 	}
+	if provider == ProviderDaytona {
+		return "Daytona sandbox"
+	}
 	return "Cloud computer"
 }
 
@@ -294,10 +329,7 @@ func (m *Manager) notifyLeaseChange(key string) {
 }
 
 func (m *Manager) statusOf(key string, t Target) *omap {
-	var c computer = m.cloud
-	if t.IsLocal() {
-		c = m.local.On(t.DeviceID)
-	}
+	c := m.computerOf(t)
 	if c == nil {
 		return obj("state", StateStopped, "capabilities", []string{}, "readiness", nil)
 	}
@@ -333,7 +365,8 @@ func (m *Manager) Status(key, deviceTarget string) (*omap, error) {
 		Set("deviceTarget", t.String()).
 		Set("defaultProvider", def.Provider).
 		Set("defaultTarget", def.String()).
-		Set("providers", obj("cloud", obj("available", true), "local", obj("available", m.local != nil, "connected", m.local != nil && m.local.connected(key)))).
+		Set("providers", obj("cloud", obj("available", true), "local", obj("available", m.local != nil, "connected", m.local != nil && m.local.connected(key)),
+			"daytona", obj("available", m.daytona != nil, "connected", m.daytona != nil && m.daytona.Connected(context.Background(), key)))).
 		Set("state", state).
 		Set("control", control), nil
 }
@@ -345,11 +378,7 @@ func (m *Manager) CapabilitySnapshot(key, deviceTarget string) (*omap, error) {
 		return nil, err
 	}
 	compStatus := m.statusOf(key, t)
-	active := "cloud-computer"
-	var c computer = m.cloud
-	if t.IsLocal() {
-		active, c = "local-computer", m.local.On(t.DeviceID)
-	}
+	active, c := backendName(t), m.computerOf(t)
 	tracked := c != nil && c.Tracked(key)
 	return obj(
 		"computer", compStatus,
@@ -559,11 +588,19 @@ func (m *Manager) ExecuteCLICommand(ctx context.Context, key, command, deviceTar
 	if err != nil {
 		return nil, err
 	}
-	backend := "cloud-computer"
-	if provider, _ := m.ResolveProvider(key, deviceTarget); provider == ProviderLocal {
-		backend = "local-computer"
+	t, _ := m.ResolveTarget(key, deviceTarget)
+	return result.Clone().Set("backend", backendName(t)), nil
+}
+
+// backendName tags what ran a command or drives a browser.
+func backendName(t Target) string {
+	switch {
+	case t.IsLocal():
+		return "local-computer"
+	case t.IsDaytona():
+		return "daytona-sandbox"
 	}
-	return result.Clone().Set("backend", backend), nil
+	return "cloud-computer"
 }
 
 // KillCommand stops a running command.
@@ -663,6 +700,9 @@ func (m *Manager) CreateDisplaySession(key, deviceTarget string) (*omap, error) 
 			return nil, &CodedError{Message: "This device is not connected to NeoAgent.", Code: "LOCAL_COMPUTER_NOT_CONNECTED", Status: 409}
 		}
 		return obj("provider", ProviderLocal, "deviceTarget", t.String(), "local", true, "viewUrl", nil, "viewOnly", false), nil
+	}
+	if t.IsDaytona() {
+		return nil, noDaytonaScreen()
 	}
 	if _, ok := m.DisplayTarget(key); !ok {
 		return nil, &CodedError{Message: "Cloud computer display is not running.", Code: "COMPUTER_DISPLAY_UNAVAILABLE", Status: 409}

@@ -10223,6 +10223,145 @@ class AppL10nPl extends AppL10n {
       'Wyszukiwanie, czytanie i podsumowywanie źródeł.';
 
   @override
+  String get daytonaSandbox => 'Środowisko Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB dysku';
+  }
+
+  @override
+  String get daytonaStarting => 'Uruchamianie…';
+
+  @override
+  String get daytonaFailed => 'Błąd środowiska';
+
+  @override
+  String get daytonaStopped =>
+      'Zatrzymane — uruchomi się przy następnym poleceniu';
+
+  @override
+  String get daytonaNotCreated => 'Zostanie utworzone przy pierwszym poleceniu';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktywny';
+
+  @override
+  String get daytonaEdit => 'Edytuj połączenie';
+
+  @override
+  String get daytonaRemoveTitle => 'Usunąć Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent nie będzie już mógł uruchamiać poleceń w Twoim środowisku Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Usuń też środowisko i jego pliki';
+
+  @override
+  String get daytonaConnectTitle => 'Połącz Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Uruchamiaj polecenia i pliki agenta w chmurowym środowisku Daytona. Jest tworzone przy pierwszym użyciu i samo się zatrzymuje, gdy jest bezczynne.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Utwórz klucz w panelu Daytona w sekcji API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Pozostaw puste, aby zachować klucz kończący się na $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Region';
+
+  @override
+  String get daytonaAdvanced => 'Zaawansowane';
+
+  @override
+  String get daytonaApiUrl => 'URL API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Tylko dla samodzielnie hostowanego Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Obraz, z którego startują nowe środowiska. Puste — domyślny obraz Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Klucz działa · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Środowiska uruchamiają tylko polecenia i pliki; nie ma ekranu do pokazania.';
+
+  @override
+  String get endpointApiMode => 'Typ API';
+
+  @override
+  String get endpointApiModeAuto => 'Wykryj automatycznie';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Połączono w $ms ms · modele: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Wykryto: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Używaj w nowych czatach';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Nowe czaty zaczynają się z tym modelem.';
+
+  @override
+  String get endpointAdvanced => 'Zaawansowane';
+
+  @override
+  String get endpointContextWindow => 'Okno kontekstu (tokeny)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Pozostaw puste, aby użyć wartości podanej przez model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Praca wokół uruchomienia. Domyślnie model danego uruchomienia.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kompaktowanie kontekstu';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Streszczanie długich rozmów, by mieściły się w oknie kontekstu.';
+
+  @override
+  String get settingsTaskModelMemory => 'Pamięć';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Wybieranie, co zapamiętać po każdym czacie.';
+
+  @override
+  String get settingsTaskModelVision => 'Rozpoznawanie obrazu';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Opisywanie obrazów i zrzutów ekranu.';
+
+  @override
   String get knowledgeGraphHint =>
       'Twoje najczęściej wymieniane byty, pokolorowane według klastrów. Linie łączą byty pojawiające się w tych samych wspomnieniach. Stuknij jeden, aby zobaczyć powiązane z nim łącza i wspomnienia; przeciągnij, aby przesunąć, zsuń palce lub Ctrl/⌘-przewiń, aby powiększyć.';
 

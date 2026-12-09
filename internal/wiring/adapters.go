@@ -228,6 +228,9 @@ func (c settingsCatalogAdapter) BYOKTest(ctx context.Context, userID int64, agen
 			}
 		}
 	}
+	if providerID == customEndpointID {
+		return c.testCustomEndpoint(ctx, userID, agentID, body, transport.Config{APIKey: apiKey, BaseURL: baseURL})
+	}
 	provider, err := providers.New(providerID, providers.Config{Config: transport.Config{APIKey: apiKey, BaseURL: baseURL}})
 	if err != nil {
 		return nil, err

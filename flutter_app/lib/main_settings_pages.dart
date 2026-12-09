@@ -224,6 +224,51 @@ class _AdvancedModelSettingsState extends State<_AdvancedModelSettings> {
         ),
       ];
 
+  /// Work the agent does around a run rather than through its tools.
+  static List<(String, String Function(), String Function())>
+  get _backgroundTasks => <(String, String Function(), String Function())>[
+    (
+      'compaction',
+      () => appStrings.settingsTaskModelCompaction,
+      () => appStrings.settingsTaskModelCompactionDescription,
+    ),
+    (
+      'memory',
+      () => appStrings.settingsTaskModelMemory,
+      () => appStrings.settingsTaskModelMemoryDescription,
+    ),
+    (
+      'vision',
+      () => appStrings.settingsTaskModelVision,
+      () => appStrings.settingsTaskModelVisionDescription,
+    ),
+  ];
+
+  Widget _pinCard(
+    List<(String, String Function(), String Function())> kinds,
+    Map<String, String> pinned,
+    List<_ModelPickerOption> options,
+  ) {
+    return NeoSettingsCard(
+      palette: _palette,
+      children: <Widget>[
+        for (final (kind, label, description) in kinds)
+          _SettingsRow(
+            anchor: 'taskModel_$kind',
+            label: label(),
+            description: description(),
+            fillControl: true,
+            control: _ModelPickerButton(
+              value: pinned[kind] ?? '',
+              options: options,
+              dialogTitle: appStrings.selectArg1(label()),
+              onChanged: (next) => _pin(kind, next),
+            ),
+          ),
+      ],
+    );
+  }
+
   void _pin(String kind, String? value) {
     if (value == null) return;
     final next = Map<String, String>.from(widget.controller.taskModels);
@@ -306,24 +351,17 @@ class _AdvancedModelSettingsState extends State<_AdvancedModelSettings> {
                           ),
                         ),
                       ),
-                      NeoSettingsCard(
-                        palette: _palette,
-                        children: <Widget>[
-                          for (final (kind, label, description) in _tasks)
-                            _SettingsRow(
-                              anchor: 'taskModel_$kind',
-                              label: label(),
-                              description: description(),
-                              fillControl: true,
-                              control: _ModelPickerButton(
-                                value: pinned[kind] ?? '',
-                                options: options,
-                                dialogTitle: appStrings.selectArg1(label()),
-                                onChanged: (next) => _pin(kind, next),
-                              ),
-                            ),
-                        ],
+                      _pinCard(_tasks, pinned, options),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 18, 4, 10),
+                        child: Text(
+                          appStrings.settingsBackgroundModelsDescription,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
                       ),
+                      _pinCard(_backgroundTasks, pinned, options),
                     ],
                   ),
           ),

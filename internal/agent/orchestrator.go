@@ -409,18 +409,36 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	e.adoptModel(r, s, selected)
 	providerMs := time.Since(startedAt).Milliseconds()
 	s.Options = ai.RunOptions{MaxTokens: o.MaxTokens, ReasoningEffort: e.reasoningEffort(o), ModelCallTimeout: o.ModelCallTimeout, Tools: o.toolOptions(), Platform: o.Source}
+	summarizeWith := func(ctx context.Context, model ai.ModelHandle, messages []llm.Message) (string, error) {
+		res, err := model.Provider.Chat(ctx, messages, nil, llm.Options{Model: model.Model, MaxTokens: 1600, ReasoningEffort: s.Options.ReasoningEffort,
+			Extra: map[string]any{"phase": "context_compaction"}})
+		if err != nil {
+			return "", err
+		}
+		summary := strings.TrimSpace(res.Content)
+		if summary == "" {
+			return "", errors.New("Context compaction returned an empty summary.")
+		}
+		return summary, nil
+	}
 	s.Pressure = &ai.ContextPressure{
+		// A pinned compaction model summarizes; when it fails, the run's own
+		// model does, so chunks are sized to fit both.
 		Summarize: func(ctx context.Context, messages []llm.Message) (string, error) {
-			res, err := s.Model.Provider.Chat(ctx, messages, nil, llm.Options{Model: s.Model.Model, MaxTokens: 1600, ReasoningEffort: s.Options.ReasoningEffort,
-				Extra: map[string]any{"phase": "context_compaction"}})
-			if err != nil {
-				return "", err
+			model := e.pinnedHandle(ctx, r, aimodels.ModelForCompaction, s.Model)
+			summary, err := summarizeWith(ctx, model, messages)
+			if err != nil && model.SelectionID != s.Model.SelectionID && ctx.Err() == nil {
+				e.log.Warn("Pinned compaction model failed; summarizing with the run's model", "model", model.SelectionID, "error", err)
+				return summarizeWith(ctx, s.Model, messages)
 			}
-			summary := strings.TrimSpace(res.Content)
-			if summary == "" {
-				return "", errors.New("Context compaction returned an empty summary.")
+			return summary, err
+		},
+		SummaryWindow: func(ctx context.Context, runWindow int) int {
+			model := e.pinnedHandle(ctx, r, aimodels.ModelForCompaction, s.Model)
+			if w := model.Provider.ContextWindow(model.Model); model.SelectionID != s.Model.SelectionID && w > 0 {
+				return min(w, runWindow)
 			}
-			return summary, nil
+			return runWindow
 		},
 		OnEvent: func(ev ai.PressureEvent) {
 			if ev.Kind == "pressure" {
@@ -709,6 +727,7 @@ func (e *Engine) finalizeSuccess(r *Run, s *ai.Session, content string, settings
 		}
 		window, _ := dyn.Int(settings["chat_history_window"])
 		_ = e.Background(key, false, func(ctx context.Context) error {
+			model := e.pinnedHandle(ctx, r, aimodels.ModelForMemory, model)
 			return e.refreshConversationState(ctx, r, model, content, window)
 		})
 	}

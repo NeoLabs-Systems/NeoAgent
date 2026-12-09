@@ -96,6 +96,7 @@ func (c *ComputerAPI) Routes(mux *http.ServeMux) {
 	route("POST /api/computer/devices/{id}/pause", c.pauseDevice)
 	route("DELETE /api/computer/devices/{id}", c.revokeDevice)
 	c.pairingRoutes(mux)
+	c.daytonaRoutes(route)
 	route("GET /api/computer/provider", c.getProvider)
 	route("PUT /api/computer/provider", c.putProvider)
 	route("POST /api/computer/start", c.start)
@@ -164,6 +165,19 @@ func (c *ComputerAPI) sendError(w http.ResponseWriter, err error) {
 		code = guest.Code
 		if guest.Status > 0 {
 			status = guest.Status
+		}
+	default:
+		var sc interface{ StatusCode() int }
+		if errors.As(err, &sc) && sc.StatusCode() >= 400 {
+			status = sc.StatusCode()
+		}
+		var named interface{ Code() string }
+		if errors.As(err, &named) {
+			code = named.Code()
+		}
+		// Only NeoAgent's own sign-in may answer 401: the app signs out on it.
+		if status == http.StatusUnauthorized || status == http.StatusForbidden {
+			status = http.StatusUnprocessableEntity
 		}
 	}
 	var codeAny any
@@ -325,12 +339,18 @@ func DevicesSnapshot(ctx context.Context, mgr *runtime.Manager, reg *desktop.Reg
 			devicesOut = append(devicesOut, entry)
 		}
 	}
-	return map[string]any{
+	out := map[string]any{
 		"devices":          devicesOut,
 		"defaultTarget":    defaultTarget,
 		"selectedDeviceId": selectedID,
 		"leases":           leasesOut,
 	}
+	if mgr != nil {
+		sandbox := mgr.DaytonaConnection(ctx, userKey)
+		sandbox.Set("control", leasesOut[runtime.ProviderDaytona])
+		out["daytona"] = sandbox
+	}
+	return out
 }
 
 func (c *ComputerAPI) listDevices(r *http.Request, user int64, _ *sessionx.Session) (any, error) {

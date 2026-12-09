@@ -111,6 +111,27 @@ func (s *Store) SetProviderConfig(ctx context.Context, userID int64, agentID str
 	return s.upsertAgentSetting(ctx, userID, agentID, "ai_provider_configs", string(jsonText(configs)))
 }
 
+// SetEndpointOptions stores how the custom endpoint is spoken to: its API
+// mode and a context window override (0 keeps the model's own). A nil field
+// is left alone.
+func (s *Store) SetEndpointOptions(ctx context.Context, userID int64, agentID string, def providerDef, mode *string, contextWindow *int) error {
+	if !def.customEndpoint() || (mode == nil && contextWindow == nil) {
+		return nil
+	}
+	configs, err := s.providerConfigs(ctx, userID, agentID)
+	if err != nil {
+		return err
+	}
+	entry := &configs[providerIndex(def.ID)]
+	if mode != nil {
+		entry.APIMode = NormalizeAPIMode(*mode)
+	}
+	if contextWindow != nil {
+		entry.ContextWindow = NormalizeContextWindow(*contextWindow)
+	}
+	return s.upsertAgentSetting(ctx, userID, agentID, "ai_provider_configs", string(jsonText(configs)))
+}
+
 // SetProviderConfigByID updates the non-secret config of a provider by id.
 func (s *Store) SetProviderConfigByID(ctx context.Context, userID int64, agentID, providerID string, baseURL, label *string) error {
 	def, ok := providerByID(providerID)
@@ -133,6 +154,9 @@ type ProviderStatus struct {
 	Label           string
 	APIKey          string
 	IsBYOK          bool
+	// APIMode and ContextWindow describe the custom endpoint.
+	APIMode       string
+	ContextWindow int
 }
 
 func (s *Store) readSecrets(ctx context.Context, userID int64, agentID string) map[string]any {
@@ -195,6 +219,8 @@ func (s *Store) ProviderStatuses(ctx context.Context, userID int64, agentID stri
 			Label:           cfg.Label,
 			APIKey:          key,
 			IsBYOK:          isByok,
+			APIMode:         cfg.APIMode,
+			ContextWindow:   cfg.ContextWindow,
 		}
 	}
 	return out, nil

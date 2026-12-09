@@ -10203,6 +10203,144 @@ class AppL10nMt extends AppL10n {
       'Tiftix, qari u sommarju tas-sorsi.';
 
   @override
+  String get daytonaSandbox => 'Sandbox ta\' Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  }
+
+  @override
+  String get daytonaStarting => 'Qed jibda…';
+
+  @override
+  String get daytonaFailed => 'Żball fis-sandbox';
+
+  @override
+  String get daytonaStopped => 'Imwaqqaf — jibda mal-kmand li jmiss';
+
+  @override
+  String get daytonaNotCreated => 'Jinħoloq mal-ewwel kmand';
+
+  @override
+  String get daytonaAgentActive => 'Aġent attiv';
+
+  @override
+  String get daytonaEdit => 'Editja l-konnessjoni';
+
+  @override
+  String get daytonaRemoveTitle => 'Neħħi Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'L-aġent ma jkunx jista\' jibqa\' jħaddem kmandi fis-sandbox tiegħek ta\' Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Ħassar ukoll is-sandbox u l-fajls tiegħu';
+
+  @override
+  String get daytonaConnectTitle => 'Qabbad Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Ħaddem il-kmandi u l-fajls tal-aġent f\'sandbox ta\' Daytona fil-cloud. Jinħoloq mal-ewwel użu u jieqaf waħdu meta ma jkunx qed jintuża.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Oħloq ċavetta fid-dashboard ta\' Daytona taħt API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Ħallih vojt biex iżżomm iċ-ċavetta li tispiċċa b\'$hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Reġjun';
+
+  @override
+  String get daytonaAdvanced => 'Avvanzat';
+
+  @override
+  String get daytonaApiUrl => 'URL tal-API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Biss għal Daytona ospitat minnek.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'L-immaġni li minnha jibdew is-sandboxes il-ġodda. Vojt juża dik standard ta\' Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Iċ-ċavetta taħdem · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Is-sandboxes iħaddmu biss kmandi u fajls; m\'hemmx skrin x\'juru.';
+
+  @override
+  String get endpointApiMode => 'Tip ta\' API';
+
+  @override
+  String get endpointApiModeAuto => 'Skoperta awtomatika';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Konness f\'$ms ms · $count mudelli';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Skopert: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Uża għal chats ġodda';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Chats ġodda jibdew b\'dan il-mudell.';
+
+  @override
+  String get endpointAdvanced => 'Avvanzat';
+
+  @override
+  String get endpointContextWindow => 'Tieqa tal-kuntest (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Ħallih vojt biex tuża dak li jirrapporta l-mudell.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Xogħol madwar run. Default juża l-mudell tar-run.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kompattar tal-kuntest';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Sommarju ta\' konversazzjonijiet twal biex jidħlu fit-tieqa tal-kuntest.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memorja';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Distillazzjoni ta\' x\'għandu jiftakar wara kull chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Viżjoni';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Deskrizzjoni ta\' immaġni u screenshots.';
+
+  @override
   String get knowledgeGraphHint =>
       'L-entitajiet l-aktar imsemmija tiegħek, ikkuluriti skond il-cluster. Linji jgħaqqdu entitajiet li jidhru fl-istess memorji. Tektek wieħed biex tara r-rabtiet u l-memorji tiegħu; drag biex pan, oqros jew Ctrl/⌘-iscroll biex iżum.';
 

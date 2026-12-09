@@ -10271,6 +10271,145 @@ class AppL10nEs extends AppL10n {
       'Buscar, leer y resumir fuentes.';
 
   @override
+  String get daytonaSandbox => 'Zona de pruebas de Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disco';
+  }
+
+  @override
+  String get daytonaStarting => 'Iniciando…';
+
+  @override
+  String get daytonaFailed => 'Error de la zona de pruebas';
+
+  @override
+  String get daytonaStopped => 'Detenida: se inicia con el próximo comando';
+
+  @override
+  String get daytonaNotCreated => 'Se crea con el primer comando';
+
+  @override
+  String get daytonaAgentActive => 'Agente activo';
+
+  @override
+  String get daytonaEdit => 'Editar conexión';
+
+  @override
+  String get daytonaRemoveTitle => '¿Quitar Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'El agente ya no podrá ejecutar comandos en tu zona de pruebas de Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Eliminar también la zona de pruebas y sus archivos';
+
+  @override
+  String get daytonaConnectTitle => 'Conectar Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Ejecuta los comandos y archivos del agente en una zona de pruebas en la nube de Daytona. Se crea al primer uso y se detiene sola cuando está inactiva.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Crea una clave en el panel de Daytona, en API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Déjalo vacío para conservar la clave que termina en $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Región';
+
+  @override
+  String get daytonaAdvanced => 'Avanzado';
+
+  @override
+  String get daytonaApiUrl => 'URL de la API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Solo para un Daytona autoalojado.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'La imagen desde la que arrancan las nuevas zonas de pruebas. Vacío usa la de Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'La clave funciona · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Las zonas de pruebas solo ejecutan comandos y archivos; no hay pantalla que mostrar.';
+
+  @override
+  String get endpointApiMode => 'Tipo de API';
+
+  @override
+  String get endpointApiModeAuto => 'Detección automática';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Conectado en $ms ms · $count modelos';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Detectado: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Usar en chats nuevos';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Los chats nuevos empiezan con este modelo.';
+
+  @override
+  String get endpointAdvanced => 'Avanzado';
+
+  @override
+  String get endpointContextWindow => 'Ventana de contexto (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Déjalo vacío para usar lo que indique el modelo.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Trabajo en torno a una ejecución. Por defecto, el modelo de la ejecución.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Compactación del contexto';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Resumir conversaciones largas para que quepan en la ventana de contexto.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memoria';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Extraer qué recordar después de cada chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Visión';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Describir imágenes y capturas de pantalla.';
+
+  @override
   String get knowledgeGraphHint =>
       'Tus entidades más mencionadas, coloreadas por grupo. Las líneas conectan entidades que aparecen en los mismos recuerdos. Toque uno para ver sus enlaces y recuerdos; arrastre para desplazarse, pellizque o presione Ctrl/⌘ y desplácese para hacer zoom.';
 

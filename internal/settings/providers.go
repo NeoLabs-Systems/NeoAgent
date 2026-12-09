@@ -66,7 +66,65 @@ type providerConfig struct {
 	Enabled bool
 	BaseURL string
 	Label   string
+	// APIMode and ContextWindow are only kept for the custom endpoint.
+	APIMode       string
+	ContextWindow int
 }
+
+// API modes of a custom endpoint: the wire protocol it speaks. Auto talks
+// Chat Completions; the connection test says what the endpoint answers to.
+const (
+	APIModeAuto      = "auto"
+	APIModeChat      = "chat"
+	APIModeResponses = "responses"
+	APIModeAnthropic = "anthropic"
+)
+
+// NormalizeAPIMode maps anything unknown to auto.
+func NormalizeAPIMode(v string) string {
+	switch v = strings.ToLower(strings.TrimSpace(v)); v {
+	case APIModeChat, APIModeResponses, APIModeAnthropic:
+		return v
+	}
+	return APIModeAuto
+}
+
+// Context window overrides must fall in this range; the API refuses others
+// and a stored one outside it reads as no override.
+const (
+	minContextWindow = 1024
+	maxContextWindow = 10_000_000
+)
+
+// parseContextWindow reads a contextWindow request field: null, "" or 0 clear
+// the override; anything else must be a whole number in range.
+func parseContextWindow(v any) (int, bool) {
+	switch v := v.(type) {
+	case nil:
+		return 0, true
+	case string:
+		return 0, v == ""
+	case float64:
+		if v == 0 {
+			return 0, true
+		}
+		n := int(v)
+		return n, float64(n) == v && n >= minContextWindow && n <= maxContextWindow
+	}
+	return 0, false
+}
+
+// NormalizeContextWindow keeps a usable override, else 0 (the model's own).
+func NormalizeContextWindow(v int) int {
+	if v < minContextWindow || v > maxContextWindow {
+		return 0
+	}
+	return v
+}
+
+// customEndpoint is the user's own OpenAI-, Responses- or Anthropic-style
+// server.
+func (p providerDef) customEndpoint() bool { return p.ID == "openai-compatible" }
 
 // providerConfigs is the ai_provider_configs setting. It marshals as an object
 // in provider order, as the Node server wrote it.
@@ -86,6 +144,14 @@ func (c providerConfigs) MarshalJSON() ([]byte, error) {
 		b.Write(jsonText(c[i].BaseURL))
 		b.WriteString(`,"label":`)
 		b.Write(jsonText(c[i].Label))
+		if c[i].APIMode != "" && c[i].APIMode != APIModeAuto {
+			b.WriteString(`,"apiMode":`)
+			b.Write(jsonText(c[i].APIMode))
+		}
+		if c[i].ContextWindow > 0 {
+			b.WriteString(`,"contextWindow":`)
+			b.Write(jsonText(c[i].ContextWindow))
+		}
 		b.WriteByte('}')
 	}
 	b.WriteByte('}')
@@ -109,6 +175,12 @@ func normalizeProviderConfigs(stored any) providerConfigs {
 			Label:   truncateUTF16(jsTrim(label), maxProviderLabel),
 		}
 		out[i].BaseURL = p.resolveBaseURL(out[i].BaseURL)
+		if p.customEndpoint() {
+			mode, _ := entry["apiMode"].(string)
+			window, _ := entry["contextWindow"].(float64)
+			out[i].APIMode = NormalizeAPIMode(mode)
+			out[i].ContextWindow = NormalizeContextWindow(int(window))
+		}
 	}
 	return out
 }

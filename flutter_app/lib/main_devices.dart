@@ -156,6 +156,9 @@ class _DevicesPanelState extends State<DevicesPanel> {
         localHeld;
     final starting = state == 'starting' || controller.isRunningDeviceAction;
     final teachStatus = controller.teachRuntime['status']?.toString() ?? 'idle';
+    final hasOtherComputers =
+        controller.computerDevices.isNotEmpty ||
+        controller.daytonaSandbox.connected;
     final teaching = <String>{
       'recording',
       'synthesizing',
@@ -166,8 +169,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
       children: <Widget>[
         _ComputerToolbar(
           provider: provider,
-          showProviderPicker:
-              widget.showProviderPicker && controller.computerDevices.isEmpty,
+          showProviderPicker: widget.showProviderPicker && !hasOtherComputers,
           localSupported: controller.localComputerSupported,
           state: state,
           runtime: runtime,
@@ -188,7 +190,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
                   deviceTarget: widget.deviceTarget,
                 )
               : null,
-          onTeach: !local && running && !teaching
+          onTeach: !local && provider != DaytonaSandbox.target && running && !teaching
               ? () => setState(
                   () => _teachComposerVisible = !_teachComposerVisible,
                 )
@@ -207,19 +209,26 @@ class _DevicesPanelState extends State<DevicesPanel> {
             },
           ),
         ],
-        if (widget.showProviderPicker &&
-            controller.computerDevices.isNotEmpty) ...<Widget>[
+        if (widget.showProviderPicker && hasOtherComputers) ...<Widget>[
           const SizedBox(height: 8),
           _ConnectedDevicesCard(controller: controller),
         ] else if (widget.showProviderPicker) ...<Widget>[
           const SizedBox(height: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              onPressed: () => _openAddComputer(context, controller),
-              icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add a computer'),
-            ),
+          Wrap(
+            spacing: 4,
+            children: <Widget>[
+              TextButton.icon(
+                onPressed: () => _openAddComputer(context, controller),
+                icon: const Icon(Icons.add_rounded, size: 18),
+                label: const Text('Add a computer'),
+              ),
+              if (controller.daytonaSandbox.available)
+                TextButton.icon(
+                  onPressed: () => _openDaytona(context, controller),
+                  icon: const Icon(Icons.cloud_queue_rounded, size: 18),
+                  label: Text(appStrings.daytonaConnectTitle),
+                ),
+            ],
           ),
         ],
         // Only a client that runs the companion has permissions to show; the
@@ -269,11 +278,20 @@ class _DevicesPanelState extends State<DevicesPanel> {
     required String state,
   }) {
     final controller = widget.controller;
-    if ((widget.deviceTarget ?? controller.computerProvider) == 'local') {
+    final provider = widget.deviceTarget ?? controller.computerProvider;
+    if (provider == 'local') {
       return _LocalComputerDesktop(
         controller: controller,
         running: running,
         state: state,
+      );
+    }
+    if (provider == DaytonaSandbox.target) {
+      return _ComputerEmptyState(
+        icon: Icons.cloud_queue_rounded,
+        title: appStrings.daytonaSandbox,
+        message: '${controller.daytonaSandbox.statusLine}\n'
+            '${appStrings.daytonaNoScreen}',
       );
     }
     final theme = Theme.of(context);
@@ -1826,6 +1844,18 @@ Future<void> _openAddComputer(
   );
 }
 
+Future<void> _openDaytona(
+  BuildContext context,
+  NeoAgentController controller,
+) {
+  return DaytonaConnectSheet.show(
+    context,
+    current: controller.daytonaSandbox,
+    test: controller.testDaytona,
+    connect: controller.connectDaytona,
+  );
+}
+
 class _ConnectedDevicesCard extends StatefulWidget {
   const _ConnectedDevicesCard({required this.controller});
 
@@ -1931,16 +1961,24 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
         break;
       }
     }
+    final daytona = controller.daytonaSandbox;
+    final onDaytona = defaultTarget == DaytonaSandbox.target;
     final activeLabel = defaultTarget == 'cloud'
         ? 'Cloud'
+        : onDaytona
+        ? appStrings.daytonaSandbox
         : (activeDevice?.label ??
               (defaultTarget.isEmpty ? 'Cloud' : defaultTarget));
-    final activeDotColor = defaultTarget == 'cloud'
+    final activeDotColor = defaultTarget == 'cloud' || onDaytona
         ? _success
         : activeDevice == null || !activeDevice.online
         ? theme.colorScheme.outline
         : (activeDevice.paused ? _warning : _success);
-    final onlineCount = devices.where((d) => d.online && !d.paused).length;
+    // A connected sandbox counts as online: it starts on the next command.
+    final sandboxCount = daytona.connected ? 1 : 0;
+    final onlineCount =
+        devices.where((d) => d.online && !d.paused).length +
+        (daytona.connected && daytona.state != 'error' ? 1 : 0);
 
     return Container(
       decoration: BoxDecoration(
@@ -2003,7 +2041,7 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                       borderRadius: BorderRadius.circular(999),
                     ),
                     child: Text(
-                      '$onlineCount/${devices.length}',
+                      '$onlineCount/${devices.length + sandboxCount}',
                       style: theme.textTheme.labelSmall?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                         fontWeight: FontWeight.w600,
@@ -2044,6 +2082,16 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                             : (_) =>
                                   controller.selectDefaultComputerTarget('cloud'),
                       ),
+                      if (daytona.connected)
+                        ChoiceChip(
+                          label: const Text('Daytona'),
+                          selected: onDaytona,
+                          onSelected: controller.isRunningDeviceAction
+                              ? null
+                              : (_) => controller.selectDefaultComputerTarget(
+                                  DaytonaSandbox.target,
+                                ),
+                        ),
                       for (final d in devices)
                         ChoiceChip(
                           label: ConstrainedBox(
@@ -2076,6 +2124,19 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: <Widget>[
+                          if (daytona.connected)
+                            DaytonaSandboxRow(
+                              sandbox: daytona,
+                              busy: controller.isDaytonaBusy,
+                              readyColor: _success,
+                              pendingColor: _warning,
+                              onStop: controller.stopDaytona,
+                              onEdit: () => _openDaytona(context, controller),
+                              onRemove: (deleteSandbox) =>
+                                  controller.disconnectDaytona(
+                                    deleteSandbox: deleteSandbox,
+                                  ),
+                            ),
                           for (final d in devices) ...<Widget>[
                             Builder(
                               builder: (context) {
@@ -2282,10 +2343,21 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  TextButton.icon(
-                    onPressed: () => _openAddComputer(context, controller),
-                    icon: const Icon(Icons.add_rounded, size: 18),
-                    label: const Text('Add a computer'),
+                  Wrap(
+                    spacing: 4,
+                    children: <Widget>[
+                      TextButton.icon(
+                        onPressed: () => _openAddComputer(context, controller),
+                        icon: const Icon(Icons.add_rounded, size: 18),
+                        label: const Text('Add a computer'),
+                      ),
+                      if (daytona.available && !daytona.connected)
+                        TextButton.icon(
+                          onPressed: () => _openDaytona(context, controller),
+                          icon: const Icon(Icons.cloud_queue_rounded, size: 18),
+                          label: Text(appStrings.daytonaConnectTitle),
+                        ),
+                    ],
                   ),
                 ],
               ),

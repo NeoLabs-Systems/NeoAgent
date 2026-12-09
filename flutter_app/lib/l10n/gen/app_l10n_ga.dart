@@ -10252,6 +10252,145 @@ class AppL10nGa extends AppL10n {
       'Foinsí a chuardach, a léamh agus a achoimriú.';
 
   @override
+  String get daytonaSandbox => 'Bosca gainimh Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB diosca';
+  }
+
+  @override
+  String get daytonaStarting => 'Á thosú…';
+
+  @override
+  String get daytonaFailed => 'Earráid bhosca gainimh';
+
+  @override
+  String get daytonaStopped => 'Stoptha — tosóidh sé leis an gcéad ordú eile';
+
+  @override
+  String get daytonaNotCreated => 'Cruthófar é leis an gcéad ordú';
+
+  @override
+  String get daytonaAgentActive => 'Gníomhaire gníomhach';
+
+  @override
+  String get daytonaEdit => 'Cuir an ceangal in eagar';
+
+  @override
+  String get daytonaRemoveTitle => 'Bain Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Ní bheidh an gníomhaire in ann orduithe a rith i do bhosca gainimh Daytona níos mó.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Scrios an bosca gainimh agus a chomhaid freisin';
+
+  @override
+  String get daytonaConnectTitle => 'Ceangail Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Rith orduithe agus comhaid an ghníomhaire i mbosca gainimh scamaill Daytona. Cruthaítear é an chéad uair a úsáidtear é agus stopann sé féin nuair atá sé díomhaoin.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Cruthaigh eochair i ndeais Daytona faoi API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Fág folamh chun an eochair dar críoch $hint a choinneáil';
+  }
+
+  @override
+  String get daytonaRegion => 'Réigiún';
+
+  @override
+  String get daytonaAdvanced => 'Ardleibhéal';
+
+  @override
+  String get daytonaApiUrl => 'URL an API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Do Daytona féinóstáilte amháin.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'An íomhá óna dtosaíonn boscaí gainimh nua. Úsáideann folamh réamhshocrú Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Oibríonn an eochair · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Ní ritheann boscaí gainimh ach orduithe agus comhaid; níl scáileán le taispeáint.';
+
+  @override
+  String get endpointApiMode => 'Cineál API';
+
+  @override
+  String get endpointApiModeAuto => 'Braith go huathoibríoch';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Ceangailte i $ms ms · $count múnla';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Braite: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Úsáid do chomhráite nua';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Tosaíonn comhráite nua leis an múnla seo.';
+
+  @override
+  String get endpointAdvanced => 'Ardleibhéal';
+
+  @override
+  String get endpointContextWindow => 'Fuinneog chomhthéacs (comharthaí)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Fág folamh chun an luach a thuairiscíonn an múnla a úsáid.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Obair timpeall ar rith. Úsáideann an réamhshocrú múnla an rith.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Comhdhlúthú comhthéacs';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Comhráite fada a achoimriú ionas go n-oirfidh siad don fhuinneog chomhthéacs.';
+
+  @override
+  String get settingsTaskModelMemory => 'Cuimhne';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'An méid le cuimhneamh a dhriogadh tar éis gach comhrá.';
+
+  @override
+  String get settingsTaskModelVision => 'Fís';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Cur síos ar íomhánna agus ar ghabhálacha scáileáin.';
+
+  @override
   String get knowledgeGraphHint =>
       'Na heintitis is mó a luaitear, daite de réir braisle. Ceanglaíonn línte aonáin atá le feiceáil sna cuimhní cinn céanna. Tapáil ceann amháin chun a naisc agus a chuimhní cinn a fheiceáil; tarraing go pan, pinch nó Ctrl/⌘-scrollaigh chun zúmáil.';
 

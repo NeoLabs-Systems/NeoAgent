@@ -455,6 +455,8 @@ class NeoAgentController extends ChangeNotifier {
   String computerDefaultTarget = 'cloud';
   String? computerSelectedDeviceId;
   Map<String, dynamic> computerLeases = const <String, dynamic>{};
+  DaytonaSandbox daytonaSandbox = const DaytonaSandbox();
+  bool isDaytonaBusy = false;
   final Set<String> _busyComputerDeviceIds = <String>{};
 
   bool isComputerDeviceBusy(String deviceId) =>
@@ -477,8 +479,11 @@ class NeoAgentController extends ChangeNotifier {
   Set<String> get localComputerPermissions =>
       _desktopCompanion.grantedPermissions;
   Map<String, Object?> get localComputerStatus => _desktopCompanion.status;
-  String get computerProvider =>
-      computerRuntime['provider']?.toString() == 'local' ? 'local' : 'cloud';
+  String get computerProvider => switch (computerRuntime['provider']) {
+    'local' => 'local',
+    DaytonaSandbox.target => DaytonaSandbox.target,
+    _ => 'cloud',
+  };
 
   ComputerDeviceEntry? get thisComputerDevice {
     final id = localComputerDeviceId.trim();
@@ -2191,6 +2196,7 @@ class NeoAgentController extends ChangeNotifier {
     computerDefaultTarget = 'cloud';
     computerSelectedDeviceId = null;
     computerLeases = const <String, dynamic>{};
+    daytonaSandbox = const DaytonaSandbox();
     isAwaitingTwoFactor = false;
     pendingProviderRegistrationState = null;
     pendingRegistrationProvider = '';
@@ -2310,15 +2316,18 @@ class NeoAgentController extends ChangeNotifier {
 
   void _setComputerRuntime(Map<String, dynamic> incoming) {
     final snapshot = Map<String, dynamic>.from(incoming);
-    final provider = snapshot['provider']?.toString() == 'local'
-        ? 'local'
-        : 'cloud';
+    final provider = switch (snapshot['provider']) {
+      'local' => 'local',
+      DaytonaSandbox.target => DaytonaSandbox.target,
+      _ => 'cloud',
+    };
     _computerRuntimeByProvider[provider] = snapshot;
     _computerRuntime = snapshot;
   }
 
   Map<String, dynamic> computerRuntimeFor(String? target) {
-    final provider = target == 'local' || target == 'cloud'
+    final provider =
+        target == 'local' || target == 'cloud' || target == DaytonaSandbox.target
         ? target!
         : computerProvider;
     final scoped = _computerRuntimeByProvider[provider];
@@ -2326,9 +2335,9 @@ class NeoAgentController extends ChangeNotifier {
     if (_computerRuntime['provider']?.toString() == provider) {
       return _computerRuntime;
     }
-    return provider == 'local'
-        ? const <String, dynamic>{'state': 'stopped', 'provider': 'local'}
-        : _computerRuntime;
+    return provider == 'cloud'
+        ? _computerRuntime
+        : <String, dynamic>{'state': 'stopped', 'provider': provider};
   }
 
   void _onDesktopCompanionChanged() {
@@ -4100,6 +4109,9 @@ class NeoAgentController extends ChangeNotifier {
     if (rawLeases is Map) {
       computerLeases = Map<String, dynamic>.from(rawLeases);
     }
+    if (payload.containsKey('daytona')) {
+      daytonaSandbox = DaytonaSandbox.fromJson(payload['daytona']);
+    }
     if (notify) {
       notifyListeners();
     }
@@ -4220,6 +4232,52 @@ class NeoAgentController extends ChangeNotifier {
       errorMessage = _friendlyErrorMessage(error);
     } finally {
       _busyComputerDeviceIds.remove(deviceId);
+      notifyListeners();
+    }
+  }
+
+  Future<Map<String, dynamic>> testDaytona(Map<String, dynamic> connection) =>
+      _backendClient.testDaytona(backendUrl, connection);
+
+  /// Saves the Daytona account; errors go back to the sheet that asked.
+  Future<void> connectDaytona(Map<String, dynamic> connection) async {
+    final saved = await _backendClient.connectDaytona(backendUrl, connection);
+    // Saved, but the sandbox of the old region or image is still in Daytona.
+    final warning = saved['warning']?.toString() ?? '';
+    if (warning.isNotEmpty) errorMessage = warning;
+    await refreshComputerDevices();
+  }
+
+  Future<void> disconnectDaytona({required bool deleteSandbox}) =>
+      _daytonaAction(() async {
+        await _backendClient.disconnectDaytona(
+          backendUrl,
+          deleteSandbox: deleteSandbox,
+        );
+        if (computerDefaultTarget == DaytonaSandbox.target) {
+          computerDefaultTarget = 'cloud';
+        }
+      });
+
+  Future<void> stopDaytona() => _daytonaAction(
+    () => _backendClient.stopComputer(
+      backendUrl,
+      deviceTarget: DaytonaSandbox.target,
+    ),
+  );
+
+  Future<void> _daytonaAction(Future<void> Function() action) async {
+    if (isDaytonaBusy) return;
+    isDaytonaBusy = true;
+    errorMessage = null;
+    notifyListeners();
+    try {
+      await action();
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    } finally {
+      isDaytonaBusy = false;
       notifyListeners();
     }
   }
@@ -7583,6 +7641,8 @@ class NeoAgentController extends ChangeNotifier {
     required String apiKey,
     String? baseUrl,
     String? label,
+    String? apiMode,
+    int? contextWindow,
   }) async {
     final response = await _backendClient.saveByokProvider(
       backendUrl,
@@ -7590,6 +7650,8 @@ class NeoAgentController extends ChangeNotifier {
       apiKey: apiKey,
       baseUrlOverride: baseUrl,
       label: label,
+      apiMode: apiMode,
+      contextWindow: contextWindow,
       agentId: _scopedAgentId,
     );
     await refreshAfterProviderChange();
@@ -7761,12 +7823,14 @@ class NeoAgentController extends ChangeNotifier {
     String providerId, {
     String? apiKey,
     String? baseUrl,
+    String? apiMode,
   }) async {
     return _backendClient.testByokProvider(
       backendUrl,
       providerId,
       apiKey: apiKey,
       baseUrlOverride: baseUrl,
+      apiMode: apiMode,
       agentId: _scopedAgentId,
     );
   }

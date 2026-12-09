@@ -16966,6 +16966,240 @@ abstract class AppL10n {
   /// **'Searching, reading and summarizing sources.'**
   String get settingsTaskModelResearchDescription;
 
+  /// No description provided for @daytonaSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Daytona sandbox'**
+  String get daytonaSandbox;
+
+  /// No description provided for @daytonaResources.
+  ///
+  /// In en, this message translates to:
+  /// **'{cpu} CPU · {memory} GB RAM · {disk} GB disk'**
+  String daytonaResources(String cpu, String memory, String disk);
+
+  /// No description provided for @daytonaStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get daytonaStarting;
+
+  /// No description provided for @daytonaFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandbox error'**
+  String get daytonaFailed;
+
+  /// No description provided for @daytonaStopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped — starts with the next command'**
+  String get daytonaStopped;
+
+  /// No description provided for @daytonaNotCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created with the first command'**
+  String get daytonaNotCreated;
+
+  /// No description provided for @daytonaAgentActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent active'**
+  String get daytonaAgentActive;
+
+  /// No description provided for @daytonaEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit connection'**
+  String get daytonaEdit;
+
+  /// No description provided for @daytonaRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Daytona?'**
+  String get daytonaRemoveTitle;
+
+  /// No description provided for @daytonaRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent can no longer run commands in your Daytona sandbox.'**
+  String get daytonaRemoveBody;
+
+  /// No description provided for @daytonaDeleteSandbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete the sandbox and its files'**
+  String get daytonaDeleteSandbox;
+
+  /// No description provided for @daytonaConnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Daytona'**
+  String get daytonaConnectTitle;
+
+  /// No description provided for @daytonaConnectDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the agent\'s commands and files in a Daytona cloud sandbox. It is created on first use and stops itself when idle.'**
+  String get daytonaConnectDescription;
+
+  /// No description provided for @daytonaKeyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a key in the Daytona dashboard under API Keys.'**
+  String get daytonaKeyHelp;
+
+  /// No description provided for @daytonaKeyReplaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to keep the key ending in {hint}'**
+  String daytonaKeyReplaces(String hint);
+
+  /// No description provided for @daytonaRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get daytonaRegion;
+
+  /// No description provided for @daytonaAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get daytonaAdvanced;
+
+  /// No description provided for @daytonaApiUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'API URL'**
+  String get daytonaApiUrl;
+
+  /// No description provided for @daytonaApiUrlHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Only for a self-hosted Daytona.'**
+  String get daytonaApiUrlHelp;
+
+  /// No description provided for @daytonaSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot'**
+  String get daytonaSnapshot;
+
+  /// No description provided for @daytonaSnapshotHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The image new sandboxes start from. Empty uses Daytona\'s default.'**
+  String get daytonaSnapshotHelp;
+
+  /// No description provided for @daytonaKeyWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'Key works · {ms} ms'**
+  String daytonaKeyWorks(int ms);
+
+  /// No description provided for @daytonaNoScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandboxes run commands and files only; there is no screen to show.'**
+  String get daytonaNoScreen;
+
+  /// No description provided for @endpointApiMode.
+  ///
+  /// In en, this message translates to:
+  /// **'API type'**
+  String get endpointApiMode;
+
+  /// No description provided for @endpointApiModeAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect'**
+  String get endpointApiModeAuto;
+
+  /// No description provided for @endpointConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected in {ms} ms · {count} models'**
+  String endpointConnected(int ms, int count);
+
+  /// No description provided for @endpointDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Detected: {mode}'**
+  String endpointDetected(String mode);
+
+  /// No description provided for @endpointUseForNewChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Use for new chats'**
+  String get endpointUseForNewChats;
+
+  /// No description provided for @endpointUseForNewChatsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'New chats start on this model.'**
+  String get endpointUseForNewChatsHelp;
+
+  /// No description provided for @endpointAdvanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get endpointAdvanced;
+
+  /// No description provided for @endpointContextWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Context window (tokens)'**
+  String get endpointContextWindow;
+
+  /// No description provided for @endpointContextWindowHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty to use what the model reports.'**
+  String get endpointContextWindowHelp;
+
+  /// No description provided for @settingsBackgroundModelsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Work around a run. Default uses the model the run is on.'**
+  String get settingsBackgroundModelsDescription;
+
+  /// No description provided for @settingsTaskModelCompaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Context compaction'**
+  String get settingsTaskModelCompaction;
+
+  /// No description provided for @settingsTaskModelCompactionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarizing long conversations so they fit the context window.'**
+  String get settingsTaskModelCompactionDescription;
+
+  /// No description provided for @settingsTaskModelMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory'**
+  String get settingsTaskModelMemory;
+
+  /// No description provided for @settingsTaskModelMemoryDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Distilling what to remember after each chat.'**
+  String get settingsTaskModelMemoryDescription;
+
+  /// No description provided for @settingsTaskModelVision.
+  ///
+  /// In en, this message translates to:
+  /// **'Vision'**
+  String get settingsTaskModelVision;
+
+  /// No description provided for @settingsTaskModelVisionDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Describing images and screenshots.'**
+  String get settingsTaskModelVisionDescription;
+
   /// No description provided for @knowledgeGraphHint.
   ///
   /// In en, this message translates to:

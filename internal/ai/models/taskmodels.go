@@ -36,15 +36,31 @@ func matchesTool(pattern, toolName string) bool {
 	return toolName == pattern
 }
 
+// Background work a model can be pinned to, apart from the run's own model.
+// These pins live in task_models next to the tool-driven kinds.
+const (
+	ModelForCompaction = "compaction"
+	ModelForMemory     = "memory"
+	ModelForVision     = "vision"
+)
+
+var backgroundKinds = []string{ModelForCompaction, ModelForMemory, ModelForVision}
+
 // NormalizeTaskModels keeps the pinned models that are valid selection ids.
 func NormalizeTaskModels(raw map[string]any) map[string]string {
 	normalized := map[string]string{}
-	for _, k := range taskKinds {
-		value, _ := raw[k.Kind].(string)
+	keep := func(kind string) {
+		value, _ := raw[kind].(string)
 		selection := textx.Trim(value)
 		if _, ok := ParseSelectionID(selection); ok {
-			normalized[k.Kind] = selection
+			normalized[kind] = selection
 		}
+	}
+	for _, k := range taskKinds {
+		keep(k.Kind)
+	}
+	for _, kind := range backgroundKinds {
+		keep(kind)
 	}
 	return normalized
 }

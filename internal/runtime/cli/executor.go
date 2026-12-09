@@ -24,6 +24,9 @@ const (
 
 var ansiEscape = regexp.MustCompile(`\x1B\[[0-9;]*[a-zA-Z]`)
 
+// StripANSI drops terminal colour and cursor codes from command output.
+func StripANSI(s string) string { return ansiEscape.ReplaceAllString(s, "") }
+
 // ErrNoShell is returned when no usable shell exists on the machine.
 var ErrNoShell = errors.New("No usable shell found for CLI execution.")
 

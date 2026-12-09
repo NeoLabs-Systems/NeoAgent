@@ -6469,6 +6469,89 @@
   "settingsTaskModelAndroidUseDescription": "Operating apps on an Android device or emulator.",
   "settingsTaskModelResearch": "Research",
   "settingsTaskModelResearchDescription": "Searching, reading and summarizing sources.",
+  "daytonaSandbox": "Daytona sandbox",
+  "daytonaResources": "{cpu} CPU · {memory} GB RAM · {disk} GB disk",
+  "@daytonaResources": {
+    "placeholders": {
+      "cpu": {
+        "type": "String"
+      },
+      "memory": {
+        "type": "String"
+      },
+      "disk": {
+        "type": "String"
+      }
+    }
+  },
+  "daytonaStarting": "Starting…",
+  "daytonaFailed": "Sandbox error",
+  "daytonaStopped": "Stopped — starts with the next command",
+  "daytonaNotCreated": "Created with the first command",
+  "daytonaAgentActive": "Agent active",
+  "daytonaEdit": "Edit connection",
+  "daytonaRemoveTitle": "Remove Daytona?",
+  "daytonaRemoveBody": "The agent can no longer run commands in your Daytona sandbox.",
+  "daytonaDeleteSandbox": "Also delete the sandbox and its files",
+  "daytonaConnectTitle": "Connect Daytona",
+  "daytonaConnectDescription": "Run the agent's commands and files in a Daytona cloud sandbox. It is created on first use and stops itself when idle.",
+  "daytonaKeyHelp": "Create a key in the Daytona dashboard under API Keys.",
+  "daytonaKeyReplaces": "Leave empty to keep the key ending in {hint}",
+  "@daytonaKeyReplaces": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "daytonaRegion": "Region",
+  "daytonaAdvanced": "Advanced",
+  "daytonaApiUrl": "API URL",
+  "daytonaApiUrlHelp": "Only for a self-hosted Daytona.",
+  "daytonaSnapshot": "Snapshot",
+  "daytonaSnapshotHelp": "The image new sandboxes start from. Empty uses Daytona's default.",
+  "daytonaKeyWorks": "Key works · {ms} ms",
+  "@daytonaKeyWorks": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
+  "daytonaNoScreen": "Sandboxes run commands and files only; there is no screen to show.",
+  "endpointApiMode": "API type",
+  "endpointApiModeAuto": "Auto-detect",
+  "endpointConnected": "Connected in {ms} ms · {count} models",
+  "@endpointConnected": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "endpointDetected": "Detected: {mode}",
+  "@endpointDetected": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "endpointUseForNewChats": "Use for new chats",
+  "endpointUseForNewChatsHelp": "New chats start on this model.",
+  "endpointAdvanced": "Advanced",
+  "endpointContextWindow": "Context window (tokens)",
+  "endpointContextWindowHelp": "Leave empty to use what the model reports.",
+  "settingsBackgroundModelsDescription": "Work around a run. Default uses the model the run is on.",
+  "settingsTaskModelCompaction": "Context compaction",
+  "settingsTaskModelCompactionDescription": "Summarizing long conversations so they fit the context window.",
+  "settingsTaskModelMemory": "Memory",
+  "settingsTaskModelMemoryDescription": "Distilling what to remember after each chat.",
+  "settingsTaskModelVision": "Vision",
+  "settingsTaskModelVisionDescription": "Describing images and screenshots.",
   "knowledgeGraphHint": "Your most-mentioned entities, colored by cluster. Lines connect entities that appear in the same memories. Tap one to see its links and memories; drag to pan, pinch or Ctrl/⌘-scroll to zoom.",
   "linkedEntities": "Linked entities",
   "noLinkedEntities": "Not linked to other entities yet.",

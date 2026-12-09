@@ -10205,6 +10205,145 @@ class AppL10nLt extends AppL10n {
       'Šaltinių paieška, skaitymas ir apibendrinimas.';
 
   @override
+  String get daytonaSandbox => 'Daytona smėlio dėžė';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disko';
+  }
+
+  @override
+  String get daytonaStarting => 'Paleidžiama…';
+
+  @override
+  String get daytonaFailed => 'Smėlio dėžės klaida';
+
+  @override
+  String get daytonaStopped => 'Sustabdyta – pasileis su kita komanda';
+
+  @override
+  String get daytonaNotCreated => 'Sukuriama su pirmąja komanda';
+
+  @override
+  String get daytonaAgentActive => 'Agentas aktyvus';
+
+  @override
+  String get daytonaEdit => 'Redaguoti ryšį';
+
+  @override
+  String get daytonaRemoveTitle => 'Pašalinti Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agentas nebegalės vykdyti komandų jūsų Daytona smėlio dėžėje.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Taip pat ištrinti smėlio dėžę ir jos failus';
+
+  @override
+  String get daytonaConnectTitle => 'Prijungti Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Vykdykite agento komandas ir failus Daytona debesies smėlio dėžėje. Ji sukuriama pirmą kartą naudojant ir neveikdama sustoja pati.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Sukurkite raktą Daytona valdymo skydelio skiltyje API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Palikite tuščią, kad išliktų raktas, kurio pabaiga $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Regionas';
+
+  @override
+  String get daytonaAdvanced => 'Išplėstiniai';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Tik savarankiškai talpinamai Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Atvaizdas, iš kurio paleidžiamos naujos smėlio dėžės. Tuščia – numatytasis Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Raktas veikia · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Smėlio dėžės vykdo tik komandas ir failus; ekrano nėra.';
+
+  @override
+  String get endpointApiMode => 'API tipas';
+
+  @override
+  String get endpointApiModeAuto => 'Aptikti automatiškai';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Prisijungta per $ms ms · modelių: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Aptikta: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Naudoti naujiems pokalbiams';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Nauji pokalbiai pradedami su šiuo modeliu.';
+
+  @override
+  String get endpointAdvanced => 'Išplėstiniai';
+
+  @override
+  String get endpointContextWindow => 'Konteksto langas (žetonai)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Palikite tuščią, kad būtų naudojama modelio nurodyta reikšmė.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Darbas aplink vykdymą. Numatytasis naudoja vykdymo modelį.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Konteksto glaudinimas';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Ilgų pokalbių apibendrinimas, kad tilptų į konteksto langą.';
+
+  @override
+  String get settingsTaskModelMemory => 'Atmintis';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Išrinkimas, ką įsiminti po kiekvieno pokalbio.';
+
+  @override
+  String get settingsTaskModelVision => 'Vaizdas';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Vaizdų ir ekrano kopijų aprašymas.';
+
+  @override
   String get knowledgeGraphHint =>
       'Jūsų dažniausiai minimi subjektai, nuspalvinti pagal grupes. Linijos jungia objektus, kurie atsiranda tuose pačiuose prisiminimuose. Bakstelėkite vieną, kad pamatytumėte jo nuorodas ir prisiminimus; vilkite, kad pastumtumėte, suimkite arba Ctrl / ⌘ - slinkite, kad padidintumėte.';
 

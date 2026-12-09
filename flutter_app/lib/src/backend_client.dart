@@ -1082,11 +1082,15 @@ class BackendClient {
     required String apiKey,
     String? baseUrlOverride,
     String? label,
+    String? apiMode,
+    int? contextWindow,
     String? agentId,
   }) async {
     final payload = <String, dynamic>{'apiKey': apiKey};
     if (baseUrlOverride != null) payload['baseUrl'] = baseUrlOverride;
     if (label != null) payload['label'] = label;
+    if (apiMode != null) payload['apiMode'] = apiMode;
+    if (contextWindow != null) payload['contextWindow'] = contextWindow;
     return putMap(
       baseUrl,
       _withAgentQuery('/api/settings/byok/$providerId', agentId),
@@ -1110,11 +1114,13 @@ class BackendClient {
     String providerId, {
     String? apiKey,
     String? baseUrlOverride,
+    String? apiMode,
     String? agentId,
   }) async {
     final payload = <String, dynamic>{};
     if (apiKey != null) payload['apiKey'] = apiKey;
     if (baseUrlOverride != null) payload['baseUrl'] = baseUrlOverride;
+    if (apiMode != null) payload['apiMode'] = apiMode;
     return postMap(
       baseUrl,
       _withAgentQuery('/api/settings/byok/$providerId/test', agentId),
@@ -1416,6 +1422,32 @@ class BackendClient {
     return deleteMap(
       baseUrl,
       '/api/computer/devices/${Uri.encodeComponent(deviceId)}',
+    );
+  }
+
+  /// Checks a Daytona API key without saving it: `{ok, latencyMs}`.
+  Future<Map<String, dynamic>> testDaytona(
+    String baseUrl,
+    Map<String, dynamic> connection,
+  ) {
+    return postMap(baseUrl, '/api/computer/daytona/test', connection);
+  }
+
+  /// Saves the user's Daytona account; the sandbox is made on first use.
+  Future<Map<String, dynamic>> connectDaytona(
+    String baseUrl,
+    Map<String, dynamic> connection,
+  ) {
+    return putMap(baseUrl, '/api/computer/daytona', connection);
+  }
+
+  Future<Map<String, dynamic>> disconnectDaytona(
+    String baseUrl, {
+    required bool deleteSandbox,
+  }) {
+    return deleteMap(
+      baseUrl,
+      '/api/computer/daytona?deleteSandbox=$deleteSandbox',
     );
   }
 

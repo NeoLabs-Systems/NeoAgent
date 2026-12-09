@@ -10183,6 +10183,144 @@ class AppL10nHr extends AppL10n {
       'Pretraživanje, čitanje i sažimanje izvora.';
 
   @override
+  String get daytonaSandbox => 'Daytona sandbox';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  }
+
+  @override
+  String get daytonaStarting => 'Pokretanje…';
+
+  @override
+  String get daytonaFailed => 'Pogreška sandboxa';
+
+  @override
+  String get daytonaStopped => 'Zaustavljen – pokreće se sljedećom naredbom';
+
+  @override
+  String get daytonaNotCreated => 'Stvara se prvom naredbom';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktivan';
+
+  @override
+  String get daytonaEdit => 'Uredi vezu';
+
+  @override
+  String get daytonaRemoveTitle => 'Ukloniti Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent više neće moći izvoditi naredbe u vašem Daytona sandboxu.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Izbriši i sandbox i njegove datoteke';
+
+  @override
+  String get daytonaConnectTitle => 'Poveži Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Izvodite naredbe i datoteke agenta u Daytona sandboxu u oblaku. Stvara se pri prvoj upotrebi i sam se zaustavlja kad miruje.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Izradite ključ na nadzornoj ploči Daytona pod API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Ostavite prazno da zadržite ključ koji završava s $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Regija';
+
+  @override
+  String get daytonaAdvanced => 'Napredno';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Samo za samostalno hostiranu Daytonu.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Slika iz koje se pokreću novi sandboxi. Prazno koristi zadanu sliku Daytone.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Ključ radi · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxi izvode samo naredbe i datoteke; nema zaslona za prikaz.';
+
+  @override
+  String get endpointApiMode => 'Vrsta API-ja';
+
+  @override
+  String get endpointApiModeAuto => 'Automatsko prepoznavanje';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Povezano za $ms ms · modeli: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Prepoznato: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Koristi za nove razgovore';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Novi razgovori počinju s ovim modelom.';
+
+  @override
+  String get endpointAdvanced => 'Napredno';
+
+  @override
+  String get endpointContextWindow => 'Kontekstni prozor (tokeni)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Ostavite prazno za vrijednost koju prijavi model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Rad oko pokretanja. Zadano koristi model tog pokretanja.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Sažimanje konteksta';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Sažimanje dugih razgovora kako bi stali u kontekstni prozor.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memorija';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Izdvajanje onoga što treba zapamtiti nakon svakog razgovora.';
+
+  @override
+  String get settingsTaskModelVision => 'Vid';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Opisivanje slika i snimki zaslona.';
+
+  @override
   String get knowledgeGraphHint =>
       'Vaši najčešće spominjani entiteti, obojani klasterom. Linije povezuju entitete koji se pojavljuju u istim sjećanjima. Dodirnite jedan da biste vidjeli njegove veze i sjećanja; povucite za pomicanje, stisnite prste ili Ctrl/⌘ pomaknite se za zumiranje.';
 

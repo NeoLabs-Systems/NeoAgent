@@ -492,6 +492,8 @@ class _ByokProviderRow extends StatelessWidget {
         defaultBaseUrl: provider['defaultBaseUrl']?.toString() ?? '',
         initialBaseUrl: provider['baseUrl']?.toString() ?? '',
         initialLabel: provider['customLabel']?.toString() ?? '',
+        initialApiMode: provider['apiMode']?.toString() ?? 'auto',
+        initialContextWindow: (provider['contextWindow'] as num?)?.toInt() ?? 0,
       ),
     );
   }
@@ -553,6 +555,8 @@ class _ByokEditDialog extends StatefulWidget {
     required this.defaultBaseUrl,
     required this.initialBaseUrl,
     required this.initialLabel,
+    this.initialApiMode = 'auto',
+    this.initialContextWindow = 0,
   });
 
   final NeoAgentController controller;
@@ -565,6 +569,8 @@ class _ByokEditDialog extends StatefulWidget {
   final String defaultBaseUrl;
   final String initialBaseUrl;
   final String initialLabel;
+  final String initialApiMode;
+  final int initialContextWindow;
 
   @override
   State<_ByokEditDialog> createState() => _ByokEditDialogState();
@@ -574,12 +580,26 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
   late final TextEditingController _apiKeyController;
   late final TextEditingController _baseUrlController;
   late final TextEditingController _labelController;
+  late final TextEditingController _contextWindowController;
+  late String _apiMode = widget.initialApiMode;
   bool _obscureKey = true;
   bool _saving = false;
   bool _testing = false;
   String? _testMessage;
   bool? _testOk;
   String? _errorMessage;
+  EndpointTestResult? _endpointTest;
+  bool _useForNewChats = false;
+  String? _chatModel;
+
+  /// The API type, the model list and the context window only apply to the
+  /// custom endpoint.
+  bool get _endpointOptions => widget.providerId == customEndpointProviderId;
+
+  /// The mode to store: auto stores what the last test detected.
+  String get _resolvedApiMode => _apiMode == 'auto'
+      ? (_endpointTest?.ok == true ? _endpointTest?.apiMode : null) ?? 'auto'
+      : _apiMode;
 
   @override
   void initState() {
@@ -591,6 +611,11 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
           : widget.defaultBaseUrl,
     );
     _labelController = TextEditingController(text: widget.initialLabel);
+    _contextWindowController = TextEditingController(
+      text: widget.initialContextWindow > 0
+          ? '${widget.initialContextWindow}'
+          : '',
+    );
   }
 
   @override
@@ -598,6 +623,7 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
     _apiKeyController.dispose();
     _baseUrlController.dispose();
     _labelController.dispose();
+    _contextWindowController.dispose();
     super.dispose();
   }
 
@@ -614,19 +640,31 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
       _testing = true;
       _testMessage = null;
       _testOk = null;
+      _endpointTest = null;
     });
     try {
       final result = await widget.controller.testByokProvider(
         widget.providerId,
         apiKey: widget.supportsApiKey ? apiKey : null,
         baseUrl: widget.supportsBaseUrl ? _baseUrlController.text.trim() : null,
+        apiMode: _endpointOptions ? _apiMode : null,
       );
       if (!mounted) return;
+      final endpoint = EndpointTestResult.fromJson(result);
       setState(() {
-        _testOk = result['ok'] == true;
-        _testMessage = result['ok'] == true
-            ? (result['message']?.toString() ?? appStrings.connectionLooksGood)
-            : (result['error']?.toString() ?? appStrings.couldNotConnect);
+        _testOk = endpoint.ok;
+        _testMessage = endpoint.message.isNotEmpty
+            ? endpoint.summary(detected: _apiMode == 'auto')
+            : (endpoint.ok
+                  ? appStrings.connectionLooksGood
+                  : appStrings.couldNotConnect);
+        if (_endpointOptions) {
+          _endpointTest = endpoint;
+          if (!endpoint.models.contains(_chatModel)) {
+            _chatModel = endpoint.models.isEmpty ? null : endpoint.models.first;
+          }
+          if (_chatModel == null) _useForNewChats = false;
+        }
       });
     } catch (e) {
       if (!mounted) return;
@@ -661,7 +699,16 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
         apiKey: widget.supportsApiKey ? apiKey : '',
         baseUrl: widget.supportsBaseUrl ? baseUrl : null,
         label: widget.isCustomEndpoint ? _labelController.text.trim() : null,
+        apiMode: _endpointOptions ? _resolvedApiMode : null,
+        contextWindow: _endpointOptions
+            ? EndpointContextWindowField.parse(_contextWindowController.text)
+            : null,
       );
+      if (_endpointOptions && _useForNewChats && _chatModel != null) {
+        await widget.controller.saveSettingsPayload(<String, dynamic>{
+          'default_chat_model': '$customEndpointProviderId::$_chatModel',
+        });
+      }
       if (mounted) Navigator.of(context).pop();
     } catch (e) {
       if (mounted) {
@@ -729,6 +776,20 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
               ),
               const SizedBox(height: 12),
             ],
+            if (_endpointOptions) ...<Widget>[
+              EndpointApiModeField(
+                value: _apiMode,
+                onChanged: busy
+                    ? null
+                    : (mode) => setState(() {
+                        _apiMode = mode;
+                        _endpointTest = null;
+                        _testMessage = null;
+                        _useForNewChats = false;
+                      }),
+              ),
+              const SizedBox(height: 12),
+            ],
             if (widget.supportsApiKey) ...<Widget>[
               TextField(
                 controller: _apiKeyController,
@@ -770,6 +831,39 @@ class _ByokEditDialogState extends State<_ByokEditDialog> {
                   fontSize: 12.5,
                 ),
               ),
+            if (_endpointOptions) ...<Widget>[
+              if (_endpointTest?.ok == true &&
+                  _endpointTest!.models.isNotEmpty) ...<Widget>[
+                const SizedBox(height: 8),
+                EndpointChatModelPicker(
+                  models: _endpointTest!.models,
+                  enabled: _useForNewChats,
+                  model: _chatModel,
+                  onEnabledChanged: (on) =>
+                      setState(() => _useForNewChats = on),
+                  onModelChanged: (id) => setState(() => _chatModel = id),
+                ),
+              ],
+              Theme(
+                data: Theme.of(
+                  context,
+                ).copyWith(dividerColor: Colors.transparent),
+                child: ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  childrenPadding: const EdgeInsets.only(bottom: 8),
+                  initiallyExpanded: widget.initialContextWindow > 0,
+                  title: Text(
+                    appStrings.endpointAdvanced,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  children: <Widget>[
+                    EndpointContextWindowField(
+                      controller: _contextWindowController,
+                    ),
+                  ],
+                ),
+              ),
+            ],
             if (_errorMessage != null) ...<Widget>[
               const SizedBox(height: 8),
               Text(_errorMessage!, style: TextStyle(color: _danger)),

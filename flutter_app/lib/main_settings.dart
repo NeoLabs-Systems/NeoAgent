@@ -449,7 +449,16 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
     SettingsPage.models,
     'taskModel_coding',
     () => appStrings.settingsAdvancedModels,
-    keywords: const <String>['coding', 'research', 'android', 'computer use'],
+    keywords: const <String>[
+      'coding',
+      'research',
+      'android',
+      'computer use',
+      'compaction',
+      'summarization',
+      'memory',
+      'vision',
+    ],
   ),
   _SettingsEntry(
     SettingsPage.models,

@@ -66,11 +66,19 @@ func runtimeProvider(st settings.ProviderStatus) (providerRuntime, bool) {
 	if (def.SupportsAPIKey && key == "") || (def.RequiresBaseURL && baseURL == "") {
 		return providerRuntime{}, false
 	}
-	p, err := providers.New(st.ID, providers.Config{Config: transport.Config{APIKey: key, BaseURL: baseURL, HTTPClient: modelHTTP(!st.IsBYOK)}})
+	cfg := transport.Config{APIKey: key, BaseURL: baseURL, HTTPClient: modelHTTP(!st.IsBYOK)}
+	var p llm.Provider
+	var err error
+	if st.ID == customEndpointID {
+		p, err = endpointProvider(st.APIMode, cfg)
+	} else {
+		p, err = providers.New(st.ID, providers.Config{Config: cfg})
+	}
 	if err != nil {
 		return providerRuntime{}, false
 	}
-	keyHash := sha256.Sum256([]byte(st.ID + "\x00" + key + "\x00" + baseURL))
+	p = withContextWindow(p, st.ContextWindow)
+	keyHash := sha256.Sum256([]byte(fmt.Sprintf("%s\x00%s\x00%s\x00%s\x00%d", st.ID, key, baseURL, st.APIMode, st.ContextWindow)))
 	return providerRuntime{status: st, provider: p, cacheKey: keyHash}, true
 }
 

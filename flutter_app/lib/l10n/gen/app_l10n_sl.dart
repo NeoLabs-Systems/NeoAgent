@@ -10189,6 +10189,145 @@ class AppL10nSl extends AppL10n {
       'Iskanje, branje in povzemanje virov.';
 
   @override
+  String get daytonaSandbox => 'Peskovnik Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  }
+
+  @override
+  String get daytonaStarting => 'Zaganjanje…';
+
+  @override
+  String get daytonaFailed => 'Napaka peskovnika';
+
+  @override
+  String get daytonaStopped => 'Ustavljen – zažene se ob naslednjem ukazu';
+
+  @override
+  String get daytonaNotCreated => 'Ustvari se ob prvem ukazu';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktiven';
+
+  @override
+  String get daytonaEdit => 'Uredi povezavo';
+
+  @override
+  String get daytonaRemoveTitle => 'Odstranim Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent ne bo več mogel izvajati ukazov v vašem peskovniku Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Izbriši tudi peskovnik in njegove datoteke';
+
+  @override
+  String get daytonaConnectTitle => 'Poveži Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Izvajajte ukaze in datoteke agenta v oblačnem peskovniku Daytona. Ustvari se ob prvi uporabi in se ob nedejavnosti sam ustavi.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Ustvarite ključ na nadzorni plošči Daytona pod API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Pustite prazno, da ohranite ključ, ki se konča s $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Regija';
+
+  @override
+  String get daytonaAdvanced => 'Napredno';
+
+  @override
+  String get daytonaApiUrl => 'URL API-ja';
+
+  @override
+  String get daytonaApiUrlHelp => 'Samo za samostojno gostovano Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Slika, iz katere se zaženejo novi peskovniki. Prazno uporabi privzeto sliko Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Ključ deluje · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Peskovniki izvajajo le ukaze in datoteke; zaslona ni.';
+
+  @override
+  String get endpointApiMode => 'Vrsta API-ja';
+
+  @override
+  String get endpointApiModeAuto => 'Samodejno zaznaj';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Povezano v $ms ms · modeli: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Zaznano: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Uporabi za nove klepete';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Novi klepeti se začnejo s tem modelom.';
+
+  @override
+  String get endpointAdvanced => 'Napredno';
+
+  @override
+  String get endpointContextWindow => 'Kontekstno okno (žetoni)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Pustite prazno za vrednost, ki jo sporoči model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Delo okoli izvajanja. Privzeto uporabi model izvajanja.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Zgoščevanje konteksta';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Povzemanje dolgih pogovorov, da se prilegajo kontekstnemu oknu.';
+
+  @override
+  String get settingsTaskModelMemory => 'Pomnjenje';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Izluščanje, kaj si zapomniti po vsakem klepetu.';
+
+  @override
+  String get settingsTaskModelVision => 'Vid';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Opisovanje slik in posnetkov zaslona.';
+
+  @override
   String get knowledgeGraphHint =>
       'Vaše največkrat omenjene entitete, obarvane po grozdu. Črte povezujejo entitete, ki se pojavljajo v istih spominih. Dotaknite se enega, da vidite njegove povezave in spomine; povlecite za premikanje, približajte prste ali se pomaknite s tipko Ctrl/⌘ za povečavo.';
 

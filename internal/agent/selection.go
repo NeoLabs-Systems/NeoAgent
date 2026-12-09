@@ -235,6 +235,28 @@ func (e *Engine) applyTaskModel(ctx context.Context, r *Run, s *ai.Session, call
 	e.adoptModel(r, s, selected)
 }
 
+// pinnedModel is the model the user pinned for a kind of work, or "".
+func (e *Engine) pinnedModel(ctx context.Context, userID int64, agentID, kind string) string {
+	return aimodels.NormalizeTaskModels(dyn.Obj(e.aiSettings(ctx, userID, agentID)["task_models"]))[kind]
+}
+
+// pinnedHandle is the model the user pinned for background work of a run
+// (compaction, memory), or fallback when there is none or it cannot be used.
+func (e *Engine) pinnedHandle(ctx context.Context, r *Run, kind string, fallback ai.ModelHandle) ai.ModelHandle {
+	pin := e.pinnedModel(ctx, r.UserID, r.AgentID, kind)
+	if pin == "" || pin == fallback.SelectionID {
+		return fallback
+	}
+	selected, err := e.selectModel(ctx, r.UserID, r.AgentID, r.TriggerType == "subagent", pin, aimodels.Hint{}, nil)
+	if err != nil || selected.SelectionID != pin {
+		e.log.Warn("Pinned model unavailable", "kind", kind, "model", pin, "error", err)
+		return fallback
+	}
+	handle := selected.handle()
+	handle.Provider = e.meter(r, selected.Provider, selected.ProviderName)
+	return handle
+}
+
 func dropReasoning(messages []llm.Message) {
 	for i := range messages {
 		messages[i].ReasoningState = nil

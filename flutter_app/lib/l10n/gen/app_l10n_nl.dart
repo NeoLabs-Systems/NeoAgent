@@ -10210,6 +10210,145 @@ class AppL10nNl extends AppL10n {
       'Bronnen zoeken, lezen en samenvatten.';
 
   @override
+  String get daytonaSandbox => 'Daytona-sandbox';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB schijf';
+  }
+
+  @override
+  String get daytonaStarting => 'Starten…';
+
+  @override
+  String get daytonaFailed => 'Sandboxfout';
+
+  @override
+  String get daytonaStopped => 'Gestopt — start bij de volgende opdracht';
+
+  @override
+  String get daytonaNotCreated => 'Wordt aangemaakt bij de eerste opdracht';
+
+  @override
+  String get daytonaAgentActive => 'Agent actief';
+
+  @override
+  String get daytonaEdit => 'Verbinding bewerken';
+
+  @override
+  String get daytonaRemoveTitle => 'Daytona verwijderen?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'De agent kan dan geen opdrachten meer uitvoeren in je Daytona-sandbox.';
+
+  @override
+  String get daytonaDeleteSandbox =>
+      'Ook de sandbox en de bestanden verwijderen';
+
+  @override
+  String get daytonaConnectTitle => 'Daytona koppelen';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Voer opdrachten en bestanden van de agent uit in een Daytona-cloudsandbox. Die wordt bij het eerste gebruik aangemaakt en stopt vanzelf bij inactiviteit.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Maak een sleutel aan in het Daytona-dashboard onder API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Leeg laten om de sleutel die eindigt op $hint te behouden';
+  }
+
+  @override
+  String get daytonaRegion => 'Regio';
+
+  @override
+  String get daytonaAdvanced => 'Geavanceerd';
+
+  @override
+  String get daytonaApiUrl => 'API-URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Alleen voor een zelfgehoste Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'De image waarmee nieuwe sandboxes starten. Leeg gebruikt de standaard van Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Sleutel werkt · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxes voeren alleen opdrachten en bestanden uit; er is geen scherm om te tonen.';
+
+  @override
+  String get endpointApiMode => 'API-type';
+
+  @override
+  String get endpointApiModeAuto => 'Automatisch detecteren';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Verbonden in $ms ms · $count modellen';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Gedetecteerd: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Gebruiken voor nieuwe chats';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Nieuwe chats starten met dit model.';
+
+  @override
+  String get endpointAdvanced => 'Geavanceerd';
+
+  @override
+  String get endpointContextWindow => 'Contextvenster (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Leeg laten om de waarde van het model te gebruiken.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Werk rond een run. Standaard het model van de run.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Contextcompressie';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Lange gesprekken samenvatten zodat ze in het contextvenster passen.';
+
+  @override
+  String get settingsTaskModelMemory => 'Geheugen';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Na elke chat bepalen wat onthouden moet worden.';
+
+  @override
+  String get settingsTaskModelVision => 'Beeldherkenning';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Afbeeldingen en screenshots beschrijven.';
+
+  @override
   String get knowledgeGraphHint =>
       'Uw meest genoemde entiteiten, gekleurd per cluster. Lijnen verbinden entiteiten die in dezelfde herinneringen voorkomen. Tik op één om de links en herinneringen te bekijken; sleep om te pannen, knijp of Ctrl/⌘-scroll om te zoomen.';
 

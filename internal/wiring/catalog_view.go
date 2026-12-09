@@ -11,6 +11,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
+	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 )
 
 // modelReference holds the release dates, prices and tool support most
@@ -125,7 +126,7 @@ func (c settingsCatalogAdapter) providerCatalog(ctx context.Context, userID int6
 			"supportsApiKey": st.SupportsAPIKey, "supportsBaseUrl": st.SupportsBaseURL, "requiresBaseUrl": st.RequiresBaseURL,
 			"defaultBaseUrl": st.DefaultBaseURL, "enabled": st.Enabled, "available": healthy,
 			"credentialConfigured": credConfigured, "baseUrlConfigured": baseURL != "", "baseUrl": baseURL,
-			"customLabel": st.Label, "isByok": st.IsBYOK, "status": status, "statusLabel": statusLabel,
+			"customLabel": st.Label, "apiMode": st.APIMode, "contextWindow": st.ContextWindow, "isByok": st.IsBYOK, "status": status, "statusLabel": statusLabel,
 			"availabilityReason": reason, "connected": connected, "configured": st.ID == "ollama" || available,
 			"healthy": healthy, "degraded": degraded,
 		})
@@ -353,13 +354,18 @@ func (c settingsCatalogAdapter) BYOKList(ctx context.Context, userID int64, agen
 			baseURL, _ = p["baseUrl"].(string)
 			customLabel, _ = p["customLabel"].(string)
 		}
-		out = append(out, jsonobj.New(
+		entry := jsonobj.New(
 			"id", id, "label", p["label"], "description", p["description"],
 			"supportsApiKey", apiKey, "supportsBaseUrl", base, "requiresBaseUrl", p["requiresBaseUrl"],
 			"defaultBaseUrl", p["defaultBaseUrl"], "isCustomEndpoint", id == "openai-compatible",
 			"configured", byok, "signInAvailable", providersignin.HasSignInMethod(id),
 			"baseUrl", baseURL, "customLabel", customLabel,
-		))
+		)
+		if id == "openai-compatible" {
+			mode, _ := p["apiMode"].(string)
+			entry.Set("apiMode", settings.NormalizeAPIMode(mode)).Set("contextWindow", p["contextWindow"])
+		}
+		out = append(out, entry)
 	}
 	return jsonobj.New("providers", out), nil
 }

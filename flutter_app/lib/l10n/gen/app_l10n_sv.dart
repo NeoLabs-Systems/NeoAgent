@@ -10180,6 +10180,144 @@ class AppL10nSv extends AppL10n {
       'Söka, läsa och sammanfatta källor.';
 
   @override
+  String get daytonaSandbox => 'Daytona-sandlåda';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  }
+
+  @override
+  String get daytonaStarting => 'Startar…';
+
+  @override
+  String get daytonaFailed => 'Fel i sandlådan';
+
+  @override
+  String get daytonaStopped => 'Stoppad – startar vid nästa kommando';
+
+  @override
+  String get daytonaNotCreated => 'Skapas vid första kommandot';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktiv';
+
+  @override
+  String get daytonaEdit => 'Redigera anslutning';
+
+  @override
+  String get daytonaRemoveTitle => 'Ta bort Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agenten kan inte längre köra kommandon i din Daytona-sandlåda.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Ta även bort sandlådan och dess filer';
+
+  @override
+  String get daytonaConnectTitle => 'Anslut Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Kör agentens kommandon och filer i en Daytona-sandlåda i molnet. Den skapas vid första användningen och stoppas av sig själv vid inaktivitet.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Skapa en nyckel i Daytonas instrumentpanel under API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Lämna tomt för att behålla nyckeln som slutar på $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Region';
+
+  @override
+  String get daytonaAdvanced => 'Avancerat';
+
+  @override
+  String get daytonaApiUrl => 'API-URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Endast för ett egenhostat Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Avbildningen som nya sandlådor startar från. Tomt använder Daytonas standard.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Nyckeln fungerar · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandlådor kör bara kommandon och filer; det finns ingen skärm att visa.';
+
+  @override
+  String get endpointApiMode => 'API-typ';
+
+  @override
+  String get endpointApiModeAuto => 'Identifiera automatiskt';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Ansluten på $ms ms · $count modeller';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Identifierad: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Använd för nya chattar';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Nya chattar startar med den här modellen.';
+
+  @override
+  String get endpointAdvanced => 'Avancerat';
+
+  @override
+  String get endpointContextWindow => 'Kontextfönster (tokens)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Lämna tomt för att använda modellens eget värde.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Arbete runt en körning. Standard använder körningens modell.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kontextkomprimering';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Sammanfatta långa konversationer så att de ryms i kontextfönstret.';
+
+  @override
+  String get settingsTaskModelMemory => 'Minne';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Destillera vad som ska kommas ihåg efter varje chatt.';
+
+  @override
+  String get settingsTaskModelVision => 'Bildtolkning';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Beskriva bilder och skärmbilder.';
+
+  @override
   String get knowledgeGraphHint =>
       'Dina mest nämnda enheter, färgade efter kluster. Linjer förbinder enheter som förekommer i samma minnen. Tryck på en för att se dess länkar och minnen; dra för att panorera, nypa eller Ctrl/⌘-rulla för att zooma.';
 

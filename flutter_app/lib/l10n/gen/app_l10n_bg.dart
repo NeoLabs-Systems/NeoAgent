@@ -10220,6 +10220,144 @@ class AppL10nBg extends AppL10n {
       'Търсене, четене и обобщаване на източници.';
 
   @override
+  String get daytonaSandbox => 'Пясъчник Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB диск';
+  }
+
+  @override
+  String get daytonaStarting => 'Стартиране…';
+
+  @override
+  String get daytonaFailed => 'Грешка в пясъчника';
+
+  @override
+  String get daytonaStopped => 'Спрян – стартира със следващата команда';
+
+  @override
+  String get daytonaNotCreated => 'Създава се с първата команда';
+
+  @override
+  String get daytonaAgentActive => 'Агентът е активен';
+
+  @override
+  String get daytonaEdit => 'Редактиране на връзката';
+
+  @override
+  String get daytonaRemoveTitle => 'Премахване на Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Агентът вече няма да може да изпълнява команди във вашия пясъчник Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Изтриване и на пясъчника и файловете му';
+
+  @override
+  String get daytonaConnectTitle => 'Свързване на Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Изпълнявайте командите и файловете на агента в облачен пясъчник Daytona. Създава се при първа употреба и спира сам при неактивност.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Създайте ключ в таблото на Daytona, в раздел API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Оставете празно, за да запазите ключа, завършващ на $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Регион';
+
+  @override
+  String get daytonaAdvanced => 'Разширени';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Само за самостоятелно хостван Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Образът, от който стартират новите пясъчници. Празно използва стандартния на Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Ключът работи · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Пясъчниците изпълняват само команди и файлове; няма екран за показване.';
+
+  @override
+  String get endpointApiMode => 'Тип API';
+
+  @override
+  String get endpointApiModeAuto => 'Автоматично откриване';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Свързано за $ms ms · модели: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Открито: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Използване за нови чатове';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Новите чатове започват с този модел.';
+
+  @override
+  String get endpointAdvanced => 'Разширени';
+
+  @override
+  String get endpointContextWindow => 'Контекстен прозорец (токени)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Оставете празно, за да се използва стойността от модела.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Работа около изпълнение. По подразбиране се ползва моделът на изпълнението.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Сгъстяване на контекста';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Обобщаване на дълги разговори, за да се поберат в контекстния прозорец.';
+
+  @override
+  String get settingsTaskModelMemory => 'Памет';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Извличане на това, което да се запомни след всеки чат.';
+
+  @override
+  String get settingsTaskModelVision => 'Зрение';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Описване на изображения и екранни снимки.';
+
+  @override
   String get knowledgeGraphHint =>
       'Вашите най-споменавани обекти, оцветени по клъстер. Линиите свързват обекти, които се появяват в едни и същи спомени. Докоснете един, за да видите неговите връзки и спомени; плъзнете за панорамиране, щипнете или Ctrl/⌘-превъртете за мащабиране.';
 

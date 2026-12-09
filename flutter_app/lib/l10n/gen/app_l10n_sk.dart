@@ -10196,6 +10196,143 @@ class AppL10nSk extends AppL10n {
       'Vyhľadávanie, čítanie a sumarizácia zdrojov.';
 
   @override
+  String get daytonaSandbox => 'Pieskovisko Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  }
+
+  @override
+  String get daytonaStarting => 'Spúšťa sa…';
+
+  @override
+  String get daytonaFailed => 'Chyba pieskoviska';
+
+  @override
+  String get daytonaStopped => 'Zastavené – spustí sa ďalším príkazom';
+
+  @override
+  String get daytonaNotCreated => 'Vytvorí sa prvým príkazom';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktívny';
+
+  @override
+  String get daytonaEdit => 'Upraviť pripojenie';
+
+  @override
+  String get daytonaRemoveTitle => 'Odstrániť Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent už nebude môcť spúšťať príkazy vo vašom pieskovisku Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Odstrániť aj pieskovisko a jeho súbory';
+
+  @override
+  String get daytonaConnectTitle => 'Pripojiť Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Spúšťajte príkazy a súbory agenta v cloudovom pieskovisku Daytona. Vytvorí sa pri prvom použití a pri nečinnosti sa samo zastaví.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Vytvorte kľúč v ovládacom paneli Daytona v časti API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Ponechajte prázdne, ak chcete zachovať kľúč končiaci na $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Oblasť';
+
+  @override
+  String get daytonaAdvanced => 'Rozšírené';
+
+  @override
+  String get daytonaApiUrl => 'URL API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Len pre vlastnú hostovanú Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Obraz, z ktorého štartujú nové pieskoviská. Prázdne použije predvolený obraz Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Kľúč funguje · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Pieskoviská spúšťajú len príkazy a súbory; nie je tu žiadna obrazovka.';
+
+  @override
+  String get endpointApiMode => 'Typ API';
+
+  @override
+  String get endpointApiModeAuto => 'Automatická detekcia';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Pripojené za $ms ms · modely: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Zistené: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Použiť pre nové chaty';
+
+  @override
+  String get endpointUseForNewChatsHelp => 'Nové chaty začnú s týmto modelom.';
+
+  @override
+  String get endpointAdvanced => 'Rozšírené';
+
+  @override
+  String get endpointContextWindow => 'Kontextové okno (tokeny)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Ponechajte prázdne pre hodnotu, ktorú hlási model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Práca okolo behu. Predvolene sa použije model daného behu.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Zhustenie kontextu';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Zhrnutie dlhých konverzácií, aby sa zmestili do kontextového okna.';
+
+  @override
+  String get settingsTaskModelMemory => 'Pamäť';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Vyberanie toho, čo si zapamätať po každom chate.';
+
+  @override
+  String get settingsTaskModelVision => 'Rozpoznávanie obrazu';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Opisovanie obrázkov a snímok obrazovky.';
+
+  @override
   String get knowledgeGraphHint =>
       'Vaše najčastejšie spomínané entity, zafarbené podľa zhlukov. Čiary spájajú entity, ktoré sa objavujú v rovnakých spomienkach. Klepnutím na niektorú zobrazíte jej odkazy a spomienky; potiahnutím posúvajte, stláčaním prstov alebo Ctrl/⌘ posúvaním priblížite.';
 

@@ -10185,6 +10185,144 @@ class AppL10nEt extends AppL10n {
       'Allikate otsimine, lugemine ja kokkuvõtete tegemine.';
 
   @override
+  String get daytonaSandbox => 'Daytona liivakast';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB ketas';
+  }
+
+  @override
+  String get daytonaStarting => 'Käivitamine…';
+
+  @override
+  String get daytonaFailed => 'Liivakasti viga';
+
+  @override
+  String get daytonaStopped => 'Peatatud – käivitub järgmise käsuga';
+
+  @override
+  String get daytonaNotCreated => 'Luuakse esimese käsuga';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktiivne';
+
+  @override
+  String get daytonaEdit => 'Muuda ühendust';
+
+  @override
+  String get daytonaRemoveTitle => 'Kas eemaldada Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent ei saa enam sinu Daytona liivakastis käske käivitada.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Kustuta ka liivakast ja selle failid';
+
+  @override
+  String get daytonaConnectTitle => 'Ühenda Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Käivita agendi käsud ja failid Daytona pilveliivakastis. See luuakse esimesel kasutamisel ja peatub jõudeolekus ise.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Loo võti Daytona juhtpaneelil jaotises API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Jäta tühjaks, et säilitada võti, mis lõpeb $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Piirkond';
+
+  @override
+  String get daytonaAdvanced => 'Täpsem';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Ainult isehostitud Daytona jaoks.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Tõmmis, millest uued liivakastid käivituvad. Tühi kasutab Daytona vaikimisi tõmmist.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Võti töötab · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Liivakastid käivitavad ainult käske ja faile; ekraani pole.';
+
+  @override
+  String get endpointApiMode => 'API tüüp';
+
+  @override
+  String get endpointApiModeAuto => 'Tuvasta automaatselt';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Ühendatud $ms ms-ga · $count mudelit';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Tuvastatud: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Kasuta uutes vestlustes';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Uued vestlused algavad selle mudeliga.';
+
+  @override
+  String get endpointAdvanced => 'Täpsem';
+
+  @override
+  String get endpointContextWindow => 'Kontekstiaken (tokenid)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Jäta tühjaks, et kasutada mudeli teatatud väärtust.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Töö käivituse ümber. Vaikimisi kasutatakse käivituse mudelit.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Konteksti tihendamine';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Pikkade vestluste kokkuvõtmine, et need mahuksid kontekstiaknasse.';
+
+  @override
+  String get settingsTaskModelMemory => 'Mälu';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Iga vestluse järel meelde jäetava väljaselgitamine.';
+
+  @override
+  String get settingsTaskModelVision => 'Nägemine';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Piltide ja ekraanipiltide kirjeldamine.';
+
+  @override
   String get knowledgeGraphHint =>
       'Teie enimmainitud olemid, mis on värvitud klastri järgi. Jooned ühendavad üksusi, mis ilmuvad samades mälestustes. Puudutage ühte, et näha selle linke ja mälestusi; lohistage panoraamimiseks, pigistage kokku või Ctrl/⌘-kerige suumimiseks.';
 

@@ -306,6 +306,22 @@ func (a *API) byokPut(w http.ResponseWriter, r *http.Request, req request) {
 	if baseURL != "" && !a.safeBaseURL(w, r, baseURL) {
 		return
 	}
+	// The custom endpoint's options change only when the request names them.
+	var apiMode *string
+	var contextWindow *int
+	if def.customEndpoint() {
+		if mode, ok := bodyString(req.body, "apiMode"); ok {
+			apiMode = &mode
+		}
+		if raw, ok := req.body["contextWindow"]; ok {
+			n, valid := parseContextWindow(decode(raw))
+			if !valid {
+				failure(w, 400, "The context window must be a whole number of tokens from 1,024 to 10,000,000, or empty.")
+				return
+			}
+			contextWindow = &n
+		}
+	}
 
 	ctx := r.Context()
 	save := func() error {
@@ -315,9 +331,11 @@ func (a *API) byokPut(w http.ResponseWriter, r *http.Request, req request) {
 			}
 		}
 		if def.SupportsBaseURL && (hasBaseURL || hasLabel) {
-			return a.Store.SetProviderConfig(ctx, req.userID, req.agentID, def, optional(baseURL, hasBaseURL), optional(label, hasLabel))
+			if err := a.Store.SetProviderConfig(ctx, req.userID, req.agentID, def, optional(baseURL, hasBaseURL), optional(label, hasLabel)); err != nil {
+				return err
+			}
 		}
-		return nil
+		return a.Store.SetEndpointOptions(ctx, req.userID, req.agentID, def, apiMode, contextWindow)
 	}
 	if err := save(); err != nil {
 		a.log.Error("failed to save provider credential", "error", err)
@@ -352,9 +370,12 @@ func (a *API) byokDelete(w http.ResponseWriter, r *http.Request, req request) {
 			if !def.SupportsAPIKey {
 				label = &empty
 			}
-			return a.Store.SetProviderConfig(ctx, req.userID, req.agentID, def, &empty, label)
+			if err := a.Store.SetProviderConfig(ctx, req.userID, req.agentID, def, &empty, label); err != nil {
+				return err
+			}
 		}
-		return nil
+		auto, none := APIModeAuto, 0
+		return a.Store.SetEndpointOptions(ctx, req.userID, req.agentID, def, &auto, &none)
 	}
 	if err := clear(); err != nil {
 		a.log.Error("failed to clear provider credential", "error", err)

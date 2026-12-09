@@ -10224,6 +10224,144 @@ class AppL10nRo extends AppL10n {
       'Căutarea, citirea și rezumarea surselor.';
 
   @override
+  String get daytonaSandbox => 'Sandbox Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disc';
+  }
+
+  @override
+  String get daytonaStarting => 'Se pornește…';
+
+  @override
+  String get daytonaFailed => 'Eroare sandbox';
+
+  @override
+  String get daytonaStopped => 'Oprit — pornește la următoarea comandă';
+
+  @override
+  String get daytonaNotCreated => 'Creat la prima comandă';
+
+  @override
+  String get daytonaAgentActive => 'Agent activ';
+
+  @override
+  String get daytonaEdit => 'Editați conexiunea';
+
+  @override
+  String get daytonaRemoveTitle => 'Eliminați Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agentul nu va mai putea rula comenzi în sandboxul dvs. Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Ștergeți și sandboxul și fișierele sale';
+
+  @override
+  String get daytonaConnectTitle => 'Conectați Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Rulați comenzile și fișierele agentului într-un sandbox cloud Daytona. Este creat la prima utilizare și se oprește singur când este inactiv.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Creați o cheie în tabloul de bord Daytona, la API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Lăsați gol pentru a păstra cheia care se termină în $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Regiune';
+
+  @override
+  String get daytonaAdvanced => 'Avansat';
+
+  @override
+  String get daytonaApiUrl => 'URL API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Doar pentru un Daytona găzduit de dvs.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Imaginea din care pornesc sandboxurile noi. Gol folosește imaginea implicită Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Cheia funcționează · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Sandboxurile rulează doar comenzi și fișiere; nu există ecran de afișat.';
+
+  @override
+  String get endpointApiMode => 'Tip API';
+
+  @override
+  String get endpointApiModeAuto => 'Detectare automată';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Conectat în $ms ms · $count modele';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Detectat: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Folosiți pentru chaturi noi';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Chaturile noi pornesc cu acest model.';
+
+  @override
+  String get endpointAdvanced => 'Avansat';
+
+  @override
+  String get endpointContextWindow => 'Fereastră de context (tokeni)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Lăsați gol pentru a folosi valoarea raportată de model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Lucru în jurul unei rulări. Implicit se folosește modelul rulării.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Compactarea contextului';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Rezumarea conversațiilor lungi pentru a încăpea în fereastra de context.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memorie';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Extragerea a ceea ce trebuie reținut după fiecare chat.';
+
+  @override
+  String get settingsTaskModelVision => 'Viziune';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Descrierea imaginilor și a capturilor de ecran.';
+
+  @override
   String get knowledgeGraphHint =>
       'Cele mai menționate entități ale tale, colorate după cluster. Liniile conectează entități care apar în aceleași amintiri. Atingeți unul pentru a vedea legăturile și amintirile sale; trageți pentru a deplasa, ciupiți sau Ctrl/⌘-defilați pentru a mări.';
 

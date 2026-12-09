@@ -58,13 +58,23 @@ func (e *Engine) AnalyzeImage(ctx context.Context, userID int64, agentID, imageP
 	}
 	var attempted []string
 	var candidates []candidate
-	if preferred, err := e.selectModel(ctx, userID, agentID, false, "", aimodels.Hint{}, nil); err == nil {
-		candidates = append(candidates, candidate{preferred.ProviderName, preferred.Model, preferred.Provider})
-	} else {
-		if ctx.Err() != nil {
-			return ImageAnalysis{}, ctx.Err()
+	// The vision pin goes first; the default model stays the next choice.
+	overrides := []string{""}
+	if pin := e.pinnedModel(ctx, userID, agentID, aimodels.ModelForVision); pin != "" {
+		overrides = []string{pin, ""}
+	}
+	for _, override := range overrides {
+		preferred, err := e.selectModel(ctx, userID, agentID, false, override, aimodels.Hint{}, nil)
+		if err != nil {
+			if ctx.Err() != nil {
+				return ImageAnalysis{}, ctx.Err()
+			}
+			attempted = append(attempted, "default-provider lookup failed: "+err.Error())
+			continue
 		}
-		attempted = append(attempted, "default-provider lookup failed: "+err.Error())
+		if len(candidates) == 0 || candidates[0].providerName != preferred.ProviderName || candidates[0].model != preferred.Model {
+			candidates = append(candidates, candidate{preferred.ProviderName, preferred.Model, preferred.Provider})
+		}
 	}
 	if catalog, err := e.deps.Models.Catalog(ctx, userID, agentID); err == nil {
 		for _, m := range catalog {

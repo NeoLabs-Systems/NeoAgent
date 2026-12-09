@@ -10183,6 +10183,143 @@ class AppL10nCs extends AppL10n {
       'Vyhledávání, čtení a sumarizace zdrojů.';
 
   @override
+  String get daytonaSandbox => 'Pískoviště Daytona';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  }
+
+  @override
+  String get daytonaStarting => 'Spouštění…';
+
+  @override
+  String get daytonaFailed => 'Chyba pískoviště';
+
+  @override
+  String get daytonaStopped => 'Zastaveno – spustí se dalším příkazem';
+
+  @override
+  String get daytonaNotCreated => 'Vytvoří se prvním příkazem';
+
+  @override
+  String get daytonaAgentActive => 'Agent aktivní';
+
+  @override
+  String get daytonaEdit => 'Upravit připojení';
+
+  @override
+  String get daytonaRemoveTitle => 'Odebrat Daytona?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Agent už nebude moci spouštět příkazy ve vašem pískovišti Daytona.';
+
+  @override
+  String get daytonaDeleteSandbox => 'Smazat také pískoviště a jeho soubory';
+
+  @override
+  String get daytonaConnectTitle => 'Připojit Daytona';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Spouštějte příkazy a soubory agenta v cloudovém pískovišti Daytona. Vytvoří se při prvním použití a při nečinnosti se samo zastaví.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Vytvořte klíč v ovládacím panelu Daytona v části API Keys.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Ponechte prázdné, chcete-li zachovat klíč končící na $hint';
+  }
+
+  @override
+  String get daytonaRegion => 'Oblast';
+
+  @override
+  String get daytonaAdvanced => 'Pokročilé';
+
+  @override
+  String get daytonaApiUrl => 'URL API';
+
+  @override
+  String get daytonaApiUrlHelp => 'Pouze pro vlastní hostovanou Daytona.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'Obraz, ze kterého startují nová pískoviště. Prázdné použije výchozí obraz Daytona.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'Klíč funguje · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'Pískoviště spouštějí jen příkazy a soubory; není zde žádná obrazovka.';
+
+  @override
+  String get endpointApiMode => 'Typ API';
+
+  @override
+  String get endpointApiModeAuto => 'Automatická detekce';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Připojeno za $ms ms · modely: $count';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Zjištěno: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Použít pro nové chaty';
+
+  @override
+  String get endpointUseForNewChatsHelp => 'Nové chaty začnou s tímto modelem.';
+
+  @override
+  String get endpointAdvanced => 'Pokročilé';
+
+  @override
+  String get endpointContextWindow => 'Kontextové okno (tokeny)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Ponechte prázdné pro hodnotu, kterou hlásí model.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Práce kolem běhu. Výchozí používá model daného běhu.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Zhuštění kontextu';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Shrnování dlouhých konverzací, aby se vešly do kontextového okna.';
+
+  @override
+  String get settingsTaskModelMemory => 'Paměť';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Vybírání toho, co si zapamatovat po každém chatu.';
+
+  @override
+  String get settingsTaskModelVision => 'Rozpoznávání obrazu';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Popisování obrázků a snímků obrazovky.';
+
+  @override
   String get knowledgeGraphHint =>
       'Vaše nejčastěji zmiňované entity, barevné podle shluků. Čáry spojují entity, které se objevují ve stejných vzpomínkách. Klepnutím na jeden zobrazíte jeho odkazy a vzpomínky; tažením posouváte, sevřením nebo posouváním Ctrl/⌘ pro přiblížení.';
 

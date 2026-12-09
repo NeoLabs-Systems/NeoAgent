@@ -10238,6 +10238,144 @@ class AppL10nHu extends AppL10n {
       'Források keresése, olvasása, összegzése.';
 
   @override
+  String get daytonaSandbox => 'Daytona homokozó';
+
+  @override
+  String daytonaResources(String cpu, String memory, String disk) {
+    return '$cpu CPU · $memory GB RAM · $disk GB lemez';
+  }
+
+  @override
+  String get daytonaStarting => 'Indítás…';
+
+  @override
+  String get daytonaFailed => 'Homokozóhiba';
+
+  @override
+  String get daytonaStopped => 'Leállítva – a következő paranccsal indul';
+
+  @override
+  String get daytonaNotCreated => 'Az első paranccsal jön létre';
+
+  @override
+  String get daytonaAgentActive => 'Ügynök aktív';
+
+  @override
+  String get daytonaEdit => 'Kapcsolat szerkesztése';
+
+  @override
+  String get daytonaRemoveTitle => 'Eltávolítod a Daytonát?';
+
+  @override
+  String get daytonaRemoveBody =>
+      'Az ügynök többé nem futtathat parancsokat a Daytona homokozódban.';
+
+  @override
+  String get daytonaDeleteSandbox => 'A homokozó és a fájljai törlése is';
+
+  @override
+  String get daytonaConnectTitle => 'Daytona csatlakoztatása';
+
+  @override
+  String get daytonaConnectDescription =>
+      'Az ügynök parancsai és fájljai egy Daytona felhős homokozóban futnak. Első használatkor jön létre, és tétlenség esetén magától leáll.';
+
+  @override
+  String get daytonaKeyHelp =>
+      'Hozz létre kulcsot a Daytona irányítópultján, az API Keys alatt.';
+
+  @override
+  String daytonaKeyReplaces(String hint) {
+    return 'Hagyd üresen a(z) $hint végű kulcs megtartásához';
+  }
+
+  @override
+  String get daytonaRegion => 'Régió';
+
+  @override
+  String get daytonaAdvanced => 'Speciális';
+
+  @override
+  String get daytonaApiUrl => 'API URL';
+
+  @override
+  String get daytonaApiUrlHelp => 'Csak saját üzemeltetésű Daytonához.';
+
+  @override
+  String get daytonaSnapshot => 'Snapshot';
+
+  @override
+  String get daytonaSnapshotHelp =>
+      'A lemezkép, amelyből az új homokozók indulnak. Üresen a Daytona alapértelmezettje.';
+
+  @override
+  String daytonaKeyWorks(int ms) {
+    return 'A kulcs működik · $ms ms';
+  }
+
+  @override
+  String get daytonaNoScreen =>
+      'A homokozók csak parancsokat és fájlokat futtatnak; nincs megjeleníthető képernyő.';
+
+  @override
+  String get endpointApiMode => 'API típusa';
+
+  @override
+  String get endpointApiModeAuto => 'Automatikus felismerés';
+
+  @override
+  String endpointConnected(int ms, int count) {
+    return 'Csatlakozva $ms ms alatt · $count modell';
+  }
+
+  @override
+  String endpointDetected(String mode) {
+    return 'Felismerve: $mode';
+  }
+
+  @override
+  String get endpointUseForNewChats => 'Használat új csevegésekhez';
+
+  @override
+  String get endpointUseForNewChatsHelp =>
+      'Az új csevegések ezzel a modellel indulnak.';
+
+  @override
+  String get endpointAdvanced => 'Speciális';
+
+  @override
+  String get endpointContextWindow => 'Kontextusablak (tokenek)';
+
+  @override
+  String get endpointContextWindowHelp =>
+      'Hagyd üresen a modell által jelzett érték használatához.';
+
+  @override
+  String get settingsBackgroundModelsDescription =>
+      'Egy futás körüli munka. Alapértelmezés: a futás modellje.';
+
+  @override
+  String get settingsTaskModelCompaction => 'Kontextustömörítés';
+
+  @override
+  String get settingsTaskModelCompactionDescription =>
+      'Hosszú beszélgetések összegzése, hogy beférjenek a kontextusablakba.';
+
+  @override
+  String get settingsTaskModelMemory => 'Memória';
+
+  @override
+  String get settingsTaskModelMemoryDescription =>
+      'Annak kiszűrése, mit kell megjegyezni minden csevegés után.';
+
+  @override
+  String get settingsTaskModelVision => 'Látás';
+
+  @override
+  String get settingsTaskModelVisionDescription =>
+      'Képek és képernyőképek leírása.';
+
+  @override
   String get knowledgeGraphHint =>
       'A legtöbbet emlegetett entitások, fürtök szerint színezve. A vonalak olyan entitásokat kötnek össze, amelyek ugyanazokban a memóriákban jelennek meg. Koppintson az egyikre a hivatkozások és emlékek megtekintéséhez; húzással pásztázhat, összecsípheti vagy Ctrl/⌘-görgessen a nagyításhoz.';
 

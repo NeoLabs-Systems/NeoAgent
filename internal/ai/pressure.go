@@ -74,9 +74,12 @@ type PressureEvent struct {
 // ContextPressure keeps a run's prompt inside the model's context window by
 // summarising old turns.
 type ContextPressure struct {
-	// Summarize runs the summary request; it is the run's own model.
+	// Summarize runs the summary request.
 	Summarize func(ctx context.Context, messages []llm.Message) (string, error)
-	OnEvent   func(PressureEvent)
+	// SummaryWindow, when set, is the context window summary requests must
+	// fit, given the run model's; it matters when another model summarizes.
+	SummaryWindow func(ctx context.Context, runWindow int) int
+	OnEvent       func(PressureEvent)
 
 	overflowRecoveries int
 }
@@ -141,7 +144,11 @@ func (p *ContextPressure) Prepare(ctx context.Context, req PrepareRequest) (Prep
 		return PrepareResult{}, errors.New("Context compaction requires a summarizer.")
 	}
 
-	summaryBudget := ContextBudgetFor(req.ContextWindow, 1600)
+	summaryWindow := req.ContextWindow
+	if p.SummaryWindow != nil {
+		summaryWindow = p.SummaryWindow(ctx, req.ContextWindow)
+	}
+	summaryBudget := ContextBudgetFor(summaryWindow, 1600)
 	source := SerializeForSummary(cut.Compacted)
 	summary := cut.PreviousSummary
 	offset := 0
