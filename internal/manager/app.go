@@ -139,12 +139,17 @@ func exists(path string) bool {
 	return err == nil
 }
 
+// servicePath is the PATH a background service starts with.
+func servicePath() string {
+	if Platform() == "macos" {
+		return "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+	}
+	return "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+}
+
 func (a *App) serviceSpec() service.Spec {
 	home, _ := os.UserHomeDir()
-	path := "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
-	if Platform() == "macos" {
-		path = "/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
-	}
+	path := servicePath()
 	return service.Spec{
 		Label: "com.neoagent", Name: "neoagent", TaskName: "NeoAgent",
 		Description: "NeoAgent — Proactive personal AI agent",

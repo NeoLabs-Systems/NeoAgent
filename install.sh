@@ -4,6 +4,8 @@
 # Node.js installation's, is backed up and kept. The steps live in the shared
 # NeoLabs installer; this only names the app.
 # Usage: bash <(curl -fsSL https://raw.githubusercontent.com/NeoLabs-Systems/NeoAgent/main/install.sh)
+# Arguments run instead of `neoagent install`, e.g. `connect <server> <code>`
+# on a machine that only joins another server as a device.
 
 set -euo pipefail
 
@@ -14,9 +16,9 @@ export APP_ENV=NEOAGENT
 export APP_DATA=data/neoagent.db
 export APP_TARGETS="macos-x64 macos-arm64 linux-x64"
 
-SHARED="https://raw.githubusercontent.com/NeoLabs-Systems/neolabs-go/851626c3fb469a8bca9cee8aaa0e05aa30777df9/scripts/install-cli.sh"
+SHARED="https://raw.githubusercontent.com/NeoLabs-Systems/neolabs-go/e53f5fc2b550a6ba5fc3e9333badd8d85921acfb/scripts/install-cli.sh"
 if ! INSTALLER="$(curl -fsSL "$SHARED")" || [[ -z "$INSTALLER" ]]; then
   echo "Could not download the installer. Check the network and try again." >&2
   exit 1
 fi
-exec bash -c "$INSTALLER" neoagent-install
+exec bash -c "$INSTALLER" neoagent-install "$@"

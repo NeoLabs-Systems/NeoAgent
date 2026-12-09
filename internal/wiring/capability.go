@@ -96,6 +96,9 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		default:
 			tags = append(tags, "online")
 		}
+		if !d.HasScreen() {
+			tags = append(tags, "commands and files only")
+		}
 		if def.IsLocal() && (def.DeviceID == d.DeviceID || (def.DeviceID == "" && len(active) == 1)) {
 			tags = append(tags, "default")
 		}

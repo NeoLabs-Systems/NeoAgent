@@ -26,6 +26,9 @@ type Gateway struct {
 	// Frames receives desktop stream frames; nil drops them.
 	Frames streaming.FrameSink
 	Gate   *wsgate.Gate
+	// Tokens admits command-line companions on other machines, which send a
+	// device token instead of a session cookie; nil admits sessions only.
+	Tokens *Tokens
 }
 
 // NewGateway creates the gateway.
@@ -71,7 +74,18 @@ func (t *wsTransport) Close(reason string) {
 }
 
 func (g *Gateway) serve(w http.ResponseWriter, r *http.Request) {
-	userID, ok := g.Gate.Admit(w, r)
+	var claims TokenClaims
+	var userID int64
+	var ok bool
+	if token := BearerToken(r); token != "" {
+		userID, ok = g.Gate.AdmitWith(w, r, func() (int64, bool) {
+			c, known := g.Tokens.Resolve(r.Context(), token)
+			claims = c
+			return c.UserID, known
+		})
+	} else {
+		userID, ok = g.Gate.Admit(w, r)
+	}
 	if !ok {
 		return
 	}
@@ -119,6 +133,11 @@ func (g *Gateway) serve(w http.ResponseWriter, r *http.Request) {
 		reject(err.Error())
 		return
 	}
+	// A device token speaks for its own device only.
+	if claims.DeviceID != "" && hello.DeviceID != claims.DeviceID {
+		reject("This device token belongs to another device.")
+		return
+	}
 	transport := &wsTransport{conn: conn, open: true}
 	connection, device, err := g.Registry.Register(r.Context(), userID, sessionID, transport, hello)
 	if err != nil {
@@ -128,6 +147,9 @@ func (g *Gateway) serve(w http.ResponseWriter, r *http.Request) {
 	transport.mu.Lock()
 	transport.alive = connection.Pong
 	transport.mu.Unlock()
+	if claims.DeviceID != "" {
+		_ = g.Tokens.Renew(r.Context(), claims)
+	}
 	_ = conn.SendJSON(struct {
 		Type   string  `json:"type"`
 		OK     bool    `json:"ok"`

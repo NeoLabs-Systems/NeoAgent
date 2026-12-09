@@ -4741,6 +4741,7 @@ class ComputerDeviceEntry {
     required this.hostname,
     required this.online,
     required this.paused,
+    this.hasScreen = true,
     this.lastSeenAt,
     this.control,
   });
@@ -4758,6 +4759,7 @@ class ComputerDeviceEntry {
       hostname: json['hostname']?.toString().trim() ?? '',
       online: json['online'] == true || json['status']?.toString() == 'online',
       paused: json['paused'] == true,
+      hasScreen: _hasScreen(json['capabilities']),
       lastSeenAt: _parseOptionalTimestamp(json['lastSeenAt']?.toString()),
       control: controlRaw is Map
           ? Map<String, dynamic>.from(controlRaw)
@@ -4771,8 +4773,15 @@ class ComputerDeviceEntry {
   final String hostname;
   final bool online;
   final bool paused;
+
+  /// False for a machine added with `neoagent connect`: commands and files,
+  /// nothing to see or click.
+  final bool hasScreen;
   final DateTime? lastSeenAt;
   final Map<String, dynamic>? control;
+
+  static bool _hasScreen(Object? capabilities) =>
+      capabilities is! Map || capabilities['screen'] != false;
 
   String get target => 'local:$deviceId';
 

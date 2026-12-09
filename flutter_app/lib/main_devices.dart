@@ -211,6 +211,16 @@ class _DevicesPanelState extends State<DevicesPanel> {
             controller.computerDevices.isNotEmpty) ...<Widget>[
           const SizedBox(height: 8),
           _ConnectedDevicesCard(controller: controller),
+        ] else if (widget.showProviderPicker) ...<Widget>[
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => _openAddComputer(context, controller),
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: const Text('Add a computer'),
+            ),
+          ),
         ],
         if (local ||
             (_showLocalPermissions &&
@@ -1803,6 +1813,18 @@ class _DesktopFirstRunCard extends StatelessWidget {
   }
 }
 
+Future<void> _openAddComputer(
+  BuildContext context,
+  NeoAgentController controller,
+) {
+  return AddComputerSheet.show(
+    context,
+    start: controller.startComputerPairing,
+    status: controller.computerPairingStatus,
+    onConnected: controller.refreshComputerDevices,
+  );
+}
+
 class _ConnectedDevicesCard extends StatefulWidget {
   const _ConnectedDevicesCard({required this.controller});
 
@@ -1817,8 +1839,9 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
 
   NeoAgentController get controller => widget.controller;
 
-  IconData _platformIcon(String platform) {
-    final p = platform.toLowerCase();
+  IconData _deviceIcon(ComputerDeviceEntry device) {
+    if (!device.hasScreen) return Icons.terminal_rounded;
+    final p = device.platform.toLowerCase();
     if (p.contains('darwin') || p.contains('mac')) {
       return Icons.laptop_mac_outlined;
     }
@@ -1869,8 +1892,10 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text('Remove ${device.label}?'),
-        content: const Text(
-          'This disconnects the computer and revokes access until Companion Mode is re-enabled on that device.',
+        content: Text(
+          device.hasScreen
+              ? 'This disconnects the computer and revokes access until Companion Mode is re-enabled on that device.'
+              : 'This disconnects the computer and stops neoagent there. To add it again, use Add a computer for a new code.',
         ),
         actions: <Widget>[
           TextButton(
@@ -2076,7 +2101,7 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                                       ),
                                       const SizedBox(width: 8),
                                       Icon(
-                                        _platformIcon(d.platform),
+                                        _deviceIcon(d),
                                         size: 18,
                                         color: theme
                                             .colorScheme
@@ -2160,6 +2185,34 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                                                       ),
                                                     ),
                                                   ),
+                                                if (!d.hasScreen)
+                                                  Container(
+                                                    padding:
+                                                        const EdgeInsets.symmetric(
+                                                          horizontal: 6,
+                                                          vertical: 1,
+                                                        ),
+                                                    decoration: BoxDecoration(
+                                                      color: theme
+                                                          .colorScheme
+                                                          .surfaceContainerHighest,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            999,
+                                                          ),
+                                                    ),
+                                                    child: Text(
+                                                      'Commands & files',
+                                                      style: TextStyle(
+                                                        color: theme
+                                                            .colorScheme
+                                                            .onSurfaceVariant,
+                                                        fontSize: 10.5,
+                                                        fontWeight:
+                                                            FontWeight.w600,
+                                                      ),
+                                                    ),
+                                                  ),
                                               ],
                                             ),
                                             Text(
@@ -2226,6 +2279,12 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
                         ],
                       ),
                     ),
+                  ),
+                  const SizedBox(height: 4),
+                  TextButton.icon(
+                    onPressed: () => _openAddComputer(context, controller),
+                    icon: const Icon(Icons.add_rounded, size: 18),
+                    label: const Text('Add a computer'),
                   ),
                 ],
               ),

@@ -113,6 +113,7 @@ import 'src/web_app_update_monitor.dart';
 import 'src/webauthn_client.dart';
 
 import 'features/a2ui/a2ui_question.dart';
+import 'features/computer_devices/add_computer_sheet.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';
 import 'features/onboarding/onboarding_shell.dart';

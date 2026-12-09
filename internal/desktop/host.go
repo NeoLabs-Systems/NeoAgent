@@ -4,14 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"io/fs"
 	"os"
 	goruntime "runtime"
 	"strconv"
 	"sync"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/runtime/cli"
-	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
 )
 
@@ -104,8 +101,9 @@ type HostCompanion struct {
 }
 
 type hostRun struct {
-	t    *inProcess
-	conn *Connection
+	t       *inProcess
+	conn    *Connection
+	handler *CommandHandler
 }
 
 // DeviceID is the stable companion device ID for this host machine.
@@ -173,59 +171,16 @@ func (h *HostCompanion) start(ctx context.Context, userID int64) (*hostRun, erro
 			return nil, err
 		}
 	}
-	pinned, err := workspace.New(root, true)
+	handler, err := NewCommandHandler(root, key)
 	if err != nil {
 		return nil, err
 	}
-	executor, err := cli.NewExecutor()
-	if err != nil {
-		return nil, err
-	}
-	// A model can read anything a command can: commands get a fixed environment.
-	executor.BaseEnvironment = func() []string { return cli.WorkerEnv(os.Environ(), "") }
-	t := &inProcess{open: true}
-	t.handle = func(ctx context.Context, command string, p map[string]any) (any, error) {
-		switch command {
-		case CmdGetStatus:
-			return map[string]any{"paused": false, "capabilities": map[string]any{"files": true, "shell": true}}, nil
-		case CmdPing:
-			return map[string]any{}, nil
-		case CmdExecute:
-			cwd := jsTextOr(p["cwd"])
-			if cwd == "" || cwd == "__neoagent_workspace__" {
-				cwd = root
-			}
-			o := cli.Options{Cwd: cwd, TimeoutMs: number(p["timeout"])}
-			if s, ok := p["stdin_input"].(string); ok {
-				o.StdinInput = s
-			} else if s, ok := p["stdinInput"].(string); ok {
-				o.StdinInput = s
-			}
-			return executor.Execute(ctx, jsTextOr(p["command"]), o), nil
-		case CmdCancel:
-			pid, _ := strconv.Atoi(jsTextOr(p["commandId"]))
-			return executor.Kill(pid, "aborted"), nil
-		case CmdListFiles:
-			return pinned.ListDirectory(key, workspace.Options(p))
-		case CmdReadFile:
-			result, err := pinned.ReadFile(key, workspace.Options(p))
-			if errors.Is(err, fs.ErrNotExist) {
-				// The words a guest uses, so callers tell this apart the same way.
-				return nil, errors.New(guestproto.PathNotExists)
-			}
-			return result, err
-		case CmdWriteFile:
-			return pinned.WriteFile(key, workspace.Options(p))
-		case CmdSearchFiles:
-			return pinned.SearchFiles(key, workspace.Options(p))
-		}
-		return nil, unsupported(command)
-	}
+	t := &inProcess{open: true, handle: handler.Handle}
 	hostname, _ := os.Hostname()
 	deviceID := h.DeviceID()
 	conn, _, err := h.Registry.Register(ctx, userID, "", t, Hello{
 		DeviceID: deviceID, Label: "NeoAgent CLI", Hostname: hostname, Platform: goruntime.GOOS,
-		Capabilities: map[string]any{"files": true, "shell": true, "screen": false},
+		Capabilities: CLICapabilities(),
 	})
 	if err != nil {
 		return nil, err
@@ -233,13 +188,14 @@ func (h *HostCompanion) start(ctx context.Context, userID int64) (*hostRun, erro
 	t.mu.Lock()
 	t.conn = conn
 	t.mu.Unlock()
-	return &hostRun{t: t, conn: conn}, nil
+	return &hostRun{t: t, conn: conn, handler: handler}, nil
 }
 
 func (r *hostRun) stop() {
 	r.conn.Close("command-line run finished")
 	r.t.Close("")
 	r.t.pending.Wait()
+	r.handler.Close("host stopped")
 }
 
 // Shutdown unregisters every host companion.

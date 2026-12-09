@@ -34,6 +34,8 @@ func (a *App) commands() []cli.Command {
 		{Name: "exec", Usage: `exec [--model M] [--agent A] [--cwd DIR] "<task>"`, Summary: "Run one task without the app", Run: a.cmdExec},
 		{Name: "migrate", Usage: "migrate [--yes]", Summary: "Bring over an OpenClaw or Hermes Agent setup", Run: a.cmdMigrate},
 		{Name: "rebuild-web", Usage: "rebuild-web", Summary: "Rebuild the browser app from flutter_app (developers)", Run: a.cmdRebuildWeb},
+		{Name: "connect", Usage: "connect <server> <code> [--workspace DIR] [--label NAME] [--no-service] | connect status", Summary: "Make this machine a device of a NeoAgent server", Run: a.cmdConnect},
+		{Name: "disconnect", Usage: "disconnect", Summary: "Stop being a device of that server", Run: a.cmdDisconnect},
 		{Name: "uninstall", Usage: "uninstall", Summary: "Stop starting with this computer (data stays)", Run: a.cmdUninstall},
 		{Name: "serve", Usage: "serve", Summary: "Run the server in the foreground"},
 		{Name: "healthcheck", Usage: "healthcheck", Summary: "Exit 0 when the server answers (containers)"},

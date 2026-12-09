@@ -1419,6 +1419,25 @@ class BackendClient {
     );
   }
 
+  /// A one-time code another machine uses with `neoagent connect`.
+  Future<Map<String, dynamic>> startComputerPairing(String baseUrl) {
+    return postMap(
+      baseUrl,
+      '/api/computer/devices/pairing',
+      const <String, dynamic>{},
+    );
+  }
+
+  Future<Map<String, dynamic>> computerPairingStatus(
+    String baseUrl,
+    String code,
+  ) {
+    return getMap(
+      baseUrl,
+      '/api/computer/devices/pairing/${Uri.encodeComponent(code)}',
+    );
+  }
+
   Future<Map<String, dynamic>> pauseAgentRun(String baseUrl, String runId) {
     return _postEmpty(
       baseUrl,

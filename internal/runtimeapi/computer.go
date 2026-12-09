@@ -65,6 +65,8 @@ type ComputerConfig struct {
 	// Devices and Artifacts receive command output uploaded by desktop companions.
 	Devices   *desktop.Registry
 	Artifacts runtime.ArtifactStore
+	// Pairing adds command-line machines with a one-time code.
+	Pairing PairingConfig
 }
 
 // ComputerAPI serves /api/computer/*.
@@ -93,6 +95,7 @@ func (c *ComputerAPI) Routes(mux *http.ServeMux) {
 	route("PATCH /api/computer/devices/{id}", c.renameDevice)
 	route("POST /api/computer/devices/{id}/pause", c.pauseDevice)
 	route("DELETE /api/computer/devices/{id}", c.revokeDevice)
+	c.pairingRoutes(mux)
 	route("GET /api/computer/provider", c.getProvider)
 	route("PUT /api/computer/provider", c.putProvider)
 	route("POST /api/computer/start", c.start)
@@ -361,16 +364,9 @@ func (c *ComputerAPI) pauseDevice(r *http.Request, user int64, _ *sessionx.Sessi
 }
 
 func (c *ComputerAPI) revokeDevice(r *http.Request, user int64, _ *sessionx.Session) (any, error) {
-	if c.cfg.Devices == nil {
-		return nil, &httpError{503, "Local computer control is unavailable on this server.", "LOCAL_COMPUTER_UNAVAILABLE"}
-	}
 	id := strings.TrimSpace(r.PathValue("id"))
-	if err := c.cfg.Devices.Revoke(r.Context(), user, id); err != nil {
+	if err := c.removeDevice(r.Context(), user, id); err != nil {
 		return nil, err
-	}
-	if c.cfg.Manager != nil {
-		c.cfg.Manager.ReleaseControl(key(user), "", runtime.ProviderLocal+":"+id)
-		c.cfg.Manager.ClearDefaultIfDevice(r.Context(), key(user), id)
 	}
 	return map[string]any{"revoked": true, "deviceId": id}, nil
 }

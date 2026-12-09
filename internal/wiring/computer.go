@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"log/slog"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neolabs-go/pairing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
@@ -87,15 +89,37 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 	}
 	home, _ := os.UserHomeDir()
 	late := &lateTeach{}
+	tokens := &desktop.Tokens{Store: d.Store}
+	pairingCfg := runtimeapi.PairingConfig{
+		Store:      &pairing.Store{DB: d.DB, Scheme: "neoagent", Purpose: "computer"},
+		Tokens:     tokens,
+		BaseURL:    func(r *http.Request) string { return serverURL(d, r) },
+		TrustProxy: d.Cfg.TrustProxy,
+	}
+	gateway := desktop.NewGateway(devices, nil)
+	gateway.Tokens = tokens
 	return &computer{
 		Manager:   mgr,
 		Artifacts: store,
 		Teach:     late,
-		API:       runtimeapi.NewComputer(runtimeapi.ComputerConfig{Manager: mgr, Home: home, AppDir: d.Cfg.AppDir, Teach: late, Runs: runs, Devices: devices, Artifacts: art}),
+		API:       runtimeapi.NewComputer(runtimeapi.ComputerConfig{Manager: mgr, Home: home, AppDir: d.Cfg.AppDir, Teach: late, Runs: runs, Devices: devices, Artifacts: art, Pairing: pairingCfg}),
 		System:    &runtimeapi.SystemAPI{Manager: mgr, Getenv: os.Getenv},
 		Devices:   devices,
-		Gateway:   desktop.NewGateway(devices, nil),
+		Gateway:   gateway,
 	}
+}
+
+// serverURL is where a device reaches this server: the public URL when one is
+// set, else the address the request came in on.
+func serverURL(d Deps, r *http.Request) string {
+	if d.Cfg.PublicURL != "" {
+		return strings.TrimRight(d.Cfg.PublicURL, "/")
+	}
+	scheme := "http"
+	if r.TLS != nil || (d.Sessions != nil && d.Sessions.IsSecureRequest(r)) {
+		scheme = "https"
+	}
+	return scheme + "://" + r.Host
 }
 
 // streamFrames relays desktop companion frames to the realtime stream hub.

@@ -4,6 +4,10 @@ github.com/DATA-DOG/go-sqlmock v1.5.2 h1:OcvFkGmslmlZibjAjaHm3L//6LiuBgolP7Oputl
 github.com/DATA-DOG/go-sqlmock v1.5.2/go.mod h1:88MAG/4G7SMwSE3CeA0ZKzrT5CiOU3OJ+JlNzwDqpNU=
 github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261208212824-10a5d3ffbb25 h1:Xd9t+zPdtOE+1y+3CUF/JwHulYPaHJMsL8H4o0sZysU=
 github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261208212824-10a5d3ffbb25/go.mod h1:zLUo6rSOvkCF6/QPkW/++xqtwsSqhZkTRqUKxbC7/54=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261209160037-e53f5fc2b550 h1:/mOpJfoOQjDZGLU1Waavy0aVNigMvFrb421RW+d8fM8=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261209160037-e53f5fc2b550/go.mod h1:zLUo6rSOvkCF6/QPkW/++xqtwsSqhZkTRqUKxbC7/54=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261209160852-32dd7b04fc09 h1:+2WwnBpwmscFfW4Yu/w2dLfsvz0zytjqcBZbHhADFPI=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261209160852-32dd7b04fc09/go.mod h1:zLUo6rSOvkCF6/QPkW/++xqtwsSqhZkTRqUKxbC7/54=
 github.com/agnivade/levenshtein v1.2.1 h1:EHBY3UOn1gwdy/VbFwgo4cxecRznFk7fKWN1KOX7eoM=
 github.com/agnivade/levenshtein v1.2.1/go.mod h1:QVVI16kDrtSuwcpd0p1+xMC6Z/VfhtCyDIjcwga4/DU=
 github.com/andreyvit/diff v0.0.0-20170406064948-c7f18ee00883 h1:bvNMNQO63//z+xNgfBlViaCIJKLlCJ6/fmUseuG0wVQ=

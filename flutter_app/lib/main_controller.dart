@@ -3881,6 +3881,12 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  Future<Map<String, dynamic>> startComputerPairing() =>
+      _backendClient.startComputerPairing(backendUrl);
+
+  Future<Map<String, dynamic>> computerPairingStatus(String code) =>
+      _backendClient.computerPairingStatus(backendUrl, code);
+
   Future<void> revokeComputerDevice(String deviceId) async {
     if (deviceId.trim().isEmpty || _busyComputerDeviceIds.contains(deviceId)) {
       return;
