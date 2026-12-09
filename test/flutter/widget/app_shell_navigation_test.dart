@@ -72,7 +72,7 @@ void main() {
 
     // Every section in Automation stays reachable from the chip row; the row
     // scrolls when the group is long, so later chips need a drag first.
-    expect(find.text('Tasks'), findsWidgets);
+    expect(find.text('Routines'), findsWidgets);
     await tester.dragUntilVisible(
       find.text('Memory'),
       find.byKey(const ValueKey<String>('mobile-section-chips')),
