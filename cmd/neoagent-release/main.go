@@ -35,7 +35,8 @@ const usage = `usage: neoagent-release <command> [flags]
                 [--computer-runtime DIR] [--license FILE] [--platform P] [--architecture A]
   runtime-archive --input DIR --output FILE zip a staged runtime
   runtime-metadata --asset FILE --output FILE --platform P --architecture A
-  runtime-manifest --input DIR --output FILE --version V      (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
+  runtime-manifest --input DIR --output FILE --version V [--skip-platform P]
+                                                              (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
   verify-manifest --manifest FILE --signature FILE           (NEOAGENT_RUNTIME_SIGNING_PUBLIC_KEY optional)
   release-manifest --input DIR --output FILE --version V      (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
   release-download --tag TAG [--repo OWNER/NAME] [--dry-run]
@@ -103,8 +104,9 @@ func run(ctx context.Context, args []string) error {
 	signature := fs.String("signature", "", "")
 	tag := fs.String("tag", "", "")
 	repo := fs.String("repo", "", "")
-	var guests multi
+	var guests, skipPlatforms multi
 	fs.Var(&guests, "guest", "")
+	fs.Var(&skipPlatforms, "skip-platform", "")
 	if err := fs.Parse(args[1:]); err != nil {
 		return err
 	}
@@ -163,7 +165,7 @@ func run(ctx context.Context, args []string) error {
 		if err := required(fs, "input", "output", "version"); err != nil {
 			return err
 		}
-		return release.WriteRuntimeManifest(*input, *output, *version, privateKey)
+		return release.WriteRuntimeManifest(*input, *output, *version, privateKey, skipPlatforms...)
 	case "verify-manifest":
 		if err := required(fs, "manifest", "signature"); err != nil {
 			return err

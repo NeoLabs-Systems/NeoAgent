@@ -116,6 +116,11 @@ func TestStageRuntimeAndMetadata(t *testing.T) {
 	if err == nil || !strings.Contains(err.Error(), "macos-arm64") {
 		t.Fatal("partial release accepted:", err)
 	}
+	// Leaving out a platform on purpose covers only that platform.
+	err = WriteRuntimeManifest(dist, manifest, "1.2.3", "", "macos")
+	if err == nil || strings.Contains(err.Error(), "macos") || !strings.Contains(err.Error(), "windows-x64") {
+		t.Fatal("skip:", err)
+	}
 	for platform, architectures := range setupcontract.C.RuntimeTargets {
 		for _, architecture := range architectures {
 			name := RuntimeMetadataPrefix + platform + "-" + architecture + ".json"

@@ -10,6 +10,19 @@ on:
     secrets:
       NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY:
         required: true
+  # By hand, for a release whose builds partly failed: the manifests are made
+  # from what is already attached to it.
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag whose attached assets to publish manifests for
+        required: true
+        type: string
+      skip_platforms:
+        description: Platforms knowingly left out, comma-separated (e.g. macos); their computers cannot update until the next complete release
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -18,16 +31,30 @@ jobs:
   publish-release-assets:
     name: Attach Installers to Release
     runs-on: ubuntu-latest
+    env:
+      # Started by hand rather than called from a release run. A called
+      # workflow's workflow_ref names its caller, so this is true only here.
+      FROM_RELEASE: ${{ contains(github.workflow_ref, '/_publish-release-assets.yml@') }}
     steps:
       - name: Checkout release tooling
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.release_tag }}
+          # By hand, the tooling of the branch it was started on, which may
+          # postdate the release.
+          ref: ${{ env.FROM_RELEASE == 'true' && github.sha || inputs.release_tag }}
+
+      - name: Download assets already on the release
+        if: env.FROM_RELEASE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir dist
 
       - name: Set up Go
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
 
       - name: Download Windows artifact
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -36,6 +63,7 @@ jobs:
         continue-on-error: true
 
       - name: Download macOS artifact
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -44,6 +72,7 @@ jobs:
         continue-on-error: true
 
       - name: Download Linux artifact
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -52,6 +81,7 @@ jobs:
         continue-on-error: true
 
       - name: Download Windows runtime
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -59,6 +89,7 @@ jobs:
           merge-multiple: true
 
       - name: Download macOS runtime
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -66,6 +97,7 @@ jobs:
           merge-multiple: true
 
       - name: Download Linux runtime
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -73,6 +105,7 @@ jobs:
           merge-multiple: true
 
       - name: Download Android artifact
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -81,6 +114,7 @@ jobs:
         continue-on-error: true
 
       - name: Download firmware artifact
+        if: env.FROM_RELEASE != 'true'
         uses: actions/download-artifact@v4.2.0
         with:
           path: dist
@@ -100,12 +134,17 @@ jobs:
         env:
           NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY: ${{ secrets.NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY }}
           RELEASE_TAG: ${{ inputs.release_tag }}
+          SKIP_PLATFORMS: ${{ inputs.skip_platforms }}
         run: |
           VERSION="${RELEASE_TAG#v}"
+          skip=()
+          for platform in ${SKIP_PLATFORMS//,/ }; do
+            skip+=(--skip-platform "$platform")
+          done
           go run ./cmd/neoagent-release runtime-manifest \
             --input dist \
             --output "dist/neoagent-runtime-manifest-$VERSION.json" \
-            --version "$VERSION"
+            --version "$VERSION" "${skip[@]}"
           # Verifies against the public key built into the app, so a mismatched
           # signing key fails here instead of on users' machines.
           go run ./cmd/neoagent-release verify-manifest \
