@@ -285,7 +285,6 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
         controller.user?['username']?.toString() ?? appStrings.account;
     final rawEmail = controller.user?['email']?.toString().trim() ?? '';
     final hasLinkedEmail = rawEmail.isNotEmpty;
-    final currentEmail = hasLinkedEmail ? rawEmail : appStrings.noEmailLinked;
     final hasPassword = controller.user?['hasPassword'] == true;
     final twoFactor = controller.accountTwoFactor['enabled'] == true;
     return Column(
@@ -344,19 +343,17 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                       color: _textPrimary,
                     ),
                   ),
-                  const SizedBox(height: 4),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: NeoSensitiveBlur(
-                      enabled: hasLinkedEmail,
-                      child: Text(
-                        appStrings.currentEmailArg1(currentEmail),
-                        style: TextStyle(fontSize: 13, color: _textSecondary),
-                      ),
+                  // The address shows once, in its field: blurred inside a
+                  // sharp outline until hovered, tapped or edited.
+                  if (!hasLinkedEmail) ...<Widget>[
+                    const SizedBox(height: 4),
+                    Text(
+                      appStrings.noEmailLinked,
+                      style: TextStyle(fontSize: 13, color: _textSecondary),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: 14),
-                  NeoSensitiveBlur(
+                  NeoSensitiveBlur.field(
                     enabled:
                         hasLinkedEmail ||
                         _emailController.text.trim().isNotEmpty,
