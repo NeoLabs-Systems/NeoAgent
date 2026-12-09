@@ -14,7 +14,7 @@ export APP_ENV=NEOAGENT
 export APP_DATA=data/neoagent.db
 export APP_TARGETS="macos-x64 macos-arm64 linux-x64"
 
-SHARED="https://raw.githubusercontent.com/NeoLabs-Systems/neolabs-go/851626c3fb469a8bca9cee8aaa0e05aa30777df9/scripts/install-cli.sh"
+SHARED="https://raw.githubusercontent.com/NeoLabs-Systems/neolabs-go/ec194ed2208eb4120661c87c51584f006a0f5c85/scripts/install-cli.sh"
 if ! INSTALLER="$(curl -fsSL "$SHARED")" || [[ -z "$INSTALLER" ]]; then
   echo "Could not download the installer. Check the network and try again." >&2
   exit 1
