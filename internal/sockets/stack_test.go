@@ -179,6 +179,18 @@ func (f *fakeBackend) StoreWebReply(userID int64, agentID, conversationID string
 	return nil
 }
 
+// Surfaces
+func (f *fakeBackend) AnswerSurface(_ context.Context, userID int64, message any, _ map[string]any) (string, map[string]any, error) {
+	if message == nil {
+		return "", nil, errors.New("no renderer message")
+	}
+	f.record("answer surface user=%d", userID)
+	return "answered", map[string]any{"a2ui": map[string]any{"surfaceId": "s1"}}, nil
+}
+func (f *fakeBackend) PassOverSurfaces(_ context.Context, userID int64, agentID, conversationID string) {
+	f.record("pass over surfaces user=%d agent=%s conv=%s", userID, agentID, conversationID)
+}
+
 // Messaging
 func (f *fakeBackend) Connect(_ context.Context, userID int64, platform string, config map[string]any, agentID string) (any, error) {
 	f.record("connect %s agent=%s config=%v", platform, agentID, config)
@@ -317,7 +329,7 @@ func (f *fakeBackend) Search(_ context.Context, query string, userID int64, agen
 func (f *fakeBackend) services() Services {
 	return Services{
 		Access: f, Agents: f, Engine: f, Commands: f, Conversations: f, Chat: f, RunEvents: f,
-		Messaging: f, Voice: f, Calls: f, Approvals: f, MCP: f, Integrations: f, Memory: f,
+		Messaging: f, Voice: f, Calls: f, Approvals: f, MCP: f, Integrations: f, Memory: f, Surfaces: f,
 	}
 }
 

@@ -73,6 +73,26 @@ func TestAgentRunStoresMessageRunsEngineAndStoresReply(t *testing.T) {
 	}
 }
 
+// TestAgentRunAnswersSurfacesOnlyWhenAsked: a plain message passes over the
+// open surfaces and runs; only a run carrying an a2ui answer is one.
+func TestAgentRunAnswersSurfacesOnlyWhenAsked(t *testing.T) {
+	st := newStack(t)
+	st.fake.own("c-owned")
+	c := st.connect(1)
+	c.emit("agent:run", map[string]any{"task": "hello", "options": map[string]any{"conversationId": "c-owned"}})
+	st.fake.waitFor(t, "store user=1")
+	calls := strings.Join(st.fake.seen(), "\n")
+	if !strings.Contains(calls, "pass over surfaces user=1") || strings.Contains(calls, "answer surface") {
+		t.Fatalf("plain message: %s", calls)
+	}
+
+	c.emit("agent:run", map[string]any{"task": "Yes", "options": map[string]any{
+		"conversationId": "c-owned",
+		"a2ui":           map[string]any{"message": map[string]any{"version": "1.0"}, "dataModel": map[string]any{}},
+	}})
+	st.fake.waitFor(t, "answer surface user=1")
+}
+
 func TestAgentRunUsesTheDefaultConversation(t *testing.T) {
 	st := newStack(t)
 	c := st.connect(1)

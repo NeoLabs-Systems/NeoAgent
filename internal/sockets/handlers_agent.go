@@ -109,8 +109,9 @@ func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agen
 	if svc == nil {
 		return task, nil, nil
 	}
+	// asObject never returns nil, so a missing answer is an empty one.
 	answer := asObject(options["a2ui"])
-	if answer == nil {
+	if len(answer) == 0 {
 		if conversationID == "" {
 			conversationID, _ = c.srv.cfg.Services.Conversations.DefaultWebID(c.userID, agentID)
 		}
