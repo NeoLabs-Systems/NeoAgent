@@ -91,11 +91,29 @@ func call(ctx context.Context, method, address, token string, body any, out any)
 	}
 	res, err := httpClient.Do(req)
 	if err != nil {
-		return 0, fmt.Errorf("Could not reach %s: %w", address, err)
+		return 0, fmt.Errorf("Could not reach %s (%s).", serverOf(address), cause(err))
 	}
 	defer res.Body.Close()
 	_ = json.NewDecoder(res.Body).Decode(out)
 	return res.StatusCode, nil
+}
+
+// serverOf trims an API address back to the server the user typed.
+func serverOf(address string) string {
+	if u, err := url.Parse(address); err == nil {
+		return u.Scheme + "://" + u.Host
+	}
+	return address
+}
+
+// cause is the last, most specific part of a network error, such as
+// "connection refused" or "no such host".
+func cause(err error) string {
+	msg := err.Error()
+	if i := strings.LastIndex(msg, ": "); i >= 0 {
+		return msg[i+2:]
+	}
+	return msg
 }
 
 func orStatus(message string, status int) string {

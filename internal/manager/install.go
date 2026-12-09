@@ -34,9 +34,12 @@ func (a *App) cmdInstall(ctx context.Context, args []string) error {
 	a.printSetupProgress(0)
 	a.UI.Title("Welcome to "+appName, "Let's get it running on this computer. It takes a few minutes.")
 	a.UI.Blank()
-	profile, err := a.resolveProfile(o)
+	profile, err := a.installProfile(o)
 	if err != nil {
 		return err
+	}
+	if profile == profileDevice {
+		return a.connectGuided(ctx)
 	}
 	a.Events.Profile = profile
 	if err := a.install(ctx, profile, o); err != nil {

@@ -333,7 +333,16 @@ func (a *App) runSetupProfile(ctx context.Context, profile string, o SetupOption
 	return a.Port(), nil
 }
 
-func (a *App) resolveProfile(o SetupOptions) (string, error) {
+// profileDevice is the installer's third answer: no server here, this machine
+// only joins one elsewhere as a computer.
+const profileDevice = "device"
+
+func (a *App) resolveProfile(o SetupOptions) (string, error) { return a.pickProfile(o, false) }
+
+// installProfile also offers to only connect this machine to a server.
+func (a *App) installProfile(o SetupOptions) (string, error) { return a.pickProfile(o, true) }
+
+func (a *App) pickProfile(o SetupOptions, offerDevice bool) (string, error) {
 	if o.Resume {
 		s := a.readState()
 		if s == nil {
@@ -347,10 +356,14 @@ func (a *App) resolveProfile(o SetupOptions) (string, error) {
 	if o.JSON || o.NonInteractive || !a.UI.Interactive() {
 		return "quick", nil
 	}
-	return a.UI.Select("How would you like to set up?", []cli.Choice{
+	choices := []cli.Choice{
 		{Value: "quick", Label: "Quickstart", Hint: "Safe defaults, ready in a few minutes (recommended)"},
 		{Value: "full", Label: "Full setup", Hint: "Address, AI, integrations and voice, one by one"},
-	})
+	}
+	if offerDevice {
+		choices = append(choices, cli.Choice{Value: profileDevice, Label: "Just connect this machine", Hint: "Client for your NeoAgent server elsewhere"})
+	}
+	return a.UI.Select("How would you like to set up?", choices)
 }
 
 func (a *App) applyChannelFlag(o SetupOptions) error {

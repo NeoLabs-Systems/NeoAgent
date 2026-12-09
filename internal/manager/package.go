@@ -171,8 +171,12 @@ func (a *App) bootstrapInstall(ctx context.Context, args []string, o SetupOption
 	profile := o.Profile
 	if profile == "" && !o.Resume {
 		var err error
-		if profile, err = a.resolveProfile(o); err != nil {
+		if profile, err = a.installProfile(o); err != nil {
 			return err
+		}
+		// Only joining a server elsewhere: no runtime to download.
+		if profile == profileDevice {
+			return a.connectGuided(ctx)
 		}
 	}
 	profile = normalizeProfile(profile)
