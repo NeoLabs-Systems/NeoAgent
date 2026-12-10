@@ -65,6 +65,12 @@ jobs:
       - name: Set up Go
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
 
+      # flutter-action unpacks the SDK with unzip, which some windows-latest
+      # images no longer ship in Git Bash.
+      - name: Ensure unzip
+        shell: bash
+        run: command -v unzip >/dev/null || choco install unzip -y --no-progress
+
       - name: Set up Flutter
         id: flutter
         uses: subosito/flutter-action@v2
