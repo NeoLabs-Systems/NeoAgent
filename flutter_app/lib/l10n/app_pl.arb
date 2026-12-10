@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Wymagany jest adres URL http lub https.",
   "andAnalyticsTeamLinksLiveOn": "i analityka. Linki do zespołu znajdują się na stronie zespołu.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Instalacja pakietu APK na Androida jest niedostępna na tej platformie.",
   "androidApp": "Aplikacja na Androida",
   "androidControl": "Sterowanie Androidem",
   "androidCouldNotStart": "Nie można uruchomić Androida",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Klucze API i punkty końcowe dla dostawców sztucznej inteligencji, wyszukiwania i usług głosowych. Oni ",
   "apiRequest": "Żądanie API",
   "apiYourOwnServerASelf": "API – Twój własny serwer, model hostowany samodzielnie lub inny ",
-  "apkDownloadFailedWithHttpArg1": "Pobieranie pliku APK nie powiodło się przy użyciu protokołu HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Nazwa aplikacji jest wymagana.",
   "appUpdates": "Aktualizacje aplikacji",
   "appUpdatesAreNotConfiguredFor": "Aktualizacje aplikacji nie są skonfigurowane dla tej kompilacji.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Identyfikator czatu",
   "chatMode": "Tryb czatu",
   "chatModel": "Model czatu",
-  "checkAutomaticallyOnLaunch": "Sprawdź automatycznie po uruchomieniu",
   "checkForMessagesEveryMs": "Sprawdzaj wiadomości co (ms)",
   "checkForNewMessagesAutomatically": "Automatycznie sprawdzaj dostępność nowych wiadomości",
   "checkNow": "Sprawdź teraz",
   "checkYourEmailToConfirmYour": "Przed zalogowaniem sprawdź swoją pocztę e-mail, aby potwierdzić swoje konto NeoAgent.",
-  "checkedArg1": "Sprawdzone {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Wybierz kategorię lub przeszukaj wszystkie ustawienia.",
   "chooseAPerson": "Wybierz osobę",
   "chooseAProjectFolder": "Wybierz folder projektu",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Nie można otworzyć strony z łączem do dostawcy.",
   "couldNotOpenTheProviderSign": "Nie można otworzyć strony logowania dostawcy.",
-  "couldNotOpenTheReleaseAsset": "Nie można otworzyć zasobu wersji.",
   "couldNotOpenTrelloInYour": "Nie można otworzyć Trello w przeglądarce.",
   "couldNotOpenWorkspaceFileDownload": "Nie można otworzyć pobierania pliku obszaru roboczego.",
   "couldNotReadTheAndroidApp": "Nie można odczytać pakietu aplikacji na Androida.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Nazwa wyświetlana została zapisana.",
   "doNotIncludeYourUsernameOr": "Nie podawaj swojej nazwy użytkownika ani adresu e-mail.",
   "done": "Gotowe",
-  "downloadArg1": "Pobierz {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Pobierz aktualizację",
   "downloadingTheNeoagentBackend": "Pobieranie backendu NeoAgent",
   "draft": "Wersja robocza",
   "dragIsNotSupportedOnThis": "przeciąganie nie jest obsługiwane na tej platformie.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Zapisz na następny raz",
   "resumeTask": "Wznów zadanie",
   "keepTheVaultAvailable": "Zachowaj dostępność skarbca",
-  "keepThisLauncherUpToDate": "Aktualizuj ten program uruchamiający.",
   "keepThisPanelOpenUntilThe": "Pozostaw ten panel otwarty, dopóki platforma nie potwierdzi połączenia.",
   "keepThisSessionSComputerVisible": "Utrzymuj widoczność komputera tej sesji",
   "keepTrackOfYourAiUsage": "Śledź wykorzystanie sztucznej inteligencji. Limity są egzekwowane, aby zapewnić uczciwe korzystanie z całej platformy.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Informacje debugowania NeoAgent",
   "neoagentDesktopInstaller": "Instalator NeoAgent na komputer stacjonarny",
-  "neoagentFlutterUpdater": "Aktualizacja Flutter NeoAgent",
   "neoagentIsInstalledAndRunning": "NeoAgent jest zainstalowany i uruchomiony.",
   "neoagentIsNotInstalledOnThis": "NeoAgent nie jest zainstalowany na tym komputerze.",
   "neoagentIsReady": "NeoAgent jest gotowy",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Nie znaleziono aktywnych sesji.",
   "noAgentsYet": "Nie ma jeszcze agentów",
   "noAiProviderIsConfiguredSo": "Nie skonfigurowano żadnego dostawcy AI, więc korzystaj z czatu i wiadomości ",
-  "noArg1ReleaseAssetMatchedThis": "Żadna wersja {arg1} nie pasowała do tej platformy.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(bez argumentów)",
   "noAuth": "Brak autoryzacji",
   "noBindingsYet": "Nie ma jeszcze żadnych wiązań.",
@@ -5368,7 +5316,6 @@
   "unknownError": "nieznany błąd",
   "unknownLocalComputerPermission": "Nieznane uprawnienia komputera lokalnego.",
   "unknownLocation": "Nieznana lokalizacja",
-  "unknownPublishTime": "Nieznany czas publikacji",
   "unknownSize": "Nieznany rozmiar",
   "unlink": "Odłącz",
   "unreadOnly": "Tylko nieprzeczytane",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Nietypowe alerty dotyczące logowania",
-  "updateArg1": "Zaktualizuj {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Zaktualizuj wpisy pamięci rdzeniowej z importu.",
   "updateNow": "Zaktualizuj teraz",
-  "updateReady": "Aktualizacja gotowa",
   "updateSetup": "Aktualizuj konfigurację",
   "updateTheAccessListToAllow": "Zaktualizuj listę dostępu, aby umożliwić odpowiedzi.",
   "updateTheServer2": "Zaktualizuj serwer",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Zweryfikowano wynik",
   "verifyingTheDownloadedRuntime": "Weryfikacja pobranego środowiska wykonawczego",
   "versionAndUptime": "Wersja i czas pracy",
-  "versionArg1": "Wersja {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Wersja {arg1} jest zainstalowana, ale {arg2} nadal działa.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Ten komputer jest połączony z Twoim agentem",
   "devicesFirstRunDetail": "Twój agent może tu na Twoją prośbę uruchamiać polecenia, czytać pliki i sterować aplikacjami w ramach przyznanych uprawnień. Sterowanie przez agenta możesz w każdej chwili wstrzymać z paska menu lub z listy urządzeń poniżej.",
   "devicesReviewPermissions": "Sprawdź uprawnienia",
-  "devicesGotIt": "Rozumiem"
+  "devicesGotIt": "Rozumiem",
+  "appUpdateAvailable": "Dostępny jest NeoAgent {version}.",
+  "appUpdateInstall": "Aktualizuj teraz",
+  "appUpdateDownloading": "Pobieranie aktualizacji…",
+  "appUpdateVerifying": "Sprawdzanie pobranego pliku…",
+  "appUpdateInstalling": "Instalowanie aktualizacji…",
+  "appUpdateUpToDate": "NeoAgent jest aktualny.",
+  "appUpdateNotSigned": "To wydanie nie ma podpisanego manifestu, więc nie można go zainstalować stąd.",
+  "appUpdateVerificationFailed": "Pobrany plik nie zgadzał się z podpisanym wydaniem i został odrzucony.",
+  "appUpdateDownloadFailed": "Nie udało się pobrać aktualizacji (HTTP {status}).",
+  "appUpdateInstallFailed": "Nie udało się zainstalować aktualizacji: {detail}",
+  "appUpdateCheckAutomatically": "Automatycznie sprawdzaj aktualizacje"
 }

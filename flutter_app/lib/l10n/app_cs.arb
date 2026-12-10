@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Je vyžadována adresa URL http nebo https.",
   "andAnalyticsTeamLinksLiveOn": "a analytika. Odkazy na tým jsou dostupné na stránce Tým.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Instalace Android APK není na této platformě k dispozici.",
   "androidApp": "aplikace pro Android",
   "androidControl": "Ovládání Android",
   "androidCouldNotStart": "Android nelze spustit",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Klíče API a koncové body pro AI, vyhledávání a hlasové poskytovatele. Oni ",
   "apiRequest": "Žádost API",
   "apiYourOwnServerASelf": "API – váš vlastní server, model s vlastním hostitelem nebo jiný ",
-  "apkDownloadFailedWithHttpArg1": "Stažení souboru APK se nezdařilo s HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Název aplikace je povinný.",
   "appUpdates": "Aktualizace aplikací",
   "appUpdatesAreNotConfiguredFor": "Aktualizace aplikací nejsou pro toto sestavení nakonfigurovány.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID chatu",
   "chatMode": "Režim chatu",
   "chatModel": "Model chatu",
-  "checkAutomaticallyOnLaunch": "Kontrola automaticky při spuštění",
   "checkForMessagesEveryMs": "Kontrolovat zprávy každých (ms)",
   "checkForNewMessagesAutomatically": "Automaticky kontrolovat nové zprávy",
   "checkNow": "Zkontrolujte nyní",
   "checkYourEmailToConfirmYour": "Před přihlášením zkontrolujte svůj e-mail a potvrďte svůj účet NeoAgent.",
-  "checkedArg1": "Zkontrolováno {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Vyberte kategorii nebo hledejte ve všech nastaveních.",
   "chooseAPerson": "Vyberte osobu",
   "chooseAProjectFolder": "Vyberte složku projektu",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Stránku propojení poskytovatele nelze otevřít.",
   "couldNotOpenTheProviderSign": "Přihlašovací stránku poskytovatele nelze otevřít.",
-  "couldNotOpenTheReleaseAsset": "Dílo vydání se nepodařilo otevřít.",
   "couldNotOpenTrelloInYour": "Nelze otevřít Trello ve vašem prohlížeči.",
   "couldNotOpenWorkspaceFileDownload": "Nelze otevřít stahování souboru pracovního prostoru.",
   "couldNotReadTheAndroidApp": "Balíček aplikace pro Android nelze přečíst.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Zobrazovaný název uložen.",
   "doNotIncludeYourUsernameOr": "Neuvádějte své uživatelské jméno ani e-mail.",
   "done": "Hotovo",
-  "downloadArg1": "Stáhněte si {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Stáhnout aktualizaci",
   "downloadingTheNeoagentBackend": "Stažení backendu NeoAgent",
   "draft": "Koncept",
   "dragIsNotSupportedOnThis": "přetahování není na této platformě podporováno.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Uložit pro příště",
   "resumeTask": "Pokračovat v úkolu",
   "keepTheVaultAvailable": "Nechte k dispozici trezor",
-  "keepThisLauncherUpToDate": "Udržujte tento spouštěč aktuální.",
   "keepThisPanelOpenUntilThe": "Nechte tento panel otevřený, dokud platforma nepotvrdí připojení.",
   "keepThisSessionSComputerVisible": "Udržujte počítač této relace viditelný",
   "keepTrackOfYourAiUsage": "Sledujte své využití AI. Limity jsou uplatňovány, aby bylo zajištěno spravedlivé používání napříč platformou.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Informace o ladění NeoAgent",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent je nainstalován a spuštěn.",
   "neoagentIsNotInstalledOnThis": "NeoAgent není na tomto počítači nainstalován.",
   "neoagentIsReady": "NeoAgent je připraven",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Nebyly nalezeny žádné aktivní relace.",
   "noAgentsYet": "Zatím žádní agenti",
   "noAiProviderIsConfiguredSo": "Není nakonfigurován žádný poskytovatel AI, takže chat a zprávy ",
-  "noArg1ReleaseAssetMatchedThis": "Této platformě neodpovídá žádný zdroj vydání {arg1}.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(žádné argumenty)",
   "noAuth": "Žádné ověření",
   "noBindingsYet": "Zatím bez vázání.",
@@ -5368,7 +5316,6 @@
   "unknownError": "neznámá chyba",
   "unknownLocalComputerPermission": "Neznámé oprávnění místního počítače.",
   "unknownLocation": "Neznámá poloha",
-  "unknownPublishTime": "Neznámý čas zveřejnění",
   "unknownSize": "Neznámá velikost",
   "unlink": "Odpojit",
   "unreadOnly": "Pouze nepřečtené",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Neobvyklá upozornění na přihlášení",
-  "updateArg1": "Aktualizujte {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Aktualizujte položky základní paměti z importu.",
   "updateNow": "Aktualizujte nyní",
-  "updateReady": "Aktualizace připravena",
   "updateSetup": "Nastavení aktualizace",
   "updateTheAccessListToAllow": "Aktualizujte přístupový seznam, abyste povolili odpovědi.",
   "updateTheServer2": "Aktualizujte server",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Ověřeno výsledek",
   "verifyingTheDownloadedRuntime": "Ověření staženého runtime",
   "versionAndUptime": "Verze a doba provozu",
-  "versionArg1": "Verze {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Verze {arg1} je nainstalována, ale {arg2} stále běží.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Tento počítač je připojen k vašemu agentovi",
   "devicesFirstRunDetail": "Váš agent tu na požádání může spouštět příkazy, číst soubory a ovládat aplikace v rámci oprávnění, která udělíte. Ovládání agentem můžete kdykoli pozastavit z ikony v řádku nabídek nebo ze seznamu zařízení níže.",
   "devicesReviewPermissions": "Zkontrolovat oprávnění",
-  "devicesGotIt": "Rozumím"
+  "devicesGotIt": "Rozumím",
+  "appUpdateAvailable": "NeoAgent {version} je k dispozici.",
+  "appUpdateInstall": "Aktualizovat",
+  "appUpdateDownloading": "Stahování aktualizace…",
+  "appUpdateVerifying": "Kontrola stažených dat…",
+  "appUpdateInstalling": "Instalace aktualizace…",
+  "appUpdateUpToDate": "NeoAgent je aktuální.",
+  "appUpdateNotSigned": "Tato verze nemá podepsaný manifest, proto ji odsud nelze nainstalovat.",
+  "appUpdateVerificationFailed": "Stažený soubor neodpovídal podepsané verzi a byl zahozen.",
+  "appUpdateDownloadFailed": "Aktualizaci se nepodařilo stáhnout (HTTP {status}).",
+  "appUpdateInstallFailed": "Aktualizaci se nepodařilo nainstalovat: {detail}",
+  "appUpdateCheckAutomatically": "Automaticky kontrolovat aktualizace"
 }

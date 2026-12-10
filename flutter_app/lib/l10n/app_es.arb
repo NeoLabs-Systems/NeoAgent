@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Se requiere una URL http o https.",
   "andAnalyticsTeamLinksLiveOn": "y análisis. Los enlaces del equipo se encuentran en la página del equipo.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "La instalación de APK de Android no está disponible en esta plataforma.",
   "androidApp": "aplicación de Android",
   "androidControl": "Control Android",
   "androidCouldNotStart": "Android no pudo iniciar",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Claves API y puntos finales para proveedores de inteligencia artificial, búsqueda y voz. ellos ",
   "apiRequest": "Solicitud de API",
   "apiYourOwnServerASelf": "API: su propio servidor, un modelo autohospedado u otro ",
-  "apkDownloadFailedWithHttpArg1": "La descarga de APK falló con HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "El nombre de la aplicación es obligatorio.",
   "appUpdates": "Actualizaciones de aplicaciones",
   "appUpdatesAreNotConfiguredFor": "Las actualizaciones de la aplicación no están configuradas para esta compilación.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID de chat",
   "chatMode": "modo chat",
   "chatModel": "Modelo de chat",
-  "checkAutomaticallyOnLaunch": "Verificar automáticamente al iniciar",
   "checkForMessagesEveryMs": "Comprobar mensajes cada (ms)",
   "checkForNewMessagesAutomatically": "Buscar mensajes nuevos automáticamente",
   "checkNow": "Compruébalo ahora",
   "checkYourEmailToConfirmYour": "Revise su correo electrónico para confirmar su cuenta NeoAgent antes de iniciar sesión.",
-  "checkedArg1": "Comprobado {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Elija una categoría o busque en todas las configuraciones.",
   "chooseAPerson": "Elige una persona",
   "chooseAProjectFolder": "Elija una carpeta de proyecto",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "No se pudo abrir la página de enlace del proveedor.",
   "couldNotOpenTheProviderSign": "No se pudo abrir la página de inicio de sesión del proveedor.",
-  "couldNotOpenTheReleaseAsset": "No se pudo abrir el recurso de lanzamiento.",
   "couldNotOpenTrelloInYour": "No se pudo abrir Trello en su navegador.",
   "couldNotOpenWorkspaceFileDownload": "No se pudo abrir la descarga del archivo del espacio de trabajo.",
   "couldNotReadTheAndroidApp": "No se pudo leer el paquete de la aplicación de Android.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Nombre para mostrar guardado.",
   "doNotIncludeYourUsernameOr": "No incluya su nombre de usuario o correo electrónico.",
   "done": "hecho",
-  "downloadArg1": "Descargar {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Descargar actualización",
   "downloadingTheNeoagentBackend": "Descargando el backend de NeoAgent",
   "draft": "Borrador",
   "dragIsNotSupportedOnThis": "El arrastre no es compatible con esta plataforma.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Guardar para la próxima vez",
   "resumeTask": "Reanudar tarea",
   "keepTheVaultAvailable": "Mantenga la bóveda disponible",
-  "keepThisLauncherUpToDate": "Mantenga este lanzador actualizado.",
   "keepThisPanelOpenUntilThe": "Mantén este panel abierto hasta que la plataforma confirme la conexión.",
   "keepThisSessionSComputerVisible": "Mantener visible la computadora de esta sesión",
   "keepTrackOfYourAiUsage": "Realice un seguimiento de su uso de IA. Se aplican límites para garantizar un uso justo en toda la plataforma.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Información de depuración de NeoAgent",
   "neoagentDesktopInstaller": "Instalador de escritorio NeoAgent",
-  "neoagentFlutterUpdater": "Actualizador de aleteo de NeoAgent",
   "neoagentIsInstalledAndRunning": "NeoAgent está instalado y ejecutándose.",
   "neoagentIsNotInstalledOnThis": "NeoAgent no está instalado en esta computadora.",
   "neoagentIsReady": "NeoAgent está listo",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "No se encontraron sesiones activas.",
   "noAgentsYet": "Aún no hay agentes",
   "noAiProviderIsConfiguredSo": "No hay ningún proveedor de IA configurado, por lo que el chat y la mensajería ",
-  "noArg1ReleaseAssetMatchedThis": "Ningún recurso de versión {arg1} coincidió con esta plataforma.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(sin argumentos)",
   "noAuth": "Sin autenticación",
   "noBindingsYet": "Aún no hay ataduras.",
@@ -5368,7 +5316,6 @@
   "unknownError": "error desconocido",
   "unknownLocalComputerPermission": "Permiso de computadora local desconocido.",
   "unknownLocation": "Ubicación desconocida",
-  "unknownPublishTime": "Hora de publicación desconocida",
   "unknownSize": "Tamaño desconocido",
   "unlink": "Desvincular",
   "unreadOnly": "Sólo sin leer",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Alertas de inicio de sesión inusuales",
-  "updateArg1": "Actualización {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Actualice las entradas de la memoria central desde la importación.",
   "updateNow": "Actualizar ahora",
-  "updateReady": "Actualización lista",
   "updateSetup": "Configuración de actualización",
   "updateTheAccessListToAllow": "Actualice la lista de acceso para permitir respuestas.",
   "updateTheServer2": "Actualizar el servidor",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Verificado el resultado",
   "verifyingTheDownloadedRuntime": "Verificando el tiempo de ejecución descargado",
   "versionAndUptime": "Versión y tiempo de actividad",
-  "versionArg1": "Versión {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "La versión {arg1} está instalada, pero {arg2} aún se está ejecutando.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Esta computadora está conectada a tu agente",
   "devicesFirstRunDetail": "Tu agente puede ejecutar comandos, leer archivos y controlar apps aquí cuando se lo pidas, dentro de los permisos que concedas. Puedes pausar el control del agente en cualquier momento desde la barra de menús o la lista de dispositivos de abajo.",
   "devicesReviewPermissions": "Revisar permisos",
-  "devicesGotIt": "Entendido"
+  "devicesGotIt": "Entendido",
+  "appUpdateAvailable": "NeoAgent {version} está disponible.",
+  "appUpdateInstall": "Actualizar ahora",
+  "appUpdateDownloading": "Descargando actualización…",
+  "appUpdateVerifying": "Comprobando la descarga…",
+  "appUpdateInstalling": "Instalando actualización…",
+  "appUpdateUpToDate": "NeoAgent está actualizado.",
+  "appUpdateNotSigned": "Esta versión no tiene un manifiesto firmado, así que no se puede instalar desde aquí.",
+  "appUpdateVerificationFailed": "La descarga no coincidía con la versión firmada y se descartó.",
+  "appUpdateDownloadFailed": "No se pudo descargar la actualización (HTTP {status}).",
+  "appUpdateInstallFailed": "No se pudo instalar la actualización: {detail}",
+  "appUpdateCheckAutomatically": "Buscar actualizaciones automáticamente"
 }

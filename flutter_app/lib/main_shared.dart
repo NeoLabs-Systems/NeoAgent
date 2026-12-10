@@ -3155,29 +3155,87 @@ class _GlobalNetworkBanner extends StatelessWidget {
   }
 }
 
-class _GlobalWebUpdateBanner extends StatelessWidget {
-  const _GlobalWebUpdateBanner({required this.monitor});
+/// Floats over every screen when a newer build is ready: the web bundle on
+/// the server, or an app release this device can install.
+class _UpdateBanner extends StatelessWidget {
+  const _UpdateBanner({
+    required this.message,
+    required this.actionLabel,
+    required this.onAction,
+    this.onDismiss,
+    this.busy = false,
+    this.progress,
+    this.failed = false,
+  });
 
-  final WebAppUpdateMonitor monitor;
+  factory _UpdateBanner.web(WebAppUpdateMonitor monitor) => _UpdateBanner(
+    message: appStrings.aNewerWebBuildIsAvailable,
+    actionLabel: appStrings.reloadNow,
+    onAction: monitor.reloadToLatest,
+    busy: monitor.isReloading,
+  );
+
+  factory _UpdateBanner.app(NeoAgentController controller) {
+    final installing = controller.isInstallingAppUpdate;
+    final error = controller.appUpdateErrorMessage;
+    return _UpdateBanner(
+      message: installing
+          ? _appUpdateProgressLabel(controller.appUpdateProgress)
+          : error ??
+                appStrings.appUpdateAvailable(
+                  controller.availableAppUpdate?.version ?? '',
+                ),
+      actionLabel: error == null ? appStrings.appUpdateInstall : appStrings.retry,
+      onAction: controller.installAppUpdate,
+      onDismiss: controller.dismissAppUpdate,
+      busy: installing,
+      progress: controller.appUpdateProgress?.fraction,
+      failed: !installing && error != null,
+    );
+  }
+
+  final String message;
+  final String actionLabel;
+  final VoidCallback onAction;
+  final VoidCallback? onDismiss;
+  final bool busy;
+  final double? progress;
+  final bool failed;
 
   @override
   Widget build(BuildContext context) {
+    final tint = failed ? _danger : _accent;
+    final buttons = <Widget>[
+      if (onDismiss != null && !busy)
+        TextButton(onPressed: onDismiss, child: Text(appStrings.notNow)),
+      if (!busy) FilledButton(onPressed: onAction, child: Text(actionLabel)),
+    ];
     return LayoutBuilder(
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 560;
-        final content = Text(
-          appStrings.aNewerWebBuildIsAvailable,
-          style: TextStyle(color: _textPrimary, height: 1.35),
-        );
+        final lead = <Widget>[
+          Icon(
+            failed ? Icons.error_outline : Icons.system_update_alt,
+            color: tint,
+            size: 18,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(color: _textPrimary, height: 1.35),
+            ),
+          ),
+        ];
         return Material(
           color: Colors.transparent,
           child: Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: _accent.withValues(alpha: 0.12),
+              color: tint.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: _accent.withValues(alpha: 0.3)),
+              border: Border.all(color: tint.withValues(alpha: 0.3)),
               boxShadow: <BoxShadow>[
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.12),
@@ -3186,66 +3244,54 @@ class _GlobalWebUpdateBanner extends StatelessWidget {
                 ),
               ],
             ),
-            child: compact
-                ? Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                if (compact) ...<Widget>[
+                  Row(children: lead),
+                  if (buttons.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      alignment: WrapAlignment.end,
+                      spacing: 8,
+                      children: buttons,
+                    ),
+                  ],
+                ] else
+                  Row(
                     children: <Widget>[
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Icon(
-                            Icons.system_update_alt,
-                            color: _accent,
-                            size: 18,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(child: content),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      FilledButton(
-                        onPressed: monitor.isReloading
-                            ? null
-                            : monitor.reloadToLatest,
-                        child: Text(
-                          monitor.isReloading
-                              ? 'Reloading...'
-                              : appStrings.reloadNow,
-                        ),
-                      ),
-                      if (monitor.isReloading) ...<Widget>[
-                        const SizedBox(height: 8),
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(999),
-                          child: const LinearProgressIndicator(minHeight: 3),
-                        ),
+                      ...lead,
+                      for (final button in buttons) ...<Widget>[
+                        const SizedBox(width: 8),
+                        button,
                       ],
                     ],
-                  )
-                : Row(
-                    children: <Widget>[
-                      Icon(Icons.system_update_alt, color: _accent, size: 18),
-                      const SizedBox(width: 10),
-                      Expanded(child: content),
-                      const SizedBox(width: 12),
-                      FilledButton(
-                        onPressed: monitor.isReloading
-                            ? null
-                            : monitor.reloadToLatest,
-                        child: Text(
-                          monitor.isReloading
-                              ? 'Reloading...'
-                              : appStrings.reloadNow,
-                        ),
-                      ),
-                    ],
                   ),
+                if (busy) ...<Widget>[
+                  const SizedBox(height: 10),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(999),
+                    child: LinearProgressIndicator(value: progress, minHeight: 3),
+                  ),
+                ],
+              ],
+            ),
           ),
         );
       },
     );
   }
 }
+
+String _appUpdateProgressLabel(app_release_updater.AppUpdateProgress? progress) =>
+    switch (progress?.phase) {
+      app_release_updater.AppUpdatePhase.verifying =>
+        appStrings.appUpdateVerifying,
+      app_release_updater.AppUpdatePhase.installing =>
+        appStrings.appUpdateInstalling,
+      _ => appStrings.appUpdateDownloading,
+    };
 
 class _DesktopCloseDecision {
   const _DesktopCloseDecision({

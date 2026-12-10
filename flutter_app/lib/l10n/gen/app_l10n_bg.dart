@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -637,10 +636,6 @@ class AppL10nBg extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Инсталирането на Android APK не е налично на тази платформа.';
-
-  @override
   String get androidApp => 'Приложение за Android';
 
   @override
@@ -718,11 +713,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API - ваш собствен сървър, самостоятелно хостван модел или друг ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Неуспешно изтегляне на APK с HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Изисква се име на приложението.';
@@ -924,11 +914,6 @@ class AppL10nBg extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 ($arg2 активни инструменти)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1934,9 +1919,6 @@ class AppL10nBg extends AppL10n {
   String get chatModel => 'Модел на чат';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Check automatically on launch';
-
-  @override
   String get checkForMessagesEveryMs => 'Check for messages every (ms)';
 
   @override
@@ -1949,11 +1931,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Проверете имейла си, за да потвърдите акаунта си в NeoAgent, преди да влезете.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Проверено $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2540,9 +2517,6 @@ class AppL10nBg extends AppL10n {
       'Страницата за вход на доставчика не можа да се отвори.';
 
   @override
-  String get couldNotOpenTheReleaseAsset => 'Could not open the release asset.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Trello не може да се отвори във вашия браузър.';
 
@@ -3033,14 +3007,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get done => 'Готово';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Изтеглете $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Изтеглете актуализация';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4135,9 +4101,6 @@ class AppL10nBg extends AppL10n {
   String get keepTheVaultAvailable => 'Дръжте трезора на разположение';
 
   @override
-  String get keepThisLauncherUpToDate => 'Поддържайте този стартер актуален.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Дръжте този панел отворен, докато платформата потвърди връзката.';
 
@@ -4894,9 +4857,6 @@ class AppL10nBg extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning => 'NeoAgent е инсталиран и работи.';
 
   @override
@@ -5072,11 +5032,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Не е конфигуриран доставчик на AI, така че чат и съобщения ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Нито един актив за издание на $arg1 не съответства на тази платформа.';
-  }
 
   @override
   String get noArguments => '(без аргументи)';
@@ -8327,9 +8282,6 @@ class AppL10nBg extends AppL10n {
   String get unknownLocation => 'Неизвестно местоположение';
 
   @override
-  String get unknownPublishTime => 'Неизвестен час на публикуване';
-
-  @override
   String get unknownSize => 'Неизвестен размер';
 
   @override
@@ -8355,19 +8307,11 @@ class AppL10nBg extends AppL10n {
   String get unusualSignInAlerts => 'Необичайни сигнали за влизане';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Актуализирайте $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Актуализирайте записите в основната памет от импортирането.';
 
   @override
   String get updateNow => 'Актуализирайте сега';
-
-  @override
-  String get updateReady => 'Актуализацията е готова';
 
   @override
   String get updateSetup => 'Актуализиране на настройките';
@@ -8591,11 +8535,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get versionAndUptime => 'Версия и ъптайм';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Версия $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14589,4 +14528,46 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get devicesGotIt => 'Разбрах';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version е наличен.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Обнови сега';
+
+  @override
+  String get appUpdateDownloading => 'Изтегляне на актуализацията…';
+
+  @override
+  String get appUpdateVerifying => 'Проверка на изтеглянето…';
+
+  @override
+  String get appUpdateInstalling => 'Инсталиране на актуализацията…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent е актуален.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Тази версия няма подписан манифест и не може да се инсталира оттук.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Изтегленото не съответства на подписаната версия и беше изтрито.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Актуализацията не можа да се изтегли (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Актуализацията не можа да се инсталира: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Автоматична проверка за актуализации';
 }

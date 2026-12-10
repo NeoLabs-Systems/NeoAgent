@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -637,10 +636,6 @@ class AppL10nHu extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Az Android APK telepítése nem érhető el ezen a platformon.';
-
-  @override
   String get androidApp => 'Android alkalmazás';
 
   @override
@@ -718,11 +713,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API – saját szerver, saját üzemeltetésű modell vagy más ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Az APK letöltése nem sikerült a HTTP $arg1 használatával.';
-  }
 
   @override
   String get appNameIsRequired => 'Az alkalmazás neve kötelező.';
@@ -924,11 +914,6 @@ class AppL10nHu extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 ($arg2 aktív szerszámok)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1935,9 +1920,6 @@ class AppL10nHu extends AppL10n {
   String get chatModel => 'Chat modell';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Automatikus ellenőrzés indításkor';
-
-  @override
   String get checkForMessagesEveryMs => 'Üzenetek ellenőrzése minden (ms)';
 
   @override
@@ -1950,11 +1932,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'A bejelentkezés előtt ellenőrizze e-mailjeit NeoAgent-fiókjának megerősítéséhez.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Ellenőrzött $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2546,10 +2523,6 @@ class AppL10nHu extends AppL10n {
       'Nem sikerült megnyitni a szolgáltató bejelentkezési oldalát.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Nem sikerült megnyitni a kiadási eszközt.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nem sikerült megnyitni a Trellót a böngészőben.';
 
@@ -3048,14 +3021,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get done => 'Kész';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Töltse le a $arg1-t';
-  }
-
-  @override
-  String get downloadUpdate => 'Frissítés letöltése';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4153,9 +4118,6 @@ class AppL10nHu extends AppL10n {
   String get keepTheVaultAvailable => 'Tartsa elérhetővé a trezort';
 
   @override
-  String get keepThisLauncherUpToDate => 'Tartsa naprakészen ezt az indítót.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Tartsa nyitva ezt a panelt, amíg a platform meg nem erősíti a csatlakozást.';
 
@@ -4903,9 +4865,6 @@ class AppL10nHu extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'A NeoAgent telepítve van és fut.';
 
@@ -5083,11 +5042,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nincs MI-szolgáltató konfigurálva, ezért csevegés és üzenetküldés ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Egyetlen $arg1 kiadási eszköz sem felel meg ennek a platformnak.';
-  }
 
   @override
   String get noArguments => '(nincs érv)';
@@ -8342,9 +8296,6 @@ class AppL10nHu extends AppL10n {
   String get unknownLocation => 'Ismeretlen hely';
 
   @override
-  String get unknownPublishTime => 'Ismeretlen közzétételi idő';
-
-  @override
   String get unknownSize => 'Ismeretlen méret';
 
   @override
@@ -8370,19 +8321,11 @@ class AppL10nHu extends AppL10n {
   String get unusualSignInAlerts => 'Szokatlan bejelentkezési figyelmeztetések';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Frissítse a $arg1-t';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Frissítse az alapvető memóriabejegyzéseket az importálásból.';
 
   @override
   String get updateNow => 'Frissítse most';
-
-  @override
-  String get updateReady => 'Frissítés kész';
 
   @override
   String get updateSetup => 'Frissítse a beállítást';
@@ -8610,11 +8553,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get versionAndUptime => 'Verzió és üzemidő';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return '$arg1 verzió';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14595,4 +14533,45 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get devicesGotIt => 'Értem';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'Elérhető a NeoAgent $version.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Frissítés most';
+
+  @override
+  String get appUpdateDownloading => 'Frissítés letöltése…';
+
+  @override
+  String get appUpdateVerifying => 'Letöltés ellenőrzése…';
+
+  @override
+  String get appUpdateInstalling => 'Frissítés telepítése…';
+
+  @override
+  String get appUpdateUpToDate => 'A NeoAgent naprakész.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Ennek a kiadásnak nincs aláírt manifestje, ezért innen nem telepíthető.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'A letöltés nem egyezett az aláírt kiadással, ezért törölve lett.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'A frissítést nem sikerült letölteni (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'A frissítést nem sikerült telepíteni: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Frissítések automatikus keresése';
 }

@@ -55,6 +55,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       _homeWidgetSync = _HomeWidgetSync(_controller);
     }
     if (_supportsDesktopShell) {
+      _controller.quitForAppUpdate = _quitDesktopShell;
       unawaited(_initializeDesktopShell());
     }
   }
@@ -519,44 +520,40 @@ class _NeoAgentAppState extends State<NeoAgentApp>
                       ),
                       child: child,
                     ),
-                  if (!_desktopAssistantPopupWindowMode &&
-                      _controller.showOfflineBanner)
+                  if (!_desktopAssistantPopupWindowMode)
                     Positioned(
                       top: 0,
                       left: 0,
                       right: 0,
                       child: SafeArea(
                         bottom: false,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 980),
-                              child: _GlobalNetworkBanner(
-                                controller: _controller,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  if (!_desktopAssistantPopupWindowMode &&
-                      _webAppUpdateMonitor.isSupported &&
-                      _webAppUpdateMonitor.updateAvailable)
-                    Positioned(
-                      top: _controller.showOfflineBanner ? 84 : 0,
-                      left: 0,
-                      right: 0,
-                      child: SafeArea(
-                        bottom: false,
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 980),
-                              child: _GlobalWebUpdateBanner(
-                                monitor: _webAppUpdateMonitor,
-                              ),
+                        child: Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 980),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: <Widget>[
+                                for (final banner in <Widget>[
+                                  if (_controller.showOfflineBanner)
+                                    _GlobalNetworkBanner(
+                                      controller: _controller,
+                                    ),
+                                  if (_webAppUpdateMonitor.isSupported &&
+                                      _webAppUpdateMonitor.updateAvailable)
+                                    _UpdateBanner.web(_webAppUpdateMonitor),
+                                  if (_controller.showAppUpdateBanner)
+                                    _UpdateBanner.app(_controller),
+                                ])
+                                  Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      12,
+                                      12,
+                                      12,
+                                      0,
+                                    ),
+                                    child: banner,
+                                  ),
+                              ],
                             ),
                           ),
                         ),

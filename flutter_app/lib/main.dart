@@ -145,6 +145,7 @@ part 'main_app_shell.dart';
 part 'main_provider_auth.dart';
 
 part 'main_launcher.dart';
+part 'main_app_update.dart';
 part 'main_integrations.dart';
 part 'main_integrations_tailscale.dart';
 part 'main_integrations_oauth_app.dart';

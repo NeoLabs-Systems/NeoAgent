@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -639,10 +638,6 @@ class AppL10nGa extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Níl suiteáil Android APK ar fáil ar an ardán seo.';
-
-  @override
   String get androidApp => 'app Android';
 
   @override
@@ -720,11 +715,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API - do fhreastalaí féin, samhail féin-óstáilte, nó samhail eile ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Theip ar íoslódáil APK le HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Tá ainm app ag teastáil.';
@@ -927,11 +917,6 @@ class AppL10nGa extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (uirlisí gníomhacha $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1939,10 +1924,6 @@ class AppL10nGa extends AppL10n {
   String get chatModel => 'Múnla Comhrá';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Seiceáil go huathoibríoch ar an seoladh';
-
-  @override
   String get checkForMessagesEveryMs =>
       'Seiceáil le haghaidh teachtaireachtaí gach (ms)';
 
@@ -1956,11 +1937,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Seiceáil do ríomhphost chun do chuntas NeoAgent a dheimhniú sula síníonn tú isteach.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Seiceáilte $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2550,10 +2526,6 @@ class AppL10nGa extends AppL10n {
       'Níorbh fhéidir leathanach sínithe isteach an tsoláthraí a oscailt.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Níorbh fhéidir an tsócmhainn scaoilte a oscailt.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Níorbh fhéidir Trello a oscailt i do bhrabhsálaí.';
 
@@ -3054,14 +3026,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get done => 'Déanta';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Íoslódáil $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Íoslódáil an nuashonrú';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4158,10 +4122,6 @@ class AppL10nGa extends AppL10n {
   String get keepTheVaultAvailable => 'Coinnigh an cruinneachán ar fáil';
 
   @override
-  String get keepThisLauncherUpToDate =>
-      'Coinnigh an tosaitheoir seo cothrom le dáta.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Coinnigh an painéal seo ar oscailt go dtí go ndeimhníonn an t-ardán an nasc.';
 
@@ -4909,9 +4869,6 @@ class AppL10nGa extends AppL10n {
   String get neoagentDesktopInstaller => 'Suiteálaí Deisce NeoAgent';
 
   @override
-  String get neoagentFlutterUpdater => 'Nuashonróir Flutter NeoAgent';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'Tá NeoAgent suiteáilte agus á reáchtáil.';
 
@@ -5088,11 +5045,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Níl aon soláthraí AI cumraithe, mar sin comhrá agus teachtaireachtaí ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Níor mheaitseáil aon sócmhainn scaoilte $arg1 leis an ardán seo.';
-  }
 
   @override
   String get noArguments => '(gan argóintí)';
@@ -8348,9 +8300,6 @@ class AppL10nGa extends AppL10n {
   String get unknownLocation => 'Suíomh anaithnid';
 
   @override
-  String get unknownPublishTime => 'Am foilsithe anaithnid';
-
-  @override
   String get unknownSize => 'Méid anaithnid';
 
   @override
@@ -8376,19 +8325,11 @@ class AppL10nGa extends AppL10n {
   String get unusualSignInAlerts => 'Foláirimh síniú isteach neamhghnách';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Nuashonraigh $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Nuashonraigh croí-iontrálacha cuimhne ón iompórtáil.';
 
   @override
   String get updateNow => 'Nuashonraigh anois';
-
-  @override
-  String get updateReady => 'Nuashonrú réidh';
 
   @override
   String get updateSetup => 'Socrú Nuashonraigh';
@@ -8615,11 +8556,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get versionAndUptime => 'Leagan agus uptime';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Leagan $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14622,4 +14558,46 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get devicesGotIt => 'Tuigim';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'Tá NeoAgent $version ar fáil.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Nuashonraigh anois';
+
+  @override
+  String get appUpdateDownloading => 'Nuashonrú á íoslódáil…';
+
+  @override
+  String get appUpdateVerifying => 'An íoslódáil á seiceáil…';
+
+  @override
+  String get appUpdateInstalling => 'Nuashonrú á shuiteáil…';
+
+  @override
+  String get appUpdateUpToDate => 'Tá NeoAgent cothrom le dáta.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Níl léiriú sínithe ag an eisiúint seo, mar sin ní féidir í a shuiteáil as seo.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Níor mheaitseáil an íoslódáil leis an eisiúint shínithe agus caitheadh amach í.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Níorbh fhéidir an nuashonrú a íoslódáil (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Níorbh fhéidir an nuashonrú a shuiteáil: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Seiceáil le haghaidh nuashonruithe go huathoibríoch';
 }

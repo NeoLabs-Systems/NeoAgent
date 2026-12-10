@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -634,10 +633,6 @@ class AppL10nRo extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Instalarea APK-ului Android nu este disponibilă pe această platformă.';
-
-  @override
   String get androidApp => 'aplicație pentru Android';
 
   @override
@@ -715,11 +710,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API -- propriul dvs. server, un model auto-găzduit sau altul ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Descărcarea APK-ului a eșuat cu HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Numele aplicației este obligatoriu.';
@@ -921,11 +911,6 @@ class AppL10nRo extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (instrumente active $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1931,9 +1916,6 @@ class AppL10nRo extends AppL10n {
   String get chatModel => 'Model de chat';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Verificați automat la lansare';
-
-  @override
   String get checkForMessagesEveryMs => 'Verificați mesajele la fiecare (ms)';
 
   @override
@@ -1946,11 +1928,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Verificați e-mailul pentru a vă confirma contul NeoAgent înainte de a vă conecta.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Bifat $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2536,10 +2513,6 @@ class AppL10nRo extends AppL10n {
       'Nu s-a putut deschide pagina de conectare a furnizorului.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Nu s-a putut deschide materialul de lansare.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nu s-a putut deschide Trello în browser.';
 
@@ -3033,14 +3006,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get done => 'Gata';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Descărcați $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Descărcați actualizarea';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4141,9 +4106,6 @@ class AppL10nRo extends AppL10n {
   String get keepTheVaultAvailable => 'Păstrați seiful disponibil';
 
   @override
-  String get keepThisLauncherUpToDate => 'Țineți acest lansator la zi.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Țineți acest panou deschis până când platforma confirmă conexiunea.';
 
@@ -4895,9 +4857,6 @@ class AppL10nRo extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent este instalat și rulează.';
 
@@ -5074,11 +5033,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nu este configurat niciun furnizor AI, așa că chat și mesagerie ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Niciun material de lansare $arg1 nu se potrivea cu această platformă.';
-  }
 
   @override
   String get noArguments => '(fara argumente)';
@@ -8329,9 +8283,6 @@ class AppL10nRo extends AppL10n {
   String get unknownLocation => 'Locație necunoscută';
 
   @override
-  String get unknownPublishTime => 'Ora de publicare necunoscută';
-
-  @override
   String get unknownSize => 'Dimensiune necunoscută';
 
   @override
@@ -8357,19 +8308,11 @@ class AppL10nRo extends AppL10n {
   String get unusualSignInAlerts => 'Alerte de conectare neobișnuite';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Actualizați $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Actualizați intrările din memoria de bază de la import.';
 
   @override
   String get updateNow => 'Actualizați acum';
-
-  @override
-  String get updateReady => 'Actualizare gata';
 
   @override
   String get updateSetup => 'Actualizați configurarea';
@@ -8596,11 +8539,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get versionAndUptime => 'Versiune și timp de funcționare';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Versiunea $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14612,4 +14550,45 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get devicesGotIt => 'Am înțeles';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version este disponibil.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Actualizează acum';
+
+  @override
+  String get appUpdateDownloading => 'Se descarcă actualizarea…';
+
+  @override
+  String get appUpdateVerifying => 'Se verifică descărcarea…';
+
+  @override
+  String get appUpdateInstalling => 'Se instalează actualizarea…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent este actualizat.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Această versiune nu are un manifest semnat, deci nu poate fi instalată de aici.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Descărcarea nu corespundea versiunii semnate și a fost eliminată.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Actualizarea nu a putut fi descărcată (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Actualizarea nu a putut fi instalată: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Caută automat actualizări';
 }

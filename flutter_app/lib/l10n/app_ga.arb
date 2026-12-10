@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Tá URL http nó https ag teastáil.",
   "andAnalyticsTeamLinksLiveOn": "agus anailísíocht. Naisc foirne beo ar an leathanach Foirne.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Níl suiteáil Android APK ar fáil ar an ardán seo.",
   "androidApp": "app Android",
   "androidControl": "Rialú Android",
   "androidCouldNotStart": "Níorbh fhéidir tús a chur le Android",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Eochracha API agus críochphointí do sholáthraithe AI, cuardaigh agus gutha. siad ",
   "apiRequest": "Iarratas API",
   "apiYourOwnServerASelf": "API - do fhreastalaí féin, samhail féin-óstáilte, nó samhail eile ",
-  "apkDownloadFailedWithHttpArg1": "Theip ar íoslódáil APK le HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Tá ainm app ag teastáil.",
   "appUpdates": "Nuashonruithe App",
   "appUpdatesAreNotConfiguredFor": "Níl nuashonruithe aipeanna cumraithe don leagan seo.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Aitheantas Comhrá",
   "chatMode": "Mód comhrá",
   "chatModel": "Múnla Comhrá",
-  "checkAutomaticallyOnLaunch": "Seiceáil go huathoibríoch ar an seoladh",
   "checkForMessagesEveryMs": "Seiceáil le haghaidh teachtaireachtaí gach (ms)",
   "checkForNewMessagesAutomatically": "Seiceáil do theachtaireachtaí nua go huathoibríoch",
   "checkNow": "Seiceáil anois",
   "checkYourEmailToConfirmYour": "Seiceáil do ríomhphost chun do chuntas NeoAgent a dheimhniú sula síníonn tú isteach.",
-  "checkedArg1": "Seiceáilte {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Roghnaigh catagóir nó cuardaigh thar gach socrú.",
   "chooseAPerson": "Roghnaigh duine",
   "chooseAProjectFolder": "Roghnaigh fillteán tionscadail",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Níorbh fhéidir leathanach nasctha an tsoláthraí a oscailt.",
   "couldNotOpenTheProviderSign": "Níorbh fhéidir leathanach sínithe isteach an tsoláthraí a oscailt.",
-  "couldNotOpenTheReleaseAsset": "Níorbh fhéidir an tsócmhainn scaoilte a oscailt.",
   "couldNotOpenTrelloInYour": "Níorbh fhéidir Trello a oscailt i do bhrabhsálaí.",
   "couldNotOpenWorkspaceFileDownload": "Níorbh fhéidir íoslódáil an chomhaid spás oibre a oscailt.",
   "couldNotReadTheAndroidApp": "Níorbh fhéidir an pacáiste aip Android a léamh.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Sábháladh an t-ainm taispeána.",
   "doNotIncludeYourUsernameOr": "Ná cuir d'ainm úsáideora nó ríomhphost san áireamh.",
   "done": "Déanta",
-  "downloadArg1": "Íoslódáil {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Íoslódáil an nuashonrú",
   "downloadingTheNeoagentBackend": "Íosluchtaigh inneall do neoagent",
   "draft": "Dréacht",
   "dragIsNotSupportedOnThis": "ní thacaítear le tarraing ar an ardán seo.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Sábháil don chéad uair eile",
   "resumeTask": "Lean leis an tasc",
   "keepTheVaultAvailable": "Coinnigh an cruinneachán ar fáil",
-  "keepThisLauncherUpToDate": "Coinnigh an tosaitheoir seo cothrom le dáta.",
   "keepThisPanelOpenUntilThe": "Coinnigh an painéal seo ar oscailt go dtí go ndeimhníonn an t-ardán an nasc.",
   "keepThisSessionSComputerVisible": "Coinnigh ríomhaire an tseisiúin seo le feiceáil",
   "keepTrackOfYourAiUsage": "Coinnigh súil ar d’úsáid AI. Cuirtear teorainneacha i bhfeidhm chun úsáid chothrom a chinntiú ar fud an ardáin.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Faisnéis dífhabhtaithe NeoAgent",
   "neoagentDesktopInstaller": "Suiteálaí Deisce NeoAgent",
-  "neoagentFlutterUpdater": "Nuashonróir Flutter NeoAgent",
   "neoagentIsInstalledAndRunning": "Tá NeoAgent suiteáilte agus á reáchtáil.",
   "neoagentIsNotInstalledOnThis": "Níl NeoAgent suiteáilte ar an ríomhaire seo.",
   "neoagentIsReady": "Tá NeoAgent réidh",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Níor aimsíodh aon seisiún gníomhach.",
   "noAgentsYet": "Níl gníomhairí fós",
   "noAiProviderIsConfiguredSo": "Níl aon soláthraí AI cumraithe, mar sin comhrá agus teachtaireachtaí ",
-  "noArg1ReleaseAssetMatchedThis": "Níor mheaitseáil aon sócmhainn scaoilte {arg1} leis an ardán seo.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(gan argóintí)",
   "noAuth": "Uimh údar",
   "noBindingsYet": "Níl aon cheangal fós.",
@@ -5368,7 +5316,6 @@
   "unknownError": "earráid anaithnid",
   "unknownLocalComputerPermission": "Cead ríomhaire áitiúil anaithnid.",
   "unknownLocation": "Suíomh anaithnid",
-  "unknownPublishTime": "Am foilsithe anaithnid",
   "unknownSize": "Méid anaithnid",
   "unlink": "Dínascadh",
   "unreadOnly": "Neamhléite Amháin",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Foláirimh síniú isteach neamhghnách",
-  "updateArg1": "Nuashonraigh {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Nuashonraigh croí-iontrálacha cuimhne ón iompórtáil.",
   "updateNow": "Nuashonraigh anois",
-  "updateReady": "Nuashonrú réidh",
   "updateSetup": "Socrú Nuashonraigh",
   "updateTheAccessListToAllow": "Nuashonraigh an liosta rochtana chun freagraí a cheadú.",
   "updateTheServer2": "Nuashonraigh an freastalaí",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Fíoraíodh an toradh",
   "verifyingTheDownloadedRuntime": "Ag fíorú an ama rite íosluchtaithe",
   "versionAndUptime": "Leagan agus uptime",
-  "versionArg1": "Leagan {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Tá leagan {arg1} suiteáilte, ach tá {arg2} fós ag rith.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Tá an ríomhaire seo ceangailte le do ghníomhaire",
   "devicesFirstRunDetail": "Is féidir le do ghníomhaire orduithe a rith, comhaid a léamh agus aipeanna a stiúradh anseo nuair a iarrann tú é, laistigh de na ceadanna a thugann tú. Is féidir leat stiúradh an ghníomhaire a chur ar sos am ar bith ón mbarra roghchláir nó ón liosta gléasanna thíos.",
   "devicesReviewPermissions": "Athbhreithnigh ceadanna",
-  "devicesGotIt": "Tuigim"
+  "devicesGotIt": "Tuigim",
+  "appUpdateAvailable": "Tá NeoAgent {version} ar fáil.",
+  "appUpdateInstall": "Nuashonraigh anois",
+  "appUpdateDownloading": "Nuashonrú á íoslódáil…",
+  "appUpdateVerifying": "An íoslódáil á seiceáil…",
+  "appUpdateInstalling": "Nuashonrú á shuiteáil…",
+  "appUpdateUpToDate": "Tá NeoAgent cothrom le dáta.",
+  "appUpdateNotSigned": "Níl léiriú sínithe ag an eisiúint seo, mar sin ní féidir í a shuiteáil as seo.",
+  "appUpdateVerificationFailed": "Níor mheaitseáil an íoslódáil leis an eisiúint shínithe agus caitheadh amach í.",
+  "appUpdateDownloadFailed": "Níorbh fhéidir an nuashonrú a íoslódáil (HTTP {status}).",
+  "appUpdateInstallFailed": "Níorbh fhéidir an nuashonrú a shuiteáil: {detail}",
+  "appUpdateCheckAutomatically": "Seiceáil le haghaidh nuashonruithe go huathoibríoch"
 }

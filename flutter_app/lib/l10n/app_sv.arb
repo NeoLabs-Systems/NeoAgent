@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "En http eller https URL krävs.",
   "andAnalyticsTeamLinksLiveOn": "och analyser. Laglänkar live på Team-sidan.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK-installation är inte tillgänglig på den här plattformen.",
   "androidApp": "Android app",
   "androidControl": "Android kontroll",
   "androidCouldNotStart": "Android kunde inte starta",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API-nycklar och slutpunkter för AI-, sök- och röstleverantörer. De ",
   "apiRequest": "API-begäran",
   "apiYourOwnServerASelf": "API -- din egen server, en självvärd modell eller någon annan ",
-  "apkDownloadFailedWithHttpArg1": "APK-nedladdning misslyckades med HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Appens namn krävs.",
   "appUpdates": "Appuppdateringar",
   "appUpdatesAreNotConfiguredFor": "Appuppdateringar är inte konfigurerade för denna version.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Chatt-ID",
   "chatMode": "Chattläge",
   "chatModel": "Chattmodell",
-  "checkAutomaticallyOnLaunch": "Kontrollera automatiskt vid start",
   "checkForMessagesEveryMs": "Sök efter meddelanden varje (ms)",
   "checkForNewMessagesAutomatically": "Sök efter nya meddelanden automatiskt",
   "checkNow": "Kolla nu",
   "checkYourEmailToConfirmYour": "Kontrollera din e-post för att bekräfta ditt NeoAgent-konto innan du loggar in.",
-  "checkedArg1": "Kollade {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Välj en kategori eller sök i alla inställningar.",
   "chooseAPerson": "Välj en person",
   "chooseAProjectFolder": "Välj en projektmapp",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Det gick inte att öppna leverantörens länksida.",
   "couldNotOpenTheProviderSign": "Det gick inte att öppna leverantörens inloggningssida.",
-  "couldNotOpenTheReleaseAsset": "Det gick inte att öppna releasetillgången.",
   "couldNotOpenTrelloInYour": "Det gick inte att öppna Trello i din webbläsare.",
   "couldNotOpenWorkspaceFileDownload": "Det gick inte att öppna nedladdningen av arbetsytefilen.",
   "couldNotReadTheAndroidApp": "Det gick inte att läsa Android-apppaketet.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Visningsnamnet har sparats.",
   "doNotIncludeYourUsernameOr": "Inkludera inte ditt användarnamn eller e-postadress.",
   "done": "Klart",
-  "downloadArg1": "Ladda ner {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Ladda ner uppdatering",
   "downloadingTheNeoagentBackend": "Laddar ner NeoAgent-backend",
   "draft": "Utkast",
   "dragIsNotSupportedOnThis": "drag stöds inte på den här plattformen.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Spara till nästa gång",
   "resumeTask": "Återuppta uppgiften",
   "keepTheVaultAvailable": "Håll valvet tillgängligt",
-  "keepThisLauncherUpToDate": "Håll startprogrammet uppdaterat.",
   "keepThisPanelOpenUntilThe": "Håll denna panel öppen tills plattformen bekräftar anslutningen.",
   "keepThisSessionSComputerVisible": "Håll den här sessionens dator synlig",
   "keepTrackOfYourAiUsage": "Håll koll på din AI-användning. Begränsningar tillämpas för att säkerställa rättvis användning över hela plattformen.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent felsökningsinformation",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent är installerat och körs.",
   "neoagentIsNotInstalledOnThis": "NeoAgent är inte installerat på den här datorn.",
   "neoagentIsReady": "NeoAgent är redo",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Inga aktiva sessioner hittades.",
   "noAgentsYet": "Inga agenter än",
   "noAiProviderIsConfiguredSo": "Ingen AI-leverantör är konfigurerad, så chatta och skicka meddelanden ",
-  "noArg1ReleaseAssetMatchedThis": "Ingen {arg1} releasetillgång matchade den här plattformen.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(inga argument)",
   "noAuth": "Ingen autentisering",
   "noBindingsYet": "Inga bindningar ännu.",
@@ -5368,7 +5316,6 @@
   "unknownError": "okänt fel",
   "unknownLocalComputerPermission": "Okänd lokal datorbehörighet.",
   "unknownLocation": "Okänd plats",
-  "unknownPublishTime": "Okänd publiceringstid",
   "unknownSize": "Okänd storlek",
   "unlink": "Ta bort länken",
   "unreadOnly": "Endast oläst",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Ovanliga inloggningsvarningar",
-  "updateArg1": "Uppdatera {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Uppdatera kärnminnesposter från importen.",
   "updateNow": "Uppdatera nu",
-  "updateReady": "Uppdatering klar",
   "updateSetup": "Uppdatera inställningar",
   "updateTheAccessListToAllow": "Uppdatera åtkomstlistan för att tillåta svar.",
   "updateTheServer2": "Uppdatera servern",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Verifierade resultatet",
   "verifyingTheDownloadedRuntime": "Verifierar den nedladdade körtiden",
   "versionAndUptime": "Version och drifttid",
-  "versionArg1": "Version {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Version {arg1} är installerad, men {arg2} körs fortfarande.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Den här datorn är ansluten till din agent",
   "devicesFirstRunDetail": "Din agent kan köra kommandon, läsa filer och styra appar här när du ber om det, inom de behörigheter du ger. Du kan pausa agentens styrning när som helst från menyraden eller enhetslistan nedan.",
   "devicesReviewPermissions": "Granska behörigheter",
-  "devicesGotIt": "Uppfattat"
+  "devicesGotIt": "Uppfattat",
+  "appUpdateAvailable": "NeoAgent {version} är tillgänglig.",
+  "appUpdateInstall": "Uppdatera nu",
+  "appUpdateDownloading": "Hämtar uppdatering…",
+  "appUpdateVerifying": "Kontrollerar nedladdningen…",
+  "appUpdateInstalling": "Installerar uppdatering…",
+  "appUpdateUpToDate": "NeoAgent är uppdaterad.",
+  "appUpdateNotSigned": "Den här versionen saknar signerat manifest och kan därför inte installeras härifrån.",
+  "appUpdateVerificationFailed": "Nedladdningen matchade inte den signerade versionen och kasserades.",
+  "appUpdateDownloadFailed": "Uppdateringen kunde inte hämtas (HTTP {status}).",
+  "appUpdateInstallFailed": "Uppdateringen kunde inte installeras: {detail}",
+  "appUpdateCheckAutomatically": "Sök efter uppdateringar automatiskt"
 }

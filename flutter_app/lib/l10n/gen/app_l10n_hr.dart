@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -635,10 +634,6 @@ class AppL10nHr extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Instalacija Android APK-a nije dostupna na ovoj platformi.';
-
-  @override
   String get androidApp => 'Android aplikacija';
 
   @override
@@ -716,11 +711,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API -- vaš vlastiti poslužitelj, model s vlastitim hostingom ili neki drugi ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Preuzimanje APK-a nije uspjelo uz HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Potreban je naziv aplikacije.';
@@ -922,11 +912,6 @@ class AppL10nHr extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 ($arg2 aktivni alati)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1932,9 +1917,6 @@ class AppL10nHr extends AppL10n {
   String get chatModel => 'Chat model';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Check automatically on launch';
-
-  @override
   String get checkForMessagesEveryMs => 'Check for messages every (ms)';
 
   @override
@@ -1947,11 +1929,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Provjerite svoju e-poštu kako biste potvrdili svoj NeoAgent račun prije prijave.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Provjereno $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2534,9 +2511,6 @@ class AppL10nHr extends AppL10n {
       'Nije moguće otvoriti stranicu za prijavu davatelja usluga.';
 
   @override
-  String get couldNotOpenTheReleaseAsset => 'Could not open the release asset.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nije moguće otvoriti Trello u vašem pregledniku.';
 
@@ -3026,14 +3000,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get done => 'Gotovo';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Download $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Preuzmite ažuriranje';
 
   @override
   String get downloadingTheNeoagentBackend => 'Preuzimanje NeoAgent pozadine';
@@ -4125,9 +4091,6 @@ class AppL10nHr extends AppL10n {
   String get keepTheVaultAvailable => 'Neka trezor bude dostupan';
 
   @override
-  String get keepThisLauncherUpToDate => 'Održavajte ovaj pokretač ažuriranim.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Držite ovu ploču otvorenom dok platforma ne potvrdi vezu.';
 
@@ -4876,9 +4839,6 @@ class AppL10nHr extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning => 'NeoAgent je instaliran i radi.';
 
   @override
@@ -5054,11 +5014,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nije konfiguriran nijedan pružatelj AI, pa chat i poruke ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Nijedan materijal izdanja $arg1 ne odgovara ovoj platformi.';
-  }
 
   @override
   String get noArguments => '(bez argumenata)';
@@ -8294,9 +8249,6 @@ class AppL10nHr extends AppL10n {
   String get unknownLocation => 'Nepoznata lokacija';
 
   @override
-  String get unknownPublishTime => 'Nepoznato vrijeme objave';
-
-  @override
   String get unknownSize => 'Nepoznata veličina';
 
   @override
@@ -8322,19 +8274,11 @@ class AppL10nHr extends AppL10n {
   String get unusualSignInAlerts => 'Neuobičajena upozorenja za prijavu';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Ažurirajte $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Ažurirajte unose osnovne memorije iz uvoza.';
 
   @override
   String get updateNow => 'Ažurirajte sada';
-
-  @override
-  String get updateReady => 'Ažuriranje spremno';
 
   @override
   String get updateSetup => 'Ažuriranje postavki';
@@ -8560,11 +8504,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get versionAndUptime => 'Verzija i vrijeme rada';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Verzija $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14551,4 +14490,45 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get devicesGotIt => 'Razumijem';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version je dostupan.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Ažuriraj sada';
+
+  @override
+  String get appUpdateDownloading => 'Preuzimanje ažuriranja…';
+
+  @override
+  String get appUpdateVerifying => 'Provjera preuzimanja…';
+
+  @override
+  String get appUpdateInstalling => 'Instaliranje ažuriranja…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent je ažuran.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Ovo izdanje nema potpisani manifest pa se ne može instalirati odavde.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Preuzimanje nije odgovaralo potpisanom izdanju i odbačeno je.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Ažuriranje nije moguće preuzeti (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Ažuriranje nije moguće instalirati: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Automatski provjeravaj ažuriranja';
 }

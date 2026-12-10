@@ -188,7 +188,7 @@ jobs:
         shell: pwsh
         run: |
           $channel = if ("${{ inputs.release_tag }}" -match "-beta\\.") { "beta" } else { "stable" }
-          flutter build windows --release "--dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=$($env:RUNTIME_SIGNING_PUBLIC_KEY)" "--dart-define=NEOAGENT_RELEASE_CHANNEL=$channel"
+          flutter build windows --release "--dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=$($env:RUNTIME_SIGNING_PUBLIC_KEY)" "--dart-define=NEOAGENT_RELEASE_CHANNEL=$channel" "--dart-define=NEOAGENT_APP_VERSION=${{ inputs.release_tag }}"
 
       - name: Sign Windows application
         if: env.WINDOWS_SIGN_ENABLED == 'True'
@@ -262,6 +262,10 @@ jobs:
             'ArchitecturesAllowed=${{ matrix.architecture }}'
             'ArchitecturesInstallIn64BitMode=${{ matrix.architecture }}'
             'UninstallDisplayIcon={app}\{#MyAppExeName}'
+            # In-app updates run this silently with /CLOSEAPPLICATIONS; the app
+            # is started again by [Run] below, not by the Restart Manager.
+            'CloseApplications=force'
+            'RestartApplications=no'
             ''
             '[Languages]'
             'Name: "english"; MessagesFile: "compiler:Default.isl"'
@@ -278,6 +282,13 @@ jobs:
             ''
             '[Run]'
             'Filename: "{app}\\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: nowait postinstall skipifsilent'
+            'Filename: "{app}\\{#MyAppExeName}"; Flags: nowait runasoriginaluser skipifnotsilent; Check: RelaunchRequested'
+            ''
+            '[Code]'
+            'function RelaunchRequested: Boolean;'
+            'begin'
+            '  Result := ExpandConstant(''{param:relaunch|0}'') = ''1'';'
+            'end;'
           )
           Set-Content -Path $scriptPath -Value ($issLines -join "`r`n") -Encoding UTF8
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" $scriptPath
@@ -415,7 +426,8 @@ jobs:
           esac
           flutter build macos --release \
             --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY="$RUNTIME_SIGNING_PUBLIC_KEY" \
-            --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL"
+            --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL" \
+            --dart-define=NEOAGENT_APP_VERSION="${{ inputs.release_tag }}"
 
       - name: Sign macOS application
         run: |
@@ -594,7 +606,8 @@ jobs:
           esac
           flutter build linux --release \
             --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY="$RUNTIME_SIGNING_PUBLIC_KEY" \
-            --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL"
+            --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL" \
+            --dart-define=NEOAGENT_APP_VERSION="${{ inputs.release_tag }}"
 
       - name: Resolve app version
         id: version
@@ -821,15 +834,17 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../dist/android-build
-          flutter build apk --release
+          flutter build apk --release --dart-define=NEOAGENT_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-standard.apk
           # Lite: no phone control and no accessibility service, so Play
           # Protect lets it install from outside a store.
           NEOAGENT_ANDROID_PHONE_CONTROL=false \
-            flutter build apk --release --dart-define=NEOAGENT_PHONE_CONTROL=false
+            flutter build apk --release --dart-define=NEOAGENT_PHONE_CONTROL=false \
+            --dart-define=NEOAGENT_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-lite.apk
           NEOAGENT_ANDROID_LAUNCHER_MODE=true \
-            flutter build apk --release -t lib/main_launcher_entry.dart
+            flutter build apk --release -t lib/main_launcher_entry.dart \
+            --dart-define=NEOAGENT_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-launcher.apk
 
       - name: Verify Android APK signing

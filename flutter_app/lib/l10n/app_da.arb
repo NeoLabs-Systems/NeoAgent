@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "En http eller https URL er påkrævet.",
   "andAnalyticsTeamLinksLiveOn": "og analyser. Holdlinks live på Team-siden.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK-installation er ikke tilgængelig på denne platform.",
   "androidApp": "Android app",
   "androidControl": "Android kontrol",
   "androidCouldNotStart": "Android kunne ikke starte",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API-nøgler og slutpunkter for AI, søge- og stemmeudbydere. De ",
   "apiRequest": "API-anmodning",
   "apiYourOwnServerASelf": "API -- din egen server, en selv-hostet model eller en anden ",
-  "apkDownloadFailedWithHttpArg1": "APK-download mislykkedes med HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Appnavn er påkrævet.",
   "appUpdates": "App-opdateringer",
   "appUpdatesAreNotConfiguredFor": "Appopdateringer er ikke konfigureret til denne build.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Chat-id",
   "chatMode": "Chattilstand",
   "chatModel": "Chat model",
-  "checkAutomaticallyOnLaunch": "Tjek automatisk ved lancering",
   "checkForMessagesEveryMs": "Tjek for beskeder hver (ms)",
   "checkForNewMessagesAutomatically": "Tjek automatisk efter nye beskeder",
   "checkNow": "Tjek nu",
   "checkYourEmailToConfirmYour": "Tjek din e-mail for at bekræfte din NeoAgent-konto, før du logger ind.",
-  "checkedArg1": "Tjekket {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Vælg en kategori, eller søg på tværs af alle indstillinger.",
   "chooseAPerson": "Vælg en person",
   "chooseAProjectFolder": "Vælg en projektmappe",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Kunne ikke åbne udbyderens linkside.",
   "couldNotOpenTheProviderSign": "Kunne ikke åbne udbyderens login-side.",
-  "couldNotOpenTheReleaseAsset": "Kunne ikke åbne frigivelsesaktivet.",
   "couldNotOpenTrelloInYour": "Kunne ikke åbne Trello i din browser.",
   "couldNotOpenWorkspaceFileDownload": "Kunne ikke åbne download af arbejdsområdefil.",
   "couldNotReadTheAndroidApp": "Kunne ikke læse Android-apppakken.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Vist navn gemt.",
   "doNotIncludeYourUsernameOr": "Inkluder ikke dit brugernavn eller e-mail.",
   "done": "Færdig",
-  "downloadArg1": "Download {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Download opdatering",
   "downloadingTheNeoagentBackend": "Downloader NeoAgent-backend",
   "draft": "Udkast",
   "dragIsNotSupportedOnThis": "træk er ikke understøttet på denne platform.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Gem til næste gang",
   "resumeTask": "Genoptag opgave",
   "keepTheVaultAvailable": "Hold boksen tilgængelig",
-  "keepThisLauncherUpToDate": "Hold denne launcher opdateret.",
   "keepThisPanelOpenUntilThe": "Hold dette panel åbent, indtil platformen bekræfter forbindelsen.",
   "keepThisSessionSComputerVisible": "Hold denne sessions computer synlig",
   "keepTrackOfYourAiUsage": "Hold styr på dit AI-brug. Grænser håndhæves for at sikre fair brug på tværs af platformen.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent debug info",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent er installeret og kører.",
   "neoagentIsNotInstalledOnThis": "NeoAgent er ikke installeret på denne computer.",
   "neoagentIsReady": "NeoAgent er klar",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Ingen aktive sessioner fundet.",
   "noAgentsYet": "Ingen agenter endnu",
   "noAiProviderIsConfiguredSo": "Ingen AI-udbyder er konfigureret, så chat og meddelelser ",
-  "noArg1ReleaseAssetMatchedThis": "Intet {arg1}-udgivelsesaktiv matchede denne platform.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(ingen argumenter)",
   "noAuth": "Ingen auth",
   "noBindingsYet": "Ingen bindinger endnu.",
@@ -5368,7 +5316,6 @@
   "unknownError": "ukendt fejl",
   "unknownLocalComputerPermission": "Ukendt lokal computertilladelse.",
   "unknownLocation": "Ukendt placering",
-  "unknownPublishTime": "Ukendt udgivelsestidspunkt",
   "unknownSize": "Ukendt størrelse",
   "unlink": "Fjern linket",
   "unreadOnly": "Kun ulæst",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Usædvanlige login-advarsler",
-  "updateArg1": "Opdater {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Opdater kernehukommelsesposter fra importen.",
   "updateNow": "Opdater nu",
-  "updateReady": "Opdatering klar",
   "updateSetup": "Opdater opsætning",
   "updateTheAccessListToAllow": "Opdater adgangslisten for at tillade svar.",
   "updateTheServer2": "Opdater serveren",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Bekræftet resultatet",
   "verifyingTheDownloadedRuntime": "Bekræfter den downloadede runtime",
   "versionAndUptime": "Version og oppetid",
-  "versionArg1": "Version {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Version {arg1} er installeret, men {arg2} kører stadig.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Denne computer er forbundet til din agent",
   "devicesFirstRunDetail": "Din agent kan køre kommandoer, læse filer og styre apps her, når du beder om det, inden for de tilladelser, du giver. Du kan til enhver tid sætte agentens styring på pause fra menulinjen eller enhedslisten nedenfor.",
   "devicesReviewPermissions": "Gennemgå tilladelser",
-  "devicesGotIt": "Forstået"
+  "devicesGotIt": "Forstået",
+  "appUpdateAvailable": "NeoAgent {version} er tilgængelig.",
+  "appUpdateInstall": "Opdater nu",
+  "appUpdateDownloading": "Henter opdatering…",
+  "appUpdateVerifying": "Kontrollerer download…",
+  "appUpdateInstalling": "Installerer opdatering…",
+  "appUpdateUpToDate": "NeoAgent er opdateret.",
+  "appUpdateNotSigned": "Denne udgivelse har intet signeret manifest og kan derfor ikke installeres herfra.",
+  "appUpdateVerificationFailed": "Downloadet passede ikke til den signerede udgivelse og blev kasseret.",
+  "appUpdateDownloadFailed": "Opdateringen kunne ikke hentes (HTTP {status}).",
+  "appUpdateInstallFailed": "Opdateringen kunne ikke installeres: {detail}",
+  "appUpdateCheckAutomatically": "Søg automatisk efter opdateringer"
 }

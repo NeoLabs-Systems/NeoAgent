@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Būtinas http arba https URL.",
   "andAnalyticsTeamLinksLiveOn": "ir analitika. Komandos nuorodos veikia komandos puslapyje.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "„Android“ APK diegimas nepasiekiamas šioje platformoje.",
   "androidApp": "Android programa",
   "androidControl": "Android valdymas",
   "androidCouldNotStart": "„Android“ nepavyko paleisti",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API raktai ir galutiniai taškai, skirti AI, paieškos ir balso paslaugų teikėjams. Jie ",
   "apiRequest": "API užklausa",
   "apiYourOwnServerASelf": "API – jūsų serveris, savarankiškai priglobtas modelis ar kitas ",
-  "apkDownloadFailedWithHttpArg1": "Nepavyko atsisiųsti APK naudojant HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Būtinas programos pavadinimas.",
   "appUpdates": "Programų atnaujinimai",
   "appUpdatesAreNotConfiguredFor": "Programos naujiniai šiai versijai nesukonfigūruoti.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Pokalbio ID",
   "chatMode": "Pokalbių režimas",
   "chatModel": "Pokalbių modelis",
-  "checkAutomaticallyOnLaunch": "Patikrinkite automatiškai paleidžiant",
   "checkForMessagesEveryMs": "Patikrinkite, ar nėra pranešimų kas (ms)",
   "checkForNewMessagesAutomatically": "Automatiškai patikrinkite, ar nėra naujų pranešimų",
   "checkNow": "Patikrinkite dabar",
   "checkYourEmailToConfirmYour": "Prieš prisijungdami patikrinkite savo el. paštą, kad patvirtintumėte savo NeoAgent paskyrą.",
-  "checkedArg1": "Patikrintas {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Pasirinkite kategoriją arba ieškokite visuose nustatymuose.",
   "chooseAPerson": "Pasirinkite žmogų",
   "chooseAProjectFolder": "Pasirinkite projekto aplanką",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Nepavyko atidaryti teikėjo susiejimo puslapio.",
   "couldNotOpenTheProviderSign": "Nepavyko atidaryti teikėjo prisijungimo puslapio.",
-  "couldNotOpenTheReleaseAsset": "Nepavyko atidaryti leidimo ištekliaus.",
   "couldNotOpenTrelloInYour": "Nepavyko atidaryti „Trello“ naršyklėje.",
   "couldNotOpenWorkspaceFileDownload": "Nepavyko atidaryti darbo srities failo atsisiuntimo.",
   "couldNotReadTheAndroidApp": "Nepavyko nuskaityti „Android“ programos paketo.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Rodomas vardas išsaugotas.",
   "doNotIncludeYourUsernameOr": "Neįtraukite savo vartotojo vardo ar el.",
   "done": "Atlikta",
-  "downloadArg1": "Atsisiųskite {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Atsisiųskite naujinimą",
   "downloadingTheNeoagentBackend": "Atsisiunčiama NeoAgent backend",
   "draft": "Juodraštis",
   "dragIsNotSupportedOnThis": "vilkimas šioje platformoje nepalaikomas.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Išsaugoti kitam kartui",
   "resumeTask": "Tęsti užduotį",
   "keepTheVaultAvailable": "Laikykite saugyklą prieinamą",
-  "keepThisLauncherUpToDate": "Atnaujinkite šią paleidimo priemonę.",
   "keepThisPanelOpenUntilThe": "Laikykite šį skydelį atidarytą, kol platforma patvirtins ryšį.",
   "keepThisSessionSComputerVisible": "Laikykite šios sesijos kompiuterį matomą",
   "keepTrackOfYourAiUsage": "Stebėkite savo AI naudojimą. Siekiant užtikrinti sąžiningą naudojimą visoje platformoje, taikomi apribojimai.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent derinimo informacija",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "„NeoAgent Flutter Updater“.",
   "neoagentIsInstalledAndRunning": "NeoAgent įdiegta ir veikia.",
   "neoagentIsNotInstalledOnThis": "NeoAgent šiame kompiuteryje neįdiegta.",
   "neoagentIsReady": "NeoAgent yra paruošta",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Aktyvių seansų nerasta.",
   "noAgentsYet": "Agentų dar nėra",
   "noAiProviderIsConfiguredSo": "Nė vienas AI teikėjas nesukonfigūruotas, todėl kalbėkite ir siųskite pranešimus ",
-  "noArg1ReleaseAssetMatchedThis": "Joks {arg1} leidimo išteklius neatitiko šios platformos.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(be argumentų)",
   "noAuth": "Nėra autentiškumo",
   "noBindingsYet": "Dar nėra apkaustų.",
@@ -5368,7 +5316,6 @@
   "unknownError": "nežinoma klaida",
   "unknownLocalComputerPermission": "Nežinomas vietinio kompiuterio leidimas.",
   "unknownLocation": "Nežinoma vieta",
-  "unknownPublishTime": "Nežinomas paskelbimo laikas",
   "unknownSize": "Nežinomas dydis",
   "unlink": "Atsieti",
   "unreadOnly": "Tik neskaitytas",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Neįprasti prisijungimo įspėjimai",
-  "updateArg1": "Atnaujinkite {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Atnaujinkite pagrindinės atminties įrašus iš importavimo.",
   "updateNow": "Atnaujinkite dabar",
-  "updateReady": "Atnaujinimas paruoštas",
   "updateSetup": "Atnaujinkite sąranką",
   "updateTheAccessListToAllow": "Atnaujinkite prieigos sąrašą, kad galėtumėte atsakyti.",
   "updateTheServer2": "Atnaujinkite serverį",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Patvirtino rezultatą",
   "verifyingTheDownloadedRuntime": "Tikrinama atsisiųsta vykdymo laikas",
   "versionAndUptime": "Versija ir veikimo laikas",
-  "versionArg1": "Versija {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versija {arg1} įdiegta, bet {arg2} vis dar veikia.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Šis kompiuteris prijungtas prie jūsų agento",
   "devicesFirstRunDetail": "Jūsų prašymu agentas čia gali vykdyti komandas, skaityti failus ir valdyti programas pagal jūsų suteiktus leidimus. Agento valdymą bet kada galite pristabdyti iš meniu juostos piktogramos arba toliau esančio įrenginių sąrašo.",
   "devicesReviewPermissions": "Peržiūrėti leidimus",
-  "devicesGotIt": "Supratau"
+  "devicesGotIt": "Supratau",
+  "appUpdateAvailable": "NeoAgent {version} jau prieinamas.",
+  "appUpdateInstall": "Atnaujinti dabar",
+  "appUpdateDownloading": "Atsisiunčiamas atnaujinimas…",
+  "appUpdateVerifying": "Tikrinamas atsisiuntimas…",
+  "appUpdateInstalling": "Diegiamas atnaujinimas…",
+  "appUpdateUpToDate": "NeoAgent yra naujausios versijos.",
+  "appUpdateNotSigned": "Ši laida neturi pasirašyto manifesto, todėl jos negalima įdiegti iš čia.",
+  "appUpdateVerificationFailed": "Atsisiųstas failas neatitiko pasirašytos laidos ir buvo išmestas.",
+  "appUpdateDownloadFailed": "Nepavyko atsisiųsti atnaujinimo (HTTP {status}).",
+  "appUpdateInstallFailed": "Nepavyko įdiegti atnaujinimo: {detail}",
+  "appUpdateCheckAutomatically": "Automatiškai tikrinti atnaujinimus"
 }

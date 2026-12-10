@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Απαιτείται διεύθυνση URL http ή https.",
   "andAnalyticsTeamLinksLiveOn": "και αναλυτικά στοιχεία. Οι σύνδεσμοι ομάδας ζωντανά στη σελίδα της ομάδας.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Η εγκατάσταση Android APK δεν είναι διαθέσιμη σε αυτήν την πλατφόρμα.",
   "androidApp": "Εφαρμογή Android",
   "androidControl": "Έλεγχος Android",
   "androidCouldNotStart": "Το Android δεν μπόρεσε να ξεκινήσει",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Κλειδιά API και τελικά σημεία για παρόχους τεχνητής νοημοσύνης, αναζήτησης και φωνής. Αυτοί ",
   "apiRequest": "Αίτημα API",
   "apiYourOwnServerASelf": "API -- ο δικός σας διακομιστής, ένα αυτο-φιλοξενούμενο μοντέλο ή άλλο ",
-  "apkDownloadFailedWithHttpArg1": "Η λήψη του APK απέτυχε με το HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Απαιτείται όνομα εφαρμογής.",
   "appUpdates": "Ενημερώσεις εφαρμογών",
   "appUpdatesAreNotConfiguredFor": "Οι ενημερώσεις εφαρμογών δεν έχουν διαμορφωθεί για αυτήν την έκδοση.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Αναγνωριστικό συνομιλίας",
   "chatMode": "Λειτουργία συνομιλίας",
   "chatModel": "Μοντέλο συνομιλίας",
-  "checkAutomaticallyOnLaunch": "Ελέγξτε αυτόματα κατά την εκκίνηση",
   "checkForMessagesEveryMs": "Έλεγχος για μηνύματα κάθε (ms)",
   "checkForNewMessagesAutomatically": "Ελέγξτε για νέα μηνύματα αυτόματα",
   "checkNow": "Ελέγξτε τώρα",
   "checkYourEmailToConfirmYour": "Ελέγξτε το email σας για να επιβεβαιώσετε τον λογαριασμό σας στο NeoAgent πριν συνδεθείτε.",
-  "checkedArg1": "Έλεγξε το {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Επιλέξτε μια κατηγορία ή πραγματοποιήστε αναζήτηση σε όλες τις ρυθμίσεις.",
   "chooseAPerson": "Επιλέξτε ένα άτομο",
   "chooseAProjectFolder": "Επιλέξτε ένα φάκελο έργου",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Δεν ήταν δυνατό το άνοιγμα της σελίδας σύνδεσης παρόχου.",
   "couldNotOpenTheProviderSign": "Δεν ήταν δυνατό το άνοιγμα της σελίδας σύνδεσης παρόχου.",
-  "couldNotOpenTheReleaseAsset": "Δεν ήταν δυνατό το άνοιγμα του στοιχείου κυκλοφορίας.",
   "couldNotOpenTrelloInYour": "Δεν ήταν δυνατό το άνοιγμα του Trello στο πρόγραμμα περιήγησής σας.",
   "couldNotOpenWorkspaceFileDownload": "Δεν ήταν δυνατό το άνοιγμα της λήψης αρχείου χώρου εργασίας.",
   "couldNotReadTheAndroidApp": "Δεν ήταν δυνατή η ανάγνωση του πακέτου της εφαρμογής Android.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Το εμφανιζόμενο όνομα αποθηκεύτηκε.",
   "doNotIncludeYourUsernameOr": "Μην συμπεριλάβετε το όνομα χρήστη ή το email σας.",
   "done": "Έγινε",
-  "downloadArg1": "Κατεβάστε το {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Λήψη ενημέρωσης",
   "downloadingTheNeoagentBackend": "Λήψη του συστήματος υποστήριξης NeoAgent",
   "draft": "Σχέδιο",
   "dragIsNotSupportedOnThis": "Το drag δεν υποστηρίζεται σε αυτήν την πλατφόρμα.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Αποθήκευση για την επόμενη φορά",
   "resumeTask": "Συνέχιση εργασίας",
   "keepTheVaultAvailable": "Κρατήστε το θησαυροφυλάκιο διαθέσιμο",
-  "keepThisLauncherUpToDate": "Διατηρήστε αυτό το πρόγραμμα εκκίνησης ενημερωμένο.",
   "keepThisPanelOpenUntilThe": "Διατηρήστε αυτό το πλαίσιο ανοιχτό έως ότου η πλατφόρμα επιβεβαιώσει τη σύνδεση.",
   "keepThisSessionSComputerVisible": "Διατηρήστε ορατό τον υπολογιστή αυτής της συνεδρίας",
   "keepTrackOfYourAiUsage": "Παρακολουθήστε τη χρήση του AI σας. Τα όρια επιβάλλονται για να διασφαλιστεί η δίκαιη χρήση σε όλη την πλατφόρμα.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Πληροφορίες εντοπισμού σφαλμάτων NeoAgent",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "Το NeoAgent είναι εγκατεστημένο και εκτελείται.",
   "neoagentIsNotInstalledOnThis": "Το NeoAgent δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή.",
   "neoagentIsReady": "Το NeoAgent είναι έτοιμο",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Δεν βρέθηκαν ενεργές περίοδοι σύνδεσης.",
   "noAgentsYet": "Δεν υπάρχουν ακόμη πράκτορες",
   "noAiProviderIsConfiguredSo": "Κανένας πάροχος τεχνητής νοημοσύνης δεν έχει ρυθμιστεί, επομένως συνομιλία και ανταλλαγή μηνυμάτων ",
-  "noArg1ReleaseAssetMatchedThis": "Κανένα στοιχείο έκδοσης {arg1} δεν ταιριάζει με αυτήν την πλατφόρμα.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(χωρίς επιχειρήματα)",
   "noAuth": "Όχι auth",
   "noBindingsYet": "Δεν υπάρχουν δεσμεύσεις ακόμα.",
@@ -5368,7 +5316,6 @@
   "unknownError": "άγνωστο σφάλμα",
   "unknownLocalComputerPermission": "Άγνωστη άδεια τοπικού υπολογιστή.",
   "unknownLocation": "Άγνωστη τοποθεσία",
-  "unknownPublishTime": "Άγνωστος χρόνος δημοσίευσης",
   "unknownSize": "Άγνωστο μέγεθος",
   "unlink": "Αποσύνδεση",
   "unreadOnly": "Μόνο μη αναγνωσμένα",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Ασυνήθιστες ειδοποιήσεις σύνδεσης",
-  "updateArg1": "Ενημέρωση {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Ενημερώστε τις καταχωρήσεις βασικής μνήμης από την εισαγωγή.",
   "updateNow": "Ενημέρωση τώρα",
-  "updateReady": "Έτοιμη η ενημέρωση",
   "updateSetup": "Ενημέρωση εγκατάστασης",
   "updateTheAccessListToAllow": "Ενημερώστε τη λίστα πρόσβασης για να επιτρέψετε τις απαντήσεις.",
   "updateTheServer2": "Ενημερώστε τον διακομιστή",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Επαληθεύτηκε το αποτέλεσμα",
   "verifyingTheDownloadedRuntime": "Επαλήθευση του χρόνου εκτέλεσης λήψης",
   "versionAndUptime": "Έκδοση και χρόνος λειτουργίας",
-  "versionArg1": "Έκδοση {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Η έκδοση {arg1} είναι εγκατεστημένη, αλλά το {arg2} εξακολουθεί να εκτελείται.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Αυτός ο υπολογιστής είναι συνδεδεμένος με τον πράκτορά σας",
   "devicesFirstRunDetail": "Ο πράκτοράς σας μπορεί να εκτελεί εντολές, να διαβάζει αρχεία και να χειρίζεται εφαρμογές εδώ όταν το ζητάτε, εντός των αδειών που δίνετε. Μπορείτε να θέσετε σε παύση τον έλεγχο του πράκτορα ανά πάσα στιγμή από τη γραμμή μενού ή τη λίστα συσκευών παρακάτω.",
   "devicesReviewPermissions": "Έλεγχος αδειών",
-  "devicesGotIt": "Εντάξει"
+  "devicesGotIt": "Εντάξει",
+  "appUpdateAvailable": "Το NeoAgent {version} είναι διαθέσιμο.",
+  "appUpdateInstall": "Ενημέρωση τώρα",
+  "appUpdateDownloading": "Λήψη ενημέρωσης…",
+  "appUpdateVerifying": "Έλεγχος λήψης…",
+  "appUpdateInstalling": "Εγκατάσταση ενημέρωσης…",
+  "appUpdateUpToDate": "Το NeoAgent είναι ενημερωμένο.",
+  "appUpdateNotSigned": "Αυτή η έκδοση δεν έχει υπογεγραμμένο manifest, οπότε δεν μπορεί να εγκατασταθεί από εδώ.",
+  "appUpdateVerificationFailed": "Η λήψη δεν ταίριαζε με την υπογεγραμμένη έκδοση και απορρίφθηκε.",
+  "appUpdateDownloadFailed": "Δεν ήταν δυνατή η λήψη της ενημέρωσης (HTTP {status}).",
+  "appUpdateInstallFailed": "Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης: {detail}",
+  "appUpdateCheckAutomatically": "Αυτόματος έλεγχος για ενημερώσεις"
 }

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -634,10 +633,6 @@ class AppL10nMt extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'L-installazzjoni ta\' Android APK mhix disponibbli fuq din il-pjattaforma.';
-
-  @override
   String get androidApp => 'App Android';
 
   @override
@@ -715,11 +710,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API -- is-server tiegħek, mudell self-hosted, jew ieħor ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'It-tniżżil tal-APK falla b\'HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'L-isem tal-app huwa meħtieġ.';
@@ -921,11 +911,6 @@ class AppL10nMt extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (għodod attivi $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1930,10 +1915,6 @@ class AppL10nMt extends AppL10n {
   String get chatModel => 'Chat Mudell';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Iċċekkja awtomatikament mat-tnedija';
-
-  @override
   String get checkForMessagesEveryMs => 'Iċċekkja għal messaġġi kull (ms)';
 
   @override
@@ -1946,11 +1927,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Iċċekkja l-email tiegħek biex tikkonferma l-kont NeoAgent tiegħek qabel ma tidħol.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Iċċekkjat $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2534,10 +2510,6 @@ class AppL10nMt extends AppL10n {
       'Ma setgħetx tiftaħ il-paġna ta\' dħul tal-fornitur.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Ma setgħetx tiftaħ l-assi tar-rilaxx.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Ma setgħetx tiftaħ Trello fil-browser tiegħek.';
 
@@ -3034,14 +3006,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get done => 'Magħmul';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Niżżel $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Niżżel l-aġġornament';
 
   @override
   String get downloadingTheNeoagentBackend => 'Niżżel il-backend NeoAgent';
@@ -4141,9 +4105,6 @@ class AppL10nMt extends AppL10n {
   String get keepTheVaultAvailable => 'Żomm il-kaxxa-forti disponibbli';
 
   @override
-  String get keepThisLauncherUpToDate => 'Żomm dan il-lanċjar aġġornat.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Żomm dan il-pannell miftuħ sakemm il-pjattaforma tikkonferma l-konnessjoni.';
 
@@ -4894,9 +4855,6 @@ class AppL10nMt extends AppL10n {
   String get neoagentDesktopInstaller => 'Installatur tad-Desktop NeoAgent';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent huwa installat u qed jaħdem.';
 
@@ -5073,11 +5031,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'L-ebda fornitur AI mhu kkonfigurat, għalhekk chat u messaġġi ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'L-ebda assi ta\' rilaxx $arg1 ma qabbel ma\' din il-pjattaforma.';
-  }
 
   @override
   String get noArguments => '(l-ebda argumenti)';
@@ -8313,9 +8266,6 @@ class AppL10nMt extends AppL10n {
   String get unknownLocation => 'Post mhux magħruf';
 
   @override
-  String get unknownPublishTime => 'Ħin tal-pubblikazzjoni mhux magħruf';
-
-  @override
   String get unknownSize => 'Daqs mhux magħruf';
 
   @override
@@ -8342,19 +8292,11 @@ class AppL10nMt extends AppL10n {
       'Twissijiet ta\' reġistrazzjoni mhux tas-soltu';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Aġġorna $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Aġġorna l-entrati tal-memorja tal-qalba mill-importazzjoni.';
 
   @override
   String get updateNow => 'Aġġorna issa';
-
-  @override
-  String get updateReady => 'Aġġornament lest';
 
   @override
   String get updateSetup => 'Aġġorna Setup';
@@ -8577,11 +8519,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get versionAndUptime => 'Verżjoni u uptime';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Verżjoni $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14605,4 +14542,46 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get devicesGotIt => 'Fhimt';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version huwa disponibbli.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Aġġorna issa';
+
+  @override
+  String get appUpdateDownloading => 'Qed jitniżżel l-aġġornament…';
+
+  @override
+  String get appUpdateVerifying => 'Qed jiġi ċċekkjat it-tniżżil…';
+
+  @override
+  String get appUpdateInstalling => 'Qed jiġi installat l-aġġornament…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent huwa aġġornat.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Din il-verżjoni m\'għandhiex manifest iffirmat, għalhekk ma tistax tiġi installata minn hawn.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'It-tniżżil ma qabilx mal-verżjoni ffirmata u ġie mormi.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'L-aġġornament ma setax jitniżżel (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'L-aġġornament ma setax jiġi installat: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Iċċekkja għal aġġornamenti awtomatikament';
 }

@@ -88,13 +88,15 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  testWidgets('a remote backend gets neither the updater nor local logs', (
+  // The app updates itself whatever backend it talks to; only the local
+  // runtime's logs stay tied to this machine.
+  testWidgets('a remote backend keeps the app updater but not local logs', (
     tester,
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'https://neoagent.example.com');
 
-    expect(find.text('Desktop app'), findsNothing);
+    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });
@@ -105,7 +107,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'https://localhost.attacker.example:8081');
 
-    expect(find.text('Desktop app'), findsNothing);
+    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });
@@ -116,7 +118,7 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'http://10.0.0.4:8081');
 
-    expect(find.text('Desktop app'), findsNothing);
+    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });

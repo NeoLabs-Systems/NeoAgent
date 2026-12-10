@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Een http- of https-URL is vereist.",
   "andAnalyticsTeamLinksLiveOn": "en analyses. Teamlinks live op de Teampagina.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK-installatie is niet beschikbaar op dit platform.",
   "androidApp": "Android-app",
   "androidControl": "Android-besturing",
   "androidCouldNotStart": "Android kon niet starten",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API-sleutels en eindpunten voor AI-, zoek- en spraakproviders. Zij ",
   "apiRequest": "API-verzoek",
   "apiYourOwnServerASelf": "API - uw eigen server, een door uzelf gehost model of een ander model ",
-  "apkDownloadFailedWithHttpArg1": "APK-download mislukt met HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "App-naam is vereist.",
   "appUpdates": "App-updates",
   "appUpdatesAreNotConfiguredFor": "App-updates zijn niet geconfigureerd voor deze build.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Chat-ID",
   "chatMode": "Chatmodus",
   "chatModel": "Chatmodel",
-  "checkAutomaticallyOnLaunch": "Controleer automatisch bij het opstarten",
   "checkForMessagesEveryMs": "Controleer elke (ms) op berichten",
   "checkForNewMessagesAutomatically": "Controleer automatisch op nieuwe berichten",
   "checkNow": "Controleer nu",
   "checkYourEmailToConfirmYour": "Controleer uw e-mail om uw NeoAgent-account te bevestigen voordat u zich aanmeldt.",
-  "checkedArg1": "{arg1} gecontroleerd",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Kies een categorie of zoek in alle instellingen.",
   "chooseAPerson": "Kies een persoon",
   "chooseAProjectFolder": "Kies een projectmap",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Kan de linkpagina van de provider niet openen.",
   "couldNotOpenTheProviderSign": "Kan de aanmeldingspagina van de provider niet openen.",
-  "couldNotOpenTheReleaseAsset": "Kan het release-item niet openen.",
   "couldNotOpenTrelloInYour": "Kan Trello niet openen in je browser.",
   "couldNotOpenWorkspaceFileDownload": "Kan het downloaden van het werkruimtebestand niet openen.",
   "couldNotReadTheAndroidApp": "Kon het Android-apppakket niet lezen.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Weergavenaam opgeslagen.",
   "doNotIncludeYourUsernameOr": "Vermeld niet uw gebruikersnaam of e-mailadres.",
   "done": "Klaar",
-  "downloadArg1": "{arg1} downloaden",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Update downloaden",
   "downloadingTheNeoagentBackend": "De NeoAgent-backend downloaden",
   "draft": "Diepgang",
   "dragIsNotSupportedOnThis": "slepen wordt niet ondersteund op dit platform.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Bewaren voor de volgende keer",
   "resumeTask": "Taak hervatten",
   "keepTheVaultAvailable": "Houd de kluis beschikbaar",
-  "keepThisLauncherUpToDate": "Houd dit opstartprogramma up-to-date.",
   "keepThisPanelOpenUntilThe": "Houd dit paneel open totdat het platform de verbinding bevestigt.",
   "keepThisSessionSComputerVisible": "Houd de computer van deze sessie zichtbaar",
   "keepTrackOfYourAiUsage": "Houd uw AI-gebruik bij. Er worden limieten opgelegd om eerlijk gebruik op het hele platform te garanderen.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent-foutopsporingsinformatie",
   "neoagentDesktopInstaller": "NeoAgent Desktop-installatieprogramma",
-  "neoagentFlutterUpdater": "NeoAgent Flutter-updater",
   "neoagentIsInstalledAndRunning": "NeoAgent is geïnstalleerd en actief.",
   "neoagentIsNotInstalledOnThis": "NeoAgent is niet op deze computer geïnstalleerd.",
   "neoagentIsReady": "NeoAgent is klaar",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Geen actieve sessies gevonden.",
   "noAgentsYet": "Nog geen agenten",
   "noAiProviderIsConfiguredSo": "Er is geen AI-provider geconfigureerd, dus chat en berichtenuitwisseling ",
-  "noArg1ReleaseAssetMatchedThis": "Geen enkel {arg1}-release-item kwam overeen met dit platform.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(geen argumenten)",
   "noAuth": "Geen autorisatie",
   "noBindingsYet": "Nog geen bindingen.",
@@ -5368,7 +5316,6 @@
   "unknownError": "onbekende fout",
   "unknownLocalComputerPermission": "Onbekende lokale computertoestemming.",
   "unknownLocation": "Onbekende locatie",
-  "unknownPublishTime": "Onbekende publicatietijd",
   "unknownSize": "Onbekende maat",
   "unlink": "Ontkoppelen",
   "unreadOnly": "Alleen ongelezen",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Ongebruikelijke aanmeldingswaarschuwingen",
-  "updateArg1": "{arg1} bijwerken",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Werk de kerngeheugenvermeldingen van de import bij.",
   "updateNow": "Nu bijwerken",
-  "updateReady": "Update gereed",
   "updateSetup": "Installatie bijwerken",
   "updateTheAccessListToAllow": "Werk de toegangslijst bij om antwoorden toe te staan.",
   "updateTheServer2": "Update de server",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Het resultaat geverifieerd",
   "verifyingTheDownloadedRuntime": "De gedownloade runtime verifiëren",
   "versionAndUptime": "Versie en uptime",
-  "versionArg1": "Versie {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versie {arg1} is geïnstalleerd, maar {arg2} draait nog steeds.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Deze computer is verbonden met je agent",
   "devicesFirstRunDetail": "Je agent kan hier op jouw verzoek opdrachten uitvoeren, bestanden lezen en apps bedienen, binnen de rechten die je geeft. Je kunt de besturing door de agent altijd pauzeren via de menubalk of de apparatenlijst hieronder.",
   "devicesReviewPermissions": "Rechten bekijken",
-  "devicesGotIt": "Begrepen"
+  "devicesGotIt": "Begrepen",
+  "appUpdateAvailable": "NeoAgent {version} is beschikbaar.",
+  "appUpdateInstall": "Nu bijwerken",
+  "appUpdateDownloading": "Update downloaden…",
+  "appUpdateVerifying": "Download controleren…",
+  "appUpdateInstalling": "Update installeren…",
+  "appUpdateUpToDate": "NeoAgent is up-to-date.",
+  "appUpdateNotSigned": "Deze release heeft geen ondertekend manifest en kan daarom niet hiervandaan worden geïnstalleerd.",
+  "appUpdateVerificationFailed": "De download kwam niet overeen met de ondertekende release en is verwijderd.",
+  "appUpdateDownloadFailed": "De update kon niet worden gedownload (HTTP {status}).",
+  "appUpdateInstallFailed": "De update kon niet worden geïnstalleerd: {detail}",
+  "appUpdateCheckAutomatically": "Automatisch op updates controleren"
 }

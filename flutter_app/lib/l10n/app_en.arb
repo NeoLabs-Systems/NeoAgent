@@ -275,7 +275,6 @@
   "anHttpOrHttpsUrlIs": "An http or https URL is required.",
   "andAnalyticsTeamLinksLiveOn": "and analytics. Team links live on the Team page.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK install is unavailable on this platform.",
   "androidApp": "Android app",
   "androidControl": "Android Control",
   "androidCouldNotStart": "Android could not start",
@@ -322,14 +321,6 @@
   "apiKeysAndEndpointsForAi": "API keys and endpoints for AI, search and voice providers. They ",
   "apiRequest": "API request",
   "apiYourOwnServerASelf": "API -- your own server, a self-hosted model, or another ",
-  "apkDownloadFailedWithHttpArg1": "APK download failed with HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "App name is required.",
   "appUpdates": "App Updates",
   "appUpdatesAreNotConfiguredFor": "App updates are not configured for this build.",
@@ -605,20 +596,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2012,19 +1989,10 @@
   "chatId": "Chat ID",
   "chatMode": "Chat mode",
   "chatModel": "Chat Model",
-  "checkAutomaticallyOnLaunch": "Check automatically on launch",
   "checkForMessagesEveryMs": "Check for messages every (ms)",
   "checkForNewMessagesAutomatically": "Check for new messages automatically",
   "checkNow": "Check now",
   "checkYourEmailToConfirmYour": "Check your email to confirm your NeoAgent account before signing in.",
-  "checkedArg1": "Checked {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Choose a category or search across all settings.",
   "chooseAPerson": "Choose a person",
   "chooseAProjectFolder": "Choose a project folder",
@@ -2312,7 +2280,6 @@
   },
   "couldNotOpenTheProviderLinking": "Could not open the provider linking page.",
   "couldNotOpenTheProviderSign": "Could not open the provider sign-in page.",
-  "couldNotOpenTheReleaseAsset": "Could not open the release asset.",
   "couldNotOpenTrelloInYour": "Could not open Trello in your browser.",
   "couldNotOpenWorkspaceFileDownload": "Could not open workspace file download.",
   "couldNotReadTheAndroidApp": "Could not read the Android app package.",
@@ -2560,15 +2527,6 @@
   "displayNameSaved": "Display name saved.",
   "doNotIncludeYourUsernameOr": "Do not include your username or email.",
   "done": "Done",
-  "downloadArg1": "Download {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Download update",
   "downloadingTheNeoagentBackend": "Downloading the NeoAgent backend",
   "draft": "Draft",
   "dragIsNotSupportedOnThis": "drag is not supported on this platform.",
@@ -3177,7 +3135,6 @@
   "saveForNextTime": "Save for next time",
   "resumeTask": "Resume task",
   "keepTheVaultAvailable": "Keep the vault available",
-  "keepThisLauncherUpToDate": "Keep this launcher up to date.",
   "keepThisPanelOpenUntilThe": "Keep this panel open until the platform confirms the connection.",
   "keepThisSessionSComputerVisible": "Keep this session''s computer visible",
   "keepTrackOfYourAiUsage": "Keep track of your AI usage. Limits are enforced to ensure fair usage across the platform.",
@@ -3633,7 +3590,6 @@
   },
   "neoagentDebugInfo": "NeoAgent debug info",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent is installed and running.",
   "neoagentIsNotInstalledOnThis": "NeoAgent is not installed on this computer.",
   "neoagentIsReady": "NeoAgent is ready",
@@ -3720,14 +3676,6 @@
   "noActiveSessionsFound": "No active sessions found.",
   "noAgentsYet": "No agents yet",
   "noAiProviderIsConfiguredSo": "No AI provider is configured, so chat and messaging ",
-  "noArg1ReleaseAssetMatchedThis": "No {arg1} release asset matched this platform.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(no arguments)",
   "noAuth": "No auth",
   "noBindingsYet": "No bindings yet.",
@@ -5372,7 +5320,6 @@
   "unknownError": "unknown error",
   "unknownLocalComputerPermission": "Unknown local computer permission.",
   "unknownLocation": "Unknown location",
-  "unknownPublishTime": "Unknown publish time",
   "unknownSize": "Unknown size",
   "unlink": "Unlink",
   "unreadOnly": "Unread Only",
@@ -5394,17 +5341,8 @@
     }
   },
   "unusualSignInAlerts": "Unusual sign-in alerts",
-  "updateArg1": "Update {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Update core memory entries from the import.",
   "updateNow": "Update now",
-  "updateReady": "Update ready",
   "updateSetup": "Update Setup",
   "updateTheAccessListToAllow": "Update the access list to allow replies.",
   "updateTheServer2": "Update the server",
@@ -5522,14 +5460,6 @@
   "verifiedTheResult": "Verified the result",
   "verifyingTheDownloadedRuntime": "Verifying the downloaded runtime",
   "versionAndUptime": "Version and uptime",
-  "versionArg1": "Version {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Version {arg1} is installed, but {arg2} is still running.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8989,5 +8919,19 @@
   "devicesFirstRunTitle": "This computer is connected to your agent",
   "devicesFirstRunDetail": "Your agent can run commands, read files and control apps here when you ask, within the permissions you grant. You can pause agent control at any time from the menu bar tray or the device list below.",
   "devicesReviewPermissions": "Review permissions",
-  "devicesGotIt": "Got it"
+  "devicesGotIt": "Got it",
+  "appUpdateAvailable": "NeoAgent {version} is available.",
+  "@appUpdateAvailable": {"placeholders": {"version": {"type": "String"}}},
+  "appUpdateInstall": "Update now",
+  "appUpdateDownloading": "Downloading update…",
+  "appUpdateVerifying": "Checking the download…",
+  "appUpdateInstalling": "Installing update…",
+  "appUpdateUpToDate": "NeoAgent is up to date.",
+  "appUpdateNotSigned": "This release has no signed manifest, so it can't be installed from here.",
+  "appUpdateVerificationFailed": "The download didn't match the signed release and was discarded.",
+  "appUpdateDownloadFailed": "The update couldn't be downloaded (HTTP {status}).",
+  "@appUpdateDownloadFailed": {"placeholders": {"status": {"type": "int"}}},
+  "appUpdateInstallFailed": "The update couldn't be installed: {detail}",
+  "@appUpdateInstallFailed": {"placeholders": {"detail": {"type": "String"}}},
+  "appUpdateCheckAutomatically": "Check for updates automatically"
 }

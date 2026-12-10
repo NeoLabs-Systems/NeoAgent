@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -645,10 +644,6 @@ class AppL10nFr extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'L’installation de l’APK Android n’est pas disponible sur cette plateforme.';
-
-  @override
   String get androidApp => 'Application Android';
 
   @override
@@ -726,11 +721,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API : votre propre serveur, un modèle auto-hébergé ou un autre ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Le téléchargement de l\'APK a échoué avec HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Le nom de l\'application est requis.';
@@ -932,11 +922,6 @@ class AppL10nFr extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (outils actifs $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1944,10 +1929,6 @@ class AppL10nFr extends AppL10n {
   String get chatModel => 'Modèle de discussion';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Vérifier automatiquement au lancement';
-
-  @override
   String get checkForMessagesEveryMs => 'Vérifier les messages toutes les (ms)';
 
   @override
@@ -1960,11 +1941,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Vérifiez votre courrier électronique pour confirmer votre compte NeoAgent avant de vous connecter.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Vérifié $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2557,10 +2533,6 @@ class AppL10nFr extends AppL10n {
       'Impossible d\'ouvrir la page de connexion du fournisseur.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Impossible d\'ouvrir l\'élément de version.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Impossible d\'ouvrir Trello dans votre navigateur.';
 
@@ -3060,14 +3032,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get done => 'Terminé';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Télécharger $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Télécharger la mise à jour';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4170,9 +4134,6 @@ class AppL10nFr extends AppL10n {
   String get keepTheVaultAvailable => 'Gardez le coffre-fort disponible';
 
   @override
-  String get keepThisLauncherUpToDate => 'Gardez ce lanceur à jour.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Gardez ce panneau ouvert jusqu\'à ce que la plateforme confirme la connexion.';
 
@@ -4927,10 +4888,6 @@ class AppL10nFr extends AppL10n {
       'Programme d\'installation du bureau NeoAgent';
 
   @override
-  String get neoagentFlutterUpdater =>
-      'Programme de mise à jour NeoAgent Flutter';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent est installé et en cours d\'exécution.';
 
@@ -5109,11 +5066,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Aucun fournisseur d\'IA n\'est configuré, donc le chat et la messagerie ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Aucun actif de version $arg1 ne correspond à cette plate-forme.';
-  }
 
   @override
   String get noArguments => '(pas d\'arguments)';
@@ -8376,9 +8328,6 @@ class AppL10nFr extends AppL10n {
   String get unknownLocation => 'Lieu inconnu';
 
   @override
-  String get unknownPublishTime => 'Heure de publication inconnue';
-
-  @override
   String get unknownSize => 'Taille inconnue';
 
   @override
@@ -8404,19 +8353,11 @@ class AppL10nFr extends AppL10n {
   String get unusualSignInAlerts => 'Alertes de connexion inhabituelles';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Mettre à jour $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Mettez à jour les entrées de mémoire principale à partir de l’importation.';
 
   @override
   String get updateNow => 'Mettre à jour maintenant';
-
-  @override
-  String get updateReady => 'Mise à jour prête';
 
   @override
   String get updateSetup => 'Configuration de la mise à jour';
@@ -8644,11 +8585,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get versionAndUptime => 'Version et disponibilité';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Version $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14669,4 +14605,46 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get devicesGotIt => 'Compris';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version est disponible.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Mettre à jour';
+
+  @override
+  String get appUpdateDownloading => 'Téléchargement de la mise à jour…';
+
+  @override
+  String get appUpdateVerifying => 'Vérification du téléchargement…';
+
+  @override
+  String get appUpdateInstalling => 'Installation de la mise à jour…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent est à jour.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Cette version n\'a pas de manifeste signé et ne peut donc pas être installée d\'ici.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Le téléchargement ne correspondait pas à la version signée et a été supprimé.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Impossible de télécharger la mise à jour (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Impossible d\'installer la mise à jour : $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Rechercher les mises à jour automatiquement';
 }

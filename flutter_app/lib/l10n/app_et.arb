@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Nõutav on http või https URL.",
   "andAnalyticsTeamLinksLiveOn": "ja analüütika. Meeskonna lingid elavad meeskonna lehel.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Androidi APK installimine pole sellel platvormil saadaval.",
   "androidApp": "Androidi rakendus",
   "androidControl": "Androidi juhtimine",
   "androidCouldNotStart": "Android ei saanud käivituda",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API-võtmed ja lõpp-punktid AI-, otsingu- ja häälteenuse pakkujatele. Nad ",
   "apiRequest": "API taotlus",
   "apiYourOwnServerASelf": "API – teie enda server, isehostitav mudel või mõni muu ",
-  "apkDownloadFailedWithHttpArg1": "APK allalaadimine ebaõnnestus HTTP {arg1}-ga.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Rakenduse nimi on kohustuslik.",
   "appUpdates": "Rakenduste värskendused",
   "appUpdatesAreNotConfiguredFor": "Rakenduse värskendused pole selle järgu jaoks konfigureeritud.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Vestluse ID",
   "chatMode": "Vestlusrežiim",
   "chatModel": "Vestlusmudel",
-  "checkAutomaticallyOnLaunch": "Kontrollige käivitamisel automaatselt",
   "checkForMessagesEveryMs": "Kontrollige sõnumeid iga (ms) järel",
   "checkForNewMessagesAutomatically": "Otsige automaatselt uusi sõnumeid",
   "checkNow": "Kontrollige kohe",
   "checkYourEmailToConfirmYour": "Enne sisselogimist kontrollige oma e-posti, et kinnitada oma NeoAgenti konto.",
-  "checkedArg1": "Kontrollitud {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Valige kategooria või otsige kõigist seadetest.",
   "chooseAPerson": "Valige inimene",
   "chooseAProjectFolder": "Valige projekti kaust",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Pakkuja linkimislehte ei saanud avada.",
   "couldNotOpenTheProviderSign": "Teenusepakkuja sisselogimislehte ei saanud avada.",
-  "couldNotOpenTheReleaseAsset": "Väljalaskevara ei saanud avada.",
   "couldNotOpenTrelloInYour": "Trellot ei saanud teie brauseris avada.",
   "couldNotOpenWorkspaceFileDownload": "Tööruumi faili allalaadimist ei saanud avada.",
   "couldNotReadTheAndroidApp": "Androidi rakenduse paketti ei õnnestunud lugeda.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Kuvanimi salvestatud.",
   "doNotIncludeYourUsernameOr": "Ärge lisage oma kasutajanime ega e-posti aadressi.",
   "done": "Valmis",
-  "downloadArg1": "Laadige alla {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Laadige värskendus alla",
   "downloadingTheNeoagentBackend": "NeoAgenti taustaprogrammi allalaadimine",
   "draft": "Mustand",
   "dragIsNotSupportedOnThis": "lohistamist sellel platvormil ei toetata.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Salvesta järgmiseks korraks",
   "resumeTask": "Jätka ülesannet",
   "keepTheVaultAvailable": "Hoidke varahoidla saadaval",
-  "keepThisLauncherUpToDate": "Hoidke seda käivitusprogrammi ajakohasena.",
   "keepThisPanelOpenUntilThe": "Hoidke seda paneeli avatuna, kuni platvorm ühenduse kinnitab.",
   "keepThisSessionSComputerVisible": "Hoidke selle seansi arvuti nähtavana",
   "keepTrackOfYourAiUsage": "Jälgige oma AI kasutamist. Piirangud on kehtestatud, et tagada õiglane kasutamine kogu platvormil.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgenti silumise teave",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent on installitud ja töötab.",
   "neoagentIsNotInstalledOnThis": "NeoAgent pole sellesse arvutisse installitud.",
   "neoagentIsReady": "NeoAgent on valmis",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Aktiivseid seansse ei leitud.",
   "noAgentsYet": "Agente veel pole",
   "noAiProviderIsConfiguredSo": "Ükski AI pakkuja pole konfigureeritud, seega vestelge ja sõnumside ",
-  "noArg1ReleaseAssetMatchedThis": "Sellele platvormile ei vastanud ükski {arg1} väljalaskevara.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(argumente pole)",
   "noAuth": "Autentimist pole",
   "noBindingsYet": "Sidumisi veel pole.",
@@ -5368,7 +5316,6 @@
   "unknownError": "tundmatu viga",
   "unknownLocalComputerPermission": "Tundmatu kohaliku arvuti luba.",
   "unknownLocation": "Tundmatu asukoht",
-  "unknownPublishTime": "Avaldamise aeg teadmata",
   "unknownSize": "Tundmatu suurus",
   "unlink": "Tühista linkimine",
   "unreadOnly": "Ainult lugemata",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Ebatavalised sisselogimishoiatused",
-  "updateArg1": "Värskendage {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Värskendage põhimälu kirjeid impordist.",
   "updateNow": "Värskendage kohe",
-  "updateReady": "Värskendus valmis",
   "updateSetup": "Värskenda seadistust",
   "updateTheAccessListToAllow": "Vastuste lubamiseks värskendage juurdepääsuloendit.",
   "updateTheServer2": "Värskendage serverit",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Kontrollis tulemust",
   "verifyingTheDownloadedRuntime": "Allalaaditud käitusaja kontrollimine",
   "versionAndUptime": "Versioon ja tööaeg",
-  "versionArg1": "Versioon {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versioon {arg1} on installitud, kuid {arg2} töötab endiselt.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "See arvuti on teie agendiga ühendatud",
   "devicesFirstRunDetail": "Teie agent saab siin teie palvel käske käivitada, faile lugeda ja rakendusi juhtida, teie antud lubade piires. Agendi juhtimise saate igal ajal peatada menüüriba ikoonist või allolevast seadmeloendist.",
   "devicesReviewPermissions": "Vaata load üle",
-  "devicesGotIt": "Selge"
+  "devicesGotIt": "Selge",
+  "appUpdateAvailable": "NeoAgent {version} on saadaval.",
+  "appUpdateInstall": "Uuenda kohe",
+  "appUpdateDownloading": "Uuenduse allalaadimine…",
+  "appUpdateVerifying": "Allalaaditu kontrollimine…",
+  "appUpdateInstalling": "Uuenduse paigaldamine…",
+  "appUpdateUpToDate": "NeoAgent on ajakohane.",
+  "appUpdateNotSigned": "Sellel väljalaskel pole allkirjastatud manifesti, seega ei saa seda siit paigaldada.",
+  "appUpdateVerificationFailed": "Allalaaditu ei vastanud allkirjastatud väljalaskele ja kustutati.",
+  "appUpdateDownloadFailed": "Uuendust ei õnnestunud alla laadida (HTTP {status}).",
+  "appUpdateInstallFailed": "Uuendust ei õnnestunud paigaldada: {detail}",
+  "appUpdateCheckAutomatically": "Otsi uuendusi automaatselt"
 }

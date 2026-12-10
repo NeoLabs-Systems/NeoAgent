@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Este necesară o adresă URL http sau https.",
   "andAnalyticsTeamLinksLiveOn": "și analitice. Link-uri pentru echipe live pe pagina Echipa.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Instalarea APK-ului Android nu este disponibilă pe această platformă.",
   "androidApp": "aplicație pentru Android",
   "androidControl": "Control Android",
   "androidCouldNotStart": "Android nu a putut porni",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Chei API și puncte finale pentru furnizorii de AI, căutare și voce. Ei ",
   "apiRequest": "Solicitare API",
   "apiYourOwnServerASelf": "API -- propriul dvs. server, un model auto-găzduit sau altul ",
-  "apkDownloadFailedWithHttpArg1": "Descărcarea APK-ului a eșuat cu HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Numele aplicației este obligatoriu.",
   "appUpdates": "Actualizări ale aplicației",
   "appUpdatesAreNotConfiguredFor": "Actualizările aplicației nu sunt configurate pentru această versiune.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID chat",
   "chatMode": "Modul chat",
   "chatModel": "Model de chat",
-  "checkAutomaticallyOnLaunch": "Verificați automat la lansare",
   "checkForMessagesEveryMs": "Verificați mesajele la fiecare (ms)",
   "checkForNewMessagesAutomatically": "Verificați automat mesajele noi",
   "checkNow": "Verificați acum",
   "checkYourEmailToConfirmYour": "Verificați e-mailul pentru a vă confirma contul NeoAgent înainte de a vă conecta.",
-  "checkedArg1": "Bifat {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Alegeți o categorie sau căutați în toate setările.",
   "chooseAPerson": "Alegeți o persoană",
   "chooseAProjectFolder": "Alegeți un folder de proiect",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Nu s-a putut deschide pagina de conectare a furnizorului.",
   "couldNotOpenTheProviderSign": "Nu s-a putut deschide pagina de conectare a furnizorului.",
-  "couldNotOpenTheReleaseAsset": "Nu s-a putut deschide materialul de lansare.",
   "couldNotOpenTrelloInYour": "Nu s-a putut deschide Trello în browser.",
   "couldNotOpenWorkspaceFileDownload": "Nu s-a putut deschide descărcarea fișierului spațiu de lucru.",
   "couldNotReadTheAndroidApp": "Nu s-a putut citi pachetul aplicației Android.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Numele afișat a fost salvat.",
   "doNotIncludeYourUsernameOr": "Nu includeți numele dvs. de utilizator sau adresa de e-mail.",
   "done": "Gata",
-  "downloadArg1": "Descărcați {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Descărcați actualizarea",
   "downloadingTheNeoagentBackend": "Descărcarea backend-ului NeoAgent",
   "draft": "Ciornă",
   "dragIsNotSupportedOnThis": "glisarea nu este acceptată pe această platformă.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Salvează pentru data viitoare",
   "resumeTask": "Reia sarcina",
   "keepTheVaultAvailable": "Păstrați seiful disponibil",
-  "keepThisLauncherUpToDate": "Țineți acest lansator la zi.",
   "keepThisPanelOpenUntilThe": "Țineți acest panou deschis până când platforma confirmă conexiunea.",
   "keepThisSessionSComputerVisible": "Păstrați vizibil computerul acestei sesiuni",
   "keepTrackOfYourAiUsage": "Urmăriți utilizarea AI. Limitele sunt impuse pentru a asigura o utilizare corectă pe platformă.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Informații de depanare NeoAgent",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent este instalat și rulează.",
   "neoagentIsNotInstalledOnThis": "NeoAgent nu este instalat pe acest computer.",
   "neoagentIsReady": "NeoAgent este gata",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Nu s-au găsit sesiuni active.",
   "noAgentsYet": "Încă nu există agenți",
   "noAiProviderIsConfiguredSo": "Nu este configurat niciun furnizor AI, așa că chat și mesagerie ",
-  "noArg1ReleaseAssetMatchedThis": "Niciun material de lansare {arg1} nu se potrivea cu această platformă.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(fara argumente)",
   "noAuth": "Fără autentificare",
   "noBindingsYet": "Încă nu există legături.",
@@ -5368,7 +5316,6 @@
   "unknownError": "eroare necunoscută",
   "unknownLocalComputerPermission": "Permisiune necunoscută pentru computerul local.",
   "unknownLocation": "Locație necunoscută",
-  "unknownPublishTime": "Ora de publicare necunoscută",
   "unknownSize": "Dimensiune necunoscută",
   "unlink": "Deconectați",
   "unreadOnly": "Numai necitit",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Alerte de conectare neobișnuite",
-  "updateArg1": "Actualizați {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Actualizați intrările din memoria de bază de la import.",
   "updateNow": "Actualizați acum",
-  "updateReady": "Actualizare gata",
   "updateSetup": "Actualizați configurarea",
   "updateTheAccessListToAllow": "Actualizați lista de acces pentru a permite răspunsuri.",
   "updateTheServer2": "Actualizați serverul",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Verificat rezultatul",
   "verifyingTheDownloadedRuntime": "Verificarea timpului de rulare descărcat",
   "versionAndUptime": "Versiune și timp de funcționare",
-  "versionArg1": "Versiunea {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versiunea {arg1} este instalată, dar {arg2} încă rulează.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Acest computer este conectat la agentul tău",
   "devicesFirstRunDetail": "Agentul tău poate rula comenzi, citi fișiere și controla aplicații aici când i se cere, în limita permisiunilor pe care le acorzi. Poți pune în pauză controlul agentului oricând din bara de meniu sau din lista de dispozitive de mai jos.",
   "devicesReviewPermissions": "Verifică permisiunile",
-  "devicesGotIt": "Am înțeles"
+  "devicesGotIt": "Am înțeles",
+  "appUpdateAvailable": "NeoAgent {version} este disponibil.",
+  "appUpdateInstall": "Actualizează acum",
+  "appUpdateDownloading": "Se descarcă actualizarea…",
+  "appUpdateVerifying": "Se verifică descărcarea…",
+  "appUpdateInstalling": "Se instalează actualizarea…",
+  "appUpdateUpToDate": "NeoAgent este actualizat.",
+  "appUpdateNotSigned": "Această versiune nu are un manifest semnat, deci nu poate fi instalată de aici.",
+  "appUpdateVerificationFailed": "Descărcarea nu corespundea versiunii semnate și a fost eliminată.",
+  "appUpdateDownloadFailed": "Actualizarea nu a putut fi descărcată (HTTP {status}).",
+  "appUpdateInstallFailed": "Actualizarea nu a putut fi instalată: {detail}",
+  "appUpdateCheckAutomatically": "Caută automat actualizări"
 }

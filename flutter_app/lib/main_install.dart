@@ -235,8 +235,7 @@ class _ServerPanelState extends State<ServerPanel> {
       _status?.installed == true &&
       widget.controller.isLocalRuntimeBackend(_status?.backendUrl);
 
-  bool get _showsAppUpdates =>
-      _managesLocalBackend && widget.controller.appUpdaterConfigured;
+  bool get _showsAppUpdates => widget.controller.appUpdaterConfigured;
 
   /// An update that activated a new runtime while the old process kept the
   /// port: the panel would otherwise show the installed version and imply the
@@ -620,109 +619,15 @@ class _ServerPanelState extends State<ServerPanel> {
   }
 
   Widget _appUpdateCard() {
-    final controller = widget.controller;
-    final release = controller.availableAppUpdate;
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            _cardTitle(
-              appStrings.desktopApp,
-              trailing: release == null
-                  ? null
-                  : _StatusPill(label: appStrings.updateReady, color: _accent),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: <Widget>[
-                _MetaPill(
-                  icon: Icons.desktop_windows_outlined,
-                  label: appStrings.versionArg1(
-                    controller.installedAppVersion ?? 'unknown',
-                  ),
-                ),
-                _MetaPill(
-                  icon: controller.appUpdateChannel == 'beta'
-                      ? Icons.science_outlined
-                      : Icons.verified_outlined,
-                  label: appStrings.arg1Channel(
-                    _channelLabel(controller.appUpdateChannel),
-                  ),
-                ),
-                _MetaPill(
-                  icon: Icons.schedule_outlined,
-                  label: appStrings.checkedArg1(
-                    controller.appUpdateLastCheckedLabel,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            Text(
-              appStrings.channel,
-              style: TextStyle(color: _textMuted, fontSize: 12),
-            ),
-            const SizedBox(height: 8),
-            _channelPicker(
-              value: controller.appUpdateChannel,
-              onChanged: (value) =>
-                  unawaited(controller.setAppUpdateChannel(value)),
-            ),
-            if (release != null) ...<Widget>[
-              const SizedBox(height: 12),
-              Text(
-                appStrings.arg1Arg2Arg3(
-                  release.title,
-                  release.channelLabel,
-                  release.asset.sizeLabel,
-                ),
-                style: TextStyle(color: _textSecondary, height: 1.45),
-              ),
-            ],
-            if (controller.appUpdateErrorMessage
-                case final message?) ...<Widget>[
-              const SizedBox(height: 12),
-              _InlineError(message: message),
-            ],
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: <Widget>[
-                if (release != null)
-                  FilledButton.icon(
-                    onPressed: controller.isOpeningAppUpdate
-                        ? null
-                        : controller.openAppUpdate,
-                    icon: Icon(Icons.system_update_alt_rounded),
-                    label: Text(
-                      controller.isOpeningAppUpdate
-                          ? 'Opening…'
-                          : appStrings.downloadArg1(release.version),
-                    ),
-                  ),
-                OutlinedButton.icon(
-                  onPressed: controller.isCheckingAppUpdate
-                      ? null
-                      : () => controller.checkForAppUpdates(),
-                  icon: controller.isCheckingAppUpdate
-                      ? const SizedBox.square(
-                          dimension: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Icon(Icons.sync_rounded),
-                  label: Text(
-                    controller.isCheckingAppUpdate
-                        ? 'Checking…'
-                        : appStrings.checkNow,
-                  ),
-                ),
-              ],
-            ),
+            _cardTitle(appStrings.desktopApp),
+            const SizedBox(height: 14),
+            _AppUpdatePanel(controller: widget.controller),
           ],
         ),
       ),

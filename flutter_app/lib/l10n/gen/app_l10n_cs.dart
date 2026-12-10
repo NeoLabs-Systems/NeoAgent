@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -636,10 +635,6 @@ class AppL10nCs extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Instalace Android APK není na této platformě k dispozici.';
-
-  @override
   String get androidApp => 'aplikace pro Android';
 
   @override
@@ -717,11 +712,6 @@ class AppL10nCs extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API – váš vlastní server, model s vlastním hostitelem nebo jiný ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Stažení souboru APK se nezdařilo s HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Název aplikace je povinný.';
@@ -923,11 +913,6 @@ class AppL10nCs extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (aktivní nástroje $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1932,9 +1917,6 @@ class AppL10nCs extends AppL10n {
   String get chatModel => 'Model chatu';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Kontrola automaticky při spuštění';
-
-  @override
   String get checkForMessagesEveryMs => 'Kontrolovat zprávy každých (ms)';
 
   @override
@@ -1947,11 +1929,6 @@ class AppL10nCs extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Před přihlášením zkontrolujte svůj e-mail a potvrďte svůj účet NeoAgent.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Zkontrolováno $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2534,10 +2511,6 @@ class AppL10nCs extends AppL10n {
       'Přihlašovací stránku poskytovatele nelze otevřít.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Dílo vydání se nepodařilo otevřít.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nelze otevřít Trello ve vašem prohlížeči.';
 
@@ -3027,14 +3000,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get done => 'Hotovo';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Stáhněte si $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Stáhnout aktualizaci';
 
   @override
   String get downloadingTheNeoagentBackend => 'Stažení backendu NeoAgent';
@@ -4128,9 +4093,6 @@ class AppL10nCs extends AppL10n {
   String get keepTheVaultAvailable => 'Nechte k dispozici trezor';
 
   @override
-  String get keepThisLauncherUpToDate => 'Udržujte tento spouštěč aktuální.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Nechte tento panel otevřený, dokud platforma nepotvrdí připojení.';
 
@@ -4879,9 +4841,6 @@ class AppL10nCs extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent je nainstalován a spuštěn.';
 
@@ -5058,11 +5017,6 @@ class AppL10nCs extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Není nakonfigurován žádný poskytovatel AI, takže chat a zprávy ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Této platformě neodpovídá žádný zdroj vydání $arg1.';
-  }
 
   @override
   String get noArguments => '(žádné argumenty)';
@@ -8299,9 +8253,6 @@ class AppL10nCs extends AppL10n {
   String get unknownLocation => 'Neznámá poloha';
 
   @override
-  String get unknownPublishTime => 'Neznámý čas zveřejnění';
-
-  @override
   String get unknownSize => 'Neznámá velikost';
 
   @override
@@ -8327,19 +8278,11 @@ class AppL10nCs extends AppL10n {
   String get unusualSignInAlerts => 'Neobvyklá upozornění na přihlášení';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Aktualizujte $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Aktualizujte položky základní paměti z importu.';
 
   @override
   String get updateNow => 'Aktualizujte nyní';
-
-  @override
-  String get updateReady => 'Aktualizace připravena';
 
   @override
   String get updateSetup => 'Nastavení aktualizace';
@@ -8561,11 +8504,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get versionAndUptime => 'Verze a doba provozu';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Verze $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14549,4 +14487,46 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get devicesGotIt => 'Rozumím';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version je k dispozici.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Aktualizovat';
+
+  @override
+  String get appUpdateDownloading => 'Stahování aktualizace…';
+
+  @override
+  String get appUpdateVerifying => 'Kontrola stažených dat…';
+
+  @override
+  String get appUpdateInstalling => 'Instalace aktualizace…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent je aktuální.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Tato verze nemá podepsaný manifest, proto ji odsud nelze nainstalovat.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Stažený soubor neodpovídal podepsané verzi a byl zahozen.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Aktualizaci se nepodařilo stáhnout (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Aktualizaci se nepodařilo nainstalovat: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Automaticky kontrolovat aktualizace';
 }

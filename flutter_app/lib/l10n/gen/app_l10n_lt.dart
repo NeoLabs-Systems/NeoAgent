@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -635,10 +634,6 @@ class AppL10nLt extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      '„Android“ APK diegimas nepasiekiamas šioje platformoje.';
-
-  @override
   String get androidApp => 'Android programa';
 
   @override
@@ -716,11 +711,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API – jūsų serveris, savarankiškai priglobtas modelis ar kitas ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Nepavyko atsisiųsti APK naudojant HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Būtinas programos pavadinimas.';
@@ -922,11 +912,6 @@ class AppL10nLt extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (aktyvūs $arg2 įrankiai)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1934,10 +1919,6 @@ class AppL10nLt extends AppL10n {
   String get chatModel => 'Pokalbių modelis';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Patikrinkite automatiškai paleidžiant';
-
-  @override
   String get checkForMessagesEveryMs =>
       'Patikrinkite, ar nėra pranešimų kas (ms)';
 
@@ -1951,11 +1932,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Prieš prisijungdami patikrinkite savo el. paštą, kad patvirtintumėte savo NeoAgent paskyrą.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Patikrintas $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2540,10 +2516,6 @@ class AppL10nLt extends AppL10n {
       'Nepavyko atidaryti teikėjo prisijungimo puslapio.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Nepavyko atidaryti leidimo ištekliaus.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nepavyko atidaryti „Trello“ naršyklėje.';
 
@@ -3036,14 +3008,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get done => 'Atlikta';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Atsisiųskite $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Atsisiųskite naujinimą';
 
   @override
   String get downloadingTheNeoagentBackend => 'Atsisiunčiama NeoAgent backend';
@@ -4136,9 +4100,6 @@ class AppL10nLt extends AppL10n {
   String get keepTheVaultAvailable => 'Laikykite saugyklą prieinamą';
 
   @override
-  String get keepThisLauncherUpToDate => 'Atnaujinkite šią paleidimo priemonę.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Laikykite šį skydelį atidarytą, kol platforma patvirtins ryšį.';
 
@@ -4889,9 +4850,6 @@ class AppL10nLt extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => '„NeoAgent Flutter Updater“.';
-
-  @override
   String get neoagentIsInstalledAndRunning => 'NeoAgent įdiegta ir veikia.';
 
   @override
@@ -5067,11 +5025,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nė vienas AI teikėjas nesukonfigūruotas, todėl kalbėkite ir siųskite pranešimus ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Joks $arg1 leidimo išteklius neatitiko šios platformos.';
-  }
 
   @override
   String get noArguments => '(be argumentų)';
@@ -8316,9 +8269,6 @@ class AppL10nLt extends AppL10n {
   String get unknownLocation => 'Nežinoma vieta';
 
   @override
-  String get unknownPublishTime => 'Nežinomas paskelbimo laikas';
-
-  @override
   String get unknownSize => 'Nežinomas dydis';
 
   @override
@@ -8344,19 +8294,11 @@ class AppL10nLt extends AppL10n {
   String get unusualSignInAlerts => 'Neįprasti prisijungimo įspėjimai';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Atnaujinkite $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Atnaujinkite pagrindinės atminties įrašus iš importavimo.';
 
   @override
   String get updateNow => 'Atnaujinkite dabar';
-
-  @override
-  String get updateReady => 'Atnaujinimas paruoštas';
 
   @override
   String get updateSetup => 'Atnaujinkite sąranką';
@@ -8582,11 +8524,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get versionAndUptime => 'Versija ir veikimo laikas';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Versija $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14587,4 +14524,46 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get devicesGotIt => 'Supratau';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version jau prieinamas.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Atnaujinti dabar';
+
+  @override
+  String get appUpdateDownloading => 'Atsisiunčiamas atnaujinimas…';
+
+  @override
+  String get appUpdateVerifying => 'Tikrinamas atsisiuntimas…';
+
+  @override
+  String get appUpdateInstalling => 'Diegiamas atnaujinimas…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent yra naujausios versijos.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Ši laida neturi pasirašyto manifesto, todėl jos negalima įdiegti iš čia.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Atsisiųstas failas neatitiko pasirašytos laidos ir buvo išmestas.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Nepavyko atsisiųsti atnaujinimo (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Nepavyko įdiegti atnaujinimo: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Automatiškai tikrinti atnaujinimus';
 }

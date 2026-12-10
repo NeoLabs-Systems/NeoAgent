@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -642,10 +641,6 @@ class AppL10nPl extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Instalacja pakietu APK na Androida jest niedostępna na tej platformie.';
-
-  @override
   String get androidApp => 'Aplikacja na Androida';
 
   @override
@@ -724,11 +719,6 @@ class AppL10nPl extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API – Twój własny serwer, model hostowany samodzielnie lub inny ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Pobieranie pliku APK nie powiodło się przy użyciu protokołu HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Nazwa aplikacji jest wymagana.';
@@ -930,11 +920,6 @@ class AppL10nPl extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (aktywne narzędzia $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1940,10 +1925,6 @@ class AppL10nPl extends AppL10n {
   String get chatModel => 'Model czatu';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Sprawdź automatycznie po uruchomieniu';
-
-  @override
   String get checkForMessagesEveryMs => 'Sprawdzaj wiadomości co (ms)';
 
   @override
@@ -1956,11 +1937,6 @@ class AppL10nPl extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Przed zalogowaniem sprawdź swoją pocztę e-mail, aby potwierdzić swoje konto NeoAgent.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Sprawdzone $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2545,9 +2521,6 @@ class AppL10nPl extends AppL10n {
       'Nie można otworzyć strony logowania dostawcy.';
 
   @override
-  String get couldNotOpenTheReleaseAsset => 'Nie można otworzyć zasobu wersji.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nie można otworzyć Trello w przeglądarce.';
 
@@ -3043,14 +3016,6 @@ class AppL10nPl extends AppL10n {
 
   @override
   String get done => 'Gotowe';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Pobierz $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Pobierz aktualizację';
 
   @override
   String get downloadingTheNeoagentBackend => 'Pobieranie backendu NeoAgent';
@@ -4147,10 +4112,6 @@ class AppL10nPl extends AppL10n {
   String get keepTheVaultAvailable => 'Zachowaj dostępność skarbca';
 
   @override
-  String get keepThisLauncherUpToDate =>
-      'Aktualizuj ten program uruchamiający.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Pozostaw ten panel otwarty, dopóki platforma nie potwierdzi połączenia.';
 
@@ -4902,9 +4863,6 @@ class AppL10nPl extends AppL10n {
       'Instalator NeoAgent na komputer stacjonarny';
 
   @override
-  String get neoagentFlutterUpdater => 'Aktualizacja Flutter NeoAgent';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent jest zainstalowany i uruchomiony.';
 
@@ -5081,11 +5039,6 @@ class AppL10nPl extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nie skonfigurowano żadnego dostawcy AI, więc korzystaj z czatu i wiadomości ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Żadna wersja $arg1 nie pasowała do tej platformy.';
-  }
 
   @override
   String get noArguments => '(bez argumentów)';
@@ -8327,9 +8280,6 @@ class AppL10nPl extends AppL10n {
   String get unknownLocation => 'Nieznana lokalizacja';
 
   @override
-  String get unknownPublishTime => 'Nieznany czas publikacji';
-
-  @override
   String get unknownSize => 'Nieznany rozmiar';
 
   @override
@@ -8355,19 +8305,11 @@ class AppL10nPl extends AppL10n {
   String get unusualSignInAlerts => 'Nietypowe alerty dotyczące logowania';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Zaktualizuj $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Zaktualizuj wpisy pamięci rdzeniowej z importu.';
 
   @override
   String get updateNow => 'Zaktualizuj teraz';
-
-  @override
-  String get updateReady => 'Aktualizacja gotowa';
 
   @override
   String get updateSetup => 'Aktualizuj konfigurację';
@@ -8593,11 +8535,6 @@ class AppL10nPl extends AppL10n {
 
   @override
   String get versionAndUptime => 'Wersja i czas pracy';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Wersja $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14630,4 +14567,46 @@ class AppL10nPl extends AppL10n {
 
   @override
   String get devicesGotIt => 'Rozumiem';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'Dostępny jest NeoAgent $version.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Aktualizuj teraz';
+
+  @override
+  String get appUpdateDownloading => 'Pobieranie aktualizacji…';
+
+  @override
+  String get appUpdateVerifying => 'Sprawdzanie pobranego pliku…';
+
+  @override
+  String get appUpdateInstalling => 'Instalowanie aktualizacji…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent jest aktualny.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'To wydanie nie ma podpisanego manifestu, więc nie można go zainstalować stąd.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Pobrany plik nie zgadzał się z podpisanym wydaniem i został odrzucony.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Nie udało się pobrać aktualizacji (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Nie udało się zainstalować aktualizacji: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Automatycznie sprawdzaj aktualizacje';
 }

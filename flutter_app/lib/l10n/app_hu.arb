@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "http vagy https URL szükséges.",
   "andAnalyticsTeamLinksLiveOn": "és az analitika. A csapat linkjei élnek a Csapat oldalon.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Az Android APK telepítése nem érhető el ezen a platformon.",
   "androidApp": "Android alkalmazás",
   "androidControl": "Android vezérlés",
   "androidCouldNotStart": "Az Android nem tudott elindulni",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API kulcsok és végpontok mesterséges intelligencia, keresési és hangszolgáltatók számára. Ők ",
   "apiRequest": "API-kérés",
   "apiYourOwnServerASelf": "API – saját szerver, saját üzemeltetésű modell vagy más ",
-  "apkDownloadFailedWithHttpArg1": "Az APK letöltése nem sikerült a HTTP {arg1} használatával.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Az alkalmazás neve kötelező.",
   "appUpdates": "Alkalmazásfrissítések",
   "appUpdatesAreNotConfiguredFor": "Az alkalmazásfrissítések nincsenek konfigurálva ehhez a buildhez.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Chat ID",
   "chatMode": "Chat mód",
   "chatModel": "Chat modell",
-  "checkAutomaticallyOnLaunch": "Automatikus ellenőrzés indításkor",
   "checkForMessagesEveryMs": "Üzenetek ellenőrzése minden (ms)",
   "checkForNewMessagesAutomatically": "Az új üzenetek automatikus ellenőrzése",
   "checkNow": "Ellenőrizze most",
   "checkYourEmailToConfirmYour": "A bejelentkezés előtt ellenőrizze e-mailjeit NeoAgent-fiókjának megerősítéséhez.",
-  "checkedArg1": "Ellenőrzött {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Válasszon egy kategóriát, vagy keressen az összes beállítás között.",
   "chooseAPerson": "Válassz egy személyt",
   "chooseAProjectFolder": "Válasszon ki egy projekt mappát",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Nem sikerült megnyitni a szolgáltatói linkoldalt.",
   "couldNotOpenTheProviderSign": "Nem sikerült megnyitni a szolgáltató bejelentkezési oldalát.",
-  "couldNotOpenTheReleaseAsset": "Nem sikerült megnyitni a kiadási eszközt.",
   "couldNotOpenTrelloInYour": "Nem sikerült megnyitni a Trellót a böngészőben.",
   "couldNotOpenWorkspaceFileDownload": "Nem sikerült megnyitni a munkaterület-fájl letöltését.",
   "couldNotReadTheAndroidApp": "Nem sikerült beolvasni az Android alkalmazáscsomagot.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Megjelenítési név mentve.",
   "doNotIncludeYourUsernameOr": "Ne adja meg felhasználónevét vagy e-mail címét.",
   "done": "Kész",
-  "downloadArg1": "Töltse le a {arg1}-t",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Frissítés letöltése",
   "downloadingTheNeoagentBackend": "A NeoAgent háttérprogram letöltése",
   "draft": "Piszkozat",
   "dragIsNotSupportedOnThis": "a drag nem támogatott ezen a platformon.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Mentés a következő alkalomra",
   "resumeTask": "Feladat folytatása",
   "keepTheVaultAvailable": "Tartsa elérhetővé a trezort",
-  "keepThisLauncherUpToDate": "Tartsa naprakészen ezt az indítót.",
   "keepThisPanelOpenUntilThe": "Tartsa nyitva ezt a panelt, amíg a platform meg nem erősíti a csatlakozást.",
   "keepThisSessionSComputerVisible": "Tartsa láthatóan a munkamenet számítógépét",
   "keepTrackOfYourAiUsage": "Kövesse nyomon az AI használatát. A korlátokat betartatják a méltányos használat biztosítása érdekében az egész platformon.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent hibakeresési információ",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "A NeoAgent telepítve van és fut.",
   "neoagentIsNotInstalledOnThis": "A NeoAgent nincs telepítve erre a számítógépre.",
   "neoagentIsReady": "A NeoAgent készen áll",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Nem található aktív munkamenet.",
   "noAgentsYet": "Még nincsenek ügynökök",
   "noAiProviderIsConfiguredSo": "Nincs MI-szolgáltató konfigurálva, ezért csevegés és üzenetküldés ",
-  "noArg1ReleaseAssetMatchedThis": "Egyetlen {arg1} kiadási eszköz sem felel meg ennek a platformnak.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(nincs érv)",
   "noAuth": "Nincs hitelesítés",
   "noBindingsYet": "Még nincsenek kötések.",
@@ -5368,7 +5316,6 @@
   "unknownError": "ismeretlen hiba",
   "unknownLocalComputerPermission": "Ismeretlen helyi számítógép engedély.",
   "unknownLocation": "Ismeretlen hely",
-  "unknownPublishTime": "Ismeretlen közzétételi idő",
   "unknownSize": "Ismeretlen méret",
   "unlink": "Leválasztás",
   "unreadOnly": "Csak olvasatlan",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Szokatlan bejelentkezési figyelmeztetések",
-  "updateArg1": "Frissítse a {arg1}-t",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Frissítse az alapvető memóriabejegyzéseket az importálásból.",
   "updateNow": "Frissítse most",
-  "updateReady": "Frissítés kész",
   "updateSetup": "Frissítse a beállítást",
   "updateTheAccessListToAllow": "Frissítse a hozzáférési listát a válaszok engedélyezéséhez.",
   "updateTheServer2": "Frissítse a szervert",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Ellenőrizte az eredményt",
   "verifyingTheDownloadedRuntime": "A letöltött futási környezet ellenőrzése",
   "versionAndUptime": "Verzió és üzemidő",
-  "versionArg1": "{arg1} verzió",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "A {arg1} verzió telepítve van, de a {arg2} továbbra is fut.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Ez a számítógép csatlakozik az ügynöködhöz",
   "devicesFirstRunDetail": "Az ügynököd kérésedre parancsokat futtathat, fájlokat olvashat és alkalmazásokat vezérelhet itt, az általad adott engedélyek keretein belül. Az ügynök vezérlését bármikor szüneteltetheted a menüsor ikonjáról vagy a lenti eszközlistából.",
   "devicesReviewPermissions": "Engedélyek áttekintése",
-  "devicesGotIt": "Értem"
+  "devicesGotIt": "Értem",
+  "appUpdateAvailable": "Elérhető a NeoAgent {version}.",
+  "appUpdateInstall": "Frissítés most",
+  "appUpdateDownloading": "Frissítés letöltése…",
+  "appUpdateVerifying": "Letöltés ellenőrzése…",
+  "appUpdateInstalling": "Frissítés telepítése…",
+  "appUpdateUpToDate": "A NeoAgent naprakész.",
+  "appUpdateNotSigned": "Ennek a kiadásnak nincs aláírt manifestje, ezért innen nem telepíthető.",
+  "appUpdateVerificationFailed": "A letöltés nem egyezett az aláírt kiadással, ezért törölve lett.",
+  "appUpdateDownloadFailed": "A frissítést nem sikerült letölteni (HTTP {status}).",
+  "appUpdateInstallFailed": "A frissítést nem sikerült telepíteni: {detail}",
+  "appUpdateCheckAutomatically": "Frissítések automatikus keresése"
 }

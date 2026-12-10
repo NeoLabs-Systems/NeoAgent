@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -637,10 +636,6 @@ class AppL10nLv extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Android APK instalēšana šajā platformā nav pieejama.';
-
-  @override
   String get androidApp => 'Android lietotne';
 
   @override
@@ -718,11 +713,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API — jūsu serveris, pašmitināts modelis vai cits ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'APK lejupielāde neizdevās, izmantojot HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Nepieciešams lietotnes nosaukums.';
@@ -924,11 +914,6 @@ class AppL10nLv extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 ($arg2 aktīvie rīki)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1934,10 +1919,6 @@ class AppL10nLv extends AppL10n {
   String get chatModel => 'Tērzēšanas modelis';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Pārbaudiet automātiski palaišanas laikā';
-
-  @override
   String get checkForMessagesEveryMs => 'Pārbaudīt ziņojumus ik pēc (ms)';
 
   @override
@@ -1950,11 +1931,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Pirms pierakstīšanās pārbaudiet savu e-pastu, lai apstiprinātu savu NeoAgent kontu.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Pārbaudīts $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2539,9 +2515,6 @@ class AppL10nLv extends AppL10n {
       'Nevarēja atvērt pakalpojumu sniedzēja pierakstīšanās lapu.';
 
   @override
-  String get couldNotOpenTheReleaseAsset => 'Nevarēja atvērt laidiena īpašumu.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Nevarēja atvērt Trello jūsu pārlūkprogrammā.';
 
@@ -3034,14 +3007,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get done => 'Gatavs';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Lejupielādēt $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Lejupielādēt atjauninājumu';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4132,9 +4097,6 @@ class AppL10nLv extends AppL10n {
   String get keepTheVaultAvailable => 'Saglabājiet glabātuvi pieejamu';
 
   @override
-  String get keepThisLauncherUpToDate => 'Atjauniniet šo palaišanas programmu.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Turiet šo paneli atvērtu, līdz platforma apstiprina savienojumu.';
 
@@ -4885,9 +4847,6 @@ class AppL10nLv extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter atjauninātājs';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent ir instalēts un darbojas.';
 
@@ -5064,11 +5023,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Nav konfigurēts neviens AI nodrošinātājs, tāpēc tērzējiet un sūtiet ziņojumus ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Šai platformai neatbilst neviens $arg1 izlaišanas līdzeklis.';
-  }
 
   @override
   String get noArguments => '(nav argumentu)';
@@ -8308,9 +8262,6 @@ class AppL10nLv extends AppL10n {
   String get unknownLocation => 'Nezināma atrašanās vieta';
 
   @override
-  String get unknownPublishTime => 'Nezināms publicēšanas laiks';
-
-  @override
   String get unknownSize => 'Nezināms izmērs';
 
   @override
@@ -8336,19 +8287,11 @@ class AppL10nLv extends AppL10n {
   String get unusualSignInAlerts => 'Neparasti pierakstīšanās brīdinājumi';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Atjauniniet $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Atjauniniet galvenās atmiņas ierakstus no importēšanas.';
 
   @override
   String get updateNow => 'Atjauniniet tūlīt';
-
-  @override
-  String get updateReady => 'Atjauninājums gatavs';
 
   @override
   String get updateSetup => 'Atjauniniet iestatījumus';
@@ -8573,11 +8516,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get versionAndUptime => 'Versija un darbības laiks';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Versija $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14550,4 +14488,45 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get devicesGotIt => 'Skaidrs';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'Pieejama NeoAgent $version.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Atjaunināt tagad';
+
+  @override
+  String get appUpdateDownloading => 'Lejupielādē atjauninājumu…';
+
+  @override
+  String get appUpdateVerifying => 'Pārbauda lejupielādi…';
+
+  @override
+  String get appUpdateInstalling => 'Instalē atjauninājumu…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent ir atjaunināts.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Šim laidienam nav parakstīta manifesta, tāpēc to nevar instalēt no šejienes.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Lejupielāde neatbilda parakstītajam laidienam un tika izmesta.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Atjauninājumu neizdevās lejupielādēt (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Atjauninājumu neizdevās instalēt: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Automātiski meklēt atjauninājumus';
 }

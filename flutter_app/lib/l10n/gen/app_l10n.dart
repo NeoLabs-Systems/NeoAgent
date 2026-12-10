@@ -1203,12 +1203,6 @@ abstract class AppL10n {
   /// **'  AND s.expires_at > datetime(\'\'now\'\')\n'**
   String get andSExpiresAtDatetimeNow;
 
-  /// No description provided for @androidApkInstallIsUnavailableOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Android APK install is unavailable on this platform.'**
-  String get androidApkInstallIsUnavailableOn;
-
   /// No description provided for @androidApp.
   ///
   /// In en, this message translates to:
@@ -1340,12 +1334,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'API -- your own server, a self-hosted model, or another '**
   String get apiYourOwnServerASelf;
-
-  /// No description provided for @apkDownloadFailedWithHttpArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'APK download failed with HTTP {arg1}.'**
-  String apkDownloadFailedWithHttpArg1(Object? arg1);
 
   /// No description provided for @appNameIsRequired.
   ///
@@ -1628,12 +1616,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{arg1} ({arg2} active tools)'**
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2);
-
-  /// No description provided for @arg1Arg2Arg3.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} • {arg2} • {arg3}'**
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3);
 
   /// No description provided for @arg1Arg2Arg310.
   ///
@@ -3049,12 +3031,6 @@ abstract class AppL10n {
   /// **'Chat Model'**
   String get chatModel;
 
-  /// No description provided for @checkAutomaticallyOnLaunch.
-  ///
-  /// In en, this message translates to:
-  /// **'Check automatically on launch'**
-  String get checkAutomaticallyOnLaunch;
-
   /// No description provided for @checkForMessagesEveryMs.
   ///
   /// In en, this message translates to:
@@ -3078,12 +3054,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Check your email to confirm your NeoAgent account before signing in.'**
   String get checkYourEmailToConfirmYour;
-
-  /// No description provided for @checkedArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Checked {arg1}'**
-  String checkedArg1(Object? arg1);
 
   /// No description provided for @chooseACategoryOrSearchAcross.
   ///
@@ -4081,12 +4051,6 @@ abstract class AppL10n {
   /// **'Could not open the provider sign-in page.'**
   String get couldNotOpenTheProviderSign;
 
-  /// No description provided for @couldNotOpenTheReleaseAsset.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not open the release asset.'**
-  String get couldNotOpenTheReleaseAsset;
-
   /// No description provided for @couldNotOpenTrelloInYour.
   ///
   /// In en, this message translates to:
@@ -4944,18 +4908,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
-
-  /// No description provided for @downloadArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Download {arg1}'**
-  String downloadArg1(Object? arg1);
-
-  /// No description provided for @downloadUpdate.
-  ///
-  /// In en, this message translates to:
-  /// **'Download update'**
-  String get downloadUpdate;
 
   /// No description provided for @downloadingTheNeoagentBackend.
   ///
@@ -6817,12 +6769,6 @@ abstract class AppL10n {
   /// **'Keep the vault available'**
   String get keepTheVaultAvailable;
 
-  /// No description provided for @keepThisLauncherUpToDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep this launcher up to date.'**
-  String get keepThisLauncherUpToDate;
-
   /// No description provided for @keepThisPanelOpenUntilThe.
   ///
   /// In en, this message translates to:
@@ -8071,12 +8017,6 @@ abstract class AppL10n {
   /// **'NeoAgent Desktop Installer'**
   String get neoagentDesktopInstaller;
 
-  /// No description provided for @neoagentFlutterUpdater.
-  ///
-  /// In en, this message translates to:
-  /// **'NeoAgent Flutter Updater'**
-  String get neoagentFlutterUpdater;
-
   /// No description provided for @neoagentIsInstalledAndRunning.
   ///
   /// In en, this message translates to:
@@ -8388,12 +8328,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No AI provider is configured, so chat and messaging '**
   String get noAiProviderIsConfiguredSo;
-
-  /// No description provided for @noArg1ReleaseAssetMatchedThis.
-  ///
-  /// In en, this message translates to:
-  /// **'No {arg1} release asset matched this platform.'**
-  String noArg1ReleaseAssetMatchedThis(Object? arg1);
 
   /// No description provided for @noArguments.
   ///
@@ -13831,12 +13765,6 @@ abstract class AppL10n {
   /// **'Unknown location'**
   String get unknownLocation;
 
-  /// No description provided for @unknownPublishTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Unknown publish time'**
-  String get unknownPublishTime;
-
   /// No description provided for @unknownSize.
   ///
   /// In en, this message translates to:
@@ -13879,12 +13807,6 @@ abstract class AppL10n {
   /// **'Unusual sign-in alerts'**
   String get unusualSignInAlerts;
 
-  /// No description provided for @updateArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Update {arg1}'**
-  String updateArg1(Object? arg1);
-
   /// No description provided for @updateCoreMemoryEntriesFromThe.
   ///
   /// In en, this message translates to:
@@ -13896,12 +13818,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Update now'**
   String get updateNow;
-
-  /// No description provided for @updateReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Update ready'**
-  String get updateReady;
 
   /// No description provided for @updateSetup.
   ///
@@ -14268,12 +14184,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Version and uptime'**
   String get versionAndUptime;
-
-  /// No description provided for @versionArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {arg1}'**
-  String versionArg1(Object? arg1);
 
   /// No description provided for @versionArg1IsInstalledButArg2.
   ///
@@ -24030,6 +23940,72 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Got it'**
   String get devicesGotIt;
+
+  /// No description provided for @appUpdateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent {version} is available.'**
+  String appUpdateAvailable(String version);
+
+  /// No description provided for @appUpdateInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get appUpdateInstall;
+
+  /// No description provided for @appUpdateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update…'**
+  String get appUpdateDownloading;
+
+  /// No description provided for @appUpdateVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the download…'**
+  String get appUpdateVerifying;
+
+  /// No description provided for @appUpdateInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing update…'**
+  String get appUpdateInstalling;
+
+  /// No description provided for @appUpdateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent is up to date.'**
+  String get appUpdateUpToDate;
+
+  /// No description provided for @appUpdateNotSigned.
+  ///
+  /// In en, this message translates to:
+  /// **'This release has no signed manifest, so it can\'t be installed from here.'**
+  String get appUpdateNotSigned;
+
+  /// No description provided for @appUpdateVerificationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The download didn\'t match the signed release and was discarded.'**
+  String get appUpdateVerificationFailed;
+
+  /// No description provided for @appUpdateDownloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The update couldn\'t be downloaded (HTTP {status}).'**
+  String appUpdateDownloadFailed(int status);
+
+  /// No description provided for @appUpdateInstallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The update couldn\'t be installed: {detail}'**
+  String appUpdateInstallFailed(String detail);
+
+  /// No description provided for @appUpdateCheckAutomatically.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates automatically'**
+  String get appUpdateCheckAutomatically;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "http- tai https-URL vaaditaan.",
   "andAnalyticsTeamLinksLiveOn": "ja analytiikka. Joukkueen linkit näkyvät Team-sivulla.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK -asennus ei ole saatavilla tälle alustalle.",
   "androidApp": "Android-sovellus",
   "androidControl": "Android-ohjaus",
   "androidCouldNotStart": "Android ei voinut käynnistyä",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API-avaimet ja päätepisteet tekoäly-, haku- ja puhepalveluntarjoajille. He ",
   "apiRequest": "API-pyyntö",
   "apiYourOwnServerASelf": "API – oma palvelin, itseisännöity malli tai jokin muu ",
-  "apkDownloadFailedWithHttpArg1": "APK:n lataus epäonnistui HTTP {arg1}:n kanssa.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Sovelluksen nimi vaaditaan.",
   "appUpdates": "Sovelluspäivitykset",
   "appUpdatesAreNotConfiguredFor": "Sovelluspäivityksiä ei ole määritetty tälle koontiversiolle.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Chat-tunnus",
   "chatMode": "Chat-tila",
   "chatModel": "Chat malli",
-  "checkAutomaticallyOnLaunch": "Tarkista automaattisesti käynnistyksen yhteydessä",
   "checkForMessagesEveryMs": "Tarkista viestit joka (ms)",
   "checkForNewMessagesAutomatically": "Tarkista uudet viestit automaattisesti",
   "checkNow": "Tarkista nyt",
   "checkYourEmailToConfirmYour": "Tarkista sähköpostisi vahvistaaksesi NeoAgent-tilisi ennen kirjautumista.",
-  "checkedArg1": "Tarkistettu {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Valitse luokka tai hae kaikista asetuksista.",
   "chooseAPerson": "Valitse henkilö",
   "chooseAProjectFolder": "Valitse projektikansio",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Palveluntarjoajan linkityssivua ei voitu avata.",
   "couldNotOpenTheProviderSign": "Palveluntarjoajan kirjautumissivua ei voitu avata.",
-  "couldNotOpenTheReleaseAsset": "Julkaisusisältöä ei voitu avata.",
   "couldNotOpenTrelloInYour": "Trelloa ei voitu avata selaimessasi.",
   "couldNotOpenWorkspaceFileDownload": "Työtilan tiedoston latausta ei voitu avata.",
   "couldNotReadTheAndroidApp": "Android-sovelluspakettia ei voitu lukea.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Näyttönimi tallennettu.",
   "doNotIncludeYourUsernameOr": "Älä kirjoita käyttäjätunnustasi tai sähköpostiosoitettasi.",
   "done": "Valmis",
-  "downloadArg1": "Lataa {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Lataa päivitys",
   "downloadingTheNeoagentBackend": "Ladataan NeoAgent-taustaohjelmaa",
   "draft": "Luonnos",
   "dragIsNotSupportedOnThis": "vetää ei tueta tällä alustalla.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Tallenna seuraavaa kertaa varten",
   "resumeTask": "Jatka tehtävää",
   "keepTheVaultAvailable": "Pidä holvi saatavilla",
-  "keepThisLauncherUpToDate": "Pidä tämä käynnistysohjelma ajan tasalla.",
   "keepThisPanelOpenUntilThe": "Pidä tämä paneeli auki, kunnes alusta vahvistaa yhteyden.",
   "keepThisSessionSComputerVisible": "Pidä tämän istunnon tietokone näkyvissä",
   "keepTrackOfYourAiUsage": "Seuraa tekoälyn käyttöäsi. Rajoja valvotaan oikeudenmukaisen käytön varmistamiseksi koko alustalla.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent-virheenkorjaustiedot",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent on asennettu ja käynnissä.",
   "neoagentIsNotInstalledOnThis": "NeoAgentia ei ole asennettu tähän tietokoneeseen.",
   "neoagentIsReady": "NeoAgent on valmis",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Aktiivisia istuntoja ei löytynyt.",
   "noAgentsYet": "Ei agentteja vielä",
   "noAiProviderIsConfiguredSo": "Tekoälypalveluntarjoajaa ei ole määritetty, joten chattaile ja viestit ",
-  "noArg1ReleaseAssetMatchedThis": "Yksikään {arg1}-julkaisusisältö ei vastannut tätä alustaa.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(ei argumentteja)",
   "noAuth": "Ei todennusta",
   "noBindingsYet": "Ei vielä sidoksia.",
@@ -5368,7 +5316,6 @@
   "unknownError": "tuntematon virhe",
   "unknownLocalComputerPermission": "Tuntematon paikallisen tietokoneen käyttöoikeus.",
   "unknownLocation": "Tuntematon sijainti",
-  "unknownPublishTime": "Julkaisuaika tuntematon",
   "unknownSize": "Tuntematon koko",
   "unlink": "Poista linkitys",
   "unreadOnly": "Vain lukematon",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Epätavalliset kirjautumisilmoitukset",
-  "updateArg1": "Päivitä {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Päivitä ydinmuistimerkinnät tuonnista.",
   "updateNow": "Päivitä nyt",
-  "updateReady": "Päivitys valmis",
   "updateSetup": "Päivitä asetukset",
   "updateTheAccessListToAllow": "Päivitä käyttöoikeusluettelo salliaksesi vastaukset.",
   "updateTheServer2": "Päivitä palvelin",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Vahvistettu tulos",
   "verifyingTheDownloadedRuntime": "Ladatun suoritusajan tarkistaminen",
   "versionAndUptime": "Versio ja käyttöaika",
-  "versionArg1": "Versio {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versio {arg1} on asennettu, mutta {arg2} on edelleen käynnissä.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Tämä tietokone on yhdistetty agenttiisi",
   "devicesFirstRunDetail": "Agenttisi voi pyynnöstäsi suorittaa täällä komentoja, lukea tiedostoja ja ohjata sovelluksia antamiesi oikeuksien rajoissa. Voit keskeyttää agentin ohjauksen milloin tahansa valikkorivin kuvakkeesta tai alla olevasta laiteluettelosta.",
   "devicesReviewPermissions": "Tarkista oikeudet",
-  "devicesGotIt": "Selvä"
+  "devicesGotIt": "Selvä",
+  "appUpdateAvailable": "NeoAgent {version} on saatavilla.",
+  "appUpdateInstall": "Päivitä nyt",
+  "appUpdateDownloading": "Ladataan päivitystä…",
+  "appUpdateVerifying": "Tarkistetaan latausta…",
+  "appUpdateInstalling": "Asennetaan päivitystä…",
+  "appUpdateUpToDate": "NeoAgent on ajan tasalla.",
+  "appUpdateNotSigned": "Tällä julkaisulla ei ole allekirjoitettua manifestia, joten sitä ei voi asentaa täältä.",
+  "appUpdateVerificationFailed": "Lataus ei vastannut allekirjoitettua julkaisua, joten se hylättiin.",
+  "appUpdateDownloadFailed": "Päivitystä ei voitu ladata (HTTP {status}).",
+  "appUpdateInstallFailed": "Päivitystä ei voitu asentaa: {detail}",
+  "appUpdateCheckAutomatically": "Tarkista päivitykset automaattisesti"
 }

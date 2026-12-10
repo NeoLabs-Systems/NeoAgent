@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -644,10 +643,6 @@ class AppL10nEs extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'La instalación de APK de Android no está disponible en esta plataforma.';
-
-  @override
   String get androidApp => 'aplicación de Android';
 
   @override
@@ -725,11 +720,6 @@ class AppL10nEs extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API: su propio servidor, un modelo autohospedado u otro ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'La descarga de APK falló con HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'El nombre de la aplicación es obligatorio.';
@@ -931,11 +921,6 @@ class AppL10nEs extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (herramientas activas $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1942,10 +1927,6 @@ class AppL10nEs extends AppL10n {
   String get chatModel => 'Modelo de chat';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Verificar automáticamente al iniciar';
-
-  @override
   String get checkForMessagesEveryMs => 'Comprobar mensajes cada (ms)';
 
   @override
@@ -1958,11 +1939,6 @@ class AppL10nEs extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Revise su correo electrónico para confirmar su cuenta NeoAgent antes de iniciar sesión.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Comprobado $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2550,10 +2526,6 @@ class AppL10nEs extends AppL10n {
       'No se pudo abrir la página de inicio de sesión del proveedor.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'No se pudo abrir el recurso de lanzamiento.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'No se pudo abrir Trello en su navegador.';
 
@@ -3053,14 +3025,6 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get done => 'hecho';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Descargar $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Descargar actualización';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4166,9 +4130,6 @@ class AppL10nEs extends AppL10n {
   String get keepTheVaultAvailable => 'Mantenga la bóveda disponible';
 
   @override
-  String get keepThisLauncherUpToDate => 'Mantenga este lanzador actualizado.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Mantén este panel abierto hasta que la plataforma confirme la conexión.';
 
@@ -4925,9 +4886,6 @@ class AppL10nEs extends AppL10n {
   String get neoagentDesktopInstaller => 'Instalador de escritorio NeoAgent';
 
   @override
-  String get neoagentFlutterUpdater => 'Actualizador de aleteo de NeoAgent';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent está instalado y ejecutándose.';
 
@@ -5105,11 +5063,6 @@ class AppL10nEs extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'No hay ningún proveedor de IA configurado, por lo que el chat y la mensajería ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Ningún recurso de versión $arg1 coincidió con esta plataforma.';
-  }
 
   @override
   String get noArguments => '(sin argumentos)';
@@ -8369,9 +8322,6 @@ class AppL10nEs extends AppL10n {
   String get unknownLocation => 'Ubicación desconocida';
 
   @override
-  String get unknownPublishTime => 'Hora de publicación desconocida';
-
-  @override
   String get unknownSize => 'Tamaño desconocido';
 
   @override
@@ -8397,19 +8347,11 @@ class AppL10nEs extends AppL10n {
   String get unusualSignInAlerts => 'Alertas de inicio de sesión inusuales';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Actualización $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Actualice las entradas de la memoria central desde la importación.';
 
   @override
   String get updateNow => 'Actualizar ahora';
-
-  @override
-  String get updateReady => 'Actualización lista';
 
   @override
   String get updateSetup => 'Configuración de actualización';
@@ -8635,11 +8577,6 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get versionAndUptime => 'Versión y tiempo de actividad';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Versión $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14649,4 +14586,46 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get devicesGotIt => 'Entendido';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version está disponible.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Actualizar ahora';
+
+  @override
+  String get appUpdateDownloading => 'Descargando actualización…';
+
+  @override
+  String get appUpdateVerifying => 'Comprobando la descarga…';
+
+  @override
+  String get appUpdateInstalling => 'Instalando actualización…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent está actualizado.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Esta versión no tiene un manifiesto firmado, así que no se puede instalar desde aquí.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'La descarga no coincidía con la versión firmada y se descartó.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'No se pudo descargar la actualización (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'No se pudo instalar la actualización: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Buscar actualizaciones automáticamente';
 }

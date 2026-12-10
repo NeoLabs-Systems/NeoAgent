@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Изисква се http или https URL адрес.",
   "andAnalyticsTeamLinksLiveOn": "и анализи. Екипните връзки са активни на страницата на Екипа.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Инсталирането на Android APK не е налично на тази платформа.",
   "androidApp": "Приложение за Android",
   "androidControl": "Управление на Android",
   "androidCouldNotStart": "Android не може да стартира",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API ключове и крайни точки за AI, търсене и доставчици на глас. Те ",
   "apiRequest": "API заявка",
   "apiYourOwnServerASelf": "API - ваш собствен сървър, самостоятелно хостван модел или друг ",
-  "apkDownloadFailedWithHttpArg1": "Неуспешно изтегляне на APK с HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Изисква се име на приложението.",
   "appUpdates": "Актуализации на приложения",
   "appUpdatesAreNotConfiguredFor": "Актуализациите на приложението не са конфигурирани за тази компилация.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID на чата",
   "chatMode": "Chat mode",
   "chatModel": "Модел на чат",
-  "checkAutomaticallyOnLaunch": "Check automatically on launch",
   "checkForMessagesEveryMs": "Check for messages every (ms)",
   "checkForNewMessagesAutomatically": "Check for new messages automatically",
   "checkNow": "Проверете сега",
   "checkYourEmailToConfirmYour": "Проверете имейла си, за да потвърдите акаунта си в NeoAgent, преди да влезете.",
-  "checkedArg1": "Проверено {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Choose a category or search across all settings.",
   "chooseAPerson": "Изберете човек",
   "chooseAProjectFolder": "Изберете папка на проекта",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Страницата за свързване на доставчика не можа да се отвори.",
   "couldNotOpenTheProviderSign": "Страницата за вход на доставчика не можа да се отвори.",
-  "couldNotOpenTheReleaseAsset": "Could not open the release asset.",
   "couldNotOpenTrelloInYour": "Trello не може да се отвори във вашия браузър.",
   "couldNotOpenWorkspaceFileDownload": "Не можа да се отвори изтеглянето на файла на работното пространство.",
   "couldNotReadTheAndroidApp": "Could not read the Android app package.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Екранното име е запазено.",
   "doNotIncludeYourUsernameOr": "Do not include your username or email.",
   "done": "Готово",
-  "downloadArg1": "Изтеглете {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Изтеглете актуализация",
   "downloadingTheNeoagentBackend": "Downloading the NeoAgent backend",
   "draft": "Чернова",
   "dragIsNotSupportedOnThis": "drag is not supported on this platform.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Запазване за следващия път",
   "resumeTask": "Продължаване на задачата",
   "keepTheVaultAvailable": "Дръжте трезора на разположение",
-  "keepThisLauncherUpToDate": "Поддържайте този стартер актуален.",
   "keepThisPanelOpenUntilThe": "Дръжте този панел отворен, докато платформата потвърди връзката.",
   "keepThisSessionSComputerVisible": "Дръжте компютъра на тази сесия видим",
   "keepTrackOfYourAiUsage": "Следете използването на AI. Ограниченията се прилагат, за да се гарантира справедливо използване в цялата платформа.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Информация за отстраняване на грешки на NeoAgent",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent е инсталиран и работи.",
   "neoagentIsNotInstalledOnThis": "NeoAgent не е инсталиран на този компютър.",
   "neoagentIsReady": "NeoAgent е готов",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Няма намерени активни сесии.",
   "noAgentsYet": "Все още няма агенти",
   "noAiProviderIsConfiguredSo": "Не е конфигуриран доставчик на AI, така че чат и съобщения ",
-  "noArg1ReleaseAssetMatchedThis": "Нито един актив за издание на {arg1} не съответства на тази платформа.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(без аргументи)",
   "noAuth": "Няма удостоверение",
   "noBindingsYet": "Все още няма обвързвания.",
@@ -5368,7 +5316,6 @@
   "unknownError": "неизвестна грешка",
   "unknownLocalComputerPermission": "Неизвестно разрешение за локален компютър.",
   "unknownLocation": "Неизвестно местоположение",
-  "unknownPublishTime": "Неизвестен час на публикуване",
   "unknownSize": "Неизвестен размер",
   "unlink": "Прекратете връзката",
   "unreadOnly": "Само непрочетени",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Необичайни сигнали за влизане",
-  "updateArg1": "Актуализирайте {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Актуализирайте записите в основната памет от импортирането.",
   "updateNow": "Актуализирайте сега",
-  "updateReady": "Актуализацията е готова",
   "updateSetup": "Актуализиране на настройките",
   "updateTheAccessListToAllow": "Актуализирайте списъка за достъп, за да позволите отговори.",
   "updateTheServer2": "Актуализирайте сървъра",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Проверен резултатът",
   "verifyingTheDownloadedRuntime": "Проверка на изтегленото време за изпълнение",
   "versionAndUptime": "Версия и ъптайм",
-  "versionArg1": "Версия {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Версията {arg1} е инсталирана, но {arg2} все още работи.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Този компютър е свързан с вашия агент",
   "devicesFirstRunDetail": "Вашият агент може да изпълнява команди, да чете файлове и да управлява приложения тук, когато поискате, в рамките на разрешенията, които давате. Можете да поставите управлението от агента на пауза по всяко време от иконата в лентата с менюта или от списъка с устройства по-долу.",
   "devicesReviewPermissions": "Преглед на разрешенията",
-  "devicesGotIt": "Разбрах"
+  "devicesGotIt": "Разбрах",
+  "appUpdateAvailable": "NeoAgent {version} е наличен.",
+  "appUpdateInstall": "Обнови сега",
+  "appUpdateDownloading": "Изтегляне на актуализацията…",
+  "appUpdateVerifying": "Проверка на изтеглянето…",
+  "appUpdateInstalling": "Инсталиране на актуализацията…",
+  "appUpdateUpToDate": "NeoAgent е актуален.",
+  "appUpdateNotSigned": "Тази версия няма подписан манифест и не може да се инсталира оттук.",
+  "appUpdateVerificationFailed": "Изтегленото не съответства на подписаната версия и беше изтрито.",
+  "appUpdateDownloadFailed": "Актуализацията не можа да се изтегли (HTTP {status}).",
+  "appUpdateInstallFailed": "Актуализацията не можа да се инсталира: {detail}",
+  "appUpdateCheckAutomatically": "Автоматична проверка за актуализации"
 }

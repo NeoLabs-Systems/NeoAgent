@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -642,10 +641,6 @@ class AppL10nEl extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Η εγκατάσταση Android APK δεν είναι διαθέσιμη σε αυτήν την πλατφόρμα.';
-
-  @override
   String get androidApp => 'Εφαρμογή Android';
 
   @override
@@ -723,11 +718,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API -- ο δικός σας διακομιστής, ένα αυτο-φιλοξενούμενο μοντέλο ή άλλο ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'Η λήψη του APK απέτυχε με το HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Απαιτείται όνομα εφαρμογής.';
@@ -929,11 +919,6 @@ class AppL10nEl extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (ενεργά εργαλεία $arg2)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1939,9 +1924,6 @@ class AppL10nEl extends AppL10n {
   String get chatModel => 'Μοντέλο συνομιλίας';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Ελέγξτε αυτόματα κατά την εκκίνηση';
-
-  @override
   String get checkForMessagesEveryMs => 'Έλεγχος για μηνύματα κάθε (ms)';
 
   @override
@@ -1954,11 +1936,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Ελέγξτε το email σας για να επιβεβαιώσετε τον λογαριασμό σας στο NeoAgent πριν συνδεθείτε.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Έλεγξε το $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2551,10 +2528,6 @@ class AppL10nEl extends AppL10n {
       'Δεν ήταν δυνατό το άνοιγμα της σελίδας σύνδεσης παρόχου.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Δεν ήταν δυνατό το άνοιγμα του στοιχείου κυκλοφορίας.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Δεν ήταν δυνατό το άνοιγμα του Trello στο πρόγραμμα περιήγησής σας.';
 
@@ -3054,14 +3027,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get done => 'Έγινε';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Κατεβάστε το $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Λήψη ενημέρωσης';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4166,10 +4131,6 @@ class AppL10nEl extends AppL10n {
   String get keepTheVaultAvailable => 'Κρατήστε το θησαυροφυλάκιο διαθέσιμο';
 
   @override
-  String get keepThisLauncherUpToDate =>
-      'Διατηρήστε αυτό το πρόγραμμα εκκίνησης ενημερωμένο.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Διατηρήστε αυτό το πλαίσιο ανοιχτό έως ότου η πλατφόρμα επιβεβαιώσει τη σύνδεση.';
 
@@ -4922,9 +4883,6 @@ class AppL10nEl extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'Το NeoAgent είναι εγκατεστημένο και εκτελείται.';
 
@@ -5103,11 +5061,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Κανένας πάροχος τεχνητής νοημοσύνης δεν έχει ρυθμιστεί, επομένως συνομιλία και ανταλλαγή μηνυμάτων ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Κανένα στοιχείο έκδοσης $arg1 δεν ταιριάζει με αυτήν την πλατφόρμα.';
-  }
 
   @override
   String get noArguments => '(χωρίς επιχειρήματα)';
@@ -8361,9 +8314,6 @@ class AppL10nEl extends AppL10n {
   String get unknownLocation => 'Άγνωστη τοποθεσία';
 
   @override
-  String get unknownPublishTime => 'Άγνωστος χρόνος δημοσίευσης';
-
-  @override
   String get unknownSize => 'Άγνωστο μέγεθος';
 
   @override
@@ -8389,19 +8339,11 @@ class AppL10nEl extends AppL10n {
   String get unusualSignInAlerts => 'Ασυνήθιστες ειδοποιήσεις σύνδεσης';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Ενημέρωση $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Ενημερώστε τις καταχωρήσεις βασικής μνήμης από την εισαγωγή.';
 
   @override
   String get updateNow => 'Ενημέρωση τώρα';
-
-  @override
-  String get updateReady => 'Έτοιμη η ενημέρωση';
 
   @override
   String get updateSetup => 'Ενημέρωση εγκατάστασης';
@@ -8629,11 +8571,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get versionAndUptime => 'Έκδοση και χρόνος λειτουργίας';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Έκδοση $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14654,4 +14591,45 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get devicesGotIt => 'Εντάξει';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'Το NeoAgent $version είναι διαθέσιμο.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Ενημέρωση τώρα';
+
+  @override
+  String get appUpdateDownloading => 'Λήψη ενημέρωσης…';
+
+  @override
+  String get appUpdateVerifying => 'Έλεγχος λήψης…';
+
+  @override
+  String get appUpdateInstalling => 'Εγκατάσταση ενημέρωσης…';
+
+  @override
+  String get appUpdateUpToDate => 'Το NeoAgent είναι ενημερωμένο.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Αυτή η έκδοση δεν έχει υπογεγραμμένο manifest, οπότε δεν μπορεί να εγκατασταθεί από εδώ.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Η λήψη δεν ταίριαζε με την υπογεγραμμένη έκδοση και απορρίφθηκε.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Δεν ήταν δυνατή η λήψη της ενημέρωσης (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Δεν ήταν δυνατή η εγκατάσταση της ενημέρωσης: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Αυτόματος έλεγχος για ενημερώσεις';
 }

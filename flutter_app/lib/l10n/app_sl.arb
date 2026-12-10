@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Potreben je URL http ali https.",
   "andAnalyticsTeamLinksLiveOn": "in analitiko. Povezave ekipe so na voljo na strani ekipe.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Namestitev APK-ja za Android na tej platformi ni na voljo.",
   "androidApp": "Aplikacija za Android",
   "androidControl": "Android Control",
   "androidCouldNotStart": "Androida ni bilo mogoče zagnati",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Ključi API in končne točke za AI, ponudnike iskanja in govora. Oni ",
   "apiRequest": "API zahteva",
   "apiYourOwnServerASelf": "API -- vaš lastni strežnik, model, ki ga sami gostite, ali drug ",
-  "apkDownloadFailedWithHttpArg1": "Prenos APK-ja ni uspel s HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Zahtevano je ime aplikacije.",
   "appUpdates": "Posodobitve aplikacij",
   "appUpdatesAreNotConfiguredFor": "Posodobitve aplikacij niso konfigurirane za to zgradbo.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID klepeta",
   "chatMode": "Način klepeta",
   "chatModel": "Model klepeta",
-  "checkAutomaticallyOnLaunch": "Samodejno preveri ob zagonu",
   "checkForMessagesEveryMs": "Preveri sporočila vsakih (ms)",
   "checkForNewMessagesAutomatically": "Samodejno preveri nova sporočila",
   "checkNow": "Preverite zdaj",
   "checkYourEmailToConfirmYour": "Preverite svojo e-pošto, da potrdite svoj račun NeoAgent, preden se prijavite.",
-  "checkedArg1": "Preverjeno {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Izberite kategorijo ali iščite po vseh nastavitvah.",
   "chooseAPerson": "Izberite osebo",
   "chooseAProjectFolder": "Izberite mapo projekta",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Strani za povezovanje ponudnika ni bilo mogoče odpreti.",
   "couldNotOpenTheProviderSign": "Strani za prijavo ponudnika ni bilo mogoče odpreti.",
-  "couldNotOpenTheReleaseAsset": "Sredstva za izdajo ni bilo mogoče odpreti.",
   "couldNotOpenTrelloInYour": "Trello ni bilo mogoče odpreti v vašem brskalniku.",
   "couldNotOpenWorkspaceFileDownload": "Prenosa datoteke delovnega prostora ni bilo mogoče odpreti.",
   "couldNotReadTheAndroidApp": "Ni bilo mogoče prebrati paketa aplikacije za Android.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Prikazno ime je shranjeno.",
   "doNotIncludeYourUsernameOr": "Ne vključujte svojega uporabniškega imena ali e-pošte.",
   "done": "Končano",
-  "downloadArg1": "Prenesite {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Prenesite posodobitev",
   "downloadingTheNeoagentBackend": "Prenašanje zaledja NeoAgent",
   "draft": "Osnutek",
   "dragIsNotSupportedOnThis": "vlečenje ni podprto na tej platformi.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Shrani za naslednjič",
   "resumeTask": "Nadaljuj nalogo",
   "keepTheVaultAvailable": "Naj bo trezor na voljo",
-  "keepThisLauncherUpToDate": "Posodabljajte ta zaganjalnik.",
   "keepThisPanelOpenUntilThe": "To ploščo pustite odprto, dokler platforma ne potrdi povezave.",
   "keepThisSessionSComputerVisible": "Naj bo računalnik te seje viden",
   "keepTrackOfYourAiUsage": "Spremljajte svojo uporabo AI. Omejitve so uveljavljene, da se zagotovi poštena uporaba na celotni platformi.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Informacije o odpravljanju napak NeoAgent",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent je nameščen in deluje.",
   "neoagentIsNotInstalledOnThis": "NeoAgent ni nameščen na tem računalniku.",
   "neoagentIsReady": "NeoAgent je pripravljen",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Ni aktivnih sej.",
   "noAgentsYet": "Zastopnikov še ni",
   "noAiProviderIsConfiguredSo": "Noben ponudnik umetne inteligence ni konfiguriran, zato klepet in sporočanje ",
-  "noArg1ReleaseAssetMatchedThis": "Nobeno sredstvo za izdajo {arg1} se ni ujemalo s to platformo.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(brez argumentov)",
   "noAuth": "Brez avtorizacije",
   "noBindingsYet": "Ni še nobenih vezav.",
@@ -5368,7 +5316,6 @@
   "unknownError": "neznana napaka",
   "unknownLocalComputerPermission": "Neznano dovoljenje za lokalni računalnik.",
   "unknownLocation": "Neznana lokacija",
-  "unknownPublishTime": "Neznan čas objave",
   "unknownSize": "Neznana velikost",
   "unlink": "Prekini povezavo",
   "unreadOnly": "Samo neprebrano",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Nenavadna opozorila ob prijavi",
-  "updateArg1": "Posodobite {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Posodobite vnose osnovnega pomnilnika iz uvoza.",
   "updateNow": "Posodobite zdaj",
-  "updateReady": "Posodobitev pripravljena",
   "updateSetup": "Posodobi nastavitev",
   "updateTheAccessListToAllow": "Posodobite seznam dostopov, da omogočite odgovore.",
   "updateTheServer2": "Posodobite strežnik",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Preverjen rezultat",
   "verifyingTheDownloadedRuntime": "Preverjanje prenesenega izvajalnega okolja",
   "versionAndUptime": "Različica in čas delovanja",
-  "versionArg1": "Različica {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Različica {arg1} je nameščena, vendar se {arg2} še vedno izvaja.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Ta računalnik je povezan z vašim agentom",
   "devicesFirstRunDetail": "Vaš agent lahko tukaj na vašo prošnjo izvaja ukaze, bere datoteke in upravlja aplikacije v okviru dovoljenj, ki jih podelite. Upravljanje z agentom lahko kadar koli zaustavite v menijski vrstici ali na seznamu naprav spodaj.",
   "devicesReviewPermissions": "Preglej dovoljenja",
-  "devicesGotIt": "Razumem"
+  "devicesGotIt": "Razumem",
+  "appUpdateAvailable": "NeoAgent {version} je na voljo.",
+  "appUpdateInstall": "Posodobi zdaj",
+  "appUpdateDownloading": "Prenašanje posodobitve…",
+  "appUpdateVerifying": "Preverjanje prenosa…",
+  "appUpdateInstalling": "Nameščanje posodobitve…",
+  "appUpdateUpToDate": "NeoAgent je posodobljen.",
+  "appUpdateNotSigned": "Ta izdaja nima podpisanega manifesta, zato je ni mogoče namestiti od tu.",
+  "appUpdateVerificationFailed": "Prenos se ni ujemal s podpisano izdajo in je bil zavržen.",
+  "appUpdateDownloadFailed": "Posodobitve ni bilo mogoče prenesti (HTTP {status}).",
+  "appUpdateInstallFailed": "Posodobitve ni bilo mogoče namestiti: {detail}",
+  "appUpdateCheckAutomatically": "Samodejno preverjaj posodobitve"
 }

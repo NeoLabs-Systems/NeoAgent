@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -633,10 +632,6 @@ class AppL10nFi extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Android APK -asennus ei ole saatavilla tälle alustalle.';
-
-  @override
   String get androidApp => 'Android-sovellus';
 
   @override
@@ -714,11 +709,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API – oma palvelin, itseisännöity malli tai jokin muu ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'APK:n lataus epäonnistui HTTP $arg1:n kanssa.';
-  }
 
   @override
   String get appNameIsRequired => 'Sovelluksen nimi vaaditaan.';
@@ -920,11 +910,6 @@ class AppL10nFi extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 (aktiiviset $arg2-työkalut)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1931,10 +1916,6 @@ class AppL10nFi extends AppL10n {
   String get chatModel => 'Chat malli';
 
   @override
-  String get checkAutomaticallyOnLaunch =>
-      'Tarkista automaattisesti käynnistyksen yhteydessä';
-
-  @override
   String get checkForMessagesEveryMs => 'Tarkista viestit joka (ms)';
 
   @override
@@ -1947,11 +1928,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Tarkista sähköpostisi vahvistaaksesi NeoAgent-tilisi ennen kirjautumista.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Tarkistettu $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2536,9 +2512,6 @@ class AppL10nFi extends AppL10n {
       'Palveluntarjoajan kirjautumissivua ei voitu avata.';
 
   @override
-  String get couldNotOpenTheReleaseAsset => 'Julkaisusisältöä ei voitu avata.';
-
-  @override
   String get couldNotOpenTrelloInYour => 'Trelloa ei voitu avata selaimessasi.';
 
   @override
@@ -3034,14 +3007,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get done => 'Valmis';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Lataa $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Lataa päivitys';
 
   @override
   String get downloadingTheNeoagentBackend =>
@@ -4135,10 +4100,6 @@ class AppL10nFi extends AppL10n {
   String get keepTheVaultAvailable => 'Pidä holvi saatavilla';
 
   @override
-  String get keepThisLauncherUpToDate =>
-      'Pidä tämä käynnistysohjelma ajan tasalla.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Pidä tämä paneeli auki, kunnes alusta vahvistaa yhteyden.';
 
@@ -4885,9 +4846,6 @@ class AppL10nFi extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent on asennettu ja käynnissä.';
 
@@ -5063,11 +5021,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Tekoälypalveluntarjoajaa ei ole määritetty, joten chattaile ja viestit ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Yksikään $arg1-julkaisusisältö ei vastannut tätä alustaa.';
-  }
 
   @override
   String get noArguments => '(ei argumentteja)';
@@ -8303,9 +8256,6 @@ class AppL10nFi extends AppL10n {
   String get unknownLocation => 'Tuntematon sijainti';
 
   @override
-  String get unknownPublishTime => 'Julkaisuaika tuntematon';
-
-  @override
   String get unknownSize => 'Tuntematon koko';
 
   @override
@@ -8331,19 +8281,11 @@ class AppL10nFi extends AppL10n {
   String get unusualSignInAlerts => 'Epätavalliset kirjautumisilmoitukset';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Päivitä $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Päivitä ydinmuistimerkinnät tuonnista.';
 
   @override
   String get updateNow => 'Päivitä nyt';
-
-  @override
-  String get updateReady => 'Päivitys valmis';
 
   @override
   String get updateSetup => 'Päivitä asetukset';
@@ -8568,11 +8510,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get versionAndUptime => 'Versio ja käyttöaika';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Versio $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14547,4 +14484,46 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get devicesGotIt => 'Selvä';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version on saatavilla.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Päivitä nyt';
+
+  @override
+  String get appUpdateDownloading => 'Ladataan päivitystä…';
+
+  @override
+  String get appUpdateVerifying => 'Tarkistetaan latausta…';
+
+  @override
+  String get appUpdateInstalling => 'Asennetaan päivitystä…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent on ajan tasalla.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Tällä julkaisulla ei ole allekirjoitettua manifestia, joten sitä ei voi asentaa täältä.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Lataus ei vastannut allekirjoitettua julkaisua, joten se hylättiin.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Päivitystä ei voitu ladata (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Päivitystä ei voitu asentaa: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically =>
+      'Tarkista päivitykset automaattisesti';
 }

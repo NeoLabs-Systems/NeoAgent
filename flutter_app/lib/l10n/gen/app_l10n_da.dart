@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -634,10 +633,6 @@ class AppL10nDa extends AppL10n {
       '  AND s.expires_at > datetime(\'\'now\'\')\n';
 
   @override
-  String get androidApkInstallIsUnavailableOn =>
-      'Android APK-installation er ikke tilgængelig på denne platform.';
-
-  @override
   String get androidApp => 'Android app';
 
   @override
@@ -715,11 +710,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get apiYourOwnServerASelf =>
       'API -- din egen server, en selv-hostet model eller en anden ';
-
-  @override
-  String apkDownloadFailedWithHttpArg1(Object? arg1) {
-    return 'APK-download mislykkedes med HTTP $arg1.';
-  }
 
   @override
   String get appNameIsRequired => 'Appnavn er påkrævet.';
@@ -921,11 +911,6 @@ class AppL10nDa extends AppL10n {
   @override
   String arg1Arg2ActiveTools(Object? arg1, Object? arg2) {
     return '$arg1 ($arg2 aktive værktøjer)';
-  }
-
-  @override
-  String arg1Arg2Arg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 • $arg2 • $arg3';
   }
 
   @override
@@ -1929,9 +1914,6 @@ class AppL10nDa extends AppL10n {
   String get chatModel => 'Chat model';
 
   @override
-  String get checkAutomaticallyOnLaunch => 'Tjek automatisk ved lancering';
-
-  @override
   String get checkForMessagesEveryMs => 'Tjek for beskeder hver (ms)';
 
   @override
@@ -1944,11 +1926,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get checkYourEmailToConfirmYour =>
       'Tjek din e-mail for at bekræfte din NeoAgent-konto, før du logger ind.';
-
-  @override
-  String checkedArg1(Object? arg1) {
-    return 'Tjekket $arg1';
-  }
 
   @override
   String get chooseACategoryOrSearchAcross =>
@@ -2528,10 +2505,6 @@ class AppL10nDa extends AppL10n {
       'Kunne ikke åbne udbyderens login-side.';
 
   @override
-  String get couldNotOpenTheReleaseAsset =>
-      'Kunne ikke åbne frigivelsesaktivet.';
-
-  @override
   String get couldNotOpenTrelloInYour =>
       'Kunne ikke åbne Trello i din browser.';
 
@@ -3022,14 +2995,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get done => 'Færdig';
-
-  @override
-  String downloadArg1(Object? arg1) {
-    return 'Download $arg1';
-  }
-
-  @override
-  String get downloadUpdate => 'Download opdatering';
 
   @override
   String get downloadingTheNeoagentBackend => 'Downloader NeoAgent-backend';
@@ -4121,9 +4086,6 @@ class AppL10nDa extends AppL10n {
   String get keepTheVaultAvailable => 'Hold boksen tilgængelig';
 
   @override
-  String get keepThisLauncherUpToDate => 'Hold denne launcher opdateret.';
-
-  @override
   String get keepThisPanelOpenUntilThe =>
       'Hold dette panel åbent, indtil platformen bekræfter forbindelsen.';
 
@@ -4870,9 +4832,6 @@ class AppL10nDa extends AppL10n {
   String get neoagentDesktopInstaller => 'NeoAgent Desktop Installer';
 
   @override
-  String get neoagentFlutterUpdater => 'NeoAgent Flutter Updater';
-
-  @override
   String get neoagentIsInstalledAndRunning =>
       'NeoAgent er installeret og kører.';
 
@@ -5049,11 +5008,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get noAiProviderIsConfiguredSo =>
       'Ingen AI-udbyder er konfigureret, så chat og meddelelser ';
-
-  @override
-  String noArg1ReleaseAssetMatchedThis(Object? arg1) {
-    return 'Intet $arg1-udgivelsesaktiv matchede denne platform.';
-  }
 
   @override
   String get noArguments => '(ingen argumenter)';
@@ -8285,9 +8239,6 @@ class AppL10nDa extends AppL10n {
   String get unknownLocation => 'Ukendt placering';
 
   @override
-  String get unknownPublishTime => 'Ukendt udgivelsestidspunkt';
-
-  @override
   String get unknownSize => 'Ukendt størrelse';
 
   @override
@@ -8313,19 +8264,11 @@ class AppL10nDa extends AppL10n {
   String get unusualSignInAlerts => 'Usædvanlige login-advarsler';
 
   @override
-  String updateArg1(Object? arg1) {
-    return 'Opdater $arg1';
-  }
-
-  @override
   String get updateCoreMemoryEntriesFromThe =>
       'Opdater kernehukommelsesposter fra importen.';
 
   @override
   String get updateNow => 'Opdater nu';
-
-  @override
-  String get updateReady => 'Opdatering klar';
 
   @override
   String get updateSetup => 'Opdater opsætning';
@@ -8550,11 +8493,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get versionAndUptime => 'Version og oppetid';
-
-  @override
-  String versionArg1(Object? arg1) {
-    return 'Version $arg1';
-  }
 
   @override
   String versionArg1IsInstalledButArg2(Object? arg1, Object? arg2) {
@@ -14519,4 +14457,45 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get devicesGotIt => 'Forstået';
+
+  @override
+  String appUpdateAvailable(String version) {
+    return 'NeoAgent $version er tilgængelig.';
+  }
+
+  @override
+  String get appUpdateInstall => 'Opdater nu';
+
+  @override
+  String get appUpdateDownloading => 'Henter opdatering…';
+
+  @override
+  String get appUpdateVerifying => 'Kontrollerer download…';
+
+  @override
+  String get appUpdateInstalling => 'Installerer opdatering…';
+
+  @override
+  String get appUpdateUpToDate => 'NeoAgent er opdateret.';
+
+  @override
+  String get appUpdateNotSigned =>
+      'Denne udgivelse har intet signeret manifest og kan derfor ikke installeres herfra.';
+
+  @override
+  String get appUpdateVerificationFailed =>
+      'Downloadet passede ikke til den signerede udgivelse og blev kasseret.';
+
+  @override
+  String appUpdateDownloadFailed(int status) {
+    return 'Opdateringen kunne ikke hentes (HTTP $status).';
+  }
+
+  @override
+  String appUpdateInstallFailed(String detail) {
+    return 'Opdateringen kunne ikke installeres: $detail';
+  }
+
+  @override
+  String get appUpdateCheckAutomatically => 'Søg automatisk efter opdateringer';
 }

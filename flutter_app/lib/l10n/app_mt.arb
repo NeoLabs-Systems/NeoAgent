@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "URL http jew https hija meħtieġa.",
   "andAnalyticsTeamLinksLiveOn": "u analitika. Il-links tat-tim live fuq il-paġna tat-Tim.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "L-installazzjoni ta' Android APK mhix disponibbli fuq din il-pjattaforma.",
   "androidApp": "App Android",
   "androidControl": "Kontroll Android",
   "androidCouldNotStart": "Android ma setax jibda",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "Ċwievet u endpoints tal-API għall-fornituri tal-IA, it-tfittxija u l-vuċi. Huma ",
   "apiRequest": "Talba API",
   "apiYourOwnServerASelf": "API -- is-server tiegħek, mudell self-hosted, jew ieħor ",
-  "apkDownloadFailedWithHttpArg1": "It-tniżżil tal-APK falla b'HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "L-isem tal-app huwa meħtieġ.",
   "appUpdates": "Aġġornamenti tal-App",
   "appUpdatesAreNotConfiguredFor": "L-aġġornamenti tal-app mhumiex konfigurati għal din il-bini.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "ID taċ-chat",
   "chatMode": "Modalità chat",
   "chatModel": "Chat Mudell",
-  "checkAutomaticallyOnLaunch": "Iċċekkja awtomatikament mat-tnedija",
   "checkForMessagesEveryMs": "Iċċekkja għal messaġġi kull (ms)",
   "checkForNewMessagesAutomatically": "Iċċekkja għal messaġġi ġodda awtomatikament",
   "checkNow": "Iċċekkja issa",
   "checkYourEmailToConfirmYour": "Iċċekkja l-email tiegħek biex tikkonferma l-kont NeoAgent tiegħek qabel ma tidħol.",
-  "checkedArg1": "Iċċekkjat {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Agħżel kategorija jew fittex fis-settings kollha.",
   "chooseAPerson": "Agħżel persuna",
   "chooseAProjectFolder": "Agħżel folder tal-proġett",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Ma setgħetx tiftaħ il-paġna li tgħaqqad il-fornitur.",
   "couldNotOpenTheProviderSign": "Ma setgħetx tiftaħ il-paġna ta' dħul tal-fornitur.",
-  "couldNotOpenTheReleaseAsset": "Ma setgħetx tiftaħ l-assi tar-rilaxx.",
   "couldNotOpenTrelloInYour": "Ma setgħetx tiftaħ Trello fil-browser tiegħek.",
   "couldNotOpenWorkspaceFileDownload": "Ma setgħetx tiftaħ it-tniżżil tal-fajl tal-ispazju tax-xogħol.",
   "couldNotReadTheAndroidApp": "Ma setgħetx taqra l-pakkett tal-app Android.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Isem tal-wiri salvat.",
   "doNotIncludeYourUsernameOr": "Tinkludix l-isem tal-utent jew l-email tiegħek.",
   "done": "Magħmul",
-  "downloadArg1": "Niżżel {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Niżżel l-aġġornament",
   "downloadingTheNeoagentBackend": "Niżżel il-backend NeoAgent",
   "draft": "Abbozz",
   "dragIsNotSupportedOnThis": "drag mhix appoġġjata fuq din il-pjattaforma.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Aħżen għall-ġejjieni",
   "resumeTask": "Kompli l-kompitu",
   "keepTheVaultAvailable": "Żomm il-kaxxa-forti disponibbli",
-  "keepThisLauncherUpToDate": "Żomm dan il-lanċjar aġġornat.",
   "keepThisPanelOpenUntilThe": "Żomm dan il-pannell miftuħ sakemm il-pjattaforma tikkonferma l-konnessjoni.",
   "keepThisSessionSComputerVisible": "Żomm il-kompjuter ta' din is-sessjoni viżibbli",
   "keepTrackOfYourAiUsage": "Żomm kont tal-użu tal-AI tiegħek. Il-limiti huma infurzati biex jiġi żgurat użu ġust madwar il-pjattaforma.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "Informazzjoni dwar id-debug ta' NeoAgent",
   "neoagentDesktopInstaller": "Installatur tad-Desktop NeoAgent",
-  "neoagentFlutterUpdater": "NeoAgent Flutter Updater",
   "neoagentIsInstalledAndRunning": "NeoAgent huwa installat u qed jaħdem.",
   "neoagentIsNotInstalledOnThis": "NeoAgent mhuwiex installat fuq dan il-kompjuter.",
   "neoagentIsReady": "NeoAgent huwa lest",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Ma nstabet l-ebda sessjoni attiva.",
   "noAgentsYet": "Għadu l-ebda aġenti",
   "noAiProviderIsConfiguredSo": "L-ebda fornitur AI mhu kkonfigurat, għalhekk chat u messaġġi ",
-  "noArg1ReleaseAssetMatchedThis": "L-ebda assi ta' rilaxx {arg1} ma qabbel ma' din il-pjattaforma.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(l-ebda argumenti)",
   "noAuth": "L-ebda awtorizzazzjoni",
   "noBindingsYet": "Għadu l-ebda rbit.",
@@ -5368,7 +5316,6 @@
   "unknownError": "żball mhux magħruf",
   "unknownLocalComputerPermission": "Permess tal-kompjuter lokali mhux magħruf.",
   "unknownLocation": "Post mhux magħruf",
-  "unknownPublishTime": "Ħin tal-pubblikazzjoni mhux magħruf",
   "unknownSize": "Daqs mhux magħruf",
   "unlink": "Unlink",
   "unreadOnly": "Mhux moqrija Biss",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Twissijiet ta' reġistrazzjoni mhux tas-soltu",
-  "updateArg1": "Aġġorna {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Aġġorna l-entrati tal-memorja tal-qalba mill-importazzjoni.",
   "updateNow": "Aġġorna issa",
-  "updateReady": "Aġġornament lest",
   "updateSetup": "Aġġorna Setup",
   "updateTheAccessListToAllow": "Aġġorna l-lista ta' aċċess biex tippermetti tweġibiet.",
   "updateTheServer2": "Aġġorna s-server",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Ivverifika r-riżultat",
   "verifyingTheDownloadedRuntime": "Verifika tar-runtime imniżżla",
   "versionAndUptime": "Verżjoni u uptime",
-  "versionArg1": "Verżjoni {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Il-verżjoni {arg1} hija installata, iżda {arg2} għadu għaddej.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Dan il-kompjuter huwa kkonnettjat mal-aġent tiegħek",
   "devicesFirstRunDetail": "L-aġent tiegħek jista' jħaddem kmandi, jaqra fajls u jikkontrolla apps hawn meta titolbu, fil-limiti tal-permessi li tagħti. Tista' twaqqaf il-kontroll tal-aġent f'kull ħin mill-bar tal-menu jew mil-lista tal-apparati hawn taħt.",
   "devicesReviewPermissions": "Irrevedi l-permessi",
-  "devicesGotIt": "Fhimt"
+  "devicesGotIt": "Fhimt",
+  "appUpdateAvailable": "NeoAgent {version} huwa disponibbli.",
+  "appUpdateInstall": "Aġġorna issa",
+  "appUpdateDownloading": "Qed jitniżżel l-aġġornament…",
+  "appUpdateVerifying": "Qed jiġi ċċekkjat it-tniżżil…",
+  "appUpdateInstalling": "Qed jiġi installat l-aġġornament…",
+  "appUpdateUpToDate": "NeoAgent huwa aġġornat.",
+  "appUpdateNotSigned": "Din il-verżjoni m'għandhiex manifest iffirmat, għalhekk ma tistax tiġi installata minn hawn.",
+  "appUpdateVerificationFailed": "It-tniżżil ma qabilx mal-verżjoni ffirmata u ġie mormi.",
+  "appUpdateDownloadFailed": "L-aġġornament ma setax jitniżżel (HTTP {status}).",
+  "appUpdateInstallFailed": "L-aġġornament ma setax jiġi installat: {detail}",
+  "appUpdateCheckAutomatically": "Iċċekkja għal aġġornamenti awtomatikament"
 }

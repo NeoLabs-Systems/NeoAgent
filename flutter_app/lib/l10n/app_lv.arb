@@ -271,7 +271,6 @@
   "anHttpOrHttpsUrlIs": "Nepieciešams http vai https URL.",
   "andAnalyticsTeamLinksLiveOn": "un analītika. Komandas saites ir pieejamas komandas lapā.",
   "andSExpiresAtDatetimeNow": "  AND s.expires_at > datetime(''now'')\n",
-  "androidApkInstallIsUnavailableOn": "Android APK instalēšana šajā platformā nav pieejama.",
   "androidApp": "Android lietotne",
   "androidControl": "Android vadība",
   "androidCouldNotStart": "Android nevarēja startēt",
@@ -318,14 +317,6 @@
   "apiKeysAndEndpointsForAi": "API atslēgas un galapunkti AI, meklēšanas un balss pakalpojumu sniedzējiem. Viņi ",
   "apiRequest": "API pieprasījums",
   "apiYourOwnServerASelf": "API — jūsu serveris, pašmitināts modelis vai cits ",
-  "apkDownloadFailedWithHttpArg1": "APK lejupielāde neizdevās, izmantojot HTTP {arg1}.",
-  "@apkDownloadFailedWithHttpArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "appNameIsRequired": "Nepieciešams lietotnes nosaukums.",
   "appUpdates": "Lietotņu atjauninājumi",
   "appUpdatesAreNotConfiguredFor": "Šai būvei nav konfigurēti lietotņu atjauninājumi.",
@@ -601,20 +592,6 @@
         "type": "Object?"
       },
       "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2Arg3": "{arg1} • {arg2} • {arg3}",
-  "@arg1Arg2Arg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -2008,19 +1985,10 @@
   "chatId": "Tērzēšanas ID",
   "chatMode": "Tērzēšanas režīms",
   "chatModel": "Tērzēšanas modelis",
-  "checkAutomaticallyOnLaunch": "Pārbaudiet automātiski palaišanas laikā",
   "checkForMessagesEveryMs": "Pārbaudīt ziņojumus ik pēc (ms)",
   "checkForNewMessagesAutomatically": "Automātiski pārbaudiet, vai nav jaunu ziņojumu",
   "checkNow": "Pārbaudiet tūlīt",
   "checkYourEmailToConfirmYour": "Pirms pierakstīšanās pārbaudiet savu e-pastu, lai apstiprinātu savu NeoAgent kontu.",
-  "checkedArg1": "Pārbaudīts {arg1}",
-  "@checkedArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "chooseACategoryOrSearchAcross": "Izvēlieties kategoriju vai meklējiet visos iestatījumos.",
   "chooseAPerson": "Izvēlieties personu",
   "chooseAProjectFolder": "Izvēlieties projekta mapi",
@@ -2308,7 +2276,6 @@
   },
   "couldNotOpenTheProviderLinking": "Nevarēja atvērt pakalpojumu sniedzēja saistīšanas lapu.",
   "couldNotOpenTheProviderSign": "Nevarēja atvērt pakalpojumu sniedzēja pierakstīšanās lapu.",
-  "couldNotOpenTheReleaseAsset": "Nevarēja atvērt laidiena īpašumu.",
   "couldNotOpenTrelloInYour": "Nevarēja atvērt Trello jūsu pārlūkprogrammā.",
   "couldNotOpenWorkspaceFileDownload": "Nevarēja atvērt darbvietas faila lejupielādi.",
   "couldNotReadTheAndroidApp": "Nevarēja nolasīt Android lietotnes pakotni.",
@@ -2556,15 +2523,6 @@
   "displayNameSaved": "Parādāmais vārds ir saglabāts.",
   "doNotIncludeYourUsernameOr": "Neiekļaujiet savu lietotājvārdu vai e-pasta adresi.",
   "done": "Gatavs",
-  "downloadArg1": "Lejupielādēt {arg1}",
-  "@downloadArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "downloadUpdate": "Lejupielādēt atjauninājumu",
   "downloadingTheNeoagentBackend": "Notiek NeoAgent aizmugursistēmas lejupielāde",
   "draft": "Melnraksts",
   "dragIsNotSupportedOnThis": "vilkšana šajā platformā netiek atbalstīta.",
@@ -3173,7 +3131,6 @@
   "saveForNextTime": "Saglabāt nākamajai reizei",
   "resumeTask": "Atsākt uzdevumu",
   "keepTheVaultAvailable": "Saglabājiet glabātuvi pieejamu",
-  "keepThisLauncherUpToDate": "Atjauniniet šo palaišanas programmu.",
   "keepThisPanelOpenUntilThe": "Turiet šo paneli atvērtu, līdz platforma apstiprina savienojumu.",
   "keepThisSessionSComputerVisible": "Saglabājiet šīs sesijas datoru redzamu",
   "keepTrackOfYourAiUsage": "Sekojiet savam AI lietojumam. Ierobežojumi tiek piemēroti, lai nodrošinātu godīgu izmantošanu visā platformā.",
@@ -3629,7 +3586,6 @@
   },
   "neoagentDebugInfo": "NeoAgent atkļūdošanas informācija",
   "neoagentDesktopInstaller": "NeoAgent Desktop Installer",
-  "neoagentFlutterUpdater": "NeoAgent Flutter atjauninātājs",
   "neoagentIsInstalledAndRunning": "NeoAgent ir instalēts un darbojas.",
   "neoagentIsNotInstalledOnThis": "NeoAgent šajā datorā nav instalēts.",
   "neoagentIsReady": "NeoAgent ir gatavs",
@@ -3716,14 +3672,6 @@
   "noActiveSessionsFound": "Nav atrasta neviena aktīva sesija.",
   "noAgentsYet": "Vēl nav aģentu",
   "noAiProviderIsConfiguredSo": "Nav konfigurēts neviens AI nodrošinātājs, tāpēc tērzējiet un sūtiet ziņojumus ",
-  "noArg1ReleaseAssetMatchedThis": "Šai platformai neatbilst neviens {arg1} izlaišanas līdzeklis.",
-  "@noArg1ReleaseAssetMatchedThis": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "noArguments": "(nav argumentu)",
   "noAuth": "Nav autorizācijas",
   "noBindingsYet": "Vēl nav saišu.",
@@ -5368,7 +5316,6 @@
   "unknownError": "nezināma kļūda",
   "unknownLocalComputerPermission": "Nezināma vietējā datora atļauja.",
   "unknownLocation": "Nezināma atrašanās vieta",
-  "unknownPublishTime": "Nezināms publicēšanas laiks",
   "unknownSize": "Nezināms izmērs",
   "unlink": "Atsaistīt",
   "unreadOnly": "Tikai nelasīts",
@@ -5390,17 +5337,8 @@
     }
   },
   "unusualSignInAlerts": "Neparasti pierakstīšanās brīdinājumi",
-  "updateArg1": "Atjauniniet {arg1}",
-  "@updateArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "updateCoreMemoryEntriesFromThe": "Atjauniniet galvenās atmiņas ierakstus no importēšanas.",
   "updateNow": "Atjauniniet tūlīt",
-  "updateReady": "Atjauninājums gatavs",
   "updateSetup": "Atjauniniet iestatījumus",
   "updateTheAccessListToAllow": "Atjauniniet piekļuves sarakstu, lai atļautu atbildes.",
   "updateTheServer2": "Atjauniniet serveri",
@@ -5518,14 +5456,6 @@
   "verifiedTheResult": "Pārbaudīja rezultātu",
   "verifyingTheDownloadedRuntime": "Lejupielādētā izpildlaika pārbaude",
   "versionAndUptime": "Versija un darbības laiks",
-  "versionArg1": "Versija {arg1}",
-  "@versionArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "versionArg1IsInstalledButArg2": "Versija {arg1} ir instalēta, bet {arg2} joprojām darbojas.",
   "@versionArg1IsInstalledButArg2": {
     "placeholders": {
@@ -8158,5 +8088,16 @@
   "devicesFirstRunTitle": "Šis dators ir savienots ar jūsu aģentu",
   "devicesFirstRunDetail": "Jūsu aģents pēc jūsu lūguma var šeit palaist komandas, lasīt failus un vadīt lietotnes jūsu piešķirto atļauju robežās. Aģenta vadību jebkurā laikā varat pauzēt no izvēļņu joslas ikonas vai tālāk esošā ierīču saraksta.",
   "devicesReviewPermissions": "Pārskatīt atļaujas",
-  "devicesGotIt": "Skaidrs"
+  "devicesGotIt": "Skaidrs",
+  "appUpdateAvailable": "Pieejama NeoAgent {version}.",
+  "appUpdateInstall": "Atjaunināt tagad",
+  "appUpdateDownloading": "Lejupielādē atjauninājumu…",
+  "appUpdateVerifying": "Pārbauda lejupielādi…",
+  "appUpdateInstalling": "Instalē atjauninājumu…",
+  "appUpdateUpToDate": "NeoAgent ir atjaunināts.",
+  "appUpdateNotSigned": "Šim laidienam nav parakstīta manifesta, tāpēc to nevar instalēt no šejienes.",
+  "appUpdateVerificationFailed": "Lejupielāde neatbilda parakstītajam laidienam un tika izmesta.",
+  "appUpdateDownloadFailed": "Atjauninājumu neizdevās lejupielādēt (HTTP {status}).",
+  "appUpdateInstallFailed": "Atjauninājumu neizdevās instalēt: {detail}",
+  "appUpdateCheckAutomatically": "Automātiski meklēt atjauninājumus"
 }
