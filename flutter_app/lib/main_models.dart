@@ -4745,23 +4745,6 @@ class ComputerDeviceEntry {
 
   String? get agentRunId =>
       isAgentControlling ? control!['ownerId']?.toString() : null;
-
-  String get lastSeenRelative {
-    if (lastSeenAt == null) {
-      return '';
-    }
-    final diff = DateTime.now().difference(lastSeenAt!);
-    if (diff.inSeconds < 60) {
-      return 'just now';
-    }
-    if (diff.inMinutes < 60) {
-      return '${diff.inMinutes}m ago';
-    }
-    if (diff.inHours < 24) {
-      return '${diff.inHours}h ago';
-    }
-    return '${diff.inDays}d ago';
-  }
 }
 
 class ToolEventItem {

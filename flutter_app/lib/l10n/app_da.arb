@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Log ind og sikkerhed",
   "settingsPageUsage": "Brug",
   "settingsPagePermissions": "Tilladelser",
-  "settingsPageComputer": "Computer & web",
+  "settingsPageComputer": "Computere / Telefoner",
   "settingsPageBehavior": "Adfærd",
   "settingsPageSystem": "System",
   "settingsPagePlatforms": "Platforme",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Dine grænser og token-forbrug samlet på ét sted.",
   "settingsPageAgentsDescription": "Opret agenter, og vælg, hvilken der svarer som standard.",
   "settingsPagePermissionsDescription": "Hvad dine agenter kan gøre uden at spørge dig først.",
-  "settingsPageComputerDescription": "Den computer, dine agenter arbejder på, og de websteder, de kan læse som dig.",
+  "settingsPageComputerDescription": "De computere og telefoner, dine agenter arbejder på, og de websteder, de kan læse som dig.",
   "settingsPageModelsDescription": "Hvilke modeller denne agent bruger, og de API-nøgler, der betaler for dem.",
   "settingsPageBehaviorDescription": "Hvordan denne agent taler, og hvordan den læser en gruppechat.",
   "settingsPageVoiceDescription": "Live opkald, diktering og talte svar for denne agent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Send tekst",
-  "phoneControlRestrictedHint": "Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger."
+  "phoneControlRestrictedHint": "Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger.",
+  "deviceBarDefaultComputer": "Standardcomputer",
+  "deviceBarDefaultPhone": "Standardtelefon",
+  "deviceBarDefaultDevice": "Standardenhed",
+  "deviceBarName": "Enhedsnavn",
+  "deviceBarRemoveTitle": "Fjern {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Dette afbryder telefonen. Slå „{arg1}“ til i NeoAgent-appen på telefonen for at tilføje den igen.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Tilføj en telefon",
+  "deviceBarAddPhoneDetail": "Åbn NeoAgent-appen på din Android-telefon, og log ind på denne server. Gå derefter til Indstillinger › {arg1}, og slå „{arg2}“ til.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android-emulator",
+  "deviceBarDefaultIsPhone": "{arg1} er standardenheden",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Dens skærm er under fanen Android. Vælg en computer ovenfor for at gøre den til standard i stedet.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Computer",
+  "devicesAddComputer": "Tilføj en computer",
+  "devicesThisDeviceReady": "Denne enhed er klar",
+  "devicesThisDevicePaused": "Denne enhed er sat på pause",
+  "devicesWakeComputer": "Væk computeren",
+  "devicesWake": "Væk",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · sidst set {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent aktiv",
+  "devicesCommandsAndFiles": "Kommandoer og filer",
+  "devicesRemoveCompanionDetail": "Dette afbryder computeren og fjerner dens adgang, indtil den forbindes igen fra NeoAgent-appen på enheden.",
+  "devicesRemoveCliDetail": "Dette afbryder computeren og stopper neoagent der. Brug „{arg1}“ for at få en ny kode, hvis du vil tilføje den igen.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Denne computer er forbundet til din agent",
+  "devicesFirstRunDetail": "Din agent kan køre kommandoer, læse filer og styre apps her, når du beder om det, inden for de tilladelser, du giver. Du kan til enhver tid sætte agentens styring på pause fra menulinjen eller enhedslisten nedenfor.",
+  "devicesReviewPermissions": "Gennemgå tilladelser",
+  "devicesGotIt": "Forstået"
 }

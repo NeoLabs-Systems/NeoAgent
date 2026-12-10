@@ -9986,7 +9986,7 @@ class AppL10nEs extends AppL10n {
   String get settingsPagePermissions => 'Permisos';
 
   @override
-  String get settingsPageComputer => 'Computadora y web';
+  String get settingsPageComputer => 'Computadoras / Teléfonos';
 
   @override
   String get settingsPageBehavior => 'Comportamiento';
@@ -10019,7 +10019,7 @@ class AppL10nEs extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'La computadora en la que trabajan sus agentes y los sitios que pueden leer como usted.';
+      'Las computadoras y teléfonos en los que trabajan sus agentes, y los sitios que pueden leer como usted.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14546,4 +14546,107 @@ class AppL10nEs extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Si el interruptor aparece en gris, abre la información de la app de NeoAgent, toca ⋮ y elige Permitir ajustes restringidos.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Computadora predeterminada';
+
+  @override
+  String get deviceBarDefaultPhone => 'Teléfono predeterminado';
+
+  @override
+  String get deviceBarDefaultDevice => 'Dispositivo predeterminado';
+
+  @override
+  String get deviceBarName => 'Nombre del dispositivo';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return '¿Quitar $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Esto desconecta el teléfono. Para volver a añadirlo, activa «$arg1» en la app NeoAgent de ese teléfono.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Añadir un teléfono';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Abre la app NeoAgent en tu teléfono Android e inicia sesión en este servidor. Después ve a Configuración › $arg1 y activa «$arg2».';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Emulador de Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 es el dispositivo predeterminado';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Su pantalla está en la pestaña Android. Elige una computadora arriba para que sea la predeterminada.';
+
+  @override
+  String get devicesCloud => 'Nube';
+
+  @override
+  String get devicesTabComputer => 'Computadora';
+
+  @override
+  String get devicesAddComputer => 'Añadir una computadora';
+
+  @override
+  String get devicesThisDeviceReady => 'Este dispositivo está listo';
+
+  @override
+  String get devicesThisDevicePaused => 'Este dispositivo está en pausa';
+
+  @override
+  String get devicesWakeComputer => 'Activar computadora';
+
+  @override
+  String get devicesWake => 'Activar';
+
+  @override
+  String get devicesStatusOnline => 'En línea';
+
+  @override
+  String get devicesStatusOffline => 'Sin conexión';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Sin conexión · visto por última vez $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agente activo';
+
+  @override
+  String get devicesCommandsAndFiles => 'Comandos y archivos';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Esto desconecta la computadora y revoca su acceso hasta que se vuelva a conectar desde la app NeoAgent de ese dispositivo.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Esto desconecta la computadora y detiene neoagent en ella. Para volver a añadirla, usa «$arg1» para obtener un código nuevo.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Esta computadora está conectada a tu agente';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Tu agente puede ejecutar comandos, leer archivos y controlar apps aquí cuando se lo pidas, dentro de los permisos que concedas. Puedes pausar el control del agente en cualquier momento desde la barra de menús o la lista de dispositivos de abajo.';
+
+  @override
+  String get devicesReviewPermissions => 'Revisar permisos';
+
+  @override
+  String get devicesGotIt => 'Entendido';
 }

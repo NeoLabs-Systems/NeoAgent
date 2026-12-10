@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Prijava i sigurnost",
   "settingsPageUsage": "Korištenje",
   "settingsPagePermissions": "Dozvole",
-  "settingsPageComputer": "Računalo i web",
+  "settingsPageComputer": "Računala / Telefoni",
   "settingsPageBehavior": "Ponašanje",
   "settingsPageSystem": "sustav",
   "settingsPagePlatforms": "Platforme",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Vaša ograničenja i tokenska potrošnja, sve na jednom mjestu.",
   "settingsPageAgentsDescription": "Stvorite agente i odaberite koji od njih odgovara prema zadanim postavkama.",
   "settingsPagePermissionsDescription": "Što vaši agenti mogu učiniti bez da vas prethodno pitaju.",
-  "settingsPageComputerDescription": "Računalo na kojem vaši agenti rade i web stranice koje mogu čitati kao vi.",
+  "settingsPageComputerDescription": "Računala i telefoni na kojima vaši agenti rade te web-stranice koje mogu čitati kao vi.",
   "settingsPageModelsDescription": "Koje modele ovaj agent koristi i API ključeve koji ih plaćaju.",
   "settingsPageBehaviorDescription": "Kako ovaj agent razgovara i kako čita grupni razgovor.",
   "settingsPageVoiceDescription": "Pozivi uživo, diktiranje i govorni odgovori za ovog agenta.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Pošalji tekst",
-  "phoneControlRestrictedHint": "Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke."
+  "phoneControlRestrictedHint": "Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke.",
+  "deviceBarDefaultComputer": "Zadano računalo",
+  "deviceBarDefaultPhone": "Zadani telefon",
+  "deviceBarDefaultDevice": "Zadani uređaj",
+  "deviceBarName": "Naziv uređaja",
+  "deviceBarRemoveTitle": "Ukloniti {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Time se telefon odspaja. Da biste ga ponovno dodali, uključite „{arg1}” u aplikaciji NeoAgent na tom telefonu.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Dodaj telefon",
+  "deviceBarAddPhoneDetail": "Otvorite aplikaciju NeoAgent na svom Android telefonu i prijavite se na ovaj poslužitelj. Zatim idite na Postavke › {arg1} i uključite „{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android emulator",
+  "deviceBarDefaultIsPhone": "{arg1} je zadani uređaj",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Njegov je zaslon na kartici Android. Odaberite računalo iznad kako biste njega postavili kao zadano.",
+  "devicesCloud": "Oblak",
+  "devicesTabComputer": "Računalo",
+  "devicesAddComputer": "Dodaj računalo",
+  "devicesThisDeviceReady": "Ovaj je uređaj spreman",
+  "devicesThisDevicePaused": "Ovaj je uređaj pauziran",
+  "devicesWakeComputer": "Probudi računalo",
+  "devicesWake": "Probudi",
+  "devicesStatusOnline": "Na mreži",
+  "devicesStatusOffline": "Izvan mreže",
+  "devicesStatusOfflineSince": "Izvan mreže · zadnji put viđeno {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent radi",
+  "devicesCommandsAndFiles": "Naredbe i datoteke",
+  "devicesRemoveCompanionDetail": "Time se računalo odspaja i oduzima mu se pristup dok se ponovno ne poveže iz aplikacije NeoAgent na tom uređaju.",
+  "devicesRemoveCliDetail": "Time se računalo odspaja i ondje se zaustavlja neoagent. Da biste ga ponovno dodali, upotrijebite „{arg1}” za novi kôd.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Ovo je računalo povezano s vašim agentom",
+  "devicesFirstRunDetail": "Vaš agent ovdje na vaš zahtjev može pokretati naredbe, čitati datoteke i upravljati aplikacijama, u okviru dopuštenja koja dodijelite. Upravljanje agentom možete pauzirati u bilo kojem trenutku iz trake izbornika ili s popisa uređaja ispod.",
+  "devicesReviewPermissions": "Pregledaj dopuštenja",
+  "devicesGotIt": "Razumijem"
 }

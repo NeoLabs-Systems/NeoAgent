@@ -9897,7 +9897,7 @@ class AppL10nHr extends AppL10n {
   String get settingsPagePermissions => 'Dozvole';
 
   @override
-  String get settingsPageComputer => 'Računalo i web';
+  String get settingsPageComputer => 'Računala / Telefoni';
 
   @override
   String get settingsPageBehavior => 'Ponašanje';
@@ -9930,7 +9930,7 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Računalo na kojem vaši agenti rade i web stranice koje mogu čitati kao vi.';
+      'Računala i telefoni na kojima vaši agenti rade te web-stranice koje mogu čitati kao vi.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14449,4 +14449,106 @@ class AppL10nHr extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Zadano računalo';
+
+  @override
+  String get deviceBarDefaultPhone => 'Zadani telefon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Zadani uređaj';
+
+  @override
+  String get deviceBarName => 'Naziv uređaja';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Ukloniti $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Time se telefon odspaja. Da biste ga ponovno dodali, uključite „$arg1” u aplikaciji NeoAgent na tom telefonu.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Dodaj telefon';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Otvorite aplikaciju NeoAgent na svom Android telefonu i prijavite se na ovaj poslužitelj. Zatim idite na Postavke › $arg1 i uključite „$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 je zadani uređaj';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Njegov je zaslon na kartici Android. Odaberite računalo iznad kako biste njega postavili kao zadano.';
+
+  @override
+  String get devicesCloud => 'Oblak';
+
+  @override
+  String get devicesTabComputer => 'Računalo';
+
+  @override
+  String get devicesAddComputer => 'Dodaj računalo';
+
+  @override
+  String get devicesThisDeviceReady => 'Ovaj je uređaj spreman';
+
+  @override
+  String get devicesThisDevicePaused => 'Ovaj je uređaj pauziran';
+
+  @override
+  String get devicesWakeComputer => 'Probudi računalo';
+
+  @override
+  String get devicesWake => 'Probudi';
+
+  @override
+  String get devicesStatusOnline => 'Na mreži';
+
+  @override
+  String get devicesStatusOffline => 'Izvan mreže';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Izvan mreže · zadnji put viđeno $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent radi';
+
+  @override
+  String get devicesCommandsAndFiles => 'Naredbe i datoteke';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Time se računalo odspaja i oduzima mu se pristup dok se ponovno ne poveže iz aplikacije NeoAgent na tom uređaju.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Time se računalo odspaja i ondje se zaustavlja neoagent. Da biste ga ponovno dodali, upotrijebite „$arg1” za novi kôd.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'Ovo je računalo povezano s vašim agentom';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Vaš agent ovdje na vaš zahtjev može pokretati naredbe, čitati datoteke i upravljati aplikacijama, u okviru dopuštenja koja dodijelite. Upravljanje agentom možete pauzirati u bilo kojem trenutku iz trake izbornika ili s popisa uređaja ispod.';
+
+  @override
+  String get devicesReviewPermissions => 'Pregledaj dopuštenja';
+
+  @override
+  String get devicesGotIt => 'Razumijem';
 }

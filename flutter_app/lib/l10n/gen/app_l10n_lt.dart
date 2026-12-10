@@ -9920,7 +9920,7 @@ class AppL10nLt extends AppL10n {
   String get settingsPagePermissions => 'Leidimai';
 
   @override
-  String get settingsPageComputer => 'Kompiuteris ir žiniatinklis';
+  String get settingsPageComputer => 'Kompiuteriai / Telefonai';
 
   @override
   String get settingsPageBehavior => 'Elgesys';
@@ -9953,7 +9953,7 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Kompiuteris, kuriame dirba jūsų agentai, ir svetainės, kurias jie gali skaityti kaip jūs.';
+      'Kompiuteriai ir telefonai, kuriuose dirba jūsų agentai, ir svetainės, kurias jie gali skaityti kaip jūs.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14484,4 +14484,107 @@ class AppL10nLt extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Numatytasis kompiuteris';
+
+  @override
+  String get deviceBarDefaultPhone => 'Numatytasis telefonas';
+
+  @override
+  String get deviceBarDefaultDevice => 'Numatytasis įrenginys';
+
+  @override
+  String get deviceBarName => 'Įrenginio pavadinimas';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Pašalinti $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Telefonas bus atjungtas. Norėdami jį vėl pridėti, to telefono NeoAgent programėlėje įjunkite „$arg1“.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Pridėti telefoną';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Atidarykite NeoAgent programėlę savo Android telefone ir prisijunkite prie šio serverio. Tada eikite į Nustatymai › $arg1 ir įjunkite „$arg2“.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android emuliatorius';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 yra numatytasis įrenginys';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Jo ekranas yra skirtuke Android. Pasirinkite kompiuterį viršuje, kad jis taptų numatytuoju.';
+
+  @override
+  String get devicesCloud => 'Debesis';
+
+  @override
+  String get devicesTabComputer => 'Kompiuteris';
+
+  @override
+  String get devicesAddComputer => 'Pridėti kompiuterį';
+
+  @override
+  String get devicesThisDeviceReady => 'Šis įrenginys paruoštas';
+
+  @override
+  String get devicesThisDevicePaused => 'Šis įrenginys pristabdytas';
+
+  @override
+  String get devicesWakeComputer => 'Pažadinti kompiuterį';
+
+  @override
+  String get devicesWake => 'Pažadinti';
+
+  @override
+  String get devicesStatusOnline => 'Prisijungęs';
+
+  @override
+  String get devicesStatusOffline => 'Atsijungęs';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Atsijungęs · paskutinį kartą matytas $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agentas veikia';
+
+  @override
+  String get devicesCommandsAndFiles => 'Komandos ir failai';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Kompiuteris bus atjungtas, o jo prieiga atšaukta, kol jis vėl bus prijungtas iš to įrenginio NeoAgent programėlės.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Kompiuteris bus atjungtas, o neoagent jame sustabdytas. Norėdami jį vėl pridėti, naujam kodui gauti naudokite „$arg1“.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Šis kompiuteris prijungtas prie jūsų agento';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Jūsų prašymu agentas čia gali vykdyti komandas, skaityti failus ir valdyti programas pagal jūsų suteiktus leidimus. Agento valdymą bet kada galite pristabdyti iš meniu juostos piktogramos arba toliau esančio įrenginių sąrašo.';
+
+  @override
+  String get devicesReviewPermissions => 'Peržiūrėti leidimus';
+
+  @override
+  String get devicesGotIt => 'Supratau';
 }

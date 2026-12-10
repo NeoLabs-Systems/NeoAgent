@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Bejelentkezés és biztonság",
   "settingsPageUsage": "Használat",
   "settingsPagePermissions": "Engedélyek",
-  "settingsPageComputer": "Számítógép és web",
+  "settingsPageComputer": "Számítógépek / Telefonok",
   "settingsPageBehavior": "Viselkedés",
   "settingsPageSystem": "Rendszer",
   "settingsPagePlatforms": "Platformok",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Korlátai és tokenköltései – mindez egy helyen.",
   "settingsPageAgentsDescription": "Hozzon létre ügynököket, és válassza ki, hogy melyik válaszol alapértelmezés szerint.",
   "settingsPagePermissionsDescription": "Mit tehetnek az ügynökei anélkül, hogy először megkérdeznék.",
-  "settingsPageComputerDescription": "A számítógép, amelyen az ügynökei dolgoznak, és a webhelyek, amelyeket Önként olvashatnak.",
+  "settingsPageComputerDescription": "A számítógépek és telefonok, amelyeken az ügynökei dolgoznak, és a webhelyek, amelyeket az Ön nevében olvashatnak.",
   "settingsPageModelsDescription": "Az ügynök által használt modellek és az ezekért fizető API-kulcsok.",
   "settingsPageBehaviorDescription": "Hogyan beszél ez az ügynök, és hogyan olvassa el a csoportos csevegést.",
   "settingsPageVoiceDescription": "Élő hívások, diktálás és szóbeli válaszok ennek az ügynöknek.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Szöveg küldése",
-  "phoneControlRestrictedHint": "Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget."
+  "phoneControlRestrictedHint": "Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget.",
+  "deviceBarDefaultComputer": "Alapértelmezett számítógép",
+  "deviceBarDefaultPhone": "Alapértelmezett telefon",
+  "deviceBarDefaultDevice": "Alapértelmezett eszköz",
+  "deviceBarName": "Eszköz neve",
+  "deviceBarRemoveTitle": "Eltávolítod: {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Ezzel leválasztod a telefont. Az újbóli hozzáadáshoz kapcsold be a(z) „{arg1}” lehetőséget a telefon NeoAgent alkalmazásában.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Telefon hozzáadása",
+  "deviceBarAddPhoneDetail": "Nyisd meg a NeoAgent alkalmazást az androidos telefonodon, és jelentkezz be erre a szerverre. Ezután lépj a Beállítások › {arg1} részre, és kapcsold be: „{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android-emulátor",
+  "deviceBarDefaultIsPhone": "{arg1} az alapértelmezett eszköz",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "A képernyője az Android lapon látható. Válassz fent egy számítógépet, ha inkább azt szeretnéd alapértelmezettnek.",
+  "devicesCloud": "Felhő",
+  "devicesTabComputer": "Számítógép",
+  "devicesAddComputer": "Számítógép hozzáadása",
+  "devicesThisDeviceReady": "Ez az eszköz készen áll",
+  "devicesThisDevicePaused": "Ez az eszköz szüneteltetve",
+  "devicesWakeComputer": "Számítógép felébresztése",
+  "devicesWake": "Felébresztés",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · utoljára látva: {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Ügynök aktív",
+  "devicesCommandsAndFiles": "Parancsok és fájlok",
+  "devicesRemoveCompanionDetail": "Ezzel leválasztod a számítógépet, és visszavonod a hozzáférését, amíg újra nem csatlakoztatod az eszköz NeoAgent alkalmazásából.",
+  "devicesRemoveCliDetail": "Ezzel leválasztod a számítógépet, és leállítod rajta a neoagentet. Az újbóli hozzáadáshoz kérj új kódot itt: „{arg1}”.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Ez a számítógép csatlakozik az ügynöködhöz",
+  "devicesFirstRunDetail": "Az ügynököd kérésedre parancsokat futtathat, fájlokat olvashat és alkalmazásokat vezérelhet itt, az általad adott engedélyek keretein belül. Az ügynök vezérlését bármikor szüneteltetheted a menüsor ikonjáról vagy a lenti eszközlistából.",
+  "devicesReviewPermissions": "Engedélyek áttekintése",
+  "devicesGotIt": "Értem"
 }

@@ -16480,7 +16480,7 @@ abstract class AppL10n {
   /// No description provided for @settingsPageComputer.
   ///
   /// In en, this message translates to:
-  /// **'Computer & web'**
+  /// **'Computers / Phones'**
   String get settingsPageComputer;
 
   /// No description provided for @settingsPageBehavior.
@@ -16534,7 +16534,7 @@ abstract class AppL10n {
   /// No description provided for @settingsPageComputerDescription.
   ///
   /// In en, this message translates to:
-  /// **'The computer your agents work on and the sites they can read as you.'**
+  /// **'The computers and phones your agents work on, and the sites they can read as you.'**
   String get settingsPageComputerDescription;
 
   /// No description provided for @settingsPageModelsDescription.
@@ -23856,6 +23856,180 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'If the switch is greyed out, open NeoAgent\'s App info, tap ⋮ and choose Allow restricted settings.'**
   String get phoneControlRestrictedHint;
+
+  /// No description provided for @deviceBarDefaultComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Default computer'**
+  String get deviceBarDefaultComputer;
+
+  /// No description provided for @deviceBarDefaultPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Default phone'**
+  String get deviceBarDefaultPhone;
+
+  /// No description provided for @deviceBarDefaultDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Default device'**
+  String get deviceBarDefaultDevice;
+
+  /// No description provided for @deviceBarName.
+  ///
+  /// In en, this message translates to:
+  /// **'Device name'**
+  String get deviceBarName;
+
+  /// No description provided for @deviceBarRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {arg1}?'**
+  String deviceBarRemoveTitle(Object? arg1);
+
+  /// No description provided for @deviceBarRemovePhoneDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'This disconnects the phone. To add it again, turn on {arg1} in the NeoAgent app on that phone.'**
+  String deviceBarRemovePhoneDetail(Object? arg1);
+
+  /// No description provided for @deviceBarAddPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a phone'**
+  String get deviceBarAddPhone;
+
+  /// No description provided for @deviceBarAddPhoneDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the NeoAgent app on your Android phone and sign in to this server. Then go to Settings › {arg1} and turn on {arg2}.'**
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2);
+
+  /// No description provided for @deviceBarEmulator.
+  ///
+  /// In en, this message translates to:
+  /// **'Android emulator'**
+  String get deviceBarEmulator;
+
+  /// No description provided for @deviceBarDefaultIsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} is the default device'**
+  String deviceBarDefaultIsPhone(Object? arg1);
+
+  /// No description provided for @deviceBarDefaultIsPhoneDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Its screen is in the Android tab. Pick a computer above to make it the default instead.'**
+  String get deviceBarDefaultIsPhoneDetail;
+
+  /// No description provided for @devicesCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud'**
+  String get devicesCloud;
+
+  /// No description provided for @devicesTabComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer'**
+  String get devicesTabComputer;
+
+  /// No description provided for @devicesAddComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a computer'**
+  String get devicesAddComputer;
+
+  /// No description provided for @devicesThisDeviceReady.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is ready'**
+  String get devicesThisDeviceReady;
+
+  /// No description provided for @devicesThisDevicePaused.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is paused'**
+  String get devicesThisDevicePaused;
+
+  /// No description provided for @devicesWakeComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake computer'**
+  String get devicesWakeComputer;
+
+  /// No description provided for @devicesWake.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake'**
+  String get devicesWake;
+
+  /// No description provided for @devicesStatusOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get devicesStatusOnline;
+
+  /// No description provided for @devicesStatusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get devicesStatusOffline;
+
+  /// No description provided for @devicesStatusOfflineSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline · last seen {arg1}'**
+  String devicesStatusOfflineSince(Object? arg1);
+
+  /// No description provided for @devicesAgentActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent active'**
+  String get devicesAgentActive;
+
+  /// No description provided for @devicesCommandsAndFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Commands & files'**
+  String get devicesCommandsAndFiles;
+
+  /// No description provided for @devicesRemoveCompanionDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'This disconnects the computer and revokes its access until it is connected again from the NeoAgent app on that device.'**
+  String get devicesRemoveCompanionDetail;
+
+  /// No description provided for @devicesRemoveCliDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'This disconnects the computer and stops neoagent there. To add it again, use {arg1} for a new code.'**
+  String devicesRemoveCliDetail(Object? arg1);
+
+  /// No description provided for @devicesFirstRunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer is connected to your agent'**
+  String get devicesFirstRunTitle;
+
+  /// No description provided for @devicesFirstRunDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent can run commands, read files and control apps here when you ask, within the permissions you grant. You can pause agent control at any time from the menu bar tray or the device list below.'**
+  String get devicesFirstRunDetail;
+
+  /// No description provided for @devicesReviewPermissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Review permissions'**
+  String get devicesReviewPermissions;
+
+  /// No description provided for @devicesGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get devicesGotIt;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

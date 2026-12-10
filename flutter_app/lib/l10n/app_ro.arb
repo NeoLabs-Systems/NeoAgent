@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Conectare și securitate",
   "settingsPageUsage": "Utilizare",
   "settingsPagePermissions": "Permisiuni",
-  "settingsPageComputer": "Computer și web",
+  "settingsPageComputer": "Computere / Telefoane",
   "settingsPageBehavior": "Comportament",
   "settingsPageSystem": "Sistem",
   "settingsPagePlatforms": "Platforme",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Limitele și cheltuielile tale simbol, toate într-un singur loc.",
   "settingsPageAgentsDescription": "Creați agenți și alegeți care răspunde implicit.",
   "settingsPagePermissionsDescription": "Ce pot face agenții tăi fără să te întrebe mai întâi.",
-  "settingsPageComputerDescription": "Computerul pe care lucrează agenții tăi și site-urile pe care le pot citi ca tine.",
+  "settingsPageComputerDescription": "Computerele și telefoanele pe care lucrează agenții tăi și site-urile pe care le pot citi în numele tău.",
   "settingsPageModelsDescription": "Ce modele folosește acest agent și cheile API care plătesc pentru ele.",
   "settingsPageBehaviorDescription": "Cum vorbește acest agent și cum citește un chat de grup.",
   "settingsPageVoiceDescription": "Apeluri live, dictare și răspunsuri vocale pentru acest agent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Trimite textul",
-  "phoneControlRestrictedHint": "Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate."
+  "phoneControlRestrictedHint": "Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate.",
+  "deviceBarDefaultComputer": "Computer implicit",
+  "deviceBarDefaultPhone": "Telefon implicit",
+  "deviceBarDefaultDevice": "Dispozitiv implicit",
+  "deviceBarName": "Numele dispozitivului",
+  "deviceBarRemoveTitle": "Elimini {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Telefonul va fi deconectat. Pentru a-l adăuga din nou, activează „{arg1}” în aplicația NeoAgent de pe acel telefon.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Adaugă un telefon",
+  "deviceBarAddPhoneDetail": "Deschide aplicația NeoAgent pe telefonul tău Android și conectează-te la acest server. Apoi mergi la Setări › {arg1} și activează „{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Emulator Android",
+  "deviceBarDefaultIsPhone": "{arg1} este dispozitivul implicit",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Ecranul său este în fila Android. Alege un computer mai sus ca să devină el implicit.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Computer",
+  "devicesAddComputer": "Adaugă un computer",
+  "devicesThisDeviceReady": "Acest dispozitiv este pregătit",
+  "devicesThisDevicePaused": "Acest dispozitiv este în pauză",
+  "devicesWakeComputer": "Trezește computerul",
+  "devicesWake": "Trezește",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · văzut ultima dată {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent activ",
+  "devicesCommandsAndFiles": "Comenzi și fișiere",
+  "devicesRemoveCompanionDetail": "Computerul va fi deconectat și accesul îi va fi revocat până când este conectat din nou din aplicația NeoAgent de pe acel dispozitiv.",
+  "devicesRemoveCliDetail": "Computerul va fi deconectat și neoagent va fi oprit pe el. Pentru a-l adăuga din nou, folosește „{arg1}” pentru un cod nou.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Acest computer este conectat la agentul tău",
+  "devicesFirstRunDetail": "Agentul tău poate rula comenzi, citi fișiere și controla aplicații aici când i se cere, în limita permisiunilor pe care le acorzi. Poți pune în pauză controlul agentului oricând din bara de meniu sau din lista de dispozitive de mai jos.",
+  "devicesReviewPermissions": "Verifică permisiunile",
+  "devicesGotIt": "Am înțeles"
 }

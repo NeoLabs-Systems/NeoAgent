@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Logowanie i bezpieczeństwo",
   "settingsPageUsage": "Użycie",
   "settingsPagePermissions": "Uprawnienia",
-  "settingsPageComputer": "Komputer i internet",
+  "settingsPageComputer": "Komputery / Telefony",
   "settingsPageBehavior": "Zachowanie",
   "settingsPageSystem": "Systemu",
   "settingsPagePlatforms": "Platformy",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Twoje limity i wydatki na tokeny, wszystko w jednym miejscu.",
   "settingsPageAgentsDescription": "Utwórz agentów i wybierz, który domyślnie odpowiada.",
   "settingsPagePermissionsDescription": "Co Twoi agenci mogą zrobić, nie pytając Cię wcześniej.",
-  "settingsPageComputerDescription": "Komputer, na którym pracują Twoi agenci i witryny, które mogą czytać tak jak Ty.",
+  "settingsPageComputerDescription": "Komputery i telefony, na których pracują Twoi agenci, oraz witryny, które mogą czytać w Twoim imieniu.",
   "settingsPageModelsDescription": "Z jakich modeli korzysta ten agent i kluczy API, które za nie płacą.",
   "settingsPageBehaviorDescription": "Jak ten agent mówi i jak czyta czat grupowy.",
   "settingsPageVoiceDescription": "Połączenia na żywo, dyktowanie i odpowiedzi głosowe dla tego agenta.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Wyślij tekst",
-  "phoneControlRestrictedHint": "Jeśli przełącznik jest wyszarzony, otwórz informacje o aplikacji NeoAgent, stuknij ⋮ i wybierz Zezwól na ustawienia z ograniczeniami."
+  "phoneControlRestrictedHint": "Jeśli przełącznik jest wyszarzony, otwórz informacje o aplikacji NeoAgent, stuknij ⋮ i wybierz Zezwól na ustawienia z ograniczeniami.",
+  "deviceBarDefaultComputer": "Domyślny komputer",
+  "deviceBarDefaultPhone": "Domyślny telefon",
+  "deviceBarDefaultDevice": "Domyślne urządzenie",
+  "deviceBarName": "Nazwa urządzenia",
+  "deviceBarRemoveTitle": "Usunąć {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Spowoduje to odłączenie telefonu. Aby dodać go ponownie, włącz „{arg1}” w aplikacji NeoAgent na tym telefonie.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Dodaj telefon",
+  "deviceBarAddPhoneDetail": "Otwórz aplikację NeoAgent na telefonie z Androidem i zaloguj się na tym serwerze. Następnie przejdź do Ustawienia › {arg1} i włącz „{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Emulator Androida",
+  "deviceBarDefaultIsPhone": "{arg1} to domyślne urządzenie",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Jego ekran jest na karcie Android. Wybierz komputer powyżej, aby to on był domyślny.",
+  "devicesCloud": "Chmura",
+  "devicesTabComputer": "Komputer",
+  "devicesAddComputer": "Dodaj komputer",
+  "devicesThisDeviceReady": "To urządzenie jest gotowe",
+  "devicesThisDevicePaused": "To urządzenie jest wstrzymane",
+  "devicesWakeComputer": "Wybudź komputer",
+  "devicesWake": "Wybudź",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · ostatnio widziany {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent działa",
+  "devicesCommandsAndFiles": "Polecenia i pliki",
+  "devicesRemoveCompanionDetail": "Spowoduje to odłączenie komputera i cofnięcie jego dostępu, dopóki nie zostanie ponownie połączony z aplikacji NeoAgent na tym urządzeniu.",
+  "devicesRemoveCliDetail": "Spowoduje to odłączenie komputera i zatrzymanie na nim neoagent. Aby dodać go ponownie, użyj „{arg1}”, aby uzyskać nowy kod.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Ten komputer jest połączony z Twoim agentem",
+  "devicesFirstRunDetail": "Twój agent może tu na Twoją prośbę uruchamiać polecenia, czytać pliki i sterować aplikacjami w ramach przyznanych uprawnień. Sterowanie przez agenta możesz w każdej chwili wstrzymać z paska menu lub z listy urządzeń poniżej.",
+  "devicesReviewPermissions": "Sprawdź uprawnienia",
+  "devicesGotIt": "Rozumiem"
 }

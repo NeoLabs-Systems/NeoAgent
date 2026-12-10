@@ -9925,7 +9925,7 @@ class AppL10nNl extends AppL10n {
   String get settingsPagePermissions => 'Machtigingen';
 
   @override
-  String get settingsPageComputer => 'Computer en internet';
+  String get settingsPageComputer => 'Computers / Telefoons';
 
   @override
   String get settingsPageBehavior => 'Gedrag';
@@ -9958,7 +9958,7 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'De computer waarop uw agenten werken en de sites die zij net als u kunnen lezen.';
+      'De computers en telefoons waarop uw agenten werken, en de sites die zij namens u kunnen lezen.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14477,4 +14477,106 @@ class AppL10nNl extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Is de schakelaar grijs, open dan App-info van NeoAgent, tik op ⋮ en kies Beperkte instellingen toestaan.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Standaardcomputer';
+
+  @override
+  String get deviceBarDefaultPhone => 'Standaardtelefoon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Standaardapparaat';
+
+  @override
+  String get deviceBarName => 'Apparaatnaam';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return '$arg1 verwijderen?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Hiermee wordt de telefoon losgekoppeld. Zet ‘$arg1’ aan in de NeoAgent-app op die telefoon om hem opnieuw toe te voegen.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Telefoon toevoegen';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Open de NeoAgent-app op je Android-telefoon en log in op deze server. Ga daarna naar Instellingen › $arg1 en zet ‘$arg2’ aan.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 is het standaardapparaat';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Het scherm staat op het tabblad Android. Kies hierboven een computer om die in plaats daarvan standaard te maken.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Computer';
+
+  @override
+  String get devicesAddComputer => 'Computer toevoegen';
+
+  @override
+  String get devicesThisDeviceReady => 'Dit apparaat is klaar';
+
+  @override
+  String get devicesThisDevicePaused => 'Dit apparaat is gepauzeerd';
+
+  @override
+  String get devicesWakeComputer => 'Computer wekken';
+
+  @override
+  String get devicesWake => 'Wekken';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · laatst gezien $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent actief';
+
+  @override
+  String get devicesCommandsAndFiles => 'Opdrachten en bestanden';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Hiermee wordt de computer losgekoppeld en wordt de toegang ingetrokken tot hij opnieuw wordt verbonden vanuit de NeoAgent-app op dat apparaat.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Hiermee wordt de computer losgekoppeld en wordt neoagent daar gestopt. Gebruik ‘$arg1’ voor een nieuwe code om hem opnieuw toe te voegen.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'Deze computer is verbonden met je agent';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Je agent kan hier op jouw verzoek opdrachten uitvoeren, bestanden lezen en apps bedienen, binnen de rechten die je geeft. Je kunt de besturing door de agent altijd pauzeren via de menubalk of de apparatenlijst hieronder.';
+
+  @override
+  String get devicesReviewPermissions => 'Rechten bekijken';
+
+  @override
+  String get devicesGotIt => 'Begrepen';
 }

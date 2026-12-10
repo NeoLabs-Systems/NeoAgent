@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Είσοδος και ασφάλεια",
   "settingsPageUsage": "Χρήση",
   "settingsPagePermissions": "Άδειες",
-  "settingsPageComputer": "Υπολογιστής & web",
+  "settingsPageComputer": "Υπολογιστές / Τηλέφωνα",
   "settingsPageBehavior": "Συμπεριφορά",
   "settingsPageSystem": "Σύστημα",
   "settingsPagePlatforms": "Πλατφόρμες",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Τα όρια και οι συμβολικές δαπάνες σας, όλα σε ένα μέρος.",
   "settingsPageAgentsDescription": "Δημιουργήστε πράκτορες και επιλέξτε ποιος θα απαντήσει από προεπιλογή.",
   "settingsPagePermissionsDescription": "Τι μπορούν να κάνουν οι πράκτορές σας χωρίς να σας ρωτήσουν πρώτα.",
-  "settingsPageComputerDescription": "Ο υπολογιστής στον οποίο εργάζονται οι πράκτορες σας και οι ιστότοποι που μπορούν να διαβάσουν ως εσάς.",
+  "settingsPageComputerDescription": "Οι υπολογιστές και τα τηλέφωνα στα οποία εργάζονται οι πράκτορές σας και οι ιστότοποι που μπορούν να διαβάζουν ως εσείς.",
   "settingsPageModelsDescription": "Ποια μοντέλα χρησιμοποιεί αυτός ο πράκτορας και τα κλειδιά API που πληρώνουν για αυτά.",
   "settingsPageBehaviorDescription": "Πώς μιλάει αυτός ο πράκτορας και πώς διαβάζει μια ομαδική συνομιλία.",
   "settingsPageVoiceDescription": "Ζωντανές κλήσεις, υπαγόρευση και προφορικές απαντήσεις για αυτόν τον πράκτορα.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Αποστολή κειμένου",
-  "phoneControlRestrictedHint": "Αν ο διακόπτης είναι γκρι, ανοίξτε τις πληροφορίες εφαρμογής του NeoAgent, πατήστε ⋮ και επιλέξτε Να επιτρέπονται οι περιορισμένες ρυθμίσεις."
+  "phoneControlRestrictedHint": "Αν ο διακόπτης είναι γκρι, ανοίξτε τις πληροφορίες εφαρμογής του NeoAgent, πατήστε ⋮ και επιλέξτε Να επιτρέπονται οι περιορισμένες ρυθμίσεις.",
+  "deviceBarDefaultComputer": "Προεπιλεγμένος υπολογιστής",
+  "deviceBarDefaultPhone": "Προεπιλεγμένο τηλέφωνο",
+  "deviceBarDefaultDevice": "Προεπιλεγμένη συσκευή",
+  "deviceBarName": "Όνομα συσκευής",
+  "deviceBarRemoveTitle": "Κατάργηση του {arg1};",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Αυτό αποσυνδέει το τηλέφωνο. Για να το προσθέσετε ξανά, ενεργοποιήστε το «{arg1}» στην εφαρμογή NeoAgent σε εκείνο το τηλέφωνο.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Προσθήκη τηλεφώνου",
+  "deviceBarAddPhoneDetail": "Ανοίξτε την εφαρμογή NeoAgent στο τηλέφωνό σας Android και συνδεθείτε σε αυτόν τον διακομιστή. Στη συνέχεια μεταβείτε στις Ρυθμίσεις › {arg1} και ενεργοποιήστε το «{arg2}».",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Εξομοιωτής Android",
+  "deviceBarDefaultIsPhone": "Το {arg1} είναι η προεπιλεγμένη συσκευή",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Η οθόνη του βρίσκεται στην καρτέλα Android. Επιλέξτε έναν υπολογιστή παραπάνω για να γίνει αυτός η προεπιλογή.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Υπολογιστής",
+  "devicesAddComputer": "Προσθήκη υπολογιστή",
+  "devicesThisDeviceReady": "Αυτή η συσκευή είναι έτοιμη",
+  "devicesThisDevicePaused": "Αυτή η συσκευή είναι σε παύση",
+  "devicesWakeComputer": "Αφύπνιση υπολογιστή",
+  "devicesWake": "Αφύπνιση",
+  "devicesStatusOnline": "Σε σύνδεση",
+  "devicesStatusOffline": "Εκτός σύνδεσης",
+  "devicesStatusOfflineSince": "Εκτός σύνδεσης · τελευταία φορά {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Ο πράκτορας ενεργεί",
+  "devicesCommandsAndFiles": "Εντολές και αρχεία",
+  "devicesRemoveCompanionDetail": "Αυτό αποσυνδέει τον υπολογιστή και ανακαλεί την πρόσβασή του μέχρι να συνδεθεί ξανά από την εφαρμογή NeoAgent σε εκείνη τη συσκευή.",
+  "devicesRemoveCliDetail": "Αυτό αποσυνδέει τον υπολογιστή και σταματά το neoagent εκεί. Για να τον προσθέσετε ξανά, χρησιμοποιήστε το «{arg1}» για νέο κωδικό.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Αυτός ο υπολογιστής είναι συνδεδεμένος με τον πράκτορά σας",
+  "devicesFirstRunDetail": "Ο πράκτοράς σας μπορεί να εκτελεί εντολές, να διαβάζει αρχεία και να χειρίζεται εφαρμογές εδώ όταν το ζητάτε, εντός των αδειών που δίνετε. Μπορείτε να θέσετε σε παύση τον έλεγχο του πράκτορα ανά πάσα στιγμή από τη γραμμή μενού ή τη λίστα συσκευών παρακάτω.",
+  "devicesReviewPermissions": "Έλεγχος αδειών",
+  "devicesGotIt": "Εντάξει"
 }

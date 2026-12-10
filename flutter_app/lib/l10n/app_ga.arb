@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Síniú isteach & slándáil",
   "settingsPageUsage": "Úsáid",
   "settingsPagePermissions": "Ceadanna",
-  "settingsPageComputer": "Ríomhaire & Gréasán",
+  "settingsPageComputer": "Ríomhairí / Fóin",
   "settingsPageBehavior": "Iompar",
   "settingsPageSystem": "Córas",
   "settingsPagePlatforms": "Ardáin",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Do theorainneacha agus do chaiteachas comharthaí, ar fad in aon áit amháin.",
   "settingsPageAgentsDescription": "Cruthaigh gníomhairí agus roghnaigh cé acu ceann a fhreagraíonn de réir réamhshocraithe.",
   "settingsPagePermissionsDescription": "Cad is féidir le do ghníomhairí a dhéanamh gan iarraidh ort ar dtús.",
-  "settingsPageComputerDescription": "An ríomhaire a n-oibríonn do ghníomhairí air agus na suíomhanna ar féidir leo léamh mar tú féin.",
+  "settingsPageComputerDescription": "Na ríomhairí agus na fóin a n-oibríonn do ghníomhairí orthu, agus na suíomhanna ar féidir leo a léamh mar tú féin.",
   "settingsPageModelsDescription": "Cé na múnlaí a úsáideann an gníomhaire seo, agus na heochracha API a íocann astu.",
   "settingsPageBehaviorDescription": "Conas a labhraíonn an gníomhaire seo agus conas a léann sé comhrá grúpa.",
   "settingsPageVoiceDescription": "Glaonna beo, deachtú agus freagraí ó bhéal don ghníomhaire seo.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Seol téacs",
-  "phoneControlRestrictedHint": "Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta."
+  "phoneControlRestrictedHint": "Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta.",
+  "deviceBarDefaultComputer": "Ríomhaire réamhshocraithe",
+  "deviceBarDefaultPhone": "Fón réamhshocraithe",
+  "deviceBarDefaultDevice": "Gléas réamhshocraithe",
+  "deviceBarName": "Ainm an ghléis",
+  "deviceBarRemoveTitle": "{arg1} a bhaint?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Dícheanglaíonn sé seo an fón. Chun é a chur leis arís, cas air „{arg1}“ in aip NeoAgent ar an bhfón sin.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Cuir fón leis",
+  "deviceBarAddPhoneDetail": "Oscail aip NeoAgent ar d'fhón Android agus sínigh isteach sa fhreastalaí seo. Ansin téigh go Socruithe › {arg1} agus cas air „{arg2}“.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Aithriseoir Android",
+  "deviceBarDefaultIsPhone": "Is é {arg1} an gléas réamhshocraithe",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Tá a scáileán sa chluaisín Android. Roghnaigh ríomhaire thuas chun é a dhéanamh réamhshocraithe ina ionad.",
+  "devicesCloud": "Néal",
+  "devicesTabComputer": "Ríomhaire",
+  "devicesAddComputer": "Cuir ríomhaire leis",
+  "devicesThisDeviceReady": "Tá an gléas seo réidh",
+  "devicesThisDevicePaused": "Tá an gléas seo ar sos",
+  "devicesWakeComputer": "Dúisigh an ríomhaire",
+  "devicesWake": "Dúisigh",
+  "devicesStatusOnline": "Ar líne",
+  "devicesStatusOffline": "As líne",
+  "devicesStatusOfflineSince": "As líne · le feiceáil go deireanach {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Gníomhaire gníomhach",
+  "devicesCommandsAndFiles": "Orduithe agus comhaid",
+  "devicesRemoveCompanionDetail": "Dícheanglaíonn sé seo an ríomhaire agus cúlghairtear a rochtain go dtí go gceanglaítear arís é ó aip NeoAgent ar an ngléas sin.",
+  "devicesRemoveCliDetail": "Dícheanglaíonn sé seo an ríomhaire agus stopann sé neoagent air. Chun é a chur leis arís, úsáid „{arg1}“ le haghaidh cód nua.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Tá an ríomhaire seo ceangailte le do ghníomhaire",
+  "devicesFirstRunDetail": "Is féidir le do ghníomhaire orduithe a rith, comhaid a léamh agus aipeanna a stiúradh anseo nuair a iarrann tú é, laistigh de na ceadanna a thugann tú. Is féidir leat stiúradh an ghníomhaire a chur ar sos am ar bith ón mbarra roghchláir nó ón liosta gléasanna thíos.",
+  "devicesReviewPermissions": "Athbhreithnigh ceadanna",
+  "devicesGotIt": "Tuigim"
 }

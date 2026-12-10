@@ -9938,7 +9938,7 @@ class AppL10nRo extends AppL10n {
   String get settingsPagePermissions => 'Permisiuni';
 
   @override
-  String get settingsPageComputer => 'Computer și web';
+  String get settingsPageComputer => 'Computere / Telefoane';
 
   @override
   String get settingsPageBehavior => 'Comportament';
@@ -9971,7 +9971,7 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Computerul pe care lucrează agenții tăi și site-urile pe care le pot citi ca tine.';
+      'Computerele și telefoanele pe care lucrează agenții tăi și site-urile pe care le pot citi în numele tău.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14509,4 +14509,107 @@ class AppL10nRo extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Computer implicit';
+
+  @override
+  String get deviceBarDefaultPhone => 'Telefon implicit';
+
+  @override
+  String get deviceBarDefaultDevice => 'Dispozitiv implicit';
+
+  @override
+  String get deviceBarName => 'Numele dispozitivului';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Elimini $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Telefonul va fi deconectat. Pentru a-l adăuga din nou, activează „$arg1” în aplicația NeoAgent de pe acel telefon.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Adaugă un telefon';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Deschide aplicația NeoAgent pe telefonul tău Android și conectează-te la acest server. Apoi mergi la Setări › $arg1 și activează „$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Emulator Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 este dispozitivul implicit';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Ecranul său este în fila Android. Alege un computer mai sus ca să devină el implicit.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Computer';
+
+  @override
+  String get devicesAddComputer => 'Adaugă un computer';
+
+  @override
+  String get devicesThisDeviceReady => 'Acest dispozitiv este pregătit';
+
+  @override
+  String get devicesThisDevicePaused => 'Acest dispozitiv este în pauză';
+
+  @override
+  String get devicesWakeComputer => 'Trezește computerul';
+
+  @override
+  String get devicesWake => 'Trezește';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · văzut ultima dată $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent activ';
+
+  @override
+  String get devicesCommandsAndFiles => 'Comenzi și fișiere';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Computerul va fi deconectat și accesul îi va fi revocat până când este conectat din nou din aplicația NeoAgent de pe acel dispozitiv.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Computerul va fi deconectat și neoagent va fi oprit pe el. Pentru a-l adăuga din nou, folosește „$arg1” pentru un cod nou.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Acest computer este conectat la agentul tău';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Agentul tău poate rula comenzi, citi fișiere și controla aplicații aici când i se cere, în limita permisiunilor pe care le acorzi. Poți pune în pauză controlul agentului oricând din bara de meniu sau din lista de dispozitive de mai jos.';
+
+  @override
+  String get devicesReviewPermissions => 'Verifică permisiunile';
+
+  @override
+  String get devicesGotIt => 'Am înțeles';
 }

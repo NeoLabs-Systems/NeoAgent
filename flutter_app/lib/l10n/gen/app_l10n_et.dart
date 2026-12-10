@@ -9901,7 +9901,7 @@ class AppL10nEt extends AppL10n {
   String get settingsPagePermissions => 'load';
 
   @override
-  String get settingsPageComputer => 'Arvuti ja veeb';
+  String get settingsPageComputer => 'Arvutid / Telefonid';
 
   @override
   String get settingsPageBehavior => 'Käitumine';
@@ -9934,7 +9934,7 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Arvuti, milles teie agendid töötavad, ja saidid, mida nad saavad lugeda teiena.';
+      'Arvutid ja telefonid, milles teie agendid töötavad, ning saidid, mida nad saavad lugeda teiena.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14420,4 +14420,106 @@ class AppL10nEt extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Vaikearvuti';
+
+  @override
+  String get deviceBarDefaultPhone => 'Vaiketelefon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Vaikeseade';
+
+  @override
+  String get deviceBarName => 'Seadme nimi';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Kas eemaldada $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'See katkestab telefoni ühenduse. Uuesti lisamiseks lülitage selle telefoni NeoAgenti rakenduses sisse „$arg1“.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Lisa telefon';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Avage oma Android-telefonis NeoAgenti rakendus ja logige sellesse serverisse sisse. Seejärel avage Seaded › $arg1 ja lülitage sisse „$arg2“.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Androidi emulaator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 on vaikeseade';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Selle ekraan on vahekaardil Android. Valige ülal arvuti, et teha see hoopis vaikeseadmeks.';
+
+  @override
+  String get devicesCloud => 'Pilv';
+
+  @override
+  String get devicesTabComputer => 'Arvuti';
+
+  @override
+  String get devicesAddComputer => 'Lisa arvuti';
+
+  @override
+  String get devicesThisDeviceReady => 'See seade on valmis';
+
+  @override
+  String get devicesThisDevicePaused => 'See seade on peatatud';
+
+  @override
+  String get devicesWakeComputer => 'Ärata arvuti';
+
+  @override
+  String get devicesWake => 'Ärata';
+
+  @override
+  String get devicesStatusOnline => 'Võrgus';
+
+  @override
+  String get devicesStatusOffline => 'Võrguühenduseta';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Võrguühenduseta · viimati nähtud $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent töötab';
+
+  @override
+  String get devicesCommandsAndFiles => 'Käsud ja failid';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'See katkestab arvuti ühenduse ja tühistab selle juurdepääsu, kuni see ühendatakse uuesti selle seadme NeoAgenti rakendusest.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'See katkestab arvuti ühenduse ja peatab seal neoagenti. Uuesti lisamiseks kasutage uue koodi saamiseks valikut „$arg1“.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'See arvuti on teie agendiga ühendatud';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Teie agent saab siin teie palvel käske käivitada, faile lugeda ja rakendusi juhtida, teie antud lubade piires. Agendi juhtimise saate igal ajal peatada menüüriba ikoonist või allolevast seadmeloendist.';
+
+  @override
+  String get devicesReviewPermissions => 'Vaata load üle';
+
+  @override
+  String get devicesGotIt => 'Selge';
 }

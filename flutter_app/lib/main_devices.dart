@@ -24,6 +24,11 @@ class _DevicesPanelState extends State<DevicesPanel> {
   final TextEditingController _teachGoalController = TextEditingController();
   final TextEditingController _androidAppController = TextEditingController();
   _DeviceTab _device = _DeviceTab.computer;
+
+  /// What the Android tab shows: a phone's device id, [_emulatorPick] for
+  /// the emulator, or null to follow the default phone.
+  String? _androidPick;
+  static const String _emulatorPick = '';
   bool _teachComposerVisible = false;
   bool _showLocalPermissions = false;
   Timer? _androidPollTimer;
@@ -60,7 +65,8 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final controller = widget.controller;
     if (controller.isRunningDeviceAction) return;
     await controller.refreshAndroidRuntime();
-    if (!mounted) return;
+    // A phone streams its own screen; only the emulator needs frames pulled.
+    if (!mounted || _viewedPhone() != null) return;
     await controller.refreshAndroidFrameRuntime();
   }
 
@@ -97,7 +103,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
                 ),
               ),
               IconButton(
-                tooltip: 'Refresh',
+                tooltip: appStrings.refresh,
                 onPressed: widget.controller.isRefreshingDevices
                     ? null
                     : () => widget.controller.refreshDevices(
@@ -157,7 +163,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final starting = state == 'starting' || controller.isRunningDeviceAction;
     final teachStatus = controller.teachRuntime['status']?.toString() ?? 'idle';
     final hasOtherComputers =
-        controller.computerDevices.isNotEmpty ||
+        controller.computerDevices.any(_isComputerDevice) ||
         controller.daytonaSandbox.connected;
     final teaching = <String>{
       'recording',
@@ -220,25 +226,10 @@ class _DevicesPanelState extends State<DevicesPanel> {
         ],
         if (widget.showProviderPicker && hasOtherComputers) ...<Widget>[
           const SizedBox(height: 8),
-          _ConnectedDevicesCard(controller: controller),
+          _buildComputerBar(context),
         ] else if (widget.showProviderPicker) ...<Widget>[
           const SizedBox(height: 4),
-          Wrap(
-            spacing: 4,
-            children: <Widget>[
-              TextButton.icon(
-                onPressed: () => _openAddComputer(context, controller),
-                icon: const Icon(Icons.add_rounded, size: 18),
-                label: const Text('Add a computer'),
-              ),
-              if (controller.daytonaSandbox.available)
-                TextButton.icon(
-                  onPressed: () => _openDaytona(context, controller),
-                  icon: const Icon(Icons.cloud_queue_rounded, size: 18),
-                  label: Text(appStrings.daytonaConnectTitle),
-                ),
-            ],
-          ),
+          Wrap(spacing: 4, children: _computerAddActions(context)),
         ],
         // Only a client that runs the companion has permissions to show; the
         // web app can be pointed at "This computer" by another client. A
@@ -283,6 +274,61 @@ class _DevicesPanelState extends State<DevicesPanel> {
     );
   }
 
+  List<Widget> _computerAddActions(BuildContext context) {
+    final controller = widget.controller;
+    final daytona = controller.daytonaSandbox;
+    return <Widget>[
+      TextButton.icon(
+        onPressed: () => _openAddComputer(context, controller),
+        icon: const Icon(Icons.add_rounded, size: 18),
+        label: Text(appStrings.devicesAddComputer),
+      ),
+      if (daytona.available && !daytona.connected)
+        TextButton.icon(
+          onPressed: () => _openDaytona(context, controller),
+          icon: const Icon(Icons.cloud_queue_rounded, size: 18),
+          label: Text(appStrings.daytonaConnectTitle),
+        ),
+    ];
+  }
+
+  /// Cloud, a Daytona sandbox, desktops and command-line machines. Phones
+  /// live in the Android tab.
+  Widget _buildComputerBar(BuildContext context) {
+    final controller = widget.controller;
+    final daytona = controller.daytonaSandbox;
+    return _DeviceBar(
+      controller: controller,
+      defaultLabel: appStrings.deviceBarDefaultComputer,
+      includes: _isComputerDevice,
+      targets: <_DeviceBarTarget>[
+        _DeviceBarTarget(target: 'cloud', label: appStrings.devicesCloud),
+        if (daytona.connected)
+          _DeviceBarTarget(
+            target: DaytonaSandbox.target,
+            label: 'Daytona',
+            // A connected sandbox counts as online: it starts on the next
+            // command.
+            online: daytona.state != 'error',
+          ),
+      ],
+      leadingRows: <Widget>[
+        if (daytona.connected)
+          DaytonaSandboxRow(
+            sandbox: daytona,
+            busy: controller.isDaytonaBusy,
+            readyColor: _success,
+            pendingColor: _warning,
+            onStop: controller.stopDaytona,
+            onEdit: () => _openDaytona(context, controller),
+            onRemove: (deleteSandbox) =>
+                controller.disconnectDaytona(deleteSandbox: deleteSandbox),
+          ),
+      ],
+      addActions: _computerAddActions(context),
+    );
+  }
+
   Widget _buildDesktop(
     BuildContext context, {
     required bool running,
@@ -294,6 +340,28 @@ class _DevicesPanelState extends State<DevicesPanel> {
       // Another of the user's devices is watched live; this client itself
       // needs no picture of its own screen.
       final viewed = _viewedCompanionDevice(controller, widget.deviceTarget);
+      // A default phone is watched from the Android tab; this tab only
+      // says where it went.
+      if (viewed != null &&
+          widget.deviceTarget == null &&
+          !widget.computerOnly &&
+          _isPhoneDevice(viewed)) {
+        return _ComputerSurface(
+          child: _ComputerEmptyState(
+            icon: Icons.smartphone_rounded,
+            title: appStrings.deviceBarDefaultIsPhone(viewed.label),
+            message: appStrings.deviceBarDefaultIsPhoneDetail,
+            action: FilledButton.tonalIcon(
+              onPressed: () => setState(() {
+                _androidPick = viewed.deviceId;
+                _device = _DeviceTab.android;
+              }),
+              icon: const Icon(Icons.android_rounded),
+              label: const Text('Android'),
+            ),
+          ),
+        );
+      }
       if (viewed != null &&
           viewed.deviceId != controller.localComputerDeviceId &&
           viewed.hasScreen) {
@@ -442,7 +510,9 @@ class _DevicesPanelState extends State<DevicesPanel> {
           ),
           icon: Icon(Icons.play_arrow_rounded),
           label: Text(
-            state == 'sleeping' ? 'Wake computer' : appStrings.startComputer,
+            state == 'sleeping'
+                ? appStrings.devicesWakeComputer
+                : appStrings.startComputer,
           ),
         ),
       );
@@ -461,8 +531,36 @@ class _DevicesPanelState extends State<DevicesPanel> {
     );
   }
 
+  /// The phone the Android tab shows: the one picked, else the default
+  /// phone, else one that is online. Null shows the emulator.
+  ComputerDeviceEntry? _viewedPhone() {
+    final controller = widget.controller;
+    final phones = controller.computerDevices.where(_isPhoneDevice);
+    final pick = _androidPick;
+    if (pick == _emulatorPick) return null;
+    if (pick != null) {
+      for (final phone in phones) {
+        if (phone.deviceId == pick) return phone;
+      }
+    }
+    for (final phone in phones) {
+      if (_defaultTargetIsDevice(
+        controller,
+        controller.computerDefaultTarget,
+        phone,
+      )) {
+        return phone;
+      }
+    }
+    for (final phone in phones) {
+      if (phone.online) return phone;
+    }
+    return null;
+  }
+
   Widget _buildAndroid(BuildContext context) {
     final controller = widget.controller;
+    final theme = Theme.of(context);
     final devices = _jsonMapList(
       controller.androidRuntime['devices'],
       fallbackToMapValues: true,
@@ -475,88 +573,125 @@ class _DevicesPanelState extends State<DevicesPanel> {
         controller.androidRuntime['startupPhase']?.toString().trim() ?? '';
     final startError =
         controller.androidRuntime['lastStartError']?.toString().trim() ?? '';
-    final screenshotPath = controller.androidScreenshotPath;
+    final busy = controller.isRunningDeviceAction;
+    final phone = _viewedPhone();
+
+    final emulatorRow = _DeviceBarRowShell(
+      status: starting
+          ? const SizedBox.square(
+              dimension: 8,
+              child: CircularProgressIndicator(strokeWidth: 1.5),
+            )
+          : _DeviceStatusDot(
+              color: online
+                  ? _success
+                  : startError.isEmpty
+                  ? theme.colorScheme.outline
+                  : theme.colorScheme.error,
+            ),
+      icon: Icons.android_rounded,
+      title: appStrings.deviceBarEmulator,
+      subtitle: online
+          ? appStrings.androidReady
+          : starting
+          ? startupPhase.ifEmpty(appStrings.startingAndroid2)
+          : startError.ifEmpty(appStrings.androidStopped),
+      selected: phone == null,
+      onTap: () => setState(() => _androidPick = _emulatorPick),
+      actions: <Widget>[
+        if (online || starting)
+          TextButton(
+            onPressed: busy ? null : controller.stopAndroidRuntime,
+            child: Text(online ? appStrings.stop : appStrings.cancel),
+          )
+        else
+          TextButton(
+            onPressed: busy
+                ? null
+                : () {
+                    setState(() => _androidPick = _emulatorPick);
+                    unawaited(controller.startAndroidRuntime());
+                  },
+            child: Text(appStrings.startAndroid),
+          ),
+      ],
+    );
+
+    final Widget body;
+    if (phone != null) {
+      body = phone.deviceId == controller.localComputerDeviceId
+          ? _ComputerSurface(
+              child: _ComputerEmptyState(
+                icon: Icons.smartphone_rounded,
+                title: appStrings.phoneControlSelfTitle,
+                message: appStrings.phoneControlSelfDetail,
+              ),
+            )
+          : _CompanionLiveView(controller: controller, device: phone);
+    } else {
+      body = _buildEmulator(
+        context,
+        online: online,
+        starting: starting,
+        startupPhase: startupPhase,
+        startError: startError,
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        Card(
-          margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: <Widget>[
-                if (starting)
-                  const SizedBox.square(
-                    dimension: 12,
-                    child: CircularProgressIndicator(strokeWidth: 2),
-                  )
-                else
-                  Icon(
-                    Icons.circle,
-                    size: 12,
-                    color: online
-                        ? Colors.green
-                        : startError.isEmpty
-                        ? Colors.grey
-                        : Theme.of(context).colorScheme.error,
-                  ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text(
-                    online
-                        ? appStrings.androidReady
-                        : starting
-                        ? startupPhase.isEmpty
-                              ? appStrings.startingAndroid2
-                              : startupPhase
-                        : startError.isEmpty
-                        ? appStrings.androidStopped
-                        : startError,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (online) ...<Widget>[
-                  OutlinedButton.icon(
-                    onPressed: controller.isRunningDeviceAction
-                        ? null
-                        : controller.screenshotAndroidRuntime,
-                    icon: Icon(Icons.refresh_rounded),
-                    label: Text(appStrings.refresh),
-                  ),
-                  const SizedBox(width: 8),
-                  TextButton(
-                    onPressed: controller.isRunningDeviceAction
-                        ? null
-                        : controller.stopAndroidRuntime,
-                    child: Text(appStrings.stop),
-                  ),
-                ] else if (starting)
-                  TextButton(
-                    onPressed: controller.isRunningDeviceAction
-                        ? null
-                        : controller.stopAndroidRuntime,
-                    child: Text(appStrings.cancel),
-                  )
-                else
-                  FilledButton.icon(
-                    onPressed: controller.isRunningDeviceAction
-                        ? null
-                        : controller.startAndroidRuntime,
-                    icon: Icon(Icons.play_arrow_rounded),
-                    label: Text(appStrings.startAndroid),
-                  ),
-              ],
+        _DeviceBar(
+          controller: controller,
+          defaultLabel: appStrings.deviceBarDefaultPhone,
+          includes: _isPhoneDevice,
+          leadingRows: <Widget>[emulatorRow],
+          extraCount: (online: online ? 1 : 0, total: 1),
+          onSelectTarget: (target) {
+            for (final d in controller.computerDevices) {
+              if (d.target == target) {
+                setState(() => _androidPick = d.deviceId);
+              }
+            }
+            unawaited(controller.selectDefaultComputerTarget(target));
+          },
+          viewedDeviceId: phone?.deviceId,
+          onViewDevice: (device) =>
+              setState(() => _androidPick = device.deviceId),
+          addActions: <Widget>[
+            TextButton.icon(
+              onPressed: () => _showAddPhone(context),
+              icon: const Icon(Icons.add_rounded, size: 18),
+              label: Text(appStrings.deviceBarAddPhone),
             ),
-          ),
+          ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
+        Expanded(child: body),
+      ],
+    );
+  }
+
+  /// The managed Android emulator: open an app, watch and touch its screen.
+  Widget _buildEmulator(
+    BuildContext context, {
+    required bool online,
+    required bool starting,
+    required String startupPhase,
+    required String startError,
+  }) {
+    final controller = widget.controller;
+    final busy = controller.isRunningDeviceAction;
+    final ready = online && !busy;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
         Row(
           children: <Widget>[
             Expanded(
               child: TextField(
                 controller: _androidAppController,
-                enabled: online && !controller.isRunningDeviceAction,
+                enabled: ready,
                 decoration: InputDecoration(
                   labelText: appStrings.packageName,
                   hintText: _androidDefaultLaunchPackage,
@@ -567,10 +702,13 @@ class _DevicesPanelState extends State<DevicesPanel> {
             ),
             const SizedBox(width: 8),
             FilledButton(
-              onPressed: online && !controller.isRunningDeviceAction
-                  ? _openAndroidApp
-                  : null,
+              onPressed: ready ? _openAndroidApp : null,
               child: Text(appStrings.open),
+            ),
+            IconButton(
+              tooltip: appStrings.refresh,
+              onPressed: ready ? controller.screenshotAndroidRuntime : null,
+              icon: const Icon(Icons.refresh_rounded),
             ),
           ],
         ),
@@ -603,16 +741,21 @@ class _DevicesPanelState extends State<DevicesPanel> {
                     message: startError.isEmpty
                         ? appStrings.startTheManagedAndroidEnvironmentWhenYou
                         : startError,
+                    action: FilledButton.icon(
+                      onPressed: busy ? null : controller.startAndroidRuntime,
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(appStrings.startAndroid),
+                    ),
                   )
                 : _AndroidSurface(
                     controller: controller,
-                    screenshotPath: screenshotPath,
+                    screenshotPath: controller.androidScreenshotPath,
                   ),
           ),
         ),
         const SizedBox(height: 8),
         _AndroidKeyBar(
-          enabled: online && !controller.isRunningDeviceAction,
+          enabled: ready,
           onKey: controller.pressAndroidKeyRuntime,
         ),
       ],
@@ -790,9 +933,10 @@ class _AndroidKeyBar extends StatelessWidget {
   final bool enabled;
   final Future<void> Function(String key) onKey;
 
-  static final List<({String key, IconData icon, String label})> _keys =
+  // A getter, so the labels follow a language change.
+  static List<({String key, IconData icon, String label})> get _keys =>
       <({String key, IconData icon, String label})>[
-        (key: 'back', icon: Icons.arrow_back_rounded, label: 'Back'),
+        (key: 'back', icon: Icons.arrow_back_rounded, label: appStrings.back),
         (key: 'home', icon: Icons.circle_outlined, label: appStrings.home),
         (
           key: 'app_switch',
@@ -836,7 +980,7 @@ class _DeviceSurfaceSwitch extends StatelessWidget {
             child: _DeviceSurfacePill(
               selected: value == _DeviceTab.computer,
               icon: Icons.computer_rounded,
-              label: 'Computer',
+              label: appStrings.devicesTabComputer,
               onTap: () => onChanged(_DeviceTab.computer),
             ),
           ),
@@ -1072,7 +1216,7 @@ class _ComputerToolbar extends StatelessWidget {
                 _DeviceSurfacePill(
                   selected: provider == 'cloud',
                   icon: Icons.cloud_rounded,
-                  label: 'Cloud',
+                  label: appStrings.devicesCloud,
                   onTap: busy ? null : () => onProviderChanged('cloud'),
                 ),
                 Tooltip(
@@ -1124,7 +1268,9 @@ class _ComputerToolbar extends StatelessWidget {
           FilledButton.icon(
             onPressed: busy ? null : onStart,
             icon: Icon(Icons.play_arrow_rounded, size: 18),
-            label: Text(state == 'sleeping' ? 'Wake' : 'Start'),
+            label: Text(
+              state == 'sleeping' ? appStrings.devicesWake : appStrings.start,
+            ),
           ),
         if (onStop != null)
           IconButton(
@@ -1237,7 +1383,9 @@ _computerStatusPresentation(
         );
       }
       return (
-        title: local ? 'This device is ready' : appStrings.yourComputerIsReady,
+        title: local
+            ? appStrings.devicesThisDeviceReady
+            : appStrings.yourComputerIsReady,
         subtitle: local
             ? appStrings.neoagentCanUseTheAccessYouAllow
             : appStrings.everythingIsAvailableFromTheDesktop,
@@ -1279,7 +1427,9 @@ _computerStatusPresentation(
       );
     default:
       return (
-        title: local ? 'This device is paused' : appStrings.yourComputerIsOff,
+        title: local
+            ? appStrings.devicesThisDevicePaused
+            : appStrings.yourComputerIsOff,
         subtitle: local
             ? appStrings.startWhenYouWantNeoagentToHelp
             : appStrings.yourAppsAndFilesRemainSaved,
@@ -1294,8 +1444,9 @@ class _LocalComputerPermissionPanel extends StatelessWidget {
 
   final NeoAgentController controller;
 
-  static final Map<String, ({IconData icon, String label, String detail})>
-  _definitions = <String, ({IconData icon, String label, String detail})>{
+  // A getter, so the labels follow a language change.
+  static Map<String, ({IconData icon, String label, String detail})>
+  get _definitions => <String, ({IconData icon, String label, String detail})>{
     'screen': (
       icon: Icons.visibility_rounded,
       label: appStrings.screen,
@@ -1818,7 +1969,7 @@ class _DesktopFirstRunCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'This computer is connected to your agent',
+                  appStrings.devicesFirstRunTitle,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                   ),
@@ -1826,7 +1977,7 @@ class _DesktopFirstRunCard extends StatelessWidget {
               ),
               IconButton(
                 icon: const Icon(Icons.close, size: 16),
-                tooltip: 'Dismiss',
+                tooltip: appStrings.dismiss,
                 visualDensity: VisualDensity.compact,
                 onPressed: controller.dismissDesktopFirstRunCard,
               ),
@@ -1834,7 +1985,7 @@ class _DesktopFirstRunCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Your agent can run commands, read files, and control apps here when you ask — subject to the permissions you grant. You can pause agent control anytime from the menu bar tray or the device list below.',
+            appStrings.devicesFirstRunDetail,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurfaceVariant,
             ),
@@ -1847,11 +1998,11 @@ class _DesktopFirstRunCard extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: onReviewPermissions,
                 icon: const Icon(Icons.shield_outlined, size: 15),
-                label: const Text('Review permissions'),
+                label: Text(appStrings.devicesReviewPermissions),
               ),
               TextButton(
                 onPressed: controller.dismissDesktopFirstRunCard,
-                child: const Text('Got it'),
+                child: Text(appStrings.devicesGotIt),
               ),
             ],
           ),
@@ -1883,518 +2034,4 @@ Future<void> _openDaytona(
     test: controller.testDaytona,
     connect: controller.connectDaytona,
   );
-}
-
-class _ConnectedDevicesCard extends StatefulWidget {
-  const _ConnectedDevicesCard({required this.controller});
-
-  final NeoAgentController controller;
-
-  @override
-  State<_ConnectedDevicesCard> createState() => _ConnectedDevicesCardState();
-}
-
-class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
-  bool _expanded = false;
-
-  NeoAgentController get controller => widget.controller;
-
-  IconData _deviceIcon(ComputerDeviceEntry device) {
-    if (!device.hasScreen) return Icons.terminal_rounded;
-    final p = device.platform.toLowerCase();
-    if (_isPhonePlatform(p)) return Icons.smartphone_rounded;
-    if (p.contains('darwin') || p.contains('mac')) {
-      return Icons.laptop_mac_outlined;
-    }
-    if (p.contains('win')) {
-      return Icons.desktop_windows_outlined;
-    }
-    return Icons.computer_outlined;
-  }
-
-  Future<void> _promptRename(
-    BuildContext context,
-    ComputerDeviceEntry device,
-  ) async {
-    final textController = TextEditingController(text: device.label);
-    final next = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Rename computer'),
-        content: TextField(
-          controller: textController,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Computer name'),
-          onSubmitted: (v) => Navigator.of(ctx).pop(v),
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(textController.text),
-            child: const Text('Save'),
-          ),
-        ],
-      ),
-    );
-    textController.dispose();
-    if (next != null && next.trim().isNotEmpty && next.trim() != device.label) {
-      await controller.renameComputerDevice(device.deviceId, next.trim());
-    }
-  }
-
-  Future<void> _confirmRevoke(
-    BuildContext context,
-    ComputerDeviceEntry device,
-  ) async {
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text('Remove ${device.label}?'),
-        content: Text(
-          device.hasScreen
-              ? 'This disconnects the computer and revokes access until Companion Mode is re-enabled on that device.'
-              : 'This disconnects the computer and stops neoagent there. To add it again, use Add a computer for a new code.',
-        ),
-        actions: <Widget>[
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Remove'),
-          ),
-        ],
-      ),
-    );
-    if (confirmed == true) {
-      await controller.revokeComputerDevice(device.deviceId);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final devices = controller.computerDevices;
-    final defaultTarget = controller.computerDefaultTarget.toLowerCase();
-    final localId = controller.localComputerDeviceId;
-
-    ComputerDeviceEntry? activeDevice;
-    for (final d in devices) {
-      if (defaultTarget == d.target.toLowerCase() ||
-          (defaultTarget == 'local' &&
-              d.deviceId == controller.computerSelectedDeviceId)) {
-        activeDevice = d;
-        break;
-      }
-    }
-    final daytona = controller.daytonaSandbox;
-    final onDaytona = defaultTarget == DaytonaSandbox.target;
-    final activeLabel = defaultTarget == 'cloud'
-        ? 'Cloud'
-        : onDaytona
-        ? appStrings.daytonaSandbox
-        : (activeDevice?.label ??
-              (defaultTarget.isEmpty ? 'Cloud' : defaultTarget));
-    final activeDotColor = defaultTarget == 'cloud' || onDaytona
-        ? _success
-        : activeDevice == null || !activeDevice.online
-        ? theme.colorScheme.outline
-        : (activeDevice.paused ? _warning : _success);
-    // A connected sandbox counts as online: it starts on the next command.
-    final sandboxCount = daytona.connected ? 1 : 0;
-    final onlineCount =
-        devices.where((d) => d.online && !d.paused).length +
-        (daytona.connected && daytona.state != 'error' ? 1 : 0);
-
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          InkWell(
-            onTap: () => setState(() => _expanded = !_expanded),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              child: Row(
-                children: <Widget>[
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: activeDotColor,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        children: <InlineSpan>[
-                          TextSpan(
-                            text: 'Default computer: ',
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.onSurfaceVariant,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          TextSpan(
-                            text: activeLabel,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              color: theme.colorScheme.onSurface,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                        ],
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 7,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      '$onlineCount/${devices.length + sandboxCount}',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  AnimatedRotation(
-                    turns: _expanded ? 0.5 : 0.0,
-                    duration: const Duration(milliseconds: 160),
-                    child: Icon(
-                      Icons.expand_more_rounded,
-                      size: 18,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          if (_expanded) ...<Widget>[
-            const Divider(height: 1),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    children: <Widget>[
-                      ChoiceChip(
-                        label: const Text('Cloud'),
-                        selected: defaultTarget == 'cloud',
-                        onSelected: controller.isRunningDeviceAction
-                            ? null
-                            : (_) =>
-                                  controller.selectDefaultComputerTarget('cloud'),
-                      ),
-                      if (daytona.connected)
-                        ChoiceChip(
-                          label: const Text('Daytona'),
-                          selected: onDaytona,
-                          onSelected: controller.isRunningDeviceAction
-                              ? null
-                              : (_) => controller.selectDefaultComputerTarget(
-                                  DaytonaSandbox.target,
-                                ),
-                        ),
-                      for (final d in devices)
-                        ChoiceChip(
-                          label: ConstrainedBox(
-                            constraints: const BoxConstraints(maxWidth: 160),
-                            child: Text(
-                              d.label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                          selected:
-                              defaultTarget == d.target.toLowerCase() ||
-                              (defaultTarget == 'local' &&
-                                  d.deviceId ==
-                                      controller.computerSelectedDeviceId),
-                          onSelected: controller.isRunningDeviceAction
-                              ? null
-                              : (_) => controller.selectDefaultComputerTarget(
-                                    d.target,
-                                  ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  const Divider(height: 1),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxHeight: 220),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          if (daytona.connected)
-                            DaytonaSandboxRow(
-                              sandbox: daytona,
-                              busy: controller.isDaytonaBusy,
-                              readyColor: _success,
-                              pendingColor: _warning,
-                              onStop: controller.stopDaytona,
-                              onEdit: () => _openDaytona(context, controller),
-                              onRemove: (deleteSandbox) =>
-                                  controller.disconnectDaytona(
-                                    deleteSandbox: deleteSandbox,
-                                  ),
-                            ),
-                          for (final d in devices) ...<Widget>[
-                            Builder(
-                              builder: (context) {
-                                final busy = controller.isComputerDeviceBusy(
-                                  d.deviceId,
-                                );
-                                return Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 4,
-                                  ),
-                                  child: Row(
-                                    children: <Widget>[
-                                      Container(
-                                        width: 8,
-                                        height: 8,
-                                        decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: !d.online
-                                              ? theme.colorScheme.outline
-                                              : (d.paused
-                                                    ? _warning
-                                                    : _success),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Icon(
-                                        _deviceIcon(d),
-                                        size: 18,
-                                        color: theme
-                                            .colorScheme
-                                            .onSurfaceVariant,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: <Widget>[
-                                            Wrap(
-                                              spacing: 6,
-                                              crossAxisAlignment:
-                                                  WrapCrossAlignment.center,
-                                              children: <Widget>[
-                                                Text(
-                                                  d.label,
-                                                  maxLines: 1,
-                                                  overflow:
-                                                      TextOverflow.ellipsis,
-                                                  style: theme
-                                                      .textTheme
-                                                      .bodyMedium
-                                                      ?.copyWith(
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                ),
-                                                if (localId.isNotEmpty &&
-                                                    d.deviceId == localId)
-                                                  Container(
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 1,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: _info.withValues(
-                                                        alpha: 0.14,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            999,
-                                                          ),
-                                                    ),
-                                                    child: Text(
-                                                      'This device',
-                                                      style: TextStyle(
-                                                        color: _info,
-                                                        fontSize: 10.5,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                if (d.isAgentControlling)
-                                                  Container(
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 1,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: _warning
-                                                          .withValues(
-                                                            alpha: 0.16,
-                                                          ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            999,
-                                                          ),
-                                                    ),
-                                                    child: Text(
-                                                      'Agent active',
-                                                      style: TextStyle(
-                                                        color: _warning,
-                                                        fontSize: 10.5,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                if (!d.hasScreen)
-                                                  Container(
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 6,
-                                                          vertical: 1,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: theme
-                                                          .colorScheme
-                                                          .surfaceContainerHighest,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            999,
-                                                          ),
-                                                    ),
-                                                    child: Text(
-                                                      'Commands & files',
-                                                      style: TextStyle(
-                                                        color: theme
-                                                            .colorScheme
-                                                            .onSurfaceVariant,
-                                                        fontSize: 10.5,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
-                                                    ),
-                                                  ),
-                                              ],
-                                            ),
-                                            Text(
-                                              !d.online
-                                                  ? (d
-                                                            .lastSeenRelative
-                                                            .isNotEmpty
-                                                        ? 'Offline · last seen ${d.lastSeenRelative}'
-                                                        : 'Offline')
-                                                  : (d.paused
-                                                        ? 'Paused'
-                                                        : 'Online'),
-                                              style: theme.textTheme.bodySmall
-                                                  ?.copyWith(
-                                                    color: theme
-                                                        .colorScheme
-                                                        .onSurfaceVariant,
-                                                  ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      if (d.online)
-                                        TextButton(
-                                          onPressed: busy
-                                              ? null
-                                              : () => controller
-                                                    .pauseComputerDevice(
-                                                      d.deviceId,
-                                                      !d.paused,
-                                                    ),
-                                          child: Text(
-                                            d.paused ? 'Resume' : 'Pause',
-                                          ),
-                                        ),
-                                      IconButton(
-                                        icon: const Icon(
-                                          Icons.edit_outlined,
-                                          size: 17,
-                                        ),
-                                        tooltip: 'Rename',
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: busy
-                                            ? null
-                                            : () => _promptRename(context, d),
-                                      ),
-                                      IconButton(
-                                        icon: const Icon(
-                                          Icons.delete_outline,
-                                          size: 17,
-                                        ),
-                                        tooltip: 'Remove',
-                                        visualDensity: VisualDensity.compact,
-                                        onPressed: busy
-                                            ? null
-                                            : () => _confirmRevoke(context, d),
-                                      ),
-                                    ],
-                                  ),
-                                );
-                              },
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 4,
-                    children: <Widget>[
-                      TextButton.icon(
-                        onPressed: () => _openAddComputer(context, controller),
-                        icon: const Icon(Icons.add_rounded, size: 18),
-                        label: const Text('Add a computer'),
-                      ),
-                      if (daytona.available && !daytona.connected)
-                        TextButton.icon(
-                          onPressed: () => _openDaytona(context, controller),
-                          icon: const Icon(Icons.cloud_queue_rounded, size: 18),
-                          label: Text(appStrings.daytonaConnectTitle),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 }

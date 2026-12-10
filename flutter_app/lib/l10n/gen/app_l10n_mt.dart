@@ -9919,7 +9919,7 @@ class AppL10nMt extends AppL10n {
   String get settingsPagePermissions => 'Permessi';
 
   @override
-  String get settingsPageComputer => 'Kompjuter u web';
+  String get settingsPageComputer => 'Kompjuters / Telefowns';
 
   @override
   String get settingsPageBehavior => 'Imġieba';
@@ -9952,7 +9952,7 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Il-kompjuter li jaħdmu fuqu l-aġenti tiegħek u s-siti li jistgħu jaqraw kif inti.';
+      'Il-kompjuters u t-telefowns li jaħdmu fuqhom l-aġenti tiegħek, u s-siti li jistgħu jaqraw f\'ismek.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14502,4 +14502,107 @@ class AppL10nMt extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta\' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Kompjuter awtomatiku';
+
+  @override
+  String get deviceBarDefaultPhone => 'Telefown awtomatiku';
+
+  @override
+  String get deviceBarDefaultDevice => 'Apparat awtomatiku';
+
+  @override
+  String get deviceBarName => 'Isem l-apparat';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Tneħħi $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Dan jiskonnettja t-telefown. Biex terġa\' żżidu, ixgħel \"$arg1\" fl-app NeoAgent fuq dak it-telefown.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Żid telefown';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Iftaħ l-app NeoAgent fuq it-telefown Android tiegħek u idħol f\'dan is-server. Imbagħad mur f\'Settings › $arg1 u ixgħel \"$arg2\".';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Emulatur tal-Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 huwa l-apparat awtomatiku';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'L-iskrin tiegħu jinsab fit-tab Android. Agħżel kompjuter hawn fuq biex minflok tagħmlu l-awtomatiku.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Kompjuter';
+
+  @override
+  String get devicesAddComputer => 'Żid kompjuter';
+
+  @override
+  String get devicesThisDeviceReady => 'Dan l-apparat lest';
+
+  @override
+  String get devicesThisDevicePaused => 'Dan l-apparat huwa mwaqqaf';
+
+  @override
+  String get devicesWakeComputer => 'Qajjem il-kompjuter';
+
+  @override
+  String get devicesWake => 'Qajjem';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · l-aħħar darba $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Aġent attiv';
+
+  @override
+  String get devicesCommandsAndFiles => 'Kmandi u fajls';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Dan jiskonnettja l-kompjuter u jneħħilu l-aċċess sakemm jerġa\' jiġi kkonnettjat mill-app NeoAgent fuq dak l-apparat.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Dan jiskonnettja l-kompjuter u jwaqqaf neoagent fuqu. Biex terġa\' żżidu, uża \"$arg1\" għal kodiċi ġdid.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Dan il-kompjuter huwa kkonnettjat mal-aġent tiegħek';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'L-aġent tiegħek jista\' jħaddem kmandi, jaqra fajls u jikkontrolla apps hawn meta titolbu, fil-limiti tal-permessi li tagħti. Tista\' twaqqaf il-kontroll tal-aġent f\'kull ħin mill-bar tal-menu jew mil-lista tal-apparati hawn taħt.';
+
+  @override
+  String get devicesReviewPermissions => 'Irrevedi l-permessi';
+
+  @override
+  String get devicesGotIt => 'Fhimt';
 }

@@ -9980,7 +9980,7 @@ class AppL10nEl extends AppL10n {
   String get settingsPagePermissions => 'Άδειες';
 
   @override
-  String get settingsPageComputer => 'Υπολογιστής & web';
+  String get settingsPageComputer => 'Υπολογιστές / Τηλέφωνα';
 
   @override
   String get settingsPageBehavior => 'Συμπεριφορά';
@@ -10013,7 +10013,7 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Ο υπολογιστής στον οποίο εργάζονται οι πράκτορες σας και οι ιστότοποι που μπορούν να διαβάσουν ως εσάς.';
+      'Οι υπολογιστές και τα τηλέφωνα στα οποία εργάζονται οι πράκτορές σας και οι ιστότοποι που μπορούν να διαβάζουν ως εσείς.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14551,4 +14551,107 @@ class AppL10nEl extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Αν ο διακόπτης είναι γκρι, ανοίξτε τις πληροφορίες εφαρμογής του NeoAgent, πατήστε ⋮ και επιλέξτε Να επιτρέπονται οι περιορισμένες ρυθμίσεις.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Προεπιλεγμένος υπολογιστής';
+
+  @override
+  String get deviceBarDefaultPhone => 'Προεπιλεγμένο τηλέφωνο';
+
+  @override
+  String get deviceBarDefaultDevice => 'Προεπιλεγμένη συσκευή';
+
+  @override
+  String get deviceBarName => 'Όνομα συσκευής';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Κατάργηση του $arg1;';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Αυτό αποσυνδέει το τηλέφωνο. Για να το προσθέσετε ξανά, ενεργοποιήστε το «$arg1» στην εφαρμογή NeoAgent σε εκείνο το τηλέφωνο.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Προσθήκη τηλεφώνου';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Ανοίξτε την εφαρμογή NeoAgent στο τηλέφωνό σας Android και συνδεθείτε σε αυτόν τον διακομιστή. Στη συνέχεια μεταβείτε στις Ρυθμίσεις › $arg1 και ενεργοποιήστε το «$arg2».';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Εξομοιωτής Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return 'Το $arg1 είναι η προεπιλεγμένη συσκευή';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Η οθόνη του βρίσκεται στην καρτέλα Android. Επιλέξτε έναν υπολογιστή παραπάνω για να γίνει αυτός η προεπιλογή.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Υπολογιστής';
+
+  @override
+  String get devicesAddComputer => 'Προσθήκη υπολογιστή';
+
+  @override
+  String get devicesThisDeviceReady => 'Αυτή η συσκευή είναι έτοιμη';
+
+  @override
+  String get devicesThisDevicePaused => 'Αυτή η συσκευή είναι σε παύση';
+
+  @override
+  String get devicesWakeComputer => 'Αφύπνιση υπολογιστή';
+
+  @override
+  String get devicesWake => 'Αφύπνιση';
+
+  @override
+  String get devicesStatusOnline => 'Σε σύνδεση';
+
+  @override
+  String get devicesStatusOffline => 'Εκτός σύνδεσης';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Εκτός σύνδεσης · τελευταία φορά $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Ο πράκτορας ενεργεί';
+
+  @override
+  String get devicesCommandsAndFiles => 'Εντολές και αρχεία';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Αυτό αποσυνδέει τον υπολογιστή και ανακαλεί την πρόσβασή του μέχρι να συνδεθεί ξανά από την εφαρμογή NeoAgent σε εκείνη τη συσκευή.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Αυτό αποσυνδέει τον υπολογιστή και σταματά το neoagent εκεί. Για να τον προσθέσετε ξανά, χρησιμοποιήστε το «$arg1» για νέο κωδικό.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Αυτός ο υπολογιστής είναι συνδεδεμένος με τον πράκτορά σας';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Ο πράκτοράς σας μπορεί να εκτελεί εντολές, να διαβάζει αρχεία και να χειρίζεται εφαρμογές εδώ όταν το ζητάτε, εντός των αδειών που δίνετε. Μπορείτε να θέσετε σε παύση τον έλεγχο του πράκτορα ανά πάσα στιγμή από τη γραμμή μενού ή τη λίστα συσκευών παρακάτω.';
+
+  @override
+  String get devicesReviewPermissions => 'Έλεγχος αδειών';
+
+  @override
+  String get devicesGotIt => 'Εντάξει';
 }

@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Connexion et sécurité",
   "settingsPageUsage": "Utilisation",
   "settingsPagePermissions": "Autorisations",
-  "settingsPageComputer": "Informatique et Internet",
+  "settingsPageComputer": "Ordinateurs / Téléphones",
   "settingsPageBehavior": "Comportement",
   "settingsPageSystem": "Système",
   "settingsPagePlatforms": "Plateformes",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Vos limites et vos dépenses symboliques, le tout au même endroit.",
   "settingsPageAgentsDescription": "Créez des agents et choisissez celui qui répond par défaut.",
   "settingsPagePermissionsDescription": "Ce que vos agents peuvent faire sans vous le demander au préalable.",
-  "settingsPageComputerDescription": "L'ordinateur sur lequel vos agents travaillent et les sites qu'ils peuvent lire en même temps que vous.",
+  "settingsPageComputerDescription": "Les ordinateurs et téléphones sur lesquels vos agents travaillent, et les sites qu'ils peuvent lire en votre nom.",
   "settingsPageModelsDescription": "Quels modèles cet agent utilise-t-il et quelles clés API les financent.",
   "settingsPageBehaviorDescription": "Comment cet agent parle et comment il lit une discussion de groupe.",
   "settingsPageVoiceDescription": "Appels en direct, dictée et réponses vocales pour cet agent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Envoyer le texte",
-  "phoneControlRestrictedHint": "Si l'interrupteur est grisé, ouvrez les infos de l'appli NeoAgent, touchez ⋮ et choisissez Autoriser les paramètres restreints."
+  "phoneControlRestrictedHint": "Si l'interrupteur est grisé, ouvrez les infos de l'appli NeoAgent, touchez ⋮ et choisissez Autoriser les paramètres restreints.",
+  "deviceBarDefaultComputer": "Ordinateur par défaut",
+  "deviceBarDefaultPhone": "Téléphone par défaut",
+  "deviceBarDefaultDevice": "Appareil par défaut",
+  "deviceBarName": "Nom de l'appareil",
+  "deviceBarRemoveTitle": "Supprimer {arg1} ?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Cela déconnecte le téléphone. Pour l'ajouter à nouveau, activez « {arg1} » dans l'app NeoAgent de ce téléphone.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Ajouter un téléphone",
+  "deviceBarAddPhoneDetail": "Ouvrez l'app NeoAgent sur votre téléphone Android et connectez-vous à ce serveur. Allez ensuite dans Réglages › {arg1} et activez « {arg2} ».",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Émulateur Android",
+  "deviceBarDefaultIsPhone": "{arg1} est l'appareil par défaut",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Son écran se trouve dans l'onglet Android. Choisissez un ordinateur ci-dessus pour en faire l'appareil par défaut.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Ordinateur",
+  "devicesAddComputer": "Ajouter un ordinateur",
+  "devicesThisDeviceReady": "Cet appareil est prêt",
+  "devicesThisDevicePaused": "Cet appareil est en pause",
+  "devicesWakeComputer": "Réveiller l'ordinateur",
+  "devicesWake": "Réveiller",
+  "devicesStatusOnline": "En ligne",
+  "devicesStatusOffline": "Hors ligne",
+  "devicesStatusOfflineSince": "Hors ligne · vu {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent actif",
+  "devicesCommandsAndFiles": "Commandes et fichiers",
+  "devicesRemoveCompanionDetail": "Cela déconnecte l'ordinateur et révoque son accès jusqu'à ce qu'il soit reconnecté depuis l'app NeoAgent sur cet appareil.",
+  "devicesRemoveCliDetail": "Cela déconnecte l'ordinateur et y arrête neoagent. Pour l'ajouter à nouveau, utilisez « {arg1} » pour obtenir un nouveau code.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Cet ordinateur est connecté à votre agent",
+  "devicesFirstRunDetail": "Votre agent peut exécuter des commandes, lire des fichiers et piloter des apps ici à votre demande, dans la limite des autorisations que vous accordez. Vous pouvez suspendre le contrôle de l'agent à tout moment depuis la barre des menus ou la liste des appareils ci-dessous.",
+  "devicesReviewPermissions": "Vérifier les autorisations",
+  "devicesGotIt": "Compris"
 }

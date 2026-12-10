@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Вход и сигурност",
   "settingsPageUsage": "Използване",
   "settingsPagePermissions": "Разрешения",
-  "settingsPageComputer": "Компютър и мрежа",
+  "settingsPageComputer": "Компютри / Телефони",
   "settingsPageBehavior": "Поведение",
   "settingsPageSystem": "система",
   "settingsPagePlatforms": "Платформи",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Вашите лимити и символични разходи, всичко на едно място.",
   "settingsPageAgentsDescription": "Създайте агенти и изберете кой отговаря по подразбиране.",
   "settingsPagePermissionsDescription": "Какво могат да направят вашите агенти, без първо да ви попитат.",
-  "settingsPageComputerDescription": "Компютърът, на който работят вашите агенти, и сайтовете, които могат да четат като вас.",
+  "settingsPageComputerDescription": "Компютрите и телефоните, на които работят вашите агенти, и сайтовете, които могат да четат като вас.",
   "settingsPageModelsDescription": "Кои модели използва този агент и API ключовете, които плащат за тях.",
   "settingsPageBehaviorDescription": "Как говори този агент и как разчита групов чат.",
   "settingsPageVoiceDescription": "Обаждания на живо, диктовки и устни отговори за този агент.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Изпрати текст",
-  "phoneControlRestrictedHint": "Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки."
+  "phoneControlRestrictedHint": "Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки.",
+  "deviceBarDefaultComputer": "Компютър по подразбиране",
+  "deviceBarDefaultPhone": "Телефон по подразбиране",
+  "deviceBarDefaultDevice": "Устройство по подразбиране",
+  "deviceBarName": "Име на устройството",
+  "deviceBarRemoveTitle": "Да се премахне ли {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Това прекъсва връзката с телефона. За да го добавите отново, включете „{arg1}“ в приложението NeoAgent на този телефон.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Добавяне на телефон",
+  "deviceBarAddPhoneDetail": "Отворете приложението NeoAgent на своя телефон с Android и влезте в този сървър. След това отидете в Настройки › {arg1} и включете „{arg2}“.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Емулатор на Android",
+  "deviceBarDefaultIsPhone": "{arg1} е устройството по подразбиране",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Екранът му е в раздела Android. Изберете компютър по-горе, за да стане той устройството по подразбиране.",
+  "devicesCloud": "Облак",
+  "devicesTabComputer": "Компютър",
+  "devicesAddComputer": "Добавяне на компютър",
+  "devicesThisDeviceReady": "Това устройство е готово",
+  "devicesThisDevicePaused": "Това устройство е на пауза",
+  "devicesWakeComputer": "Събуди компютъра",
+  "devicesWake": "Събуди",
+  "devicesStatusOnline": "Онлайн",
+  "devicesStatusOffline": "Офлайн",
+  "devicesStatusOfflineSince": "Офлайн · последно видян {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Агентът работи",
+  "devicesCommandsAndFiles": "Команди и файлове",
+  "devicesRemoveCompanionDetail": "Това прекъсва връзката с компютъра и отнема достъпа му, докато не бъде свързан отново от приложението NeoAgent на това устройство.",
+  "devicesRemoveCliDetail": "Това прекъсва връзката с компютъра и спира neoagent там. За да го добавите отново, използвайте „{arg1}“ за нов код.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Този компютър е свързан с вашия агент",
+  "devicesFirstRunDetail": "Вашият агент може да изпълнява команди, да чете файлове и да управлява приложения тук, когато поискате, в рамките на разрешенията, които давате. Можете да поставите управлението от агента на пауза по всяко време от иконата в лентата с менюта или от списъка с устройства по-долу.",
+  "devicesReviewPermissions": "Преглед на разрешенията",
+  "devicesGotIt": "Разбрах"
 }

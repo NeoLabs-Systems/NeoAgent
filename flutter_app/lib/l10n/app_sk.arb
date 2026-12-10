@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Prihlásenie a zabezpečenie",
   "settingsPageUsage": "Použitie",
   "settingsPagePermissions": "Povolenia",
-  "settingsPageComputer": "Počítač a web",
+  "settingsPageComputer": "Počítače / Telefóny",
   "settingsPageBehavior": "Správanie",
   "settingsPageSystem": "Systém",
   "settingsPagePlatforms": "Platformy",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Vaše limity a tokeny na jednom mieste.",
   "settingsPageAgentsDescription": "Vytvorte agentov a vyberte, ktorý z nich predvolene odpovie.",
   "settingsPagePermissionsDescription": "Čo môžu vaši agenti robiť bez toho, aby sa vás najprv opýtali.",
-  "settingsPageComputerDescription": "Počítač, na ktorom vaši agenti pracujú, a stránky, ktoré môžu čítať ako vy.",
+  "settingsPageComputerDescription": "Počítače a telefóny, na ktorých vaši agenti pracujú, a stránky, ktoré môžu čítať ako vy.",
   "settingsPageModelsDescription": "Ktoré modely tento agent používa, a kľúče API, ktoré za ne platia.",
   "settingsPageBehaviorDescription": "Ako tento agent hovorí a ako číta skupinový chat.",
   "settingsPageVoiceDescription": "Živé hovory, diktovanie a hovorené odpovede pre tohto agenta.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Odoslať text",
-  "phoneControlRestrictedHint": "Ak je prepínač sivý, otvorte Informácie o aplikácii NeoAgent, klepnite na ⋮ a vyberte Povoliť obmedzené nastavenia."
+  "phoneControlRestrictedHint": "Ak je prepínač sivý, otvorte Informácie o aplikácii NeoAgent, klepnite na ⋮ a vyberte Povoliť obmedzené nastavenia.",
+  "deviceBarDefaultComputer": "Predvolený počítač",
+  "deviceBarDefaultPhone": "Predvolený telefón",
+  "deviceBarDefaultDevice": "Predvolené zariadenie",
+  "deviceBarName": "Názov zariadenia",
+  "deviceBarRemoveTitle": "Odstrániť {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Telefón sa tým odpojí. Ak ho chcete znova pridať, zapnite v aplikácii NeoAgent na tom telefóne „{arg1}“.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Pridať telefón",
+  "deviceBarAddPhoneDetail": "Otvorte aplikáciu NeoAgent na svojom telefóne s Androidom a prihláste sa na tento server. Potom prejdite do Nastavenia › {arg1} a zapnite „{arg2}“.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Emulátor Androidu",
+  "deviceBarDefaultIsPhone": "{arg1} je predvolené zariadenie",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Jeho obrazovka je na karte Android. Ak chcete namiesto neho predvolený počítač, vyberte ho vyššie.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Počítač",
+  "devicesAddComputer": "Pridať počítač",
+  "devicesThisDeviceReady": "Toto zariadenie je pripravené",
+  "devicesThisDevicePaused": "Toto zariadenie je pozastavené",
+  "devicesWakeComputer": "Zobudiť počítač",
+  "devicesWake": "Zobudiť",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · naposledy videný {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent pracuje",
+  "devicesCommandsAndFiles": "Príkazy a súbory",
+  "devicesRemoveCompanionDetail": "Počítač sa tým odpojí a jeho prístup sa zruší, kým ho znova nepripojíte z aplikácie NeoAgent na tom zariadení.",
+  "devicesRemoveCliDetail": "Počítač sa tým odpojí a neoagent sa na ňom zastaví. Ak ho chcete znova pridať, použite „{arg1}“ na nový kód.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Tento počítač je pripojený k vášmu agentovi",
+  "devicesFirstRunDetail": "Váš agent tu na požiadanie môže spúšťať príkazy, čítať súbory a ovládať aplikácie v rámci oprávnení, ktoré udelíte. Ovládanie agentom môžete kedykoľvek pozastaviť z ikony na paneli ponúk alebo zo zoznamu zariadení nižšie.",
+  "devicesReviewPermissions": "Skontrolovať oprávnenia",
+  "devicesGotIt": "Rozumiem"
 }

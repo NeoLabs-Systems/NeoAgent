@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Sisselogimine ja turvalisus",
   "settingsPageUsage": "Kasutamine",
   "settingsPagePermissions": "load",
-  "settingsPageComputer": "Arvuti ja veeb",
+  "settingsPageComputer": "Arvutid / Telefonid",
   "settingsPageBehavior": "Käitumine",
   "settingsPageSystem": "Süsteem",
   "settingsPagePlatforms": "Platvormid",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Teie limiidid ja märgikulu – kõik ühes kohas.",
   "settingsPageAgentsDescription": "Looge agendid ja valige, milline neist vaikimisi vastab.",
   "settingsPagePermissionsDescription": "Mida teie agendid võivad teilt küsimata teha.",
-  "settingsPageComputerDescription": "Arvuti, milles teie agendid töötavad, ja saidid, mida nad saavad lugeda teiena.",
+  "settingsPageComputerDescription": "Arvutid ja telefonid, milles teie agendid töötavad, ning saidid, mida nad saavad lugeda teiena.",
   "settingsPageModelsDescription": "Milliseid mudeleid see agent kasutab, ja API-võtmed, mis nende eest maksavad.",
   "settingsPageBehaviorDescription": "Kuidas see agent räägib ja grupivestlust loeb.",
   "settingsPageVoiceDescription": "Selle agendi reaalajas kõned, dikteerimine ja suulised vastused.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Saada tekst",
-  "phoneControlRestrictedHint": "Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded."
+  "phoneControlRestrictedHint": "Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded.",
+  "deviceBarDefaultComputer": "Vaikearvuti",
+  "deviceBarDefaultPhone": "Vaiketelefon",
+  "deviceBarDefaultDevice": "Vaikeseade",
+  "deviceBarName": "Seadme nimi",
+  "deviceBarRemoveTitle": "Kas eemaldada {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "See katkestab telefoni ühenduse. Uuesti lisamiseks lülitage selle telefoni NeoAgenti rakenduses sisse „{arg1}“.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Lisa telefon",
+  "deviceBarAddPhoneDetail": "Avage oma Android-telefonis NeoAgenti rakendus ja logige sellesse serverisse sisse. Seejärel avage Seaded › {arg1} ja lülitage sisse „{arg2}“.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Androidi emulaator",
+  "deviceBarDefaultIsPhone": "{arg1} on vaikeseade",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Selle ekraan on vahekaardil Android. Valige ülal arvuti, et teha see hoopis vaikeseadmeks.",
+  "devicesCloud": "Pilv",
+  "devicesTabComputer": "Arvuti",
+  "devicesAddComputer": "Lisa arvuti",
+  "devicesThisDeviceReady": "See seade on valmis",
+  "devicesThisDevicePaused": "See seade on peatatud",
+  "devicesWakeComputer": "Ärata arvuti",
+  "devicesWake": "Ärata",
+  "devicesStatusOnline": "Võrgus",
+  "devicesStatusOffline": "Võrguühenduseta",
+  "devicesStatusOfflineSince": "Võrguühenduseta · viimati nähtud {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent töötab",
+  "devicesCommandsAndFiles": "Käsud ja failid",
+  "devicesRemoveCompanionDetail": "See katkestab arvuti ühenduse ja tühistab selle juurdepääsu, kuni see ühendatakse uuesti selle seadme NeoAgenti rakendusest.",
+  "devicesRemoveCliDetail": "See katkestab arvuti ühenduse ja peatab seal neoagenti. Uuesti lisamiseks kasutage uue koodi saamiseks valikut „{arg1}“.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "See arvuti on teie agendiga ühendatud",
+  "devicesFirstRunDetail": "Teie agent saab siin teie palvel käske käivitada, faile lugeda ja rakendusi juhtida, teie antud lubade piires. Agendi juhtimise saate igal ajal peatada menüüriba ikoonist või allolevast seadmeloendist.",
+  "devicesReviewPermissions": "Vaata load üle",
+  "devicesGotIt": "Selge"
 }

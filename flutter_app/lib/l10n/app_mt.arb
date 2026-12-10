@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Id-dħul u s-sigurtà",
   "settingsPageUsage": "Użu",
   "settingsPagePermissions": "Permessi",
-  "settingsPageComputer": "Kompjuter u web",
+  "settingsPageComputer": "Kompjuters / Telefowns",
   "settingsPageBehavior": "Imġieba",
   "settingsPageSystem": "Sistema",
   "settingsPagePlatforms": "Pjattaformi",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Il-limiti u t-token tiegħek jonfqu, kollha f'post wieħed.",
   "settingsPageAgentsDescription": "Oħloq aġenti u agħżel liema wieħed iwieġeb awtomatikament.",
   "settingsPagePermissionsDescription": "X'jistgħu jagħmlu l-aġenti tiegħek mingħajr ma jistaqsuk l-ewwel.",
-  "settingsPageComputerDescription": "Il-kompjuter li jaħdmu fuqu l-aġenti tiegħek u s-siti li jistgħu jaqraw kif inti.",
+  "settingsPageComputerDescription": "Il-kompjuters u t-telefowns li jaħdmu fuqhom l-aġenti tiegħek, u s-siti li jistgħu jaqraw f'ismek.",
   "settingsPageModelsDescription": "Liema mudelli juża dan l-aġent, u ċ-ċwievet API li jħallsu għalihom.",
   "settingsPageBehaviorDescription": "Kif jitkellem dan l-aġent u kif jaqra chat tal-grupp.",
   "settingsPageVoiceDescription": "Sejħiet diretti, dettatura u tweġibiet mitkellma għal dan l-aġent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Ibgħat it-test",
-  "phoneControlRestrictedHint": "Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti."
+  "phoneControlRestrictedHint": "Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti.",
+  "deviceBarDefaultComputer": "Kompjuter awtomatiku",
+  "deviceBarDefaultPhone": "Telefown awtomatiku",
+  "deviceBarDefaultDevice": "Apparat awtomatiku",
+  "deviceBarName": "Isem l-apparat",
+  "deviceBarRemoveTitle": "Tneħħi {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Dan jiskonnettja t-telefown. Biex terġa' żżidu, ixgħel \"{arg1}\" fl-app NeoAgent fuq dak it-telefown.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Żid telefown",
+  "deviceBarAddPhoneDetail": "Iftaħ l-app NeoAgent fuq it-telefown Android tiegħek u idħol f'dan is-server. Imbagħad mur f'Settings › {arg1} u ixgħel \"{arg2}\".",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Emulatur tal-Android",
+  "deviceBarDefaultIsPhone": "{arg1} huwa l-apparat awtomatiku",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "L-iskrin tiegħu jinsab fit-tab Android. Agħżel kompjuter hawn fuq biex minflok tagħmlu l-awtomatiku.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Kompjuter",
+  "devicesAddComputer": "Żid kompjuter",
+  "devicesThisDeviceReady": "Dan l-apparat lest",
+  "devicesThisDevicePaused": "Dan l-apparat huwa mwaqqaf",
+  "devicesWakeComputer": "Qajjem il-kompjuter",
+  "devicesWake": "Qajjem",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · l-aħħar darba {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Aġent attiv",
+  "devicesCommandsAndFiles": "Kmandi u fajls",
+  "devicesRemoveCompanionDetail": "Dan jiskonnettja l-kompjuter u jneħħilu l-aċċess sakemm jerġa' jiġi kkonnettjat mill-app NeoAgent fuq dak l-apparat.",
+  "devicesRemoveCliDetail": "Dan jiskonnettja l-kompjuter u jwaqqaf neoagent fuqu. Biex terġa' żżidu, uża \"{arg1}\" għal kodiċi ġdid.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Dan il-kompjuter huwa kkonnettjat mal-aġent tiegħek",
+  "devicesFirstRunDetail": "L-aġent tiegħek jista' jħaddem kmandi, jaqra fajls u jikkontrolla apps hawn meta titolbu, fil-limiti tal-permessi li tagħti. Tista' twaqqaf il-kontroll tal-aġent f'kull ħin mill-bar tal-menu jew mil-lista tal-apparati hawn taħt.",
+  "devicesReviewPermissions": "Irrevedi l-permessi",
+  "devicesGotIt": "Fhimt"
 }

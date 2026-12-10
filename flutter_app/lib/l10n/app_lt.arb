@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Prisijungimas ir sauga",
   "settingsPageUsage": "Naudojimas",
   "settingsPagePermissions": "Leidimai",
-  "settingsPageComputer": "Kompiuteris ir žiniatinklis",
+  "settingsPageComputer": "Kompiuteriai / Telefonai",
   "settingsPageBehavior": "Elgesys",
   "settingsPageSystem": "Sistema",
   "settingsPagePlatforms": "Platformos",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Jūsų limitai ir žetonų išlaidos – viskas vienoje vietoje.",
   "settingsPageAgentsDescription": "Sukurkite agentus ir pasirinkite, kuris iš jų atsakys pagal numatytuosius nustatymus.",
   "settingsPagePermissionsDescription": "Ką jūsų agentai gali daryti prieš tai jūsų nepaklausę.",
-  "settingsPageComputerDescription": "Kompiuteris, kuriame dirba jūsų agentai, ir svetainės, kurias jie gali skaityti kaip jūs.",
+  "settingsPageComputerDescription": "Kompiuteriai ir telefonai, kuriuose dirba jūsų agentai, ir svetainės, kurias jie gali skaityti kaip jūs.",
   "settingsPageModelsDescription": "Kokius modelius naudoja šis agentas, ir API raktus, už kuriuos mokama.",
   "settingsPageBehaviorDescription": "Kaip šis agentas kalba ir kaip skaito grupės pokalbį.",
   "settingsPageVoiceDescription": "Tiesioginiai šio agento skambučiai, diktavimas ir atsakymai žodžiu.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Siųsti tekstą",
-  "phoneControlRestrictedHint": "Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus."
+  "phoneControlRestrictedHint": "Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus.",
+  "deviceBarDefaultComputer": "Numatytasis kompiuteris",
+  "deviceBarDefaultPhone": "Numatytasis telefonas",
+  "deviceBarDefaultDevice": "Numatytasis įrenginys",
+  "deviceBarName": "Įrenginio pavadinimas",
+  "deviceBarRemoveTitle": "Pašalinti {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Telefonas bus atjungtas. Norėdami jį vėl pridėti, to telefono NeoAgent programėlėje įjunkite „{arg1}“.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Pridėti telefoną",
+  "deviceBarAddPhoneDetail": "Atidarykite NeoAgent programėlę savo Android telefone ir prisijunkite prie šio serverio. Tada eikite į Nustatymai › {arg1} ir įjunkite „{arg2}“.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android emuliatorius",
+  "deviceBarDefaultIsPhone": "{arg1} yra numatytasis įrenginys",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Jo ekranas yra skirtuke Android. Pasirinkite kompiuterį viršuje, kad jis taptų numatytuoju.",
+  "devicesCloud": "Debesis",
+  "devicesTabComputer": "Kompiuteris",
+  "devicesAddComputer": "Pridėti kompiuterį",
+  "devicesThisDeviceReady": "Šis įrenginys paruoštas",
+  "devicesThisDevicePaused": "Šis įrenginys pristabdytas",
+  "devicesWakeComputer": "Pažadinti kompiuterį",
+  "devicesWake": "Pažadinti",
+  "devicesStatusOnline": "Prisijungęs",
+  "devicesStatusOffline": "Atsijungęs",
+  "devicesStatusOfflineSince": "Atsijungęs · paskutinį kartą matytas {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agentas veikia",
+  "devicesCommandsAndFiles": "Komandos ir failai",
+  "devicesRemoveCompanionDetail": "Kompiuteris bus atjungtas, o jo prieiga atšaukta, kol jis vėl bus prijungtas iš to įrenginio NeoAgent programėlės.",
+  "devicesRemoveCliDetail": "Kompiuteris bus atjungtas, o neoagent jame sustabdytas. Norėdami jį vėl pridėti, naujam kodui gauti naudokite „{arg1}“.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Šis kompiuteris prijungtas prie jūsų agento",
+  "devicesFirstRunDetail": "Jūsų prašymu agentas čia gali vykdyti komandas, skaityti failus ir valdyti programas pagal jūsų suteiktus leidimus. Agento valdymą bet kada galite pristabdyti iš meniu juostos piktogramos arba toliau esančio įrenginių sąrašo.",
+  "devicesReviewPermissions": "Peržiūrėti leidimus",
+  "devicesGotIt": "Supratau"
 }

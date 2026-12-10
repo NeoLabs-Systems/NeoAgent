@@ -6377,7 +6377,7 @@
   "settingsPageSecurity": "Sign-in & security",
   "settingsPageUsage": "Usage",
   "settingsPagePermissions": "Permissions",
-  "settingsPageComputer": "Computer & web",
+  "settingsPageComputer": "Computers / Phones",
   "settingsPageBehavior": "Behavior",
   "settingsPageSystem": "System",
   "settingsPagePlatforms": "Platforms",
@@ -6386,7 +6386,7 @@
   "settingsPageUsageDescription": "Your limits and token spend, all in one place.",
   "settingsPageAgentsDescription": "Create agents and choose which one answers by default.",
   "settingsPagePermissionsDescription": "What your agents may do without asking you first.",
-  "settingsPageComputerDescription": "The computer your agents work on and the sites they can read as you.",
+  "settingsPageComputerDescription": "The computers and phones your agents work on, and the sites they can read as you.",
   "settingsPageModelsDescription": "Which models this agent uses, and the API keys that pay for them.",
   "settingsPageBehaviorDescription": "How this agent talks and how it reads a group chat.",
   "settingsPageVoiceDescription": "Live calls, dictation and spoken replies for this agent.",
@@ -8915,5 +8915,79 @@
     }
   },
   "typeOnDeviceSend": "Send text",
-  "phoneControlRestrictedHint": "If the switch is greyed out, open NeoAgent's App info, tap ⋮ and choose Allow restricted settings."
+  "phoneControlRestrictedHint": "If the switch is greyed out, open NeoAgent's App info, tap ⋮ and choose Allow restricted settings.",
+  "deviceBarDefaultComputer": "Default computer",
+  "deviceBarDefaultPhone": "Default phone",
+  "deviceBarDefaultDevice": "Default device",
+  "deviceBarName": "Device name",
+  "deviceBarRemoveTitle": "Remove {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "This disconnects the phone. To add it again, turn on {arg1} in the NeoAgent app on that phone.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Add a phone",
+  "deviceBarAddPhoneDetail": "Open the NeoAgent app on your Android phone and sign in to this server. Then go to Settings › {arg1} and turn on {arg2}.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android emulator",
+  "deviceBarDefaultIsPhone": "{arg1} is the default device",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Its screen is in the Android tab. Pick a computer above to make it the default instead.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Computer",
+  "devicesAddComputer": "Add a computer",
+  "devicesThisDeviceReady": "This device is ready",
+  "devicesThisDevicePaused": "This device is paused",
+  "devicesWakeComputer": "Wake computer",
+  "devicesWake": "Wake",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · last seen {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent active",
+  "devicesCommandsAndFiles": "Commands & files",
+  "devicesRemoveCompanionDetail": "This disconnects the computer and revokes its access until it is connected again from the NeoAgent app on that device.",
+  "devicesRemoveCliDetail": "This disconnects the computer and stops neoagent there. To add it again, use {arg1} for a new code.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "This computer is connected to your agent",
+  "devicesFirstRunDetail": "Your agent can run commands, read files and control apps here when you ask, within the permissions you grant. You can pause agent control at any time from the menu bar tray or the device list below.",
+  "devicesReviewPermissions": "Review permissions",
+  "devicesGotIt": "Got it"
 }

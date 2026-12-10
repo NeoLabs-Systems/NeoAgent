@@ -9895,7 +9895,7 @@ class AppL10nSv extends AppL10n {
   String get settingsPagePermissions => 'Behörigheter';
 
   @override
-  String get settingsPageComputer => 'Dator & webb';
+  String get settingsPageComputer => 'Datorer / Telefoner';
 
   @override
   String get settingsPageBehavior => 'Beteende';
@@ -9928,7 +9928,7 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Datorn som dina agenter arbetar på och de webbplatser de kan läsa som du.';
+      'Datorerna och telefonerna som dina agenter arbetar på, och de webbplatser de kan läsa som du.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14432,4 +14432,107 @@ class AppL10nSv extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Om reglaget är gråtonat öppnar du appinfo för NeoAgent, trycker på ⋮ och väljer Tillåt begränsade inställningar.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Standarddator';
+
+  @override
+  String get deviceBarDefaultPhone => 'Standardtelefon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Standardenhet';
+
+  @override
+  String get deviceBarName => 'Enhetsnamn';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Ta bort $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Det här kopplar från telefonen. Lägg till den igen genom att slå på ”$arg1” i NeoAgent-appen på telefonen.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Lägg till en telefon';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Öppna NeoAgent-appen på din Android-telefon och logga in på den här servern. Gå sedan till Inställningar › $arg1 och slå på ”$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 är standardenheten';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Dess skärm finns på fliken Android. Välj en dator ovan för att göra den till standard i stället.';
+
+  @override
+  String get devicesCloud => 'Moln';
+
+  @override
+  String get devicesTabComputer => 'Dator';
+
+  @override
+  String get devicesAddComputer => 'Lägg till en dator';
+
+  @override
+  String get devicesThisDeviceReady => 'Den här enheten är redo';
+
+  @override
+  String get devicesThisDevicePaused => 'Den här enheten är pausad';
+
+  @override
+  String get devicesWakeComputer => 'Väck datorn';
+
+  @override
+  String get devicesWake => 'Väck';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · senast sedd $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent aktiv';
+
+  @override
+  String get devicesCommandsAndFiles => 'Kommandon och filer';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Det här kopplar från datorn och tar bort dess åtkomst tills den ansluts igen från NeoAgent-appen på enheten.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Det här kopplar från datorn och stoppar neoagent där. Lägg till den igen genom att använda ”$arg1” för en ny kod.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Den här datorn är ansluten till din agent';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Din agent kan köra kommandon, läsa filer och styra appar här när du ber om det, inom de behörigheter du ger. Du kan pausa agentens styrning när som helst från menyraden eller enhetslistan nedan.';
+
+  @override
+  String get devicesReviewPermissions => 'Granska behörigheter';
+
+  @override
+  String get devicesGotIt => 'Uppfattat';
 }

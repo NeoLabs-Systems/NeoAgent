@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Sisäänkirjautuminen ja suojaus",
   "settingsPageUsage": "Käyttö",
   "settingsPagePermissions": "Käyttöoikeudet",
-  "settingsPageComputer": "Tietokone & verkko",
+  "settingsPageComputer": "Tietokoneet / Puhelimet",
   "settingsPageBehavior": "Käyttäytyminen",
   "settingsPageSystem": "Järjestelmä",
   "settingsPagePlatforms": "Alustat",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Rajasi ja tunnuksesi, kaikki yhdessä paikassa.",
   "settingsPageAgentsDescription": "Luo agentit ja valitse kumpi vastaa oletuksena.",
   "settingsPagePermissionsDescription": "Mitä agenttisi voivat tehdä kysymättä sinulta ensin.",
-  "settingsPageComputerDescription": "Tietokone, jolla agenttisi työskentelevät, ja sivustot, joita he voivat lukea sinuna.",
+  "settingsPageComputerDescription": "Tietokoneet ja puhelimet, joilla agenttisi työskentelevät, ja sivustot, joita he voivat lukea sinuna.",
   "settingsPageModelsDescription": "Mitä malleja tämä agentti käyttää ja niistä maksavat API-avaimet.",
   "settingsPageBehaviorDescription": "Kuinka tämä agentti puhuu ja kuinka se lukee ryhmäkeskustelun.",
   "settingsPageVoiceDescription": "Suorat puhelut, sanelu ja puhevastaukset tälle agentille.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Lähetä teksti",
-  "phoneControlRestrictedHint": "Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset."
+  "phoneControlRestrictedHint": "Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset.",
+  "deviceBarDefaultComputer": "Oletustietokone",
+  "deviceBarDefaultPhone": "Oletuspuhelin",
+  "deviceBarDefaultDevice": "Oletuslaite",
+  "deviceBarName": "Laitteen nimi",
+  "deviceBarRemoveTitle": "Poistetaanko {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Tämä katkaisee puhelimen yhteyden. Lisää se uudelleen ottamalla käyttöön ”{arg1}” kyseisen puhelimen NeoAgent-sovelluksessa.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Lisää puhelin",
+  "deviceBarAddPhoneDetail": "Avaa NeoAgent-sovellus Android-puhelimessasi ja kirjaudu tälle palvelimelle. Siirry sitten kohtaan Asetukset › {arg1} ja ota käyttöön ”{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android-emulaattori",
+  "deviceBarDefaultIsPhone": "{arg1} on oletuslaite",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Sen näyttö on Android-välilehdellä. Valitse yllä tietokone, jos haluat sen oletukseksi.",
+  "devicesCloud": "Pilvi",
+  "devicesTabComputer": "Tietokone",
+  "devicesAddComputer": "Lisää tietokone",
+  "devicesThisDeviceReady": "Tämä laite on valmis",
+  "devicesThisDevicePaused": "Tämä laite on keskeytetty",
+  "devicesWakeComputer": "Herätä tietokone",
+  "devicesWake": "Herätä",
+  "devicesStatusOnline": "Verkossa",
+  "devicesStatusOffline": "Ei verkossa",
+  "devicesStatusOfflineSince": "Ei verkossa · nähty viimeksi {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agentti toimii",
+  "devicesCommandsAndFiles": "Komennot ja tiedostot",
+  "devicesRemoveCompanionDetail": "Tämä katkaisee tietokoneen yhteyden ja poistaa sen käyttöoikeuden, kunnes se yhdistetään uudelleen laitteen NeoAgent-sovelluksesta.",
+  "devicesRemoveCliDetail": "Tämä katkaisee tietokoneen yhteyden ja pysäyttää siellä neoagentin. Lisää se uudelleen hakemalla uusi koodi kohdasta ”{arg1}”.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Tämä tietokone on yhdistetty agenttiisi",
+  "devicesFirstRunDetail": "Agenttisi voi pyynnöstäsi suorittaa täällä komentoja, lukea tiedostoja ja ohjata sovelluksia antamiesi oikeuksien rajoissa. Voit keskeyttää agentin ohjauksen milloin tahansa valikkorivin kuvakkeesta tai alla olevasta laiteluettelosta.",
+  "devicesReviewPermissions": "Tarkista oikeudet",
+  "devicesGotIt": "Selvä"
 }

@@ -171,6 +171,7 @@ part 'main_runtime.dart';
 part 'main_controller.dart';
 part 'main_devices.dart';
 part 'main_devices_companion.dart';
+part 'main_devices_bar.dart';
 part 'main_chat.dart';
 part 'main_chat_composer.dart';
 part 'main_messaging_hub.dart';

@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Inloggen en beveiliging",
   "settingsPageUsage": "Gebruik",
   "settingsPagePermissions": "Machtigingen",
-  "settingsPageComputer": "Computer en internet",
+  "settingsPageComputer": "Computers / Telefoons",
   "settingsPageBehavior": "Gedrag",
   "settingsPageSystem": "Systeem",
   "settingsPagePlatforms": "Platforms",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Uw limieten en tokenuitgaven, allemaal op één plek.",
   "settingsPageAgentsDescription": "Maak agenten aan en kies welke standaard antwoordt.",
   "settingsPagePermissionsDescription": "Wat uw agenten kunnen doen zonder u eerst te vragen.",
-  "settingsPageComputerDescription": "De computer waarop uw agenten werken en de sites die zij net als u kunnen lezen.",
+  "settingsPageComputerDescription": "De computers en telefoons waarop uw agenten werken, en de sites die zij namens u kunnen lezen.",
   "settingsPageModelsDescription": "Welke modellen deze agent gebruikt en de API-sleutels die ervoor betalen.",
   "settingsPageBehaviorDescription": "Hoe deze agent praat en hoe hij een groepschat leest.",
   "settingsPageVoiceDescription": "Live oproepen, dicteren en gesproken antwoorden voor deze agent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Tekst versturen",
-  "phoneControlRestrictedHint": "Is de schakelaar grijs, open dan App-info van NeoAgent, tik op ⋮ en kies Beperkte instellingen toestaan."
+  "phoneControlRestrictedHint": "Is de schakelaar grijs, open dan App-info van NeoAgent, tik op ⋮ en kies Beperkte instellingen toestaan.",
+  "deviceBarDefaultComputer": "Standaardcomputer",
+  "deviceBarDefaultPhone": "Standaardtelefoon",
+  "deviceBarDefaultDevice": "Standaardapparaat",
+  "deviceBarName": "Apparaatnaam",
+  "deviceBarRemoveTitle": "{arg1} verwijderen?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Hiermee wordt de telefoon losgekoppeld. Zet ‘{arg1}’ aan in de NeoAgent-app op die telefoon om hem opnieuw toe te voegen.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Telefoon toevoegen",
+  "deviceBarAddPhoneDetail": "Open de NeoAgent-app op je Android-telefoon en log in op deze server. Ga daarna naar Instellingen › {arg1} en zet ‘{arg2}’ aan.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android-emulator",
+  "deviceBarDefaultIsPhone": "{arg1} is het standaardapparaat",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Het scherm staat op het tabblad Android. Kies hierboven een computer om die in plaats daarvan standaard te maken.",
+  "devicesCloud": "Cloud",
+  "devicesTabComputer": "Computer",
+  "devicesAddComputer": "Computer toevoegen",
+  "devicesThisDeviceReady": "Dit apparaat is klaar",
+  "devicesThisDevicePaused": "Dit apparaat is gepauzeerd",
+  "devicesWakeComputer": "Computer wekken",
+  "devicesWake": "Wekken",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · laatst gezien {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent actief",
+  "devicesCommandsAndFiles": "Opdrachten en bestanden",
+  "devicesRemoveCompanionDetail": "Hiermee wordt de computer losgekoppeld en wordt de toegang ingetrokken tot hij opnieuw wordt verbonden vanuit de NeoAgent-app op dat apparaat.",
+  "devicesRemoveCliDetail": "Hiermee wordt de computer losgekoppeld en wordt neoagent daar gestopt. Gebruik ‘{arg1}’ voor een nieuwe code om hem opnieuw toe te voegen.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Deze computer is verbonden met je agent",
+  "devicesFirstRunDetail": "Je agent kan hier op jouw verzoek opdrachten uitvoeren, bestanden lezen en apps bedienen, binnen de rechten die je geeft. Je kunt de besturing door de agent altijd pauzeren via de menubalk of de apparatenlijst hieronder.",
+  "devicesReviewPermissions": "Rechten bekijken",
+  "devicesGotIt": "Begrepen"
 }

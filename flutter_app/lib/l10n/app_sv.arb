@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Inloggning och säkerhet",
   "settingsPageUsage": "Användning",
   "settingsPagePermissions": "Behörigheter",
-  "settingsPageComputer": "Dator & webb",
+  "settingsPageComputer": "Datorer / Telefoner",
   "settingsPageBehavior": "Beteende",
   "settingsPageSystem": "System",
   "settingsPagePlatforms": "Plattformar",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Dina gränser och tokenutgifter, allt på ett ställe.",
   "settingsPageAgentsDescription": "Skapa agenter och välj vilken som svarar som standard.",
   "settingsPagePermissionsDescription": "Vad dina agenter kan göra utan att fråga dig först.",
-  "settingsPageComputerDescription": "Datorn som dina agenter arbetar på och de webbplatser de kan läsa som du.",
+  "settingsPageComputerDescription": "Datorerna och telefonerna som dina agenter arbetar på, och de webbplatser de kan läsa som du.",
   "settingsPageModelsDescription": "Vilka modeller den här agenten använder och vilka API-nycklar som betalar för dem.",
   "settingsPageBehaviorDescription": "Hur den här agenten pratar och hur den läser en gruppchatt.",
   "settingsPageVoiceDescription": "Livesamtal, diktering och talade svar för denna agent.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Skicka text",
-  "phoneControlRestrictedHint": "Om reglaget är gråtonat öppnar du appinfo för NeoAgent, trycker på ⋮ och väljer Tillåt begränsade inställningar."
+  "phoneControlRestrictedHint": "Om reglaget är gråtonat öppnar du appinfo för NeoAgent, trycker på ⋮ och väljer Tillåt begränsade inställningar.",
+  "deviceBarDefaultComputer": "Standarddator",
+  "deviceBarDefaultPhone": "Standardtelefon",
+  "deviceBarDefaultDevice": "Standardenhet",
+  "deviceBarName": "Enhetsnamn",
+  "deviceBarRemoveTitle": "Ta bort {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Det här kopplar från telefonen. Lägg till den igen genom att slå på ”{arg1}” i NeoAgent-appen på telefonen.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Lägg till en telefon",
+  "deviceBarAddPhoneDetail": "Öppna NeoAgent-appen på din Android-telefon och logga in på den här servern. Gå sedan till Inställningar › {arg1} och slå på ”{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android-emulator",
+  "deviceBarDefaultIsPhone": "{arg1} är standardenheten",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Dess skärm finns på fliken Android. Välj en dator ovan för att göra den till standard i stället.",
+  "devicesCloud": "Moln",
+  "devicesTabComputer": "Dator",
+  "devicesAddComputer": "Lägg till en dator",
+  "devicesThisDeviceReady": "Den här enheten är redo",
+  "devicesThisDevicePaused": "Den här enheten är pausad",
+  "devicesWakeComputer": "Väck datorn",
+  "devicesWake": "Väck",
+  "devicesStatusOnline": "Online",
+  "devicesStatusOffline": "Offline",
+  "devicesStatusOfflineSince": "Offline · senast sedd {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent aktiv",
+  "devicesCommandsAndFiles": "Kommandon och filer",
+  "devicesRemoveCompanionDetail": "Det här kopplar från datorn och tar bort dess åtkomst tills den ansluts igen från NeoAgent-appen på enheten.",
+  "devicesRemoveCliDetail": "Det här kopplar från datorn och stoppar neoagent där. Lägg till den igen genom att använda ”{arg1}” för en ny kod.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Den här datorn är ansluten till din agent",
+  "devicesFirstRunDetail": "Din agent kan köra kommandon, läsa filer och styra appar här när du ber om det, inom de behörigheter du ger. Du kan pausa agentens styrning när som helst från menyraden eller enhetslistan nedan.",
+  "devicesReviewPermissions": "Granska behörigheter",
+  "devicesGotIt": "Uppfattat"
 }

@@ -9917,7 +9917,7 @@ class AppL10nLv extends AppL10n {
   String get settingsPagePermissions => 'Atļaujas';
 
   @override
-  String get settingsPageComputer => 'Dators un tīmeklis';
+  String get settingsPageComputer => 'Datori / Tālruņi';
 
   @override
   String get settingsPageBehavior => 'Uzvedība';
@@ -9950,7 +9950,7 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Dators, kurā strādā jūsu aģenti, un vietnes, kuras viņi var lasīt kā jūs.';
+      'Datori un tālruņi, kuros strādā jūsu aģenti, un vietnes, kuras viņi var lasīt jūsu vārdā.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14448,4 +14448,106 @@ class AppL10nLv extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Noklusējuma dators';
+
+  @override
+  String get deviceBarDefaultPhone => 'Noklusējuma tālrunis';
+
+  @override
+  String get deviceBarDefaultDevice => 'Noklusējuma ierīce';
+
+  @override
+  String get deviceBarName => 'Ierīces nosaukums';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Vai noņemt $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Tādējādi tālrunis tiek atvienots. Lai to pievienotu vēlreiz, šī tālruņa NeoAgent lietotnē ieslēdziet “$arg1”.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Pievienot tālruni';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Atveriet NeoAgent lietotni savā Android tālrunī un pierakstieties šajā serverī. Pēc tam dodieties uz Iestatījumi › $arg1 un ieslēdziet “$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android emulators';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 ir noklusējuma ierīce';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Tās ekrāns ir cilnē Android. Augstāk izvēlieties datoru, lai par noklusējumu kļūtu tas.';
+
+  @override
+  String get devicesCloud => 'Mākonis';
+
+  @override
+  String get devicesTabComputer => 'Dators';
+
+  @override
+  String get devicesAddComputer => 'Pievienot datoru';
+
+  @override
+  String get devicesThisDeviceReady => 'Šī ierīce ir gatava';
+
+  @override
+  String get devicesThisDevicePaused => 'Šī ierīce ir pauzēta';
+
+  @override
+  String get devicesWakeComputer => 'Pamodināt datoru';
+
+  @override
+  String get devicesWake => 'Pamodināt';
+
+  @override
+  String get devicesStatusOnline => 'Tiešsaistē';
+
+  @override
+  String get devicesStatusOffline => 'Bezsaistē';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Bezsaistē · pēdējoreiz redzēts $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Aģents darbojas';
+
+  @override
+  String get devicesCommandsAndFiles => 'Komandas un faili';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Tādējādi dators tiek atvienots un tā piekļuve atsaukta, līdz tas atkal tiek savienots no NeoAgent lietotnes šajā ierīcē.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Tādējādi dators tiek atvienots un neoagent tajā tiek apturēts. Lai to pievienotu vēlreiz, izmantojiet “$arg1”, lai iegūtu jaunu kodu.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'Šis dators ir savienots ar jūsu aģentu';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Jūsu aģents pēc jūsu lūguma var šeit palaist komandas, lasīt failus un vadīt lietotnes jūsu piešķirto atļauju robežās. Aģenta vadību jebkurā laikā varat pauzēt no izvēļņu joslas ikonas vai tālāk esošā ierīču saraksta.';
+
+  @override
+  String get devicesReviewPermissions => 'Pārskatīt atļaujas';
+
+  @override
+  String get devicesGotIt => 'Skaidrs';
 }

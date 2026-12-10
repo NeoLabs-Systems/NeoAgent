@@ -9963,7 +9963,7 @@ class AppL10nGa extends AppL10n {
   String get settingsPagePermissions => 'Ceadanna';
 
   @override
-  String get settingsPageComputer => 'Ríomhaire & Gréasán';
+  String get settingsPageComputer => 'Ríomhairí / Fóin';
 
   @override
   String get settingsPageBehavior => 'Iompar';
@@ -9996,7 +9996,7 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'An ríomhaire a n-oibríonn do ghníomhairí air agus na suíomhanna ar féidir leo léamh mar tú féin.';
+      'Na ríomhairí agus na fóin a n-oibríonn do ghníomhairí orthu, agus na suíomhanna ar féidir leo a léamh mar tú féin.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14519,4 +14519,107 @@ class AppL10nGa extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Ríomhaire réamhshocraithe';
+
+  @override
+  String get deviceBarDefaultPhone => 'Fón réamhshocraithe';
+
+  @override
+  String get deviceBarDefaultDevice => 'Gléas réamhshocraithe';
+
+  @override
+  String get deviceBarName => 'Ainm an ghléis';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return '$arg1 a bhaint?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Dícheanglaíonn sé seo an fón. Chun é a chur leis arís, cas air „$arg1“ in aip NeoAgent ar an bhfón sin.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Cuir fón leis';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Oscail aip NeoAgent ar d\'fhón Android agus sínigh isteach sa fhreastalaí seo. Ansin téigh go Socruithe › $arg1 agus cas air „$arg2“.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Aithriseoir Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return 'Is é $arg1 an gléas réamhshocraithe';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Tá a scáileán sa chluaisín Android. Roghnaigh ríomhaire thuas chun é a dhéanamh réamhshocraithe ina ionad.';
+
+  @override
+  String get devicesCloud => 'Néal';
+
+  @override
+  String get devicesTabComputer => 'Ríomhaire';
+
+  @override
+  String get devicesAddComputer => 'Cuir ríomhaire leis';
+
+  @override
+  String get devicesThisDeviceReady => 'Tá an gléas seo réidh';
+
+  @override
+  String get devicesThisDevicePaused => 'Tá an gléas seo ar sos';
+
+  @override
+  String get devicesWakeComputer => 'Dúisigh an ríomhaire';
+
+  @override
+  String get devicesWake => 'Dúisigh';
+
+  @override
+  String get devicesStatusOnline => 'Ar líne';
+
+  @override
+  String get devicesStatusOffline => 'As líne';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'As líne · le feiceáil go deireanach $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Gníomhaire gníomhach';
+
+  @override
+  String get devicesCommandsAndFiles => 'Orduithe agus comhaid';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Dícheanglaíonn sé seo an ríomhaire agus cúlghairtear a rochtain go dtí go gceanglaítear arís é ó aip NeoAgent ar an ngléas sin.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Dícheanglaíonn sé seo an ríomhaire agus stopann sé neoagent air. Chun é a chur leis arís, úsáid „$arg1“ le haghaidh cód nua.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Tá an ríomhaire seo ceangailte le do ghníomhaire';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Is féidir le do ghníomhaire orduithe a rith, comhaid a léamh agus aipeanna a stiúradh anseo nuair a iarrann tú é, laistigh de na ceadanna a thugann tú. Is féidir leat stiúradh an ghníomhaire a chur ar sos am ar bith ón mbarra roghchláir nó ón liosta gléasanna thíos.';
+
+  @override
+  String get devicesReviewPermissions => 'Athbhreithnigh ceadanna';
+
+  @override
+  String get devicesGotIt => 'Tuigim';
 }

@@ -9973,7 +9973,7 @@ class AppL10nDe extends AppL10n {
   String get settingsPagePermissions => 'Berechtigungen';
 
   @override
-  String get settingsPageComputer => 'Computer & Web';
+  String get settingsPageComputer => 'Computer / Handys';
 
   @override
   String get settingsPageBehavior => 'Verhalten';
@@ -10006,7 +10006,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Der Computer, auf dem Ihre Agenten arbeiten, und die Seiten, die sie in Ihrem Namen lesen können.';
+      'Die Computer und Handys, auf denen Ihre Agenten arbeiten, und die Seiten, die sie in Ihrem Namen lesen können.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14538,4 +14538,107 @@ class AppL10nDe extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Ist der Schalter ausgegraut, öffne die App-Info von NeoAgent, tippe auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Standardcomputer';
+
+  @override
+  String get deviceBarDefaultPhone => 'Standardhandy';
+
+  @override
+  String get deviceBarDefaultDevice => 'Standardgerät';
+
+  @override
+  String get deviceBarName => 'Gerätename';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return '$arg1 entfernen?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Dadurch wird das Handy getrennt. Um es wieder hinzuzufügen, schalte in der NeoAgent-App auf diesem Handy „$arg1“ ein.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Handy hinzufügen';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Öffne die NeoAgent-App auf deinem Android-Handy und melde dich bei diesem Server an. Gehe dann zu Einstellungen › $arg1 und schalte „$arg2“ ein.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-Emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 ist das Standardgerät';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Sein Bildschirm ist im Android-Tab. Wähle oben einen Computer, um stattdessen ihn zum Standard zu machen.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Computer';
+
+  @override
+  String get devicesAddComputer => 'Computer hinzufügen';
+
+  @override
+  String get devicesThisDeviceReady => 'Dieses Gerät ist bereit';
+
+  @override
+  String get devicesThisDevicePaused => 'Dieses Gerät ist pausiert';
+
+  @override
+  String get devicesWakeComputer => 'Computer aufwecken';
+
+  @override
+  String get devicesWake => 'Aufwecken';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · zuletzt gesehen $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent aktiv';
+
+  @override
+  String get devicesCommandsAndFiles => 'Befehle & Dateien';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Dadurch wird der Computer getrennt und sein Zugriff entzogen, bis er über die NeoAgent-App auf diesem Gerät wieder verbunden wird.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Dadurch wird der Computer getrennt und neoagent dort beendet. Um ihn wieder hinzuzufügen, nutze „$arg1“ für einen neuen Code.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Dieser Computer ist mit deinem Agenten verbunden';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Dein Agent kann hier auf deine Bitte Befehle ausführen, Dateien lesen und Apps steuern, im Rahmen der Berechtigungen, die du erteilst. Du kannst die Agentensteuerung jederzeit über das Menüleistensymbol oder die Geräteliste unten pausieren.';
+
+  @override
+  String get devicesReviewPermissions => 'Berechtigungen prüfen';
+
+  @override
+  String get devicesGotIt => 'Verstanden';
 }

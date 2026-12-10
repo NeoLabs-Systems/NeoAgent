@@ -9954,7 +9954,7 @@ class AppL10nHu extends AppL10n {
   String get settingsPagePermissions => 'Engedélyek';
 
   @override
-  String get settingsPageComputer => 'Számítógép és web';
+  String get settingsPageComputer => 'Számítógépek / Telefonok';
 
   @override
   String get settingsPageBehavior => 'Viselkedés';
@@ -9987,7 +9987,7 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'A számítógép, amelyen az ügynökei dolgoznak, és a webhelyek, amelyeket Önként olvashatnak.';
+      'A számítógépek és telefonok, amelyeken az ügynökei dolgoznak, és a webhelyek, amelyeket az Ön nevében olvashatnak.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14492,4 +14492,107 @@ class AppL10nHu extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Alapértelmezett számítógép';
+
+  @override
+  String get deviceBarDefaultPhone => 'Alapértelmezett telefon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Alapértelmezett eszköz';
+
+  @override
+  String get deviceBarName => 'Eszköz neve';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Eltávolítod: $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Ezzel leválasztod a telefont. Az újbóli hozzáadáshoz kapcsold be a(z) „$arg1” lehetőséget a telefon NeoAgent alkalmazásában.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Telefon hozzáadása';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Nyisd meg a NeoAgent alkalmazást az androidos telefonodon, és jelentkezz be erre a szerverre. Ezután lépj a Beállítások › $arg1 részre, és kapcsold be: „$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-emulátor';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 az alapértelmezett eszköz';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'A képernyője az Android lapon látható. Válassz fent egy számítógépet, ha inkább azt szeretnéd alapértelmezettnek.';
+
+  @override
+  String get devicesCloud => 'Felhő';
+
+  @override
+  String get devicesTabComputer => 'Számítógép';
+
+  @override
+  String get devicesAddComputer => 'Számítógép hozzáadása';
+
+  @override
+  String get devicesThisDeviceReady => 'Ez az eszköz készen áll';
+
+  @override
+  String get devicesThisDevicePaused => 'Ez az eszköz szüneteltetve';
+
+  @override
+  String get devicesWakeComputer => 'Számítógép felébresztése';
+
+  @override
+  String get devicesWake => 'Felébresztés';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · utoljára látva: $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Ügynök aktív';
+
+  @override
+  String get devicesCommandsAndFiles => 'Parancsok és fájlok';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Ezzel leválasztod a számítógépet, és visszavonod a hozzáférését, amíg újra nem csatlakoztatod az eszköz NeoAgent alkalmazásából.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Ezzel leválasztod a számítógépet, és leállítod rajta a neoagentet. Az újbóli hozzáadáshoz kérj új kódot itt: „$arg1”.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Ez a számítógép csatlakozik az ügynöködhöz';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Az ügynököd kérésedre parancsokat futtathat, fájlokat olvashat és alkalmazásokat vezérelhet itt, az általad adott engedélyek keretein belül. Az ügynök vezérlését bármikor szüneteltetheted a menüsor ikonjáról vagy a lenti eszközlistából.';
+
+  @override
+  String get devicesReviewPermissions => 'Engedélyek áttekintése';
+
+  @override
+  String get devicesGotIt => 'Értem';
 }

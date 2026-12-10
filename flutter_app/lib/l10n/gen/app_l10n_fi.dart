@@ -9907,7 +9907,7 @@ class AppL10nFi extends AppL10n {
   String get settingsPagePermissions => 'Käyttöoikeudet';
 
   @override
-  String get settingsPageComputer => 'Tietokone & verkko';
+  String get settingsPageComputer => 'Tietokoneet / Puhelimet';
 
   @override
   String get settingsPageBehavior => 'Käyttäytyminen';
@@ -9940,7 +9940,7 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Tietokone, jolla agenttisi työskentelevät, ja sivustot, joita he voivat lukea sinuna.';
+      'Tietokoneet ja puhelimet, joilla agenttisi työskentelevät, ja sivustot, joita he voivat lukea sinuna.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14445,4 +14445,106 @@ class AppL10nFi extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Oletustietokone';
+
+  @override
+  String get deviceBarDefaultPhone => 'Oletuspuhelin';
+
+  @override
+  String get deviceBarDefaultDevice => 'Oletuslaite';
+
+  @override
+  String get deviceBarName => 'Laitteen nimi';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Poistetaanko $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Tämä katkaisee puhelimen yhteyden. Lisää se uudelleen ottamalla käyttöön ”$arg1” kyseisen puhelimen NeoAgent-sovelluksessa.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Lisää puhelin';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Avaa NeoAgent-sovellus Android-puhelimessasi ja kirjaudu tälle palvelimelle. Siirry sitten kohtaan Asetukset › $arg1 ja ota käyttöön ”$arg2”.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-emulaattori';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 on oletuslaite';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Sen näyttö on Android-välilehdellä. Valitse yllä tietokone, jos haluat sen oletukseksi.';
+
+  @override
+  String get devicesCloud => 'Pilvi';
+
+  @override
+  String get devicesTabComputer => 'Tietokone';
+
+  @override
+  String get devicesAddComputer => 'Lisää tietokone';
+
+  @override
+  String get devicesThisDeviceReady => 'Tämä laite on valmis';
+
+  @override
+  String get devicesThisDevicePaused => 'Tämä laite on keskeytetty';
+
+  @override
+  String get devicesWakeComputer => 'Herätä tietokone';
+
+  @override
+  String get devicesWake => 'Herätä';
+
+  @override
+  String get devicesStatusOnline => 'Verkossa';
+
+  @override
+  String get devicesStatusOffline => 'Ei verkossa';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Ei verkossa · nähty viimeksi $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agentti toimii';
+
+  @override
+  String get devicesCommandsAndFiles => 'Komennot ja tiedostot';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Tämä katkaisee tietokoneen yhteyden ja poistaa sen käyttöoikeuden, kunnes se yhdistetään uudelleen laitteen NeoAgent-sovelluksesta.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Tämä katkaisee tietokoneen yhteyden ja pysäyttää siellä neoagentin. Lisää se uudelleen hakemalla uusi koodi kohdasta ”$arg1”.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'Tämä tietokone on yhdistetty agenttiisi';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Agenttisi voi pyynnöstäsi suorittaa täällä komentoja, lukea tiedostoja ja ohjata sovelluksia antamiesi oikeuksien rajoissa. Voit keskeyttää agentin ohjauksen milloin tahansa valikkorivin kuvakkeesta tai alla olevasta laiteluettelosta.';
+
+  @override
+  String get devicesReviewPermissions => 'Tarkista oikeudet';
+
+  @override
+  String get devicesGotIt => 'Selvä';
 }

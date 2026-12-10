@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Pierakstīšanās un drošība",
   "settingsPageUsage": "Lietošana",
   "settingsPagePermissions": "Atļaujas",
-  "settingsPageComputer": "Dators un tīmeklis",
+  "settingsPageComputer": "Datori / Tālruņi",
   "settingsPageBehavior": "Uzvedība",
   "settingsPageSystem": "Sistēma",
   "settingsPagePlatforms": "Platformas",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Jūsu ierobežojumi un pilnvaru tēriņi — viss vienuviet.",
   "settingsPageAgentsDescription": "Izveidojiet aģentus un izvēlieties, kurš no tiem atbild pēc noklusējuma.",
   "settingsPagePermissionsDescription": "Ko jūsu aģenti var darīt, jums iepriekš nejautājot.",
-  "settingsPageComputerDescription": "Dators, kurā strādā jūsu aģenti, un vietnes, kuras viņi var lasīt kā jūs.",
+  "settingsPageComputerDescription": "Datori un tālruņi, kuros strādā jūsu aģenti, un vietnes, kuras viņi var lasīt jūsu vārdā.",
   "settingsPageModelsDescription": "Kādus modeļus šis aģents izmanto, un API atslēgas, kas par tiem maksā.",
   "settingsPageBehaviorDescription": "Kā šis aģents runā un kā tas lasa grupas tērzēšanu.",
   "settingsPageVoiceDescription": "Tiešraides zvani, diktēšana un mutiskas atbildes šim aģentam.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Sūtīt tekstu",
-  "phoneControlRestrictedHint": "Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus."
+  "phoneControlRestrictedHint": "Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus.",
+  "deviceBarDefaultComputer": "Noklusējuma dators",
+  "deviceBarDefaultPhone": "Noklusējuma tālrunis",
+  "deviceBarDefaultDevice": "Noklusējuma ierīce",
+  "deviceBarName": "Ierīces nosaukums",
+  "deviceBarRemoveTitle": "Vai noņemt {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "Tādējādi tālrunis tiek atvienots. Lai to pievienotu vēlreiz, šī tālruņa NeoAgent lietotnē ieslēdziet “{arg1}”.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Pievienot tālruni",
+  "deviceBarAddPhoneDetail": "Atveriet NeoAgent lietotni savā Android tālrunī un pierakstieties šajā serverī. Pēc tam dodieties uz Iestatījumi › {arg1} un ieslēdziet “{arg2}”.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Android emulators",
+  "deviceBarDefaultIsPhone": "{arg1} ir noklusējuma ierīce",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Tās ekrāns ir cilnē Android. Augstāk izvēlieties datoru, lai par noklusējumu kļūtu tas.",
+  "devicesCloud": "Mākonis",
+  "devicesTabComputer": "Dators",
+  "devicesAddComputer": "Pievienot datoru",
+  "devicesThisDeviceReady": "Šī ierīce ir gatava",
+  "devicesThisDevicePaused": "Šī ierīce ir pauzēta",
+  "devicesWakeComputer": "Pamodināt datoru",
+  "devicesWake": "Pamodināt",
+  "devicesStatusOnline": "Tiešsaistē",
+  "devicesStatusOffline": "Bezsaistē",
+  "devicesStatusOfflineSince": "Bezsaistē · pēdējoreiz redzēts {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Aģents darbojas",
+  "devicesCommandsAndFiles": "Komandas un faili",
+  "devicesRemoveCompanionDetail": "Tādējādi dators tiek atvienots un tā piekļuve atsaukta, līdz tas atkal tiek savienots no NeoAgent lietotnes šajā ierīcē.",
+  "devicesRemoveCliDetail": "Tādējādi dators tiek atvienots un neoagent tajā tiek apturēts. Lai to pievienotu vēlreiz, izmantojiet “{arg1}”, lai iegūtu jaunu kodu.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Šis dators ir savienots ar jūsu aģentu",
+  "devicesFirstRunDetail": "Jūsu aģents pēc jūsu lūguma var šeit palaist komandas, lasīt failus un vadīt lietotnes jūsu piešķirto atļauju robežās. Aģenta vadību jebkurā laikā varat pauzēt no izvēļņu joslas ikonas vai tālāk esošā ierīču saraksta.",
+  "devicesReviewPermissions": "Pārskatīt atļaujas",
+  "devicesGotIt": "Skaidrs"
 }

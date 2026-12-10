@@ -6373,7 +6373,7 @@
   "settingsPageSecurity": "Prijava in varnost",
   "settingsPageUsage": "Uporaba",
   "settingsPagePermissions": "Dovoljenja",
-  "settingsPageComputer": "Računalnik in splet",
+  "settingsPageComputer": "Računalniki / Telefoni",
   "settingsPageBehavior": "Vedenje",
   "settingsPageSystem": "Sistem",
   "settingsPagePlatforms": "Platforme",
@@ -6382,7 +6382,7 @@
   "settingsPageUsageDescription": "Vaše omejitve in žetonska poraba, vse na enem mestu.",
   "settingsPageAgentsDescription": "Ustvarite agente in izberite, kateri odgovarja privzeto.",
   "settingsPagePermissionsDescription": "Kaj lahko storijo vaši agenti, ne da bi vas prej vprašali.",
-  "settingsPageComputerDescription": "Računalnik, na katerem delajo vaši agenti, in spletna mesta, ki jih lahko berejo kot vi.",
+  "settingsPageComputerDescription": "Računalniki in telefoni, na katerih delajo vaši agenti, ter spletna mesta, ki jih lahko berejo kot vi.",
   "settingsPageModelsDescription": "Katere modele uporablja ta agent in ključe API-ja, ki jih plačajo.",
   "settingsPageBehaviorDescription": "Kako ta agent govori in kako bere skupinski klepet.",
   "settingsPageVoiceDescription": "Klici v živo, narekovanje in govorjeni odgovori za tega agenta.",
@@ -8084,5 +8084,79 @@
     }
   },
   "typeOnDeviceSend": "Pošlji besedilo",
-  "phoneControlRestrictedHint": "Če je stikalo sivo, odprite podatke o aplikaciji NeoAgent, tapnite ⋮ in izberite Dovoli omejene nastavitve."
+  "phoneControlRestrictedHint": "Če je stikalo sivo, odprite podatke o aplikaciji NeoAgent, tapnite ⋮ in izberite Dovoli omejene nastavitve.",
+  "deviceBarDefaultComputer": "Privzeti računalnik",
+  "deviceBarDefaultPhone": "Privzeti telefon",
+  "deviceBarDefaultDevice": "Privzeta naprava",
+  "deviceBarName": "Ime naprave",
+  "deviceBarRemoveTitle": "Želite odstraniti {arg1}?",
+  "@deviceBarRemoveTitle": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarRemovePhoneDetail": "S tem se telefon odklopi. Če ga želite znova dodati, v aplikaciji NeoAgent na tem telefonu vklopite »{arg1}«.",
+  "@deviceBarRemovePhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarAddPhone": "Dodaj telefon",
+  "deviceBarAddPhoneDetail": "Odprite aplikacijo NeoAgent v telefonu Android in se prijavite v ta strežnik. Nato pojdite v Nastavitve › {arg1} in vklopite »{arg2}«.",
+  "@deviceBarAddPhoneDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarEmulator": "Emulator Android",
+  "deviceBarDefaultIsPhone": "{arg1} je privzeta naprava",
+  "@deviceBarDefaultIsPhone": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "deviceBarDefaultIsPhoneDetail": "Njen zaslon je na zavihku Android. Zgoraj izberite računalnik, če želite, da je privzet ta.",
+  "devicesCloud": "Oblak",
+  "devicesTabComputer": "Računalnik",
+  "devicesAddComputer": "Dodaj računalnik",
+  "devicesThisDeviceReady": "Ta naprava je pripravljena",
+  "devicesThisDevicePaused": "Ta naprava je zaustavljena",
+  "devicesWakeComputer": "Zbudi računalnik",
+  "devicesWake": "Zbudi",
+  "devicesStatusOnline": "Povezan",
+  "devicesStatusOffline": "Brez povezave",
+  "devicesStatusOfflineSince": "Brez povezave · nazadnje viden {arg1}",
+  "@devicesStatusOfflineSince": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesAgentActive": "Agent dela",
+  "devicesCommandsAndFiles": "Ukazi in datoteke",
+  "devicesRemoveCompanionDetail": "S tem se računalnik odklopi in njegov dostop prekliče, dokler ga znova ne povežete iz aplikacije NeoAgent na tej napravi.",
+  "devicesRemoveCliDetail": "S tem se računalnik odklopi in neoagent na njem ustavi. Če ga želite znova dodati, uporabite »{arg1}« za novo kodo.",
+  "@devicesRemoveCliDetail": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "devicesFirstRunTitle": "Ta računalnik je povezan z vašim agentom",
+  "devicesFirstRunDetail": "Vaš agent lahko tukaj na vašo prošnjo izvaja ukaze, bere datoteke in upravlja aplikacije v okviru dovoljenj, ki jih podelite. Upravljanje z agentom lahko kadar koli zaustavite v menijski vrstici ali na seznamu naprav spodaj.",
+  "devicesReviewPermissions": "Preglej dovoljenja",
+  "devicesGotIt": "Razumem"
 }

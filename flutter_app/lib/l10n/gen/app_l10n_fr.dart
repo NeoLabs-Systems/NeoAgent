@@ -9995,7 +9995,7 @@ class AppL10nFr extends AppL10n {
   String get settingsPagePermissions => 'Autorisations';
 
   @override
-  String get settingsPageComputer => 'Informatique et Internet';
+  String get settingsPageComputer => 'Ordinateurs / Téléphones';
 
   @override
   String get settingsPageBehavior => 'Comportement';
@@ -10028,7 +10028,7 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'L\'ordinateur sur lequel vos agents travaillent et les sites qu\'ils peuvent lire en même temps que vous.';
+      'Les ordinateurs et téléphones sur lesquels vos agents travaillent, et les sites qu\'ils peuvent lire en votre nom.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14566,4 +14566,107 @@ class AppL10nFr extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Si l\'interrupteur est grisé, ouvrez les infos de l\'appli NeoAgent, touchez ⋮ et choisissez Autoriser les paramètres restreints.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Ordinateur par défaut';
+
+  @override
+  String get deviceBarDefaultPhone => 'Téléphone par défaut';
+
+  @override
+  String get deviceBarDefaultDevice => 'Appareil par défaut';
+
+  @override
+  String get deviceBarName => 'Nom de l\'appareil';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Supprimer $arg1 ?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Cela déconnecte le téléphone. Pour l\'ajouter à nouveau, activez « $arg1 » dans l\'app NeoAgent de ce téléphone.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Ajouter un téléphone';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Ouvrez l\'app NeoAgent sur votre téléphone Android et connectez-vous à ce serveur. Allez ensuite dans Réglages › $arg1 et activez « $arg2 ».';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Émulateur Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 est l\'appareil par défaut';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Son écran se trouve dans l\'onglet Android. Choisissez un ordinateur ci-dessus pour en faire l\'appareil par défaut.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Ordinateur';
+
+  @override
+  String get devicesAddComputer => 'Ajouter un ordinateur';
+
+  @override
+  String get devicesThisDeviceReady => 'Cet appareil est prêt';
+
+  @override
+  String get devicesThisDevicePaused => 'Cet appareil est en pause';
+
+  @override
+  String get devicesWakeComputer => 'Réveiller l\'ordinateur';
+
+  @override
+  String get devicesWake => 'Réveiller';
+
+  @override
+  String get devicesStatusOnline => 'En ligne';
+
+  @override
+  String get devicesStatusOffline => 'Hors ligne';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Hors ligne · vu $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent actif';
+
+  @override
+  String get devicesCommandsAndFiles => 'Commandes et fichiers';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Cela déconnecte l\'ordinateur et révoque son accès jusqu\'à ce qu\'il soit reconnecté depuis l\'app NeoAgent sur cet appareil.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Cela déconnecte l\'ordinateur et y arrête neoagent. Pour l\'ajouter à nouveau, utilisez « $arg1 » pour obtenir un nouveau code.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Cet ordinateur est connecté à votre agent';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Votre agent peut exécuter des commandes, lire des fichiers et piloter des apps ici à votre demande, dans la limite des autorisations que vous accordez. Vous pouvez suspendre le contrôle de l\'agent à tout moment depuis la barre des menus ou la liste des appareils ci-dessous.';
+
+  @override
+  String get devicesReviewPermissions => 'Vérifier les autorisations';
+
+  @override
+  String get devicesGotIt => 'Compris';
 }

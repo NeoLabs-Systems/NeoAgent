@@ -9842,7 +9842,7 @@ class AppL10nEn extends AppL10n {
   String get settingsPagePermissions => 'Permissions';
 
   @override
-  String get settingsPageComputer => 'Computer & web';
+  String get settingsPageComputer => 'Computers / Phones';
 
   @override
   String get settingsPageBehavior => 'Behavior';
@@ -9875,7 +9875,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'The computer your agents work on and the sites they can read as you.';
+      'The computers and phones your agents work on, and the sites they can read as you.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14380,4 +14380,106 @@ class AppL10nEn extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'If the switch is greyed out, open NeoAgent\'s App info, tap ⋮ and choose Allow restricted settings.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Default computer';
+
+  @override
+  String get deviceBarDefaultPhone => 'Default phone';
+
+  @override
+  String get deviceBarDefaultDevice => 'Default device';
+
+  @override
+  String get deviceBarName => 'Device name';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Remove $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'This disconnects the phone. To add it again, turn on $arg1 in the NeoAgent app on that phone.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Add a phone';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Open the NeoAgent app on your Android phone and sign in to this server. Then go to Settings › $arg1 and turn on $arg2.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 is the default device';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Its screen is in the Android tab. Pick a computer above to make it the default instead.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Computer';
+
+  @override
+  String get devicesAddComputer => 'Add a computer';
+
+  @override
+  String get devicesThisDeviceReady => 'This device is ready';
+
+  @override
+  String get devicesThisDevicePaused => 'This device is paused';
+
+  @override
+  String get devicesWakeComputer => 'Wake computer';
+
+  @override
+  String get devicesWake => 'Wake';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · last seen $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent active';
+
+  @override
+  String get devicesCommandsAndFiles => 'Commands & files';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'This disconnects the computer and revokes its access until it is connected again from the NeoAgent app on that device.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'This disconnects the computer and stops neoagent there. To add it again, use $arg1 for a new code.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'This computer is connected to your agent';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Your agent can run commands, read files and control apps here when you ask, within the permissions you grant. You can pause agent control at any time from the menu bar tray or the device list below.';
+
+  @override
+  String get devicesReviewPermissions => 'Review permissions';
+
+  @override
+  String get devicesGotIt => 'Got it';
 }

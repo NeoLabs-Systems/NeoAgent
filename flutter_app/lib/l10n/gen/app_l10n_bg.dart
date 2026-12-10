@@ -9936,7 +9936,7 @@ class AppL10nBg extends AppL10n {
   String get settingsPagePermissions => 'Разрешения';
 
   @override
-  String get settingsPageComputer => 'Компютър и мрежа';
+  String get settingsPageComputer => 'Компютри / Телефони';
 
   @override
   String get settingsPageBehavior => 'Поведение';
@@ -9969,7 +9969,7 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Компютърът, на който работят вашите агенти, и сайтовете, които могат да четат като вас.';
+      'Компютрите и телефоните, на които работят вашите агенти, и сайтовете, които могат да четат като вас.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14487,4 +14487,106 @@ class AppL10nBg extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Компютър по подразбиране';
+
+  @override
+  String get deviceBarDefaultPhone => 'Телефон по подразбиране';
+
+  @override
+  String get deviceBarDefaultDevice => 'Устройство по подразбиране';
+
+  @override
+  String get deviceBarName => 'Име на устройството';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Да се премахне ли $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Това прекъсва връзката с телефона. За да го добавите отново, включете „$arg1“ в приложението NeoAgent на този телефон.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Добавяне на телефон';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Отворете приложението NeoAgent на своя телефон с Android и влезте в този сървър. След това отидете в Настройки › $arg1 и включете „$arg2“.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Емулатор на Android';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 е устройството по подразбиране';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Екранът му е в раздела Android. Изберете компютър по-горе, за да стане той устройството по подразбиране.';
+
+  @override
+  String get devicesCloud => 'Облак';
+
+  @override
+  String get devicesTabComputer => 'Компютър';
+
+  @override
+  String get devicesAddComputer => 'Добавяне на компютър';
+
+  @override
+  String get devicesThisDeviceReady => 'Това устройство е готово';
+
+  @override
+  String get devicesThisDevicePaused => 'Това устройство е на пауза';
+
+  @override
+  String get devicesWakeComputer => 'Събуди компютъра';
+
+  @override
+  String get devicesWake => 'Събуди';
+
+  @override
+  String get devicesStatusOnline => 'Онлайн';
+
+  @override
+  String get devicesStatusOffline => 'Офлайн';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Офлайн · последно видян $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Агентът работи';
+
+  @override
+  String get devicesCommandsAndFiles => 'Команди и файлове';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Това прекъсва връзката с компютъра и отнема достъпа му, докато не бъде свързан отново от приложението NeoAgent на това устройство.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Това прекъсва връзката с компютъра и спира neoagent там. За да го добавите отново, използвайте „$arg1“ за нов код.';
+  }
+
+  @override
+  String get devicesFirstRunTitle => 'Този компютър е свързан с вашия агент';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Вашият агент може да изпълнява команди, да чете файлове и да управлява приложения тук, когато поискате, в рамките на разрешенията, които давате. Можете да поставите управлението от агента на пауза по всяко време от иконата в лентата с менюта или от списъка с устройства по-долу.';
+
+  @override
+  String get devicesReviewPermissions => 'Преглед на разрешенията';
+
+  @override
+  String get devicesGotIt => 'Разбрах';
 }

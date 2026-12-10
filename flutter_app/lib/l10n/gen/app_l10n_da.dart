@@ -9888,7 +9888,7 @@ class AppL10nDa extends AppL10n {
   String get settingsPagePermissions => 'Tilladelser';
 
   @override
-  String get settingsPageComputer => 'Computer & web';
+  String get settingsPageComputer => 'Computere / Telefoner';
 
   @override
   String get settingsPageBehavior => 'Adfærd';
@@ -9921,7 +9921,7 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get settingsPageComputerDescription =>
-      'Den computer, dine agenter arbejder på, og de websteder, de kan læse som dig.';
+      'De computere og telefoner, dine agenter arbejder på, og de websteder, de kan læse som dig.';
 
   @override
   String get settingsPageModelsDescription =>
@@ -14416,4 +14416,107 @@ class AppL10nDa extends AppL10n {
   @override
   String get phoneControlRestrictedHint =>
       'Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger.';
+
+  @override
+  String get deviceBarDefaultComputer => 'Standardcomputer';
+
+  @override
+  String get deviceBarDefaultPhone => 'Standardtelefon';
+
+  @override
+  String get deviceBarDefaultDevice => 'Standardenhed';
+
+  @override
+  String get deviceBarName => 'Enhedsnavn';
+
+  @override
+  String deviceBarRemoveTitle(Object? arg1) {
+    return 'Fjern $arg1?';
+  }
+
+  @override
+  String deviceBarRemovePhoneDetail(Object? arg1) {
+    return 'Dette afbryder telefonen. Slå „$arg1“ til i NeoAgent-appen på telefonen for at tilføje den igen.';
+  }
+
+  @override
+  String get deviceBarAddPhone => 'Tilføj en telefon';
+
+  @override
+  String deviceBarAddPhoneDetail(Object? arg1, Object? arg2) {
+    return 'Åbn NeoAgent-appen på din Android-telefon, og log ind på denne server. Gå derefter til Indstillinger › $arg1, og slå „$arg2“ til.';
+  }
+
+  @override
+  String get deviceBarEmulator => 'Android-emulator';
+
+  @override
+  String deviceBarDefaultIsPhone(Object? arg1) {
+    return '$arg1 er standardenheden';
+  }
+
+  @override
+  String get deviceBarDefaultIsPhoneDetail =>
+      'Dens skærm er under fanen Android. Vælg en computer ovenfor for at gøre den til standard i stedet.';
+
+  @override
+  String get devicesCloud => 'Cloud';
+
+  @override
+  String get devicesTabComputer => 'Computer';
+
+  @override
+  String get devicesAddComputer => 'Tilføj en computer';
+
+  @override
+  String get devicesThisDeviceReady => 'Denne enhed er klar';
+
+  @override
+  String get devicesThisDevicePaused => 'Denne enhed er sat på pause';
+
+  @override
+  String get devicesWakeComputer => 'Væk computeren';
+
+  @override
+  String get devicesWake => 'Væk';
+
+  @override
+  String get devicesStatusOnline => 'Online';
+
+  @override
+  String get devicesStatusOffline => 'Offline';
+
+  @override
+  String devicesStatusOfflineSince(Object? arg1) {
+    return 'Offline · sidst set $arg1';
+  }
+
+  @override
+  String get devicesAgentActive => 'Agent aktiv';
+
+  @override
+  String get devicesCommandsAndFiles => 'Kommandoer og filer';
+
+  @override
+  String get devicesRemoveCompanionDetail =>
+      'Dette afbryder computeren og fjerner dens adgang, indtil den forbindes igen fra NeoAgent-appen på enheden.';
+
+  @override
+  String devicesRemoveCliDetail(Object? arg1) {
+    return 'Dette afbryder computeren og stopper neoagent der. Brug „$arg1“ for at få en ny kode, hvis du vil tilføje den igen.';
+  }
+
+  @override
+  String get devicesFirstRunTitle =>
+      'Denne computer er forbundet til din agent';
+
+  @override
+  String get devicesFirstRunDetail =>
+      'Din agent kan køre kommandoer, læse filer og styre apps her, når du beder om det, inden for de tilladelser, du giver. Du kan til enhver tid sætte agentens styring på pause fra menulinjen eller enhedslisten nedenfor.';
+
+  @override
+  String get devicesReviewPermissions => 'Gennemgå tilladelser';
+
+  @override
+  String get devicesGotIt => 'Forstået';
 }
