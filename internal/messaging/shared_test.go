@@ -30,6 +30,25 @@ func (l *sharedLog) add(e ...any) {
 	l.mu.Unlock()
 }
 
+// waitFor waits until an entry of the given kind is logged: delivery to the
+// engine runs on its own goroutine, and a loaded CI runner can take a while.
+func (l *sharedLog) waitFor(t *testing.T, kind string) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for time.Now().Before(deadline) {
+		l.mu.Lock()
+		for _, e := range l.entries {
+			if len(e) > 0 && e[0] == kind {
+				l.mu.Unlock()
+				return
+			}
+		}
+		l.mu.Unlock()
+		time.Sleep(5 * time.Millisecond)
+	}
+	t.Fatalf("no %q logged within 5s", kind)
+}
+
 func (l *sharedLog) take() [][]any {
 	l.mu.Lock()
 	defer l.mu.Unlock()
@@ -236,7 +255,7 @@ func TestSharedAccountsMatchNode(t *testing.T) {
 	entries, _ = shared.StatusEntries(ctx, 1, "a1")
 	step("status entries other agent", entries)
 	adapter.ev.Message(Inbound{ChatID: "dm_77", Content: "hi there", Metadata: map[string]any{"a": 1}})
-	time.Sleep(50 * time.Millisecond)
+	log.waitFor(t, "ingest")
 	step("message routed", nil)
 	adapter.ev.Message(Inbound{ChatID: "dm_999", Content: "stranger"})
 	step("stranger ignored", nil)
