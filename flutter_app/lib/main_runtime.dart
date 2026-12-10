@@ -55,7 +55,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       _homeWidgetSync = _HomeWidgetSync(_controller);
     }
     if (_supportsDesktopShell) {
-      _controller.quitForAppUpdate = _quitDesktopShell;
+      _controller.appUpdater.quit = _quitDesktopShell;
       unawaited(_initializeDesktopShell());
     }
   }
@@ -540,9 +540,21 @@ class _NeoAgentAppState extends State<NeoAgentApp>
                                     ),
                                   if (_webAppUpdateMonitor.isSupported &&
                                       _webAppUpdateMonitor.updateAvailable)
-                                    _UpdateBanner.web(_webAppUpdateMonitor),
-                                  if (_controller.showAppUpdateBanner)
-                                    _UpdateBanner.app(_controller),
+                                    NeoUpdateNotice(
+                                      palette: _palette,
+                                      message:
+                                          appStrings.aNewerWebBuildIsAvailable,
+                                      actionLabel: appStrings.reloadNow,
+                                      onAction:
+                                          _webAppUpdateMonitor.reloadToLatest,
+                                      busy: _webAppUpdateMonitor.isReloading,
+                                    ),
+                                  if (_controller.appUpdater.showBanner)
+                                    NeoAppUpdateBanner(
+                                      palette: _palette,
+                                      updater: _controller.appUpdater,
+                                      strings: _appUpdateStrings(_controller),
+                                    ),
                                 ])
                                   Padding(
                                     padding: const EdgeInsets.fromLTRB(

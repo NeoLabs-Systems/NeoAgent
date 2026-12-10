@@ -66,8 +66,11 @@ class NeoAgentController extends ChangeNotifier {
   final WebAuthnClient _webAuthnClient;
   final BackendDiscoveryService _backendDiscoveryService =
       BackendDiscoveryService();
-  final app_release_updater.AppReleaseUpdater _appReleaseUpdater =
-      app_release_updater.AppReleaseUpdater();
+  /// This app's own releases: the update banner and settings panel follow
+  /// it, and it notifies through this controller.
+  late final NeoAppUpdater appUpdater = NeoAppUpdater(
+    neoAgentUpdateSource(launcherMode: isLauncherMode),
+  )..addListener(notifyListeners);
   final LiveVoiceCapture _liveVoiceCapture = LiveVoiceCapture();
   final DesktopCompanionManager _desktopCompanion = DesktopCompanionManager(
     screenCapture: createDesktopScreenCapture(),
@@ -186,8 +189,6 @@ class NeoAgentController extends ChangeNotifier {
   bool isSavingWorkspaceFile = false;
   bool isPreparingQrLogin = false;
   bool isApprovingQrLogin = false;
-  bool isCheckingAppUpdate = false;
-  bool isInstallingAppUpdate = false;
   bool isLoadingAccess = false;
   bool socketConnected = false;
   bool hasNetworkConnection = true;
@@ -212,19 +213,6 @@ class NeoAgentController extends ChangeNotifier {
   String? qrLoginErrorMessage;
   String appUpdateChannel = 'stable';
   bool appUpdateAutoCheckEnabled = true;
-  String? installedAppVersion;
-  app_release_updater.AppReleaseInfo? availableAppUpdate;
-  String? appUpdateErrorMessage;
-  DateTime? appUpdateLastCheckedAt;
-  app_release_updater.AppUpdateProgress? appUpdateProgress;
-
-  /// The release the user put off; its banner stays hidden until a newer one.
-  String? _dismissedAppUpdateVersion;
-  Timer? _appUpdateTimer;
-
-  /// Quits the app so a downloaded update can replace it. The desktop shell
-  /// sets this; other platforms hand updates to the system installer.
-  Future<void> Function()? quitForAppUpdate;
   String? backendDiscoveryErrorMessage;
   List<BackendDiscoveryCandidate> discoveredBackends =
       const <BackendDiscoveryCandidate>[];
@@ -695,8 +683,7 @@ class NeoAgentController extends ChangeNotifier {
     runActivity.dispose();
     _diagnosticLogSubscription?.cancel();
     _connectivitySubscription?.cancel();
-    _appUpdateTimer?.cancel();
-    _appReleaseUpdater.dispose();
+    appUpdater.dispose();
     _backendDiscoveryService.dispose();
     _desktopCompanion.removeListener(_onDesktopCompanionChanged);
     _localDisconnectHoldTimer?.cancel();
@@ -791,30 +778,13 @@ class NeoAgentController extends ChangeNotifier {
   bool get isLiveVoiceCaptureEngaged =>
       _isStartingLiveVoice || _liveVoiceCaptureActive;
 
-  bool get appUpdaterConfigured =>
-      !kIsWeb && app_release_updater.appUpdaterConfigured;
+  bool get appUpdaterConfigured => appUpdater.supported;
 
   bool get showOfflineBanner => networkStatusKnown && !hasNetworkConnection;
 
   String get offlineBannerMessage => isAuthenticated
       ? appStrings.noNetworkConnectionNeoagentWillReconnectWhen
       : appStrings.noNetworkConnectionConnectToKeep;
-
-  String get appUpdateLastCheckedLabel {
-    final checkedAt = appUpdateLastCheckedAt;
-    if (checkedAt == null) {
-      return appStrings.notCheckedYet;
-    }
-    final local = checkedAt.toLocal();
-    final minute = local.minute.toString().padLeft(2, '0');
-    return appStrings.arg1Arg2Arg3Arg4Arg5(
-      local.year,
-      local.month.toString().padLeft(2, '0'),
-      local.day.toString().padLeft(2, '0'),
-      local.hour.toString().padLeft(2, '0'),
-      minute,
-    );
-  }
 
   void _appendChatMessage(
     String content, {
@@ -1043,7 +1013,6 @@ class NeoAgentController extends ChangeNotifier {
         : 'stable';
     appUpdateAutoCheckEnabled =
         _prefs?.getBool('app.update.autoCheckEnabled') ?? true;
-    installedAppVersion = await _safeLoadInstalledAppVersion();
     await refreshConnectivityStatus();
     if (_connectivityPluginAvailable && _connectivitySubscription == null) {
       try {
@@ -1214,14 +1183,6 @@ class NeoAgentController extends ChangeNotifier {
         left.port == right.port;
   }
 
-  Future<String?> _safeLoadInstalledAppVersion() async {
-    try {
-      return await _appReleaseUpdater.currentVersion();
-    } catch (_) {
-      return null;
-    }
-  }
-
   Future<void> refreshConnectivityStatus() async {
     if (!_connectivityPluginAvailable) {
       if (!networkStatusKnown || !hasNetworkConnection) {
@@ -1252,11 +1213,6 @@ class NeoAgentController extends ChangeNotifier {
     final changed = !networkStatusKnown || connected != hasNetworkConnection;
     networkStatusKnown = true;
     hasNetworkConnection = connected;
-    if (connected &&
-        appUpdateErrorMessage ==
-            appStrings.noNetworkConnectionReconnectToCheck) {
-      appUpdateErrorMessage = null;
-    }
     if (changed) {
       notifyListeners();
     }
@@ -1281,11 +1237,9 @@ class NeoAgentController extends ChangeNotifier {
       return;
     }
     appUpdateChannel = normalized;
-    availableAppUpdate = null;
-    appUpdateErrorMessage = null;
     await _prefs?.setString('app.update.channel', normalized);
     notifyListeners();
-    unawaited(checkForAppUpdates());
+    unawaited(appUpdater.check(channel: normalized));
   }
 
   Future<void> setAppUpdateAutoCheckEnabled(bool enabled) async {
@@ -1298,104 +1252,15 @@ class NeoAgentController extends ChangeNotifier {
   /// Checks now and every few hours after: the desktop app can stay in the
   /// tray for days.
   void _scheduleAppUpdateChecks() {
-    _appUpdateTimer?.cancel();
-    _appUpdateTimer = null;
-    if (!appUpdaterConfigured || !appUpdateAutoCheckEnabled) return;
-    unawaited(checkForAppUpdates(silent: true));
-    _appUpdateTimer = Timer.periodic(
-      const Duration(hours: 6),
-      (_) => unawaited(checkForAppUpdates(silent: true)),
-    );
-  }
-
-  bool get showAppUpdateBanner {
-    final release = availableAppUpdate;
-    return release != null &&
-        (isInstallingAppUpdate || release.version != _dismissedAppUpdateVersion);
-  }
-
-  void dismissAppUpdate() {
-    _dismissedAppUpdateVersion = availableAppUpdate?.version;
-    notifyListeners();
-  }
-
-  Future<void> checkForAppUpdates({bool silent = false}) async {
-    if (isCheckingAppUpdate || isInstallingAppUpdate) {
-      return;
-    }
-    if (!appUpdaterConfigured) {
-      appUpdateErrorMessage = kIsWeb
-          ? null
-          : appStrings.appUpdatesAreNotConfiguredFor;
-      if (!silent) {
-        notifyListeners();
-      }
-      return;
-    }
-    if (!hasNetworkConnection) {
-      appUpdateErrorMessage = appStrings.noNetworkConnectionReconnectToCheck;
-      if (!silent) {
-        notifyListeners();
-      }
-      return;
-    }
-
-    isCheckingAppUpdate = true;
-    if (!silent) {
-      appUpdateErrorMessage = null;
-    }
-    notifyListeners();
-
-    try {
-      final result = await _appReleaseUpdater.checkForUpdate(
-        channel: appUpdateChannel,
-        launcherMode: isLauncherMode,
-      );
-      installedAppVersion = result.currentVersion;
-      appUpdateLastCheckedAt = DateTime.now();
-      appUpdateErrorMessage = result.errorMessage;
-      availableAppUpdate = result.release;
-    } finally {
-      isCheckingAppUpdate = false;
-      notifyListeners();
+    if (appUpdateAutoCheckEnabled) {
+      appUpdater.checkAutomatically(() => appUpdateChannel);
+    } else {
+      appUpdater.stopAutomaticChecks();
     }
   }
 
   Future<Map<String, dynamic>> testCliRuntime() =>
       _backendClient.testCli(backendUrl);
-
-  /// Downloads, verifies and installs [availableAppUpdate]. On desktop the
-  /// app quits so the update can replace it and start it again.
-  Future<void> installAppUpdate() async {
-    final release = availableAppUpdate;
-    if (release == null || isInstallingAppUpdate) {
-      return;
-    }
-    isInstallingAppUpdate = true;
-    appUpdateErrorMessage = null;
-    appUpdateProgress = null;
-    notifyListeners();
-    try {
-      final handoff = await _appReleaseUpdater.install(
-        release,
-        onProgress: (progress) {
-          appUpdateProgress = progress;
-          notifyListeners();
-        },
-      );
-      if (handoff == app_release_updater.AppUpdateHandoff.quitToFinish) {
-        await quitForAppUpdate?.call();
-      }
-    } on app_release_updater.AppUpdateException catch (error) {
-      appUpdateErrorMessage = error.message;
-    } catch (error) {
-      appUpdateErrorMessage = formatCaughtError(error);
-    } finally {
-      isInstallingAppUpdate = false;
-      appUpdateProgress = null;
-      notifyListeners();
-    }
-  }
 
   Future<void> discoverBackends() async {
     if (isDiscoveringBackends || kIsWeb) return;

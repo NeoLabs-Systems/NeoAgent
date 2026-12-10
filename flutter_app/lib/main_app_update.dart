@@ -1,110 +1,63 @@
 part of 'main.dart';
 
-/// The app's own updates in settings: where this install stands, the one
-/// action that matters right now, and the channel.
+/// NeoAgent's words for the shared app update banner and panel.
+NeoAppUpdateStrings _appUpdateStrings(NeoAgentController controller) =>
+    NeoAppUpdateStrings(
+      available: appStrings.appUpdateAvailable,
+      upToDate: appStrings.appUpdateUpToDate,
+      updateNow: appStrings.appUpdateInstall,
+      notNow: appStrings.notNow,
+      retry: appStrings.retry,
+      checkNow: appStrings.checkNow,
+      downloading: appStrings.appUpdateDownloading,
+      verifying: appStrings.appUpdateVerifying,
+      installing: appStrings.appUpdateInstalling,
+      status: appStrings.installedArg1LastCheckedArg2,
+      neverChecked: appStrings.notCheckedYet,
+      checkedAt: (time) {
+        final local = time.toLocal();
+        String two(int value) => value.toString().padLeft(2, '0');
+        return appStrings.arg1Arg2Arg3Arg4Arg5(
+          local.year,
+          two(local.month),
+          two(local.day),
+          two(local.hour),
+          two(local.minute),
+        );
+      },
+      stable: appStrings.stable,
+      beta: appStrings.beta,
+      checkAutomatically: appStrings.appUpdateCheckAutomatically,
+      checkFailed: (status, detail) => status != null
+          ? appStrings.githubReleaseCheckFailedWithHttp(status)
+          : !controller.hasNetworkConnection
+          ? appStrings.noNetworkConnectionReconnectToCheck
+          : formatCaughtError(detail ?? ''),
+      notSigned: appStrings.appUpdateNotSigned,
+      verificationFailed: appStrings.appUpdateVerificationFailed,
+      downloadFailed: appStrings.appUpdateDownloadFailed,
+      installFailed: (detail) => detail == null
+          ? appStrings.androidPackageInstallerCouldNotBe
+          : appStrings.appUpdateInstallFailed(detail),
+      allowUnknownApps: appStrings.allowInstallUnknownAppsForNeoagent,
+    );
+
+/// The app's own updates in settings, on desktop and in the Android launcher.
 class _AppUpdatePanel extends StatelessWidget {
   const _AppUpdatePanel({required this.controller});
 
   final NeoAgentController controller;
 
   @override
-  Widget build(BuildContext context) {
-    final release = controller.availableAppUpdate;
-    final installing = controller.isInstallingAppUpdate;
-    final checking = controller.isCheckingAppUpdate;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Icon(
-              release == null
-                  ? Icons.check_circle_outline
-                  : Icons.system_update_alt,
-              color: release == null ? _success : _accent,
-              size: 20,
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                installing
-                    ? _appUpdateProgressLabel(controller.appUpdateProgress)
-                    : release == null
-                    ? appStrings.appUpdateUpToDate
-                    : appStrings.appUpdateAvailable(release.version),
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          appStrings.installedArg1LastCheckedArg2(
-            controller.installedAppVersion ?? '—',
-            controller.appUpdateLastCheckedLabel,
-          ),
-          style: TextStyle(color: _textSecondary, fontSize: 13),
-        ),
-        if (installing) ...<Widget>[
-          const SizedBox(height: 12),
-          LinearProgressIndicator(
-            value: controller.appUpdateProgress?.fraction,
-            minHeight: 4,
-            borderRadius: BorderRadius.circular(999),
-          ),
-        ],
-        if (controller.appUpdateErrorMessage case final message?
-            when !installing) ...<Widget>[
-          const SizedBox(height: 12),
-          _InlineError(message: message),
-        ],
-        const SizedBox(height: 16),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: <Widget>[
-            if (release != null)
-              FilledButton.icon(
-                onPressed: installing ? null : controller.installAppUpdate,
-                icon: const Icon(Icons.system_update_alt_rounded),
-                label: Text(appStrings.appUpdateInstall),
-              ),
-            OutlinedButton.icon(
-              onPressed: checking || installing
-                  ? null
-                  : () => controller.checkForAppUpdates(),
-              icon: checking
-                  ? const SizedBox.square(
-                      dimension: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.sync_rounded),
-              label: Text(appStrings.checkNow),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        SegmentedButton<String>(
-          segments: <ButtonSegment<String>>[
-            ButtonSegment<String>(
-              value: 'stable',
-              label: Text(appStrings.stable),
-            ),
-            ButtonSegment<String>(value: 'beta', label: Text(appStrings.beta)),
-          ],
-          selected: <String>{controller.appUpdateChannel},
-          onSelectionChanged: installing
-              ? null
-              : (selection) =>
-                    unawaited(controller.setAppUpdateChannel(selection.first)),
-        ),
-        SwitchListTile.adaptive(
-          value: controller.appUpdateAutoCheckEnabled,
-          contentPadding: EdgeInsets.zero,
-          title: Text(appStrings.appUpdateCheckAutomatically),
-          onChanged: controller.setAppUpdateAutoCheckEnabled,
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NeoAppUpdatePanel(
+    palette: _palette,
+    updater: controller.appUpdater,
+    strings: _appUpdateStrings(controller),
+    channel: controller.appUpdateChannel,
+    onChannelChanged: (channel) =>
+        unawaited(controller.setAppUpdateChannel(channel)),
+    checkAutomatically: controller.appUpdateAutoCheckEnabled,
+    onCheckAutomaticallyChanged: (enabled) =>
+        unawaited(controller.setAppUpdateAutoCheckEnabled(enabled)),
+  );
 }

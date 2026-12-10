@@ -23,6 +23,11 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
+        NeoAppUpdateBanner,
+        NeoAppUpdatePanel,
+        NeoAppUpdateStrings,
+        NeoAppUpdater,
+        NeoUpdateNotice,
         NeoBootSplash,
         NeoSystemGrant,
         NeoSystemGrantNotice,
@@ -72,7 +77,7 @@ import 'package:window_manager/window_manager.dart';
 import 'src/android_launcher_bridge.dart';
 import 'src/app_launch_bridge.dart';
 import 'src/app_link.dart';
-import 'src/app_release_updater.dart' as app_release_updater;
+import 'src/app_update_source.dart';
 import 'src/background_keepalive.dart';
 import 'src/composer_send_key.dart';
 import 'src/generation_stats.dart';

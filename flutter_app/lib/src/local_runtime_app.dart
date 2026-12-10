@@ -1,7 +1,7 @@
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:neolabs_flutter/installer.dart';
 
-import 'app_release_updater.dart';
+import 'app_update_source.dart';
 import 'setup_contract.g.dart';
 
 const String _runtimeSigningPublicKey = String.fromEnvironment(
