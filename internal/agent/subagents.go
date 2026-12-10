@@ -211,10 +211,16 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 		result, err := e.run(childCtx, userID, contract, options)
 		record.mu.Lock()
 		defer func() {
-			record.settled = true
 			drop := record.drop
 			record.mu.Unlock()
+			// Queue the report before the record counts as settled. A parent
+			// ends once it has no notes waiting and no sub-agent running, so a
+			// record settled ahead of its report could let the parent finish in
+			// between and the report would be lost.
 			e.reportSubagent(record)
+			record.mu.Lock()
+			record.settled = true
+			record.mu.Unlock()
 			if drop {
 				e.subagents.mu.Lock()
 				if e.subagents.records[record.handle] == record {
