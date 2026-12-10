@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neoagent_flutter/src/desktop_companion.dart';
 import 'package:neoagent_flutter/src/desktop_companion_actions.dart';
@@ -114,6 +115,10 @@ void main() {
   test(
     'local computer permissions distinguish once from remembered access',
     () async {
+      // flutter test reports Android, which is a phone; files and shell are
+      // desktop permissions.
+      debugDefaultTargetPlatformOverride = TargetPlatform.linux;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
       SharedPreferences.setMockInitialValues(<String, Object>{});
       final prefs = await SharedPreferences.getInstance();
       final manager = DesktopCompanionManager(
