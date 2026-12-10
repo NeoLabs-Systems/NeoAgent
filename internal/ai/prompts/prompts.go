@@ -25,6 +25,18 @@ type Fragment struct {
 	Text    string
 }
 
+// The markdown files are embedded verbatim, but their line endings are not
+// stable across platforms: with `* text=auto` in .gitattributes, a Windows
+// checkout with core.autocrlf=true materialises them with CRLF, and the Go
+// toolchain embeds the bytes exactly as they sit in the working tree. Normalise
+// before parsing so the fragments are identical no matter where the binary was
+// built. This is why the parser accepts LF-only structure below: the raw bytes
+// are converted to LF first, so downstream rendering never depends on the
+// build machine's checkout settings.
+func normalizeLineEndings(raw []byte) string {
+	return strings.ReplaceAll(string(raw), "\r\n", "\n")
+}
+
 var headerPattern = regexp.MustCompile(`(?s)^---\n(.*?)\n---\n(.*)$`)
 
 func parse(file string) (Fragment, error) {
@@ -32,7 +44,7 @@ func parse(file string) (Fragment, error) {
 	if err != nil {
 		return Fragment{}, fmt.Errorf("prompts: %w", err)
 	}
-	match := headerPattern.FindStringSubmatch(string(raw))
+	match := headerPattern.FindStringSubmatch(normalizeLineEndings(raw))
 	if match == nil {
 		return Fragment{}, fmt.Errorf("prompts: fragment %s has no header", file)
 	}

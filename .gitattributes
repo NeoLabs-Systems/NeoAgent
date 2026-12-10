@@ -1,2 +1,7 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Prompt fragments are embedded into the binary byte-for-byte (//go:embed).
+# They must be LF on every platform so the shipped binaries are identical no
+# matter which OS or core.autocrlf setting produced the checkout.
+internal/ai/prompts/**/*.md text eol=lf
