@@ -26,7 +26,7 @@ type appSlot struct {
 }
 
 // appSlots are the installers shown as badges, in display order. The first
-// pattern that matches an asset name wins (the launcher APK before the APK).
+// pattern that matches an asset name wins.
 var appSlots = []appSlot{
 	{"macos-arm64", "macOS", "Apple Silicon", "macOS", "Apple_Silicon", "apple", "1c2117", regexp.MustCompile(`^neoagent-macos-arm64-.+\.dmg$`)},
 	{"macos-x64", "macOS", "Intel", "macOS", "Intel", "apple", "1c2117", regexp.MustCompile(`^neoagent-macos-x64-.+\.dmg$`)},
@@ -35,14 +35,12 @@ var appSlots = []appSlot{
 	{"linux-appimage", "Linux", "AppImage", "Linux", "AppImage", "linux", "2f7d6e", regexp.MustCompile(`^neoagent-linux-x86_64-.+\.AppImage$`)},
 	{"linux-deb", "Linux", "Debian / Ubuntu", "Linux", "deb", "debian", "a80030", regexp.MustCompile(`^neoagent-linux-amd64-.+\.deb$`)},
 	{"linux-arch", "Linux", "Arch", "Linux", "Arch", "archlinux", "1793d1", regexp.MustCompile(`^neoagent-arch-x86_64-.+\.pkg\.tar\.zst$`)},
-	{"android", "Android", "APK", "Android", "APK", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-.+\.apk$`)},
+	{"android", "Android", "APK", "Android", "APK", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-\d.*\.apk$`)},
+	{"android-phone-control", "Android", "APK with phone control", "Android", "Phone control", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-phone-control-.+\.apk$`)},
 	{"android-launcher", "Android", "Launcher APK", "Android", "Launcher", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-launcher-.+\.apk$`)},
 }
 
 func classify(name string) string {
-	if appSlots[8].pattern.MatchString(name) {
-		return "android-launcher"
-	}
 	for _, s := range appSlots {
 		if s.pattern.MatchString(name) {
 			return s.id

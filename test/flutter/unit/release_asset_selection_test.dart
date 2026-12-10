@@ -140,4 +140,33 @@ void main() {
       'neoagent-3.4.8.apk',
     );
   });
+
+  test('each Android build updates to its own APK', () {
+    const names = <String>[
+      'neoagent-android-3.4.8.apk',
+      'neoagent-android-phone-control-3.4.8.apk',
+      'neoagent-android-launcher-3.4.8.apk',
+      'neoagent-macos-arm64-3.4.8.dmg',
+    ];
+    List<String> pick({required bool launcher, required bool phoneControl}) =>
+        names
+            .where(
+              (name) => isAndroidUpdateApk(
+                name,
+                launcherMode: launcher,
+                phoneControl: phoneControl,
+              ),
+            )
+            .toList();
+
+    expect(pick(launcher: false, phoneControl: true), <String>[
+      'neoagent-android-phone-control-3.4.8.apk',
+    ]);
+    expect(pick(launcher: false, phoneControl: false), <String>[
+      'neoagent-android-3.4.8.apk',
+    ]);
+    expect(pick(launcher: true, phoneControl: true), <String>[
+      'neoagent-android-launcher-3.4.8.apk',
+    ]);
+  });
 }

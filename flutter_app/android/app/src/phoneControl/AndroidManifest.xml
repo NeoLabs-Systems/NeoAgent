@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Phone control: this phone as one of the user's devices, which the agent can
+  see and act on. Only the full build merges this file; the lite build leaves
+  the accessibility service out, because Play Protect blocks apps that
+  declare one when installed from outside a store. See build.gradle.kts.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <service
+            android:name="com.neoagent.flutter_app.computer.ComputerAccessService"
+            android:exported="false"
+            android:label="@string/neoagent_computer_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/neoagent_computer_service" />
+        </service>
+    </application>
+</manifest>

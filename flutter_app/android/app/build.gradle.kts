@@ -27,6 +27,14 @@ val applicationLabelValue = if (launcherBuild) "NeoAgent Launcher" else "NeoAgen
 val androidAppModeValue = if (launcherBuild) "launcher" else "standard"
 val launcherHomeEnabledValue = launcherBuild.toString()
 
+// The lite build ships without phone control: no accessibility service in the
+// manifest, so Play Protect lets it install from outside a store. Everything
+// else is the same app with the same id, so either build updates the other.
+val phoneControlBuild =
+    System.getenv("NEOAGENT_ANDROID_PHONE_CONTROL")
+        ?.trim()
+        ?.lowercase() !in setOf("0", "false", "no", "off")
+
 android {
     namespace = "com.neoagent.flutter_app"
     compileSdk = flutter.compileSdkVersion
@@ -90,3 +98,12 @@ dependencies {
 flutter {
     source = "../.."
 }
+
+androidComponents {
+    onVariants { variant ->
+        if (phoneControlBuild) {
+            variant.sources.manifests.addStaticManifestFile("src/phoneControl/AndroidManifest.xml")
+        }
+    }
+}
+

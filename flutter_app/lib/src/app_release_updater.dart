@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'android_app_installer.dart';
+import 'build_variant.dart';
 import 'host_architecture.dart';
 import 'error_text.dart';
 import 'oauth_launcher.dart';
@@ -425,14 +426,13 @@ class AppReleaseUpdater {
     }
     switch (defaultTargetPlatform) {
       case TargetPlatform.android:
-        return launcherMode
-            ? <bool Function(String)>[
-                (name) => name.endsWith('.apk') && name.contains('launcher'),
-              ]
-            : <bool Function(String)>[
-                (name) => name.endsWith('.apk') && !name.contains('launcher'),
-                (name) => name.endsWith('.apk'),
-              ];
+        return <bool Function(String)>[
+          (name) => isAndroidUpdateApk(
+            name,
+            launcherMode: launcherMode,
+            phoneControl: phoneControlBuild,
+          ),
+        ];
       case TargetPlatform.macOS:
         return <bool Function(String)>[
           (name) => name.endsWith('.dmg'),
@@ -565,4 +565,19 @@ class _ParsedVersion implements Comparable<_ParsedVersion> {
       right.prereleaseNumber ?? 0,
     );
   }
+}
+
+/// Whether [name] is the APK this Android build updates to. The launcher
+/// build takes the launcher APK. The default build (no [phoneControl]) never
+/// picks up the phone control APK, so an update never brings back what Play
+/// Protect blocks, and a phone control build stays one.
+bool isAndroidUpdateApk(
+  String name, {
+  required bool launcherMode,
+  required bool phoneControl,
+}) {
+  if (!name.endsWith('.apk')) return false;
+  if (launcherMode) return name.contains('launcher');
+  return !name.contains('launcher') &&
+      name.contains('-phone-control-') == phoneControl;
 }

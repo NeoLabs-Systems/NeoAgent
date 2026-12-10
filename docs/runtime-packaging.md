@@ -27,7 +27,7 @@ If a platform's runtime cannot be built, the executables stage publishes nothing
 | Release asset manifest | `neoagent-release-manifest-<version>.json` and `.sig` (SHA-256 of every asset) | `neoagent-release release-manifest` |
 | Standalone CLI | `neoagent-cli-<platform>-<arch>-<version>` (`.exe` on Windows) | The `neoagent` binary itself |
 | Desktop installers | `.dmg`, Inno Setup `.exe`, `.deb`, `.pkg.tar.zst`, `.AppImage` | Flutter desktop builds |
-| Android | `neoagent-android-<version>.apk`, `neoagent-android-launcher-<version>.apk` | Flutter Android builds |
+| Android | `neoagent-android-<version>.apk` (no phone control), `neoagent-android-phone-control-<version>.apk`, `neoagent-android-launcher-<version>.apk` | Flutter Android builds |
 
 | Platform | Runtime and CLI architectures |
 |---|---|

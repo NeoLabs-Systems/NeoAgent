@@ -823,6 +823,11 @@ jobs:
           mkdir -p ../dist/android-build
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-standard.apk
+          # Lite: no phone control and no accessibility service, so Play
+          # Protect lets it install from outside a store.
+          NEOAGENT_ANDROID_PHONE_CONTROL=false \
+            flutter build apk --release --dart-define=NEOAGENT_PHONE_CONTROL=false
+          cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-lite.apk
           NEOAGENT_ANDROID_LAUNCHER_MODE=true \
             flutter build apk --release -t lib/main_launcher_entry.dart
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-launcher.apk
@@ -833,6 +838,7 @@ jobs:
           set -euo pipefail
           APKS=(
             "../dist/android-build/app-release-standard.apk"
+            "../dist/android-build/app-release-lite.apk"
             "../dist/android-build/app-release-launcher.apk"
           )
           for APK_PATH in "${APKS[@]}"; do
@@ -850,16 +856,33 @@ jobs:
             "${BUILD_TOOLS_DIR}/apksigner" verify --print-certs "$APK_PATH"
             jarsigner -verify "$APK_PATH" >/dev/null
           done
+          # The lite APK must not declare an accessibility service; the
+          # standard one must.
+          service_count() {
+            "${BUILD_TOOLS_DIR}/aapt2" dump xmltree --file AndroidManifest.xml "$1" |
+              grep -c 'android.accessibilityservice.AccessibilityService' || true
+          }
+          if [ "$(service_count ../dist/android-build/app-release-lite.apk)" != 0 ]; then
+            echo "The lite APK declares an accessibility service."
+            exit 1
+          fi
+          if [ "$(service_count ../dist/android-build/app-release-standard.apk)" = 0 ]; then
+            echo "The standard APK is missing the phone control service."
+            exit 1
+          fi
 
       - name: Stage Android APK artifacts
         run: |
           set -euo pipefail
           mkdir -p ../dist
-          if [ ! -f ../dist/android-build/app-release-standard.apk ] || [ ! -f ../dist/android-build/app-release-launcher.apk ]; then
+          if [ ! -f ../dist/android-build/app-release-standard.apk ] || [ ! -f ../dist/android-build/app-release-lite.apk ] || [ ! -f ../dist/android-build/app-release-launcher.apk ]; then
             echo "Expected staged Android APKs were not produced."
             exit 1
           fi
-          cp ../dist/android-build/app-release-standard.apk "../dist/neoagent-android-${{ steps.version.outputs.version }}.apk"
+          # The default APK has no phone control, so Play Protect lets it
+          # install; phone control ships as its own APK.
+          cp ../dist/android-build/app-release-lite.apk "../dist/neoagent-android-${{ steps.version.outputs.version }}.apk"
+          cp ../dist/android-build/app-release-standard.apk "../dist/neoagent-android-phone-control-${{ steps.version.outputs.version }}.apk"
           cp ../dist/android-build/app-release-launcher.apk "../dist/neoagent-android-launcher-${{ steps.version.outputs.version }}.apk"
           ls -la ../dist
 

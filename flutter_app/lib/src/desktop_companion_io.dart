@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'build_variant.dart';
 import 'desktop_companion_actions.dart';
 import 'desktop_companion_health.dart';
 import 'desktop_native_bridge.dart';
@@ -96,12 +97,12 @@ class DesktopCompanionManager extends ChangeNotifier {
         TargetPlatform.macOS,
         TargetPlatform.windows,
         TargetPlatform.linux,
-        TargetPlatform.android,
+        if (phoneControlBuild) TargetPlatform.android,
       }.contains(defaultTargetPlatform);
 
   /// This client is a phone. A desktop is always available as a device while
   /// the app runs; a phone only once its owner turns phone control on.
-  bool get isPhone => _actions.isPhone;
+  bool get isPhone => supported && _actions.isPhone;
   bool get enabled => _enabled;
   bool get paused => _paused;
   bool get connecting => _connecting;

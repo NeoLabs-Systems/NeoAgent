@@ -19,7 +19,7 @@ description: Application modes, backend communication, Android bridges, and how 
 | Wearable | `firmware/neoagent_wearable_esp32s3_amoled` (ESP-IDF) | ESP32-S3, push-to-talk voice |
 
 - **No iOS.** There is no iOS build.
-- **Release names.** Android releases ship `neoagent-android-<version>.apk` and `neoagent-android-launcher-<version>.apk`.
+- **Release names.** Android releases ship `neoagent-android-<version>.apk`, `neoagent-android-phone-control-<version>.apk` and `neoagent-android-launcher-<version>.apk`. The default APK leaves out phone control and its accessibility service, which Play Protect blocks in apps installed from outside a store. Each APK only updates to its own kind.
 
 ## App structure
 
