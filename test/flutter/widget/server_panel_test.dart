@@ -83,20 +83,19 @@ void main() {
     // Loopback spelled differently than the runtime reports it.
     await _pumpServerPanel(tester, 'http://127.0.0.1:8081');
 
-    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsOneWidget);
     debugDefaultTargetPlatformOverride = null;
   });
 
-  // The app updates itself whatever backend it talks to; only the local
-  // runtime's logs stay tied to this machine.
-  testWidgets('a remote backend keeps the app updater but not local logs', (
+  // The app's own updater shows whatever backend it talks to (the shared
+  // updater tests cover when); only the local runtime's logs stay tied to
+  // this machine.
+  testWidgets('a remote backend gets no local logs', (
     tester,
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'https://neoagent.example.com');
 
-    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });
@@ -107,7 +106,6 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'https://localhost.attacker.example:8081');
 
-    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });
@@ -118,7 +116,6 @@ void main() {
     debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
     await _pumpServerPanel(tester, 'http://10.0.0.4:8081');
 
-    expect(find.text('Desktop app'), findsOneWidget);
     expect(find.text('View logs'), findsNothing);
     debugDefaultTargetPlatformOverride = null;
   });
