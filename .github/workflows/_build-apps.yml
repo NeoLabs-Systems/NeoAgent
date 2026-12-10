@@ -312,17 +312,12 @@ jobs:
           release_tag: ${{ inputs.release_tag }}
           files: dist/neoagent-windows-${{ matrix.architecture }}-setup-*.exe
 
+  # Flutter's release build is universal (arm64 + x86_64), so one Apple
+  # Silicon build serves both DMGs. Building it again on an Intel runner
+  # produced the same app and took about 27 extra minutes.
   build-macos-app:
-    name: Build macOS App (${{ matrix.architecture }})
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - runner: macos-26
-            architecture: arm64
-          - runner: macos-26-intel
-            architecture: x64
-    runs-on: ${{ matrix.runner }}
+    name: Build macOS App (universal)
+    runs-on: macos-26
     defaults:
       run:
         working-directory: flutter_app
@@ -470,15 +465,15 @@ jobs:
             exit 1
           fi
           DIST_DIR="$GITHUB_WORKSPACE/dist"
-          case "$(uname -m)" in
-            arm64) ARCH=arm64 ;;
-            *) ARCH=x64 ;;
-          esac
-          if [ "$ARCH" != "${{ matrix.architecture }}" ]; then
-            echo "Expected ${{ matrix.architecture }} runner, received $ARCH."
-            exit 1
-          fi
-          DMG_PATH="$DIST_DIR/neoagent-macos-$ARCH-${{ steps.version.outputs.version }}.dmg"
+          # Both DMGs ship this one app, so it has to run on both.
+          APP_BINARY="$APP_BUNDLE/Contents/MacOS/$(defaults read "$PWD/$APP_BUNDLE/Contents/Info" CFBundleExecutable)"
+          for arch in arm64 x86_64; do
+            if ! lipo "$APP_BINARY" -verify_arch "$arch"; then
+              echo "The macOS app is missing $arch: $(lipo -archs "$APP_BINARY")."
+              exit 1
+            fi
+          done
+          DMG_PATH="$DIST_DIR/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
           mkdir -p "$DIST_DIR"
           bash ../scripts/build_macos_dmg.sh "$APP_BUNDLE" "$DMG_PATH"
 
@@ -490,7 +485,7 @@ jobs:
           APPLE_NOTARY_KEY_ID: ${{ secrets.APPLE_NOTARY_KEY_ID }}
           APPLE_NOTARY_ISSUER_ID: ${{ secrets.APPLE_NOTARY_ISSUER_ID }}
         run: |
-          DMG_PATH="$GITHUB_WORKSPACE/dist/neoagent-macos-${{ matrix.architecture }}-${{ steps.version.outputs.version }}.dmg"
+          DMG_PATH="$GITHUB_WORKSPACE/dist/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
           NOTARY_KEY="$RUNNER_TEMP/AuthKey_${APPLE_NOTARY_KEY_ID}.p8"
           printf '%s' "$APPLE_NOTARY_PRIVATE_KEY_BASE64" | base64 --decode > "$NOTARY_KEY"
           codesign \
@@ -506,10 +501,22 @@ jobs:
           xcrun stapler staple "$DMG_PATH"
           xcrun stapler validate "$DMG_PATH"
 
+      # Releases, the updater and install.sh look for one DMG per
+      # architecture. The stapled ticket travels with the file, so the copies
+      # stay notarized.
+      - name: Name the installer for each architecture
+        run: |
+          DIST_DIR="$GITHUB_WORKSPACE/dist"
+          UNIVERSAL="$DIST_DIR/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
+          for arch in arm64 x64; do
+            cp "$UNIVERSAL" "$DIST_DIR/neoagent-macos-$arch-${{ steps.version.outputs.version }}.dmg"
+          done
+          rm "$UNIVERSAL"
+
       - name: Upload macOS artifact
         uses: actions/upload-artifact@v4
         with:
-          name: neoagent-macos-installer-${{ matrix.architecture }}
+          name: neoagent-macos-installer-universal
           path: dist/neoagent-macos-*.dmg
           if-no-files-found: error
 
