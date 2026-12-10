@@ -10,6 +10,37 @@ class AppL10nLv extends AppL10n {
   AppL10nLv([String locale = 'lv']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key lai nosūtītu';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key jauna rinda';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Sūtīt ziņas ar';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Otra kombinācija sāk jaunu rindu.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% no kešatmiņas';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Ātrums: ģenerētie marķieri sekundē, kamēr atbilde tika straumēta, sākot no pirmā marķiera. Kešatmiņa: uzvednes marķieru daļa, ko nodrošinātājs pasniedza no savas kešatmiņas. – nozīmē, ka nodrošinātājs to nav norādījis.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Laipni lūdzam';
 
   @override
@@ -183,12 +214,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Saistiet savu numuru un sarunājieties ar aģentu tērzētavā “Ziņojums pats”. Visas pārējās tērzēšanas sarunas un grupas šajā kontā tiek ignorētas.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ nosūtīt';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter, lai nosūtītu';
 
   @override
   String get aBaseUrlIsRequiredFor =>

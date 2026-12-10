@@ -331,8 +331,9 @@ func (e *Engine) shouldSendMessagingFinal(r *Run, content, platform string) bool
 	return (d.AwaitingReply == nil || d.Question != nil) && !d.NoResponse && !d.LastWordSent && !d.FinalDelivered
 }
 
-// duplicateOfSent checks whether candidate restates a message already sent in
-// this run, returning the duplicate reason or "".
+// duplicateOfSent reports a final reply that is exactly a message the run
+// already sent, returning the reason or "". Similar but different text is a
+// different message and goes out.
 func duplicateOfSent(r *Run, candidate string) string {
 	if r == nil || r.Delivery == nil || strings.TrimSpace(candidate) == "" {
 		return ""
@@ -384,7 +385,7 @@ func (e *Engine) deliverMessagingFinal(ctx context.Context, r *Run, run *runledg
 		return false, "", nil
 	}
 	if reason := duplicateOfSent(r, cleaned); reason != "" {
-		e.log.Warn("Suppressed duplicate final reply covered by earlier send_message", "run", shortID(run.ID), "platform", platform, "chat", chatID, "reason", reason)
+		e.log.Info("Final reply not sent: the run already sent exactly this", "run", shortID(run.ID), "platform", platform, "owner", "explicit_send", "reason", reason)
 		return false, reason, nil
 	}
 	if q := r.question(); q != nil {

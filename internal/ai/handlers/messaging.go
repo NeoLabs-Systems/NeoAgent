@@ -653,7 +653,7 @@ func sendMessage(ctx context.Context, c *call) (any, error) {
 			// A reply in the chat the run answers is not the run's end: its
 			// final answer is still owed unless this reply stays its last word.
 			if run.Delivery != nil {
-				run.Delivery.MarkLastWordSent()
+				run.Delivery.MarkLastWordSent(normalizeSendPurpose(c.args["purpose"]) != "")
 			}
 			c.b.d.Engine.MarkRunVisibleReply(run.RunID)
 		} else if run.Delivery != nil {

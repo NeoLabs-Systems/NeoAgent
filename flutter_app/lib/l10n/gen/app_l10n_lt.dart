@@ -10,6 +10,37 @@ class AppL10nLt extends AppL10n {
   AppL10nLt([String locale = 'lt']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key siųsti';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key nauja eilutė';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Siųsti žinutes su';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Kitas derinys pradeda naują eilutę.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent % iš talpyklos';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Greitis: sugeneruoti žetonai per sekundę, kol atsakymas buvo transliuojamas, nuo pirmojo žetono. Talpykla: užklausos žetonų dalis, kurią teikėjas pateikė iš savo talpyklos. – reiškia, kad teikėjas to nenurodė.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Sveiki atvykę';
 
   @override
@@ -182,12 +213,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Susiekite savo numerį ir pasikalbėkite su agentu pokalbyje „Pranešimas sau“. Visi kiti šios paskyros pokalbiai ir grupės yra ignoruojami.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ siųsti';
-
-  @override
-  String get chatSendHintOther => 'Ctrl + Enter, kad išsiųstumėte';
 
   @override
   String get aBaseUrlIsRequiredFor =>

@@ -10,6 +10,37 @@ class AppL10nEl extends AppL10n {
   AppL10nEl([String locale = 'el']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key για αποστολή';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key νέα γραμμή';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Αποστολή μηνυμάτων με';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Ο άλλος συνδυασμός ξεκινά νέα γραμμή.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% από cache';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Ταχύτητα: tokens που παράγονται ανά δευτερόλεπτο όσο μεταδιδόταν η απάντηση, από το πρώτο token. Cache: ποσοστό των tokens της εντολής που ο πάροχος εξυπηρέτησε από την cache του. – σημαίνει ότι ο πάροχος δεν το ανέφερε.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Καλώς ήρθατε';
 
   @override
@@ -184,12 +215,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Συνδέστε τον δικό σας αριθμό και μιλήστε με τον πράκτορα στη συνομιλία \"Μήνυμα στον εαυτό σας\". Κάθε άλλη συζήτηση και ομάδα σε αυτόν τον λογαριασμό αγνοείται.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ για αποστολή';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter για αποστολή';
 
   @override
   String get aBaseUrlIsRequiredFor =>

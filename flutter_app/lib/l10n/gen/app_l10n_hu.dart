@@ -10,6 +10,37 @@ class AppL10nHu extends AppL10n {
   AppL10nHu([String locale = 'hu']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key a küldéshez';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key új sor';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Üzenetek küldése ezzel';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'A másik kombináció új sort kezd.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% gyorsítótárból';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Sebesség: másodpercenként generált tokenek a válasz streamelése közben, az első tokentől. Gyorsítótár: a prompt tokenjeinek az a része, amelyet a szolgáltató a gyorsítótárából adott. A – azt jelenti, hogy a szolgáltató nem jelentette.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Üdvözöljük';
 
   @override
@@ -182,12 +213,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Kapcsolja össze saját számát, és beszéljen az ügynökkel az „Üzenetet küld magának” csevegésben. Ebben a fiókban minden más csevegés és csoport figyelmen kívül marad.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ küldéséhez';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter a küldéshez';
 
   @override
   String get aBaseUrlIsRequiredFor =>

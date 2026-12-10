@@ -1389,6 +1389,22 @@ class _GeneralSettingsPageState extends State<_GeneralSettingsPage> {
                 },
               ),
             ),
+            if (ComposerSendKey.appliesTo(defaultTargetPlatform))
+              _SettingsRow(
+                anchor: 'sendKey',
+                label: appStrings.chatSendKeySetting,
+                description: appStrings.chatSendKeySettingDescription,
+                tag: appStrings.thisDevice,
+                control: _SettingsChoice<ComposerSendKey>(
+                  value: controller.composerSendKey,
+                  options: <(ComposerSendKey, String)>[
+                    for (final key in ComposerSendKey.values)
+                      (key, key.label(defaultTargetPlatform)),
+                  ],
+                  onChanged: (key) =>
+                      unawaited(controller.setComposerSendKey(key)),
+                ),
+              ),
           ],
         ),
         _SettingsGroup(

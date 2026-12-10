@@ -99,3 +99,24 @@ func TestEveryFragmentHasAHeader(t *testing.T) {
 		}
 	}
 }
+
+// A Windows checkout can hand the embed CRLF files; they must parse to the
+// same fragment as the LF original.
+func TestCRLFFragmentParsesLikeLF(t *testing.T) {
+	raw, err := files.ReadFile("base/behavior.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	want, err := parseFragment("base/behavior.md", raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	crlf := []byte(strings.ReplaceAll(string(raw), "\n", "\r\n"))
+	got, err := parseFragment("base/behavior.md", crlf)
+	if err != nil {
+		t.Fatalf("CRLF fragment: %v", err)
+	}
+	if got != want {
+		t.Fatalf("CRLF fragment parsed differently:\n got %+v\nwant %+v", got, want)
+	}
+}

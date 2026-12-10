@@ -448,6 +448,9 @@ func (e *Engine) applySteering(r *Run, s *ai.Session) {
 	for _, item := range system {
 		s.Messages = append(s.Messages, llm.Message{Role: "system", Content: item.content})
 	}
+	if len(queued) > 0 || len(system) > 0 {
+		r.Delivery.reopen()
+	}
 }
 
 func nullString(s string) any {
@@ -509,10 +512,25 @@ func (c *runControls) OpenSteeringIntake(open bool) {
 	c.r.mu.Unlock()
 }
 
+// HasPendingSteering covers follow-ups and harness notes alike: either one
+// arriving while the model answers is read before the run ends.
 func (c *runControls) HasPendingSteering() bool {
 	c.r.mu.Lock()
 	defer c.r.mu.Unlock()
-	return len(c.r.steering) > 0
+	return len(c.r.steering) > 0 || len(c.r.systemSteering) > 0
+}
+
+// AwaitBackgroundWork keeps a run that answered while its sub-agents still
+// work open until one of them reports back.
+func (c *runControls) AwaitBackgroundWork(ctx context.Context) bool {
+	for {
+		if c.HasPendingSteering() {
+			return true
+		}
+		if !c.e.awaitSubagents(ctx, c.r.ID) || ctx.Err() != nil {
+			return c.HasPendingSteering()
+		}
+	}
 }
 
 // TurnContext is the context of the turn in flight: a pause ends it while the

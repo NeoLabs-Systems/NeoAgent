@@ -452,10 +452,13 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	unroutable := map[string]bool{}
 	s.Env.AfterModelTurn = func() {
 		broker.noteActivity("model_completed")
-		// A run another run started shows its spend live in the run tree.
+		// Spend and generation stats live: the run tree shows a child run's
+		// tokens, the chat the run's speed and cache use.
+		usage := map[string]any{"runId": r.ID, "totalTokens": s.TotalTokens, "generation": r.Generation().Payload()}
 		if r.Options.ParentRunID != "" {
-			e.Emit(r.UserID, "run:usage", map[string]any{"runId": r.ID, "parentRunId": r.Options.ParentRunID, "totalTokens": s.TotalTokens})
+			usage["parentRunId"] = r.Options.ParentRunID
 		}
+		e.Emit(r.UserID, "run:usage", usage)
 	}
 	s.Env.AfterToolTurn = func(ctx context.Context, s *ai.Session, decision ai.Decision, turn ai.ToolTurnOutcome) {
 		// Newly activated schemas only reach the model if the active set is re-read.
@@ -473,15 +476,7 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		for _, c := range decision.ToolCalls {
 			sent = sent || c.Name == "send_message"
 		}
-		r.Delivery.Lock()
-		if turn.TerminalAnswer != nil {
-			// A question the turn asked is not in the chat yet: the final
-			// answer delivers it.
-			r.Delivery.LastWordSent = r.Delivery.Question == nil
-		} else if r.Delivery.LastWordSent && !sent {
-			r.Delivery.LastWordSent = false
-		}
-		r.Delivery.Unlock()
+		r.Delivery.afterToolTurn(turn.TerminalAnswer != nil, sent)
 		e.applyTaskModel(ctx, r, s, decision.ToolCalls, base, explicit, unroutable)
 		broker.maybePublish(r.Context())
 	}
@@ -684,7 +679,7 @@ func (e *Engine) deliverFinal(r *Run, s *ai.Session, content string) finalOutcom
 		if deliveryChannel(r.TriggerSource) == "web" {
 			e.transition(r, runledger.StateCompleted, "local_final_without_external", runledger.Patch{FinalResponse: &content, TotalTokens: &s.TotalTokens})
 			// The client still needs exactly one run:complete to close the run out.
-			e.Emit(r.UserID, "run:complete", withSurface(r, map[string]any{"runId": r.ID, "content": content, "totalTokens": s.TotalTokens}))
+			e.Emit(r.UserID, "run:complete", withSurface(r, map[string]any{"runId": r.ID, "content": content, "totalTokens": s.TotalTokens, "generation": r.Generation().Payload()}))
 			return finalOutcome{ok: true, content: content}
 		}
 		errText := result.err

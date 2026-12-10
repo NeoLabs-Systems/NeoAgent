@@ -200,7 +200,10 @@ type Delivery struct {
 	// NoResponse: the model chose silence.
 	NoResponse bool
 	// LastWordSent: a reply in the run's own chat is still its last word.
-	LastWordSent bool
+	// LastWordFinal: the model declared that reply final, so further tool work
+	// (saving a memory, tidying up) does not reopen it; only new input does.
+	LastWordSent  bool
+	LastWordFinal bool
 	// AwaitingReply: the run asked the user something and is waiting.
 	AwaitingReply *AwaitingReply
 	// Question is the surface the run asked with; its final answer delivers it.
@@ -216,6 +219,30 @@ type Delivery struct {
 // Lock and Unlock guard the view for callers that change several fields.
 func (d *Delivery) Lock()   { d.mu.Lock() }
 func (d *Delivery) Unlock() { d.mu.Unlock() }
+
+// afterToolTurn decides whether a reply the run sent in its own chat is still
+// its last word after a tool turn. A turn that ended on the reply keeps it
+// (unless the turn asked a question, which the final answer delivers). A reply
+// the model declared final stays so through later tool work. An undeclared
+// reply followed by work that sent nothing was progress: the result is owed.
+func (d *Delivery) afterToolTurn(terminal, sent bool) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	switch {
+	case terminal:
+		d.LastWordSent = d.Question == nil
+	case d.LastWordSent && !sent && !d.LastWordFinal:
+		d.LastWordSent = false
+	}
+}
+
+// reopen: the run read new input (a follow-up or a note), so nothing it said
+// before is its last word any more; the answer to it is owed.
+func (d *Delivery) reopen() {
+	d.mu.Lock()
+	d.LastWordSent, d.LastWordFinal = false, false
+	d.mu.Unlock()
+}
 
 // MarkSent records a message that answered the request.
 func (d *Delivery) MarkSent(content string) {
@@ -297,6 +324,7 @@ type Run struct {
 	model               ai.ModelHandle
 	selection           map[string]Candidate
 	modelEventID        string
+	generation          GenerationStats
 	broker              *progressBroker
 	systemPrompt        string
 	journal             *runJournal

@@ -10,6 +10,37 @@ class AppL10nDa extends AppL10n {
   AppL10nDa([String locale = 'da']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key for at sende';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key ny linje';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Send beskeder med';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Den anden kombination starter en ny linje.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% fra cache';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Hastighed: genererede tokens pr. sekund, mens svaret blev streamet, fra første token. Cache: andel af prompt-tokens, som udbyderen leverede fra sin prompt-cache. – betyder, at udbyderen ikke oplyste det.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Velkommen';
 
   @override
@@ -180,12 +211,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Tilknyt dit eget nummer, og tal med agenten i din \"Send dig selv\"-chat. Hver anden chat og gruppe på denne konto ignoreres.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ for at sende';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter for at sende';
 
   @override
   String get aBaseUrlIsRequiredFor =>

@@ -22,18 +22,14 @@ List<_ChatStarter> _promptStarters({required bool hasRuns}) => <_ChatStarter>[
 ];
 
 /// The send shortcut hint under the composer, on platforms with a keyboard.
-String? _composerSendHint() {
-  switch (defaultTargetPlatform) {
-    case TargetPlatform.android:
-    case TargetPlatform.iOS:
-    case TargetPlatform.fuchsia:
-      return null;
-    case TargetPlatform.macOS:
-      return appStrings.chatSendHintMac;
-    case TargetPlatform.linux:
-    case TargetPlatform.windows:
-      return appStrings.chatSendHintOther;
-  }
+String? _composerSendHint(ComposerSendKey key) {
+  final platform = defaultTargetPlatform;
+  if (!ComposerSendKey.appliesTo(platform)) return null;
+  final send = appStrings.chatSendHintArg1(key.label(platform));
+  return switch (key) {
+    ComposerSendKey.enter => '$send · ${appStrings.chatNewLineHintArg1('⇧↵')}',
+    ComposerSendKey.modifierEnter => send,
+  };
 }
 
 class ChatPanel extends StatefulWidget {
@@ -983,21 +979,12 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         ] else
                           const SizedBox(width: 8),
                         Expanded(
-                          child: CallbackShortcuts(
-                            bindings: <ShortcutActivator, VoidCallback>{
-                              const SingleActivator(
-                                LogicalKeyboardKey.enter,
-                                meta: true,
-                              ): _isSendingChatMessage
-                                  ? () {}
-                                  : sendComposerMessage,
-                              const SingleActivator(
-                                LogicalKeyboardKey.enter,
-                                control: true,
-                              ): _isSendingChatMessage
-                                  ? () {}
-                                  : sendComposerMessage,
-                            },
+                          child: ComposerSendShortcuts(
+                            sendKey: controller.composerSendKey,
+                            controller: _composerController,
+                            onSend: _isSendingChatMessage
+                                ? null
+                                : sendComposerMessage,
                             child: TextField(
                               controller: _composerController,
                               minLines: 1,
@@ -1107,7 +1094,21 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           ],
                         ),
                       ),
-                      if (_composerSendHint() case final hint?) ...<Widget>[
+                      if (controller.chatGeneration case final stats?
+                          when room == null) ...<Widget>[
+                        const SizedBox(width: 12),
+                        Tooltip(
+                          message: appStrings.chatGenerationStatsTooltip,
+                          child: Text(
+                            '${appStrings.chatTokensPerSecondArg1(stats.tokensPerSecondText)} · ${appStrings.chatCacheHitArg1(stats.cacheHitPercentText)}',
+                            style: GoogleFonts.geistMono(
+                              fontSize: 12,
+                              color: _textMuted,
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (_composerSendHint(controller.composerSendKey) case final hint?) ...<Widget>[
                         const SizedBox(width: 12),
                         Text(
                           hint,

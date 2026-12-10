@@ -10,6 +10,37 @@ class AppL10nRo extends AppL10n {
   AppL10nRo([String locale = 'ro']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key pentru a trimite';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key rând nou';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Trimite mesajele cu';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Cealaltă combinație începe un rând nou.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% din cache';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Viteză: tokeni generați pe secundă în timp ce răspunsul era transmis, de la primul token. Cache: proporția tokenilor din prompt pe care furnizorul i-a servit din cache-ul său. – înseamnă că furnizorul nu a raportat-o.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Bun venit';
 
   @override
@@ -182,12 +213,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Conectați-vă propriul număr și discutați cu agentul în chat-ul dvs. „Mesajați-vă singur”. Toate celelalte chat și grupuri din acest cont sunt ignorate.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ pentru a trimite';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter pentru a trimite';
 
   @override
   String get aBaseUrlIsRequiredFor =>

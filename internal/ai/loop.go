@@ -3,7 +3,6 @@ package ai
 import (
 	"context"
 	"fmt"
-	"log/slog"
 	"slices"
 	"strings"
 	"sync"
@@ -17,12 +16,8 @@ import (
 )
 
 const (
-	maxBlankRecoveries   = 2
-	maxTruncationRetries = 2
-	maxStallRetries      = 2
-	maxMarkupRetries     = 2
-	modelCallTimeout     = 5 * time.Minute
-	taskStatePrefix      = "[Task state]"
+	modelCallTimeout = 5 * time.Minute
+	taskStatePrefix  = "[Task state]"
 )
 
 // ModelHandle is the model a run currently talks to.
@@ -63,7 +58,12 @@ type Controls interface {
 	ApplySteering(s *Session)
 	// OpenSteeringIntake says whether follow-ups may still be steered in.
 	OpenSteeringIntake(open bool)
+	// HasPendingSteering says follow-ups or harness notes wait to be read.
 	HasPendingSteering() bool
+	// AwaitBackgroundWork blocks while the run's own background work (its
+	// sub-agents) is still going, until news of it is queued; false means
+	// nothing was pending.
+	AwaitBackgroundWork(ctx context.Context) bool
 }
 
 // Models decides what a provider failure means for the run's model.
@@ -106,8 +106,6 @@ type Session struct {
 	Guards                             *RunGuards
 	Pressure                           *ContextPressure
 	Repetition                         *ToolRepetitionGuard
-	Recovery                           *FailureRecovery
-	Grounding                          *GroundingTracker
 	Ager                               ResultAger
 	Shaper                             *Shaper
 	Executions                         []ToolExecution
@@ -126,28 +124,11 @@ type Session struct {
 
 	recoveryNotes      int
 	recoveryDisarmed   bool
+	failedCalls        FailedCalls
 	codingGuidanceSent bool
 	// nested guards what calls made from inside a call share (CallTool).
 	nested    sync.Mutex
 	nestedSeq int
-}
-
-func (s *Session) recovery() *FailureRecovery {
-	if s.Recovery == nil {
-		budget := DefaultFailureRetryBudget
-		if s.Guards != nil {
-			budget = s.Guards.Policy.FailureRetryBudget
-		}
-		s.Recovery = NewFailureRecovery(budget)
-	}
-	return s.Recovery
-}
-
-func (s *Session) grounding() *GroundingTracker {
-	if s.Grounding == nil {
-		s.Grounding = NewGroundingTracker()
-	}
-	return s.Grounding
 }
 
 // TurnContexts is implemented by Controls whose pause ends the turn in flight
@@ -403,7 +384,7 @@ func (s *Session) requestTurn(ctx context.Context) (requested, error) {
 				continue
 			}
 		}
-		if isModelCallTimeout(err) && stallRetries < maxStallRetries {
+		if isModelCallTimeout(err) && stallRetries < s.Guards.Policy.OutputRetries {
 			stallRetries++
 			// Drop the partial text the stalled stream already showed.
 			env.Journal.Stream("", s.Iterations)
@@ -425,24 +406,19 @@ func (s *Session) honorControls(ctx context.Context, phase string) *LoopResult {
 	return nil
 }
 
-const (
-	recoveryTriggerTurns = 2
-	maxRecoveryNotes     = 3
-)
-
 var recoveryReasonText = map[string]string{
 	"tool_failures": "every call in the last steps failed",
 	"same_action":   "the same call keeps being repeated",
 	"no_progress":   "the last steps changed nothing and found nothing new",
 }
 
-func recoveryReason(st Streaks) string {
+func recoveryReason(st Streaks, after int) string {
 	switch {
-	case st.FailedTurns >= recoveryTriggerTurns:
+	case st.FailedTurns >= after:
 		return "tool_failures"
-	case st.SameActionTurns >= recoveryTriggerTurns:
+	case st.SameActionTurns >= after:
 		return "same_action"
-	case st.IdleTurns >= recoveryTriggerTurns:
+	case st.IdleTurns >= after:
 		return "no_progress"
 	}
 	return ""
@@ -454,12 +430,12 @@ func recoveryReason(st Streaks) string {
 // one pays no extra model call. It re-arms once the run gets moving again, so a
 // second, separate problem can get its own note.
 func (s *Session) applyRecovery() {
-	reason := recoveryReason(s.Guards.Streaks())
+	reason := recoveryReason(s.Guards.Streaks(), s.Guards.Policy.StuckAfterTurns)
 	if reason == "" {
 		s.recoveryDisarmed = false
 		return
 	}
-	if s.recoveryDisarmed || s.recoveryNotes >= maxRecoveryNotes {
+	if s.recoveryDisarmed || s.recoveryNotes >= s.Guards.Policy.MaxStuckNotes {
 		return
 	}
 	s.recoveryDisarmed = true
@@ -627,16 +603,20 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			// A blank turn is a provider hiccup, not an answer: nudge, then move to
 			// another model, and wrap up only if that keeps happening.
 			blankRecoveries++
-			if blankRecoveries > maxBlankRecoveries {
+			if blankRecoveries > s.Guards.Policy.OutputRetries {
 				return LoopResult{Type: "wrap_up", Reason: "blank_output"}, nil
 			}
-			blank := &llm.Error{Provider: s.Model.ProviderName, Code: "MODEL_EMPTY_RESPONSE", Message: "Model returned no content and no tool calls"}
-			env.Models.Failed(ctx, s.Model.SelectionID, blank)
-			s.FailedModelIDs[s.Model.SelectionID] = true
-			if switched, serr := env.Models.Switch(ctx, s, blank); serr != nil {
-				return LoopResult{}, serr
-			} else if switched {
-				dropReasoningState(s.Messages)
+			// One blank turn is a hiccup the same model usually gets past; a
+			// second one means the model is the problem.
+			if blankRecoveries > 1 {
+				blank := &llm.Error{Provider: s.Model.ProviderName, Code: "MODEL_EMPTY_RESPONSE", Message: "Model returned no content and no tool calls"}
+				env.Models.Failed(ctx, s.Model.SelectionID, blank)
+				s.FailedModelIDs[s.Model.SelectionID] = true
+				if switched, serr := env.Models.Switch(ctx, s, blank); serr != nil {
+					return LoopResult{}, serr
+				} else if switched {
+					dropReasoningState(s.Messages)
+				}
 			}
 			s.Messages = append(s.Messages, llm.Message{Role: "system", Content: BuildBlankOutputGuidance(s.Executions)})
 			continue
@@ -647,7 +627,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			// is a user-facing answer.
 			if IsRawToolCall(decision.Content) {
 				markupRetries++
-				if markupRetries > maxMarkupRetries {
+				if markupRetries > s.Guards.Policy.OutputRetries {
 					return LoopResult{Type: "wrap_up", Reason: "malformed_output"}, nil
 				}
 				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/raw_tool_call.md", nil)})
@@ -655,7 +635,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			}
 			if len(s.Tools) > 0 && IsLeakedToolCallError(decision.Content) {
 				markupRetries++
-				if markupRetries > maxMarkupRetries {
+				if markupRetries > s.Guards.Policy.OutputRetries {
 					return LoopResult{Type: "wrap_up", Reason: "malformed_output"}, nil
 				}
 				s.Messages = append(s.Messages, llm.Message{
@@ -668,12 +648,6 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 				})
 				continue
 			}
-			// If a recoverable tool failure occurred and retry budget remains,
-			// steer the model onto a materially different path before reporting a blocker.
-			if nudge, ok := s.recovery().ConsumeRecoveryPrompt(); ok {
-				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: nudge})
-				continue
-			}
 			// Once, if what the run last did failed: the answer should deal with that.
 			if unresolved := firstNonEmpty(s.Evidence.LastActionFailed, s.Evidence.LastTestFailed); unresolved != "" && !s.EvidenceChecked {
 				s.EvidenceChecked = true
@@ -682,27 +656,18 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			}
 			// Text cut off at the token limit is an unfinished thought, not an
 			// answer; ask for a real continuation a couple of times.
-			if response.Truncated && truncationRetries < maxTruncationRetries {
+			if response.Truncated && truncationRetries < s.Guards.Policy.OutputRetries {
 				truncationRetries++
 				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/truncated_output.md", nil)})
 				continue
 			}
+			// The answer goes out as the model wrote it.
 			answer := SanitizeModelOutput(decision.Content, env.Sanitize)
-			answer, _ = s.grounding().Apply(answer, func(v GroundingViolation) {
-				slog.Warn("Grounding gate downgraded unverified claim", "run_id", s.RunID, "claim", v.Claim, "missing_ref", v.MissingRef)
-				if env.Journal != nil {
-					env.Journal.Publish("grounding_warning", map[string]any{"claim": v.Claim, "missing_ref": v.MissingRef})
-				}
-			})
-			if s.recovery().Exhausted() {
-				if summary := s.recovery().FormatBlockerSummary(); summary != "" && !strings.Contains(answer, "Attempted paths:") {
-					answer = strings.TrimSpace(answer) + "\n\n" + summary
-				}
-			}
 			s.Messages = append(s.Messages, llm.Message{Role: "assistant", Content: answer})
-			// Follow-ups that arrived while the model wrote this are answered before
-			// anything is delivered.
-			if env.Controls.HasPendingSteering() {
+			// Follow-ups that arrived while the model wrote this, and the results
+			// of work it started in the background, are read before anything is
+			// delivered.
+			if env.Controls.HasPendingSteering() || env.Controls.AwaitBackgroundWork(turnCtx) {
 				continue
 			}
 			env.Controls.OpenSteeringIntake(false)
@@ -719,7 +684,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 		if env.AfterToolTurn != nil {
 			env.AfterToolTurn(ctx, s, decision, turn)
 		}
-		if turn.TerminalAnswer != nil && !env.Controls.HasPendingSteering() {
+		if turn.TerminalAnswer != nil && !env.Controls.HasPendingSteering() && !env.Controls.AwaitBackgroundWork(turnCtx) {
 			env.Controls.OpenSteeringIntake(false)
 			return LoopResult{Type: "answer", Content: *turn.TerminalAnswer}, nil
 		}

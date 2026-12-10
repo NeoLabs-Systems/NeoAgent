@@ -70,15 +70,22 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 	if mediaPath == "" && strings.ToUpper(normalized) == "[NO RESPONSE]" {
 		return map[string]any{"success": true, "suppressed": true}, nil
 	}
-	dedupeKey := fmt.Sprintf("%d:%s:%s:%s", s.UserID, agentID, strings.ToLower(strings.TrimSpace(s.Platform)), strings.TrimSpace(s.To))
+	// The same run repeating itself is suppressed; another request asking for
+	// the same text again is not.
+	release := func(bool) {}
 	if mediaPath == "" && m.deduper != nil {
-		if dup, reason := m.deduper.Check(dedupeKey, normalized); dup {
+		dedupeKey := fmt.Sprintf("%d:%s:%s:%s:%s", s.UserID, agentID, strings.ToLower(strings.TrimSpace(s.Platform)), strings.TrimSpace(s.To), s.RunID)
+		claimed, reason, done := m.deduper.Claim(dedupeKey, normalized)
+		if !claimed {
 			if m.log != nil {
-				m.log.Warn("Suppressed duplicate outbound message", "platform", s.Platform, "to", s.To, "run_id", s.RunID, "reason", reason)
+				m.log.Warn("Suppressed duplicate outbound message", "platform", s.Platform, "run_id", s.RunID, "kind", s.DeliveryKind, "reason", reason)
 			}
 			return map[string]any{"success": true, "suppressed": true, "duplicate": true, "reason": reason}, nil
 		}
+		release = done
 	}
+	sent := false
+	defer func() { release(sent) }()
 	deliveredText, _ := FormatForChannel(s.Platform, normalized, m.log)
 	var first *SendResult
 	for i, part := range SplitToMessageLimit(s.Platform, deliveredText) {
@@ -87,6 +94,9 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			opts.MediaPath = mediaPath
 		}
 		res, err := mc.platform.SendMessage(ctx, s.To, part, opts)
+		// A part that may have arrived keeps the claim: resending it blindly
+		// could put it in the chat twice.
+		sent = sent || i > 0
 		if err != nil {
 			return nil, &SendError{Msg: err.Error(), Ambiguous: i > 0}
 		}
@@ -105,9 +115,7 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 			first = &r
 		}
 	}
-	if mediaPath == "" && m.deduper != nil {
-		m.deduper.Record(dedupeKey, normalized)
-	}
+	sent = true
 	messageID := ""
 	if first != nil {
 		messageID = first.MessageID

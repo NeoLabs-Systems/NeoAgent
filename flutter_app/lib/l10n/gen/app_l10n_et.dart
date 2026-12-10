@@ -10,6 +10,37 @@ class AppL10nEt extends AppL10n {
   AppL10nEt([String locale = 'et']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key saatmiseks';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key uus rida';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Saada sõnumid klahviga';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Teine kombinatsioon alustab uut rida.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% vahemälust';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Kiirus: genereeritud märgid sekundis vastuse voogedastuse ajal, alates esimesest märgist. Vahemälu: viiba märkide osa, mille teenusepakkuja andis oma vahemälust. – tähendab, et teenusepakkuja ei teatanud seda.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Tere tulemast';
 
   @override
@@ -182,12 +213,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Linkige oma number ja rääkige agendiga vestluses „Sõnum ise”. Kõiki teisi selle konto vestlusi ja gruppe eiratakse.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ saatmiseks';
-
-  @override
-  String get chatSendHintOther => 'Saatmiseks Ctrl+Enter';
 
   @override
   String get aBaseUrlIsRequiredFor =>

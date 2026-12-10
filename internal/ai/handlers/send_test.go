@@ -23,7 +23,7 @@ func (d *fakeDelivery) SentCount() int          { return len(d.sent) }
 func (d *fakeDelivery) Staged() bool            { return d.staged != nil }
 func (d *fakeDelivery) Stage(m StagedMessage)   { d.staged = &m }
 func (d *fakeDelivery) ChooseSilence()          { d.silent = true }
-func (d *fakeDelivery) MarkLastWordSent()       { d.lastWord = true }
+func (d *fakeDelivery) MarkLastWordSent(bool)   { d.lastWord = true }
 func (d *fakeDelivery) MarkFinalDelivered()     { d.finalDelivered = true }
 func (d *fakeDelivery) MarkSent(content string) { d.sent = append(d.sent, content) }
 

@@ -94,7 +94,9 @@ type Delivery interface {
 	Staged() bool
 	Stage(StagedMessage)
 	ChooseSilence()
-	MarkLastWordSent()
+	// MarkLastWordSent: a reply reached the chat the run answers; final says
+	// the model declared it its final word (a purpose it gave the send).
+	MarkLastWordSent(final bool)
 	MarkFinalDelivered()
 	MarkSent(content string)
 }

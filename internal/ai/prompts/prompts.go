@@ -32,7 +32,13 @@ func parse(file string) (Fragment, error) {
 	if err != nil {
 		return Fragment{}, fmt.Errorf("prompts: %w", err)
 	}
-	match := headerPattern.FindStringSubmatch(string(raw))
+	return parseFragment(file, raw)
+}
+
+func parseFragment(file string, raw []byte) (Fragment, error) {
+	// Line endings depend on the checkout the binary was built from; parse
+	// LF only, so fragments and their version hashes match on every platform.
+	match := headerPattern.FindStringSubmatch(strings.ReplaceAll(string(raw), "\r\n", "\n"))
 	if match == nil {
 		return Fragment{}, fmt.Errorf("prompts: fragment %s has no header", file)
 	}
@@ -143,4 +149,15 @@ func VersionOf(fragments []Fragment) Version {
 	}
 	sum := sha256.Sum256([]byte(strings.Join(list, "\n")))
 	return Version{Fragments: list, Digest: hex.EncodeToString(sum[:])[:16]}
+}
+
+// ReplyDelivery is the one instruction a run gets on how its answer reaches
+// the chat it answers: the runtime delivers the final reply, so every surface
+// that starts a run says the same thing. silence is the surface's rule for
+// [NO RESPONSE].
+func ReplyDelivery(platform, to, silence string) string {
+	return Render("runtime/reply_delivery.md", map[string]string{
+		"destination": fmt.Sprintf("platform=%q to=%q", platform, to),
+		"silence":     silence,
+	})
 }

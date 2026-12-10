@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/reqx"
 	"github.com/NeoLabs-Systems/neoagent/internal/timeline"
@@ -119,8 +120,9 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	triggerSummary := r.summarizeTrigger(orString(task.TriggerType.String, "schedule"), triggerConfig)
 	var notifyHint string
 	if notifyTarget != nil {
-		notifyHint = fmt.Sprintf("\n\nYour final answer is delivered to the user on platform=%q to=%q when this run ends; do not send it yourself with send_message. If nothing is worth telling them, answer exactly [NO RESPONSE] and nothing else: it is a control token, never translated or combined with other text. When a tool result already gives you summary fields or flags that answer the task, decide from that evidence instead of re-running nearby variants of the same lookup.",
-			notifyTarget.Platform, notifyTarget.To)
+		notifyHint = "\n\n" + prompts.ReplyDelivery(notifyTarget.Platform, notifyTarget.To,
+			"If nothing is worth telling them, answer exactly [NO RESPONSE] and nothing else: it is a control token, never translated or combined with other text.") +
+			" When a tool result already gives you summary fields or flags that answer the task, decide from that evidence instead of re-running nearby variants of the same lookup."
 	}
 	if checkInHere {
 		notifyHint += "\n\nThis is the check-in the owner asked for. Refer to the actual commitment and make it easy to answer. If the recent chat shows they already resolved it or canceled the check-in, stay silent with [NO RESPONSE]."

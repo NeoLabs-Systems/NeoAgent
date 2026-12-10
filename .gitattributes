@@ -1,2 +1,9 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files are LF in every checkout. Many are embedded into the binary
+# byte-for-byte (//go:embed: prompt fragments, guest shell scripts, JSON
+# contracts), so a Windows checkout with core.autocrlf=true must not turn them
+# into CRLF and change what the shipped binary contains.
+* text=auto eol=lf
+
+# Windows batch files need CRLF to run.
+*.bat text eol=crlf
+*.cmd text eol=crlf

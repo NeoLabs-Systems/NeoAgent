@@ -18,7 +18,15 @@ const (
 	// Consecutive tool turns that changed no state and surfaced no new evidence.
 	DefaultMaxIdleTurns = 8
 	// Consecutive tool turns in which every call failed.
-	DefaultMaxFailedTurns       = 5
+	DefaultMaxFailedTurns = 5
+	// Times a turn that produced nothing usable (blank, cut off, a tool call
+	// written as text, a stalled stream) is handed back to the model to redo.
+	DefaultOutputRetries = 2
+	// A run counts as stuck after this many failing, repeating or idle tool
+	// turns in a row; it then gets one note, at most DefaultMaxStuckNotes times.
+	DefaultStuckAfterTurns      = 2
+	DefaultMaxStuckNotes        = 3
+	maxAllowedOutputRetries     = 10
 	maxAllowedIdleTurns         = 25
 	maxAllowedFailedTurns       = 50
 	maxAllowedBudgetChars       = 500000
@@ -30,11 +38,13 @@ type ResultBudgets struct{ Default, File, Browser, Command int }
 
 // LoopPolicy is the limits one run applies.
 type LoopPolicy struct {
-	MaxIterations      int
-	MaxIdleTurns       int
-	MaxFailedTurns     int
-	FailureRetryBudget int
-	ToolResultBudget   ResultBudgets
+	MaxIterations    int
+	MaxIdleTurns     int
+	MaxFailedTurns   int
+	OutputRetries    int
+	StuckAfterTurns  int
+	MaxStuckNotes    int
+	ToolResultBudget ResultBudgets
 	// The hard ceiling is twice the soft budget, capped at an absolute max.
 	HardLimitMultiplier int
 	AbsoluteHardLimit   int
@@ -92,7 +102,12 @@ func BuildLoopPolicy(aiSettings, options dyn.Map) LoopPolicy {
 	maxIterations := clampFinite(floor(options["maxIterations"]), 1, EmergencyMaxIterations, EmergencyMaxIterations)
 	maxIdle := clampFinite(floor(firstDefined(options["maxConsecutiveReadOnlyIterations"], aiSettings["max_consecutive_read_only_iterations"])), 3, maxAllowedIdleTurns, DefaultMaxIdleTurns)
 	maxFailed := clampFinite(floor(firstDefined(options["maxConsecutiveToolFailures"], aiSettings["max_consecutive_tool_failures"])), 1, maxAllowedFailedTurns, DefaultMaxFailedTurns)
-	retryBudget := clampFinite(floor(firstDefined(options["failureRetryBudget"], aiSettings["failure_retry_budget"])), 0, maxAllowedFailedTurns, DefaultFailureRetryBudget)
+	setting := func(option, key string, lo, hi float64, fallback int) int {
+		return clampFinite(floor(firstDefined(options[option], aiSettings[key])), lo, hi, fallback)
+	}
+	outputRetries := setting("maxOutputRetries", "max_output_retries", 0, maxAllowedOutputRetries, DefaultOutputRetries)
+	stuckAfter := setting("stuckAfterTurns", "stuck_after_turns", 1, maxAllowedIdleTurns, DefaultStuckAfterTurns)
+	maxStuckNotes := setting("maxStuckNotes", "max_stuck_notes", 0, maxAllowedIdleTurns, DefaultMaxStuckNotes)
 
 	// Results cut below what the model needs are re-fetched in slices, and each
 	// slice is a full model turn, so the budget errs on the side of complete. A
@@ -104,10 +119,12 @@ func BuildLoopPolicy(aiSettings, options dyn.Map) LoopPolicy {
 		return clampFinite(floor(aiSettings[setting]), float64(floorValue), maxAllowedBudgetChars, floorValue)
 	}
 	return LoopPolicy{
-		MaxIterations:      maxIterations,
-		MaxIdleTurns:       maxIdle,
-		MaxFailedTurns:     maxFailed,
-		FailureRetryBudget: retryBudget,
+		MaxIterations:   maxIterations,
+		MaxIdleTurns:    maxIdle,
+		MaxFailedTurns:  maxFailed,
+		OutputRetries:   outputRetries,
+		StuckAfterTurns: stuckAfter,
+		MaxStuckNotes:   maxStuckNotes,
 		ToolResultBudget: ResultBudgets{
 			Default: defaultBudget,
 			File:    category("tool_replay_budget_file_chars", 24000),

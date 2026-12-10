@@ -10,6 +10,37 @@ class AppL10nSk extends AppL10n {
   AppL10nSk([String locale = 'sk']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key odoslať';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key nový riadok';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Odosielať správy pomocou';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Druhá kombinácia začne nový riadok.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent % z vyrovnávacej pamäte';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Rýchlosť: vygenerované tokeny za sekundu počas streamovania odpovede, od prvého tokenu. Vyrovnávacia pamäť: podiel tokenov výzvy, ktoré poskytovateľ obslúžil zo svojej vyrovnávacej pamäte. – znamená, že to poskytovateľ neuviedol.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Vitajte';
 
   @override
@@ -182,12 +213,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Prepojte svoje vlastné číslo a porozprávajte sa s agentom v čete „Pošlite si správu“. Každý ďalší rozhovor a skupina na tomto účte sa ignoruje.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ na odoslanie';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter na odoslanie';
 
   @override
   String get aBaseUrlIsRequiredFor =>

@@ -30,6 +30,9 @@ type scriptedProvider struct {
 	turns []llm.Event
 	seen  [][]llm.Message
 	block chan struct{}
+	// respond, when set, answers each streamed call from what it was sent
+	// instead of the script, for runs that call the model concurrently.
+	respond func(ctx context.Context, msgs []llm.Message) (llm.Event, error)
 }
 
 func (p *scriptedProvider) Name() string                                { return "fake" }
@@ -58,6 +61,23 @@ func (p *scriptedProvider) Chat(ctx context.Context, msgs []llm.Message, _ []llm
 }
 
 func (p *scriptedProvider) Stream(ctx context.Context, msgs []llm.Message, _ []llm.Tool, _ llm.Options) iter.Seq2[llm.Event, error] {
+	if p.respond != nil {
+		return func(yield func(llm.Event, error) bool) {
+			p.mu.Lock()
+			p.seen = append(p.seen, append([]llm.Message(nil), msgs...))
+			p.mu.Unlock()
+			turn, err := p.respond(ctx, msgs)
+			if err != nil {
+				yield(llm.Event{}, err)
+				return
+			}
+			if !yield(llm.Event{Type: llm.EventContent, Content: turn.Content}, nil) {
+				return
+			}
+			turn.Type = llm.EventDone
+			yield(turn, nil)
+		}
+	}
 	return func(yield func(llm.Event, error) bool) {
 		if p.block != nil {
 			select {

@@ -10,6 +10,37 @@ class AppL10nMt extends AppL10n {
   AppL10nMt([String locale = 'mt']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key biex tibgħat';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key linja ġdida';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Ibgħat messaġġi b’';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Il-kombinazzjoni l-oħra tibda linja ġdida.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% mill-cache';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Veloċità: tokens iġġenerati kull sekonda waqt li t-tweġiba kienet qed tiġi streamjata, mill-ewwel token. Cache: is-sehem tat-tokens tal-prompt li l-fornitur serva mill-cache tiegħu. – tfisser li l-fornitur ma rrappurtahiex.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Merħba';
 
   @override
@@ -181,12 +212,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Link in-numru tiegħek stess u kellem lill-aġent fiċ-chat tiegħek \"Messaġġ lilek innifsek\". Kull chat u grupp ieħor fuq dan il-kont jiġu injorati.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ biex tibgħat';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter biex tibgħat';
 
   @override
   String get aBaseUrlIsRequiredFor =>

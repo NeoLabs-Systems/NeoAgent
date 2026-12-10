@@ -10,6 +10,37 @@ class AppL10nIt extends AppL10n {
   AppL10nIt([String locale = 'it']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key per inviare';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key nuova riga';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Invia i messaggi con';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'L’altra combinazione inizia una nuova riga.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% dalla cache';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Velocità: token generati al secondo mentre la risposta veniva trasmessa, dal primo token in poi. Cache: quota di token del prompt serviti dalla cache del provider. – significa che il provider non l’ha indicato.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Benvenuto';
 
   @override
@@ -190,12 +221,6 @@ class AppL10nIt extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Collega il tuo numero e parla con l\'agente nella chat \"Invia messaggi a te stesso\". Ogni altra chat e gruppo su questo account viene ignorato.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ per inviare';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Invio per inviare';
 
   @override
   String get aBaseUrlIsRequiredFor =>

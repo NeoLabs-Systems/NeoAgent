@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 	"log/slog"
@@ -228,19 +229,19 @@ func incomingPrompt(m messaging.Message) string {
 	if scope := agent.BuildPublicScope(m.Platform, m.ChatID, string(m.GroupID), 0); scope != nil {
 		publicGuide = "\n\n" + scope.PromptGuide
 	}
-	responseGuide := fmt.Sprintf(`Respond with send_message platform="%s" to="%s". Follow the system persona and channel guide. Do not send [NO RESPONSE] unless the user explicitly asked for silence.`, m.Platform, m.ChatID)
-	progressGuide := "Use send_interim_update sparingly — only for a real progress update. Ask a question you need answered with ask_user."
+	responseGuide := "Follow the system persona and channel guide. " + prompts.ReplyDelivery(m.Platform, m.ChatID, "Do not answer [NO RESPONSE] unless the user explicitly asked for silence.")
+	progressGuide := "Ask a question you need answered with ask_user."
 	if m.IsGroup {
-		responseGuide = fmt.Sprintf(`The turn-taking gate has selected this message for a response. Respond with one useful, socially natural contribution and do not re-run the speak-or-silence decision. Reply in this shared chat only (to="%s"). Do not switch the reply to a DM with the sender.`, m.ChatID)
+		responseGuide = "The turn-taking gate has selected this message for a response. Respond with one useful, socially natural contribution and do not re-run the speak-or-silence decision. Keep the reply in this shared chat; do not move it to a DM with the sender. " + prompts.ReplyDelivery(m.Platform, m.ChatID, "")
 		progressGuide = "Do not send interim progress or presence updates into the shared room."
 	}
 	kind := "direct"
 	if m.IsGroup {
 		kind = "group"
 	}
-	return fmt.Sprintf("You received a %s %s message.\n%s\n\nMessage content:\n%s%s%s%s%s%s\n\n%s In group chats, sender_id/sender_username/sender_tag is the speaker — not the channel or group name.\n\n%s\n\n%s Use send_message platform=\"%s\" to=\"%s\". %s Never send internal monologue, progress-check bookkeeping, or \"nothing changed\" observations as user-visible messages.",
+	return fmt.Sprintf("You received a %s %s message.\n%s\n\nMessage content:\n%s%s%s%s%s%s\n\n%s In group chats, sender_id/sender_username/sender_tag is the speaker — not the channel or group name.\n\n%s\n\n%s %s Never send internal monologue, progress-check bookkeeping, or \"nothing changed\" observations as user-visible messages.",
 		m.Platform, kind, messaging.BuildSenderIdentityBlock(m), messaging.FenceUntrusted("external_message", m.Content), replyContext, mediaNote, audioContextNote, roomContext, publicGuide,
-		senderIdentityNote, messaging.BuildPlatformFormattingGuide(m.Platform, true), responseGuide, m.Platform, m.ChatID, progressGuide)
+		senderIdentityNote, messaging.BuildPlatformFormattingGuide(m.Platform, true), responseGuide, progressGuide)
 }
 
 func (h *inboundHandler) execute(ctx context.Context, e *agent.Engine, userID int64, agentID string, m *messaging.Message) messaging.Outcome {

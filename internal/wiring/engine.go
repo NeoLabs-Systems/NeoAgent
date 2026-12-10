@@ -781,9 +781,10 @@ func (h handlerDelivery) ChooseSilence() {
 	h.d.NoResponse = true
 	h.d.Unlock()
 }
-func (h handlerDelivery) MarkLastWordSent() {
+func (h handlerDelivery) MarkLastWordSent(final bool) {
 	h.d.Lock()
 	h.d.LastWordSent = true
+	h.d.LastWordFinal = final
 	h.d.Unlock()
 }
 func (h handlerDelivery) MarkFinalDelivered() {

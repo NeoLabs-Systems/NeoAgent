@@ -10,6 +10,37 @@ class AppL10nGa extends AppL10n {
   AppL10nGa([String locale = 'ga']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key chun seoladh';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key líne nua';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Seol teachtaireachtaí le';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Tosaíonn an meascán eile líne nua.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent% ón taisce';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Luas: comharthaí a gineadh in aghaidh an tsoicind agus an freagra á shruthú, ón gcéad chomhartha ar aghaidh. Taisce: an sciar de chomharthaí na leide a thug an soláthraí óna thaisce. Ciallaíonn – nár thuairiscigh an soláthraí é.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Fáilte';
 
   @override
@@ -183,12 +214,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Nasc d’uimhir féin agus labhair leis an ngníomhaire i do chomhrá “Teachtaireacht duit féin”. Déantar neamhaird de gach comhrá agus grúpa eile ar an gcuntas seo.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ a sheoladh';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Iontráil le seoladh';
 
   @override
   String get aBaseUrlIsRequiredFor =>

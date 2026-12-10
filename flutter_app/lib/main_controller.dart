@@ -447,6 +447,21 @@ class NeoAgentController extends ChangeNotifier {
   bool _desktopAskOnClose = true;
   bool _desktopKeepRunningOnClose = true;
   bool _desktopAssistantHotkeyEnabled = true;
+  ComposerSendKey _composerSendKey = ComposerSendKey.enter;
+
+  /// Speed and cache use of the chat's latest run, live while it works and
+  /// kept once it is done.
+  GenerationStats? chatGeneration;
+
+  /// Takes the stats of a run event when the run is the chat's own.
+  void _noteChatGeneration(Map<String, dynamic> payload, String runId) {
+    if (activeRun?.runId != runId) {
+      return;
+    }
+    if (GenerationStats.fromRunEvent(payload) case final stats?) {
+      chatGeneration = stats;
+    }
+  }
   bool _desktopFirstRunCardDismissed = false;
   bool _locationTriggersEnabled = true;
   bool _notificationTriggersEnabled = true;
@@ -681,6 +696,7 @@ class NeoAgentController extends ChangeNotifier {
   bool get desktopKeepRunningOnClose => _desktopKeepRunningOnClose;
 
   bool get desktopAssistantHotkeyEnabled => _desktopAssistantHotkeyEnabled;
+  ComposerSendKey get composerSendKey => _composerSendKey;
 
   ThemeMode get themeMode => _appThemeMode;
 
@@ -991,6 +1007,9 @@ class NeoAgentController extends ChangeNotifier {
         _prefs?.getBool('desktop.assistantHotkeyEnabled') ?? true;
     _desktopFirstRunCardDismissed =
         _prefs?.getBool('desktop.firstRunCardDismissed') ?? false;
+    _composerSendKey = ComposerSendKey.fromName(
+      _prefs?.getString(ComposerSendKey.preferenceKey),
+    );
     _appThemeMode = ThemeMode.values.firstWhere(
       (mode) => mode.name == _prefs?.getString('app.themeMode'),
       orElse: () => ThemeMode.system,
@@ -5174,6 +5193,12 @@ class NeoAgentController extends ChangeNotifier {
   Future<void> setDesktopAssistantHotkeyEnabled(bool value) async {
     _desktopAssistantHotkeyEnabled = value;
     await _prefs?.setBool('desktop.assistantHotkeyEnabled', value);
+    notifyListeners();
+  }
+
+  Future<void> setComposerSendKey(ComposerSendKey key) async {
+    _composerSendKey = key;
+    await _prefs?.setString(ComposerSendKey.preferenceKey, key.name);
     notifyListeners();
   }
 
@@ -10013,9 +10038,19 @@ class NeoAgentController extends ChangeNotifier {
       }
       notifyListeners();
     });
+    socket.on('run:usage', (dynamic data) {
+      final payload = _jsonMap(data);
+      final runId = payload['runId']?.toString() ?? '';
+      if (activeRun?.runId != runId) {
+        return;
+      }
+      _noteChatGeneration(payload, runId);
+      notifyListeners();
+    });
     socket.on('run:complete', (dynamic data) {
       final payload = _jsonMap(data);
       final runId = payload['runId']?.toString() ?? '';
+      _noteChatGeneration(payload, runId);
       if (_voiceRunIds.remove(runId)) {
         // A hand-off that finished after the call ended arrives as a chat
         // delivery instead of speech.

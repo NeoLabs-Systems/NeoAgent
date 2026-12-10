@@ -10,6 +10,37 @@ class AppL10nFi extends AppL10n {
   AppL10nFi([String locale = 'fi']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key lähettää';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key uusi rivi';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Lähetä viestit näppäimillä';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Toinen yhdistelmä aloittaa uuden rivin.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent % välimuistista';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Nopeus: luodut tokenit sekunnissa vastauksen suoratoiston aikana ensimmäisestä tokenista alkaen. Välimuisti: kehotteen tokenien osuus, jonka palveluntarjoaja tarjosi välimuististaan. – tarkoittaa, ettei palveluntarjoaja ilmoittanut sitä.';
+
+  @override
   String get onboardingEyebrowWelcome => 'Tervetuloa';
 
   @override
@@ -181,12 +212,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Linkitä oma numerosi ja keskustele agentin kanssa \"Viesti itse\" -chatissa. Kaikki muut tämän tilin keskustelut ja ryhmät ohitetaan.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ lähettää';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter lähettääksesi';
 
   @override
   String get aBaseUrlIsRequiredFor =>

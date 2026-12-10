@@ -10,6 +10,37 @@ class AppL10nSl extends AppL10n {
   AppL10nSl([String locale = 'sl']) : super(locale);
 
   @override
+  String chatSendHintArg1(String key) {
+    return '$key za pošiljanje';
+  }
+
+  @override
+  String chatNewLineHintArg1(String key) {
+    return '$key nova vrstica';
+  }
+
+  @override
+  String get chatSendKeySetting => 'Pošiljaj sporočila s';
+
+  @override
+  String get chatSendKeySettingDescription =>
+      'Druga kombinacija začne novo vrstico.';
+
+  @override
+  String chatTokensPerSecondArg1(String rate) {
+    return '$rate tok/s';
+  }
+
+  @override
+  String chatCacheHitArg1(String percent) {
+    return '$percent % iz predpomnilnika';
+  }
+
+  @override
+  String get chatGenerationStatsTooltip =>
+      'Hitrost: ustvarjeni žetoni na sekundo med pretakanjem odgovora, od prvega žetona naprej. Predpomnilnik: delež žetonov poziva, ki jih je ponudnik postregel iz svojega predpomnilnika. – pomeni, da ga ponudnik ni sporočil.';
+
+  @override
   String get onboardingEyebrowWelcome => 'dobrodošli';
 
   @override
@@ -181,12 +212,6 @@ class AppL10nSl extends AppL10n {
   @override
   String get whatsappSelfChatDescription =>
       'Povežite svojo številko in se pogovorite z agentom v klepetu »Sporočilo si«. Vsi ostali klepeti in skupine v tem računu so prezrti.';
-
-  @override
-  String get chatSendHintMac => '⌘↵ za pošiljanje';
-
-  @override
-  String get chatSendHintOther => 'Ctrl+Enter za pošiljanje';
 
   @override
   String get aBaseUrlIsRequiredFor =>

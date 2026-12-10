@@ -2573,7 +2573,7 @@
    "name": "send_message",
    "withDescriptions": {
     "access": "write",
-    "description": "Send a final message on a connected messaging platform. Use send_interim_update, not this tool, for an ongoing status reply to the originating chat. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp (text/media), Discord, Not for: replying in the current chat: your final reply already reaches the user.",
+    "description": "Send a message to another chat or person, or share a file, on a connected messaging platform. Your final reply in this chat is delivered for you. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp (text/media), Discord, Not for: replying in the current chat: your final reply already reaches the user.",
     "name": "send_message",
     "parameters": {
      "properties": {
@@ -4536,7 +4536,7 @@
    "name": "spawn_subagent",
    "withDescriptions": {
     "access": "write",
-    "description": "Start an independent sub-agent in the background for separate work: exploring several areas at once, or a task whose detail would crowd your context. Returns a handle at once; collect its result with wait_subagent. The result includes what the run recorded, so check that rather than trusting its summary. Use for: independent sub-problems that benefit from parallel work or isolated context. Not for: a single sequential task you can do yourself.",
+    "description": "Start an independent sub-agent in the background for separate work: exploring several areas at once, or a task whose detail would crowd your context. Returns a handle at once; its result arrives as a note when done. The result includes what the run recorded, so check that rather than trusting its summary. Use for: independent sub-problems that benefit from parallel work or isolated context. Not for: a single sequential task you can do yourself.",
     "name": "spawn_subagent",
     "parameters": {
      "properties": {
@@ -4952,7 +4952,7 @@
    "name": "wait_subagent",
    "withDescriptions": {
     "access": "read",
-    "description": "Wait for a spawned sub-agent to finish and return its result.",
+    "description": "Block until a spawned sub-agent finishes and return its result. Results arrive on their own as notes; use this only when you cannot take another step without it.",
     "name": "wait_subagent",
     "parameters": {
      "properties": {
@@ -12253,7 +12253,7 @@
      "media_path"
     ],
     "name": "send_message",
-    "description": "Send a final message on a connected messaging platform. Use send_interim_update, not this tool, for an ongoing status reply to the originating chat. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp (text/media), Discord, Telegram, Slack, Google Chat, Microsoft Teams, Matrix, Signal, iMessage/BlueBubbles, IRC, Feishu, LINE, Mattermost, Nextcloud Talk, Nostr, Synology Chat, Tlon, Twitch, Zalo, WeChat, WebChat, and configurable webhook bridges. Use one plain chat-style reply unless intentional bubble breaks improve it. The runtime adapts final formatting for the destination platform. For WhatsApp, media attachments still use media_path. For WhatsApp: use media_path to attach files. Use content \"[NO RESPONSE]\" only when the user explicitly asked for silence/no reply, or when a background task intentionally decides no user-visible update is needed with purpose=\"no_response\". For background task or schedule runs, set purpose to final_result, blocker, or no_response.",
+    "description": "Send a message to another chat or person, or share a file, on a connected messaging platform. Your final reply in this chat is delivered for you. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp (text/media), Discord, Telegram, Slack, Google Chat, Microsoft Teams, Matrix, Signal, iMessage/BlueBubbles, IRC, Feishu, LINE, Mattermost, Nextcloud Talk, Nostr, Synology Chat, Tlon, Twitch, Zalo, WeChat, WebChat, and configurable webhook bridges. Use one plain chat-style reply unless intentional bubble breaks improve it. The runtime adapts final formatting for the destination platform. For WhatsApp, media attachments still use media_path. For WhatsApp: use media_path to attach files. Use content \"[NO RESPONSE]\" only when the user explicitly asked for silence/no reply, or when a background task intentionally decides no user-visible update is needed with purpose=\"no_response\". For background task or schedule runs, set purpose to final_result, blocker, or no_response.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -15681,7 +15681,7 @@
     "resultShape": "subagent_started",
     "fileArgs": [],
     "name": "spawn_subagent",
-    "description": "Start an independent sub-agent in the background for separate work: exploring several areas at once, or a task whose detail would crowd your context. Returns a handle at once; collect its result with wait_subagent. The result includes what the run recorded, so check that rather than trusting its summary. Read-only unless write is set.",
+    "description": "Start an independent sub-agent in the background for separate work: exploring several areas at once, or a task whose detail would crowd your context. Returns a handle at once; its result arrives as a note when done. The result includes what the run recorded, so check that rather than trusting its summary. Read-only unless write is set.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -16337,7 +16337,7 @@
     "resultShape": "subagents",
     "fileArgs": [],
     "name": "wait_subagent",
-    "description": "Wait for a spawned sub-agent to finish and return its result.",
+    "description": "Block until a spawned sub-agent finishes and return its result. Results arrive on their own as notes; use this only when you cannot take another step without it.",
     "parameters": {
      "type": "object",
      "properties": {

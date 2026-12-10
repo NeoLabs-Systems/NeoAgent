@@ -121,7 +121,7 @@ func usagePayload(u *llm.Usage) any {
 		return nil
 	}
 	return map[string]any{"input_tokens": norm.InputTokens, "output_tokens": norm.OutputTokens, "reasoning_tokens": norm.ReasoningTokens,
-		"cached_read_tokens": norm.CachedReadTokens, "cache_write_tokens": norm.CacheWriteTokens}
+		"cached_read_tokens": norm.CachedReadTokens, "cache_write_tokens": norm.CacheWriteTokens, "cache_reported": u.CacheReported}
 }
 
 func (m *meteredProvider) recordRequest(phase string, iteration int, model string, messages []llm.Message, list []llm.Tool) {
@@ -142,7 +142,9 @@ func (m *meteredProvider) recordRequest(phase string, iteration int, model strin
 		}})
 }
 
-func (m *meteredProvider) recordResponse(phase string, iteration int, model string, started time.Time, res *llm.Result, retries int, err error) {
+// recordResponse records a finished call; window is how long its output
+// streamed (0 when it came in one piece).
+func (m *meteredProvider) recordResponse(phase string, iteration int, model string, started time.Time, window time.Duration, res *llm.Result, retries int, err error) {
 	ctx := context.Background()
 	payload := map[string]any{"phase": phase, "iteration": iteration, "model": map[string]any{"provider": m.providerName, "model": model},
 		"duration_ms": time.Since(started).Milliseconds(), "retry_count": retries}
@@ -158,6 +160,7 @@ func (m *meteredProvider) recordResponse(phase string, iteration int, model stri
 	if m.e.deps.Stats != nil {
 		m.e.deps.Stats.ModelCalled(m.providerName, "")
 	}
+	m.r.noteGeneration(res.Usage, window)
 	_, _ = aimodels.RecordUsage(ctx, m.e.deps.DB, aimodels.UsageRecord{RunID: m.r.ID, UserID: m.r.UserID, AgentID: m.r.AgentID, Provider: m.providerName,
 		Model: model, Phase: phase, Usage: aimodels.FromLLM(res.Usage), LatencyMs: time.Since(started).Milliseconds(), Metadata: map[string]any{"iteration": iteration}})
 	if res.Model != "" && res.Model != model {
@@ -251,14 +254,14 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 		idle := min(m.callTimeout(), streamIdleTimeout)
 		retries := 0
 		for attempt := 1; ; attempt++ {
-			final, emitted, err := m.streamOnce(ctx, msgs, list, opt, firstIdle, idle, iteration, yield)
+			final, emitted, window, err := m.streamOnce(ctx, msgs, list, opt, firstIdle, idle, iteration, yield)
 			if err == nil {
 				if final == nil {
 					return // the consumer stopped
 				}
 				res := &llm.Result{Content: final.Content, ToolCalls: final.ToolCalls, FinishReason: final.FinishReason, Truncated: final.Truncated,
 					Usage: final.Usage, Model: final.Model, ReasoningState: final.ReasoningState}
-				m.recordResponse(phase, iteration, opt.Model, started, res, retries, nil)
+				m.recordResponse(phase, iteration, opt.Model, started, window, res, retries, nil)
 				yield(*final, nil)
 				return
 			}
@@ -267,7 +270,7 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 				wait := llm.BackoffDelay(attempt, m.retry.BaseDelay, m.retry.MaxDelay)
 				if e := llm.AsError(err); e != nil && e.RetryAfter > 0 {
 					if e.RetryAfter > m.retry.MaxRetryAfter {
-						m.recordResponse(phase, iteration, opt.Model, started, nil, retries, err)
+						m.recordResponse(phase, iteration, opt.Model, started, 0, nil, retries, err)
 						yield(llm.Event{}, err)
 						return
 					}
@@ -279,14 +282,14 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 				select {
 				case <-ctx.Done():
 					timer.Stop()
-					m.recordResponse(phase, iteration, opt.Model, started, nil, retries, ctx.Err())
+					m.recordResponse(phase, iteration, opt.Model, started, 0, nil, retries, ctx.Err())
 					yield(llm.Event{}, ctx.Err())
 					return
 				case <-timer.C:
 				}
 				continue
 			}
-			m.recordResponse(phase, iteration, opt.Model, started, nil, retries, err)
+			m.recordResponse(phase, iteration, opt.Model, started, 0, nil, retries, err)
 			yield(llm.Event{}, err)
 			return
 		}
@@ -294,9 +297,10 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 }
 
 // streamOnce runs one streamed request, passing content deltas on and returning
-// the final event.
+// the final event and how long output streamed: from the first generated delta
+// (text or thinking) to the end.
 func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options, firstIdle, idle time.Duration, iteration int,
-	yield func(llm.Event, error) bool) (*llm.Event, bool, error) {
+	yield func(llm.Event, error) bool) (*llm.Event, bool, time.Duration, error) {
 	callCtx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
 	var currentWait atomic.Int64
@@ -311,42 +315,52 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 	defer timer.Stop()
 	var content strings.Builder
 	emitted := false
+	var firstDelta time.Time
+	window := func() time.Duration {
+		if firstDelta.IsZero() {
+			return 0
+		}
+		return time.Since(firstDelta)
+	}
 	for event, err := range m.Provider.Stream(callCtx, msgs, list, opt) {
 		currentWait.Store(int64(idle))
 		timer.Reset(idle)
 		if err != nil {
 			if degenerate, ok := llm.AsDegenerateOutput(err); ok && degenerate.ToolName != "" {
 				final := discardedCall(degenerate, list, iteration)
-				return &final, emitted, nil
+				return &final, emitted, window(), nil
 			}
 			if cause := context.Cause(callCtx); cause != nil && ctx.Err() == nil {
-				return nil, emitted, cause
+				return nil, emitted, 0, cause
 			}
-			return nil, emitted, err
+			return nil, emitted, 0, err
+		}
+		if firstDelta.IsZero() && (event.Type == llm.EventContent || event.Type == llm.EventThinking) {
+			firstDelta = time.Now()
 		}
 		switch event.Type {
 		case llm.EventContent:
 			content.WriteString(event.Content)
 			emitted = true
 			if !yield(event, nil) {
-				return nil, emitted, nil
+				return nil, emitted, 0, nil
 			}
 		case llm.EventToolCalls, llm.EventDone:
 			e := event
 			if e.Content == "" {
 				e.Content = content.String()
 			}
-			return &e, emitted, nil
+			return &e, emitted, window(), nil
 		}
 	}
 	if cause := context.Cause(callCtx); cause != nil && ctx.Err() == nil {
-		return nil, emitted, cause
+		return nil, emitted, 0, cause
 	}
 	if err := ctx.Err(); err != nil {
-		return nil, emitted, err
+		return nil, emitted, 0, err
 	}
 	final := llm.Event{Type: llm.EventDone, Content: content.String(), FinishReason: "stop"}
-	return &final, emitted, nil
+	return &final, emitted, window(), nil
 }
 
 // Chat is a side call (wrap-up, compaction, narration, structured answers).
@@ -380,7 +394,7 @@ func (m *meteredProvider) Chat(ctx context.Context, msgs []llm.Message, list []l
 		}
 		return out, err
 	})
-	m.recordResponse(phase, iteration, opt.Model, started, res, retries, err)
+	m.recordResponse(phase, iteration, opt.Model, started, 0, res, retries, err)
 	return res, err
 }
 

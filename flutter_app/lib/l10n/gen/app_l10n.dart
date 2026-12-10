@@ -138,6 +138,48 @@ abstract class AppL10n {
     Locale('sv'),
   ];
 
+  /// No description provided for @chatSendHintArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{key} to send'**
+  String chatSendHintArg1(String key);
+
+  /// No description provided for @chatNewLineHintArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{key} new line'**
+  String chatNewLineHintArg1(String key);
+
+  /// No description provided for @chatSendKeySetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Send messages with'**
+  String get chatSendKeySetting;
+
+  /// No description provided for @chatSendKeySettingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The other combination starts a new line.'**
+  String get chatSendKeySettingDescription;
+
+  /// No description provided for @chatTokensPerSecondArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} tok/s'**
+  String chatTokensPerSecondArg1(String rate);
+
+  /// No description provided for @chatCacheHitArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% cached'**
+  String chatCacheHitArg1(String percent);
+
+  /// No description provided for @chatGenerationStatsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed: tokens generated per second while the answer streamed, from the first token on. Cache: share of prompt tokens the provider served from its prompt cache. – means the provider did not report it.'**
+  String get chatGenerationStatsTooltip;
+
   /// No description provided for @onboardingEyebrowWelcome.
   ///
   /// In en, this message translates to:
@@ -437,18 +479,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Link your own number and talk to the agent in your “Message yourself” chat. Every other chat and group on this account is ignored.'**
   String get whatsappSelfChatDescription;
-
-  /// No description provided for @chatSendHintMac.
-  ///
-  /// In en, this message translates to:
-  /// **'⌘↵ to send'**
-  String get chatSendHintMac;
-
-  /// No description provided for @chatSendHintOther.
-  ///
-  /// In en, this message translates to:
-  /// **'Ctrl+Enter to send'**
-  String get chatSendHintOther;
 
   /// No description provided for @aBaseUrlIsRequiredFor.
   ///

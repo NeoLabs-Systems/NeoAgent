@@ -3,6 +3,7 @@ package voice
 import (
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neolabs-go/livevoice"
 )
 
@@ -56,7 +57,8 @@ func BuildVoiceMessagingPrompt(msg SpokenMessage, fence Fence) string {
 			msg.FormattingGuide,
 			"",
 			"Do not guess what was said. You may retry once with transcribe_audio on that path.",
-			`If that does not work, reply with send_message platform="` + msg.Platform + `" to="` + msg.ChatID + `" asking one short question so the sender can repeat or type the request.`,
+			"If that does not work, reply with one short question so the sender can repeat or type the request.",
+			prompts.ReplyDelivery(msg.Platform, msg.ChatID, ""),
 		}, "\n")
 	}
 	lines := []string{
@@ -81,9 +83,8 @@ func BuildVoiceMessagingPrompt(msg SpokenMessage, fence Fence) string {
 		msg.FormattingGuide,
 		"",
 		"Latency matters. Use full tool autonomy but move without delay.",
-		`Reply with send_message platform="`+msg.Platform+`" to="`+msg.ChatID+`" when complete.`,
+		prompts.ReplyDelivery(msg.Platform, msg.ChatID, "Do not answer [NO RESPONSE] unless the sender explicitly asked for silence."),
 		"Match the spoken register: direct, natural sentences. Avoid bullet-heavy or markdown-heavy replies unless the platform clearly renders them.",
-		"Use send_interim_update only when a real progress update or a blocking question would genuinely help.",
 	)
 	return strings.Join(lines, "\n")
 }

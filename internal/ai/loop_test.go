@@ -105,6 +105,7 @@ func (noControls) Interrupt(string)                          {}
 func (noControls) ApplySteering(*Session)                    {}
 func (noControls) OpenSteeringIntake(bool)                   {}
 func (c noControls) HasPendingSteering() bool                { return c.pendingSteering }
+func (noControls) AwaitBackgroundWork(context.Context) bool  { return false }
 
 type fakeModels struct {
 	failed   []string
@@ -413,9 +414,18 @@ func TestATerminalPurposeSendIsTheAnswer(t *testing.T) {
 	}
 }
 
-func TestBlankTurnsRecoverOnAnotherModel(t *testing.T) {
+func TestOneBlankTurnStaysOnTheModel(t *testing.T) {
+	r := newRig(t, []turn{{empty: true}, say("Answer after the hiccup.")}, nil)
+	r.models.fallback = &fakeProvider{script: []turn{say("from the fallback")}, window: 128000}
+	got := r.run(t)
+	if got.Content != "Answer after the hiccup." || len(r.models.failed) != 0 || r.session.Model.SelectionID != "fake::m1" {
+		t.Errorf("%+v failed=%v model=%s", got, r.models.failed, r.session.Model.SelectionID)
+	}
+}
+
+func TestRepeatedBlankTurnsRecoverOnAnotherModel(t *testing.T) {
 	second := &fakeProvider{script: []turn{say("Recovered answer.")}, window: 128000}
-	r := newRig(t, []turn{{empty: true}}, nil)
+	r := newRig(t, []turn{{empty: true}, {empty: true}}, nil)
 	r.models.fallback = second
 	got := r.run(t)
 	if got.Content != "Recovered answer." || !slices.Equal(r.models.failed, []string{"fake::m1"}) || r.session.Model.SelectionID != "fake2::m2" {

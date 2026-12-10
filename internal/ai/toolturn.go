@@ -216,7 +216,7 @@ func (s *Session) reviewCall(ctx context.Context, planned *plannedCall, stepInde
 		}
 	}
 
-	if s.recovery().SawFailedInTurn(call.Name, call.Arguments) {
+	if s.failedCalls.Seen(call.Name, call.Arguments) {
 		reason := "This identical call already failed in this turn. Do not repeat it; take a materially different approach."
 		s.Env.Journal.Publish("tool_suppressed", map[string]any{"tool": map[string]any{"name": call.Name, "call_fingerprint": planned.fingerprint}, "reason": "same_turn_failed_repeat"})
 		return reviewResult{message: reason, result: dyn.Map{"status": "blocked", "error": reason, "reason": reason}}
@@ -377,11 +377,8 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		failure = errorMessage
 	}
 	if !blocked && !suppressed {
-		s.grounding().RecordContentRead(call.Name, args, result, success)
 		if !success {
-			s.recovery().RecordFailure(call.Name, args, planned.fingerprint, errorMessage, result)
-		} else {
-			s.recovery().NoteSuccess(!planned.isReadOnly)
+			s.failedCalls.Record(call.Name, args)
 		}
 	}
 	observed := s.observeOutcome(planned, result, failure, blocked)
@@ -474,7 +471,7 @@ func (s *Session) testResult(meta tools.Meta, args dyn.Map, result any) dyn.Orde
 // contiguous in model order; a mutation is a barrier, so read, edit, verify-read
 // keeps the order the model asked for.
 func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolTurnOutcome, error) {
-	s.recovery().ResetTurn()
+	s.failedCalls.Reset()
 	assistant := llm.Message{Role: "assistant", ReasoningState: decision.ReasoningState, ProviderContentBlocks: decision.ProviderContentBlocks}
 	if decision.Content != "" {
 		assistant.Content = SanitizeModelOutput(decision.Content, s.Env.Sanitize)
@@ -500,10 +497,6 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 		}
 		seenBatch[fp] = true
 	}
-
-	// Ensure lazy trackers are initialized before parallel tool calls access them.
-	_ = s.grounding()
-	_ = s.recovery()
 
 	var outcomes []callOutcome
 	var mu sync.Mutex
