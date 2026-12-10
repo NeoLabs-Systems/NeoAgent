@@ -370,8 +370,8 @@ func (d *localDesktop) Screenshot(ctx context.Context) (*Object, error) {
 }
 
 // Observe implements Desktop.
-func (d *localDesktop) Observe(ctx context.Context) (*Object, error) {
-	return d.call(ctx, desktop.CmdObserve, map[string]any{}, 0)
+func (d *localDesktop) Observe(ctx context.Context, includeTree bool) (*Object, error) {
+	return d.call(ctx, desktop.CmdObserve, map[string]any{"includeTree": includeTree}, 0)
 }
 
 // ClickPoint implements Desktop.

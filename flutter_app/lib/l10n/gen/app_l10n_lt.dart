@@ -14395,4 +14395,93 @@ class AppL10nLt extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'kodas baigs galioti po $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Leisti NeoAgent naudoti šį telefoną';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent mato ekraną ir čia bakstelėja, braukia bei rašo, lygiai kaip kompiuteryje. Viršuje esanti juosta rodoma, kai jis veikia, su mygtuku Pristabdyti.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Dar vienas žingsnis: įjunkite NeoAgent telefono valdymą Android pritaikymo neįgaliesiems nustatymuose.';
+
+  @override
+  String get phoneControlOpenSettings =>
+      'Atidaryti pritaikymo neįgaliesiems nustatymus';
+
+  @override
+  String get phoneControlReady =>
+      'Paruošta. Paprašykite NeoAgent ką nors atlikti šiame telefone arba padarykite jį numatytuoju įrenginiu.';
+
+  @override
+  String get phoneControlPaused =>
+      'Pristabdyta. NeoAgent nemato ir neliečia šio telefono, kol nepratęsite.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Ekrano matymui reikia Android 11 ar naujesnės versijos. Bakstelėjimas ir rašymas vis tiek veikia.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent dirba šiame ekrane';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Toliau naudokitės telefonu arba jį padėkite. Kai NeoAgent veikia, tai rodo juosta viršuje, o Pristabdyti jį iškart sustabdo.';
+
+  @override
+  String get pauseDevice => 'Pristabdyti';
+
+  @override
+  String get resumeDevice => 'Tęsti';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 neprisijungęs';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Atidarykite NeoAgent tame įrenginyje, kad vėl jį prijungtumėte.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 pristabdytas';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent jo nemato ir neliečia, kol jis nebus pratęstas.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Nėra vaizdo iš $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Patikrinkite, ar tame įrenginyje leidžiama prieiga prie ekrano, ir bandykite dar kartą.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent naudoja $arg1. Jūsų veiksmai laukia, kol jis baigs arba jūs jį nutrauksite.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return '$arg1 ekranas. Bakstelėkite, kad paliestumėte, vilkite, kad perbrauktumėte, slinkite ratuku.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Rašyti į $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Siųsti tekstą';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus.';
 }

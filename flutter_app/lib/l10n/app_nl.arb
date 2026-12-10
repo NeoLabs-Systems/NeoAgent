@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "NeoAgent deze telefoon laten gebruiken",
+  "phoneControlDetail": "NeoAgent ziet het scherm en tikt, veegt en typt hier, net als op een computer. Een balk bovenaan verschijnt zodra het iets doet, met een pauzeknop.",
+  "phoneControlNeedsAccessibility": "Nog één stap: zet NeoAgent-telefoonbediening aan in de toegankelijkheidsinstellingen van Android.",
+  "phoneControlOpenSettings": "Toegankelijkheidsinstellingen openen",
+  "phoneControlReady": "Klaar. Vraag NeoAgent iets te doen op deze telefoon, of maak hem je standaardapparaat.",
+  "phoneControlPaused": "Gepauzeerd. NeoAgent kan deze telefoon niet zien of bedienen tot je hervat.",
+  "phoneControlNeedsAndroid11": "Het scherm zien vereist Android 11 of nieuwer. Tikken en typen werken nog steeds.",
+  "phoneControlSelfTitle": "NeoAgent werkt op dit scherm",
+  "phoneControlSelfDetail": "Blijf je telefoon gebruiken of leg hem weg. Als NeoAgent iets doet, toont een balk bovenaan dat, en Pauze stopt het meteen.",
+  "pauseDevice": "Pauzeren",
+  "resumeDevice": "Hervatten",
+  "liveViewOffline": "{arg1} is offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Open NeoAgent op dat apparaat om het opnieuw te verbinden.",
+  "liveViewPaused": "{arg1} is gepauzeerd",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent kan het niet zien of bedienen tot het hervat wordt.",
+  "liveViewNoPicture": "Geen beeld van {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Controleer of schermtoegang op dat apparaat is toegestaan en probeer het opnieuw.",
+  "liveViewAgentActive": "NeoAgent gebruikt {arg1}. Jouw invoer wacht tot het klaar is of je het onderbreekt.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Scherm van {arg1}. Tik om aan te raken, sleep om te vegen, scroll met het wiel.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Typen op {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Tekst versturen",
+  "phoneControlRestrictedHint": "Is de schakelaar grijs, open dan App-info van NeoAgent, tik op ⋮ en kies Beperkte instellingen toestaan."
 }

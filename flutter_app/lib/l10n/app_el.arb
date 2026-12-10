@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Να χρησιμοποιεί το NeoAgent αυτό το τηλέφωνο",
+  "phoneControlDetail": "Το NeoAgent βλέπει την οθόνη και πατά, σύρει και πληκτρολογεί εδώ, όπως σε έναν υπολογιστή. Μια γραμμή επάνω εμφανίζεται όποτε ενεργεί, με κουμπί Παύσης.",
+  "phoneControlNeedsAccessibility": "Ένα ακόμη βήμα: ενεργοποιήστε τον έλεγχο τηλεφώνου του NeoAgent στις ρυθμίσεις προσβασιμότητας του Android.",
+  "phoneControlOpenSettings": "Άνοιγμα ρυθμίσεων προσβασιμότητας",
+  "phoneControlReady": "Έτοιμο. Ζητήστε από το NeoAgent να κάνει κάτι σε αυτό το τηλέφωνο ή ορίστε το ως προεπιλεγμένη συσκευή.",
+  "phoneControlPaused": "Σε παύση. Το NeoAgent δεν μπορεί να δει ή να αγγίξει αυτό το τηλέφωνο μέχρι να συνεχίσετε.",
+  "phoneControlNeedsAndroid11": "Η προβολή της οθόνης απαιτεί Android 11 ή νεότερο. Το πάτημα και η πληκτρολόγηση λειτουργούν κανονικά.",
+  "phoneControlSelfTitle": "Το NeoAgent δουλεύει σε αυτή την οθόνη",
+  "phoneControlSelfDetail": "Συνεχίστε να χρησιμοποιείτε το τηλέφωνο ή αφήστε το. Όταν το NeoAgent ενεργεί, το δείχνει μια γραμμή επάνω και η Παύση το σταματά αμέσως.",
+  "pauseDevice": "Παύση",
+  "resumeDevice": "Συνέχεια",
+  "liveViewOffline": "Το {arg1} είναι εκτός σύνδεσης",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Ανοίξτε το NeoAgent σε εκείνη τη συσκευή για να συνδεθεί ξανά.",
+  "liveViewPaused": "Το {arg1} είναι σε παύση",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "Το NeoAgent δεν μπορεί να το δει ή να το αγγίξει μέχρι να συνεχιστεί.",
+  "liveViewNoPicture": "Καμία εικόνα από {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Ελέγξτε ότι επιτρέπεται η πρόσβαση στην οθόνη σε εκείνη τη συσκευή και δοκιμάστε ξανά.",
+  "liveViewAgentActive": "Το NeoAgent χρησιμοποιεί το {arg1}. Οι ενέργειές σας περιμένουν μέχρι να τελειώσει ή να το διακόψετε.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Οθόνη του {arg1}. Πατήστε για άγγιγμα, σύρετε για ολίσθηση, κυλήστε με τον τροχό.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Πληκτρολόγηση στο {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Αποστολή κειμένου",
+  "phoneControlRestrictedHint": "Αν ο διακόπτης είναι γκρι, ανοίξτε τις πληροφορίες εφαρμογής του NeoAgent, πατήστε ⋮ και επιλέξτε Να επιτρέπονται οι περιορισμένες ρυθμίσεις."
 }

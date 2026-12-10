@@ -308,7 +308,7 @@ type toolDesktop struct{ p runtime.Desktop }
 func (d toolDesktop) Call(ctx context.Context, method string, a dyn.Map) (any, error) {
 	switch method {
 	case "observe":
-		return d.p.Observe(ctx)
+		return d.p.Observe(ctx, a["includeTree"] == true)
 	case "clickPoint":
 		return d.p.ClickPoint(ctx, a["x"], a["y"], a["button"])
 	case "drag":

@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Neka NeoAgent koristi ovaj telefon",
+  "phoneControlDetail": "NeoAgent vidi zaslon te ovdje dodiruje, povlači i tipka, baš kao na računalu. Traka na vrhu pojavi se kad god djeluje, s gumbom Pauza.",
+  "phoneControlNeedsAccessibility": "Još jedan korak: uključite NeoAgent upravljanje telefonom u Androidovim postavkama pristupačnosti.",
+  "phoneControlOpenSettings": "Otvori postavke pristupačnosti",
+  "phoneControlReady": "Spremno. Zamolite NeoAgent da nešto napravi na ovom telefonu ili ga postavite kao zadani uređaj.",
+  "phoneControlPaused": "Pauzirano. NeoAgent ne vidi niti dodiruje ovaj telefon dok ne nastavite.",
+  "phoneControlNeedsAndroid11": "Prikaz zaslona zahtijeva Android 11 ili noviji. Dodirivanje i tipkanje i dalje rade.",
+  "phoneControlSelfTitle": "NeoAgent radi na ovom zaslonu",
+  "phoneControlSelfDetail": "Nastavite koristiti telefon ili ga odložite. Kad NeoAgent djeluje, traka na vrhu to pokazuje, a Pauza ga odmah zaustavlja.",
+  "pauseDevice": "Pauziraj",
+  "resumeDevice": "Nastavi",
+  "liveViewOffline": "{arg1} je izvan mreže",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Otvorite NeoAgent na tom uređaju da ga ponovno povežete.",
+  "liveViewPaused": "{arg1} je pauziran",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent ga ne vidi niti dodiruje dok se ne nastavi.",
+  "liveViewNoPicture": "Nema slike s {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Provjerite je li pristup zaslonu dopušten na tom uređaju pa pokušajte ponovno.",
+  "liveViewAgentActive": "NeoAgent koristi {arg1}. Vaš unos čeka dok ne završi ili ga ne prekinete.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Zaslon uređaja {arg1}. Dodirnite za dodir, povucite za potez, pomičite kotačićem.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Tipkaj na {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Pošalji tekst",
+  "phoneControlRestrictedHint": "Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke."
 }

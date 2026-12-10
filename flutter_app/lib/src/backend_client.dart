@@ -1547,6 +1547,20 @@ class BackendClient {
     });
   }
 
+  /// One manual input on a companion device: [action] is `click`, `drag`,
+  /// `scroll`, `type` or `key`, matching /api/computer/desktop/{action}.
+  Future<Map<String, dynamic>> sendComputerInput(
+    String baseUrl, {
+    required String action,
+    required Map<String, Object?> payload,
+    String? deviceTarget,
+  }) async {
+    return postMap(baseUrl, '/api/computer/desktop/$action', <String, dynamic>{
+      ...payload,
+      if (deviceTarget != null) 'deviceTarget': deviceTarget,
+    });
+  }
+
   Future<Map<String, dynamic>> launchComputerApp(
     String baseUrl, {
     required String app,

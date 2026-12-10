@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Luba NeoAgentil seda telefoni kasutada",
+  "phoneControlDetail": "NeoAgent näeb ekraani ning puudutab, pühib ja kirjutab siin, täpselt nagu arvutis. Üleval olev riba näitab, millal see tegutseb, koos pausinupuga.",
+  "phoneControlNeedsAccessibility": "Veel üks samm: lülita Androidi juurdepääsetavuse seadetes sisse NeoAgenti telefonijuhtimine.",
+  "phoneControlOpenSettings": "Ava juurdepääsetavuse seaded",
+  "phoneControlReady": "Valmis. Palu NeoAgentil selles telefonis midagi teha või tee sellest oma vaikeseade.",
+  "phoneControlPaused": "Peatatud. NeoAgent ei näe ega puuduta seda telefoni enne, kui jätkad.",
+  "phoneControlNeedsAndroid11": "Ekraani nägemiseks on vaja Android 11 või uuemat. Puudutamine ja kirjutamine töötavad siiski.",
+  "phoneControlSelfTitle": "NeoAgent töötab sellel ekraanil",
+  "phoneControlSelfDetail": "Kasuta telefoni edasi või pane see ära. Kui NeoAgent tegutseb, näitab seda üleval riba ja Paus peatab selle kohe.",
+  "pauseDevice": "Peata",
+  "resumeDevice": "Jätka",
+  "liveViewOffline": "{arg1} on võrguühenduseta",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Ava NeoAgent selles seadmes, et see uuesti ühendada.",
+  "liveViewPaused": "{arg1} on peatatud",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent ei näe ega puuduta seda enne, kui seda jätkatakse.",
+  "liveViewNoPicture": "Pilt puudub seadmest {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Kontrolli, et ekraanile juurdepääs oleks selles seadmes lubatud, ja proovi uuesti.",
+  "liveViewAgentActive": "NeoAgent kasutab seadet {arg1}. Sinu sisend ootab, kuni see lõpetab või sa selle katkestad.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Seadme {arg1} ekraan. Puuduta vajutamiseks, lohista pühkimiseks, keri rattaga.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Kirjuta seadmesse {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Saada tekst",
+  "phoneControlRestrictedHint": "Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded."
 }

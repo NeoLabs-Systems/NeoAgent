@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Nechat NeoAgent používat tento telefon",
+  "phoneControlDetail": "NeoAgent vidí obrazovku a ťuká, přejíždí a píše tady, stejně jako na počítači. Lišta nahoře se ukáže, kdykoli jedná, s tlačítkem Pozastavit.",
+  "phoneControlNeedsAccessibility": "Ještě jeden krok: zapněte ovládání telefonu NeoAgent v nastavení přístupnosti Androidu.",
+  "phoneControlOpenSettings": "Otevřít nastavení přístupnosti",
+  "phoneControlReady": "Hotovo. Požádejte NeoAgent, ať na tomto telefonu něco udělá, nebo z něj udělejte výchozí zařízení.",
+  "phoneControlPaused": "Pozastaveno. NeoAgent tento telefon nevidí ani neovládá, dokud nebudete pokračovat.",
+  "phoneControlNeedsAndroid11": "Zobrazení obrazovky vyžaduje Android 11 nebo novější. Ťukání a psaní fungují i tak.",
+  "phoneControlSelfTitle": "NeoAgent pracuje na této obrazovce",
+  "phoneControlSelfDetail": "Používejte telefon dál nebo ho odložte. Když NeoAgent jedná, ukáže to lišta nahoře a Pozastavit ho hned zastaví.",
+  "pauseDevice": "Pozastavit",
+  "resumeDevice": "Pokračovat",
+  "liveViewOffline": "{arg1} je offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Otevřete NeoAgent na tom zařízení a znovu ho připojte.",
+  "liveViewPaused": "{arg1} je pozastaveno",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent ho nevidí ani neovládá, dokud nebude obnoveno.",
+  "liveViewNoPicture": "Žádný obraz z {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Zkontrolujte, že je na tom zařízení povolen přístup k obrazovce, a zkuste to znovu.",
+  "liveViewAgentActive": "NeoAgent používá {arg1}. Vaše vstupy počkají, než skončí nebo ho přerušíte.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Obrazovka {arg1}. Ťukněte pro dotyk, táhněte pro přejetí, posouvejte kolečkem.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Psát na {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Odeslat text",
+  "phoneControlRestrictedHint": "Pokud je přepínač šedý, otevřete Informace o aplikaci NeoAgent, klepněte na ⋮ a zvolte Povolit omezená nastavení."
 }

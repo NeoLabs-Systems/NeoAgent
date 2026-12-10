@@ -2,7 +2,6 @@ package desktop
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -34,17 +33,6 @@ type CommandHandler struct {
 // CLICapabilities is what a command-line device reports in its hello.
 func CLICapabilities() map[string]any {
 	return map[string]any{"files": true, "shell": true, "screen": false}
-}
-
-// HasScreen reports whether a device can be seen and clicked; a device that
-// says nothing about it is a desktop app, which can.
-func (d *Device) HasScreen() bool {
-	var caps map[string]any
-	if json.Unmarshal(d.Capabilities, &caps) != nil {
-		return true
-	}
-	screen, said := caps["screen"]
-	return !said || screen != false
 }
 
 // NewCommandHandler serves files under root; key names the workspace user and

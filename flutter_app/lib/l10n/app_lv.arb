@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Ļaut NeoAgent izmantot šo tālruni",
+  "phoneControlDetail": "NeoAgent redz ekrānu un šeit pieskaras, velk un raksta, gluži kā datorā. Josla augšpusē parādās ikreiz, kad tas darbojas, ar pogu Pauze.",
+  "phoneControlNeedsAccessibility": "Vēl viens solis: ieslēdziet NeoAgent tālruņa vadību Android pieejamības iestatījumos.",
+  "phoneControlOpenSettings": "Atvērt pieejamības iestatījumus",
+  "phoneControlReady": "Gatavs. Palūdziet NeoAgent kaut ko izdarīt šajā tālrunī vai padariet to par noklusējuma ierīci.",
+  "phoneControlPaused": "Pauzēts. NeoAgent neredz un nepieskaras šim tālrunim, līdz turpināsiet.",
+  "phoneControlNeedsAndroid11": "Ekrāna redzēšanai nepieciešams Android 11 vai jaunāka versija. Pieskaršanās un rakstīšana joprojām darbojas.",
+  "phoneControlSelfTitle": "NeoAgent strādā šajā ekrānā",
+  "phoneControlSelfDetail": "Turpiniet lietot tālruni vai nolieciet to. Kad NeoAgent darbojas, to rāda josla augšpusē, un Pauze to uzreiz aptur.",
+  "pauseDevice": "Pauzēt",
+  "resumeDevice": "Turpināt",
+  "liveViewOffline": "{arg1} ir bezsaistē",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Atveriet NeoAgent šajā ierīcē, lai to atkal savienotu.",
+  "liveViewPaused": "{arg1} ir pauzēts",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent to neredz un tam nepieskaras, līdz tas tiek atsākts.",
+  "liveViewNoPicture": "Nav attēla no {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Pārbaudiet, vai šajā ierīcē ir atļauta piekļuve ekrānam, un mēģiniet vēlreiz.",
+  "liveViewAgentActive": "NeoAgent izmanto {arg1}. Jūsu ievade gaida, līdz tas pabeidz vai jūs to pārtraucat.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "{arg1} ekrāns. Pieskarieties, lai nospiestu, velciet, lai pārvilktu, ritiniet ar ritentiņu.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Rakstīt ierīcē {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Sūtīt tekstu",
+  "phoneControlRestrictedHint": "Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus."
 }

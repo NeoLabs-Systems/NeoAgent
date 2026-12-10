@@ -13,7 +13,7 @@ func (headless) Status(context.Context) *Object {
 	return obj("available", false, "error", noDaytonaScreen().Error())
 }
 func (headless) Screenshot(context.Context) (*Object, error) { return nil, noDaytonaScreen() }
-func (headless) Observe(context.Context) (*Object, error)    { return nil, noDaytonaScreen() }
+func (headless) Observe(context.Context, bool) (*Object, error)    { return nil, noDaytonaScreen() }
 func (headless) ClickPoint(context.Context, any, any, any) (*Object, error) {
 	return nil, noDaytonaScreen()
 }

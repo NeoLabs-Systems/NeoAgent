@@ -135,7 +135,7 @@ func TestRemoteDeviceConnectsWithACodeAndStopsWhenRemoved(t *testing.T) {
 	if err != nil || !strings.Contains(mustJSON(out), "hello from the box") {
 		t.Fatalf("read file: %v %v", out, err)
 	}
-	if _, err := reg.Dispatch(ctx, 1, cfg.DeviceID, desktop.CmdCaptureFrame, nil, 10*time.Second); err == nil || !strings.Contains(err.Error(), "no screen") {
+	if _, err := reg.Dispatch(ctx, 1, cfg.DeviceID, desktop.CmdCaptureFrame, nil, 10*time.Second); err == nil || !strings.Contains(err.Error(), "cannot show or control a screen") {
 		t.Fatalf("capture on a screenless device: %v", err)
 	}
 	if status, paused := call(http.MethodPost, "/api/computer/devices/"+cfg.DeviceID+"/pause", map[string]any{"paused": true}); status != 200 || paused["paused"] != true {

@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Dejar que NeoAgent use este teléfono",
+  "phoneControlDetail": "NeoAgent ve la pantalla y toca, desliza y escribe aquí, igual que en un ordenador. Una barra arriba aparece cuando actúa, con un botón de Pausa.",
+  "phoneControlNeedsAccessibility": "Un paso más: activa el control del teléfono de NeoAgent en los ajustes de accesibilidad de Android.",
+  "phoneControlOpenSettings": "Abrir ajustes de accesibilidad",
+  "phoneControlReady": "Listo. Pide a NeoAgent que haga algo en este teléfono o hazlo tu dispositivo predeterminado.",
+  "phoneControlPaused": "En pausa. NeoAgent no puede ver ni tocar este teléfono hasta que lo reanudes.",
+  "phoneControlNeedsAndroid11": "Ver la pantalla requiere Android 11 o posterior. Tocar y escribir siguen funcionando.",
+  "phoneControlSelfTitle": "NeoAgent trabaja en esta pantalla",
+  "phoneControlSelfDetail": "Sigue usando el teléfono o guárdalo. Cuando NeoAgent actúa, una barra arriba lo muestra y Pausa lo detiene al instante.",
+  "pauseDevice": "Pausar",
+  "resumeDevice": "Reanudar",
+  "liveViewOffline": "{arg1} está sin conexión",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Abre NeoAgent en ese dispositivo para volver a conectarlo.",
+  "liveViewPaused": "{arg1} está en pausa",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent no puede verlo ni tocarlo hasta que se reanude.",
+  "liveViewNoPicture": "Sin imagen de {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Comprueba que el acceso a la pantalla esté permitido en ese dispositivo y vuelve a intentarlo.",
+  "liveViewAgentActive": "NeoAgent está usando {arg1}. Tus acciones esperan hasta que termine o lo interrumpas.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Pantalla de {arg1}. Toca para pulsar, arrastra para deslizar, desplázate con la rueda.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Escribir en {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Enviar texto",
+  "phoneControlRestrictedHint": "Si el interruptor aparece en gris, abre la información de la app de NeoAgent, toca ⋮ y elige Permitir ajustes restringidos."
 }

@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Lad NeoAgent bruge denne telefon",
+  "phoneControlDetail": "NeoAgent ser skærmen og trykker, swiper og skriver her, ligesom på en computer. En bjælke øverst vises, når den handler, med en pauseknap.",
+  "phoneControlNeedsAccessibility": "Et skridt mere: slå NeoAgent-telefonstyring til i Androids indstillinger for hjælpefunktioner.",
+  "phoneControlOpenSettings": "Åbn hjælpefunktioner",
+  "phoneControlReady": "Klar. Bed NeoAgent om at gøre noget på denne telefon, eller gør den til din standardenhed.",
+  "phoneControlPaused": "På pause. NeoAgent kan ikke se eller røre denne telefon, før du genoptager.",
+  "phoneControlNeedsAndroid11": "At se skærmen kræver Android 11 eller nyere. Tryk og skrivning virker stadig.",
+  "phoneControlSelfTitle": "NeoAgent arbejder på denne skærm",
+  "phoneControlSelfDetail": "Brug din telefon videre eller læg den væk. Når NeoAgent handler, viser en bjælke øverst det, og Pause stopper det med det samme.",
+  "pauseDevice": "Sæt på pause",
+  "resumeDevice": "Genoptag",
+  "liveViewOffline": "{arg1} er offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Åbn NeoAgent på den enhed for at forbinde den igen.",
+  "liveViewPaused": "{arg1} er sat på pause",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent kan ikke se eller røre den, før den genoptages.",
+  "liveViewNoPicture": "Intet billede fra {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Tjek, at skærmadgang er tilladt på den enhed, og prøv igen.",
+  "liveViewAgentActive": "NeoAgent bruger {arg1}. Dine handlinger venter, til den er færdig, eller du afbryder.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Skærmen på {arg1}. Tryk for at røre, træk for at swipe, rul med hjulet.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Skriv på {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Send tekst",
+  "phoneControlRestrictedHint": "Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger."
 }

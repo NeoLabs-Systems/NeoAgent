@@ -14404,4 +14404,92 @@ class AppL10nHu extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'a kód lejár: $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'NeoAgent használhatja ezt a telefont';
+
+  @override
+  String get phoneControlDetail =>
+      'A NeoAgent látja a képernyőt, és koppint, húz és gépel itt, ugyanúgy, mint egy számítógépen. Felül egy sáv jelzi, amikor cselekszik, Szünet gombbal.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Még egy lépés: kapcsold be a NeoAgent telefonvezérlést az Android kisegítő lehetőségeinél.';
+
+  @override
+  String get phoneControlOpenSettings => 'Kisegítő lehetőségek megnyitása';
+
+  @override
+  String get phoneControlReady =>
+      'Kész. Kérd meg a NeoAgentet, hogy csináljon valamit ezen a telefonon, vagy legyen ez az alapértelmezett eszközöd.';
+
+  @override
+  String get phoneControlPaused =>
+      'Szüneteltetve. A NeoAgent nem látja és nem érinti ezt a telefont, amíg nem folytatod.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'A képernyő látásához Android 11 vagy újabb kell. A koppintás és gépelés így is működik.';
+
+  @override
+  String get phoneControlSelfTitle => 'A NeoAgent ezen a képernyőn dolgozik';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Használd tovább a telefont, vagy tedd el. Amikor a NeoAgent cselekszik, felül egy sáv mutatja, és a Szünet azonnal leállítja.';
+
+  @override
+  String get pauseDevice => 'Szünet';
+
+  @override
+  String get resumeDevice => 'Folytatás';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 offline';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Nyisd meg a NeoAgentet azon az eszközön az újracsatlakozáshoz.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 szüneteltetve';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'A NeoAgent nem látja és nem érinti, amíg nem folytatják.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Nincs kép innen: $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Ellenőrizd, hogy a képernyő-hozzáférés engedélyezett-e azon az eszközön, majd próbáld újra.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'A NeoAgent most ezt használja: $arg1. A bevitel vár, amíg végez, vagy meg nem szakítod.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return '$arg1 képernyője. Koppints az érintéshez, húzd a lapozáshoz, görgess a kerékkel.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Gépelés ide: $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Szöveg küldése';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget.';
 }

@@ -210,7 +210,7 @@ func TestHostCompanionRunsCommandsAndFiles(t *testing.T) {
 	if err != nil || !strings.Contains(read.String("content"), "tide") {
 		t.Fatalf("read %v %v", read, err)
 	}
-	if _, err := r.Dispatch(ctx, 1, "", CmdCaptureFrame, nil, 0); err == nil || !strings.Contains(err.Error(), "has no screen") {
+	if _, err := r.Dispatch(ctx, 1, "", CmdCaptureFrame, nil, 0); err == nil || !strings.Contains(err.Error(), "cannot show or control a screen") {
 		t.Fatalf("screen %v", err)
 	}
 	if got := r.SelectedDeviceID(ctx, 1); got != "" {

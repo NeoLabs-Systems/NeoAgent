@@ -21,4 +21,8 @@
     <string name="neoagent_widget_talk">Talk to NeoAgent</string>
     <string name="neoagent_widget_on_call">On a call</string>
     <string name="neoagent_widget_return_to_call">Return to call</string>
+    <string name="neoagent_computer_service_label">NeoAgent phone control</string>
+    <string name="neoagent_computer_service_summary">Lets your NeoAgent see this screen and tap, swipe and type for you while the phone is connected as a device. You can pause it from the bar at the top of the screen or turn it off here at any time.</string>
+    <string name="neoagent_computer_presence">NeoAgent is using this phone</string>
+    <string name="neoagent_computer_pause">Pause</string>
 </resources>

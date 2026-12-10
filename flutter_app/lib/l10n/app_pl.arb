@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Pozwól NeoAgent używać tego telefonu",
+  "phoneControlDetail": "NeoAgent widzi ekran i stuka, przesuwa oraz pisze tutaj, tak jak na komputerze. Pasek u góry pokazuje, kiedy działa, z przyciskiem Pauza.",
+  "phoneControlNeedsAccessibility": "Jeszcze jeden krok: włącz sterowanie telefonem NeoAgent w ustawieniach ułatwień dostępu Androida.",
+  "phoneControlOpenSettings": "Otwórz ustawienia ułatwień dostępu",
+  "phoneControlReady": "Gotowe. Poproś NeoAgent o zrobienie czegoś na tym telefonie lub ustaw go jako urządzenie domyślne.",
+  "phoneControlPaused": "Wstrzymano. NeoAgent nie widzi ani nie dotyka tego telefonu, dopóki nie wznowisz.",
+  "phoneControlNeedsAndroid11": "Widok ekranu wymaga Androida 11 lub nowszego. Stukanie i pisanie nadal działają.",
+  "phoneControlSelfTitle": "NeoAgent działa na tym ekranie",
+  "phoneControlSelfDetail": "Korzystaj dalej z telefonu lub go odłóż. Gdy NeoAgent działa, pokazuje to pasek u góry, a Pauza od razu go zatrzymuje.",
+  "pauseDevice": "Wstrzymaj",
+  "resumeDevice": "Wznów",
+  "liveViewOffline": "{arg1} jest offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Otwórz NeoAgent na tym urządzeniu, aby połączyć je ponownie.",
+  "liveViewPaused": "{arg1} jest wstrzymane",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent nie widzi go ani nie dotyka, dopóki nie zostanie wznowione.",
+  "liveViewNoPicture": "Brak obrazu z {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Sprawdź, czy dostęp do ekranu jest dozwolony na tym urządzeniu, i spróbuj ponownie.",
+  "liveViewAgentActive": "NeoAgent używa {arg1}. Twoje działania czekają, aż skończy lub go przerwiesz.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Ekran {arg1}. Stuknij, aby dotknąć, przeciągnij, aby przesunąć, przewijaj kółkiem.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Pisz na {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Wyślij tekst",
+  "phoneControlRestrictedHint": "Jeśli przełącznik jest wyszarzony, otwórz informacje o aplikacji NeoAgent, stuknij ⋮ i wybierz Zezwól na ustawienia z ograniczeniami."
 }

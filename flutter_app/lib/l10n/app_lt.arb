@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Leisti NeoAgent naudoti šį telefoną",
+  "phoneControlDetail": "NeoAgent mato ekraną ir čia bakstelėja, braukia bei rašo, lygiai kaip kompiuteryje. Viršuje esanti juosta rodoma, kai jis veikia, su mygtuku Pristabdyti.",
+  "phoneControlNeedsAccessibility": "Dar vienas žingsnis: įjunkite NeoAgent telefono valdymą Android pritaikymo neįgaliesiems nustatymuose.",
+  "phoneControlOpenSettings": "Atidaryti pritaikymo neįgaliesiems nustatymus",
+  "phoneControlReady": "Paruošta. Paprašykite NeoAgent ką nors atlikti šiame telefone arba padarykite jį numatytuoju įrenginiu.",
+  "phoneControlPaused": "Pristabdyta. NeoAgent nemato ir neliečia šio telefono, kol nepratęsite.",
+  "phoneControlNeedsAndroid11": "Ekrano matymui reikia Android 11 ar naujesnės versijos. Bakstelėjimas ir rašymas vis tiek veikia.",
+  "phoneControlSelfTitle": "NeoAgent dirba šiame ekrane",
+  "phoneControlSelfDetail": "Toliau naudokitės telefonu arba jį padėkite. Kai NeoAgent veikia, tai rodo juosta viršuje, o Pristabdyti jį iškart sustabdo.",
+  "pauseDevice": "Pristabdyti",
+  "resumeDevice": "Tęsti",
+  "liveViewOffline": "{arg1} neprisijungęs",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Atidarykite NeoAgent tame įrenginyje, kad vėl jį prijungtumėte.",
+  "liveViewPaused": "{arg1} pristabdytas",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent jo nemato ir neliečia, kol jis nebus pratęstas.",
+  "liveViewNoPicture": "Nėra vaizdo iš {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Patikrinkite, ar tame įrenginyje leidžiama prieiga prie ekrano, ir bandykite dar kartą.",
+  "liveViewAgentActive": "NeoAgent naudoja {arg1}. Jūsų veiksmai laukia, kol jis baigs arba jūs jį nutrauksite.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "{arg1} ekranas. Bakstelėkite, kad paliestumėte, vilkite, kad perbrauktumėte, slinkite ratuku.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Rašyti į {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Siųsti tekstą",
+  "phoneControlRestrictedHint": "Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus."
 }

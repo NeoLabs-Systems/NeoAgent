@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "NeoAgent használhatja ezt a telefont",
+  "phoneControlDetail": "A NeoAgent látja a képernyőt, és koppint, húz és gépel itt, ugyanúgy, mint egy számítógépen. Felül egy sáv jelzi, amikor cselekszik, Szünet gombbal.",
+  "phoneControlNeedsAccessibility": "Még egy lépés: kapcsold be a NeoAgent telefonvezérlést az Android kisegítő lehetőségeinél.",
+  "phoneControlOpenSettings": "Kisegítő lehetőségek megnyitása",
+  "phoneControlReady": "Kész. Kérd meg a NeoAgentet, hogy csináljon valamit ezen a telefonon, vagy legyen ez az alapértelmezett eszközöd.",
+  "phoneControlPaused": "Szüneteltetve. A NeoAgent nem látja és nem érinti ezt a telefont, amíg nem folytatod.",
+  "phoneControlNeedsAndroid11": "A képernyő látásához Android 11 vagy újabb kell. A koppintás és gépelés így is működik.",
+  "phoneControlSelfTitle": "A NeoAgent ezen a képernyőn dolgozik",
+  "phoneControlSelfDetail": "Használd tovább a telefont, vagy tedd el. Amikor a NeoAgent cselekszik, felül egy sáv mutatja, és a Szünet azonnal leállítja.",
+  "pauseDevice": "Szünet",
+  "resumeDevice": "Folytatás",
+  "liveViewOffline": "{arg1} offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Nyisd meg a NeoAgentet azon az eszközön az újracsatlakozáshoz.",
+  "liveViewPaused": "{arg1} szüneteltetve",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "A NeoAgent nem látja és nem érinti, amíg nem folytatják.",
+  "liveViewNoPicture": "Nincs kép innen: {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Ellenőrizd, hogy a képernyő-hozzáférés engedélyezett-e azon az eszközön, majd próbáld újra.",
+  "liveViewAgentActive": "A NeoAgent most ezt használja: {arg1}. A bevitel vár, amíg végez, vagy meg nem szakítod.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "{arg1} képernyője. Koppints az érintéshez, húzd a lapozáshoz, görgess a kerékkel.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Gépelés ide: {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Szöveg küldése",
+  "phoneControlRestrictedHint": "Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget."
 }

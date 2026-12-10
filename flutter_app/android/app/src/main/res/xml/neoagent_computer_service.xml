@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone-as-a-device service: screenshots, gestures and the window tree.
+     No event types are requested; the service acts only when the agent asks. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagDefault|flagRetrieveInteractiveWindows|flagReportViewIds|flagIncludeNotImportantViews"
+    android:canPerformGestures="true"
+    android:canRetrieveWindowContent="true"
+    android:canTakeScreenshot="true"
+    android:description="@string/neoagent_computer_service_summary"
+    android:notificationTimeout="100"
+    android:settingsActivity="com.neoagent.flutter_app.MainActivity" />

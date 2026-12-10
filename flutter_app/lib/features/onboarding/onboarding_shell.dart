@@ -35,12 +35,15 @@ class _OnboardingShellState extends State<OnboardingShell> {
   NeoAgentController get _controller => widget.controller;
 
   /// Only the desktop app can hand NeoAgent its own computer, so only there is
-  /// there a choice to make; web and phones always use the cloud computer.
+  /// there a choice to make; web and phones start on the cloud computer (a
+  /// phone can be added as a device later, from Devices).
   List<OnboardingPage> get _pages => onboardingPages(
     aiSetup:
         _aiSetup ??
         onboardingAiSetup(hasModel: false, isAdmin: _controller.isAdmin),
-    hasComputerChoice: _controller.localComputerSupported,
+    hasComputerChoice:
+        _controller.localComputerSupported &&
+        !_controller.localComputerIsPhone,
     hasRoutines: taskRecommendations.any(
       (recommendation) =>
           _controller.taskRecommendationBlockedReason(recommendation) == null,

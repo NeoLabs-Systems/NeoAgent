@@ -14358,4 +14358,92 @@ class AppL10nCs extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'platnost kódu vyprší za $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Nechat NeoAgent používat tento telefon';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent vidí obrazovku a ťuká, přejíždí a píše tady, stejně jako na počítači. Lišta nahoře se ukáže, kdykoli jedná, s tlačítkem Pozastavit.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Ještě jeden krok: zapněte ovládání telefonu NeoAgent v nastavení přístupnosti Androidu.';
+
+  @override
+  String get phoneControlOpenSettings => 'Otevřít nastavení přístupnosti';
+
+  @override
+  String get phoneControlReady =>
+      'Hotovo. Požádejte NeoAgent, ať na tomto telefonu něco udělá, nebo z něj udělejte výchozí zařízení.';
+
+  @override
+  String get phoneControlPaused =>
+      'Pozastaveno. NeoAgent tento telefon nevidí ani neovládá, dokud nebudete pokračovat.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Zobrazení obrazovky vyžaduje Android 11 nebo novější. Ťukání a psaní fungují i tak.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent pracuje na této obrazovce';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Používejte telefon dál nebo ho odložte. Když NeoAgent jedná, ukáže to lišta nahoře a Pozastavit ho hned zastaví.';
+
+  @override
+  String get pauseDevice => 'Pozastavit';
+
+  @override
+  String get resumeDevice => 'Pokračovat';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 je offline';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Otevřete NeoAgent na tom zařízení a znovu ho připojte.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 je pozastaveno';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent ho nevidí ani neovládá, dokud nebude obnoveno.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Žádný obraz z $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Zkontrolujte, že je na tom zařízení povolen přístup k obrazovce, a zkuste to znovu.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent používá $arg1. Vaše vstupy počkají, než skončí nebo ho přerušíte.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Obrazovka $arg1. Ťukněte pro dotyk, táhněte pro přejetí, posouvejte kolečkem.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Psát na $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Odeslat text';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Pokud je přepínač šedý, otevřete Informace o aplikaci NeoAgent, klepněte na ⋮ a zvolte Povolit omezená nastavení.';
 }

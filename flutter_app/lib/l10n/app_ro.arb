@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Lasă NeoAgent să folosească acest telefon",
+  "phoneControlDetail": "NeoAgent vede ecranul și atinge, glisează și scrie aici, la fel ca pe un computer. O bară sus apare când acționează, cu un buton Pauză.",
+  "phoneControlNeedsAccessibility": "Încă un pas: activează controlul telefonului NeoAgent în setările de accesibilitate Android.",
+  "phoneControlOpenSettings": "Deschide setările de accesibilitate",
+  "phoneControlReady": "Gata. Cere-i lui NeoAgent să facă ceva pe acest telefon sau fă-l dispozitivul implicit.",
+  "phoneControlPaused": "În pauză. NeoAgent nu poate vedea sau atinge acest telefon până nu reiei.",
+  "phoneControlNeedsAndroid11": "Vizualizarea ecranului necesită Android 11 sau mai nou. Atingerea și scrierea funcționează în continuare.",
+  "phoneControlSelfTitle": "NeoAgent lucrează pe acest ecran",
+  "phoneControlSelfDetail": "Folosește în continuare telefonul sau pune-l deoparte. Când NeoAgent acționează, o bară sus arată asta, iar Pauză îl oprește imediat.",
+  "pauseDevice": "Pauză",
+  "resumeDevice": "Reia",
+  "liveViewOffline": "{arg1} este offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Deschide NeoAgent pe acel dispozitiv pentru a-l reconecta.",
+  "liveViewPaused": "{arg1} este în pauză",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent nu îl poate vedea sau atinge până nu este reluat.",
+  "liveViewNoPicture": "Nicio imagine de la {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Verifică dacă accesul la ecran este permis pe acel dispozitiv, apoi încearcă din nou.",
+  "liveViewAgentActive": "NeoAgent folosește {arg1}. Acțiunile tale așteaptă până termină sau îl întrerupi.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Ecranul {arg1}. Atinge pentru apăsare, trage pentru glisare, derulează cu rotița.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Scrie pe {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Trimite textul",
+  "phoneControlRestrictedHint": "Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate."
 }

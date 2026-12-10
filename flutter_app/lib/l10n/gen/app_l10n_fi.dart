@@ -14357,4 +14357,92 @@ class AppL10nFi extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'koodi vanhenee $arg1 kuluttua';
   }
+
+  @override
+  String get phoneControlTitle => 'Anna NeoAgentin käyttää tätä puhelinta';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent näkee näytön ja napauttaa, pyyhkäisee ja kirjoittaa täällä, aivan kuin tietokoneella. Yläreunan palkki näkyy aina, kun se toimii, ja siinä on Tauko-painike.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Vielä yksi vaihe: ota NeoAgentin puhelinohjaus käyttöön Androidin esteettömyysasetuksissa.';
+
+  @override
+  String get phoneControlOpenSettings => 'Avaa esteettömyysasetukset';
+
+  @override
+  String get phoneControlReady =>
+      'Valmis. Pyydä NeoAgentia tekemään jotain tällä puhelimella tai tee siitä oletuslaitteesi.';
+
+  @override
+  String get phoneControlPaused =>
+      'Tauolla. NeoAgent ei näe eikä kosketa tätä puhelinta, ennen kuin jatkat.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Näytön näkeminen vaatii Android 11:n tai uudemman. Napautus ja kirjoitus toimivat silti.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent työskentelee tällä näytöllä';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Jatka puhelimen käyttöä tai laita se pois. Kun NeoAgent toimii, yläreunan palkki näyttää sen, ja Tauko pysäyttää sen heti.';
+
+  @override
+  String get pauseDevice => 'Keskeytä';
+
+  @override
+  String get resumeDevice => 'Jatka';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 on offline-tilassa';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Avaa NeoAgent kyseisellä laitteella yhdistääksesi sen uudelleen.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 on tauolla';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent ei näe eikä kosketa sitä, ennen kuin sitä jatketaan.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Ei kuvaa laitteesta $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Tarkista, että näytön käyttö on sallittu kyseisellä laitteella, ja yritä uudelleen.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent käyttää laitetta $arg1. Syötteesi odottaa, kunnes se valmistuu tai keskeytät sen.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Laitteen $arg1 näyttö. Napauta koskettaaksesi, vedä pyyhkäistäksesi, vieritä rullalla.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Kirjoita laitteeseen $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Lähetä teksti';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset.';
 }

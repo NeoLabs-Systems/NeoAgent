@@ -1177,6 +1177,8 @@ class _ComputerSettingsPageState extends State<_ComputerSettingsPage> {
             ),
           ],
         ),
+        if (controller.localComputerIsPhone)
+          _ThisPhoneSettingsGroup(controller: controller),
         _SharedWebPagesGroup(controller: controller),
         _SettingsGroup(
           anchor: 'socialReach',

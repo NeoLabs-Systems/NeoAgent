@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Ħalli lil NeoAgent juża dan it-telefon",
+  "phoneControlDetail": "NeoAgent jara l-iskrin u jagħfas, jiżżerżaq u jikteb hawn, eżatt bħal fuq kompjuter. Bar fuq juri meta jaġixxi, b'buttuna Pawża.",
+  "phoneControlNeedsAccessibility": "Pass ieħor: ixgħel il-kontroll tat-telefon ta' NeoAgent fis-settings tal-Aċċessibbiltà ta' Android.",
+  "phoneControlOpenSettings": "Iftaħ is-settings tal-Aċċessibbiltà",
+  "phoneControlReady": "Lest. Itlob lil NeoAgent jagħmel xi ħaġa fuq dan it-telefon, jew agħmlu l-apparat default tiegħek.",
+  "phoneControlPaused": "Fuq pawża. NeoAgent ma jistax jara jew imiss dan it-telefon sakemm tkompli.",
+  "phoneControlNeedsAndroid11": "Biex jidher l-iskrin trid Android 11 jew aktar ġdid. L-għafis u l-kitba xorta jaħdmu.",
+  "phoneControlSelfTitle": "NeoAgent jaħdem fuq dan l-iskrin",
+  "phoneControlSelfDetail": "Kompli uża t-telefon jew poġġih. Meta NeoAgent jaġixxi, bar fuq juri dan, u Pawża jwaqqfu mill-ewwel.",
+  "pauseDevice": "Pawża",
+  "resumeDevice": "Kompli",
+  "liveViewOffline": "{arg1} mhux konness",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Iftaħ NeoAgent fuq dak l-apparat biex terġa' tqabbdu.",
+  "liveViewPaused": "{arg1} fuq pawża",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent ma jistax jarah jew imissu sakemm jerġa' jkompli.",
+  "liveViewNoPicture": "L-ebda stampa minn {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Iċċekkja li l-aċċess għall-iskrin huwa permess fuq dak l-apparat, imbagħad erġa' pprova.",
+  "liveViewAgentActive": "NeoAgent qed juża {arg1}. L-input tiegħek jistenna sakemm jispiċċa jew tinterrompih.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "L-iskrin ta' {arg1}. Agħfas biex tmiss, ikkaxkar biex tiżżerżaq, iskrollja bir-rota.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Ikteb fuq {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Ibgħat it-test",
+  "phoneControlRestrictedHint": "Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti."
 }

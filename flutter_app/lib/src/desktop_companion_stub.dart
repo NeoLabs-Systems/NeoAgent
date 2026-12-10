@@ -16,6 +16,8 @@ class DesktopCompanionManager extends ChangeNotifier {
   DesktopCompanionManager({required DesktopScreenCapture screenCapture});
 
   bool get supported => false;
+  bool get isPhone => false;
+  Set<String> get permissionKeys => const <String>{};
   bool get enabled => false;
   bool get paused => false;
   bool get connecting => false;
@@ -44,7 +46,7 @@ class DesktopCompanionManager extends ChangeNotifier {
     throw UnsupportedError(appStrings.desktopCompanionIsNotAvailableHere);
   }
 
-  Future<void> setPaused(bool value, SharedPreferences prefs) async {
+  Future<void> setPaused(bool value, [SharedPreferences? _]) async {
     throw UnsupportedError(appStrings.desktopCompanionIsNotAvailableHere);
   }
 

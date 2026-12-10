@@ -99,7 +99,8 @@ abstract class AppL10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -107,7 +108,9 @@ abstract class AppL10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -23721,6 +23724,138 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'code expires in {arg1}'**
   String addComputerExpiresIn(String arg1);
+
+  /// No description provided for @phoneControlTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let NeoAgent use this phone'**
+  String get phoneControlTitle;
+
+  /// No description provided for @phoneControlDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent sees the screen and taps, swipes and types here, the same way it uses a computer. A bar at the top shows whenever it acts, with a Pause button.'**
+  String get phoneControlDetail;
+
+  /// No description provided for @phoneControlNeedsAccessibility.
+  ///
+  /// In en, this message translates to:
+  /// **'One more step: turn on NeoAgent phone control in Android\'s Accessibility settings.'**
+  String get phoneControlNeedsAccessibility;
+
+  /// No description provided for @phoneControlOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Accessibility settings'**
+  String get phoneControlOpenSettings;
+
+  /// No description provided for @phoneControlReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready. Ask NeoAgent to do something on this phone, or make it your default device.'**
+  String get phoneControlReady;
+
+  /// No description provided for @phoneControlPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused. NeoAgent cannot see or touch this phone until you resume.'**
+  String get phoneControlPaused;
+
+  /// No description provided for @phoneControlNeedsAndroid11.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing the screen needs Android 11 or newer. Tapping and typing still work.'**
+  String get phoneControlNeedsAndroid11;
+
+  /// No description provided for @phoneControlSelfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent works on this screen'**
+  String get phoneControlSelfTitle;
+
+  /// No description provided for @phoneControlSelfDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep using your phone or put it away. When NeoAgent acts, a bar at the top shows it, and Pause stops it at once.'**
+  String get phoneControlSelfDetail;
+
+  /// No description provided for @pauseDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pauseDevice;
+
+  /// No description provided for @resumeDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get resumeDevice;
+
+  /// No description provided for @liveViewOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} is offline'**
+  String liveViewOffline(Object? arg1);
+
+  /// No description provided for @liveViewOfflineDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Open NeoAgent on that device to reconnect it.'**
+  String get liveViewOfflineDetail;
+
+  /// No description provided for @liveViewPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'{arg1} is paused'**
+  String liveViewPaused(Object? arg1);
+
+  /// No description provided for @liveViewPausedDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent cannot see or touch it until it is resumed.'**
+  String get liveViewPausedDetail;
+
+  /// No description provided for @liveViewNoPicture.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture from {arg1}'**
+  String liveViewNoPicture(Object? arg1);
+
+  /// No description provided for @liveViewNoPictureDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check that screen access is allowed on that device, then try again.'**
+  String get liveViewNoPictureDetail;
+
+  /// No description provided for @liveViewAgentActive.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent is using {arg1}. Your input waits until it finishes or you interrupt it.'**
+  String liveViewAgentActive(Object? arg1);
+
+  /// No description provided for @liveViewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Screen of {arg1}. Tap to touch, drag to swipe, scroll with the wheel.'**
+  String liveViewHint(Object? arg1);
+
+  /// No description provided for @typeOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Type on {arg1}'**
+  String typeOnDevice(Object? arg1);
+
+  /// No description provided for @typeOnDeviceSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send text'**
+  String get typeOnDeviceSend;
+
+  /// No description provided for @phoneControlRestrictedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If the switch is greyed out, open NeoAgent\'s App info, tap ⋮ and choose Allow restricted settings.'**
+  String get phoneControlRestrictedHint;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

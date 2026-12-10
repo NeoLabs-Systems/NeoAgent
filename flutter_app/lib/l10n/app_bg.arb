@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Позволи на NeoAgent да използва този телефон",
+  "phoneControlDetail": "NeoAgent вижда екрана и докосва, плъзга и пише тук, точно както на компютър. Лента горе се показва, когато действа, с бутон Пауза.",
+  "phoneControlNeedsAccessibility": "Още една стъпка: включете управлението на телефона от NeoAgent в настройките за достъпност на Android.",
+  "phoneControlOpenSettings": "Отвори настройките за достъпност",
+  "phoneControlReady": "Готово. Помолете NeoAgent да направи нещо на този телефон или го направете устройство по подразбиране.",
+  "phoneControlPaused": "На пауза. NeoAgent не може да вижда или докосва този телефон, докато не продължите.",
+  "phoneControlNeedsAndroid11": "Виждането на екрана изисква Android 11 или по-нов. Докосването и писането пак работят.",
+  "phoneControlSelfTitle": "NeoAgent работи на този екран",
+  "phoneControlSelfDetail": "Продължете да използвате телефона или го оставете. Когато NeoAgent действа, лента горе го показва, а Пауза го спира веднага.",
+  "pauseDevice": "Пауза",
+  "resumeDevice": "Продължи",
+  "liveViewOffline": "{arg1} е офлайн",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Отворете NeoAgent на това устройство, за да го свържете отново.",
+  "liveViewPaused": "{arg1} е на пауза",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent не може да го вижда или докосва, докато не бъде продължено.",
+  "liveViewNoPicture": "Няма картина от {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Проверете дали достъпът до екрана е разрешен на това устройство и опитайте отново.",
+  "liveViewAgentActive": "NeoAgent използва {arg1}. Действията ви чакат, докато приключи или го прекъснете.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Екран на {arg1}. Докоснете за натискане, плъзнете за превъртане, превъртайте с колелото.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Пиши на {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Изпрати текст",
+  "phoneControlRestrictedHint": "Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки."
 }

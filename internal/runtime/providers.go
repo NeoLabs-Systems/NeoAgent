@@ -271,8 +271,9 @@ func (d *DesktopProvider) Screenshot(ctx context.Context) (*Object, error) {
 		Set("filename", filepath.Base(stored.StoragePath)).Set("fullPath", stored.StoragePath), nil
 }
 
-// Observe is the status and a fresh screenshot.
-func (d *DesktopProvider) Observe(ctx context.Context) (*Object, error) {
+// Observe is the status and a fresh screenshot. The guest desktop has no
+// element tree, so includeTree changes nothing here.
+func (d *DesktopProvider) Observe(ctx context.Context, _ bool) (*Object, error) {
 	status := d.Status(ctx)
 	shot, err := d.Screenshot(ctx)
 	if err != nil {

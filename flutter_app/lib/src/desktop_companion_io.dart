@@ -5,10 +5,12 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'desktop_companion_actions.dart';
 import 'desktop_companion_health.dart';
+import 'desktop_native_bridge.dart';
 import 'desktop_screen_capture.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
@@ -33,7 +35,14 @@ class LocalComputerPermissionException implements Exception {
 
 class DesktopCompanionManager extends ChangeNotifier {
   DesktopCompanionManager({required DesktopScreenCapture screenCapture})
-    : _actions = DesktopCompanionActions(screenCapture: screenCapture);
+    : _actions = DesktopCompanionActions(screenCapture: screenCapture) {
+    if (isPhone) {
+      DesktopNativeBridge.listen(
+        onServiceChanged: () => unawaited(_onPhoneServiceChanged()),
+        onPauseRequested: () => unawaited(setPaused(true)),
+      );
+    }
+  }
 
   final DesktopCompanionActions _actions;
   WebSocket? _socket;
@@ -87,7 +96,12 @@ class DesktopCompanionManager extends ChangeNotifier {
         TargetPlatform.macOS,
         TargetPlatform.windows,
         TargetPlatform.linux,
+        TargetPlatform.android,
       }.contains(defaultTargetPlatform);
+
+  /// This client is a phone. A desktop is always available as a device while
+  /// the app runs; a phone only once its owner turns phone control on.
+  bool get isPhone => _actions.isPhone;
   bool get enabled => _enabled;
   bool get paused => _paused;
   bool get connecting => _connecting;
@@ -111,15 +125,20 @@ class DesktopCompanionManager extends ChangeNotifier {
   Future<void> bootstrap(SharedPreferences prefs) async {
     // This machine is the local device. Keep the companion on whenever the
     // desktop app is running so the local computer never needs a manual Connect press.
-    _enabled = supported;
-    if (supported) {
-      await prefs.setBool(desktopCompanionEnabledPrefsKey, true);
+    // A phone is lent to the agent only when its owner says so.
+    if (isPhone) {
+      _enabled = prefs.getBool(desktopCompanionEnabledPrefsKey) ?? false;
+    } else {
+      _enabled = supported;
+      if (supported) {
+        await prefs.setBool(desktopCompanionEnabledPrefsKey, true);
+      }
     }
     // Always start unpaused — paused state must not carry over across restarts.
     _paused = false;
     _label =
         prefs.getString(desktopCompanionLabelPrefsKey)?.trim() ??
-        _defaultLabel();
+        await _initialLabel();
     _deviceId =
         prefs.getString(desktopCompanionDeviceIdPrefsKey)?.trim() ??
         _randomId();
@@ -140,8 +159,12 @@ class DesktopCompanionManager extends ChangeNotifier {
       );
   }
 
-  bool _isKnownPermission(String value) =>
-      const <String>{'screen', 'input', 'files', 'shell'}.contains(value);
+  bool _isKnownPermission(String value) => permissionKeys.contains(value);
+
+  /// The access this device can hand out. A phone has no shell or files.
+  Set<String> get permissionKeys => isPhone
+      ? const <String>{'screen', 'input'}
+      : const <String>{'screen', 'input', 'files', 'shell'};
 
   Future<void> grantPermission(
     String capability,
@@ -276,7 +299,7 @@ class DesktopCompanionManager extends ChangeNotifier {
     }
   }
 
-  Future<void> setPaused(bool value, SharedPreferences prefs) async {
+  Future<void> setPaused(bool value, [SharedPreferences? _]) async {
     _paused = value;
     _notify();
     if (_connected) {
@@ -369,7 +392,7 @@ class DesktopCompanionManager extends ChangeNotifier {
       'activationId': _activationId,
       'label': _label,
       'platform': defaultTargetPlatform.name,
-      'hostname': _localHostname(),
+      'hostname': status['deviceName']?.toString() ?? _localHostname(),
       'companionEnabled': _enabled,
       'paused': _paused,
       'appApprovals': _approvalSnapshot(),
@@ -402,6 +425,8 @@ class DesktopCompanionManager extends ChangeNotifier {
       case TargetPlatform.linux:
         await _openLinuxPermissionSettings(key);
       case TargetPlatform.android:
+        // Screen and touch both come from the one accessibility switch.
+        await DesktopNativeBridge().openAccessibilitySettings();
       case TargetPlatform.iOS:
       case TargetPlatform.fuchsia:
         throw UnsupportedError(
@@ -626,6 +651,16 @@ class DesktopCompanionManager extends ChangeNotifier {
     if (isInput) _inputCommandInFlight = true;
 
     try {
+      if (!_actions.supportsCommand(command)) {
+        _sendCommandResult(source, generation, <String, Object?>{
+          'type': 'result',
+          'id': id,
+          'ok': false,
+          'code': 'UNSUPPORTED_COMMAND',
+          'error': appStrings.unsupportedDesktopCompanionCommandArg1(command),
+        });
+        return;
+      }
       if (command != 'cancelCommand' && _cancelledCommandIds.contains(id)) {
         _sendCommandResult(source, generation, <String, Object?>{
           'type': 'result',
@@ -696,8 +731,13 @@ class DesktopCompanionManager extends ChangeNotifier {
         'id': id,
         'ok': false,
         if (error is LocalComputerPermissionException)
-          'code': 'LOCAL_COMPUTER_PERMISSION_REQUIRED',
-        'error': '$error',
+          'code': 'LOCAL_COMPUTER_PERMISSION_REQUIRED'
+        else if (error is PlatformException)
+          'code': error.code,
+        // A native failure already reads as a sentence for the agent.
+        'error': error is PlatformException
+            ? (error.message ?? error.code)
+            : '$error',
       });
     } finally {
       if (isInput) _inputCommandInFlight = false;
@@ -722,7 +762,11 @@ class DesktopCompanionManager extends ChangeNotifier {
     }.contains(command)) {
       return 'files';
     }
-    if (<String>{'executeCommand', 'launchApp', 'openUri'}.contains(command)) {
+    if (<String>{'launchApp', 'openUri'}.contains(command)) {
+      // On a phone, opening an app is just another touch on the screen.
+      return isPhone ? 'input' : 'shell';
+    }
+    if (command == 'executeCommand') {
       return 'shell';
     }
     return null;
@@ -1029,6 +1073,16 @@ class DesktopCompanionManager extends ChangeNotifier {
     }
   }
 
+  /// The phone's control service was turned on or off in Settings. The new
+  /// state goes to the server right away so the agent's tools follow it.
+  Future<void> _onPhoneServiceChanged() async {
+    if (_disposed || !_enabled) {
+      _notify();
+      return;
+    }
+    await refreshLocalStatus();
+  }
+
   @override
   void dispose() {
     _disposed = true;
@@ -1302,6 +1356,19 @@ Uri _desktopCommandOutputUri(String backendUrl) {
     query: '',
     fragment: '',
   );
+}
+
+/// The name a new device shows up under: the phone's own name on Android,
+/// the host name elsewhere.
+Future<String> _initialLabel() async {
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    try {
+      final status = await DesktopNativeBridge().getStatus();
+      final name = status['deviceName']?.toString().trim() ?? '';
+      if (name.isNotEmpty) return name;
+    } catch (_) {}
+  }
+  return _defaultLabel();
 }
 
 String _defaultLabel() {

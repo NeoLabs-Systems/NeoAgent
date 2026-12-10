@@ -1,9 +1,29 @@
 import 'package:flutter/services.dart';
 
+/// The companion's native side: the macOS and Windows runners, and on Android
+/// the phone-control accessibility service. All three answer the same calls.
 class DesktopNativeBridge {
   static const MethodChannel _channel = MethodChannel(
     'neoagent/desktop_companion_native',
   );
+
+  /// Calls the native side makes on its own: Android reports its control
+  /// service being turned on or off, and the Pause button on the phone's
+  /// on-screen indicator.
+  static void listen({
+    required VoidCallback onServiceChanged,
+    required VoidCallback onPauseRequested,
+  }) {
+    _channel.setMethodCallHandler((call) async {
+      switch (call.method) {
+        case 'serviceChanged':
+          onServiceChanged();
+        case 'pauseRequested':
+          onPauseRequested();
+      }
+      return null;
+    });
+  }
 
   Future<Map<String, Object?>> getStatus() async {
     final result = await _channel.invokeMapMethod<String, Object?>('getStatus');
@@ -91,6 +111,32 @@ class DesktopNativeBridge {
       'pressEnter': pressEnter,
     });
   }
+
+  /// The on-screen elements with their bounds (Android only for now).
+  Future<Map<String, Object?>> getTree() async {
+    final result = await _channel.invokeMapMethod<String, Object?>('getTree');
+    return result ?? const <String, Object?>{};
+  }
+
+  Future<Map<String, Object?>> launchApp(String app) async {
+    final result = await _channel.invokeMapMethod<String, Object?>(
+      'launchApp',
+      <String, Object?>{'app': app},
+    );
+    return result ?? const <String, Object?>{};
+  }
+
+  Future<Map<String, Object?>> openUri(String uri) async {
+    final result = await _channel.invokeMapMethod<String, Object?>(
+      'openUri',
+      <String, Object?>{'uri': uri},
+    );
+    return result ?? const <String, Object?>{};
+  }
+
+  /// Opens the settings page where the user grants control (Android).
+  Future<void> openAccessibilitySettings() =>
+      _channel.invokeMethod<void>('openAccessibilitySettings');
 
   Future<void> pressKey(String key) {
     return _channel.invokeMethod<void>('pressKey', <String, Object?>{

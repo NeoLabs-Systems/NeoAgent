@@ -8851,5 +8851,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Let NeoAgent use this phone",
+  "phoneControlDetail": "NeoAgent sees the screen and taps, swipes and types here, the same way it uses a computer. A bar at the top shows whenever it acts, with a Pause button.",
+  "phoneControlNeedsAccessibility": "One more step: turn on NeoAgent phone control in Android's Accessibility settings.",
+  "phoneControlOpenSettings": "Open Accessibility settings",
+  "phoneControlReady": "Ready. Ask NeoAgent to do something on this phone, or make it your default device.",
+  "phoneControlPaused": "Paused. NeoAgent cannot see or touch this phone until you resume.",
+  "phoneControlNeedsAndroid11": "Seeing the screen needs Android 11 or newer. Tapping and typing still work.",
+  "phoneControlSelfTitle": "NeoAgent works on this screen",
+  "phoneControlSelfDetail": "Keep using your phone or put it away. When NeoAgent acts, a bar at the top shows it, and Pause stops it at once.",
+  "pauseDevice": "Pause",
+  "resumeDevice": "Resume",
+  "liveViewOffline": "{arg1} is offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Open NeoAgent on that device to reconnect it.",
+  "liveViewPaused": "{arg1} is paused",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent cannot see or touch it until it is resumed.",
+  "liveViewNoPicture": "No picture from {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Check that screen access is allowed on that device, then try again.",
+  "liveViewAgentActive": "NeoAgent is using {arg1}. Your input waits until it finishes or you interrupt it.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Screen of {arg1}. Tap to touch, drag to swipe, scroll with the wheel.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Type on {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Send text",
+  "phoneControlRestrictedHint": "If the switch is greyed out, open NeoAgent's App info, tap ⋮ and choose Allow restricted settings."
 }

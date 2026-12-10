@@ -14361,4 +14361,92 @@ class AppL10nHr extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'kod istječe za $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Neka NeoAgent koristi ovaj telefon';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent vidi zaslon te ovdje dodiruje, povlači i tipka, baš kao na računalu. Traka na vrhu pojavi se kad god djeluje, s gumbom Pauza.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Još jedan korak: uključite NeoAgent upravljanje telefonom u Androidovim postavkama pristupačnosti.';
+
+  @override
+  String get phoneControlOpenSettings => 'Otvori postavke pristupačnosti';
+
+  @override
+  String get phoneControlReady =>
+      'Spremno. Zamolite NeoAgent da nešto napravi na ovom telefonu ili ga postavite kao zadani uređaj.';
+
+  @override
+  String get phoneControlPaused =>
+      'Pauzirano. NeoAgent ne vidi niti dodiruje ovaj telefon dok ne nastavite.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Prikaz zaslona zahtijeva Android 11 ili noviji. Dodirivanje i tipkanje i dalje rade.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent radi na ovom zaslonu';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Nastavite koristiti telefon ili ga odložite. Kad NeoAgent djeluje, traka na vrhu to pokazuje, a Pauza ga odmah zaustavlja.';
+
+  @override
+  String get pauseDevice => 'Pauziraj';
+
+  @override
+  String get resumeDevice => 'Nastavi';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 je izvan mreže';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Otvorite NeoAgent na tom uređaju da ga ponovno povežete.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 je pauziran';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent ga ne vidi niti dodiruje dok se ne nastavi.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Nema slike s $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Provjerite je li pristup zaslonu dopušten na tom uređaju pa pokušajte ponovno.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent koristi $arg1. Vaš unos čeka dok ne završi ili ga ne prekinete.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Zaslon uređaja $arg1. Dodirnite za dodir, povucite za potez, pomičite kotačićem.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Tipkaj na $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Pošalji tekst';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke.';
 }

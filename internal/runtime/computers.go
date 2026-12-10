@@ -30,7 +30,9 @@ type Browser interface {
 type Desktop interface {
 	Status(ctx context.Context) *Object
 	Screenshot(ctx context.Context) (*Object, error)
-	Observe(ctx context.Context) (*Object, error)
+	// Observe is a fresh screenshot with status; includeTree adds the
+	// on-screen elements where the device can list them.
+	Observe(ctx context.Context, includeTree bool) (*Object, error)
 	ClickPoint(ctx context.Context, x, y, button any) (*Object, error)
 	MouseMove(ctx context.Context, x, y any) (*Object, error)
 	Drag(ctx context.Context, x1, y1, x2, y2, durationMs any) (*Object, error)

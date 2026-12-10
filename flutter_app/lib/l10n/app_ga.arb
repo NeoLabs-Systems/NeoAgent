@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Lig do NeoAgent an fón seo a úsáid",
+  "phoneControlDetail": "Feiceann NeoAgent an scáileán agus tapálann, svaidhpeálann agus clóscríobhann sé anseo, díreach mar a dhéanann sé ar ríomhaire. Taispeántar barra ag an mbarr nuair a ghníomhaíonn sé, le cnaipe Sos.",
+  "phoneControlNeedsAccessibility": "Céim amháin eile: cas air rialú fóin NeoAgent i socruithe Inrochtaineachta Android.",
+  "phoneControlOpenSettings": "Oscail socruithe Inrochtaineachta",
+  "phoneControlReady": "Réidh. Iarr ar NeoAgent rud éigin a dhéanamh ar an bhfón seo, nó déan do ghléas réamhshocraithe de.",
+  "phoneControlPaused": "Ar sos. Ní féidir le NeoAgent an fón seo a fheiceáil ná a theagmháil go dtí go leanfaidh tú ar aghaidh.",
+  "phoneControlNeedsAndroid11": "Teastaíonn Android 11 nó níos nuaí chun an scáileán a fheiceáil. Oibríonn tapáil agus clóscríobh fós.",
+  "phoneControlSelfTitle": "Oibríonn NeoAgent ar an scáileán seo",
+  "phoneControlSelfDetail": "Lean ort ag úsáid d'fhóin nó cuir uait é. Nuair a ghníomhaíonn NeoAgent, taispeánann barra ag an mbarr é, agus stopann Sos é láithreach.",
+  "pauseDevice": "Sos",
+  "resumeDevice": "Lean ar aghaidh",
+  "liveViewOffline": "Tá {arg1} as líne",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Oscail NeoAgent ar an ngléas sin chun é a athcheangal.",
+  "liveViewPaused": "Tá {arg1} ar sos",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "Ní féidir le NeoAgent é a fheiceáil ná a theagmháil go dtí go leanfar ar aghaidh.",
+  "liveViewNoPicture": "Gan pictiúr ó {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Seiceáil go bhfuil rochtain scáileáin ceadaithe ar an ngléas sin, ansin bain triail eile as.",
+  "liveViewAgentActive": "Tá NeoAgent ag úsáid {arg1}. Fanann d'ionchur go dtí go gcríochnaíonn sé nó go gcuireann tú isteach air.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Scáileán {arg1}. Tapáil chun teagmháil, tarraing chun svaidhpeáil, scrollaigh leis an roth.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Clóscríobh ar {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Seol téacs",
+  "phoneControlRestrictedHint": "Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta."
 }

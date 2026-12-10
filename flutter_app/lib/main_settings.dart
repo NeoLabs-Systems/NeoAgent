@@ -415,6 +415,13 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   ),
   _SettingsEntry(
     SettingsPage.computer,
+    'thisPhone',
+    () => appStrings.phoneControlTitle,
+    keywords: const <String>['android', 'phone', 'accessibility', 'remote'],
+    visible: (controller) => controller.localComputerIsPhone,
+  ),
+  _SettingsEntry(
+    SettingsPage.computer,
     'shell',
     () => appStrings.computerShell,
     keywords: const <String>['terminal', 'cli'],

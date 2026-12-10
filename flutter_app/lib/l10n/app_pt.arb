@@ -8020,5 +8020,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "Deixar o NeoAgent usar este telemóvel",
+  "phoneControlDetail": "O NeoAgent vê o ecrã e toca, desliza e escreve aqui, tal como num computador. Uma barra no topo aparece sempre que age, com um botão de Pausa.",
+  "phoneControlNeedsAccessibility": "Mais um passo: ative o controlo do telemóvel do NeoAgent nas definições de acessibilidade do Android.",
+  "phoneControlOpenSettings": "Abrir definições de acessibilidade",
+  "phoneControlReady": "Pronto. Peça ao NeoAgent para fazer algo neste telemóvel ou torne-o o seu dispositivo predefinido.",
+  "phoneControlPaused": "Em pausa. O NeoAgent não pode ver nem tocar neste telemóvel até retomar.",
+  "phoneControlNeedsAndroid11": "Ver o ecrã requer Android 11 ou mais recente. Tocar e escrever continuam a funcionar.",
+  "phoneControlSelfTitle": "O NeoAgent trabalha neste ecrã",
+  "phoneControlSelfDetail": "Continue a usar o telemóvel ou guarde-o. Quando o NeoAgent age, uma barra no topo mostra-o e Pausa para-o de imediato.",
+  "pauseDevice": "Pausar",
+  "resumeDevice": "Retomar",
+  "liveViewOffline": "{arg1} está offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Abra o NeoAgent nesse dispositivo para o voltar a ligar.",
+  "liveViewPaused": "{arg1} está em pausa",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "O NeoAgent não pode vê-lo nem tocar-lhe até ser retomado.",
+  "liveViewNoPicture": "Sem imagem de {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Verifique se o acesso ao ecrã é permitido nesse dispositivo e tente novamente.",
+  "liveViewAgentActive": "O NeoAgent está a usar {arg1}. As suas ações esperam até terminar ou até o interromper.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Ecrã de {arg1}. Toque para premir, arraste para deslizar, use a roda para percorrer.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Escrever em {arg1}",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Enviar texto",
+  "phoneControlRestrictedHint": "Se o interruptor estiver a cinzento, abra as informações da app NeoAgent, toque em ⋮ e escolha Permitir definições restritas."
 }

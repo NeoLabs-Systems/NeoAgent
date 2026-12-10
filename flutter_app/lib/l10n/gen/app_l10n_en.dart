@@ -14292,4 +14292,92 @@ class AppL10nEn extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'code expires in $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Let NeoAgent use this phone';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent sees the screen and taps, swipes and types here, the same way it uses a computer. A bar at the top shows whenever it acts, with a Pause button.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'One more step: turn on NeoAgent phone control in Android\'s Accessibility settings.';
+
+  @override
+  String get phoneControlOpenSettings => 'Open Accessibility settings';
+
+  @override
+  String get phoneControlReady =>
+      'Ready. Ask NeoAgent to do something on this phone, or make it your default device.';
+
+  @override
+  String get phoneControlPaused =>
+      'Paused. NeoAgent cannot see or touch this phone until you resume.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Seeing the screen needs Android 11 or newer. Tapping and typing still work.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent works on this screen';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Keep using your phone or put it away. When NeoAgent acts, a bar at the top shows it, and Pause stops it at once.';
+
+  @override
+  String get pauseDevice => 'Pause';
+
+  @override
+  String get resumeDevice => 'Resume';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 is offline';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Open NeoAgent on that device to reconnect it.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 is paused';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent cannot see or touch it until it is resumed.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'No picture from $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Check that screen access is allowed on that device, then try again.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent is using $arg1. Your input waits until it finishes or you interrupt it.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Screen of $arg1. Tap to touch, drag to swipe, scroll with the wheel.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Type on $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Send text';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'If the switch is greyed out, open NeoAgent\'s App info, tap ⋮ and choose Allow restricted settings.';
 }

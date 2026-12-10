@@ -38,6 +38,15 @@
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
         </intent>
+        <!-- Phone control: find launchable apps by name and open links. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
     </queries>
 
     <application
@@ -176,6 +185,20 @@
             android:name="flutterEmbedding"
             android:value="2" />
             
+        <!-- This phone as one of the user's devices: see the screen and act on it. -->
+        <service
+            android:name=".computer.ComputerAccessService"
+            android:exported="false"
+            android:label="@string/neoagent_computer_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/neoagent_computer_service" />
+        </service>
+
         <!-- Notification Listener Service for Interception -->
         <service android:name="notification.listener.service.NotificationListener"
                  android:label="NeoAgent Notifications"

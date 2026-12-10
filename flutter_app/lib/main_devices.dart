@@ -169,8 +169,16 @@ class _DevicesPanelState extends State<DevicesPanel> {
       children: <Widget>[
         _ComputerToolbar(
           provider: provider,
-          showProviderPicker: widget.showProviderPicker && !hasOtherComputers,
-          localSupported: controller.localComputerSupported,
+          // A phone has no "this computer" to pick; it is lent from its card
+          // and chosen like any other device in the device list.
+          showProviderPicker:
+              widget.showProviderPicker &&
+              !hasOtherComputers &&
+              !controller.localComputerIsPhone,
+          // A phone is lent from its own card below, not picked as a provider.
+          localSupported:
+              controller.localComputerSupported &&
+              !controller.localComputerIsPhone,
           state: state,
           runtime: runtime,
           busy: controller.isRunningDeviceAction,
@@ -198,6 +206,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
         ),
         if (widget.showProviderPicker &&
             controller.localComputerSupported &&
+            !controller.localComputerIsPhone &&
             controller.localComputerConnected &&
             !controller.desktopFirstRunCardDismissed) ...<Widget>[
           const SizedBox(height: 8),
@@ -232,8 +241,10 @@ class _DevicesPanelState extends State<DevicesPanel> {
           ),
         ],
         // Only a client that runs the companion has permissions to show; the
-        // web app can be pointed at "This computer" by another client.
-        if (controller.localComputerSupported &&
+        // web app can be pointed at "This computer" by another client. A
+        // phone is lent from Settings › Computer, never from here.
+        if (!controller.localComputerIsPhone &&
+            controller.localComputerSupported &&
             (local || _showLocalPermissions)) ...<Widget>[
           const SizedBox(height: 8),
           _LocalComputerPermissionPanel(controller: controller),
@@ -280,6 +291,24 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final controller = widget.controller;
     final provider = widget.deviceTarget ?? controller.computerProvider;
     if (provider == 'local') {
+      // Another of the user's devices is watched live; this client itself
+      // needs no picture of its own screen.
+      final viewed = _viewedCompanionDevice(controller, widget.deviceTarget);
+      if (viewed != null &&
+          viewed.deviceId != controller.localComputerDeviceId &&
+          viewed.hasScreen) {
+        return _CompanionLiveView(controller: controller, device: viewed);
+      }
+      if (controller.localComputerIsPhone &&
+          viewed?.deviceId == controller.localComputerDeviceId) {
+        return _ComputerSurface(
+          child: _ComputerEmptyState(
+            icon: Icons.smartphone_rounded,
+            title: appStrings.phoneControlSelfTitle,
+            message: appStrings.phoneControlSelfDetail,
+          ),
+        );
+      }
       return _LocalComputerDesktop(
         controller: controller,
         running: running,
@@ -1873,6 +1902,7 @@ class _ConnectedDevicesCardState extends State<_ConnectedDevicesCard> {
   IconData _deviceIcon(ComputerDeviceEntry device) {
     if (!device.hasScreen) return Icons.terminal_rounded;
     final p = device.platform.toLowerCase();
+    if (_isPhonePlatform(p)) return Icons.smartphone_rounded;
     if (p.contains('darwin') || p.contains('mac')) {
       return Icons.laptop_mac_outlined;
     }

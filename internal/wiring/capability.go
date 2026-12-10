@@ -52,6 +52,8 @@ func formatPlatformOS(p *string) string {
 		return "Windows"
 	case "linux":
 		return "Linux"
+	case "android":
+		return "Android phone"
 	default:
 		return strings.TrimSpace(*p)
 	}
@@ -101,8 +103,11 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		default:
 			tags = append(tags, "online")
 		}
-		if !d.HasScreen() {
+		switch {
+		case !d.HasScreen():
 			tags = append(tags, "commands and files only")
+		case !d.Can("shell") && !d.Can("files"):
+			tags = append(tags, "touch screen only: click taps, drag swipes, keys back/home/recents/enter, apps open by name; no commands or files")
 		}
 		if def.IsLocal() && (def.DeviceID == d.DeviceID || (def.DeviceID == "" && len(active) == 1)) {
 			tags = append(tags, "default")

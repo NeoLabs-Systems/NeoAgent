@@ -650,6 +650,9 @@ func (r *Registry) Dispatch(ctx context.Context, userID int64, deviceID, command
 	if err != nil {
 		return nil, err
 	}
+	if refused := device.CheckCommand(command); refused != nil {
+		return nil, refused
+	}
 	c := r.connection(userID, device.DeviceID)
 	if c == nil || !c.Open() {
 		return nil, DeviceOffline(device)

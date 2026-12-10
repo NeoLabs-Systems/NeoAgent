@@ -14398,4 +14398,93 @@ class AppL10nBg extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'кодът изтича след $arg1';
   }
+
+  @override
+  String get phoneControlTitle =>
+      'Позволи на NeoAgent да използва този телефон';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent вижда екрана и докосва, плъзга и пише тук, точно както на компютър. Лента горе се показва, когато действа, с бутон Пауза.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Още една стъпка: включете управлението на телефона от NeoAgent в настройките за достъпност на Android.';
+
+  @override
+  String get phoneControlOpenSettings => 'Отвори настройките за достъпност';
+
+  @override
+  String get phoneControlReady =>
+      'Готово. Помолете NeoAgent да направи нещо на този телефон или го направете устройство по подразбиране.';
+
+  @override
+  String get phoneControlPaused =>
+      'На пауза. NeoAgent не може да вижда или докосва този телефон, докато не продължите.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Виждането на екрана изисква Android 11 или по-нов. Докосването и писането пак работят.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent работи на този екран';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Продължете да използвате телефона или го оставете. Когато NeoAgent действа, лента горе го показва, а Пауза го спира веднага.';
+
+  @override
+  String get pauseDevice => 'Пауза';
+
+  @override
+  String get resumeDevice => 'Продължи';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 е офлайн';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Отворете NeoAgent на това устройство, за да го свържете отново.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 е на пауза';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent не може да го вижда или докосва, докато не бъде продължено.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Няма картина от $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Проверете дали достъпът до екрана е разрешен на това устройство и опитайте отново.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent използва $arg1. Действията ви чакат, докато приключи или го прекъснете.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Екран на $arg1. Докоснете за натискане, плъзнете за превъртане, превъртайте с колелото.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Пиши на $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Изпрати текст';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки.';
 }

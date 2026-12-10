@@ -479,6 +479,13 @@ class NeoAgentController extends ChangeNotifier {
 
   bool get isLauncherMode => appMode == NeoAgentAppMode.launcher;
   bool get localComputerSupported => _desktopCompanion.supported;
+
+  /// This client is a phone that can be lent to the agent as a device.
+  bool get localComputerIsPhone => _desktopCompanion.isPhone;
+
+  /// The access kinds this device can grant (a phone has no shell or files).
+  Set<String> get localComputerPermissionKeys =>
+      _desktopCompanion.permissionKeys;
   bool get localComputerConnected => _desktopCompanion.connected;
   bool get localComputerDisplayConnected =>
       localComputerSupported &&
@@ -2398,11 +2405,37 @@ class NeoAgentController extends ChangeNotifier {
     if (!isAuthenticated || !_desktopCompanion.supported || _prefs == null) {
       return;
     }
+    // A phone joins only after its owner turns phone control on.
+    if (_desktopCompanion.isPhone && !_desktopCompanion.enabled) return;
     if (!_desktopCompanion.enabled) {
       await _desktopCompanion.setEnabled(true, _prefs!);
     }
     await _syncDesktopCompanionSession();
     await _desktopCompanion.reconnectIfNeeded();
+  }
+
+  /// Lends this phone to the agent, or takes it back. Turning it on is the
+  /// owner's consent to being seen and touched, so both are granted with it;
+  /// Android still asks for its own accessibility switch on top.
+  Future<void> setThisPhoneControlEnabled(bool enabled) async {
+    if (!_desktopCompanion.isPhone || _prefs == null) return;
+    errorMessage = null;
+    try {
+      if (enabled) {
+        for (final key in const <String>['screen', 'input']) {
+          await _desktopCompanion.grantPermission(key, _prefs!, remember: true);
+        }
+        await _desktopCompanion.setEnabled(true, _prefs!);
+        await _syncDesktopCompanionSession();
+        await _desktopCompanion.refreshLocalStatus();
+      } else {
+        await _desktopCompanion.setEnabled(false, _prefs!);
+      }
+      await refreshComputerDevices();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    }
+    notifyListeners();
   }
 
   Future<void> handleAppResumed() async {
@@ -4855,6 +4888,31 @@ class NeoAgentController extends ChangeNotifier {
     } catch (_) {}
   }
 
+  /// The person's own input on a companion device seen in the live view:
+  /// `click`, `drag`, `scroll`, `type` or `key`, in the device's pixels. It
+  /// goes through the same user-control lease as every other manual action,
+  /// so it never lands in the middle of an agent's step.
+  Future<void> sendComputerInput(
+    String action,
+    Map<String, Object?> payload, {
+    required String deviceTarget,
+  }) async {
+    try {
+      await _withLocalUserControl(
+        () => _backendClient.sendComputerInput(
+          backendUrl,
+          action: action,
+          payload: payload,
+          deviceTarget: deviceTarget,
+        ),
+        deviceTarget: deviceTarget,
+      );
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      notifyListeners();
+    }
+  }
+
   Future<void> startStreamRuntime({
     required String platform,
     required String deviceId,
@@ -5119,7 +5177,8 @@ class NeoAgentController extends ChangeNotifier {
     Future<T> Function() action, {
     String? deviceTarget,
   }) async {
-    if ((deviceTarget ?? computerProvider) != 'local') return action();
+    final target = deviceTarget ?? computerProvider;
+    if (target != 'local' && !target.startsWith('local:')) return action();
     await _backendClient.acquireComputerControl(
       backendUrl,
       deviceTarget: deviceTarget ?? 'local',
@@ -5928,7 +5987,9 @@ class NeoAgentController extends ChangeNotifier {
 
     try {
       final originDeviceId =
-          localComputerSupported && localComputerDeviceId.trim().isNotEmpty
+          localComputerSupported &&
+              localComputerEnabled &&
+              localComputerDeviceId.trim().isNotEmpty
               ? localComputerDeviceId.trim()
               : null;
       if (_socket != null && socketConnected) {
@@ -6006,7 +6067,9 @@ class NeoAgentController extends ChangeNotifier {
       activeRun = ActiveRunState.pending(task);
     }
     final originDeviceId =
-        localComputerSupported && localComputerDeviceId.trim().isNotEmpty
+        localComputerSupported &&
+            localComputerEnabled &&
+            localComputerDeviceId.trim().isNotEmpty
             ? localComputerDeviceId.trim()
             : null;
     socket.emit('agent:run', <String, dynamic>{

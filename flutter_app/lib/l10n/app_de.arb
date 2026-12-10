@@ -8050,5 +8050,69 @@
         "type": "String"
       }
     }
-  }
+  },
+  "phoneControlTitle": "NeoAgent dieses Handy nutzen lassen",
+  "phoneControlDetail": "NeoAgent sieht den Bildschirm und tippt, wischt und schreibt hier, genau wie auf einem Computer. Eine Leiste oben zeigt, wann es handelt, mit einer Pause-Taste.",
+  "phoneControlNeedsAccessibility": "Noch ein Schritt: Schalte die NeoAgent-Handysteuerung in den Bedienungshilfen von Android ein.",
+  "phoneControlOpenSettings": "Bedienungshilfen öffnen",
+  "phoneControlReady": "Bereit. Bitte NeoAgent, etwas auf diesem Handy zu erledigen, oder mach es zu deinem Standardgerät.",
+  "phoneControlPaused": "Pausiert. NeoAgent kann dieses Handy weder sehen noch bedienen, bis du fortsetzt.",
+  "phoneControlNeedsAndroid11": "Den Bildschirm zu sehen braucht Android 11 oder neuer. Tippen und Schreiben funktionieren trotzdem.",
+  "phoneControlSelfTitle": "NeoAgent arbeitet auf diesem Bildschirm",
+  "phoneControlSelfDetail": "Nutze dein Handy weiter oder leg es weg. Wenn NeoAgent handelt, zeigt es eine Leiste oben, und Pause stoppt es sofort.",
+  "pauseDevice": "Pausieren",
+  "resumeDevice": "Fortsetzen",
+  "liveViewOffline": "{arg1} ist offline",
+  "@liveViewOffline": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewOfflineDetail": "Öffne NeoAgent auf diesem Gerät, um es wieder zu verbinden.",
+  "liveViewPaused": "{arg1} ist pausiert",
+  "@liveViewPaused": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewPausedDetail": "NeoAgent kann es weder sehen noch bedienen, bis es fortgesetzt wird.",
+  "liveViewNoPicture": "Kein Bild von {arg1}",
+  "@liveViewNoPicture": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewNoPictureDetail": "Prüfe, ob der Bildschirmzugriff auf diesem Gerät erlaubt ist, und versuche es erneut.",
+  "liveViewAgentActive": "NeoAgent nutzt gerade {arg1}. Deine Eingaben warten, bis es fertig ist oder du unterbrichst.",
+  "@liveViewAgentActive": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "liveViewHint": "Bildschirm von {arg1}. Tippen zum Berühren, Ziehen zum Wischen, Mausrad zum Scrollen.",
+  "@liveViewHint": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDevice": "Auf {arg1} schreiben",
+  "@typeOnDevice": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "typeOnDeviceSend": "Text senden",
+  "phoneControlRestrictedHint": "Ist der Schalter ausgegraut, öffne die App-Info von NeoAgent, tippe auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“."
 }

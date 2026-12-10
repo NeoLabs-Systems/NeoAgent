@@ -117,6 +117,8 @@ func (c *ComputerAPI) Routes(mux *http.ServeMux) {
 	route("POST /api/computer/desktop/screenshot", c.desktopScreenshot)
 	route("POST /api/computer/desktop/observe", c.desktopObserve)
 	route("POST /api/computer/desktop/click", c.desktopClick)
+	route("POST /api/computer/desktop/drag", c.desktopDrag)
+	route("POST /api/computer/desktop/scroll", c.desktopScroll)
 	route("POST /api/computer/desktop/type", c.desktopType)
 	route("POST /api/computer/desktop/key", c.desktopKey)
 	route("POST /api/computer/desktop/launch", c.desktopLaunch)
@@ -743,7 +745,7 @@ func (c *ComputerAPI) desktopObserve(r *http.Request, user int64, _ *sessionx.Se
 	if err != nil {
 		return nil, err
 	}
-	return d.Observe(r.Context())
+	return d.Observe(r.Context(), body(r)["includeTree"] == true)
 }
 
 func (c *ComputerAPI) controlledDesktop(r *http.Request, user int64, sess *sessionx.Session) (runtime.Desktop, error) {
@@ -760,6 +762,24 @@ func (c *ComputerAPI) desktopClick(r *http.Request, user int64, sess *sessionx.S
 	}
 	b := body(r)
 	return d.ClickPoint(r.Context(), b["x"], b["y"], b["button"])
+}
+
+func (c *ComputerAPI) desktopDrag(r *http.Request, user int64, sess *sessionx.Session) (any, error) {
+	d, err := c.controlledDesktop(r, user, sess)
+	if err != nil {
+		return nil, err
+	}
+	b := body(r)
+	return d.Drag(r.Context(), b["x1"], b["y1"], b["x2"], b["y2"], b["durationMs"])
+}
+
+func (c *ComputerAPI) desktopScroll(r *http.Request, user int64, sess *sessionx.Session) (any, error) {
+	d, err := c.controlledDesktop(r, user, sess)
+	if err != nil {
+		return nil, err
+	}
+	b := body(r)
+	return d.Scroll(r.Context(), b["deltaX"], b["deltaY"])
 }
 
 func (c *ComputerAPI) desktopType(r *http.Request, user int64, sess *sessionx.Session) (any, error) {

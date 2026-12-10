@@ -109,7 +109,24 @@ class DesktopCompanionActions {
     workingDirectory: _workingDirectory,
   );
 
-  bool get isCaptureSupported => _screenCapture.isSupported;
+  bool get isCaptureSupported => _captureSupported;
+
+  /// A phone runs the same companion, but has no shell or workspace files:
+  /// it is seen and touched, and apps are opened by name.
+  bool get isPhone => _isPhone;
+
+  /// Commands this device cannot run, refused before they reach a handler.
+  static const Set<String> _desktopOnlyCommands = <String>{
+    'executeCommand',
+    'process',
+    'listFiles',
+    'readFile',
+    'writeFile',
+    'searchFiles',
+  };
+
+  bool supportsCommand(String command) =>
+      !_isPhone || !_desktopOnlyCommands.contains(command);
 
   Future<Map<String, Object?>> buildHello({
     required String deviceId,
@@ -133,7 +150,8 @@ class DesktopCompanionActions {
       'deviceId': deviceId,
       'activationId': activationId,
       'label': label,
-      'hostname': _localHostname(),
+      'hostname':
+          platformStatus['deviceName']?.toString() ?? _localHostname(),
       'platform': defaultTargetPlatform.name,
       'platformVersion': Platform.operatingSystemVersion,
       'appVersion': packageInfo.version,
@@ -148,7 +166,10 @@ class DesktopCompanionActions {
           activeDisplayId ??
           'primary',
       'metadata': <String, Object?>{
-        'captureSupported': _screenCapture.isSupported,
+        'captureSupported': _captureSupported,
+        if (platformStatus['keys'] is List) 'keys': platformStatus['keys'],
+        if (platformStatus['maxFps'] != null)
+          'maxFps': platformStatus['maxFps'],
       },
       if (platformStatus['sessionLocked'] != null)
         'sessionLocked': platformStatus['sessionLocked'],
@@ -296,6 +317,15 @@ class DesktopCompanionActions {
     String? activeDisplayId,
   }) async {
     final result = await captureFrame(activeDisplayId: activeDisplayId);
+    if (_isPhone) {
+      final tree = includeTree ? await _nativeBridge.getTree() : null;
+      return <String, Object?>{
+        ...result,
+        'tree': tree?['nodes'],
+        if (tree?['frontmostApp'] != null) 'frontmostApp': tree!['frontmostApp'],
+        'treeSupported': true,
+      };
+    }
     return <String, Object?>{
       ...result,
       'tree': includeTree ? const <Map<String, Object?>>[] : null,
@@ -498,6 +528,7 @@ class DesktopCompanionActions {
     if (app.trim().isEmpty) {
       throw Exception(appStrings.appNameIsRequired);
     }
+    if (_isPhone) return _nativeBridge.launchApp(app);
     final command = switch (defaultTargetPlatform) {
       TargetPlatform.macOS => _ShellCommand('open', <String>['-a', app]),
       TargetPlatform.windows => _ShellCommand('powershell', <String>[
@@ -521,6 +552,7 @@ class DesktopCompanionActions {
   }
 
   Future<Map<String, Object?>> openUri({required String uri}) async {
+    if (_isPhone) return _nativeBridge.openUri(uri.trim());
     final parsed = Uri.tryParse(uri.trim());
     if (parsed == null ||
         !parsed.hasScheme ||
@@ -779,6 +811,7 @@ class DesktopCompanionActions {
   }
 
   Future<Map<String, Object?>> getTree() async {
+    if (_isPhone) return _nativeBridge.getTree();
     return <String, Object?>{
       'supported': false,
       'nodes': const <Map<String, Object?>>[],
@@ -965,7 +998,7 @@ class DesktopCompanionActions {
         : null;
     return <String, Object?>{
       'screenshot':
-          _screenCapture.isSupported &&
+          _captureSupported &&
           screenCapturePermission != 'required' &&
           screenCapturePermission != 'unsupported',
       'click': inputSupported,
@@ -973,8 +1006,11 @@ class DesktopCompanionActions {
       'scroll': inputSupported,
       'typeText': inputSupported,
       'pressKey': inputSupported,
-      'launchApp': _isDesktopPlatform,
-      'accessibilityTree': false,
+      'launchApp': _isDesktopPlatform || (_isPhone && inputSupported),
+      'openUri': _isDesktopPlatform || (_isPhone && inputSupported),
+      'accessibilityTree': _isPhone && inputSupported,
+      'shell': !_isPhone,
+      'files': !_isPhone,
     };
   }
 
@@ -991,7 +1027,7 @@ class DesktopCompanionActions {
     }
     final inputAvailable = capabilities['click'] == true;
     return <String, Object?>{
-      'screenCapture': _screenCapture.isSupported ? 'available' : 'unsupported',
+      'screenCapture': _captureSupported ? 'available' : 'unsupported',
       'inputControl': inputAvailable ? 'available' : 'unsupported',
       'accessibility': defaultTargetPlatform == TargetPlatform.windows
           ? 'available'
@@ -1022,6 +1058,10 @@ class DesktopCompanionActions {
           return false;
         }
       case TargetPlatform.android:
+        final status = platformStatus ?? await _platformStatus();
+        final permissions = status['permissions'];
+        return permissions is Map &&
+            permissions['inputControl'] == 'available';
       case TargetPlatform.iOS:
       case TargetPlatform.fuchsia:
         return false;
@@ -1136,7 +1176,13 @@ class DesktopCompanionActions {
 
   bool get _usesNativeDesktopBridge =>
       defaultTargetPlatform == TargetPlatform.macOS ||
-      defaultTargetPlatform == TargetPlatform.windows;
+      defaultTargetPlatform == TargetPlatform.windows ||
+      _isPhone;
+
+  bool get _isPhone =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+  bool get _captureSupported => _screenCapture.isSupported || _isPhone;
 
   bool get _isDesktopPlatform =>
       defaultTargetPlatform == TargetPlatform.macOS ||

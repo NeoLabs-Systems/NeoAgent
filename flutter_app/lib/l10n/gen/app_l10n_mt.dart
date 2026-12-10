@@ -14414,4 +14414,92 @@ class AppL10nMt extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'il-kodiċi jiskadi fi $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Ħalli lil NeoAgent juża dan it-telefon';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent jara l-iskrin u jagħfas, jiżżerżaq u jikteb hawn, eżatt bħal fuq kompjuter. Bar fuq juri meta jaġixxi, b\'buttuna Pawża.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Pass ieħor: ixgħel il-kontroll tat-telefon ta\' NeoAgent fis-settings tal-Aċċessibbiltà ta\' Android.';
+
+  @override
+  String get phoneControlOpenSettings => 'Iftaħ is-settings tal-Aċċessibbiltà';
+
+  @override
+  String get phoneControlReady =>
+      'Lest. Itlob lil NeoAgent jagħmel xi ħaġa fuq dan it-telefon, jew agħmlu l-apparat default tiegħek.';
+
+  @override
+  String get phoneControlPaused =>
+      'Fuq pawża. NeoAgent ma jistax jara jew imiss dan it-telefon sakemm tkompli.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Biex jidher l-iskrin trid Android 11 jew aktar ġdid. L-għafis u l-kitba xorta jaħdmu.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent jaħdem fuq dan l-iskrin';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Kompli uża t-telefon jew poġġih. Meta NeoAgent jaġixxi, bar fuq juri dan, u Pawża jwaqqfu mill-ewwel.';
+
+  @override
+  String get pauseDevice => 'Pawża';
+
+  @override
+  String get resumeDevice => 'Kompli';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 mhux konness';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Iftaħ NeoAgent fuq dak l-apparat biex terġa\' tqabbdu.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 fuq pawża';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent ma jistax jarah jew imissu sakemm jerġa\' jkompli.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'L-ebda stampa minn $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Iċċekkja li l-aċċess għall-iskrin huwa permess fuq dak l-apparat, imbagħad erġa\' pprova.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent qed juża $arg1. L-input tiegħek jistenna sakemm jispiċċa jew tinterrompih.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'L-iskrin ta\' $arg1. Agħfas biex tmiss, ikkaxkar biex tiżżerżaq, iskrollja bir-rota.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Ikteb fuq $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Ibgħat it-test';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta\' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti.';
 }

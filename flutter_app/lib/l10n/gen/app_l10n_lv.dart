@@ -14360,4 +14360,92 @@ class AppL10nLv extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'kods beigsies pēc $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Ļaut NeoAgent izmantot šo tālruni';
+
+  @override
+  String get phoneControlDetail =>
+      'NeoAgent redz ekrānu un šeit pieskaras, velk un raksta, gluži kā datorā. Josla augšpusē parādās ikreiz, kad tas darbojas, ar pogu Pauze.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Vēl viens solis: ieslēdziet NeoAgent tālruņa vadību Android pieejamības iestatījumos.';
+
+  @override
+  String get phoneControlOpenSettings => 'Atvērt pieejamības iestatījumus';
+
+  @override
+  String get phoneControlReady =>
+      'Gatavs. Palūdziet NeoAgent kaut ko izdarīt šajā tālrunī vai padariet to par noklusējuma ierīci.';
+
+  @override
+  String get phoneControlPaused =>
+      'Pauzēts. NeoAgent neredz un nepieskaras šim tālrunim, līdz turpināsiet.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Ekrāna redzēšanai nepieciešams Android 11 vai jaunāka versija. Pieskaršanās un rakstīšana joprojām darbojas.';
+
+  @override
+  String get phoneControlSelfTitle => 'NeoAgent strādā šajā ekrānā';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Turpiniet lietot tālruni vai nolieciet to. Kad NeoAgent darbojas, to rāda josla augšpusē, un Pauze to uzreiz aptur.';
+
+  @override
+  String get pauseDevice => 'Pauzēt';
+
+  @override
+  String get resumeDevice => 'Turpināt';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return '$arg1 ir bezsaistē';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Atveriet NeoAgent šajā ierīcē, lai to atkal savienotu.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return '$arg1 ir pauzēts';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'NeoAgent to neredz un tam nepieskaras, līdz tas tiek atsākts.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Nav attēla no $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Pārbaudiet, vai šajā ierīcē ir atļauta piekļuve ekrānam, un mēģiniet vēlreiz.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'NeoAgent izmanto $arg1. Jūsu ievade gaida, līdz tas pabeidz vai jūs to pārtraucat.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return '$arg1 ekrāns. Pieskarieties, lai nospiestu, velciet, lai pārvilktu, ritiniet ar ritentiņu.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Rakstīt ierīcē $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Sūtīt tekstu';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus.';
 }

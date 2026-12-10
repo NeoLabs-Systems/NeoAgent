@@ -14431,4 +14431,92 @@ class AppL10nGa extends AppL10n {
   String addComputerExpiresIn(String arg1) {
     return 'rachaidh an cód in éag i $arg1';
   }
+
+  @override
+  String get phoneControlTitle => 'Lig do NeoAgent an fón seo a úsáid';
+
+  @override
+  String get phoneControlDetail =>
+      'Feiceann NeoAgent an scáileán agus tapálann, svaidhpeálann agus clóscríobhann sé anseo, díreach mar a dhéanann sé ar ríomhaire. Taispeántar barra ag an mbarr nuair a ghníomhaíonn sé, le cnaipe Sos.';
+
+  @override
+  String get phoneControlNeedsAccessibility =>
+      'Céim amháin eile: cas air rialú fóin NeoAgent i socruithe Inrochtaineachta Android.';
+
+  @override
+  String get phoneControlOpenSettings => 'Oscail socruithe Inrochtaineachta';
+
+  @override
+  String get phoneControlReady =>
+      'Réidh. Iarr ar NeoAgent rud éigin a dhéanamh ar an bhfón seo, nó déan do ghléas réamhshocraithe de.';
+
+  @override
+  String get phoneControlPaused =>
+      'Ar sos. Ní féidir le NeoAgent an fón seo a fheiceáil ná a theagmháil go dtí go leanfaidh tú ar aghaidh.';
+
+  @override
+  String get phoneControlNeedsAndroid11 =>
+      'Teastaíonn Android 11 nó níos nuaí chun an scáileán a fheiceáil. Oibríonn tapáil agus clóscríobh fós.';
+
+  @override
+  String get phoneControlSelfTitle => 'Oibríonn NeoAgent ar an scáileán seo';
+
+  @override
+  String get phoneControlSelfDetail =>
+      'Lean ort ag úsáid d\'fhóin nó cuir uait é. Nuair a ghníomhaíonn NeoAgent, taispeánann barra ag an mbarr é, agus stopann Sos é láithreach.';
+
+  @override
+  String get pauseDevice => 'Sos';
+
+  @override
+  String get resumeDevice => 'Lean ar aghaidh';
+
+  @override
+  String liveViewOffline(Object? arg1) {
+    return 'Tá $arg1 as líne';
+  }
+
+  @override
+  String get liveViewOfflineDetail =>
+      'Oscail NeoAgent ar an ngléas sin chun é a athcheangal.';
+
+  @override
+  String liveViewPaused(Object? arg1) {
+    return 'Tá $arg1 ar sos';
+  }
+
+  @override
+  String get liveViewPausedDetail =>
+      'Ní féidir le NeoAgent é a fheiceáil ná a theagmháil go dtí go leanfar ar aghaidh.';
+
+  @override
+  String liveViewNoPicture(Object? arg1) {
+    return 'Gan pictiúr ó $arg1';
+  }
+
+  @override
+  String get liveViewNoPictureDetail =>
+      'Seiceáil go bhfuil rochtain scáileáin ceadaithe ar an ngléas sin, ansin bain triail eile as.';
+
+  @override
+  String liveViewAgentActive(Object? arg1) {
+    return 'Tá NeoAgent ag úsáid $arg1. Fanann d\'ionchur go dtí go gcríochnaíonn sé nó go gcuireann tú isteach air.';
+  }
+
+  @override
+  String liveViewHint(Object? arg1) {
+    return 'Scáileán $arg1. Tapáil chun teagmháil, tarraing chun svaidhpeáil, scrollaigh leis an roth.';
+  }
+
+  @override
+  String typeOnDevice(Object? arg1) {
+    return 'Clóscríobh ar $arg1';
+  }
+
+  @override
+  String get typeOnDeviceSend => 'Seol téacs';
+
+  @override
+  String get phoneControlRestrictedHint =>
+      'Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta.';
 }
