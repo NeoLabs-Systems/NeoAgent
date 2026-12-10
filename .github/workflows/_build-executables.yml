@@ -384,7 +384,8 @@ jobs:
       # Homebrew ships QEMU bottles for Apple silicon only, so on Intel it builds
       # QEMU and its libraries from source, which takes well over an hour. The
       # staged runtime is self-contained, so it is cached per QEMU version and
-      # staging code: Intel builds once per QEMU release, not once per release.
+      # staging code; qemu-runtime.yml fills the cache where no push cancels the
+      # build, and a miss here still builds it.
       - name: Read the QEMU version
         id: qemu
         env:

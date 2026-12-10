@@ -1,0 +1,78 @@
+name: QEMU Runtime Cache
+
+# Builds the portable macOS QEMU runtime into the Actions cache that the
+# release builds restore. Homebrew ships QEMU bottles for Apple silicon only, so
+# on Intel QEMU is built from source, which takes longer than the gap between
+# pushes: inside a release run, which a newer push cancels, it would rarely
+# finish. Here nothing cancels it. A cache made on a branch serves that branch's
+# releases, so it runs on beta and main.
+
+on:
+  push:
+    branches:
+      - beta
+      - main
+    paths:
+      - internal/release/qemu.go
+      - .github/workflows/qemu-runtime.yml
+  schedule:
+    # Weekly, so a new QEMU release is built before the next release needs it.
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qemu-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qemu:
+    name: QEMU runtime (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26-intel
+            architecture: x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 360
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+
+      # The key must match the one in _build-executables.yml.
+      - name: Read the QEMU version
+        id: qemu
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          echo "version=$(brew info --json=v2 qemu | jq -r '.formulae[0].versions.stable')" >> "$GITHUB_OUTPUT"
+          echo "QEMU_RUNTIME=$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}" >> "$GITHUB_ENV"
+
+      - name: Look for a cached runtime
+        id: qemu-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.QEMU_RUNTIME }}
+          key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
+          lookup-only: true
+
+      - name: Build and stage QEMU
+        if: steps.qemu-cache.outputs.cache-hit != 'true'
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          brew install qemu
+          go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
+
+      - name: Save the runtime
+        if: steps.qemu-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.QEMU_RUNTIME }}
+          key: ${{ steps.qemu-cache.outputs.cache-primary-key }}
