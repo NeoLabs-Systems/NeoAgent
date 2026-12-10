@@ -381,13 +381,41 @@ jobs:
             codesign --verify --strict --verbose=4 "$CLI_PATH"
           done
 
+      # Homebrew ships QEMU bottles for Apple silicon only, so on Intel it builds
+      # QEMU and its libraries from source, which takes well over an hour. The
+      # staged runtime is self-contained, so it is cached per QEMU version and
+      # staging code: Intel builds once per QEMU release, not once per release.
+      - name: Read the QEMU version
+        id: qemu
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
+        run: |
+          echo "version=$(brew info --json=v2 qemu | jq -r '.formulae[0].versions.stable')" >> "$GITHUB_OUTPUT"
+          echo "QEMU_RUNTIME=$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}" >> "$GITHUB_ENV"
+
+      - name: Restore portable macOS QEMU runtime
+        id: qemu-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.QEMU_RUNTIME }}
+          key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
+
       - name: Prepare portable macOS QEMU runtime
+        if: steps.qemu-cache.outputs.cache-hit != 'true'
         working-directory: ${{ github.workspace }}
+        timeout-minutes: 240
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
           brew install qemu
-          QEMU_RUNTIME="$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}"
           go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
-          echo "QEMU_RUNTIME=$QEMU_RUNTIME" >> "$GITHUB_ENV"
+
+      - name: Save portable macOS QEMU runtime
+        if: steps.qemu-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.QEMU_RUNTIME }}
+          key: ${{ steps.qemu-cache.outputs.cache-primary-key }}
 
       - name: Package macOS backend runtime
         uses: ./.github/actions/package-runtime
