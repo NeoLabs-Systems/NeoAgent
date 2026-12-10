@@ -159,7 +159,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(Dialog),
-          matching: find.text('Please enter a task name.'),
+          matching: find.text(appStrings.pleaseEnterATaskName),
         ),
         findsOneWidget,
       );
@@ -276,12 +276,12 @@ void main() {
       await pumpPanel(tester, TasksPanel(controller: controller));
       tester.view.physicalSize = const Size(390, 844);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Aufgabe hinzufügen'));
+      await tester.tap(find.text(appStrings.addTask));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Speichern'));
+      await tester.tap(find.text(appStrings.save));
       await tester.pumpAndSettle();
       expect(
-        find.text('Bitte geben Sie einen Aufgabennamen ein.'),
+        find.text(appStrings.pleaseEnterATaskName),
         findsOneWidget,
       );
       expect(find.byType(SnackBar), findsNothing);

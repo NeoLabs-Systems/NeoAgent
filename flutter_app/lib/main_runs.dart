@@ -4183,14 +4183,19 @@ class _RunTelemetryRow extends StatelessWidget {
                 data: Theme.of(
                   context,
                 ).copyWith(dividerColor: Colors.transparent),
-                child: ExpansionTile(
-                  tilePadding: EdgeInsets.zero,
-                  childrenPadding: const EdgeInsets.only(bottom: 4),
-                  dense: true,
-                  visualDensity: VisualDensity.compact,
-                  title: header,
-                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[expanded!],
+                // Its own Material, so the tap ripple paints above the row's
+                // background instead of under it.
+                child: Material(
+                  type: MaterialType.transparency,
+                  child: ExpansionTile(
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: const EdgeInsets.only(bottom: 4),
+                    dense: true,
+                    visualDensity: VisualDensity.compact,
+                    title: header,
+                    expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[expanded!],
+                  ),
                 ),
               ),
       ),
