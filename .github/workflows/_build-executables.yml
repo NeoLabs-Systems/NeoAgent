@@ -408,7 +408,11 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: '1'
         run: |
-          brew install qemu
+          # On Intel, Homebrew builds from source, and a build dependency
+          # (Python) can fail to link over the runner image's own copy. brew
+          # then exits non-zero although QEMU installed, so only a missing QEMU
+          # fails this step.
+          brew install qemu || brew list --versions qemu
           go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
 
       - name: Save portable macOS QEMU runtime
