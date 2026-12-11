@@ -112,13 +112,32 @@ func SelectStable(ctx Context) []Fragment {
 	return out
 }
 
-// Persona is the versioned character shared by text replies and task output.
-func Persona() Fragment {
-	fragment, err := load("base/persona.md")
+// Medium is how the persona reaches people.
+type Medium string
+
+const (
+	// Text is typed: chat replies, messaging, updates and task results.
+	Text Medium = "text"
+	// Spoken is a live voice call.
+	Spoken Medium = "spoken"
+)
+
+var personaMedia = map[Medium]string{Text: "base/persona_text.md", Spoken: "base/persona_spoken.md"}
+
+// Persona is the one character NeoAgent speaks with, followed by how it
+// types or talks, addressed to who. Chat, tasks and voice all build on the
+// same character, so they cannot drift apart.
+func Persona(medium Medium, who string) (string, []Fragment) {
+	file := personaMedia[medium]
+	character, err := load("base/persona.md")
 	if err != nil {
 		panic(err)
 	}
-	return fragment
+	how, err := load(file)
+	if err != nil {
+		panic(err)
+	}
+	return character.Text + "\n\n" + Render(file, map[string]string{"who": who}), []Fragment{character, how}
 }
 
 var placeholder = regexp.MustCompile(`\{\{(\w+)\}\}`)

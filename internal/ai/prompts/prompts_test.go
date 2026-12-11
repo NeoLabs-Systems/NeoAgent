@@ -120,3 +120,25 @@ func TestCRLFFragmentParsesLikeLF(t *testing.T) {
 		t.Fatalf("CRLF fragment parsed differently:\n got %+v\nwant %+v", got, want)
 	}
 }
+
+// Typed and spoken replies are one character: the same persona, then how it
+// types or talks, addressed to the person.
+func TestPersonaIsOneCharacterInEveryMedium(t *testing.T) {
+	character, err := load("base/persona.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	typed, typedFragments := Persona(Text, "Neo")
+	spoken, spokenFragments := Persona(Spoken, "Neo")
+	for medium, text := range map[Medium]string{Text: typed, Spoken: spoken} {
+		if !strings.HasPrefix(text, character.Text+"\n\n") {
+			t.Errorf("%s persona does not start with the shared character", medium)
+		}
+		if how := text[len(character.Text):]; strings.Contains(how, "{{") || !strings.Contains(how, "Neo") {
+			t.Errorf("%s persona is not addressed to the person: %q", medium, how)
+		}
+	}
+	if typedFragments[0] != character || spokenFragments[0] != character || typedFragments[1].ID == spokenFragments[1].ID {
+		t.Fatalf("fragments: %v, %v", typedFragments, spokenFragments)
+	}
+}

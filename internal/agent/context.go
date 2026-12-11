@@ -27,7 +27,8 @@ const (
 	conversationToolRuns   = 3
 	conversationToolLimit  = 8
 	memoryMinSignal        = 0.35
-	memoryRelativeFloor    = 0.7
+	memoryRecallLimit      = 6
+	memoryThreads          = 3
 	memoryBudgetShare      = 0.08
 	maxActionArgumentChars = 1500
 )
@@ -277,22 +278,19 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 	if e.deps.Memory == nil {
 		return ""
 	}
-	found, err := e.deps.Memory.RecallMemory(ctx, r.UserID, query, 5, memory.RecallOptions{AgentID: r.AgentID, NoReinforce: true})
+	// The system prompt's brief shows its memories already.
+	brief, _ := e.deps.Memory.Brief(ctx, r.UserID, r.AgentID)
+	found, err := e.deps.Memory.RecallMemory(ctx, r.UserID, query, memoryRecallLimit, memory.RecallOptions{AgentID: r.AgentID, NoReinforce: true, Exclude: brief.IDs})
 	if err != nil {
 		if ctx.Err() == nil {
 			e.log.Warn("Memory recall failed", "error", err)
 		}
 		return ""
 	}
-	best := 0.0
-	for _, m := range found {
-		best = math.Max(best, directSignal(m.ScoreBreakdown))
-	}
 	var kept []memory.RecallResult
 	cues := 0
 	for _, m := range found {
-		signal := directSignal(m.ScoreBreakdown)
-		if signal < memoryMinSignal || signal < best*memoryRelativeFloor {
+		if directSignal(m.ScoreBreakdown) < memoryMinSignal {
 			continue
 		}
 		if m.Metadata.Value("conversationCue") == true {
@@ -303,11 +301,11 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 		}
 		kept = append(kept, m)
 	}
-	if cues == 0 && len(kept) < 5 && r.Options.privateOwnerText() {
+	if cues == 0 && len(kept) < memoryRecallLimit && r.Options.privateOwnerText() {
 		if hint := e.callbackContext(ctx, r); hint != "" && hint != query {
 			// The text of the earlier turn supplies a lexical search anchor.
 			// No extra provider call is needed and these matches are tentative.
-			candidates, _ := e.deps.Memory.RecallMemory(ctx, r.UserID, hint, min(2, 5-len(kept)), memory.RecallOptions{
+			candidates, _ := e.deps.Memory.RecallMemory(ctx, r.UserID, hint, min(2, memoryRecallLimit-len(kept)), memory.RecallOptions{
 				AgentID: r.AgentID, NoReinforce: true, ConversationCuesOnly: true, QueryEmbedding: []float32{},
 			})
 			for _, candidate := range candidates {
@@ -319,7 +317,11 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 			}
 		}
 	}
-	message := e.deps.Memory.BuildRecallMessage(ctx, r.UserID, query, memory.RecallMessageOptions{AgentID: r.AgentID, Recalled: emptyIfNil(kept)})
+	var threads []memory.Thread
+	if r.Options.privateOwnerText() {
+		threads, _ = e.deps.Memory.RecentThreads(ctx, r.UserID, r.AgentID, r.ConversationID, memoryThreads)
+	}
+	message := e.deps.Memory.BuildRecallMessage(ctx, r.UserID, query, memory.RecallMessageOptions{AgentID: r.AgentID, Recalled: emptyIfNil(kept), Threads: threads})
 	scores := make([]float64, len(kept))
 	for i, m := range kept {
 		scores[i] = math.Round(m.Score*1000) / 1000
@@ -329,6 +331,7 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 		cosines[i] = math.Round(m.ScoreBreakdown.Cosine*1000) / 1000
 	}
 	record(map[string]any{"trigger": "default", "recalled": true, "candidates": len(found), "kept": len(kept), "callbacks": cues, "dropped": max(0, len(found)-len(kept)),
+		"brief": len(brief.IDs), "threads": len(threads),
 		"scores": scores, "cosines": cosines, "tokens": memoryTokens(message)})
 	return message
 }

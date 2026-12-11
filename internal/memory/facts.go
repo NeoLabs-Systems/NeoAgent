@@ -240,10 +240,27 @@ func (m *Manager) restoreAccidentalSupersessions(ctx context.Context, userID int
 type Profile struct {
 	Static  []string `json:"static"`
 	Dynamic []string `json:"dynamic"`
+	// StaticIDs and DynamicIDs are the memories behind each line.
+	StaticIDs  []string `json:"-"`
+	DynamicIDs []string `json:"-"`
 }
 
+// currentFacts are an agent's memories that hold now: not archived, not a
+// cue from a conversation, and backed by a fact still in force.
+const currentFacts = `FROM memories m
+       JOIN memory_facts f ON f.memory_id = m.id
+       WHERE m.user_id = ? AND m.agent_id = ? AND m.archived = 0
+         AND json_extract(CASE WHEN json_valid(m.metadata_json) THEN m.metadata_json ELSE '{}' END, '$.conversationCue') IS NOT 1
+         AND f.status = 'active'
+         AND (f.valid_to IS NULL OR datetime(f.valid_to) > datetime('now'))`
+
+// staticFact tells who someone is apart from what is going on with them.
+const staticFact = `(COALESCE(m.category, '') IN ('identity', 'preferences', 'contacts', 'assistant_self')
+         OR json_extract(CASE WHEN json_valid(f.metadata_json) THEN f.metadata_json ELSE '{}' END, '$.isStatic') IS 1)`
+
 // UserProfile builds the auto-maintained profile from the active, non-assumed
-// facts of an agent. limit is clamped to 4..30; 0 means 16.
+// facts of an agent, the strongest of each kind, so a flood of one kind never
+// pushes out the other. limit is clamped to 4..30; 0 means 16.
 func (m *Manager) UserProfile(ctx context.Context, userID int64, agentID string, limit int) (Profile, error) {
 	scoped, err := m.agentID(ctx, userID, agentID)
 	if err != nil {
@@ -254,60 +271,50 @@ func (m *Manager) UserProfile(ctx context.Context, userID int64, agentID string,
 	}
 	limit = max(4, min(limit, 30))
 	type row struct {
-		content, category, sourceType, metadata, factMetadata string
-		confidence                                            *float64
-	}
-	rows, err := collect(ctx, m.db.R, func(r rowScanner) (row, error) {
-		var x row
-		var category, sourceType, meta, factMeta sql.NullString
-		var importance, confidence sql.NullFloat64
-		var updated sql.NullString
-		err := r.Scan(&x.content, &category, &importance, &confidence, &updated, &sourceType, &meta, &factMeta)
-		x.category, x.sourceType, x.metadata, x.factMetadata = category.String, sourceType.String, meta.String, factMeta.String
-		x.confidence = nullableFloat(confidence)
-		return x, err
-	}, `SELECT
-         m.content, m.category, m.importance, m.confidence, m.updated_at, m.source_type, m.metadata_json,
-         f.metadata_json AS fact_metadata_json
-       FROM memories m
-       JOIN memory_facts f ON f.memory_id = m.id
-       WHERE m.user_id = ? AND m.agent_id = ? AND m.archived = 0
-         AND json_extract(CASE WHEN json_valid(m.metadata_json) THEN m.metadata_json ELSE '{}' END, '$.conversationCue') IS NOT 1
-         AND f.status = 'active'
-         AND (f.valid_to IS NULL OR datetime(f.valid_to) > datetime('now'))
-       ORDER BY m.importance DESC, m.confidence DESC, m.updated_at DESC
-       LIMIT ?`, userID, scoped, limit*3)
-	if err != nil {
-		return Profile{}, err
+		id, content, sourceType, metadata string
+		confidence                        *float64
 	}
 	profile := Profile{Static: []string{}, Dynamic: []string{}}
 	seen := map[string]bool{}
-	for _, r := range rows {
-		content := jsx.Collapse(r.content)
-		if r.sourceType == "memory_ingestion" {
-			continue
+	for _, static := range []bool{true, false} {
+		// Thrice the room, for the rows the checks below skip.
+		rows, err := collect(ctx, m.db.R, func(r rowScanner) (row, error) {
+			var x row
+			var sourceType, meta sql.NullString
+			var confidence sql.NullFloat64
+			err := r.Scan(&x.id, &x.content, &confidence, &sourceType, &meta)
+			x.sourceType, x.metadata, x.confidence = sourceType.String, meta.String, nullableFloat(confidence)
+			return x, err
+		}, `SELECT m.id, m.content, m.confidence, m.source_type, m.metadata_json
+       `+currentFacts+` AND `+staticFact+` = ?
+       ORDER BY m.importance DESC, m.confidence DESC, m.updated_at DESC
+       LIMIT ?`, userID, scoped, static, (limit+1)/2*3)
+		if err != nil {
+			return Profile{}, err
 		}
-		meta := jsx.ParseObject(r.metadata)
-		// The profile reads as what is known about the user; a guess is not that.
-		if Provenance(r.content, r.confidence, meta) == "assumption" {
-			continue
+		target, ids := &profile.Dynamic, &profile.DynamicIDs
+		if static {
+			target, ids = &profile.Static, &profile.StaticIDs
 		}
-		key := jsx.Lower(content)
-		if content == "" || seen[key] {
-			continue
-		}
-		seen[key] = true
-		isStatic := jsx.ParseObject(r.factMetadata).Value("isStatic") == true ||
-			r.category == "identity" || r.category == "preferences" || r.category == "contacts" || r.category == "assistant_self"
-		target := &profile.Dynamic
-		if isStatic {
-			target = &profile.Static
-		}
-		if len(*target) < (limit+1)/2 {
+		for _, r := range rows {
+			if len(*target) == (limit+1)/2 || len(profile.Static)+len(profile.Dynamic) == limit {
+				break
+			}
+			content := jsx.Collapse(r.content)
+			if r.sourceType == "memory_ingestion" {
+				continue
+			}
+			// The profile reads as what is known about the user; a guess is not that.
+			if Provenance(r.content, r.confidence, jsx.ParseObject(r.metadata)) == "assumption" {
+				continue
+			}
+			key := jsx.Lower(content)
+			if content == "" || seen[key] {
+				continue
+			}
+			seen[key] = true
 			*target = append(*target, jsx.Head(content, 500))
-		}
-		if len(profile.Static)+len(profile.Dynamic) >= limit {
-			break
+			*ids = append(*ids, r.id)
 		}
 	}
 	return profile, nil

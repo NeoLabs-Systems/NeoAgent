@@ -4,9 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"regexp"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/memory/jsx"
 )
@@ -157,36 +159,95 @@ func stringList(v any) []string {
 	return out
 }
 
-// ConversationStateMessage renders the working state of a thread for the
-// prompt, or "" when it has none.
-func (m *Manager) ConversationStateMessage(ctx context.Context, conversationID string) (string, error) {
-	if conversationID == "" {
-		return "", nil
+// threadDays is how far back an owner's other conversations reach.
+const threadDays = 3
+
+// Thread is one of the owner's other recent conversations, as the background
+// writer last summed it up.
+type Thread struct {
+	Place, Summary string
+	// Age is how long ago the conversation last changed.
+	Age time.Duration
+	// Open are the commitments it left open.
+	Open []string
+}
+
+func (t Thread) String() string {
+	when := "yesterday"
+	switch hours := int(t.Age.Hours()); {
+	case hours < 1:
+		when = "within the hour"
+	case hours == 1:
+		when = "an hour ago"
+	case hours < 24:
+		when = fmt.Sprintf("%d hours ago", hours)
+	case hours >= 48:
+		when = fmt.Sprintf("%d days ago", hours/24)
 	}
-	state, err := m.ConversationState(ctx, conversationID)
-	if err != nil || state.Len() == 0 {
-		return "", err
+	line := t.Place + ", " + when + ": " + t.Summary
+	if len(t.Open) > 0 {
+		line += " Still open: " + strings.Join(t.Open, "; ")
 	}
-	var sections []string
-	if summary := state.Value("summary"); jsx.Truthy(summary) {
-		sections = append(sections, "Summary: "+jsx.ToString(summary))
+	return line
+}
+
+// ThreadLines lists threads for a prompt, one per line.
+func ThreadLines(threads []Thread) string {
+	lines := make([]string, len(threads))
+	for i, t := range threads {
+		lines[i] = "- " + t.String()
 	}
-	if items := stringList(state.Value("open_commitments")); items != nil {
-		sections = append(sections, "Open commitments:\n- "+strings.Join(items, "\n- "))
+	return strings.Join(lines, "\n")
+}
+
+// RecentThreads are the owner's conversations of the last three days other
+// than except that the background writer summed up, newest first.
+func (m *Manager) RecentThreads(ctx context.Context, userID int64, agentID, except string, limit int) ([]Thread, error) {
+	scoped, err := m.agentID(ctx, userID, agentID)
+	if err != nil {
+		return nil, err
 	}
-	if items := stringList(state.Value("unresolved_questions")); items != nil {
-		sections = append(sections, "Unresolved questions:\n- "+strings.Join(items, "\n- "))
+	// updated_at is UTC without a zone, as SQLite reads it.
+	now := m.clock().UTC().Format(time.DateTime)
+	type row struct {
+		title, platform, working string
+		seconds                  int64
 	}
-	if items := stringList(state.Value("referenced_entities")); items != nil {
-		sections = append(sections, "Referenced entities: "+strings.Join(items, ", "))
+	rows, err := collect(ctx, m.db.R, func(r rowScanner) (row, error) {
+		var x row
+		var title, platform, working sql.NullString
+		err := r.Scan(&title, &platform, &working, &x.seconds)
+		x.title, x.platform, x.working = title.String, platform.String, working.String
+		return x, err
+	}, `SELECT title, platform, working_state_json, strftime('%s', ?) - strftime('%s', updated_at) AS age
+       FROM conversations
+       WHERE user_id = ? AND agent_id = ? AND id != ? AND working_state_json IS NOT NULL
+         AND strftime('%s', ?) - strftime('%s', updated_at) <= ?
+       ORDER BY age
+       LIMIT ?`, now, userID, scoped, except, now, threadDays*24*60*60, limit*3)
+	if err != nil {
+		return nil, err
 	}
-	if items := stringList(state.Value("last_verified_facts")); items != nil {
-		sections = append(sections, "Last verified facts:\n- "+strings.Join(items, "\n- "))
+	var threads []Thread
+	for _, r := range rows {
+		state := jsx.ParseObject(r.working)
+		summary := jsx.Collapse(jsx.ToString(state.Value("summary")))
+		if jsx.Nullish(state.Value("summary")) || summary == "" {
+			continue
+		}
+		var open []string
+		for _, item := range stringList(state.Value("open_commitments")) {
+			if item = jsx.Collapse(item); item != "" && len(open) < 2 {
+				open = append(open, jsx.Head(item, 120))
+			}
+		}
+		threads = append(threads, Thread{Place: orLabel(r.title, orLabel(r.platform, "web")+" chat"), Summary: jsx.Head(summary, 220),
+			Age: time.Duration(r.seconds) * time.Second, Open: open})
+		if len(threads) == limit {
+			break
+		}
 	}
-	if len(sections) == 0 {
-		return "", nil
-	}
-	return "[Thread working state]\n" + strings.Join(sections, "\n\n"), nil
+	return threads, nil
 }
 
 // SaveConversation appends one turn to the conversation history of a run.

@@ -123,7 +123,10 @@ type PromptContext struct {
 // the changing part.
 type BehaviorPrompt struct {
 	Stable, Dynamic []string
-	Persona         bool
+	// Persona is the medium the persona speaks in; empty leaves it out.
+	Persona prompts.Medium
+	// Audience is who the persona talks to.
+	Audience string
 }
 
 // PromptSources are the domains the prompt draws on.
@@ -289,10 +292,10 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 		stable = append(stable, f.Text)
 	}
 	stable = append(stable, behavior.Stable...)
-	if behavior.Persona {
-		persona := prompts.Persona()
-		stable = append(stable, persona.Text)
-		fragments = append(fragments, persona)
+	if behavior.Persona != "" {
+		text, persona := prompts.Persona(behavior.Persona, behavior.Audience)
+		stable = append(stable, text)
+		fragments = append(fragments, persona...)
 	}
 
 	var timeLine string
@@ -325,8 +328,9 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 	if err != nil {
 		return PromptSections{}, err
 	}
-	if compact := clampSection(memory, 1600); compact != "" {
-		dynamic = append(dynamic, compact)
+	// The memory brief keeps to its own budget.
+	if memory = textx.Trim(memory); memory != "" {
+		dynamic = append(dynamic, memory)
 	}
 	if c.AdditionalContext != "" {
 		dynamic = append(dynamic, "Additional context:\n"+clampSection(c.AdditionalContext, 1800))

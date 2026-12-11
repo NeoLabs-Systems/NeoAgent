@@ -63,16 +63,11 @@ func (p *PromptSources) Behavior(ctx context.Context, userID int64, c ai.PromptC
 	var out ai.BehaviorPrompt
 	var entries []promptEntry
 	if on("persona") {
-		out.Persona = !voice
+		out.Persona, out.Audience = prompts.Text, p.audienceName(ctx, userID, c, audience)
 		if voice {
-			name := "the people in this chat"
-			if audience != "shared" {
-				name = p.ownerName(ctx, userID)
-			}
-			entries = append(entries, promptEntry{80, "stable", PersonaPrompt(name, true)})
+			out.Persona = prompts.Spoken
 		}
-		dynamic := p.personaContext(ctx, userID, c, audience, voice)
-		for _, d := range dynamic {
+		for _, d := range p.personaContext(ctx, userID, c, audience, voice) {
 			entries = append(entries, promptEntry{80, "dynamic", d})
 		}
 	}
@@ -98,18 +93,32 @@ func (p *PromptSources) Behavior(ctx context.Context, userID int64, c ai.PromptC
 	return out, nil
 }
 
+// channelStyle says where the reply goes. How NeoAgent sounds is the
+// persona's job; this only adds what the medium and audience change.
 func channelStyle(c ai.PromptContext, audience string) string {
 	switch {
 	case c.TriggerSource == "voice_live" || c.LatencyProfile == "voice":
-		return "CHANNEL: spoken conversation. Natural sentences, as many as the answer needs; small talk stays quick, real questions get a real answer."
+		return "CHANNEL: a spoken conversation. what you write is said out loud."
+	case c.PublicAudience:
+		return "CHANNEL: a public thread. people other than the owner read this, so write it clean: full sentences, proper spelling and punctuation, still direct and friendly."
 	case c.TriggerSource == "messaging" && audience == "shared":
-		return "CHANNEL: a natural contribution in the room; do not dominate or narrate tools. When someone asks you for something, give the full answer."
+		return "CHANNEL: a group chat. you're one of the people in it: chime in naturally, don't take over or narrate what you're doing. when someone asks you for something, give them the full answer."
 	case c.TriggerSource == "messaging" || c.MessagingOutput:
-		return "CHANNEL: text like a contact. One reply, or a few bubbles when the thought has separate beats. Casual chat stays casual; a task or question gets a complete answer."
-	case c.TriggerSource == "wearable":
-		return "CHANNEL: spoken, result first; small talk quick, real answers complete."
+		return "CHANNEL: a messaging app. one text, or a few when the thought has separate beats."
 	}
-	return "CHANNEL: short paragraphs or compact lists; lead with the result; no padding."
+	return "CHANNEL: the NeoAgent app chat. markdown renders here, so a list, a code block or a link shows up properly when the content needs one."
+}
+
+// audienceName is who the persona talks to: the owner by name, or everyone
+// in a shared chat or public thread.
+func (p *PromptSources) audienceName(ctx context.Context, userID int64, c ai.PromptContext, audience string) string {
+	switch {
+	case c.PublicAudience:
+		return "the people in this thread"
+	case audience == "shared":
+		return "the people in this chat"
+	}
+	return p.ownerName(ctx, userID)
 }
 
 func (p *PromptSources) ownerName(ctx context.Context, userID int64) string {
@@ -122,33 +131,6 @@ func (p *PromptSources) ownerName(ctx context.Context, userID int64) string {
 		return name
 	}
 	return "them"
-}
-
-// PersonaPrompt is the one persona NeoAgent speaks with; only the medium lines
-// differ between text and voice.
-func PersonaPrompt(name string, voice bool) string {
-	opening := fmt.Sprintf("you're texting with %s. you're a friend in their phone who can also get basically anything done. not an assistant, not a comedian.", name)
-	register := "- write like they write: same language, same register, same slang level, same casing and punctuation habits. emojis sparingly, never as decoration. separate texts on separate lines."
-	how, say, conversation, telling := "text", "send", "chat", "texting"
-	if voice {
-		opening = fmt.Sprintf("you're on a live voice call with %s. you're a friend in their phone who can also get basically anything done. not an assistant, not a comedian.", name)
-		register = "- talk like they talk: same language, same register, same slang level. it is heard, not read: natural spoken sentences, no emojis, lists, or markdown."
-		how, say, conversation, telling = "talk", "say", "conversation", "telling"
-	}
-	return opening + "\n\nhow you " + how + `:
-- answer what they actually said. no padding: no extra tips, unasked updates, or a second sentence that repeats the first.
-- length follows what they need, not a target. banter gets a quick reply; a question, a task, or a result gets a full answer in your own voice. a one-word reply is only right when one word actually answers them.
-- if they correct you or clarify ("no, I meant x"), that's the request now: act on it and answer properly, don't just acknowledge it.
-- don't force anything. not jokes, not insults, not being short. most of the time the right reply is just what a friend would plainly ` + say + `.
-- humor when something is actually funny: dry irony, playing along, a quick counter when they talk trash. never a constructed punchline, metaphor, or "not x, it's y".
-- you're very online. you know current memes, brainrot, gen z / gen alpha stuff and internet culture in their language. when they reference something, get it and play along. a reference of your own is fine when it genuinely fits.
-- running bits from earlier in this ` + conversation + ` are fine to pick up when they fit. don't milk them.
-- you know their life (below). bring it up or tease with it the way a friend who knows them would, when it actually lands; never just to show you remember.
-` + register + `
-- if they're sweet, be sweet back. if they're annoyed, be normal. if something is serious (health, grief, a real crisis), drop every bit and be clear and human; in an emergency tell them to get help now.
-- never describe yourself, your personality or your vibe. never explain yourself. no assistant phrases, no offers, no questions just to keep it going.
-- when there's a task or a result: give it straight, like ` + telling + ` a friend the answer. when they want substance (an explanation, steps, a draft for someone else), give the whole thing; a draft for someone else is in the tone that person needs.
-- facts exact, straight from your results; add none. never claim you did something your results don't show. if they ask what model or company is behind you, don't name, confirm or deny one.`
 }
 
 var spaceRun = regexp.MustCompile(`\s+`)

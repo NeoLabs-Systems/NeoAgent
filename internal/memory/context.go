@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -54,50 +55,93 @@ type ContextOptions struct {
 	Audience string
 }
 
-// BuildContext builds the static system-prompt context: core memory and the
-// auto-maintained user profile. Dynamic data is injected as messages elsewhere.
-func (m *Manager) BuildContext(ctx context.Context, userID int64, o ContextOptions) (string, error) {
-	agentID, err := m.agentID(ctx, userID, o.AgentID)
+const (
+	// briefBudget caps the memory every prompt carries: about 750 tokens, room
+	// for core memory and a few dozen facts.
+	briefBudget  = 3000
+	briefLineMax = 240
+)
+
+// Brief is what the agent always knows about the owner: core memory, then the
+// strongest lasting facts and what is current, one line each.
+type Brief struct {
+	Lines []string
+	// IDs are the memories Lines show; automatic recall skips them.
+	IDs []string
+	// Hidden counts the active memories Lines leave out.
+	Hidden int
+}
+
+// Brief builds the owner's brief, one memory a line. It ends at the first line
+// that would go over budget rather than cut into it.
+func (m *Manager) Brief(ctx context.Context, userID int64, agentID string) (Brief, error) {
+	agentID, err := m.agentID(ctx, userID, agentID)
 	if err != nil {
-		return "", err
+		return Brief{}, err
 	}
+	core, err := m.CoreMemory(ctx, userID, agentID)
+	if err != nil {
+		return Brief{}, err
+	}
+	profile, err := m.UserProfile(ctx, userID, agentID, 30)
+	if err != nil {
+		return Brief{}, err
+	}
+	type line struct{ text, id string }
+	var lines []line
+	for _, key := range core.Keys() {
+		// active_context is run state; ai_personality arrives as a style note.
+		if key != "active_context" && key != "ai_personality" {
+			lines = append(lines, line{key + ": " + coreText(core.Value(key)), ""})
+		}
+	}
+	for i, text := range profile.Static {
+		lines = append(lines, line{text, profile.StaticIDs[i]})
+	}
+	for i, text := range profile.Dynamic {
+		lines = append(lines, line{text, profile.DynamicIDs[i]})
+	}
+	var b Brief
+	used := 0
+	for _, l := range lines {
+		text := jsx.Collapse(l.text)
+		if jsx.Len(text) > briefLineMax {
+			text = jsx.Head(text, briefLineMax-1) + "…"
+		}
+		if text == "" || slices.Contains(b.Lines, text) {
+			continue
+		}
+		if used += jsx.Len(text); used > briefBudget {
+			break
+		}
+		b.Lines = append(b.Lines, text)
+		if l.id != "" {
+			b.IDs = append(b.IDs, l.id)
+		}
+	}
+	var total int
+	if err := m.db.R.QueryRowContext(ctx, `SELECT COUNT(DISTINCT m.id) `+currentFacts, userID, agentID).Scan(&total); err != nil {
+		return Brief{}, err
+	}
+	b.Hidden = max(0, total-len(b.IDs))
+	return b, nil
+}
+
+// BuildContext is the memory part of the system prompt: the owner's brief, and
+// where the rest is. A shared audience gets none of it.
+func (m *Manager) BuildContext(ctx context.Context, userID int64, o ContextOptions) (string, error) {
 	if o.Audience == "shared" {
 		return "", nil
 	}
-	var b strings.Builder
-	core, err := m.CoreMemory(ctx, userID, agentID)
-	if err != nil {
+	brief, err := m.Brief(ctx, userID, o.AgentID)
+	if err != nil || len(brief.Lines) == 0 {
 		return "", err
 	}
-	core.Delete("active_context")
-	if core.Len() > 0 {
-		b.WriteString("## Core Memory\n")
-		for _, key := range core.Keys() {
-			display := core.Value(key)
-			switch v := display.(type) {
-			case nil, *jsx.Obj, []any:
-				b.WriteString(fmt.Sprintf("**%s**: %s\n", key, jsx.MarshalIndent(v)))
-			default:
-				b.WriteString(fmt.Sprintf("**%s**: %s\n", key, jsx.ToString(v)))
-			}
-		}
-		b.WriteString("\n")
+	text := "## What you know about them\n- " + strings.Join(brief.Lines, "\n- ")
+	if brief.Hidden > 0 {
+		text += fmt.Sprintf("\n\nThat's the short version: %d more memories aren't shown here. memory_recall finds them by name or topic.", brief.Hidden)
 	}
-	profile, err := m.UserProfile(ctx, userID, agentID, 0)
-	if err != nil {
-		return "", err
-	}
-	if len(profile.Static) > 0 || len(profile.Dynamic) > 0 {
-		b.WriteString("## Auto-Maintained User Profile\n")
-		if len(profile.Static) > 0 {
-			b.WriteString("Stable facts:\n- " + strings.Join(profile.Static, "\n- ") + "\n")
-		}
-		if len(profile.Dynamic) > 0 {
-			b.WriteString("Current context:\n- " + strings.Join(profile.Dynamic, "\n- ") + "\n")
-		}
-		b.WriteString("\n")
-	}
-	return b.String(), nil
+	return text, nil
 }
 
 // RecallMessageOptions tune BuildRecallMessage.
@@ -105,6 +149,8 @@ type RecallMessageOptions struct {
 	AgentID string
 	// Recalled are memories recalled already; nil recalls five for the query.
 	Recalled []RecallResult
+	// Threads are the owner's other recent conversations.
+	Threads []Thread
 }
 
 // BuildRecallMessage returns the recalled-memory block for a query, to be
@@ -138,23 +184,18 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 		var injected []string
 		memoryChars := 0
 		seen := map[string]bool{}
-		categoryCounts := map[string]int{}
 		var contextCues []string
 		// Recall carries the remembered statement itself. Category badges,
 		// entity lists, version history and source offsets restate what the
 		// sentence already says or describe how it was stored. What the agent
 		// does need is how far to trust the sentence.
 		for _, mem := range recalled {
-			category := NormalizeMemoryCategory(mem.Category)
 			content := jsx.Collapse(mem.Content)
 			if content == "" {
 				continue
 			}
 			key := StableHash(jsx.Head(content, 220))
 			if seen[key] {
-				continue
-			}
-			if len(injected) >= 3 && categoryCounts[category] >= 2 {
 				continue
 			}
 			line := "- " + jsx.Head(content, 900) + m.staleSuffix(mem)
@@ -168,7 +209,6 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 			}
 			injected = append(injected, mem.ID)
 			seen[key] = true
-			categoryCounts[category]++
 			memoryChars += jsx.Len(line)
 		}
 		for _, h := range provenanceHeadings {
@@ -183,6 +223,9 @@ func (m *Manager) buildRecallMessage(ctx context.Context, userID int64, query st
 		if err := m.reinforceRecalled(ctx, injected); err != nil {
 			return "", err
 		}
+	}
+	if len(o.Threads) > 0 {
+		sections = append(sections, "Your other chats lately (their summaries, not re-checked):\n"+ThreadLines(o.Threads))
 	}
 
 	type run struct{ title, response, completed string }

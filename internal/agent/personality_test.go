@@ -8,7 +8,9 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
@@ -99,11 +101,42 @@ func TestOwnerCorrectionsAndCallbacksReachLaterRuns(t *testing.T) {
 		t.Fatal("the old speaking preference was not replaced")
 	}
 	prompt = run("Write up the result.", Options{TaskID: 1, TriggerType: "schedule", TriggerSource: "schedule"})
-	if !strings.Contains(prompt, "You are NeoAgent.") || !strings.Contains(prompt, nextPreference) {
+	if persona, _ := prompts.Persona(prompts.Text, "owner"); !strings.Contains(prompt, persona) || !strings.Contains(prompt, nextPreference) {
 		t.Fatal("task missed the chat persona or standing preference")
 	}
 	prompt = run("Büro-Kryptid?", Options{ConversationID: "shared", Audience: "shared", MemoryAudience: "shared", SkipGlobalRecall: true})
 	if strings.Contains(prompt, episode) || strings.Contains(prompt, nextPreference) {
 		t.Fatal("private context reached a shared conversation")
+	}
+}
+
+// One character on every surface: a chat reply, a scheduled task's result, a
+// voice run and the live call get the same persona; only how it types or
+// talks changes.
+func TestChatTasksAndVoiceShareOnePersona(t *testing.T) {
+	st := newStack(t, llm.Event{Content: "hey"}, llm.Event{Content: "done"}, llm.Event{Content: "sure"})
+	ctx := context.Background()
+	typed, _ := prompts.Persona(prompts.Text, "owner")
+	spoken, _ := prompts.Persona(prompts.Spoken, "owner")
+	systemOf := func(options Options) string {
+		t.Helper()
+		before := len(st.provider.seen)
+		if _, err := st.engine.Run(ctx, 1, "hi", options); err != nil {
+			t.Fatal(err)
+		}
+		return dyn.Str(st.provider.seen[before][0].Content)
+	}
+	if !strings.Contains(systemOf(Options{}), typed) {
+		t.Fatal("a chat reply missed the persona")
+	}
+	if !strings.Contains(systemOf(Options{TaskID: 1, TriggerType: "schedule", TriggerSource: "schedule"}), typed) {
+		t.Fatal("a scheduled task missed the persona")
+	}
+	if voice := systemOf(Options{TriggerSource: "voice_live"}); !strings.Contains(voice, spoken) || strings.Contains(voice, typed) {
+		t.Fatal("a voice run did not get the spoken persona alone")
+	}
+	sections, err := (&PromptSources{DB: st.db}).VoicePersonaSections(ctx, 1, "main-agent", "")
+	if err != nil || len(sections) == 0 || sections[0] != spoken {
+		t.Fatalf("the live call got another persona: %v %v", sections, err)
 	}
 }

@@ -3,6 +3,7 @@ package memory
 import (
 	"context"
 	"database/sql"
+	"slices"
 	"sort"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/memory/jsx"
@@ -58,6 +59,8 @@ type RecallOptions struct {
 	// ConversationCuesOnly restricts a contextual search to owner-authored
 	// episodes in this agent's private memory.
 	ConversationCuesOnly bool
+	// Exclude are memories the caller shows already.
+	Exclude []string
 }
 
 const recallColumns = `rowid AS row_order, id, category, content, summary, importance, confidence, embedding, access_count,
@@ -196,6 +199,9 @@ func (m *Manager) RecallMemory(ctx context.Context, userID int64, query string, 
 		append(append(anySlice(candidateIDs), userID, agentID), scope.Type, strPtr(scope.ID))...)
 	if err != nil {
 		return nil, err
+	}
+	if len(opts.Exclude) > 0 {
+		all = filterRows(all, func(r memoryRow) bool { return !slices.Contains(opts.Exclude, r.id) })
 	}
 
 	validAt, knownAt := jsx.Trim(opts.ValidAt), jsx.Trim(opts.KnownAt)

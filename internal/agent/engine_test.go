@@ -16,6 +16,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
@@ -309,7 +310,7 @@ func TestRunWithToolTurnCompletesAndDelivers(t *testing.T) {
 	}
 	// The model saw the persona and the request.
 	first := st.provider.seen[0]
-	if !strings.Contains(dyn.Str(first[0].Content), "You are NeoAgent.") {
+	if persona, _ := prompts.Persona(prompts.Text, "owner"); !strings.Contains(dyn.Str(first[0].Content), persona) {
 		t.Fatalf("system prompt = %.200q", dyn.Str(first[0].Content))
 	}
 	if last := first[len(first)-1]; last.Role != "user" || last.Content != "Do the thing" {
