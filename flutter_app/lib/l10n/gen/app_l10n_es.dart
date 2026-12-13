@@ -14628,4 +14628,93 @@ class AppL10nEs extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Buscar actualizaciones automáticamente';
+
+  @override
+  String get commandsOnComputer => 'Comandos en un ordenador';
+
+  @override
+  String get androidAppLogin => 'Inicio de sesión en el dispositivo Android';
+
+  @override
+  String get environmentVariableName => 'Nombre de la variable';
+
+  @override
+  String get allowedComputer => 'Ordenador permitido';
+
+  @override
+  String get anyComputer => 'Cualquier ordenador';
+
+  @override
+  String get pairedDevices => 'Dispositivos vinculados';
+
+  @override
+  String get separateWithCommas => 'Separa varios con comas';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Pega un token de cuenta de servicio, o la URL y el token de tu servidor 1Password Connect. Dale acceso solo a las bóvedas que el agente puede usar.';
+
+  @override
+  String get keepassSetupHint =>
+      'Sube tu archivo .kdbx e introduce su contraseña maestra. NeoAgent guarda una copia cifrada, así que vuelve a subirlo cuando cambies la base de datos.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Introduce tu servidor Vault u OpenBao, un token cuya política pueda listar y leer los secretos que el agente puede usar, y el montaje KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL del servidor Connect (opcional)';
+
+  @override
+  String get keepassDatabaseFile => 'Archivo de base de datos';
+
+  @override
+  String get keepassKeyFile => 'Archivo de clave (opcional)';
+
+  @override
+  String get vaultKvMount => 'Montaje KV';
+
+  @override
+  String get vaultNamespace => 'Espacio de nombres (opcional)';
+
+  @override
+  String get chooseFile => 'Elegir archivo';
+
+  @override
+  String get secretSavedHint =>
+      'Guardado. Introduce un valor nuevo para reemplazarlo.';
+
+  @override
+  String get fileSavedHint => 'Subido. Elige un archivo para reemplazarlo.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Conectado como $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Buscar elementos';
+
+  @override
+  String get vaultIsEmpty => 'Esta bóveda aún no tiene elementos.';
+
+  @override
+  String get useForBrowserHint =>
+      'Inicia sesión en sitios web en el navegador del agente.';
+
+  @override
+  String get useForApiHint =>
+      'Añade el secreto a las solicitudes API a un sitio.';
+
+  @override
+  String get useForCommandsHint =>
+      'Define variables de entorno para comandos en un ordenador.';
+
+  @override
+  String get useForAndroidHint =>
+      'Escribe el inicio de sesión en apps del dispositivo Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'El agente solo ve estos nombres, nunca los valores secretos.';
 }

@@ -26,9 +26,10 @@ const (
 	noBindings       = "No credential bindings are configured."
 )
 
-// Bindings summarizes the credential bindings for the snapshot and the model.
+// Bindings summarizes the vault's credential bindings for the snapshot and
+// the model.
 type Bindings interface {
-	SummarizeBindings(ctx context.Context, userID int64, agentID string) (string, error)
+	SummarizeBindings(ctx context.Context, userID int64, agentID, sourceKey string) (string, error)
 }
 
 // Provider is the Bitwarden integration.
@@ -192,7 +193,7 @@ func (p *Provider) bindingSummary(ctx context.Context, scope integrations.Scope)
 	if p.bindings == nil || scope.UserID <= 0 {
 		return noBindings
 	}
-	s, err := p.bindings.SummarizeBindings(ctx, scope.UserID, scope.AgentID)
+	s, err := p.bindings.SummarizeBindings(ctx, scope.UserID, scope.AgentID, key)
 	if err != nil || s == "" {
 		return noBindings
 	}
@@ -244,7 +245,8 @@ func (p *Provider) Snapshot(rows []integrations.Connection, scope integrations.S
 			AccountCount: conn.AccountCount, AppCount: appCount, LastConnectedAt: conn.LastConnectedAt},
 		AvailableToolCount: tools,
 		Extra: map[string]any{"credentialBindingsSummary": p.bindingSummary(context.Background(), scope),
-			"connectPrompt": p.spec.ConnectPrompt, "supportsMultipleAccounts": false, "connectionMethod": "user_config"},
+			"connectPrompt": p.spec.ConnectPrompt, "supportsMultipleAccounts": false, "connectionMethod": "user_config",
+			"passwordManager": true},
 	}
 }
 

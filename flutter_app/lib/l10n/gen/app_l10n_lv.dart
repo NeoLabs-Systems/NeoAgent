@@ -14529,4 +14529,92 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Automātiski meklēt atjauninājumus';
+
+  @override
+  String get commandsOnComputer => 'Komandas datorā';
+
+  @override
+  String get androidAppLogin => 'Pieteikšanās Android ierīcē';
+
+  @override
+  String get environmentVariableName => 'Mainīgā nosaukums';
+
+  @override
+  String get allowedComputer => 'Atļautais dators';
+
+  @override
+  String get anyComputer => 'Jebkurš dators';
+
+  @override
+  String get pairedDevices => 'Savienotās ierīces';
+
+  @override
+  String get separateWithCommas => 'Vairākus atdaliet ar komatiem';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Ielīmējiet pakalpojuma konta marķieri vai sava 1Password Connect servera URL un marķieri. Piešķiriet piekļuvi tikai glabātavām, ko aģents drīkst izmantot.';
+
+  @override
+  String get keepassSetupHint =>
+      'Augšupielādējiet .kdbx failu un ievadiet tā galveno paroli. NeoAgent glabā šifrētu kopiju, tāpēc pēc datubāzes maiņas augšupielādējiet to vēlreiz.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Ievadiet savu Vault vai OpenBao serveri, marķieri, kura politika ļauj uzskaitīt un lasīt aģentam atļautos noslēpumus, un KV v2 montēšanas punktu.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect servera URL (neobligāti)';
+
+  @override
+  String get keepassDatabaseFile => 'Datubāzes fails';
+
+  @override
+  String get keepassKeyFile => 'Atslēgas fails (neobligāti)';
+
+  @override
+  String get vaultKvMount => 'KV montēšanas punkts';
+
+  @override
+  String get vaultNamespace => 'Nosaukumvieta (neobligāti)';
+
+  @override
+  String get chooseFile => 'Izvēlēties failu';
+
+  @override
+  String get secretSavedHint =>
+      'Saglabāts. Ievadiet jaunu vērtību, lai to aizstātu.';
+
+  @override
+  String get fileSavedHint =>
+      'Augšupielādēts. Izvēlieties failu, lai to aizstātu.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Savienots kā $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Meklēt vienumus';
+
+  @override
+  String get vaultIsEmpty => 'Šajā glabātavā vēl nav vienumu.';
+
+  @override
+  String get useForBrowserHint => 'Piesakās vietnēs aģenta pārlūkā.';
+
+  @override
+  String get useForApiHint =>
+      'Pievieno noslēpumu API pieprasījumiem uz vienu vietni.';
+
+  @override
+  String get useForCommandsHint => 'Iestata vides mainīgos komandām datorā.';
+
+  @override
+  String get useForAndroidHint =>
+      'Ievada pieteikšanās datus Android ierīces lietotnēs.';
+
+  @override
+  String get bindingsExplainer =>
+      'Aģents redz tikai šos nosaukumus, nekad slepenās vērtības.';
 }

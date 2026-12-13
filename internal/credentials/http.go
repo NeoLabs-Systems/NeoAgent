@@ -97,13 +97,13 @@ func (b *Broker) HTTPRequest(ctx context.Context, userID int64, agentID string, 
 
 	label := fmt.Sprintf("%s %s%s", method, origin(u), pathname(u))
 	result, err := useItem(b, ctx, sc, bd, func(item Item) (*HTTPResult, error) {
-		secret := readItemField(item, bd.fields.SecretField)
+		secret := item.Read(bd.fields.SecretField)
 		username := ""
 		if bd.fields.UsernameField != nil && *bd.fields.UsernameField != "" {
-			username = readItemField(item, *bd.fields.UsernameField)
+			username = item.Read(*bd.fields.UsernameField)
 		}
 		if secret == "" {
-			return nil, errors.New("The bound Bitwarden secret is empty.")
+			return nil, errors.New("The bound secret is empty.")
 		}
 		switch target.AuthType {
 		case "bearer":
@@ -164,16 +164,14 @@ func timeout(v any) time.Duration {
 	return time.Duration(math.Max(1000, math.Min(n, 120000))) * time.Millisecond
 }
 
-// useItem syncs the vault, loads the bound item and runs work with it.
+// useItem reads the bound item fresh from its source and runs work with it.
 func useItem[T any](b *Broker, ctx context.Context, sc scope, bd *binding, work func(Item) (T, error)) (T, error) {
 	var zero T
-	if bd.providerKey != "bitwarden" {
-		return zero, fmt.Errorf("Unsupported credential provider: %s", bd.providerKey)
-	}
-	if err := b.vault.Sync(ctx, sc.userID, sc.agentID); err != nil {
+	src, err := b.source(bd.providerKey)
+	if err != nil {
 		return zero, err
 	}
-	item, err := b.vault.GetItem(ctx, sc.userID, sc.agentID, bd.itemRefPlain)
+	item, err := src.Item(ctx, sc.userID, sc.agentID, bd.itemRefPlain)
 	if err != nil {
 		return zero, err
 	}

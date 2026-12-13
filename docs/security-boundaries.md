@@ -21,7 +21,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 | Android Control | `android_shell`, `android_install_apk`, `android_open_intent`, `android_open_app` | Ask me |
 | Desktop Control | `desktop_click`, `desktop_type`, `desktop_press_key`, `desktop_drag`, `desktop_launch_app`, `desktop_observe` | Ask me |
 | Browser Scripting | `browser_evaluate` | Ask me |
-| Credential Use | `credential_fill_browser`, `credential_http_request` | Ask me |
+| Credential Use | `credential_fill_browser`, `credential_http_request`, `credential_fill_android`, any command given `credentials` | Ask me |
 | Network Write Requests | `http_request` with any method except GET, HEAD or OPTIONS | Ask me |
 | Call User | `call_user` | Ask me |
 | Chat Moderation | `discord_admin` deleting messages, channels or roles, changing members’ roles, timeouts, kicks and bans | Ask me |
@@ -128,9 +128,9 @@ A run becomes **tainted** once it reads outside content (any tool result except 
 ## 🔐 Accounts and credentials
 
 - **Read Only accounts.** Set an integration account's access mode to **Read Only** and its write tools are blocked server-side.
-- **Credential broker.** `credential_fill_browser` and `credential_http_request` use Bitwarden items without showing secret values to the model.
-- **Bound origins.** Fills need an HTTPS origin saved on the Bitwarden item; requests must match the bound origin, path and method.
-- **Redacted responses.** The broker strips auth headers and redacts the secret from responses. Every use is audited.
+- **Credential broker.** Password-manager items fill browser logins, authenticate HTTPS requests, reach a command's environment or are typed into an Android app without the model seeing the values.
+- **Bound targets.** Fills need an HTTPS origin saved on the item; requests must match the bound origin, path and method; env bindings reach only the computers they name; Android fills need a bound app in the foreground.
+- **Redacted responses.** The broker strips auth headers and redacts the secret from responses. Values given to a computer are scrubbed from the rest of the run's tool results. Every use is audited.
 - **Messaging access.** **Who can message** on each channel accepts **Approved only**, **Anyone** or **No one**.
 - **Server-side secrets.** OAuth tokens and integration credentials stay on the server, bound to one user and agent.
 - **Password prompts.** Changing the email or password, and the 2FA settings, ask for the current password (and a code when 2FA is on). Wrong answers count per account, whatever address they come from: from the 5th in 15 minutes each next try waits longer, the 10th locks these prompts until the oldest leaves the window (`429 LOGIN_LOCKED` with `Retry-After`). Sign-in is counted apart and stays open.
@@ -139,7 +139,8 @@ A run becomes **tainted** once it reads outside content (any tool result except 
 
 - **Built-in read-only tools run freely** in runs that act for you.
 - **Outbound reads are not filtered by destination.** Only credential-shaped data in them is checked.
-- **Shell output is not checked** for credentials.
+- **Shell output is not checked** for credentials, except values an env binding gave the run.
+- **An env binding trusts the command.** A program that transforms the value (reverses it, sends it elsewhere) gets past redaction; bind only what the computer may hold.
 - **An approved DM sender** acts for you, with your memory and tools.
 - **Signed-in browser sessions** on the cloud computer are available to the agent.
 - **Run trust limits where data goes.** It cannot stop a model being misled inside a task you approved.

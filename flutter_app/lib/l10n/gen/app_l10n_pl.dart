@@ -14609,4 +14609,92 @@ class AppL10nPl extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Automatycznie sprawdzaj aktualizacje';
+
+  @override
+  String get commandsOnComputer => 'Polecenia na komputerze';
+
+  @override
+  String get androidAppLogin => 'Logowanie na urządzeniu z Androidem';
+
+  @override
+  String get environmentVariableName => 'Nazwa zmiennej';
+
+  @override
+  String get allowedComputer => 'Dozwolony komputer';
+
+  @override
+  String get anyComputer => 'Dowolny komputer';
+
+  @override
+  String get pairedDevices => 'Sparowane urządzenia';
+
+  @override
+  String get separateWithCommas => 'Oddziel kilka przecinkami';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Wklej token konta usługi albo adres URL i token serwera 1Password Connect. Daj mu dostęp tylko do sejfów, z których agent może korzystać.';
+
+  @override
+  String get keepassSetupHint =>
+      'Prześlij plik .kdbx i wpisz jego hasło główne. NeoAgent przechowuje zaszyfrowaną kopię, więc prześlij go ponownie po zmianie bazy.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Podaj serwer Vault lub OpenBao, token, którego zasady pozwalają wyświetlać i odczytywać sekrety dostępne dla agenta, oraz mount KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL serwera Connect (opcjonalnie)';
+
+  @override
+  String get keepassDatabaseFile => 'Plik bazy danych';
+
+  @override
+  String get keepassKeyFile => 'Plik klucza (opcjonalnie)';
+
+  @override
+  String get vaultKvMount => 'Mount KV';
+
+  @override
+  String get vaultNamespace => 'Przestrzeń nazw (opcjonalnie)';
+
+  @override
+  String get chooseFile => 'Wybierz plik';
+
+  @override
+  String get secretSavedHint =>
+      'Zapisano. Wpisz nową wartość, aby ją zastąpić.';
+
+  @override
+  String get fileSavedHint => 'Przesłano. Wybierz plik, aby go zastąpić.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Połączono jako $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Szukaj elementów';
+
+  @override
+  String get vaultIsEmpty => 'Ten sejf nie ma jeszcze elementów.';
+
+  @override
+  String get useForBrowserHint =>
+      'Loguje się na stronach w przeglądarce agenta.';
+
+  @override
+  String get useForApiHint => 'Dodaje sekret do żądań API do jednej witryny.';
+
+  @override
+  String get useForCommandsHint =>
+      'Ustawia zmienne środowiskowe dla poleceń na komputerze.';
+
+  @override
+  String get useForAndroidHint =>
+      'Wpisuje dane logowania w aplikacjach na urządzeniu z Androidem.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agent widzi tylko te nazwy, nigdy tajnych wartości.';
 }

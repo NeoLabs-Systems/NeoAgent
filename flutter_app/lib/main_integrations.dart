@@ -741,6 +741,11 @@ void _openOfficialIntegrationSetupDialog(
     case 'bitwarden':
       _showBitwardenSetupDialog(context, controller);
       return;
+    case 'onepassword':
+    case 'keepass':
+    case 'hashicorp_vault':
+      _showVaultSetupDialog(context, controller, providerId);
+      return;
     case 'home_assistant':
       _showHomeAssistantSetupDialog(context, controller);
       return;
@@ -841,279 +846,13 @@ void _openOfficialIntegrationSetupDialog(
   }
 }
 
-Future<void> _showBitwardenBindingDialog(
-  BuildContext context,
-  NeoAgentController controller, {
-  required int connectionId,
-}) async {
-  List<Map<String, dynamic>> items;
-  try {
-    items = await controller.fetchBitwardenItems();
-  } catch (error) {
-    if (context.mounted) {
-      _showControllerError(context, controller, error);
-    }
-    return;
-  }
-  if (items.isEmpty || !context.mounted) return;
-  String itemId = items.first['id']?.toString() ?? '';
-  var usageType = 'browser';
-  var saving = false;
-  var errorText = '';
-  final aliasController = TextEditingController();
-  final originController = TextEditingController(
-    text: ((items.first['origins'] as List?)?.firstOrNull)?.toString() ?? '',
-  );
-  final pathController = TextEditingController(text: '/');
-  final headerController = TextEditingController(text: 'X-API-Key');
-  var authType = 'bearer';
-  var secretField = 'login.password';
-
-  await showDialog<void>(
-    context: context,
-    barrierDismissible: false,
-    builder: (dialogContext) => StatefulBuilder(
-      builder: (dialogContext, setState) {
-        final selected = items.firstWhere(
-          (item) => item['id']?.toString() == itemId,
-          orElse: () => items.first,
-        );
-        final customFields = (selected['fields'] as List? ?? const [])
-            .whereType<Map>()
-            .map(
-              (field) => (
-                field['id']?.toString().isNotEmpty == true
-                    ? field['id'].toString()
-                    : field['name'].toString(),
-                field['name']?.toString() ?? appStrings.customField,
-              ),
-            )
-            .toList();
-        final secretOptions = <(String, String)>[
-          ('login.password', appStrings.loginPassword),
-          ...customFields,
-        ];
-        if (!secretOptions.any((entry) => entry.$1 == secretField)) {
-          secretField = secretOptions.first.$1;
-        }
-        return _IntegrationDialog(
-          icon: 'password',
-          title: appStrings.addCredentialBinding,
-          error: errorText,
-          onClose: saving ? null : () => Navigator.of(dialogContext).pop(),
-          body: <Widget>[
-            DropdownButtonFormField<String>(
-              initialValue: itemId,
-              decoration: InputDecoration(
-                labelText: appStrings.bitwardenItem,
-                border: OutlineInputBorder(),
-              ),
-              items: items
-                  .map(
-                    (item) => DropdownMenuItem(
-                      value: item['id']?.toString(),
-                      child: Text(item['name']?.toString() ?? 'Untitled'),
-                    ),
-                  )
-                  .toList(),
-              onChanged: saving
-                  ? null
-                  : (value) => setState(() {
-                      itemId = value ?? itemId;
-                      final item = items.firstWhere(
-                        (candidate) =>
-                            candidate['id']?.toString() == itemId,
-                      );
-                      final origins = item['origins'] as List?;
-                      if (origins?.isNotEmpty == true) {
-                        originController.text = origins!.first.toString();
-                      }
-                    }),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: aliasController,
-              decoration: InputDecoration(
-                labelText: appStrings.agentVisibleName,
-                hintText: appStrings.workAccount,
-                border: OutlineInputBorder(),
-              ),
-            ),
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String>(
-              initialValue: usageType,
-              decoration: InputDecoration(
-                labelText: appStrings.useFor,
-                border: OutlineInputBorder(),
-              ),
-              items: [
-                DropdownMenuItem(
-                  value: 'browser',
-                  child: Text(appStrings.browserLogin),
-                ),
-                DropdownMenuItem(
-                  value: 'http',
-                  child: Text(appStrings.apiRequest),
-                ),
-              ],
-              onChanged: saving
-                  ? null
-                  : (value) =>
-                        setState(() => usageType = value ?? usageType),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: originController,
-              keyboardType: TextInputType.url,
-              decoration: InputDecoration(
-                labelText: usageType == 'browser'
-                    ? appStrings.allowedHttpsOrigin
-                    : appStrings.apiHttpsOrigin,
-                border: const OutlineInputBorder(),
-              ),
-            ),
-            if (usageType == 'http') ...[
-              const SizedBox(height: 12),
-              TextField(
-                controller: pathController,
-                decoration: InputDecoration(
-                  labelText: appStrings.allowedPathPrefix,
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                initialValue: authType,
-                decoration: InputDecoration(
-                  labelText: appStrings.authentication,
-                  border: OutlineInputBorder(),
-                ),
-                items: [
-                  DropdownMenuItem(
-                    value: 'bearer',
-                    child: Text(appStrings.bearerToken),
-                  ),
-                  DropdownMenuItem(
-                    value: 'basic',
-                    child: Text(appStrings.basicAuthentication),
-                  ),
-                  DropdownMenuItem(
-                    value: 'header',
-                    child: Text(appStrings.customHeader),
-                  ),
-                ],
-                onChanged: saving
-                    ? null
-                    : (value) =>
-                          setState(() => authType = value ?? authType),
-              ),
-              const SizedBox(height: 12),
-              DropdownButtonFormField<String>(
-                initialValue: secretField,
-                decoration: InputDecoration(
-                  labelText: appStrings.secretField,
-                  border: OutlineInputBorder(),
-                ),
-                items: secretOptions
-                    .map(
-                      (entry) => DropdownMenuItem(
-                        value: entry.$1,
-                        child: Text(entry.$2),
-                      ),
-                    )
-                    .toList(),
-                onChanged: saving
-                    ? null
-                    : (value) => setState(
-                        () => secretField = value ?? secretField,
-                      ),
-              ),
-              if (authType == 'header') ...[
-                const SizedBox(height: 12),
-                TextField(
-                  controller: headerController,
-                  decoration: InputDecoration(
-                    labelText: appStrings.headerName,
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-              ],
-            ],
-          ],
-          actions: <Widget>[
-            FilledButton(
-              onPressed: saving
-                  ? null
-                  : () async {
-                      setState(() {
-                        saving = true;
-                        errorText = '';
-                      });
-                      try {
-                        await controller.createCredentialBinding(
-                          <String, dynamic>{
-                            'connectionId': connectionId,
-                            'alias': aliasController.text.trim(),
-                            'usageType': usageType,
-                            'itemId': itemId,
-                            if (usageType == 'browser')
-                              'origins': <String>[originController.text.trim()],
-                            if (usageType == 'http') ...<String, dynamic>{
-                              'origin': originController.text.trim(),
-                              'pathPrefix': pathController.text.trim(),
-                              'methods': const [
-                                'GET',
-                                'POST',
-                                'PUT',
-                                'PATCH',
-                                'DELETE',
-                              ],
-                              'authType': authType,
-                              'secretField': secretField,
-                              if (authType == 'basic')
-                                'usernameField': 'login.username',
-                              if (authType == 'header')
-                                'headerName': headerController.text.trim(),
-                            },
-                          },
-                        );
-                        if (dialogContext.mounted) {
-                          Navigator.of(dialogContext).pop();
-                        }
-                      } catch (_) {
-                        setState(() {
-                          errorText =
-                              controller.errorMessage ??
-                              appStrings.couldNotCreateBinding;
-                          saving = false;
-                        });
-                      }
-                    },
-              child: _IntegrationBusyLabel(
-                busy: saving,
-                label: appStrings.addBinding,
-              ),
-            ),
-          ],
-        );
-      },
-    ),
-  );
-  aliasController.dispose();
-  originController.dispose();
-  pathController.dispose();
-  headerController.dispose();
-}
-
 Future<void> _showBitwardenSetupDialog(
   BuildContext context,
   NeoAgentController controller,
 ) async {
   Map<String, dynamic> config;
-  List<Map<String, dynamic>> bindings;
   try {
     config = await controller.getOfficialIntegrationConfig('bitwarden');
-    bindings = await controller.fetchCredentialBindings();
   } catch (error) {
     if (context.mounted) {
       _showControllerError(context, controller, error);
@@ -1418,89 +1157,13 @@ Future<void> _showBitwardenSetupDialog(
               number: 3,
               title: appStrings.credentialBindings,
               children: <Widget>[
-                if (bindings.isEmpty)
-                  _RowSurface(
-                    child: Text(
-                      appStrings.noBindingsYet,
-                      style: TextStyle(color: _textSecondary),
-                    ),
-                  )
-                else
-                  for (final binding in bindings)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: _RowSurface(
-                        child: Row(
-                          children: <Widget>[
-                            Icon(
-                              binding['usageType'] == 'http'
-                                  ? Icons.api_rounded
-                                  : Icons.language_rounded,
-                              size: 20,
-                              color: _textSecondary,
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: <Widget>[
-                                  Text(
-                                    binding['alias']?.toString() ??
-                                        'Credential',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  Text(
-                                    binding['usageType'] == 'http'
-                                        ? appStrings.apiRequest
-                                        : appStrings.browserLogin,
-                                    style: TextStyle(
-                                      color: _textSecondary,
-                                      fontSize: 12.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: appStrings.deleteBinding,
-                              icon: Icon(
-                                Icons.delete_outline_rounded,
-                                color: _danger,
-                              ),
-                              onPressed: busy
-                                  ? null
-                                  : () async {
-                                      await controller.deleteCredentialBinding(
-                                        binding['id'].toString(),
-                                      );
-                                      bindings = await controller
-                                          .fetchCredentialBindings();
-                                      setState(() {});
-                                    },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                const SizedBox(height: 8),
-                OutlinedButton.icon(
-                  onPressed:
-                      !unlocked || config['connectionId'] == null || busy
-                      ? null
-                      : () async {
-                          await _showBitwardenBindingDialog(
-                            dialogContext,
-                            controller,
-                            connectionId: (config['connectionId'] as num)
-                                .toInt(),
-                          );
-                          bindings = await controller.fetchCredentialBindings();
-                          setState(() {});
-                        },
-                  icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(appStrings.addBinding),
+                _CredentialBindingsPanel(
+                  key: ValueKey<bool>(unlocked),
+                  controller: controller,
+                  source: 'bitwarden',
+                  connectionId: unlocked
+                      ? (config['connectionId'] as num?)?.toInt()
+                      : null,
                 ),
               ],
             ),

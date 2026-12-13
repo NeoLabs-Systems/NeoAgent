@@ -24006,6 +24006,162 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Check for updates automatically'**
   String get appUpdateCheckAutomatically;
+
+  /// No description provided for @commandsOnComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Commands on a computer'**
+  String get commandsOnComputer;
+
+  /// No description provided for @androidAppLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Android device login'**
+  String get androidAppLogin;
+
+  /// No description provided for @environmentVariableName.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable name'**
+  String get environmentVariableName;
+
+  /// No description provided for @allowedComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed computer'**
+  String get allowedComputer;
+
+  /// No description provided for @anyComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Any computer'**
+  String get anyComputer;
+
+  /// No description provided for @pairedDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Paired devices'**
+  String get pairedDevices;
+
+  /// No description provided for @separateWithCommas.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate several with commas'**
+  String get separateWithCommas;
+
+  /// No description provided for @onePasswordSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a service account token, or the URL and token of your 1Password Connect server. Give it access only to the vaults the agent may use.'**
+  String get onePasswordSetupHint;
+
+  /// No description provided for @keepassSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload your .kdbx file and enter its master password. NeoAgent keeps an encrypted copy, so upload it again after you change the database.'**
+  String get keepassSetupHint;
+
+  /// No description provided for @hashicorpVaultSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your Vault or OpenBao server, a token whose policy can list and read the secrets the agent may use, and the KV v2 mount.'**
+  String get hashicorpVaultSetupHint;
+
+  /// No description provided for @onePasswordConnectUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect server URL (optional)'**
+  String get onePasswordConnectUrl;
+
+  /// No description provided for @keepassDatabaseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Database file'**
+  String get keepassDatabaseFile;
+
+  /// No description provided for @keepassKeyFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Key file (optional)'**
+  String get keepassKeyFile;
+
+  /// No description provided for @vaultKvMount.
+  ///
+  /// In en, this message translates to:
+  /// **'KV mount'**
+  String get vaultKvMount;
+
+  /// No description provided for @vaultNamespace.
+  ///
+  /// In en, this message translates to:
+  /// **'Namespace (optional)'**
+  String get vaultNamespace;
+
+  /// No description provided for @chooseFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get chooseFile;
+
+  /// No description provided for @secretSavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Enter a new value to replace it.'**
+  String get secretSavedHint;
+
+  /// No description provided for @fileSavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded. Choose a file to replace it.'**
+  String get fileSavedHint;
+
+  /// No description provided for @connectedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected as {account}'**
+  String connectedAs(String account);
+
+  /// No description provided for @searchVaultItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Search items'**
+  String get searchVaultItems;
+
+  /// No description provided for @vaultIsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'This vault has no items yet.'**
+  String get vaultIsEmpty;
+
+  /// No description provided for @useForBrowserHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs in to websites in the agent\'s browser.'**
+  String get useForBrowserHint;
+
+  /// No description provided for @useForApiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds the secret to API requests to one site.'**
+  String get useForApiHint;
+
+  /// No description provided for @useForCommandsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Sets environment variables for commands on a computer.'**
+  String get useForCommandsHint;
+
+  /// No description provided for @useForAndroidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Types the login into apps on the Android device.'**
+  String get useForAndroidHint;
+
+  /// No description provided for @bindingsExplainer.
+  ///
+  /// In en, this message translates to:
+  /// **'The agent sees only these names, never the secret values.'**
+  String get bindingsExplainer;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

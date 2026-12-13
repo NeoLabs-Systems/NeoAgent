@@ -14558,4 +14558,93 @@ class AppL10nNl extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Automatisch op updates controleren';
+
+  @override
+  String get commandsOnComputer => 'Opdrachten op een computer';
+
+  @override
+  String get androidAppLogin => 'Inloggen op Android-apparaat';
+
+  @override
+  String get environmentVariableName => 'Variabelenaam';
+
+  @override
+  String get allowedComputer => 'Toegestane computer';
+
+  @override
+  String get anyComputer => 'Elke computer';
+
+  @override
+  String get pairedDevices => 'Gekoppelde apparaten';
+
+  @override
+  String get separateWithCommas => 'Scheid meerdere met komma\'s';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Plak een serviceaccounttoken, of de URL en het token van je 1Password Connect-server. Geef het alleen toegang tot de kluizen die de agent mag gebruiken.';
+
+  @override
+  String get keepassSetupHint =>
+      'Upload je .kdbx-bestand en voer het hoofdwachtwoord in. NeoAgent bewaart een versleutelde kopie, dus upload het opnieuw nadat je de database hebt gewijzigd.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Voer je Vault- of OpenBao-server in, een token waarvan het beleid de geheimen voor de agent mag opsommen en lezen, en de KV v2-mount.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-server-URL (optioneel)';
+
+  @override
+  String get keepassDatabaseFile => 'Databasebestand';
+
+  @override
+  String get keepassKeyFile => 'Sleutelbestand (optioneel)';
+
+  @override
+  String get vaultKvMount => 'KV-mount';
+
+  @override
+  String get vaultNamespace => 'Namespace (optioneel)';
+
+  @override
+  String get chooseFile => 'Bestand kiezen';
+
+  @override
+  String get secretSavedHint =>
+      'Opgeslagen. Voer een nieuwe waarde in om deze te vervangen.';
+
+  @override
+  String get fileSavedHint => 'Geüpload. Kies een bestand om het te vervangen.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Verbonden als $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Items zoeken';
+
+  @override
+  String get vaultIsEmpty => 'Deze kluis heeft nog geen items.';
+
+  @override
+  String get useForBrowserHint =>
+      'Logt in op websites in de browser van de agent.';
+
+  @override
+  String get useForApiHint =>
+      'Voegt het geheim toe aan API-verzoeken naar één site.';
+
+  @override
+  String get useForCommandsHint =>
+      'Stelt omgevingsvariabelen in voor opdrachten op een computer.';
+
+  @override
+  String get useForAndroidHint =>
+      'Typt de inloggegevens in apps op het Android-apparaat.';
+
+  @override
+  String get bindingsExplainer =>
+      'De agent ziet alleen deze namen, nooit de geheime waarden.';
 }

@@ -14515,4 +14515,93 @@ class AppL10nSv extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Sök efter uppdateringar automatiskt';
+
+  @override
+  String get commandsOnComputer => 'Kommandon på en dator';
+
+  @override
+  String get androidAppLogin => 'Inloggning på Android-enheten';
+
+  @override
+  String get environmentVariableName => 'Variabelnamn';
+
+  @override
+  String get allowedComputer => 'Tillåten dator';
+
+  @override
+  String get anyComputer => 'Valfri dator';
+
+  @override
+  String get pairedDevices => 'Parkopplade enheter';
+
+  @override
+  String get separateWithCommas => 'Separera flera med kommatecken';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Klistra in en tjänstekontotoken, eller URL och token för din 1Password Connect-server. Ge den bara åtkomst till valven som agenten får använda.';
+
+  @override
+  String get keepassSetupHint =>
+      'Ladda upp din .kdbx-fil och ange dess huvudlösenord. NeoAgent sparar en krypterad kopia, så ladda upp den igen när du ändrat databasen.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Ange din Vault- eller OpenBao-server, en token vars policy kan lista och läsa hemligheterna agenten får använda, och KV v2-monteringen.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-serverns URL (valfritt)';
+
+  @override
+  String get keepassDatabaseFile => 'Databasfil';
+
+  @override
+  String get keepassKeyFile => 'Nyckelfil (valfritt)';
+
+  @override
+  String get vaultKvMount => 'KV-montering';
+
+  @override
+  String get vaultNamespace => 'Namnrymd (valfritt)';
+
+  @override
+  String get chooseFile => 'Välj fil';
+
+  @override
+  String get secretSavedHint =>
+      'Sparat. Ange ett nytt värde för att ersätta det.';
+
+  @override
+  String get fileSavedHint => 'Uppladdad. Välj en fil för att ersätta den.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Ansluten som $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Sök objekt';
+
+  @override
+  String get vaultIsEmpty => 'Det här valvet har inga objekt än.';
+
+  @override
+  String get useForBrowserHint =>
+      'Loggar in på webbplatser i agentens webbläsare.';
+
+  @override
+  String get useForApiHint =>
+      'Lägger till hemligheten i API-anrop till en webbplats.';
+
+  @override
+  String get useForCommandsHint =>
+      'Sätter miljövariabler för kommandon på en dator.';
+
+  @override
+  String get useForAndroidHint =>
+      'Skriver in inloggningen i appar på Android-enheten.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agenten ser bara dessa namn, aldrig de hemliga värdena.';
 }

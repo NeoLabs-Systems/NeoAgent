@@ -1,0 +1,18 @@
+{
+  "key": "onepassword",
+  "label": "1Password",
+  "description": "Use items from 1Password vaults while keeping secrets hidden from the AI.",
+  "icon": "password",
+  "requiresRefreshToken": false,
+  "apps": [
+    {
+      "id": "password_manager",
+      "label": "Password manager",
+      "description": "Use selected 1Password items without exposing their secret values to the AI."
+    }
+  ],
+  "connectPrompt": "Paste a 1Password service account token, or the URL and token of your 1Password Connect server. Give it access only to the vaults the agent may use.",
+  "supportsMultipleAccounts": false,
+  "connectionMethod": "user_config",
+  "tools": []
+}

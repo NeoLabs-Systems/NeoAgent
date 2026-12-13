@@ -14462,4 +14462,91 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Check for updates automatically';
+
+  @override
+  String get commandsOnComputer => 'Commands on a computer';
+
+  @override
+  String get androidAppLogin => 'Android device login';
+
+  @override
+  String get environmentVariableName => 'Variable name';
+
+  @override
+  String get allowedComputer => 'Allowed computer';
+
+  @override
+  String get anyComputer => 'Any computer';
+
+  @override
+  String get pairedDevices => 'Paired devices';
+
+  @override
+  String get separateWithCommas => 'Separate several with commas';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Paste a service account token, or the URL and token of your 1Password Connect server. Give it access only to the vaults the agent may use.';
+
+  @override
+  String get keepassSetupHint =>
+      'Upload your .kdbx file and enter its master password. NeoAgent keeps an encrypted copy, so upload it again after you change the database.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Enter your Vault or OpenBao server, a token whose policy can list and read the secrets the agent may use, and the KV v2 mount.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect server URL (optional)';
+
+  @override
+  String get keepassDatabaseFile => 'Database file';
+
+  @override
+  String get keepassKeyFile => 'Key file (optional)';
+
+  @override
+  String get vaultKvMount => 'KV mount';
+
+  @override
+  String get vaultNamespace => 'Namespace (optional)';
+
+  @override
+  String get chooseFile => 'Choose file';
+
+  @override
+  String get secretSavedHint => 'Saved. Enter a new value to replace it.';
+
+  @override
+  String get fileSavedHint => 'Uploaded. Choose a file to replace it.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Connected as $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Search items';
+
+  @override
+  String get vaultIsEmpty => 'This vault has no items yet.';
+
+  @override
+  String get useForBrowserHint =>
+      'Signs in to websites in the agent\'s browser.';
+
+  @override
+  String get useForApiHint => 'Adds the secret to API requests to one site.';
+
+  @override
+  String get useForCommandsHint =>
+      'Sets environment variables for commands on a computer.';
+
+  @override
+  String get useForAndroidHint =>
+      'Types the login into apps on the Android device.';
+
+  @override
+  String get bindingsExplainer =>
+      'The agent sees only these names, never the secret values.';
 }

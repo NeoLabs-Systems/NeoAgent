@@ -115,3 +115,55 @@ func TestRealDatabaseCopyIsAccepted(t *testing.T) {
 		t.Fatalf("production database rejected: %v", err)
 	}
 }
+
+// Migration 15 rebuilds credential_bindings without its usage CHECK and keeps
+// the audit's links to the bindings.
+func TestCredentialBindingsTakeAnyUsage(t *testing.T) {
+	d := open(t)
+	ctx := context.Background()
+	if err := applyBaseline(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	steps := Steps()
+	if err := dbx.Migrate(ctx, d.W, steps[:14]); err != nil {
+		t.Fatal(err)
+	}
+	exec := func(q string) {
+		t.Helper()
+		if _, err := d.W.ExecContext(ctx, q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec(`INSERT INTO users (id, username, password) VALUES (1, 'u', 'x')`)
+	exec(`INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('a', 1, 'main', 'Main', 1)`)
+	exec(`INSERT INTO integration_connections (id, user_id, agent_id, provider_key, app_key, status) VALUES (7, 1, 'a', 'bitwarden', 'x', 'connected')`)
+	exec(`INSERT INTO credential_bindings (id, user_id, agent_id, provider_key, connection_id, alias, usage_type, item_ref_encrypted, field_config_encrypted)
+		VALUES ('b1', 1, 'a', 'bitwarden', 7, 'gh', 'browser', 'r', 'f')`)
+	exec(`INSERT INTO credential_usage_audit (id, user_id, agent_id, binding_id, operation, outcome) VALUES ('u1', 1, 'a', 'b1', 'browser_fill', 'success')`)
+	if _, err := d.W.ExecContext(ctx, `INSERT INTO credential_bindings (id, user_id, agent_id, provider_key, connection_id, alias, usage_type, item_ref_encrypted, field_config_encrypted)
+		VALUES ('b2', 1, 'a', 'bitwarden', 7, 'cli', 'env', 'r', 'f')`); err == nil {
+		t.Fatal("the old table took an env binding")
+	}
+
+	if err := dbx.Migrate(ctx, d.W, steps); err != nil {
+		t.Fatal(err)
+	}
+	exec(`INSERT INTO credential_bindings (id, user_id, agent_id, provider_key, connection_id, alias, usage_type, item_ref_encrypted, field_config_encrypted)
+		VALUES ('b2', 1, 'a', 'bitwarden', 7, 'cli', 'env', 'r', 'f')`)
+	var link, alias string
+	d.W.QueryRowContext(ctx, `SELECT binding_id FROM credential_usage_audit WHERE id = 'u1'`).Scan(&link)
+	d.W.QueryRowContext(ctx, `SELECT alias FROM credential_bindings WHERE id = 'b1'`).Scan(&alias)
+	if link != "b1" || alias != "gh" {
+		t.Fatalf("after migration: audit link %q, binding %q", link, alias)
+	}
+	// The audit still follows the bindings.
+	exec(`DELETE FROM credential_bindings WHERE id = 'b1'`)
+	var n int
+	d.W.QueryRowContext(ctx, `SELECT COUNT(*) FROM credential_usage_audit WHERE id = 'u1' AND binding_id IS NULL`).Scan(&n)
+	if n != 1 {
+		t.Fatal("deleting a binding no longer clears its audit link")
+	}
+	if err := Verify(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+}

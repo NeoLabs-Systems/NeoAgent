@@ -1,35 +1,65 @@
 package credentials
 
 import (
-	"encoding/base64"
-	"encoding/hex"
 	"sort"
 	"strings"
 )
 
-// Item is a vault item as the Bitwarden CLI prints it (`bw get item`): a
-// decoded JSON object. Only login.username, login.password, login.uris and
-// fields are read.
-type Item = map[string]any
-
-func object(v any) map[string]any {
-	m, _ := v.(map[string]any)
-	return m
+// Item is one vault entry as every source presents it. A source converts its
+// own format (Bitwarden JSON, a 1Password item, ...) into this shape; the
+// broker never reads a source's native format.
+type Item struct {
+	ID       string
+	Name     string
+	Username string
+	Password string
+	// HasPassword is set when the entry has a password slot, even an empty one.
+	HasPassword bool
+	// URIs are the addresses saved on the entry, as the source stores them.
+	URIs   []string
+	Fields []Field
+	// Partial is set when a listing gave the entry without its fields; Item
+	// reads them.
+	Partial bool
 }
 
-func list(v any) []any {
-	l, _ := v.([]any)
-	return l
+// Field is a custom field of an item. Type is the source's field kind (for
+// Bitwarden 0 text, 1 hidden, 2 boolean); the broker only passes it on.
+type Field struct {
+	ID, Name, Value string
+	Type            float64
 }
 
-func login(item Item) map[string]any { return object(item["login"]) }
+// Field references a binding stores for the login slots.
+const (
+	UsernameRef = "login.username"
+	PasswordRef = "login.password"
+)
 
-// itemOrigins are the HTTPS origins saved as URIs on the item, sorted.
-func itemOrigins(item Item) []string {
+// Read is the value of login.username, login.password, or a custom field by
+// id or name; "" when there is none.
+func (it Item) Read(reference string) string {
+	ref := jsTrim(reference)
+	switch ref {
+	case UsernameRef:
+		return it.Username
+	case PasswordRef:
+		return it.Password
+	}
+	for _, f := range it.Fields {
+		if f.ID == ref || f.Name == ref {
+			return f.Value
+		}
+	}
+	return ""
+}
+
+// origins are the HTTPS origins saved as URIs on the item, sorted.
+func (it Item) origins() []string {
 	seen := map[string]bool{}
 	origins := []string{}
-	for _, entry := range list(login(item)["uris"]) {
-		o, err := normalizeHTTPSOrigin(object(entry)["uri"])
+	for _, uri := range it.URIs {
+		o, err := normalizeHTTPSOrigin(uri)
 		if err != nil || seen[o] {
 			continue
 		}
@@ -55,13 +85,8 @@ type SafeItem struct {
 	Origins        []string    `json:"origins"`
 	HasPassword    bool        `json:"hasPassword"`
 	Fields         []ItemField `json:"fields"`
-}
-
-func orString(v any, fallback string) string {
-	if !truthy(v) {
-		return fallback
-	}
-	return jsString(v)
+	// Partial: the listing left out the fields; the single-item read has them.
+	Partial bool `json:"partial,omitempty"`
 }
 
 func maskUsername(username string) string {
@@ -77,110 +102,19 @@ func maskUsername(username string) string {
 	return out
 }
 
-func sanitizeItem(item Item) SafeItem {
+func sanitizeItem(it Item) SafeItem {
 	fields := []ItemField{}
-	for _, f := range list(item["fields"]) {
-		field := object(f)
-		out := ItemField{ID: orString(field["id"], ""), Name: orString(field["name"], "")}
-		if truthy(field["type"]) {
-			out.Type = toNumber(field["type"])
-		}
-		if out.ID != "" || out.Name != "" {
-			fields = append(fields, out)
+	for _, f := range it.Fields {
+		if f.ID != "" || f.Name != "" {
+			fields = append(fields, ItemField{ID: f.ID, Name: f.Name, Type: f.Type})
 		}
 	}
-	_, hasPassword := login(item)["password"]
+	name := it.Name
+	if name == "" {
+		name = "Untitled"
+	}
 	return SafeItem{
-		ID:             orString(item["id"], ""),
-		Name:           orString(item["name"], "Untitled"),
-		UsernameMasked: maskUsername(orString(login(item)["username"], "")),
-		Origins:        itemOrigins(item),
-		HasPassword:    login(item) != nil && hasPassword,
-		Fields:         fields,
+		ID: it.ID, Name: name, UsernameMasked: maskUsername(it.Username),
+		Origins: it.origins(), HasPassword: it.HasPassword, Fields: fields, Partial: it.Partial,
 	}
 }
-
-// readItemField reads login.username, login.password or a custom field by id
-// or name.
-func readItemField(item Item, reference string) string {
-	ref := jsTrim(reference)
-	switch ref {
-	case "login.username":
-		return orString(login(item)["username"], "")
-	case "login.password":
-		return orString(login(item)["password"], "")
-	}
-	for _, f := range list(item["fields"]) {
-		field := object(f)
-		if orString(field["id"], "") == ref || orString(field["name"], "") == ref {
-			return orString(field["value"], "")
-		}
-	}
-	return ""
-}
-
-// encodeURIComponent is the JavaScript function.
-func encodeURIComponent(s string) string {
-	const unreserved = "-_.!~*'()"
-	var b strings.Builder
-	for _, c := range []byte(s) {
-		if c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || strings.IndexByte(unreserved, c) >= 0 {
-			b.WriteByte(c)
-		} else {
-			b.WriteString("%" + strings.ToUpper(hex.EncodeToString([]byte{c})))
-		}
-	}
-	return b.String()
-}
-
-// secretVariants are the spellings a secret might come back in, longest first.
-func secretVariants(value string) []string {
-	if value == "" {
-		return nil
-	}
-	raw := []byte(value)
-	candidates := []string{
-		value,
-		encodeURIComponent(value),
-		base64.StdEncoding.EncodeToString(raw),
-		base64.RawURLEncoding.EncodeToString(raw),
-		hex.EncodeToString(raw),
-	}
-	seen := map[string]bool{}
-	var out []string
-	for _, c := range candidates {
-		if c != "" && !seen[c] {
-			seen[c] = true
-			out = append(out, c)
-		}
-	}
-	sort.SliceStable(out, func(i, j int) bool { return utf16Len(out[i]) > utf16Len(out[j]) })
-	return out
-}
-
-// redactResolvedValues replaces every spelling of the resolved secrets.
-func redactResolvedValues(value string, resolved []string) string {
-	for _, r := range resolved {
-		for _, variant := range secretVariants(r) {
-			value = strings.ReplaceAll(value, variant, "[redacted]")
-		}
-	}
-	return value
-}
-
-var blockedResponseHeaders = map[string]bool{
-	"authorization": true, "cookie": true, "set-cookie": true,
-	"proxy-authenticate": true, "proxy-authorization": true, "www-authenticate": true,
-}
-
-func safeResponseHeaders(headers map[string]string, resolved []string) map[string]string {
-	out := map[string]string{}
-	for name, value := range headers {
-		if !blockedResponseHeaders[strings.ToLower(name)] {
-			out[name] = redactResolvedValues(value, resolved)
-		}
-	}
-	return out
-}
-
-func sortStrings(l []string) { sort.Strings(l) }

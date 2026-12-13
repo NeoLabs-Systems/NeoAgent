@@ -374,6 +374,27 @@ func (c *Controller) Type(ctx context.Context, p Params) (TypeResult, error) {
 	return res, nil
 }
 
+// focusedPackage finds the app in mCurrentFocus (or mFocusedApp) of
+// `dumpsys window`, e.g. "mCurrentFocus=Window{1a2b u0 com.app/com.app.Main}".
+var focusedPackage = regexp.MustCompile(`(?m)^\s*(?:mCurrentFocus|mFocusedApp)=.*?\s([A-Za-z][\w.]*)/`)
+
+// ForegroundPackage is the package of the app that has focus, "" when no app
+// window has it (the lock screen, a system dialog).
+func (c *Controller) ForegroundPackage(ctx context.Context) (string, error) {
+	serial, err := c.requireSerial()
+	if err != nil {
+		return "", err
+	}
+	out, err := c.shellRun(ctx, serial, "dumpsys window", 15*time.Second)
+	if err != nil {
+		return "", err
+	}
+	if m := focusedPackage.FindStringSubmatch(out); m != nil {
+		return m[1], nil
+	}
+	return "", nil
+}
+
 var keyMap = map[string]string{
 	"back": "KEYCODE_BACK", "home": "KEYCODE_HOME", "app_switch": "KEYCODE_APP_SWITCH",
 	"enter": "KEYCODE_ENTER", "del": "KEYCODE_DEL", "escape": "KEYCODE_ESCAPE",

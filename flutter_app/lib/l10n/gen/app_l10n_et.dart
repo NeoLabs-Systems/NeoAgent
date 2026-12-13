@@ -14500,4 +14500,91 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Otsi uuendusi automaatselt';
+
+  @override
+  String get commandsOnComputer => 'Käsud arvutis';
+
+  @override
+  String get androidAppLogin => 'Sisselogimine Android-seadmes';
+
+  @override
+  String get environmentVariableName => 'Muutuja nimi';
+
+  @override
+  String get allowedComputer => 'Lubatud arvuti';
+
+  @override
+  String get anyComputer => 'Iga arvuti';
+
+  @override
+  String get pairedDevices => 'Seotud seadmed';
+
+  @override
+  String get separateWithCommas => 'Eralda mitu komadega';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Kleebi teenusekonto tunnus või oma 1Password Connecti serveri URL ja tunnus. Anna sellele juurdepääs ainult hoidlatele, mida agent tohib kasutada.';
+
+  @override
+  String get keepassSetupHint =>
+      'Laadi üles oma .kdbx-fail ja sisesta selle ülemparool. NeoAgent hoiab krüpteeritud koopiat, seega laadi see pärast andmebaasi muutmist uuesti üles.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Sisesta oma Vaulti või OpenBao server, tunnus, mille poliitika lubab agendile lubatud saladusi loetleda ja lugeda, ning KV v2 haakepunkt.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connecti serveri URL (valikuline)';
+
+  @override
+  String get keepassDatabaseFile => 'Andmebaasifail';
+
+  @override
+  String get keepassKeyFile => 'Võtmefail (valikuline)';
+
+  @override
+  String get vaultKvMount => 'KV haakepunkt';
+
+  @override
+  String get vaultNamespace => 'Nimeruum (valikuline)';
+
+  @override
+  String get chooseFile => 'Vali fail';
+
+  @override
+  String get secretSavedHint =>
+      'Salvestatud. Asendamiseks sisesta uus väärtus.';
+
+  @override
+  String get fileSavedHint => 'Üles laaditud. Asendamiseks vali fail.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Ühendatud kui $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Otsi kirjeid';
+
+  @override
+  String get vaultIsEmpty => 'Selles hoidlas pole veel kirjeid.';
+
+  @override
+  String get useForBrowserHint =>
+      'Logib agendi brauseris veebisaitidele sisse.';
+
+  @override
+  String get useForApiHint => 'Lisab saladuse API-päringutele ühele saidile.';
+
+  @override
+  String get useForCommandsHint => 'Määrab arvuti käskudele keskkonnamuutujad.';
+
+  @override
+  String get useForAndroidHint =>
+      'Sisestab sisselogimise Android-seadme rakendustesse.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agent näeb ainult neid nimesid, mitte kunagi salajasi väärtusi.';
 }

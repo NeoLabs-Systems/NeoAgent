@@ -88,6 +88,10 @@ func (c *Catalog) Safe(name string) bool { return c.safe[name] }
 // CategoryFor is the category of a call; "" for built-ins that are read-only
 // or deliberately uncategorized. Unknown names are "external".
 func (c *Catalog) CategoryFor(name string, args map[string]any) string {
+	// A command handed credentials uses them, whatever else it does.
+	if c.builtIn[name] && carriesCredentials(args) {
+		return "credential_use"
+	}
 	switch name {
 	case "http_request":
 		method := strings.ToUpper(strings.TrimSpace(fmt.Sprint(orDefault(args["method"], "GET"))))
@@ -322,3 +326,17 @@ func ManagerLocks(ctx context.Context, db *dbx.DB, userID int64) map[string]any 
 
 // Rules are the owner's allow and deny rules.
 func (p *Policies) Rules() *Rules { return &Rules{DB: p.DB} }
+
+// carriesCredentials reports a call that names credential bindings to hand to
+// the computer (execute_command's credentials).
+func carriesCredentials(args map[string]any) bool {
+	switch v := args["credentials"].(type) {
+	case string:
+		return strings.TrimSpace(v) != ""
+	case []any:
+		return len(v) > 0
+	case []string:
+		return len(v) > 0
+	}
+	return false
+}

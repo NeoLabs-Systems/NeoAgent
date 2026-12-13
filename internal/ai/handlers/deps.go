@@ -259,6 +259,13 @@ type Credentials interface {
 	SubmitProtected(ctx context.Context, run *Run, fillID any) (any, error)
 	CancelProtected(ctx context.Context, run *Run, fillID any) (any, error)
 	HTTPRequest(ctx context.Context, run *Run, args dyn.Map) (any, error)
+	FillAndroid(ctx context.Context, run *Run, args dyn.Map) (any, error)
+	// CommandEnv is the environment env bindings give a command on the
+	// run's computer.
+	CommandEnv(ctx context.Context, run *Run, bindingIDs []string) (map[string]string, error)
+	// Redact scrubs the secrets the run handed to a computer from a result.
+	Redact(runID string, v any) any
+	RedactText(runID, text string) string
 }
 
 // FileRequest addresses a file in a computer's workspace.

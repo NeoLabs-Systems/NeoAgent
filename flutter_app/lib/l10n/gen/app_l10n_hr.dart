@@ -14531,4 +14531,93 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Automatski provjeravaj ažuriranja';
+
+  @override
+  String get commandsOnComputer => 'Naredbe na računalu';
+
+  @override
+  String get androidAppLogin => 'Prijava na Android uređaju';
+
+  @override
+  String get environmentVariableName => 'Naziv varijable';
+
+  @override
+  String get allowedComputer => 'Dopušteno računalo';
+
+  @override
+  String get anyComputer => 'Bilo koje računalo';
+
+  @override
+  String get pairedDevices => 'Upareni uređaji';
+
+  @override
+  String get separateWithCommas => 'Više njih odvojite zarezima';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Zalijepite token servisnog računa ili URL i token svog poslužitelja 1Password Connect. Dajte mu pristup samo trezorima koje agent smije koristiti.';
+
+  @override
+  String get keepassSetupHint =>
+      'Učitajte datoteku .kdbx i unesite njezinu glavnu lozinku. NeoAgent čuva šifriranu kopiju, pa je nakon promjene baze učitajte ponovno.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Unesite poslužitelj Vault ili OpenBao, token čija pravila smiju izlistati i čitati tajne dopuštene agentu te KV v2 montiranje.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL poslužitelja Connect (neobavezno)';
+
+  @override
+  String get keepassDatabaseFile => 'Datoteka baze';
+
+  @override
+  String get keepassKeyFile => 'Datoteka ključa (neobavezno)';
+
+  @override
+  String get vaultKvMount => 'KV montiranje';
+
+  @override
+  String get vaultNamespace => 'Imenski prostor (neobavezno)';
+
+  @override
+  String get chooseFile => 'Odaberi datoteku';
+
+  @override
+  String get secretSavedHint =>
+      'Spremljeno. Unesite novu vrijednost da je zamijenite.';
+
+  @override
+  String get fileSavedHint => 'Učitano. Odaberite datoteku da je zamijenite.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Povezano kao $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Pretraži stavke';
+
+  @override
+  String get vaultIsEmpty => 'Ovaj trezor još nema stavki.';
+
+  @override
+  String get useForBrowserHint =>
+      'Prijavljuje se na web-stranice u agentovom pregledniku.';
+
+  @override
+  String get useForApiHint =>
+      'Dodaje tajnu API zahtjevima prema jednoj stranici.';
+
+  @override
+  String get useForCommandsHint =>
+      'Postavlja varijable okruženja za naredbe na računalu.';
+
+  @override
+  String get useForAndroidHint =>
+      'Upisuje prijavu u aplikacije na Android uređaju.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agent vidi samo ove nazive, nikad tajne vrijednosti.';
 }

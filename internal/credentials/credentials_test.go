@@ -71,10 +71,11 @@ func (m memoryAgents) Resolve(ctx context.Context, userID int64, _ string) (stri
 	return id, err
 }
 
+// fakeVault is a password manager source registered as Bitwarden.
 type fakeVault struct{ items map[string]Item }
 
-func (fakeVault) Sync(context.Context, int64, string) error { return nil }
-func (f fakeVault) ListItems(context.Context, int64, string) ([]Item, error) {
+func (fakeVault) Key() string { return "bitwarden" }
+func (f fakeVault) Items(context.Context, int64, string) ([]Item, error) {
 	// The Node fake lists in insertion order of its object literal.
 	var out []Item
 	for _, k := range []string{"login1", "nopass", "api", "short"} {
@@ -82,11 +83,11 @@ func (f fakeVault) ListItems(context.Context, int64, string) ([]Item, error) {
 	}
 	return out, nil
 }
-func (f fakeVault) GetItem(_ context.Context, _ int64, _ string, ref string) (Item, error) {
+func (f fakeVault) Item(_ context.Context, _ int64, _ string, ref string) (Item, error) {
 	if it, ok := f.items[ref]; ok {
 		return it, nil
 	}
-	return nil, errors.New("Item not found.")
+	return Item{}, errors.New("Item not found.")
 }
 
 type fakeRequester struct{ calls [][]any }
@@ -172,7 +173,7 @@ func newFixture(t *testing.T, items map[string]Item) *fixture {
 	}
 	f := &fixture{db: db, box: box, vault: fakeVault{items: items}, req: &fakeRequester{}, page: "https://github.com/login"}
 	f.br = &fakeBrowser{page: &f.page}
-	f.broker = New(Config{DB: db, Box: box, Agents: memoryAgents{db}, Vault: f.vault, Requester: f.req, Browsers: f.br})
+	f.broker = New(Config{DB: db, Box: box, Agents: memoryAgents{db}, Sources: []Source{f.vault}, Requester: f.req, Browsers: f.br})
 	exec := func(q string, args ...any) {
 		if _, err := db.W.ExecContext(ctx, q, args...); err != nil {
 			t.Fatal(err)
@@ -264,9 +265,9 @@ func (f *fixture) run(t *testing.T, s step) (any, error) {
 		ok, err := b.DeleteBinding(ctx, s.User, "", f.bindingID(s.User, s.Binding))
 		return map[string]any{"deleted": ok}, err
 	case "vaultItems":
-		return b.ListVaultItems(ctx, s.User, "")
+		return b.ListVaultItems(ctx, s.User, "", "bitwarden")
 	case "summary":
-		return b.SummarizeBindings(ctx, s.User, "")
+		return b.SummarizeBindings(ctx, s.User, "", "bitwarden")
 	case "http":
 		in := asMap(s.Input)
 		if s.Binding != "" {

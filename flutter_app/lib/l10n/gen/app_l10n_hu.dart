@@ -14574,4 +14574,91 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Frissítések automatikus keresése';
+
+  @override
+  String get commandsOnComputer => 'Parancsok egy számítógépen';
+
+  @override
+  String get androidAppLogin => 'Bejelentkezés Android-eszközön';
+
+  @override
+  String get environmentVariableName => 'Változó neve';
+
+  @override
+  String get allowedComputer => 'Engedélyezett számítógép';
+
+  @override
+  String get anyComputer => 'Bármely számítógép';
+
+  @override
+  String get pairedDevices => 'Párosított eszközök';
+
+  @override
+  String get separateWithCommas => 'Többet vesszővel válassz el';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Illessz be egy szolgáltatásfiók-tokent, vagy a 1Password Connect-szervered URL-jét és tokenjét. Csak azokhoz a széfekhez adj hozzáférést, amelyeket az ügynök használhat.';
+
+  @override
+  String get keepassSetupHint =>
+      'Töltsd fel a .kdbx fájlt, és add meg a mesterjelszavát. A NeoAgent titkosított másolatot tárol, ezért az adatbázis módosítása után töltsd fel újra.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Add meg a Vault- vagy OpenBao-szervert, egy tokent, amelynek szabályzata listázhatja és olvashatja az ügynöknek engedélyezett titkokat, és a KV v2 csatolási pontot.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-szerver URL (nem kötelező)';
+
+  @override
+  String get keepassDatabaseFile => 'Adatbázisfájl';
+
+  @override
+  String get keepassKeyFile => 'Kulcsfájl (nem kötelező)';
+
+  @override
+  String get vaultKvMount => 'KV csatolási pont';
+
+  @override
+  String get vaultNamespace => 'Névtér (nem kötelező)';
+
+  @override
+  String get chooseFile => 'Fájl kiválasztása';
+
+  @override
+  String get secretSavedHint => 'Mentve. Adj meg új értéket a cseréjéhez.';
+
+  @override
+  String get fileSavedHint => 'Feltöltve. Válassz fájlt a cseréjéhez.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Csatlakozva mint $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Elemek keresése';
+
+  @override
+  String get vaultIsEmpty => 'Ebben a széfben még nincsenek elemek.';
+
+  @override
+  String get useForBrowserHint =>
+      'Bejelentkezik webhelyekre az ügynök böngészőjében.';
+
+  @override
+  String get useForApiHint => 'Hozzáadja a titkot egy webhely API-kéréseihez.';
+
+  @override
+  String get useForCommandsHint =>
+      'Környezeti változókat állít be a számítógépen futó parancsokhoz.';
+
+  @override
+  String get useForAndroidHint =>
+      'Beírja a bejelentkezést az Android-eszköz alkalmazásaiba.';
+
+  @override
+  String get bindingsExplainer =>
+      'Az ügynök csak ezeket a neveket látja, a titkos értékeket soha.';
 }

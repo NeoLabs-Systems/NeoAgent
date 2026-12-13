@@ -36,6 +36,9 @@ func (e *CodedError) Error() string { return e.message }
 // Code is the error's code.
 func (e *CodedError) Code() string { return e.code }
 
+// ErrorCode is the code the credential audit records.
+func (e *CodedError) ErrorCode() string { return e.code }
+
 func coded(code, message string) *CodedError { return &CodedError{code: code, message: message} }
 
 var (

@@ -118,14 +118,17 @@ type handler func(w http.ResponseWriter, r *http.Request, req request)
 
 // authed answers 401 unless the session belongs to an account, then reads the
 // body and resolves the agent the request is about.
-func (a *API) authed(fn handler) http.Handler {
+func (a *API) authed(fn handler) http.Handler { return a.authedLimit(bodyLimit, fn) }
+
+// authedLimit is authed with its own request body limit.
+func (a *API) authedLimit(limit int64, fn handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		userID, ok := a.userID(r)
 		if !ok {
 			httpx.Error(w, http.StatusUnauthorized, "Unauthorized")
 			return
 		}
-		body, err := readBody(r)
+		body, err := readBody(r, limit)
 		if err != nil {
 			httpx.Error(w, http.StatusBadRequest, err.Error())
 			return
@@ -140,11 +143,11 @@ func (a *API) authed(fn handler) http.Handler {
 	})
 }
 
-func readBody(r *http.Request) (map[string]json.RawMessage, error) {
+func readBody(r *http.Request, limit int64) (map[string]json.RawMessage, error) {
 	if !strings.Contains(strings.ToLower(r.Header.Get("Content-Type")), "json") {
 		return map[string]json.RawMessage{}, nil
 	}
-	raw, err := io.ReadAll(http.MaxBytesReader(nil, r.Body, bodyLimit))
+	raw, err := io.ReadAll(http.MaxBytesReader(nil, r.Body, limit))
 	if err != nil {
 		return nil, errors.New("Request body too large")
 	}
@@ -162,7 +165,13 @@ func readBody(r *http.Request) (map[string]json.RawMessage, error) {
 // Scoped serves a provider's own route behind sign-in, with the agent
 // resolved and the JSON body decoded.
 func (a *API) Scoped(fn func(w http.ResponseWriter, r *http.Request, scope Scope, body map[string]any)) http.Handler {
-	return a.authed(func(w http.ResponseWriter, r *http.Request, req request) {
+	return a.ScopedLimit(bodyLimit, fn)
+}
+
+// ScopedLimit is Scoped for a route that takes larger bodies (an uploaded
+// file); limit is in bytes.
+func (a *API) ScopedLimit(limit int64, fn func(w http.ResponseWriter, r *http.Request, scope Scope, body map[string]any)) http.Handler {
+	return a.authedLimit(limit, func(w http.ResponseWriter, r *http.Request, req request) {
 		body := make(map[string]any, len(req.body))
 		for k := range req.body {
 			body[k] = req.value(k)

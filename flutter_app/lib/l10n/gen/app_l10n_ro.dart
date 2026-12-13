@@ -14591,4 +14591,92 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Caută automat actualizări';
+
+  @override
+  String get commandsOnComputer => 'Comenzi pe un computer';
+
+  @override
+  String get androidAppLogin => 'Autentificare pe dispozitivul Android';
+
+  @override
+  String get environmentVariableName => 'Numele variabilei';
+
+  @override
+  String get allowedComputer => 'Computer permis';
+
+  @override
+  String get anyComputer => 'Orice computer';
+
+  @override
+  String get pairedDevices => 'Dispozitive asociate';
+
+  @override
+  String get separateWithCommas => 'Separă mai multe prin virgule';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Lipește un token de cont de serviciu sau URL-ul și tokenul serverului tău 1Password Connect. Dă-i acces doar la seifurile pe care agentul le poate folosi.';
+
+  @override
+  String get keepassSetupHint =>
+      'Încarcă fișierul .kdbx și introdu parola principală. NeoAgent păstrează o copie criptată, așa că încarcă-l din nou după ce modifici baza de date.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Introdu serverul Vault sau OpenBao, un token a cărui politică poate lista și citi secretele permise agentului și montarea KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL server Connect (opțional)';
+
+  @override
+  String get keepassDatabaseFile => 'Fișier bază de date';
+
+  @override
+  String get keepassKeyFile => 'Fișier cheie (opțional)';
+
+  @override
+  String get vaultKvMount => 'Montare KV';
+
+  @override
+  String get vaultNamespace => 'Spațiu de nume (opțional)';
+
+  @override
+  String get chooseFile => 'Alege fișierul';
+
+  @override
+  String get secretSavedHint =>
+      'Salvat. Introdu o valoare nouă pentru a-l înlocui.';
+
+  @override
+  String get fileSavedHint => 'Încărcat. Alege un fișier pentru a-l înlocui.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Conectat ca $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Caută elemente';
+
+  @override
+  String get vaultIsEmpty => 'Acest seif nu are încă elemente.';
+
+  @override
+  String get useForBrowserHint =>
+      'Se conectează la site-uri în browserul agentului.';
+
+  @override
+  String get useForApiHint => 'Adaugă secretul la cererile API către un site.';
+
+  @override
+  String get useForCommandsHint =>
+      'Setează variabile de mediu pentru comenzi pe un computer.';
+
+  @override
+  String get useForAndroidHint =>
+      'Introduce datele de autentificare în aplicațiile de pe dispozitivul Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agentul vede doar aceste nume, niciodată valorile secrete.';
 }

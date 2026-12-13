@@ -107,7 +107,7 @@ Then open **http://localhost:3333** (or your server's address). The first accoun
   </tr>
   <tr>
     <td valign="top"><b>🎓 Learns by example</b><br>Teach Mode turns one demonstration into a reusable skill.</td>
-    <td valign="top"><b>🛡️ Guardrails</b><br>Per-tool permissions, read-only integrations, Bitwarden logins the model never sees.</td>
+    <td valign="top"><b>🛡️ Guardrails</b><br>Per-tool permissions, read-only integrations, password manager logins (Bitwarden, 1Password, KeePass, Vault) the model never sees.</td>
     <td valign="top"><b>👥 Multi-user</b><br>Each account gets its own memory, agents and cloud computer.</td>
   </tr>
 </table>

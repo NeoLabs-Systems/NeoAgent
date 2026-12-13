@@ -16,6 +16,13 @@
        "description": "The shell command to execute",
        "type": "string"
       },
+      "credentials": {
+       "description": "IDs of env credential bindings (listed with the password manager) whose variables this command receives, e.g. to let a CLI read a token.",
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
       "cwd": {
        "description": "Working directory (optional, default $HOME)",
        "type": "string"
@@ -56,6 +63,12 @@
       },
       "command": {
        "type": "string"
+      },
+      "credentials": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
       },
       "cwd": {
        "type": "string"
@@ -543,12 +556,12 @@
    "name": "credential_fill_browser",
    "withDescriptions": {
     "access": "write",
-    "description": "Fill a saved website login or a Bitwarden browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
+    "description": "Fill a saved website login or a password-manager browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
     "name": "credential_fill_browser",
     "parameters": {
      "properties": {
       "binding_id": {
-       "description": "Opaque ID of a saved login or Bitwarden browser binding. Omit it to use the one credential saved for the current page's origin.",
+       "description": "Opaque ID of a saved login or browser credential binding. Omit it to use the one credential saved for the current page's origin.",
        "type": "string"
       },
       "password_selector": {
@@ -678,11 +691,11 @@
     "parameters": {
      "properties": {
       "binding_id": {
-       "description": "Opaque HTTP credential binding ID from the Bitwarden integration summary.",
+       "description": "Opaque HTTP credential binding ID from the password manager's binding list.",
        "type": "string"
       },
       "body": {
-       "description": "Optional request body.",
+       "description": "Request body for POST, PUT or PATCH.",
        "type": "string"
       },
       "headers": {
@@ -751,6 +764,100 @@
       "binding_id",
       "method",
       "url"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "credential_fill_android",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Type the username or the password of an Android credential binding into a field of the app on screen, without revealing it. The binding names the apps it may be typed into; call once per field.",
+    "name": "credential_fill_android",
+    "parameters": {
+     "properties": {
+      "binding_id": {
+       "description": "Opaque Android credential binding ID.",
+       "type": "string"
+      },
+      "className": {
+       "description": "Optional class filter when focusing the field",
+       "type": "string"
+      },
+      "clear": {
+       "description": "Attempt to clear the field before typing",
+       "type": "boolean"
+      },
+      "description": {
+       "description": "content-desc of the field to focus first",
+       "type": "string"
+      },
+      "pressEnter": {
+       "description": "Press Enter after typing",
+       "type": "boolean"
+      },
+      "resourceId": {
+       "description": "resource-id of the field to focus first",
+       "type": "string"
+      },
+      "stage": {
+       "description": "Which value to type.",
+       "enum": [
+        "username",
+        "password"
+       ],
+       "type": "string"
+      },
+      "textSelector": {
+       "description": "Visible text of the field to focus first",
+       "type": "string"
+      }
+     },
+     "required": [
+      "binding_id",
+      "stage"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "credential_fill_android",
+    "parameters": {
+     "properties": {
+      "binding_id": {
+       "type": "string"
+      },
+      "className": {
+       "type": "string"
+      },
+      "clear": {
+       "type": "boolean"
+      },
+      "description": {
+       "type": "string"
+      },
+      "pressEnter": {
+       "type": "boolean"
+      },
+      "resourceId": {
+       "type": "string"
+      },
+      "stage": {
+       "enum": [
+        "username",
+        "password"
+       ],
+       "type": "string"
+      },
+      "textSelector": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "binding_id",
+      "stage"
      ],
      "type": "object"
     }
@@ -19200,6 +19307,7 @@
   "credential_submit_browser",
   "credential_cancel_browser",
   "credential_http_request",
+  "credential_fill_android",
   "desktop_observe",
   "desktop_click",
   "desktop_drag",

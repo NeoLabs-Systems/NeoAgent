@@ -7166,6 +7166,27 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
+  Future<void> saveVaultSettings(
+    String source,
+    Map<String, dynamic> config,
+  ) async {
+    try {
+      errorMessage = null;
+      await _backendClient.saveVaultSettings(
+        backendUrl,
+        source,
+        config: config,
+        agentId: _scopedAgentId,
+      );
+      await refreshSkills();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+      rethrow;
+    } finally {
+      notifyListeners();
+    }
+  }
+
   Future<void> clearOfficialIntegrationConfig(String providerId) async {
     final busyKey = '$providerId:config:clear';
     if (_busyOfficialIntegrationKeys.contains(busyKey)) {
@@ -7228,9 +7249,10 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
 
-  Future<List<Map<String, dynamic>>> fetchBitwardenItems() async {
-    final response = await _backendClient.fetchBitwardenItems(
+  Future<List<Map<String, dynamic>>> fetchVaultItems(String source) async {
+    final response = await _backendClient.fetchVaultItems(
       backendUrl,
+      source: source,
       agentId: _scopedAgentId,
     );
     return _jsonMapList(
@@ -7238,9 +7260,23 @@ class NeoAgentController extends ChangeNotifier {
     ).map((row) => Map<String, dynamic>.from(row)).toList();
   }
 
-  Future<List<Map<String, dynamic>>> fetchCredentialBindings() async {
+  Future<Map<String, dynamic>> fetchVaultItem(String source, String ref) async {
+    final response = await _backendClient.fetchVaultItem(
+      backendUrl,
+      source: source,
+      ref: ref,
+      agentId: _scopedAgentId,
+    );
+    final item = response['item'];
+    return item is Map ? Map<String, dynamic>.from(item) : <String, dynamic>{};
+  }
+
+  Future<List<Map<String, dynamic>>> fetchCredentialBindings(
+    String source,
+  ) async {
     final response = await _backendClient.fetchCredentialBindings(
       backendUrl,
+      source: source,
       agentId: _scopedAgentId,
     );
     return _jsonMapList(
@@ -7248,11 +7284,15 @@ class NeoAgentController extends ChangeNotifier {
     ).map((row) => Map<String, dynamic>.from(row)).toList();
   }
 
-  Future<void> createCredentialBinding(Map<String, dynamic> binding) async {
+  Future<void> createCredentialBinding(
+    String source,
+    Map<String, dynamic> binding,
+  ) async {
     try {
       errorMessage = null;
       await _backendClient.createCredentialBinding(
         backendUrl,
+        source: source,
         binding: binding,
         agentId: _scopedAgentId,
       );

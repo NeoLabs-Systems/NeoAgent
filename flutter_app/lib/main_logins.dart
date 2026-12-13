@@ -41,7 +41,8 @@ Future<List<_SavedLogin>> _fetchSavedLogins(
 }
 
 /// The Logins tab: website logins kept in NeoAgent, and the password
-/// managers (Bitwarden) the agent can fill from.
+/// managers (Bitwarden, 1Password, KeePass, HashiCorp Vault) the agent can
+/// use without seeing their secrets.
 class _LoginsTab extends StatelessWidget {
   const _LoginsTab({
     required this.controller,
@@ -162,7 +163,7 @@ class _LoginsTab extends StatelessWidget {
 
 /// Password managers are reached from the Logins tab, not Integrations.
 bool _isVaultIntegration(OfficialIntegrationItem item) =>
-    item.id == 'bitwarden';
+    _vaultProviderIds.contains(item.id);
 
 class _SavedLoginDialog extends StatefulWidget {
   const _SavedLoginDialog({required this.controller, this.login});

@@ -227,6 +227,44 @@ func Steps() []dbx.Step {
 			ALTER TABLE credential_usage_audit ADD COLUMN saved_login_id TEXT REFERENCES saved_logins(id) ON DELETE SET NULL`)
 			return err
 		},
+		// 15: credential bindings take any usage the broker knows (env,
+		// android, ...), so usage_type loses its CHECK; the broker validates it.
+		// Dropping the old table nulls the audit's binding links, so they are
+		// kept aside and put back.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TEMP TABLE credential_audit_links AS
+				SELECT id, binding_id FROM credential_usage_audit WHERE binding_id IS NOT NULL;
+			CREATE TABLE credential_bindings_next (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL,
+				agent_id TEXT NOT NULL,
+				provider_key TEXT NOT NULL,
+				connection_id INTEGER NOT NULL,
+				alias TEXT NOT NULL,
+				usage_type TEXT NOT NULL,
+				item_ref_encrypted TEXT NOT NULL,
+				field_config_encrypted TEXT NOT NULL,
+				target_config_json TEXT NOT NULL DEFAULT '{}',
+				created_at TEXT DEFAULT (datetime('now')),
+				updated_at TEXT DEFAULT (datetime('now')),
+				FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+				FOREIGN KEY (agent_id) REFERENCES agents(id) ON DELETE CASCADE,
+				FOREIGN KEY (connection_id) REFERENCES integration_connections(id) ON DELETE CASCADE,
+				UNIQUE(user_id, agent_id, alias)
+			);
+			INSERT INTO credential_bindings_next (id, user_id, agent_id, provider_key, connection_id, alias, usage_type,
+				item_ref_encrypted, field_config_encrypted, target_config_json, created_at, updated_at)
+				SELECT id, user_id, agent_id, provider_key, connection_id, alias, usage_type,
+					item_ref_encrypted, field_config_encrypted, target_config_json, created_at, updated_at
+				FROM credential_bindings;
+			DROP TABLE credential_bindings;
+			ALTER TABLE credential_bindings_next RENAME TO credential_bindings;
+			UPDATE credential_usage_audit SET binding_id = (
+				SELECT l.binding_id FROM credential_audit_links l WHERE l.id = credential_usage_audit.id)
+				WHERE id IN (SELECT id FROM credential_audit_links);
+			DROP TABLE credential_audit_links`)
+			return err
+		},
 	)
 }
 

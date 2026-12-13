@@ -1,0 +1,18 @@
+{
+  "key": "hashicorp_vault",
+  "label": "HashiCorp Vault",
+  "description": "Use secrets from a Vault or OpenBao key/value store while keeping them hidden from the AI.",
+  "icon": "password",
+  "requiresRefreshToken": false,
+  "apps": [
+    {
+      "id": "password_manager",
+      "label": "Password manager",
+      "description": "Use selected Vault secrets without exposing their values to the AI."
+    }
+  ],
+  "connectPrompt": "Enter your Vault server URL, a token whose policy can list and read the secrets the agent may use, and the KV v2 mount.",
+  "supportsMultipleAccounts": false,
+  "connectionMethod": "user_config",
+  "tools": []
+}

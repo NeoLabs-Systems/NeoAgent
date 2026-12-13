@@ -14570,4 +14570,91 @@ class AppL10nBg extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Автоматична проверка за актуализации';
+
+  @override
+  String get commandsOnComputer => 'Команди на компютър';
+
+  @override
+  String get androidAppLogin => 'Вход на Android устройството';
+
+  @override
+  String get environmentVariableName => 'Име на променлива';
+
+  @override
+  String get allowedComputer => 'Разрешен компютър';
+
+  @override
+  String get anyComputer => 'Всеки компютър';
+
+  @override
+  String get pairedDevices => 'Сдвоени устройства';
+
+  @override
+  String get separateWithCommas => 'Разделете няколко със запетаи';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Поставете токен на служебен акаунт или URL адреса и токена на вашия сървър 1Password Connect. Дайте му достъп само до трезорите, които агентът може да използва.';
+
+  @override
+  String get keepassSetupHint =>
+      'Качете файла .kdbx и въведете главната му парола. NeoAgent пази шифровано копие, затова го качете отново, след като промените базата.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Въведете своя сървър Vault или OpenBao, токен, чиято политика може да изброява и чете разрешените за агента тайни, и монтирането KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL на Connect сървъра (по избор)';
+
+  @override
+  String get keepassDatabaseFile => 'Файл на базата';
+
+  @override
+  String get keepassKeyFile => 'Файл с ключ (по избор)';
+
+  @override
+  String get vaultKvMount => 'KV монтиране';
+
+  @override
+  String get vaultNamespace => 'Именно пространство (по избор)';
+
+  @override
+  String get chooseFile => 'Избор на файл';
+
+  @override
+  String get secretSavedHint =>
+      'Запазено. Въведете нова стойност, за да го замените.';
+
+  @override
+  String get fileSavedHint => 'Качено. Изберете файл, за да го замените.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Свързан като $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Търсене на елементи';
+
+  @override
+  String get vaultIsEmpty => 'Този трезор още няма елементи.';
+
+  @override
+  String get useForBrowserHint => 'Влиза в уебсайтове в браузъра на агента.';
+
+  @override
+  String get useForApiHint => 'Добавя тайната към API заявки към един сайт.';
+
+  @override
+  String get useForCommandsHint =>
+      'Задава променливи на средата за команди на компютър.';
+
+  @override
+  String get useForAndroidHint =>
+      'Въвежда данните за вход в приложения на Android устройството.';
+
+  @override
+  String get bindingsExplainer =>
+      'Агентът вижда само тези имена, никога тайните стойности.';
 }

@@ -144,7 +144,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		d.Integrations = toolIntegrations{m: s.Integrations, artifacts: s.Artifacts, workspaces: s.Workspaces}
 	}
 	if s.Credentials != nil {
-		d.Credentials = toolCredentials{b: s.Credentials}
+		d.Credentials = toolCredentials{b: s.Credentials, computers: s.Computer}
 	}
 	if s.Artifacts != nil {
 		d.Artifacts = toolArtifacts{s: s.Artifacts}
@@ -768,7 +768,12 @@ func (t toolIntegrations) Execute(ctx context.Context, run *handlers.Run, name s
 }
 
 // toolCredentials is the credential broker.
-type toolCredentials struct{ b *credentials.Broker }
+type toolCredentials struct {
+	b *credentials.Broker
+	// computers resolves the run's device target, so an env binding limited
+	// to some computers is checked against the one the command really runs on.
+	computers *runtime.Manager
+}
 
 // credentialRun is the run a credential use belongs to; browser fills go to
 // the computer the run drives, not the user's default one.
@@ -791,6 +796,27 @@ func (t toolCredentials) CancelProtected(ctx context.Context, run *handlers.Run,
 func (t toolCredentials) HTTPRequest(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
 	return t.b.HTTPRequest(ctx, run.UserID, run.AgentID, args, credentialRun(run))
 }
+
+func (t toolCredentials) FillAndroid(ctx context.Context, run *handlers.Run, args dyn.Map) (any, error) {
+	return t.b.FillAndroid(ctx, run.UserID, run.AgentID, args, credentialRun(run))
+}
+
+func (t toolCredentials) CommandEnv(ctx context.Context, run *handlers.Run, bindingIDs []string) (map[string]string, error) {
+	rc := credentialRun(run)
+	rc.DeviceTarget = ""
+	if t.computers != nil {
+		target, err := t.computers.ResolveTarget(userKey(run.UserID), run.DeviceTarget)
+		if err != nil {
+			return nil, err
+		}
+		rc.DeviceTarget = target.String()
+	}
+	return t.b.CommandEnv(ctx, run.UserID, run.AgentID, bindingIDs, rc)
+}
+
+func (t toolCredentials) Redact(runID string, v any) any { return t.b.Redact(runID, v) }
+
+func (t toolCredentials) RedactText(runID, text string) string { return t.b.RedactText(runID, text) }
 
 // toolArtifacts is the artifact store.
 type toolArtifacts struct{ s *artifacts.Store }

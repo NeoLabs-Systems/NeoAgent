@@ -14619,4 +14619,94 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Automatisch nach Updates suchen';
+
+  @override
+  String get commandsOnComputer => 'Befehle auf einem Computer';
+
+  @override
+  String get androidAppLogin => 'Anmeldung auf dem Android-Gerät';
+
+  @override
+  String get environmentVariableName => 'Variablenname';
+
+  @override
+  String get allowedComputer => 'Erlaubter Computer';
+
+  @override
+  String get anyComputer => 'Jeder Computer';
+
+  @override
+  String get pairedDevices => 'Gekoppelte Geräte';
+
+  @override
+  String get separateWithCommas => 'Mehrere mit Kommas trennen';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Füge ein Service-Account-Token ein oder die URL und das Token deines 1Password-Connect-Servers. Gib ihm nur Zugriff auf die Tresore, die der Agent nutzen darf.';
+
+  @override
+  String get keepassSetupHint =>
+      'Lade deine .kdbx-Datei hoch und gib ihr Master-Passwort ein. NeoAgent speichert eine verschlüsselte Kopie, lade sie also nach Änderungen an der Datenbank erneut hoch.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Gib deinen Vault- oder OpenBao-Server ein, ein Token, dessen Richtlinie die für den Agenten erlaubten Secrets auflisten und lesen darf, und den KV-v2-Mount.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-Server-URL (optional)';
+
+  @override
+  String get keepassDatabaseFile => 'Datenbankdatei';
+
+  @override
+  String get keepassKeyFile => 'Schlüsseldatei (optional)';
+
+  @override
+  String get vaultKvMount => 'KV-Mount';
+
+  @override
+  String get vaultNamespace => 'Namespace (optional)';
+
+  @override
+  String get chooseFile => 'Datei auswählen';
+
+  @override
+  String get secretSavedHint =>
+      'Gespeichert. Gib einen neuen Wert ein, um ihn zu ersetzen.';
+
+  @override
+  String get fileSavedHint =>
+      'Hochgeladen. Wähle eine Datei, um sie zu ersetzen.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Verbunden als $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Einträge suchen';
+
+  @override
+  String get vaultIsEmpty => 'Dieser Tresor hat noch keine Einträge.';
+
+  @override
+  String get useForBrowserHint =>
+      'Meldet sich im Browser des Agenten auf Websites an.';
+
+  @override
+  String get useForApiHint =>
+      'Fügt das Secret zu API-Anfragen an eine Website hinzu.';
+
+  @override
+  String get useForCommandsHint =>
+      'Setzt Umgebungsvariablen für Befehle auf einem Computer.';
+
+  @override
+  String get useForAndroidHint =>
+      'Tippt die Anmeldung in Apps auf dem Android-Gerät.';
+
+  @override
+  String get bindingsExplainer =>
+      'Der Agent sieht nur diese Namen, nie die geheimen Werte.';
 }

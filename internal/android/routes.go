@@ -46,6 +46,8 @@ type Service interface {
 	Tap(ctx context.Context, p Params) (TapResult, error)
 	LongPress(ctx context.Context, p Params) (LongPressResult, error)
 	Type(ctx context.Context, p Params) (TypeResult, error)
+	// ForegroundPackage is the package of the focused app.
+	ForegroundPackage(ctx context.Context) (string, error)
 	Swipe(ctx context.Context, p Params) (SwipeResult, error)
 	PressKey(ctx context.Context, key string) (SuccessResult, error)
 	WaitFor(ctx context.Context, p Params) (WaitResult, error)

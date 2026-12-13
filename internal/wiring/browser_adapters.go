@@ -5,6 +5,7 @@ import (
 	"strconv"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
@@ -55,6 +56,35 @@ func (c credentialBrowser) SubmitProtected(ctx context.Context, fillID string) (
 
 func (c credentialBrowser) CancelProtected(ctx context.Context, fillID string) (map[string]any, error) {
 	return guestMap(c.b.CancelProtectedCredential(ctx, fillID))
+}
+
+// credentialAndroid lets the credential broker type a login into an app on
+// the account's Android device without the model reading it.
+type credentialAndroid struct{ host *android.Host }
+
+func (c credentialAndroid) DeviceForUser(ctx context.Context, userID int64) (credentials.AndroidDevice, error) {
+	svc, err := c.host.AndroidFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	return credentialAndroidDevice{svc}, nil
+}
+
+type credentialAndroidDevice struct{ s android.Service }
+
+func (d credentialAndroidDevice) ForegroundPackage(ctx context.Context) (string, error) {
+	return d.s.ForegroundPackage(ctx)
+}
+
+// TypeSecret types through android_type's own action; its answer never
+// carries the text.
+func (d credentialAndroidDevice) TypeSecret(ctx context.Context, field credentials.AndroidSelector, text string, clear, pressEnter bool) error {
+	_, err := d.s.Type(ctx, android.Params{
+		"text": text, "textSelector": field.Text, "resourceId": field.ResourceID,
+		"description": field.Description, "className": field.ClassName,
+		"clear": clear, "pressEnter": pressEnter,
+	})
+	return err
 }
 
 // videoTranscriber turns a video's audio into text with the account's

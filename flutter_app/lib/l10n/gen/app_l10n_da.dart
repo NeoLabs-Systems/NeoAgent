@@ -14498,4 +14498,92 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Søg automatisk efter opdateringer';
+
+  @override
+  String get commandsOnComputer => 'Kommandoer på en computer';
+
+  @override
+  String get androidAppLogin => 'Login på Android-enheden';
+
+  @override
+  String get environmentVariableName => 'Variabelnavn';
+
+  @override
+  String get allowedComputer => 'Tilladt computer';
+
+  @override
+  String get anyComputer => 'Enhver computer';
+
+  @override
+  String get pairedDevices => 'Parrede enheder';
+
+  @override
+  String get separateWithCommas => 'Adskil flere med kommaer';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Indsæt et servicekontotoken, eller URL og token til din 1Password Connect-server. Giv det kun adgang til de bokse, agenten må bruge.';
+
+  @override
+  String get keepassSetupHint =>
+      'Upload din .kdbx-fil, og indtast dens hovedadgangskode. NeoAgent gemmer en krypteret kopi, så upload den igen, når du har ændret databasen.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Angiv din Vault- eller OpenBao-server, et token hvis politik kan liste og læse de hemmeligheder, agenten må bruge, og KV v2-monteringen.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-serverens URL (valgfri)';
+
+  @override
+  String get keepassDatabaseFile => 'Databasefil';
+
+  @override
+  String get keepassKeyFile => 'Nøglefil (valgfri)';
+
+  @override
+  String get vaultKvMount => 'KV-montering';
+
+  @override
+  String get vaultNamespace => 'Navnerum (valgfrit)';
+
+  @override
+  String get chooseFile => 'Vælg fil';
+
+  @override
+  String get secretSavedHint =>
+      'Gemt. Indtast en ny værdi for at erstatte den.';
+
+  @override
+  String get fileSavedHint => 'Uploadet. Vælg en fil for at erstatte den.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Forbundet som $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Søg i elementer';
+
+  @override
+  String get vaultIsEmpty => 'Denne boks har ingen elementer endnu.';
+
+  @override
+  String get useForBrowserHint => 'Logger ind på websteder i agentens browser.';
+
+  @override
+  String get useForApiHint =>
+      'Tilføjer hemmeligheden til API-kald til ét websted.';
+
+  @override
+  String get useForCommandsHint =>
+      'Sætter miljøvariabler for kommandoer på en computer.';
+
+  @override
+  String get useForAndroidHint =>
+      'Skriver login ind i apps på Android-enheden.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agenten ser kun disse navne, aldrig de hemmelige værdier.';
 }

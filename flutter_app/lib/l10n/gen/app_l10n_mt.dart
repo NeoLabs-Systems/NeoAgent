@@ -14584,4 +14584,93 @@ class AppL10nMt extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Iċċekkja għal aġġornamenti awtomatikament';
+
+  @override
+  String get commandsOnComputer => 'Kmandi fuq kompjuter';
+
+  @override
+  String get androidAppLogin => 'Dħul fuq l-apparat Android';
+
+  @override
+  String get environmentVariableName => 'Isem il-varjabbli';
+
+  @override
+  String get allowedComputer => 'Kompjuter permess';
+
+  @override
+  String get anyComputer => 'Kwalunkwe kompjuter';
+
+  @override
+  String get pairedDevices => 'Apparati mqabbda';
+
+  @override
+  String get separateWithCommas => 'Issepara diversi b\'virgoli';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Waħħal token ta\' kont tas-servizz, jew il-URL u t-token tas-server 1Password Connect tiegħek. Agħtih aċċess biss għall-kaxxi-forti li l-aġent jista\' juża.';
+
+  @override
+  String get keepassSetupHint =>
+      'Tella\' l-fajl .kdbx u daħħal il-password prinċipali tiegħu. NeoAgent iżomm kopja kriptata, allura tellgħu mill-ġdid wara li tibdel id-database.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Daħħal is-server Vault jew OpenBao, token li l-politika tiegħu tista\' telenka u taqra s-sigrieti permessi għall-aġent, u l-mount KV v2.';
+
+  @override
+  String get onePasswordConnectUrl =>
+      'URL tas-server Connect (mhux obbligatorju)';
+
+  @override
+  String get keepassDatabaseFile => 'Fajl tad-database';
+
+  @override
+  String get keepassKeyFile => 'Fajl taċ-ċavetta (mhux obbligatorju)';
+
+  @override
+  String get vaultKvMount => 'Mount KV';
+
+  @override
+  String get vaultNamespace => 'Namespace (mhux obbligatorju)';
+
+  @override
+  String get chooseFile => 'Agħżel fajl';
+
+  @override
+  String get secretSavedHint => 'Salvat. Daħħal valur ġdid biex tissostitwih.';
+
+  @override
+  String get fileSavedHint => 'Imtella\'. Agħżel fajl biex tissostitwih.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Konness bħala $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Fittex oġġetti';
+
+  @override
+  String get vaultIsEmpty =>
+      'Din il-kaxxa-forti għad m\'għandha l-ebda oġġett.';
+
+  @override
+  String get useForBrowserHint => 'Jidħol fis-siti web fil-browser tal-aġent.';
+
+  @override
+  String get useForApiHint =>
+      'Iżid is-sigriet mat-talbiet API lejn sit wieħed.';
+
+  @override
+  String get useForCommandsHint =>
+      'Jissettja varjabbli tal-ambjent għal kmandi fuq kompjuter.';
+
+  @override
+  String get useForAndroidHint =>
+      'Jittajpja d-dħul f\'apps fuq l-apparat Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'L-aġent jara biss dawn l-ismijiet, qatt il-valuri sigrieti.';
 }

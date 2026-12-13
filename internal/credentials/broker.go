@@ -31,13 +31,6 @@ var (
 	headerNamePart   = regexp.MustCompile(`^[A-Za-z0-9-]+$`)
 )
 
-// Vault is the Bitwarden driver (services/credentials/bitwarden_cli.js).
-type Vault interface {
-	Sync(ctx context.Context, userID int64, agentID string) error
-	ListItems(ctx context.Context, userID int64, agentID string) ([]Item, error)
-	GetItem(ctx context.Context, userID int64, agentID, itemRef string) (Item, error)
-}
-
 // Agents resolves the agent a request is about; agentscope.Resolver does.
 type Agents interface {
 	Resolve(ctx context.Context, userID int64, candidate string) (string, error)
@@ -48,13 +41,16 @@ type Config struct {
 	DB     *dbx.DB
 	Box    *secretbox.Box
 	Agents Agents
-	Vault  Vault
+	// Sources are the password managers bindings read from, by Key.
+	Sources []Source
 	// Requester sends the bound HTTP requests. It must refuse private
 	// addresses (services/network/safe_request.js does).
 	Requester Requester
 	// Browsers is set when the runtime is ready; see SetBrowsers.
 	Browsers Browsers
-	Now      func() time.Time
+	// Android is the agent's Android device, for android bindings.
+	Android Android
+	Now     func() time.Time
 }
 
 // Broker holds credential bindings and brokers their use.
@@ -62,12 +58,14 @@ type Broker struct {
 	db        *dbx.DB
 	box       *secretbox.Box
 	agents    Agents
-	vault     Vault
+	sources   map[string]Source
 	requester Requester
 	now       func() time.Time
+	released  released
 
 	mu       sync.Mutex
 	browsers Browsers
+	android  Android
 	fills    map[string]protectedFill
 }
 
@@ -88,9 +86,13 @@ func New(cfg Config) *Broker {
 	if now == nil {
 		now = time.Now
 	}
+	sources := map[string]Source{}
+	for _, s := range cfg.Sources {
+		sources[s.Key()] = s
+	}
 	return &Broker{
-		db: cfg.DB, box: cfg.Box, agents: cfg.Agents, vault: cfg.Vault, requester: cfg.Requester,
-		browsers: cfg.Browsers, now: now, fills: map[string]protectedFill{},
+		db: cfg.DB, box: cfg.Box, agents: cfg.Agents, sources: sources, requester: cfg.Requester,
+		browsers: cfg.Browsers, android: cfg.Android, now: now, fills: map[string]protectedFill{},
 	}
 }
 
@@ -100,6 +102,13 @@ func (b *Broker) SetBrowsers(browsers Browsers) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	b.browsers = browsers
+}
+
+// SetAndroid hands the broker the Android devices, which start after it.
+func (b *Broker) SetAndroid(android Android) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	b.android = android
 }
 
 type scope struct {
@@ -161,47 +170,6 @@ func pathMatchesPrefix(pathname, prefix string) bool {
 	}
 	normalized := strings.TrimSuffix(prefix, "/")
 	return pathname == normalized || strings.HasPrefix(pathname, normalized+"/")
-}
-
-// fieldConfig is the sealed field_config_encrypted column. Browser bindings
-// name the username and password fields, HTTP bindings the secret field.
-type fieldConfig struct {
-	SecretField   string  `json:"secretField,omitempty"`
-	UsernameField *string `json:"usernameField,omitempty"`
-	PasswordField string  `json:"passwordField,omitempty"`
-}
-
-// browserFieldConfig and httpFieldConfig keep Node's key order and its nulls.
-type browserFieldConfig struct {
-	UsernameField string `json:"usernameField"`
-	PasswordField string `json:"passwordField"`
-}
-
-type httpFieldConfig struct {
-	SecretField   string  `json:"secretField"`
-	UsernameField *string `json:"usernameField"`
-}
-
-// targetConfig is the target_config_json column.
-type targetConfig struct {
-	Origins    []string `json:"origins,omitempty"`
-	Origin     string   `json:"origin,omitempty"`
-	PathPrefix string   `json:"pathPrefix,omitempty"`
-	Methods    []string `json:"methods,omitempty"`
-	AuthType   string   `json:"authType,omitempty"`
-	HeaderName string   `json:"headerName,omitempty"`
-}
-
-type browserTarget struct {
-	Origins []string `json:"origins"`
-}
-
-type httpTarget struct {
-	Origin     string   `json:"origin"`
-	PathPrefix string   `json:"pathPrefix"`
-	Methods    []string `json:"methods"`
-	AuthType   string   `json:"authType"`
-	HeaderName *string  `json:"headerName"`
 }
 
 type row struct {
@@ -268,18 +236,6 @@ type Binding struct {
 	UpdatedAt   *string `json:"updatedAt"`
 }
 
-type publicBrowserTarget struct {
-	Origins []string `json:"origins"`
-}
-
-type publicHTTPTarget struct {
-	Origin     *string  `json:"origin,omitempty"`
-	PathPrefix *string  `json:"pathPrefix,omitempty"`
-	Methods    []string `json:"methods"`
-	AuthType   *string  `json:"authType,omitempty"`
-	HeaderName *string  `json:"headerName,omitempty"`
-}
-
 func optional(s string) *string {
 	if s == "" {
 		return nil
@@ -303,16 +259,11 @@ func (b *Broker) public(r *row) (*Binding, error) {
 		ID: d.id, Alias: d.alias, ProviderKey: d.providerKey, UsageType: d.usageType,
 		CreatedAt: nullable(d.createdAt), UpdatedAt: nullable(d.updatedAt),
 	}
-	t := d.targetConfig
-	if d.usageType == "browser" {
-		out.Target = publicBrowserTarget{Origins: orEmpty(t.Origins)}
-		return out, nil
+	if u, ok := usages[d.usageType]; ok {
+		out.Target = u.public(d.targetConfig)
+	} else {
+		out.Target = map[string]any{}
 	}
-	target := publicHTTPTarget{Origin: optional(t.Origin), PathPrefix: optional(t.PathPrefix), Methods: orEmpty(t.Methods), AuthType: optional(t.AuthType)}
-	if t.AuthType == "header" {
-		target.HeaderName = optional(t.HeaderName)
-	}
-	out.Target = target
 	return out, nil
 }
 
@@ -325,12 +276,19 @@ func orEmpty(l []string) []string {
 
 // ListBindings are the agent's bindings, by alias.
 func (b *Broker) ListBindings(ctx context.Context, userID int64, agentID string) ([]Binding, error) {
+	return b.ListSourceBindings(ctx, userID, agentID, "")
+}
+
+// ListSourceBindings are the agent's bindings of one source ("" for all), by
+// alias.
+func (b *Broker) ListSourceBindings(ctx context.Context, userID int64, agentID, sourceKey string) ([]Binding, error) {
 	sc, err := b.scope(ctx, userID, agentID)
 	if err != nil {
 		return nil, err
 	}
 	rows, err := b.db.W.QueryContext(ctx, `SELECT `+bindingColumns+` FROM credential_bindings
-		WHERE user_id = ? AND agent_id = ? ORDER BY lower(alias), created_at`, sc.userID, sc.agentID)
+		WHERE user_id = ? AND agent_id = ? AND (? = '' OR provider_key = ?) ORDER BY lower(alias), created_at`,
+		sc.userID, sc.agentID, sourceKey, sourceKey)
 	if err != nil {
 		return nil, err
 	}
@@ -357,16 +315,17 @@ func (b *Broker) ListBindings(ctx context.Context, userID int64, agentID string)
 	return out, nil
 }
 
-// ListVaultItems syncs the vault and lists its items without their secrets.
-func (b *Broker) ListVaultItems(ctx context.Context, userID int64, agentID string) ([]SafeItem, error) {
+// ListVaultItems lists a source's items without their secrets.
+func (b *Broker) ListVaultItems(ctx context.Context, userID int64, agentID, sourceKey string) ([]SafeItem, error) {
 	sc, err := b.scope(ctx, userID, agentID)
 	if err != nil {
 		return nil, err
 	}
-	if err := b.vault.Sync(ctx, sc.userID, sc.agentID); err != nil {
+	src, err := b.source(sourceKey)
+	if err != nil {
 		return nil, err
 	}
-	items, err := b.vault.ListItems(ctx, sc.userID, sc.agentID)
+	items, err := src.Items(ctx, sc.userID, sc.agentID)
 	if err != nil {
 		return nil, err
 	}
@@ -379,15 +338,39 @@ func (b *Broker) ListVaultItems(ctx context.Context, userID int64, agentID strin
 	return out, nil
 }
 
-// values are a binding about to be stored.
-type values struct {
-	alias, usageType string
-	connectionID     int64
-	itemRef          string
-	fieldConfig      any
-	targetConfig     any
+// VaultItem is one vault item, read fresh and without secrets, for sources
+// whose listing leaves the fields out.
+func (b *Broker) VaultItem(ctx context.Context, userID int64, agentID, sourceKey, ref string) (SafeItem, error) {
+	sc, err := b.scope(ctx, userID, agentID)
+	if err != nil {
+		return SafeItem{}, err
+	}
+	src, err := b.source(sourceKey)
+	if err != nil {
+		return SafeItem{}, err
+	}
+	if strings.TrimSpace(ref) == "" {
+		return SafeItem{}, errors.New("Vault item is required.")
+	}
+	item, err := src.Item(ctx, sc.userID, sc.agentID, ref)
+	if err != nil {
+		return SafeItem{}, err
+	}
+	item.Partial = false
+	return sanitizeItem(item), nil
 }
 
+// values are a binding about to be stored.
+type values struct {
+	alias, usageType, providerKey string
+	connectionID                  int64
+	itemRef                       string
+	fieldConfig                   any
+	targetConfig                  any
+}
+
+// bindingValues checks a binding: the connection names the source, the source
+// has the item, and the usage accepts the item and its target.
 func (b *Broker) bindingValues(ctx context.Context, sc scope, input map[string]any) (*values, error) {
 	alias, err := requireText(input["alias"], "Binding alias")
 	if err != nil {
@@ -395,37 +378,43 @@ func (b *Broker) bindingValues(ctx context.Context, sc scope, input map[string]a
 	}
 	alias = truncate(alias, 120)
 	usageType := trimText(input["usageType"])
-	if usageType != "browser" && usageType != "http" {
-		return nil, errors.New("Binding usageType must be browser or http.")
+	use, ok := usages[usageType]
+	if !ok {
+		return nil, errors.New("Binding usageType must be " + usageList + ".")
 	}
 	connNumber := toNumber(input["connectionId"])
 	if math.IsNaN(connNumber) || math.IsInf(connNumber, 0) || connNumber != math.Trunc(connNumber) || connNumber <= 0 {
-		return nil, errors.New("A connected Bitwarden account is required.")
+		return nil, errors.New("A connected password manager account is required.")
 	}
 	connectionID := int64(connNumber)
-	var found int64
-	err = b.db.W.QueryRowContext(ctx, `SELECT id FROM integration_connections
-		WHERE id = ? AND user_id = ? AND agent_id = ? AND provider_key = 'bitwarden' AND status = 'connected'`,
-		connectionID, sc.userID, sc.agentID).Scan(&found)
+	var providerKey string
+	err = b.db.W.QueryRowContext(ctx, `SELECT provider_key FROM integration_connections
+		WHERE id = ? AND user_id = ? AND agent_id = ? AND status = 'connected'`,
+		connectionID, sc.userID, sc.agentID).Scan(&providerKey)
 	if errors.Is(err, sql.ErrNoRows) {
-		return nil, errors.New("The Bitwarden connection was not found.")
+		return nil, errors.New("The password manager connection was not found.")
 	}
 	if err != nil {
 		return nil, err
 	}
-	itemRef, err := requireText(input["itemId"], "Bitwarden item")
+	src, ok := b.sources[providerKey]
+	if !ok {
+		return nil, errors.New("The password manager connection was not found.")
+	}
+	itemRef, err := requireText(input["itemId"], "Vault item")
 	if err != nil {
 		return nil, err
 	}
-	item, err := b.vault.GetItem(ctx, sc.userID, sc.agentID, itemRef)
+	item, err := src.Item(ctx, sc.userID, sc.agentID, itemRef)
 	if err != nil {
 		return nil, err
 	}
-	out := &values{alias: alias, usageType: usageType, connectionID: connectionID, itemRef: itemRef}
-	if usageType == "browser" {
-		return out, b.browserValues(out, item, input)
+	fields, target, err := use.configure(item, input)
+	if err != nil {
+		return nil, err
 	}
-	return out, httpValues(out, item, input)
+	return &values{alias: alias, usageType: usageType, providerKey: providerKey, connectionID: connectionID,
+		itemRef: itemRef, fieldConfig: fields, targetConfig: target}, nil
 }
 
 func truncate(s string, units int) string {
@@ -435,101 +424,14 @@ func truncate(s string, units int) string {
 	return utf16Slice(s, 0, units)
 }
 
-func (b *Broker) browserValues(out *values, item Item, input map[string]any) error {
-	available := itemOrigins(item)
-	var requested []string
-	if l, ok := input["origins"].([]any); ok {
-		for _, o := range l {
-			n, err := normalizeHTTPSOrigin(o)
-			if err != nil {
-				return err
-			}
-			requested = append(requested, n)
-		}
-	}
-	origins := requested
-	if len(origins) == 0 {
-		origins = available
-	}
-	ok := len(origins) > 0
-	for _, o := range origins {
-		if !contains(available, o) {
-			ok = false
-		}
-	}
-	if !ok {
-		return errors.New("Browser credential origins must be selected from HTTPS URIs saved on the Bitwarden item.")
-	}
-	if readItemField(item, "login.password") == "" {
-		return errors.New("The selected Bitwarden item does not contain a login password.")
-	}
-	out.fieldConfig = browserFieldConfig{UsernameField: "login.username", PasswordField: "login.password"}
-	out.targetConfig = browserTarget{Origins: sortedUnique(origins)}
-	return nil
+func object(v any) map[string]any {
+	m, _ := v.(map[string]any)
+	return m
 }
 
-func httpValues(out *values, item Item, input map[string]any) error {
-	authType := strings.ToLower(trimText(input["authType"]))
-	if !allowedAuthTypes[authType] {
-		return errors.New("HTTP authType must be bearer, basic, or header.")
-	}
-	secretField, err := requireText(input["secretField"], "Secret field")
-	if err != nil {
-		return err
-	}
-	if readItemField(item, secretField) == "" {
-		return errors.New("The selected Bitwarden secret field is empty.")
-	}
-	origin, err := normalizeHTTPSOrigin(input["origin"])
-	if err != nil {
-		return err
-	}
-	pathPrefix, err := normalizePathPrefix(input["pathPrefix"])
-	if err != nil {
-		return err
-	}
-	rawMethods := []any{"GET"}
-	if l, ok := input["methods"].([]any); ok {
-		rawMethods = l
-	}
-	var methods []string
-	for _, m := range rawMethods {
-		method := strings.ToUpper(jsTrimNone(m))
-		if allowedMethods[method] && !contains(methods, method) {
-			methods = append(methods, method)
-		}
-	}
-	if len(methods) == 0 {
-		return errors.New("At least one supported HTTP method is required.")
-	}
-	var headerName *string
-	if authType == "header" {
-		name, err := requireText(input["headerName"], "Header name")
-		if err != nil {
-			return err
-		}
-		headerName = &name
-	}
-	if headerName != nil && !headerNamePart.MatchString(*headerName) {
-		return errors.New("Credential header names may contain only letters, numbers, and hyphens.")
-	}
-	if headerName != nil {
-		switch strings.ToLower(*headerName) {
-		case "authorization", "cookie", "set-cookie":
-			return errors.New("Use bearer or basic authentication for reserved authentication headers.")
-		}
-	}
-	var usernameField *string
-	if authType == "basic" {
-		name, err := requireText(input["usernameField"], "Username field")
-		if err != nil {
-			return err
-		}
-		usernameField = &name
-	}
-	out.fieldConfig = httpFieldConfig{SecretField: secretField, UsernameField: usernameField}
-	out.targetConfig = httpTarget{Origin: origin, PathPrefix: pathPrefix, Methods: methods, AuthType: authType, HeaderName: headerName}
-	return nil
+func list(v any) []any {
+	l, _ := v.([]any)
+	return l
 }
 
 // jsTrimNone is String(value || ”) without the trim.
@@ -594,8 +496,8 @@ func (b *Broker) CreateBinding(ctx context.Context, userID int64, agentID string
 	_, err = b.db.W.ExecContext(ctx, `INSERT INTO credential_bindings (
 		id, user_id, agent_id, provider_key, connection_id, alias, usage_type,
 		item_ref_encrypted, field_config_encrypted, target_config_json
-	) VALUES (?, ?, ?, 'bitwarden', ?, ?, ?, ?, ?, ?)`,
-		id, sc.userID, sc.agentID, v.connectionID, v.alias, v.usageType, item, fields, target)
+	) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		id, sc.userID, sc.agentID, v.providerKey, v.connectionID, v.alias, v.usageType, item, fields, target)
 	if err != nil {
 		return nil, err
 	}
@@ -641,6 +543,9 @@ func (b *Broker) UpdateBinding(ctx context.Context, userID int64, agentID, bindi
 		"headerName":    firstSet(input["headerName"], nilIfEmpty(t.HeaderName)),
 		"secretField":   firstSet(input["secretField"], nilIfEmpty(current.fields.SecretField)),
 		"usernameField": firstSet(input["usernameField"], derefOrNil(current.fields.UsernameField)),
+		"variables":     firstSet(input["variables"], variablesToAny(current.fields.Variables)),
+		"computers":     firstSet(input["computers"], stringsToAny(t.Computers)),
+		"packages":      firstSet(input["packages"], stringsToAny(t.Packages)),
 	}
 	v, err := b.bindingValues(ctx, sc, merged)
 	if err != nil {
@@ -651,10 +556,10 @@ func (b *Broker) UpdateBinding(ctx context.Context, userID int64, agentID, bindi
 		return nil, err
 	}
 	_, err = b.db.W.ExecContext(ctx, `UPDATE credential_bindings
-		SET connection_id = ?, alias = ?, usage_type = ?, item_ref_encrypted = ?,
+		SET provider_key = ?, connection_id = ?, alias = ?, usage_type = ?, item_ref_encrypted = ?,
 		    field_config_encrypted = ?, target_config_json = ?, updated_at = datetime('now')
 		WHERE id = ? AND user_id = ? AND agent_id = ?`,
-		v.connectionID, v.alias, v.usageType, item, fields, target, bindingID, sc.userID, sc.agentID)
+		v.providerKey, v.connectionID, v.alias, v.usageType, item, fields, target, bindingID, sc.userID, sc.agentID)
 	if err != nil {
 		return nil, err
 	}
@@ -668,6 +573,17 @@ func stringsToAny(l []string) any {
 	out := make([]any, len(l))
 	for i, s := range l {
 		out[i] = s
+	}
+	return out
+}
+
+func variablesToAny(m map[string]string) any {
+	if m == nil {
+		return nil
+	}
+	out := make(map[string]any, len(m))
+	for k, v := range m {
+		out[k] = v
 	}
 	return out
 }
@@ -701,34 +617,37 @@ func (b *Broker) DeleteBinding(ctx context.Context, userID int64, agentID, bindi
 	return n > 0, err
 }
 
-// SummarizeBindings is the one-line list the model sees.
-func (b *Broker) SummarizeBindings(ctx context.Context, userID int64, agentID string) (string, error) {
-	bindings, err := b.ListBindings(ctx, userID, agentID)
+// SummarizeBindings is the one-line list the model sees of one source's
+// bindings ("" for all of them).
+func (b *Broker) SummarizeBindings(ctx context.Context, userID int64, agentID, sourceKey string) (string, error) {
+	sc, err := b.scope(ctx, userID, agentID)
+	if err != nil {
+		return "", err
+	}
+	bindings, err := b.ListSourceBindings(ctx, sc.userID, sc.agentID, sourceKey)
 	if err != nil {
 		return "", err
 	}
 	if len(bindings) == 0 {
-		return "No Bitwarden credential bindings are configured.", nil
+		return "No credential bindings are configured.", nil
 	}
-	parts := make([]string, len(bindings))
-	for i, bd := range bindings {
-		var targets string
-		switch t := bd.Target.(type) {
-		case publicBrowserTarget:
-			targets = strings.Join(t.Origins, ", ")
-		case publicHTTPTarget:
-			targets = fmt.Sprintf("%s %s%s", strings.Join(t.Methods, "/"), deref(t.Origin), deref(t.PathPrefix))
+	parts := make([]string, 0, len(bindings))
+	for _, bd := range bindings {
+		r, err := b.bindingRow(ctx, sc, bd.ID)
+		if err != nil {
+			return "", err
 		}
-		parts[i] = fmt.Sprintf("%s: %s (%s; %s)", bd.ID, bd.Alias, bd.UsageType, targets)
+		d, err := b.decode(r)
+		if err != nil || d == nil {
+			return "", err
+		}
+		described := ""
+		if u, ok := usages[bd.UsageType]; ok {
+			described = u.describe(d.targetConfig)
+		}
+		parts = append(parts, fmt.Sprintf("%s: %s (%s; %s)", bd.ID, bd.Alias, bd.UsageType, described))
 	}
 	return strings.Join(parts, "; "), nil
-}
-
-func deref(s *string) string {
-	if s == nil {
-		return "undefined"
-	}
-	return *s
 }
 
 // RunContext says which run a use belongs to and which computer it drives.

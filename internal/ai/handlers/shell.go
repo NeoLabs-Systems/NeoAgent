@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
@@ -46,6 +47,21 @@ func executeCommand(ctx context.Context, c *call) (any, error) {
 		}
 		opts.Env = env
 	}
+	if ids := credentialIDs(c.args["credentials"]); len(ids) > 0 {
+		if c.b.d.Credentials == nil {
+			return errResult("Credential broker is unavailable."), nil
+		}
+		env, err := c.b.d.Credentials.CommandEnv(ctx, c.run, ids)
+		if err != nil {
+			return errResult(err.Error()), nil
+		}
+		if opts.Env == nil {
+			opts.Env = map[string]string{}
+		}
+		for k, v := range env {
+			opts.Env[k] = v
+		}
+	}
 	if c.args["background"] == true {
 		return startProcess(ctx, c, opts)
 	}
@@ -69,4 +85,21 @@ func commandFailure(ctx context.Context, err error) (any, error) {
 		{Key: "timedOut", Value: false},
 		{Key: "killed", Value: false},
 	}, nil
+}
+
+// credentialIDs are the env binding IDs a command names: a list, or one ID.
+func credentialIDs(v any) []string {
+	if id, ok := v.(string); ok {
+		if id = strings.TrimSpace(id); id != "" {
+			return []string{id}
+		}
+		return nil
+	}
+	var out []string
+	for _, id := range stringList(v) {
+		if id = strings.TrimSpace(id); id != "" {
+			out = append(out, id)
+		}
+	}
+	return out
 }

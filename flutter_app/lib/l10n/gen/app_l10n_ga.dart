@@ -14600,4 +14600,94 @@ class AppL10nGa extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Seiceáil le haghaidh nuashonruithe go huathoibríoch';
+
+  @override
+  String get commandsOnComputer => 'Orduithe ar ríomhaire';
+
+  @override
+  String get androidAppLogin => 'Logáil isteach ar an ngléas Android';
+
+  @override
+  String get environmentVariableName => 'Ainm an athróga';
+
+  @override
+  String get allowedComputer => 'Ríomhaire ceadaithe';
+
+  @override
+  String get anyComputer => 'Aon ríomhaire';
+
+  @override
+  String get pairedDevices => 'Gléasanna péireáilte';
+
+  @override
+  String get separateWithCommas => 'Scar roinnt le camóga';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Greamaigh comhartha cuntais seirbhíse, nó URL agus comhartha do fhreastalaí 1Password Connect. Ná tabhair rochtain dó ach ar na cruacha is féidir leis an ngníomhaire a úsáid.';
+
+  @override
+  String get keepassSetupHint =>
+      'Uaslódáil do chomhad .kdbx agus cuir isteach a phríomhfhocal faire. Coinníonn NeoAgent cóip chriptithe, mar sin uaslódáil arís é tar éis duit an bunachar a athrú.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Cuir isteach do fhreastalaí Vault nó OpenBao, comhartha ar féidir lena pholasaí na rúin cheadaithe don ghníomhaire a liostú agus a léamh, agus gléasadh KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL freastalaí Connect (roghnach)';
+
+  @override
+  String get keepassDatabaseFile => 'Comhad bunachair';
+
+  @override
+  String get keepassKeyFile => 'Comhad eochrach (roghnach)';
+
+  @override
+  String get vaultKvMount => 'Gléasadh KV';
+
+  @override
+  String get vaultNamespace => 'Ainmspás (roghnach)';
+
+  @override
+  String get chooseFile => 'Roghnaigh comhad';
+
+  @override
+  String get secretSavedHint =>
+      'Sábháilte. Cuir luach nua isteach chun é a athsholáthar.';
+
+  @override
+  String get fileSavedHint =>
+      'Uaslódáilte. Roghnaigh comhad chun é a athsholáthar.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Ceangailte mar $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Cuardaigh míreanna';
+
+  @override
+  String get vaultIsEmpty => 'Níl aon mhíreanna sa chrua seo fós.';
+
+  @override
+  String get useForBrowserHint =>
+      'Logálann isteach ar shuíomhanna gréasáin i mbrabhsálaí an ghníomhaire.';
+
+  @override
+  String get useForApiHint =>
+      'Cuireann sé an rún le hiarratais API chuig suíomh amháin.';
+
+  @override
+  String get useForCommandsHint =>
+      'Socraíonn sé athróga timpeallachta d\'orduithe ar ríomhaire.';
+
+  @override
+  String get useForAndroidHint =>
+      'Clóscríobhann sé an logáil isteach in aipeanna ar an ngléas Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'Ní fheiceann an gníomhaire ach na hainmneacha seo, riamh na luachanna rúnda.';
 }

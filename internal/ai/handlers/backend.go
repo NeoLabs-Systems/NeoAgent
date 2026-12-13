@@ -3,6 +3,7 @@ package handlers
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -117,10 +118,27 @@ func (b *Backend) Execute(ctx context.Context, s *ai.Session, aiCall ai.Call, st
 		args = dyn.Map{}
 	}
 	result, err := b.execute(ctx, s, run, aiCall.Name, args, stepID, b.fileArgs(s, aiCall.Name))
+	return b.redacted(run, result, err)
+}
+
+// redacted normalizes a result and scrubs it, and an error, of the secrets
+// the run handed to a computer, so a command's output or a UI dump never
+// shows the model a credential it was not meant to see.
+func (b *Backend) redacted(run *Run, result any, err error) (any, error) {
+	creds := b.d.Credentials
 	if err != nil {
+		if creds != nil {
+			if text := creds.RedactText(run.RunID, err.Error()); text != err.Error() {
+				return nil, errors.New(text)
+			}
+		}
 		return nil, err
 	}
-	return normalize(result)
+	out, err := normalize(result)
+	if err != nil || creds == nil {
+		return out, err
+	}
+	return creds.Redact(run.RunID, out), nil
 }
 
 // fileArgs are the arguments of a tool that name a file in the agent's
@@ -152,10 +170,7 @@ func (b *Backend) ExecuteFor(ctx context.Context, run *Run, name string, args dy
 		args = dyn.Map{}
 	}
 	result, err := b.execute(ctx, nil, run, name, args, stepID, b.fileArgs(nil, name))
-	if err != nil {
-		return nil, err
-	}
-	return normalize(result)
+	return b.redacted(run, result, err)
 }
 
 func (b *Backend) runFor(s *ai.Session) *Run {

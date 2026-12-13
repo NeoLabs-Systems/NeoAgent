@@ -337,3 +337,16 @@ func TestHelpersMatchNode(t *testing.T) {
 		t.Fatalf("err = %v", err)
 	}
 }
+
+func TestFocusedPackage(t *testing.T) {
+	out := "WINDOW MANAGER WINDOWS\n  mCurrentFocus=Window{7c1e u0 com.github.android/com.github.android.MainActivity}\n  mFocusedApp=ActivityRecord{1 u0 com.other/.X t9}\n"
+	if m := focusedPackage.FindStringSubmatch(out); m == nil || m[1] != "com.github.android" {
+		t.Fatalf("match = %v", m)
+	}
+	if m := focusedPackage.FindStringSubmatch("  mCurrentFocus=null\n  mFocusedApp=ActivityRecord{1 u0 com.app/.Main t3}\n"); m == nil || m[1] != "com.app" {
+		t.Fatalf("fallback = %v", m)
+	}
+	if m := focusedPackage.FindStringSubmatch("  mCurrentFocus=Window{3 u0 StatusBar}\n"); m != nil {
+		t.Fatalf("status bar matched %v", m)
+	}
+}

@@ -473,6 +473,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	if err != nil {
 		return nil, err
 	}
+	batch1.broker.SetAndroid(credentialAndroid{androidHost})
 	androidAPI, err := android.NewAPI(android.APIConfig{
 		Provider:          androidHost,
 		ValidateIntentURL: androidHost.ValidateIntentURL,

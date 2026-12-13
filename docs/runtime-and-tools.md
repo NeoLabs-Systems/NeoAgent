@@ -186,9 +186,29 @@ Typed answers also work where the approval has buttons or a poll, by word (numbe
 
 ## Credential broker
 
-- **Tools.** `credential_fill_browser`, `credential_submit_browser`, `credential_cancel_browser`, `credential_http_request`.
-- **Source.** Bitwarden items bound to an HTTPS origin and path prefix (`credential_bindings`), or website logins saved in NeoAgent under Tools › Logins (`saved_logins`, sealed, one origin each, browser fill only). Without a `binding_id`, the fill uses the one credential saved for the page.
-- **Secrecy.** The model handles an opaque fill ID or the HTTP response, never the secret; each use is logged in `credential_usage_audit`.
+- **Sources.** Password managers, each a `credentials.Source` beside its integration. A source lists and reads vault entries as one normalized item; a listing may leave fields out (`partial`), and `/items/{ref}` reads them.
+
+| Source | Connects with | Needs on the server |
+|---|---|---|
+| Bitwarden | Email and master password, through its CLI | `bw` |
+| 1Password | Service account token, or a Connect server URL and token | `op` for service accounts; nothing for Connect |
+| KeePass | Uploaded `.kdbx`, master password and/or key file, kept sealed | Nothing |
+| HashiCorp Vault / OpenBao | Server URL, token, KV v2 mount, optional namespace | Nothing |
+
+- **Adding one.** Settings-based managers are `vaultkit` providers: a `Backend` with its setup fields, `Check`, `Items` and `Item`, listed in `wiring/integrations_batch1.go`. vaultkit stores the settings sealed on the connection, never returns secrets to the app, and serves setup, snapshot and source.
+- **Server addresses.** 1Password Connect and Vault URLs must be public HTTPS hosts, reached without following redirects. On a self-hosted instance whose vault runs on the local network, set `NEOAGENT_HTTP_ALLOW_PRIVATE=true`: private and loopback addresses and plain http are then allowed, link-local (cloud metadata) never.
+- **KeePass.** The uploaded database is sealed on the connection (up to 32 MB, saved through `PUT /api/integrations/<source>/settings`). Its key-derivation settings are checked before any key is derived (Argon2 up to 512 MiB and 8192 MiB×iterations, AES-KDF up to 100M rounds), at most two databases open at once, and opened entries stay in memory for five minutes. Website logins saved in NeoAgent under Tools › Logins (`saved_logins`, sealed, one origin each) fill like browser bindings. Without a `binding_id`, the fill uses the one credential saved for the page.
+- **Usages.** A binding (`credential_bindings`) ties one item to one usage, which owns its policy:
+
+| Usage | Tool | Bound to |
+|---|---|---|
+| `browser` | `credential_fill_browser`, then `credential_submit_browser` or `credential_cancel_browser` | HTTPS origins saved on the item |
+| `http` | `credential_http_request` | One origin, path prefix and methods |
+| `env` | `execute_command` with `credentials: [binding ids]` | Named variables; optionally only some computers (`cloud`, `daytona`, `local`, `local:<id>`) |
+| `android` | `credential_fill_android` | App packages; typed only while one is in the foreground |
+
+- **Secrecy.** The model handles opaque IDs and results, never the secret; each use is logged in `credential_usage_audit`. Values handed to a computer (`env`, `android`) are remembered for the run, and every later tool result and error of that run is scrubbed of them in all common encodings.
+- **Routes.** `/api/credentials/bindings`, `/api/credentials/sources/{source}/items[/{ref}]` and `/api/credentials/logins`; each source's setup page also uses `/api/integrations/<source>/items` and `/bindings`.
 
 :::warning No destination-level egress filtering
 - **Any host.** Outbound traffic from the cloud computer is not filtered by destination.

@@ -14632,4 +14632,93 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get appUpdateCheckAutomatically => 'Αυτόματος έλεγχος για ενημερώσεις';
+
+  @override
+  String get commandsOnComputer => 'Εντολές σε υπολογιστή';
+
+  @override
+  String get androidAppLogin => 'Σύνδεση στη συσκευή Android';
+
+  @override
+  String get environmentVariableName => 'Όνομα μεταβλητής';
+
+  @override
+  String get allowedComputer => 'Επιτρεπόμενος υπολογιστής';
+
+  @override
+  String get anyComputer => 'Οποιοσδήποτε υπολογιστής';
+
+  @override
+  String get pairedDevices => 'Συζευγμένες συσκευές';
+
+  @override
+  String get separateWithCommas => 'Διαχωρίστε πολλά με κόμματα';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Επικολλήστε ένα διακριτικό λογαριασμού υπηρεσίας ή τη διεύθυνση URL και το διακριτικό του διακομιστή 1Password Connect. Δώστε του πρόσβαση μόνο στα θησαυροφυλάκια που μπορεί να χρησιμοποιεί ο πράκτορας.';
+
+  @override
+  String get keepassSetupHint =>
+      'Ανεβάστε το αρχείο .kdbx και εισαγάγετε τον κύριο κωδικό του. Το NeoAgent κρατά κρυπτογραφημένο αντίγραφο, οπότε ανεβάστε το ξανά αφού αλλάξετε τη βάση.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Εισαγάγετε τον διακομιστή Vault ή OpenBao, ένα διακριτικό του οποίου η πολιτική μπορεί να απαριθμεί και να διαβάζει τα μυστικά που επιτρέπονται στον πράκτορα, και την προσάρτηση KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL διακομιστή Connect (προαιρετικό)';
+
+  @override
+  String get keepassDatabaseFile => 'Αρχείο βάσης δεδομένων';
+
+  @override
+  String get keepassKeyFile => 'Αρχείο κλειδιού (προαιρετικό)';
+
+  @override
+  String get vaultKvMount => 'Προσάρτηση KV';
+
+  @override
+  String get vaultNamespace => 'Χώρος ονομάτων (προαιρετικό)';
+
+  @override
+  String get chooseFile => 'Επιλογή αρχείου';
+
+  @override
+  String get secretSavedHint =>
+      'Αποθηκεύτηκε. Εισαγάγετε νέα τιμή για αντικατάσταση.';
+
+  @override
+  String get fileSavedHint => 'Ανέβηκε. Επιλέξτε αρχείο για αντικατάσταση.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Συνδέθηκε ως $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Αναζήτηση στοιχείων';
+
+  @override
+  String get vaultIsEmpty => 'Αυτό το θησαυροφυλάκιο δεν έχει ακόμα στοιχεία.';
+
+  @override
+  String get useForBrowserHint =>
+      'Συνδέεται σε ιστότοπους στο πρόγραμμα περιήγησης του πράκτορα.';
+
+  @override
+  String get useForApiHint =>
+      'Προσθέτει το μυστικό σε αιτήματα API προς έναν ιστότοπο.';
+
+  @override
+  String get useForCommandsHint =>
+      'Ορίζει μεταβλητές περιβάλλοντος για εντολές σε υπολογιστή.';
+
+  @override
+  String get useForAndroidHint =>
+      'Πληκτρολογεί τη σύνδεση σε εφαρμογές της συσκευής Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'Ο πράκτορας βλέπει μόνο αυτά τα ονόματα, ποτέ τις μυστικές τιμές.';
 }

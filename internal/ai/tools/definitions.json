@@ -59,6 +59,13 @@
        "type": "string"
       },
       "description": "Sequence of inputs for interactive PTY prompts"
+     },
+     "credentials": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "IDs of env credential bindings (listed with the password manager) whose variables this command receives, e.g. to let a CLI read a token. You never see the values; output that contains them comes back redacted."
      }
     },
     "required": [
@@ -488,13 +495,13 @@
    "policy": {
     "category": "credential_use"
    },
-   "description": "Fill a saved website login or a Bitwarden browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
+   "description": "Fill a saved website login or a password-manager browser binding into the current HTTPS login page without revealing the username or password. This enters protected mode; call credential_submit_browser or credential_cancel_browser next.",
    "parameters": {
     "type": "object",
     "properties": {
      "binding_id": {
       "type": "string",
-      "description": "Opaque ID of a saved login or Bitwarden browser binding. Omit it to use the one credential saved for the current page's origin."
+      "description": "Opaque ID of a saved login or browser credential binding. Omit it to use the one credential saved for the current page's origin."
      },
      "stage": {
       "type": "string",
@@ -597,7 +604,7 @@
     "properties": {
      "binding_id": {
       "type": "string",
-      "description": "Opaque HTTP credential binding ID from the Bitwarden integration summary."
+      "description": "Opaque HTTP credential binding ID from the password manager's binding list."
      },
      "method": {
       "type": "string",
@@ -619,7 +626,7 @@
      },
      "body": {
       "type": "string",
-      "description": "Optional request body."
+      "description": "Request body for POST, PUT or PATCH."
      },
      "timeout_ms": {
       "type": "number",
@@ -630,6 +637,72 @@
      "binding_id",
      "method",
      "url"
+    ]
+   }
+  },
+  {
+   "name": "credential_fill_android",
+   "group": "android",
+   "access": "write",
+   "sideEffect": "device",
+   "stateScope": "android",
+   "latencyClass": "local",
+   "repeatable": true,
+   "capabilities": [
+    "android",
+    "credentials",
+    "login"
+   ],
+   "prerequisites": [
+    "android"
+   ],
+   "policy": {
+    "category": "credential_use"
+   },
+   "description": "Type the username or the password of an Android credential binding into a field of the app on screen, without revealing it. The binding names the apps it may be typed into; call once per field.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "binding_id": {
+      "type": "string",
+      "description": "Opaque Android credential binding ID."
+     },
+     "stage": {
+      "type": "string",
+      "enum": [
+       "username",
+       "password"
+      ],
+      "description": "Which value to type."
+     },
+     "textSelector": {
+      "type": "string",
+      "description": "Visible text of the field to focus first"
+     },
+     "resourceId": {
+      "type": "string",
+      "description": "resource-id of the field to focus first"
+     },
+     "description": {
+      "type": "string",
+      "description": "content-desc of the field to focus first"
+     },
+     "className": {
+      "type": "string",
+      "description": "Optional class filter when focusing the field"
+     },
+     "clear": {
+      "type": "boolean",
+      "description": "Attempt to clear the field before typing"
+     },
+     "pressEnter": {
+      "type": "boolean",
+      "description": "Press Enter after typing"
+     }
+    },
+    "required": [
+     "binding_id",
+     "stage"
     ]
    }
   },

@@ -14548,4 +14548,92 @@ class AppL10nSk extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Automaticky kontrolovať aktualizácie';
+
+  @override
+  String get commandsOnComputer => 'Príkazy na počítači';
+
+  @override
+  String get androidAppLogin => 'Prihlásenie na zariadení Android';
+
+  @override
+  String get environmentVariableName => 'Názov premennej';
+
+  @override
+  String get allowedComputer => 'Povolený počítač';
+
+  @override
+  String get anyComputer => 'Akýkoľvek počítač';
+
+  @override
+  String get pairedDevices => 'Spárované zariadenia';
+
+  @override
+  String get separateWithCommas => 'Viaceré oddeľte čiarkami';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Vložte token servisného účtu alebo URL a token svojho servera 1Password Connect. Dajte mu prístup len k trezorom, ktoré agent smie používať.';
+
+  @override
+  String get keepassSetupHint =>
+      'Nahrajte súbor .kdbx a zadajte jeho hlavné heslo. NeoAgent uchováva šifrovanú kópiu, preto ho po zmene databázy nahrajte znova.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Zadajte server Vault alebo OpenBao, token, ktorého politika umožňuje vypísať a čítať tajomstvá povolené agentovi, a pripojenie KV v2.';
+
+  @override
+  String get onePasswordConnectUrl => 'URL servera Connect (voliteľné)';
+
+  @override
+  String get keepassDatabaseFile => 'Súbor databázy';
+
+  @override
+  String get keepassKeyFile => 'Súbor s kľúčom (voliteľné)';
+
+  @override
+  String get vaultKvMount => 'Pripojenie KV';
+
+  @override
+  String get vaultNamespace => 'Menný priestor (voliteľné)';
+
+  @override
+  String get chooseFile => 'Vybrať súbor';
+
+  @override
+  String get secretSavedHint =>
+      'Uložené. Zadajte novú hodnotu, ak ju chcete nahradiť.';
+
+  @override
+  String get fileSavedHint => 'Nahrané. Vyberte súbor, ak ho chcete nahradiť.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Pripojené ako $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Hľadať položky';
+
+  @override
+  String get vaultIsEmpty => 'Tento trezor zatiaľ nemá žiadne položky.';
+
+  @override
+  String get useForBrowserHint => 'Prihlasuje sa na weby v prehliadači agenta.';
+
+  @override
+  String get useForApiHint =>
+      'Pridáva tajomstvo do API požiadaviek na jeden web.';
+
+  @override
+  String get useForCommandsHint =>
+      'Nastavuje premenné prostredia pre príkazy na počítači.';
+
+  @override
+  String get useForAndroidHint =>
+      'Zadáva prihlasovacie údaje do aplikácií v zariadení Android.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agent vidí len tieto názvy, nikdy tajné hodnoty.';
 }

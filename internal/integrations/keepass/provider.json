@@ -1,0 +1,18 @@
+{
+  "key": "keepass",
+  "label": "KeePass",
+  "description": "Use entries from a KeePass or KeePassXC database while keeping secrets hidden from the AI.",
+  "icon": "password",
+  "requiresRefreshToken": false,
+  "apps": [
+    {
+      "id": "password_manager",
+      "label": "Password manager",
+      "description": "Use selected KeePass entries without exposing their secret values to the AI."
+    }
+  ],
+  "connectPrompt": "Upload your .kdbx database and enter its master password. NeoAgent keeps an encrypted copy; upload the file again after you change it.",
+  "supportsMultipleAccounts": false,
+  "connectionMethod": "user_config",
+  "tools": []
+}

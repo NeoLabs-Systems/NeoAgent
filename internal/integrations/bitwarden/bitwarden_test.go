@@ -13,7 +13,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/integrationstest"
 )
@@ -141,18 +140,6 @@ func TestCLIIdleSessionsLock(t *testing.T) {
 	}
 }
 
-type fakeBroker struct{}
-
-func (fakeBroker) ListVaultItems(context.Context, int64, string) ([]credentials.SafeItem, error) {
-	return nil, nil
-}
-func (fakeBroker) ListBindings(context.Context, int64, string) ([]credentials.Binding, error) {
-	return nil, nil
-}
-func (fakeBroker) DeleteBinding(context.Context, int64, string, string) (bool, error) {
-	return false, nil
-}
-
 func TestSetupUnlockAndRoutes(t *testing.T) {
 	bw := &fakeBW{status: `{"status":"unauthenticated"}`}
 	var p *Provider
@@ -163,18 +150,12 @@ func TestSetupUnlockAndRoutes(t *testing.T) {
 	}, integrations.Hooks{})
 	api = integrations.New(integrations.Config{Manager: s.Mgr, UserID: func(r *http.Request) (int64, bool) { return 1, r.Header.Get("X-Test-User") == "1" }})
 	mux := http.NewServeMux()
-	Routes(mux, api, p, fakeBroker{})
+	Routes(mux, api, p)
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 	if code, body := call(t, srv, "POST", "/api/integrations/bitwarden/unlock", `{"masterPassword":"pw"}`); code != 400 ||
 		body != `{"error":"Save the Bitwarden account email before signing in.","code":null}` {
 		t.Fatalf("unlock route: %d %s", code, body)
-	}
-	if code, body := call(t, srv, "GET", "/api/integrations/bitwarden/items", ""); code != 200 || body != `{"items":[]}` {
-		t.Fatalf("items: %d %s", code, body)
-	}
-	if code, body := call(t, srv, "DELETE", "/api/integrations/bitwarden/bindings/b1", ""); code != 200 || body != `{"deleted":false}` {
-		t.Fatalf("delete binding: %d %s", code, body)
 	}
 	if code, body := call(t, srv, "POST", "/api/integrations/bitwarden/lock", ""); code != 200 || body != `{"locked":true}` {
 		t.Fatalf("lock: %d %s", code, body)
@@ -250,12 +231,4 @@ func call(t *testing.T, srv *httptest.Server, method, path, body string) (int, s
 	defer resp.Body.Close()
 	raw, _ := io.ReadAll(resp.Body)
 	return resp.StatusCode, string(raw)
-}
-
-func (fakeBroker) CreateBinding(context.Context, int64, string, map[string]any) (*credentials.Binding, error) {
-	return nil, nil
-}
-
-func (fakeBroker) UpdateBinding(context.Context, int64, string, string, map[string]any) (*credentials.Binding, error) {
-	return nil, nil
 }

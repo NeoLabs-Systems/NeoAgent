@@ -18,6 +18,7 @@ var browserHandlers = map[string]handler{
 	"credential_submit_browser": credentialSubmit,
 	"credential_cancel_browser": credentialCancel,
 	"credential_http_request":   credentialHTTP,
+	"credential_fill_android":   credentialAndroid,
 }
 
 // browser resolves the run's browser provider.
@@ -188,6 +189,13 @@ func credentialCancel(ctx context.Context, c *call) (any, error) {
 		return errResult("Credential broker is unavailable."), nil
 	}
 	return c.b.d.Credentials.CancelProtected(ctx, c.run, c.args["protected_fill_id"])
+}
+
+func credentialAndroid(ctx context.Context, c *call) (any, error) {
+	if c.b.d.Credentials == nil {
+		return errResult("Credential broker is unavailable."), nil
+	}
+	return c.b.d.Credentials.FillAndroid(ctx, c.run, c.args)
 }
 
 func credentialHTTP(ctx context.Context, c *call) (any, error) {

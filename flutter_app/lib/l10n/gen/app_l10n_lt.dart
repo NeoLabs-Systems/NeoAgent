@@ -14566,4 +14566,93 @@ class AppL10nLt extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Automatiškai tikrinti atnaujinimus';
+
+  @override
+  String get commandsOnComputer => 'Komandos kompiuteryje';
+
+  @override
+  String get androidAppLogin => 'Prisijungimas Android įrenginyje';
+
+  @override
+  String get environmentVariableName => 'Kintamojo pavadinimas';
+
+  @override
+  String get allowedComputer => 'Leidžiamas kompiuteris';
+
+  @override
+  String get anyComputer => 'Bet kuris kompiuteris';
+
+  @override
+  String get pairedDevices => 'Susieti įrenginiai';
+
+  @override
+  String get separateWithCommas => 'Kelis atskirkite kableliais';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Įklijuokite paslaugos paskyros žetoną arba savo 1Password Connect serverio URL ir žetoną. Suteikite prieigą tik prie saugyklų, kurias agentas gali naudoti.';
+
+  @override
+  String get keepassSetupHint =>
+      'Įkelkite .kdbx failą ir įveskite jo pagrindinį slaptažodį. NeoAgent saugo šifruotą kopiją, todėl pakeitę duomenų bazę įkelkite ją iš naujo.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Įveskite Vault arba OpenBao serverį, žetoną, kurio politika leidžia išvardyti ir skaityti agentui leidžiamas paslaptis, ir KV v2 prijungimo tašką.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect serverio URL (neprivaloma)';
+
+  @override
+  String get keepassDatabaseFile => 'Duomenų bazės failas';
+
+  @override
+  String get keepassKeyFile => 'Rakto failas (neprivaloma)';
+
+  @override
+  String get vaultKvMount => 'KV prijungimo taškas';
+
+  @override
+  String get vaultNamespace => 'Vardų sritis (neprivaloma)';
+
+  @override
+  String get chooseFile => 'Pasirinkti failą';
+
+  @override
+  String get secretSavedHint =>
+      'Išsaugota. Įveskite naują reikšmę, kad ją pakeistumėte.';
+
+  @override
+  String get fileSavedHint => 'Įkelta. Pasirinkite failą, kad jį pakeistumėte.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Prisijungta kaip $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Ieškoti įrašų';
+
+  @override
+  String get vaultIsEmpty => 'Šioje saugykloje dar nėra įrašų.';
+
+  @override
+  String get useForBrowserHint =>
+      'Prisijungia prie svetainių agento naršyklėje.';
+
+  @override
+  String get useForApiHint =>
+      'Prideda paslaptį prie API užklausų vienai svetainei.';
+
+  @override
+  String get useForCommandsHint =>
+      'Nustato aplinkos kintamuosius komandoms kompiuteryje.';
+
+  @override
+  String get useForAndroidHint =>
+      'Įveda prisijungimo duomenis Android įrenginio programėlėse.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agentas mato tik šiuos pavadinimus, niekada slaptų reikšmių.';
 }

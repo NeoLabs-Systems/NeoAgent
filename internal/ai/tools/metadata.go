@@ -179,7 +179,7 @@ func CallAccess(meta Meta, args map[string]any) string {
 		return "write"
 	case "dynamic_shell":
 		command, _ := args["command"].(string)
-		if IsClearlyReadOnlyShellCommand(command, false) {
+		if args["credentials"] == nil && IsClearlyReadOnlyShellCommand(command, false) {
 			return "read"
 		}
 		return "write"

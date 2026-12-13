@@ -2241,6 +2241,21 @@ class BackendClient {
     );
   }
 
+  /// Saves a password manager's settings through its own route, which takes
+  /// uploaded files (a KeePass database) larger than the config route allows.
+  Future<Map<String, dynamic>> saveVaultSettings(
+    String baseUrl,
+    String source, {
+    required Map<String, dynamic> config,
+    String? agentId,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/integrations/${Uri.encodeComponent(source)}/settings',
+      _withAgentId(<String, dynamic>{'config': config}, agentId),
+    );
+  }
+
   Future<Map<String, dynamic>> clearOfficialIntegrationConfig(
     String baseUrl,
     String providerId, {
@@ -2290,34 +2305,61 @@ class BackendClient {
     );
   }
 
-  Future<Map<String, dynamic>> fetchBitwardenItems(
+  /// A password manager's items, without secrets; [source] is its
+  /// integration key (bitwarden, onepassword, keepass, hashicorp_vault).
+  Future<Map<String, dynamic>> fetchVaultItems(
     String baseUrl, {
+    required String source,
     String? agentId,
   }) {
     return getMap(
       baseUrl,
-      _withAgentQuery('/api/integrations/bitwarden/items', agentId),
+      _withAgentQuery(
+        '/api/integrations/${Uri.encodeComponent(source)}/items',
+        agentId,
+      ),
+    );
+  }
+
+  /// One vault item with its field names, for items the list left partial.
+  Future<Map<String, dynamic>> fetchVaultItem(
+    String baseUrl, {
+    required String source,
+    required String ref,
+    String? agentId,
+  }) {
+    return getMap(
+      baseUrl,
+      _withAgentQuery(
+        '/api/credentials/sources/${Uri.encodeComponent(source)}/items/${Uri.encodeComponent(ref)}',
+        agentId,
+      ),
     );
   }
 
   Future<Map<String, dynamic>> fetchCredentialBindings(
     String baseUrl, {
+    required String source,
     String? agentId,
   }) {
     return getMap(
       baseUrl,
-      _withAgentQuery('/api/integrations/bitwarden/bindings', agentId),
+      _withAgentQuery(
+        '/api/integrations/${Uri.encodeComponent(source)}/bindings',
+        agentId,
+      ),
     );
   }
 
   Future<Map<String, dynamic>> createCredentialBinding(
     String baseUrl, {
+    required String source,
     required Map<String, dynamic> binding,
     String? agentId,
   }) {
     return postMap(
       baseUrl,
-      '/api/integrations/bitwarden/bindings',
+      '/api/integrations/${Uri.encodeComponent(source)}/bindings',
       _withAgentId(binding, agentId),
     );
   }
@@ -2331,7 +2373,7 @@ class BackendClient {
       _resolveUri(
         baseUrl,
         _withAgentQuery(
-          '/api/integrations/bitwarden/bindings/${Uri.encodeComponent(bindingId)}',
+          '/api/credentials/bindings/${Uri.encodeComponent(bindingId)}',
           agentId,
         ),
       ),

@@ -186,6 +186,7 @@ part 'main_runs.dart';
 part 'main_run_tree.dart';
 part 'main_remote_agents.dart';
 part 'main_logins.dart';
+part 'main_vaults.dart';
 part 'main_rooms.dart';
 part 'main_account_settings.dart';
 part 'main_data_sharing.dart';

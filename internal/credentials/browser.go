@@ -89,7 +89,7 @@ func (b *Broker) browserLogin(ctx context.Context, sc scope, id string) (*browse
 			secrets: func(ctx context.Context) (string, string, error) {
 				type pair struct{ username, password string }
 				p, err := useItem(b, ctx, sc, bd, func(item Item) (pair, error) {
-					return pair{readItemField(item, derefString(bd.fields.UsernameField)), readItemField(item, bd.fields.PasswordField)}, nil
+					return pair{item.Read(derefString(bd.fields.UsernameField)), item.Read(bd.fields.PasswordField)}, nil
 				})
 				return p.username, p.password, err
 			},
@@ -115,7 +115,7 @@ func (b *Broker) loginForPage(ctx context.Context, sc scope, id, pageOrigin stri
 		return nil, err
 	}
 	for _, bd := range bindings {
-		if t, ok := bd.Target.(publicBrowserTarget); ok && contains(t.Origins, pageOrigin) {
+		if t, ok := bd.Target.(browserTarget); ok && contains(t.Origins, pageOrigin) {
 			matches = append(matches, bd.ID+" ("+bd.Alias+")")
 		}
 	}

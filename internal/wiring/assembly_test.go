@@ -159,7 +159,7 @@ var restState = []string{
 	"ai.SystemPrompts.Now", "ai/handlers.HTTPRequester.LookupHost", "ai/handlers.HTTPRequester.Transport",
 	"ai/models.Failures.Now", "artifacts.Config.UserID", "behavior.Config.UserID", "behavior.Pipeline.Now",
 	"cloudsec.Checker.Lookup", "integrations/bitwarden.CLI.Now", "integrations/bitwarden.CLI.Run",
-	"integrations/companion.Server.Now", "messaging.ManagerConfig.UserID", "providersignin.Config.UserID",
+	"integrations/companion.Server.Now", "integrations/onepassword.Backend.Run", "messaging.ManagerConfig.UserID", "providersignin.Config.UserID",
 	"runledger.Ledger.Now", "setupapi.Config.UserID", "tasks.Config.Clock", "tasks.Config.UserID",
 	"taskwebhooks.Config.UserID", "timeline.Service.Now", "voice.Defaults.Getenv",
 	"wearable.FirmwareResolver.Now", "webshares.Config.UserID",

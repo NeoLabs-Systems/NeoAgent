@@ -10,12 +10,17 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
+	"github.com/NeoLabs-Systems/neoagent/internal/credentials/credentialsapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/bitwarden"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/email"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/hashicorpvault"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/keepass"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/news"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/nextcloud"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/onepassword"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/trello"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/vaultkit"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/weather"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -23,11 +28,14 @@ import (
 )
 
 // integrationsBatch1 holds the integrations that connect without OAuth
-// (Email & Calendar, Nextcloud, Trello, Bitwarden, World News, Weather) and
-// the credential broker the Bitwarden vault backs.
+// (Email & Calendar, Nextcloud, Trello, the password managers, World News,
+// Weather) and the credential broker. Each password manager is a broker
+// source: Bitwarden signs in through its CLI, the others are vaultkit
+// providers; adding one means listing it in vaults.
 type integrationsBatch1 struct {
 	cli       *bitwarden.CLI
 	bitwarden *bitwarden.Provider
+	vaults    []*vaultkit.Provider
 	broker    *credentials.Broker
 }
 
@@ -36,10 +44,23 @@ type integrationsBatch1 struct {
 func addIntegrationsBatch1(providers *[]integrations.Provider, svc *integrations.Services, db *dbx.DB, box *secretbox.Box, dataDir string) *integrationsBatch1 {
 	b := &integrationsBatch1{cli: &bitwarden.CLI{DataDir: dataDir, Sealer: box}}
 	b.cli.Start()
-	b.broker = credentials.New(credentials.Config{DB: db, Box: box, Agents: agentscope.Resolver{DB: db}, Vault: b.cli, Requester: safeRequester{client: ssrf.NewClient(ssrf.Options{})}})
+	b.vaults = []*vaultkit.Provider{onepassword.New(svc), keepass.New(svc), hashicorpvault.New(svc)}
+	sources := []credentials.Source{bitwarden.Source{CLI: b.cli}}
+	for _, v := range b.vaults {
+		sources = append(sources, v)
+	}
+	b.broker = credentials.New(credentials.Config{
+		DB: db, Box: box, Agents: agentscope.Resolver{DB: db},
+		Sources:   sources,
+		Requester: safeRequester{client: ssrf.NewClient(ssrf.Options{})},
+	})
 	b.bitwarden = bitwarden.New(svc, b.cli, b.broker)
+	*providers = append(*providers, b.bitwarden)
+	for _, v := range b.vaults {
+		v.Bindings = b.broker
+		*providers = append(*providers, v)
+	}
 	*providers = append(*providers,
-		b.bitwarden,
 		email.New(svc),
 		news.New(svc),
 		nextcloud.New(svc),
@@ -49,16 +70,18 @@ func addIntegrationsBatch1(providers *[]integrations.Provider, svc *integrations
 	return b
 }
 
-// routes mounts the Bitwarden vault and saved-login routes next to the
-// integrations routes.
+// routes mounts the Bitwarden session routes, the password managers' settings
+// upload, and the credential broker's routes (bindings, vault items, saved
+// logins) next to the integrations routes.
 type batch1Routes struct {
 	api *integrations.API
 	b   *integrationsBatch1
 }
 
 func (r batch1Routes) Routes(mux *http.ServeMux) {
-	bitwarden.Routes(mux, r.api, r.b.bitwarden, r.b.broker)
-	savedLoginRoutes(mux, r.api, r.b.broker)
+	bitwarden.Routes(mux, r.api, r.b.bitwarden)
+	vaultkit.Routes(mux, r.api, r.b.vaults...)
+	credentialsapi.Routes(mux, r.api, r.b.broker)
 }
 
 // safeRequester sends the broker's bound requests through the SSRF-safe

@@ -14526,4 +14526,92 @@ class AppL10nFi extends AppL10n {
   @override
   String get appUpdateCheckAutomatically =>
       'Tarkista päivitykset automaattisesti';
+
+  @override
+  String get commandsOnComputer => 'Komennot tietokoneella';
+
+  @override
+  String get androidAppLogin => 'Kirjautuminen Android-laitteella';
+
+  @override
+  String get environmentVariableName => 'Muuttujan nimi';
+
+  @override
+  String get allowedComputer => 'Sallittu tietokone';
+
+  @override
+  String get anyComputer => 'Mikä tahansa tietokone';
+
+  @override
+  String get pairedDevices => 'Pariliitetyt laitteet';
+
+  @override
+  String get separateWithCommas => 'Erota useat pilkuilla';
+
+  @override
+  String get onePasswordSetupHint =>
+      'Liitä palvelutilin tunnus tai 1Password Connect -palvelimesi URL-osoite ja tunnus. Anna sille pääsy vain holveihin, joita agentti saa käyttää.';
+
+  @override
+  String get keepassSetupHint =>
+      'Lataa .kdbx-tiedostosi ja anna sen pääsalasana. NeoAgent säilyttää salatun kopion, joten lataa se uudelleen, kun muutat tietokantaa.';
+
+  @override
+  String get hashicorpVaultSetupHint =>
+      'Anna Vault- tai OpenBao-palvelimesi, tunnus, jonka käytäntö sallii agentille sallittujen salaisuuksien listaamisen ja lukemisen, sekä KV v2 -liitos.';
+
+  @override
+  String get onePasswordConnectUrl => 'Connect-palvelimen URL (valinnainen)';
+
+  @override
+  String get keepassDatabaseFile => 'Tietokantatiedosto';
+
+  @override
+  String get keepassKeyFile => 'Avaintiedosto (valinnainen)';
+
+  @override
+  String get vaultKvMount => 'KV-liitos';
+
+  @override
+  String get vaultNamespace => 'Nimiavaruus (valinnainen)';
+
+  @override
+  String get chooseFile => 'Valitse tiedosto';
+
+  @override
+  String get secretSavedHint => 'Tallennettu. Anna uusi arvo korvataksesi sen.';
+
+  @override
+  String get fileSavedHint => 'Ladattu. Valitse tiedosto korvataksesi sen.';
+
+  @override
+  String connectedAs(String account) {
+    return 'Yhdistetty tilillä $account';
+  }
+
+  @override
+  String get searchVaultItems => 'Hae kohteita';
+
+  @override
+  String get vaultIsEmpty => 'Tässä holvissa ei ole vielä kohteita.';
+
+  @override
+  String get useForBrowserHint =>
+      'Kirjautuu verkkosivustoille agentin selaimessa.';
+
+  @override
+  String get useForApiHint =>
+      'Lisää salaisuuden API-pyyntöihin yhdelle sivustolle.';
+
+  @override
+  String get useForCommandsHint =>
+      'Asettaa ympäristömuuttujat komennoille tietokoneella.';
+
+  @override
+  String get useForAndroidHint =>
+      'Kirjoittaa kirjautumistiedot Android-laitteen sovelluksiin.';
+
+  @override
+  String get bindingsExplainer =>
+      'Agentti näkee vain nämä nimet, ei koskaan salaisia arvoja.';
 }
