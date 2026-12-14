@@ -62,8 +62,13 @@ func TestBackgroundProcessRunsReadsAndTakesInput(t *testing.T) {
 
 func TestBackgroundProcessReportsItsExit(t *testing.T) {
 	ps := newTestProcesses(t)
+	// start usually sees a quick command finish, but a busy machine may still
+	// report it running, so the exit is awaited rather than assumed.
 	ok := call(t, ps, map[string]any{"action": "start", "command": "echo done"})
-	if ok["status"] != "exited" || ok["exitCode"] != 0 {
+	if ok["status"] != "exited" {
+		ok = waitStatus(t, ps, ok["id"].(string), "exited")
+	}
+	if ok["exitCode"] != 0 {
 		t.Fatalf("quick exit %v", ok)
 	}
 	slow := call(t, ps, map[string]any{"action": "start", "command": "sleep 0.5; echo oops >&2; exit 3"})
