@@ -453,20 +453,6 @@ jobs:
         env:
           APPLE_DEVELOPER_ID_IDENTITY: ${{ secrets.APPLE_DEVELOPER_ID_IDENTITY }}
 
-      - name: Bundle flutter_soloud codec libraries
-        # flutter_soloud links its own libFLAC/ogg/opus/vorbis builds but does
-        # not bundle them, so the plugin fails to load sound wherever the
-        # distro lacks that exact soname (Ubuntu 24.04 has no libFLAC.so.14).
-        run: |
-          BUNDLE_LIB="build/linux/x64/release/bundle/lib"
-          SOLOUD_DIR=$(python3 -c "import json,pathlib,urllib.parse as u; c=json.load(open('.dart_tool/package_config.json')); p=next(x for x in c['packages'] if x['name']=='flutter_soloud'); r=p['rootUri']; print(u.urlparse(r).path if r.startswith('file:') else (pathlib.Path('.dart_tool')/r).resolve())")
-          cp -P "$SOLOUD_DIR"/linux/libs/*.so.* "$BUNDLE_LIB/"
-          patchelf --set-rpath '$ORIGIN' "$BUNDLE_LIB/libflutter_soloud_plugin.so"
-          ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -E "FLAC|ogg|opus|vorbis"
-          if ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -q "not found"; then
-            echo "flutter_soloud still has unresolved libraries"; exit 1
-          fi
-
       - name: Resolve app version
         id: version
         env:
@@ -623,6 +609,20 @@ jobs:
             --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY="$RUNTIME_SIGNING_PUBLIC_KEY" \
             --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL" \
             --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
+
+      - name: Bundle flutter_soloud codec libraries
+        # flutter_soloud links its own libFLAC/ogg/opus/vorbis builds but does
+        # not bundle them, so the plugin fails to load sound wherever the
+        # distro lacks that exact soname (Ubuntu 24.04 has no libFLAC.so.14).
+        run: |
+          BUNDLE_LIB="build/linux/x64/release/bundle/lib"
+          SOLOUD_DIR=$(python3 -c "import json,pathlib,urllib.parse as u; c=json.load(open('.dart_tool/package_config.json')); p=next(x for x in c['packages'] if x['name']=='flutter_soloud'); r=p['rootUri']; print(u.urlparse(r).path if r.startswith('file:') else (pathlib.Path('.dart_tool')/r).resolve())")
+          cp -P "$SOLOUD_DIR"/linux/libs/*.so.* "$BUNDLE_LIB/"
+          patchelf --set-rpath '$ORIGIN' "$BUNDLE_LIB/libflutter_soloud_plugin.so"
+          ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -E "FLAC|ogg|opus|vorbis"
+          if ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -q "not found"; then
+            echo "flutter_soloud still has unresolved libraries"; exit 1
+          fi
 
       - name: Resolve app version
         id: version
