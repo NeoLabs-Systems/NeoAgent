@@ -11648,13 +11648,13 @@ class AppL10nCs extends AppL10n {
   String get neoRouterRoleTranscription => 'Řeč na text';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Převod textu na řeč';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Převod textu na řeč';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automaticky (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Živý hlas';
@@ -14620,51 +14620,52 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Ovládání myši a klávesnice vyžaduje relaci X11 (Xorg). V relaci Wayland se odhlaste a na přihlašovací obrazovce zvolte relaci Xorg.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Ovládání myši a klávesnice vyžaduje xdotool. Nainstalujte ho například příkazem: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Režim hovoru';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (doporučeno)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Hovory mají stejnou personu, paměť a historii chatu jako NeoAgent. Odpovídají hned a skutečnou práci předávají agentovi, který pokračuje na pozadí.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Živý hlasový model vás slyší a odpovídá přímo: nejrychleji a nejpřirozeněji. Když není dostupný, hovor sám přepne na STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Živý hlasový model vás slyší a odpovídá přímo: nejrychleji a nejpřirozeněji. Nastavte níže rozpoznávání řeči a převod textu na řeč, aby hovory fungovaly, i když není dostupný.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Rozpoznávání řeči zapíše, co říkáte, model hlasových odpovědí odpoví a převod textu na řeč přečte odpověď větu po větě. Funguje s jakýmkoli chatovacím modelem, o něco pomaleji než živě.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS potřebuje rozpoznávání řeči a NeoRouter pro převod textu na řeč. Nastavte je níže.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Rozpoznávání řeči a převod textu na řeč';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Používá se pro hlasové zprávy, diktování a hlasové odpovědi a pro hovory v režimu STT + TTS. Automatické rozpoznávání řeči používá OpenAI, Gemini nebo Deepgram podle toho, který klíč API je k dispozici. Model hlasových odpovědí je chatovací model, který odpovídá.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Přes rozpoznávání řeči a převod textu na řeč';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Přemýšlí…';
 }

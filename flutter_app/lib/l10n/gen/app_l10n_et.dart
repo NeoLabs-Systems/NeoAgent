@@ -11646,13 +11646,13 @@ class AppL10nEt extends AppL10n {
   String get neoRouterRoleTranscription => 'Kõne tekstiks';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Tekst kõneks';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Tekst kõneks';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automaatne (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Otsehääl';
@@ -14589,51 +14589,52 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Hiire ja klaviatuuri juhtimiseks on vaja X11 (Xorg) seanssi. Wayland-seansis logi välja ja vali sisselogimisekraanil Xorg-seanss.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Hiire ja klaviatuuri juhtimiseks on vaja xdotooli. Paigalda see näiteks käsuga: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Kõnerežiim';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (soovitatav)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Kõnedel on sama persoona, mälu ja vestlusajalugu kui NeoAgentil. Need vastavad kohe ja annavad päris töö agendile, kes jätkab taustal.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Reaalajas kõnemudel kuuleb sind ja vastab otse: kõige kiirem ja loomulikum. Kui see pole kättesaadav, lülitub kõne ise režiimile STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Reaalajas kõnemudel kuuleb sind ja vastab otse: kõige kiirem ja loomulikum. Seadista allpool kõnetuvastus ja tekst kõneks, et kõned töötaksid ka siis, kui see pole kättesaadav.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Kõnetuvastus kirjutab üles, mida ütled, häälvastuse mudel vastab ja tekst kõneks loeb vastuse lause kaupa ette. Töötab iga vestlusmudeliga, veidi aeglasem kui live.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS vajab kõnetuvastust ja NeoRouterit teksti kõneks muutmiseks. Seadista need allpool.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Kõnetuvastus ja tekst kõneks';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Kasutatakse häälsõnumite, dikteerimise ja häälvastuste jaoks ning kõnede jaoks režiimis STT + TTS. Automaatne kõnetuvastus kasutab OpenAI-d, Geminit või Deepgrami, olenevalt sellest, milline API-võti on olemas. Häälvastuse mudel on vestlusmudel, mis vastab.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Kõnetuvastuse ja teksti kõneks muutmise kaudu';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Mõtleb…';
 }

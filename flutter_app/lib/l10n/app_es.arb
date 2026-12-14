@@ -8122,5 +8122,22 @@
   "useForApiHint": "Añade el secreto a las solicitudes API a un sitio.",
   "useForCommandsHint": "Define variables de entorno para comandos en un ordenador.",
   "useForAndroidHint": "Escribe el inicio de sesión en apps del dispositivo Android.",
-  "bindingsExplainer": "El agente solo ve estos nombres, nunca los valores secretos."
+  "bindingsExplainer": "El agente solo ve estos nombres, nunca los valores secretos.",
+  "neoRouterRoleSpeech": "Texto a voz",
+  "voiceTextToSpeech": "Texto a voz",
+  "voiceTtsAutoNeoRouter": "Automático (NeoRouter)",
+  "linuxInputNeedsX11Session": "El control del ratón y el teclado necesita una sesión X11 (Xorg). En una sesión Wayland, cierra la sesión y elige una sesión Xorg en la pantalla de inicio.",
+  "linuxInputNeedsXdotool": "El control del ratón y el teclado necesita xdotool. Instálalo, por ejemplo con: sudo apt install xdotool",
+  "voiceCallMode": "Modo de llamada",
+  "voiceCallModeLive": "Live (recomendado)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Las llamadas tienen la misma personalidad, memoria e historial de chat que NeoAgent. Responden al instante y pasan el trabajo real al agente, que sigue en segundo plano.",
+  "voiceCallModeLiveDescription": "Un modelo de voz en directo te escucha y responde directamente: lo más rápido y natural. Si no está disponible, la llamada cambia sola a STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Un modelo de voz en directo te escucha y responde directamente: lo más rápido y natural. Configura abajo el reconocimiento de voz y el texto a voz para que las llamadas sigan funcionando cuando no esté disponible.",
+  "voiceCallModePipelineDescription": "El reconocimiento de voz escribe lo que dices, el modelo de respuesta de voz contesta y el texto a voz lee la respuesta frase a frase. Funciona con cualquier modelo de chat, algo más lento que en directo.",
+  "voiceCallModePipelineNotReady": "STT + TTS necesita reconocimiento de voz y un NeoRouter para el texto a voz. Configúralos abajo.",
+  "voiceSpeechGroup": "Reconocimiento de voz y texto a voz",
+  "voiceSpeechGroupDescription": "Se usan para notas de voz, dictado y mensajes de voz, y para las llamadas en modo STT + TTS. El reconocimiento automático usa OpenAI, Gemini o Deepgram, según qué clave de API haya. El modelo de respuesta de voz es el modelo de chat que responde.",
+  "callViaSpeechPipeline": "Mediante reconocimiento de voz y texto a voz",
+  "callThinking": "Pensando…"
 }

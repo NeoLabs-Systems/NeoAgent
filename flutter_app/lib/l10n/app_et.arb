@@ -8122,5 +8122,22 @@
   "useForApiHint": "Lisab saladuse API-päringutele ühele saidile.",
   "useForCommandsHint": "Määrab arvuti käskudele keskkonnamuutujad.",
   "useForAndroidHint": "Sisestab sisselogimise Android-seadme rakendustesse.",
-  "bindingsExplainer": "Agent näeb ainult neid nimesid, mitte kunagi salajasi väärtusi."
+  "bindingsExplainer": "Agent näeb ainult neid nimesid, mitte kunagi salajasi väärtusi.",
+  "neoRouterRoleSpeech": "Tekst kõneks",
+  "voiceTextToSpeech": "Tekst kõneks",
+  "voiceTtsAutoNeoRouter": "Automaatne (NeoRouter)",
+  "linuxInputNeedsX11Session": "Hiire ja klaviatuuri juhtimiseks on vaja X11 (Xorg) seanssi. Wayland-seansis logi välja ja vali sisselogimisekraanil Xorg-seanss.",
+  "linuxInputNeedsXdotool": "Hiire ja klaviatuuri juhtimiseks on vaja xdotooli. Paigalda see näiteks käsuga: sudo apt install xdotool",
+  "voiceCallMode": "Kõnerežiim",
+  "voiceCallModeLive": "Live (soovitatav)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Kõnedel on sama persoona, mälu ja vestlusajalugu kui NeoAgentil. Need vastavad kohe ja annavad päris töö agendile, kes jätkab taustal.",
+  "voiceCallModeLiveDescription": "Reaalajas kõnemudel kuuleb sind ja vastab otse: kõige kiirem ja loomulikum. Kui see pole kättesaadav, lülitub kõne ise režiimile STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Reaalajas kõnemudel kuuleb sind ja vastab otse: kõige kiirem ja loomulikum. Seadista allpool kõnetuvastus ja tekst kõneks, et kõned töötaksid ka siis, kui see pole kättesaadav.",
+  "voiceCallModePipelineDescription": "Kõnetuvastus kirjutab üles, mida ütled, häälvastuse mudel vastab ja tekst kõneks loeb vastuse lause kaupa ette. Töötab iga vestlusmudeliga, veidi aeglasem kui live.",
+  "voiceCallModePipelineNotReady": "STT + TTS vajab kõnetuvastust ja NeoRouterit teksti kõneks muutmiseks. Seadista need allpool.",
+  "voiceSpeechGroup": "Kõnetuvastus ja tekst kõneks",
+  "voiceSpeechGroupDescription": "Kasutatakse häälsõnumite, dikteerimise ja häälvastuste jaoks ning kõnede jaoks režiimis STT + TTS. Automaatne kõnetuvastus kasutab OpenAI-d, Geminit või Deepgrami, olenevalt sellest, milline API-võti on olemas. Häälvastuse mudel on vestlusmudel, mis vastab.",
+  "callViaSpeechPipeline": "Kõnetuvastuse ja teksti kõneks muutmise kaudu",
+  "callThinking": "Mõtleb…"
 }

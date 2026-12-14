@@ -8122,5 +8122,22 @@
   "useForApiHint": "Hozzáadja a titkot egy webhely API-kéréseihez.",
   "useForCommandsHint": "Környezeti változókat állít be a számítógépen futó parancsokhoz.",
   "useForAndroidHint": "Beírja a bejelentkezést az Android-eszköz alkalmazásaiba.",
-  "bindingsExplainer": "Az ügynök csak ezeket a neveket látja, a titkos értékeket soha."
+  "bindingsExplainer": "Az ügynök csak ezeket a neveket látja, a titkos értékeket soha.",
+  "neoRouterRoleSpeech": "Szövegfelolvasás",
+  "voiceTextToSpeech": "Szövegfelolvasás",
+  "voiceTtsAutoNeoRouter": "Automatikus (NeoRouter)",
+  "linuxInputNeedsX11Session": "Az egér és a billentyűzet vezérléséhez X11 (Xorg) munkamenet kell. Wayland munkamenetben jelentkezzen ki, és a bejelentkezési képernyőn válasszon Xorg munkamenetet.",
+  "linuxInputNeedsXdotool": "Az egér és a billentyűzet vezérléséhez xdotool kell. Telepítse például ezzel: sudo apt install xdotool",
+  "voiceCallMode": "Hívási mód",
+  "voiceCallModeLive": "Live (ajánlott)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "A hívások ugyanazzal a személyiséggel, memóriával és csevegési előzményekkel rendelkeznek, mint a NeoAgent. Azonnal válaszolnak, a valódi munkát pedig átadják az ügynöknek, amely a háttérben folytatja.",
+  "voiceCallModeLiveDescription": "Egy élő beszédmodell hallja Önt és közvetlenül válaszol: a leggyorsabb és legtermészetesebb. Ha nem érhető el, a hívás magától STT + TTS módra vált.",
+  "voiceCallModeLiveNoFallback": "Egy élő beszédmodell hallja Önt és közvetlenül válaszol: a leggyorsabb és legtermészetesebb. Állítsa be lent a beszédfelismerést és a szövegfelolvasást, hogy a hívások akkor is működjenek, ha nem érhető el.",
+  "voiceCallModePipelineDescription": "A beszédfelismerés leírja, amit mond, a hangos válaszmodell válaszol, a szövegfelolvasás pedig mondatonként felolvassa a választ. Bármely csevegőmodellel működik, kicsit lassabb, mint az élő mód.",
+  "voiceCallModePipelineNotReady": "Az STT + TTS módhoz beszédfelismerés és szövegfelolvasáshoz egy NeoRouter kell. Állítsa be őket lent.",
+  "voiceSpeechGroup": "Beszédfelismerés és szövegfelolvasás",
+  "voiceSpeechGroupDescription": "Hangüzenetekhez, diktáláshoz és hangos válaszokhoz, valamint STT + TTS módú hívásokhoz használatos. Az automatikus beszédfelismerés az OpenAI-t, a Geminit vagy a Deepgramot használja, attól függően, melyikhez van API-kulcs. A hangos válaszmodell az a csevegőmodell, amely válaszol.",
+  "callViaSpeechPipeline": "Beszédfelismeréssel és szövegfelolvasással",
+  "callThinking": "Gondolkodik…"
 }

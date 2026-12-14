@@ -11632,13 +11632,13 @@ class AppL10nDa extends AppL10n {
   String get neoRouterRoleTranscription => 'Tale til tekst';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Tekst til tale';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Tekst til tale';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automatisk (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Live-stemme';
@@ -14588,51 +14588,51 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Mus- og tastaturstyring kræver en X11-session (Xorg). I en Wayland-session skal du logge ud og vælge en Xorg-session på loginskærmen.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Mus- og tastaturstyring kræver xdotool. Installer det, for eksempel med: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Opkaldstilstand';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (anbefalet)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Opkald har samme persona, hukommelse og chathistorik som NeoAgent. De svarer med det samme og giver det rigtige arbejde videre til agenten, som fortsætter i baggrunden.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'En live-talemodel hører dig og svarer direkte: hurtigst og mest naturligt. Hvis den ikke kan nås, skifter opkaldet selv til STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'En live-talemodel hører dig og svarer direkte: hurtigst og mest naturligt. Opsæt talegenkendelse og tekst til tale nedenfor, så opkald også virker, når den ikke kan nås.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Talegenkendelsen skriver ned, hvad du siger, stemmesvarmodellen svarer, og tekst til tale læser svaret op sætning for sætning. Virker med alle chatmodeller, lidt langsommere end live.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS kræver talegenkendelse og en NeoRouter til tekst til tale. Opsæt dem nedenfor.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Talegenkendelse og tekst til tale';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Bruges til talebeskeder, diktering og talte svar samt til opkald i tilstanden STT + TTS. Automatisk talegenkendelse bruger OpenAI, Gemini eller Deepgram, afhængigt af hvilken API-nøgle der findes. Stemmesvarmodellen er den chatmodel, der svarer.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Via talegenkendelse og tekst til tale';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Tænker…';
 }

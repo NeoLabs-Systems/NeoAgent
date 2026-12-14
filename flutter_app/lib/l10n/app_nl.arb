@@ -8122,5 +8122,22 @@
   "useForApiHint": "Voegt het geheim toe aan API-verzoeken naar één site.",
   "useForCommandsHint": "Stelt omgevingsvariabelen in voor opdrachten op een computer.",
   "useForAndroidHint": "Typt de inloggegevens in apps op het Android-apparaat.",
-  "bindingsExplainer": "De agent ziet alleen deze namen, nooit de geheime waarden."
+  "bindingsExplainer": "De agent ziet alleen deze namen, nooit de geheime waarden.",
+  "neoRouterRoleSpeech": "Tekst naar spraak",
+  "voiceTextToSpeech": "Tekst naar spraak",
+  "voiceTtsAutoNeoRouter": "Automatisch (NeoRouter)",
+  "linuxInputNeedsX11Session": "Muis- en toetsenbordbesturing heeft een X11-sessie (Xorg) nodig. Meld je in een Wayland-sessie af en kies op het inlogscherm een Xorg-sessie.",
+  "linuxInputNeedsXdotool": "Muis- en toetsenbordbesturing heeft xdotool nodig. Installeer het, bijvoorbeeld met: sudo apt install xdotool",
+  "voiceCallMode": "Belmodus",
+  "voiceCallModeLive": "Live (aanbevolen)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Gesprekken hebben dezelfde persona, hetzelfde geheugen en dezelfde chatgeschiedenis als NeoAgent. Ze antwoorden meteen en geven echt werk door aan de agent, die op de achtergrond doorgaat.",
+  "voiceCallModeLiveDescription": "Een live spraakmodel hoort je en antwoordt direct: het snelst en meest natuurlijk. Is het niet bereikbaar, dan schakelt het gesprek vanzelf over op STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Een live spraakmodel hoort je en antwoordt direct: het snelst en meest natuurlijk. Stel hieronder spraakherkenning en tekst naar spraak in, zodat gesprekken blijven werken als het niet bereikbaar is.",
+  "voiceCallModePipelineDescription": "Spraakherkenning schrijft op wat je zegt, het spraakantwoordmodel antwoordt en tekst naar spraak leest het antwoord zin voor zin voor. Werkt met elk chatmodel, iets trager dan live.",
+  "voiceCallModePipelineNotReady": "STT + TTS heeft spraakherkenning en een NeoRouter voor tekst naar spraak nodig. Stel ze hieronder in.",
+  "voiceSpeechGroup": "Spraakherkenning en tekst naar spraak",
+  "voiceSpeechGroupDescription": "Gebruikt voor spraakberichten, dicteren en gesproken antwoorden, en voor gesprekken in de modus STT + TTS. Automatische spraakherkenning gebruikt OpenAI, Gemini of Deepgram, afhankelijk van welke API-sleutel er is. Het spraakantwoordmodel is het chatmodel dat antwoordt.",
+  "callViaSpeechPipeline": "Via spraakherkenning en tekst naar spraak",
+  "callThinking": "Denkt na…"
 }

@@ -11677,13 +11677,13 @@ class AppL10nMt extends AppL10n {
   String get neoRouterRoleTranscription => 'Diskors għal test';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Test għal diskors';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Test għal diskors';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Awtomatiku (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Vuċi diretta';
@@ -14675,51 +14675,52 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Il-kontroll tal-maws u tat-tastiera jeħtieġ sessjoni X11 (Xorg). F\'sessjoni Wayland, oħroġ u agħżel sessjoni Xorg fuq l-iskrin tad-dħul.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Il-kontroll tal-maws u tat-tastiera jeħtieġ xdotool. Installah, pereżempju b\': sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Mod tas-sejħa';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (rakkomandat)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Is-sejħiet għandhom l-istess persona, memorja u storja taċ-chat bħal NeoAgent. Iwieġbu minnufih u jgħaddu x-xogħol veru lill-aġent, li jkompli fl-isfond.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Mudell tal-vuċi live jismgħek u jwieġeb direttament: l-aktar mgħaġġel u naturali. Jekk ma jkunx disponibbli, is-sejħa taqleb waħedha għal STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Mudell tal-vuċi live jismgħek u jwieġeb direttament: l-aktar mgħaġġel u naturali. Issettja l-għarfien tad-diskors u t-test għal diskors hawn taħt biex is-sejħiet jaħdmu anke meta ma jkunx disponibbli.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'L-għarfien tad-diskors jikteb dak li tgħid, il-mudell tat-tweġibiet bil-vuċi jwieġeb, u t-test għal diskors jaqra t-tweġiba sentenza b\'sentenza. Jaħdem ma\' kull mudell taċ-chat, ftit aktar bil-mod minn live.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS jeħtieġ għarfien tad-diskors u NeoRouter għat-test għal diskors. Issettjahom hawn taħt.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Għarfien tad-diskors u test għal diskors';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Jintużaw għal noti bil-vuċi, dettatura u tweġibiet bil-vuċi, u għal sejħiet fil-mod STT + TTS. L-għarfien awtomatiku tad-diskors juża OpenAI, Gemini jew Deepgram, skont liema ċavetta API hemm. Il-mudell tat-tweġibiet bil-vuċi huwa l-mudell taċ-chat li jwieġeb.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Permezz ta\' għarfien tad-diskors u test għal diskors';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Qed jaħseb…';
 }

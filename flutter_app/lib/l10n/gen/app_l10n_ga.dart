@@ -11718,13 +11718,13 @@ class AppL10nGa extends AppL10n {
   String get neoRouterRoleTranscription => 'Caint go téacs';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Téacs go caint';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Téacs go caint';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Uathoibríoch (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Guth beo';
@@ -14692,51 +14692,51 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Teastaíonn seisiún X11 (Xorg) chun an luch agus an méarchlár a rialú. I seisiún Wayland, sínigh amach agus roghnaigh seisiún Xorg ar an scáileán logála isteach.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Teastaíonn xdotool chun an luch agus an méarchlár a rialú. Suiteáil é, mar shampla le: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Mód glao';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (molta)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Tá an pearsa, an chuimhne agus an stair comhrá chéanna ag glaonna agus atá ag NeoAgent. Freagraíonn siad láithreach agus tugann siad an obair cheart don ghníomhaire, a leanann ar aghaidh sa chúlra.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Cloiseann samhail ghutha bheo thú agus freagraíonn sí go díreach: an rogha is tapúla agus is nádúrtha. Mura féidir teacht uirthi, aistríonn an glao go STT + TTS leis féin.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Cloiseann samhail ghutha bheo thú agus freagraíonn sí go díreach: an rogha is tapúla agus is nádúrtha. Socraigh aithint cainte agus téacs go caint thíos ionas go n-oibreoidh glaonna fiú nuair nach féidir teacht uirthi.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Scríobhann aithint cainte síos a ndeir tú, freagraíonn an tsamhail freagraí gutha, agus léann téacs go caint an freagra abairt ar abairt. Oibríonn sé le haon samhail chomhrá, beagán níos moille ná beo.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'Teastaíonn aithint cainte agus NeoRouter le haghaidh téacs go caint ó STT + TTS. Socraigh thíos iad.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Aithint cainte agus téacs go caint';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Úsáidtear iad le haghaidh nótaí gutha, deachtú agus freagraí gutha, agus le haghaidh glaonna sa mhód STT + TTS. Úsáideann aithint cainte uathoibríoch OpenAI, Gemini nó Deepgram, ag brath ar an eochair API atá ann. Is í an tsamhail freagraí gutha an tsamhail chomhrá a fhreagraíonn.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Trí aithint cainte agus téacs go caint';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Ag smaoineamh…';
 }

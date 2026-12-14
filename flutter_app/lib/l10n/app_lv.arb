@@ -8122,5 +8122,22 @@
   "useForApiHint": "Pievieno noslēpumu API pieprasījumiem uz vienu vietni.",
   "useForCommandsHint": "Iestata vides mainīgos komandām datorā.",
   "useForAndroidHint": "Ievada pieteikšanās datus Android ierīces lietotnēs.",
-  "bindingsExplainer": "Aģents redz tikai šos nosaukumus, nekad slepenās vērtības."
+  "bindingsExplainer": "Aģents redz tikai šos nosaukumus, nekad slepenās vērtības.",
+  "neoRouterRoleSpeech": "Teksts runā",
+  "voiceTextToSpeech": "Teksts runā",
+  "voiceTtsAutoNeoRouter": "Automātiski (NeoRouter)",
+  "linuxInputNeedsX11Session": "Peles un tastatūras vadībai nepieciešama X11 (Xorg) sesija. Wayland sesijā izrakstieties un pieteikšanās ekrānā izvēlieties Xorg sesiju.",
+  "linuxInputNeedsXdotool": "Peles un tastatūras vadībai nepieciešams xdotool. Instalējiet to, piemēram, ar: sudo apt install xdotool",
+  "voiceCallMode": "Zvana režīms",
+  "voiceCallModeLive": "Live (ieteicams)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Zvaniem ir tā pati persona, atmiņa un tērzēšanas vēsture kā NeoAgent. Tie atbild uzreiz un īsto darbu nodod aģentam, kas turpina darbu fonā.",
+  "voiceCallModeLiveDescription": "Tiešsaistes balss modelis jūs dzird un atbild tieši: visātrāk un visdabiskāk. Ja tas nav sasniedzams, zvans pats pārslēdzas uz STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Tiešsaistes balss modelis jūs dzird un atbild tieši: visātrāk un visdabiskāk. Iestatiet zemāk runas atpazīšanu un tekstu runā, lai zvani darbotos arī tad, kad tas nav sasniedzams.",
+  "voiceCallModePipelineDescription": "Runas atpazīšana pieraksta jūsu teikto, balss atbilžu modelis atbild, un teksts runā nolasa atbildi pa teikumam. Darbojas ar jebkuru tērzēšanas modeli, nedaudz lēnāk nekā tiešsaistē.",
+  "voiceCallModePipelineNotReady": "STT + TTS nepieciešama runas atpazīšana un NeoRouter tekstam runā. Iestatiet tos zemāk.",
+  "voiceSpeechGroup": "Runas atpazīšana un teksts runā",
+  "voiceSpeechGroupDescription": "Tiek izmantoti balss ziņām, diktēšanai un balss atbildēm, kā arī zvaniem režīmā STT + TTS. Automātiskā runas atpazīšana izmanto OpenAI, Gemini vai Deepgram atkarībā no pieejamās API atslēgas. Balss atbilžu modelis ir tērzēšanas modelis, kas atbild.",
+  "callViaSpeechPipeline": "Ar runas atpazīšanu un tekstu runā",
+  "callThinking": "Domā…"
 }

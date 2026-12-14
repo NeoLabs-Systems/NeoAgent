@@ -11674,13 +11674,13 @@ class AppL10nLt extends AppL10n {
   String get neoRouterRoleTranscription => 'Kalba į tekstą';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Tekstas į kalbą';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Tekstas į kalbą';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automatiškai (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Tiesioginis balsas';
@@ -14657,51 +14657,51 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Pelės ir klaviatūros valdymui reikia X11 (Xorg) seanso. Wayland seanse atsijunkite ir prisijungimo ekrane pasirinkite Xorg seansą.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Pelės ir klaviatūros valdymui reikia xdotool. Įdiekite jį, pavyzdžiui, komanda: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Skambučio režimas';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (rekomenduojama)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Skambučiai turi tą pačią personą, atmintį ir pokalbių istoriją kaip NeoAgent. Jie atsako iš karto, o tikrą darbą perduoda agentui, kuris tęsia fone.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Tiesioginis balso modelis jus girdi ir atsako tiesiogiai: greičiausia ir natūraliausia. Jei jis nepasiekiamas, skambutis pats persijungia į STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Tiesioginis balso modelis jus girdi ir atsako tiesiogiai: greičiausia ir natūraliausia. Žemiau nustatykite kalbos atpažinimą ir teksto vertimą į kalbą, kad skambučiai veiktų ir tada, kai jis nepasiekiamas.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Kalbos atpažinimas užrašo, ką sakote, balso atsakymų modelis atsako, o teksto vertimas į kalbą perskaito atsakymą sakinys po sakinio. Veikia su bet kuriuo pokalbių modeliu, šiek tiek lėčiau nei tiesiogiai.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS reikia kalbos atpažinimo ir NeoRouter teksto vertimui į kalbą. Nustatykite juos žemiau.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Kalbos atpažinimas ir tekstas į kalbą';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Naudojami balso žinutėms, diktavimui ir balso atsakymams, taip pat skambučiams režimu STT + TTS. Automatinis kalbos atpažinimas naudoja OpenAI, Gemini arba Deepgram, priklausomai nuo turimo API rakto. Balso atsakymų modelis yra pokalbių modelis, kuris atsako.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Per kalbos atpažinimą ir tekstą į kalbą';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Galvoja…';
 }

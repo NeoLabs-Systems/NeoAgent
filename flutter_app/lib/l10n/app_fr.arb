@@ -8122,5 +8122,22 @@
   "useForApiHint": "Ajoute le secret aux requêtes API vers un site.",
   "useForCommandsHint": "Définit des variables d'environnement pour les commandes sur un ordinateur.",
   "useForAndroidHint": "Saisit l'identifiant dans les applications de l'appareil Android.",
-  "bindingsExplainer": "L'agent ne voit que ces noms, jamais les valeurs secrètes."
+  "bindingsExplainer": "L'agent ne voit que ces noms, jamais les valeurs secrètes.",
+  "neoRouterRoleSpeech": "Synthèse vocale",
+  "voiceTextToSpeech": "Synthèse vocale",
+  "voiceTtsAutoNeoRouter": "Automatique (NeoRouter)",
+  "linuxInputNeedsX11Session": "Le contrôle de la souris et du clavier nécessite une session X11 (Xorg). Dans une session Wayland, déconnectez-vous et choisissez une session Xorg sur l'écran de connexion.",
+  "linuxInputNeedsXdotool": "Le contrôle de la souris et du clavier nécessite xdotool. Installez-le, par exemple avec : sudo apt install xdotool",
+  "voiceCallMode": "Mode d'appel",
+  "voiceCallModeLive": "Live (recommandé)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Les appels ont la même personnalité, la même mémoire et le même historique de discussion que NeoAgent. Ils répondent tout de suite et confient le vrai travail à l'agent, qui continue en arrière-plan.",
+  "voiceCallModeLiveDescription": "Un modèle vocal en direct vous entend et répond directement : le plus rapide et le plus naturel. S'il est injoignable, l'appel passe tout seul en STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Un modèle vocal en direct vous entend et répond directement : le plus rapide et le plus naturel. Configurez la reconnaissance vocale et la synthèse vocale ci-dessous pour que les appels fonctionnent aussi quand il est injoignable.",
+  "voiceCallModePipelineDescription": "La reconnaissance vocale transcrit ce que vous dites, le modèle de réponse vocale répond et la synthèse vocale lit la réponse phrase par phrase. Fonctionne avec n'importe quel modèle de chat, un peu plus lent que le direct.",
+  "voiceCallModePipelineNotReady": "STT + TTS nécessite une reconnaissance vocale et un NeoRouter pour la synthèse vocale. Configurez-les ci-dessous.",
+  "voiceSpeechGroup": "Reconnaissance et synthèse vocales",
+  "voiceSpeechGroupDescription": "Utilisées pour les messages vocaux, la dictée et les réponses vocales, ainsi que pour les appels en mode STT + TTS. La reconnaissance automatique utilise OpenAI, Gemini ou Deepgram, selon la clé API disponible. Le modèle de réponse vocale est le modèle de chat qui répond.",
+  "callViaSpeechPipeline": "Via reconnaissance et synthèse vocales",
+  "callThinking": "Réflexion…"
 }

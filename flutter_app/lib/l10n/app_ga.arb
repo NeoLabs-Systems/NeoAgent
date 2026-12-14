@@ -8122,5 +8122,22 @@
   "useForApiHint": "Cuireann sé an rún le hiarratais API chuig suíomh amháin.",
   "useForCommandsHint": "Socraíonn sé athróga timpeallachta d'orduithe ar ríomhaire.",
   "useForAndroidHint": "Clóscríobhann sé an logáil isteach in aipeanna ar an ngléas Android.",
-  "bindingsExplainer": "Ní fheiceann an gníomhaire ach na hainmneacha seo, riamh na luachanna rúnda."
+  "bindingsExplainer": "Ní fheiceann an gníomhaire ach na hainmneacha seo, riamh na luachanna rúnda.",
+  "neoRouterRoleSpeech": "Téacs go caint",
+  "voiceTextToSpeech": "Téacs go caint",
+  "voiceTtsAutoNeoRouter": "Uathoibríoch (NeoRouter)",
+  "linuxInputNeedsX11Session": "Teastaíonn seisiún X11 (Xorg) chun an luch agus an méarchlár a rialú. I seisiún Wayland, sínigh amach agus roghnaigh seisiún Xorg ar an scáileán logála isteach.",
+  "linuxInputNeedsXdotool": "Teastaíonn xdotool chun an luch agus an méarchlár a rialú. Suiteáil é, mar shampla le: sudo apt install xdotool",
+  "voiceCallMode": "Mód glao",
+  "voiceCallModeLive": "Live (molta)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Tá an pearsa, an chuimhne agus an stair comhrá chéanna ag glaonna agus atá ag NeoAgent. Freagraíonn siad láithreach agus tugann siad an obair cheart don ghníomhaire, a leanann ar aghaidh sa chúlra.",
+  "voiceCallModeLiveDescription": "Cloiseann samhail ghutha bheo thú agus freagraíonn sí go díreach: an rogha is tapúla agus is nádúrtha. Mura féidir teacht uirthi, aistríonn an glao go STT + TTS leis féin.",
+  "voiceCallModeLiveNoFallback": "Cloiseann samhail ghutha bheo thú agus freagraíonn sí go díreach: an rogha is tapúla agus is nádúrtha. Socraigh aithint cainte agus téacs go caint thíos ionas go n-oibreoidh glaonna fiú nuair nach féidir teacht uirthi.",
+  "voiceCallModePipelineDescription": "Scríobhann aithint cainte síos a ndeir tú, freagraíonn an tsamhail freagraí gutha, agus léann téacs go caint an freagra abairt ar abairt. Oibríonn sé le haon samhail chomhrá, beagán níos moille ná beo.",
+  "voiceCallModePipelineNotReady": "Teastaíonn aithint cainte agus NeoRouter le haghaidh téacs go caint ó STT + TTS. Socraigh thíos iad.",
+  "voiceSpeechGroup": "Aithint cainte agus téacs go caint",
+  "voiceSpeechGroupDescription": "Úsáidtear iad le haghaidh nótaí gutha, deachtú agus freagraí gutha, agus le haghaidh glaonna sa mhód STT + TTS. Úsáideann aithint cainte uathoibríoch OpenAI, Gemini nó Deepgram, ag brath ar an eochair API atá ann. Is í an tsamhail freagraí gutha an tsamhail chomhrá a fhreagraíonn.",
+  "callViaSpeechPipeline": "Trí aithint cainte agus téacs go caint",
+  "callThinking": "Ag smaoineamh…"
 }

@@ -8122,5 +8122,22 @@
   "useForApiHint": "Lägger till hemligheten i API-anrop till en webbplats.",
   "useForCommandsHint": "Sätter miljövariabler för kommandon på en dator.",
   "useForAndroidHint": "Skriver in inloggningen i appar på Android-enheten.",
-  "bindingsExplainer": "Agenten ser bara dessa namn, aldrig de hemliga värdena."
+  "bindingsExplainer": "Agenten ser bara dessa namn, aldrig de hemliga värdena.",
+  "neoRouterRoleSpeech": "Text till tal",
+  "voiceTextToSpeech": "Text till tal",
+  "voiceTtsAutoNeoRouter": "Automatiskt (NeoRouter)",
+  "linuxInputNeedsX11Session": "Mus- och tangentbordsstyrning kräver en X11-session (Xorg). I en Wayland-session loggar du ut och väljer en Xorg-session på inloggningsskärmen.",
+  "linuxInputNeedsXdotool": "Mus- och tangentbordsstyrning kräver xdotool. Installera det, till exempel med: sudo apt install xdotool",
+  "voiceCallMode": "Samtalsläge",
+  "voiceCallModeLive": "Live (rekommenderas)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Samtal har samma persona, minne och chatthistorik som NeoAgent. De svarar direkt och lämnar över riktigt arbete till agenten, som fortsätter i bakgrunden.",
+  "voiceCallModeLiveDescription": "En live-röstmodell hör dig och svarar direkt: snabbast och mest naturligt. Om den inte går att nå byter samtalet själv till STT + TTS.",
+  "voiceCallModeLiveNoFallback": "En live-röstmodell hör dig och svarar direkt: snabbast och mest naturligt. Ställ in taligenkänning och text till tal nedan så att samtal fungerar även när den inte går att nå.",
+  "voiceCallModePipelineDescription": "Taligenkänningen skriver ner vad du säger, röstsvarsmodellen svarar och text till tal läser upp svaret mening för mening. Fungerar med alla chattmodeller, lite långsammare än live.",
+  "voiceCallModePipelineNotReady": "STT + TTS kräver taligenkänning och en NeoRouter för text till tal. Ställ in dem nedan.",
+  "voiceSpeechGroup": "Taligenkänning och text till tal",
+  "voiceSpeechGroupDescription": "Används för röstmeddelanden, diktering och talade svar, och för samtal i läget STT + TTS. Automatisk taligenkänning använder OpenAI, Gemini eller Deepgram, beroende på vilken API-nyckel som finns. Röstsvarsmodellen är chattmodellen som svarar.",
+  "callViaSpeechPipeline": "Via taligenkänning och text till tal",
+  "callThinking": "Tänker…"
 }

@@ -11697,13 +11697,13 @@ class AppL10nBg extends AppL10n {
   String get neoRouterRoleTranscription => 'Говор в текст';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Текст в реч';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Текст в реч';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Автоматично (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Глас на живо';
@@ -14659,51 +14659,51 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Управлението на мишката и клавиатурата изисква сесия X11 (Xorg). В сесия Wayland излезте и изберете сесия Xorg на екрана за вход.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Управлението на мишката и клавиатурата изисква xdotool. Инсталирайте го, например с: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Режим на разговор';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (препоръчително)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Разговорите имат същата персона, памет и история на чата като NeoAgent. Отговарят веднага и предават истинската работа на агента, който продължава във фонов режим.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Гласов модел на живо ви чува и отговаря директно: най-бързо и най-естествено. Ако не е достъпен, разговорът сам превключва на STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Гласов модел на живо ви чува и отговаря директно: най-бързо и най-естествено. Настройте по-долу разпознаване на реч и текст в реч, за да работят разговорите и когато не е достъпен.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Разпознаването на реч записва казаното от вас, моделът за гласови отговори отговаря, а текст в реч прочита отговора изречение по изречение. Работи с всеки чат модел, малко по-бавно от живия режим.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS изисква разпознаване на реч и NeoRouter за текст в реч. Настройте ги по-долу.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Разпознаване на реч и текст в реч';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Използват се за гласови съобщения, диктовка и гласови отговори, както и за разговори в режим STT + TTS. Автоматичното разпознаване на реч използва OpenAI, Gemini или Deepgram според наличния API ключ. Моделът за гласови отговори е чат моделът, който отговаря.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Чрез разпознаване на реч и текст в реч';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Мисли…';
 }

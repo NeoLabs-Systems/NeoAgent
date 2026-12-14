@@ -11651,13 +11651,13 @@ class AppL10nHr extends AppL10n {
   String get neoRouterRoleTranscription => 'Govor u tekst';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Pretvorba teksta u govor';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Pretvorba teksta u govor';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automatski (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Glas uživo';
@@ -14622,51 +14622,53 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Upravljanje mišem i tipkovnicom treba sesiju X11 (Xorg). U sesiji Wayland odjavite se i na zaslonu za prijavu odaberite sesiju Xorg.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Upravljanje mišem i tipkovnicom treba xdotool. Instalirajte ga, na primjer naredbom: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Način poziva';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (preporučeno)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Pozivi imaju istu personu, memoriju i povijest razgovora kao NeoAgent. Odgovaraju odmah, a pravi posao predaju agentu, koji nastavlja u pozadini.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Glasovni model uživo čuje vas i odgovara izravno: najbrže i najprirodnije. Ako nije dostupan, poziv se sam prebacuje na STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Glasovni model uživo čuje vas i odgovara izravno: najbrže i najprirodnije. Postavite niže prepoznavanje govora i pretvorbu teksta u govor kako bi pozivi radili i kad nije dostupan.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Prepoznavanje govora zapisuje što kažete, model glasovnih odgovora odgovara, a pretvorba teksta u govor čita odgovor rečenicu po rečenicu. Radi sa svakim modelom za razgovor, nešto sporije nego uživo.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS treba prepoznavanje govora i NeoRouter za pretvorbu teksta u govor. Postavite ih niže.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup =>
+      'Prepoznavanje govora i pretvorba teksta u govor';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Koristi se za glasovne poruke, diktiranje i glasovne odgovore te za pozive u načinu STT + TTS. Automatsko prepoznavanje govora koristi OpenAI, Gemini ili Deepgram, ovisno o tome koji API ključ postoji. Model glasovnih odgovora je model za razgovor koji odgovara.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Putem prepoznavanja govora i pretvorbe teksta u govor';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Razmišlja…';
 }

@@ -11707,13 +11707,13 @@ class AppL10nHu extends AppL10n {
   String get neoRouterRoleTranscription => 'Beszédből szöveg';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Szövegfelolvasás';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Szövegfelolvasás';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automatikus (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Élő hang';
@@ -14663,51 +14663,52 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Az egér és a billentyűzet vezérléséhez X11 (Xorg) munkamenet kell. Wayland munkamenetben jelentkezzen ki, és a bejelentkezési képernyőn válasszon Xorg munkamenetet.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Az egér és a billentyűzet vezérléséhez xdotool kell. Telepítse például ezzel: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Hívási mód';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (ajánlott)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'A hívások ugyanazzal a személyiséggel, memóriával és csevegési előzményekkel rendelkeznek, mint a NeoAgent. Azonnal válaszolnak, a valódi munkát pedig átadják az ügynöknek, amely a háttérben folytatja.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Egy élő beszédmodell hallja Önt és közvetlenül válaszol: a leggyorsabb és legtermészetesebb. Ha nem érhető el, a hívás magától STT + TTS módra vált.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Egy élő beszédmodell hallja Önt és közvetlenül válaszol: a leggyorsabb és legtermészetesebb. Állítsa be lent a beszédfelismerést és a szövegfelolvasást, hogy a hívások akkor is működjenek, ha nem érhető el.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'A beszédfelismerés leírja, amit mond, a hangos válaszmodell válaszol, a szövegfelolvasás pedig mondatonként felolvassa a választ. Bármely csevegőmodellel működik, kicsit lassabb, mint az élő mód.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'Az STT + TTS módhoz beszédfelismerés és szövegfelolvasáshoz egy NeoRouter kell. Állítsa be őket lent.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Beszédfelismerés és szövegfelolvasás';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Hangüzenetekhez, diktáláshoz és hangos válaszokhoz, valamint STT + TTS módú hívásokhoz használatos. Az automatikus beszédfelismerés az OpenAI-t, a Geminit vagy a Deepgramot használja, attól függően, melyikhez van API-kulcs. A hangos válaszmodell az a csevegőmodell, amely válaszol.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Beszédfelismeréssel és szövegfelolvasással';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Gondolkodik…';
 }

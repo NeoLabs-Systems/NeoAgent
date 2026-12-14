@@ -8122,5 +8122,22 @@
   "useForApiHint": "Adaugă secretul la cererile API către un site.",
   "useForCommandsHint": "Setează variabile de mediu pentru comenzi pe un computer.",
   "useForAndroidHint": "Introduce datele de autentificare în aplicațiile de pe dispozitivul Android.",
-  "bindingsExplainer": "Agentul vede doar aceste nume, niciodată valorile secrete."
+  "bindingsExplainer": "Agentul vede doar aceste nume, niciodată valorile secrete.",
+  "neoRouterRoleSpeech": "Text în vorbire",
+  "voiceTextToSpeech": "Text în vorbire",
+  "voiceTtsAutoNeoRouter": "Automat (NeoRouter)",
+  "linuxInputNeedsX11Session": "Controlul mouse-ului și al tastaturii necesită o sesiune X11 (Xorg). Într-o sesiune Wayland, deconectați-vă și alegeți o sesiune Xorg pe ecranul de autentificare.",
+  "linuxInputNeedsXdotool": "Controlul mouse-ului și al tastaturii necesită xdotool. Instalați-l, de exemplu cu: sudo apt install xdotool",
+  "voiceCallMode": "Mod apel",
+  "voiceCallModeLive": "Live (recomandat)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Apelurile au aceeași persona, memorie și istoric de chat ca NeoAgent. Răspund imediat și predau munca reală agentului, care continuă în fundal.",
+  "voiceCallModeLiveDescription": "Un model vocal live vă aude și răspunde direct: cel mai rapid și mai natural. Dacă nu poate fi accesat, apelul trece singur pe STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Un model vocal live vă aude și răspunde direct: cel mai rapid și mai natural. Configurați mai jos recunoașterea vocală și text în vorbire, ca apelurile să funcționeze și când nu poate fi accesat.",
+  "voiceCallModePipelineDescription": "Recunoașterea vocală scrie ce spuneți, modelul de răspuns vocal răspunde, iar text în vorbire citește răspunsul propoziție cu propoziție. Funcționează cu orice model de chat, puțin mai lent decât live.",
+  "voiceCallModePipelineNotReady": "STT + TTS are nevoie de recunoaștere vocală și de un NeoRouter pentru text în vorbire. Configurați-le mai jos.",
+  "voiceSpeechGroup": "Recunoaștere vocală și text în vorbire",
+  "voiceSpeechGroupDescription": "Folosite pentru mesaje vocale, dictare și răspunsuri vocale, precum și pentru apeluri în modul STT + TTS. Recunoașterea vocală automată folosește OpenAI, Gemini sau Deepgram, în funcție de cheia API existentă. Modelul de răspuns vocal este modelul de chat care răspunde.",
+  "callViaSpeechPipeline": "Prin recunoaștere vocală și text în vorbire",
+  "callThinking": "Se gândește…"
 }

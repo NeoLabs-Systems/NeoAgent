@@ -8122,5 +8122,22 @@
   "useForApiHint": "Iżid is-sigriet mat-talbiet API lejn sit wieħed.",
   "useForCommandsHint": "Jissettja varjabbli tal-ambjent għal kmandi fuq kompjuter.",
   "useForAndroidHint": "Jittajpja d-dħul f'apps fuq l-apparat Android.",
-  "bindingsExplainer": "L-aġent jara biss dawn l-ismijiet, qatt il-valuri sigrieti."
+  "bindingsExplainer": "L-aġent jara biss dawn l-ismijiet, qatt il-valuri sigrieti.",
+  "neoRouterRoleSpeech": "Test għal diskors",
+  "voiceTextToSpeech": "Test għal diskors",
+  "voiceTtsAutoNeoRouter": "Awtomatiku (NeoRouter)",
+  "linuxInputNeedsX11Session": "Il-kontroll tal-maws u tat-tastiera jeħtieġ sessjoni X11 (Xorg). F'sessjoni Wayland, oħroġ u agħżel sessjoni Xorg fuq l-iskrin tad-dħul.",
+  "linuxInputNeedsXdotool": "Il-kontroll tal-maws u tat-tastiera jeħtieġ xdotool. Installah, pereżempju b': sudo apt install xdotool",
+  "voiceCallMode": "Mod tas-sejħa",
+  "voiceCallModeLive": "Live (rakkomandat)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Is-sejħiet għandhom l-istess persona, memorja u storja taċ-chat bħal NeoAgent. Iwieġbu minnufih u jgħaddu x-xogħol veru lill-aġent, li jkompli fl-isfond.",
+  "voiceCallModeLiveDescription": "Mudell tal-vuċi live jismgħek u jwieġeb direttament: l-aktar mgħaġġel u naturali. Jekk ma jkunx disponibbli, is-sejħa taqleb waħedha għal STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Mudell tal-vuċi live jismgħek u jwieġeb direttament: l-aktar mgħaġġel u naturali. Issettja l-għarfien tad-diskors u t-test għal diskors hawn taħt biex is-sejħiet jaħdmu anke meta ma jkunx disponibbli.",
+  "voiceCallModePipelineDescription": "L-għarfien tad-diskors jikteb dak li tgħid, il-mudell tat-tweġibiet bil-vuċi jwieġeb, u t-test għal diskors jaqra t-tweġiba sentenza b'sentenza. Jaħdem ma' kull mudell taċ-chat, ftit aktar bil-mod minn live.",
+  "voiceCallModePipelineNotReady": "STT + TTS jeħtieġ għarfien tad-diskors u NeoRouter għat-test għal diskors. Issettjahom hawn taħt.",
+  "voiceSpeechGroup": "Għarfien tad-diskors u test għal diskors",
+  "voiceSpeechGroupDescription": "Jintużaw għal noti bil-vuċi, dettatura u tweġibiet bil-vuċi, u għal sejħiet fil-mod STT + TTS. L-għarfien awtomatiku tad-diskors juża OpenAI, Gemini jew Deepgram, skont liema ċavetta API hemm. Il-mudell tat-tweġibiet bil-vuċi huwa l-mudell taċ-chat li jwieġeb.",
+  "callViaSpeechPipeline": "Permezz ta' għarfien tad-diskors u test għal diskors",
+  "callThinking": "Qed jaħseb…"
 }

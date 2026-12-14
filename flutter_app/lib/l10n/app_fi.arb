@@ -8122,5 +8122,22 @@
   "useForApiHint": "Lisää salaisuuden API-pyyntöihin yhdelle sivustolle.",
   "useForCommandsHint": "Asettaa ympäristömuuttujat komennoille tietokoneella.",
   "useForAndroidHint": "Kirjoittaa kirjautumistiedot Android-laitteen sovelluksiin.",
-  "bindingsExplainer": "Agentti näkee vain nämä nimet, ei koskaan salaisia arvoja."
+  "bindingsExplainer": "Agentti näkee vain nämä nimet, ei koskaan salaisia arvoja.",
+  "neoRouterRoleSpeech": "Tekstistä puheeksi",
+  "voiceTextToSpeech": "Tekstistä puheeksi",
+  "voiceTtsAutoNeoRouter": "Automaattinen (NeoRouter)",
+  "linuxInputNeedsX11Session": "Hiiren ja näppäimistön ohjaus vaatii X11-istunnon (Xorg). Kirjaudu Wayland-istunnosta ulos ja valitse kirjautumisnäytöltä Xorg-istunto.",
+  "linuxInputNeedsXdotool": "Hiiren ja näppäimistön ohjaus vaatii xdotoolin. Asenna se esimerkiksi komennolla: sudo apt install xdotool",
+  "voiceCallMode": "Puhelutila",
+  "voiceCallModeLive": "Live (suositeltu)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Puheluilla on sama persoona, muisti ja keskusteluhistoria kuin NeoAgentilla. Ne vastaavat heti ja antavat varsinaisen työn agentille, joka jatkaa taustalla.",
+  "voiceCallModeLiveDescription": "Live-puhemalli kuulee sinut ja vastaa suoraan: nopein ja luontevin. Jos siihen ei saada yhteyttä, puhelu vaihtaa itse tilaan STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Live-puhemalli kuulee sinut ja vastaa suoraan: nopein ja luontevin. Määritä alla puheentunnistus ja tekstistä puheeksi, jotta puhelut toimivat silloinkin, kun siihen ei saada yhteyttä.",
+  "voiceCallModePipelineDescription": "Puheentunnistus kirjoittaa sanomasi, äänivastausmalli vastaa ja tekstistä puheeksi lukee vastauksen lause kerrallaan. Toimii minkä tahansa chat-mallin kanssa, hieman hitaampi kuin live.",
+  "voiceCallModePipelineNotReady": "STT + TTS tarvitsee puheentunnistuksen ja NeoRouterin tekstistä puheeksi -toimintoon. Määritä ne alla.",
+  "voiceSpeechGroup": "Puheentunnistus ja tekstistä puheeksi",
+  "voiceSpeechGroupDescription": "Käytetään ääniviesteihin, sanelemiseen ja puhuttuihin vastauksiin sekä puheluihin tilassa STT + TTS. Automaattinen puheentunnistus käyttää OpenAI:ta, Geminiä tai Deepgramia sen mukaan, mille on API-avain. Äänivastausmalli on chat-malli, joka vastaa.",
+  "callViaSpeechPipeline": "Puheentunnistuksen ja tekstistä puheeksi -toiminnon kautta",
+  "callThinking": "Miettii…"
 }

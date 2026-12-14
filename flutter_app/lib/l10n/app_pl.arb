@@ -8122,5 +8122,22 @@
   "useForApiHint": "Dodaje sekret do żądań API do jednej witryny.",
   "useForCommandsHint": "Ustawia zmienne środowiskowe dla poleceń na komputerze.",
   "useForAndroidHint": "Wpisuje dane logowania w aplikacjach na urządzeniu z Androidem.",
-  "bindingsExplainer": "Agent widzi tylko te nazwy, nigdy tajnych wartości."
+  "bindingsExplainer": "Agent widzi tylko te nazwy, nigdy tajnych wartości.",
+  "neoRouterRoleSpeech": "Zamiana tekstu na mowę",
+  "voiceTextToSpeech": "Zamiana tekstu na mowę",
+  "voiceTtsAutoNeoRouter": "Automatycznie (NeoRouter)",
+  "linuxInputNeedsX11Session": "Sterowanie myszą i klawiaturą wymaga sesji X11 (Xorg). W sesji Wayland wyloguj się i wybierz sesję Xorg na ekranie logowania.",
+  "linuxInputNeedsXdotool": "Sterowanie myszą i klawiaturą wymaga xdotool. Zainstaluj je, na przykład poleceniem: sudo apt install xdotool",
+  "voiceCallMode": "Tryb rozmowy",
+  "voiceCallModeLive": "Live (zalecane)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Rozmowy mają tę samą personę, pamięć i historię czatu co NeoAgent. Odpowiadają od razu i przekazują prawdziwą pracę agentowi, który działa dalej w tle.",
+  "voiceCallModeLiveDescription": "Model głosowy na żywo słyszy cię i odpowiada bezpośrednio: najszybciej i najbardziej naturalnie. Gdy jest niedostępny, rozmowa sama przełącza się na STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Model głosowy na żywo słyszy cię i odpowiada bezpośrednio: najszybciej i najbardziej naturalnie. Skonfiguruj poniżej rozpoznawanie mowy i zamianę tekstu na mowę, aby rozmowy działały także wtedy, gdy jest niedostępny.",
+  "voiceCallModePipelineDescription": "Rozpoznawanie mowy zapisuje to, co mówisz, model odpowiedzi głosowych odpowiada, a zamiana tekstu na mowę czyta odpowiedź zdanie po zdaniu. Działa z każdym modelem czatu, nieco wolniej niż na żywo.",
+  "voiceCallModePipelineNotReady": "STT + TTS wymaga rozpoznawania mowy i NeoRoutera do zamiany tekstu na mowę. Skonfiguruj je poniżej.",
+  "voiceSpeechGroup": "Rozpoznawanie mowy i zamiana tekstu na mowę",
+  "voiceSpeechGroupDescription": "Używane do notatek głosowych, dyktowania i wiadomości głosowych oraz do rozmów w trybie STT + TTS. Automatyczne rozpoznawanie mowy używa OpenAI, Gemini lub Deepgram, zależnie od dostępnego klucza API. Model odpowiedzi głosowych to model czatu, który odpowiada.",
+  "callViaSpeechPipeline": "Przez rozpoznawanie mowy i zamianę tekstu na mowę",
+  "callThinking": "Myśli…"
 }

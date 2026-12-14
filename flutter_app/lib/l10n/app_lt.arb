@@ -8122,5 +8122,22 @@
   "useForApiHint": "Prideda paslaptį prie API užklausų vienai svetainei.",
   "useForCommandsHint": "Nustato aplinkos kintamuosius komandoms kompiuteryje.",
   "useForAndroidHint": "Įveda prisijungimo duomenis Android įrenginio programėlėse.",
-  "bindingsExplainer": "Agentas mato tik šiuos pavadinimus, niekada slaptų reikšmių."
+  "bindingsExplainer": "Agentas mato tik šiuos pavadinimus, niekada slaptų reikšmių.",
+  "neoRouterRoleSpeech": "Tekstas į kalbą",
+  "voiceTextToSpeech": "Tekstas į kalbą",
+  "voiceTtsAutoNeoRouter": "Automatiškai (NeoRouter)",
+  "linuxInputNeedsX11Session": "Pelės ir klaviatūros valdymui reikia X11 (Xorg) seanso. Wayland seanse atsijunkite ir prisijungimo ekrane pasirinkite Xorg seansą.",
+  "linuxInputNeedsXdotool": "Pelės ir klaviatūros valdymui reikia xdotool. Įdiekite jį, pavyzdžiui, komanda: sudo apt install xdotool",
+  "voiceCallMode": "Skambučio režimas",
+  "voiceCallModeLive": "Live (rekomenduojama)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Skambučiai turi tą pačią personą, atmintį ir pokalbių istoriją kaip NeoAgent. Jie atsako iš karto, o tikrą darbą perduoda agentui, kuris tęsia fone.",
+  "voiceCallModeLiveDescription": "Tiesioginis balso modelis jus girdi ir atsako tiesiogiai: greičiausia ir natūraliausia. Jei jis nepasiekiamas, skambutis pats persijungia į STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Tiesioginis balso modelis jus girdi ir atsako tiesiogiai: greičiausia ir natūraliausia. Žemiau nustatykite kalbos atpažinimą ir teksto vertimą į kalbą, kad skambučiai veiktų ir tada, kai jis nepasiekiamas.",
+  "voiceCallModePipelineDescription": "Kalbos atpažinimas užrašo, ką sakote, balso atsakymų modelis atsako, o teksto vertimas į kalbą perskaito atsakymą sakinys po sakinio. Veikia su bet kuriuo pokalbių modeliu, šiek tiek lėčiau nei tiesiogiai.",
+  "voiceCallModePipelineNotReady": "STT + TTS reikia kalbos atpažinimo ir NeoRouter teksto vertimui į kalbą. Nustatykite juos žemiau.",
+  "voiceSpeechGroup": "Kalbos atpažinimas ir tekstas į kalbą",
+  "voiceSpeechGroupDescription": "Naudojami balso žinutėms, diktavimui ir balso atsakymams, taip pat skambučiams režimu STT + TTS. Automatinis kalbos atpažinimas naudoja OpenAI, Gemini arba Deepgram, priklausomai nuo turimo API rakto. Balso atsakymų modelis yra pokalbių modelis, kuris atsako.",
+  "callViaSpeechPipeline": "Per kalbos atpažinimą ir tekstą į kalbą",
+  "callThinking": "Galvoja…"
 }

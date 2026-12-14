@@ -11758,13 +11758,13 @@ class AppL10nFr extends AppL10n {
   String get neoRouterRoleTranscription => 'Parole en texte';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Synthèse vocale';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Synthèse vocale';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automatique (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Voix en direct';
@@ -14738,51 +14738,51 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Le contrôle de la souris et du clavier nécessite une session X11 (Xorg). Dans une session Wayland, déconnectez-vous et choisissez une session Xorg sur l\'écran de connexion.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Le contrôle de la souris et du clavier nécessite xdotool. Installez-le, par exemple avec : sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Mode d\'appel';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (recommandé)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Les appels ont la même personnalité, la même mémoire et le même historique de discussion que NeoAgent. Ils répondent tout de suite et confient le vrai travail à l\'agent, qui continue en arrière-plan.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Un modèle vocal en direct vous entend et répond directement : le plus rapide et le plus naturel. S\'il est injoignable, l\'appel passe tout seul en STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Un modèle vocal en direct vous entend et répond directement : le plus rapide et le plus naturel. Configurez la reconnaissance vocale et la synthèse vocale ci-dessous pour que les appels fonctionnent aussi quand il est injoignable.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'La reconnaissance vocale transcrit ce que vous dites, le modèle de réponse vocale répond et la synthèse vocale lit la réponse phrase par phrase. Fonctionne avec n\'importe quel modèle de chat, un peu plus lent que le direct.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS nécessite une reconnaissance vocale et un NeoRouter pour la synthèse vocale. Configurez-les ci-dessous.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Reconnaissance et synthèse vocales';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Utilisées pour les messages vocaux, la dictée et les réponses vocales, ainsi que pour les appels en mode STT + TTS. La reconnaissance automatique utilise OpenAI, Gemini ou Deepgram, selon la clé API disponible. Le modèle de réponse vocale est le modèle de chat qui répond.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Via reconnaissance et synthèse vocales';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Réflexion…';
 }

@@ -11667,13 +11667,13 @@ class AppL10nLv extends AppL10n {
   String get neoRouterRoleTranscription => 'Runa uz tekstu';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Teksts runā';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Teksts runā';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automātiski (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Tiešraides balss';
@@ -14619,51 +14619,51 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Peles un tastatūras vadībai nepieciešama X11 (Xorg) sesija. Wayland sesijā izrakstieties un pieteikšanās ekrānā izvēlieties Xorg sesiju.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Peles un tastatūras vadībai nepieciešams xdotool. Instalējiet to, piemēram, ar: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Zvana režīms';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (ieteicams)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Zvaniem ir tā pati persona, atmiņa un tērzēšanas vēsture kā NeoAgent. Tie atbild uzreiz un īsto darbu nodod aģentam, kas turpina darbu fonā.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Tiešsaistes balss modelis jūs dzird un atbild tieši: visātrāk un visdabiskāk. Ja tas nav sasniedzams, zvans pats pārslēdzas uz STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Tiešsaistes balss modelis jūs dzird un atbild tieši: visātrāk un visdabiskāk. Iestatiet zemāk runas atpazīšanu un tekstu runā, lai zvani darbotos arī tad, kad tas nav sasniedzams.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Runas atpazīšana pieraksta jūsu teikto, balss atbilžu modelis atbild, un teksts runā nolasa atbildi pa teikumam. Darbojas ar jebkuru tērzēšanas modeli, nedaudz lēnāk nekā tiešsaistē.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS nepieciešama runas atpazīšana un NeoRouter tekstam runā. Iestatiet tos zemāk.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Runas atpazīšana un teksts runā';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Tiek izmantoti balss ziņām, diktēšanai un balss atbildēm, kā arī zvaniem režīmā STT + TTS. Automātiskā runas atpazīšana izmanto OpenAI, Gemini vai Deepgram atkarībā no pieejamās API atslēgas. Balss atbilžu modelis ir tērzēšanas modelis, kas atbild.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline => 'Ar runas atpazīšanu un tekstu runā';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Domā…';
 }

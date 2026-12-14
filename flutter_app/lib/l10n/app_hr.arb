@@ -8122,5 +8122,22 @@
   "useForApiHint": "Dodaje tajnu API zahtjevima prema jednoj stranici.",
   "useForCommandsHint": "Postavlja varijable okruženja za naredbe na računalu.",
   "useForAndroidHint": "Upisuje prijavu u aplikacije na Android uređaju.",
-  "bindingsExplainer": "Agent vidi samo ove nazive, nikad tajne vrijednosti."
+  "bindingsExplainer": "Agent vidi samo ove nazive, nikad tajne vrijednosti.",
+  "neoRouterRoleSpeech": "Pretvorba teksta u govor",
+  "voiceTextToSpeech": "Pretvorba teksta u govor",
+  "voiceTtsAutoNeoRouter": "Automatski (NeoRouter)",
+  "linuxInputNeedsX11Session": "Upravljanje mišem i tipkovnicom treba sesiju X11 (Xorg). U sesiji Wayland odjavite se i na zaslonu za prijavu odaberite sesiju Xorg.",
+  "linuxInputNeedsXdotool": "Upravljanje mišem i tipkovnicom treba xdotool. Instalirajte ga, na primjer naredbom: sudo apt install xdotool",
+  "voiceCallMode": "Način poziva",
+  "voiceCallModeLive": "Live (preporučeno)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Pozivi imaju istu personu, memoriju i povijest razgovora kao NeoAgent. Odgovaraju odmah, a pravi posao predaju agentu, koji nastavlja u pozadini.",
+  "voiceCallModeLiveDescription": "Glasovni model uživo čuje vas i odgovara izravno: najbrže i najprirodnije. Ako nije dostupan, poziv se sam prebacuje na STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Glasovni model uživo čuje vas i odgovara izravno: najbrže i najprirodnije. Postavite niže prepoznavanje govora i pretvorbu teksta u govor kako bi pozivi radili i kad nije dostupan.",
+  "voiceCallModePipelineDescription": "Prepoznavanje govora zapisuje što kažete, model glasovnih odgovora odgovara, a pretvorba teksta u govor čita odgovor rečenicu po rečenicu. Radi sa svakim modelom za razgovor, nešto sporije nego uživo.",
+  "voiceCallModePipelineNotReady": "STT + TTS treba prepoznavanje govora i NeoRouter za pretvorbu teksta u govor. Postavite ih niže.",
+  "voiceSpeechGroup": "Prepoznavanje govora i pretvorba teksta u govor",
+  "voiceSpeechGroupDescription": "Koristi se za glasovne poruke, diktiranje i glasovne odgovore te za pozive u načinu STT + TTS. Automatsko prepoznavanje govora koristi OpenAI, Gemini ili Deepgram, ovisno o tome koji API ključ postoji. Model glasovnih odgovora je model za razgovor koji odgovara.",
+  "callViaSpeechPipeline": "Putem prepoznavanja govora i pretvorbe teksta u govor",
+  "callThinking": "Razmišlja…"
 }

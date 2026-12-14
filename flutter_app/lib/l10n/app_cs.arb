@@ -8122,5 +8122,22 @@
   "useForApiHint": "Přidává tajemství do API požadavků na jeden web.",
   "useForCommandsHint": "Nastavuje proměnné prostředí pro příkazy na počítači.",
   "useForAndroidHint": "Zadává přihlašovací údaje do aplikací v zařízení Android.",
-  "bindingsExplainer": "Agent vidí jen tyto názvy, nikdy tajné hodnoty."
+  "bindingsExplainer": "Agent vidí jen tyto názvy, nikdy tajné hodnoty.",
+  "neoRouterRoleSpeech": "Převod textu na řeč",
+  "voiceTextToSpeech": "Převod textu na řeč",
+  "voiceTtsAutoNeoRouter": "Automaticky (NeoRouter)",
+  "linuxInputNeedsX11Session": "Ovládání myši a klávesnice vyžaduje relaci X11 (Xorg). V relaci Wayland se odhlaste a na přihlašovací obrazovce zvolte relaci Xorg.",
+  "linuxInputNeedsXdotool": "Ovládání myši a klávesnice vyžaduje xdotool. Nainstalujte ho například příkazem: sudo apt install xdotool",
+  "voiceCallMode": "Režim hovoru",
+  "voiceCallModeLive": "Live (doporučeno)",
+  "voiceCallModePipeline": "STT + TTS",
+  "voiceCallsGroupDescription": "Hovory mají stejnou personu, paměť a historii chatu jako NeoAgent. Odpovídají hned a skutečnou práci předávají agentovi, který pokračuje na pozadí.",
+  "voiceCallModeLiveDescription": "Živý hlasový model vás slyší a odpovídá přímo: nejrychleji a nejpřirozeněji. Když není dostupný, hovor sám přepne na STT + TTS.",
+  "voiceCallModeLiveNoFallback": "Živý hlasový model vás slyší a odpovídá přímo: nejrychleji a nejpřirozeněji. Nastavte níže rozpoznávání řeči a převod textu na řeč, aby hovory fungovaly, i když není dostupný.",
+  "voiceCallModePipelineDescription": "Rozpoznávání řeči zapíše, co říkáte, model hlasových odpovědí odpoví a převod textu na řeč přečte odpověď větu po větě. Funguje s jakýmkoli chatovacím modelem, o něco pomaleji než živě.",
+  "voiceCallModePipelineNotReady": "STT + TTS potřebuje rozpoznávání řeči a NeoRouter pro převod textu na řeč. Nastavte je níže.",
+  "voiceSpeechGroup": "Rozpoznávání řeči a převod textu na řeč",
+  "voiceSpeechGroupDescription": "Používá se pro hlasové zprávy, diktování a hlasové odpovědi a pro hovory v režimu STT + TTS. Automatické rozpoznávání řeči používá OpenAI, Gemini nebo Deepgram podle toho, který klíč API je k dispozici. Model hlasových odpovědí je chatovací model, který odpovídá.",
+  "callViaSpeechPipeline": "Přes rozpoznávání řeči a převod textu na řeč",
+  "callThinking": "Přemýšlí…"
 }

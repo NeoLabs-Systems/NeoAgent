@@ -11658,13 +11658,13 @@ class AppL10nFi extends AppL10n {
   String get neoRouterRoleTranscription => 'Puheesta tekstiksi';
 
   @override
-  String get neoRouterRoleSpeech => 'Text to speech';
+  String get neoRouterRoleSpeech => 'Tekstistä puheeksi';
 
   @override
-  String get voiceTextToSpeech => 'Text to speech';
+  String get voiceTextToSpeech => 'Tekstistä puheeksi';
 
   @override
-  String get voiceTtsAutoNeoRouter => 'Automatic (NeoRouter)';
+  String get voiceTtsAutoNeoRouter => 'Automaattinen (NeoRouter)';
 
   @override
   String get neoRouterRoleLive => 'Livepuhe';
@@ -14616,51 +14616,52 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get linuxInputNeedsX11Session =>
-      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+      'Hiiren ja näppäimistön ohjaus vaatii X11-istunnon (Xorg). Kirjaudu Wayland-istunnosta ulos ja valitse kirjautumisnäytöltä Xorg-istunto.';
 
   @override
   String get linuxInputNeedsXdotool =>
-      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+      'Hiiren ja näppäimistön ohjaus vaatii xdotoolin. Asenna se esimerkiksi komennolla: sudo apt install xdotool';
 
   @override
-  String get voiceCallMode => 'Call mode';
+  String get voiceCallMode => 'Puhelutila';
 
   @override
-  String get voiceCallModeLive => 'Live (recommended)';
+  String get voiceCallModeLive => 'Live (suositeltu)';
 
   @override
   String get voiceCallModePipeline => 'STT + TTS';
 
   @override
   String get voiceCallsGroupDescription =>
-      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+      'Puheluilla on sama persoona, muisti ja keskusteluhistoria kuin NeoAgentilla. Ne vastaavat heti ja antavat varsinaisen työn agentille, joka jatkaa taustalla.';
 
   @override
   String get voiceCallModeLiveDescription =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+      'Live-puhemalli kuulee sinut ja vastaa suoraan: nopein ja luontevin. Jos siihen ei saada yhteyttä, puhelu vaihtaa itse tilaan STT + TTS.';
 
   @override
   String get voiceCallModeLiveNoFallback =>
-      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+      'Live-puhemalli kuulee sinut ja vastaa suoraan: nopein ja luontevin. Määritä alla puheentunnistus ja tekstistä puheeksi, jotta puhelut toimivat silloinkin, kun siihen ei saada yhteyttä.';
 
   @override
   String get voiceCallModePipelineDescription =>
-      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+      'Puheentunnistus kirjoittaa sanomasi, äänivastausmalli vastaa ja tekstistä puheeksi lukee vastauksen lause kerrallaan. Toimii minkä tahansa chat-mallin kanssa, hieman hitaampi kuin live.';
 
   @override
   String get voiceCallModePipelineNotReady =>
-      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+      'STT + TTS tarvitsee puheentunnistuksen ja NeoRouterin tekstistä puheeksi -toimintoon. Määritä ne alla.';
 
   @override
-  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+  String get voiceSpeechGroup => 'Puheentunnistus ja tekstistä puheeksi';
 
   @override
   String get voiceSpeechGroupDescription =>
-      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+      'Käytetään ääniviesteihin, sanelemiseen ja puhuttuihin vastauksiin sekä puheluihin tilassa STT + TTS. Automaattinen puheentunnistus käyttää OpenAI:ta, Geminiä tai Deepgramia sen mukaan, mille on API-avain. Äänivastausmalli on chat-malli, joka vastaa.';
 
   @override
-  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+  String get callViaSpeechPipeline =>
+      'Puheentunnistuksen ja tekstistä puheeksi -toiminnon kautta';
 
   @override
-  String get callThinking => 'Thinking…';
+  String get callThinking => 'Miettii…';
 }
