@@ -667,6 +667,11 @@ class _VoiceSettingsPage extends StatelessWidget {
     value,
   ).whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList();
 
+  static const Map<String, dynamic> _neoRouterProvider = <String, dynamic>{
+    'id': 'neorouter',
+    'label': 'NeoRouter',
+  };
+
   static _ModelPickerOption _providerOption(
     Map<String, dynamic> provider, {
     String? value,
@@ -927,9 +932,11 @@ class _VoiceSettingsPage extends StatelessWidget {
                     label: appStrings.voiceTtsAutoNeoRouter,
                     isAuto: true,
                   ),
+                  // Styled like the NeoRouter entries of speech to text.
                   for (final model in ttsModels)
                     if (model['id']?.toString() != 'auto')
-                      _ModelPickerOption(
+                      _providerOption(
+                        _neoRouterProvider,
                         value: model['id']?.toString() ?? '',
                         label:
                             'NeoRouter · ${model['label'] ?? model['id'] ?? ''}',
@@ -941,6 +948,9 @@ class _VoiceSettingsPage extends StatelessWidget {
                     _ModelPickerOption(
                       value: selectedTtsModel,
                       label: 'NeoRouter · $selectedTtsModel',
+                      subtitle: appStrings.voiceNotOffered,
+                      color: _providerPickerColor('neorouter'),
+                      icon: _providerPickerIcon('neorouter'),
                     ),
                 ],
                 onChanged: (value) => _autosaveSettings(
