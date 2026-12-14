@@ -338,3 +338,65 @@ func (s *Service) SearchWeb(ctx context.Context, conn *Connection, query string,
 	}
 	return out, nil
 }
+
+// SpeakRequest configures a text-to-speech call to NeoRouter's /v1/audio/speech.
+type SpeakRequest struct {
+	Input  string
+	Model  string
+	Voice  string
+	Format string
+	Speed  *float64
+}
+
+// SpeakResult holds the synthesized audio returned by NeoRouter.
+type SpeakResult struct {
+	Audio  []byte
+	Mime   string
+	Format string
+}
+
+// Speak calls NeoRouter's POST /v1/audio/speech endpoint.
+func (s *Service) Speak(ctx context.Context, conn *Connection, req SpeakRequest) (*SpeakResult, error) {
+	model := strings.TrimSpace(req.Model)
+	if model == "" {
+		model = "auto"
+	}
+	body := map[string]any{
+		"model": model,
+		"input": req.Input,
+	}
+	if v := strings.TrimSpace(req.Voice); v != "" {
+		body["voice"] = v
+	}
+	if f := strings.TrimSpace(req.Format); f != "" {
+		body["response_format"] = f
+	}
+	if req.Speed != nil && *req.Speed > 0 {
+		body["speed"] = *req.Speed
+	}
+	raw, hdr, err := s.Call(ctx, conn, "/audio/speech", CallOptions{
+		Method:           http.MethodPost,
+		Body:             body,
+		Timeout:          90 * time.Second,
+		MaxResponseBytes: 32 * 1024 * 1024,
+	})
+	if err != nil {
+		return nil, err
+	}
+	mime := strings.TrimSpace(hdr.Get("Content-Type"))
+	if mime == "" {
+		mime = "audio/wav"
+	}
+	format := strings.TrimSpace(hdr.Get("X-NeoRouter-Audio-Format"))
+	if format == "" {
+		format = strings.TrimSpace(req.Format)
+		if format == "" {
+			format = "wav"
+		}
+	}
+	return &SpeakResult{
+		Audio:  raw,
+		Mime:   mime,
+		Format: format,
+	}, nil
+}

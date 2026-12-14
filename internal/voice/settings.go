@@ -17,6 +17,7 @@ import (
 type RuntimeSettings struct {
 	STTProvider  string
 	STTModel     string
+	SpeechModel  string
 	LiveProvider string
 	// LiveModel is empty for the provider's default, taken from its model list
 	// when a call opens.
@@ -54,10 +55,15 @@ func (r SettingsReader) Read(ctx context.Context, userID int64, agentID string) 
 	}
 	sttProvider := NormalizeSTTProvider(read("voice_stt_provider"))
 	sttModel := ResolveSTTModel(sttProvider, read("voice_stt_model"))
+	speechModel := strings.TrimSpace(read("voice_speech_model"))
+	if speechModel == "" {
+		speechModel = "auto"
+	}
 	liveProvider := r.Defaults.NormalizeProvider(read("voice_live_provider"))
 	settings := RuntimeSettings{
 		STTProvider:  sttProvider,
 		STTModel:     sttModel,
+		SpeechModel:  speechModel,
 		LiveProvider: liveProvider,
 		LiveModel:    r.Defaults.ConfiguredModel(liveProvider, read("voice_live_model")),
 		LiveVoice:    r.Defaults.ResolveVoice(liveProvider, read("voice_live_voice")),

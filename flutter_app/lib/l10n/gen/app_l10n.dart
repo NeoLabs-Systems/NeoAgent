@@ -19525,6 +19525,24 @@ abstract class AppL10n {
   /// **'Speech to text'**
   String get neoRouterRoleTranscription;
 
+  /// No description provided for @neoRouterRoleSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to speech'**
+  String get neoRouterRoleSpeech;
+
+  /// No description provided for @voiceTextToSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to speech'**
+  String get voiceTextToSpeech;
+
+  /// No description provided for @voiceTtsAutoNeoRouter.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic (NeoRouter)'**
+  String get voiceTtsAutoNeoRouter;
+
   /// No description provided for @neoRouterRoleLive.
   ///
   /// In en, this message translates to:

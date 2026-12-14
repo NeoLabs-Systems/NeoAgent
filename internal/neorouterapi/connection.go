@@ -14,7 +14,7 @@ import (
 )
 
 // Roles are the kinds of work that can go through a NeoRouter.
-var Roles = []string{"chat", "system_one", "transcription", "live", "embeddings", "images", "search"}
+var Roles = []string{"chat", "system_one", "transcription", "speech", "live", "embeddings", "images", "search"}
 
 // Environment names of the server's own connection.
 const (

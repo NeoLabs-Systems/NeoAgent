@@ -8961,6 +8961,7 @@ class NeoAgentController extends ChangeNotifier {
       _settingString('voice_stt_provider', 'auto', lowercase: true);
 
   String get voiceSttModel => _settingString('voice_stt_model', '');
+  String get voiceSpeechModel => _settingString('voice_speech_model', 'auto');
 
   /// Empty live voice values follow the server defaults in voiceCapabilities.
   String get voiceLiveProvider =>

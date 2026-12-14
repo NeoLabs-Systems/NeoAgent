@@ -16,7 +16,7 @@ import (
 const (
 	deviceClientID = "neoagent"
 	flowTTL        = 10 * time.Minute
-	deviceScopes   = "chat moderation transcription live embedding image search"
+	deviceScopes   = "chat moderation transcription speech live embedding image search"
 )
 
 var liveProviderByProtocol = map[string]string{

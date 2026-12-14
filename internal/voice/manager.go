@@ -92,6 +92,7 @@ type Manager struct {
 	catalog      LiveCatalog
 	settings     SettingsReader
 	transcriber  *Transcriber
+	synthesizer  *Synthesizer
 	declarations []any
 
 	mu           sync.Mutex
@@ -120,6 +121,7 @@ func NewManager(cfg ManagerConfig) (*Manager, error) {
 		catalog:      LiveCatalog{AI: cfg.AI, Defaults: defaults},
 		settings:     settings,
 		transcriber:  NewTranscriber(cfg.AI, settings, cfg.HTTPClient),
+		synthesizer:  NewSynthesizer(cfg.AI, settings, cfg.HTTPClient),
 		declarations: declarations,
 		sessions:     map[string]*Call{},
 		shutdown:     make(chan struct{}),
@@ -129,6 +131,9 @@ func NewManager(cfg ManagerConfig) (*Manager, error) {
 // Transcriber is the speech-to-text side of the runtime.
 func (m *Manager) Transcriber() *Transcriber { return m.transcriber }
 
+// Synthesizer is the text-to-speech side of the runtime.
+func (m *Manager) Synthesizer() *Synthesizer { return m.synthesizer }
+
 // SetCallNotifier registers who hears about ended agent-initiated calls.
 func (m *Manager) SetCallNotifier(n CallNotifier) {
 	m.mu.Lock()
@@ -137,11 +142,11 @@ func (m *Manager) SetCallNotifier(n CallNotifier) {
 }
 
 // Capabilities is what the settings UI offers: the live voice models the
-// account's keys can reach, plus the transcription providers used for voice
-// notes and dictation.
+// account's keys can reach, plus the transcription and text-to-speech providers.
 type Capabilities struct {
 	CatalogInfo
 	Transcription STTCapabilities `json:"transcription"`
+	Speech        TTSCapabilities `json:"speech"`
 }
 
 // GetCapabilities describes the voice options of an agent.
@@ -149,6 +154,7 @@ func (m *Manager) GetCapabilities(ctx context.Context, userID int64, agentID str
 	return Capabilities{
 		CatalogInfo:   m.catalog.Describe(ctx, userID, agentID),
 		Transcription: m.transcriber.Describe(ctx, userID, agentID),
+		Speech:        m.synthesizer.Describe(ctx, userID, agentID),
 	}
 }
 

@@ -12,7 +12,7 @@ var agentSettingKeys = setOf(
 	"max_consecutive_read_only_iterations", "max_consecutive_tool_failures", "subagent_max_children_per_run",
 	"assistant_behavior_notes", "auto_skill_learning", "system_one_model", "neorouter_roles",
 	"ai_provider_configs", "default_chat_model", "default_subagent_model", "default_speech_model",
-	"task_models", "enabled_models", "voice_stt_provider", "voice_stt_model", "voice_live_provider",
+	"task_models", "enabled_models", "voice_stt_provider", "voice_stt_model", "voice_speech_model", "voice_live_provider",
 	"voice_live_model", "voice_live_voice", "voice_input_mode", "last_platform", "last_chat_id",
 	"reasoning_effort",
 )

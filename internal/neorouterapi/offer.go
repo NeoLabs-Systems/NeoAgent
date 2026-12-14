@@ -18,6 +18,7 @@ var roleTypes = []struct {
 	{"chat", "chat"},
 	{"system_one", "moderation"},
 	{"transcription", "transcription"},
+	{"speech", "speech"},
 	{"live", "live"},
 	{"embeddings", "embedding"},
 	{"images", "image"},

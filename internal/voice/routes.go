@@ -3,6 +3,7 @@ package voice
 import (
 	"bytes"
 	"crypto/rand"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -71,6 +72,7 @@ func sessionUserID(r *http.Request) (int64, bool) {
 func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/voice-assistant/capabilities", a.capabilities)
 	mux.HandleFunc("POST /api/voice-assistant/transcribe", a.transcribe)
+	mux.HandleFunc("POST /api/voice-assistant/speak", a.speak)
 }
 
 func (a *API) capabilities(w http.ResponseWriter, r *http.Request) {
@@ -118,6 +120,48 @@ func (a *API) transcribe(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	httpx.WriteJSON(w, 200, map[string]any{"transcript": transcript})
+}
+
+func (a *API) speak(w http.ResponseWriter, r *http.Request) {
+	userID, ok := a.cfg.UserID(r)
+	if !ok {
+		httpx.Error(w, 401, "Unauthorized")
+		return
+	}
+	body, err := readJSONObject(r)
+	if err != nil {
+		httpx.Error(w, 400, err.Error())
+		return
+	}
+	text := livevoice.TrimJS(jsString(body["text"]))
+	if text == "" {
+		httpx.Error(w, 400, "text is required.")
+		return
+	}
+	agentID := jsString(body["agentId"])
+	if agentID == "" {
+		agentID = a.cfg.AgentCandidate(r)
+	}
+	var speed *float64
+	if raw, ok := body["speed"].(float64); ok && raw > 0 {
+		speed = &raw
+	}
+	res, err := a.cfg.Manager.Synthesizer().Speak(r.Context(), userID, agentID, SpeakRequest{
+		Text:   text,
+		Model:  livevoice.TrimJS(jsString(body["model"])),
+		Voice:  livevoice.TrimJS(jsString(body["voice"])),
+		Format: livevoice.TrimJS(jsString(body["format"])),
+		Speed:  speed,
+	})
+	if err != nil {
+		a.fail(w, err)
+		return
+	}
+	httpx.WriteJSON(w, 200, map[string]any{
+		"audioBase64": base64.StdEncoding.EncodeToString(res.Audio),
+		"mimeType":    res.Mime,
+		"format":      res.Format,
+	})
 }
 
 // audioClip prepares dictated audio for a provider: raw PCM is wrapped as a

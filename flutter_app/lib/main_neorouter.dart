@@ -405,6 +405,7 @@ class _NeoRouterRolesDialogState extends State<_NeoRouterRolesDialog> {
     'chat' => appStrings.neoRouterRoleChat,
     'system_one' => appStrings.neoRouterRoleSystemOne,
     'transcription' => appStrings.neoRouterRoleTranscription,
+    'speech' => appStrings.neoRouterRoleSpeech,
     'live' => appStrings.neoRouterRoleLive,
     'embeddings' => appStrings.neoRouterRoleEmbeddings,
     'images' => appStrings.neoRouterRoleImages,

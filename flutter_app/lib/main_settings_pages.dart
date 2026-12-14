@@ -730,6 +730,12 @@ class _VoiceSettingsPage extends StatelessWidget {
     final sttProviders = _maps(transcription['providers']);
     final sttViaNeoRouter = transcription['neorouter'] == true;
     final selectedStt = controller.voiceSttProvider;
+    final speech = _jsonMap(capabilities['speech']);
+    final ttsViaNeoRouter = speech['neorouter'] == true;
+    final ttsModels = _maps(speech['models']);
+    final selectedTtsModel = controller.voiceSpeechModel.isEmpty
+        ? 'auto'
+        : controller.voiceSpeechModel;
     String sttDefaultModel(String id) =>
         sttProviders
             .firstWhere(
@@ -910,6 +916,38 @@ class _VoiceSettingsPage extends StatelessWidget {
                 });
               },
             ),
+            if (ttsViaNeoRouter || ttsModels.isNotEmpty)
+              pickerRow(
+                anchor: 'textToSpeech',
+                label: appStrings.voiceTextToSpeech,
+                value: selectedTtsModel,
+                options: <_ModelPickerOption>[
+                  _ModelPickerOption(
+                    value: 'auto',
+                    label: appStrings.voiceTtsAutoNeoRouter,
+                    isAuto: true,
+                  ),
+                  for (final model in ttsModels)
+                    if (model['id']?.toString() != 'auto')
+                      _ModelPickerOption(
+                        value: model['id']?.toString() ?? '',
+                        label:
+                            'NeoRouter · ${model['label'] ?? model['id'] ?? ''}',
+                      ),
+                  if (selectedTtsModel != 'auto' &&
+                      !ttsModels.any(
+                        (m) => m['id']?.toString() == selectedTtsModel,
+                      ))
+                    _ModelPickerOption(
+                      value: selectedTtsModel,
+                      label: 'NeoRouter · $selectedTtsModel',
+                    ),
+                ],
+                onChanged: (value) => _autosaveSettings(
+                  controller,
+                  <String, dynamic>{'voice_speech_model': value},
+                ),
+              ),
             pickerRow(
               anchor: 'voiceReplyModel',
               label: appStrings.voiceReplyModel,
