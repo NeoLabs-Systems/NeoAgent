@@ -699,7 +699,7 @@ jobs:
             > "$ARCH_DESKTOP_DIR/neoagent.desktop"
           chmod 0755 "$PKG_ROOT/DEBIAN"
           chmod 0644 "$PKG_ROOT/DEBIAN/control"
-          dpkg-deb --build "$PKG_ROOT" "$DIST_DIR/neoagent-linux-amd64-${{ steps.version.outputs.deb_version }}.deb"
+          dpkg-deb --build "$PKG_ROOT" "$DIST_DIR/neoagent-linux-amd64-${{ steps.version.outputs.version }}.deb"
           fpm -s dir -t pacman \
             -n neoagent \
             -v "${{ steps.version.outputs.deb_version }}" \
@@ -715,7 +715,7 @@ jobs:
             --pacman-optional-depends "gnome-screenshot: screen capture on GNOME" \
             --pacman-optional-depends "spectacle: screen capture on KDE" \
             -C "$ARCH_ROOT" \
-            --package "$DIST_DIR/neoagent-arch-x86_64-${{ steps.version.outputs.deb_version }}-1.pkg.tar.zst" \
+            --package "$DIST_DIR/neoagent-arch-x86_64-${{ steps.version.outputs.version }}-1.pkg.tar.zst" \
             .
 
       - name: Build AppImage
