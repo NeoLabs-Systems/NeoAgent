@@ -84,11 +84,17 @@ type Pipeline struct {
 	pushAudio    []byte
 	turn         *pipelineTurn
 	queued       []string
+	// notes wait for the answer in flight, so they never land between a
+	// tool call and its result.
+	notes []llm.Message
 }
 
-// pipelineTurn is one answer in flight.
+// pipelineTurn is one answer in flight. Its messages join the history only
+// when it ends, in one piece, so a cut-off answer never interleaves with the
+// next one.
 type pipelineTurn struct {
-	cancel context.CancelFunc
+	cancel   context.CancelFunc
+	messages []llm.Message
 }
 
 // NewPipeline builds an unconnected speech pipeline.
@@ -188,7 +194,12 @@ func (p *Pipeline) Say(text, _ string) {
 func (p *Pipeline) Note(text, _ string) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	p.history = append(p.history, llm.Message{Role: "user", Content: pipelineNotePrefix + text})
+	note := llm.Message{Role: "user", Content: pipelineNotePrefix + text}
+	if p.turn != nil {
+		p.notes = append(p.notes, note)
+		return
+	}
+	p.history = append(p.history, note)
 }
 
 // Close ends the call.
@@ -252,19 +263,23 @@ func (p *Pipeline) runTurn(ctx context.Context, turn *pipelineTurn, audio []byte
 		}
 		p.emit(func() { p.cfg.Handlers.OnInputTranscript(prompt) })
 	}
-	p.appendHistory(llm.Message{Role: "user", Content: prompt})
+	turn.messages = []llm.Message{{Role: "user", Content: prompt}}
 	p.answer(ctx, turn)
 }
 
-// endTurn clears the finished answer and starts a told message that waited.
+// endTurn adds the turn to the history, with the notes that waited for it,
+// and starts a told message that waited.
 func (p *Pipeline) endTurn(turn *pipelineTurn) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	turn.cancel()
+	p.history = append(p.history, turn.messages...)
 	if p.turn != turn {
 		return
 	}
 	p.turn = nil
+	p.history = append(p.history, p.notes...)
+	p.notes = nil
 	if len(p.queued) > 0 && !p.closed {
 		next := p.queued[0]
 		p.queued = p.queued[1:]
@@ -279,11 +294,13 @@ func (p *Pipeline) answer(ctx context.Context, turn *pipelineTurn) {
 	voice := newPipelineVoice(ctx, p, turn)
 	defer voice.Close()
 	for round := 0; round < pipelineToolRounds; round++ {
-		reply, err := p.streamRound(ctx, voice)
+		reply, err := p.streamRound(ctx, voice, turn.messages)
 		if ctx.Err() != nil {
+			// Only what the owner heard of a cut-off answer is kept; its
+			// unfinished tool calls are left out.
 			voice.Close()
 			if heard := voice.Heard(); heard != "" {
-				p.appendHistory(llm.Message{Role: "assistant", Content: heard})
+				turn.messages = append(turn.messages, llm.Message{Role: "assistant", Content: heard})
 			}
 			return
 		}
@@ -291,15 +308,17 @@ func (p *Pipeline) answer(ctx context.Context, turn *pipelineTurn) {
 			p.emit(func() { p.cfg.Handlers.OnError(err) })
 			return
 		}
-		p.appendHistory(reply)
 		if len(reply.ToolCalls) == 0 {
+			turn.messages = append(turn.messages, reply)
 			break
 		}
+		results := make([]llm.Message, 0, len(reply.ToolCalls))
 		hangingUp := false
 		for _, call := range reply.ToolCalls {
-			p.appendHistory(llm.Message{Role: "tool", ToolCallID: call.ID, Content: p.runTool(voice, call)})
+			results = append(results, llm.Message{Role: "tool", ToolCallID: call.ID, Content: p.runTool(voice, call)})
 			hangingUp = hangingUp || call.Function.Name == p.cfg.HangUpTool
 		}
+		turn.messages = append(append(turn.messages, reply), results...)
 		if hangingUp {
 			break
 		}
@@ -312,11 +331,11 @@ func (p *Pipeline) answer(ctx context.Context, turn *pipelineTurn) {
 
 // streamRound is one model call: its text is spoken as it streams. It
 // returns the answer as the history keeps it.
-func (p *Pipeline) streamRound(ctx context.Context, voice *pipelineVoice) (llm.Message, error) {
+func (p *Pipeline) streamRound(ctx context.Context, voice *pipelineVoice, turnMessages []llm.Message) (llm.Message, error) {
 	var splitter sentenceSplitter
 	var text strings.Builder
 	reply := llm.Message{Role: "assistant"}
-	for ev, err := range p.cfg.Services.Reply(ctx, p.snapshot(), p.cfg.Tools) {
+	for ev, err := range p.cfg.Services.Reply(ctx, append(p.snapshot(), turnMessages...), p.cfg.Tools) {
 		if err != nil {
 			return llm.Message{}, err
 		}
@@ -370,12 +389,6 @@ func (p *Pipeline) runTool(voice *pipelineVoice, call llm.ToolCall) string {
 	case <-p.done:
 		return `{"error":"The call has ended."}`
 	}
-}
-
-func (p *Pipeline) appendHistory(m llm.Message) {
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	p.history = append(p.history, m)
 }
 
 func (p *Pipeline) snapshot() []llm.Message {

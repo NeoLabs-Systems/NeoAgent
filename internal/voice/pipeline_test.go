@@ -317,3 +317,27 @@ func TestCatalogOffersThePipelineOnlyWhenReady(t *testing.T) {
 		t.Fatalf("speech provider = %+v", p)
 	}
 }
+
+func TestPipelineKeepsNotesOutOfAnAnswerInFlight(t *testing.T) {
+	p := NewPipeline(PipelineConfig{})
+	turn := &pipelineTurn{cancel: func() {}}
+	p.turn = turn
+	p.Note("Task t1 finished.", "")
+	turn.messages = []llm.Message{
+		{Role: "user", Content: "Buch den Tisch"},
+		{Role: "assistant", ToolCalls: []llm.ToolCall{{ID: "c1"}}},
+		{Role: "tool", ToolCallID: "c1", Content: "{}"},
+		{Role: "assistant", Content: "Läuft."},
+	}
+	p.endTurn(turn)
+	var roles []string
+	for _, m := range p.history {
+		roles = append(roles, m.Role)
+	}
+	if want := []string{"user", "assistant", "tool", "assistant", "user"}; !reflect.DeepEqual(roles, want) {
+		t.Fatalf("history roles %v, want %v", roles, want)
+	}
+	if !strings.Contains(p.history[4].Content.(string), "Task t1 finished.") {
+		t.Fatalf("the note was lost: %+v", p.history[4])
+	}
+}
