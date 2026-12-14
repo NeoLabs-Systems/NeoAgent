@@ -26,7 +26,7 @@ var SettingsPages = []SettingsPage{
 	{"computer", "Computer workspace (VM, browser, desktop), shell, Social Reach cookies.", []string{"computerRuntime", "shell", "socialReach"}},
 	{"models", "Chat model, model pool, SystemOne models, per-task models, bring-your-own API keys.", []string{"chatModel", "modelPool", "systemOne", "apiKeys"}},
 	{"behavior", "Persona and behavior notes, social behavior in group chats.", []string{"persona", "socialBehavior", "turnTaking", "minimumNeed", "batchWindow"}},
-	{"voice", "Voice input mode, live voice provider, model and voice, speech-to-text, voice reply model.", []string{"inputMode", "liveProvider", "liveModel", "liveVoice", "speechToText", "voiceReplyModel"}},
+	{"voice", "Call mode (live or speech-to-text + text-to-speech), voice input mode, live voice provider, model and voice, speech-to-text, text-to-speech, voice reply model.", []string{"callMode", "inputMode", "liveProvider", "liveModel", "liveVoice", "speechToText", "textToSpeech", "voiceReplyModel"}},
 	{"messaging", "Messaging platforms (WhatsApp, Telegram, Discord, Signal, Slack, webhooks): linking, group participation, delivery.", []string{"channels", "participation", "delivery"}},
 	{"general", "Theme, language, time zone, desktop window and hotkey, location and notification triggers, redo onboarding.", []string{"theme", "language", "timeZone", "closeWindow", "hotkey", "locationTriggers", "notificationTriggers", "onboarding"}},
 	{"system", "Server updates and release channel. Desktop app only.", []string{"server"}},

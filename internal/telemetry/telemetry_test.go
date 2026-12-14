@@ -148,7 +148,7 @@ func TestReportedValuesPassTheManifest(t *testing.T) {
 		}
 	}
 	for _, platform := range []string{"voice_live", "wearable_live", "other"} {
-		for _, p := range []string{"openai", "google", "neorouter_openai", "neorouter_google", "elsewhere"} {
+		for _, p := range []string{"openai", "google", "neorouter_openai", "neorouter_google", "speech", "elsewhere"} {
 			tel.VoiceSessionOpened(platform, p, true, nil)
 			tel.VoiceSessionOpened(platform, p, false, errors.New("x"))
 		}

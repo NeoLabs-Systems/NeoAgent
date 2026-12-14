@@ -234,6 +234,17 @@ class _AgentCallScreenState extends State<AgentCallScreen> {
             _liveLabel(live),
             style: GoogleFonts.geist(fontSize: 14, color: _CallColors.accent),
           ),
+          if (live.viaSpeechPipeline) ...<Widget>[
+            const SizedBox(height: 6),
+            Text(
+              appStrings.callViaSpeechPipeline,
+              textAlign: TextAlign.center,
+              style: GoogleFonts.geist(
+                fontSize: 12,
+                color: _CallColors.textMuted,
+              ),
+            ),
+          ],
           if (live.hasActiveTask) ...<Widget>[
             const SizedBox(height: 16),
             _BackgroundTaskLine(

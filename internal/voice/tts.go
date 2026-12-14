@@ -108,6 +108,12 @@ func (s *Synthesizer) Describe(ctx context.Context, userID int64, agentID string
 	}
 }
 
+// Ready reports whether a NeoRouter speaks for the agent.
+func (s *Synthesizer) Ready(userID int64, agentID string) bool {
+	router, ok := s.AI.NeoRouterFor(userID, agentID, "speech")
+	return ok && strings.TrimSpace(router.APIKey) != "" && strings.TrimSpace(router.APIBase) != ""
+}
+
 // Speak synthesizes text into audio using NeoRouter's POST /v1/audio/speech.
 func (s *Synthesizer) Speak(ctx context.Context, userID int64, agentID string, req SpeakRequest) (*SpeakResult, error) {
 	text := strings.TrimSpace(req.Text)

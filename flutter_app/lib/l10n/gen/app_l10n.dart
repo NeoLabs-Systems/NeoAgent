@@ -11989,12 +11989,6 @@ abstract class AppL10n {
   /// **'Speech-to-text'**
   String get speechToText;
 
-  /// No description provided for @speechToTextTranscribesVoiceNotes.
-  ///
-  /// In en, this message translates to:
-  /// **'Speech-to-text transcribes voice notes and dictation. Auto uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers voice notes.'**
-  String get speechToTextTranscribesVoiceNotes;
-
   /// No description provided for @sqlConsole.
   ///
   /// In en, this message translates to:
@@ -14251,23 +14245,11 @@ abstract class AppL10n {
   /// **'voice call gpt-live gemini live model speech realtime'**
   String get voiceCallGptLiveGeminiLive;
 
-  /// No description provided for @voiceCallsRunOnALive.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice calls run on a live speech-to-speech model with the same persona, memory and chat history as NeoAgent. It answers right away and hands real work to the normal agent, which keeps running in the background.'**
-  String get voiceCallsRunOnALive;
-
   /// No description provided for @voiceNoteSpeechTranscriptionApiKey.
   ///
   /// In en, this message translates to:
   /// **'voice note speech transcription api key'**
   String get voiceNoteSpeechTranscriptionApiKey;
-
-  /// No description provided for @voiceNotesAndDictation.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice notes and dictation'**
-  String get voiceNotesAndDictation;
 
   /// No description provided for @voicePlaybackIsUnavailableOnThis.
   ///
@@ -24192,6 +24174,72 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool'**
   String get linuxInputNeedsXdotool;
+
+  /// No description provided for @voiceCallMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Call mode'**
+  String get voiceCallMode;
+
+  /// No description provided for @voiceCallModeLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live (recommended)'**
+  String get voiceCallModeLive;
+
+  /// No description provided for @voiceCallModePipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'STT + TTS'**
+  String get voiceCallModePipeline;
+
+  /// No description provided for @voiceCallsGroupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.'**
+  String get voiceCallsGroupDescription;
+
+  /// No description provided for @voiceCallModeLiveDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.'**
+  String get voiceCallModeLiveDescription;
+
+  /// No description provided for @voiceCallModeLiveNoFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.'**
+  String get voiceCallModeLiveNoFallback;
+
+  /// No description provided for @voiceCallModePipelineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.'**
+  String get voiceCallModePipelineDescription;
+
+  /// No description provided for @voiceCallModePipelineNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.'**
+  String get voiceCallModePipelineNotReady;
+
+  /// No description provided for @voiceSpeechGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech-to-text and text-to-speech'**
+  String get voiceSpeechGroup;
+
+  /// No description provided for @voiceSpeechGroupDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.'**
+  String get voiceSpeechGroupDescription;
+
+  /// No description provided for @callViaSpeechPipeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Via speech-to-text and text-to-speech'**
+  String get callViaSpeechPipeline;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

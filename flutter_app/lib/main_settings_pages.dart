@@ -667,6 +667,11 @@ class _VoiceSettingsPage extends StatelessWidget {
     value,
   ).whereType<Map>().map((item) => Map<String, dynamic>.from(item)).toList();
 
+  /// The speech pipeline: calls through speech-to-text, the voice reply model
+  /// and text-to-speech instead of a live model. The server lists it with the
+  /// live providers, so the call mode is the provider setting itself.
+  static const String _pipelineProviderId = 'speech';
+
   static const Map<String, dynamic> _neoRouterProvider = <String, dynamic>{
     'id': 'neorouter',
     'label': 'NeoRouter',
@@ -710,7 +715,14 @@ class _VoiceSettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final capabilities = controller.voiceCapabilities;
-    final liveProviders = _maps(capabilities['providers']);
+    final allProviders = _maps(capabilities['providers']);
+    final pipelineReady = allProviders.any(
+      (item) =>
+          item['id'] == _pipelineProviderId && item['available'] == true,
+    );
+    final liveProviders = allProviders
+        .where((item) => item['id'] != _pipelineProviderId)
+        .toList();
     final usableLive = liveProviders
         .where((item) => item['available'] == true)
         .toList();
@@ -722,6 +734,13 @@ class _VoiceSettingsPage extends StatelessWidget {
     );
     final serverDefault = liveProvider(defaultProviderId);
     final selectedLive = controller.voiceLiveProvider;
+    final pipelineMode =
+        (selectedLive.isEmpty ? defaultProviderId : selectedLive) ==
+        _pipelineProviderId;
+    // Back to live: the server default, unless that is the pipeline itself.
+    final liveChoice = defaultProviderId != _pipelineProviderId
+        ? ''
+        : (usableLive.isEmpty ? '' : usableLive.first['id'].toString());
     final effective = liveProvider(
       selectedLive.isEmpty ? defaultProviderId : selectedLive,
     );
@@ -789,8 +808,35 @@ class _VoiceSettingsPage extends StatelessWidget {
       children: <Widget>[
         _SettingsGroup(
           title: appStrings.liveVoice,
-          description: appStrings.voiceCallsRunOnALive,
+          description: appStrings.voiceCallsGroupDescription,
           children: <Widget>[
+            _SettingsRow(
+              anchor: 'callMode',
+              label: appStrings.voiceCallMode,
+              description: pipelineMode
+                  ? (pipelineReady
+                        ? appStrings.voiceCallModePipelineDescription
+                        : appStrings.voiceCallModePipelineNotReady)
+                  : (pipelineReady
+                        ? appStrings.voiceCallModeLiveDescription
+                        : appStrings.voiceCallModeLiveNoFallback),
+              control: _SettingsChoice<bool>(
+                value: pipelineMode,
+                options: <(bool, String)>[
+                  (false, appStrings.voiceCallModeLive),
+                  (true, appStrings.voiceCallModePipeline),
+                ],
+                // A model or voice only fits the provider it came from.
+                onChanged: (pipeline) =>
+                    _autosaveSettings(controller, <String, dynamic>{
+                      'voice_live_provider': pipeline
+                          ? _pipelineProviderId
+                          : liveChoice,
+                      'voice_live_model': '',
+                      'voice_live_voice': '',
+                    }),
+              ),
+            ),
             _SettingsRow(
               anchor: 'inputMode',
               label: appStrings.inputMode,
@@ -809,73 +855,75 @@ class _VoiceSettingsPage extends StatelessWidget {
                 ),
               ),
             ),
-            pickerRow(
-              anchor: 'liveProvider',
-              label: appStrings.liveModelProvider,
-              description: usableLive.isEmpty
-                  ? appStrings.voiceLiveNoProvider
-                  : appStrings.gptLiveUsesYourOpenaiApi,
-              value: selectedLive,
-              options: <_ModelPickerOption>[
-                _providerOption(
-                  serverDefault,
-                  value: '',
-                  label: appStrings.serverDefaultArg1(
-                    serverDefault['label'] ?? defaultProviderId,
+            if (!pipelineMode) ...<Widget>[
+              pickerRow(
+                anchor: 'liveProvider',
+                label: appStrings.liveModelProvider,
+                description: usableLive.isEmpty
+                    ? appStrings.voiceLiveNoProvider
+                    : appStrings.gptLiveUsesYourOpenaiApi,
+                value: selectedLive,
+                options: <_ModelPickerOption>[
+                  _providerOption(
+                    serverDefault,
+                    value: '',
+                    label: appStrings.serverDefaultArg1(
+                      serverDefault['label'] ?? defaultProviderId,
+                    ),
                   ),
+                  for (final provider in usableLive) _providerOption(provider),
+                  if (selectedLive.isNotEmpty &&
+                      !usableLive.any((item) => item['id'] == selectedLive))
+                    _providerOption(liveProvider(selectedLive)),
+                ],
+                // A model or voice only fits the provider it came from.
+                onChanged: (value) =>
+                    _autosaveSettings(controller, <String, dynamic>{
+                      'voice_live_provider': value,
+                      'voice_live_model': '',
+                      'voice_live_voice': '',
+                    }),
+              ),
+              pickerRow(
+                anchor: 'liveModel',
+                label: appStrings.liveModel,
+                enabled: liveReady,
+                value: controller.voiceLiveModel,
+                options: _withDefault(
+                  appStrings.defaultArg1(
+                    effective['defaultModel']?.toString() ?? effectiveLabel,
+                  ),
+                  liveModels,
+                  controller.voiceLiveModel,
                 ),
-                for (final provider in usableLive) _providerOption(provider),
-                if (selectedLive.isNotEmpty &&
-                    !usableLive.any((item) => item['id'] == selectedLive))
-                  _providerOption(liveProvider(selectedLive)),
-              ],
-              // A model or voice only fits the provider it came from.
-              onChanged: (value) =>
-                  _autosaveSettings(controller, <String, dynamic>{
-                    'voice_live_provider': value,
-                    'voice_live_model': '',
-                    'voice_live_voice': '',
-                  }),
-            ),
-            pickerRow(
-              anchor: 'liveModel',
-              label: appStrings.liveModel,
-              enabled: liveReady,
-              value: controller.voiceLiveModel,
-              options: _withDefault(
-                appStrings.defaultArg1(
-                  effective['defaultModel']?.toString() ?? effectiveLabel,
+                onChanged: (value) => _autosaveSettings(
+                  controller,
+                  <String, dynamic>{'voice_live_model': value},
                 ),
-                liveModels,
-                controller.voiceLiveModel,
               ),
-              onChanged: (value) => _autosaveSettings(
-                controller,
-                <String, dynamic>{'voice_live_model': value},
-              ),
-            ),
-            pickerRow(
-              anchor: 'liveVoice',
-              label: appStrings.settingsLiveVoice,
-              enabled: liveReady,
-              value: controller.voiceLiveVoice,
-              options: _withDefault(
-                appStrings.defaultArg1(
-                  effective['defaultVoice']?.toString() ?? effectiveLabel,
+              pickerRow(
+                anchor: 'liveVoice',
+                label: appStrings.settingsLiveVoice,
+                enabled: liveReady,
+                value: controller.voiceLiveVoice,
+                options: _withDefault(
+                  appStrings.defaultArg1(
+                    effective['defaultVoice']?.toString() ?? effectiveLabel,
+                  ),
+                  liveVoices,
+                  controller.voiceLiveVoice,
                 ),
-                liveVoices,
-                controller.voiceLiveVoice,
+                onChanged: (value) => _autosaveSettings(
+                  controller,
+                  <String, dynamic>{'voice_live_voice': value},
+                ),
               ),
-              onChanged: (value) => _autosaveSettings(
-                controller,
-                <String, dynamic>{'voice_live_voice': value},
-              ),
-            ),
+            ],
           ],
         ),
         _SettingsGroup(
-          title: appStrings.voiceNotesAndDictation,
-          description: appStrings.speechToTextTranscribesVoiceNotes,
+          title: appStrings.voiceSpeechGroup,
+          description: appStrings.voiceSpeechGroupDescription,
           children: <Widget>[
             pickerRow(
               anchor: 'speechToText',

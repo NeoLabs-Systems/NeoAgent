@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"iter"
 	"os"
 	"path/filepath"
 	"regexp"
@@ -212,6 +213,21 @@ func (v voiceEngine) RunMeta(runID string) (voice.RunMeta, bool) {
 func (v voiceEngine) Abort(runID string, userID int64, reason string) bool {
 	e := v.link.get()
 	return e != nil && e.Abort(runID, userID, reason)
+}
+
+// voiceReplier answers calls through the speech pipeline with the agent's
+// voice reply model (default_speech_model), the one voice notes answer with.
+type voiceReplier struct {
+	link  *engineLink
+	model func(ctx context.Context, userID int64, agentID string) string
+}
+
+func (v voiceReplier) StreamReply(ctx context.Context, userID int64, agentID string, msgs []llm.Message, tools []llm.Tool) iter.Seq2[llm.Event, error] {
+	e := v.link.get()
+	if e == nil {
+		return func(yield func(llm.Event, error) bool) { yield(llm.Event{}, errEngineNotReady) }
+	}
+	return e.StreamReply(ctx, agent.ReplyRequest{UserID: userID, AgentID: agentID, ModelID: v.model(ctx, userID, agentID), Messages: msgs, Tools: tools})
 }
 
 func toVoiceRuns(runs []agent.BackgroundRun) []voice.BackgroundRun {

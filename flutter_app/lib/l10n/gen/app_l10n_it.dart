@@ -7221,10 +7221,6 @@ class AppL10nIt extends AppL10n {
   String get speechToText => 'Discorso in testo';
 
   @override
-  String get speechToTextTranscribesVoiceNotes =>
-      'La sintesi vocale trascrive le note vocali e la dettatura. Auto utilizza OpenAI, Gemini o Deepgram, a seconda di quale abbia una chiave API. Il modello di risposta vocale è il modello di chat che risponde alle note vocali.';
-
-  @override
   String get sqlConsole => 'Consolle SQL';
 
   @override
@@ -8613,15 +8609,8 @@ class AppL10nIt extends AppL10n {
       'chiamata vocale gpt-live gemini modello live discorso in tempo reale';
 
   @override
-  String get voiceCallsRunOnALive =>
-      'Le chiamate vocali vengono eseguite su un modello di sintesi vocale dal vivo con la stessa persona, memoria e cronologia chat di NeoAgent. Risponde immediatamente e affida il vero lavoro all\'agente normale, che continua a funzionare in background.';
-
-  @override
   String get voiceNoteSpeechTranscriptionApiKey =>
       'Chiave API di trascrizione vocale delle note vocali';
-
-  @override
-  String get voiceNotesAndDictation => 'Note vocali e dettatura';
 
   @override
   String get voicePlaybackIsUnavailableOnThis =>
@@ -14737,4 +14726,43 @@ class AppL10nIt extends AppL10n {
   @override
   String get linuxInputNeedsXdotool =>
       'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
+
+  @override
+  String get voiceCallMode => 'Call mode';
+
+  @override
+  String get voiceCallModeLive => 'Live (recommended)';
+
+  @override
+  String get voiceCallModePipeline => 'STT + TTS';
+
+  @override
+  String get voiceCallsGroupDescription =>
+      'Calls have the same persona, memory and chat history as NeoAgent. They answer right away and hand real work to the agent, which keeps running in the background.';
+
+  @override
+  String get voiceCallModeLiveDescription =>
+      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. If it can\'t be reached, the call switches to STT + TTS on its own.';
+
+  @override
+  String get voiceCallModeLiveNoFallback =>
+      'A live speech-to-speech model hears you and answers directly: the fastest and most natural. Set up speech-to-text and text-to-speech below so calls keep working when it can\'t be reached.';
+
+  @override
+  String get voiceCallModePipelineDescription =>
+      'Speech-to-text writes down what you say, the voice reply model answers, and text-to-speech reads the answer aloud sentence by sentence. Works with any chat model, a little slower than live.';
+
+  @override
+  String get voiceCallModePipelineNotReady =>
+      'STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.';
+
+  @override
+  String get voiceSpeechGroup => 'Speech-to-text and text-to-speech';
+
+  @override
+  String get voiceSpeechGroupDescription =>
+      'Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.';
+
+  @override
+  String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
 }

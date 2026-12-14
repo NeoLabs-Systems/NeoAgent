@@ -380,7 +380,7 @@ func (t *Telemetry) VoiceSessionOpened(platform, provider string, agentInitiated
 		surface = "wearable"
 	}
 	switch provider {
-	case "openai", "google", "neorouter_openai", "neorouter_google":
+	case "openai", "google", "neorouter_openai", "neorouter_google", "speech":
 	default:
 		provider = "other"
 	}

@@ -55,6 +55,9 @@ func RankLiveModels(models []LiveModel) []LiveModel {
 type LiveCatalog struct {
 	AI       AIDirectory
 	Defaults Defaults
+	// PipelineReady reports whether the agent can call through the speech
+	// pipeline; nil means it cannot.
+	PipelineReady func(ctx context.Context, userID int64, agentID string) bool
 }
 
 // providerReady: whether this person can call through the provider at all. It
@@ -68,6 +71,14 @@ func (c LiveCatalog) providerReady(userID int64, agentID string, p LiveProvider)
 // model list, refreshed and cached like the chat models; without a key there is
 // nothing to list.
 func (c LiveCatalog) ListModels(ctx context.Context, userID int64, agentID string, p LiveProvider) ([]LiveModel, error) {
+	// The speech pipeline has no model of its own to choose: it answers with
+	// the agent's voice reply model.
+	if p.IsPipeline() {
+		if c.PipelineReady == nil || !c.PipelineReady(ctx, userID, agentID) {
+			return nil, nil
+		}
+		return []LiveModel{{ID: PipelineAdapter}}, nil
+	}
 	if !c.providerReady(userID, agentID, p) {
 		return nil, nil
 	}

@@ -111,7 +111,7 @@ events:
         values: [app, wearable, other]
       provider:
         label: Live provider
-        values: [openai, google, neorouter_openai, neorouter_google, other]
+        values: [openai, google, neorouter_openai, neorouter_google, speech, other]
       initiated:
         label: Started by
         values: [person, agent]

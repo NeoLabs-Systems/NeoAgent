@@ -15,6 +15,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/livevoice"
+	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
 //go:embed declarations.json
@@ -44,13 +45,15 @@ const shutdownTimeout = 10 * time.Second
 
 // ManagerConfig wires the voice runtime.
 type ManagerConfig struct {
-	DB       *dbx.DB
-	Log      *slog.Logger
-	Getenv   func(string) string
-	Agents   Agents
-	AI       AIDirectory
-	Persona  Persona
-	Engine   Engine
+	DB      *dbx.DB
+	Log     *slog.Logger
+	Getenv  func(string) string
+	Agents  Agents
+	AI      AIDirectory
+	Persona Persona
+	Engine  Engine
+	// Reply answers calls through the speech pipeline; nil leaves it out.
+	Reply    Replier
 	Render   Renderer
 	ErrorFor ErrorWriter
 	// Sanitize words an error for logs and model-facing text (publicerr.Sanitize).
@@ -94,6 +97,8 @@ type Manager struct {
 	transcriber  *Transcriber
 	synthesizer  *Synthesizer
 	declarations []any
+	// tools are the declarations as the speech pipeline's reply model takes them.
+	tools []llm.Tool
 
 	mu           sync.Mutex
 	sessions     map[string]*Call
@@ -116,16 +121,18 @@ func NewManager(cfg ManagerConfig) (*Manager, error) {
 	}
 	defaults := Defaults{Getenv: cfg.Getenv}
 	settings := SettingsReader{DB: cfg.DB, Agents: cfg.Agents, Defaults: defaults}
-	return &Manager{
+	m := &Manager{
 		cfg:          cfg,
-		catalog:      LiveCatalog{AI: cfg.AI, Defaults: defaults},
 		settings:     settings,
 		transcriber:  NewTranscriber(cfg.AI, settings, cfg.HTTPClient),
 		synthesizer:  NewSynthesizer(cfg.AI, settings, cfg.HTTPClient),
 		declarations: declarations,
+		tools:        pipelineTools(declarations),
 		sessions:     map[string]*Call{},
 		shutdown:     make(chan struct{}),
-	}, nil
+	}
+	m.catalog = LiveCatalog{AI: cfg.AI, Defaults: defaults, PipelineReady: m.pipelineReady}
+	return m, nil
 }
 
 // Transcriber is the speech-to-text side of the runtime.
@@ -220,11 +227,33 @@ func (m *Manager) OpenSession(ctx context.Context, o OpenOptions) (*Call, error)
 		configured.InputMode = o.InputMode
 	}
 	provider, _ := ProviderByID(configured.LiveProvider)
+	call, err := m.start(ctx, o, agentID, provider, configured)
+	// A live provider that cannot be reached does not cost the owner the call:
+	// it goes through the speech pipeline instead, and the app shows which.
+	if err != nil && !provider.IsPipeline() && ctx.Err() == nil && m.pipelineReady(ctx, o.UserID, agentID) {
+		m.cfg.Log.Warn("Live voice unavailable; calling through the speech pipeline", "provider", provider.ID, "error", m.sanitizeError(err))
+		if fallback, ferr := m.start(ctx, o, agentID, speechPipeline, configured); ferr == nil {
+			return fallback, nil
+		}
+	}
+	return call, err
+}
+
+// start opens a new call through one provider.
+func (m *Manager) start(ctx context.Context, o OpenOptions, agentID string, provider LiveProvider, configured RuntimeSettings) (*Call, error) {
+	if provider.IsPipeline() {
+		// The pipeline answers with the reply model and speaks with the
+		// text-to-speech voice; live model and voice do not apply.
+		configured.LiveModel, configured.LiveVoice = "", ""
+	}
 	model, found, err := m.catalog.Resolve(ctx, o.UserID, agentID, provider, configured.LiveModel)
 	if err != nil {
 		return nil, err
 	}
 	if !found {
+		if provider.IsPipeline() {
+			return nil, ErrPipelineUnavailable
+		}
 		return nil, fmt.Errorf("%s lists no live voice model for this account. Check its API key.", provider.Label)
 	}
 	creds := m.cfg.AI.ProviderCredentials(o.UserID, provider.RuntimeProvider, agentID)
@@ -273,7 +302,7 @@ func (m *Manager) newCall(id string, o OpenOptions, agentID, conversationID stri
 		Settings: livevoice.Settings{Model: model.ID, Voice: settings.LiveVoice, InputMode: settings.InputMode},
 		Sink:     o.Sink,
 		NewAdapter: func(h livevoice.Handlers) livevoice.Adapter {
-			return m.newAdapter(provider, model, settings, creds, h)
+			return m.newAdapter(o.UserID, agentID, provider, model, settings, creds, h)
 		},
 		BuildPrompt: func(ctx context.Context) (livevoice.Prompt, error) {
 			return buildLivePrompt(ctx, m.cfg.Persona, render, promptInputs{
@@ -316,8 +345,14 @@ func (m *Manager) texts() livevoice.Texts {
 	}
 }
 
-func (m *Manager) newAdapter(provider LiveProvider, model LiveModel, settings RuntimeSettings, creds Credentials, h livevoice.Handlers) livevoice.Adapter {
-	if provider.Adapter == "openai" {
+func (m *Manager) newAdapter(userID int64, agentID string, provider LiveProvider, model LiveModel, settings RuntimeSettings, creds Credentials, h livevoice.Handlers) livevoice.Adapter {
+	switch provider.Adapter {
+	case PipelineAdapter:
+		return NewPipeline(PipelineConfig{
+			Services: m.pipelineServices(userID, agentID), Tools: m.tools, HangUpTool: toolEndCall,
+			HandsFree: settings.InputMode != InputPTT, Handlers: h,
+		})
+	case "openai":
 		return livevoice.NewOpenAI(livevoice.OpenAIConfig{
 			APIKey: creds.APIKey, BaseURL: creds.BaseURL, Model: model.ID, Voice: settings.LiveVoice,
 			HTTPClient: m.cfg.HTTPClient, Handlers: h,

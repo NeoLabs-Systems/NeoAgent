@@ -21,7 +21,8 @@ type LiveProvider struct {
 	// only hand off, so checking on, changing or stopping a task is handed off
 	// like any other request.
 	TaskTools bool
-	// Adapter names the protocol's session adapter ("openai" or "google").
+	// Adapter names the protocol's session adapter ("openai", "google" or
+	// "pipeline").
 	Adapter string
 	// Protocol is the live protocol a NeoRouter must relay for this entry, ""
 	// for a direct provider.
@@ -51,6 +52,21 @@ var googleLive = LiveProvider{
 	InputSampleRate: 16000, OutputSampleRate: 24000, TaskTools: true, Adapter: "google",
 }
 
+// PipelineAdapter is the speech pipeline: speech-to-text, the agent's voice
+// reply model and text-to-speech instead of one live voice model.
+const PipelineAdapter = "pipeline"
+
+// speechPipeline calls through the agent's own speech-to-text, reply model and
+// text-to-speech. It needs no live voice model, and calls fall back to it when
+// the chosen live provider cannot be reached.
+var speechPipeline = LiveProvider{
+	ID: "speech", Label: "Speech-to-text + text-to-speech",
+	InputSampleRate: pipelineInputRate, OutputSampleRate: pipelineOutputRate, TaskTools: true, Adapter: PipelineAdapter,
+}
+
+// IsPipeline reports whether calls through the provider use the speech pipeline.
+func (p LiveProvider) IsPipeline() bool { return p.Adapter == PipelineAdapter }
+
 // liveProviders lists the providers in the order the settings show them. A
 // connected NeoRouter relays both protocols to whichever of its providers has
 // the model, so it appears once per protocol with that protocol's voices and
@@ -60,6 +76,7 @@ var liveProviders = []LiveProvider{
 	googleLive,
 	withRouter(openAILive, "neorouter_openai", "NeoRouter · GPT-Live", "openai_live"),
 	withRouter(googleLive, "neorouter_google", "NeoRouter · Gemini Live", "gemini_live"),
+	speechPipeline,
 }
 
 func withRouter(base LiveProvider, id, label, protocol string) LiveProvider {

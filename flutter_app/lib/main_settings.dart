@@ -536,6 +536,12 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   ),
   _SettingsEntry(
     SettingsPage.voice,
+    'callMode',
+    () => appStrings.voiceCallMode,
+    keywords: const <String>['live', 'stt', 'tts', 'text-to-speech', 'fallback'],
+  ),
+  _SettingsEntry(
+    SettingsPage.voice,
     'inputMode',
     () => appStrings.inputMode,
     keywords: const <String>['push to talk', 'hands-free', 'ptt'],
@@ -556,6 +562,12 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
     'speechToText',
     () => appStrings.speechToText,
     keywords: const <String>['stt', 'transcription', 'dictation'],
+  ),
+  _SettingsEntry(
+    SettingsPage.voice,
+    'textToSpeech',
+    () => appStrings.voiceTextToSpeech,
+    keywords: const <String>['tts', 'speech', 'voice messages'],
   ),
   _SettingsEntry(
     SettingsPage.voice,

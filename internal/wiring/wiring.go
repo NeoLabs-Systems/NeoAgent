@@ -348,10 +348,19 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	}
 	app.SystemOne = &systemone.Service{Source: systemOneSource{store: baseSettings.Store, catalog: catalog, router: nrSvc, failures: failures}, Observer: systemOneObserver{db: d.DB, failures: failures, log: d.Log}}
 	sanitize := func(message string) string { return publicerr.Sanitize(message, d.Cfg.Paths.Home, "") }
+	// speechModel is the agent's voice reply model (default_speech_model), for
+	// voice notes and calls through the speech pipeline alike.
+	speechModel := func(ctx context.Context, userID int64, agentID string) string {
+		all, err := (agentSettings{baseSettings.Store}).AISettings(ctx, userID, agentID)
+		if err != nil {
+			return ""
+		}
+		return dyn.Str(all["default_speech_model"])
+	}
 	voiceDir := voiceDirectory{catalog: catalog, dataDir: agentDataDir, decrypt: memMgr.DecryptLocal}
 	voiceMgr, err := voice.NewManager(voice.ManagerConfig{DB: d.DB, Log: d.Log, Getenv: os.Getenv, Agents: agents, AI: voiceDir,
 		Persona: voicePersona{link: link, sources: &agent.PromptSources{DB: d.DB, Memory: memMgr}, mem: memMgr}, Engine: voiceEngine{link: link},
-		Render: prompts.Render, Sanitize: sanitize, HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 2 * time.Minute}),
+		Reply: voiceReplier{link: link, model: speechModel}, Render: prompts.Render, Sanitize: sanitize, HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 2 * time.Minute}),
 		ErrorFor: (&socketServices{users: d.Users}).ErrorMessageForUser, OnSessionOpened: d.Telemetry.VoiceSessionOpened})
 	if err != nil {
 		return nil, err
@@ -366,13 +375,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	inbound.commands = func() *commands.Router { return app.commands }
 	inbound.messages = fixedMessages{baseSettings.Store}
 	inbound.voiceNotes = &voice.NoteProcessor{Transcriber: voiceMgr.Transcriber(), Log: d.Log, FFmpeg: os.Getenv("FFMPEG_BIN")}
-	inbound.speechModel = func(ctx context.Context, userID int64, agentID string) string {
-		all, err := (agentSettings{baseSettings.Store}).AISettings(ctx, userID, agentID)
-		if err != nil {
-			return ""
-		}
-		return dyn.Str(all["default_speech_model"])
-	}
+	inbound.speechModel = speechModel
 	settingsAPI := settings.New(settings.Config{
 		DB: d.DB, Box: localBox, Log: d.Log, TrustProxy: d.Cfg.TrustProxy,
 		RuntimeBackend: settings.RuntimeBackendFor(os.Getenv("TERMINAL_ENV")),

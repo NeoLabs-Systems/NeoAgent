@@ -152,6 +152,20 @@ func (t *Transcriber) Describe(ctx context.Context, userID int64, agentID string
 	return out
 }
 
+// Ready reports whether speech-to-text can transcribe for the agent.
+func (t *Transcriber) Ready(ctx context.Context, userID int64, agentID string) bool {
+	settings, err := t.Settings.Read(ctx, userID, agentID)
+	if err != nil {
+		return false
+	}
+	resolved, err := t.Settings.Agents.Resolve(ctx, userID, agentID)
+	if err != nil {
+		return false
+	}
+	target, err := t.resolveTarget(userID, resolved, settings)
+	return err == nil && target.APIKey != ""
+}
+
 // Clip is a recorded clip to transcribe.
 type Clip struct {
 	Audio    []byte

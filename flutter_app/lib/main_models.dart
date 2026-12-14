@@ -1759,6 +1759,11 @@ class VoiceAssistantLiveState {
   bool get isSpeaking => state == 'speaking';
   bool get isConnecting => state == 'connecting' || state == 'reconnecting';
   bool get hasActiveTask => tasks.isNotEmpty;
+
+  /// The call runs through speech-to-text and text-to-speech, chosen in
+  /// Settings or because the live model could not be reached.
+  bool get viaSpeechPipeline => provider == 'speech';
+
   String get activeRunId => tasks.isEmpty ? '' : tasks.last.runId;
   String get activeTaskRequest => tasks.isEmpty ? '' : tasks.last.request;
 

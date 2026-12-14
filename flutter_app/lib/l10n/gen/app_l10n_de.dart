@@ -7211,10 +7211,6 @@ class AppL10nDe extends AppL10n {
   String get speechToText => 'Sprache zu Text';
 
   @override
-  String get speechToTextTranscribesVoiceNotes =>
-      'Spracherkennung transkribiert Sprachnachrichten und Diktate. Auto verwendet OpenAI, Gemini oder Deepgram – je nachdem, welcher API-Schlüssel hinterlegt ist. Das Sprachantwort-Modell ist das Chat-Modell, das Sprachnachrichten beantwortet.';
-
-  @override
   String get sqlConsole => 'SQL-Konsole';
 
   @override
@@ -8605,15 +8601,8 @@ class AppL10nDe extends AppL10n {
       'anruf sprache gpt-live gemini live modell speech realtime';
 
   @override
-  String get voiceCallsRunOnALive =>
-      'Sprachanrufe laufen über ein Live-Speech-to-Speech-Modell mit derselben Persona, demselben Speicher und derselben Chat-Historie wie NeoAgent. Es antwortet sofort und übergibt echte Arbeit an den normalen Agenten, der im Hintergrund weiterläuft.';
-
-  @override
   String get voiceNoteSpeechTranscriptionApiKey =>
       'sprachnachricht sprache transkription api key';
-
-  @override
-  String get voiceNotesAndDictation => 'Sprachnotizen und Diktat';
 
   @override
   String get voicePlaybackIsUnavailableOnThis =>
@@ -14727,4 +14716,43 @@ class AppL10nDe extends AppL10n {
   @override
   String get linuxInputNeedsXdotool =>
       'Maus- und Tastatursteuerung braucht xdotool. Installieren Sie es, zum Beispiel mit: sudo apt install xdotool';
+
+  @override
+  String get voiceCallMode => 'Anrufmodus';
+
+  @override
+  String get voiceCallModeLive => 'Live (empfohlen)';
+
+  @override
+  String get voiceCallModePipeline => 'STT + TTS';
+
+  @override
+  String get voiceCallsGroupDescription =>
+      'Anrufe haben dieselbe Persona, denselben Speicher und dieselbe Chat-Historie wie NeoAgent. Sie antworten sofort und übergeben echte Arbeit an den Agenten, der im Hintergrund weiterläuft.';
+
+  @override
+  String get voiceCallModeLiveDescription =>
+      'Ein Live-Speech-to-Speech-Modell hört Sie und antwortet direkt: am schnellsten und natürlichsten. Ist es nicht erreichbar, wechselt der Anruf von selbst zu STT + TTS.';
+
+  @override
+  String get voiceCallModeLiveNoFallback =>
+      'Ein Live-Speech-to-Speech-Modell hört Sie und antwortet direkt: am schnellsten und natürlichsten. Richten Sie unten Spracherkennung und Sprachausgabe ein, damit Anrufe auch dann funktionieren, wenn es nicht erreichbar ist.';
+
+  @override
+  String get voiceCallModePipelineDescription =>
+      'Die Spracherkennung schreibt mit, was Sie sagen, das Sprachantwort-Modell antwortet und die Sprachausgabe liest die Antwort Satz für Satz vor. Funktioniert mit jedem Chat-Modell, etwas langsamer als Live.';
+
+  @override
+  String get voiceCallModePipelineNotReady =>
+      'STT + TTS braucht eine Spracherkennung und einen NeoRouter für die Sprachausgabe. Richten Sie beides unten ein.';
+
+  @override
+  String get voiceSpeechGroup => 'Spracherkennung und Sprachausgabe';
+
+  @override
+  String get voiceSpeechGroupDescription =>
+      'Für Sprachnachrichten, Diktate und Sprachantworten, und für Anrufe im Modus STT + TTS. Die automatische Spracherkennung verwendet OpenAI, Gemini oder Deepgram – je nachdem, welcher API-Schlüssel hinterlegt ist. Das Sprachantwort-Modell ist das Chat-Modell, das antwortet.';
+
+  @override
+  String get callViaSpeechPipeline => 'Über Spracherkennung und Sprachausgabe';
 }

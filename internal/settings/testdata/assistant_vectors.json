@@ -132,6 +132,10 @@
        {
         "value": "neorouter_google",
         "label": "NeoRouter · Gemini Live"
+       },
+       {
+        "value": "speech",
+        "label": "Speech-to-text + text-to-speech"
        }
       ]
      },
@@ -402,13 +406,15 @@
        "link": "https://agent.example/app/open/settings/behavior"
       },
       "voice": {
-       "summary": "Voice input mode, live voice provider, model and voice, speech-to-text, voice reply model.",
+       "summary": "Call mode (live or speech-to-text + text-to-speech), voice input mode, live voice provider, model and voice, speech-to-text, text-to-speech, voice reply model.",
        "anchors": [
+        "callMode",
         "inputMode",
         "liveProvider",
         "liveModel",
         "liveVoice",
         "speechToText",
+        "textToSpeech",
         "voiceReplyModel"
        ],
        "link": "https://agent.example/app/open/settings/voice"
@@ -609,13 +615,15 @@
        "link": "https://agent.example/app/open/settings/behavior"
       },
       "voice": {
-       "summary": "Voice input mode, live voice provider, model and voice, speech-to-text, voice reply model.",
+       "summary": "Call mode (live or speech-to-text + text-to-speech), voice input mode, live voice provider, model and voice, speech-to-text, text-to-speech, voice reply model.",
        "anchors": [
+        "callMode",
         "inputMode",
         "liveProvider",
         "liveModel",
         "liveVoice",
         "speechToText",
+        "textToSpeech",
         "voiceReplyModel"
        ],
        "link": "https://agent.example/app/open/settings/voice"
@@ -914,6 +922,10 @@
        {
         "value": "neorouter_google",
         "label": "NeoRouter · Gemini Live"
+       },
+       {
+        "value": "speech",
+        "label": "Speech-to-text + text-to-speech"
        }
       ]
      },
@@ -1053,13 +1065,15 @@
        "link": "https://agent.example/app/open/settings/behavior"
       },
       "voice": {
-       "summary": "Voice input mode, live voice provider, model and voice, speech-to-text, voice reply model.",
+       "summary": "Call mode (live or speech-to-text + text-to-speech), voice input mode, live voice provider, model and voice, speech-to-text, text-to-speech, voice reply model.",
        "anchors": [
+        "callMode",
         "inputMode",
         "liveProvider",
         "liveModel",
         "liveVoice",
         "speechToText",
+        "textToSpeech",
         "voiceReplyModel"
        ],
        "link": "https://agent.example/app/open/settings/voice"
@@ -1240,7 +1254,7 @@
    },
    "result": {
     "success": false,
-    "error": "The voice page has no \"x\". Use one of: inputMode, liveProvider, liveModel, liveVoice, speechToText, voiceReplyModel.",
+    "error": "The voice page has no \"x\". Use one of: callMode, inputMode, liveProvider, liveModel, liveVoice, speechToText, textToSpeech, voiceReplyModel.",
     "expected": {
      "section": "settings | integrations | skills | mcp | tasks | memory | devices | health | runs",
      "page": "settings page when section is settings: profile | security | usage | agents | permissions | computer | models | behavior | voice | messaging | general | system",

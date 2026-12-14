@@ -2,6 +2,9 @@ package voice
 
 import (
 	"context"
+	"iter"
+
+	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
 // Agents resolves which of an account's agents a request is about; the agents
@@ -177,4 +180,10 @@ type AgentDirectory interface {
 	// Describe resolves agentID (resolveAgent) and returns the agent's id and
 	// display name; either may be empty for an unknown agent.
 	Describe(ctx context.Context, userID int64, agentID string) (id, displayName string)
+}
+
+// Replier streams the agent's voice reply model, which answers calls that go
+// through the speech pipeline instead of a live voice model.
+type Replier interface {
+	StreamReply(ctx context.Context, userID int64, agentID string, msgs []llm.Message, tools []llm.Tool) iter.Seq2[llm.Event, error]
 }
