@@ -89,6 +89,7 @@ class _DesktopScreenCaptureIo implements DesktopScreenCapture {
         ];
 
     Object? lastError;
+    var missing = 0;
     for (final attempt in attempts) {
       final file = await _temporaryFile(attempt.extension);
       try {
@@ -109,12 +110,23 @@ class _DesktopScreenCaptureIo implements DesktopScreenCapture {
           result.exitCode,
         );
       } on ProcessException catch (error) {
+        // Process.run reports a missing executable as errno ENOENT (2).
+        if (error.errorCode == 2) missing++;
         lastError = error;
       } finally {
         await _deleteIfExists(file);
       }
     }
 
+    if (missing == attempts.length) {
+      throw const ProcessException(
+        'gnome-screenshot',
+        <String>[],
+        'No screenshot tool is installed. Install gnome-screenshot (GNOME), '
+            'grim (Sway, Hyprland) or spectacle (KDE).',
+        127,
+      );
+    }
     if (lastError != null) {
       throw lastError;
     }

@@ -14618,4 +14618,12 @@ class AppL10nCs extends AppL10n {
   @override
   String get bindingsExplainer =>
       'Agent vidí jen tyto názvy, nikdy tajné hodnoty.';
+
+  @override
+  String get linuxInputNeedsX11Session =>
+      'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.';
+
+  @override
+  String get linuxInputNeedsXdotool =>
+      'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool';
 }

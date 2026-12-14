@@ -24162,6 +24162,18 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The agent sees only these names, never the secret values.'**
   String get bindingsExplainer;
+
+  /// No description provided for @linuxInputNeedsX11Session.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.'**
+  String get linuxInputNeedsX11Session;
+
+  /// No description provided for @linuxInputNeedsXdotool.
+  ///
+  /// In en, this message translates to:
+  /// **'Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool'**
+  String get linuxInputNeedsXdotool;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

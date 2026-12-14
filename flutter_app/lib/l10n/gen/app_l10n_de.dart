@@ -14709,4 +14709,12 @@ class AppL10nDe extends AppL10n {
   @override
   String get bindingsExplainer =>
       'Der Agent sieht nur diese Namen, nie die geheimen Werte.';
+
+  @override
+  String get linuxInputNeedsX11Session =>
+      'Maus- und Tastatursteuerung braucht eine X11-Sitzung (Xorg). In einer Wayland-Sitzung abmelden und auf dem Anmeldebildschirm eine Xorg-Sitzung wählen.';
+
+  @override
+  String get linuxInputNeedsXdotool =>
+      'Maus- und Tastatursteuerung braucht xdotool. Installieren Sie es, zum Beispiel mit: sudo apt install xdotool';
 }

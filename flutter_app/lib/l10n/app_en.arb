@@ -8960,5 +8960,7 @@
   "useForApiHint": "Adds the secret to API requests to one site.",
   "useForCommandsHint": "Sets environment variables for commands on a computer.",
   "useForAndroidHint": "Types the login into apps on the Android device.",
-  "bindingsExplainer": "The agent sees only these names, never the secret values."
+  "bindingsExplainer": "The agent sees only these names, never the secret values.",
+  "linuxInputNeedsX11Session": "Mouse and keyboard control needs an X11 (Xorg) session. In a Wayland session, sign out and choose an Xorg session on the login screen.",
+  "linuxInputNeedsXdotool": "Mouse and keyboard control needs xdotool. Install it, for example with: sudo apt install xdotool"
 }

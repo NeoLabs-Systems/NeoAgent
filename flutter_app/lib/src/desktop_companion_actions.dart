@@ -1048,15 +1048,7 @@ class DesktopCompanionActions {
       case TargetPlatform.windows:
         return true;
       case TargetPlatform.linux:
-        try {
-          final result = await Process.run('sh', <String>[
-            '-lc',
-            appStrings.commandVXdotoolDevNull2,
-          ]);
-          return result.exitCode == 0;
-        } catch (_) {
-          return false;
-        }
+        return await _linuxInputProblem() == null;
       case TargetPlatform.android:
         final status = platformStatus ?? await _platformStatus();
         final permissions = status['permissions'];
@@ -1189,7 +1181,31 @@ class DesktopCompanionActions {
       defaultTargetPlatform == TargetPlatform.windows ||
       defaultTargetPlatform == TargetPlatform.linux;
 
+  /// Why mouse and keyboard control cannot work in this Linux session, or
+  /// null when it can. xdotool drives X11 only: in a Wayland session it would
+  /// reach no native window.
+  Future<String?> _linuxInputProblem() async {
+    final session =
+        Platform.environment['XDG_SESSION_TYPE']?.trim().toLowerCase() ?? '';
+    if (session == 'wayland') {
+      return appStrings.linuxInputNeedsX11Session;
+    }
+    try {
+      final result = await Process.run('sh', <String>[
+        '-lc',
+        appStrings.commandVXdotoolDevNull2,
+      ]);
+      if (result.exitCode == 0) return null;
+    } catch (_) {}
+    return appStrings.linuxInputNeedsXdotool;
+  }
+
   Future<void> _assertInputSupported(String action) async {
+    if (defaultTargetPlatform == TargetPlatform.linux) {
+      final problem = await _linuxInputProblem();
+      if (problem != null) throw Exception(problem);
+      return;
+    }
     final supported = await _inputSupported();
     if (!supported) {
       throw Exception(

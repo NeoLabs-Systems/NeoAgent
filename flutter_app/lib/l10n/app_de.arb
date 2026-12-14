@@ -8155,5 +8155,7 @@
   "useForApiHint": "Fügt das Secret zu API-Anfragen an eine Website hinzu.",
   "useForCommandsHint": "Setzt Umgebungsvariablen für Befehle auf einem Computer.",
   "useForAndroidHint": "Tippt die Anmeldung in Apps auf dem Android-Gerät.",
-  "bindingsExplainer": "Der Agent sieht nur diese Namen, nie die geheimen Werte."
+  "bindingsExplainer": "Der Agent sieht nur diese Namen, nie die geheimen Werte.",
+  "linuxInputNeedsX11Session": "Maus- und Tastatursteuerung braucht eine X11-Sitzung (Xorg). In einer Wayland-Sitzung abmelden und auf dem Anmeldebildschirm eine Xorg-Sitzung wählen.",
+  "linuxInputNeedsXdotool": "Maus- und Tastatursteuerung braucht xdotool. Installieren Sie es, zum Beispiel mit: sudo apt install xdotool"
 }
