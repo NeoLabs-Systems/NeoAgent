@@ -4576,6 +4576,37 @@
    }
   },
   {
+   "name": "generate_speech",
+   "group": "media",
+   "access": "write",
+   "sideEffect": "artifact",
+   "latencyClass": "slow",
+   "repeatable": true,
+   "capabilities": [
+    "audio",
+    "speech",
+    "voice",
+    "tts"
+   ],
+   "description": "Speak text aloud as an audio file with the text-to-speech model set in Settings → Voice. Returns the file path; send it with send_message and media_path to share it as a voice message on WhatsApp, Telegram, Discord, etc.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Exactly what to say, written as it should be spoken"
+     },
+     "voice": {
+      "type": "string",
+      "description": "Optional voice name or ID the speech model offers; leave out for its default voice"
+     }
+    },
+    "required": [
+     "text"
+    ]
+   }
+  },
+  {
    "name": "ocr_extract",
    "group": "media",
    "access": "read",

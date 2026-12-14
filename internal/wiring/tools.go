@@ -72,6 +72,8 @@ type toolSources struct {
 	Transcribe func(ctx context.Context, userID int64, agentID, path string) (string, error)
 	// AnalyzeImage asks a vision model about an image; the engine provides it.
 	AnalyzeImage func(ctx context.Context, userID int64, agentID, path, question string) (any, error)
+	// Speech is the text-to-speech that Settings → Voice configures.
+	Speech *voice.Synthesizer
 	// Behavior delivers replies through the messaging behavior pipeline.
 	Behavior handlers.BehaviorPipeline
 	// Settings and SettingsModels back settings_read/update/link.
@@ -152,7 +154,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 	if s.Router != nil {
 		d.Router = toolRouter{s: s.Router}
 	}
-	d.Media = toolMedia{transcribe: s.Transcribe, analyze: s.AnalyzeImage, xai: xaiImages(getenv)}
+	d.Media = toolMedia{transcribe: s.Transcribe, analyze: s.AnalyzeImage, speech: s.Speech, xai: xaiImages(getenv)}
 	if s.Behavior != nil {
 		d.Behavior = s.Behavior
 	}
@@ -877,11 +879,12 @@ func (t toolRouter) GenerateImages(ctx context.Context, userID int64, agentID, p
 	return images, true, err
 }
 
-// toolMedia covers xAI images, vision, speech-to-text and OCR; vision and
-// speech-to-text come from the engine.
+// toolMedia covers xAI images, vision, speech in both directions and OCR;
+// vision and speech-to-text come from the engine, text-to-speech from voice.
 type toolMedia struct {
 	transcribe func(ctx context.Context, userID int64, agentID, path string) (string, error)
 	analyze    func(ctx context.Context, userID int64, agentID, path, question string) (any, error)
+	speech     *voice.Synthesizer
 	xai        openaiimages.Client
 }
 
@@ -903,6 +906,18 @@ func (t toolMedia) Transcribe(ctx context.Context, userID int64, agentID, path s
 		return "", errors.New("Speech-to-text is unavailable.")
 	}
 	return t.transcribe(ctx, userID, agentID, path)
+}
+
+// Speak asks for MP3, which every messaging platform sends as audio.
+func (t toolMedia) Speak(ctx context.Context, userID int64, agentID, text, voiceName string) (handlers.SpeechClip, error) {
+	if t.speech == nil {
+		return handlers.SpeechClip{}, errors.New("Text-to-speech is unavailable.")
+	}
+	res, err := t.speech.Speak(ctx, userID, agentID, voice.SpeakRequest{Text: text, Voice: voiceName, Format: "mp3"})
+	if err != nil {
+		return handlers.SpeechClip{}, err
+	}
+	return handlers.SpeechClip{Audio: res.Audio, ContentType: res.Mime, Extension: res.Extension()}, nil
 }
 
 func (toolMedia) OCR(ctx context.Context, path string) (string, float64, error) {

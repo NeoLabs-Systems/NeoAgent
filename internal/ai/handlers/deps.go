@@ -319,12 +319,20 @@ type Router interface {
 	GenerateImages(ctx context.Context, userID int64, agentID, prompt string, n int) ([]string, bool, error)
 }
 
-// Media covers what has no NeoRouter role: xAI images, vision, speech, OCR.
+// Media covers xAI images, vision, speech in both directions and OCR.
 type Media interface {
 	GenerateImagesXAI(ctx context.Context, prompt string, n int) ([]string, error)
 	AnalyzeImage(ctx context.Context, userID int64, agentID, imagePath, question string) (any, error)
 	Transcribe(ctx context.Context, userID int64, agentID, audioPath string) (string, error)
+	Speak(ctx context.Context, userID int64, agentID, text, voice string) (SpeechClip, error)
 	OCR(ctx context.Context, imagePath string) (text string, confidence float64, err error)
+}
+
+// SpeechClip is synthesized speech, ready to store as a file.
+type SpeechClip struct {
+	Audio       []byte
+	ContentType string
+	Extension   string
 }
 
 // Health reads ingested health data.

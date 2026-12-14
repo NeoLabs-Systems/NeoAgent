@@ -1150,7 +1150,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		DB: w.d.DB, Engine: handlerEngine{link: w.link, db: w.d.DB}, Tools: registry, Computer: a.computer.Manager, Android: w.android,
 		Memory: w.memory, Messaging: w.messaging, Tasks: w.tasks, Skills: w.skills, Hub: w.hub, MCP: w.mcp, Integrations: w.integrations,
 		Workspaces: w.workspaces, Artifacts: w.artifacts, Router: w.router, SocialVideo: w.socialVideo, SocialReach: w.socialReach,
-		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage,
+		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage, Speech: w.voice.Synthesizer(),
 		Credentials: w.credentials, Settings: w.settings, SettingsModels: assistantModels{w.catalog}, Behavior: behaviorDelivery{w.behavior}, Calls: w.calls,
 		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB}, RemoteAgents: toolRemoteAgents{w.a2a},
 		Emit:          func(userID int64, event string, payload any) { w.emitter.EmitToUser(userID, event, payload) },

@@ -44,6 +44,34 @@ type SpeakResult struct {
 	Format string
 }
 
+// Extension is the file extension the audio is stored under, from the format
+// NeoRouter reported, else its content type.
+func (r *SpeakResult) Extension() string {
+	format := strings.ToLower(strings.TrimSpace(r.Format))
+	switch format {
+	case "mp3", "wav", "ogg", "flac", "aac", "m4a":
+		return format
+	case "opus":
+		return "ogg"
+	case "pcm":
+		return "wav"
+	}
+	mime, _, _ := strings.Cut(strings.ToLower(r.Mime), ";")
+	switch strings.TrimSpace(mime) {
+	case "audio/mpeg", "audio/mp3":
+		return "mp3"
+	case "audio/ogg", "audio/opus":
+		return "ogg"
+	case "audio/flac":
+		return "flac"
+	case "audio/aac":
+		return "aac"
+	case "audio/mp4", "audio/x-m4a":
+		return "m4a"
+	}
+	return "wav"
+}
+
 // Synthesizer turns text into speech through the agent's connected NeoRouter.
 type Synthesizer struct {
 	AI       AIDirectory

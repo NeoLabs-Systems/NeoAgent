@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"math"
 	"strconv"
+	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/files"
@@ -18,6 +19,7 @@ var mediaHandlers = map[string]handler{
 	"generate_graph":   generateGraph,
 	"analyze_image":    analyzeImage,
 	"transcribe_audio": transcribeAudio,
+	"generate_speech":  generateSpeech,
 	"ocr_extract":      ocrExtract,
 }
 
@@ -152,6 +154,37 @@ func transcribeAudio(ctx context.Context, c *call) (any, error) {
 		return failure(ctx, err)
 	}
 	return dyn.Map{"transcript": transcript}, nil
+}
+
+// generateSpeech stores spoken text as an audio file. Sending it is
+// send_message's job, as for generated images.
+func generateSpeech(ctx context.Context, c *call) (any, error) {
+	text := strings.TrimSpace(str(c.args["text"]))
+	if text == "" {
+		return errResult("text is required."), nil
+	}
+	if c.b.d.Artifacts == nil {
+		return errResult("Artifact storage is unavailable."), nil
+	}
+	if c.b.d.Media == nil {
+		return errResult("Text-to-speech is unavailable."), nil
+	}
+	clip, err := c.b.d.Media.Speak(ctx, c.run.UserID, c.run.AgentID, text, strings.TrimSpace(str(c.args["voice"])))
+	if err != nil {
+		return failure(ctx, err)
+	}
+	stored, err := c.b.d.Artifacts.CreateBuffer(ctx, c.run.UserID, NewArtifact{
+		Kind: "generated-speech", FilenameBase: "voice-message", Extension: clip.Extension, ContentType: clip.ContentType, Content: clip.Audio,
+	})
+	if err != nil {
+		return failure(ctx, err)
+	}
+	return dyn.Ordered{
+		{Key: "success", Value: true},
+		{Key: "artifactId", Value: stored.ArtifactID},
+		{Key: "path", Value: stored.URL},
+		{Key: "message", Value: "Generated the voice message. Use send_message with media_path to send it."},
+	}, nil
 }
 
 func ocrExtract(ctx context.Context, c *call) (any, error) {

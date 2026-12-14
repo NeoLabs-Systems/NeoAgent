@@ -132,7 +132,12 @@ func NewManager(cfg ManagerConfig) (*Manager, error) {
 func (m *Manager) Transcriber() *Transcriber { return m.transcriber }
 
 // Synthesizer is the text-to-speech side of the runtime.
-func (m *Manager) Synthesizer() *Synthesizer { return m.synthesizer }
+func (m *Manager) Synthesizer() *Synthesizer {
+	if m == nil {
+		return nil
+	}
+	return m.synthesizer
+}
 
 // SetCallNotifier registers who hears about ended agent-initiated calls.
 func (m *Manager) SetCallNotifier(n CallNotifier) {

@@ -5751,6 +5751,48 @@
    }
   },
   {
+   "name": "generate_speech",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Speak text aloud as an audio file with the text-to-speech model set in Settings → Voice. Returns the file path; send it with send_message and media_path to share it as a voice message on WhatsApp, Telegram, Discord, etc.",
+    "name": "generate_speech",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "Exactly what to say, written as it should be spoken"
+      },
+      "voice": {
+       "type": "string",
+       "description": "Optional voice name or ID the speech model offers; leave out for its default voice"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "generate_speech",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "voice": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  },
+  {
    "name": "ocr_extract",
    "withDescriptions": {
     "access": "read",
@@ -17913,6 +17955,112 @@
    ]
   },
   {
+   "name": "generate_speech",
+   "def": null,
+   "meta": {
+    "group": "media",
+    "stepType": null,
+    "access": "write",
+    "sideEffect": "artifact",
+    "stateScope": "none",
+    "latencyClass": "slow",
+    "repeatable": true,
+    "untrusted": true,
+    "exclusive": false,
+    "capabilities": [
+     "audio",
+     "speech",
+     "voice",
+     "tts"
+    ],
+    "prerequisites": [],
+    "policy": {},
+    "whenToUse": [],
+    "whenNotToUse": [],
+    "selection": null,
+    "persistent": false,
+    "egress": false,
+    "recipientArgs": null,
+    "resultShape": null,
+    "fileArgs": [],
+    "name": "generate_speech",
+    "description": "Speak text aloud as an audio file with the text-to-speech model set in Settings → Voice. Returns the file path; send it with send_message and media_path to share it as a voice message on WhatsApp, Telegram, Discord, etc.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "Exactly what to say, written as it should be spoken"
+      },
+      "voice": {
+       "type": "string",
+       "description": "Optional voice name or ID the speech model offers; leave out for its default voice"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    },
+    "known": true
+   },
+   "stepType": "tool",
+   "budget": "default",
+   "calls": [
+    {
+     "args": {},
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    },
+    {
+     "args": {
+      "command": "ls"
+     },
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    },
+    {
+     "args": {
+      "command": "rm -rf x"
+     },
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    },
+    {
+     "args": {
+      "method": "POST"
+     },
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    },
+    {
+     "args": {
+      "method": "get"
+     },
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    },
+    {
+     "args": {
+      "http_method": "HEAD"
+     },
+     "access": "write",
+     "readOnly": false,
+     "parallel": false,
+     "changes": true
+    }
+   ]
+  },
+  {
    "name": "ocr_extract",
    "def": null,
    "meta": {
@@ -19397,6 +19545,7 @@
   "generate_graph",
   "analyze_image",
   "transcribe_audio",
+  "generate_speech",
   "ocr_extract",
   "read_health_data",
   "social_reach_status",

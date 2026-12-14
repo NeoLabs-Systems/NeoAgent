@@ -92,3 +92,18 @@ func TestSynthesizerDescribeAndSpeak(t *testing.T) {
 		t.Fatalf("result = %+v", res)
 	}
 }
+
+func TestSpeakResultExtension(t *testing.T) {
+	for _, c := range []struct{ format, mime, want string }{
+		{"mp3", "", "mp3"},
+		{"opus", "", "ogg"},
+		{"pcm", "", "wav"},
+		{"", "audio/mpeg", "mp3"},
+		{"", "audio/ogg; codecs=opus", "ogg"},
+		{"", "application/octet-stream", "wav"},
+	} {
+		if got := (&SpeakResult{Format: c.format, Mime: c.mime}).Extension(); got != c.want {
+			t.Errorf("%q %q: %s, want %s", c.format, c.mime, got, c.want)
+		}
+	}
+}
