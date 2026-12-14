@@ -54,4 +54,3 @@ func TestDevicesLineDistinguishesInteractiveDesktop(t *testing.T) {
 		t.Errorf("unexpected desktop device line:\n%s", got)
 	}
 }
-
