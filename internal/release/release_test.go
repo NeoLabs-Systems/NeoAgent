@@ -13,22 +13,27 @@ import (
 	nlrelease "github.com/NeoLabs-Systems/neolabs-go/cli/release"
 )
 
-// testdata/*.txt were rendered by scripts/release_download_notes.js.
-func TestDownloadNotesMatchNode(t *testing.T) {
-	assets := []ReleaseAsset{{Name: "neoagent-macos-arm64-3.8.1.dmg", URL: "https://x/a b"}, {Name: "neoagent-android-launcher-3.8.1.apk"}, {Name: "neoagent-android-3.8.1.apk"}, {Name: "other.zip"}}
-	section := DownloadNotes("v3.8.1-beta.1", "NeoLabs-Systems/NeoAgent", assets)
-	for file, got := range map[string]string{
-		"notes.txt":  section,
-		"merge1.txt": MergeDownloadNotes("\uFEFFintro\n\n<!-- neoagent-download:start -->old<!-- neoagent-download:end -->\n\n  rest", section),
-		"merge2.txt": MergeDownloadNotes("  body", section),
+func TestDownloadNotesLinksDownloadCentre(t *testing.T) {
+	section := DownloadNotes("v3.8.1-beta.1", "NeoLabs-Systems/NeoAgent", nil)
+	wantURL := "https://neolabs-systems.github.io/NeoAgent/downloads.html?tag=v3.8.1-beta.1"
+	for _, want := range []string{
+		notesStart,
+		notesEnd,
+		"Download NeoAgent v3.8.1-beta.1",
+		wantURL,
+		"NeoAgent%20v3.8.1--beta.1",
 	} {
-		want, err := os.ReadFile(filepath.Join("testdata", file))
-		if err != nil {
-			t.Fatal(err)
+		if !strings.Contains(section, want) {
+			t.Errorf("section missing %q:\n%s", want, section)
 		}
-		if got != string(want) {
-			t.Errorf("%s differs\n got %q\nwant %q", file, got, want)
-		}
+	}
+	merged := MergeDownloadNotes("\uFEFFintro\n\n<!-- neoagent-download:start -->old<!-- neoagent-download:end -->\n\n  rest", section)
+	if !strings.Contains(merged, "intro") || !strings.Contains(merged, "rest") || strings.Contains(merged, "old") || strings.Count(merged, notesStart) != 1 {
+		t.Fatalf("unexpected merge1:\n%s", merged)
+	}
+	prepended := MergeDownloadNotes("  body", section)
+	if !strings.HasPrefix(prepended, notesStart) || !strings.HasSuffix(prepended, "\n\nbody") {
+		t.Fatalf("unexpected merge2:\n%q", prepended)
 	}
 }
 

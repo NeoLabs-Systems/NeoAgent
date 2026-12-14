@@ -8,7 +8,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -20,35 +19,6 @@ const (
 	notesEnd   = "<!-- neoagent-download:end -->"
 )
 
-type appSlot struct {
-	id, label, detail, badgeLabel, badgeMessage, badgeLogo, readyColor string
-	pattern                                                            *regexp.Regexp
-}
-
-// appSlots are the installers shown as badges, in display order. The first
-// pattern that matches an asset name wins.
-var appSlots = []appSlot{
-	{"macos-arm64", "macOS", "Apple Silicon", "macOS", "Apple_Silicon", "apple", "1c2117", regexp.MustCompile(`^neoagent-macos-arm64-.+\.dmg$`)},
-	{"macos-x64", "macOS", "Intel", "macOS", "Intel", "apple", "1c2117", regexp.MustCompile(`^neoagent-macos-x64-.+\.dmg$`)},
-	{"windows-x64", "Windows", "x64 installer", "Windows", "x64", "windows", "0078d4", regexp.MustCompile(`^neoagent-windows-x64-setup-.+\.exe$`)},
-	{"windows-arm64", "Windows", "ARM64 installer", "Windows", "ARM64", "windows", "0078d4", regexp.MustCompile(`^neoagent-windows-arm64-setup-.+\.exe$`)},
-	{"linux-appimage", "Linux", "AppImage", "Linux", "AppImage", "linux", "2f7d6e", regexp.MustCompile(`^neoagent-linux-x86_64-.+\.AppImage$`)},
-	{"linux-deb", "Linux", "Debian / Ubuntu", "Linux", "deb", "debian", "a80030", regexp.MustCompile(`^neoagent-linux-amd64-.+\.deb$`)},
-	{"linux-arch", "Linux", "Arch", "Linux", "Arch", "archlinux", "1793d1", regexp.MustCompile(`^neoagent-arch-x86_64-.+\.pkg\.tar\.zst$`)},
-	{"android", "Android", "APK", "Android", "APK", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-\d.*\.apk$`)},
-	{"android-phone-control", "Android", "APK with phone control", "Android", "Phone control", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-phone-control-.+\.apk$`)},
-	{"android-launcher", "Android", "Launcher APK", "Android", "Launcher", "android", "3ddc84", regexp.MustCompile(`^neoagent-android-launcher-.+\.apk$`)},
-}
-
-func classify(name string) string {
-	for _, s := range appSlots {
-		if s.pattern.MatchString(name) {
-			return s.id
-		}
-	}
-	return ""
-}
-
 // ReleaseAsset is an uploaded asset as the GitHub API lists it.
 type ReleaseAsset struct {
 	Name string `json:"name"`
@@ -59,48 +29,42 @@ func encodeURIComponent(s string) string {
 	return strings.NewReplacer("+", "%20", "%21", "!", "%27", "'", "%28", "(", "%29", ")", "%2A", "*", "%7E", "~").Replace(url.QueryEscape(s))
 }
 
-func badge(label, message, color, logo string) string {
-	return "https://img.shields.io/badge/" + encodeURIComponent(label) + "-" + encodeURIComponent(message) + "-" + color +
-		"?style=for-the-badge&logo=" + encodeURIComponent(logo) + "&logoColor=white"
+func badgeSegment(s string) string {
+	s = strings.ReplaceAll(s, "-", "--")
+	s = strings.ReplaceAll(s, "_", "__")
+	return encodeURIComponent(s)
 }
 
-// DownloadNotes renders the download badge section for a release.
-func DownloadNotes(tag, repository string, assets []ReleaseAsset) string {
+// DownloadCentreURL returns the GitHub Pages Download Centre link for tag.
+func DownloadCentreURL(tag, repository string) string {
 	if repository = strings.TrimSpace(repository); repository == "" {
 		repository = Repository
 	}
-	ready := map[string]string{}
-	for _, a := range assets {
-		id := classify(a.Name)
-		if id == "" {
-			continue
-		}
-		u := a.URL
-		if u == "" {
-			u = fmt.Sprintf("https://github.com/%s/releases/download/%s/%s", repository, encodeURIComponent(tag), encodeURIComponent(a.Name))
-		}
-		ready[id] = u
+	owner, repo, ok := strings.Cut(repository, "/")
+	if !ok || owner == "" || repo == "" {
+		owner, repo = "neolabs-systems", "NeoAgent"
 	}
-	releaseURL := fmt.Sprintf("https://github.com/%s/releases/tag/%s", repository, encodeURIComponent(tag))
-	var badges []string
-	for _, s := range appSlots {
-		href, color, message := releaseURL, "6b7280", "building"
-		if u, ok := ready[s.id]; ok {
-			href, color, message = u, s.readyColor, s.badgeMessage
-		}
-		badges = append(badges, fmt.Sprintf(`<a href="%s"><img alt="%s %s" src="%s"></a>`, href, s.label, s.detail, badge(s.badgeLabel, message, color, s.badgeLogo)))
+	base := fmt.Sprintf("https://%s.github.io/%s/downloads.html", strings.ToLower(owner), repo)
+	if strings.TrimSpace(tag) == "" {
+		return base
 	}
-	status := "Every desktop and Android app for this release is ready."
-	switch {
-	case len(ready) == 0:
-		status = "Installers are publishing now. Each platform appears here as soon as its build finishes."
-	case len(ready) < len(appSlots):
-		status = "Ready apps download in one click. Remaining platforms attach as soon as their builds finish."
+	return base + "?tag=" + encodeURIComponent(tag)
+}
+
+// DownloadNotes renders the Download Centre section for a release.
+func DownloadNotes(tag, repository string, _ []ReleaseAsset) string {
+	if repository = strings.TrimSpace(repository); repository == "" {
+		repository = Repository
 	}
+	centreURL := DownloadCentreURL(tag, repository)
+	badgeURL := "https://img.shields.io/badge/" + badgeSegment("Download Centre") + "-" + badgeSegment("NeoAgent "+tag) + "-b07d2b?style=for-the-badge"
 	return strings.Join([]string{
 		notesStart, "", `<p align="center">`, "  <strong>Download NeoAgent " + tag + "</strong>", "</p>", "",
-		`<p align="center">`, "  " + strings.Join(badges, "\n  "), "</p>", "",
-		`<p align="center"><sub>` + status + `</sub></p>`, "", "---", "", notesEnd,
+		`<p align="center">`,
+		fmt.Sprintf(`  <a href="%s"><img alt="Open NeoAgent Download Centre" src="%s"></a>`, centreURL, badgeURL),
+		"</p>", "",
+		fmt.Sprintf(`<p align="center"><sub>Apps, CLI executables, Docker images, and all versions are available in the <a href="%s">NeoAgent Download Centre</a>.</sub></p>`, centreURL),
+		"", "---", "", notesEnd,
 	}, "\n")
 }
 
