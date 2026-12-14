@@ -247,6 +247,8 @@ func (p *Pipeline) stopTurn() {
 
 func (p *Pipeline) runTurn(ctx context.Context, turn *pipelineTurn, audio []byte, prompt string) {
 	defer p.endTurn(turn)
+	// The owner sees the answer coming from the moment their sentence ends.
+	p.emit(func() { p.cfg.Handlers.OnThinking(true) })
 	if audio != nil {
 		clip := Clip{Audio: audiox.WrapWAV(audio, audiox.PCMFormat{SampleRate: pipelineInputRate, Channels: 1, BitsPerSample: 16}),
 			FileName: "call.wav", MimeType: "audio/wav"}
@@ -255,10 +257,11 @@ func (p *Pipeline) runTurn(ctx context.Context, turn *pipelineTurn, audio []byte
 			return
 		}
 		if err != nil {
-			p.emit(func() { p.cfg.Handlers.OnError(err) })
+			p.emit(func() { p.cfg.Handlers.OnThinking(false); p.cfg.Handlers.OnError(err) })
 			return
 		}
 		if prompt = strings.TrimSpace(text); prompt == "" {
+			p.emit(func() { p.cfg.Handlers.OnThinking(false) })
 			return
 		}
 		p.emit(func() { p.cfg.Handlers.OnInputTranscript(prompt) })
@@ -305,7 +308,7 @@ func (p *Pipeline) answer(ctx context.Context, turn *pipelineTurn) {
 			return
 		}
 		if err != nil {
-			p.emit(func() { p.cfg.Handlers.OnError(err) })
+			p.emit(func() { p.cfg.Handlers.OnThinking(false); p.cfg.Handlers.OnError(err) })
 			return
 		}
 		if len(reply.ToolCalls) == 0 {

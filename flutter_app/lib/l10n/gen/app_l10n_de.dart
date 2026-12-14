@@ -14755,4 +14755,7 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get callViaSpeechPipeline => 'Über Spracherkennung und Sprachausgabe';
+
+  @override
+  String get callThinking => 'Denkt nach…';
 }

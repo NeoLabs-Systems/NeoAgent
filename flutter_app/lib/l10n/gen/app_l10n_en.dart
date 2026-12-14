@@ -14595,4 +14595,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get callViaSpeechPipeline => 'Via speech-to-text and text-to-speech';
+
+  @override
+  String get callThinking => 'Thinking…';
 }

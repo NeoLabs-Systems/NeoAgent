@@ -24240,6 +24240,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Via speech-to-text and text-to-speech'**
   String get callViaSpeechPipeline;
+
+  /// No description provided for @callThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get callThinking;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

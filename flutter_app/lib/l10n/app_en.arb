@@ -8973,5 +8973,6 @@
   "voiceCallModePipelineNotReady": "STT + TTS needs speech-to-text and a NeoRouter for text-to-speech. Set them up below.",
   "voiceSpeechGroup": "Speech-to-text and text-to-speech",
   "voiceSpeechGroupDescription": "Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.",
-  "callViaSpeechPipeline": "Via speech-to-text and text-to-speech"
+  "callViaSpeechPipeline": "Via speech-to-text and text-to-speech",
+  "callThinking": "Thinking…"
 }

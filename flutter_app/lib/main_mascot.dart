@@ -8,6 +8,9 @@ extension _MascotReading on NeoAgentController {
 
     if (pendingApproval != null) return (MascotMood.waiting, null);
 
+    if (voiceAssistantLiveState.isThinking) {
+      return (MascotMood.thinking, null);
+    }
     // An open call that is just waiting is not a conversation.
     if (isLiveVoiceCaptureEngaged || voiceAssistantLiveState.isSpeaking) {
       return (MascotMood.listening, null);

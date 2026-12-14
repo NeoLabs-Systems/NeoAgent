@@ -1757,6 +1757,10 @@ class VoiceAssistantLiveState {
   bool get hasActiveSession => sessionId.trim().isNotEmpty;
   bool get isHandsFree => inputMode == 'hands_free';
   bool get isSpeaking => state == 'speaking';
+
+  /// The answer is on its way but not yet spoken (speech-to-text and the
+  /// reply model of an STT + TTS call).
+  bool get isThinking => state == 'thinking';
   bool get isConnecting => state == 'connecting' || state == 'reconnecting';
   bool get hasActiveTask => tasks.isNotEmpty;
 
@@ -1767,11 +1771,12 @@ class VoiceAssistantLiveState {
   String get activeRunId => tasks.isEmpty ? '' : tasks.last.runId;
   String get activeTaskRequest => tasks.isEmpty ? '' : tasks.last.request;
 
-  /// A handed-off task is still running and the assistant is not speaking,
-  /// so the call would otherwise sit in silence.
+  /// A handed-off task is still running, or the answer is being worked out,
+  /// and the assistant is not speaking, so the call would otherwise sit in
+  /// silence.
   bool get isWorkingSilently =>
       hasActiveSession &&
-      hasActiveTask &&
+      (hasActiveTask || isThinking) &&
       !isSpeaking &&
       !isConnecting &&
       transportState == 'connected' &&

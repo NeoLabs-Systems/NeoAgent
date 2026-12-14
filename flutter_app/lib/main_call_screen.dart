@@ -261,6 +261,7 @@ class _AgentCallScreenState extends State<AgentCallScreen> {
       return appStrings.reconnectingCall;
     }
     if (live.isSpeaking) return appStrings.speaking;
+    if (live.isThinking) return appStrings.callThinking;
     if (_controller.isLiveVoiceCaptureActive &&
         !_controller.isLiveVoiceMicMuted) {
       return appStrings.listening;

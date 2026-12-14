@@ -142,6 +142,7 @@ type pipelineRecorder struct {
 	output   []string
 	audio    int
 	tools    []string
+	thinking []bool
 	errs     []error
 	complete chan struct{}
 }
@@ -152,6 +153,7 @@ func (r *pipelineRecorder) handlers() livevoice.Handlers {
 		OnInputTranscript:  func(text string) { r.mu.Lock(); r.input = append(r.input, text); r.mu.Unlock() },
 		OnOutputTranscript: func(text string) { r.mu.Lock(); r.output = append(r.output, text); r.mu.Unlock() },
 		OnInterrupted:      func() {},
+		OnThinking:         func(thinking bool) { r.mu.Lock(); r.thinking = append(r.thinking, thinking); r.mu.Unlock() },
 		OnTurnComplete:     func(bool) { r.complete <- struct{}{} },
 		OnToolCall: func(call livevoice.ToolCall) (any, bool) {
 			r.mu.Lock()
@@ -226,6 +228,9 @@ func TestPipelineAnswersASpokenTurnWithTools(t *testing.T) {
 	defer rec.mu.Unlock()
 	if !reflect.DeepEqual(rec.input, []string{"Buch mir einen Tisch"}) {
 		t.Errorf("input transcript %q", rec.input)
+	}
+	if len(rec.thinking) == 0 || !rec.thinking[0] {
+		t.Errorf("the turn never showed thinking: %v", rec.thinking)
 	}
 	if !reflect.DeepEqual(rec.tools, []string{"run_task:Tisch buchen"}) {
 		t.Errorf("tool calls %q", rec.tools)
