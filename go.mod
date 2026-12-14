@@ -2,6 +2,8 @@ module github.com/NeoLabs-Systems/neoagent
 
 go 1.27
 
+toolchain go1.27.5
+
 require (
 	github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261202182046-c6284be5cea1
 	github.com/andybalholm/brotli v1.2.7
@@ -21,7 +23,7 @@ require (
 	go.mau.fi/libsignal v0.2.3
 	go.mau.fi/whatsmeow v0.0.0-20261124172153-494ae5d707ac
 	go.yaml.in/yaml/v3 v3.0.6
-	golang.org/x/net v0.62.0
+	golang.org/x/net v0.64.0
 	golang.org/x/oauth2 v0.35.0
 	golang.org/x/sys v0.50.0
 	golang.org/x/text v0.44.0
@@ -60,7 +62,7 @@ require (
 	github.com/x448/float16 v0.8.4 // indirect
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	go.mau.fi/util v0.11.1 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/term v0.48.0 // indirect
