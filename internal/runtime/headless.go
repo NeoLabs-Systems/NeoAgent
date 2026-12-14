@@ -6,7 +6,7 @@ import "context"
 type headless struct{}
 
 func noDaytonaScreen() error {
-	return &CodedError{Message: "The Daytona sandbox has no screen or browser; it runs commands and files. Use the cloud computer or a device with a screen for that.", Code: "COMPUTER_NO_SCREEN", Status: 409}
+	return &CodedError{Message: "The Daytona sandbox has no interactive desktop or managed browser; it runs shell commands and files. Use the cloud computer or a device with a screen for interactive desktop/browser control.", Code: "COMPUTER_NO_SCREEN", Status: 409}
 }
 
 func (headless) Status(context.Context) *Object {

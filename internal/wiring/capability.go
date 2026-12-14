@@ -84,7 +84,7 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		lines = append(lines, "- Cloud (cloud)")
 	}
 	if daytona {
-		tags := "daytona, sandbox, commands and files only"
+		tags := "daytona, sandbox, no interactive desktop; shell and files only"
 		if def.IsDaytona() {
 			tags += ", default"
 		}
@@ -105,7 +105,7 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		}
 		switch {
 		case !d.HasScreen():
-			tags = append(tags, "commands and files only")
+			tags = append(tags, "no interactive desktop; shell and files only")
 		case !d.Can("shell") && !d.Can("files"):
 			tags = append(tags, "touch screen only: click taps, drag swipes, keys back/home/recents/enter, apps open by name; no commands or files")
 		}

@@ -1,6 +1,12 @@
 package wiring
 
-import "testing"
+import (
+	"context"
+	"strings"
+	"testing"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
+)
 
 func TestMessagingHealthLines(t *testing.T) {
 	cases := []struct {
@@ -22,3 +28,30 @@ func TestMessagingHealthLines(t *testing.T) {
 		}
 	}
 }
+
+func TestDevicesLineDistinguishesInteractiveDesktop(t *testing.T) {
+	ctx := context.Background()
+	_, reg, mgr := setupMultiDeviceTest(t)
+
+	cliTransport := &fakeDeviceTransport{open: true}
+	if _, _, err := reg.Register(ctx, 1, "", cliTransport, desktop.Hello{
+		DeviceID: "vm-1", Label: "Build VM", Platform: "linux", Capabilities: desktop.CLICapabilities(),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	macTransport := &fakeDeviceTransport{open: true}
+	if _, _, err := reg.Register(ctx, 1, "", macTransport, desktop.Hello{
+		DeviceID: "mac-1", Label: "MacBook", Platform: "darwin",
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	got := (capabilityHealth{computer: mgr}).devicesLine(ctx, 1)
+	if !strings.Contains(got, "- Build VM (Linux, online, no interactive desktop; shell and files only)") {
+		t.Errorf("unexpected CLI device line:\n%s", got)
+	}
+	if !strings.Contains(got, "- MacBook (macOS, online)") {
+		t.Errorf("unexpected desktop device line:\n%s", got)
+	}
+}
+

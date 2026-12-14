@@ -464,15 +464,15 @@ func (b *localBrowser) Navigate(ctx context.Context, target string, _ map[string
 		return nil, err
 	}
 	b.lastURL = target
-	return result.Clone().Set("url", target).Set("local", true), nil
+	return result.Clone().Set("url", target).Set("local", true).Set("domAccess", false), nil
 }
 
 func (b *localBrowser) Click(context.Context, any, any, bool) (*Object, error) {
-	return nil, recoverable("Semantic selectors are unavailable on the local desktop. Observe the screen and use coordinate control.", "LOCAL_BROWSER_SEMANTIC_CONTROL_UNAVAILABLE")
+	return nil, recoverable("CSS/text selectors are not supported in the local desktop browser. Observe the screen and use coordinate control, or use device=\"cloud\" for Chromium selector control.", "LOCAL_BROWSER_SEMANTIC_CONTROL_UNAVAILABLE")
 }
 
 func (b *localBrowser) Extract(context.Context, any, any, bool) (*Object, error) {
-	return nil, recoverable("DOM extraction is unavailable on the local desktop. Use screen observation or the shell.", "LOCAL_BROWSER_DOM_UNAVAILABLE")
+	return nil, recoverable("DOM extraction is not supported in the local desktop browser (the page may still have loaded). Use web_extract for public pages, browser_screenshot or desktop_observe to read the screen, or device=\"cloud\" for Chromium DOM access. Do not use AppleScript/osascript to read browser tabs.", "LOCAL_BROWSER_DOM_UNAVAILABLE")
 }
 
 func (b *localBrowser) ExtractContent(ctx context.Context, _ map[string]any) (*Object, error) {
@@ -480,7 +480,7 @@ func (b *localBrowser) ExtractContent(ctx context.Context, _ map[string]any) (*O
 }
 
 func (b *localBrowser) Evaluate(context.Context, string) (*Object, error) {
-	return nil, recoverable("Browser JavaScript execution is unavailable on the local desktop. Use visible desktop control.", "LOCAL_BROWSER_DOM_UNAVAILABLE")
+	return nil, recoverable("Browser JavaScript execution is not supported in the local desktop browser. Use desktop_observe or browser_screenshot for visible UI, web_extract for public pages, or device=\"cloud\" for Chromium DOM/JS access. Do not use AppleScript/osascript to control browser tabs.", "LOCAL_BROWSER_DOM_UNAVAILABLE")
 }
 
 func (b *localBrowser) ClickPoint(ctx context.Context, x, y any, _ bool) (*Object, error) {
