@@ -1,5 +1,5 @@
 import 'app_link_location_stub.dart'
-    if (dart.library.html) 'app_link_location_web.dart';
+    if (dart.library.js_interop) 'app_link_location_web.dart';
 import 'pairing/pairing_link.dart';
 
 /// A place in the app that a link opens:

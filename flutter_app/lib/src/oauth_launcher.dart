@@ -1,5 +1,5 @@
 import 'oauth_launcher_stub.dart'
-    if (dart.library.html) 'oauth_launcher_web.dart'
+    if (dart.library.js_interop) 'oauth_launcher_web.dart'
     if (dart.library.io) 'oauth_launcher_io.dart';
 
 OAuthLauncher createOAuthLauncher() => createPlatformOAuthLauncher();

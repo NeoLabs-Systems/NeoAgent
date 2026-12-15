@@ -3,7 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/widgets.dart';
 
 import 'android_apk_drop_zone_stub.dart'
-    if (dart.library.html) 'android_apk_drop_zone_web.dart';
+    if (dart.library.js_interop) 'android_apk_drop_zone_web.dart';
 
 typedef AndroidApkInstallCallback =
     Future<void> Function({required String filename, required Uint8List bytes});
