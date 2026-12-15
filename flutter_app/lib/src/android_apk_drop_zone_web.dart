@@ -1,14 +1,14 @@
-// ignore_for_file: avoid_web_libraries_in_flutter, deprecated_member_use
-
 import 'dart:async';
-import 'dart:html' as html;
+import 'dart:js_interop';
 import 'dart:typed_data';
 import 'dart:ui_web' as ui_web;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:neoagent_flutter/src/l10n/app_language.dart';
+import 'package:web/web.dart' as web;
 
 import 'error_text.dart';
-import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
 int _androidApkDropZoneViewId = 0;
 const Set<String> _supportedAndroidInstallExtensions = <String>{
@@ -54,17 +54,22 @@ class _AndroidApkDropZoneWeb extends StatefulWidget {
 
 class _AndroidApkDropZoneWebState extends State<_AndroidApkDropZoneWeb> {
   late final String _viewType;
-  late final html.DivElement _dropElement;
-  late final html.FileUploadInputElement _fileInput;
-  final List<StreamSubscription<dynamic>> _subscriptions =
-      <StreamSubscription<dynamic>>[];
+  late final web.HTMLDivElement _dropElement;
+  late final web.HTMLInputElement _fileInput;
+  final List<(web.EventTarget, String, JSFunction)> _listeners =
+      <(web.EventTarget, String, JSFunction)>[];
   bool _dragActive = false;
+
+  void _listen(web.EventTarget target, String event, JSFunction handler) {
+    target.addEventListener(event, handler);
+    _listeners.add((target, event, handler));
+  }
 
   @override
   void initState() {
     super.initState();
     _viewType = 'neoagent-android-apk-drop-zone-${_androidApkDropZoneViewId++}';
-    _dropElement = html.DivElement()
+    _dropElement = web.HTMLDivElement()
       ..setAttribute('role', 'button')
       ..setAttribute(
         'aria-label',
@@ -76,58 +81,87 @@ class _AndroidApkDropZoneWebState extends State<_AndroidApkDropZoneWeb> {
       ..style.display = 'block'
       ..style.background = 'rgba(0, 0, 0, 0.001)'
       ..style.cursor = 'pointer';
-    _fileInput = html.FileUploadInputElement()
+    _fileInput = web.HTMLInputElement()
+      ..type = 'file'
       ..accept = '.apk,.apks'
       ..multiple = false
       ..style.display = 'none';
     _dropElement.append(_fileInput);
 
-    _subscriptions.addAll(<StreamSubscription<dynamic>>[
-      _dropElement.onClick.listen((_) => _openPicker()),
-      _dropElement.onKeyDown.listen((event) {
+    _listen(_dropElement, 'click', ((web.Event _) => _openPicker()).toJS);
+    _listen(
+      _dropElement,
+      'keydown',
+      ((web.KeyboardEvent event) {
         if (event.key == 'Enter' || event.key == ' ') {
           event.preventDefault();
           _openPicker();
         }
-      }),
-      _dropElement.onDragEnter.listen((event) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragenter',
+      ((web.DragEvent event) {
         event.preventDefault();
         if (!_dragActive && mounted) {
           setState(() => _dragActive = true);
         }
-      }),
-      _dropElement.onDragOver.listen((event) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragover',
+      ((web.DragEvent event) {
         event.preventDefault();
-        event.dataTransfer.dropEffect = 'copy';
+        event.dataTransfer?.dropEffect = 'copy';
         if (!_dragActive && mounted) {
           setState(() => _dragActive = true);
         }
-      }),
-      _dropElement.onDragLeave.listen((event) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragleave',
+      ((web.DragEvent event) {
         event.preventDefault();
         if (_dragActive && mounted) {
           setState(() => _dragActive = false);
         }
-      }),
-      _dropElement.onDrop.listen((event) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'drop',
+      ((web.DragEvent event) {
         event.preventDefault();
         if (_dragActive && mounted) {
           setState(() => _dragActive = false);
         }
-        final files = event.dataTransfer.files;
-        if (files == null || files.isEmpty) {
+        final files = event.dataTransfer?.files;
+        if (files == null || files.length == 0) {
           return;
         }
-        unawaited(_handleFile(files.first));
-      }),
-      _fileInput.onChange.listen((_) {
+        final first = files.item(0);
+        if (first != null) {
+          unawaited(_handleFile(first));
+        }
+      }).toJS,
+    );
+    _listen(
+      _fileInput,
+      'change',
+      ((web.Event _) {
         final files = _fileInput.files;
-        if (files == null || files.isEmpty) {
+        if (files == null || files.length == 0) {
           return;
         }
-        unawaited(_handleFile(files.first));
-      }),
-    ]);
+        final first = files.item(0);
+        if (first != null) {
+          unawaited(_handleFile(first));
+        }
+      }).toJS,
+    );
 
     ui_web.platformViewRegistry.registerViewFactory(_viewType, (int _) {
       return _dropElement;
@@ -136,9 +170,10 @@ class _AndroidApkDropZoneWebState extends State<_AndroidApkDropZoneWeb> {
 
   @override
   void dispose() {
-    for (final subscription in _subscriptions) {
-      subscription.cancel();
+    for (final (target, event, handler) in _listeners) {
+      target.removeEventListener(event, handler);
     }
+    _listeners.clear();
     _dropElement.remove();
     super.dispose();
   }
@@ -151,7 +186,7 @@ class _AndroidApkDropZoneWebState extends State<_AndroidApkDropZoneWeb> {
     _fileInput.click();
   }
 
-  Future<void> _handleFile(html.File file) async {
+  Future<void> _handleFile(web.File file) async {
     if (!widget.enabled || widget.busy) {
       return;
     }
@@ -170,34 +205,13 @@ class _AndroidApkDropZoneWebState extends State<_AndroidApkDropZoneWeb> {
     }
   }
 
-  Future<Uint8List> _readFileBytes(html.File file) {
-    final completer = Completer<Uint8List>();
-    final reader = html.FileReader();
-    reader.onLoad.listen((_) {
-      final result = reader.result;
-      if (result is ByteBuffer) {
-        completer.complete(Uint8List.view(result));
-        return;
-      }
-      if (result is Uint8List) {
-        completer.complete(result);
-        return;
-      }
-      if (!completer.isCompleted) {
-        completer.completeError(
-          StateError(appStrings.couldNotReadTheAndroidApp),
-        );
-      }
-    });
-    reader.onError.listen((_) {
-      if (!completer.isCompleted) {
-        completer.completeError(
-          reader.error ?? StateError(appStrings.couldNotReadTheAndroidApp),
-        );
-      }
-    });
-    reader.readAsArrayBuffer(file);
-    return completer.future;
+  Future<Uint8List> _readFileBytes(web.File file) async {
+    try {
+      final buffer = await file.arrayBuffer().toDart;
+      return buffer.toDart.asUint8List();
+    } catch (_) {
+      throw StateError(appStrings.couldNotReadTheAndroidApp);
+    }
   }
 
   void _showError(String message) {

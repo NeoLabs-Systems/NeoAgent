@@ -154,19 +154,19 @@ func TestFlutterAppServing(t *testing.T) {
 	c.WebDir = web
 	h := newServer(t, c)
 
-	// SPA fallback rewrites base href and is never cached.
+	// SPA fallback rewrites base href and always revalidates.
 	rec := get(h, "GET", "/app/some/client/route", nil)
 	if rec.Code != 200 || !strings.Contains(rec.Body.String(), `<base href="/app/">`) ||
-		!strings.Contains(rec.Header().Get("Cache-Control"), "no-store") {
+		!strings.Contains(rec.Header().Get("Cache-Control"), "no-cache") {
 		t.Fatalf("%d %q %v", rec.Code, rec.Body.String(), rec.Header())
 	}
-	// The application script and bootstrap must not be retained across releases.
+	// Unhashed scripts and bootstrap must always revalidate across releases.
 	if rec := get(h, "GET", "/app/main.dart.js", nil); rec.Code != 200 || rec.Body.String() != "console.log(1)" ||
-		!strings.Contains(rec.Header().Get("Cache-Control"), "no-store") {
+		!strings.Contains(rec.Header().Get("Cache-Control"), "no-cache") {
 		t.Fatalf("%d %v", rec.Code, rec.Header())
 	}
-	if rec := get(h, "GET", "/app/flutter_bootstrap.js", nil); !strings.Contains(rec.Header().Get("Cache-Control"), "no-store") {
-		t.Fatal("flutter_bootstrap.js must be no-store")
+	if rec := get(h, "GET", "/app/flutter_bootstrap.js", nil); !strings.Contains(rec.Header().Get("Cache-Control"), "no-cache") {
+		t.Fatal("flutter_bootstrap.js must revalidate (no-cache)")
 	}
 	// Traversal and sibling-secret access are refused (served as the SPA shell, never the file).
 	for _, p := range []string{"/app/../../" + secret, "/app/..%2f..%2fetc/passwd", "/app/%2e%2e/%2e%2e/etc/passwd"} {

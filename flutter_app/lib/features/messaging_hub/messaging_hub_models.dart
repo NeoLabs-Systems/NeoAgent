@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What a person needs to know about one app, grouped from the server's
 /// finer-grained statuses.

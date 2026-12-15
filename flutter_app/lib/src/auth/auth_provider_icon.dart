@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Provider branding shared by registration, account linking, and model setup.
 class AuthProviderIcon extends StatelessWidget {

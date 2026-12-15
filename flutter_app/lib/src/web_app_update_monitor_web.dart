@@ -1,11 +1,10 @@
-// ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
-
 import 'dart:async';
 import 'dart:convert';
-import 'dart:html' as html;
+import 'dart:js_interop';
 
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:web/web.dart' as web;
 
 import 'web_app_update_monitor.dart';
 
@@ -85,21 +84,18 @@ class _WebPlatformAppUpdateMonitor extends ChangeNotifier
     notifyListeners();
 
     try {
-      final serviceWorker = html.window.navigator.serviceWorker;
-      if (serviceWorker != null) {
-        final registrations = await serviceWorker.getRegistrations();
-        for (final registration in registrations) {
-          await registration.unregister();
-        }
+      final serviceWorker = web.window.navigator.serviceWorker;
+      final registrations = (await serviceWorker.getRegistrations().toDart).toDart;
+      for (final registration in registrations) {
+        await registration.unregister().toDart;
       }
     } catch (_) {}
 
     try {
-      final cacheNames = await html.window.caches?.keys();
-      if (cacheNames != null) {
-        for (final cacheName in cacheNames) {
-          await html.window.caches?.delete(cacheName);
-        }
+      final caches = web.window.caches;
+      final cacheNames = (await caches.keys().toDart).toDart;
+      for (final cacheName in cacheNames) {
+        await caches.delete(cacheName.toDart).toDart;
       }
     } catch (_) {}
 
@@ -111,7 +107,7 @@ class _WebPlatformAppUpdateMonitor extends ChangeNotifier
       },
       fragment: Uri.base.fragment.isEmpty ? null : Uri.base.fragment,
     );
-    html.window.location.replace(reloadUri.toString());
+    web.window.location.replace(reloadUri.toString());
   }
 
   @override

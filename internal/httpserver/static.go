@@ -10,18 +10,9 @@ import (
 	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neolabs-go/flutterweb"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 )
-
-// flutterNoStore are the files the browser must always revalidate, so a new
-// release is picked up immediately.
-var flutterNoStore = map[string]bool{
-	"index.html":                true,
-	"main.dart.js":              true,
-	"flutter_bootstrap.js":      true,
-	"flutter_service_worker.js": true,
-	"version.json":              true,
-}
 
 func setNoStore(h http.Header) {
 	h.Set("Cache-Control", "no-store, no-cache, must-revalidate, proxy-revalidate")
@@ -84,39 +75,20 @@ func serveInjected(w http.ResponseWriter, r *http.Request, f *os.File, st fs.Fil
 // rewritten so client-side routes survive a reload, and passed through inject
 // (the NeoAnalytics script).
 func flutterApp(webDir string, inject func(string) string) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
-			w.Header().Set("Allow", "GET, HEAD")
-			httpx.Error(w, http.StatusMethodNotAllowed, "Method not allowed")
-			return
-		}
-		rel := path.Clean(strings.TrimPrefix(r.URL.Path, "/app"))
-		rel = strings.TrimPrefix(rel, "/")
-		if rel != "" && rel != "." && rel != "index.html" {
-			if f, st, err := openRooted(webDir, rel); err == nil {
-				defer f.Close()
-				if flutterNoStore[path.Base(rel)] {
-					setNoStore(w.Header())
-				}
-				serveFile(w, r, f, st)
-				return
+	return flutterweb.New(flutterweb.Options{
+		Dir:                  func() string { return webDir },
+		Prefix:               "/app",
+		BaseHref:             "/app/",
+		CrossOriginIsolation: flutterweb.IsolationOff,
+		TransformHTML: func(_ *http.Request, page string) string {
+			if inject != nil {
+				return inject(page)
 			}
-		}
-		f, _, err := openRooted(webDir, "index.html")
-		if err != nil {
+			return page
+		},
+		MissingHandler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, `Flutter web build not found. Run "npm run flutter:build:web" to generate the bundled client.`, http.StatusServiceUnavailable)
-			return
-		}
-		defer f.Close()
-		raw, err := io.ReadAll(f)
-		if err != nil {
-			httpx.Error(w, http.StatusInternalServerError, "Internal server error")
-			return
-		}
-		html := inject(strings.Replace(string(raw), `<base href="/">`, `<base href="/app/">`, 1))
-		setNoStore(w.Header())
-		w.Header().Set("Content-Type", "text/html")
-		_, _ = io.WriteString(w, html)
+		}),
 	})
 }
 

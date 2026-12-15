@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../src/l10n/app_language.dart';
 import '../../src/theme/palette.dart';

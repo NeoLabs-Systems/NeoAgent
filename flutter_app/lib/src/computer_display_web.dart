@@ -1,11 +1,9 @@
-// ignore_for_file: avoid_web_libraries_in_flutter, deprecated_member_use
-
 import 'dart:async';
-import 'dart:html' as html;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
+import 'package:web/web.dart' as web;
 
 int _computerDisplayOverlayId = 0;
 
@@ -140,7 +138,7 @@ class _LiveComputerOverlay {
   _LiveComputerOverlay._(this.url, this._overlay);
 
   final String url;
-  final html.DivElement _overlay;
+  final web.HTMLDivElement _overlay;
   final Set<Object> _visibleOwners = <Object>{};
   int _claims = 0;
 
@@ -162,7 +160,7 @@ class _LiveComputerOverlay {
 
   static _LiveComputerOverlay _create(String url) {
     _computerDisplayOverlayId += 1;
-    final frame = html.IFrameElement()
+    final frame = web.HTMLIFrameElement()
       ..src = url
       ..title = appStrings.neoagentLinuxComputer
       ..tabIndex = 0
@@ -174,7 +172,7 @@ class _LiveComputerOverlay {
       ..style.backgroundColor = '#111111'
       ..style.pointerEvents = 'auto'
       ..setAttribute('referrerpolicy', 'same-origin');
-    final overlay = html.DivElement()
+    final overlay = web.HTMLDivElement()
       ..id = 'neoagent-computer-display-$_computerDisplayOverlayId'
       ..style.position = 'fixed'
       ..style.left = '0'
@@ -186,9 +184,9 @@ class _LiveComputerOverlay {
       ..style.borderRadius = '14px'
       ..style.backgroundColor = '#111111'
       ..style.pointerEvents = 'none'
-      ..style.visibility = 'hidden'
-      ..append(frame);
-    html.document.body?.append(overlay);
+      ..style.visibility = 'hidden';
+    overlay.append(frame);
+    web.document.body?.append(overlay);
     return _LiveComputerOverlay._(url, overlay);
   }
 

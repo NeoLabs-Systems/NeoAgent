@@ -3004,8 +3004,8 @@ class _RunResponseCard extends StatelessWidget {
               MarkdownBody(
                 data: response,
                 selectable: true,
-                sizedImageBuilder: _markdownImageLink,
-                styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+                imageBuilder: _markdownImageLink,
+                styleSheet: MarkdownStyleSheet()
                     .copyWith(
                       p: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: _textPrimary,

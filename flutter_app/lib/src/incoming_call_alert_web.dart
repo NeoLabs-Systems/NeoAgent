@@ -1,23 +1,25 @@
-// ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
+import 'dart:js_interop';
 
-import 'dart:html' as html;
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
+import 'package:web/web.dart' as web;
 
-final Map<String, html.Notification> _incomingCallNotifications =
-    <String, html.Notification>{};
+final Map<String, web.Notification> _incomingCallNotifications =
+    <String, web.Notification>{};
 
 void showPlatformIncomingCallBrowserAlert(String callId, String agentName) {
-  if (html.Notification.permission != 'granted') return;
+  if (web.Notification.permission != 'granted') return;
   cancelPlatformIncomingCallBrowserAlert(callId);
-  final notification = html.Notification(
+  final notification = web.Notification(
     appStrings.incomingNeoagentCall,
-    body: appStrings.arg1WantsToTalkWithYou(agentName),
-    icon: '/icons/Icon-192.png',
-    tag: 'agent-call-$callId',
+    web.NotificationOptions(
+      body: appStrings.arg1WantsToTalkWithYou(agentName),
+      icon: '/icons/Icon-192.png',
+      tag: 'agent-call-$callId',
+    ),
   );
-  notification.onClick.listen((_) {
+  notification.onclick = ((web.Event _) {
     notification.close();
-  });
+  }).toJS;
   _incomingCallNotifications[callId] = notification;
 }
 

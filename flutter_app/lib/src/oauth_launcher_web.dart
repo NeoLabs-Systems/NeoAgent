@@ -1,18 +1,18 @@
-// ignore_for_file: deprecated_member_use, avoid_web_libraries_in_flutter
-
 import 'dart:async';
-import 'dart:html' as html;
+import 'dart:js_interop';
+
+import 'package:neoagent_flutter/src/l10n/app_language.dart';
+import 'package:web/web.dart' as web;
 
 import 'oauth_launcher.dart';
-import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
 OAuthLauncher createPlatformOAuthLauncher() => _WebOAuthLauncher();
 
 class _WebOAuthLauncher extends OAuthLauncher {
-  StreamSubscription<html.MessageEvent>? _messageSubscription;
-  StreamSubscription<html.MessageEvent>? _broadcastSubscription;
+  JSFunction? _windowMessageListener;
+  JSFunction? _broadcastMessageListener;
   Timer? _timeoutTimer;
-  html.BroadcastChannel? _channel;
+  web.BroadcastChannel? _channel;
 
   @override
   Future<OAuthLaunchResult> launch({
@@ -22,7 +22,7 @@ class _WebOAuthLauncher extends OAuthLauncher {
     Duration timeout = const Duration(minutes: 5),
   }) async {
     final expectedOrigin = _deriveExpectedOrigin(url);
-    html.window.open(
+    web.window.open(
       url,
       'neoagent_oauth_${provider.replaceAll(RegExp(r'[^a-zA-Z0-9]+'), '_')}',
       'width=640,height=760',
@@ -30,18 +30,26 @@ class _WebOAuthLauncher extends OAuthLauncher {
 
     final completer = Completer<OAuthLaunchResult>();
 
-    void finish(OAuthLaunchResult result) {
-      if (completer.isCompleted) return;
+    void cleanup() {
       _timeoutTimer?.cancel();
       _timeoutTimer = null;
-      _messageSubscription?.cancel();
-      _messageSubscription = null;
-      _broadcastSubscription?.cancel();
-      _broadcastSubscription = null;
+      if (_windowMessageListener != null) {
+        web.window.removeEventListener('message', _windowMessageListener);
+        _windowMessageListener = null;
+      }
+      if (_broadcastMessageListener != null && _channel != null) {
+        _channel!.removeEventListener('message', _broadcastMessageListener);
+        _broadcastMessageListener = null;
+      }
       try {
         _channel?.close();
       } catch (_) {}
       _channel = null;
+    }
+
+    void finish(OAuthLaunchResult result) {
+      if (completer.isCompleted) return;
+      cleanup();
       completer.complete(result);
     }
 
@@ -51,12 +59,13 @@ class _WebOAuthLauncher extends OAuthLauncher {
       // PUBLIC_URL may be https://host while the app is opened at
       // http://localhost or 127.0.0.1 — still accept the live page origin.
       try {
-        if (origin == html.window.location.origin) return true;
+        if (origin == web.window.location.origin) return true;
       } catch (_) {}
       return false;
     }
 
-    void handlePayload(dynamic data) {
+    void handlePayload(JSAny? rawData) {
+      final data = rawData?.dartify();
       if (data is! Map) return;
       final type = data['type']?.toString();
       final incomingProvider = data['provider']?.toString();
@@ -81,18 +90,20 @@ class _WebOAuthLauncher extends OAuthLauncher {
       }
     }
 
-    _messageSubscription = html.window.onMessage.listen((event) {
+    _windowMessageListener = ((web.MessageEvent event) {
       if (!acceptOrigin(event.origin)) return;
       handlePayload(event.data);
-    });
+    }).toJS;
+    web.window.addEventListener('message', _windowMessageListener);
 
     // Callback pages also broadcast on this channel so completion works even
     // when postMessage origin filtering is too strict (localhost vs PUBLIC_URL).
     try {
-      _channel = html.BroadcastChannel('neoagent_oauth');
-      _broadcastSubscription = _channel!.onMessage.listen((event) {
+      _channel = web.BroadcastChannel('neoagent_oauth');
+      _broadcastMessageListener = ((web.MessageEvent event) {
         handlePayload(event.data);
-      });
+      }).toJS;
+      _channel!.addEventListener('message', _broadcastMessageListener);
     } catch (_) {
       // BroadcastChannel is unavailable in some embedded WebViews.
     }
@@ -116,7 +127,7 @@ class _WebOAuthLauncher extends OAuthLauncher {
     required String label,
     Duration timeout = const Duration(seconds: 10),
   }) async {
-    html.window.open(
+    web.window.open(
       url,
       label.replaceAll(RegExp(r'[^a-zA-Z0-9]+'), '_'),
       'noopener',
@@ -128,10 +139,14 @@ class _WebOAuthLauncher extends OAuthLauncher {
   void dispose() {
     _timeoutTimer?.cancel();
     _timeoutTimer = null;
-    _messageSubscription?.cancel();
-    _messageSubscription = null;
-    _broadcastSubscription?.cancel();
-    _broadcastSubscription = null;
+    if (_windowMessageListener != null) {
+      web.window.removeEventListener('message', _windowMessageListener);
+      _windowMessageListener = null;
+    }
+    if (_broadcastMessageListener != null && _channel != null) {
+      _channel!.removeEventListener('message', _broadcastMessageListener);
+      _broadcastMessageListener = null;
+    }
     try {
       _channel?.close();
     } catch (_) {}

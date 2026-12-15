@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
 class ComputerDisplay extends StatelessWidget {

@@ -5,14 +5,13 @@ String _formatCaughtError(Object error) => formatCaughtError(error);
 // Markdown from the model never loads an image by itself: an image URL built
 // from private data leaks it to that host the moment it renders. The image
 // shows as a chip naming its host, and opens only when tapped.
-Widget _markdownImageLink(MarkdownImageConfig config) {
-  final uri = config.uri;
-  final alt = config.alt?.trim() ?? '';
+Widget _markdownImageLink(Uri uri, String? title, String? alt) {
+  final altText = alt?.trim() ?? '';
   final host = uri.host.isNotEmpty ? uri.host : uri.toString();
   final canOpen = uri.scheme == 'https' || uri.scheme == 'http';
   return ActionChip(
     avatar: const Icon(Icons.image_outlined, size: 16),
-    label: Text(alt.isEmpty ? host : '$alt · $host'),
+    label: Text(altText.isEmpty ? host : '$altText · $host'),
     onPressed: canOpen
         ? () => url_launcher.launchUrl(
             uri,
@@ -1531,7 +1530,7 @@ class _ChatBubble extends StatelessWidget {
     return MarkdownBody(
       data: entry.content,
       selectable: false,
-      sizedImageBuilder: _markdownImageLink,
+      imageBuilder: _markdownImageLink,
       onTapLink: linkController == null
           ? null
           : (_, href, _) {
@@ -1539,7 +1538,7 @@ class _ChatBubble extends StatelessWidget {
                 linkController!.openMessageLink(href);
               }
             },
-      styleSheet: MarkdownStyleSheet.fromTheme(theme).copyWith(
+      styleSheet: MarkdownStyleSheet().copyWith(
         p: theme.textTheme.bodyMedium?.copyWith(
           color: isUser ? Colors.white : _textPrimary,
           fontSize: 14.5,

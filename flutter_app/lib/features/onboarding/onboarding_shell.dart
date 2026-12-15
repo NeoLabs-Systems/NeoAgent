@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../main.dart';
 import '../../src/theme/palette.dart';
 import '../tasks/task_recommendations.dart';
