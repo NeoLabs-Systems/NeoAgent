@@ -283,6 +283,9 @@ func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name str
 
 	target, deviceInfo, explicit, cleanArgs, err := b.resolveTarget(ctx, run, name, args)
 	if err != nil {
+		if fallback, ok := tryServerReadFallback(ctx, b, run.UserID, name, cleanArgs); ok {
+			return fallback, nil
+		}
 		return nil, err
 	}
 	args = cleanArgs
@@ -313,6 +316,9 @@ func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name str
 	}
 	c := &call{b: b, session: s, run: &runCopy, name: name, args: args, stepID: stepID}
 	if err := b.acquireComputerControl(c); err != nil {
+		if fallback, ok := tryServerReadFallback(ctx, b, run.UserID, name, args); ok {
+			return fallback, nil
+		}
 		return nil, err
 	}
 

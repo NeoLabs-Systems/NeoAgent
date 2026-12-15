@@ -1,7 +1,10 @@
 package handlers
 
 import (
+	"bytes"
 	"context"
+	"math"
+	"os"
 	"path"
 	"regexp"
 	"strings"
@@ -160,18 +163,131 @@ func workspaceRollback(ctx context.Context, c *call) (any, error) {
 	return c.b.d.Engine.RollbackWorkspace(ctx, c.run.RunID)
 }
 
+// readServerFile reads an owned artifact or server-staged workspace file
+// (such as an inbound messaging attachment under inbox/) directly from server
+// storage, without requiring a remote device or cloud VM to be online.
+func readServerFile(ctx context.Context, b *Backend, userID int64, args dyn.Map) (dyn.Map, bool) {
+	if b == nil || args["path"] == "" {
+		return nil, false
+	}
+	localPath, err := ResolveUserFile(ctx, b.d.Artifacts, b.d.Workspace, userID, args["path"], "File")
+	if err != nil {
+		return nil, false
+	}
+	raw, err := os.ReadFile(localPath)
+	if err != nil {
+		return nil, false
+	}
+	reqPath := str(args["path"])
+	if bytes.IndexByte(raw, 0) >= 0 {
+		return dyn.Map{
+			"path":     reqPath,
+			"binary":   true,
+			"byteSize": float64(len(raw)),
+			"content":  "[binary file: not shown]",
+			"source":   "server-storage",
+		}, true
+	}
+	content := string(raw)
+	lines := strings.Split(content, "\n")
+	start, end := 1.0, float64(len(lines))
+	if v, ok := args["start_line"]; ok && v != nil {
+		start = jsNumber(v)
+	}
+	if v, ok := args["end_line"]; ok && v != nil {
+		end = jsNumber(v)
+	}
+	if !isInteger(start) || start < 1 || !isInteger(end) || end < start {
+		return dyn.Map{"error": "Invalid line range.", "path": reqPath, "source": "server-storage"}, true
+	}
+	from, to := min(int(start)-1, len(lines)), min(int(end), len(lines))
+	text := strings.Join(lines[from:to], "\n")
+	if lenUTF16(text) > workspaceReadCap {
+		text = sliceUTF16(text, workspaceReadCap) + "\n...[truncated]"
+	}
+	return dyn.Map{
+		"path":       reqPath,
+		"content":    text,
+		"byteSize":   float64(len(raw)),
+		"totalLines": len(lines),
+		"rangeShown": []any{start, math.Min(end, float64(len(lines)))},
+		"source":     "server-storage",
+	}, true
+}
+
+// tryServerReadFallback serves read_file / read_files from central server
+// storage when the target device is offline or control cannot be acquired.
+// Returns (nil, false) when the requested file is not on server storage so the
+// caller preserves the original device/runtime availability error.
+func tryServerReadFallback(ctx context.Context, b *Backend, userID int64, name string, args dyn.Map) (any, bool) {
+	switch name {
+	case "read_file":
+		norm := normalizeReadFileArgs(args)
+		res, ok := readServerFile(ctx, b, userID, norm)
+		if !ok {
+			return nil, false
+		}
+		return boundedRead(res, hasRange(norm), readCharLimit), true
+	case "read_files":
+		entries, ok := args["files"].([]any)
+		if !ok {
+			entries, _ = args["paths"].([]any)
+		}
+		if len(entries) == 0 {
+			return nil, false
+		}
+		shown := entries[:min(len(entries), maxReadFiles)]
+		charLimit := readManyCharLimit / len(shown)
+		results := make([]any, len(shown))
+		for i, entry := range shown {
+			fileArgs := dyn.Map{}
+			switch e := entry.(type) {
+			case string:
+				fileArgs["path"] = e
+			case dyn.Map:
+				for k, v := range e {
+					fileArgs[k] = v
+				}
+			}
+			fileArgs["encoding"] = orAny(fileArgs["encoding"], orAny(args["encoding"], "utf-8"))
+			norm := normalizeReadFileArgs(fileArgs)
+			res, found := readServerFile(ctx, b, userID, norm)
+			if !found {
+				return nil, false
+			}
+			res = boundedRead(res, hasRange(norm), charLimit)
+			item := dyn.Ordered{{Key: "index", Value: i}, {Key: "requestedPath", Value: norm["path"]}, {Key: "success", Value: !dyn.Truthy(res["error"])}}
+			for _, k := range dyn.SortedKeys(res) {
+				item = item.Set(k, res[k])
+			}
+			results[i] = item
+		}
+		return dyn.Ordered{{Key: "success", Value: true}, {Key: "count", Value: len(results)}, {Key: "truncated", Value: len(entries) > maxReadFiles}, {Key: "results", Value: results}}, true
+	default:
+		return nil, false
+	}
+}
+
 func readFile(ctx context.Context, c *call) (any, error) {
 	ws := c.b.d.Workspace
+	args := normalizeReadFileArgs(c.args)
 	if ws == nil {
+		if fallback, ok := readServerFile(ctx, c.b, c.run.UserID, args); ok {
+			return boundedRead(fallback, hasRange(args), readCharLimit), nil
+		}
 		return errResult("Workspace service is unavailable."), nil
 	}
-	args := normalizeReadFileArgs(c.args)
 	if args["path"] == "" {
 		return errResult("read_file requires path. Keep source files in the workspace; for repository work clone or move the checkout into the workspace before using file tools."), nil
 	}
 	result, err := ws.ReadFile(ctx, c.fileRequest(args))
-	if err != nil {
-		return failure(ctx, err)
+	if err != nil || dyn.Truthy(result["error"]) {
+		if fallback, ok := readServerFile(ctx, c.b, c.run.UserID, args); ok {
+			return boundedRead(fallback, hasRange(args), readCharLimit), nil
+		}
+		if err != nil {
+			return failure(ctx, err)
+		}
 	}
 	return boundedRead(result, hasRange(args), readCharLimit), nil
 }
@@ -179,6 +295,9 @@ func readFile(ctx context.Context, c *call) (any, error) {
 func readFiles(ctx context.Context, c *call) (any, error) {
 	ws := c.b.d.Workspace
 	if ws == nil {
+		if fallback, ok := tryServerReadFallback(ctx, c.b, c.run.UserID, "read_files", c.args); ok {
+			return fallback, nil
+		}
 		return errResult("Workspace service is unavailable."), nil
 	}
 	entries, ok := c.args["files"].([]any)
@@ -213,6 +332,11 @@ func readFiles(ctx context.Context, c *call) (any, error) {
 				return
 			}
 			result, err := ws.ReadFile(ctx, c.fileRequest(args))
+			if err != nil || dyn.Truthy(result["error"]) {
+				if fallback, ok := readServerFile(ctx, c.b, c.run.UserID, args); ok {
+					result, err = fallback, nil
+				}
+			}
 			if err != nil {
 				errs[i] = err
 				return
