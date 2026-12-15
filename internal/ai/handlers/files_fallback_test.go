@@ -170,3 +170,17 @@ func TestReadFilesFallsBackWhenDeviceOffline(t *testing.T) {
 		t.Fatalf("unexpected read_files results: %#v", res)
 	}
 }
+
+func TestCommandFailureMarksPreExecutionError(t *testing.T) {
+	out, err := commandFailure(context.Background(), "cloud", errors.New("QEMU has no usable hardware accelerator or TCG compatibility accelerator."))
+	if err != nil {
+		t.Fatalf("unexpected err: %v", err)
+	}
+	m := asMap(out)
+	if m["commandStarted"] != false || m["target"] != "cloud" || m["exitCode"] != nil {
+		t.Fatalf("unexpected pre-execution failure payload: %#v", m)
+	}
+	if !strings.Contains(dyn.Str(m["error"]), "QEMU has no usable hardware accelerator") {
+		t.Fatalf("missing error message: %#v", m)
+	}
+}

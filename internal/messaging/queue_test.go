@@ -229,3 +229,42 @@ func TestNativeCommandDoesNotWaitForActiveChat(t *testing.T) {
 		t.Fatal("command waited for active chat")
 	}
 }
+
+func TestStopAndNewCommandsRunImmediatelyOnWhatsApp(t *testing.T) {
+	q := NewQueues(nil)
+	started := make(chan struct{})
+	release := make(chan struct{})
+	done := make(chan struct{})
+	base := &Message{AgentID: "agent", Platform: "whatsapp", ChatID: "chat", Sender: "user", Content: "work"}
+	go func() {
+		defer close(done)
+		q.Process(context.Background(), ProcessRequest{UserID: 1, Message: base, Execute: func(context.Context, *Message) Outcome { close(started); <-release; return Outcome{} }})
+	}()
+	<-started
+
+	for _, cmdText := range []string{"/stop", "!stop", "/new", "/clear"} {
+		msg := *base
+		msg.Content = cmdText
+		if !IsImmediateCommand(&msg) {
+			t.Fatalf("expected %q to be immediate", cmdText)
+		}
+		ran := false
+		res := q.Process(context.Background(), ProcessRequest{
+			UserID:      1,
+			BatchWindow: 5 * time.Second,
+			Message:     &msg,
+			Execute: func(context.Context, *Message) Outcome {
+				ran = true
+				if IsStopCommand(&msg) {
+					q.CancelAgent(1, "agent")
+				}
+				return Outcome{Result: map[string]any{"command": true}}
+			},
+		})
+		if !ran || res.Queued || res.Cancelled {
+			t.Fatalf("%q: ran=%v queued=%v cancelled=%v", cmdText, ran, res.Queued, res.Cancelled)
+		}
+	}
+	close(release)
+	<-done
+}

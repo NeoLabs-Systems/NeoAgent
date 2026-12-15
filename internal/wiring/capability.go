@@ -77,12 +77,15 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 	}
 	def := c.computer.DefaultTarget(userKey(userID))
 	origin := desktop.OriginDeviceFromContext(ctx)
-	lines := []string{"Devices (use device=\"cloud\" or a device name on computer tools):"}
-	if def.IsCloud() {
-		lines = append(lines, "- Cloud (cloud, default)")
-	} else {
-		lines = append(lines, "- Cloud (cloud)")
+	lines := []string{"Devices (omit device to use the default computer; pass device=\"<name>\" only to target another):"}
+	cloudTags := []string{"cloud"}
+	if c.cloudUnavailable(userID) {
+		cloudTags = append(cloudTags, "unavailable")
 	}
+	if def.IsCloud() {
+		cloudTags = append(cloudTags, "default")
+	}
+	lines = append(lines, "- Cloud ("+strings.Join(cloudTags, ", ")+")")
 	if daytona {
 		tags := "daytona, sandbox, no interactive desktop; shell and files only"
 		if def.IsDaytona() {
@@ -122,6 +125,27 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		lines = append(lines, fmt.Sprintf("- %s (%s)", label, strings.Join(tags, ", ")))
 	}
 	return strings.Join(lines, "\n")
+}
+
+func (c capabilityHealth) cloudUnavailable(userID int64) bool {
+	if c.computer == nil {
+		return false
+	}
+	snapshot, err := c.computer.CapabilitySnapshot(userKey(userID), runtime.ProviderCloud)
+	if err != nil || snapshot == nil {
+		return false
+	}
+	var computer map[string]any
+	snapshot.Decode("computer", &computer)
+	if fmt.Sprint(computer["state"]) == "error" {
+		return true
+	}
+	if readiness, ok := computer["readiness"].(map[string]any); ok {
+		if ready, ok := readiness["ready"].(bool); ok && !ready {
+			return true
+		}
+	}
+	return false
 }
 
 func (c capabilityHealth) browser(userID int64, deviceTarget string) string {

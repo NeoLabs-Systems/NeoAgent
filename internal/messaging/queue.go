@@ -225,11 +225,54 @@ type ProcessRequest struct {
 	BatchWindow time.Duration
 }
 
+// immediateCommandWord returns the lowercased slash/bang command name of a
+// messaging line when it is a control command that should run immediately.
+func immediateCommandWord(m *Message) string {
+	if m == nil || m.Platform == "discord" {
+		return ""
+	}
+	raw := strings.TrimSpace(m.Content)
+	if len(raw) < 2 || (raw[0] != '/' && raw[0] != '!') {
+		return ""
+	}
+	head := strings.Fields(raw)[0]
+	cmd := strings.ToLower(head[1:])
+	if cmd == "" || strings.Contains(cmd, "/") {
+		return ""
+	}
+	return cmd
+}
+
+// IsStopCommand reports whether m is a /stop (or alias) control command.
+func IsStopCommand(m *Message) bool {
+	switch immediateCommandWord(m) {
+	case "stop", "abort", "cancel":
+		return true
+	}
+	return false
+}
+
+// IsImmediateCommand reports whether m should run immediately without waiting
+// for a chat's batch window or active run queue.
+func IsImmediateCommand(m *Message) bool {
+	if m == nil {
+		return false
+	}
+	if m.EventType == EventTypeCommand {
+		return true
+	}
+	switch immediateCommandWord(m) {
+	case "stop", "abort", "cancel", "new", "clear", "reset", "fresh":
+		return true
+	}
+	return false
+}
+
 // Process submits a message. When its chat is idle the call runs the chat's
 // queue until it is empty and returns the first message's outcome; when a run is
 // going the message joins it and the result's Completion fires when it is done.
 func (q *Queues) Process(ctx context.Context, req ProcessRequest) (result QueueResult) {
-	if req.Message.EventType == EventTypeCommand {
+	if IsImmediateCommand(req.Message) {
 		outcome := req.Execute(ctx, req.Message)
 		result := QueueResult{ProcessedCount: 1, Outcome: completionOf(&outcome, false)}
 		if outcome.Err != nil {

@@ -43,7 +43,7 @@ func executeCommand(ctx context.Context, c *call) (any, error) {
 	if guestHost := rt.GuestHostAddress(c.run.UserID, c.run.DeviceTarget); guestHost != "" && c.b.d.GitEnv != nil {
 		env, err := c.b.d.GitEnv(ctx, c.run, guestHost, timeout)
 		if err != nil {
-			return commandFailure(ctx, err)
+			return commandFailure(ctx, c.run.DeviceTarget, err)
 		}
 		opts.Env = env
 	}
@@ -67,24 +67,29 @@ func executeCommand(ctx context.Context, c *call) (any, error) {
 	}
 	result, err := rt.ExecuteCommand(ctx, c.run.UserID, str(c.args["command"]), opts)
 	if err != nil {
-		return commandFailure(ctx, err)
+		return commandFailure(ctx, c.run.DeviceTarget, err)
 	}
 	return result, nil
 }
 
-func commandFailure(ctx context.Context, err error) (any, error) {
+func commandFailure(ctx context.Context, target string, err error) (any, error) {
 	if ctx.Err() != nil {
 		return nil, ctx.Err()
 	}
 	msg := err.Error()
-	return dyn.Ordered{
+	out := dyn.Ordered{
 		{Key: "error", Value: msg},
 		{Key: "stderr", Value: msg},
 		{Key: "stdout", Value: ""},
 		{Key: "exitCode", Value: nil},
+		{Key: "commandStarted", Value: false},
 		{Key: "timedOut", Value: false},
 		{Key: "killed", Value: false},
-	}, nil
+	}
+	if target != "" {
+		out = append(out, dyn.KV{Key: "target", Value: target})
+	}
+	return out, nil
 }
 
 // credentialIDs are the env binding IDs a command names: a list, or one ID.

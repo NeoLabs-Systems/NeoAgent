@@ -149,7 +149,11 @@ func (m *Manager) processJob(ctx context.Context, job *Job, payload *Message) bo
 	})
 	completion, waitErr := result.Wait(ctx)
 	status, failure := jobCompleted, ""
+	resMap, _ := completion.Result.(map[string]any)
+	commandDone := resMap["command"] == true
 	switch {
+	case commandDone:
+		status = jobCompleted
 	case waitErr != nil || completion.Cancelled || result.Cancelled:
 		if completion.RunID != "" {
 			status, failure = jobFailed, interruptedRunNotice
@@ -256,6 +260,12 @@ func (m *Manager) RecoverPending(ctx context.Context, f JobFilter) (recovered, s
 		payload := job.Payload()
 		if payload == nil {
 			_ = m.store.SettleJob(ctx, job.ID, jobFailed, invalidPayloadNotice)
+			continue
+		}
+		if IsStopCommand(payload) {
+			// A stale /stop from before a restart must not replay and spam "Stopped."
+			// or cancel runs that are resuming after the restart.
+			_ = m.store.SettleJob(ctx, job.ID, jobCompleted, "")
 			continue
 		}
 		if m.dispatchJob(ctx, job, payload) {

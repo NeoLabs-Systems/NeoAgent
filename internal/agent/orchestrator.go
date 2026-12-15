@@ -744,12 +744,14 @@ func (e *Engine) cancelledResult(r *Run, s *ai.Session) Result {
 			e.execDB(ctx, `UPDATE agent_runs SET status = 'interrupted' WHERE id = ? AND runtime_state = ?`, r.ID, runledger.StateCancelled)
 		}
 	}
-	if run != nil {
-		e.Emit(run.UserID, "run:stopped", map[string]any{"runId": r.ID, "conversationId": nullString(r.ConversationID)})
-	}
 	status := "stopped"
+	event := "run:stopped"
 	if r.Status() == "interrupted" {
 		status = "interrupted"
+		event = "run:interrupted"
+	}
+	if run != nil {
+		e.Emit(run.UserID, event, map[string]any{"runId": r.ID, "conversationId": nullString(r.ConversationID)})
 	}
 	return Result{RunID: r.ID, TotalTokens: s.TotalTokens, Iterations: s.Iterations, Status: status}
 }

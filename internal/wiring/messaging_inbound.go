@@ -428,7 +428,7 @@ func (h *inboundHandler) command(ctx context.Context, userID int64, agentID stri
 // NoteInbound snapshots the chat's speak turn on a message before it queues
 // and returns the batch window for it.
 func (h *inboundHandler) NoteInbound(ctx context.Context, userID int64, agentID string, m *messaging.Message) time.Duration {
-	if h.behavior == nil || m.EventType == messaging.EventTypeCommand {
+	if h.behavior == nil || messaging.IsImmediateCommand(m) {
 		return 0
 	}
 	h.behavior.NoteInbound(userID, agentID, m)
