@@ -94,6 +94,10 @@ jobs:
           }
           Remove-Item "$flutterRoot\bin\cache\engine-dart-sdk.stamp" -Force -ErrorAction SilentlyContinue
           & "$flutterRoot\bin\internal\update_dart_sdk.ps1"
+          # Since 3.50 the Flutter tool snapshot is built for the CPU that made
+          # it (x64 here) and the ARM64 Dart VM refuses it. Remove it so the
+          # first flutter call rebuilds the tool with the ARM64 SDK.
+          Remove-Item "$flutterRoot\bin\cache\flutter_tools.snapshot", "$flutterRoot\bin\cache\flutter_tools.stamp" -Force -ErrorAction SilentlyContinue
 
           $dartVersion = & "$flutterRoot\bin\dart.bat" --version 2>&1 | Out-String
           Write-Host $dartVersion
@@ -802,7 +806,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: '21'
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4
