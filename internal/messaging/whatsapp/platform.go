@@ -952,7 +952,7 @@ func (p *Platform) outboundMessage(ctx context.Context, cl waClient, body, media
 	if err != nil {
 		return nil, err
 	}
-	kind, mime := mediaKindFor(mediaPath)
+	kind, mime := mediaKindFor(mediaPath, data)
 	up, err := cl.Upload(ctx, data, kind)
 	if err != nil {
 		return nil, err
@@ -978,8 +978,9 @@ func (p *Platform) outboundMessage(ctx context.Context, cl waClient, body, media
 		FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, FileName: &name, Caption: caption}}, nil
 }
 
-// mediaKindFor picks how a file is sent from its extension.
-func mediaKindFor(path string) (mediaKind, string) {
+// mediaKindFor picks how a file is sent from its extension and, for audio,
+// verifies the container bytes so WhatsApp receives the matching MIME type.
+func mediaKindFor(path string, data []byte) (mediaKind, string) {
 	switch ext := strings.ToLower(filepath.Ext(path)); ext {
 	case ".jpg", ".jpeg":
 		return mediaImage, "image/jpeg"
@@ -995,10 +996,32 @@ func mediaKindFor(path string) (mediaKind, string) {
 		return mediaVideo, "video/x-msvideo"
 	case ".mov":
 		return mediaVideo, "video/quicktime"
-	case ".mp3", ".ogg", ".m4a":
-		return mediaAudio, "audio/mp4"
+	case ".mp3", ".ogg", ".opus", ".m4a", ".aac":
+		return audioMediaFor(ext, data)
 	}
 	return mediaDocument, documentMime(path)
+}
+
+func audioMediaFor(ext string, data []byte) (mediaKind, string) {
+	switch {
+	case len(data) >= 12 && string(data[:4]) == "RIFF" && string(data[8:12]) == "WAVE":
+		// WhatsApp AudioMessage does not reliably play raw WAV on mobile.
+		return mediaDocument, "audio/wav"
+	case len(data) >= 4 && string(data[:4]) == "OggS":
+		return mediaAudio, "audio/ogg; codecs=opus"
+	case (len(data) >= 3 && string(data[:3]) == "ID3") || (len(data) >= 2 && data[0] == 0xff && data[1]&0xe0 == 0xe0):
+		return mediaAudio, "audio/mpeg"
+	case len(data) >= 8 && string(data[4:8]) == "ftyp":
+		return mediaAudio, "audio/mp4"
+	}
+	switch ext {
+	case ".mp3":
+		return mediaAudio, "audio/mpeg"
+	case ".ogg", ".opus":
+		return mediaAudio, "audio/ogg; codecs=opus"
+	default:
+		return mediaAudio, "audio/mp4"
+	}
 }
 
 // SendReaction puts an emoji on a message. Self-chat echoes our own reaction

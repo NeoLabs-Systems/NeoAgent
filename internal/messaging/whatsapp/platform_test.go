@@ -777,8 +777,24 @@ func TestAttachmentKinds(t *testing.T) {
 	if m := send("a.mov", ""); m.GetVideoMessage() == nil || m.GetVideoMessage().Caption != nil {
 		t.Fatalf("%v", m)
 	}
-	if m := send("a.mp3", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/mp4" {
+	if m := send("a.mp3", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/mpeg" {
 		t.Fatalf("%v", m)
+	}
+	if m := send("a.ogg", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/ogg; codecs=opus" {
+		t.Fatalf("%v", m)
+	}
+	if m := send("a.m4a", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/mp4" {
+		t.Fatalf("%v", m)
+	}
+	wavAsMP3 := filepath.Join(dir, "misnamed.mp3")
+	if err := os.WriteFile(wavAsMP3, []byte("RIFF\x24\x00\x00\x00WAVEfmt "), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.p.SendMessage(context.Background(), "4912", "", messaging.SendOptions{MediaPath: wavAsMP3}); err != nil {
+		t.Fatal(err)
+	}
+	if m := r.cl.sent[len(r.cl.sent)-1].msg; m.GetDocumentMessage().GetMimetype() != "audio/wav" {
+		t.Fatalf("expected WAV bytes as document, got %v", m)
 	}
 	if m := send("plan.pdf", "doc"); m.GetDocumentMessage().GetFileName() != "plan.pdf" || m.GetDocumentMessage().GetMimetype() != "application/pdf" || m.GetDocumentMessage().GetCaption() != "doc" {
 		t.Fatalf("%v", m)

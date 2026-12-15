@@ -188,10 +188,14 @@ func (s *Synthesizer) Speak(ctx context.Context, userID int64, agentID string, r
 		return nil, fmt.Errorf("NeoRouter speech failed (HTTP %d): %s", resp.StatusCode, msg)
 	}
 	mime := strings.TrimSpace(resp.Header.Get("Content-Type"))
+	format := strings.TrimSpace(resp.Header.Get("X-NeoRouter-Audio-Format"))
+	if sniffedFormat, sniffedMime := sniffAudioFormat(audio); sniffedFormat != "" {
+		format = sniffedFormat
+		mime = sniffedMime
+	}
 	if mime == "" {
 		mime = "audio/wav"
 	}
-	format := strings.TrimSpace(resp.Header.Get("X-NeoRouter-Audio-Format"))
 	if format == "" {
 		format = strings.TrimSpace(req.Format)
 		if format == "" {
@@ -199,4 +203,22 @@ func (s *Synthesizer) Speak(ctx context.Context, userID int64, agentID string, r
 		}
 	}
 	return &SpeakResult{Audio: audio, Mime: mime, Format: format}, nil
+}
+
+// sniffAudioFormat inspects container magic bytes so an upstream TTS provider
+// that ignores response_format is still stored under its real extension and MIME.
+func sniffAudioFormat(audio []byte) (format, mime string) {
+	switch {
+	case len(audio) >= 12 && string(audio[:4]) == "RIFF" && string(audio[8:12]) == "WAVE":
+		return "wav", "audio/wav"
+	case len(audio) >= 4 && string(audio[:4]) == "OggS":
+		return "ogg", "audio/ogg"
+	case len(audio) >= 4 && string(audio[:4]) == "fLaC":
+		return "flac", "audio/flac"
+	case len(audio) >= 8 && string(audio[4:8]) == "ftyp":
+		return "m4a", "audio/mp4"
+	case (len(audio) >= 3 && string(audio[:3]) == "ID3") || (len(audio) >= 2 && audio[0] == 0xff && audio[1]&0xe0 == 0xe0):
+		return "mp3", "audio/mpeg"
+	}
+	return "", ""
 }

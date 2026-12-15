@@ -107,3 +107,23 @@ func TestSpeakResultExtension(t *testing.T) {
 		}
 	}
 }
+
+func TestSniffAudioFormat(t *testing.T) {
+	for _, c := range []struct {
+		name           string
+		data           []byte
+		wantFmt, wantM string
+	}{
+		{"wav", []byte("RIFF\x24\x00\x00\x00WAVEfmt "), "wav", "audio/wav"},
+		{"ogg", []byte("OggS\x00\x02"), "ogg", "audio/ogg"},
+		{"mp3-id3", []byte("ID3\x04\x00"), "mp3", "audio/mpeg"},
+		{"mp3-sync", []byte{0xff, 0xfb, 0x90, 0x00}, "mp3", "audio/mpeg"},
+		{"m4a", []byte("\x00\x00\x00\x20ftypM4A "), "m4a", "audio/mp4"},
+		{"unknown", []byte("plain"), "", ""},
+	} {
+		gotFmt, gotMime := sniffAudioFormat(c.data)
+		if gotFmt != c.wantFmt || gotMime != c.wantM {
+			t.Errorf("%s: got (%q, %q), want (%q, %q)", c.name, gotFmt, gotMime, c.wantFmt, c.wantM)
+		}
+	}
+}
