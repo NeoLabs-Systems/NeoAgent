@@ -125,7 +125,7 @@ jobs:
           expected_id="$(go run ./cmd/neoagent-release web-build-id)"
           test -n "$build_id"
           test "$build_id" = "$expected_id"
-          grep -Fq "$build_id" public/main.dart.js
+          grep -Fq "$build_id" public/main.dart*.js
 
       - name: Check web bundle metadata
         if: ${{ inputs.upload_web == true }}
