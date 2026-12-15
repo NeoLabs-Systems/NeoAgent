@@ -31,9 +31,50 @@ func optionHash(label string) string {
 	return hex.EncodeToString(sum[:])
 }
 
+// pollParts splits an interaction into an optional text message sent before
+// the poll (preface) and the short poll title. WhatsApp polls only display a
+// single header and options, so multi-block, multi-paragraph, or over-limit
+// text is sent first as a normal message so the user sees the full details.
+func pollParts(in messaging.Interaction) (preface, title string) {
+	prompt := strings.TrimSpace(in.Prompt())
+	var bodies []string
+	for _, b := range in.Body {
+		if t := strings.TrimSpace(b.Text); t != "" {
+			bodies = append(bodies, t)
+		}
+	}
+	if in.Title != "" {
+		if len([]rune(prompt)) > pollNameLimit || len(bodies) > 1 || (len(bodies) == 1 && strings.Contains(bodies[0], "\n")) {
+			return prompt, in.Title
+		}
+		return "", prompt
+	}
+	if len(bodies) > 1 {
+		last := bodies[len(bodies)-1]
+		if len([]rune(last)) <= pollNameLimit && !strings.Contains(last, "\n\n") {
+			return strings.Join(bodies[:len(bodies)-1], "\n\n"), last
+		}
+		return prompt, pollFallbackTitle(last)
+	}
+	if len([]rune(prompt)) > pollNameLimit || strings.Contains(prompt, "\n\n") {
+		return prompt, pollFallbackTitle(prompt)
+	}
+	return "", prompt
+}
+
+func pollFallbackTitle(text string) string {
+	lines := strings.Split(strings.TrimSpace(text), "\n")
+	for i := len(lines) - 1; i >= 0; i-- {
+		if line := strings.TrimSpace(lines[i]); line != "" {
+			return truncateUTF16(line, pollNameLimit)
+		}
+	}
+	return truncateUTF16(strings.TrimSpace(text), pollNameLimit)
+}
+
 // SendInteraction asks as a poll: one choice, or several when the
-// interaction takes several. A prompt longer than a poll name goes first as
-// its own message; what a poll cannot hold goes as text.
+// interaction takes several. Detailed or long text goes first as its own
+// message so the user sees it before voting; what a poll cannot hold goes as text.
 func (p *Platform) SendInteraction(ctx context.Context, chatID string, in messaging.Interaction) (messaging.InteractionRef, error) {
 	if len(in.Options) < pollMinOptions || len(in.Options) > pollMaxOptions {
 		return messaging.SendAsText(ctx, p, chatID, in)
@@ -47,14 +88,13 @@ func (p *Platform) SendInteraction(ctx context.Context, chatID string, in messag
 		return messaging.InteractionRef{}, err
 	}
 	var ids []string
-	name := in.Prompt()
-	if len([]rune(name)) > pollNameLimit {
-		res, err := p.SendMessage(ctx, chatID, name, messaging.SendOptions{})
+	preface, name := pollParts(in)
+	if preface != "" {
+		res, err := p.SendMessage(ctx, chatID, preface, messaging.SendOptions{})
 		if err != nil {
 			return messaging.InteractionRef{}, err
 		}
 		ids = append(ids, res.MessageID)
-		name = in.Title
 	}
 	labels := make([]string, len(in.Options))
 	for i, o := range in.Options {

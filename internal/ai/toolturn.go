@@ -530,8 +530,10 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 	// through send_interim_update. Without this every chat reply cost a second
 	// model call that could only repeat it.
 	terminalSend := len(outcomes) > 0
+	hasEndsTurn := false
 	for _, o := range outcomes {
 		purpose := strings.ToLower(textx.Trim(dyn.Str(o.call.Arguments["purpose"])))
+		hasEndsTurn = hasEndsTurn || o.endsTurn
 		terminalSend = terminalSend && o.success &&
 			(o.endsTurn || o.call.Name == "send_message" && (o.answeredOrigin || slices.Contains(terminalSendPurposes, purpose)))
 	}
@@ -552,6 +554,15 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 		// A no_response send is the model choosing silence, which the delivery
 		// paths already know as the [NO RESPONSE] answer.
 		answer := strings.Join(sent, "\n\n")
+		if hasEndsTurn {
+			if preface := strings.TrimSpace(SanitizeModelOutput(decision.Content, s.Env.Sanitize)); preface != "" && !strings.Contains(answer, preface) {
+				if answer == "" {
+					answer = preface
+				} else {
+					answer = preface + "\n\n" + answer
+				}
+			}
+		}
 		if answer == "" {
 			answer = "[NO RESPONSE]"
 		}

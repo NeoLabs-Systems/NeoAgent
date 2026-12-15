@@ -573,8 +573,9 @@ class DesktopCompanionActions {
         '',
         parsed.toString(),
       ]),
-      TargetPlatform.linux => _ShellCommand('xdg-open', <String>[
-        parsed.toString(),
+      TargetPlatform.linux => _ShellCommand('sh', <String>[
+        '-lc',
+        'command -v xdg-open >/dev/null 2>&1 || { echo "xdg-open is not installed on this Linux device." >&2; exit 127; }; nohup xdg-open ${_shQuote(parsed.toString())} >/dev/null 2>&1 </dev/null &',
       ]),
       TargetPlatform.android ||
       TargetPlatform.iOS ||

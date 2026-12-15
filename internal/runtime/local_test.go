@@ -103,3 +103,20 @@ func TestNoDaytonaScreenDistinguishesInteractiveDesktop(t *testing.T) {
 		t.Errorf("unexpected message: %q", coded.Message)
 	}
 }
+
+func TestLocalBrowserStatusDoesNotClaimUnverifiedLaunch(t *testing.T) {
+	b := &localBrowser{backend: &LocalBackend{}, key: "1"}
+	st, err := b.Status(context.Background())
+	if err != nil {
+		t.Fatalf("Status: %v", err)
+	}
+	if launched, _ := st.Get("launched"); launched != false {
+		t.Errorf("launched = %v, want false", launched)
+	}
+	if verified, _ := st.Get("verified"); verified != false {
+		t.Errorf("verified = %v, want false", verified)
+	}
+	if pages, _ := st.Get("pages"); pages != 0 {
+		t.Errorf("pages = %v, want 0", pages)
+	}
+}

@@ -464,7 +464,7 @@ func (b *localBrowser) Navigate(ctx context.Context, target string, _ map[string
 		return nil, err
 	}
 	b.lastURL = target
-	return result.Clone().Set("url", target).Set("local", true).Set("domAccess", false), nil
+	return result.Clone().Set("url", target).Set("local", true).Set("domAccess", false).Set("verified", false), nil
 }
 
 func (b *localBrowser) Click(context.Context, any, any, bool) (*Object, error) {
@@ -523,11 +523,11 @@ func (b *localBrowser) Launch(ctx context.Context, _ map[string]any) (*Object, e
 	if err := b.backend.assertConnected(ctx, b.key); err != nil {
 		return nil, err
 	}
-	return obj("success", true, "launched", true, "local", true), nil
+	return obj("success", true, "launched", false, "verified", false, "local", true), nil
 }
 
 func (b *localBrowser) Close(context.Context) (*Object, error) {
-	return obj("success", true, "launched", true, "local", true), nil
+	return obj("success", true, "launched", false, "verified", false, "local", true), nil
 }
 
 func (b *localBrowser) FillCredential(context.Context, map[string]any) (*Object, error) {
@@ -544,10 +544,6 @@ func (b *localBrowser) CancelProtectedCredential(context.Context, string) (*Obje
 
 func (b *localBrowser) Status(ctx context.Context) (*Object, error) {
 	connected := b.backend.connected(b.key)
-	pages := 0
-	if connected {
-		pages = 1
-	}
 	title := "Local computer"
 	if b.backend.Registry != nil {
 		st := b.backend.Registry.Status(ctx, userID(b.key))
@@ -560,7 +556,9 @@ func (b *localBrowser) Status(ctx context.Context) (*Object, error) {
 			}
 		}
 	}
-	return obj("launched", connected, "pages", pages, "headless", false,
+	// Companion connectivity does not establish that a browser window is open;
+	// browser state on a local desktop is unverified without screen observation.
+	return obj("launched", false, "verified", false, "connected", connected, "pages", 0, "headless", false,
 		"pageInfo", obj("url", nullable(b.lastURL), "title", title, "local", true)), nil
 }
 

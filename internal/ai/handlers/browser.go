@@ -2,6 +2,8 @@ package handlers
 
 import (
 	"context"
+	"fmt"
+	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 )
@@ -35,6 +37,25 @@ func withBackend(result dyn.Map, backend string) dyn.Ordered {
 	return spread(result, dyn.Ordered{{Key: "backend", Value: backend}})
 }
 
+// wrapBrowserError ensures browser failures identify the operation and target
+// environment while preserving wrapped coded errors for errors.As callers.
+func wrapBrowserError(op, backend string, err error) error {
+	if err == nil {
+		return nil
+	}
+	if op == "" && backend == "" {
+		return err
+	}
+	msg := err.Error()
+	if (op == "" || strings.Contains(msg, op)) && (backend == "" || strings.Contains(msg, backend)) {
+		return err
+	}
+	if backend != "" {
+		return fmt.Errorf("%s on %s failed: %w", op, backend, err)
+	}
+	return fmt.Errorf("%s failed: %w", op, err)
+}
+
 func (c *call) checkURL(ctx context.Context, url any) (dyn.Map, bool) {
 	if c.b.d.URLCheck == nil {
 		return nil, true
@@ -51,14 +72,14 @@ func (c *call) checkURL(ctx context.Context, url any) (dyn.Map, bool) {
 func browserCall(ctx context.Context, c *call, run func(Browser) (dyn.Map, error)) (any, error) {
 	provider, backend, err := c.browser(ctx)
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, c.run.DeviceTarget, err)
 	}
 	if provider == nil {
 		return errResult("Browser controller not available"), nil
 	}
 	result, err := run(provider)
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, backend, err)
 	}
 	return withBackend(result, backend), nil
 }
@@ -108,7 +129,7 @@ func browserScreenshot(ctx context.Context, c *call) (any, error) {
 func browserEvaluate(ctx context.Context, c *call) (any, error) {
 	provider, backend, err := c.browser(ctx)
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, c.run.DeviceTarget, err)
 	}
 	if provider == nil {
 		return errResult("Browser controller not available"), nil
@@ -122,7 +143,7 @@ func browserEvaluate(ctx context.Context, c *call) (any, error) {
 	}
 	result, err := provider.Evaluate(ctx, dyn.String(script))
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, backend, err)
 	}
 	return withBackend(result, backend), nil
 }
@@ -151,7 +172,7 @@ func browserAct(ctx context.Context, c *call) (any, error) {
 	}
 	provider, backend, err := c.browser(ctx)
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, c.run.DeviceTarget, err)
 	}
 	if provider == nil {
 		return errResult("Browser controller not available"), nil
@@ -165,7 +186,7 @@ func browserAct(ctx context.Context, c *call) (any, error) {
 	}
 	result, err := runBrowserAct(ctx, browserActRun{provider: provider, systemOne: s1, goal: goal, url: url, run: c.run, stepID: c.stepID, now: c.b.d.Now})
 	if err != nil {
-		return nil, err
+		return nil, wrapBrowserError(c.name, backend, err)
 	}
 	return append(result, dyn.KV{Key: "backend", Value: backend}), nil
 }

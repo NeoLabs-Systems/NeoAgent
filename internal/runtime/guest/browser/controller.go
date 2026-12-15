@@ -213,12 +213,12 @@ func (c *Controller) ensureBrowser(ctx context.Context) error {
 		env = append(env, "DISPLAY="+c.display)
 	}
 	if err := browserx.StartDetached(executable, args, env); err != nil {
-		return err
+		return fmt.Errorf("cloud VM browser failed to start (%s): %w", executable, err)
 	}
 	if ok, err := browserx.WaitForEndpoint(ctx, c.endpoint, 45*time.Second); err != nil {
-		return err
+		return fmt.Errorf("cloud VM browser (%s) failed waiting for CDP at %s: %w", executable, c.endpoint, err)
 	} else if !ok {
-		return errors.New("Chromium started without a debugging session.")
+		return fmt.Errorf("cloud VM browser (%s) started without exposing CDP at %s within 45s (display=%q)", executable, c.endpoint, c.display)
 	}
 	return c.attach(ctx)
 }

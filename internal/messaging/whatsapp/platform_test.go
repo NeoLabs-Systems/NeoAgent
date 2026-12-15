@@ -652,6 +652,39 @@ func TestLongPromptGoesBeforeThePoll(t *testing.T) {
 	}
 }
 
+func TestDetailedBodyGoesBeforeThePoll(t *testing.T) {
+	r := newRig(t, rigOptions{policy: allowDirect("4912345")})
+	in := messaging.Interaction{
+		Body: []messaging.Block{
+			{Text: "To: alice@example.com\nSubject: Hi\n\nCan we meet tomorrow?"},
+			{Text: "Send this now?"},
+		},
+		Options: []messaging.InteractionOption{{ID: "0", Label: "Send"}, {ID: "1", Label: "Cancel"}},
+	}
+	ref, err := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", in)
+	if err != nil || len(r.cl.sent) != 2 || !strings.Contains(ref.MessageID, ",") {
+		t.Fatalf("expected preface + poll: %+v %v %d", ref, err, len(r.cl.sent))
+	}
+	if got := r.cl.sent[0].msg.GetExtendedTextMessage().GetText(); !strings.Contains(got, "Can we meet tomorrow?") {
+		t.Fatalf("preface = %q", got)
+	}
+	if got := r.cl.sent[1].msg.GetPollCreationMessage().GetName(); got != "Send this now?" {
+		t.Fatalf("poll title = %q", got)
+	}
+}
+
+func TestLongPromptWithoutTitleKeepsReadablePollName(t *testing.T) {
+	r := newRig(t, rigOptions{policy: allowDirect("4912345")})
+	long := strings.Repeat("word ", 80) + "\nSend this now?"
+	ref, err := r.p.SendInteraction(context.Background(), "4912345@s.whatsapp.net", twoOptions(long))
+	if err != nil || len(r.cl.sent) != 2 || !strings.Contains(ref.MessageID, ",") {
+		t.Fatalf("expected preface + poll: %+v %v %d", ref, err, len(r.cl.sent))
+	}
+	if got := r.cl.sent[1].msg.GetPollCreationMessage().GetName(); got != "Send this now?" {
+		t.Fatalf("poll title = %q, want %q", got, "Send this now?")
+	}
+}
+
 func TestSelfChatVoteOnlyFromTheOwnersOwnChat(t *testing.T) {
 	r := newRig(t, rigOptions{selfChat: true})
 	ref, _ := r.p.SendInteraction(context.Background(), "491111@s.whatsapp.net", twoOptions("?"))

@@ -328,6 +328,30 @@ func toObject(v any) map[string]any {
 	return m
 }
 
+// attachQuestionPreface preserves any text the model wrote alongside ask_user
+// (such as a draft to review) by prepending it to the interaction's body when
+// it is not already part of the surface prompt.
+func attachQuestionPreface(in *messaging.Interaction, content string) {
+	trimmed := strings.TrimSpace(content)
+	if trimmed == "" || in == nil {
+		return
+	}
+	prompt := strings.TrimSpace(in.Prompt())
+	preface := trimmed
+	if prompt != "" {
+		if trimmed == prompt || strings.Contains(prompt, trimmed) {
+			return
+		}
+		if strings.HasSuffix(trimmed, prompt) {
+			preface = strings.TrimSpace(strings.TrimSuffix(trimmed, prompt))
+		}
+	}
+	if preface == "" {
+		return
+	}
+	in.Body = append([]messaging.Block{{Kind: messaging.BlockText, Text: preface}}, in.Body...)
+}
+
 func (m agentMessaging) Send(ctx context.Context, req agent.SendRequest) (agent.SendResult, error) {
 	send := messaging.AgentSend{UserID: req.UserID, AgentID: req.AgentID, Platform: req.Platform, To: req.ChatID,
 		Content: req.Content, MediaReference: req.MediaPath, RunID: req.RunID, DeliveryKind: req.Kind, Metadata: toObject(req.Metadata)}
@@ -336,6 +360,7 @@ func (m agentMessaging) Send(ctx context.Context, req agent.SendRequest) (agent.
 		if err != nil {
 			return agent.SendResult{}, err
 		}
+		attachQuestionPreface(&in, req.Content)
 		send.Interaction = &in
 		send.Metadata = mergeObject(send.Metadata, map[string]any{"a2ui": req.Surface.CreateMessage()})
 	}

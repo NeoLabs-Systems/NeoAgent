@@ -123,3 +123,34 @@ func TestAskingInAChatSendsTheQuestion(t *testing.T) {
 		t.Fatalf("the question never reached the chat: %+v", chat.sent)
 	}
 }
+
+func TestAskingPreservesAccompanyingDraftText(t *testing.T) {
+	surfaces := &fakeSurfaces{}
+	st := askingStack(t, surfaces,
+		llm.Event{
+			Content:   "Draft: Table for two at 7pm.",
+			ToolCalls: []llm.ToolCall{toolCall("c1", "ask_user", map[string]any{"components": []any{}})},
+		},
+	)
+	chat := &chatSends{}
+	st.engine.deps.Messaging = chat
+	result, err := st.engine.Run(context.Background(), 1, "Book a table", Options{
+		RunID: "run-chat-draft-ask", TriggerSource: "messaging", Source: "whatsapp", ChatID: "42",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "Draft: Table for two at 7pm.\n\nWhich table?"
+	if result.Content != want {
+		t.Fatalf("result.Content = %q, want %q", result.Content, want)
+	}
+	var question *SendRequest
+	for i := range chat.sent {
+		if chat.sent[i].Surface != nil {
+			question = &chat.sent[i]
+		}
+	}
+	if question == nil || question.Content != want {
+		t.Fatalf("question send = %+v, want Content %q", question, want)
+	}
+}
