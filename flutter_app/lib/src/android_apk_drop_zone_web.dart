@@ -3,7 +3,6 @@ import 'dart:js_interop';
 import 'dart:typed_data';
 import 'dart:ui_web' as ui_web;
 
-import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:web/web.dart' as web;
@@ -402,16 +401,21 @@ class _AndroidApkTileWeb extends StatefulWidget {
 
 class _AndroidApkTileWebState extends State<_AndroidApkTileWeb> {
   late final String _viewType;
-  late final html.DivElement _dropElement;
-  late final html.FileUploadInputElement _fileInput;
-  final List<StreamSubscription<dynamic>> _subs = [];
+  late final web.HTMLDivElement _dropElement;
+  late final web.HTMLInputElement _fileInput;
+  final List<(web.EventTarget, String, JSFunction)> _listeners = [];
   bool _dragActive = false;
+
+  void _listen(web.EventTarget target, String event, JSFunction handler) {
+    target.addEventListener(event, handler);
+    _listeners.add((target, event, handler));
+  }
 
   @override
   void initState() {
     super.initState();
     _viewType = 'neoagent-android-apk-tile-${_androidApkTileViewId++}';
-    _dropElement = html.DivElement()
+    _dropElement = web.HTMLDivElement()
       ..setAttribute('role', 'button')
       ..setAttribute('aria-label', appStrings.installApkClickOrDropA)
       ..tabIndex = 0
@@ -420,53 +424,83 @@ class _AndroidApkTileWebState extends State<_AndroidApkTileWeb> {
       ..style.display = 'block'
       ..style.background = 'rgba(0,0,0,0.001)'
       ..style.cursor = 'pointer';
-    _fileInput = html.FileUploadInputElement()
+    _fileInput = web.HTMLInputElement()
+      ..type = 'file'
       ..accept = '.apk,.apks'
       ..multiple = false
       ..style.display = 'none';
     _dropElement.append(_fileInput);
 
-    _subs.addAll([
-      _dropElement.onClick.listen((_) => _openPicker()),
-      _dropElement.onKeyDown.listen((e) {
+    _listen(_dropElement, 'click', ((web.Event _) => _openPicker()).toJS);
+    _listen(
+      _dropElement,
+      'keydown',
+      ((web.KeyboardEvent e) {
         if (e.key == 'Enter' || e.key == ' ') {
           e.preventDefault();
           _openPicker();
         }
-      }),
-      _dropElement.onDragEnter.listen((e) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragenter',
+      ((web.DragEvent e) {
         e.preventDefault();
         if (!_dragActive && mounted) setState(() => _dragActive = true);
-      }),
-      _dropElement.onDragOver.listen((e) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragover',
+      ((web.DragEvent e) {
         e.preventDefault();
-        e.dataTransfer.dropEffect = 'copy';
+        e.dataTransfer?.dropEffect = 'copy';
         if (!_dragActive && mounted) setState(() => _dragActive = true);
-      }),
-      _dropElement.onDragLeave.listen((e) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'dragleave',
+      ((web.DragEvent e) {
         e.preventDefault();
         if (_dragActive && mounted) setState(() => _dragActive = false);
-      }),
-      _dropElement.onDrop.listen((e) {
+      }).toJS,
+    );
+    _listen(
+      _dropElement,
+      'drop',
+      ((web.DragEvent e) {
         e.preventDefault();
         if (_dragActive && mounted) setState(() => _dragActive = false);
-        final files = e.dataTransfer.files;
-        if (files != null && files.isNotEmpty) unawaited(_handleFile(files.first));
-      }),
-      _fileInput.onChange.listen((_) {
+        final files = e.dataTransfer?.files;
+        if (files != null && files.length > 0) {
+          final first = files.item(0);
+          if (first != null) unawaited(_handleFile(first));
+        }
+      }).toJS,
+    );
+    _listen(
+      _fileInput,
+      'change',
+      ((web.Event _) {
         final files = _fileInput.files;
-        if (files != null && files.isNotEmpty) unawaited(_handleFile(files.first));
-      }),
-    ]);
+        if (files != null && files.length > 0) {
+          final first = files.item(0);
+          if (first != null) unawaited(_handleFile(first));
+        }
+      }).toJS,
+    );
 
     ui_web.platformViewRegistry.registerViewFactory(_viewType, (int _) => _dropElement);
   }
 
   @override
   void dispose() {
-    for (final s in _subs) {
-      s.cancel();
+    for (final (target, event, handler) in _listeners) {
+      target.removeEventListener(event, handler);
     }
+    _listeners.clear();
     _dropElement.remove();
     super.dispose();
   }
@@ -477,7 +511,7 @@ class _AndroidApkTileWebState extends State<_AndroidApkTileWeb> {
     _fileInput.click();
   }
 
-  Future<void> _handleFile(html.File file) async {
+  Future<void> _handleFile(web.File file) async {
     if (!widget.enabled || widget.busy) return;
     if (!_isSupportedInstallFile(file.name)) {
       _showError(appStrings.onlyApkOrApksFilesCan);
@@ -491,20 +525,13 @@ class _AndroidApkTileWebState extends State<_AndroidApkTileWeb> {
     }
   }
 
-  Future<Uint8List> _readFileBytes(html.File file) {
-    final completer = Completer<Uint8List>();
-    final reader = html.FileReader();
-    reader.onLoad.listen((_) {
-      final result = reader.result;
-      if (result is ByteBuffer) { completer.complete(Uint8List.view(result)); return; }
-      if (result is Uint8List) { completer.complete(result); return; }
-      if (!completer.isCompleted) completer.completeError(StateError(appStrings.couldNotReadTheApk));
-    });
-    reader.onError.listen((_) {
-      if (!completer.isCompleted) completer.completeError(reader.error ?? StateError(appStrings.readError));
-    });
-    reader.readAsArrayBuffer(file);
-    return completer.future;
+  Future<Uint8List> _readFileBytes(web.File file) async {
+    try {
+      final buffer = await file.arrayBuffer().toDart;
+      return buffer.toDart.asUint8List();
+    } catch (_) {
+      throw StateError(appStrings.couldNotReadTheApk);
+    }
   }
 
   void _showError(String msg) {
