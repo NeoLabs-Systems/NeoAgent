@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  var KEY = 'neolabs.storage-notice.v2.ack';
+  // The Go telemetry middleware injects this tag only when reporting is enabled.
+  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/telemetry.js"]'));
+  var KEY = analyticsEnabled ? 'neolabs.storage-notice.reporting.v1.ack' : 'neolabs.storage-notice.v2.ack';
 
   function alreadyAcknowledged() {
     try {
@@ -92,11 +94,10 @@
     '--na-n-btn:#e1b052;--na-n-btn-ink:#161d18;--na-n-btn-hover:#eec276;}}'
   ].join('');
 
-  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/analytics.js"]'));
   var HTML = [
     '<div class="na-n-row">',
     '<p><strong>Storage and privacy.</strong> This site uses browser storage for sign-in and preferences. ',
-    analyticsEnabled ? 'It also sends coarse usage statistics without analytics cookies.</p>' : '</p>',
+    analyticsEnabled ? 'This server is configured to collect coarse usage statistics without analytics cookies.</p>' : '</p>',
     '<div class="na-n-actions">',
     '<button type="button" class="na-n-more" aria-expanded="false">Details</button>',
     '<button type="button" class="na-n-ok">Got it</button>',
@@ -104,7 +105,7 @@
     '<div class="na-n-detail" hidden>',
     '<ul>',
     '<li>Browser storage can keep your sign-in session, app preferences, and this notice’s dismissal.</li>',
-    analyticsEnabled ? '<li>Our analytics service receives activity counts and timing bands without an individual tracking ID. The receiving service can see your IP address.</li>' : '',
+    analyticsEnabled ? '<li>Your browser reports activity counts and timing bands to this NeoAgent server, not directly to the analytics service. The server forwards aggregate statistics without an individual tracking ID.</li>' : '',
     analyticsEnabled ? '<li>Enable Do Not Track or Global Privacy Control in your browser to skip browser analytics.</li>' : '',
     '</ul>',
     '</div>'
