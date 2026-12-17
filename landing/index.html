@@ -60,26 +60,11 @@
       <div class="wrap">
         <div class="hrun">
 
-          <p class="hrun-rule reveal">
-            <span class="eyebrow">Left running</span>
-            <span class="hrun-line" aria-hidden="true"></span>
-            <span class="hrun-stage hrun-channel">
-            <span class="hrun-slide" data-slide="1">via WhatsApp · 08:12</span>
-            <span class="hrun-slide" data-slide="2" aria-hidden="true">via Telegram · 23:40</span>
-            <span class="hrun-slide" data-slide="3" aria-hidden="true">via email · Thu 17:05</span>
-            <span class="hrun-slide" data-slide="4" aria-hidden="true">via dashboard · 14:02</span>
-            </span>
-          </p>
-
-          <h1 class="hrun-stage hrun-say reveal" data-d="1">
-            <span class="hrun-slide" data-slide="1">find a dentist that takes my insurance, and book it</span>
-            <span class="hrun-slide" data-slide="2" aria-hidden="true">wake me if the deploy fails overnight</span>
-            <span class="hrun-slide" data-slide="3" aria-hidden="true">every friday, tell me what I actually shipped</span>
-            <span class="hrun-slide" data-slide="4" aria-hidden="true">pull the invoices off the NAS and file them</span>
-          </h1>
+          <p class="eyebrow">Open source · Self-hosted</p>
+          <h1 class="hrun-say">An assistant that keeps working after you close the chat.</h1>
 
           <div class="hrun-offer reveal" data-d="2">
-            <p class="lede">Open source. NeoAgent runs as a service that browses, remembers, drives your devices, and keeps going after you close the tab.</p>
+            <p class="lede">Give NeoAgent a task from your phone or desktop. It can browse, use your devices, and bring decisions back to you.</p>
             <div class="hrun-act">
               <p class="hero-note">macOS · Windows · Linux — no terminal required</p>
               <div class="hero-actions">
@@ -92,10 +77,22 @@
           </div>
 
           <div class="hrun-log reveal" data-d="3">
+            <div class="hrun-choices" role="group" aria-label="Choose an example task" hidden>
+              <button type="button" data-example="1" aria-pressed="true">Book a visit</button>
+              <button type="button" data-example="2" aria-pressed="false">Watch a build</button>
+              <button type="button" data-example="3" aria-pressed="false">Recap the week</button>
+              <button type="button" data-example="4" aria-pressed="false">Organize files</button>
+            </div>
+            <p class="hrun-prompt hrun-stage">
+            <span class="hrun-slide" data-slide="1">find a dentist that takes my insurance, and book it</span>
+            <span class="hrun-slide" data-slide="2" aria-hidden="true">wake me if the deploy fails overnight</span>
+            <span class="hrun-slide" data-slide="3" aria-hidden="true">every friday, tell me what I actually shipped</span>
+            <span class="hrun-slide" data-slide="4" aria-hidden="true">pull the invoices off the NAS and file them</span>
+            </p>
             <div class="hrun-log-head">
               <span class="hrun-who">
                 <span class="mascot hrun-mascot" data-mascot="story" aria-hidden="true"></span>
-                <span class="eyebrow">What it did after you left</span>
+                <span class="eyebrow">Example run</span>
               </span>
               <span class="hrun-stage hrun-status">
               <span class="hrun-slide" data-slide="1">Still open · nothing booked yet</span>
@@ -132,9 +129,7 @@
               </ol>
             </div>
 
-            <div class="hrun-dots" aria-hidden="true">
-              <i data-slide="1"></i><i data-slide="2"></i><i data-slide="3"></i><i data-slide="4"></i>
-            </div>
+
           </div>
 
         </div>
@@ -422,6 +417,7 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/hero-examples.js" defer></script>
   <script src="js/mascot.js" defer></script>
   <script src="js/cookie-notice.js" defer></script>
 </body>

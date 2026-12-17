@@ -31,18 +31,21 @@
   }
 
   /* ---------- scroll reveals ---------- */
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  // threshold 0: a fraction of a tall block on a phone screen meant whole
-  // sections sat blank until they were half scrolled past
-  }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
+  if ('IntersectionObserver' in window && !reduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    // threshold 0: a fraction of a tall block on a phone screen meant whole
+    // sections sat blank until they were half scrolled past
+    }, { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 
-  document.querySelectorAll('.reveal, [data-stagger]').forEach((el) => io.observe(el));
+    document.querySelectorAll('.reveal, [data-stagger]').forEach((el) => io.observe(el));
+    document.documentElement.classList.add('motion-ready');
+  }
 
   // stagger indices + a tiny random tilt per channel chip (human touch)
   document.querySelectorAll('[data-stagger]').forEach((grid) => {
