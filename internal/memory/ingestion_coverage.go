@@ -60,7 +60,7 @@ func (s *IngestionService) ListConnectionStatuses(ctx context.Context, userID in
 	if err != nil {
 		return nil, err
 	}
-	jobs, err := s.mm.ListIngestionJobs(ctx, userID, JobFilter{AgentID: scoped, Limit: 100})
+	jobs, err := s.mm.ingestionJobs(ctx, userID, JobFilter{AgentID: scoped}, true)
 	if err != nil {
 		return nil, err
 	}
@@ -120,7 +120,7 @@ func (s *IngestionService) DecorateProviderSnapshot(ctx context.Context, snapsho
 	if err != nil {
 		return nil, err
 	}
-	jobs, err := s.mm.ListIngestionJobs(ctx, userID, JobFilter{AgentID: scoped, ProviderKey: providerKey, Limit: 100})
+	jobs, err := s.mm.ingestionJobs(ctx, userID, JobFilter{AgentID: scoped, ProviderKey: providerKey}, true)
 	if err != nil {
 		return nil, err
 	}
