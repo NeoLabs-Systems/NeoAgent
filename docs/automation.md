@@ -31,7 +31,7 @@ description: Run the agent unattended on schedules, account events, phone signal
 
 ## 🗂️ Trigger types {#trigger-types}
 
-The server registers 42 trigger types in `server/services/tasks/adapters/index.js`.
+The Go task runtime registers the supported triggers. The adapter contract lives in `internal/tasks/adapters.go`, with core, event and polling implementations beside it.
 
 | Group | Type ID | Fires when | Needs |
 | --- | --- | --- | --- |
