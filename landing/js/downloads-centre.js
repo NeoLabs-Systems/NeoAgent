@@ -125,72 +125,11 @@
   let detectedClient = { os: '', arch: '', distro: '', label: '' };
 
   async function detectClientPlatform() {
-    const ua = navigator.userAgent || '';
-    const plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-    const combined = `${ua} ${plat}`.toLowerCase();
-
-    let highEntropyArch = '';
-    if (navigator.userAgentData && typeof navigator.userAgentData.getHighEntropyValues === 'function') {
-      try {
-        const hints = await navigator.userAgentData.getHighEntropyValues(['architecture', 'bitness', 'platform']);
-        if (hints.architecture) highEntropyArch = String(hints.architecture).toLowerCase();
-      } catch { /* ignore denied hints */ }
-    }
-
-    if (/android/.test(combined)) {
-      return { os: 'android', arch: 'any', distro: '', label: 'Android' };
-    }
-
-    if (/mac|darwin/.test(combined)) {
-      let arch = 'arm64';
-      if (highEntropyArch) {
-        arch = /arm/.test(highEntropyArch) ? 'arm64' : 'x64';
-      } else {
-        // Safari/Firefox report MacIntel even on Apple Silicon; probe WebGL renderer when available.
-        try {
-          const canvas = document.createElement('canvas');
-          const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
-          if (gl) {
-            const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-            const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : '';
-            if (/intel|amd|radeon|nvidia/i.test(renderer) && !/apple/i.test(renderer)) {
-              arch = 'x64';
-            }
-          }
-        } catch { /* keep arm64 default */ }
-      }
-      return {
-        os: 'macos',
-        arch,
-        distro: '',
-        label: arch === 'arm64' ? 'macOS · Apple Silicon' : 'macOS · Intel',
-      };
-    }
-
-    if (/win/.test(combined)) {
-      const isArm = /arm/.test(highEntropyArch) || /arm64|aarch64/.test(combined);
-      return {
-        os: 'windows',
-        arch: isArm ? 'arm64' : 'x64',
-        distro: '',
-        label: isArm ? 'Windows · ARM64' : 'Windows · x64',
-      };
-    }
-
-    if (/linux|x11/.test(combined)) {
-      const isArm = /arm/.test(highEntropyArch) || /arm64|aarch64/.test(combined);
-      let distro = '';
-      if (/ubuntu|debian/.test(combined)) distro = 'deb';
-      else if (/arch/.test(combined)) distro = 'arch';
-      return {
-        os: 'linux',
-        arch: isArm ? 'arm64' : 'x64',
-        distro,
-        label: isArm ? 'Linux · ARM64' : 'Linux · x64',
-      };
-    }
-
-    return { os: '', arch: '', distro: '', label: '' };
+    let hints;
+    try {
+      hints = await navigator.userAgentData?.getHighEntropyValues(['architecture', 'bitness']);
+    } catch { /* Optional, privacy-sensitive hints may be denied. */ }
+    return window.NeoAgentDownloadPlatform.detect(navigator, hints);
   }
 
   function classifyAsset(asset) {
@@ -241,21 +180,6 @@
     if (tag) url.searchParams.set('tag', tag);
     else url.searchParams.delete('tag');
     window.history.replaceState(null, '', url.toString());
-  }
-
-  function findRecommended(items, client) {
-    if (!client.os) return null;
-    const candidates = items.filter((item) => item.platform === client.os);
-    if (!candidates.length) return null;
-    if (client.os === 'linux' && client.distro) {
-      const distroMatch = candidates.find((c) => {
-        const name = (c.asset.name || '').toLowerCase();
-        return client.distro === 'deb' ? name.endsWith('.deb') : name.includes('.pkg.tar.');
-      });
-      if (distroMatch) return distroMatch;
-    }
-    const exact = candidates.find((c) => c.arch === client.arch || c.arch === 'universal');
-    return exact || candidates[0];
   }
 
   function renderCard(item, recommendedAssetName) {
@@ -371,7 +295,8 @@
 
     // Recommended banner (auto-detected device)
     const client = detectedClient;
-    const rec = findRecommended(apps, client) || findRecommended(clis, client);
+    const { recommend } = window.NeoAgentDownloadPlatform;
+    const rec = recommend(apps, client) || recommend(clis, client);
     const recAssetName = rec ? rec.asset.name : '';
     if (rec) {
       els.recommended.classList.remove('dl-hidden');
