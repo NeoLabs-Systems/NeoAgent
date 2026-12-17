@@ -98,7 +98,7 @@ jobs:
 
       - name: Run Flutter unit and widget tests
         working-directory: flutter_app
-        run: flutter test ../test/flutter/unit ../test/flutter/widget
+        run: flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget
 
       - name: Set up Go for web build
         if: ${{ inputs.upload_web == true }}
