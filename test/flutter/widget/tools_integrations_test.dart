@@ -133,6 +133,12 @@ void main() {
     expect(find.text('GitLab'), findsOneWidget);
     expect(find.text('Airtable'), findsNothing);
 
+    // A search that matches only another category must not discard the
+    // selected filter; the category controls remain available to recover.
+    await tester.enterText(find.byType(TextField).first, 'airtab');
+    await tester.pumpAndSettle();
+    expect(find.text('Airtable'), findsNothing);
+    expect(find.text('GitLab'), findsNothing);
     await tester.tap(find.text('Data'));
     await tester.pumpAndSettle();
     expect(find.text('GitLab'), findsNothing);

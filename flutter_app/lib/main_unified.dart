@@ -93,22 +93,24 @@ class _ToolsPanelState extends State<ToolsPanel> {
     return fields.any((value) => value.toLowerCase().contains(query));
   }
 
-  List<OfficialIntegrationItem> _visibleIntegrations() {
-    final items =
-        widget.controller.officialIntegrations
-            .where(_integrationOffered)
-            .where((item) => !_isVaultIntegration(item))
-            .where(
-              (item) => _matches(<String>[
-                item.label,
-                item.description,
-                ...item.apps.map((app) => app.label),
-              ]),
-            )
-            .toList()
-          ..sort(_compareOfficialIntegrationItems);
-    return items;
-  }
+  Iterable<OfficialIntegrationItem> get _offeredIntegrations =>
+      widget.controller.officialIntegrations
+          .where(_integrationOffered)
+          .where((item) => !_isVaultIntegration(item));
+
+  List<OfficialIntegrationItem> _visibleIntegrations(String category) =>
+      _offeredIntegrations
+          .where((item) =>
+              category.isEmpty || _integrationCategoryOf(item.id) == category)
+          .where(
+            (item) => _matches(<String>[
+              item.label,
+              item.description,
+              ...item.apps.map((app) => app.label),
+            ]),
+          )
+          .toList()
+        ..sort(_compareOfficialIntegrationItems);
 
   List<McpServerItem> _visibleServers() {
     return widget.controller.mcpServers
@@ -155,7 +157,13 @@ class _ToolsPanelState extends State<ToolsPanel> {
   Widget build(BuildContext context) {
     _openRequestedIntegration();
     final controller = widget.controller;
-    final integrations = _visibleIntegrations();
+    final categories = _catalogCategories(
+      _offeredIntegrations.map((item) => _integrationCategoryOf(item.id)),
+    );
+    final category = categories.contains(_integrationCategory)
+        ? _integrationCategory
+        : '';
+    final integrations = _visibleIntegrations(category);
     final servers = _visibleServers();
 
     return Padding(
@@ -183,7 +191,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
                 child: switch (_segment) {
                   _ToolsSegment.integrations => ListView(
                     padding: const EdgeInsets.only(bottom: 24),
-                    children: _buildIntegrations(controller, integrations),
+                    children: _buildIntegrations(controller, integrations, categories, category),
                   ),
                   _ToolsSegment.skills => _SkillsTab(
                     controller: controller,
@@ -335,42 +343,32 @@ class _ToolsPanelState extends State<ToolsPanel> {
   List<Widget> _buildIntegrations(
     NeoAgentController controller,
     List<OfficialIntegrationItem> integrations,
+    List<String> categories,
+    String category,
   ) {
-    if (integrations.isEmpty) {
-      return <Widget>[
-        _EmptyCard(
-          title: appStrings.nothingFound,
-          subtitle: _query.isEmpty
-              ? appStrings.noOfficialIntegrationsAreAvailableYet
-              : appStrings.noIntegrationsMatchThisSearch,
-        ),
-      ];
-    }
-    final categories = _catalogCategories(
-      integrations.map((item) => _integrationCategoryOf(item.id)),
-    );
-    final selected = categories.contains(_integrationCategory)
-        ? _integrationCategory
-        : '';
-    final filtered = integrations.where(
-      (item) => selected.isEmpty || _integrationCategoryOf(item.id) == selected,
-    );
-    final connected = filtered
+    final connected = integrations
         .where((item) => item.isConnected || item.hasExpiredAccounts)
         .toList();
-    final available = filtered
+    final available = integrations
         .where((item) => !item.isConnected && !item.hasExpiredAccounts)
         .toList();
     return <Widget>[
       if (categories.length > 2) ...<Widget>[
         _ToolsChipBar<String>(
           options: categories,
-          selected: selected,
+          selected: category,
           label: _catalogCategoryLabel,
           onSelected: (value) => setState(() => _integrationCategory = value),
         ),
         const SizedBox(height: 14),
       ],
+      if (integrations.isEmpty)
+        _EmptyCard(
+          title: appStrings.nothingFound,
+          subtitle: _query.isEmpty
+              ? appStrings.noOfficialIntegrationsAreAvailableYet
+              : appStrings.noIntegrationsMatchThisSearch,
+        ),
       if (connected.isNotEmpty) ...<Widget>[
         _ToolsSectionBar(
           title: appStrings.connected,
