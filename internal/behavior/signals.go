@@ -137,7 +137,7 @@ func loadRecentRoomMessages(ctx context.Context, db *dbx.DB, userID int64, agent
 		agent = agentID
 	}
 	rows, err := db.R.QueryContext(ctx, `SELECT role, content, created_at, metadata FROM messages
-		WHERE user_id = ? AND agent_id IS ? AND platform = ? AND platform_chat_id = ? ORDER BY created_at DESC, id DESC LIMIT ?`, userID, agent, platform, chatID, limit)
+		WHERE user_id = ? AND agent_id IS ? AND platform = ? AND platform_chat_id = ? ORDER BY julianday(created_at) DESC, id DESC LIMIT ?`, userID, agent, platform, chatID, limit)
 	if err != nil {
 		return []RoomMessage{}
 	}
