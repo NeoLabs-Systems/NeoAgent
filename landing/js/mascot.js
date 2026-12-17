@@ -241,30 +241,15 @@
     }
   }
 
-  // The hero's run log cycles its stories with CSS animations. Reading their
-  // clock keeps the mascot in step, including while hovering pauses them.
-  const storyMood = (host) => {
-    const rails = [...(host.closest('.hrun') || document).querySelectorAll('.hrun-rail[data-mascot-end]')];
-    const clock = rails.length && rails[0].getAnimations ? rails[0].getAnimations()[0] : null;
-    return () => {
-      if (!rails.length) return 'idle';
-      if (!clock || clock.currentTime === null) return rails[0].dataset.mascotEnd;
-      const duration = clock.effect.getComputedTiming().duration;
-      const per = duration / rails.length;
-      const t = clock.currentTime % duration;
-      const local = t % per;
-      if (local < per * 0.16) return 'thinking';
-      if (local < per * 0.6) return 'working';
-      return rails[Math.floor(t / per)].dataset.mascotEnd;
-    };
-  };
-
   const mascots = [...hosts].map((host) => {
     const mascot = new Mascot(host, host.dataset.mascot);
     if (mascot.mode === 'story') {
-      const read = storyMood(host);
-      mascot.setMood(read());
-      if (!mascot.still) setInterval(() => mascot.running && mascot.setMood(read()), 200);
+      const hero = host.closest('.hrun');
+      const sync = () => mascot.setMood(hero?.querySelector(
+        '.hrun-rail:not([aria-hidden="true"])'
+      )?.dataset.mascotEnd || 'idle');
+      sync();
+      hero?.addEventListener('examplechange', sync);
     } else {
       mascot.setMood(mascot.mode === 'lost' ? 'searching' : 'idle');
     }

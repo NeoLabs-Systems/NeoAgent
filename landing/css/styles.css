@@ -404,33 +404,6 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   padding: 150px 0 clamp(56px, 7vw, 104px);
 }
 
-/* eyebrow, rule, and the channel the instruction arrived on */
-.hrun-rule {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  margin-bottom: clamp(26px, 3.4vw, 42px);
-}
-
-.hrun-line {
-  flex: 1 1 auto;
-  height: 1px;
-  background: var(--line-2);
-}
-
-.hrun-channel {
-  flex: 0 0 auto;
-  justify-items: end;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-/* Stacked slides share one grid cell, so each block is always as tall as
-   its tallest member and nothing has to be measured by hand. */
 .hrun-stage { display: grid; grid-template-columns: minmax(0, 1fr); }
 .hrun-stage > * { grid-area: 1 / 1; }
 
@@ -571,71 +544,21 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   color: var(--ink-2);
 }
 
-/* ---------- instruction rotation ---------- */
-.hrun-slide {
-  opacity: 0;
-  animation: hrun-cycle 28s var(--ease) infinite;
+/* Examples only change on request. Visibility keeps the tallest example's
+   space reserved without exposing duplicate content to assistive technology. */
+.hrun .eyebrow + h1 { margin-top: 0.3em; }
+.hrun-slide[aria-hidden="true"] { visibility: hidden; opacity: 0; }
+.hrun-choices:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; }
+.hrun-choices button {
+  min-height: 44px; padding: .5rem .85rem; border: 1px solid var(--line-2);
+  border-radius: 2rem; background: transparent; color: var(--ink); font: inherit; cursor: pointer;
 }
-
-/* Negative delays put every slide at its correct phase from the first
-   painted frame, so instruction 1 is on screen at t=0 instead of fading
-   up from an empty stage. The static opacity is the no-animation fallback. */
-.hrun [data-slide="1"] { animation-delay: 0s; }
-.hrun [data-slide="2"] { animation-delay: -21s; }
-.hrun [data-slide="3"] { animation-delay: -14s; }
-.hrun [data-slide="4"] { animation-delay: -7s; }
-.hrun-slide[data-slide="1"] { opacity: 1; }
-
-/* The outgoing slide clears before the next arrives — at this size a
-   symmetrical cross-dissolve reads as two headlines at once. */
-@keyframes hrun-cycle {
-  0%, 20% { opacity: 1; transform: none; }
-  23% { opacity: 0; transform: translateY(-6px); }
-  97% { opacity: 0; transform: translateY(8px); }
-  100% { opacity: 1; transform: none; }
+.hrun-choices button[aria-pressed="true"] { background: var(--btn); color: var(--btn-ink); }
+.hrun-choices button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.hrun-prompt { margin: 1.3rem 0; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1.2; }
+@media (prefers-reduced-motion: no-preference) {
+  .hrun-slide { transition: opacity .16s ease-out; }
 }
-
-.hrun-dots {
-  display: flex;
-  gap: 7px;
-  margin-top: clamp(22px, 2.4vw, 30px);
-}
-
-.hrun-dots i {
-  width: 26px;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--line-2);
-  animation: hrun-dot 28s linear infinite;
-}
-
-.hrun-dots i[data-slide="1"] { background: var(--gold); }
-
-@keyframes hrun-dot {
-  0%, 24.9% { background: var(--gold); }
-  25%, 100% { background: var(--line-2); }
-}
-
-/* hold still while someone is reading — real hover only: a tap leaves
-   :hover stuck on touch screens, which froze the rotation for good */
-@media (hover: hover) {
-  .hrun:hover .hrun-slide,
-  .hrun:hover .hrun-dots i { animation-play-state: paused; }
-}
-.hrun:focus-within .hrun-slide,
-.hrun:focus-within .hrun-dots i { animation-play-state: paused; }
-
-@media (prefers-reduced-motion: reduce) {
-  .hrun-slide,
-  .hrun-dots i { animation: none; }
-
-  .hrun-slide { opacity: 0; transform: none; }
-  .hrun-slide[data-slide="1"] { opacity: 1; }
-
-  .hrun-dots i { background: var(--line-2); }
-  .hrun-dots i[data-slide="1"] { background: var(--gold); }
-}
-
 
 /* ---------- manifesto ---------- */
 .section { padding: clamp(76px, 10vw, 132px) 0; }
@@ -1195,12 +1118,12 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   transition: transform .3s var(--ease), border-color .2s ease, color .2s ease, opacity .5s var(--ease);
 }
 
-[data-stagger] .channel-chip {
+.motion-ready [data-stagger] .channel-chip {
   opacity: 0;
   transform: translateY(14px);
 }
 
-[data-stagger].in .channel-chip {
+.motion-ready [data-stagger].in .channel-chip {
   opacity: 1;
   transform: none;
   transition-delay: calc(var(--i, 0) * 55ms);
@@ -1346,14 +1269,14 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
 }
 
 /* ---------- reveals & motion ---------- */
-.reveal {
+.motion-ready .reveal {
   opacity: 0;
   transform: translateY(26px);
   filter: blur(6px);
   transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease);
 }
 
-.reveal.in { opacity: 1; transform: none; filter: none; }
+.motion-ready .reveal.in { opacity: 1; transform: none; filter: none; }
 
 .reveal[data-d="1"] { transition-delay: .09s; }
 .reveal[data-d="2"] { transition-delay: .18s; }
@@ -1372,7 +1295,7 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, [data-stagger] .channel-chip { opacity: 1; transform: none; filter: none; transition: none; }
+  .motion-ready .reveal, [data-stagger] .channel-chip { opacity: 1; transform: none; filter: none; transition: none; }
   .story-stage, .device-visual { transform: none !important; }
   .btn:hover { transform: none; }
   .term-out > div { opacity: 1; transform: none; }
@@ -1445,7 +1368,7 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   .dv-cursor { --k: 0.7; }
 
   /* reveals: no blur (expensive on phones) and a shorter travel */
-  .reveal {
+  .motion-ready .reveal:not(.in) {
     transform: translateY(14px);
     filter: none;
     transition: opacity .6s var(--ease), transform .6s var(--ease);
@@ -1473,7 +1396,7 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   .hero-actions .btn { width: 100%; }
   .final .hero-actions .btn { width: 100%; }
 
-  .hrun-channel, .hrun-status { font-size: 10.5px; letter-spacing: 0.12em; }
+  .hrun-status { font-size: 10.5px; letter-spacing: 0.12em; }
 
   /* space-between crushes the eyebrow to one word per line at this width */
   .hrun-log-head { flex-direction: column; align-items: flex-start; gap: 10px; }
@@ -1484,4 +1407,8 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   .run-step { padding: 10px 0; }
   .footer-grid { grid-template-columns: 1fr; }
   .nav-inner { min-height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-ready .reveal:not(.in) { transform: none; transition: none; }
 }
