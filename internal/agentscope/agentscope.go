@@ -48,9 +48,9 @@ func newID() (string, error) {
 	return fmt.Sprintf("%s-%s-%s-%s-%s", h[:8], h[8:12], h[12:16], h[16:20], h[20:]), nil
 }
 
-// ensureMain returns the id of the user's main agent, creating it (and making
-// it the default) when the account has none yet.
-func (r Resolver) ensureMain(ctx context.Context, userID int64) (string, error) {
+// EnsureMain returns or creates the account's Main profile. Main becomes the
+// default only when the account has no usable default of its own.
+func (r Resolver) EnsureMain(ctx context.Context, userID int64) (string, error) {
 	var id string
 	var hasDefault bool
 	err := r.DB.W.QueryRowContext(ctx, `SELECT id, EXISTS(
@@ -102,7 +102,7 @@ func (r Resolver) defaultAgent(ctx context.Context, userID int64) (string, error
 	err := r.DB.W.QueryRowContext(ctx,
 		`SELECT id FROM agents WHERE user_id = ? AND is_default = 1 AND status != 'archived' ORDER BY updated_at DESC LIMIT 1`, userID).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
-		return r.ensureMain(ctx, userID)
+		return r.EnsureMain(ctx, userID)
 	}
 	return id, err
 }
@@ -119,7 +119,7 @@ func (r Resolver) lookup(ctx context.Context, query string, args ...any) (string
 // Resolve returns the id of the agent candidate names (an id or a slug) among
 // the user's agents, or the user's default agent when it names none of them.
 func (r Resolver) Resolve(ctx context.Context, userID int64, candidate string) (string, error) {
-	if _, err := r.ensureMain(ctx, userID); err != nil {
+	if _, err := r.EnsureMain(ctx, userID); err != nil {
 		return "", err
 	}
 	raw := strings.TrimSpace(candidate)
