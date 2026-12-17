@@ -129,6 +129,31 @@ void main() {
       expect(find.text('cloud / docs'), findsOneWidget);
     },
   );
+  testWidgets('a preview cannot outlive its account view', (tester) async {
+    final active = ValueNotifier(true);
+    addTearDown(active.dispose);
+    final repo = _Library();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ValueListenableBuilder<bool>(
+            valueListenable: active,
+            builder: (_, on, _) => on
+                ? DeviceLibraryView(repository: repo)
+                : const Text('signed out'),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('report.txt'));
+    await tester.pumpAndSettle();
+    expect(find.text('the report'), findsOneWidget);
+    active.value = false;
+    await tester.pumpAndSettle();
+    expect(find.text('the report'), findsNothing);
+    expect(find.text('signed out'), findsOneWidget);
+  });
   test(
     'external links are explicit http(s) links and local names stay plain',
     () {

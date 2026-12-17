@@ -30,6 +30,7 @@ class _DeviceLibraryState extends State<DeviceLibraryView> {
   LibraryFilter filter = LibraryFilter.all;
   final search = TextEditingController();
   Timer? debounce;
+  DialogRoute<void>? _previewRoute;
   String query = '';
   String? folder, folderDevice;
   int version = 0;
@@ -45,6 +46,14 @@ class _DeviceLibraryState extends State<DeviceLibraryView> {
   @override
   void dispose() {
     debounce?.cancel();
+    // A dialog lives on the root navigator, not under this account's view.
+    // Close only our own route if logout/device replacement removes the owner.
+    final route = _previewRoute;
+    if (route != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (route.isActive) route.navigator?.removeRoute(route);
+      });
+    }
     search.dispose();
     super.dispose();
   }
@@ -177,7 +186,8 @@ class _DeviceLibraryState extends State<DeviceLibraryView> {
         e.size <= 4 * 1024 * 1024 &&
         (e.rasterPreview || e.textPreview);
     final bytes = load ? widget.repository.bytes(e) : null;
-    await showDialog<void>(
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final route = DialogRoute<void>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(e.name, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -243,6 +253,12 @@ class _DeviceLibraryState extends State<DeviceLibraryView> {
         ],
       ),
     );
+    _previewRoute = route;
+    try {
+      await navigator.push(route);
+    } finally {
+      if (identical(_previewRoute, route)) _previewRoute = null;
+    }
   }
 
   Widget _tile(LibraryEntry e) {
