@@ -48,9 +48,15 @@ func (e *Engine) requestControl(ctx context.Context, runID string, userID int64,
 	if len(reason) > 1000 {
 		reason = reason[:1000]
 	}
-	e.execDB(ctx, `INSERT INTO agent_run_controls (run_id, user_id, action, reason) VALUES (?, ?, ?, ?)
+	_, err := e.deps.DB.W.ExecContext(ctx, `INSERT INTO agent_run_controls (run_id, user_id, action, reason) VALUES (?, ?, ?, ?)
 		ON CONFLICT(run_id) DO UPDATE SET action = excluded.action, reason = excluded.reason, requested_at = datetime('now'), consumed_at = NULL`,
 		runID, userID, action, reason)
+	if err != nil {
+		if !errors.Is(err, context.Canceled) {
+			e.log.Warn("Run control could not be saved", "action", action, "error", err)
+		}
+		return false
+	}
 	return true
 }
 
