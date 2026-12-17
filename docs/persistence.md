@@ -1,20 +1,16 @@
 ---
 title: Persistence and migrations
 sidebar_label: Persistence
-description: The single SQLite instance, what it owns, how schema changes are applied, and what that means for backups.
+description: How the Go server opens its databases, verifies an existing schema and applies migrations.
 ---
 
 # Persistence and migrations
 
-**All application state lives in one SQLite database and a few directories under `NEOAGENT_HOME`; the schema is brought up to date on every start.**
+The Go server stores application records in `neoagent.db` and HTTP sessions in a separate `sessions.db`. Files such as artifacts and workspaces are not stored in either database. Back up the whole installation data, not just a database file.
 
 ## Database
 
-- **One instance.** `server/db/database.js` opens `data/neoagent.db` once; every service imports that module.
-- **Synchronous.** Services use `better-sqlite3` statements and `db.transaction()`, with parameters only.
-- **Pragmas.** `journal_mode = WAL` (falls back to `DELETE`), `foreign_keys = ON`, `busy_timeout = 5000`.
-- **Sessions.** The HTTP session store is a separate file, `data/sessions.db` (`server/db/sessions_db.js`); session metadata for the device list stays in `user_sessions`.
-- **Permissions.** On macOS and Linux, database files are `0600` inside `0700` directories.
+The server opens both databases in the configured data directory in `cmd/neoagent/serve.go`. It passes the main database handle to the application services and the session database handle to the session store. Use the shared database handle in new services rather than opening the same file again.
 
 ## What it stores
 
@@ -31,37 +27,27 @@ description: The single SQLite instance, what it owns, how schema changes are ap
 | Security | `tool_policies`, `pending_approvals`, `tool_approval_log`, `approval_session_grants`, `credential_bindings`, `credential_usage_audit`, `access_audit_log` |
 | Devices and health | `desktop_companion_devices`, `geofences`, `health_metric_samples`, `health_sync_runs` |
 
-- **Encrypted columns.** Integration credentials, messaging platform config and webhook secrets are encrypted with `NEOAGENT_ENCRYPTION_KEY` (or `SESSION_SECRET`).
-- **Full-text search.** `memories_fts`, `messages_fts` and `conversation_history_fts` use FTS5; without FTS5, search falls back to `LIKE`.
-- **JSON functions.** `json_extract` and `json_set` are used directly, with no fallback.
+The embedded baseline and the Go migration steps are the sources of truth for current tables, indexes and full-text search structures.
 
 ## Schema changes
 
-| Layer | Where | When it runs |
-|---|---|---|
-| Base schema | `CREATE TABLE IF NOT EXISTS` in `server/db/database.js` | Every start |
-| Added columns | `ALTER TABLE … ADD COLUMN` list in `server/db/database.js` | Every start; "column exists" errors are ignored |
-| Named migrations | Functions called by `runSchemaMigrations()` in `lib/schema_migrations.js` | Every start; each must be idempotent |
-| Data migrations | `VERSIONED_MIGRATIONS` in `lib/schema_migrations.js`, run by `runVersionedMigrations()` | Once each, tracked by `PRAGMA user_version`; append only |
-| Shared DDL | `lib/shared_schema.js` | Reused where the base schema and a migration create the same tables |
+On startup, `internal/schema/schema.go` runs `Ensure`:
 
-- **Not schema.** `lib/migrations.js` and `lib/importers/` are the OpenClaw and Hermes importer behind `neoagent migrate`.
-- **Preserve data.** A migration must keep existing user data and tolerate a partly migrated database.
+1. **Empty database:** apply the embedded `internal/schema/baseline.sql` in a transaction. The baseline represents the last supported Node-era layout; `internal/schema/USER_VERSION` is its version, not the newest Go schema version.
+2. **Existing database:** `Verify` checks that the stored version is at least the baseline and compares the required tables and columns against a reference built in memory. A missing table or column is reported; the Go server does not rebuild a populated database from scratch.
+3. **Compatible database:** apply the remaining ordered migrations in `Steps()` through `dbx.Migrate`. Append new Go migrations there; do not alter a previously released step or bypass it with feature-level DDL.
 
-:::danger Do not bypass the migration layer
-- **No inline DDL.** Never create tables or run `ALTER TABLE` from feature services.
-- **One instance.** Never open a second `better-sqlite3` connection to `neoagent.db`.
-:::
+If an older installation is refused, **keep the original database and a separate backup**. Follow the upgrade path named by the error. Do not delete the file, change `PRAGMA user_version` by hand, or paste the baseline over existing data.
 
-## Startup clean-up
+The OpenClaw/Hermes importer (`neoagent migrate`, `internal/agentimport`) imports another agent's data. It is not the SQLite schema migration tool.
 
-1. **Stale runs.** `interruptStaleAgentRuns()` marks runs and steps a dead process left open as `interrupted`.
-2. **Orphan recovery.** `recoverOrphanedRuns()` closes runs whose lease expired, keeping checkpoints.
-3. **Resume.** Eligible `web` and `messaging` runs and scheduled routine runs restart, see [Agent run lifecycle](agent-run-lifecycle.md#pause-stop-and-restart).
+## Startup recovery
+
+After opening the database, the agent runtime separately recovers orphaned runs and handles eligible resumptions. Run recovery is not a schema migration. See `internal/agent/resume.go` and [Agent run lifecycle](agent-run-lifecycle.md#pause-stop-and-restart).
 
 ## Runtime paths
 
-`runtime/paths.js` is the only source for filesystem paths; services import its constants.
+`internal/config/config.go` resolves installation paths through `runtimecfg.Resolve`. The default home and common locations are shown below; use the configured paths on your installation.
 
 ```text
 NEOAGENT_HOME (~/.neoagent)
@@ -80,12 +66,9 @@ NEOAGENT_HOME (~/.neoagent)
     └── users/              daily logs and agent-managed API keys
 ```
 
-- **Legacy data.** On start, a checkout's `.env`, `data/` or `agent-data/` is copied into the runtime home if the target is missing or empty.
-- **Desktop legacy.** `~/.neoagent/runtime/.env` from older desktop installs is migrated into `NEOAGENT_HOME/.env`.
-
 ## Backups
 
-- **Command.** `neoagent backup` pauses the service, copies `.env`, `data/` and `agent-data/`, and adds compressed, verified QEMU disks.
+- **Command.** `neoagent backup` pauses a running service, snapshots SQLite files, copies the configured settings and data, and handles supported computer disks separately. Normal data copying excludes `computers/` and `teach-sessions/`; do not assume that an excluded recording or an external volume was saved. See `internal/manager/backup.go`.
 - **One unit.** Back up the database and `agent-data/` together; restoring only one leaves skills, workspaces and files out of sync.
 - **Docker volumes.** Per-user `neoagent-home-<user>` volumes of the Docker backend are not part of `neoagent backup`.
 - **Sensitive.** Backups contain credentials, session secrets and personal data.
