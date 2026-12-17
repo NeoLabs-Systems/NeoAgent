@@ -13,7 +13,6 @@ import (
 	"strings"
 
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-	"github.com/NeoLabs-Systems/neolabs-go/runtimecfg"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
 
@@ -101,73 +100,20 @@ func (s *Session) ApplyBundle(ctx context.Context, b Bundle) {
 	}
 }
 
-// ---- the server's .env file ---------------------------------------------------
-
-// envFileValues reads KEY=value lines as the server's loader does: the value is
-// the rest of the line, unquoted and untrimmed, and the last assignment wins.
-func envFileValues(file string) map[string]string {
-	values := map[string]string{}
-	raw, err := os.ReadFile(file)
-	if err != nil {
-		return values
-	}
-	for _, line := range regexp.MustCompile(`\r?\n`).Split(string(raw), -1) {
-		if line == "" || strings.HasPrefix(line, "#") || !strings.Contains(line, "=") {
-			continue
-		}
-		idx := strings.Index(line, "=")
-		if key := trim(line[:idx]); key != "" {
-			values[key] = line[idx+1:]
-		}
-	}
-	return values
-}
-
-var envName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
-var lineBreaks = strings.NewReplacer("\r", "", "\n", "")
-
-// upsertEnvValue replaces the first KEY= line of the file, or appends one, and
-// rewrites the file atomically with mode 0600.
-func upsertEnvValue(file, key, value string) error {
-	key = lineBreaks.Replace(key)
-	if !envName.MatchString(key) {
-		return fmt.Errorf("Invalid environment variable name: %s", orWord(key, "(empty)"))
-	}
-	safe := lineBreaks.Replace(value)
-	var lines []string
-	if raw, err := os.ReadFile(file); err == nil && len(raw) > 0 {
-		lines = strings.Split(string(raw), "\n")
-	}
-	replaced := false
-	for i, line := range lines {
-		if strings.HasPrefix(line, key+"=") {
-			lines[i] = key + "=" + safe
-			replaced = true
-			break
-		}
-	}
-	if !replaced {
-		lines = append(lines, key+"="+safe)
-	}
-	if lines[len(lines)-1] == "" {
-		lines = lines[:len(lines)-1]
-	}
-	if err := os.MkdirAll(filepath.Dir(file), 0o700); err != nil {
-		return err
-	}
-	return runtimecfg.WritePrivateFile(file, []byte(strings.Join(lines, "\n")+"\n"))
-}
-
-func orWord(s, fallback string) string {
-	if s == "" {
-		return fallback
-	}
-	return s
-}
-
 func (s *Session) applyKeys(b Bundle) error {
-	current := envFileValues(s.env.EnvFile)
-	for _, key := range b.Keys.names {
+	var names []string
+	if b.Keys != nil {
+		names = b.Keys.names
+	}
+	var current map[string]string
+	if len(names) > 0 {
+		var err error
+		current, err = envFileValues(s.env.EnvFile)
+		if err != nil {
+			return err
+		}
+	}
+	for _, key := range names {
 		value := b.Keys.get(key)
 		stored := trim(current[key])
 		existing := stored
@@ -563,7 +509,7 @@ func (s *Session) applyModel(ctx context.Context, b Bundle) error {
 			targets = append(targets, target{a.Model, a})
 		}
 	}
-	env := envFileValues(s.env.EnvFile)
+	var env map[string]string
 	for _, t := range targets {
 		if t.model == "" || t.source == nil {
 			continue
@@ -580,6 +526,12 @@ func (s *Session) applyModel(ctx context.Context, b Bundle) error {
 			}
 			s.record("Model", "exists", t.source.Name, detail)
 			continue
+		}
+		if env == nil {
+			env, err = envFileValues(s.env.EnvFile)
+			if err != nil {
+				return err
+			}
 		}
 		if !s.providerReady(t.model, env) {
 			s.record("Model", "skipped", t.model, "no key for this provider was found")
