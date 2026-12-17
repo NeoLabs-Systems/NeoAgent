@@ -538,6 +538,8 @@ class _ToolsTextPromptState extends State<_ToolsTextPrompt> {
           controller: _text,
           autofocus: true,
           obscureText: widget.obscure,
+          autocorrect: !widget.obscure,
+          enableSuggestions: !widget.obscure,
           onSubmitted: (_) => _submit(),
           style: mono,
           decoration: InputDecoration(

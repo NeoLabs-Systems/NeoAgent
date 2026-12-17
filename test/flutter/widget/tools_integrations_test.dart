@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +58,8 @@ Map<String, dynamic> _provider(
 }
 
 void main() {
+  late ScriptedHttpClient http;
+
   Future<NeoAgentController> pumpTools(
     WidgetTester tester, {
     bool signInCoversAllApps = false,
@@ -67,12 +71,11 @@ void main() {
       const MethodChannel('com.llfbandit.record/messages'),
       (call) async => null,
     );
+    http = ScriptedHttpClient(
+      (method, uri, body) => jsonResponse(200, <String, dynamic>{}),
+    );
     final controller = NeoAgentController(
-      backendClient: BackendClient(
-        httpClient: ScriptedHttpClient(
-          (method, uri, body) => jsonResponse(200, <String, dynamic>{}),
-        ),
-      ),
+      backendClient: BackendClient(httpClient: http),
       healthBridge: HealthBridge(),
     );
     controller.backendUrl = 'http://localhost:3333';
@@ -127,7 +130,8 @@ void main() {
   testWidgets('directory filters show native providers and open scoped token setup', (
     tester,
   ) async {
-    await pumpTools(tester);
+    final controller = await pumpTools(tester);
+    controller.selectedAgentId = 'agent-qa';
     await tester.tap(find.text('Engineering'));
     await tester.pumpAndSettle();
     expect(find.text('GitLab'), findsOneWidget);
@@ -158,6 +162,26 @@ void main() {
       find.descendant(of: setup, matching: find.byType(TextField)),
     );
     expect(field.obscureText, isTrue);
+    expect(field.autocorrect, isFalse);
+    expect(field.enableSuggestions, isFalse);
+    await tester.enterText(
+      find.descendant(of: setup, matching: find.byType(TextField)),
+      'fixture-token',
+    );
+    await tester.pump();
+    await tester.tap(find.descendant(
+      of: setup,
+      matching: find.text('Save & Connect'),
+    ));
+    await tester.pumpAndSettle();
+    final save = http.requests.singleWhere(
+      (request) => request.$1 == 'PUT' &&
+          request.$2.path == '/api/integrations/airtable/config',
+    );
+    expect(jsonDecode(save.$3! as String), {
+      'agentId': 'agent-qa',
+      'config': {'token': 'fixture-token'},
+    });
   });
 
   testWidgets('detail lists each account once across apps', (tester) async {

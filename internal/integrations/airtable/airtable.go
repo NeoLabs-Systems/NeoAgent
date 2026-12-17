@@ -6,11 +6,13 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
-	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
-	"github.com/NeoLabs-Systems/neoagent/internal/integrations/tokenapp"
 	"net/url"
 	"regexp"
 	"slices"
+	"strconv"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/tokenapp"
 )
 
 //go:embed provider.json
@@ -40,6 +42,18 @@ func identify(ctx context.Context, get tokenapp.Get) (string, error) {
 	}
 	return me.ID, nil
 }
+
+type resource struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+type record struct {
+	ID          string                     `json:"id"`
+	CreatedTime string                     `json:"createdTime,omitempty"`
+	Fields      map[string]json.RawMessage `json:"fields"`
+}
+
 func execute(ctx context.Context, get tokenapp.Get, name string, args map[string]any) (any, error) {
 	q := url.Values{}
 	if v, ok := args["offset"]; ok {
@@ -51,10 +65,16 @@ func execute(ctx context.Context, get tokenapp.Get, name string, args map[string
 			q.Set("offset", offset)
 		}
 	}
-	var path string
 	switch name {
 	case "airtable_list_bases":
-		path = "/v0/meta/bases"
+		var result struct {
+			Bases  []resource `json:"bases"`
+			Offset string     `json:"offset,omitempty"`
+		}
+		if err := get(ctx, "/v0/meta/bases", q, &result); err != nil {
+			return nil, err
+		}
+		return result, nil
 	case "airtable_list_tables", "airtable_list_records":
 		base, _ := args["base_id"].(string)
 		if !baseID.MatchString(base) {
@@ -62,10 +82,7 @@ func execute(ctx context.Context, get tokenapp.Get, name string, args map[string
 		}
 		if name == "airtable_list_tables" {
 			var data struct {
-				Tables []struct {
-					ID   string `json:"id"`
-					Name string `json:"name"`
-				} `json:"tables"`
+				Tables []resource `json:"tables"`
 			}
 			if err := get(ctx, "/v0/meta/bases/"+base+"/tables", nil, &data); err != nil {
 				return nil, err
@@ -76,14 +93,24 @@ func execute(ctx context.Context, get tokenapp.Get, name string, args map[string
 		if !tableID.MatchString(table) {
 			return nil, errors.New("A table_id from airtable_list_tables is required.")
 		}
-		path = "/v0/" + base + "/" + table
-		q.Set("pageSize", "20")
+		size := 20
+		if value, ok := args["page_size"]; ok {
+			n, ok := tokenapp.PositiveInteger(value)
+			if !ok || n > 20 {
+				return nil, errors.New("page_size must be an integer from 1 to 20.")
+			}
+			size = int(n)
+		}
+		q.Set("pageSize", strconv.Itoa(size))
+		var result struct {
+			Records []record `json:"records"`
+			Offset  string   `json:"offset,omitempty"`
+		}
+		if err := get(ctx, "/v0/"+base+"/"+table, q, &result); err != nil {
+			return nil, err
+		}
+		return result, nil
 	default:
 		return nil, errors.New("Unknown Airtable tool.")
 	}
-	var data json.RawMessage
-	if err := get(ctx, path, q, &data); err != nil {
-		return nil, err
-	}
-	return data, nil
 }

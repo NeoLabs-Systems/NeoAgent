@@ -67,7 +67,16 @@ func (p *Provider) get(token string) Get {
 			if ctx.Err() != nil {
 				return ctx.Err()
 			}
-			return fmt.Errorf("Could not read the bounded response from %s. Try a smaller request or reconnect.", p.spec.Label)
+			var coded interface{ Code() string }
+			if errors.As(err, &coded) {
+				switch coded.Code() {
+				case client.TooLargeCode:
+					return fmt.Errorf("%s returned more than 1 MiB. Request less data at once.", p.spec.Label)
+				case client.TimeoutCode:
+					return fmt.Errorf("%s did not respond in time. Try again later.", p.spec.Label)
+				}
+			}
+			return fmt.Errorf("Could not reach %s. Try again later.", p.spec.Label)
 		}
 		if resp.Status < 200 || resp.Status >= 300 {
 			// Upstream text may echo credentials or record contents. Never relay it.

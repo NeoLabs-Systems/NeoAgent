@@ -100,15 +100,12 @@ class _ToolsPanelState extends State<ToolsPanel> {
 
   List<OfficialIntegrationItem> _visibleIntegrations(String category) =>
       _offeredIntegrations
-          .where((item) =>
-              category.isEmpty || _integrationCategoryOf(item.id) == category)
-          .where(
-            (item) => _matches(<String>[
-              item.label,
-              item.description,
-              ...item.apps.map((app) => app.label),
-            ]),
-          )
+          .where((item) => matchesIntegrationDirectory(
+                id: item.id,
+                category: category,
+                query: _query,
+                fields: [item.label, item.description, ...item.apps.map((app) => app.label)],
+              ))
           .toList()
         ..sort(_compareOfficialIntegrationItems);
 
@@ -158,7 +155,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
     _openRequestedIntegration();
     final controller = widget.controller;
     final categories = _catalogCategories(
-      _offeredIntegrations.map((item) => _integrationCategoryOf(item.id)),
+      _offeredIntegrations.map((item) => integrationCategoryOf(item.id)),
     );
     final category = categories.contains(_integrationCategory)
         ? _integrationCategory
@@ -1034,17 +1031,6 @@ class _IntegrationCard extends StatelessWidget {
 /// server, set up per person, or already connected.
 bool _integrationOffered(OfficialIntegrationItem item) =>
     item.env.configured || item.env.setupMode == 'user' || item.isConnected;
-
-/// Directory categories share the existing translated MCP and skills labels.
-String _integrationCategoryOf(String id) => switch (id) {
-  'github' || 'gitlab' || 'tailscale' => 'engineering',
-  'airtable' || 'neocloud' || 'neorecall' || 'nextcloud' => 'data',
-  'figma' => 'design',
-  'home_assistant' || 'phone' => 'automation',
-  'google_workspace' || 'microsoft_365' || 'notion' || 'slack' ||
-  'trello' || 'email' || 'whatsapp_personal' => 'productivity',
-  _ => 'tools',
-};
 
 /// Distinct connected accounts across every app of an integration. One Google
 /// account connected to Gmail and Calendar is one person, not two.

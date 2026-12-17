@@ -83,6 +83,12 @@
             "type": "integer",
             "minimum": 1,
             "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Records per page, default 20. Use a smaller page for large records."
           }
         },
         "required": [

@@ -4,10 +4,8 @@ package gitlab
 import (
 	"context"
 	_ "embed"
-	"encoding/json"
 	"errors"
 	"fmt"
-	"math"
 	"net/url"
 	"strconv"
 	"strings"
@@ -46,41 +44,15 @@ type issue struct {
 	URL   string `json:"web_url"`
 }
 
-// JSON decoders in the tool runtimes use both json.Number and float64.
-// Do not convert through fmt.Sprint: common GitLab IDs then become 1.23e+07.
-func positiveID(value any) (int64, bool) {
-	var n int64
-	switch v := value.(type) {
-	case int:
-		n = int64(v)
-	case int64:
-		n = v
-	case float64:
-		if math.Trunc(v) != v || v < 1 || v > (1<<53)-1 {
-			return 0, false
-		}
-		n = int64(v)
-	case json.Number:
-		var err error
-		n, err = v.Int64()
-		if err != nil {
-			return 0, false
-		}
-	default:
-		return 0, false
-	}
-	return n, n > 0
-}
-
 func execute(ctx context.Context, get tokenapp.Get, name string, args map[string]any) (any, error) {
 	const size = 20
 	page := 1
 	if value, ok := args["page"]; ok {
-		n, err := strconv.Atoi(fmt.Sprint(value))
-		if err != nil || n < 1 || n > 10000 {
+		n, valid := tokenapp.PositiveInteger(value)
+		if !valid || n > 10000 {
 			return nil, errors.New("page must be between 1 and 10000.")
 		}
-		page = n
+		page = int(n)
 	}
 	q := url.Values{"page": {strconv.Itoa(page)}, "per_page": {strconv.Itoa(size)}}
 	switch name {
@@ -104,13 +76,13 @@ func execute(ctx context.Context, get tokenapp.Get, name string, args map[string
 		}
 		return rows, nil
 	case "gitlab_list_issues", "gitlab_get_issue":
-		id, ok := positiveID(args["project_id"])
+		id, ok := tokenapp.PositiveInteger(args["project_id"])
 		if !ok {
 			return nil, errors.New("A numeric project_id from gitlab_list_projects is required.")
 		}
 		path := fmt.Sprintf("/api/v4/projects/%d/issues", id)
 		if name == "gitlab_get_issue" {
-			iid, ok := positiveID(args["issue_iid"])
+			iid, ok := tokenapp.PositiveInteger(args["issue_iid"])
 			if !ok {
 				return nil, errors.New("A numeric issue_iid within the selected project is required.")
 			}

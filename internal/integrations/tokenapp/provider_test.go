@@ -45,9 +45,9 @@ func TestReadOnlyProviders(t *testing.T) {
 				identityPath = "/v0/meta/whoami"
 				identity = `{"id":"usrABC","scopes":["schema.bases:read","data.records:read"]}`
 				steps = []step{
-					{"airtable_list_bases", map[string]any{"offset": "a/b&x"}, "/v0/meta/bases", "offset=a%2Fb%26x", `{"bases":[{"id":"app123"}],"offset":"second"}`, "second"},
+					{"airtable_list_bases", map[string]any{"offset": "a/b&x"}, "/v0/meta/bases", "offset=a%2Fb%26x", `{"bases":[{"id":"app123"}],"offset":"second","unrelated":"omit-me"}`, "second"},
 					{"airtable_list_tables", map[string]any{"base_id": "app123"}, "/v0/meta/bases/app123/tables", "", `{"tables":[{"id":"tblABC","name":"orders","fields":"omit-me"}]}`, "orders"},
-					{"airtable_list_records", map[string]any{"base_id": "app123", "table_id": "tblABC"}, "/v0/app123/tblABC", "pageSize=20", `{"records":[{"id":"recXYZ","fields":{"name":"alice"}}]}`, "recXYZ"},
+					{"airtable_list_records", map[string]any{"base_id": "app123", "table_id": "tblABC", "page_size": 3}, "/v0/app123/tblABC", "pageSize=3", `{"records":[{"id":"recXYZ","fields":{"name":"alice"},"unrelated":"omit-me"}],"private":"omit-me"}`, "recXYZ"},
 				}
 			}
 			var requests atomic.Int64
@@ -74,6 +74,11 @@ func TestReadOnlyProviders(t *testing.T) {
 					case "Bearer bad":
 						status = 401
 						body = "bad secret-token echo"
+					case "Bearer oversized":
+						body = strings.Repeat("x", (1<<20)+1)
+					case "Bearer rate-limited":
+						status = http.StatusTooManyRequests
+						headers.Set("Retry-After", "3")
 					case "Bearer redirect":
 						status = 302
 						headers.Set("Location", "https://unauthorized.invalid/")
@@ -123,6 +128,12 @@ func TestReadOnlyProviders(t *testing.T) {
 			call("PUT", route, 0, `{"token":"bad"}`, 401)
 			call("PUT", route, 1, `{"token":"bad"}`, 400)
 			call("PUT", route, 1, `{"token":"redirect"}`, 400)
+			if got := call("PUT", route, 1, `{"token":"oversized"}`, 400); !strings.Contains(got, "1 MiB") {
+				t.Fatal(got)
+			}
+			if got := call("PUT", route, 1, `{"token":"rate-limited"}`, 400); !strings.Contains(got, "rate limit") {
+				t.Fatal(got)
+			}
 			if got := call("GET", route, 1, "", 200); !strings.Contains(got, `"accountCount":0`) {
 				t.Fatal(got)
 			}
