@@ -143,8 +143,14 @@ void main() {
       matching: find.text('Connect'),
     ));
     await tester.pumpAndSettle();
-    expect(find.text('Use a read-only token for Airtable.'), findsOneWidget);
-    final field = tester.widget<TextField>(find.byType(TextField).last);
+    final setup = find.byType(Dialog).last;
+    expect(find.descendant(
+      of: setup,
+      matching: find.text('Use a read-only token for Airtable.'),
+    ), findsOneWidget);
+    final field = tester.widget<TextField>(
+      find.descendant(of: setup, matching: find.byType(TextField)),
+    );
     expect(field.obscureText, isTrue);
   });
 

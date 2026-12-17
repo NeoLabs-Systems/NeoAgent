@@ -25,6 +25,11 @@
           "offset": {
             "type": "string",
             "description": "Opaque offset from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
           }
         },
         "additionalProperties": false
@@ -41,6 +46,11 @@
           "base_id": {
             "type": "string",
             "description": "A base ID returned by airtable_list_bases."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
           }
         },
         "required": [
@@ -68,6 +78,11 @@
           "offset": {
             "type": "string",
             "description": "Opaque offset from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
           }
         },
         "required": [

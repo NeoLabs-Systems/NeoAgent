@@ -62,6 +62,15 @@ func TestReadOnlyProviders(t *testing.T) {
 					body := identity
 					headers := http.Header{}
 					switch r.Header.Get("Authorization") {
+					case "Bearer other-account":
+						if r.URL.Path != identityPath {
+							t.Errorf("wrong account used for a tool call")
+						}
+						if id == "airtable" {
+							body = `{"id":"usrOther","scopes":["schema.bases:read","data.records:read"]}`
+						} else {
+							body = `{"id":456}`
+						}
 					case "Bearer bad":
 						status = 401
 						body = "bad secret-token echo"
@@ -136,7 +145,13 @@ func TestReadOnlyProviders(t *testing.T) {
 				t.Fatal("expected a sealed, read-only connection")
 			}
 			call("POST", "/api/integrations/"+id+"/test", 1, fmt.Sprintf(`{"connectionId":%d}`, rows[0].ID), 200)
+			call("PUT", route, 1, `{"token":"other-account"}`, 200)
+			ambiguous, err := stack.Mgr.ExecuteTool(ctx, 1, steps[0].name, nil, agent, integrations.ExecOptions{})
+			if failure, ok := ambiguous.(*integrations.ToolFailure); err != nil || !ok || !strings.Contains(failure.Error, "Multiple") {
+				t.Fatalf("multiple accounts not disambiguated: %v %v", ambiguous, err)
+			}
 			for _, step := range steps {
+				step.args["connection_id"] = float64(rows[0].ID)
 				result, err := stack.Mgr.ExecuteTool(ctx, 1, step.name, step.args, agent, integrations.ExecOptions{})
 				raw, _ := json.Marshal(result)
 				if err != nil || !strings.Contains(string(raw), step.want) || strings.Contains(string(raw), "omit-me") {
@@ -147,7 +162,7 @@ func TestReadOnlyProviders(t *testing.T) {
 			// contact the vendor, even if a working token is stored for the owner.
 			before := requests.Load()
 			last := steps[len(steps)-1]
-			bad := map[string]any{"base_id": "not a base", "project_id": "not a project"}
+			bad := map[string]any{"connection_id": float64(rows[0].ID), "base_id": "not a base", "project_id": "not a project"}
 			assertFails := func(user int, tool string, args map[string]any) {
 				t.Helper()
 				result, err := stack.Mgr.ExecuteTool(ctx, int64(user), tool, args, "", integrations.ExecOptions{})
