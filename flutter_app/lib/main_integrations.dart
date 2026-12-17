@@ -738,6 +738,10 @@ void _openOfficialIntegrationSetupDialog(
   String providerId,
 ) {
   switch (providerId) {
+    case 'airtable':
+    case 'gitlab':
+      _showReadOnlyTokenSetup(context, controller, providerId);
+      return;
     case 'bitwarden':
       _showBitwardenSetupDialog(context, controller);
       return;
@@ -843,6 +847,50 @@ void _openOfficialIntegrationSetupDialog(
       return;
     default:
       _showOAuthAppSetupDialog(context, controller, providerId);
+  }
+}
+
+/// Verified by the provider before a new account is connected or a token
+/// replaced. The current secret is never returned to the form.
+Future<void> _showReadOnlyTokenSetup(
+  BuildContext context,
+  NeoAgentController controller,
+  String providerId,
+) async {
+  final item = controller.officialIntegrations
+      .where((item) => item.id == providerId)
+      .firstOrNull;
+  if (item == null) return;
+  final agentId = controller.selectedAgentId;
+  final token = await showDialog<String>(
+    context: context,
+    builder: (_) => _ToolsTextPrompt(
+      title: appStrings.mcpConnectApp(item.label),
+      badge: _ToolLetterBadge(name: item.label, size: 38),
+      submitLabel: appStrings.saveConnect,
+      intro: item.connectPrompt,
+      labelText: appStrings.accessToken,
+      obscure: true,
+      extraAction: TextButton(
+        onPressed: () => _openExternalLink(
+          providerId == 'airtable'
+              ? 'https://airtable.com/create/tokens'
+              : 'https://gitlab.com/-/user_settings/personal_access_tokens',
+        ),
+        child: Text(appStrings.mcpWhereToGetToken),
+      ),
+    ),
+  );
+  if (token == null || !context.mounted || agentId != controller.selectedAgentId) {
+    return;
+  }
+  try {
+    await controller.saveOfficialIntegrationConfig(
+      providerId,
+      config: <String, dynamic>{'token': token},
+    );
+  } catch (error) {
+    if (context.mounted) _showControllerError(context, controller, error);
   }
 }
 

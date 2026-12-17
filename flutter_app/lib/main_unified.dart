@@ -23,6 +23,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
   late Future<void> _remoteAgentsLoad;
   late Future<List<_SavedLogin>> _savedLogins;
   String _query = '';
+  String _integrationCategory = '';
   int _savedLoginCount = 0;
 
   @override
@@ -345,13 +346,31 @@ class _ToolsPanelState extends State<ToolsPanel> {
         ),
       ];
     }
-    final connected = integrations
+    final categories = _catalogCategories(
+      integrations.map((item) => _integrationCategoryOf(item.id)),
+    );
+    final selected = categories.contains(_integrationCategory)
+        ? _integrationCategory
+        : '';
+    final filtered = integrations.where(
+      (item) => selected.isEmpty || _integrationCategoryOf(item.id) == selected,
+    );
+    final connected = filtered
         .where((item) => item.isConnected || item.hasExpiredAccounts)
         .toList();
-    final available = integrations
+    final available = filtered
         .where((item) => !item.isConnected && !item.hasExpiredAccounts)
         .toList();
     return <Widget>[
+      if (categories.length > 2) ...<Widget>[
+        _ToolsChipBar<String>(
+          options: categories,
+          selected: selected,
+          label: _catalogCategoryLabel,
+          onSelected: (value) => setState(() => _integrationCategory = value),
+        ),
+        const SizedBox(height: 14),
+      ],
       if (connected.isNotEmpty) ...<Widget>[
         _ToolsSectionBar(
           title: appStrings.connected,
@@ -1017,6 +1036,17 @@ class _IntegrationCard extends StatelessWidget {
 /// server, set up per person, or already connected.
 bool _integrationOffered(OfficialIntegrationItem item) =>
     item.env.configured || item.env.setupMode == 'user' || item.isConnected;
+
+/// Directory categories share the existing translated MCP and skills labels.
+String _integrationCategoryOf(String id) => switch (id) {
+  'github' || 'gitlab' || 'tailscale' => 'engineering',
+  'airtable' || 'neocloud' || 'neorecall' || 'nextcloud' => 'data',
+  'figma' => 'design',
+  'home_assistant' || 'phone' => 'automation',
+  'google_workspace' || 'microsoft_365' || 'notion' || 'slack' ||
+  'trello' || 'email' || 'whatsapp_personal' => 'productivity',
+  _ => 'tools',
+};
 
 /// Distinct connected accounts across every app of an integration. One Google
 /// account connected to Gmail and Calendar is one person, not two.

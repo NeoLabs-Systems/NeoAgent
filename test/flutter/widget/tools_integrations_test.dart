@@ -77,6 +77,12 @@ void main() {
     );
     controller.backendUrl = 'http://localhost:3333';
     controller.officialIntegrations = <Map<String, dynamic>>[
+      for (final (id, label) in [('gitlab', 'GitLab'), ('airtable', 'Airtable')])
+        <String, dynamic>{
+          ..._provider(id, label, [_app(id, [])]),
+          'connectionMethod': 'user_config',
+          'connectPrompt': 'Use a read-only token for $label.',
+        },
       // One Google account connected to three apps is stored as three
       // connections; the second account is on Gmail only.
       _provider('google_workspace', 'Google Workspace', <Map<String, dynamic>>[
@@ -116,6 +122,30 @@ void main() {
     // are named on it.
     expect(find.text('Reconnect needed'), findsOneWidget);
     expect(find.text('Gmail · Calendar'), findsOneWidget);
+  });
+
+  testWidgets('directory filters show native providers and open scoped token setup', (
+    tester,
+  ) async {
+    await pumpTools(tester);
+    await tester.tap(find.text('Engineering'));
+    await tester.pumpAndSettle();
+    expect(find.text('GitLab'), findsOneWidget);
+    expect(find.text('Airtable'), findsNothing);
+
+    await tester.tap(find.text('Data'));
+    await tester.pumpAndSettle();
+    expect(find.text('GitLab'), findsNothing);
+    await tester.tap(find.text('Airtable'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(
+      of: find.byType(Dialog),
+      matching: find.text('Connect'),
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Use a read-only token for Airtable.'), findsOneWidget);
+    final field = tester.widget<TextField>(find.byType(TextField).last);
+    expect(field.obscureText, isTrue);
   });
 
   testWidgets('detail lists each account once across apps', (tester) async {
