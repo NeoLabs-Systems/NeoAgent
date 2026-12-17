@@ -10,6 +10,30 @@ class AppL10nBg extends AppL10n {
   AppL10nBg([String locale = 'bg']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Библиотека';
+
+  @override
+  String get deviceLibraryImages => 'Изображения';
+
+  @override
+  String get deviceLibraryLinks => 'Връзки';
+
+  @override
+  String get deviceLibraryBrowse => 'Преглед на работното пространство';
+
+  @override
+  String get deviceLibraryChat => 'От разговори';
+
+  @override
+  String get deviceLibrarySaved => 'Запазени файлове';
+
+  @override
+  String get deviceLibraryDownload => 'Изтегляне';
+
+  @override
+  String get deviceLibraryDone => 'Изтегленият файл е запазен.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key за изпращане';
   }

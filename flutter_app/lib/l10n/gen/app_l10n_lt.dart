@@ -10,6 +10,30 @@ class AppL10nLt extends AppL10n {
   AppL10nLt([String locale = 'lt']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Biblioteka';
+
+  @override
+  String get deviceLibraryImages => 'Vaizdai';
+
+  @override
+  String get deviceLibraryLinks => 'Nuorodos';
+
+  @override
+  String get deviceLibraryBrowse => 'Naršyti darbo sritį';
+
+  @override
+  String get deviceLibraryChat => 'Iš pokalbių';
+
+  @override
+  String get deviceLibrarySaved => 'Įrašyti failai';
+
+  @override
+  String get deviceLibraryDownload => 'Atsisiųsti';
+
+  @override
+  String get deviceLibraryDone => 'Atsisiųstas failas įrašytas.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key siųsti';
   }

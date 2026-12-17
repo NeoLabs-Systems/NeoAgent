@@ -125,6 +125,8 @@ import 'features/a2ui/a2ui_question.dart';
 import 'features/computer_devices/add_computer_sheet.dart';
 import 'features/computer_devices/daytona_sandbox.dart';
 import 'features/custom_endpoint/endpoint_options.dart';
+import 'features/device_library/device_library.dart';
+import 'features/device_library/library_data.dart';
 import 'features/hub/hub_models.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';

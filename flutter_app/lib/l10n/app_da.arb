@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Bibliotek",
+  "deviceLibraryImages": "Billeder",
+  "deviceLibraryLinks": "Links",
+  "deviceLibraryBrowse": "Gennemse arbejdsområdet",
+  "deviceLibraryChat": "Fra samtaler",
+  "deviceLibrarySaved": "Gemte filer",
+  "deviceLibraryDownload": "Download",
+  "deviceLibraryDone": "Filen er gemt.",
   "chatSendHintArg1": "{key} for at sende",
   "chatNewLineHintArg1": "{key} ny linje",
   "chatSendKeySetting": "Send beskeder med",

@@ -10,6 +10,30 @@ class AppL10nEl extends AppL10n {
   AppL10nEl([String locale = 'el']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Βιβλιοθήκη';
+
+  @override
+  String get deviceLibraryImages => 'Εικόνες';
+
+  @override
+  String get deviceLibraryLinks => 'Σύνδεσμοι';
+
+  @override
+  String get deviceLibraryBrowse => 'Περιήγηση στον χώρο εργασίας';
+
+  @override
+  String get deviceLibraryChat => 'Από συνομιλίες';
+
+  @override
+  String get deviceLibrarySaved => 'Αποθηκευμένα αρχεία';
+
+  @override
+  String get deviceLibraryDownload => 'Λήψη';
+
+  @override
+  String get deviceLibraryDone => 'Το αρχείο αποθηκεύτηκε.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key για αποστολή';
   }

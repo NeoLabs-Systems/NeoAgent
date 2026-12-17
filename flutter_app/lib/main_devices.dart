@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-enum _DeviceTab { computer, android }
+enum _DeviceTab { computer, android, library }
 
 class DevicesPanel extends StatefulWidget {
   const DevicesPanel({
@@ -125,9 +125,22 @@ class _DevicesPanelState extends State<DevicesPanel> {
           ),
           const SizedBox(height: 12),
           Expanded(
-            child: _device == _DeviceTab.computer
-                ? _buildComputer(context)
-                : _buildAndroid(context),
+            child: switch (_device) {
+              _DeviceTab.computer => _buildComputer(context),
+              _DeviceTab.android => _buildAndroid(context),
+              _DeviceTab.library => DeviceLibraryView(
+                key: ValueKey((
+                  widget.controller.backendUrl,
+                  widget.controller._authCycle,
+                  widget.deviceTarget ?? widget.controller.computerDefaultTarget,
+                )),
+                repository: LibraryRepository(
+                  widget.controller.backendClient,
+                  widget.controller.backendUrl,
+                  widget.deviceTarget ?? widget.controller.computerDefaultTarget,
+                ),
+              ),
+            },
           ),
         ],
       ),
@@ -992,6 +1005,14 @@ class _DeviceSurfaceSwitch extends StatelessWidget {
               onTap: () => onChanged(_DeviceTab.android),
             ),
           ),
+          Expanded(
+            child: _DeviceSurfacePill(
+              selected: value == _DeviceTab.library,
+              icon: Icons.collections_bookmark_outlined,
+              label: appStrings.deviceLibraryTitle,
+              onTap: () => onChanged(_DeviceTab.library),
+            ),
+          ),
         ],
       ),
     );
@@ -1020,7 +1041,7 @@ class _DeviceSurfacePill extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
@@ -1029,13 +1050,17 @@ class _DeviceSurfacePill extends StatelessWidget {
                 size: 17,
                 color: selected ? _bgPrimary : _textSecondary,
               ),
-              const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w700,
-                  color: selected ? _bgPrimary : _textSecondary,
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13.5,
+                    fontWeight: FontWeight.w700,
+                    color: selected ? _bgPrimary : _textSecondary,
+                  ),
                 ),
               ),
             ],

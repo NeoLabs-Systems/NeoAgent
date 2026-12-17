@@ -10,6 +10,30 @@ class AppL10nEt extends AppL10n {
   AppL10nEt([String locale = 'et']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Teek';
+
+  @override
+  String get deviceLibraryImages => 'Pildid';
+
+  @override
+  String get deviceLibraryLinks => 'Lingid';
+
+  @override
+  String get deviceLibraryBrowse => 'Sirvi tööruumi';
+
+  @override
+  String get deviceLibraryChat => 'Vestlustest';
+
+  @override
+  String get deviceLibrarySaved => 'Salvestatud failid';
+
+  @override
+  String get deviceLibraryDownload => 'Laadi alla';
+
+  @override
+  String get deviceLibraryDone => 'Allalaaditud fail on salvestatud.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key saatmiseks';
   }

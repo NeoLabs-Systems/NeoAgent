@@ -10,6 +10,30 @@ class AppL10nMt extends AppL10n {
   AppL10nMt([String locale = 'mt']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Librerija';
+
+  @override
+  String get deviceLibraryImages => 'Stampi';
+
+  @override
+  String get deviceLibraryLinks => 'Links';
+
+  @override
+  String get deviceLibraryBrowse => 'Ibbrawżja l-ispazju tax-xogħol';
+
+  @override
+  String get deviceLibraryChat => 'Minn konversazzjonijiet';
+
+  @override
+  String get deviceLibrarySaved => 'Fajls issejvjati';
+
+  @override
+  String get deviceLibraryDownload => 'Niżżel';
+
+  @override
+  String get deviceLibraryDone => 'Il-fajl imniżżel ġie ssejvjat.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key biex tibgħat';
   }

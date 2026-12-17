@@ -10,6 +10,30 @@ class AppL10nRo extends AppL10n {
   AppL10nRo([String locale = 'ro']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Bibliotecă';
+
+  @override
+  String get deviceLibraryImages => 'Imagini';
+
+  @override
+  String get deviceLibraryLinks => 'Linkuri';
+
+  @override
+  String get deviceLibraryBrowse => 'Explorează spațiul de lucru';
+
+  @override
+  String get deviceLibraryChat => 'Din conversații';
+
+  @override
+  String get deviceLibrarySaved => 'Fișiere salvate';
+
+  @override
+  String get deviceLibraryDownload => 'Descarcă';
+
+  @override
+  String get deviceLibraryDone => 'Fișierul descărcat a fost salvat.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key pentru a trimite';
   }

@@ -57,7 +57,7 @@ func generateImage(ctx context.Context, c *call) (any, error) {
 			return failure(ctx, decodeErr)
 		}
 		stored, err := c.b.d.Artifacts.CreateBuffer(ctx, c.run.UserID, NewArtifact{
-			Kind: "generated-image", FilenameBase: "generated-image", Extension: "png", ContentType: "image/png", Content: content,
+			Kind: "generated-image", FilenameBase: "generated-image", Metadata: map[string]any{"runId": c.run.RunID}, Extension: "png", ContentType: "image/png", Content: content,
 		})
 		if err != nil {
 			return failure(ctx, err)

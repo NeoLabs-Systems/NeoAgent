@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Bibliotheek",
+  "deviceLibraryImages": "Afbeeldingen",
+  "deviceLibraryLinks": "Links",
+  "deviceLibraryBrowse": "Werkruimte doorzoeken",
+  "deviceLibraryChat": "Uit gesprekken",
+  "deviceLibrarySaved": "Opgeslagen bestanden",
+  "deviceLibraryDownload": "Downloaden",
+  "deviceLibraryDone": "Download opgeslagen.",
   "chatSendHintArg1": "{key} om te verzenden",
   "chatNewLineHintArg1": "{key} nieuwe regel",
   "chatSendKeySetting": "Berichten verzenden met",

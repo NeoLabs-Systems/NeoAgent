@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Teek",
+  "deviceLibraryImages": "Pildid",
+  "deviceLibraryLinks": "Lingid",
+  "deviceLibraryBrowse": "Sirvi tööruumi",
+  "deviceLibraryChat": "Vestlustest",
+  "deviceLibrarySaved": "Salvestatud failid",
+  "deviceLibraryDownload": "Laadi alla",
+  "deviceLibraryDone": "Allalaaditud fail on salvestatud.",
   "chatSendHintArg1": "{key} saatmiseks",
   "chatNewLineHintArg1": "{key} uus rida",
   "chatSendKeySetting": "Saada sõnumid klahviga",

@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Könyvtár",
+  "deviceLibraryImages": "Képek",
+  "deviceLibraryLinks": "Hivatkozások",
+  "deviceLibraryBrowse": "Munkaterület böngészése",
+  "deviceLibraryChat": "Beszélgetésekből",
+  "deviceLibrarySaved": "Mentett fájlok",
+  "deviceLibraryDownload": "Letöltés",
+  "deviceLibraryDone": "A letöltött fájl mentve.",
   "chatSendHintArg1": "{key} a küldéshez",
   "chatNewLineHintArg1": "{key} új sor",
   "chatSendKeySetting": "Üzenetek küldése ezzel",

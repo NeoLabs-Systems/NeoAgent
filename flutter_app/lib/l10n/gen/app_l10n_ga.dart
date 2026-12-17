@@ -10,6 +10,30 @@ class AppL10nGa extends AppL10n {
   AppL10nGa([String locale = 'ga']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Leabharlann';
+
+  @override
+  String get deviceLibraryImages => 'Íomhánna';
+
+  @override
+  String get deviceLibraryLinks => 'Naisc';
+
+  @override
+  String get deviceLibraryBrowse => 'Brabhsáil an spás oibre';
+
+  @override
+  String get deviceLibraryChat => 'Ó chomhráite';
+
+  @override
+  String get deviceLibrarySaved => 'Comhaid shábháilte';
+
+  @override
+  String get deviceLibraryDownload => 'Íoslódáil';
+
+  @override
+  String get deviceLibraryDone => 'Sábháladh an comhad.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key chun seoladh';
   }

@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Biblioteka",
+  "deviceLibraryImages": "Vaizdai",
+  "deviceLibraryLinks": "Nuorodos",
+  "deviceLibraryBrowse": "Naršyti darbo sritį",
+  "deviceLibraryChat": "Iš pokalbių",
+  "deviceLibrarySaved": "Įrašyti failai",
+  "deviceLibraryDownload": "Atsisiųsti",
+  "deviceLibraryDone": "Atsisiųstas failas įrašytas.",
   "chatSendHintArg1": "{key} siųsti",
   "chatNewLineHintArg1": "{key} nauja eilutė",
   "chatSendKeySetting": "Siųsti žinutes su",

@@ -10,6 +10,30 @@ class AppL10nSv extends AppL10n {
   AppL10nSv([String locale = 'sv']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Bibliotek';
+
+  @override
+  String get deviceLibraryImages => 'Bilder';
+
+  @override
+  String get deviceLibraryLinks => 'Länkar';
+
+  @override
+  String get deviceLibraryBrowse => 'Bläddra i arbetsytan';
+
+  @override
+  String get deviceLibraryChat => 'Från samtal';
+
+  @override
+  String get deviceLibrarySaved => 'Sparade filer';
+
+  @override
+  String get deviceLibraryDownload => 'Ladda ned';
+
+  @override
+  String get deviceLibraryDone => 'Den nedladdade filen har sparats.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key för att skicka';
   }

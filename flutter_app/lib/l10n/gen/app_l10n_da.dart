@@ -10,6 +10,30 @@ class AppL10nDa extends AppL10n {
   AppL10nDa([String locale = 'da']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Bibliotek';
+
+  @override
+  String get deviceLibraryImages => 'Billeder';
+
+  @override
+  String get deviceLibraryLinks => 'Links';
+
+  @override
+  String get deviceLibraryBrowse => 'Gennemse arbejdsområdet';
+
+  @override
+  String get deviceLibraryChat => 'Fra samtaler';
+
+  @override
+  String get deviceLibrarySaved => 'Gemte filer';
+
+  @override
+  String get deviceLibraryDownload => 'Download';
+
+  @override
+  String get deviceLibraryDone => 'Filen er gemt.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key for at sende';
   }

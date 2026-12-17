@@ -10,6 +10,30 @@ class AppL10nHr extends AppL10n {
   AppL10nHr([String locale = 'hr']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Biblioteka';
+
+  @override
+  String get deviceLibraryImages => 'Slike';
+
+  @override
+  String get deviceLibraryLinks => 'Poveznice';
+
+  @override
+  String get deviceLibraryBrowse => 'Pregledaj radni prostor';
+
+  @override
+  String get deviceLibraryChat => 'Iz razgovora';
+
+  @override
+  String get deviceLibrarySaved => 'Spremljene datoteke';
+
+  @override
+  String get deviceLibraryDownload => 'Preuzmi';
+
+  @override
+  String get deviceLibraryDone => 'Preuzeta datoteka je spremljena.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key za slanje';
   }

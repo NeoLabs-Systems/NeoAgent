@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Knjižnica",
+  "deviceLibraryImages": "Slike",
+  "deviceLibraryLinks": "Povezave",
+  "deviceLibraryBrowse": "Prebrskaj delovni prostor",
+  "deviceLibraryChat": "Iz pogovorov",
+  "deviceLibrarySaved": "Shranjene datoteke",
+  "deviceLibraryDownload": "Prenesi",
+  "deviceLibraryDone": "Prenesena datoteka je shranjena.",
   "chatSendHintArg1": "{key} za pošiljanje",
   "chatNewLineHintArg1": "{key} nova vrstica",
   "chatSendKeySetting": "Pošiljaj sporočila s",

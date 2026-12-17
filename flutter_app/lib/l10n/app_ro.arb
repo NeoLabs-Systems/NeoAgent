@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Bibliotecă",
+  "deviceLibraryImages": "Imagini",
+  "deviceLibraryLinks": "Linkuri",
+  "deviceLibraryBrowse": "Explorează spațiul de lucru",
+  "deviceLibraryChat": "Din conversații",
+  "deviceLibrarySaved": "Fișiere salvate",
+  "deviceLibraryDownload": "Descarcă",
+  "deviceLibraryDone": "Fișierul descărcat a fost salvat.",
   "chatSendHintArg1": "{key} pentru a trimite",
   "chatNewLineHintArg1": "{key} rând nou",
   "chatSendKeySetting": "Trimite mesajele cu",

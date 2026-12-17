@@ -10,6 +10,30 @@ class AppL10nHu extends AppL10n {
   AppL10nHu([String locale = 'hu']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Könyvtár';
+
+  @override
+  String get deviceLibraryImages => 'Képek';
+
+  @override
+  String get deviceLibraryLinks => 'Hivatkozások';
+
+  @override
+  String get deviceLibraryBrowse => 'Munkaterület böngészése';
+
+  @override
+  String get deviceLibraryChat => 'Beszélgetésekből';
+
+  @override
+  String get deviceLibrarySaved => 'Mentett fájlok';
+
+  @override
+  String get deviceLibraryDownload => 'Letöltés';
+
+  @override
+  String get deviceLibraryDone => 'A letöltött fájl mentve.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key a küldéshez';
   }
