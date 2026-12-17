@@ -558,6 +558,19 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
 .hrun-prompt { margin: 1.3rem 0; font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1.2; }
 @media (prefers-reduced-motion: no-preference) {
   .hrun-slide { transition: opacity .16s ease-out; }
+  /* Reading is never delayed: only the decorative route draws, once per
+     selection. Scale in the rail's axis to avoid layout or a scroll jump. */
+  .hrun-rail { --trace-from: scaleX(0); }
+  .hrun-node:nth-child(2) { --trace-delay: 140ms; }
+  .hrun-node:nth-child(3) { --trace-delay: 280ms; }
+  .hrun-rail[aria-hidden="false"] .hrun-node:not(:last-child) .hrun-wire {
+    transform-origin: left top;
+    animation: hrun-trace 260ms ease-out var(--trace-delay, 0ms) backwards;
+  }
+  @keyframes hrun-trace {
+    from { transform: var(--trace-from); background: var(--gold); }
+    to { transform: none; }
+  }
 }
 
 /* ---------- manifesto ---------- */
@@ -1312,7 +1325,7 @@ h3, h4 { letter-spacing: -0.03em; font-weight: 650; line-height: 1.15; }
   .hrun-act { flex-wrap: wrap; gap: 18px; }
 
   /* the rail stands up: same markup, the wire moves to the gutter */
-  .hrun-rail { grid-template-columns: minmax(0, 1fr); }
+  .hrun-rail { grid-template-columns: minmax(0, 1fr); --trace-from: scaleY(0); }
 
   .hrun-node {
     grid-template-columns: 13px minmax(0, 1fr);

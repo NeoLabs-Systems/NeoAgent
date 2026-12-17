@@ -29,8 +29,9 @@ with sync_playwright() as pw:
                     rail = page.locator(".hrun-rail:visible")
                     assert rail.count() == 1 and rail.get_attribute("data-slide") == str(index)
                     assert page.locator(".hrun-prompt .hrun-slide:visible").get_attribute("data-slide") == str(index)
-                    if motion == "reduce":
-                        assert rail.evaluate("el => el.getAnimations().length") == 0
+                    wire = rail.locator(".hrun-wire").first
+                    animation = wire.evaluate("el => getComputedStyle(el).animationName")
+                    assert animation == ("none" if motion == "reduce" else "hrun-trace")
             else:
                 assert buttons.count() == 0
                 assert page.locator(".hrun-rail:visible").count() == 1
