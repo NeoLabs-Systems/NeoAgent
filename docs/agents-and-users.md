@@ -52,7 +52,9 @@ Agents pass work to each other in the background. You keep talking to one agent;
 
 ### Group rooms
 
-A room is one chat with several of your agents. Open the agent switcher, choose **New room**, and pick at least two agents; the room then opens in the chat like an agent does.
+For a separate app chat, open the agent switcher, choose **New room**, select one agent, and give the room a name. You can make several rooms with the same agent, reopen each from the switcher, and keep their messages and ongoing replies separate. Choose additional members for a group room. Rooms are text chats, not separate agent identities: an agent still has its own persistent memory and permissions.
+
+**Which chat receives a reply?** App rooms are app-only. Opening a room does not redirect incoming messages or publish its transcript. Discord keeps using its existing channel or thread conversation; creating a room does not create a Discord thread. WhatsApp keeps using the original WhatsApp chat; there is no prefix or session-switch command. This avoids silently delivering app-room content to a different audience. A room can be renamed without changing any platform routing.
 
 - **Who answers.** Mention agents with `@handle` (the composer suggests them as you type `@`); they answer in the order mentioned. Without a mention, the agent that spoke last answers.
 - **Handing over.** An agent can mention another member in its reply, and that member answers next. After one message from you, agents hand over at most 4 times.

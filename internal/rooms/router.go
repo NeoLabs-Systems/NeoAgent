@@ -259,6 +259,9 @@ func transcript(room Room, messages []Message) string {
 }
 
 func roomContext(room Room, self Member) string {
+	if len(room.Members) == 1 {
+		return prompts.Render("runtime/solo-room.md", map[string]string{"title": room.Title})
+	}
 	var others []string
 	example := ""
 	for _, m := range room.Members {

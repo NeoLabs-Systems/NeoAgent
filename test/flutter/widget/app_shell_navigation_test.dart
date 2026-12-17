@@ -7,7 +7,11 @@ import 'package:neoagent_flutter/src/backend_client.dart';
 import 'package:neoagent_flutter/src/health_bridge.dart';
 
 /// Pumps the app shell at [size] and returns the controller driving it.
-Future<NeoAgentController> pumpShell(WidgetTester tester, Size size) async {
+Future<NeoAgentController> pumpShell(
+  WidgetTester tester,
+  Size size, {
+  List<AgentProfile> agents = const <AgentProfile>[],
+}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -23,6 +27,7 @@ Future<NeoAgentController> pumpShell(WidgetTester tester, Size size) async {
     backendClient: BackendClient(),
     healthBridge: HealthBridge(),
   );
+  controller.agentProfiles = agents;
   controller.isBooting = false;
   controller.hasLoadedInitialData = true;
   addTearDown(controller.dispose);
@@ -40,6 +45,33 @@ Future<NeoAgentController> pumpShell(WidgetTester tester, Size size) async {
 }
 
 void main() {
+  testWidgets('one account agent can start a separate named room', (
+    tester,
+  ) async {
+    await pumpShell(
+      tester,
+      const Size(1440, 900),
+      agents: [
+        AgentProfile.fromJson({
+          'id': 'solo',
+          'slug': 'main',
+          'displayName': 'My agent',
+        }),
+      ],
+    );
+    await tester.tap(find.byTooltip('Switch agent'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('New room'));
+    await tester.pumpAndSettle();
+    final selected = find.widgetWithText(FilterChip, 'My agent');
+    expect(tester.widget<FilterChip>(selected).selected, isTrue);
+    final create = find.widgetWithText(FilledButton, 'Create room');
+    expect(tester.widget<FilledButton>(create).onPressed, isNotNull);
+    await tester.tap(selected);
+    await tester.pump();
+    expect(tester.widget<FilledButton>(create).onPressed, isNull);
+  });
+
   testWidgets('a phone navigates by the group tabs, not a drawer', (
     tester,
   ) async {

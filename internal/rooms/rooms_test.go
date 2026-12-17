@@ -108,8 +108,8 @@ func TestRoomsBelongToTheirAccount(t *testing.T) {
 	if _, err := store.Create(context.Background(), 1, "Pair", []string{"a", "x"}); err == nil {
 		t.Fatal("another account's agent joined a room")
 	}
-	if _, err := store.Create(context.Background(), 1, "Solo", []string{"a", "a"}); err == nil {
-		t.Fatal("a room with one agent was made")
+	if _, err := store.Create(context.Background(), 1, "Empty", nil); err == nil {
+		t.Fatal("a room without an agent was made")
 	}
 	if _, err := store.Room(context.Background(), 2, f.room.ID); err == nil {
 		t.Fatal("another account opened the room")
@@ -187,5 +187,34 @@ func TestStopEndsTheTurnAndDropsTheRest(t *testing.T) {
 	}
 	if _, err := f.router.Store.Messages(context.Background(), 1, f.room.ID, 0, 10); err == nil {
 		t.Fatal("a deleted room still has messages")
+	}
+}
+
+func TestIndependentSoloSessions(t *testing.T) {
+	f := setup(t, map[string][]string{"a": {"first reply", "second reply"}})
+	ctx := context.Background()
+	rooms := make([]Room, 2)
+	for i, title := range []string{"Work", "Home"} {
+		room, err := f.router.Store.Create(ctx, 1, title, []string{"a", "a"})
+		if err != nil || len(room.Members) != 1 {
+			t.Fatalf("create solo room: %+v, %v", room, err)
+		}
+		rooms[i] = room
+		f.room = room
+		f.post(t, title)
+	}
+	for i, room := range rooms {
+		got, err := f.router.Store.Messages(ctx, 1, room.ID, 0, 100)
+		if err != nil || len(got) != 2 || got[0].Content != room.Title {
+			t.Fatalf("wrong history for %s: %+v, %v", room.Title, got, err)
+		}
+		turn := f.runner.turns[i]
+		if turn.RoomID != room.ID || turn.AgentID != "a" || turn.Text != "[user] "+room.Title ||
+			turn.HeardAgents || strings.Contains(turn.Context, "Group room") {
+			t.Fatalf("wrong turn for %s: %+v", room.Title, turn)
+		}
+		if _, err := f.router.Store.Messages(ctx, 2, room.ID, 0, 100); err == nil {
+			t.Fatal("other account read a solo room")
+		}
 	}
 }
