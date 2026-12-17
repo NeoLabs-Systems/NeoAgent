@@ -39,6 +39,7 @@ jobs:
           cache-dependency-path: website/package-lock.json
 
       - name: Set up Pages
+        id: pages
         uses: actions/configure-pages@v5
 
       - name: Install docs tooling
@@ -50,10 +51,13 @@ jobs:
         run: npm run build
 
       - name: Assemble site
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: |
           mkdir -p _site
           cp -r landing/* _site/
           cp -r website/build _site/docs
+          python3 scripts/prepare_pages_404.py _site/404.html "$PAGES_BASE_PATH"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
