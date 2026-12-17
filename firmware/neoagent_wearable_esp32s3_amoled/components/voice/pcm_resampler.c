@@ -31,8 +31,12 @@ size_t pcm_resampler_process(pcm_resampler_t *resampler, const int16_t *in, size
             current = filtered;
         }
         while (resampler->pos_q16 < Q16_ONE) {
-            const int32_t delta = current - resampler->prev;
-            out[written++] = (int16_t)(resampler->prev + ((delta * (int32_t)resampler->pos_q16) >> 16));
+            // Nonnegative weights sum to 65536, so a blend of any two
+            // int16_t samples (including opposite peaks) still fits int32_t.
+            const int32_t next_weight = (int32_t)resampler->pos_q16;
+            const int32_t prev_weight = (int32_t)Q16_ONE - next_weight;
+            const int32_t weighted = prev_weight * resampler->prev + next_weight * current;
+            out[written++] = (int16_t)(weighted >> 16);
             resampler->pos_q16 += resampler->step_q16;
         }
         resampler->pos_q16 -= Q16_ONE;
