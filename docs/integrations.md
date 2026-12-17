@@ -20,6 +20,8 @@ Connect accounts under **Tools › Integrations**; each agent keeps its own conn
 | Google Workspace | Gmail, Calendar, Drive, Docs, Sheets | [OAuth app](#oauth-apps) |
 | Microsoft 365 | Outlook, Calendar, OneDrive, Teams | [OAuth app](#oauth-apps) |
 | GitHub | Repositories, issues, pull requests, files, branches, workflows; **Mentions** channel | [OAuth app](#oauth-apps) |
+| GitLab.com | Read member projects and open issues; inspect individual issue details | [Read-only token](read-only-app-integrations.md) |
+| Airtable | Read permitted bases, table names and record pages | [Scoped personal access token](read-only-app-integrations.md) |
 | Notion | Pages, databases, blocks, search | [OAuth app](#oauth-apps) |
 | Slack | Conversations, history, search, messages | [OAuth app](#oauth-apps) |
 | Figma | Files, nodes, rendered images, comments | [OAuth app](#oauth-apps) |
