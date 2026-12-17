@@ -128,6 +128,7 @@ import 'features/custom_endpoint/endpoint_options.dart';
 import 'features/hub/hub_models.dart';
 import 'features/location/location_service.dart';
 import 'features/notifications/notification_interceptor.dart';
+import 'features/phone_sync/phone_sharing_preferences.dart';
 import 'features/onboarding/onboarding_shell.dart';
 import 'features/shared_messaging/shared_accounts_panel.dart';
 import 'features/shared_messaging/shared_accounts_repository.dart';

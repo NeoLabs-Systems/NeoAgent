@@ -6,13 +6,15 @@ Future<void> _showPhoneSyncSetup(
   BuildContext context,
   NeoAgentController controller,
 ) async {
+  final session = controller.phoneSync._session;
+  if (session == null) return;
   await controller.phoneSync.refresh();
-  if (!context.mounted) return;
+  if (!context.mounted || controller.phoneSync._session != session) return;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _PhoneSyncSheet(controller: controller),
+    builder: (_) => _PhoneSyncSheet(controller: controller, session: session),
   );
 }
 
@@ -22,6 +24,8 @@ Future<void> _offerPhoneSyncSetup(
   NeoAgentController controller,
 ) async {
   final phoneSync = controller.phoneSync;
+  final session = phoneSync._session;
+  if (session == null) return;
   await phoneSync.markOffered();
   if (!context.mounted) return;
   final setUp = await showDialog<bool>(
@@ -46,13 +50,15 @@ Future<void> _offerPhoneSyncSetup(
       ],
     ),
   );
-  if (setUp == true && context.mounted) {
+  if (setUp == true && context.mounted && phoneSync._session == session) {
     await _showPhoneSyncSetup(context, controller);
   }
 }
 
 class _PhoneSyncSheet extends StatefulWidget {
-  const _PhoneSyncSheet({required this.controller});
+  const _PhoneSyncSheet({required this.controller, required this.session});
+
+  final _PhoneSession session;
 
   final NeoAgentController controller;
 
@@ -77,14 +83,15 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
   );
 
   Future<void> _share() async {
+    if (_phoneSync._session != widget.session) return;
     setState(() {
       _error = '';
       _denied = false;
     });
     try {
-      final shared = (await _phoneSync.sharePhoneData(
-        _selected.toList(),
-      )).where(PhoneSync.kinds.contains).toList();
+      final shared = (await _phoneSync.sharePhoneData(_selected.toList()))
+          .where(PhoneSync.kinds.contains)
+          .toList();
       if (!mounted) return;
       if (shared.isEmpty) {
         setState(() => _denied = true);
@@ -99,6 +106,7 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
   }
 
   Future<void> _stop() async {
+    if (_phoneSync._session != widget.session) return;
     await _phoneSync.stopPhoneDataSharing();
     if (mounted) Navigator.of(context).pop();
   }
@@ -108,6 +116,14 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
     return ListenableBuilder(
       listenable: _phoneSync,
       builder: (context, _) {
+        if (_phoneSync._session != widget.session) {
+          return SafeArea(
+            child: TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(appStrings.close),
+            ),
+          );
+        }
         final status = _phoneSync.status;
         final busy = _phoneSync.busy;
         final otherAgent =
@@ -140,9 +156,8 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
                 Text(
                   appStrings.phoneSyncTitle,
                   textAlign: TextAlign.center,
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -230,7 +245,12 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
                   )
                 else
                   OutlinedButton.icon(
-                    onPressed: busy ? null : _phoneSync.syncNow,
+                    onPressed: busy
+                        ? null
+                        : () {
+                            if (_phoneSync._session == widget.session)
+                              unawaited(_phoneSync.syncNow());
+                          },
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
                     ),

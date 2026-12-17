@@ -8,9 +8,6 @@ class PhoneSync extends ChangeNotifier {
 
   static const List<String> kinds = <String>['calendar', 'contacts'];
   static const String _deviceIdKey = 'phone_sync_device_id';
-  static const String _ownerKey = 'phone_sync_owner';
-  static const String _agentKey = 'phone_sync_agent_id';
-  static const String _kindsKey = 'phone_sync_kinds';
   static const String _promptedKey = 'phone_sync_prompted';
 
   final NeoAgentController _controller;
@@ -30,15 +27,42 @@ class PhoneSync extends ChangeNotifier {
 
   SharedPreferences? get _prefs => _controller._prefs;
 
-  List<String> get _storedKinds =>
-      _prefs?.getStringList(_kindsKey) ?? const <String>[];
+  int _revision = 0;
+  _PhoneSession? _nativeSession;
+  String? _nativeAgent;
+  _PhoneSession? _resuming;
 
-  /// Shared with the agent the app is showing now, not another one.
+  _PhoneSession? get _session {
+    if (!_controller.isAuthenticated) return null;
+    final backend = _controller.backendUrl;
+    final owner = phoneSharingKey(backend, _controller.user?['id']);
+    final cookie = _controller.sessionCookie?.trim() ?? '';
+    if (owner == null || cookie.isEmpty) return null;
+    return (
+      owner: owner,
+      cycle: _controller._authCycle,
+      backend: backend,
+      cookie: cookie,
+    );
+  }
+
+  PhoneSharingPreferences? _stored(_PhoneSession session) =>
+      PhoneSharingPreferences.decode(_prefs?.getString(session.owner));
+
+  bool _current(_PhoneSession session, int revision) =>
+      _revision == revision && _session == session;
+
   bool get isSharingWithCurrentAgent =>
+      _nativeSession != null &&
+      _nativeSession == _session &&
       status.enabled &&
-      _prefs?.getString(_agentKey) == (_controller.selectedAgentId ?? '');
+      _nativeAgent == (_controller.selectedAgentId ?? '');
 
-  bool get alarmsEnabled => status.enabled && status.kinds.contains('alarms');
+  bool get alarmsEnabled =>
+      _nativeSession != null &&
+      _nativeSession == _session &&
+      status.enabled &&
+      status.kinds.contains('alarms');
 
   /// Asked once per install, after sign-in, while nothing is shared yet.
   bool get shouldOfferSetup =>
@@ -56,8 +80,14 @@ class PhoneSync extends ChangeNotifier {
 
   Future<void> refresh() async {
     if (!supported) return;
-    status = await _bridge.status();
-    grantedKinds = await _bridge.grantedKinds();
+    final session = _session;
+    if (session == null) return;
+    final revision = _revision;
+    final next = await _bridge.status();
+    final granted = await _bridge.grantedKinds();
+    if (!_current(session, revision)) return;
+    status = _nativeSession == session ? next : const DeviceSyncStatus();
+    grantedKinds = granted;
     loaded = true;
     notifyListeners();
   }
@@ -74,65 +104,106 @@ class PhoneSync extends ChangeNotifier {
     return id;
   }
 
-  Future<void> _configureNative(List<String> shared) async {
+  Future<void> _activate(
+    _PhoneSession session,
+    int revision,
+    PhoneSharingPreferences sharing,
+    String deviceId,
+  ) async {
+    if (!_current(session, revision)) return;
     await _bridge.configure(
       enabled: true,
-      backendUrl: _controller.backendUrl,
-      sessionCookie: _controller.sessionCookie ?? '',
-      agentId: _prefs?.getString(_agentKey) ?? '',
-      deviceId: await _deviceId(),
-      kinds: shared,
+      backendUrl: session.backend,
+      sessionCookie: session.cookie,
+      agentId: sharing.agentId,
+      deviceId: deviceId,
+      kinds: sharing.kinds,
     );
+    if (!_current(session, revision)) return;
+    _nativeSession = session;
+    _nativeAgent = sharing.agentId;
+    final next = await _bridge.syncNow();
+    if (_current(session, revision)) status = next;
   }
 
-  Future<T> _run<T>(Future<T> Function() work) async {
+  Future<void> _deactivate() {
+    _nativeSession = null;
+    _nativeAgent = null;
+    status = const DeviceSyncStatus();
+    return _bridge.configure(enabled: false);
+  }
+
+  Future<bool> _register(
+    _PhoneSession session,
+    int revision,
+    PhoneSharingPreferences sharing,
+    String deviceId,
+  ) async {
+    final name = await _bridge.deviceName();
+    if (!_current(session, revision)) return false;
+    await _controller._backendClient.registerDeviceSync(
+      session.backend,
+      deviceId: deviceId,
+      deviceName: name,
+      platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+      kinds: sharing.kinds,
+      agentId: sharing.agentId,
+    );
+    return _current(session, revision);
+  }
+
+  Future<T> _edit<T>(
+    T inactive,
+    Future<T> Function(_PhoneSession, int) work,
+  ) async {
+    final session = _session;
+    if (session == null || busy) return inactive;
+    final revision = ++_revision;
     busy = true;
     notifyListeners();
     try {
-      return await work();
+      return await work(session, revision);
     } finally {
-      busy = false;
-      await refresh();
+      if (_revision == revision) {
+        busy = false;
+        notifyListeners();
+        if (_session == session) await refresh();
+      }
     }
   }
 
-  /// Asks for access to [wanted], then shares whatever was granted. Returns the
-  /// kinds now shared; empty when the phone refused access.
-  Future<List<String>> enable(
-    List<String> wanted, {
-    String? agentOverride,
-  }) => _run(() async {
-    final granted = (await _bridge.requestPermissions(
-      wanted,
-    )).where(wanted.contains).toList();
-    if (granted.isEmpty) return granted;
-    if (defaultTargetPlatform == TargetPlatform.android &&
-        !granted.contains('alarms')) {
-      granted.add('alarms');
-    }
-    final agentId = agentOverride ?? _controller.selectedAgentId ?? '';
-    final previousAgent = _prefs?.getString(_agentKey);
-    if (status.enabled && previousAgent != null && previousAgent != agentId) {
-      await _forget(previousAgent);
-    }
-    final client = _controller._backendClient;
-    await client.registerDeviceSync(
-      _controller.backendUrl,
-      deviceId: await _deviceId(),
-      deviceName: await _bridge.deviceName(),
-      platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
-      kinds: granted,
-      agentId: agentId,
-    );
-    await _prefs?.setString(_ownerKey, _controller.username);
-    await _prefs?.setString(_agentKey, agentId);
-    await _prefs?.setStringList(_kindsKey, granted);
-    await _prefs?.setBool(_promptedKey, true);
-    await _configureNative(granted);
-    status = await _bridge.syncNow();
-    await _controller.refreshSkills();
-    return granted;
-  });
+  Future<List<String>> enable(List<String> wanted, {String? agentOverride}) =>
+      _edit(<String>[], (session, revision) async {
+        final agentId = agentOverride ?? _controller.selectedAgentId ?? '';
+        final granted = (await _bridge.requestPermissions(wanted))
+            .where(wanted.contains)
+            .where(PhoneSharingPreferences.supportedKinds.contains)
+            .toSet()
+            .toList();
+        if (!_current(session, revision) || granted.isEmpty) return <String>[];
+        if (defaultTargetPlatform == TargetPlatform.android &&
+            !granted.contains('alarms')) {
+          granted.add('alarms');
+        }
+        final sharing = PhoneSharingPreferences(agentId, granted);
+        final deviceId = await _deviceId();
+        if (!_current(session, revision)) return <String>[];
+        final previous = _stored(session);
+        if (previous != null && previous.agentId != agentId) {
+          await _forget(session, revision, deviceId, previous.agentId);
+        }
+        if (!_current(session, revision) ||
+            !await _register(session, revision, sharing, deviceId))
+          return <String>[];
+        await _prefs?.setString(session.owner, sharing.encode());
+        if (!_current(session, revision)) return <String>[];
+        await _prefs?.setBool(_promptedKey, true);
+        if (!_current(session, revision)) return <String>[];
+        await _activate(session, revision, sharing, deviceId);
+        if (!_current(session, revision)) return <String>[];
+        await _controller.refreshSkills();
+        return granted;
+      });
 
   Future<List<String>> sharePhoneData(List<String> wanted) {
     final selected = <String>[...wanted];
@@ -142,97 +213,127 @@ class PhoneSync extends ChangeNotifier {
 
   Future<void> stopPhoneDataSharing() async {
     if (alarmsEnabled && isSharingWithCurrentAgent) {
-      await enable(<String>[
-        'alarms',
-      ], agentOverride: _prefs?.getString(_agentKey));
+      await enable(<String>['alarms'], agentOverride: _nativeAgent);
     } else {
       await disable();
     }
   }
 
-  Future<void> disable() => _run(() async {
-    await _forget(_prefs?.getString(_agentKey) ?? '');
-    await _prefs?.remove(_kindsKey);
-    await _prefs?.remove(_agentKey);
-    await _controller.refreshSkills();
+  Future<void> disable() => _edit<void>(null, (session, revision) async {
+    final deviceId = await _deviceId();
+    if (!_current(session, revision)) return;
+    final agent = _stored(session)?.agentId ?? _nativeAgent;
+    if (agent != null) {
+      await _forget(session, revision, deviceId, agent);
+    } else {
+      await _deactivate();
+    }
+    if (!_current(session, revision)) return;
+    await _prefs?.remove(session.owner);
+    if (_current(session, revision)) await _controller.refreshSkills();
   });
 
-  Future<void> _forget(String agentId) async {
-    await _bridge.configure(enabled: false);
+  Future<void> _forget(
+    _PhoneSession session,
+    int revision,
+    String deviceId,
+    String agent,
+  ) async {
+    await _deactivate();
+    if (!_current(session, revision)) return;
     try {
       await _controller._backendClient.unregisterDeviceSync(
-        _controller.backendUrl,
-        deviceId: await _deviceId(),
-        agentId: agentId,
+        session.backend,
+        deviceId: deviceId,
+        agentId: agent,
       );
-    } catch (error) {
+    } catch (_) {
       // The server may already have forgotten this phone.
-      debugPrint('[PhoneSync] unregister failed: $error');
     }
   }
 
-  Future<void> syncNow() => _run(() async {
-    status = await _bridge.syncNow();
-    // The server forgot this phone (disconnected from another device).
+  Future<void> syncNow() => _edit<void>(null, (session, revision) async {
+    if (_nativeSession != session) return;
+    final next = await _bridge.syncNow();
+    if (!_current(session, revision)) return;
+    status = next;
     if (!status.enabled) await _controller.refreshSkills();
   });
 
   Future<void> openSettings() => _bridge.openSettings();
 
-  /// After sign-in and when the app comes back: hand the native sync the
-  /// current session and sync. Another account on this phone starts fresh.
+  /// Only restore personal data sharing from this verified owner's opt-in.
+  /// Android's existing alarm-only capability does not grant access to any
+  /// calendar or contacts. Unknown legacy preferences are never promoted.
   Future<void> resume() async {
-    if (!supported) return;
-    final owner = _prefs?.getString(_ownerKey);
-    if (owner != null && owner != _controller.username) {
-      await _prefs?.remove(_kindsKey);
-      await _prefs?.remove(_agentKey);
-      await _prefs?.remove(_ownerKey);
-      await _bridge.configure(enabled: false);
+    if (!supported || busy) return;
+    final session = _session;
+    if (session == null) {
+      await pause();
+      return;
     }
-    var shared = _storedKinds;
-    var alarmRegistered = false;
-    if (defaultTargetPlatform == TargetPlatform.android) {
-      final agentId =
-          _prefs?.getString(_agentKey) ?? _controller.selectedAgentId ?? '';
-      shared = <String>{...shared, 'alarms'}.toList();
-      try {
-        await _controller._backendClient.registerDeviceSync(
-          _controller.backendUrl,
-          deviceId: await _deviceId(),
-          deviceName: await _bridge.deviceName(),
-          platform: 'android',
-          kinds: shared,
-          agentId: agentId,
+    if (_resuming == session) return;
+    _resuming = session;
+    final revision = _revision;
+    try {
+      if (_nativeSession != session) await _deactivate();
+      if (!_current(session, revision)) return;
+      final saved = _stored(session);
+      var sharing = saved;
+      final deviceId = await _deviceId();
+      if (!_current(session, revision)) return;
+      if (defaultTargetPlatform == TargetPlatform.android) {
+        final alarmSharing = PhoneSharingPreferences(
+          saved?.agentId ?? _controller.selectedAgentId ?? '',
+          {...?saved?.kinds, 'alarms'}.toList(),
         );
-        await _prefs?.setString(_ownerKey, _controller.username);
-        await _prefs?.setString(_agentKey, agentId);
-        await _prefs?.setStringList(_kindsKey, shared);
-        alarmRegistered = true;
-      } catch (error) {
-        debugPrint('[PhoneSync] alarm registration failed: $error');
-        shared = _storedKinds;
+        try {
+          if (!await _register(session, revision, alarmSharing, deviceId))
+            return;
+          sharing = alarmSharing;
+        } catch (_) {
+          // Keep only a previously verified opt-in if registration is offline.
+        }
       }
+      if (!_current(session, revision)) return;
+      if (sharing != null && sharing.kinds.isNotEmpty) {
+        await _activate(session, revision, sharing, deviceId);
+        if (!_current(session, revision)) return;
+        if (defaultTargetPlatform == TargetPlatform.android)
+          await _controller.refreshSkills();
+      }
+      if (_current(session, revision)) await refresh();
+    } finally {
+      if (_resuming == session) _resuming = null;
     }
-    if (shared.isNotEmpty) {
-      await _configureNative(shared);
-      status = await _bridge.syncNow();
-    }
-    if (alarmRegistered) await _controller.refreshSkills();
-    await refresh();
   }
 
-  /// Signed out: background sync stops until the same account signs in again.
   Future<void> pause() async {
     if (!supported) return;
-    await _bridge.configure(enabled: false);
-    status = const DeviceSyncStatus();
+    ++_revision;
+    _resuming = null;
+    busy = false;
+    loaded = false;
+    grantedKinds = const [];
+    final stopped = _deactivate();
     notifyListeners();
+    await stopped;
   }
 
   void handleWake(dynamic data) {
     final deviceId = data is Map ? data['deviceId']?.toString() : null;
-    if (deviceId == null || deviceId != _prefs?.getString(_deviceIdKey)) return;
+    if (_nativeSession == null ||
+        _nativeSession != _session ||
+        deviceId == null ||
+        deviceId != _prefs?.getString(_deviceIdKey))
+      return;
     unawaited(syncNow());
   }
 }
+
+typedef _PhoneSession = ({
+  String owner,
+  int cycle,
+  String backend,
+  String cookie,
+});
