@@ -760,6 +760,16 @@ class NeoAgentController extends ChangeNotifier {
         'notification_resolve.failed',
         error: error,
       );
+      // Anything but "already answered or expired" leaves the run waiting, so
+      // the request stays in the app to be answered there.
+      final settled =
+          error is BackendException &&
+          (error.statusCode == 404 || error.statusCode == 410);
+      if (!settled) {
+        errorMessage = _friendlyErrorMessage(error);
+        notifyListeners();
+        return;
+      }
     }
     if (pendingApproval?.approvalId == approvalId) {
       pendingApproval = null;
