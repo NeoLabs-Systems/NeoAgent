@@ -354,3 +354,29 @@ func TestStopReleasesOnlyTheStoppedComputer(t *testing.T) {
 		t.Error("stopping the cloud computer released the laptop")
 	}
 }
+
+// A failed settings read is not remembered as a choice of the cloud computer.
+func TestDefaultTargetAfterAFailedRead(t *testing.T) {
+	db := newTestDesktopDB(t)
+	reg := desktop.NewRegistry(desktop.Options{DB: db, Heartbeat: time.Hour})
+	t.Cleanup(reg.CloseAll)
+	m := NewManager(ManagerOptions{Local: &LocalBackend{Registry: reg}, DB: db})
+	exec := func(query string) {
+		t.Helper()
+		if _, err := db.W.Exec(query); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec(`INSERT INTO user_settings (user_id, key, value) VALUES (1, 'computer_provider', 'local')`)
+	exec(`ALTER TABLE user_settings RENAME TO user_settings_away`)
+	m.DefaultTarget("1")
+	exec(`ALTER TABLE user_settings_away RENAME TO user_settings`)
+	if got := m.DefaultTarget("1").String(); got != "local" {
+		t.Errorf("default computer is %s once the settings can be read", got)
+	}
+	// No stored choice is an answer, and is remembered.
+	m.DefaultTarget("2")
+	if m.modes["2"] != "cloud" {
+		t.Errorf("cached default without a stored choice: %q", m.modes["2"])
+	}
+}
