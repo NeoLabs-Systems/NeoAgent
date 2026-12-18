@@ -3882,6 +3882,12 @@ class NeoAgentController extends ChangeNotifier {
         ),
       );
     } catch (error) {
+      // The composer is already empty; hand the unsent text back to it.
+      if (activeRoomId == roomId) {
+        _pendingChatDraft = text;
+      } else {
+        holdChatDraftAfterSessionExpiry(text);
+      }
       errorMessage = _friendlyErrorMessage(error);
     }
     notifyListeners();
