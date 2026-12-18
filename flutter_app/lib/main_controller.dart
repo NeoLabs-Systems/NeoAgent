@@ -3633,21 +3633,27 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> refreshMessaging() async {
     final qrRevision = _messagingQrRevision;
+    final agentId = _scopedAgentId;
     try {
       final statuses = await _backendClient.fetchMessagingStatus(
         backendUrl,
-        agentId: _scopedAgentId,
+        agentId: agentId,
       );
-      _applySharedMessagingOptions(
-        await _backendClient.fetchSharedMessagingOptions(backendUrl),
+      final sharedOptions = await _backendClient.fetchSharedMessagingOptions(
+        backendUrl,
       );
+      // A load started before a bot switch must not land the old bot's data.
+      if (agentId != _scopedAgentId) return;
+      _applySharedMessagingOptions(sharedOptions);
       _applyMessagingStatusesSnapshot(statuses, qrRevision);
+      final messages = await _backendClient.fetchMessagingMessages(
+        backendUrl,
+        agentId: agentId,
+      );
+      if (agentId != _scopedAgentId) return;
       messagingMessages = _decodeModelList(
         'messaging_messages',
-        await _backendClient.fetchMessagingMessages(
-          backendUrl,
-          agentId: _scopedAgentId,
-        ),
+        messages,
         MessagingMessage.fromJson,
       );
       final policyResponses = await Future.wait(
@@ -3656,7 +3662,7 @@ class NeoAgentController extends ChangeNotifier {
             final data = await _backendClient.fetchMessagingAccessPolicy(
               backendUrl,
               platform: platform.id,
-              agentId: _scopedAgentId,
+              agentId: agentId,
             );
             return MapEntry(
               platform.id,
@@ -3670,11 +3676,13 @@ class NeoAgentController extends ChangeNotifier {
           }
         }),
       );
+      if (agentId != _scopedAgentId) return;
       messagingAccessCatalogs = Map<String, MessagingAccessCatalog>.fromEntries(
         policyResponses,
       );
       notifyListeners();
     } catch (error) {
+      if (agentId != _scopedAgentId) return;
       errorMessage = _friendlyErrorMessage(error);
       notifyListeners();
     }
@@ -3686,39 +3694,47 @@ class NeoAgentController extends ChangeNotifier {
       await _backendClient.fetchSkills(backendUrl),
       SkillItem.fromJson,
     );
+    final agentId = _scopedAgentId;
     try {
+      final integrations = await _backendClient.fetchOfficialIntegrations(
+        backendUrl,
+        agentId: agentId,
+      );
+      if (agentId != _scopedAgentId) return;
       officialIntegrations = _decodeModelList(
         'official_integrations',
-        await _backendClient.fetchOfficialIntegrations(
-          backendUrl,
-          agentId: _scopedAgentId,
-        ),
+        integrations,
         OfficialIntegrationItem.fromJson,
       );
     } catch (_) {
+      if (agentId != _scopedAgentId) return;
       officialIntegrations = const <OfficialIntegrationItem>[];
     }
     notifyListeners();
   }
 
   Future<void> refreshMemory() async {
-    memoryOverview = MemoryOverview.fromJson(
-      await _backendClient.fetchMemoryOverview(
-        backendUrl,
-        agentId: _scopedAgentId,
-      ),
+    final agentId = _scopedAgentId;
+    final overview = await _backendClient.fetchMemoryOverview(
+      backendUrl,
+      agentId: agentId,
     );
-    memories = _decodeModelList(
-      'memories',
-      await _backendClient.fetchMemories(backendUrl, agentId: _scopedAgentId),
-      MemoryItem.fromJson,
+    if (agentId != _scopedAgentId) return;
+    memoryOverview = MemoryOverview.fromJson(overview);
+    final items = await _backendClient.fetchMemories(
+      backendUrl,
+      agentId: agentId,
     );
+    if (agentId != _scopedAgentId) return;
+    memories = _decodeModelList('memories', items, MemoryItem.fromJson);
+    final conversations = await _backendClient.fetchConversations(
+      backendUrl,
+      agentId: agentId,
+    );
+    if (agentId != _scopedAgentId) return;
     memoryConversations = _decodeModelList(
       'memory_conversations',
-      await _backendClient.fetchConversations(
-        backendUrl,
-        agentId: _scopedAgentId,
-      ),
+      conversations,
       ConversationItem.fromJson,
     );
     notifyListeners();
@@ -3772,11 +3788,10 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> refreshTasks() async {
-    taskItems = _decodeModelList(
-      'tasks',
-      await _backendClient.fetchTasks(backendUrl, agentId: _scopedAgentId),
-      TaskItem.fromJson,
-    );
+    final agentId = _scopedAgentId;
+    final tasks = await _backendClient.fetchTasks(backendUrl, agentId: agentId);
+    if (agentId != _scopedAgentId) return;
+    taskItems = _decodeModelList('tasks', tasks, TaskItem.fromJson);
     notifyListeners();
   }
 
@@ -8088,11 +8103,14 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> searchMemories(String query) async {
-    memoryRecallResults = (await _backendClient.recallMemory(
+    final agentId = _scopedAgentId;
+    final results = await _backendClient.recallMemory(
       backendUrl,
       query,
-      agentId: _scopedAgentId,
-    )).map(MemoryItem.fromJson).toList();
+      agentId: agentId,
+    );
+    if (agentId != _scopedAgentId) return;
+    memoryRecallResults = results.map(MemoryItem.fromJson).toList();
     notifyListeners();
   }
 
