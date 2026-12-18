@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
@@ -14,6 +15,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
@@ -133,6 +135,31 @@ func TestRunImportSummary(t *testing.T) {
 	}
 }
 
+// storeBackedImportHost uses production settings persistence, with the
+// remaining import operations and task creation handled by the fake host.
+type storeBackedImportHost struct {
+	*fakeHost
+	settings *settings.Store
+}
+
+func (h storeBackedImportHost) ApplySetting(ctx context.Context, userID int64, agentID, key, value string) error {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return err
+	}
+	return h.settings.Update(ctx, userID, agentID, settings.Patch{key: raw}, "import")
+}
+
+func (h storeBackedImportHost) UserTimeZone(ctx context.Context, userID int64) (string, error) {
+	raw, err := h.settings.ReadValue(ctx, userID, "", "timezone")
+	if err != nil {
+		return "", err
+	}
+	var zone string
+	err = json.Unmarshal(raw, &zone)
+	return zone, err
+}
+
 func TestRunImportScopesTimezoneToAutomations(t *testing.T) {
 	const sourceZone = "Europe/Berlin"
 	for _, tt := range []struct {
@@ -178,6 +205,8 @@ func TestRunImportScopesTimezoneToAutomations(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+			store := settings.New(settings.Config{DB: r.env.DB, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}).Store
+			r.env.Host = storeBackedImportHost{fakeHost: r.host, settings: store}
 			api := New(Config{Env: r.env, Scanner: Scanner{HomeDir: r.dir, Now: fixedNow}, Now: fixedNow})
 			if _, err := api.RunImport(ctx, 1, []string{home}, tt.parts, false); err != nil {
 				t.Fatal(err)
