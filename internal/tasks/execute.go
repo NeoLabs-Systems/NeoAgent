@@ -113,9 +113,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		_ = r.repo.updateConfig(ctx, taskID, userID, taskConfig)
 	}
 
-	delivery := &Delivery{}
 	notifyTarget := r.resolveNotifyTarget(ctx, userID, agentID, *task, taskConfig, meta.triggerPayload)
-	delivery.NotifyTarget = notifyTarget
 
 	triggerSummary := r.summarizeTrigger(orString(task.TriggerType.String, "schedule"), triggerConfig)
 	var notifyHint string
@@ -195,8 +193,11 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	var completedRunID string
 	var recoveryNote string
 	var lastErr error
+	var delivery *Delivery
 
 	for attempt := 0; attempt <= maxAutonomousRetries; attempt++ {
+		// What a failed attempt held back to send is not this attempt's.
+		delivery = &Delivery{NotifyTarget: notifyTarget}
 		if r.cfg.Engine == nil {
 			lastErr = errors.New("task engine is not configured")
 			break
