@@ -265,17 +265,6 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		return IngestResult{}, err
 	}
 
-	for _, doc := range normalized {
-		if err := ctx.Err(); err != nil {
-			return fail(errors.New("Memory ingestion aborted."))
-		}
-		id, err := s.mm.UpsertIngestionDocument(ctx, userID, agentID, doc)
-		if err != nil {
-			return fail(err)
-		}
-		documentIDs = append(documentIDs, id)
-	}
-
 	memoryIDs := []string{}
 	s.mu.Lock()
 	extract := s.extract
@@ -294,6 +283,19 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		if ids != nil {
 			memoryIDs = ids
 		}
+	}
+
+	// Stored last: a sweep skips the documents in memory, so one whose facts
+	// could not be learned must not be among them.
+	for _, doc := range normalized {
+		if err := ctx.Err(); err != nil {
+			return fail(errors.New("Memory ingestion aborted."))
+		}
+		id, err := s.mm.UpsertIngestionDocument(ctx, userID, agentID, doc)
+		if err != nil {
+			return fail(err)
+		}
+		documentIDs = append(documentIDs, id)
 	}
 
 	if err := ctx.Err(); err != nil {
