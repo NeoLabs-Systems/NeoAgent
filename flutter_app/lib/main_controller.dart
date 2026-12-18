@@ -3873,15 +3873,23 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> _postRoomMessage(String roomId, String text) async {
     if (text.isEmpty) return;
+    final originUrl = backendUrl;
+    final authCycle = _authCycle;
+    bool isStillOpen() =>
+        activeRoomId == roomId &&
+        backendUrl == originUrl &&
+        _authCycle == authCycle;
     try {
-      _addRoomMessage(
-        await _backendClient.postMap(
-          backendUrl,
-          '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
-          <String, dynamic>{'content': text},
-        ),
+      final message = await _backendClient.postMap(
+        originUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
+        <String, dynamic>{'content': text},
       );
+      // The room's history still contains this message if the user reopens it.
+      if (!isStillOpen()) return;
+      _addRoomMessage(message);
     } catch (error) {
+      if (!isStillOpen()) return;
       errorMessage = _friendlyErrorMessage(error);
     }
     notifyListeners();
