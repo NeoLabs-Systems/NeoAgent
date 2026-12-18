@@ -70,6 +70,26 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
+  testWidgets('Enter sends after an input method has committed its text', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final (controller, sent) = await pumpComposer(
+      tester,
+      ComposerSendKey.enter,
+    );
+    controller.value = const TextEditingValue(
+      text: '日本',
+      selection: TextSelection.collapsed(offset: 2),
+      composing: TextRange(start: 2, end: 2),
+    );
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+
+    expect(sent, <String>['日本']);
+  });
+
   testWidgets('the modifier setting sends only with Ctrl or Cmd', (
     tester,
   ) async {
