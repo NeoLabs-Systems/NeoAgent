@@ -238,7 +238,9 @@ func (a *App) printImportSummary(s agentimport.Summary) {
 		headline = "Moved in"
 	}
 	a.UI.Blank()
-	a.UI.Item("ok", a.UI.Bold(headline), "")
+	if len(s.BroughtOver) != 0 || s.AlreadyThere > 0 || s.AttentionTotal == 0 {
+		a.UI.Item("ok", a.UI.Bold(headline), "")
+	}
 	if len(s.BroughtOver) > 0 {
 		a.UI.Section("Brought over")
 		for _, line := range s.BroughtOver {
@@ -257,15 +259,21 @@ func (a *App) printImportSummary(s agentimport.Summary) {
 			}
 			a.UI.Item(tone, e.Kind+" "+e.Name, e.Detail)
 		}
-		if s.AttentionTotal > len(s.Attention) {
-			a.UI.Note(fmt.Sprintf("  …and %d more in the report.", s.AttentionTotal-len(s.Attention)))
+		if hidden := s.AttentionTotal - len(s.Attention); hidden > 0 {
+			if s.ReportFile != "" {
+				a.UI.Note(fmt.Sprintf("  …and %d more in the report.", hidden))
+			} else {
+				a.UI.Note(fmt.Sprintf("  …and %d more not shown.", hidden))
+			}
 		}
 	}
 	if s.FinishTask != nil {
 		a.UI.Item("ok", "Queued", fmt.Sprintf("%q starts two minutes after NeoAgent restarts; you'll get a message when it's done.", *s.FinishTask))
 	}
-	home, _ := os.UserHomeDir()
-	a.UI.Note("Full report: " + strings.Replace(s.ReportFile, home, "~", 1))
+	if s.ReportFile != "" {
+		home, _ := os.UserHomeDir()
+		a.UI.Note("Full report: " + strings.Replace(s.ReportFile, home, "~", 1))
+	}
 }
 
 // importAccount is the account the import writes into. A fresh install has
