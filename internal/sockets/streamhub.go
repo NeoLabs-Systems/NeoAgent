@@ -171,12 +171,14 @@ func (s *StreamHub) Unsubscribe(userID int64, platform, deviceID, socketID strin
 	}
 	delete(subs, socketID)
 	count := len(subs)
+	var orphan *activeStream
 	if count == 0 {
 		delete(s.subscribers, key)
+		orphan = s.active[key]
 	}
 	s.mu.Unlock()
-	if count == 0 {
-		s.StopStream(userID, platform, deviceID, "no_subscribers")
+	if orphan != nil {
+		s.stopUnwatched(key, orphan, "no_subscribers")
 	}
 	return count
 }
@@ -184,24 +186,24 @@ func (s *StreamHub) Unsubscribe(userID int64, platform, deviceID, socketID strin
 // UnsubscribeAll drops a disconnected socket from every stream and stops the
 // streams that lost their last subscriber.
 func (s *StreamHub) UnsubscribeAll(socketID string) {
-	type stopped struct {
-		userID             int64
-		platform, deviceID string
+	type orphan struct {
+		key    string
+		stream *activeStream
 	}
-	var orphans []stopped
+	var orphans []orphan
 	s.mu.Lock()
 	for key, subs := range s.subscribers {
 		delete(subs, socketID)
 		if len(subs) == 0 {
 			delete(s.subscribers, key)
 			if a := s.active[key]; a != nil {
-				orphans = append(orphans, stopped{a.userID, a.platform, a.deviceID})
+				orphans = append(orphans, orphan{key, a})
 			}
 		}
 	}
 	s.mu.Unlock()
 	for _, o := range orphans {
-		s.StopStream(o.userID, o.platform, o.deviceID, "socket_disconnected")
+		s.stopUnwatched(o.key, o.stream, "socket_disconnected")
 	}
 }
 
@@ -220,13 +222,17 @@ func (s *StreamHub) MarkStarted(userID int64, deviceID, platform string, fps, qu
 	key := streamKey(userID, platform, deviceID)
 	a := &activeStream{userID: userID, deviceID: deviceID, platform: platform, fps: fps, quality: quality, stop: stop}
 	s.mu.Lock()
-	if _, exists := s.active[key]; !exists {
+	if previous := s.active[key]; previous != nil {
+		if previous.timer != nil {
+			previous.timer.Stop()
+		}
+	} else {
 		s.activeOrder = append(s.activeOrder, key)
 	}
 	s.active[key] = a
 	if s.grace > 0 && len(s.subscribers[key]) == 0 {
 		a.timer = time.AfterFunc(s.grace, func() {
-			s.StopStream(userID, platform, deviceID, "no_subscribers_initial")
+			s.stopUnwatched(key, a, "no_subscribers_initial")
 		})
 	}
 	if s.stats[key] == nil {
@@ -235,12 +241,23 @@ func (s *StreamHub) MarkStarted(userID int64, deviceID, platform string, fps, qu
 	s.mu.Unlock()
 }
 
+// stopUnwatched retires only the stream the callback observed, and only
+// if a viewer has not returned since that callback was scheduled.
+func (s *StreamHub) stopUnwatched(key string, expected *activeStream, reason string) bool {
+	return expected != nil && s.stopActive(key, expected, reason)
+}
+
 // StopStream ends a running stream and reports whether there was one.
 func (s *StreamHub) StopStream(userID int64, platform, deviceID, reason string) bool {
-	key := streamKey(userID, platform, deviceID)
+	return s.stopActive(streamKey(userID, platform, deviceID), nil, reason)
+}
+
+// stopActive tests automatic-stop conditions and removes the stream under
+// the same lock. A nil expected value means an explicit, unconditional stop.
+func (s *StreamHub) stopActive(key string, expected *activeStream, reason string) bool {
 	s.mu.Lock()
 	a := s.active[key]
-	if a == nil {
+	if a == nil || (expected != nil && (a != expected || len(s.subscribers[key]) != 0)) {
 		s.mu.Unlock()
 		return false
 	}

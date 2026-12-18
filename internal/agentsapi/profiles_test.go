@@ -63,6 +63,57 @@ func canonical(v any) string {
 	return string(out)
 }
 
+func newProfileTestMux(t *testing.T) (*dbx.DB, *http.ServeMux) {
+	t.Helper()
+	ctx := context.Background()
+	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	if err := schema.Ensure(ctx, db.W); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.W.Exec("INSERT INTO users (id, username, password) VALUES (1, 'u', 'x')"); err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	New(Config{DB: db, UserID: func(*http.Request) (int64, bool) { return 1, true }}).Routes(mux)
+	return db, mux
+}
+
+func TestDefaultProfileSurvivesSettingsRefresh(t *testing.T) {
+	_, mux := newProfileTestMux(t)
+	request := func(method, path, body string, status int) map[string]any {
+		t.Helper()
+		req := httptest.NewRequest(method, path, bytes.NewBufferString(body))
+		req.Header.Set("Content-Type", "application/json")
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, req)
+		if rec.Code != status {
+			t.Fatalf("%s %s: %d %s", method, path, rec.Code, rec.Body)
+		}
+		var out map[string]any
+		if err := json.Unmarshal(rec.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	const route = "/api/agent-profiles"
+	request(http.MethodGet, route, "", http.StatusOK)
+	profile := request(http.MethodPost, route, `{"displayName":"Scout","slug":"scout"}`, http.StatusCreated)
+	id, ok := profile["id"].(string)
+	if !ok || id == "" {
+		t.Fatalf("profile id missing: %#v", profile)
+	}
+	request(http.MethodPost, route+"/"+id+"/default", "", http.StatusOK)
+	for range 2 {
+		if got := request(http.MethodGet, route, "", http.StatusOK)["defaultAgentId"]; got != id {
+			t.Fatalf("settings refresh returned default %v, want %s", got, id)
+		}
+	}
+}
+
 // TestProfilesMatchNode replays /api/agent-profiles recorded from Node
 // (testdata/gen_profiles.js) on a fresh database.
 func TestProfilesMatchNode(t *testing.T) {
@@ -81,20 +132,7 @@ func TestProfilesMatchNode(t *testing.T) {
 	if err := json.Unmarshal(raw, &rawBodies); err != nil {
 		t.Fatal(err)
 	}
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := db.W.Exec("INSERT INTO users (id, username, password) VALUES (1, 'u', 'x')"); err != nil {
-		t.Fatal(err)
-	}
-	mux := http.NewServeMux()
-	New(Config{DB: db, UserID: func(*http.Request) (int64, bool) { return 1, true }}).Routes(mux)
+	db, mux := newProfileTestMux(t)
 	srv := httptest.NewServer(mux)
 	defer srv.Close()
 

@@ -561,11 +561,11 @@ func (m *Manager) migrateWorkspace(ctx context.Context, key string) error {
 
 // Stop releases control, closes viewers and stops the computer.
 func (m *Manager) Stop(ctx context.Context, key, deviceTarget string) (*omap, error) {
-	c, _, err := m.computerFor(key, deviceTarget)
+	c, t, err := m.computerFor(key, deviceTarget)
 	if err != nil {
 		return nil, err
 	}
-	m.ReleaseControl(key, "", deviceTarget)
+	m.ReleaseControl(key, "", t.String())
 	m.RevokeDisplaySessions(key)
 	c.Stop(ctx, key)
 	status, err := m.Status(key, deviceTarget)
