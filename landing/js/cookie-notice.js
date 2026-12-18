@@ -32,7 +32,7 @@
     'background:var(--na-n-bg);border:1px solid var(--na-n-line);',
     '-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);',
     'box-shadow:0 24px 60px -28px rgba(12,16,10,.45),0 6px 18px -12px rgba(12,16,10,.25);',
-    'font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;',
+    'font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;',
     'color:var(--na-n-ink);font-size:13.5px;line-height:1.55;',
     'opacity:0;animation:na-notice-in .45s cubic-bezier(.22,1,.36,1) .35s forwards;}',
 
@@ -92,7 +92,7 @@
     '--na-n-btn:#e1b052;--na-n-btn-ink:#161d18;--na-n-btn-hover:#eec276;}}'
   ].join('');
 
-  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/analytics.js"]'));
+  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/telemetry.js"]'));
   var HTML = [
     '<div class="na-n-row">',
     '<p><strong>Storage and privacy.</strong> This site uses browser storage for sign-in and preferences. ',
@@ -104,8 +104,8 @@
     '<div class="na-n-detail" hidden>',
     '<ul>',
     '<li>Browser storage can keep your sign-in session, app preferences, and this notice’s dismissal.</li>',
-    analyticsEnabled ? '<li>Our analytics service receives activity counts and timing bands without an individual tracking ID. The receiving service can see your IP address.</li>' : '',
-    analyticsEnabled ? '<li>Enable Do Not Track or Global Privacy Control in your browser to skip browser analytics.</li>' : '',
+    analyticsEnabled ? '<li>Your browser sends page views, load time bands and error counts only to this server, without cookies or an individual tracking ID. The server passes the counts on to NeoLabs; your IP address does not leave it.</li>' : '',
+    analyticsEnabled ? '<li>Enable Do Not Track or Global Privacy Control in your browser to skip browser statistics.</li>' : '',
     '</ul>',
     '</div>'
   ].join('');
