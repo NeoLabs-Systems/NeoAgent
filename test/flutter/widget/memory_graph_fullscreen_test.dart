@@ -66,14 +66,24 @@ void main() {
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 
-    final fullscreen = find.byTooltip('Open fullscreen');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    final fullscreen = find.widgetWithIcon(IconButton, Icons.open_in_full);
     await tester.ensureVisible(fullscreen);
+    await tester.pumpAndSettle();
+    expect(fullscreen.hitTestable(), findsOneWidget);
     await tester.tap(fullscreen);
+    await tester.pumpAndSettle();
+    expect(find.byType(AppBar), findsOneWidget);
+
     tester.view.physicalSize = const Size(520, 600);
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
-    final zoom = find.byTooltip('Reset view');
+    final zoom = find.widgetWithIcon(
+      IconButton,
+      Icons.center_focus_strong_outlined,
+    );
     expect(zoom.hitTestable(), findsOneWidget);
     final lastNeighbor = find.widgetWithText(
       ActionChip,
