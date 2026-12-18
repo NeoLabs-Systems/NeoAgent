@@ -232,19 +232,33 @@ func (e *Engine) PauseRun(runID string, userID int64, reason string) bool {
 	}
 	r.mu.Lock()
 	ready := r.status == "running" && r.pauseAvailable
+	if ready {
+		// Set before the request is stored: the run acts on it at its next
+		// boundary, which may be before this returns.
+		r.status = "pausing"
+	}
 	r.mu.Unlock()
 	if !ready {
 		return false
 	}
 	ctx := context.Background()
-	if !e.requestControl(ctx, runID, userID, "pause", reason) {
+	requested := e.requestControl(ctx, runID, userID, "pause", reason)
+	if requested {
+		e.transitionStatus(ctx, e.deps.DB.W, runID, "pausing", nil, "running")
+	}
+	r.mu.Lock()
+	var turnCancel context.CancelCauseFunc
+	if r.status == "pausing" {
+		if requested {
+			turnCancel = r.turnCancel
+		} else {
+			r.status = "running"
+		}
+	}
+	r.mu.Unlock()
+	if !requested {
 		return false
 	}
-	e.transitionStatus(ctx, e.deps.DB.W, runID, "pausing", nil, "running")
-	r.mu.Lock()
-	r.status = "pausing"
-	turnCancel := r.turnCancel
-	r.mu.Unlock()
 	if turnCancel != nil {
 		turnCancel(errors.New("Run paused."))
 	}
