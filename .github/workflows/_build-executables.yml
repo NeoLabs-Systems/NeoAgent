@@ -18,8 +18,6 @@ on:
         type: boolean
         default: false
     secrets:
-      ANDROID_KEYSTORE_BASE64:
-        required: false
       WINDOWS_SIGNING_CERTIFICATE_BASE64:
         required: false
       WINDOWS_SIGNING_CERTIFICATE_PASSWORD:
