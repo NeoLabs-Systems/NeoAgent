@@ -348,6 +348,7 @@ class NeoAgentController extends ChangeNotifier {
   /// selected agent's chat.
   List<RoomItem> rooms = const <RoomItem>[];
   String? activeRoomId;
+  int _roomEpoch = 0;
   List<ChatEntry> _roomMessages = const <ChatEntry>[];
   bool _roomHasMore = false;
 
@@ -3801,7 +3802,10 @@ class NeoAgentController extends ChangeNotifier {
       setSelectedSection(AppSection.chat);
     }
     if (activeRoomId == id) return;
+    _roomEpoch++;
     activeRoomId = id;
+    _roomHasMore = false;
+    isLoadingOlderChatHistory = false;
     _roomMessages = const <ChatEntry>[];
     roomSpeakerId = '';
     notifyListeners();
@@ -3809,6 +3813,9 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   void _leaveRoom() {
+    _roomEpoch++;
+    isLoadingRoom = false;
+    isLoadingOlderChatHistory = false;
     activeRoomId = null;
     _roomMessages = const <ChatEntry>[];
     _roomHasMore = false;
@@ -3817,6 +3824,7 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<bool> _loadRoomMessages({bool older = false}) async {
     final roomId = activeRoomId;
+    final epoch = _roomEpoch;
     if (roomId == null ||
         (older && (!_roomHasMore || isLoadingOlderChatHistory))) {
       return false;
@@ -3831,7 +3839,7 @@ class NeoAgentController extends ChangeNotifier {
         '/api/rooms/${Uri.encodeComponent(roomId)}/messages?limit=$_roomPageSize'
         '${before.isEmpty ? '' : '&before=$before'}',
       );
-      if (activeRoomId != roomId) return false;
+      if (epoch != _roomEpoch) return false;
       final page = _decodeModelList(
         'room_messages',
         response['messages'],
@@ -3845,12 +3853,14 @@ class NeoAgentController extends ChangeNotifier {
       }
       return page.isNotEmpty;
     } catch (error) {
-      errorMessage = _friendlyErrorMessage(error);
+      if (epoch == _roomEpoch) errorMessage = _friendlyErrorMessage(error);
       return false;
     } finally {
-      isLoadingOlderChatHistory = false;
-      isLoadingRoom = false;
-      notifyListeners();
+      if (epoch == _roomEpoch) {
+        isLoadingOlderChatHistory = false;
+        isLoadingRoom = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -3879,15 +3889,17 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> _postRoomMessage(String roomId, String text) async {
     if (text.isEmpty) return;
+    final epoch = _roomEpoch;
     try {
-      _addRoomMessage(
-        await _backendClient.postMap(
-          backendUrl,
-          '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
-          <String, dynamic>{'content': text},
-        ),
+      final result = await _backendClient.postMap(
+        backendUrl,
+        '/api/rooms/${Uri.encodeComponent(roomId)}/messages',
+        <String, dynamic>{'content': text},
       );
+      if (epoch != _roomEpoch) return;
+      _addRoomMessage(result);
     } catch (error) {
+      if (epoch != _roomEpoch) return;
       errorMessage = _friendlyErrorMessage(error);
     }
     notifyListeners();
