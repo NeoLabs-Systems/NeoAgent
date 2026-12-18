@@ -2912,12 +2912,14 @@ class NeoAgentController extends ChangeNotifier {
     if (!force && messagingAccessCatalogs.containsKey(platform)) {
       return messagingAccessCatalogs[platform]!;
     }
+    final agentId = _scopedAgentId;
     final data = await _backendClient.fetchMessagingAccessPolicy(
       backendUrl,
       platform: platform,
-      agentId: _scopedAgentId,
+      agentId: agentId,
     );
     final catalog = MessagingAccessCatalog.fromJson(platform, data);
+    if (agentId != _scopedAgentId) return catalog;
     messagingAccessCatalogs = <String, MessagingAccessCatalog>{
       ...messagingAccessCatalogs,
       platform: catalog,
@@ -2951,12 +2953,16 @@ class NeoAgentController extends ChangeNotifier {
     QuickAllowSuggestion suggestion, {
     String? chatId,
   }) async {
+    final agentId = _scopedAgentId;
     try {
-      final nextPolicy = _policyWithAddedRule(
-        currentMessagingAccessPolicy(platform),
-        suggestion,
+      // Saving replaces the whole policy, so the rule joins the one the server
+      // has now: the local copy may not have loaded yet.
+      final catalog = await loadMessagingAccessCatalog(platform, force: true);
+      await saveMessagingAccessPolicy(
+        platform,
+        _policyWithAddedRule(catalog.policy, suggestion),
+        agentId: agentId,
       );
-      await saveMessagingAccessPolicy(platform, nextPolicy);
       if (chatId != null) {
         _blockedSenderQueue.removeWhere(
           (notice) => notice.platform == platform && notice.chatId == chatId,
@@ -7963,14 +7969,17 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> saveMessagingAccessPolicy(
     String platform,
-    MessagingAccessPolicy policy,
-  ) async {
+    MessagingAccessPolicy policy, {
+    String? agentId,
+  }) async {
+    final targetAgentId = agentId ?? _scopedAgentId;
     final response = await _backendClient.saveMessagingAccessPolicy(
       backendUrl,
       platform: platform,
       policy: policy.toJson(),
-      agentId: _scopedAgentId,
+      agentId: targetAgentId,
     );
+    if (targetAgentId != _scopedAgentId) return;
     final saved = MessagingAccessCatalog.fromJson(platform, <String, dynamic>{
       'policy': _jsonMap(response['policy']),
       'capabilities': currentMessagingAccessCatalog(
