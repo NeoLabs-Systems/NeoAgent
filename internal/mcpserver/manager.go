@@ -561,12 +561,23 @@ func (m *Manager) CallTool(id int64, tool string, args map[string]any, userID in
 	return nil, fmt.Errorf("MCP tool %q failed: %s", tool, msg)
 }
 
+// hasTool reports whether the server listed the tool; Manager.mu is held.
+func (s *server) hasTool(name string) bool {
+	for _, tool := range s.tools {
+		if listed, _ := tool["name"].(string); strings.TrimSpace(listed) == name {
+			return true
+		}
+	}
+	return false
+}
+
 // CallToolByName runs a tool by its agent-facing name (mcp_<slug>_<tool>). It
 // returns found=false when no running server of the account owns that name.
 func (m *Manager) CallToolByName(fullName string, args map[string]any, userID int64, agentID string) (result map[string]any, found bool, err error) {
 	m.mu.Lock()
 	var id int64
 	var tool string
+	var hasTool bool
 	for sid, s := range m.servers {
 		if userID != 0 && s.userID != userID {
 			continue
@@ -574,9 +585,15 @@ func (m *Manager) CallToolByName(fullName string, args map[string]any, userID in
 		if agentID != "" && s.agentID != "" && s.agentID != agentID {
 			continue
 		}
-		if prefix := "mcp_" + s.slug + "_"; strings.HasPrefix(fullName, prefix) {
-			id, tool, found = sid, strings.TrimPrefix(fullName, prefix), true
-			break
+		name, ok := strings.CutPrefix(fullName, "mcp_"+s.slug+"_")
+		if !ok {
+			continue
+		}
+		// One server's name can begin with another's ("GitHub", "GitHub
+		// Work"): the one that has the tool wins, else the closest name.
+		has := s.status == "running" && s.hasTool(name)
+		if !found || (has && !hasTool) || (has == hasTool && (len(name) < len(tool) || (len(name) == len(tool) && sid < id))) {
+			id, tool, hasTool, found = sid, name, has, true
 		}
 	}
 	m.mu.Unlock()
