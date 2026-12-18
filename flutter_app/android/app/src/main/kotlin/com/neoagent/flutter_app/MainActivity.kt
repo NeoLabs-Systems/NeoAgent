@@ -660,7 +660,7 @@ class MainActivity : FlutterFragmentActivity() {
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) {
             return
         }
-        if (intent.action == HomeWidgets.ACTION_START_CALL) {
+        if (HomeWidgets.isStartCall(this, intent)) {
             pendingLaunchPayload = mapOf("action" to "start_call")
             emitPendingAppLaunchIntent()
             return
