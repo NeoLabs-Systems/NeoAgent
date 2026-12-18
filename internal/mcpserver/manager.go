@@ -360,7 +360,7 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 		if r.err != nil {
 			_, err = fail(s, r.err, false)
 		} else {
-			_, err = m.activate(s, r.sess, handler, version)
+			_, err = m.activate(s, r.sess, version)
 		}
 		flow.finish(err)
 	}
@@ -379,7 +379,7 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 		if r.err != nil {
 			return fail(s, r.err, false)
 		}
-		return m.activate(s, r.sess, handler, version)
+		return m.activate(s, r.sess, version)
 	case u := <-urls:
 		go finishOAuth()
 		_, err := fail(s, &OAuthRedirect{URL: u}, true)
@@ -403,7 +403,7 @@ func (m *Manager) failPrevious(id int64, previous *server, err error) (StartResu
 }
 
 // activate lists the tools of a fresh connection and marks the server running.
-func (m *Manager) activate(s *server, sess Session, handler *auth.AuthorizationCodeHandler, version int) (StartResult, error) {
+func (m *Manager) activate(s *server, sess Session, version int) (StartResult, error) {
 	m.mu.Lock()
 	s.sess = sess
 	m.mu.Unlock()
@@ -423,9 +423,6 @@ func (m *Manager) activate(s *server, sess Session, handler *auth.AuthorizationC
 		msg := m.recordFailure(s, err, false)
 		m.closeSession(s)
 		return StartResult{}, errors.New(msg)
-	}
-	if handler != nil {
-		m.persistTokens(context.Background(), s.id, handler)
 	}
 	m.mu.Lock()
 	s.tools = tools
