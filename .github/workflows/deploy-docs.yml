@@ -9,6 +9,8 @@ on:
       - landing/**
       - README.md
       - website/**
+      - scripts/prepare_pages_navigation.py
+      - test/landing/test_pages_navigation.py
       - .github/workflows/deploy-docs.yml
   workflow_dispatch:
 
@@ -54,6 +56,11 @@ jobs:
           mkdir -p _site
           cp -r landing/* _site/
           cp -r website/build _site/docs
+
+      - name: Prepare Pages navigation
+        run: |
+          python3 -B test/landing/test_pages_navigation.py
+          python3 scripts/prepare_pages_navigation.py _site
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
