@@ -20,11 +20,15 @@ import com.neoagent.flutter_app.R
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.MethodChannel
 import java.text.DateFormat
+import java.util.UUID
 
 /** Glue between the app and its home-screen widgets. */
 object HomeWidgets {
     /** Launches the app straight into a voice call. */
-    const val ACTION_START_CALL = "com.neoagent.flutter_app.action.START_CALL"
+    private const val ACTION_START_CALL = "com.neoagent.flutter_app.action.START_CALL"
+    private const val EXTRA_CALL_TOKEN = "com.neoagent.flutter_app.extra.CALL_TOKEN"
+    private const val CALL_PREFS_NAME = "neoagent_home_widget_call"
+    private const val KEY_CALL_TOKEN = "token"
 
     private val providers = listOf(
         StatusWidgetProvider::class.java,
@@ -66,6 +70,22 @@ object HomeWidgets {
                 else -> result.notImplemented()
             }
         }
+    }
+
+    /** Any app can open MainActivity, so a call needs the token only our widgets hold. */
+    fun isStartCall(context: Context, intent: Intent): Boolean =
+        intent.action == ACTION_START_CALL &&
+            intent.getStringExtra(EXTRA_CALL_TOKEN) == callToken(context)
+
+    internal fun startCallIntent(context: Context): Intent =
+        Intent(context, MainActivity::class.java)
+            .setAction(ACTION_START_CALL)
+            .putExtra(EXTRA_CALL_TOKEN, callToken(context))
+
+    private fun callToken(context: Context): String {
+        val prefs = context.getSharedPreferences(CALL_PREFS_NAME, Context.MODE_PRIVATE)
+        return prefs.getString(KEY_CALL_TOKEN, null)
+            ?: UUID.randomUUID().toString().also { prefs.edit().putString(KEY_CALL_TOKEN, it).apply() }
     }
 
     fun hasWidgets(context: Context): Boolean {
@@ -155,18 +175,16 @@ private fun List<SizedLayout>.pick(manager: AppWidgetManager, id: Int): RemoteVi
 }
 
 internal fun startCallIntent(context: Context): PendingIntent =
-    activityIntent(context, 1, HomeWidgets.ACTION_START_CALL)
+    activityIntent(context, 1, HomeWidgets.startCallIntent(context))
 
 internal fun openAppIntent(context: Context): PendingIntent =
-    activityIntent(context, 0, Intent.ACTION_MAIN)
+    activityIntent(context, 0, Intent(context, MainActivity::class.java).setAction(Intent.ACTION_MAIN))
 
-private fun activityIntent(context: Context, requestCode: Int, action: String): PendingIntent =
+private fun activityIntent(context: Context, requestCode: Int, intent: Intent): PendingIntent =
     PendingIntent.getActivity(
         context,
         requestCode,
-        Intent(context, MainActivity::class.java)
-            .setAction(action)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
