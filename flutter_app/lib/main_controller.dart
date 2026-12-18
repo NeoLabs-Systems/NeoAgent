@@ -2171,7 +2171,17 @@ class NeoAgentController extends ChangeNotifier {
     _messagingQrRevision += 1;
     sharedMessagingOptions = const <String, SharedMessagingOption>{};
     sharedMessagingLinkFailure = null;
+    final approval = pendingApproval;
+    if (approval != null) {
+      unawaited(
+        _AppNotificationService.cancelApprovalNotification(approval.approvalId),
+      );
+    }
+    pendingApproval = null;
+    approvalSheetDismissedId = null;
+    _blockedSenderQueue.clear();
     skills = const <SkillItem>[];
+    hubPackages = const <HubPackage>[];
     officialIntegrations = const <OfficialIntegrationItem>[];
     setupProfile = 'quick';
     setupComplete = true;
@@ -2185,6 +2195,19 @@ class NeoAgentController extends ChangeNotifier {
     a2a = A2AOverview.empty;
     rooms = const <RoomItem>[];
     _leaveRoom();
+    _computerRuntimeByProvider.clear();
+    _computerRuntime = const <String, dynamic>{'state': 'stopped'};
+    teachRuntime = const <String, dynamic>{'status': 'idle'};
+    computerDisplayUrl = null;
+    computerTerminalOutput = '';
+    computerBrowserRuntime = const <String, dynamic>{};
+    computerBrowserScreenshotPath = null;
+    socialReachStatus = const <String, dynamic>{};
+    webShares = const <String, dynamic>{};
+    workspaceCurrentPath = '';
+    workspaceSelectedFilePath = null;
+    workspaceEditorContent = '';
+    workspaceEntries = const <Map<String, dynamic>>[];
     androidRuntime = const <String, dynamic>{};
     androidInstalledApps = const <String>[];
     androidUiPreview = const <Map<String, dynamic>>[];
