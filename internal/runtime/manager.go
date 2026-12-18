@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
+	"database/sql"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -134,13 +135,16 @@ func (m *Manager) DefaultTarget(key string) Target {
 		}
 	} else if m.o.DB != nil && (m.local != nil || m.daytona != nil) {
 		var stored string
-		_ = m.o.DB.R.QueryRow(`SELECT value FROM user_settings WHERE user_id = ? AND key = 'computer_provider'`, key).Scan(&stored)
+		err := m.o.DB.R.QueryRow(`SELECT value FROM user_settings WHERE user_id = ? AND key = 'computer_provider'`, key).Scan(&stored)
 		if t, err := ParseTarget(stored); err == nil && (t.IsLocal() || t.IsDaytona()) {
 			target = t
 		}
-		m.mu.Lock()
-		m.modes[key] = target.String()
-		m.mu.Unlock()
+		// A read that failed says nothing about the user's choice.
+		if err == nil || errors.Is(err, sql.ErrNoRows) {
+			m.mu.Lock()
+			m.modes[key] = target.String()
+			m.mu.Unlock()
+		}
 	}
 	if target.IsLocal() && target.DeviceID != "" && m.local != nil && m.local.Registry != nil {
 		if d := m.local.Registry.Device(context.Background(), userID(key), target.DeviceID); d == nil || d.RevokedAt != nil {
