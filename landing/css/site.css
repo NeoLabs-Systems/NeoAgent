@@ -85,4 +85,4 @@ footer{border-top:1px solid var(--line);padding:56px 0 48px;font-size:13.5px;col
   .page{padding:120px 0 80px}
 }
 @media (min-width:901px){.only-m{display:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*:not(#na-notice){animation:none!important;transition:none!important}}
