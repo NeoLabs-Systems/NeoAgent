@@ -308,6 +308,12 @@ func CountResumable(ctx context.Context, db *dbx.DB) int {
 	return n
 }
 
+// The scan and the final compare-and-update must agree: an owner may pause a
+// run or a live worker may reclaim it between the two. Normalize timestamps
+// rather than comparing ISO and SQLite date strings lexicographically.
+const orphanRunWhere = `runtime_state NOT IN ('completed', 'cancelled', 'failed', 'paused')
+ AND (lease_owner IS NULL OR lease_expires_at IS NULL OR julianday(lease_expires_at) <= julianday('now'))`
+
 // RecoverOrphanedRuns closes the runs a process that died left non-terminal. A
 // run with a resume envelope is closed as interrupted and left for
 // ResumeInterruptedRuns; any other is closed as failed. Paused runs keep their
@@ -315,7 +321,7 @@ func CountResumable(ctx context.Context, db *dbx.DB) int {
 func (e *Engine) RecoverOrphanedRuns(ctx context.Context) (int64, []string) {
 	expired, _ := e.ledger.ExpireDeadLeases(ctx, 0)
 	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT id, user_id, agent_id, runtime_state FROM agent_runs
-		WHERE runtime_state NOT IN ('completed', 'cancelled', 'failed') AND (lease_owner IS NULL OR lease_expires_at IS NULL OR lease_expires_at < datetime('now'))
+		WHERE `+orphanRunWhere+`
 		ORDER BY updated_at ASC LIMIT 200`)
 	if err != nil {
 		return expired, nil
@@ -336,9 +342,6 @@ func (e *Engine) RecoverOrphanedRuns(ctx context.Context) (int64, []string) {
 	rows.Close()
 	var recovered []string
 	for _, o := range orphans {
-		if o.state == runledger.StatePaused {
-			continue
-		}
 		resumable := e.hasResumeEnvelope(ctx, o.id)
 		toState, status, errText := runledger.StateFailed, "failed", "Run was interrupted by a service restart and could not be resumed."
 		if resumable {
@@ -346,7 +349,7 @@ func (e *Engine) RecoverOrphanedRuns(ctx context.Context) (int64, []string) {
 		}
 		checkpoint, _ := e.ledger.LatestCheckpoint(ctx, o.id)
 		res, err := e.deps.DB.W.ExecContext(ctx, `UPDATE agent_runs SET runtime_state = ?, status = ?, version = COALESCE(version, 0) + 1, error = COALESCE(error, ?),
-			completed_at = COALESCE(completed_at, datetime('now')), updated_at = datetime('now') WHERE id = ? AND runtime_state NOT IN ('completed', 'cancelled', 'failed')`,
+			completed_at = COALESCE(completed_at, datetime('now')), updated_at = datetime('now') WHERE id = ? AND `+orphanRunWhere,
 			toState, status, errText, o.id)
 		if err != nil {
 			continue

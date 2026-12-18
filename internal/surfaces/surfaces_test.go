@@ -324,3 +324,33 @@ func TestNewQuestionPassesOverTheOpenOne(t *testing.T) {
 		t.Fatalf("%+v", m.deleted)
 	}
 }
+
+func TestOnlyNewestSettlementTimerMayComplete(t *testing.T) {
+	s := &Service{SettleDelay: time.Second}
+	var callbacks []func()
+	after := func(_ time.Duration, fn func()) *time.Timer {
+		// Record a callback already dispatched but still waiting to run.
+		callbacks = append(callbacks, fn)
+		timer := time.NewTimer(time.Hour)
+		t.Cleanup(func() { timer.Stop() })
+		return timer
+	}
+	var picks []string
+	s.settleAfter("poll", func() { picks = append(picks, "first") }, after)
+	s.settleAfter("poll", func() { picks = append(picks, "latest") }, after)
+	callbacks[0]()
+	if len(picks) != 0 {
+		t.Errorf("a replaced timer delivered an old choice: %v", picks)
+	}
+	callbacks[1]()
+	if len(picks) != 1 || picks[0] != "latest" {
+		t.Fatalf("want exactly latest choice, got %v", picks)
+	}
+
+	s.settleAfter("closed-poll", func() { picks = append(picks, "cancelled") }, after)
+	s.cancelSettle("closed-poll")
+	callbacks[2]()
+	if len(picks) != 1 {
+		t.Fatalf("cancelled timer delivered a choice: %v", picks)
+	}
+}

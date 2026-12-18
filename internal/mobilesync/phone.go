@@ -320,6 +320,9 @@ func (p *Phone) Register(ctx context.Context, userID int64, agentID string, devi
 			return nil, err
 		}
 	}
+	if err := cancelUnsharedCommands(ctx, tx, Scope{UserID: userID, AgentID: agentID, DeviceID: d.id}, kinds); err != nil {
+		return nil, err
+	}
 	return &Registration{Connected: true, Kinds: kinds, AccountEmail: email}, tx.Commit()
 }
 
@@ -491,6 +494,9 @@ func (p *Phone) Sync(ctx context.Context, userID int64, agentID string, body *js
 		if _, err := tx.ExecContext(ctx, `UPDATE integration_connections SET metadata_json=? WHERE id=?`, jsv.Stringify(metadata), c.id); err != nil {
 			return nil, err
 		}
+	}
+	if err := cancelUnsharedCommands(ctx, tx, Scope{UserID: userID, AgentID: agentID, DeviceID: deviceID}, kinds); err != nil {
+		return nil, err
 	}
 	commands, err := p.pendingCommands(ctx, tx, userID, agentID, deviceID)
 	if err != nil {
@@ -708,18 +714,63 @@ func (p *Phone) Contacts(ctx context.Context, s Scope, query string, limit int) 
 	return out, nil
 }
 
-// Enqueue stores a change for the phone to make on its next sync.
+// commandKinds ties each supported phone write to the sharing permission
+// granted on that phone.
+var commandKinds = map[string]string{
+	"create_event": "calendar", "update_event": "calendar", "delete_event": "calendar",
+	"create_contact": "contacts",
+}
+
+// cancelUnsharedCommands stops the server from offering old commands after
+// sharing changes. Use failed to settle any caller already waiting, without
+// asserting whether a device that previously received the command applied it.
+func cancelUnsharedCommands(ctx context.Context, q querier, s Scope, kinds []string) error {
+	for action, kind := range commandKinds {
+		if slices.Contains(kinds, kind) {
+			continue
+		}
+		if _, err := q.ExecContext(ctx, `UPDATE device_sync_commands SET status='failed', error=?, completed_at=datetime('now')
+			WHERE user_id=? AND agent_id=? AND device_id=? AND action=? AND status='pending'`,
+			"Phone sharing for this change was turned off. The change will not be sent again.", s.UserID, s.AgentID, s.DeviceID, action); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Enqueue stores a change for the phone to make on its next sync. Check
+// sharing in the same transaction to avoid accepting work for a stale grant.
 func (p *Phone) Enqueue(ctx context.Context, s Scope, action string, payload any) (int64, error) {
+	kind, ok := commandKinds[action]
+	if !ok {
+		return 0, errors.New("Unsupported phone command.")
+	}
+	tx, err := p.DB.W.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	connections, err := deviceConnections(ctx, tx, s.UserID, s.AgentID, s.DeviceID)
+	if err != nil {
+		return 0, err
+	}
+	if !slices.ContainsFunc(connections, func(c connection) bool { return c.appKey == kind }) {
+		return 0, errors.New("This phone no longer shares the data needed for this change.")
+	}
 	sealed, err := p.seal(jsv.Stringify(payload))
 	if err != nil {
 		return 0, err
 	}
-	res, err := p.DB.W.ExecContext(ctx, `INSERT INTO device_sync_commands (user_id, agent_id, device_id, action, payload_json)
+	res, err := tx.ExecContext(ctx, `INSERT INTO device_sync_commands (user_id, agent_id, device_id, action, payload_json)
     VALUES (?, ?, ?, ?, ?)`, s.UserID, s.AgentID, s.DeviceID, action, sealed)
 	if err != nil {
 		return 0, err
 	}
-	return res.LastInsertId()
+	id, err := res.LastInsertId()
+	if err != nil {
+		return 0, err
+	}
+	return id, tx.Commit()
 }
 
 // CommandResult is how a phone answered a change: ok with its result, or a

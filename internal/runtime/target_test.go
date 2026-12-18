@@ -330,6 +330,31 @@ func TestHostCompanionDoesNotTouchSelectedDeviceWhileDesktopAppOnline(t *testing
 	}
 }
 
+// Stopping the default computer leaves control of the others where it is.
+func TestStopReleasesOnlyTheStoppedComputer(t *testing.T) {
+	db := newTestDesktopDB(t)
+	reg := desktop.NewRegistry(desktop.Options{DB: db, Heartbeat: time.Hour})
+	t.Cleanup(reg.CloseAll)
+	b := NewVMBackend(BackendOptions{Manager: newFakeVM(t), Artifacts: &memArtifacts{}, IdleTimeout: -1})
+	t.Cleanup(b.Shutdown)
+	m := NewManager(ManagerOptions{Backend: b, Local: &LocalBackend{Registry: reg}, DB: db})
+	registerFakeCompanion(t, reg, 1, "laptop", "MacBook Pro", func(string, map[string]any) (any, error) { return nil, nil })
+	for _, target := range []string{"cloud", "local:laptop"} {
+		if _, err := m.AcquireControl("1", "agent", "run-1", target); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := m.Stop(context.Background(), "1", ""); err != nil {
+		t.Fatal(err)
+	}
+	if m.ControlLease("1", "cloud") != nil {
+		t.Error("the stopped computer is still controlled")
+	}
+	if m.ControlLease("1", "local:laptop") == nil {
+		t.Error("stopping the cloud computer released the laptop")
+	}
+}
+
 // A failed settings read is not remembered as a choice of the cloud computer.
 func TestDefaultTargetAfterAFailedRead(t *testing.T) {
 	db := newTestDesktopDB(t)

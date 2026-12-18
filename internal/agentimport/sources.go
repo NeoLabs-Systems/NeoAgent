@@ -181,6 +181,7 @@ func selectParts(b Bundle, parts []string) Bundle {
 	}
 	if !keep["tasks"] {
 		out.Tasks = nil
+		out.Timezone = ""
 	}
 	if !keep["mcp"] {
 		out.MCP = nil

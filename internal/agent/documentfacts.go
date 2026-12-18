@@ -274,6 +274,11 @@ func (e *Engine) ExtractDocumentFacts(ctx context.Context, userID int64, agentID
 			}
 			failed++
 			lastErr = err
+			if req.OnUnread != nil {
+				for _, u := range batch {
+					req.OnUnread(u.document)
+				}
+			}
 			e.log.Warn("Document fact extraction failed", "error", err)
 		}
 		done += len(batch)

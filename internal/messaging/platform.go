@@ -10,6 +10,7 @@ package messaging
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 )
@@ -123,6 +124,21 @@ type SendResult struct {
 	MessageID string `json:"messageId,omitempty"`
 	Error     string `json:"error,omitempty"`
 	Reason    string `json:"reason,omitempty"`
+}
+
+// rejection returns a platform's refusal independently of a transport error.
+// Some adapters return a refusal with a nil Go error.
+func (r SendResult) rejection() error {
+	if r.Success {
+		return nil
+	}
+	if r.Error != "" {
+		return errors.New(r.Error)
+	}
+	if r.Reason != "" {
+		return errors.New(r.Reason)
+	}
+	return errors.New("platform rejected the message")
 }
 
 // AccessTarget is a person or space offered on the access screen. Its JSON is
