@@ -22,8 +22,9 @@ bool matchesIntegrationDirectory({
   required String query,
   required Iterable<String> fields,
 }) {
-  if (category.isNotEmpty && integrationCategoryOf(id) != category)
+  if (category.isNotEmpty && integrationCategoryOf(id) != category) {
     return false;
+  }
   final needle = query.trim().toLowerCase();
   return needle.isEmpty || fields.any((v) => v.toLowerCase().contains(needle));
 }
