@@ -3876,6 +3876,17 @@ class _TaskCardState extends State<_TaskCard> {
     return painter.didExceedMaxLines;
   }
 
+  Future<void> _runNow() async {
+    try {
+      await widget.controller.runTaskNow(widget.task.id);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.controller.friendlyErrorMessage(error))),
+      );
+    }
+  }
+
   void _onMenu(_TaskMenuAction action) {
     final task = widget.task;
     switch (action) {
@@ -4091,9 +4102,9 @@ class _TaskCardState extends State<_TaskCard> {
                   Tooltip(
                     message: _manualRunButtonLabel(appStrings.runNow, remaining),
                     child: IconButton.filledTonal(
-                      onPressed: remaining > 0
-                          ? null
-                          : () => widget.controller.runTaskNow(task.id),
+                      onPressed: widget.controller.canRunTaskNow(task.id)
+                          ? _runNow
+                          : null,
                       icon: const Icon(Icons.play_arrow_rounded),
                     ),
                   ),
