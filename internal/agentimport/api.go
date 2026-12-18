@@ -145,7 +145,10 @@ func (a *API) sourceViews() []SourceView {
 func (a *API) Sources() ([]SourceView, bool) { return a.sourceViews(), a.hasUsableAI() }
 
 func (a *API) hasUsableAI() bool {
-	values := envFileValues(a.cfg.Env.EnvFile)
+	values, err := envFileValues(a.cfg.Env.EnvFile)
+	if err != nil {
+		return false
+	}
 	for _, p := range a.cfg.Env.AIProviders {
 		if p.EnvKey != "" {
 			if trim(values[p.EnvKey]) != "" {
