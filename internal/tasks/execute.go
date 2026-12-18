@@ -66,7 +66,8 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	taskConfig := asObject(task.TaskConfig)
 	triggerConfig := asObject(task.TriggerConfig)
 	checkInHere := taskConfig.Val("checkInHere") == true
-	expiry, _ := jsv.ParseDate(taskConfig.Val("checkInExpiresAt"))
+	// Expiry is an optional RFC3339 timestamp, not a coerced JavaScript date.
+	expiry, _ := time.Parse(time.RFC3339Nano, jsv.Text(taskConfig.Val("checkInExpiresAt")))
 	if checkInHere && !expiry.IsZero() && !r.now().Before(expiry) {
 		return skippedResult("check_in_expired")
 	}
