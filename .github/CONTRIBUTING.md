@@ -70,7 +70,7 @@ For Flutter changes:
 ```bash
 cd flutter_app
 flutter analyze --no-pub
-flutter test ../test/flutter/unit ../test/flutter/widget
+flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget
 ```
 
 Flutter web release builds are handled by the maintainer's release pipeline.
