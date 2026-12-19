@@ -117,6 +117,7 @@ class NeoAgentController extends ChangeNotifier {
       <int, MemorySweepProgress>{};
   final Set<String> _busyMessagingPlatformKeys = <String>{};
   final Map<String, DateTime> _manualRunCooldowns = <String, DateTime>{};
+  final Set<int> _pendingManualTaskRuns = <int>{};
   final Set<String> _addingTaskRecommendations = <String>{};
   static const Duration _manualRunCooldownDuration = Duration(seconds: 10);
   static const int _chatHistoryPageSize = 20;
@@ -8310,7 +8311,8 @@ class NeoAgentController extends ChangeNotifier {
     return remaining <= 0 ? 0 : remaining + 1;
   }
 
-  bool canRunTaskNow(int id) => _manualRunCooldownSeconds('task', '$id') == 0;
+  bool canRunTaskNow(int id) =>
+      !_pendingManualTaskRuns.contains(id) && taskRunCooldownSeconds(id) == 0;
 
   int taskRunCooldownSeconds(int id) =>
       _manualRunCooldownSeconds('task', '$id');
@@ -8477,12 +8479,31 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> runTaskNow(int id) async {
-    if (!canRunTaskNow(id)) {
-      notifyListeners();
-      return;
-    }
+    if (!canRunTaskNow(id)) return;
+    _pendingManualTaskRuns.add(id);
     _startManualRunCooldown('task', '$id');
-    await _backendClient.runSavedTask(backendUrl, id);
+
+    var rejected = false;
+    try {
+      final result = await _backendClient.runSavedTask(backendUrl, id);
+      if (result['running'] == false) {
+        rejected = true;
+        throw StateError(appStrings.tryAgainInAMoment);
+      }
+    } on BackendException catch (error) {
+      // The Run now endpoint returns 400 before dispatching. A transport or
+      // server failure may have happened after dispatch; keep its cooldown.
+      rejected = error.statusCode == 400;
+      rethrow;
+    } finally {
+      _pendingManualTaskRuns.remove(id);
+      if (rejected) {
+        _manualRunCooldowns.remove(_manualRunCooldownKey('task', '$id'));
+        _ensureManualRunCooldownTicker();
+      }
+      notifyListeners();
+    }
+
     await refreshTasks();
     await refreshRunsOnly();
   }
