@@ -133,3 +133,38 @@ func TestSendAgentMessageSuppressesDuplicateAndLogsReason(t *testing.T) {
 		t.Fatalf("a repeat in another run was suppressed: %v %v (sent %d)", third, err, len(plat.sent))
 	}
 }
+
+func TestOutboundDeduperExpiresOneOffRuns(t *testing.T) {
+	now := time.Unix(700, 0)
+	d := NewOutboundDeduper(time.Minute, func() time.Time { return now })
+	for i := range 50 {
+		key := string(rune('a' + i))
+		ok, _, release := d.Claim(key, "A sent message")
+		if !ok {
+			t.Fatal("fresh run was blocked")
+		}
+		release(true)
+	}
+	now = now.Add(time.Minute)
+	if ok, _, _ := d.Claim("a", "A sent message"); ok {
+		t.Fatal("a claim at the exact expiration boundary should still be active")
+	}
+	now = now.Add(time.Minute + time.Nanosecond)
+	if ok, _, release := d.Claim("new run", "Another message"); ok {
+		release(true)
+	} else {
+		t.Fatal("unrelated run was blocked")
+	}
+	if len(d.history) != 1 {
+		t.Fatalf("one-time run keys survive expiry: %d", len(d.history))
+	}
+}
+
+func TestOutboundDeduperDropsFailedRunKey(t *testing.T) {
+	d := NewOutboundDeduper(time.Minute, nil)
+	_, _, release := d.Claim("failed run", "Retry me.")
+	release(false)
+	if _, exists := d.history["failed run"]; exists {
+		t.Fatal("failed send retained an empty run key")
+	}
+}
