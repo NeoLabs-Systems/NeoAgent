@@ -1,0 +1,107 @@
+{
+  "key": "gitlab",
+  "label": "GitLab",
+  "description": "Browse your GitLab.com projects and their open issues without granting write access.",
+  "icon": "gitlab",
+  "apps": [
+    {
+      "id": "gitlab",
+      "label": "GitLab",
+      "description": "Browse your GitLab.com projects and their open issues without granting write access."
+    }
+  ],
+  "connectPrompt": "Create an expiring GitLab.com token with read_api only. Prefer a project-scoped token if the agent only needs one project.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tools": [
+    {
+      "appId": "gitlab",
+      "name": "gitlab_list_projects",
+      "access": "read",
+      "description": "List up to 20 projects where the connected GitLab.com user is a member.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Page number, starting at 1. Request the next page if all 20 items were returned."
+          },
+          "search": {
+            "type": "string",
+            "description": "Optional project-name search (up to 200 bytes)."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "gitlab",
+      "name": "gitlab_list_issues",
+      "access": "read",
+      "description": "List up to 20 open issues in a project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Numeric project ID returned by gitlab_list_projects."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "description": "Page number, starting at 1. Request the next page if all 20 items were returned."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "project_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "gitlab",
+      "name": "gitlab_get_issue",
+      "access": "read",
+      "description": "Read one project's issue description, labels, state and URL by project ID and issue IID.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Numeric project ID returned by gitlab_list_projects."
+          },
+          "issue_iid": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Project-local issue IID, as shown by gitlab_list_issues."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "project_id",
+          "issue_iid"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
