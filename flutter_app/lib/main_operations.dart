@@ -1710,13 +1710,20 @@ class _MemoryRow extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
+          // The checkbox is the single keyboard and screen-reader control.
+          canRequestFocus: false,
+          excludeFromSemantics: true,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Checkbox(value: isSelected, onChanged: onCheck),
+                Checkbox(
+                  value: isSelected,
+                  onChanged: onCheck,
+                  semanticLabel: memory.content,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Column(
@@ -1748,6 +1755,7 @@ class _MemoryRow extends StatelessWidget {
                           if (onDelete != null)
                             IconButton(
                               onPressed: onDelete,
+                              tooltip: appStrings.deleteMemory,
                               icon: Icon(Icons.delete_outline, size: 18),
                             ),
                         ],
