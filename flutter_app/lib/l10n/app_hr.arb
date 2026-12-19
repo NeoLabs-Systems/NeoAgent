@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Biblioteka",
+  "deviceLibraryImages": "Slike",
+  "deviceLibraryLinks": "Poveznice",
+  "deviceLibraryBrowse": "Pregledaj radni prostor",
+  "deviceLibraryChat": "Iz razgovora",
+  "deviceLibrarySaved": "Spremljene datoteke",
+  "deviceLibraryDownload": "Preuzmi",
+  "deviceLibraryDone": "Preuzeta datoteka je spremljena.",
   "chatSendHintArg1": "{key} za slanje",
   "chatNewLineHintArg1": "{key} novi redak",
   "chatSendKeySetting": "Slanje poruka tipkama",

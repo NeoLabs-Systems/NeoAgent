@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Leabharlann",
+  "deviceLibraryImages": "Íomhánna",
+  "deviceLibraryLinks": "Naisc",
+  "deviceLibraryBrowse": "Brabhsáil an spás oibre",
+  "deviceLibraryChat": "Ó chomhráite",
+  "deviceLibrarySaved": "Comhaid shábháilte",
+  "deviceLibraryDownload": "Íoslódáil",
+  "deviceLibraryDone": "Sábháladh an comhad.",
   "chatSendHintArg1": "{key} chun seoladh",
   "chatNewLineHintArg1": "{key} líne nua",
   "chatSendKeySetting": "Seol teachtaireachtaí le",

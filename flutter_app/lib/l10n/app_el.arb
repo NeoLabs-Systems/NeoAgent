@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Βιβλιοθήκη",
+  "deviceLibraryImages": "Εικόνες",
+  "deviceLibraryLinks": "Σύνδεσμοι",
+  "deviceLibraryBrowse": "Περιήγηση στον χώρο εργασίας",
+  "deviceLibraryChat": "Από συνομιλίες",
+  "deviceLibrarySaved": "Αποθηκευμένα αρχεία",
+  "deviceLibraryDownload": "Λήψη",
+  "deviceLibraryDone": "Το αρχείο αποθηκεύτηκε.",
   "chatSendHintArg1": "{key} για αποστολή",
   "chatNewLineHintArg1": "{key} νέα γραμμή",
   "chatSendKeySetting": "Αποστολή μηνυμάτων με",

@@ -41,16 +41,46 @@ class _ComputerControlBackendClient extends BackendClient {
   }
 }
 
+class _LibraryBackend extends BackendClient {
+  final paths = <Uri>[];
+  @override
+  Future<Map<String, dynamic>> getMap(
+    String baseUrl,
+    String path, {
+    bool allowUnauthorized = false,
+  }) async {
+    final uri = Uri.parse(path);
+    paths.add(uri);
+    if (uri.path == '/api/web-shares') return {'allowed': false};
+    if (uri.queryParameters['source'] == 'artifacts') {
+      return {
+        'items': [
+          {
+            'id': 'one',
+            'kind': 'file',
+            'name': 'report.csv',
+            'size': 7,
+            'device': 'cloud',
+            'session': 'Budget',
+          },
+        ],
+      };
+    }
+    return {'items': []};
+  }
+}
+
 void main() {
-  testWidgets('device navigation contains exactly Computer and Android tabs', (
+  testWidgets('Devices opens the Library without reading the live computer', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1200, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    final client = _LibraryBackend();
     final controller = NeoAgentController(
-      backendClient: BackendClient(),
+      backendClient: client,
       healthBridge: HealthBridge(),
     );
     addTearDown(controller.dispose);
@@ -67,6 +97,13 @@ void main() {
     expect(find.widgetWithText(Tab, 'Browser'), findsNothing);
     expect(find.widgetWithText(Tab, 'Desktop'), findsNothing);
     expect(find.widgetWithText(Tab, 'Files'), findsNothing);
+    await tester.tap(find.text('Library'));
+    await tester.pumpAndSettle();
+    expect(find.text('report.csv'), findsOneWidget);
+    expect(find.textContaining('Budget'), findsOneWidget);
+    expect(client.paths.where((uri) => uri.path == '/api/artifacts/library').length, 2);
+    expect(client.paths.where((uri) => uri.path.startsWith('/api/computer/files')), isEmpty);
+
   });
 
   testWidgets('computer renders every lifecycle and control state', (

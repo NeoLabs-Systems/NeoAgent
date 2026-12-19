@@ -10,6 +10,30 @@ class AppL10nIt extends AppL10n {
   AppL10nIt([String locale = 'it']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Libreria';
+
+  @override
+  String get deviceLibraryImages => 'Immagini';
+
+  @override
+  String get deviceLibraryLinks => 'Link';
+
+  @override
+  String get deviceLibraryBrowse => 'Esplora lo spazio di lavoro';
+
+  @override
+  String get deviceLibraryChat => 'Dalle conversazioni';
+
+  @override
+  String get deviceLibrarySaved => 'File salvati';
+
+  @override
+  String get deviceLibraryDownload => 'Scarica';
+
+  @override
+  String get deviceLibraryDone => 'File scaricato e salvato.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key per inviare';
   }

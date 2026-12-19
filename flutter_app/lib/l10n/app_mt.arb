@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Librerija",
+  "deviceLibraryImages": "Stampi",
+  "deviceLibraryLinks": "Links",
+  "deviceLibraryBrowse": "Ibbrawżja l-ispazju tax-xogħol",
+  "deviceLibraryChat": "Minn konversazzjonijiet",
+  "deviceLibrarySaved": "Fajls issejvjati",
+  "deviceLibraryDownload": "Niżżel",
+  "deviceLibraryDone": "Il-fajl imniżżel ġie ssejvjat.",
   "chatSendHintArg1": "{key} biex tibgħat",
   "chatNewLineHintArg1": "{key} linja ġdida",
   "chatSendKeySetting": "Ibgħat messaġġi b’",

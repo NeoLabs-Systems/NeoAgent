@@ -58,7 +58,7 @@ func addToolExtras(d *handlers.Deps, s toolSources, getenv func(string) string) 
 	}
 	if s.Computer != nil && s.Artifacts != nil {
 		d.StageFiles = func(ctx context.Context, run *handlers.Run, args dyn.Map, fileArgs []string) (dyn.Map, error) {
-			return files.FetchWorkspaceFileArgs(ctx, run.UserID, args, fileArgs, computerFiles{m: s.Computer}, stagedArtifacts{ctx: ctx, s: s.Artifacts}, run.DeviceTarget)
+			return files.FetchWorkspaceFileArgs(ctx, run.UserID, args, fileArgs, computerFiles{m: s.Computer}, stagedArtifacts{ctx: ctx, s: s.Artifacts, runID: run.RunID, target: run.DeviceTarget}, run.DeviceTarget)
 		}
 	}
 }
@@ -206,11 +206,21 @@ func (c computerFiles) DownloadFile(ctx context.Context, userID int64, reference
 
 // stagedArtifacts keeps fetched workspace files as owned artifacts.
 type stagedArtifacts struct {
-	ctx context.Context
-	s   *artifacts.Store
+	runID, target string
+	ctx           context.Context
+	s             *artifacts.Store
 }
 
 func (a stagedArtifacts) StoreBufferArtifact(ctx context.Context, userID int64, in files.BufferArtifact) (string, error) {
+	if in.Metadata == nil {
+		in.Metadata = map[string]any{}
+	}
+	if a.runID != "" {
+		in.Metadata["runId"] = a.runID
+	}
+	if a.target != "" {
+		in.Metadata["deviceTarget"] = a.target
+	}
 	stored, err := a.s.CreateBufferArtifact(ctx, userKey(userID), artifacts.File{
 		Kind: in.Kind, FilenameBase: in.FilenameBase, Extension: in.Extension, OriginalFilename: in.OriginalFilename,
 		Content: in.Content, Metadata: in.Metadata,

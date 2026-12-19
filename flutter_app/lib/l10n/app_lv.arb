@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Bibliotēka",
+  "deviceLibraryImages": "Attēli",
+  "deviceLibraryLinks": "Saites",
+  "deviceLibraryBrowse": "Pārlūkot darbvietu",
+  "deviceLibraryChat": "No sarunām",
+  "deviceLibrarySaved": "Saglabātie faili",
+  "deviceLibraryDownload": "Lejupielādēt",
+  "deviceLibraryDone": "Lejupielādētais fails saglabāts.",
   "chatSendHintArg1": "{key} lai nosūtītu",
   "chatNewLineHintArg1": "{key} jauna rinda",
   "chatSendKeySetting": "Sūtīt ziņas ar",

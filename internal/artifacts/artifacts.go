@@ -33,9 +33,10 @@ func New(cfg Config) *API {
 // Routes registers /api/artifacts/{id}/content on mux.
 func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/artifacts/{id}/content", a.handleContent)
+	mux.HandleFunc("GET /api/artifacts/library", a.handleLibrary)
 }
 
-func (a *API) handleContent(w http.ResponseWriter, r *http.Request) {
+func (a *API) owner(w http.ResponseWriter, r *http.Request) (int64, bool) {
 	var uid int64
 	var ok bool
 	if a.cfg.UserID != nil {
@@ -45,6 +46,14 @@ func (a *API) handleContent(w http.ResponseWriter, r *http.Request) {
 	}
 	if !ok || uid <= 0 {
 		httpx.WriteJSON(w, http.StatusUnauthorized, map[string]any{"error": "Unauthorized"})
+		return 0, false
+	}
+	return uid, true
+}
+
+func (a *API) handleContent(w http.ResponseWriter, r *http.Request) {
+	uid, ok := a.owner(w, r)
+	if !ok {
 		return
 	}
 	if a.cfg.DB == nil || a.cfg.Root == "" {

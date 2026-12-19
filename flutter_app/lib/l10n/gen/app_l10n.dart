@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_l10n_bg.dart';
@@ -99,8 +99,7 @@ abstract class AppL10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -108,9 +107,7 @@ abstract class AppL10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -140,6 +137,54 @@ abstract class AppL10n {
     Locale('sl'),
     Locale('sv'),
   ];
+
+  /// No description provided for @deviceLibraryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get deviceLibraryTitle;
+
+  /// No description provided for @deviceLibraryImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get deviceLibraryImages;
+
+  /// No description provided for @deviceLibraryLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get deviceLibraryLinks;
+
+  /// No description provided for @deviceLibraryBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse workspace'**
+  String get deviceLibraryBrowse;
+
+  /// No description provided for @deviceLibraryChat.
+  ///
+  /// In en, this message translates to:
+  /// **'From conversations'**
+  String get deviceLibraryChat;
+
+  /// No description provided for @deviceLibrarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved files'**
+  String get deviceLibrarySaved;
+
+  /// No description provided for @deviceLibraryDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get deviceLibraryDownload;
+
+  /// No description provided for @deviceLibraryDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Download saved.'**
+  String get deviceLibraryDone;
 
   /// No description provided for @chatSendHintArg1.
   ///

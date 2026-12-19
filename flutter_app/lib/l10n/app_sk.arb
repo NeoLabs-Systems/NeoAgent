@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Knižnica",
+  "deviceLibraryImages": "Obrázky",
+  "deviceLibraryLinks": "Odkazy",
+  "deviceLibraryBrowse": "Prehľadávať pracovný priestor",
+  "deviceLibraryChat": "Z konverzácií",
+  "deviceLibrarySaved": "Uložené súbory",
+  "deviceLibraryDownload": "Stiahnuť",
+  "deviceLibraryDone": "Stiahnutý súbor bol uložený.",
   "chatSendHintArg1": "{key} odoslať",
   "chatNewLineHintArg1": "{key} nový riadok",
   "chatSendKeySetting": "Odosielať správy pomocou",

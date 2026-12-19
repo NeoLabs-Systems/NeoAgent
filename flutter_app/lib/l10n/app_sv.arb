@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Bibliotek",
+  "deviceLibraryImages": "Bilder",
+  "deviceLibraryLinks": "Länkar",
+  "deviceLibraryBrowse": "Bläddra i arbetsytan",
+  "deviceLibraryChat": "Från samtal",
+  "deviceLibrarySaved": "Sparade filer",
+  "deviceLibraryDownload": "Ladda ned",
+  "deviceLibraryDone": "Den nedladdade filen har sparats.",
   "chatSendHintArg1": "{key} för att skicka",
   "chatNewLineHintArg1": "{key} ny rad",
   "chatSendKeySetting": "Skicka meddelanden med",

@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Библиотека",
+  "deviceLibraryImages": "Изображения",
+  "deviceLibraryLinks": "Връзки",
+  "deviceLibraryBrowse": "Преглед на работното пространство",
+  "deviceLibraryChat": "От разговори",
+  "deviceLibrarySaved": "Запазени файлове",
+  "deviceLibraryDownload": "Изтегляне",
+  "deviceLibraryDone": "Изтегленият файл е запазен.",
   "chatSendHintArg1": "{key} за изпращане",
   "chatNewLineHintArg1": "{key} нов ред",
   "chatSendKeySetting": "Изпращане на съобщения с",

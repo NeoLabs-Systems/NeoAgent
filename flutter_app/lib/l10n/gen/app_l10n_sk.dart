@@ -10,6 +10,30 @@ class AppL10nSk extends AppL10n {
   AppL10nSk([String locale = 'sk']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Knižnica';
+
+  @override
+  String get deviceLibraryImages => 'Obrázky';
+
+  @override
+  String get deviceLibraryLinks => 'Odkazy';
+
+  @override
+  String get deviceLibraryBrowse => 'Prehľadávať pracovný priestor';
+
+  @override
+  String get deviceLibraryChat => 'Z konverzácií';
+
+  @override
+  String get deviceLibrarySaved => 'Uložené súbory';
+
+  @override
+  String get deviceLibraryDownload => 'Stiahnuť';
+
+  @override
+  String get deviceLibraryDone => 'Stiahnutý súbor bol uložený.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key odoslať';
   }

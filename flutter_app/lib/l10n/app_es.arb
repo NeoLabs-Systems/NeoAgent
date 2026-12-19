@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Biblioteca",
+  "deviceLibraryImages": "Imágenes",
+  "deviceLibraryLinks": "Enlaces",
+  "deviceLibraryBrowse": "Explorar el espacio de trabajo",
+  "deviceLibraryChat": "De conversaciones",
+  "deviceLibrarySaved": "Archivos guardados",
+  "deviceLibraryDownload": "Descargar",
+  "deviceLibraryDone": "Descarga guardada.",
   "chatSendHintArg1": "{key} para enviar",
   "chatNewLineHintArg1": "{key} nueva línea",
   "chatSendKeySetting": "Enviar mensajes con",

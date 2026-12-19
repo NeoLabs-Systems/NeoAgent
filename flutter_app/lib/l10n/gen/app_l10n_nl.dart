@@ -10,6 +10,30 @@ class AppL10nNl extends AppL10n {
   AppL10nNl([String locale = 'nl']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Bibliotheek';
+
+  @override
+  String get deviceLibraryImages => 'Afbeeldingen';
+
+  @override
+  String get deviceLibraryLinks => 'Links';
+
+  @override
+  String get deviceLibraryBrowse => 'Werkruimte doorzoeken';
+
+  @override
+  String get deviceLibraryChat => 'Uit gesprekken';
+
+  @override
+  String get deviceLibrarySaved => 'Opgeslagen bestanden';
+
+  @override
+  String get deviceLibraryDownload => 'Downloaden';
+
+  @override
+  String get deviceLibraryDone => 'Download opgeslagen.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key om te verzenden';
   }

@@ -1,4 +1,12 @@
 {
+  "deviceLibraryTitle": "Kirjasto",
+  "deviceLibraryImages": "Kuvat",
+  "deviceLibraryLinks": "Linkit",
+  "deviceLibraryBrowse": "Selaa työtilaa",
+  "deviceLibraryChat": "Keskusteluista",
+  "deviceLibrarySaved": "Tallennetut tiedostot",
+  "deviceLibraryDownload": "Lataa",
+  "deviceLibraryDone": "Ladattu tiedosto tallennettu.",
   "chatSendHintArg1": "{key} lähettää",
   "chatNewLineHintArg1": "{key} uusi rivi",
   "chatSendKeySetting": "Lähetä viestit näppäimillä",

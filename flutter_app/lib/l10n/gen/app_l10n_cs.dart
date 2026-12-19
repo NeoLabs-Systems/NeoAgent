@@ -10,6 +10,30 @@ class AppL10nCs extends AppL10n {
   AppL10nCs([String locale = 'cs']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Knihovna';
+
+  @override
+  String get deviceLibraryImages => 'Obrázky';
+
+  @override
+  String get deviceLibraryLinks => 'Odkazy';
+
+  @override
+  String get deviceLibraryBrowse => 'Procházet pracovní prostor';
+
+  @override
+  String get deviceLibraryChat => 'Z konverzací';
+
+  @override
+  String get deviceLibrarySaved => 'Uložené soubory';
+
+  @override
+  String get deviceLibraryDownload => 'Stáhnout';
+
+  @override
+  String get deviceLibraryDone => 'Stažený soubor byl uložen.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key odeslat';
   }

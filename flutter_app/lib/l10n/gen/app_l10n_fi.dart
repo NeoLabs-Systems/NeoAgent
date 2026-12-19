@@ -10,6 +10,30 @@ class AppL10nFi extends AppL10n {
   AppL10nFi([String locale = 'fi']) : super(locale);
 
   @override
+  String get deviceLibraryTitle => 'Kirjasto';
+
+  @override
+  String get deviceLibraryImages => 'Kuvat';
+
+  @override
+  String get deviceLibraryLinks => 'Linkit';
+
+  @override
+  String get deviceLibraryBrowse => 'Selaa työtilaa';
+
+  @override
+  String get deviceLibraryChat => 'Keskusteluista';
+
+  @override
+  String get deviceLibrarySaved => 'Tallennetut tiedostot';
+
+  @override
+  String get deviceLibraryDownload => 'Lataa';
+
+  @override
+  String get deviceLibraryDone => 'Ladattu tiedosto tallennettu.';
+
+  @override
   String chatSendHintArg1(String key) {
     return '$key lähettää';
   }
