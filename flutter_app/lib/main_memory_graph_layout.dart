@@ -292,16 +292,35 @@ class _EntityGraphModel {
     return rect;
   }
 
-  List<({MemoryEntity entity, int weight})> neighborsOf(String id) {
-    final result = <({MemoryEntity entity, int weight})>[];
-    for (final edge in edges) {
-      final other = edge.source == id
-          ? edge.target
-          : (edge.target == id ? edge.source : null);
-      if (other == null) continue;
-      result.add((entity: byId[other]!.entity, weight: edge.weight));
-    }
-    result.sort((a, b) => b.weight.compareTo(a.weight));
-    return result;
+  List<({MemoryEntity entity, int weight})> neighborsOf(String id) =>
+      _memoryGraphNeighborsById(edges, id, (other) => byId[other]?.entity);
+}
+
+/// Inspect a selection before its canvas has completed layout.
+List<({MemoryEntity entity, int weight})> _graphNeighbors(
+  MemoryGraph graph,
+  String id,
+) {
+  final byId = <String, MemoryEntity>{
+    for (final entity in graph.nodes) entity.id: entity,
+  };
+  return _memoryGraphNeighborsById(graph.edges, id, (other) => byId[other]);
+}
+
+List<({MemoryEntity entity, int weight})> _memoryGraphNeighborsById(
+  List<MemoryGraphEdge> edges,
+  String id,
+  MemoryEntity? Function(String) entityById,
+) {
+  final result = <({MemoryEntity entity, int weight})>[];
+  for (final edge in edges) {
+    final other = edge.source == id
+        ? edge.target
+        : (edge.target == id ? edge.source : null);
+    if (other == null) continue;
+    final entity = entityById(other);
+    if (entity != null) result.add((entity: entity, weight: edge.weight));
   }
+  result.sort((a, b) => b.weight.compareTo(a.weight));
+  return result;
 }
