@@ -21,11 +21,12 @@ printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$work/release.p12"
 
 legacy=(--ks "$LEGACY_KEYSTORE" --ks-pass env:LEGACY_PASSWORD)
 release=(--ks "$work/release.p12" --ks-pass env:KEYSTORE_PASSWORD)
-# The public key may only vouch for data of apps already installed. Anyone can
-# sign with it, so it must not share permissions, a user ID or accounts.
+# Anyone can sign with the public key, so it must not share a user ID or
+# accounts. It does keep permissions: AndroidX declares one signature permission
+# in every app, and without this Android rejects the update as a duplicate.
 "$apksigner" rotate --out "$work/lineage" \
   --old-signer "${legacy[@]}" --set-installed-data true \
-  --set-shared-uid false --set-permission false --set-auth false \
+  --set-shared-uid false --set-permission true --set-auth false \
   --set-rollback false \
   --new-signer "${release[@]}"
 
