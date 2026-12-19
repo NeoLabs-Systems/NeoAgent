@@ -29,6 +29,11 @@ class LocationService {
         }
         permission = await Geolocator.requestPermission();
       }
+      // Asking again upgrades "while in use" to "always", which the geofence
+      // triggers need in the background. A refusal keeps tracking in use.
+      if (active() && permission == LocationPermission.whileInUse) {
+        await Geolocator.requestPermission();
+      }
       if (!active() ||
           (permission != LocationPermission.always &&
               permission != LocationPermission.whileInUse)) {
