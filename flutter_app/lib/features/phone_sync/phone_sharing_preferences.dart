@@ -17,8 +17,8 @@ String? phoneSharingKey(String backend, Object? userId) {
     return null;
   }
   final server = uri.origin + uri.path.replaceFirst(RegExp(r'/+$'), '');
-  return 'phone_sync.v2.' +
-      base64Url.encode(utf8.encode(jsonEncode([server, id])));
+  final account = base64Url.encode(utf8.encode(jsonEncode([server, id])));
+  return 'phone_sync.v2.$account';
 }
 
 class PhoneSharingPreferences {

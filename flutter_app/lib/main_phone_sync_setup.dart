@@ -248,8 +248,9 @@ class _PhoneSyncSheetState extends State<_PhoneSyncSheet> {
                     onPressed: busy
                         ? null
                         : () {
-                            if (_phoneSync._session == widget.session)
+                            if (_phoneSync._session == widget.session) {
                               unawaited(_phoneSync.syncNow());
+                            }
                           },
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),

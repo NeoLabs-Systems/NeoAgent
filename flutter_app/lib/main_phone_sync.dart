@@ -193,8 +193,9 @@ class PhoneSync extends ChangeNotifier {
           await _forget(session, revision, deviceId, previous.agentId);
         }
         if (!_current(session, revision) ||
-            !await _register(session, revision, sharing, deviceId))
+            !await _register(session, revision, sharing, deviceId)) {
           return <String>[];
+        }
         await _prefs?.setString(session.owner, sharing.encode());
         if (!_current(session, revision)) return <String>[];
         await _prefs?.setBool(_promptedKey, true);
@@ -288,8 +289,9 @@ class PhoneSync extends ChangeNotifier {
           {...?saved?.kinds, 'alarms'}.toList(),
         );
         try {
-          if (!await _register(session, revision, alarmSharing, deviceId))
+          if (!await _register(session, revision, alarmSharing, deviceId)) {
             return;
+          }
           sharing = alarmSharing;
         } catch (_) {
           // Keep only a previously verified opt-in if registration is offline.
@@ -299,8 +301,9 @@ class PhoneSync extends ChangeNotifier {
       if (sharing != null && sharing.kinds.isNotEmpty) {
         await _activate(session, revision, sharing, deviceId);
         if (!_current(session, revision)) return;
-        if (defaultTargetPlatform == TargetPlatform.android)
+        if (defaultTargetPlatform == TargetPlatform.android) {
           await _controller.refreshSkills();
+        }
       }
       if (_current(session, revision)) await refresh();
     } finally {
@@ -325,8 +328,9 @@ class PhoneSync extends ChangeNotifier {
     if (_nativeSession == null ||
         _nativeSession != _session ||
         deviceId == null ||
-        deviceId != _prefs?.getString(_deviceIdKey))
+        deviceId != _prefs?.getString(_deviceIdKey)) {
       return;
+    }
     unawaited(syncNow());
   }
 }
