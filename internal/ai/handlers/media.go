@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"net/http"
 	"strconv"
 	"strings"
 
@@ -49,16 +50,37 @@ func generateImage(ctx context.Context, c *call) (any, error) {
 	if err != nil {
 		return failure(ctx, err)
 	}
+	if len(images) == 0 {
+		return errResult("The image provider returned no images."), nil
+	}
+	// Check the entire response before creating artifacts: a bad image in a
+	// batch should not leave an unreported file behind.
+	files := make([]NewArtifact, 0, len(images))
+	for _, b64 := range images {
+		content, err := base64.StdEncoding.DecodeString(b64)
+		if err != nil {
+			return failure(ctx, err)
+		}
+		mime := http.DetectContentType(content)
+		var ext string
+		switch mime {
+		case "image/png":
+			ext = "png"
+		case "image/jpeg":
+			ext = "jpg"
+		case "image/webp":
+			ext = "webp"
+		case "image/gif":
+			ext = "gif"
+		default:
+			return errResult("The image provider did not return a supported image."), nil
+		}
+		files = append(files, NewArtifact{Kind: "generated-image", FilenameBase: "generated-image", Extension: ext, ContentType: mime, Content: content})
+	}
 	artifacts := []any{}
 	paths := []any{}
-	for _, b64 := range images {
-		content, decodeErr := base64.StdEncoding.DecodeString(b64)
-		if decodeErr != nil {
-			return failure(ctx, decodeErr)
-		}
-		stored, err := c.b.d.Artifacts.CreateBuffer(ctx, c.run.UserID, NewArtifact{
-			Kind: "generated-image", FilenameBase: "generated-image", Extension: "png", ContentType: "image/png", Content: content,
-		})
+	for _, file := range files {
+		stored, err := c.b.d.Artifacts.CreateBuffer(ctx, c.run.UserID, file)
 		if err != nil {
 			return failure(ctx, err)
 		}
