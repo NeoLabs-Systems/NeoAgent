@@ -24,9 +24,13 @@ func (a *App) cmdRebuildWeb(ctx context.Context, _ []string) error {
 
 func (a *App) rebuildWeb(ctx context.Context) error {
 	sources := filepath.Join(a.AppDir, "flutter_app")
-	bundled := exists(filepath.Join(a.AppDir, "public", "index.html"))
+	entry, err := os.Stat(filepath.Join(a.AppDir, "public", "index.html"))
+	bundled := err == nil && entry.Mode().IsRegular()
 	if !exists(sources) {
-		// A release package: its app was built for it.
+		// A release package has no sources, but must still contain its app.
+		if !bundled {
+			return fmt.Errorf("The bundled web client public/index.html is missing and no flutter_app sources are available. Restore the web client from the release package.")
+		}
 		a.UI.Info("Using the app that came with NeoAgent")
 		return nil
 	}
