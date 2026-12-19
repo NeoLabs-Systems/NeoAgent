@@ -42,12 +42,94 @@ func BinaryName(platform string) string {
 	return "neoagent"
 }
 
-// StageRuntime assembles a runtime archive directory.
-func StageRuntime(o StageOptions) error {
-	if err := os.RemoveAll(o.Output); err != nil {
+// StageRuntime assembles a runtime archive directory. Only the app/ tree
+// belongs to this command. A bad input must not erase a previous good build.
+func StageRuntime(o StageOptions) (result error) {
+	if o.Output == "" {
+		return fmt.Errorf("a runtime output directory is required")
+	}
+	root, err := filepath.Abs(o.Output)
+	if err != nil {
 		return err
 	}
-	app := filepath.Join(o.Output, "app")
+	// Do not archive unrelated files or replace an unrelated output directory.
+	entries, err := os.ReadDir(root)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	for _, entry := range entries {
+		if entry.Name() != "app" || !entry.IsDir() {
+			return fmt.Errorf("runtime output contains unrelated entries; choose a fresh stage directory")
+		}
+		info, err := os.Stat(filepath.Join(root, "app", "public", "index.html"))
+		if err != nil || !info.Mode().IsRegular() {
+			return fmt.Errorf("existing app is not a complete runtime stage; choose a fresh stage directory")
+		}
+	}
+	if err := os.MkdirAll(root, 0o755); err != nil {
+		return err
+	}
+	root, err = filepath.EvalSymlinks(root)
+	if err != nil {
+		return err
+	}
+	// Copying an input directory into itself would recursively copy our
+	// temporary stage. Check real paths, including parents reached via symlinks.
+	for _, input := range []string{o.WebDir, o.LandingDir, o.ComputerRuntime} {
+		if input == "" {
+			continue
+		}
+		abs, err := filepath.Abs(input)
+		if err != nil {
+			return err
+		}
+		source, err := filepath.EvalSymlinks(abs)
+		if err != nil {
+			return fmt.Errorf("runtime input %s: %w", input, err)
+		}
+		rel, err := filepath.Rel(source, root)
+		if err == nil && (rel == "." || filepath.IsLocal(rel)) {
+			return fmt.Errorf("runtime output must be outside its input directory %s", input)
+		}
+	}
+	scratch, err := os.MkdirTemp(root, ".runtime-stage-")
+	if err != nil {
+		return err
+	}
+	// If restoring an old build fails, preserve the backup for the operator.
+	keepScratch := false
+	defer func() {
+		if !keepScratch {
+			if err := os.RemoveAll(scratch); err != nil && result == nil {
+				result = fmt.Errorf("could not clean runtime staging directory: %w", err)
+			}
+		}
+	}()
+	prepared := filepath.Join(scratch, "new")
+	if err := assembleRuntime(o, prepared); err != nil {
+		return err
+	}
+	app := filepath.Join(root, "app")
+	backup := filepath.Join(scratch, "previous")
+	hadPrevious := false
+	if err := os.Rename(app, backup); err == nil {
+		hadPrevious = true
+	} else if !os.IsNotExist(err) {
+		return err
+	}
+	if err := os.Rename(prepared, app); err != nil {
+		if hadPrevious {
+			if restore := os.Rename(backup, app); restore != nil {
+				keepScratch = true
+				return fmt.Errorf("publish runtime: %w; previous build is at %s (restore failed: %v)", err, backup, restore)
+			}
+		}
+		return err
+	}
+	return nil
+}
+
+func assembleRuntime(o StageOptions, app string) error {
 	bin := filepath.Join(app, "bin")
 	if err := os.MkdirAll(bin, 0o755); err != nil {
 		return err
