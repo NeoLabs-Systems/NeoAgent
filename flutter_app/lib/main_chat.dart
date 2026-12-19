@@ -737,7 +737,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                 ? const CircularProgressIndicator()
                 : _EmptyState(
                     title: room.title,
-                    subtitle: appStrings.roomEditorSubtitle,
+                    subtitle: room.members.length == 1
+                        ? appStrings.onboardingReadyDescription
+                        : appStrings.roomEditorSubtitle,
                   ),
           ),
         )

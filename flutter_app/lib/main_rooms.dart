@@ -154,7 +154,7 @@ class _RoomMenuSection extends StatelessWidget {
                   ),
                 ),
               ),
-              if (controller.agentProfiles.length >= 2)
+              if (controller.agentProfiles.isNotEmpty)
                 TextButton.icon(
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
@@ -166,13 +166,11 @@ class _RoomMenuSection extends StatelessWidget {
             ],
           ),
         ),
-        if (controller.rooms.isEmpty)
+        if (controller.rooms.isEmpty && controller.agentProfiles.isEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(10, 2, 10, 8),
             child: Text(
-              controller.agentProfiles.length >= 2
-                  ? appStrings.roomsEmpty
-                  : appStrings.roomsNeedTwoAgents,
+              appStrings.noAgentsYet,
               style: TextStyle(
                 color: _textSecondary,
                 fontSize: 12.5,
@@ -276,8 +274,10 @@ class _RoomEditorDialogState extends State<_RoomEditorDialog> {
     text: widget.room?.title ?? '',
   );
   late final List<String> _agentIds = <String>[
-    for (final member in widget.room?.members ?? const <RoomMember>[])
-      member.agentId,
+    if (widget.room != null)
+      for (final member in widget.room!.members) member.agentId
+    else if (widget.controller.agentProfiles.length == 1)
+      widget.controller.agentProfiles.single.id,
   ];
   bool _saving = false;
   String _error = '';
@@ -339,7 +339,7 @@ class _RoomEditorDialogState extends State<_RoomEditorDialog> {
     return _IntegrationDialog(
       width: 520,
       title: editing ? appStrings.editRoom : appStrings.newRoom,
-      subtitle: appStrings.roomEditorSubtitle,
+      subtitle: _agentIds.length > 1 ? appStrings.roomEditorSubtitle : null,
       badge: _ToolIconTile(
         color: _accentAlt,
         child: Icon(Icons.forum_rounded, size: 22, color: _accentAlt),
@@ -355,7 +355,7 @@ class _RoomEditorDialogState extends State<_RoomEditorDialog> {
           : null,
       actions: <Widget>[
         FilledButton(
-          onPressed: _saving || _agentIds.length < 2 ? null : _save,
+          onPressed: _saving || _agentIds.isEmpty ? null : _save,
           child: _IntegrationBusyLabel(
             busy: _saving,
             label: editing ? appStrings.save : appStrings.createRoom,

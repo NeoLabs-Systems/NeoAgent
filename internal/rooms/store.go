@@ -114,7 +114,7 @@ func (s *Store) members(ctx context.Context, roomID string) ([]Member, error) {
 	return members, rows.Err()
 }
 
-// Create makes a room with at least two of the account's agents. Without a
+// Create makes a room with one or more of the account's agents. Without a
 // title it is named after its members.
 func (s *Store) Create(ctx context.Context, userID int64, title string, agentIDs []string) (Room, error) {
 	members, err := s.ownAgents(ctx, userID, agentIDs)
@@ -260,8 +260,8 @@ func (s *Store) ownAgents(ctx context.Context, userID int64, agentIDs []string) 
 		}
 		members = append(members, m)
 	}
-	if len(members) < 2 {
-		return nil, apperr.New(http.StatusBadRequest, "A room needs at least two agents.", "ROOM_NEEDS_AGENTS")
+	if len(members) == 0 {
+		return nil, apperr.New(http.StatusBadRequest, "Choose at least one agent for the room.", "ROOM_NEEDS_AGENTS")
 	}
 	return members, nil
 }
