@@ -424,7 +424,8 @@ func MergeToolRestrictions(sources ...string) map[string]string {
 }
 
 // RestrictionForRun is the restriction a run is under for a tool category: its
-// agent's own, plus those of the agents that asked for the task it works on.
+// agent's own, plus those of the agents that asked for the task it works on. A
+// sub-agent works on the task of the run that started it.
 func RestrictionForRun(ctx context.Context, db *dbx.DB, userID int64, agentID, runID, category string) string {
 	if category == "" {
 		return ""
@@ -434,7 +435,8 @@ func RestrictionForRun(ctx context.Context, db *dbx.DB, userID int64, agentID, r
 		_ = db.R.QueryRowContext(ctx, `SELECT tool_restrictions_json FROM agents WHERE user_id = ? AND id = ?`, userID, agentID).Scan(&agent)
 	}
 	if runID != "" {
-		_ = db.W.QueryRowContext(ctx, `SELECT tool_restrictions_json FROM agent_delegations WHERE child_run_id = ?`, runID).Scan(&task)
+		_ = db.W.QueryRowContext(ctx, `SELECT tool_restrictions_json FROM agent_delegations
+			WHERE child_run_id = COALESCE((SELECT parent_run_id FROM agent_runs WHERE id = ? AND trigger_type = 'subagent'), ?)`, runID, runID).Scan(&task)
 	}
 	return MergeToolRestrictions(agent.String, task.String)[category]
 }

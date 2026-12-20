@@ -330,11 +330,13 @@ func serialize(raw json.RawMessage) (string, bool) {
 	return compact.String(), true
 }
 
-// Update validates and saves a patch for one account and agent. The settings
-// API goes through here; a refused value comes back as *ValidationError.
+// Update validates and saves a patch for one account and agent. Account-only
+// callers can leave agentID empty. A refused value comes back as *ValidationError.
 func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch Patch, source string) error {
-	if err := s.ensureDefaults(ctx, userID, agentID); err != nil {
-		return err
+	if agentID != "" {
+		if err := s.ensureDefaults(ctx, userID, agentID); err != nil {
+			return err
+		}
 	}
 	settings, err := s.normalize(patch)
 	if err != nil {
@@ -343,6 +345,9 @@ func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch 
 	keys := make([]string, 0, len(settings))
 	serialized := make(map[string]string, len(settings))
 	for key, raw := range settings {
+		if agentID == "" && isAgentScoped(key) {
+			return &ValidationError{"An agent is required for " + key + "."}
+		}
 		text, ok := serialize(raw)
 		if !ok {
 			return &ValidationError{"A value is required for " + key + "."}

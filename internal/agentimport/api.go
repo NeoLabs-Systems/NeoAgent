@@ -145,7 +145,10 @@ func (a *API) sourceViews() []SourceView {
 func (a *API) Sources() ([]SourceView, bool) { return a.sourceViews(), a.hasUsableAI() }
 
 func (a *API) hasUsableAI() bool {
-	values := envFileValues(a.cfg.Env.EnvFile)
+	values, err := envFileValues(a.cfg.Env.EnvFile)
+	if err != nil {
+		return false
+	}
 	for _, p := range a.cfg.Env.AIProviders {
 		if p.EnvKey != "" {
 			if trim(values[p.EnvKey]) != "" {
@@ -319,19 +322,46 @@ func (a *API) RunImport(ctx context.Context, userID int64, sourceIDs, parts []st
 		session.ApplyBundle(ctx, b)
 	}
 	now := a.now()
-	reportFile, err := session.writeReport(bundles, now)
+	var finishImport func() (string, error)
+	if finish {
+		finishImport = func() (string, error) {
+			if !session.hasLeftovers() || !a.hasUsableAI() {
+				return "", nil
+			}
+			return session.queueFinishTask(ctx, bundles, now)
+		}
+	}
+	return completeImport(session, func() (string, error) {
+		return session.writeReport(bundles, now)
+	}, finishImport, a.cfg.Log), nil
+}
+
+// completeImport reports problems with optional follow-up work without losing
+// the result of the already applied import stages. Never queue the finish
+// task when the report could not be saved, matching the original ordering.
+func completeImport(session *Session, report func() (string, error), finish func() (string, error), log *slog.Logger) Summary {
+	warn := func(kind, detail string, err error) {
+		if log != nil {
+			log.Warn("Import completed with follow-up error", "step", kind, "error", err)
+		}
+		// Follow-up warnings must remain visible even with a long attention list.
+		session.Entries = append([]Entry{{Kind: kind, Status: "failed", Detail: detail, Count: 1}}, session.Entries...)
+	}
+	reportFile, err := report()
 	if err != nil {
-		return Summary{}, err
+		warn("Import report", "The report could not be saved. The import results shown here still apply.", err)
+		return summarize(session, "", nil)
 	}
 	var finishTask *string
-	if finish && session.hasLeftovers() && a.hasUsableAI() {
-		name, err := session.queueFinishTask(ctx, bundles, now)
+	if finish != nil {
+		name, err := finish()
 		if err != nil {
-			return Summary{}, err
+			warn("Finish task", "The follow-up task could not be queued. The imported items are still available.", err)
+		} else if name != "" {
+			finishTask = &name
 		}
-		finishTask = &name
 	}
-	return summarize(session, reportFile, finishTask), nil
+	return summarize(session, reportFile, finishTask)
 }
 
 func summarize(s *Session, reportFile string, finishTask *string) Summary {

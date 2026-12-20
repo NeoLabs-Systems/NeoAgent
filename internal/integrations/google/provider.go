@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
@@ -136,6 +137,12 @@ func (p *provider) finish(ctx context.Context, in integrations.FinishInput) (int
 		return integrations.FinishResult{}, tokenError(res)
 	}
 	tokens := p.tokensFrom(integrations.Object(res.Body))
+	scopes := strings.Fields(oauthclient.JoinScopes(strings.Fields(tokens.String("scope"))...))
+	grantedApps := grantedAppIDs(scopes)
+	if !slices.Contains(grantedApps, in.App.ID) {
+		label := orDefault(in.App.Label, in.App.ID)
+		return integrations.FinishResult{}, fmt.Errorf("Google did not grant the required permission for %s. Reconnect and select that permission if you want to use it.", label)
+	}
 	tc := &integrations.ToolContext{Credentials: tokens, OAuth: in.OAuth}
 	profile, err := (&session{p: p, tc: tc}).call(ctx, "GET", p.ep.userinfo, nil, nil)
 	if err != nil {
@@ -145,10 +152,8 @@ func (p *provider) finish(ctx context.Context, in integrations.FinishInput) (int
 	if email == "" {
 		return integrations.FinishResult{}, errors.New("Google OAuth did not return an account email address.")
 	}
-	scopes := strings.Fields(oauthclient.Credentials(tokens).String("scope"))
-	scopes = strings.Fields(oauthclient.JoinScopes(scopes...))
 	var also []string
-	for _, id := range grantedAppIDs(scopes) {
+	for _, id := range grantedApps {
 		if id != in.App.ID {
 			also = append(also, id)
 		}

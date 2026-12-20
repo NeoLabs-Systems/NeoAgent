@@ -1,0 +1,88 @@
+/* Shared by every public page: fonts, palette, navigation, buttons, footer.
+   One palette per colour scheme; the page follows the visitor's system setting. */
+@font-face{font-family:"Geist";font-style:normal;font-weight:100 900;font-display:swap;src:url("../fonts/geist-variable-latin.woff") format("woff")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400;font-display:swap;src:url("../fonts/geist-mono-400-latin.woff") format("woff")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url("../fonts/geist-mono-500-latin.woff") format("woff")}
+
+:root{
+  color-scheme:dark;
+  --bg:#0b100d;--bg-rgb:11 16 13;--bg2:#0e1511;--card:#121a15;--card2:#1a2219;
+  --ink:#ecefe5;--ink-rgb:236 239 229;--ink2:#aeb7a6;--ink3:#868f7e;
+  --gold:#e1b052;--gold-rgb:225 176 82;--rust:#c9705f;--ok:#8fb08a;--idle:#4f5a50;
+  --line:rgb(var(--ink-rgb) / .09);--line2:rgb(var(--ink-rgb) / .16);
+  --glow-mid:#5a5a40;--glow-a:.28;--core-a:.8;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:light){
+  :root{
+    color-scheme:light;
+    --bg:#f4f1e8;--bg-rgb:244 241 232;--bg2:#ede9dc;--card:#fdfcf8;--card2:#f6f3ea;
+    --ink:#1c2117;--ink-rgb:28 33 23;--ink2:#49503f;--ink3:#62685a;
+    --gold:#b07d2b;--gold-rgb:176 125 43;--rust:#ae473c;--ok:#54794f;--idle:#c9c6b8;
+    --glow-mid:#cfc6a6;--glow-a:.55;--core-a:.85;
+  }
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink2);text-decoration:none;transition:color .3s}a:hover{color:var(--ink)}
+.mono{font-family:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-size:15px;font-weight:500;padding:14px 24px;min-height:48px;transition:transform .4s var(--ease),background .3s,box-shadow .4s}
+.btn-p{background:var(--ink);color:var(--bg)}.btn-p:hover{color:var(--bg);box-shadow:0 12px 40px -12px rgb(var(--gold-rgb) / .6)}
+.btn-s{border:1px solid var(--line2);color:var(--ink)}.btn-s:hover{background:rgb(var(--ink-rgb) / .06)}
+h2{font-size:clamp(38px,5vw,64px);font-weight:300;letter-spacing:-.045em;line-height:1.02;margin:0}
+h2 .dim{color:var(--ink3)}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+
+/* svg paint, so the marks follow the colour scheme */
+.p-ink{fill:var(--ink)}.s-ink{stroke:var(--ink)}.p-gold{fill:var(--gold)}.p-card{fill:var(--card)}.s-line{stroke:var(--line2)}
+.stop-a{stop-color:var(--bg);stop-opacity:var(--core-a)}.stop-b{stop-color:var(--glow-mid);stop-opacity:var(--glow-a)}.stop-c{stop-color:var(--glow-mid);stop-opacity:0}
+
+/* backdrop: faint dots */
+.grid-bg{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(rgb(var(--ink-rgb) / .07) 1px,transparent 1px);background-size:28px 28px;mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 20%,transparent 75%)}
+
+/* nav */
+nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.top.scrolled{background:rgb(var(--bg-rgb) / .74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+.brand .face{width:34px;height:34px}
+.links{display:flex;gap:32px;font-size:14px}
+.nav-r{display:flex;gap:8px;align-items:center;font-size:14px}
+.nav-r .btn{padding:9px 18px;font-size:14px;min-height:0}
+.links [aria-current]{color:var(--ink)}
+.menu-btn{display:none;place-items:center;width:44px;height:44px;margin-right:-12px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer}
+.menu-btn path{transition:transform .4s var(--ease);transform-origin:12px 12px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* pages besides the home page */
+.page{position:relative;min-height:70vh;padding:150px 0 120px}
+.page h1{font-size:clamp(44px,6.4vw,92px);font-weight:300;letter-spacing:-.055em;line-height:.98;margin:0}
+.page h1 .dim{color:var(--ink3)}
+.page .sub{font-size:17px;line-height:1.6;color:var(--ink2);max-width:520px;margin:24px 0 0}
+.page h2{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.035em}
+.rise{animation:rise 1.1s var(--ease) both;animation-delay:calc(var(--i,0) * 90ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+
+footer{border-top:1px solid var(--line);padding:56px 0 48px;font-size:13.5px;color:var(--ink3)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px}
+.fcols{display:flex;gap:56px;flex-wrap:wrap}
+.fcols nav{display:flex;flex-direction:column;gap:10px}
+.fcols nav span{color:var(--ink)}
+
+@media (max-width:900px){
+  .hide-m{display:none!important}
+  .wrap{padding-left:20px;padding-right:20px}
+  .menu-btn{display:grid}
+  .links{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;padding:8px 20px 20px;font-size:18px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .links a{padding:13px 0;border-bottom:1px solid var(--line)}.links a:last-child{border:0}
+  nav.top.open{background:var(--bg)}.top.open .links{display:flex}
+  .top.open .menu-btn path:first-child{transform:translateY(4px) rotate(45deg)}
+  .top.open .menu-btn path:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .page{padding:120px 0 80px}
+}
+@media (min-width:901px){.only-m{display:none}}
+@media (prefers-reduced-motion:reduce){*:not(#na-notice){animation:none!important;transition:none!important}}

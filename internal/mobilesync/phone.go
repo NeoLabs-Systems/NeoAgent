@@ -240,24 +240,40 @@ func parseDevice(o *jsv.Object) (device, error) {
 	return device{id, platform, name}, nil
 }
 
-// accountLabel keeps two phones with the same name apart in the account list.
+// accountLabel chooses an unused account label in this agent. The display
+// label also keys integration rows, so reusing a suffix would change which
+// device those rows belong to. Register locks the lookup and upsert in one
+// transaction and preserves the existing label when this device reconnects.
 func accountLabel(ctx context.Context, q querier, userID int64, agentID string, d device) (string, error) {
-	rows, err := q.QueryContext(ctx, `SELECT metadata_json FROM integration_connections
-    WHERE user_id=? AND agent_id=? AND provider_key=? AND account_email=?`, userID, agentID, ProviderKey, d.name)
+	rows, err := q.QueryContext(ctx, `SELECT DISTINCT account_email FROM integration_connections
+    WHERE user_id=? AND agent_id=? AND provider_key=? AND account_email IS NOT NULL`, userID, agentID, ProviderKey)
 	if err != nil {
 		return "", err
 	}
 	defer rows.Close()
+	used := map[string]bool{}
 	for rows.Next() {
-		var metadata sql.NullString
-		if err := rows.Scan(&metadata); err != nil {
+		var label string
+		if err := rows.Scan(&label); err != nil {
 			return "", err
 		}
-		if o := jsv.ParseObject(metadata.String); o == nil || o.Val("deviceId") != d.id {
-			return fmt.Sprintf("%s (%s)", d.name, d.id[len(d.id)-4:]), rows.Err()
+		used[label] = true
+	}
+	if err := rows.Err(); err != nil {
+		return "", err
+	}
+	if !used[d.name] {
+		return d.name, nil
+	}
+	suffix := fmt.Sprintf("%s (%s)", d.name, d.id[len(d.id)-4:])
+	if !used[suffix] {
+		return suffix, nil
+	}
+	for i := 2; ; i++ {
+		if candidate := fmt.Sprintf("%s #%d", suffix, i); !used[candidate] {
+			return candidate, nil
 		}
 	}
-	return d.name, rows.Err()
 }
 
 // Registration is what a phone is told after it starts sharing.
@@ -319,6 +335,9 @@ func (p *Phone) Register(ctx context.Context, userID int64, agentID string, devi
 		if err := deleteDeviceData(ctx, tx, userID, agentID, d.id, removed[row.appKey]...); err != nil {
 			return nil, err
 		}
+	}
+	if err := cancelUnsharedCommands(ctx, tx, Scope{UserID: userID, AgentID: agentID, DeviceID: d.id}, kinds); err != nil {
+		return nil, err
 	}
 	return &Registration{Connected: true, Kinds: kinds, AccountEmail: email}, tx.Commit()
 }
@@ -491,6 +510,9 @@ func (p *Phone) Sync(ctx context.Context, userID int64, agentID string, body *js
 		if _, err := tx.ExecContext(ctx, `UPDATE integration_connections SET metadata_json=? WHERE id=?`, jsv.Stringify(metadata), c.id); err != nil {
 			return nil, err
 		}
+	}
+	if err := cancelUnsharedCommands(ctx, tx, Scope{UserID: userID, AgentID: agentID, DeviceID: deviceID}, kinds); err != nil {
+		return nil, err
 	}
 	commands, err := p.pendingCommands(ctx, tx, userID, agentID, deviceID)
 	if err != nil {
@@ -708,18 +730,63 @@ func (p *Phone) Contacts(ctx context.Context, s Scope, query string, limit int) 
 	return out, nil
 }
 
-// Enqueue stores a change for the phone to make on its next sync.
+// commandKinds ties each supported phone write to the sharing permission
+// granted on that phone.
+var commandKinds = map[string]string{
+	"create_event": "calendar", "update_event": "calendar", "delete_event": "calendar",
+	"create_contact": "contacts",
+}
+
+// cancelUnsharedCommands stops the server from offering old commands after
+// sharing changes. Use failed to settle any caller already waiting, without
+// asserting whether a device that previously received the command applied it.
+func cancelUnsharedCommands(ctx context.Context, q querier, s Scope, kinds []string) error {
+	for action, kind := range commandKinds {
+		if slices.Contains(kinds, kind) {
+			continue
+		}
+		if _, err := q.ExecContext(ctx, `UPDATE device_sync_commands SET status='failed', error=?, completed_at=datetime('now')
+			WHERE user_id=? AND agent_id=? AND device_id=? AND action=? AND status='pending'`,
+			"Phone sharing for this change was turned off. The change will not be sent again.", s.UserID, s.AgentID, s.DeviceID, action); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Enqueue stores a change for the phone to make on its next sync. Check
+// sharing in the same transaction to avoid accepting work for a stale grant.
 func (p *Phone) Enqueue(ctx context.Context, s Scope, action string, payload any) (int64, error) {
+	kind, ok := commandKinds[action]
+	if !ok {
+		return 0, errors.New("Unsupported phone command.")
+	}
+	tx, err := p.DB.W.BeginTx(ctx, nil)
+	if err != nil {
+		return 0, err
+	}
+	defer tx.Rollback()
+	connections, err := deviceConnections(ctx, tx, s.UserID, s.AgentID, s.DeviceID)
+	if err != nil {
+		return 0, err
+	}
+	if !slices.ContainsFunc(connections, func(c connection) bool { return c.appKey == kind }) {
+		return 0, errors.New("This phone no longer shares the data needed for this change.")
+	}
 	sealed, err := p.seal(jsv.Stringify(payload))
 	if err != nil {
 		return 0, err
 	}
-	res, err := p.DB.W.ExecContext(ctx, `INSERT INTO device_sync_commands (user_id, agent_id, device_id, action, payload_json)
+	res, err := tx.ExecContext(ctx, `INSERT INTO device_sync_commands (user_id, agent_id, device_id, action, payload_json)
     VALUES (?, ?, ?, ?, ?)`, s.UserID, s.AgentID, s.DeviceID, action, sealed)
 	if err != nil {
 		return 0, err
 	}
-	return res.LastInsertId()
+	id, err := res.LastInsertId()
+	if err != nil {
+		return 0, err
+	}
+	return id, tx.Commit()
 }
 
 // CommandResult is how a phone answered a change: ok with its result, or a

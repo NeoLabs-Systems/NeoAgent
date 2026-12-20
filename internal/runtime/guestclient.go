@@ -49,14 +49,19 @@ type GuestClient struct {
 	HTTP       *http.Client
 }
 
+// guestTransport is shared by every client: one is made for each request to a
+// computer, and a transport of its own would keep that request's connection
+// open for as long as the computer runs. The agent is on loopback; never
+// follow a proxy setting there.
+var guestTransport = &http.Transport{Proxy: nil, MaxIdleConnsPerHost: 4, IdleConnTimeout: 90 * time.Second}
+
 // NewGuestClient creates a client for the agent at baseURL.
 func NewGuestClient(baseURL, token string, onActivity func()) *GuestClient {
 	return &GuestClient{
 		BaseURL:    strings.TrimRight(baseURL, "/"),
 		Token:      strings.TrimSpace(token),
 		OnActivity: onActivity,
-		// The agent is on loopback; never follow a proxy setting there.
-		HTTP: &http.Client{Transport: &http.Transport{Proxy: nil, MaxIdleConnsPerHost: 4}},
+		HTTP:       &http.Client{Transport: guestTransport},
 	}
 }
 
