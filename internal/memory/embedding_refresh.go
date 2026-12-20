@@ -142,14 +142,18 @@ func (r *refresher) refresh(ctx context.Context, limit int) (embedded int, provi
 		if dims == 0 {
 			dims = len(result.Vector)
 		}
-		if _, err := r.m.db.W.ExecContext(ctx,
-			`UPDATE memories
-       SET embedding = ?, embedding_provider = ?, embedding_model = ?, embedding_dimensions = ?,
-           embedded_at = datetime('now')
-       WHERE id = ?`, serialized, result.Provider, result.Model, dims, row.id); err != nil {
-			return embedded, false, err
-		}
-		if err := replaceEmbeddingIndex(ctx, r.m.db.W, row.id, row.userID, row.agentID, result.Vector); err != nil {
+		err = atomically(ctx, r.m.db.W, func(q queryer) error {
+			if _, err := q.ExecContext(ctx,
+				`UPDATE memories
+                    SET embedding = ?, embedding_provider = ?, embedding_model = ?, embedding_dimensions = ?,
+                        embedded_at = datetime('now')
+                    WHERE id = ?`, serialized, result.Provider, result.Model, dims, row.id); err != nil {
+				return err
+			}
+			return replaceEmbeddingIndex(ctx, q, row.id, row.userID, row.agentID, result.Vector)
+		})
+		if err != nil {
+			r.mark(row.id, false)
 			return embedded, false, err
 		}
 		embedded++

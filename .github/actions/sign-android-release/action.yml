@@ -1,0 +1,44 @@
+name: Sign Android release
+description: Replace the repository's public signature on finished APKs with the private release key.
+
+# The keystore in the repository is public, so its signature proves nothing
+# about where an APK came from. Installed apps were signed with it, though, and
+# Android only accepts an update from the same key or one the old key vouches
+# for. Every APK therefore carries that proof of rotation: Android 9 and newer
+# trust only the private key afterwards, Android 8 and older ignore rotation
+# and keep checking the old signature.
+
+inputs:
+  apks:
+    description: Newline-separated APK paths, relative to the workspace; signed in place
+    required: true
+  keystore_base64:
+    description: Private release keystore (PKCS 12), base64
+    required: true
+  keystore_password:
+    description: Password of the private release keystore
+    required: true
+  certificate_sha256:
+    description: SHA-256 of the private key's certificate, lowercase hex
+    required: true
+  legacy_keystore:
+    description: Public keystore earlier releases were signed with
+    required: true
+  legacy_password:
+    description: Password of the public keystore
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Sign and verify APKs
+      working-directory: ${{ github.workspace }}
+      shell: bash
+      env:
+        APKS: ${{ inputs.apks }}
+        KEYSTORE_BASE64: ${{ inputs.keystore_base64 }}
+        KEYSTORE_PASSWORD: ${{ inputs.keystore_password }}
+        CERTIFICATE_SHA256: ${{ inputs.certificate_sha256 }}
+        LEGACY_KEYSTORE: ${{ inputs.legacy_keystore }}
+        LEGACY_PASSWORD: ${{ inputs.legacy_password }}
+      run: bash "$GITHUB_ACTION_PATH/sign.sh"

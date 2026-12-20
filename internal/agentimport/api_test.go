@@ -4,15 +4,18 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/http/cookiejar"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
@@ -129,5 +132,100 @@ func TestRunImportSummary(t *testing.T) {
 	}
 	if out.AttentionTotal < len(out.Attention) {
 		t.Errorf("attention counts %d/%d", len(out.Attention), out.AttentionTotal)
+	}
+}
+
+// storeBackedImportHost uses production settings persistence, with the
+// remaining import operations and task creation handled by the fake host.
+type storeBackedImportHost struct {
+	*fakeHost
+	settings *settings.Store
+}
+
+func (h storeBackedImportHost) ApplySetting(ctx context.Context, userID int64, agentID, key, value string) error {
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return err
+	}
+	return h.settings.Update(ctx, userID, agentID, settings.Patch{key: raw}, "import")
+}
+
+func (h storeBackedImportHost) UserTimeZone(ctx context.Context, userID int64) (string, error) {
+	raw, err := h.settings.ReadValue(ctx, userID, "", "timezone")
+	if err != nil {
+		return "", err
+	}
+	var zone string
+	err = json.Unmarshal(raw, &zone)
+	return zone, err
+}
+
+func TestRunImportScopesTimezoneToAutomations(t *testing.T) {
+	const sourceZone = "Europe/Berlin"
+	for _, tt := range []struct {
+		name      string
+		parts     []string
+		withTask  bool
+		existing  string
+		wantZone  string
+		wantTasks int
+	}{
+		{name: "automations deselected", parts: []string{"memories"}, withTask: true},
+		{name: "empty selection", parts: []string{}, withTask: true},
+		{name: "automations selected", parts: []string{"tasks"}, withTask: true, wantZone: sourceZone, wantTasks: 1},
+		{name: "all parts", parts: Parts, withTask: true, wantZone: sourceZone, wantTasks: 1},
+		{name: "existing timezone retained", parts: []string{"tasks"}, withTask: true, existing: "Asia/Tokyo", wantZone: "Asia/Tokyo", wantTasks: 1},
+		{name: "profile timezone without tasks selected", parts: []string{"tasks"}, wantZone: sourceZone},
+		{name: "profile timezone without tasks deselected", parts: []string{"memories"}},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := context.Background()
+			r := newRig(t, applyScenario{}, false)
+			home := filepath.Join(r.dir, ".openclaw")
+			if err := os.MkdirAll(filepath.Join(home, "workspace"), 0o700); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(filepath.Join(home, "openclaw.json"), []byte("{}"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if tt.withTask {
+				cronDir := filepath.Join(home, "cron")
+				if err := os.Mkdir(cronDir, 0o700); err != nil {
+					t.Fatal(err)
+				}
+				const job = `[{"name":"Fixture reminder","enabled":false,"payload":{"kind":"agentTurn","message":"Fixture only"},"schedule":{"kind":"cron","expr":"0 9 * * *","tz":"Europe/Berlin"}}]`
+				if err := os.WriteFile(filepath.Join(cronDir, "jobs.json"), []byte(job), 0o600); err != nil {
+					t.Fatal(err)
+				}
+			} else if err := os.WriteFile(filepath.Join(home, "workspace", "USER.md"), []byte("- Time zone: "+sourceZone+"\n"), 0o600); err != nil {
+				t.Fatal(err)
+			}
+			if tt.existing != "" {
+				if err := r.host.ApplySetting(ctx, 1, "", "timezone", tt.existing); err != nil {
+					t.Fatal(err)
+				}
+			}
+			store := settings.New(settings.Config{DB: r.env.DB, Log: slog.New(slog.NewTextHandler(io.Discard, nil))}).Store
+			r.env.Host = storeBackedImportHost{fakeHost: r.host, settings: store}
+			api := New(Config{Env: r.env, Scanner: Scanner{HomeDir: r.dir, Now: fixedNow}, Now: fixedNow})
+			if _, err := api.RunImport(ctx, 1, []string{home}, tt.parts, false); err != nil {
+				t.Fatal(err)
+			}
+			// The fake host persists to a temporary database but never starts a scheduler.
+			var gotZone string
+			if err := r.env.DB.W.QueryRowContext(ctx, `SELECT COALESCE((SELECT value FROM user_settings WHERE user_id = 1 AND key = 'timezone'), '')`).Scan(&gotZone); err != nil {
+				t.Fatal(err)
+			}
+			if gotZone != tt.wantZone {
+				t.Errorf("stored timezone = %q; want %q", gotZone, tt.wantZone)
+			}
+			var gotTasks int
+			if err := r.env.DB.W.QueryRowContext(ctx, `SELECT COUNT(*) FROM scheduled_tasks WHERE user_id = 1`).Scan(&gotTasks); err != nil {
+				t.Fatal(err)
+			}
+			if gotTasks != tt.wantTasks {
+				t.Errorf("stored tasks = %d; want %d", gotTasks, tt.wantTasks)
+			}
+		})
 	}
 }

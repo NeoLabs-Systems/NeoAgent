@@ -9,6 +9,7 @@ import android.os.BatteryManager
 import android.os.Build
 import android.provider.Settings
 import android.provider.OpenableColumns
+import android.util.Log
 import android.view.KeyEvent
 import androidx.activity.result.ActivityResultLauncher
 import androidx.core.content.FileProvider
@@ -660,7 +661,7 @@ class MainActivity : FlutterFragmentActivity() {
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) {
             return
         }
-        if (intent.action == HomeWidgets.ACTION_START_CALL) {
+        if (HomeWidgets.isStartCall(this, intent)) {
             pendingLaunchPayload = mapOf("action" to "start_call")
             emitPendingAppLaunchIntent()
             return
@@ -722,17 +723,22 @@ class MainActivity : FlutterFragmentActivity() {
         var name: String? = null
         var sizeBytes: Long? = null
         val type = contentResolver.getType(uri)?.trim().orEmpty()
-        contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-            val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-            val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
-            if (cursor.moveToFirst()) {
-                if (nameIndex >= 0) {
-                    name = cursor.getString(nameIndex)?.trim()
-                }
-                if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) {
-                    sizeBytes = cursor.getLong(sizeIndex)
+        try {
+            contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+                val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
+                if (cursor.moveToFirst()) {
+                    if (nameIndex >= 0) {
+                        name = cursor.getString(nameIndex)?.trim()
+                    }
+                    if (sizeIndex >= 0 && !cursor.isNull(sizeIndex)) {
+                        sizeBytes = cursor.getLong(sizeIndex)
+                    }
                 }
             }
+        } catch (error: Exception) {
+            // The sender may not have granted access, or its grant has ended.
+            Log.w("MainActivity", "Could not read a shared file's details", error)
         }
         val fallbackName = uri.lastPathSegment?.substringAfterLast('/')?.trim().orEmpty()
         val resolvedName = (name ?: fallbackName).ifBlank { "Attachment" }
