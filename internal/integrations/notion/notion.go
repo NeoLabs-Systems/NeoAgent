@@ -95,12 +95,16 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 		}
 		return v, nil
 	}
-	pageSize := func(fallback float64) any {
+	pagination := func(fallback float64) map[string]any {
 		n, ok := integrations.JSNumber(args["page_size"])
 		if !ok || n == 0 {
 			n = fallback
 		}
-		return max(1, min(100, n))
+		params := map[string]any{"page_size": max(1, min(100, n))}
+		if cursor, ok := args["start_cursor"].(string); ok && strings.TrimSpace(cursor) != "" {
+			params["start_cursor"] = cursor
+		}
+		return params
 	}
 	method, path := "GET", ""
 	var query map[string]any
@@ -109,7 +113,7 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 	case "notion_search":
 		method = "POST"
 		path = "/v1/search"
-		m := map[string]any{"page_size": pageSize(10)}
+		m := pagination(10)
 		if v := strings.TrimSpace(integrations.Str(args["query"])); v != "" {
 			m["query"] = v
 		}
@@ -153,7 +157,7 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 		}
 		path = "/v1/databases/" + url.PathEscape(id) + "/query"
 		method = "POST"
-		m := map[string]any{"page_size": pageSize(10)}
+		m := pagination(10)
 		if integrations.Truthy(args["filter"]) {
 			m["filter"] = args["filter"]
 		}
@@ -170,7 +174,7 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 		switch name {
 		case "notion_get_block_children":
 			path += "/children"
-			query = map[string]any{"page_size": pageSize(25)}
+			query = pagination(25)
 		case "notion_append_block_children":
 			path += "/children"
 			method = "PATCH"
