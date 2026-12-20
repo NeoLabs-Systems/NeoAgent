@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -142,6 +143,34 @@ func TestMatchesNodeTimelineService(t *testing.T) {
 			if got != q.Out {
 				t.Errorf("%s\n got  %q\n want %q", q.Name, got, q.Out)
 			}
+		}
+	}
+}
+
+func TestPromptUsesNonASCIITermsInsteadOfUnrelatedLatestRun(t *testing.T) {
+	ctx := context.Background()
+	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "timeline.db"), dbx.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = db.Close() })
+	if err := schema.Ensure(ctx, db.W); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1,'user','x')`); err != nil {
+		t.Fatal(err)
+	}
+	s := &Service{DB: db}
+	then := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
+	for i, title := range []string{"Grüße an alle", "Заметки", "Unrelated recent call"} {
+		if _, err := s.RecordRunLifecycle(ctx, RunLifecycle{UserID: 1, Title: title, EventKind: "completed", OccurredAt: then.Add(time.Duration(i) * time.Minute)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct{ query, title string }{{"GRU\u0308ẞE", "Grüße an alle"}, {"ЗАМЕТКИ", "Заметки"}} {
+		got, err := s.BuildPromptContext(ctx, 1, PromptOptions{Query: tc.query, Limit: 1})
+		if err != nil || !strings.Contains(got, tc.title) || strings.Contains(got, "Unrelated recent call") {
+			t.Fatalf("%q: got %q, err %v", tc.query, got, err)
 		}
 	}
 }

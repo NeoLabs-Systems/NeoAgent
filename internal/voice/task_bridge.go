@@ -478,8 +478,12 @@ func (b *taskBridge) CancelFromScreen(runID string) map[string]any {
 	_, known := b.runs[runID]
 	b.mu.Unlock()
 	target := runID
-	if runID == "" || !known {
+	if runID == "" {
 		target = b.ActiveRunID()
+	} else if !known {
+		// The requested task may have finished while the call screen was stale.
+		// Do not stop a different task in its place.
+		return map[string]any{"cancelled": false}
 	}
 	if target == "" {
 		return map[string]any{"cancelled": false}

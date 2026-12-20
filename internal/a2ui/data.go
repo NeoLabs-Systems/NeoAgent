@@ -44,30 +44,64 @@ func Lookup(model any, pointer string) (any, bool) {
 	return cur, true
 }
 
-// Assign writes a value at a JSON Pointer, creating objects on the way, and
-// returns the model (a new one when the model was nil).
+// Assign writes a value at a JSON Pointer, creating missing objects but
+// preserving existing arrays. Out-of-range array indices leave the model alone.
 func Assign(model map[string]any, pointer string, value any) map[string]any {
+	result, _ := assign(model, pointer, value)
+	return result
+}
+
+func assign(model map[string]any, pointer string, value any) (map[string]any, bool) {
 	if model == nil {
 		model = map[string]any{}
 	}
 	toks := pointerTokens(pointer)
 	if len(toks) == 0 {
 		if m, ok := value.(map[string]any); ok {
-			return m
+			return m, true
 		}
-		return model
+		return model, false
 	}
-	cur := model
-	for _, tok := range toks[:len(toks)-1] {
-		next, ok := cur[tok].(map[string]any)
-		if !ok {
-			next = map[string]any{}
-			cur[tok] = next
+	return model, assignAt(model, toks, value)
+}
+
+func assignAt(cur any, toks []string, value any) bool {
+	key := toks[0]
+	var child any
+	var set func(any)
+	switch node := cur.(type) {
+	case map[string]any:
+		if node == nil {
+			return false
 		}
-		cur = next
+		child, set = node[key], func(v any) { node[key] = v }
+	case []any:
+		index, err := strconv.Atoi(key)
+		if err != nil || index < 0 || index >= len(node) {
+			return false
+		}
+		child, set = node[index], func(v any) { node[index] = v }
+	default:
+		return false
 	}
-	cur[toks[len(toks)-1]] = value
-	return model
+	if len(toks) == 1 {
+		set(value)
+		return true
+	}
+	switch next := child.(type) {
+	case []any:
+		return assignAt(next, toks[1:], value)
+	case map[string]any:
+		if next != nil {
+			return assignAt(next, toks[1:], value)
+		}
+	}
+	next := map[string]any{}
+	if !assignAt(next, toks[1:], value) {
+		return false
+	}
+	set(next)
+	return true
 }
 
 // cloneModel deep-copies a JSON data model.

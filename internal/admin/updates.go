@@ -242,6 +242,16 @@ func (u *updater) start() (any, error) {
 	if target != "" {
 		versionAfter = target
 	}
+	// The server PID is a temporary liveness marker until the detached
+	// runner starts. Do not publish it until every local prerequisite is ready.
+	if err := os.MkdirAll(u.deps.LogDir, 0o700); err != nil {
+		return nil, err
+	}
+	out, err := os.OpenFile(filepath.Join(u.deps.LogDir, "update.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	if err != nil {
+		return nil, err
+	}
+	defer out.Close()
 	file := u.statusFile()
 	if _, err := updatestatus.Write(file, map[string]any{
 		"state": "running", "progress": 1, "phase": "starting", "message": "Starting the update",
@@ -251,14 +261,6 @@ func (u *updater) start() (any, error) {
 	}); err != nil {
 		return nil, err
 	}
-	if err := os.MkdirAll(u.deps.LogDir, 0o700); err != nil {
-		return nil, err
-	}
-	out, err := os.OpenFile(filepath.Join(u.deps.LogDir, "update.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
-	if err != nil {
-		return nil, err
-	}
-	defer out.Close()
 	cmd := runnerCommand(u.deps.Exe)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = nil, out, out
 	detach(cmd)

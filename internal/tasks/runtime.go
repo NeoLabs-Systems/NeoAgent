@@ -305,8 +305,12 @@ func (r *Runtime) runOneTimeTask(ctx context.Context, task taskRow) {
 	if skipped, _, _ := resultFields(result); skipped && asObject(result).Val("reason") != "check_in_expired" {
 		return
 	}
-	if err := r.repo.delete(ctx, task.ID, task.UserID); err != nil {
+	deleted, err := r.repo.deleteFired(ctx, task)
+	if err != nil {
 		r.log.Error("one-time task could not be removed", "task", task.ID, "error", err)
+		return
+	}
+	if !deleted {
 		return
 	}
 	r.emit(task.UserID, "tasks:task_deleted", jsv.NewObject().Set("taskId", float64(task.ID)))

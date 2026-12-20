@@ -156,9 +156,15 @@ func (a *taskMessagingAdapter) defaultTargets(ctx context.Context, userID int64,
 }
 
 func (a *taskMessagingAdapter) recentChatTargets(ctx context.Context, userID int64, agentID, platform string) ([]tasks.AccessTarget, error) {
-	rows, err := a.db.R.QueryContext(ctx, `SELECT platform, platform_chat_id, metadata FROM messages
-		WHERE user_id = ? AND agent_id = ? AND platform IS NOT NULL AND platform_chat_id IS NOT NULL AND (? = '' OR platform = ?)
-		ORDER BY id DESC LIMIT 80`, userID, agentID, platform, platform)
+	rows, err := a.db.R.QueryContext(ctx, `SELECT m.platform, m.platform_chat_id, m.metadata
+		FROM (
+			SELECT MAX(id) AS last_id FROM messages
+			WHERE user_id = ? AND agent_id = ? AND platform IS NOT NULL
+				AND platform_chat_id IS NOT NULL AND trim(platform_chat_id) != '' AND (? = '' OR platform = ?)
+			GROUP BY platform, platform_chat_id
+			ORDER BY last_id DESC LIMIT ?
+		) AS recent JOIN messages AS m ON m.id = recent.last_id
+		ORDER BY recent.last_id DESC`, userID, agentID, platform, platform, maxDeliveryTargets)
 	if err != nil {
 		return nil, err
 	}

@@ -13,12 +13,17 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/release"
 )
 
+// releaseClient asks GitHub for NeoAgent's releases.
+func releaseClient() *nlrelease.Client {
+	return &nlrelease.Client{UserAgent: "NeoAgent " + buildinfo.Version}
+}
+
 // adminUpdates lets the admin UI check for and start updates: the newest
 // release that carries a signed runtime manifest is what `neoagent update`
 // would install.
 func adminUpdates(cfg config.Config) *admin.UpdateDeps {
 	exe, _ := os.Executable()
-	client := &nlrelease.Client{UserAgent: "NeoAgent " + buildinfo.Version}
+	client := releaseClient()
 	return &admin.UpdateDeps{
 		DataDir: cfg.Paths.DataDir,
 		LogDir:  cfg.Paths.LogDir,

@@ -80,13 +80,13 @@ func (e *Engine) agentName(ctx context.Context, userID int64, agentID string) st
 
 type taskChanges struct {
 	mu      sync.Mutex
-	waiters map[string][]chan struct{}
+	waiters map[string]map[chan struct{}]struct{}
 }
 
 func (c *taskChanges) notify(id string) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	for _, ch := range c.waiters[id] {
+	for ch := range c.waiters[id] {
 		close(ch)
 	}
 	delete(c.waiters, id)
@@ -99,15 +99,24 @@ func (c *taskChanges) wait(ctx context.Context, id string, d time.Duration) {
 	ch := make(chan struct{})
 	c.mu.Lock()
 	if c.waiters == nil {
-		c.waiters = map[string][]chan struct{}{}
+		c.waiters = make(map[string]map[chan struct{}]struct{})
 	}
-	c.waiters[id] = append(c.waiters[id], ch)
+	if c.waiters[id] == nil {
+		c.waiters[id] = make(map[chan struct{}]struct{})
+	}
+	c.waiters[id][ch] = struct{}{}
 	c.mu.Unlock()
 	select {
 	case <-ch:
 	case <-time.After(d):
 	case <-ctx.Done():
 	}
+	c.mu.Lock()
+	delete(c.waiters[id], ch)
+	if len(c.waiters[id]) == 0 {
+		delete(c.waiters, id)
+	}
+	c.mu.Unlock()
 }
 
 var agentTaskChanges taskChanges
@@ -670,7 +679,13 @@ func (e *Engine) AgentTaskAction(ctx context.Context, userID int64, agentID, run
 			seconds, _ := args["wait_seconds"].(float64)
 			agentTaskChanges.wait(ctx, t.ID, min(time.Duration(max(seconds, 0)*float64(time.Second)), maxTaskWait))
 		}
-		fresh := store.byID(ctx, t.ID)
+		if ctx.Err() != nil {
+			return map[string]any{"error": "Task status check canceled."}
+		}
+		fresh := store.get(ctx, userID, t.ID)
+		if fresh == nil || (fresh.ParentAgentID != agentID && fresh.TargetAgentID != agentID) {
+			return map[string]any{"error": "Task status is no longer available."}
+		}
 		// Reading the outcome here is hearing it; no update needs to follow.
 		if fresh.ParentAgentID == agentID && fresh.ParentRunID == runID && fresh.ReportPending {
 			store.claimReport(ctx, fresh.ID)

@@ -6,12 +6,14 @@ import (
 	_ "embed"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -433,5 +435,31 @@ func TestLoadFromDB(t *testing.T) {
 	}
 	if bytes.Contains([]byte(toJSON(e.mgr.Status(1, ""))), []byte("Off")) {
 		t.Fatal("disabled server started")
+	}
+}
+
+// Changes to one server's config that overlap must all be kept.
+func TestOverlappingConfigChangesAreAllKept(t *testing.T) {
+	e := newEnv(t, nil)
+	ctx := context.Background()
+	id, err := e.store.Insert(ctx, 1, "", "S", "http://x.example/", map[string]any{}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	const changes = 40
+	var wg sync.WaitGroup
+	for i := range changes {
+		wg.Go(func() {
+			if err := e.store.mutateConfig(ctx, id, func(c map[string]any) bool {
+				c[fmt.Sprint("k", i)] = true
+				return true
+			}); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	wg.Wait()
+	if cfg, err := e.store.ServerConfig(ctx, id); err != nil || len(cfg) != changes {
+		t.Fatalf("kept %d of %d changes: %v", len(cfg), changes, err)
 	}
 }
