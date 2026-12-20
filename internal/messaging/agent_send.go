@@ -100,15 +100,8 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 		if err != nil {
 			return nil, &SendError{Msg: err.Error(), Ambiguous: i > 0}
 		}
-		if !res.Success {
-			reason := res.Error
-			if reason == "" {
-				reason = res.Reason
-			}
-			if reason == "" {
-				reason = "platform rejected the message"
-			}
-			return nil, &SendError{Msg: fmt.Sprintf("Platform %s delivery failed: %s", s.Platform, reason), Ambiguous: i > 0}
+		if refusal := res.rejection(); refusal != nil {
+			return nil, &SendError{Msg: fmt.Sprintf("Platform %s delivery failed: %s", s.Platform, refusal), Ambiguous: i > 0}
 		}
 		if first == nil {
 			r := res

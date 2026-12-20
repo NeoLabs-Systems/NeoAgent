@@ -122,6 +122,7 @@ type client struct {
 
 	mu            sync.Mutex
 	voiceSessions map[string]struct{}
+	gone          bool // the socket has disconnected
 }
 
 func sessionUserID(sock *realtime.Socket) (int64, bool) {
@@ -282,24 +283,33 @@ func (c *client) disconnected(reason string) {
 		ids = append(ids, id)
 	}
 	c.voiceSessions = map[string]struct{}{}
+	c.gone = true
 	c.mu.Unlock()
 	for _, id := range ids {
-		go func() {
-			if err := s.cfg.Services.Voice.DetachSession(context.Background(), id, "socket_disconnected", c.userID); err != nil {
-				s.log.Error("[WS] Failed to detach voice session after socket disconnect", "sessionId", id, "error", err)
-			}
-		}()
+		go c.detachVoiceSession(id)
 	}
 	s.log.Info("[WS] User disconnected", "userId", c.userID, "socketId", c.sock.ID(), "reason", reason)
 }
 
+func (c *client) detachVoiceSession(id string) {
+	if err := c.srv.cfg.Services.Voice.DetachSession(context.Background(), id, "socket_disconnected", c.userID); err != nil {
+		c.srv.log.Error("[WS] Failed to detach voice session after socket disconnect", "sessionId", id, "error", err)
+	}
+}
+
+// trackVoiceSession remembers an open session for the disconnect to detach. A
+// session that finished opening after the socket was gone is detached at once.
 func (c *client) trackVoiceSession(id string, open bool) {
 	c.mu.Lock()
-	defer c.mu.Unlock()
-	if open {
+	gone := c.gone
+	if open && !gone {
 		c.voiceSessions[id] = struct{}{}
 	} else {
 		delete(c.voiceSessions, id)
+	}
+	c.mu.Unlock()
+	if open && gone {
+		c.detachVoiceSession(id)
 	}
 }
 

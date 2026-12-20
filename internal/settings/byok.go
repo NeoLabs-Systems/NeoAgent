@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"sync"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 
@@ -18,6 +19,11 @@ import (
 // under ai_provider_api_keys, the non-secret side (address, label) in
 // ai_provider_configs. Callers pass the signed-in account's id, never one from
 // the request.
+
+// credentialWrites keeps one save at a time: all of an agent's keys share one
+// row, as do its provider configs, and a save rewrites the whole row. The
+// server has more than one Store.
+var credentialWrites sync.Mutex
 
 func (s *Store) upsertAgentSetting(ctx context.Context, userID int64, agentID, key, value string) error {
 	_, err := s.DB.W.ExecContext(ctx, `INSERT INTO agent_settings (user_id, agent_id, key, value) VALUES (?, ?, ?, ?)
@@ -60,6 +66,8 @@ func (s *Store) providerConfigs(ctx context.Context, userID int64, agentID strin
 // SetProviderSecret stores a user's own API key for a provider, encrypted, or
 // removes it when apiKey is empty.
 func (s *Store) SetProviderSecret(ctx context.Context, userID int64, agentID, providerID, apiKey string) error {
+	credentialWrites.Lock()
+	defer credentialWrites.Unlock()
 	stored, err := s.agentSettingValue(ctx, userID, agentID, "ai_provider_api_keys")
 	if err != nil {
 		return err
@@ -97,6 +105,8 @@ func (s *Store) openSecrets(stored sql.NullString) map[string]any {
 // SetProviderConfig updates the non-secret side of a provider's credential: a
 // nil field is left alone. An empty address falls back to the provider's own.
 func (s *Store) SetProviderConfig(ctx context.Context, userID int64, agentID string, def providerDef, baseURL, label *string) error {
+	credentialWrites.Lock()
+	defer credentialWrites.Unlock()
 	configs, err := s.providerConfigs(ctx, userID, agentID)
 	if err != nil {
 		return err
@@ -118,6 +128,8 @@ func (s *Store) SetEndpointOptions(ctx context.Context, userID int64, agentID st
 	if !def.customEndpoint() || (mode == nil && contextWindow == nil) {
 		return nil
 	}
+	credentialWrites.Lock()
+	defer credentialWrites.Unlock()
 	configs, err := s.providerConfigs(ctx, userID, agentID)
 	if err != nil {
 		return err

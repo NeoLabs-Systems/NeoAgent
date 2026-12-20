@@ -202,6 +202,8 @@ func ClassifyVoiceNote(vad *SpeechActivity, source string, durationSec float64, 
 	switch {
 	case livevoice.TrimJS(caption) != "":
 		return IntentAudioContext
+	case durationSec > dictationMaxSeconds:
+		return IntentAudioContext
 	case vad == nil:
 		if isVoiceNote {
 			return IntentDictation
@@ -211,8 +213,7 @@ func ClassifyVoiceNote(vad *SpeechActivity, source string, durationSec float64, 
 		return IntentAudioContext
 	case !isVoiceNote:
 		return IntentAudioContext
-	case durationSec > dictationMaxSeconds:
-		return IntentAudioContext
+
 	}
 	return IntentDictation
 }

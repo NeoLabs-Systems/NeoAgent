@@ -198,7 +198,18 @@ func TestScanMatchesNode(t *testing.T) {
 	sameAsNode(t, "openclaw contents", bundleContents(oc, providers(v)), v.Contents.OpenClaw, root)
 	sameAsNode(t, "hermes contents", bundleContents(hm, providers(v)), v.Contents.Hermes, root)
 
-	sameAsNode(t, "openclaw selection", nodeShape(selectParts(oc, []string{"memories", "skills"})), v.Selected.OpenClaw, root)
+	// The legacy importer retained a source timezone with Automations off.
+	// Keep the original vector and account for that single intentional difference.
+	var wantOpenClawSelection map[string]json.RawMessage
+	if err := json.Unmarshal(v.Selected.OpenClaw, &wantOpenClawSelection); err != nil {
+		t.Fatal(err)
+	}
+	wantOpenClawSelection["timezone"] = json.RawMessage("null")
+	want, err := json.Marshal(wantOpenClawSelection)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sameAsNode(t, "openclaw selection", nodeShape(selectParts(oc, []string{"memories", "skills"})), want, root)
 	sameAsNode(t, "hermes selection", nodeShape(selectParts(hm, []string{"keys", "tasks"})), v.Selected.Hermes, root)
 }
 
