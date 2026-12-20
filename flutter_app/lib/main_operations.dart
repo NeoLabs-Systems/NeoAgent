@@ -1755,7 +1755,7 @@ class _MemoryRow extends StatelessWidget {
                           if (onDelete != null)
                             IconButton(
                               onPressed: onDelete,
-                              tooltip: appStrings.deleteMemory,
+                              tooltip: appStrings.delete,
                               icon: Icon(Icons.delete_outline, size: 18),
                             ),
                         ],

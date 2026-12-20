@@ -38,7 +38,7 @@ void main() {
     await tester.ensureVisible(memory);
     final checkbox = find.byType(Checkbox);
     expect(tester.widget<Checkbox>(checkbox).semanticLabel, memoryText);
-    expect(find.byTooltip('Delete memory'), findsOneWidget);
+    expect(find.byTooltip('Delete'), findsOneWidget);
     final row = tester.widget<InkWell>(
       find.ancestor(of: memory, matching: find.byType(InkWell)),
     );
