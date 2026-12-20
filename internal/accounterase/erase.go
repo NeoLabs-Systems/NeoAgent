@@ -80,9 +80,16 @@ func (d *Data) Exporter(ctx context.Context) (*account.Exporter, error) {
 	for _, t := range tables {
 		sections = append(sections, account.Section{Key: t, Value: rows(`SELECT * FROM ` + quote(t) + ` WHERE user_id = ?`)})
 	}
-	// Messages are keyed by conversation, not by user.
-	sections = append(sections, account.Section{Key: "conversation_messages", Value: rows(
-		`SELECT m.* FROM conversation_messages m JOIN conversations c ON m.conversation_id = c.id WHERE c.user_id = ?`)})
+	// These child tables have no user_id; scope their rows through the
+	// owning conversation or room just as we do when displaying the chat.
+	sections = append(sections,
+		account.Section{Key: "conversation_messages", Value: rows(
+			`SELECT m.* FROM conversation_messages m JOIN conversations c ON m.conversation_id = c.id WHERE c.user_id = ?`)},
+		account.Section{Key: "room_members", Value: rows(
+			`SELECT m.* FROM room_members m JOIN rooms r ON r.id = m.room_id WHERE r.user_id = ? ORDER BY m.room_id, m.position`)},
+		account.Section{Key: "room_messages", Value: rows(
+			`SELECT m.* FROM room_messages m JOIN rooms r ON r.id = m.room_id WHERE r.user_id = ? ORDER BY m.room_id, m.id`)},
+	)
 	return &account.Exporter{
 		Format: account.JSON,
 		Filename: func(a account.Account, _ time.Time) string {

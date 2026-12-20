@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:http/http.dart' as http;
 import 'package:neolabs_flutter/neolabs_flutter.dart'
     show
         NeoAccountApi,
@@ -17,12 +18,16 @@ import 'network/app_http_client_factory.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
 class BackendClient {
-  BackendClient({AppHttpClient? httpClient})
-    : _httpClient = httpClient ?? createAppHttpClient();
+  BackendClient({
+    AppHttpClient? httpClient,
+    http.Client Function()? createProbeClient,
+  }) : _httpClient = httpClient ?? createAppHttpClient(),
+       _createProbeClient = createProbeClient ?? http.Client.new;
 
   static const Duration _requestTimeout = Duration(seconds: 120);
 
   final AppHttpClient _httpClient;
+  final http.Client Function() _createProbeClient;
   NeoAuthClient get _auth => NeoAuthClient(postMap);
 
   /// Called when a signed-in request comes back 401 outside `/api/auth/*`,
@@ -106,11 +111,34 @@ class BackendClient {
   /// login wall (401) or any other JSON API is rejected with
   /// [BackendException.notNeoAgentServer].
   Future<Map<String, dynamic>> probeServer(String baseUrl) async {
-    final response = await _request(
-      'GET',
-      _resolveUri(baseUrl, '/api/auth/status'),
-      allowUnauthorized: true,
-    );
+    final uri = _resolveUri(baseUrl, '/api/auth/status');
+    if ((uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      throw _notNeoAgentServer();
+    }
+    // Setup is independent of the account transport, also when a check fails.
+    final client = _createProbeClient();
+    late final HttpResponseData response;
+    try {
+      response = await _awaitResponse(
+        'GET',
+        uri,
+        client
+            .get(uri)
+            .then(
+              (r) => HttpResponseData(
+                statusCode: r.statusCode,
+                body: r.body,
+                bodyBytes: r.bodyBytes,
+                headers: r.headers,
+              ),
+            ),
+        allowUnauthorized: true,
+      );
+    } finally {
+      client.close();
+    }
     if (response.statusCode >= 500) {
       _throwIfError(response);
     }
@@ -2997,6 +3025,20 @@ class BackendClient {
       default:
         throw BackendException(appStrings.unsupportedMethodArg1(method));
     }
+    return _awaitResponse(
+      method,
+      uri,
+      request,
+      allowUnauthorized: allowUnauthorized,
+    );
+  }
+
+  Future<HttpResponseData> _awaitResponse(
+    String method,
+    Uri uri,
+    Future<HttpResponseData> request, {
+    required bool allowUnauthorized,
+  }) async {
     try {
       final response = await request.timeout(_requestTimeout);
       if (response.statusCode == 401 &&

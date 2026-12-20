@@ -343,7 +343,7 @@ func (b *background) input(ctx context.Context, text string, wait time.Duration)
 	return b.read(), nil
 }
 
-var envName = regexp.MustCompile(`^[A-Z_][A-Z0-9_]*$`)
+var envName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*$`)
 
 // CommandEnv keeps only well-formed variable names with text values, as the
 // host's per-command routing sends them.

@@ -1010,6 +1010,17 @@ func (m *Manager) ExecuteTool(ctx context.Context, userID int64, name string, ar
 		}
 
 		execution, execErr := p.ExecuteTool(ctx, name, args, *conn)
+		if execution != nil && execution.Credentials != nil {
+			// A successful refresh can rotate the old token before a follow-up
+			// API call fails. Do not lose that refresh, even if the call was
+			// cancelled after the provider already exchanged the token.
+			saveCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 2*time.Second)
+			saveErr := m.svc.SaveRefreshedCredentials(saveCtx, *conn, execution.Credentials)
+			cancel()
+			if saveErr != nil {
+				return nil, saveErr
+			}
+		}
 		if execErr != nil {
 			if ctx.Err() != nil {
 				return nil, context.Cause(ctx)
@@ -1018,12 +1029,6 @@ func (m *Manager) ExecuteTool(ctx context.Context, userID int64, name string, ar
 		}
 		if execution == nil {
 			return &ToolFailure{Error: "execution_failed"}, nil
-		}
-		if execution.Credentials != nil {
-			merged := oauthclient.Merge(m.svc.Credentials(*conn), execution.Credentials)
-			if err := m.svc.PersistSharedCredentials(ctx, userID, agentID, info.Key, conn.AccountEmail, merged); err != nil {
-				return nil, err
-			}
 		}
 		return execution.Result, nil
 	}

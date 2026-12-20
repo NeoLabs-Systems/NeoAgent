@@ -1,240 +1,131 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Download Centre — NeoAgent</title>
-  <meta name="description" content="Download NeoAgent desktop apps, Android APKs, CLI executables, and runtime bundles for Stable and Beta releases.">
-  <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="Download Centre — NeoAgent">
-  <meta property="og:description" content="Download the latest Stable or Beta builds of NeoAgent for macOS, Windows, Linux, Android, and Docker.">
-  <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/downloads.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads – NeoAgent</title>
+<meta name="theme-color" content="#0b100d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+<meta name="description" content="Download NeoAgent for macOS, Windows, Linux and Android, or run the Docker image.">
+<meta property="og:site_name" content="NeoAgent">
+<meta property="og:title" content="Downloads – NeoAgent">
+<meta property="og:description" content="Stable and beta builds of NeoAgent for macOS, Windows, Linux, Android and Docker.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://neolabs-systems.github.io/NeoAgent/images/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preload" href="fonts/geist-variable-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/downloads.css">
 </head>
-<body class="dl-page">
-  <header class="nav" data-nav>
-    <div class="nav-inner">
-      <a class="brand" href="./" aria-label="NeoAgent home">
-        <span class="brand-mark mascot" data-mascot="look" aria-hidden="true"></span>
-        NeoAgent
-      </a>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./#surface">The surface</a>
-        <a href="./#devices">Devices</a>
-        <a href="./#run">Run it</a>
-        <a href="downloads.html" aria-current="page">Downloads</a>
-        <a href="/status">Status</a>
-      </nav>
+<nav class="top" id="nav" aria-label="Primary">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="NeoAgent home"><canvas class="face" data-face="look" width="102" height="102" aria-hidden="true"></canvas>NeoAgent</a>
+    <div class="links" id="links"><a href="./#job">How it works</a><a href="./#memory">Memory</a><a href="./#setup">Setup</a><a href="downloads.html" aria-current="page">Downloads</a><a href="/status" data-server>Status</a><a class="only-m" href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></div>
+    <div class="nav-r"><a class="hide-m" href="https://github.com/NeoLabs-Systems/NeoAgent" style="padding:9px 12px">GitHub</a><a class="btn btn-p" href="/app" data-server>Sign in</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg></button></div>
+  </div>
+</nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-ghost signin" href="/app">Sign in</a>
-        <a class="btn btn-primary" href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="mobile-menu" data-mobile-menu>
-      <a href="./#surface">The surface</a>
-      <a href="./#devices">Devices</a>
-      <a href="./#run">Run it</a>
-      <a href="downloads.html" aria-current="page">Downloads</a>
-      <a href="/status">Status</a>
-      <a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-      <a class="btn btn-primary signin" href="/app">Sign in</a>
-    </div>
+<main class="page" id="top"><div class="wrap">
+  <header class="rise">
+    <h1>Get NeoAgent<br><span class="dim">for your computer.</span></h1>
+    <p class="sub">The app for macOS, Windows or Linux sets everything up for you. For a home server, take the command line version or Docker.</p>
   </header>
 
-  <main id="top">
-    <section class="dl-hero">
-      <div class="wrap">
-        <div class="dl-hero-top">
-          <div class="dl-hero-copy">
-            <div class="dl-eyebrow">Download Centre</div>
-            <h1>Get <em>NeoAgent</em> for your devices.</h1>
-            <p class="dl-lede">
-              Choose between Stable and Beta releases, or browse every published version.
-              Installers, Android APKs, CLI executables, Docker images, and runtime files come straight from GitHub Releases.
-            </p>
-          </div>
-        </div>
+  <div id="dl-loading" class="dl-loading" role="status" aria-label="Loading releases"><i></i><i></i><i></i></div>
+
+  <div id="dl-error" class="dl-state dl-hidden">
+    <h2>The release list did not load</h2>
+    <p>GitHub may be unavailable right now. You can still download every version from the releases page.</p>
+    <a class="btn btn-p" href="https://github.com/NeoLabs-Systems/NeoAgent/releases">Open GitHub releases</a>
+  </div>
+
+  <div id="dl-content" class="dl-hidden">
+    <section id="dl-recommended" class="dl-rec dl-hidden" aria-label="Recommended download"></section>
+
+    <div class="dl-controls" id="dl-controls">
+      <div class="dl-channels" role="group" aria-label="Release channel">
+        <button type="button" data-channel="stable" aria-pressed="true">Stable <span class="dl-channel-count"></span></button>
+        <button type="button" data-channel="beta" aria-pressed="false">Beta <span class="dl-channel-count"></span></button>
+        <button type="button" data-channel="all" aria-pressed="false">All <span class="dl-channel-count"></span></button>
       </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <div id="dl-loading">
-          <div class="dl-skeleton-grid">
-            <div class="dl-skeleton"></div>
-            <div class="dl-skeleton"></div>
-            <div class="dl-skeleton"></div>
-          </div>
-        </div>
-
-        <div id="dl-error" class="dl-state-box dl-hidden">
-          <h2>Couldn't load releases from GitHub</h2>
-          <p>The GitHub API may be temporarily unavailable or rate-limited on your network. You can download every build directly from the releases page.</p>
-          <a class="dl-btn" href="https://github.com/NeoLabs-Systems/NeoAgent/releases" target="_blank" rel="noopener">Open GitHub Releases</a>
-        </div>
-
-        <div id="dl-content" class="dl-hidden">
-          <div class="dl-controls" id="dl-controls">
-            <div class="dl-channels" role="group" aria-label="Release channel">
-              <button type="button" class="dl-channel-btn" data-channel="stable" aria-pressed="true">
-                Stable <span class="dl-channel-count">0</span>
-              </button>
-              <button type="button" class="dl-channel-btn" data-channel="beta" aria-pressed="false">
-                Beta <span class="dl-channel-count">0</span>
-              </button>
-              <button type="button" class="dl-channel-btn" data-channel="all" aria-pressed="false">
-                All versions <span class="dl-channel-count">0</span>
-              </button>
-            </div>
-
-            <div class="dl-picker-wrap">
-              <label class="dl-picker-label" for="dl-version-select">Version</label>
-              <select class="dl-select" id="dl-version-select"></select>
-            </div>
-          </div>
-
-          <div id="dl-empty-notice" class="dl-state-box dl-hidden"></div>
-          <div id="dl-release-bar" class="dl-release-bar"></div>
-          <div id="dl-recommended" class="dl-recommended dl-hidden"></div>
-
-          <div id="dl-apps-group" class="dl-group dl-hidden">
-            <div class="dl-group-head">
-              <h2>Apps &amp; Installers</h2>
-              <span id="dl-apps-count"></span>
-            </div>
-            <div id="dl-apps-grid" class="dl-grid"></div>
-          </div>
-
-          <div id="dl-cli-group" class="dl-group dl-hidden">
-            <div class="dl-group-head">
-              <h2 id="dl-cli-title">CLI &amp; Server Executables</h2>
-              <span id="dl-cli-count"></span>
-            </div>
-            <div id="dl-cli-grid" class="dl-grid"></div>
-            <div id="dl-docker-wrap" class="dl-hidden"></div>
-          </div>
-
-          <details id="dl-advanced" class="dl-advanced dl-hidden">
-            <summary>
-              <div class="dl-adv-summary-left">
-                <span class="dl-adv-title">
-                  Advanced &amp; other files
-                  <span class="dl-pill dl-pill-latest" id="dl-adv-count">0 files</span>
-                </span>
-                <span class="dl-adv-sub">Runtime bundles, signed manifests, metadata, wearable firmware, and checksums</span>
-              </div>
-              <svg class="dl-adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </summary>
-            <div class="dl-adv-body" id="dl-adv-body"></div>
-          </details>
-
-          <section class="dl-history" aria-labelledby="dl-history-heading">
-            <div class="dl-history-controls">
-              <div class="dl-group-head" style="margin-bottom:0">
-                <h2 id="dl-history-heading">All Releases</h2>
-                <span id="dl-history-count"></span>
-              </div>
-              <input type="search" id="dl-history-search" class="dl-search" placeholder="Filter versions (e.g. 3.11)…" aria-label="Filter releases">
-            </div>
-            <div id="dl-version-list" class="dl-version-list"></div>
-            <div class="dl-show-more-wrap">
-              <button type="button" id="dl-show-more" class="dl-btn dl-btn-subtle dl-hidden">Show more</button>
-            </div>
-          </section>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="./">
-            <span class="brand-mark mascot" data-mascot="still" aria-hidden="true"></span>
-            NeoAgent
-          </a>
-          <p>An open-source AI agent that keeps working after the chat ends. Built by people who wanted one, for people who want one.</p>
-        </div>
-
-        <div>
-          <h4>Product</h4>
-          <nav class="footer-links" aria-label="Product">
-            <a href="./#surface">The surface</a>
-            <a href="./#devices">Devices</a>
-            <a href="./#run">Run it</a>
-            <a href="downloads.html">Downloads</a>
-            <a href="/app" class="signin">Open app</a>
-          </nav>
-        </div>
-
-        <div>
-          <h4>Resources</h4>
-          <nav class="footer-links" aria-label="Resources">
-            <a href="docs/">Documentation</a>
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent/releases">GitHub Releases</a>
-            <a href="/status">Status</a>
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-          </nav>
-        </div>
-
-        <div>
-          <h4>Trust</h4>
-          <nav class="footer-links" aria-label="Trust">
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/SECURITY.md">Security</a>
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/LICENSE">AGPL-3.0 license</a>
-            <a href="https://discord.gg/f59rg2RwUT">Community</a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="footer-bar">
-        <span>© 2026 NeoAgent</span>
-      </div>
+      <label class="dl-picker">Version <select id="dl-version-select"></select></label>
     </div>
-  </footer>
 
-  <script id="downloads-config" type="application/json">
-  {
-    "name": "NeoAgent",
-    "repo": "NeoLabs-Systems/NeoAgent",
-    "dockerImage": "ghcr.io/neolabs-systems/neoagent",
-    "dockerPackageUrl": "https://github.com/NeoLabs-Systems/NeoAgent/pkgs/container/neoagent",
-    "rules": [
-      { "section": "app", "platform": "macos", "arch": "arm64", "title": "macOS", "variant": "Apple Silicon · DMG", "icon": "apple", "order": 1, "pattern": "^neoagent-macos-arm64-.+\\.dmg$" },
-      { "section": "app", "platform": "macos", "arch": "x64", "title": "macOS", "variant": "Intel · DMG", "icon": "apple", "order": 2, "pattern": "^neoagent-macos-x64-.+\\.dmg$" },
-      { "section": "app", "platform": "windows", "arch": "x64", "title": "Windows", "variant": "x64 Installer (.exe)", "icon": "windows", "order": 3, "pattern": "^neoagent-windows-x64-setup-.+\\.exe$" },
-      { "section": "app", "platform": "windows", "arch": "arm64", "title": "Windows", "variant": "ARM64 Installer (.exe)", "icon": "windows", "order": 4, "pattern": "^neoagent-windows-arm64-setup-.+\\.exe$" },
-      { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "x86_64 AppImage", "icon": "linux", "order": 5, "pattern": "^neoagent-linux-x86_64-.+\\.AppImage$" },
-      { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "Debian / Ubuntu (.deb)", "icon": "linux", "order": 6, "pattern": "^neoagent-linux-amd64-.+\\.deb$" },
-      { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "Arch Linux (.pkg.tar.zst)", "icon": "linux", "order": 7, "pattern": "^neoagent-arch-x86_64-.+\\.pkg\\.tar\\.zst$" },
-      { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "Standard APK", "icon": "android", "order": 8, "pattern": "^neoagent-android-\\d.*\\.apk$" },
-      { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "Phone Control APK", "icon": "android", "order": 9, "pattern": "^neoagent-android-phone-control-.+\\.apk$" },
-      { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "Launcher APK", "icon": "android", "order": 10, "pattern": "^neoagent-android-launcher-.+\\.apk$" },
-      { "section": "cli", "platform": "macos", "arch": "arm64", "title": "macOS CLI", "variant": "Apple Silicon binary", "icon": "cli", "order": 1, "pattern": "^neoagent-cli-macos-arm64" },
-      { "section": "cli", "platform": "macos", "arch": "x64", "title": "macOS CLI", "variant": "Intel binary", "icon": "cli", "order": 2, "pattern": "^neoagent-cli-macos-x64" },
-      { "section": "cli", "platform": "linux", "arch": "x64", "title": "Linux CLI", "variant": "x64 binary", "icon": "cli", "order": 3, "pattern": "^neoagent-cli-linux-x64" },
-      { "section": "cli", "platform": "linux", "arch": "arm64", "title": "Linux CLI", "variant": "ARM64 binary", "icon": "cli", "order": 4, "pattern": "^neoagent-cli-linux-arm64" },
-      { "section": "cli", "platform": "windows", "arch": "x64", "title": "Windows CLI", "variant": "x64 executable (.exe)", "icon": "cli", "order": 5, "pattern": "^neoagent-cli-windows-x64.*\\.exe$" },
-      { "section": "cli", "platform": "windows", "arch": "arm64", "title": "Windows CLI", "variant": "ARM64 executable (.exe)", "icon": "cli", "order": 6, "pattern": "^neoagent-cli-windows-arm64.*\\.exe$" }
-    ]
-  }
-  </script>
-  <script src="js/main.js" defer></script>
-  <script src="js/mascot.js" defer></script>
-  <script src="js/downloads-centre.js" defer></script>
-  <script src="js/cookie-notice.js" defer></script>
+    <div id="dl-empty-notice" class="dl-state dl-hidden"></div>
+    <div id="dl-release-bar" class="dl-release"></div>
+
+    <section id="dl-apps-group" class="dl-group dl-hidden" aria-labelledby="dl-apps-heading">
+      <h3 class="dl-kind" id="dl-apps-heading">Apps</h3>
+      <div id="dl-apps-grid" class="dl-rows"></div>
+    </section>
+
+    <section id="dl-cli-group" class="dl-group dl-hidden" aria-labelledby="dl-cli-heading">
+      <h3 class="dl-kind" id="dl-cli-heading">For servers and the terminal</h3>
+      <div id="dl-cli-grid" class="dl-rows"></div>
+      <div id="dl-docker-wrap" class="dl-hidden"></div>
+    </section>
+
+    <details id="dl-advanced" class="dl-advanced dl-hidden">
+      <summary><span>Other files <small id="dl-adv-count"></small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+      <p>The app and the updater fetch these on their own. You only need them for a manual setup or the wearable.</p>
+      <div class="dl-rows" id="dl-adv-body"></div>
+    </details>
+
+    <section class="dl-group" aria-labelledby="dl-history-heading">
+      <div class="dl-history-head">
+        <h2 id="dl-history-heading">Every version</h2>
+        <input type="search" id="dl-history-search" placeholder="Find a version, like 3.11" aria-label="Find a version">
+      </div>
+      <div id="dl-version-list"></div>
+      <button type="button" id="dl-show-more" class="btn btn-s dl-hidden">Show more</button>
+    </section>
+  </div>
+</div></main>
+
+<footer><div class="wrap fgrid">
+  <div style="max-width:320px;display:flex;flex-direction:column;gap:10px"><span style="color:var(--ink);font-weight:500">NeoAgent</span><span style="line-height:1.6">Your own AI agent, on your own machine. Open source under AGPL-3.0. Still in beta, so expect changes.</span><span>© 2026 NeoLabs</span></div>
+  <div class="fcols">
+    <nav aria-label="Product"><span>Product</span><a href="./#job">How it works</a><a href="./#memory">Memory</a><a href="downloads.html">Downloads</a><a href="/status" data-server>Status</a></nav>
+    <nav aria-label="Resources"><span>Resources</span><a href="https://neolabs-systems.github.io/NeoAgent/docs/">Documentation</a><a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></nav>
+    <nav aria-label="Trust"><span>Trust</span><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/SECURITY.md">Security</a><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/LICENSE">AGPL-3.0 license</a><a href="https://discord.gg/f59rg2RwUT">Community</a></nav>
+  </div>
+</div></footer>
+
+<script id="downloads-config" type="application/json">
+{
+  "name": "NeoAgent",
+  "repo": "NeoLabs-Systems/NeoAgent",
+  "dockerImage": "ghcr.io/neolabs-systems/neoagent",
+  "dockerPackageUrl": "https://github.com/NeoLabs-Systems/NeoAgent/pkgs/container/neoagent",
+  "rules": [
+    { "section": "app", "platform": "macos", "arch": "arm64", "title": "macOS", "variant": "Apple Silicon", "icon": "apple", "order": 1, "pattern": "^neoagent-macos-arm64-.+\\.dmg$" },
+    { "section": "app", "platform": "macos", "arch": "x64", "title": "macOS", "variant": "Intel", "icon": "apple", "order": 2, "pattern": "^neoagent-macos-x64-.+\\.dmg$" },
+    { "section": "app", "platform": "windows", "arch": "x64", "title": "Windows", "variant": "x64", "icon": "windows", "order": 3, "pattern": "^neoagent-windows-x64-setup-.+\\.exe$" },
+    { "section": "app", "platform": "windows", "arch": "arm64", "title": "Windows", "variant": "ARM64", "icon": "windows", "order": 4, "pattern": "^neoagent-windows-arm64-setup-.+\\.exe$" },
+    { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "AppImage", "icon": "linux", "order": 5, "pattern": "^neoagent-linux-x86_64-.+\\.AppImage$" },
+    { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "Debian and Ubuntu", "icon": "linux", "order": 6, "pattern": "^neoagent-linux-amd64-.+\\.deb$" },
+    { "section": "app", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "Arch Linux", "icon": "linux", "order": 7, "pattern": "^neoagent-arch-x86_64-.+\\.pkg\\.tar\\.zst$" },
+    { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "App", "icon": "android", "order": 8, "pattern": "^neoagent-android-\\d.*\\.apk$" },
+    { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "App that can also control the phone", "icon": "android", "order": 9, "pattern": "^neoagent-android-phone-control-.+\\.apk$" },
+    { "section": "app", "platform": "android", "arch": "any", "title": "Android", "variant": "Home screen launcher", "icon": "android", "order": 10, "pattern": "^neoagent-android-launcher-.+\\.apk$" },
+    { "section": "cli", "platform": "macos", "arch": "arm64", "title": "macOS", "variant": "Apple Silicon", "icon": "apple", "order": 1, "pattern": "^neoagent-cli-macos-arm64" },
+    { "section": "cli", "platform": "macos", "arch": "x64", "title": "macOS", "variant": "Intel", "icon": "apple", "order": 2, "pattern": "^neoagent-cli-macos-x64" },
+    { "section": "cli", "platform": "linux", "arch": "x64", "title": "Linux", "variant": "x64", "icon": "linux", "order": 3, "pattern": "^neoagent-cli-linux-x64" },
+    { "section": "cli", "platform": "linux", "arch": "arm64", "title": "Linux", "variant": "ARM64", "icon": "linux", "order": 4, "pattern": "^neoagent-cli-linux-arm64" },
+    { "section": "cli", "platform": "windows", "arch": "x64", "title": "Windows", "variant": "x64", "icon": "windows", "order": 5, "pattern": "^neoagent-cli-windows-x64.*\\.exe$" },
+    { "section": "cli", "platform": "windows", "arch": "arm64", "title": "Windows", "variant": "ARM64", "icon": "windows", "order": 6, "pattern": "^neoagent-cli-windows-arm64.*\\.exe$" }
+  ]
+}
+</script>
+<script src="js/site.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/downloads-centre.js"></script>
+<script src="js/cookie-notice.js" defer></script>
 </body>
 </html>

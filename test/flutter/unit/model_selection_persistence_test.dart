@@ -7,6 +7,8 @@ import 'package:neoagent_flutter/main.dart';
 import 'package:neoagent_flutter/src/backend_client.dart';
 import 'package:neoagent_flutter/src/health_bridge.dart';
 
+import '../support/scripted_http_client.dart';
+
 class _DelayedSettingsBackendClient extends BackendClient {
   final behaviorWrite = Completer<Map<String, dynamic>>();
   final List<Completer<Map<String, dynamic>>> settingsWrites = [];
@@ -292,6 +294,54 @@ void main() {
     backend.settingsWrites.single.complete(<String, dynamic>{'success': true});
     await tester.pumpAndSettle();
     expect(controller.defaultChatModel, openAiModel);
+  });
+
+  testWidgets('clear all is safe while the model catalog is empty', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final writes = <String>[];
+    final controller = NeoAgentController(
+      backendClient: BackendClient(
+        httpClient: ScriptedHttpClient((method, uri, _) {
+          if (method == 'PUT') writes.add(uri.path);
+          return jsonResponse(200, <String, dynamic>{});
+        }),
+      ),
+      healthBridge: HealthBridge(),
+    );
+    addTearDown(controller.dispose);
+    controller.backendUrl = 'http://localhost:3333';
+    controller.settingsPage = SettingsPage.models;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ListenableBuilder(
+            listenable: controller,
+            builder: (_, _) => SettingsPanel(controller: controller),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(controller.enabledModelIds, isEmpty);
+
+    await tester.tap(find.text('Manage'));
+    await tester.pumpAndSettle();
+    expect(find.text('Smart Selector Pool'), findsOneWidget);
+    final clearAll = find.text('Clear all').hitTestable();
+    expect(clearAll, findsOneWidget);
+    await tester.tap(clearAll);
+    await tester.pump();
+
+    expect(tester.takeException(), isNull);
+    expect(controller.settings.containsKey('enabled_models'), isFalse);
+    expect(writes, isEmpty);
   });
 
   test(

@@ -177,11 +177,17 @@ func NewClient(cfg Config) *Client {
 func (c *Client) Index(ctx context.Context) Index {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.url == "" || (!c.fetched.IsZero() && c.now().Sub(c.fetched) < c.ttl) {
+	started := c.now()
+	if c.url == "" || ctx.Err() != nil || (!c.fetched.IsZero() && started.Sub(c.fetched) < c.ttl) {
 		return c.current
 	}
-	c.fetched = c.now()
 	idx, err := c.fetch(ctx)
+	// Leaving the page is not a remote service failure. Keep the cached
+	// result for this request but let the next request try immediately.
+	if err != nil && ctx.Err() != nil {
+		return c.current
+	}
+	c.fetched = started
 	if err != nil {
 		c.log.Warn("registry fetch failed; serving the cached catalog", "error", err)
 		return c.current
