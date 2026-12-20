@@ -446,8 +446,14 @@ func (e *Engine) applySteering(r *Run, s *ai.Session) {
 	r.systemSteering = nil
 	queued := r.steering
 	r.steering = nil
+	shown := r.shownUpdates
+	r.shownUpdates = nil
 	trust := r.trust
 	r.mu.Unlock()
+	// What the user already read comes before anything they sent after it.
+	for _, text := range shown {
+		s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/progress_shown.md", map[string]string{"update": text})})
+	}
 	if len(queued) > 0 {
 		s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/steering.md", nil)})
 		for _, item := range queued {
@@ -471,6 +477,16 @@ func (e *Engine) applySteering(r *Run, s *ai.Session) {
 	if len(queued) > 0 || len(system) > 0 {
 		r.Delivery.reopen()
 	}
+}
+
+// noteShownUpdate queues a delivered progress line for the run's next turn:
+// the narration is written outside the loop, so the run would not otherwise
+// know the user read it. It is context, not steering: it neither keeps a
+// finished run open nor reopens its delivery.
+func (r *Run) noteShownUpdate(text string) {
+	r.mu.Lock()
+	r.shownUpdates = append(r.shownUpdates, text)
+	r.mu.Unlock()
 }
 
 func nullString(s string) any {

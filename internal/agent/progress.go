@@ -223,6 +223,9 @@ func (b *progressBroker) maybePublish(ctx context.Context) {
 		b.lastUpdateAt, b.lastHash, b.lastText = now, hash, text
 		b.updatesSent++
 		b.mu.Unlock()
+		if !result.Duplicate {
+			b.r.noteShownUpdate(text)
+		}
 	}
 }
 

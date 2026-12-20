@@ -313,6 +313,7 @@ type Run struct {
 	trust               *Trust
 	steering            []steeringItem
 	systemSteering      []steeringItem
+	shownUpdates        []string
 	turnCtx             context.Context
 	turnCancel          context.CancelCauseFunc
 	resume              chan struct{}
