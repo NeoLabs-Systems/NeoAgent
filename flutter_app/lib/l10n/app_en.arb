@@ -8974,5 +8974,13 @@
   "voiceSpeechGroup": "Speech-to-text and text-to-speech",
   "voiceSpeechGroupDescription": "Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.",
   "callViaSpeechPipeline": "Via speech-to-text and text-to-speech",
-  "callThinking": "Thinking…"
+  "callThinking": "Thinking…",
+  "desktopStartAtLogin": "Start at login",
+  "desktopStartAtLoginDescription": "Opens NeoAgent in the menu bar or tray when you log in, without a window.",
+  "desktopRunInBackground": "Available with the window closed",
+  "desktopRunInBackgroundDescription": "Your agent can use this computer while NeoAgent waits in the menu bar or tray, and NeoAgent starts again when you log in.",
+  "desktopKeepAvailable": "Keep available in the background",
+  "devicesUseThisComputerTitle": "Let your agent use this computer",
+  "devicesUseThisComputerDetail": "NeoAgent runs on this computer, so your agent can work in your own apps and files instead of a cloud computer, with only the access you allow.",
+  "devicesUseThisComputer": "Use this computer"
 }

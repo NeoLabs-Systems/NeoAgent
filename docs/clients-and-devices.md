@@ -77,12 +77,13 @@ Kotlin lives in `android/app/src/main/kotlin/com/neoagent/flutter_app/`.
 - **Registration.** Desktop apps connect outbound to `/api/computer/local/ws` with the signed-in session.
 - **Implementation.** `lib/src/desktop_companion_io.dart`; screen capture in `lib/src/desktop_screen_capture_io.dart`.
 - **Permissions.** `screen`, `input`, `files` and `shell`, each granted once or always, denied or revoked in the app.
+- **Background.** `lib/src/desktop_background.dart` hides to the tray and starts hidden at login; `lib/src/desktop_login_item_io.dart` writes the login entry (a LaunchAgent with `NEOAGENT_BACKGROUND_LAUNCH=1` on macOS, `~/.config/autostart` with `--background` on Linux, the `Run` key with `--background` on Windows). The runners skip the first window on `--background`.
 - **Limits.** Web and mobile clients can select or watch the cloud computer but cannot register as the local computer.
 - **Details.** See [Runtime and tool execution](runtime-and-tools.md#local-computer).
 
 ## Local server install
 
-Desktop apps can install the server on the same machine from the signed runtime; see [Runtime packaging and trust](runtime-packaging.md).
+Desktop apps can install the server on the same machine from the signed runtime; see [Runtime packaging and trust](runtime-packaging.md). QEMU is not part of it: it downloads the first time a cloud computer starts ([details](runtime-packaging.md#computer-runtime-on-demand)).
 
 ## Wearable
 

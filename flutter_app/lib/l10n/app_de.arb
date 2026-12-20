@@ -8169,5 +8169,13 @@
   "voiceSpeechGroup": "Spracherkennung und Sprachausgabe",
   "voiceSpeechGroupDescription": "Für Sprachnachrichten, Diktate und Sprachantworten, und für Anrufe im Modus STT + TTS. Die automatische Spracherkennung verwendet OpenAI, Gemini oder Deepgram – je nachdem, welcher API-Schlüssel hinterlegt ist. Das Sprachantwort-Modell ist das Chat-Modell, das antwortet.",
   "callViaSpeechPipeline": "Über Spracherkennung und Sprachausgabe",
-  "callThinking": "Denkt nach…"
+  "callThinking": "Denkt nach…",
+  "desktopStartAtLogin": "Beim Anmelden starten",
+  "desktopStartAtLoginDescription": "Öffnet NeoAgent beim Anmelden in der Menüleiste bzw. im Infobereich, ohne Fenster.",
+  "desktopRunInBackground": "Auch bei geschlossenem Fenster verfügbar",
+  "desktopRunInBackgroundDescription": "Dein Agent kann diesen Computer nutzen, während NeoAgent in der Menüleiste bzw. im Infobereich wartet, und NeoAgent startet beim Anmelden wieder.",
+  "desktopKeepAvailable": "Im Hintergrund verfügbar halten",
+  "devicesUseThisComputerTitle": "Lass deinen Agenten diesen Computer nutzen",
+  "devicesUseThisComputerDetail": "NeoAgent läuft auf diesem Computer. Dein Agent kann deshalb in deinen eigenen Apps und Dateien arbeiten statt auf einem Cloud-Computer – nur mit dem Zugriff, den du erlaubst.",
+  "devicesUseThisComputer": "Diesen Computer nutzen"
 }

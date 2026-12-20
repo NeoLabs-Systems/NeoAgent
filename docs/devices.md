@@ -59,7 +59,7 @@ The result is a skill; see [Skills and MCP](skills.md).
 
 ## 💻 This device
 
-The desktop app for macOS, Windows and Linux can lend your own computer: switch the provider from **Cloud** to **This device**.
+The desktop app for macOS, Windows and Linux can lend your own computer: switch the provider from **Cloud** to **This device**. When the server runs on the same computer, Devices offers **Use this computer**, which does both steps below in one click.
 
 | Grant | Lets the agent |
 | --- | --- |
@@ -72,6 +72,15 @@ The desktop app for macOS, Windows and Linux can lend your own computer: switch 
 - **Revoke any time.** Deselect a grant under **Access permissions**.
 - **Outbound connection.** The app connects to your server; nothing listens on your machine.
 - **No Teach Mode** on this device.
+
+### With the window closed
+
+The agent keeps using this computer while NeoAgent waits in the menu bar (macOS) or tray (Windows, Linux).
+
+- **Turn on** **Available with the window closed** under **Access permissions**, or **Start at login** in **Settings › Desktop app**.
+- **What it does.** Closing the window keeps NeoAgent in the menu bar or tray without a Dock or taskbar entry, and it starts there again when you log in.
+- **Bring it back** from the menu bar or tray icon, or by opening NeoAgent again.
+- **Grants carry over.** macOS keeps Screen Recording and Accessibility for the app, so they survive updates.
 
 ## 🤖 Android
 

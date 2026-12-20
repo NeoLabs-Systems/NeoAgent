@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Taligenkänning och text till tal",
   "voiceSpeechGroupDescription": "Används för röstmeddelanden, diktering och talade svar, och för samtal i läget STT + TTS. Automatisk taligenkänning använder OpenAI, Gemini eller Deepgram, beroende på vilken API-nyckel som finns. Röstsvarsmodellen är chattmodellen som svarar.",
   "callViaSpeechPipeline": "Via taligenkänning och text till tal",
-  "callThinking": "Tänker…"
+  "callThinking": "Tänker…",
+  "desktopStartAtLogin": "Starta vid inloggning",
+  "desktopStartAtLoginDescription": "Öppnar NeoAgent i menyraden eller systemfältet när du loggar in, utan fönster.",
+  "desktopRunInBackground": "Tillgänglig med fönstret stängt",
+  "desktopRunInBackgroundDescription": "Din agent kan använda den här datorn medan NeoAgent väntar i menyraden eller systemfältet, och NeoAgent startar igen när du loggar in.",
+  "desktopKeepAvailable": "Håll tillgänglig i bakgrunden",
+  "devicesUseThisComputerTitle": "Låt din agent använda den här datorn",
+  "devicesUseThisComputerDetail": "NeoAgent körs på den här datorn, så din agent kan arbeta i dina egna appar och filer i stället för på en molndator – bara med den åtkomst du tillåter.",
+  "devicesUseThisComputer": "Använd den här datorn"
 }

@@ -19,6 +19,23 @@
 
 #include "flutter/generated_plugin_registrant.h"
 
+static bool LaunchedInBackground() {
+  int count = 0;
+  LPWSTR* arguments = ::CommandLineToArgvW(::GetCommandLineW(), &count);
+  if (arguments == nullptr) {
+    return false;
+  }
+  bool found = false;
+  for (int i = 1; i < count; ++i) {
+    if (wcscmp(arguments[i], L"--background") == 0) {
+      found = true;
+      break;
+    }
+  }
+  ::LocalFree(arguments);
+  return found;
+}
+
 namespace {
 
 using flutter::EncodableList;
@@ -680,7 +697,12 @@ bool FlutterWindow::OnCreate() {
         result->NotImplemented();
       });
 
-  flutter_controller_->engine()->SetNextFrameCallback([&]() { this->Show(); });
+  // The login entry starts the app with --background: it stays in the tray.
+  flutter_controller_->engine()->SetNextFrameCallback([&]() {
+    if (!LaunchedInBackground()) {
+      this->Show();
+    }
+  });
   flutter_controller_->ForceRedraw();
 
   return true;

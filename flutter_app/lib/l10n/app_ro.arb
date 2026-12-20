@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Recunoaștere vocală și text în vorbire",
   "voiceSpeechGroupDescription": "Folosite pentru mesaje vocale, dictare și răspunsuri vocale, precum și pentru apeluri în modul STT + TTS. Recunoașterea vocală automată folosește OpenAI, Gemini sau Deepgram, în funcție de cheia API existentă. Modelul de răspuns vocal este modelul de chat care răspunde.",
   "callViaSpeechPipeline": "Prin recunoaștere vocală și text în vorbire",
-  "callThinking": "Se gândește…"
+  "callThinking": "Se gândește…",
+  "desktopStartAtLogin": "Pornește la autentificare",
+  "desktopStartAtLoginDescription": "Deschide NeoAgent în bara de meniu sau în zona de notificare la autentificare, fără fereastră.",
+  "desktopRunInBackground": "Disponibil cu fereastra închisă",
+  "desktopRunInBackgroundDescription": "Agentul tău poate folosi acest computer cât timp NeoAgent așteaptă în bara de meniu sau în zona de notificare, iar NeoAgent pornește din nou la autentificare.",
+  "desktopKeepAvailable": "Păstrează disponibil în fundal",
+  "devicesUseThisComputerTitle": "Lasă agentul să folosească acest computer",
+  "devicesUseThisComputerDetail": "NeoAgent rulează pe acest computer, așa că agentul tău poate lucra în propriile tale aplicații și fișiere în loc de un computer în cloud – doar cu accesul pe care îl permiți.",
+  "devicesUseThisComputer": "Folosește acest computer"
 }

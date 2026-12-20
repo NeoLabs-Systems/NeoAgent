@@ -14711,4 +14711,32 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get callThinking => 'Gondolkodik…';
+
+  @override
+  String get desktopStartAtLogin => 'Indítás bejelentkezéskor';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Bejelentkezéskor megnyitja a NeoAgentet a menüsoron vagy a tálcán, ablak nélkül.';
+
+  @override
+  String get desktopRunInBackground => 'Elérhető bezárt ablakkal is';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Az ügynököd használhatja ezt a számítógépet, amíg a NeoAgent a menüsoron vagy a tálcán vár, és a NeoAgent bejelentkezéskor újra elindul.';
+
+  @override
+  String get desktopKeepAvailable => 'Elérhető marad a háttérben';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Engedd, hogy az ügynököd ezt a számítógépet használja';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'A NeoAgent ezen a számítógépen fut, így az ügynököd felhőalapú számítógép helyett a saját alkalmazásaidban és fájljaidban dolgozhat – csak az általad engedélyezett hozzáféréssel.';
+
+  @override
+  String get devicesUseThisComputer => 'Ezt a számítógépet használom';
 }

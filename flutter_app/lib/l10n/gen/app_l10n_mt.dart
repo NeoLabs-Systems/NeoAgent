@@ -14723,4 +14723,32 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get callThinking => 'Qed jaħseb…';
+
+  @override
+  String get desktopStartAtLogin => 'Ibda mal-login';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Jiftaħ NeoAgent fil-menu bar jew fit-tray meta tidħol, mingħajr tieqa.';
+
+  @override
+  String get desktopRunInBackground => 'Disponibbli bit-tieqa magħluqa';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'L-aġent tiegħek jista\' juża dan il-kompjuter waqt li NeoAgent jistenna fil-menu bar jew fit-tray, u NeoAgent jerġa\' jibda meta tidħol.';
+
+  @override
+  String get desktopKeepAvailable => 'Żomm disponibbli fl-isfond';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Ħalli lill-aġent tiegħek juża dan il-kompjuter';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent jaħdem fuq dan il-kompjuter, allura l-aġent tiegħek jista\' jaħdem fl-apps u l-fajls tiegħek minflok fuq kompjuter fil-cloud – bl-aċċess li tippermetti biss.';
+
+  @override
+  String get devicesUseThisComputer => 'Uża dan il-kompjuter';
 }

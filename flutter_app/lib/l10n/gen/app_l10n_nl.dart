@@ -14697,4 +14697,32 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get callThinking => 'Denkt na…';
+
+  @override
+  String get desktopStartAtLogin => 'Starten bij inloggen';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Opent NeoAgent bij het inloggen in de menubalk of het systeemvak, zonder venster.';
+
+  @override
+  String get desktopRunInBackground => 'Beschikbaar met het venster gesloten';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Je agent kan deze computer gebruiken terwijl NeoAgent in de menubalk of het systeemvak wacht, en NeoAgent start opnieuw wanneer je inlogt.';
+
+  @override
+  String get desktopKeepAvailable => 'Beschikbaar houden op de achtergrond';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Laat je agent deze computer gebruiken';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent draait op deze computer, dus je agent kan in je eigen apps en bestanden werken in plaats van op een cloudcomputer – alleen met de toegang die jij toestaat.';
+
+  @override
+  String get devicesUseThisComputer => 'Deze computer gebruiken';
 }

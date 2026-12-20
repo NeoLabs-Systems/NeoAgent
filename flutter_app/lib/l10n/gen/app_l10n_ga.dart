@@ -14739,4 +14739,32 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get callThinking => 'Ag smaoineamh…';
+
+  @override
+  String get desktopStartAtLogin => 'Tosaigh ag logáil isteach';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Osclaíonn sé NeoAgent sa bharra roghchláir nó sa tráidire nuair a logálann tú isteach, gan fuinneog.';
+
+  @override
+  String get desktopRunInBackground => 'Ar fáil leis an bhfuinneog dúnta';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Is féidir le do ghníomhaire an ríomhaire seo a úsáid fad atá NeoAgent ag fanacht sa bharra roghchláir nó sa tráidire, agus tosaíonn NeoAgent arís nuair a logálann tú isteach.';
+
+  @override
+  String get desktopKeepAvailable => 'Coinnigh ar fáil sa chúlra';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Lig do do ghníomhaire an ríomhaire seo a úsáid';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'Ritheann NeoAgent ar an ríomhaire seo, mar sin is féidir le do ghníomhaire oibriú i d\'aipeanna agus i do chomhaid féin in ionad ríomhaire néil – gan ach an rochtain a cheadaíonn tú.';
+
+  @override
+  String get devicesUseThisComputer => 'Úsáid an ríomhaire seo';
 }

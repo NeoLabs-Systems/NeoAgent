@@ -211,6 +211,12 @@ class _DevicesPanelState extends State<DevicesPanel> {
               : null,
         ),
         if (widget.showProviderPicker &&
+            !local &&
+            controller.offerThisComputer) ...<Widget>[
+          const SizedBox(height: 8),
+          _ThisComputerOfferCard(controller: controller),
+        ],
+        if (widget.showProviderPicker &&
             controller.localComputerSupported &&
             !controller.localComputerIsPhone &&
             controller.localComputerConnected &&
@@ -395,7 +401,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final displayUrl = controller.computerDisplayUrl;
     final runtime = controller.computerRuntimeFor(widget.deviceTarget);
     final readiness = _jsonMap(runtime['readiness']);
-    final firstSetup = readiness['imageReady'] == false;
+    final firstSetup = _computerNeedsFirstDownload(readiness);
     final busy = state == 'starting' || controller.isRunningDeviceAction;
     final errorCode = runtime['errorCode']?.toString() ?? '';
     final desktop = _jsonMap(runtime['desktop']);
@@ -1338,7 +1344,7 @@ _computerStatusPresentation(
   switch (state) {
     case 'starting':
       final readiness = _jsonMap(runtime['readiness']);
-      final firstSetup = !local && readiness['imageReady'] == false;
+      final firstSetup = !local && _computerNeedsFirstDownload(readiness);
       return (
         title: firstSetup
             ? appStrings.preparingYourComputer
@@ -1660,6 +1666,16 @@ class _LocalComputerPermissionPanel extends StatelessWidget {
                 label: Text(appStrings.systemPrivacySettings),
               ),
             ),
+          if (controller.desktopBackground.supported)
+            SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              secondary: const Icon(Icons.nightlight_outlined),
+              title: Text(appStrings.desktopRunInBackground),
+              subtitle: Text(appStrings.desktopRunInBackgroundDescription),
+              value: controller.desktopRunsInBackground,
+              onChanged: controller.setDesktopRunsInBackground,
+            ),
         ],
       ),
     );
@@ -1941,6 +1957,78 @@ class _ComputerEmptyState extends StatelessWidget {
   }
 }
 
+/// The first start downloads what is missing: the guest image, and QEMU
+/// itself on a server installed without it.
+bool _computerNeedsFirstDownload(Map<String, dynamic> readiness) =>
+    readiness['imageReady'] == false ||
+    readiness['qemuDownloadsOnStart'] == true;
+
+/// Shown when the server runs on this computer but the agent still works on
+/// another one: lending this computer is one step.
+class _ThisComputerOfferCard extends StatelessWidget {
+  const _ThisComputerOfferCard({required this.controller});
+
+  final NeoAgentController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: _accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: _accent.withValues(alpha: 0.28)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Icon(Icons.computer_rounded, size: 18, color: _accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  appStrings.devicesUseThisComputerTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            appStrings.devicesUseThisComputerDetail,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: <Widget>[
+              FilledButton.icon(
+                onPressed: controller.isRunningDeviceAction
+                    ? null
+                    : controller.useThisComputer,
+                icon: const Icon(Icons.check_rounded, size: 16),
+                label: Text(appStrings.devicesUseThisComputer),
+              ),
+              TextButton(
+                onPressed: controller.dismissThisComputerOffer,
+                child: Text(appStrings.notNow),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _DesktopFirstRunCard extends StatelessWidget {
   const _DesktopFirstRunCard({
     required this.controller,
@@ -1995,6 +2083,14 @@ class _DesktopFirstRunCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 6,
             children: <Widget>[
+              if (controller.desktopBackground.supported &&
+                  !controller.desktopRunsInBackground)
+                FilledButton.tonalIcon(
+                  onPressed: () =>
+                      controller.setDesktopRunsInBackground(true),
+                  icon: const Icon(Icons.nightlight_outlined, size: 15),
+                  label: Text(appStrings.desktopKeepAvailable),
+                ),
               OutlinedButton.icon(
                 onPressed: onReviewPermissions,
                 icon: const Icon(Icons.shield_outlined, size: 15),

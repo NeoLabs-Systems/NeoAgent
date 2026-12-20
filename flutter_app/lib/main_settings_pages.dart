@@ -1583,6 +1583,17 @@ class _GeneralSettingsPageState extends State<_GeneralSettingsPage> {
                   ),
                 ),
               ),
+              if (controller.desktopBackground.supported)
+                _SettingsRow(
+                  anchor: 'startAtLogin',
+                  label: appStrings.desktopStartAtLogin,
+                  tag: appStrings.thisDevice,
+                  description: appStrings.desktopStartAtLoginDescription,
+                  control: Switch(
+                    value: controller.desktopStartsAtLogin,
+                    onChanged: controller.setDesktopStartsAtLogin,
+                  ),
+                ),
               _SettingsRow(
                 anchor: 'hotkey',
                 label: appStrings.reserveAssistantHotkey,

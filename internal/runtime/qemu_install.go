@@ -231,3 +231,36 @@ func copyQemuRuntime(source, destination string) error {
 func ensureStagedMacSignature(ctx context.Context, directory, architecture string) bool {
 	return vm.EnsureHypervisorSignature(ctx, filepath.Join(directory, "bin", vm.ExecutableName(vm.SystemBinaryName(architecture))))
 }
+
+// QemuFetch unpacks the verified computer runtime archive (bin/, lib/,
+// share/qemu/) into dir, which does not exist yet.
+type QemuFetch func(ctx context.Context, dir string) error
+
+// InstallQemuRuntime fetches the computer runtime and puts it where the QEMU
+// manager finds it, replacing an incomplete one only once the new one is
+// complete.
+func InstallQemuRuntime(ctx context.Context, fetch QemuFetch, destination, architecture string) error {
+	if err := os.MkdirAll(filepath.Dir(destination), 0o700); err != nil {
+		return err
+	}
+	staging, err := os.MkdirTemp(filepath.Dir(destination), ".qemu-")
+	if err != nil {
+		return err
+	}
+	defer os.RemoveAll(staging)
+	unpacked := filepath.Join(staging, "qemu")
+	if err := fetch(ctx, unpacked); err != nil {
+		return err
+	}
+	if !IsCompleteQemuRuntime(unpacked, architecture) {
+		return errors.New("the downloaded computer runtime is incomplete")
+	}
+	if err := os.RemoveAll(destination); err != nil {
+		return err
+	}
+	if err := os.Rename(unpacked, destination); err != nil {
+		return err
+	}
+	ensureStagedMacSignature(ctx, destination, architecture)
+	return nil
+}

@@ -171,7 +171,7 @@ The confirmation and notification switches apply only once SMTP is configured.
 
 | `TERMINAL_ENV` | Isolation | Trade-offs |
 | --- | --- | --- |
-| `qemu` | Per-user micro-VM | Desktop view; downloads a pinned Debian image (about 1 GB); fast with KVM, HVF or WHPX |
+| `qemu` | Per-user micro-VM | Desktop view; downloads QEMU and a pinned Debian image (about 1 GB) on the first start; fast with KVM, HVF or WHPX |
 | `docker` | Per-user container | Starts in seconds; builds a local image instead of downloading one; shares the host kernel; no desktop view |
 | `host` | None | Runs as the server's OS user; shell and workspace files only; one trusted account |
 

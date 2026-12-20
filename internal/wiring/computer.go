@@ -54,7 +54,7 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 	art := artifactAdapter{store: store}
 	devices := desktop.NewRegistry(desktop.Options{DB: d.DB, Log: d.Log, Getenv: os.Getenv})
 	var host *runtime.LocalBackend
-	if vmm := runtime.NewComputerVMManager(dirs, env, d.Cfg.Port); vmm != nil {
+	if vmm := runtime.NewComputerVMManager(dirs, env, d.Cfg.Port, computerRuntimeFetch()); vmm != nil {
 		backend = runtime.NewVMBackend(runtime.BackendOptions{Manager: vmm, Artifacts: art, Env: env})
 	} else {
 		// TERMINAL_ENV=host: this server is every user's computer.

@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Puheentunnistus ja tekstistä puheeksi",
   "voiceSpeechGroupDescription": "Käytetään ääniviesteihin, sanelemiseen ja puhuttuihin vastauksiin sekä puheluihin tilassa STT + TTS. Automaattinen puheentunnistus käyttää OpenAI:ta, Geminiä tai Deepgramia sen mukaan, mille on API-avain. Äänivastausmalli on chat-malli, joka vastaa.",
   "callViaSpeechPipeline": "Puheentunnistuksen ja tekstistä puheeksi -toiminnon kautta",
-  "callThinking": "Miettii…"
+  "callThinking": "Miettii…",
+  "desktopStartAtLogin": "Käynnistä kirjautuessa",
+  "desktopStartAtLoginDescription": "Avaa NeoAgentin valikkoriville tai ilmaisinalueelle kirjautuessasi, ilman ikkunaa.",
+  "desktopRunInBackground": "Käytettävissä ikkuna suljettuna",
+  "desktopRunInBackgroundDescription": "Agenttisi voi käyttää tätä tietokonetta, kun NeoAgent odottaa valikkorivillä tai ilmaisinalueella, ja NeoAgent käynnistyy uudelleen kirjautuessasi.",
+  "desktopKeepAvailable": "Pidä käytettävissä taustalla",
+  "devicesUseThisComputerTitle": "Anna agentin käyttää tätä tietokonetta",
+  "devicesUseThisComputerDetail": "NeoAgent toimii tällä tietokoneella, joten agenttisi voi työskennellä omissa sovelluksissasi ja tiedostoissasi pilvitietokoneen sijaan – vain sallimillasi oikeuksilla.",
+  "devicesUseThisComputer": "Käytä tätä tietokonetta"
 }

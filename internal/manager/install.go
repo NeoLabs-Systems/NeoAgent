@@ -184,8 +184,9 @@ func openInBrowser(url string) {
 }
 
 // ensureComputerRuntime prepares the runtime TERMINAL_ENV selects; failures
-// become notes unless required.
-func (a *App) ensureComputerRuntime(ctx context.Context, required, downloadImage bool) error {
+// become notes unless required. QEMU and the guest image download when the
+// first computer starts, unless download asks for them now.
+func (a *App) ensureComputerRuntime(ctx context.Context, required, download bool) error {
 	dirs := agentruntime.Dirs{AppDir: a.AppDir, RuntimeHome: a.Paths.Home, DataDir: a.Paths.DataDir}
 	env := agentruntime.Env{Getenv: os.Getenv}
 	fail := func(err error, action string) error {
@@ -202,7 +203,7 @@ func (a *App) ensureComputerRuntime(ctx context.Context, required, downloadImage
 		a.UI.OK("Host computer runtime is ready (agents run on this machine, unisolated)")
 		return nil
 	case agentruntime.TerminalDocker:
-		ready, err := agentruntime.NewDockerManager(agentruntime.DockerOptions{Dirs: dirs, Env: env}).PrepareRuntime(ctx, downloadImage)
+		ready, err := agentruntime.NewDockerManager(agentruntime.DockerOptions{Dirs: dirs, Env: env}).PrepareRuntime(ctx, download)
 		if err != nil {
 			return fail(err, "Start Docker, then run `neoagent repair` to build the guest container image.")
 		}
@@ -210,7 +211,56 @@ func (a *App) ensureComputerRuntime(ctx context.Context, required, downloadImage
 		return nil
 	}
 	a.cleanupLegacyDockerRuntime()
-	restored, err := agentruntime.RestoreQemuComputerRuntime(ctx, agentruntime.QemuRestore{
+	// An earlier runtime may still carry QEMU: keep it where the server finds it.
+	restored, err := agentruntime.RestoreQemuComputerRuntime(ctx, agentruntime.QemuRestore{RuntimeHome: a.Paths.Home})
+	if err == nil && restored.Action == "signed" {
+		a.UI.OK("Enabled hardware acceleration on the QEMU runtime")
+	}
+	m := agentruntime.NewQemuManager(agentruntime.QemuOptions{Dirs: dirs, Env: env, ServerPort: a.Port(), FetchQemu: a.computerRuntimeFetch()})
+	ready, err := m.PrepareRuntime(ctx, download)
+	if err != nil && download && required {
+		// No signed download for this computer: QEMU from its package manager.
+		if hostErr := a.installHostQemu(ctx); hostErr != nil {
+			return fail(fmt.Errorf("%w; %w", err, hostErr), "Install QEMU, then run `neoagent repair`.")
+		}
+		m = agentruntime.NewQemuManager(agentruntime.QemuOptions{Dirs: dirs, Env: env, ServerPort: a.Port()})
+		ready, err = m.PrepareRuntime(ctx, download)
+	}
+	if err != nil {
+		return fail(err, "Run `neoagent repair` to download the computer runtime and guest image.")
+	}
+	if resources, ok := ready.Get("resources"); ok && ready.Bool("qemuAvailable") {
+		if data, err := json.MarshalIndent(resources, "", "  "); err == nil {
+			_ = envfile.WriteAtomic(filepath.Join(a.Paths.Home, "computer-runtime", "profile.json"), append(data, '\n'), 0o600)
+		}
+	}
+	if ready.Bool("qemuDownloadsOnStart") {
+		a.UI.OK("Cloud computer runtime downloads the first time a computer starts")
+		return nil
+	}
+	a.UI.OK("QEMU computer runtime is ready (" + orDefault(ready.String("accelerator"), "TCG") + ")")
+	if ready.Bool("compatibilityMode") {
+		a.UI.Warn("Hardware acceleration is unavailable; compatibility mode limits concurrency to one computer.")
+	}
+	if ready.Bool("imageReady") {
+		a.UI.OK("Pinned Debian guest image is verified and ready")
+	}
+	return nil
+}
+
+// computerRuntimeFetch downloads the signed QEMU runtime of this release.
+func (a *App) computerRuntimeFetch() agentruntime.QemuFetch {
+	key, err := release.TrustedKey()
+	if err != nil {
+		return nil
+	}
+	return release.ComputerRuntime{Client: a.releaseClient(), PublicKey: key, Version: version(), Channel: a.channel()}.Fetch
+}
+
+// installHostQemu installs QEMU with the package manager and stages it as a
+// portable runtime, for computers with no signed download.
+func (a *App) installHostQemu(ctx context.Context) error {
+	_, err := agentruntime.RestoreQemuComputerRuntime(ctx, agentruntime.QemuRestore{
 		RuntimeHome: a.Paths.Home, AllowHostInstall: true, Platform: Platform(), Root: os.Geteuid() == 0,
 		CommandExists: a.Service.Runner.Exists,
 		RunOrThrow: func(command string, args []string, path string) error {
@@ -225,34 +275,7 @@ func (a *App) ensureComputerRuntime(ctx context.Context, required, downloadImage
 		Stage:   func(destination string) error { return release.StageQemu(ctx, destination) },
 		LogInfo: a.UI.Info,
 	})
-	if err != nil {
-		return fail(err, "Install QEMU, then run `neoagent repair` to stage the computer runtime and guest image.")
-	}
-	switch restored.Action {
-	case "signed":
-		a.UI.OK("Enabled hardware acceleration on the bundled QEMU runtime")
-	case "copied":
-		a.UI.OK("Restored the signed QEMU runtime from the installed package")
-	case "staged":
-		a.UI.OK("Installed and staged the QEMU computer runtime")
-	}
-	ready, err := agentruntime.NewQemuManager(agentruntime.QemuOptions{Dirs: dirs, Env: env, ServerPort: a.Port()}).PrepareRuntime(ctx, downloadImage)
-	if err != nil {
-		return fail(err, "Install QEMU, then run `neoagent repair` to stage the computer runtime and guest image.")
-	}
-	if resources, ok := ready.Get("resources"); ok {
-		if data, err := json.MarshalIndent(resources, "", "  "); err == nil {
-			_ = envfile.WriteAtomic(filepath.Join(a.Paths.Home, "computer-runtime", "profile.json"), append(data, '\n'), 0o600)
-		}
-	}
-	a.UI.OK("QEMU computer runtime is ready (" + orDefault(ready.String("accelerator"), "TCG") + ")")
-	if ready.Bool("compatibilityMode") {
-		a.UI.Warn("Hardware acceleration is unavailable; compatibility mode limits concurrency to one computer.")
-	}
-	if ready.Bool("imageReady") {
-		a.UI.OK("Pinned Debian guest image is verified and ready")
-	}
-	return nil
+	return err
 }
 
 // cleanupLegacyDockerRuntime removes the containers and images of the

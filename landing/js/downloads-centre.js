@@ -200,6 +200,7 @@
     }
     let category = 'Other';
     if (/runtime-manifest|release-manifest|\.sig$|metadata.*\.json$/i.test(name)) category = 'Manifest / Signature';
+    else if (/computer-runtime-.*\.zip$/i.test(name)) category = 'Computer Runtime (QEMU)';
     else if (/runtime-.*\.zip$/i.test(name)) category = 'Runtime Bundle';
     else if (/-web-.*\.(tar\.gz|tgz|zip)$/i.test(name)) category = 'Web Bundle';
     else if (/sha256|checksum/i.test(name)) category = 'Checksum';

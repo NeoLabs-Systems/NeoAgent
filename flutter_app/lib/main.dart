@@ -90,6 +90,7 @@ import 'src/tailscale_service.dart';
 import 'src/backend_url.dart';
 import 'src/backend_discovery_service.dart';
 import 'src/computer_display.dart';
+import 'src/desktop_background.dart';
 import 'src/desktop_companion.dart';
 import 'src/error_text.dart';
 import 'src/desktop_screen_capture.dart';
@@ -220,20 +221,27 @@ part 'main_qr_scanner.dart';
 part 'main_pairing_dialog.dart';
 part 'main_pair_landing.dart';
 
-Future<void> main() async {
-  await runNeoAgentApp(mode: _appModeFromEnvironment());
+Future<void> main(List<String> arguments) async {
+  await runNeoAgentApp(
+    mode: _appModeFromEnvironment(),
+    launchArguments: arguments,
+  );
 }
 
 Future<void> runNeoAgentApp({
   NeoAgentAppMode mode = NeoAgentAppMode.standard,
+  List<String> launchArguments = const <String>[],
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
   await ensureAppLanguageLoaded();
+  final background = DesktopBackground(launchArguments: launchArguments);
   if (_supportsDesktopShell) {
     await windowManager.ensureInitialized();
     await hotKeyManager.unregisterAll();
+    // Started at login: straight to the tray, before anything is drawn.
+    if (background.launchedHidden) await background.hide();
   }
-  runApp(NeoAgentApp(mode: mode));
+  runApp(NeoAgentApp(mode: mode, desktopBackground: background));
 }
 
 const String _androidDefaultLaunchPackage = 'com.android.settings';

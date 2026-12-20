@@ -1,9 +1,14 @@
 part of 'main.dart';
 
 class NeoAgentApp extends StatefulWidget {
-  const NeoAgentApp({super.key, this.mode = NeoAgentAppMode.standard});
+  const NeoAgentApp({
+    super.key,
+    this.mode = NeoAgentAppMode.standard,
+    this.desktopBackground,
+  });
 
   final NeoAgentAppMode mode;
+  final DesktopBackground? desktopBackground;
 
   @override
   State<NeoAgentApp> createState() => _NeoAgentAppState();
@@ -44,6 +49,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       appMode: widget.mode,
       backendClient: backendClient,
       healthBridge: HealthBridge(),
+      desktopBackground: widget.desktopBackground,
     )..bootstrap();
     _webAppUpdateMonitor = createWebAppUpdateMonitor()..start();
     _controller.addListener(_handleControllerChanged);
@@ -170,8 +176,9 @@ class _NeoAgentAppState extends State<NeoAgentApp>
     final paused = _controller.localComputerPaused;
     final connected = _controller.localComputerConnected;
     final supported = _controller.localComputerSupported;
+    final startsAtLogin = _controller.desktopStartsAtLogin;
     final signature =
-        '$agentActive|$paused|$connected|$supported|${appStrings.openVoiceAssistant}|${appStrings.quit}';
+        '$agentActive|$paused|$connected|$supported|$startsAtLogin|${appStrings.openVoiceAssistant}|${appStrings.quit}';
     if (signature == _lastTraySignature) {
       return;
     }
@@ -207,6 +214,12 @@ class _NeoAgentAppState extends State<NeoAgentApp>
           label: appStrings.openVoiceAssistant,
         ),
         MenuItem.separator(),
+        if (_controller.desktopBackground.supported)
+          MenuItem.checkbox(
+            key: 'start_at_login',
+            label: appStrings.desktopStartAtLogin,
+            checked: startsAtLogin,
+          ),
         MenuItem(key: 'quit', label: appStrings.quit),
       ],
     );
@@ -327,8 +340,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
     if (_desktopAssistantPopupWindowMode) {
       await _restoreMainWindowPresentation();
     }
-    await windowManager.show();
-    await windowManager.focus();
+    await _controller.desktopBackground.show();
   }
 
   Future<void> _hideMainWindow() async {
@@ -339,7 +351,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       );
       return;
     }
-    await windowManager.hide();
+    await _controller.desktopBackground.hide();
   }
 
   Future<void> _restoreMainWindowPresentation({
@@ -367,7 +379,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       await windowManager.center();
     }
     if (hideAfterRestore) {
-      await windowManager.hide();
+      await _controller.desktopBackground.hide();
       return;
     }
     await windowManager.show();
@@ -613,6 +625,13 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       case 'open_voice_assistant':
         unawaited(_openMainWindow());
         _controller.setSelectedSection(AppSection.voiceAssistant);
+        break;
+      case 'start_at_login':
+        unawaited(
+          _controller.setDesktopStartsAtLogin(
+            !_controller.desktopStartsAtLogin,
+          ),
+        );
         break;
       case 'quit':
         unawaited(_quitDesktopShell());

@@ -32,10 +32,12 @@ const usage = `usage: neoagent-release <command> [flags]
   web-build-id                              print the web build id
   stage-qemu --output DIR                   stage the host QEMU as a portable runtime
   stage-runtime --output DIR --binary FILE --web DIR [--guest FILE]... [--landing DIR]
-                [--computer-runtime DIR] [--license FILE] [--platform P] [--architecture A]
-  runtime-archive --input DIR --output FILE zip a staged runtime
+                [--license FILE] [--platform P] [--architecture A]
+  runtime-archive --input DIR --output FILE zip a staged runtime or computer runtime
   runtime-metadata --asset FILE --output FILE --platform P --architecture A
   runtime-manifest --input DIR --output FILE --version V [--skip-platform P]
+                                                              (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
+  computer-runtime-manifest --input DIR --output FILE --version V [--skip-platform P]
                                                               (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
   verify-manifest --manifest FILE --signature FILE           (NEOAGENT_RUNTIME_SIGNING_PUBLIC_KEY optional)
   release-manifest --input DIR --output FILE --version V      (NEOAGENT_RUNTIME_SIGNING_PRIVATE_KEY)
@@ -97,7 +99,6 @@ func run(ctx context.Context, args []string) error {
 	binary := fs.String("binary", "", "")
 	web := fs.String("web", "", "")
 	landing := fs.String("landing", "", "")
-	computerRuntime := fs.String("computer-runtime", "", "")
 	license := fs.String("license", "", "")
 	asset := fs.String("asset", "", "")
 	manifest := fs.String("manifest", "", "")
@@ -149,7 +150,7 @@ func run(ctx context.Context, args []string) error {
 		}
 		return release.StageRuntime(release.StageOptions{
 			Output: *output, Binary: *binary, Guests: guests, WebDir: *web, LandingDir: *landing,
-			ComputerRuntime: *computerRuntime, Platform: *platform, Architecture: *architecture, License: *license,
+			Platform: *platform, Architecture: *architecture, License: *license,
 		})
 	case "runtime-archive":
 		if err := required(fs, "input", "output"); err != nil {
@@ -166,6 +167,11 @@ func run(ctx context.Context, args []string) error {
 			return err
 		}
 		return release.WriteRuntimeManifest(*input, *output, *version, privateKey, skipPlatforms...)
+	case "computer-runtime-manifest":
+		if err := required(fs, "input", "output", "version"); err != nil {
+			return err
+		}
+		return release.WriteComputerRuntimeManifest(*input, *output, *version, privateKey, skipPlatforms...)
 	case "verify-manifest":
 		if err := required(fs, "manifest", "signature"); err != nil {
 			return err

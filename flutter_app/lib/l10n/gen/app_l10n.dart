@@ -24246,6 +24246,54 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Thinking…'**
   String get callThinking;
+
+  /// No description provided for @desktopStartAtLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at login'**
+  String get desktopStartAtLogin;
+
+  /// No description provided for @desktopStartAtLoginDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens NeoAgent in the menu bar or tray when you log in, without a window.'**
+  String get desktopStartAtLoginDescription;
+
+  /// No description provided for @desktopRunInBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Available with the window closed'**
+  String get desktopRunInBackground;
+
+  /// No description provided for @desktopRunInBackgroundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent can use this computer while NeoAgent waits in the menu bar or tray, and NeoAgent starts again when you log in.'**
+  String get desktopRunInBackgroundDescription;
+
+  /// No description provided for @desktopKeepAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep available in the background'**
+  String get desktopKeepAvailable;
+
+  /// No description provided for @devicesUseThisComputerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your agent use this computer'**
+  String get devicesUseThisComputerTitle;
+
+  /// No description provided for @devicesUseThisComputerDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent runs on this computer, so your agent can work in your own apps and files instead of a cloud computer, with only the access you allow.'**
+  String get devicesUseThisComputerDetail;
+
+  /// No description provided for @devicesUseThisComputer.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this computer'**
+  String get devicesUseThisComputer;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

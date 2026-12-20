@@ -54,7 +54,7 @@ NEOAGENT_HOME (~/.neoagent)
 ├── .env                    NEOAGENT_ENV_FILE
 ├── backups/                manual and pre-update backups
 ├── app/                    signed runtime versions and current.json
-├── computer-runtime/       portable QEMU and the computer profile
+├── computer-runtime/       QEMU (downloaded on the first cloud computer start) and the computer profile
 ├── data/                   NEOAGENT_DATA_DIR
 │   ├── neoagent.db, sessions.db
 │   ├── logs/, artifacts/

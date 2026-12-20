@@ -1,8 +1,10 @@
 name: Package runtime
 description: >
-  Stages the backend runtime (binary, guest agent, web client, landing page,
-  optional portable QEMU) and writes the runtime archive and its metadata to
-  dist/. Needs the web client built into public/ first.
+  Stages the backend runtime (binary, guest agent, web client, landing page)
+  and writes the runtime archive and its metadata to dist/. A portable QEMU,
+  when given, becomes its own computer runtime archive, which servers download
+  the first time a cloud computer starts. Needs the web client built into
+  public/ first.
 
 inputs:
   platform:
@@ -37,9 +39,15 @@ runs:
         asset="dist/neoagent-runtime-$PLATFORM-$ARCHITECTURE-$VERSION.zip"
         args=(--output "$stage" --binary "$BINARY" --guest "$GUEST" --web public --landing landing
               --license LICENSE --platform "$PLATFORM" --architecture "$ARCHITECTURE")
-        if [ -n "$COMPUTER_RUNTIME" ]; then args+=(--computer-runtime "$COMPUTER_RUNTIME"); fi
         go run ./cmd/neoagent-release stage-runtime "${args[@]}"
         go run ./cmd/neoagent-release runtime-archive --input "$stage" --output "$asset"
         go run ./cmd/neoagent-release runtime-metadata --asset "$asset" \
           --output "dist/neoagent-runtime-metadata-$PLATFORM-$ARCHITECTURE.json" \
           --platform "$PLATFORM" --architecture "$ARCHITECTURE"
+        if [ -n "$COMPUTER_RUNTIME" ]; then
+          computer="dist/neoagent-computer-runtime-$PLATFORM-$ARCHITECTURE-$VERSION.zip"
+          go run ./cmd/neoagent-release runtime-archive --input "$COMPUTER_RUNTIME" --output "$computer"
+          go run ./cmd/neoagent-release runtime-metadata --asset "$computer" \
+            --output "dist/neoagent-computer-runtime-metadata-$PLATFORM-$ARCHITECTURE.json" \
+            --platform "$PLATFORM" --architecture "$ARCHITECTURE"
+        fi

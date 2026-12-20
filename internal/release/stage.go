@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-
-	"github.com/NeoLabs-Systems/neolabs-go/vm"
 )
 
 // StageOptions are the inputs of a runtime archive.
@@ -17,8 +15,6 @@ type StageOptions struct {
 	Guests []string
 	// WebDir is the Flutter web build, LandingDir the marketing site.
 	WebDir, LandingDir string
-	// ComputerRuntime is a portable QEMU runtime (StageQemu output), optional.
-	ComputerRuntime string
 	// Platform is macos, linux or windows; Architecture x64 or arm64.
 	Platform, Architecture string
 	License                string
@@ -31,8 +27,10 @@ type StageOptions struct {
 //	app/bin/neoagent-guest-linux-<arch>    guest agents, next to the binary
 //	app/public/                            web client
 //	app/landing/                           landing page
-//	app/computer-runtime/qemu/             portable QEMU (optional)
 //	app/LICENSE
+//
+// QEMU is not part of it: StageQemu's output ships as its own computer runtime
+// archive, which a server downloads when a cloud computer first starts.
 
 // BinaryName is the executable name on platform.
 func BinaryName(platform string) string {
@@ -75,7 +73,7 @@ func StageRuntime(o StageOptions) (result error) {
 	}
 	// Copying an input directory into itself would recursively copy our
 	// temporary stage. Check real paths, including parents reached via symlinks.
-	for _, input := range []string{o.WebDir, o.LandingDir, o.ComputerRuntime} {
+	for _, input := range []string{o.WebDir, o.LandingDir} {
 		if input == "" {
 			continue
 		}
@@ -155,25 +153,6 @@ func assembleRuntime(o StageOptions, app string) error {
 	}
 	if o.License != "" {
 		if err := copyFile(o.License, filepath.Join(app, "LICENSE"), 0o644); err != nil {
-			return err
-		}
-	}
-	if o.ComputerRuntime != "" {
-		arch := "amd64"
-		if o.Architecture == "arm64" {
-			arch = "arm64"
-		}
-		for _, rel := range []string{
-			filepath.Join("bin", exe(o.Platform, vm.SystemBinaryName(arch))),
-			filepath.Join("bin", exe(o.Platform, "qemu-img")),
-			filepath.Join("share", "qemu"),
-			"manifest.json",
-		} {
-			if _, err := os.Stat(filepath.Join(o.ComputerRuntime, rel)); err != nil {
-				return fmt.Errorf("Computer runtime is incomplete: %s", rel)
-			}
-		}
-		if err := os.CopyFS(filepath.Join(app, "computer-runtime", "qemu"), os.DirFS(o.ComputerRuntime)); err != nil {
 			return err
 		}
 	}

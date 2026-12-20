@@ -6,15 +6,16 @@ import (
 
 // NewComputerVMManager turns TERMINAL_ENV into the guest technology behind
 // every user's computer, or nil for TERMINAL_ENV=host. The server and the CLI
-// both go through it, so they never disagree about the runtime.
-func NewComputerVMManager(dirs Dirs, env Env, serverPort int) VMManager {
+// both go through it, so they never disagree about the runtime. fetchQemu
+// downloads QEMU when the first computer starts; nil requires it installed.
+func NewComputerVMManager(dirs Dirs, env Env, serverPort int, fetchQemu QemuFetch) VMManager {
 	switch ParseTerminalEnv(env.get("TERMINAL_ENV")) {
 	case TerminalHost:
 		return nil
 	case TerminalDocker:
 		return NewDockerManager(DockerOptions{Dirs: dirs, Env: env})
 	}
-	return NewQemuManager(QemuOptions{Dirs: dirs, Env: env, ServerPort: serverPort})
+	return NewQemuManager(QemuOptions{Dirs: dirs, Env: env, ServerPort: serverPort, FetchQemu: fetchQemu})
 }
 
 // Validation is the runtime check /api/health and the admin page report.

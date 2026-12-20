@@ -28,6 +28,7 @@ description: One Computer provider contract, the QEMU guest, control leases, ADB
 
 | Part | Detail |
 |---|---|
+| QEMU | Downloaded on the first start when missing; see [Runtime packaging](runtime-packaging.md#computer-runtime-on-demand) |
 | Base image | Digest-verified Debian 13 cloud image in `data/computers/images/` |
 | System disk | `system.qcow2` overlay on the base image; kept as `system.previous.qcow2` when the image revision changes |
 | Data disk | Sparse `data.qcow2` mounted at `/home/neo`; the agent works in `/home/neo/workspace` |
@@ -90,6 +91,7 @@ The macOS, Windows and Linux desktop apps can act as the computer.
 
 - **Grants.** Each permission can be allowed once, allowed always, denied or revoked in the app.
 - **Teach Mode.** Requires the cloud computer (`TEACH_MODE_CLOUD_REQUIRED`); its recorder depends on the guest's accessibility and browser collectors.
+- **Window closed.** The app answers commands while hidden in the tray and, with a login entry, from login on; see [Clients and devices](clients-and-devices.md#local-computer).
 
 ## Android
 

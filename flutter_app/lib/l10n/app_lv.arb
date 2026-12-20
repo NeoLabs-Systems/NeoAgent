@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Runas atpazīšana un teksts runā",
   "voiceSpeechGroupDescription": "Tiek izmantoti balss ziņām, diktēšanai un balss atbildēm, kā arī zvaniem režīmā STT + TTS. Automātiskā runas atpazīšana izmanto OpenAI, Gemini vai Deepgram atkarībā no pieejamās API atslēgas. Balss atbilžu modelis ir tērzēšanas modelis, kas atbild.",
   "callViaSpeechPipeline": "Ar runas atpazīšanu un tekstu runā",
-  "callThinking": "Domā…"
+  "callThinking": "Domā…",
+  "desktopStartAtLogin": "Palaist pierakstoties",
+  "desktopStartAtLoginDescription": "Pierakstoties atver NeoAgent izvēlņu joslā vai paziņojumu apgabalā, bez loga.",
+  "desktopRunInBackground": "Pieejams arī ar aizvērtu logu",
+  "desktopRunInBackgroundDescription": "Jūsu aģents var izmantot šo datoru, kamēr NeoAgent gaida izvēlņu joslā vai paziņojumu apgabalā, un NeoAgent pierakstoties atkal palaižas.",
+  "desktopKeepAvailable": "Paturēt pieejamu fonā",
+  "devicesUseThisComputerTitle": "Ļaujiet aģentam izmantot šo datoru",
+  "devicesUseThisComputerDetail": "NeoAgent darbojas šajā datorā, tāpēc jūsu aģents var strādāt jūsu lietotnēs un failos mākoņdatora vietā – tikai ar jūsu atļauto piekļuvi.",
+  "devicesUseThisComputer": "Izmantot šo datoru"
 }

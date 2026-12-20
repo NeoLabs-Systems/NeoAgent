@@ -14666,4 +14666,32 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get callThinking => 'Domā…';
+
+  @override
+  String get desktopStartAtLogin => 'Palaist pierakstoties';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Pierakstoties atver NeoAgent izvēlņu joslā vai paziņojumu apgabalā, bez loga.';
+
+  @override
+  String get desktopRunInBackground => 'Pieejams arī ar aizvērtu logu';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Jūsu aģents var izmantot šo datoru, kamēr NeoAgent gaida izvēlņu joslā vai paziņojumu apgabalā, un NeoAgent pierakstoties atkal palaižas.';
+
+  @override
+  String get desktopKeepAvailable => 'Paturēt pieejamu fonā';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Ļaujiet aģentam izmantot šo datoru';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent darbojas šajā datorā, tāpēc jūsu aģents var strādāt jūsu lietotnēs un failos mākoņdatora vietā – tikai ar jūsu atļauto piekļuvi.';
+
+  @override
+  String get devicesUseThisComputer => 'Izmantot šo datoru';
 }

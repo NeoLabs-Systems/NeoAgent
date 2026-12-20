@@ -248,6 +248,7 @@ jobs:
             dist/neoagent-cli-windows-*.exe
             dist/neoagent-runtime-windows-*.zip
             dist/neoagent-runtime-metadata-windows-*.json
+            dist/neoagent-computer-runtime-*windows-*
           if-no-files-found: error
 
       - name: Attach Windows runtime to release
@@ -259,6 +260,7 @@ jobs:
             dist/neoagent-cli-windows-*.exe
             dist/neoagent-runtime-windows-*.zip
             dist/neoagent-runtime-metadata-windows-*.json
+            dist/neoagent-computer-runtime-*windows-*
 
   build-macos-executables:
     name: Build macOS Executables (${{ matrix.architecture }})
@@ -438,6 +440,7 @@ jobs:
             dist/neoagent-cli-macos-*
             dist/neoagent-runtime-macos-*.zip
             dist/neoagent-runtime-metadata-macos-*.json
+            dist/neoagent-computer-runtime-*macos-*
           if-no-files-found: error
 
       - name: Attach macOS runtime to release
@@ -449,6 +452,7 @@ jobs:
             dist/neoagent-cli-macos-*
             dist/neoagent-runtime-macos-*.zip
             dist/neoagent-runtime-metadata-macos-*.json
+            dist/neoagent-computer-runtime-*macos-*
 
   build-linux-executables:
     name: Build Linux Executables
@@ -520,6 +524,7 @@ jobs:
             dist/neoagent-cli-linux-*
             dist/neoagent-runtime-linux-*.zip
             dist/neoagent-runtime-metadata-linux-*.json
+            dist/neoagent-computer-runtime-*linux-*
           if-no-files-found: error
 
       - name: Attach Linux runtime to release
@@ -531,3 +536,4 @@ jobs:
             dist/neoagent-cli-linux-*
             dist/neoagent-runtime-linux-*.zip
             dist/neoagent-runtime-metadata-linux-*.json
+            dist/neoagent-computer-runtime-*linux-*

@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Rozpoznávanie reči a prevod textu na reč",
   "voiceSpeechGroupDescription": "Používa sa na hlasové správy, diktovanie a hlasové odpovede a na hovory v režime STT + TTS. Automatické rozpoznávanie reči používa OpenAI, Gemini alebo Deepgram podľa toho, ktorý kľúč API je k dispozícii. Model hlasových odpovedí je chatovací model, ktorý odpovedá.",
   "callViaSpeechPipeline": "Cez rozpoznávanie reči a prevod textu na reč",
-  "callThinking": "Premýšľa…"
+  "callThinking": "Premýšľa…",
+  "desktopStartAtLogin": "Spustiť po prihlásení",
+  "desktopStartAtLoginDescription": "Po prihlásení otvorí NeoAgent na paneli s ponukami alebo v oblasti oznámení, bez okna.",
+  "desktopRunInBackground": "Dostupné aj so zatvoreným oknom",
+  "desktopRunInBackgroundDescription": "Váš agent môže tento počítač používať, kým NeoAgent čaká na paneli s ponukami alebo v oblasti oznámení, a NeoAgent sa po prihlásení znova spustí.",
+  "desktopKeepAvailable": "Ponechať dostupné na pozadí",
+  "devicesUseThisComputerTitle": "Nechajte agenta používať tento počítač",
+  "devicesUseThisComputerDetail": "NeoAgent beží na tomto počítači, takže váš agent môže pracovať vo vašich vlastných aplikáciách a súboroch namiesto cloudového počítača – len s prístupom, ktorý povolíte.",
+  "devicesUseThisComputer": "Použiť tento počítač"
 }

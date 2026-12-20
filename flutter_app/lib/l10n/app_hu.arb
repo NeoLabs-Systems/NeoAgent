@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Beszédfelismerés és szövegfelolvasás",
   "voiceSpeechGroupDescription": "Hangüzenetekhez, diktáláshoz és hangos válaszokhoz, valamint STT + TTS módú hívásokhoz használatos. Az automatikus beszédfelismerés az OpenAI-t, a Geminit vagy a Deepgramot használja, attól függően, melyikhez van API-kulcs. A hangos válaszmodell az a csevegőmodell, amely válaszol.",
   "callViaSpeechPipeline": "Beszédfelismeréssel és szövegfelolvasással",
-  "callThinking": "Gondolkodik…"
+  "callThinking": "Gondolkodik…",
+  "desktopStartAtLogin": "Indítás bejelentkezéskor",
+  "desktopStartAtLoginDescription": "Bejelentkezéskor megnyitja a NeoAgentet a menüsoron vagy a tálcán, ablak nélkül.",
+  "desktopRunInBackground": "Elérhető bezárt ablakkal is",
+  "desktopRunInBackgroundDescription": "Az ügynököd használhatja ezt a számítógépet, amíg a NeoAgent a menüsoron vagy a tálcán vár, és a NeoAgent bejelentkezéskor újra elindul.",
+  "desktopKeepAvailable": "Elérhető marad a háttérben",
+  "devicesUseThisComputerTitle": "Engedd, hogy az ügynököd ezt a számítógépet használja",
+  "devicesUseThisComputerDetail": "A NeoAgent ezen a számítógépen fut, így az ügynököd felhőalapú számítógép helyett a saját alkalmazásaidban és fájljaidban dolgozhat – csak az általad engedélyezett hozzáféréssel.",
+  "devicesUseThisComputer": "Ezt a számítógépet használom"
 }

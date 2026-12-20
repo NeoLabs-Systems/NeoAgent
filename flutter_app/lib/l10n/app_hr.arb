@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Prepoznavanje govora i pretvorba teksta u govor",
   "voiceSpeechGroupDescription": "Koristi se za glasovne poruke, diktiranje i glasovne odgovore te za pozive u načinu STT + TTS. Automatsko prepoznavanje govora koristi OpenAI, Gemini ili Deepgram, ovisno o tome koji API ključ postoji. Model glasovnih odgovora je model za razgovor koji odgovara.",
   "callViaSpeechPipeline": "Putem prepoznavanja govora i pretvorbe teksta u govor",
-  "callThinking": "Razmišlja…"
+  "callThinking": "Razmišlja…",
+  "desktopStartAtLogin": "Pokreni pri prijavi",
+  "desktopStartAtLoginDescription": "Otvara NeoAgent u traci izbornika ili području obavijesti pri prijavi, bez prozora.",
+  "desktopRunInBackground": "Dostupno i sa zatvorenim prozorom",
+  "desktopRunInBackgroundDescription": "Vaš agent može koristiti ovo računalo dok NeoAgent čeka u traci izbornika ili području obavijesti, a NeoAgent se ponovno pokreće pri prijavi.",
+  "desktopKeepAvailable": "Zadrži dostupnim u pozadini",
+  "devicesUseThisComputerTitle": "Dopustite agentu da koristi ovo računalo",
+  "devicesUseThisComputerDetail": "NeoAgent radi na ovom računalu pa vaš agent može raditi u vašim vlastitim aplikacijama i datotekama umjesto na računalu u oblaku – samo s pristupom koji dopustite.",
+  "devicesUseThisComputer": "Koristi ovo računalo"
 }

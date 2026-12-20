@@ -14,9 +14,26 @@ struct _MyApplication {
 
 G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
+// The login entry starts the app with --background: it stays in the tray.
+static gboolean launched_in_background(MyApplication* self) {
+  if (self->dart_entrypoint_arguments == nullptr) {
+    return FALSE;
+  }
+  for (char** argument = self->dart_entrypoint_arguments; *argument != nullptr;
+       argument++) {
+    if (g_strcmp0(*argument, "--background") == 0) {
+      return TRUE;
+    }
+  }
+  return FALSE;
+}
+
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView *view)
 {
+  if (launched_in_background(self)) {
+    return;
+  }
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
 }
 

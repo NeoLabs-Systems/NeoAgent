@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Għarfien tad-diskors u test għal diskors",
   "voiceSpeechGroupDescription": "Jintużaw għal noti bil-vuċi, dettatura u tweġibiet bil-vuċi, u għal sejħiet fil-mod STT + TTS. L-għarfien awtomatiku tad-diskors juża OpenAI, Gemini jew Deepgram, skont liema ċavetta API hemm. Il-mudell tat-tweġibiet bil-vuċi huwa l-mudell taċ-chat li jwieġeb.",
   "callViaSpeechPipeline": "Permezz ta' għarfien tad-diskors u test għal diskors",
-  "callThinking": "Qed jaħseb…"
+  "callThinking": "Qed jaħseb…",
+  "desktopStartAtLogin": "Ibda mal-login",
+  "desktopStartAtLoginDescription": "Jiftaħ NeoAgent fil-menu bar jew fit-tray meta tidħol, mingħajr tieqa.",
+  "desktopRunInBackground": "Disponibbli bit-tieqa magħluqa",
+  "desktopRunInBackgroundDescription": "L-aġent tiegħek jista' juża dan il-kompjuter waqt li NeoAgent jistenna fil-menu bar jew fit-tray, u NeoAgent jerġa' jibda meta tidħol.",
+  "desktopKeepAvailable": "Żomm disponibbli fl-isfond",
+  "devicesUseThisComputerTitle": "Ħalli lill-aġent tiegħek juża dan il-kompjuter",
+  "devicesUseThisComputerDetail": "NeoAgent jaħdem fuq dan il-kompjuter, allura l-aġent tiegħek jista' jaħdem fl-apps u l-fajls tiegħek minflok fuq kompjuter fil-cloud – bl-aċċess li tippermetti biss.",
+  "devicesUseThisComputer": "Uża dan il-kompjuter"
 }

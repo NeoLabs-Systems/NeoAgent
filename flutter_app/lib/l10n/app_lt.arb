@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Kalbos atpažinimas ir tekstas į kalbą",
   "voiceSpeechGroupDescription": "Naudojami balso žinutėms, diktavimui ir balso atsakymams, taip pat skambučiams režimu STT + TTS. Automatinis kalbos atpažinimas naudoja OpenAI, Gemini arba Deepgram, priklausomai nuo turimo API rakto. Balso atsakymų modelis yra pokalbių modelis, kuris atsako.",
   "callViaSpeechPipeline": "Per kalbos atpažinimą ir tekstą į kalbą",
-  "callThinking": "Galvoja…"
+  "callThinking": "Galvoja…",
+  "desktopStartAtLogin": "Paleisti prisijungus",
+  "desktopStartAtLoginDescription": "Prisijungus atidaro NeoAgent meniu juostoje arba pranešimų srityje, be lango.",
+  "desktopRunInBackground": "Pasiekiama ir uždarius langą",
+  "desktopRunInBackgroundDescription": "Jūsų agentas gali naudoti šį kompiuterį, kol NeoAgent laukia meniu juostoje arba pranešimų srityje, o prisijungus NeoAgent vėl paleidžiamas.",
+  "desktopKeepAvailable": "Palikti pasiekiamą fone",
+  "devicesUseThisComputerTitle": "Leiskite agentui naudoti šį kompiuterį",
+  "devicesUseThisComputerDetail": "NeoAgent veikia šiame kompiuteryje, todėl jūsų agentas gali dirbti jūsų programose ir failuose vietoj debesų kompiuterio – tik su jūsų leidžiama prieiga.",
+  "devicesUseThisComputer": "Naudoti šį kompiuterį"
 }

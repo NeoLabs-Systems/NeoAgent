@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Rozpoznawanie mowy i zamiana tekstu na mowę",
   "voiceSpeechGroupDescription": "Używane do notatek głosowych, dyktowania i wiadomości głosowych oraz do rozmów w trybie STT + TTS. Automatyczne rozpoznawanie mowy używa OpenAI, Gemini lub Deepgram, zależnie od dostępnego klucza API. Model odpowiedzi głosowych to model czatu, który odpowiada.",
   "callViaSpeechPipeline": "Przez rozpoznawanie mowy i zamianę tekstu na mowę",
-  "callThinking": "Myśli…"
+  "callThinking": "Myśli…",
+  "desktopStartAtLogin": "Uruchamiaj po zalogowaniu",
+  "desktopStartAtLoginDescription": "Po zalogowaniu otwiera NeoAgent na pasku menu lub w zasobniku, bez okna.",
+  "desktopRunInBackground": "Dostępny przy zamkniętym oknie",
+  "desktopRunInBackgroundDescription": "Twój agent może używać tego komputera, gdy NeoAgent czeka na pasku menu lub w zasobniku, a NeoAgent uruchamia się ponownie po zalogowaniu.",
+  "desktopKeepAvailable": "Zachowaj dostępność w tle",
+  "devicesUseThisComputerTitle": "Pozwól agentowi używać tego komputera",
+  "devicesUseThisComputerDetail": "NeoAgent działa na tym komputerze, więc Twój agent może pracować w Twoich aplikacjach i plikach zamiast na komputerze w chmurze – tylko z dostępem, na który pozwolisz.",
+  "devicesUseThisComputer": "Użyj tego komputera"
 }

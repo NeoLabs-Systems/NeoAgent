@@ -21,8 +21,12 @@ import (
 const (
 	RuntimeManifestPrefix = "neoagent-runtime-manifest-"
 	RuntimeMetadataPrefix = "neoagent-runtime-metadata-"
-	ReleaseManifestPrefix = "neoagent-release-manifest-"
-	Repository            = "NeoLabs-Systems/NeoAgent"
+	// The portable QEMU runtime is published apart from the server runtime:
+	// a server downloads it the first time someone starts a cloud computer.
+	ComputerRuntimeManifestPrefix = "neoagent-computer-runtime-manifest-"
+	ComputerRuntimeMetadataPrefix = "neoagent-computer-runtime-metadata-"
+	ReleaseManifestPrefix         = "neoagent-release-manifest-"
+	Repository                    = "NeoLabs-Systems/NeoAgent"
 )
 
 // RuntimeAssetName is the runtime archive of a platform, architecture and
@@ -31,7 +35,14 @@ func RuntimeAssetName(platform, architecture, version string) string {
 	return fmt.Sprintf("neoagent-runtime-%s-%s-%s.zip", platform, architecture, strings.TrimPrefix(version, "v"))
 }
 
-// WriteRuntimeMetadata digests a runtime archive into its metadata file.
+// ComputerRuntimeAssetName is the portable QEMU archive of a platform,
+// architecture and version.
+func ComputerRuntimeAssetName(platform, architecture, version string) string {
+	return fmt.Sprintf("neoagent-computer-runtime-%s-%s-%s.zip", platform, architecture, strings.TrimPrefix(version, "v"))
+}
+
+// WriteRuntimeMetadata digests a runtime or computer runtime archive into its
+// metadata file.
 func WriteRuntimeMetadata(asset, output, platform, architecture string) error {
 	sum, size, err := nlrelease.FileDigest(asset)
 	if err != nil {
@@ -57,13 +68,23 @@ func WriteRuntimeMetadata(asset, output, platform, architecture string) error {
 // partial one leaves the missing computers unable to update until the next
 // complete release. skip names the platforms knowingly left out of this one.
 func WriteRuntimeManifest(dir, output, version, privateKey string, skip ...string) error {
+	return writeArtifactManifest(dir, RuntimeMetadataPrefix, "runtime", output, version, privateKey, skip)
+}
+
+// WriteComputerRuntimeManifest is WriteRuntimeManifest for the portable QEMU
+// archives.
+func WriteComputerRuntimeManifest(dir, output, version, privateKey string, skip ...string) error {
+	return writeArtifactManifest(dir, ComputerRuntimeMetadataPrefix, "computer runtime", output, version, privateKey, skip)
+}
+
+func writeArtifactManifest(dir, metadataPrefix, kind, output, version, privateKey string, skip []string) error {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return err
 	}
 	var artifacts []nlrelease.Artifact
 	for _, e := range entries {
-		if !strings.HasPrefix(e.Name(), RuntimeMetadataPrefix) || !strings.HasSuffix(e.Name(), ".json") {
+		if !strings.HasPrefix(e.Name(), metadataPrefix) || !strings.HasSuffix(e.Name(), ".json") {
 			continue
 		}
 		raw, err := os.ReadFile(filepath.Join(dir, e.Name()))
@@ -77,7 +98,7 @@ func WriteRuntimeManifest(dir, output, version, privateKey string, skip ...strin
 		artifacts = append(artifacts, a)
 	}
 	if missing := missingTargets(artifacts, skip); len(missing) > 0 {
-		return fmt.Errorf("runtime builds are missing for %s; no manifest was written", strings.Join(missing, ", "))
+		return fmt.Errorf("%s builds are missing for %s; no manifest was written", kind, strings.Join(missing, ", "))
 	}
 	m, err := nlrelease.NewRuntimeManifest(setupcontract.C.SchemaVersion, version, artifacts, setupcontract.C.RuntimeTargets)
 	if err != nil {
@@ -124,6 +145,15 @@ func WriteReleaseManifest(dir, output, version, privateKey string) error {
 		return err
 	}
 	return nlrelease.WriteSigned(output, data, privateKey, setupcontract.PublicKey())
+}
+
+// TrustedKey is the key runtime manifests must be signed with:
+// NEOAGENT_RUNTIME_PUBLIC_KEY, or the embedded key.
+func TrustedKey() (string, error) {
+	if k := strings.TrimSpace(os.Getenv("NEOAGENT_RUNTIME_PUBLIC_KEY")); k != "" {
+		return nlrelease.NormalizePublicKey(k)
+	}
+	return setupcontract.PublicKey(), nil
 }
 
 // VerifyManifest checks a manifest's signature against publicKey, or the

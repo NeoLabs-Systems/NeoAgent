@@ -70,17 +70,18 @@ type QemuOptions struct {
 	ServerPort int
 	// Download fetches the pinned guest image; nil uses HTTPS.
 	Download func(ctx context.Context, url, destination string) error
+	// FetchQemu downloads the computer runtime when no QEMU is found; nil
+	// means QEMU has to be installed beforehand.
+	FetchQemu QemuFetch
 }
 
 // QemuManager runs each user's computer as a QEMU micro-VM.
 type QemuManager struct {
 	o              QemuOptions
 	arch           string
-	qemuBinary     string
-	qemuImg        string
-	qemuData       string
-	accelerators   []string
-	profile        ResourceProfile
+	toolsMu        sync.RWMutex
+	tools          qemuTools
+	installMu      sync.Mutex
 	bootTimeout    time.Duration
 	guestAgentPort int
 	baseImagePath  string
@@ -93,6 +94,25 @@ type QemuManager struct {
 	onStopped func(string)
 }
 
+// qemuTools is what discovery found. It changes once at most: when the
+// computer runtime is downloaded the first time a computer starts.
+type qemuTools struct {
+	binary, img, data string
+	accelerators      []string
+	profile           ResourceProfile
+}
+
+func (t qemuTools) accelerator() string {
+	if len(t.accelerators) > 0 {
+		return t.accelerators[0]
+	}
+	return ""
+}
+
+func (t qemuTools) installed() bool {
+	return vm.IsRunnableCommand(t.binary) && vm.IsRunnableCommand(t.img)
+}
+
 // NewQemuManager discovers QEMU and prepares the computer directories.
 func NewQemuManager(o QemuOptions) *QemuManager {
 	m := &QemuManager{o: o, instances: map[string]*Session{}, starting: map[string]bool{}, starts: newStartTracker()}
@@ -100,31 +120,7 @@ func NewQemuManager(o QemuOptions) *QemuManager {
 	if o.Architecture == "" {
 		m.arch = hostArchitecture()
 	}
-	m.qemuBinary = discovered(o.QemuBinary, func() string { return m.resolveExecutable(vm.SystemBinaryName(m.arch), "NEOAGENT_QEMU_SYSTEM_BINARY") })
-	m.qemuImg = discovered(o.QemuImgBinary, func() string { return m.resolveExecutable("qemu-img", "NEOAGENT_QEMU_IMG_BINARY") })
-	m.qemuData = m.resolveDataDirectory()
-	if m.qemuBinary != "" && goruntime.GOOS == "darwin" && m.ownedBinary(m.qemuBinary) {
-		vm.EnsureHypervisorSignature(context.Background(), m.qemuBinary)
-	}
-	m.accelerators = o.Accelerators
-	if m.accelerators == nil && m.qemuBinary != "" {
-		m.accelerators = vm.SelectAccelerators(context.Background(), m.qemuBinary, goruntime.GOOS, func(a string) bool {
-			switch a {
-			case "kvm":
-				return vm.KVMUsable()
-			case "hvf":
-				return vm.HasHypervisorEntitlement(context.Background(), m.qemuBinary)
-			}
-			return true
-		})
-	}
-	if o.Profile != nil {
-		m.profile = *o.Profile
-	} else {
-		opts := storedResourceOptions(o.Dirs.RuntimeHome, o.Env)
-		opts.Accelerator = m.accelerator()
-		m.profile = ComputerResourceProfile(opts)
-	}
+	m.tools = m.discover()
 	m.bootTimeout = o.BootTimeout
 	if m.bootTimeout <= 0 {
 		if ms, err := strconv.Atoi(trimmed(o.Env.get("NEOAGENT_VM_BOOT_TIMEOUT_MS"))); err == nil && ms > 0 {
@@ -142,6 +138,72 @@ func NewQemuManager(o QemuOptions) *QemuManager {
 		_ = ensurePrivateDir(dir)
 	}
 	return m
+}
+
+// discover finds QEMU, its firmware and the accelerators it can use.
+func (m *QemuManager) discover() qemuTools {
+	o := m.o
+	var t qemuTools
+	t.binary = discovered(o.QemuBinary, func() string { return m.resolveExecutable(vm.SystemBinaryName(m.arch), "NEOAGENT_QEMU_SYSTEM_BINARY") })
+	t.img = discovered(o.QemuImgBinary, func() string { return m.resolveExecutable("qemu-img", "NEOAGENT_QEMU_IMG_BINARY") })
+	t.data = m.resolveDataDirectory(t.binary)
+	if t.binary != "" && goruntime.GOOS == "darwin" && m.ownedBinary(t.binary) {
+		vm.EnsureHypervisorSignature(context.Background(), t.binary)
+	}
+	t.accelerators = o.Accelerators
+	if t.accelerators == nil && t.binary != "" {
+		t.accelerators = vm.SelectAccelerators(context.Background(), t.binary, goruntime.GOOS, func(a string) bool {
+			switch a {
+			case "kvm":
+				return vm.KVMUsable()
+			case "hvf":
+				return vm.HasHypervisorEntitlement(context.Background(), t.binary)
+			}
+			return true
+		})
+	}
+	if o.Profile != nil {
+		t.profile = *o.Profile
+	} else {
+		opts := storedResourceOptions(o.Dirs.RuntimeHome, o.Env)
+		opts.Accelerator = t.accelerator()
+		t.profile = ComputerResourceProfile(opts)
+	}
+	return t
+}
+
+func (m *QemuManager) current() qemuTools {
+	m.toolsMu.RLock()
+	defer m.toolsMu.RUnlock()
+	return m.tools
+}
+
+// ensureQemu downloads the computer runtime the first time a computer starts
+// on a machine without QEMU, then picks it up without a restart.
+func (m *QemuManager) ensureQemu(ctx context.Context) error {
+	if m.current().installed() {
+		return nil
+	}
+	if m.o.FetchQemu == nil {
+		return m.unavailableError()
+	}
+	m.installMu.Lock()
+	defer m.installMu.Unlock()
+	if m.current().installed() {
+		return nil
+	}
+	m.o.Env.logger().Info("Downloading the verified QEMU computer runtime", "architecture", m.arch)
+	if err := InstallQemuRuntime(ctx, m.o.FetchQemu, stagedQemuRuntimeDirectory(m.o.Dirs.RuntimeHome), m.arch); err != nil {
+		return &CodedError{Message: "The cloud computer runtime could not be downloaded: " + err.Error(), Code: "COMPUTER_RUNTIME_DOWNLOAD_FAILED", Status: 503}
+	}
+	tools := m.discover()
+	m.toolsMu.Lock()
+	m.tools = tools
+	m.toolsMu.Unlock()
+	if !tools.installed() {
+		return m.unavailableError()
+	}
+	return nil
 }
 
 func discovered(explicit string, discover func() string) string {
@@ -186,11 +248,11 @@ func (m *QemuManager) resolveExecutable(name, envName string) string {
 	return vm.ResolveExecutable(name, candidates)
 }
 
-func (m *QemuManager) resolveDataDirectory() string {
+func (m *QemuManager) resolveDataDirectory(binary string) string {
 	var candidates []string
 	candidates = append(candidates, trimmed(m.o.Env.get("NEOAGENT_QEMU_DATA_DIR")))
-	if m.qemuBinary != "" && strings.ContainsRune(m.qemuBinary, filepath.Separator) {
-		candidates = append(candidates, filepath.Join(filepath.Dir(m.qemuBinary), "..", "share", "qemu"))
+	if binary != "" && strings.ContainsRune(binary, filepath.Separator) {
+		candidates = append(candidates, filepath.Join(filepath.Dir(binary), "..", "share", "qemu"))
 	}
 	candidates = append(candidates,
 		filepath.Join(m.o.Dirs.AppDir, "computer-runtime", "qemu", "share", "qemu"),
@@ -234,10 +296,7 @@ func (m *QemuManager) ownedBinary(binary string) bool {
 }
 
 func (m *QemuManager) accelerator() string {
-	if len(m.accelerators) > 0 {
-		return m.accelerators[0]
-	}
-	return ""
+	return m.current().accelerator()
 }
 
 // storedResourceOptions reads the limits `neoagent setup` stored in
@@ -293,14 +352,18 @@ func nullable(s string) any {
 
 // Readiness implements VMManager.
 func (m *QemuManager) Readiness() *omap {
-	qemuOK := vm.IsRunnableCommand(m.qemuBinary)
-	imgOK := vm.IsRunnableCommand(m.qemuImg)
+	t := m.current()
+	qemuOK := vm.IsRunnableCommand(t.binary)
+	imgOK := vm.IsRunnableCommand(t.img)
+	// Without QEMU a server that can download it is still ready: the first
+	// computer to start fetches it.
+	downloads := !(qemuOK && imgOK) && m.o.FetchQemu != nil
 	agentOK := resolveGuestAgent(m.o.Env, m.o.Dirs, m.arch) != ""
 	missing := []string{}
-	if !qemuOK {
+	if !qemuOK && !downloads {
 		missing = append(missing, vm.SystemBinaryName(m.arch))
 	}
-	if !imgOK {
+	if !imgOK && !downloads {
 		missing = append(missing, "qemu-img")
 	}
 	if !agentOK {
@@ -309,18 +372,19 @@ func (m *QemuManager) Readiness() *omap {
 	image := m.imagePath()
 	_, imageErr := os.Stat(image)
 	return obj(
-		"ready", qemuOK && imgOK && agentOK,
+		"ready", (qemuOK && imgOK || downloads) && agentOK,
 		"qemuAvailable", qemuOK && imgOK,
-		"qemuBinary", nullable(m.qemuBinary),
-		"qemuImgBinary", nullable(m.qemuImg),
-		"qemuDataDirectory", nullable(m.qemuData),
+		"qemuDownloadsOnStart", downloads,
+		"qemuBinary", nullable(t.binary),
+		"qemuImgBinary", nullable(t.img),
+		"qemuDataDirectory", nullable(t.data),
 		"architecture", m.arch,
-		"accelerator", nullable(m.accelerator()),
-		"compatibilityMode", m.accelerator() == "tcg",
+		"accelerator", nullable(t.accelerator()),
+		"compatibilityMode", t.accelerator() == "tcg",
 		"imageReady", imageErr == nil,
 		"image", image,
 		"missing", missing,
-		"resources", m.profile,
+		"resources", t.profile,
 	)
 }
 
@@ -414,13 +478,17 @@ func sessionStatus(s *Session, transient *omap, capabilities []string, readiness
 		Set("readiness", readiness)
 }
 
-// PrepareRuntime makes sure QEMU is present and the base image downloaded.
-func (m *QemuManager) PrepareRuntime(ctx context.Context, downloadImage bool) (*omap, error) {
+// PrepareRuntime checks the computer runtime. With download it also fetches
+// QEMU and the base image now rather than on the first start.
+func (m *QemuManager) PrepareRuntime(ctx context.Context, download bool) (*omap, error) {
 	if !m.Readiness().Bool("ready") {
 		return nil, m.unavailableError()
 	}
 	image := m.imagePath()
-	if downloadImage {
+	if download {
+		if err := m.ensureQemu(ctx); err != nil {
+			return nil, err
+		}
 		var err error
 		if image, err = m.ensureBaseImage(ctx); err != nil {
 			return nil, err
@@ -575,16 +643,21 @@ func writePrivate(path, content string) error {
 
 func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 	log := m.o.Env.logger()
+	if err := m.ensureQemu(ctx); err != nil {
+		log.Error(err.Error())
+		return nil, err
+	}
 	if !m.Readiness().Bool("ready") {
 		err := m.unavailableError()
 		log.Error(err.Error())
 		return nil, err
 	}
+	tools := m.current()
 	agent, err := readGuestAgent(m.o.Env, m.o.Dirs, m.arch)
 	if err != nil {
 		return nil, err
 	}
-	resources, err := AllocateComputerResources(m.profile, m.activeAllocations())
+	resources, err := AllocateComputerResources(tools.profile, m.activeAllocations())
 	if err != nil {
 		return nil, err
 	}
@@ -592,7 +665,7 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 	if err != nil {
 		return nil, err
 	}
-	img := vm.Img{Binary: m.qemuImg}
+	img := vm.Img{Binary: tools.img}
 	instanceDir := filepath.Join(m.o.Dirs.instanceRoot(), UserDirectoryKey(key))
 	if err := ensurePrivateDir(instanceDir); err != nil {
 		return nil, err
@@ -637,10 +710,10 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 		liability += 8 * gib
 	}
 	storage := Storage{AvailableBytes: available, SparseLiabilityBytes: liability}
-	if available <= 0 || StorageHeadroomBytes(m.profile, storage) < 0 {
+	if available <= 0 || StorageHeadroomBytes(tools.profile, storage) < 0 {
 		toGiB := func(b int64) string { return strconv.FormatFloat(float64(b)/gib, 'f', 1, 64) }
 		return nil, &CodedError{
-			Message: fmt.Sprintf("Starting this cloud computer needs more free storage: %s GiB free, %d%% held back for the host, and %s GiB reserved for disk growth in running and starting computers.", toGiB(available), m.profile.StorageReservePercent, toGiB(liability)),
+			Message: fmt.Sprintf("Starting this cloud computer needs more free storage: %s GiB free, %d%% held back for the host, and %s GiB reserved for disk growth in running and starting computers.", toGiB(available), tools.profile.StorageReservePercent, toGiB(liability)),
 			Code:    CodeStorageCapacity, Status: 507,
 		}
 	}
@@ -664,7 +737,7 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 		return nil, err
 	}
 	if !fileExists(dataDisk) {
-		size, err := ChooseDataDiskGiB(m.profile, storage)
+		size, err := ChooseDataDiskGiB(tools.profile, storage)
 		if err != nil {
 			return nil, err
 		}
@@ -735,10 +808,10 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 		}
 	}
 	args, err := BuildQEMUArgs(QEMUArgsConfig{
-		Architecture: m.arch, Accelerators: m.accelerators, MemoryMB: int(resources.MemoryMb), CPUs: resources.CPUs,
+		Architecture: m.arch, Accelerators: tools.accelerators, MemoryMB: int(resources.MemoryMb), CPUs: resources.CPUs,
 		SystemDisk: systemDisk, DataDisk: dataDisk, SeedImage: seed.ImagePath,
 		GuestAgentPort: m.guestAgentPort, HostAgentPort: hostAgentPort, VNC: vnc, QMP: qmp,
-		QEMUDataDirectory: m.qemuData, ARMFirmwareCode: armCode, ARMFirmwareVariables: armVars,
+		QEMUDataDirectory: tools.data, ARMFirmwareCode: armCode, ARMFirmwareVariables: armVars,
 		KernelImage: kernel, InitrdImage: initrd,
 	})
 	if err != nil {
@@ -749,7 +822,7 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 	if err != nil {
 		return nil, err
 	}
-	process, err := proc.Start(proc.Spec{Path: m.qemuBinary, Args: args, Dir: instanceDir, Stdout: logFile, Stderr: logFile})
+	process, err := proc.Start(proc.Spec{Path: tools.binary, Args: args, Dir: instanceDir, Stdout: logFile, Stderr: logFile})
 	logFile.Close()
 	session := NewSession()
 	session.InstanceDir = instanceDir

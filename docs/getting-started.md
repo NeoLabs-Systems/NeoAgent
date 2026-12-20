@@ -13,7 +13,7 @@ description: Install NeoAgent, pick a setup mode, create the first account, and 
 - **A machine you control.** A PC, home server, NAS or VPS. Keep it on if tasks, messaging or remote access should keep working.
 - **An AI model.** An API key, a local Ollama server, or an account you already have. See [Models](models.md).
 - **About 1 GB for the cloud computer.** Its system image downloads on first use.
-- **Hardware virtualization, ideally.** The cloud computer runs in QEMU with KVM, HVF or WHPX; without them it falls back to slower emulation.
+- **Hardware virtualization, ideally.** The cloud computer runs in QEMU with KVM, HVF or WHPX; without them it falls back to slower emulation. QEMU downloads the first time a cloud computer starts.
 
 ## 📦 Pick an install path
 

@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Kõnetuvastus ja tekst kõneks",
   "voiceSpeechGroupDescription": "Kasutatakse häälsõnumite, dikteerimise ja häälvastuste jaoks ning kõnede jaoks režiimis STT + TTS. Automaatne kõnetuvastus kasutab OpenAI-d, Geminit või Deepgrami, olenevalt sellest, milline API-võti on olemas. Häälvastuse mudel on vestlusmudel, mis vastab.",
   "callViaSpeechPipeline": "Kõnetuvastuse ja teksti kõneks muutmise kaudu",
-  "callThinking": "Mõtleb…"
+  "callThinking": "Mõtleb…",
+  "desktopStartAtLogin": "Käivita sisselogimisel",
+  "desktopStartAtLoginDescription": "Avab sisselogimisel NeoAgenti menüüribal või süsteemisalves, ilma aknata.",
+  "desktopRunInBackground": "Saadaval ka suletud aknaga",
+  "desktopRunInBackgroundDescription": "Sinu agent saab seda arvutit kasutada, kui NeoAgent ootab menüüribal või süsteemisalves, ja NeoAgent käivitub sisselogimisel uuesti.",
+  "desktopKeepAvailable": "Hoia taustal saadaval",
+  "devicesUseThisComputerTitle": "Luba agendil seda arvutit kasutada",
+  "devicesUseThisComputerDetail": "NeoAgent töötab selles arvutis, nii et sinu agent saab pilvearvuti asemel töötada sinu enda rakendustes ja failides – ainult sinu lubatud ligipääsuga.",
+  "devicesUseThisComputer": "Kasuta seda arvutit"
 }

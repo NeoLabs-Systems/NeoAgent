@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Reconocimiento de voz y texto a voz",
   "voiceSpeechGroupDescription": "Se usan para notas de voz, dictado y mensajes de voz, y para las llamadas en modo STT + TTS. El reconocimiento automático usa OpenAI, Gemini o Deepgram, según qué clave de API haya. El modelo de respuesta de voz es el modelo de chat que responde.",
   "callViaSpeechPipeline": "Mediante reconocimiento de voz y texto a voz",
-  "callThinking": "Pensando…"
+  "callThinking": "Pensando…",
+  "desktopStartAtLogin": "Iniciar al iniciar sesión",
+  "desktopStartAtLoginDescription": "Abre NeoAgent en la barra de menús o en la bandeja al iniciar sesión, sin ventana.",
+  "desktopRunInBackground": "Disponible con la ventana cerrada",
+  "desktopRunInBackgroundDescription": "Tu agente puede usar este ordenador mientras NeoAgent espera en la barra de menús o en la bandeja, y NeoAgent vuelve a iniciarse cuando inicias sesión.",
+  "desktopKeepAvailable": "Mantener disponible en segundo plano",
+  "devicesUseThisComputerTitle": "Deja que tu agente use este ordenador",
+  "devicesUseThisComputerDetail": "NeoAgent se ejecuta en este ordenador, así que tu agente puede trabajar en tus propias apps y archivos en lugar de en un ordenador en la nube, solo con el acceso que permitas.",
+  "devicesUseThisComputer": "Usar este ordenador"
 }

@@ -186,7 +186,7 @@ func (a *App) checkWebClient() error {
 // computerReadiness reports the computer runtime the way status and doctor
 // show it: ready, image downloaded, isolated.
 func (a *App) computerReadiness() (ready, imageReady, isolated bool, detail string) {
-	vmm := agentruntime.NewComputerVMManager(agentruntime.Dirs{AppDir: a.AppDir, RuntimeHome: a.Paths.Home, DataDir: a.Paths.DataDir}, agentruntime.Env{Getenv: os.Getenv}, a.Port())
+	vmm := agentruntime.NewComputerVMManager(agentruntime.Dirs{AppDir: a.AppDir, RuntimeHome: a.Paths.Home, DataDir: a.Paths.DataDir}, agentruntime.Env{Getenv: os.Getenv}, a.Port(), a.computerRuntimeFetch())
 	if vmm == nil {
 		return true, true, false, "Runs directly on this computer"
 	}

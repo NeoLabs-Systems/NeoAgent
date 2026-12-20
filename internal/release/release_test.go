@@ -69,14 +69,18 @@ func TestStageRuntimeAndMetadata(t *testing.T) {
 
 	stage := filepath.Join(t.TempDir(), "stage")
 	err := StageRuntime(StageOptions{Output: stage, Binary: bin, Guests: []string{guest}, WebDir: filepath.Join(src, "public"), LandingDir: filepath.Join(src, "landing"),
-		ComputerRuntime: filepath.Join(src, "qemu"), Platform: "linux", Architecture: "x64", License: lic})
+		Platform: "linux", Architecture: "x64", License: lic})
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, rel := range []string{"app/bin/neoagent", "app/bin/neoagent-guest-linux-amd64", "app/public/index.html", "app/landing/index.html", "app/computer-runtime/qemu/share/qemu/bios.bin", "app/LICENSE"} {
+	for _, rel := range []string{"app/bin/neoagent", "app/bin/neoagent-guest-linux-amd64", "app/public/index.html", "app/landing/index.html", "app/LICENSE"} {
 		if _, err := os.Stat(filepath.Join(stage, rel)); err != nil {
 			t.Errorf("missing %s", rel)
 		}
+	}
+	// QEMU ships as its own archive, downloaded when a computer first starts.
+	if _, err := os.Stat(filepath.Join(stage, "app", "computer-runtime")); err == nil {
+		t.Error("the runtime still carries QEMU")
 	}
 	if info, _ := os.Stat(filepath.Join(stage, "app/bin/neoagent")); info.Mode().Perm()&0o111 == 0 {
 		t.Fatal("binary is not executable")
@@ -149,6 +153,10 @@ func TestStageRuntimeAndMetadata(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
+	}
+	// The computer runtime manifest reads only its own metadata.
+	if err := WriteComputerRuntimeManifest(dist, filepath.Join(dist, ComputerRuntimeManifestPrefix+"1.2.3.json"), "1.2.3", ""); err == nil || !strings.Contains(err.Error(), "computer runtime builds are missing") {
+		t.Fatal("computer runtime manifest:", err)
 	}
 	// Without the real private key the manifest cannot be signed.
 	if err := WriteRuntimeManifest(dist, filepath.Join(dist, RuntimeManifestPrefix+"1.2.3.json"), "1.2.3", ""); err == nil {

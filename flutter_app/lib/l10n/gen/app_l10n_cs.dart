@@ -14668,4 +14668,32 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get callThinking => 'Přemýšlí…';
+
+  @override
+  String get desktopStartAtLogin => 'Spustit po přihlášení';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Po přihlášení otevře NeoAgent v řádku nabídek nebo v oznamovací oblasti, bez okna.';
+
+  @override
+  String get desktopRunInBackground => 'Dostupné i se zavřeným oknem';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Váš agent může tento počítač používat, zatímco NeoAgent čeká v řádku nabídek nebo v oznamovací oblasti, a NeoAgent se po přihlášení znovu spustí.';
+
+  @override
+  String get desktopKeepAvailable => 'Ponechat dostupné na pozadí';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Nechte agenta používat tento počítač';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent běží na tomto počítači, takže váš agent může pracovat ve vašich vlastních aplikacích a souborech místo cloudového počítače – jen s přístupem, který povolíte.';
+
+  @override
+  String get devicesUseThisComputer => 'Použít tento počítač';
 }

@@ -24,6 +24,8 @@ If a platform's runtime cannot be built, the executables stage publishes nothing
 | Server runtime | `neoagent-runtime-<platform>-<arch>-<version>.zip` | `neoagent-release stage-runtime` and `runtime-archive` |
 | Runtime metadata | `neoagent-runtime-metadata-<platform>-<arch>.json` (size, SHA-256) | `neoagent-release runtime-metadata` |
 | Runtime manifest | `neoagent-runtime-manifest-<version>.json` and `.sig` | `neoagent-release runtime-manifest` |
+| Computer runtime | `neoagent-computer-runtime-<platform>-<arch>-<version>.zip` (portable QEMU) | `neoagent-release stage-qemu` and `runtime-archive` |
+| Computer runtime metadata and manifest | `neoagent-computer-runtime-metadata-<platform>-<arch>.json`; `neoagent-computer-runtime-manifest-<version>.json` and `.sig` | `neoagent-release runtime-metadata` and `computer-runtime-manifest` |
 | Release asset manifest | `neoagent-release-manifest-<version>.json` and `.sig` (SHA-256 of every asset) | `neoagent-release release-manifest` |
 | Standalone CLI | `neoagent-cli-<platform>-<arch>-<version>` (`.exe` on Windows) | The `neoagent` binary itself |
 | Desktop installers | `.dmg`, Inno Setup `.exe`, `.deb`, `.pkg.tar.zst`, `.AppImage` | Flutter desktop builds |
@@ -44,9 +46,21 @@ neoagent-runtime-<platform>-<arch>-<version>.zip
     ├── bin/neoagent-guest-linux-<arch> agent inside each cloud computer
     ├── public/                         the built web client
     ├── landing/
-    ├── computer-runtime/qemu/          portable QEMU, qemu-img and firmware
     └── LICENSE
 ```
+
+## Computer runtime on demand
+
+QEMU is not in the runtime: most installs never start a cloud computer, or use `docker` or `host`.
+
+1. **First start.** When a user starts a cloud computer and no QEMU is found, the server downloads `neoagent-computer-runtime-<platform>-<arch>-<version>.zip` of its own release.
+2. **Verified.** The computer runtime manifest is checked against the same signing key as the runtime manifest, then the archive's size and SHA-256.
+3. **Staged.** It is unpacked next to `computer-runtime/qemu/` under `NEOAGENT_HOME` and moved into place only when complete; on macOS the emulator is re-signed for HVF.
+4. **Fallback.** A release without a computer runtime for this computer (a development build, a skipped platform) uses the newest one of the release channel.
+
+- **While it downloads.** The app shows **Preparing your computer**, as it does for the guest image.
+- **Ahead of time.** Full setup's "Download the agent's computer now?" and `neoagent repair` fetch QEMU and the guest image right away; `repair` falls back to the system package manager (Homebrew, apt, Chocolatey) when no signed download exists.
+- **Already installed.** A QEMU from an older runtime or the system (`/opt/homebrew/bin`, `/usr/bin`, `C:\Program Files\qemu`) is used as before.
 
 ## Signing keys
 

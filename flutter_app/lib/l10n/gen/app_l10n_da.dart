@@ -14635,4 +14635,32 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get callThinking => 'Tænker…';
+
+  @override
+  String get desktopStartAtLogin => 'Start ved login';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Åbner NeoAgent i menulinjen eller meddelelsesområdet, når du logger ind, uden et vindue.';
+
+  @override
+  String get desktopRunInBackground => 'Tilgængelig med vinduet lukket';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Din agent kan bruge denne computer, mens NeoAgent venter i menulinjen eller meddelelsesområdet, og NeoAgent starter igen, når du logger ind.';
+
+  @override
+  String get desktopKeepAvailable => 'Hold tilgængelig i baggrunden';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Lad din agent bruge denne computer';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent kører på denne computer, så din agent kan arbejde i dine egne apps og filer i stedet for på en cloudcomputer – kun med den adgang, du tillader.';
+
+  @override
+  String get devicesUseThisComputer => 'Brug denne computer';
 }

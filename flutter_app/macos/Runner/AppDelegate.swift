@@ -13,6 +13,17 @@ class AppDelegate: FlutterAppDelegate {
   override func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool {
     return true
   }
+
+  // Opening the app again while it runs in the background (from Finder,
+  // Spotlight or Launchpad) brings its window back instead of doing nothing.
+  override func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+    if !flag, let window = mainFlutterWindow {
+      NSApp.setActivationPolicy(.regular)
+      window.makeKeyAndOrderFront(nil)
+      NSApp.activate(ignoringOtherApps: true)
+    }
+    return true
+  }
 }
 
 final class DesktopCompanionNativePlugin: NSObject {

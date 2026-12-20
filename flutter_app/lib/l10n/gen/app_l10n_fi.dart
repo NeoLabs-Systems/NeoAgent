@@ -14664,4 +14664,32 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get callThinking => 'Miettii…';
+
+  @override
+  String get desktopStartAtLogin => 'Käynnistä kirjautuessa';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Avaa NeoAgentin valikkoriville tai ilmaisinalueelle kirjautuessasi, ilman ikkunaa.';
+
+  @override
+  String get desktopRunInBackground => 'Käytettävissä ikkuna suljettuna';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Agenttisi voi käyttää tätä tietokonetta, kun NeoAgent odottaa valikkorivillä tai ilmaisinalueella, ja NeoAgent käynnistyy uudelleen kirjautuessasi.';
+
+  @override
+  String get desktopKeepAvailable => 'Pidä käytettävissä taustalla';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Anna agentin käyttää tätä tietokonetta';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent toimii tällä tietokoneella, joten agenttisi voi työskennellä omissa sovelluksissasi ja tiedostoissasi pilvitietokoneen sijaan – vain sallimillasi oikeuksilla.';
+
+  @override
+  String get devicesUseThisComputer => 'Käytä tätä tietokonetta';
 }

@@ -14704,4 +14704,32 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get callThinking => 'Galvoja…';
+
+  @override
+  String get desktopStartAtLogin => 'Paleisti prisijungus';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Prisijungus atidaro NeoAgent meniu juostoje arba pranešimų srityje, be lango.';
+
+  @override
+  String get desktopRunInBackground => 'Pasiekiama ir uždarius langą';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Jūsų agentas gali naudoti šį kompiuterį, kol NeoAgent laukia meniu juostoje arba pranešimų srityje, o prisijungus NeoAgent vėl paleidžiamas.';
+
+  @override
+  String get desktopKeepAvailable => 'Palikti pasiekiamą fone';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Leiskite agentui naudoti šį kompiuterį';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent veikia šiame kompiuteryje, todėl jūsų agentas gali dirbti jūsų programose ir failuose vietoj debesų kompiuterio – tik su jūsų leidžiama prieiga.';
+
+  @override
+  String get devicesUseThisComputer => 'Naudoti šį kompiuterį';
 }

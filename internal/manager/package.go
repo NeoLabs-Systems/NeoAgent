@@ -80,21 +80,13 @@ func (a *App) releaseClient() *nlrelease.Client {
 	return c
 }
 
-// signingKey is NEOAGENT_RUNTIME_PUBLIC_KEY or the embedded key.
-func signingKey() (string, error) {
-	if k := strings.TrimSpace(os.Getenv("NEOAGENT_RUNTIME_PUBLIC_KEY")); k != "" {
-		return nlrelease.NormalizePublicKey(k)
-	}
-	return setupcontract.PublicKey(), nil
-}
-
 // availableRuntime is the newest verified runtime of the channel for this
 // computer.
 type availableRuntime = update.Candidate
 
 // runtimeSource is where NeoAgent's signed runtimes are published.
 func (a *App) runtimeSource() (update.Source, error) {
-	key, err := signingKey()
+	key, err := release.TrustedKey()
 	if err != nil {
 		return update.Source{}, cli.Errorf("SETUP_TRUST_NOT_CONFIGURED", "The runtime verification key is invalid.")
 	}

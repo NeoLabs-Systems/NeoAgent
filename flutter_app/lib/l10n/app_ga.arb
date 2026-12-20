@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Aithint cainte agus téacs go caint",
   "voiceSpeechGroupDescription": "Úsáidtear iad le haghaidh nótaí gutha, deachtú agus freagraí gutha, agus le haghaidh glaonna sa mhód STT + TTS. Úsáideann aithint cainte uathoibríoch OpenAI, Gemini nó Deepgram, ag brath ar an eochair API atá ann. Is í an tsamhail freagraí gutha an tsamhail chomhrá a fhreagraíonn.",
   "callViaSpeechPipeline": "Trí aithint cainte agus téacs go caint",
-  "callThinking": "Ag smaoineamh…"
+  "callThinking": "Ag smaoineamh…",
+  "desktopStartAtLogin": "Tosaigh ag logáil isteach",
+  "desktopStartAtLoginDescription": "Osclaíonn sé NeoAgent sa bharra roghchláir nó sa tráidire nuair a logálann tú isteach, gan fuinneog.",
+  "desktopRunInBackground": "Ar fáil leis an bhfuinneog dúnta",
+  "desktopRunInBackgroundDescription": "Is féidir le do ghníomhaire an ríomhaire seo a úsáid fad atá NeoAgent ag fanacht sa bharra roghchláir nó sa tráidire, agus tosaíonn NeoAgent arís nuair a logálann tú isteach.",
+  "desktopKeepAvailable": "Coinnigh ar fáil sa chúlra",
+  "devicesUseThisComputerTitle": "Lig do do ghníomhaire an ríomhaire seo a úsáid",
+  "devicesUseThisComputerDetail": "Ritheann NeoAgent ar an ríomhaire seo, mar sin is féidir le do ghníomhaire oibriú i d'aipeanna agus i do chomhaid féin in ionad ríomhaire néil – gan ach an rochtain a cheadaíonn tú.",
+  "devicesUseThisComputer": "Úsáid an ríomhaire seo"
 }

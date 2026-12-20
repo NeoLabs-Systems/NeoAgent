@@ -14637,4 +14637,32 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get callThinking => 'Mõtleb…';
+
+  @override
+  String get desktopStartAtLogin => 'Käivita sisselogimisel';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Avab sisselogimisel NeoAgenti menüüribal või süsteemisalves, ilma aknata.';
+
+  @override
+  String get desktopRunInBackground => 'Saadaval ka suletud aknaga';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Sinu agent saab seda arvutit kasutada, kui NeoAgent ootab menüüribal või süsteemisalves, ja NeoAgent käivitub sisselogimisel uuesti.';
+
+  @override
+  String get desktopKeepAvailable => 'Hoia taustal saadaval';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Luba agendil seda arvutit kasutada';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent töötab selles arvutis, nii et sinu agent saab pilvearvuti asemel töötada sinu enda rakendustes ja failides – ainult sinu lubatud ligipääsuga.';
+
+  @override
+  String get devicesUseThisComputer => 'Kasuta seda arvutit';
 }

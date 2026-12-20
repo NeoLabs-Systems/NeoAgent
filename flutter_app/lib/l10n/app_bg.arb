@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Разпознаване на реч и текст в реч",
   "voiceSpeechGroupDescription": "Използват се за гласови съобщения, диктовка и гласови отговори, както и за разговори в режим STT + TTS. Автоматичното разпознаване на реч използва OpenAI, Gemini или Deepgram според наличния API ключ. Моделът за гласови отговори е чат моделът, който отговаря.",
   "callViaSpeechPipeline": "Чрез разпознаване на реч и текст в реч",
-  "callThinking": "Мисли…"
+  "callThinking": "Мисли…",
+  "desktopStartAtLogin": "Стартиране при вход",
+  "desktopStartAtLoginDescription": "Отваря NeoAgent в лентата с менюта или системната област при вход, без прозорец.",
+  "desktopRunInBackground": "Достъпен и при затворен прозорец",
+  "desktopRunInBackgroundDescription": "Агентът ви може да използва този компютър, докато NeoAgent чака в лентата с менюта или системната област, и NeoAgent стартира отново при вход.",
+  "desktopKeepAvailable": "Остави достъпен във фонов режим",
+  "devicesUseThisComputerTitle": "Позволете на агента да използва този компютър",
+  "devicesUseThisComputerDetail": "NeoAgent работи на този компютър, така че агентът ви може да работи в собствените ви приложения и файлове вместо в облачен компютър – само с достъпа, който разрешите.",
+  "devicesUseThisComputer": "Използвай този компютър"
 }

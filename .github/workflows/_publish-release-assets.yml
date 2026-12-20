@@ -169,6 +169,14 @@ jobs:
           go run ./cmd/neoagent-release verify-manifest \
             --manifest "dist/neoagent-runtime-manifest-$VERSION.json" \
             --signature "dist/neoagent-runtime-manifest-$VERSION.json.sig"
+          # QEMU, which servers download when a cloud computer first starts.
+          go run ./cmd/neoagent-release computer-runtime-manifest \
+            --input dist \
+            --output "dist/neoagent-computer-runtime-manifest-$VERSION.json" \
+            --version "$VERSION" "${skip[@]}"
+          go run ./cmd/neoagent-release verify-manifest \
+            --manifest "dist/neoagent-computer-runtime-manifest-$VERSION.json" \
+            --signature "dist/neoagent-computer-runtime-manifest-$VERSION.json.sig"
 
       - name: Keep runtime manifest for the apps stage
         if: env.STAGE == 'executables'
@@ -178,6 +186,8 @@ jobs:
           path: |
             dist/neoagent-runtime-manifest-*.json
             dist/neoagent-runtime-manifest-*.json.sig
+            dist/neoagent-computer-runtime-manifest-*.json
+            dist/neoagent-computer-runtime-manifest-*.json.sig
           retention-days: 1
           if-no-files-found: error
 
@@ -209,6 +219,9 @@ jobs:
             dist/neoagent-runtime-*.zip
             dist/neoagent-runtime-manifest-*.json
             dist/neoagent-runtime-manifest-*.json.sig
+            dist/neoagent-computer-runtime-*.zip
+            dist/neoagent-computer-runtime-manifest-*.json
+            dist/neoagent-computer-runtime-manifest-*.json.sig
             dist/neoagent-release-manifest-*.json
             dist/neoagent-release-manifest-*.json.sig
           )

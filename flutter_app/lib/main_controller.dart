@@ -26,7 +26,9 @@ class NeoAgentController extends ChangeNotifier {
     required this._healthBridge,
     OAuthLauncher? oauthLauncher,
     WebAuthnClient? webAuthnClient,
-  }) : _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
+    DesktopBackground? desktopBackground,
+  }) : desktopBackground = desktopBackground ?? DesktopBackground(),
+       _oauthLauncher = oauthLauncher ?? createOAuthLauncher(),
        _webAuthnClient = webAuthnClient ?? createWebAuthnClient() {
     _backendClient.onSessionExpired = handleSessionExpired;
     ErrorAudience.isAdmin = () => isAdmin;
@@ -47,6 +49,9 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   final NeoAgentAppMode appMode;
+
+  /// The desktop app without its window: hidden to the tray, started at login.
+  final DesktopBackground desktopBackground;
 
   /// From `/app/pair?code=…`: a pairing link opened in a browser instead of
   /// the app. The landing page explains the app and hands the code to it.
@@ -445,6 +450,7 @@ class NeoAgentController extends ChangeNotifier {
   String? _abandonedCallId;
   bool _desktopAskOnClose = true;
   bool _desktopKeepRunningOnClose = true;
+  bool _desktopStartsAtLogin = false;
   bool _desktopAssistantHotkeyEnabled = true;
   ComposerSendKey _composerSendKey = ComposerSendKey.enter;
 
@@ -462,6 +468,7 @@ class NeoAgentController extends ChangeNotifier {
     }
   }
   bool _desktopFirstRunCardDismissed = false;
+  bool _thisComputerOfferDismissed = false;
   bool _locationTriggersEnabled = true;
   bool _notificationTriggersEnabled = true;
 
@@ -494,6 +501,15 @@ class NeoAgentController extends ChangeNotifier {
   bool get localComputerPaused => _desktopCompanion.paused;
   String get localComputerDeviceId => _desktopCompanion.deviceId;
   bool get desktopFirstRunCardDismissed => _desktopFirstRunCardDismissed;
+
+  /// Whether Devices offers this computer to the agent: the server runs here,
+  /// the agent still works elsewhere, and the offer was not turned down.
+  bool get offerThisComputer =>
+      !_thisComputerOfferDismissed &&
+      localComputerSupported &&
+      !localComputerIsPhone &&
+      computerProvider != 'local' &&
+      _isLoopbackHost(Uri.tryParse(backendUrl)?.host ?? '');
   String? get localComputerError => _desktopCompanion.errorMessage;
   String? get localComputerPendingPermission =>
       _desktopCompanion.pendingPermission;
@@ -700,6 +716,15 @@ class NeoAgentController extends ChangeNotifier {
   bool get desktopAskOnClose => _desktopAskOnClose;
 
   bool get desktopKeepRunningOnClose => _desktopKeepRunningOnClose;
+
+  bool get desktopStartsAtLogin => _desktopStartsAtLogin;
+
+  /// Whether this computer stays available to the agent without its window:
+  /// closing keeps the app in the tray and it starts again at login.
+  bool get desktopRunsInBackground =>
+      _desktopStartsAtLogin &&
+      !_desktopAskOnClose &&
+      _desktopKeepRunningOnClose;
 
   bool get desktopAssistantHotkeyEnabled => _desktopAssistantHotkeyEnabled;
   ComposerSendKey get composerSendKey => _composerSendKey;
@@ -997,10 +1022,13 @@ class NeoAgentController extends ChangeNotifier {
     _desktopAskOnClose = _prefs?.getBool('desktop.askOnClose') ?? true;
     _desktopKeepRunningOnClose =
         _prefs?.getBool('desktop.keepRunningOnClose') ?? true;
+    if (desktopBackground.supported) unawaited(_loadDesktopLoginItem());
     _desktopAssistantHotkeyEnabled =
         _prefs?.getBool('desktop.assistantHotkeyEnabled') ?? true;
     _desktopFirstRunCardDismissed =
         _prefs?.getBool('desktop.firstRunCardDismissed') ?? false;
+    _thisComputerOfferDismissed =
+        _prefs?.getBool('desktop.thisComputerOfferDismissed') ?? false;
     _composerSendKey = ComposerSendKey.fromName(
       _prefs?.getString(ComposerSendKey.preferenceKey),
     );
@@ -4339,6 +4367,22 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> dismissThisComputerOffer() async {
+    _thisComputerOfferDismissed = true;
+    await _prefs?.setBool('desktop.thisComputerOfferDismissed', true);
+    notifyListeners();
+  }
+
+  /// One step from a local install to an agent that works here: this
+  /// computer becomes the agent's, and stays available with the window
+  /// closed. Each capability is still granted on first use.
+  Future<void> useThisComputer() async {
+    await selectComputerProvider('local');
+    if (computerProvider != 'local') return;
+    if (desktopBackground.supported) await setDesktopRunsInBackground(true);
+    await dismissThisComputerOffer();
+  }
+
   Future<void> selectComputerProvider(String provider) async {
     final normalized = provider.trim().toLowerCase();
     if (normalized == computerProvider || isRunningDeviceAction) return;
@@ -5228,6 +5272,45 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> _loadDesktopLoginItem() async {
+    try {
+      _desktopStartsAtLogin = await desktopBackground.startsAtLogin();
+      // The app may have moved or updated since the entry was written.
+      if (_desktopStartsAtLogin) await desktopBackground.refreshLoginItem();
+    } catch (error, stackTrace) {
+      AppDiagnostics.log(
+        'desktop.background',
+        'login_item.read_failed',
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
+    notifyListeners();
+  }
+
+  Future<void> setDesktopStartsAtLogin(bool value) async {
+    try {
+      await desktopBackground.setStartsAtLogin(value);
+      _desktopStartsAtLogin = await desktopBackground.startsAtLogin();
+    } catch (error) {
+      errorMessage = _friendlyErrorMessage(error);
+    }
+    notifyListeners();
+  }
+
+  /// Keeps this computer available to the agent with the window closed, or
+  /// stops starting at login. Closing still keeps the app in the tray after
+  /// turning it off: quitting stays a separate choice.
+  Future<void> setDesktopRunsInBackground(bool value) async {
+    if (value) {
+      await setDesktopClosePreference(
+        askOnClose: false,
+        keepRunningOnClose: true,
+      );
+    }
+    await setDesktopStartsAtLogin(value);
+  }
+
   Future<void> setDesktopAssistantHotkeyEnabled(bool value) async {
     _desktopAssistantHotkeyEnabled = value;
     await _prefs?.setBool('desktop.assistantHotkeyEnabled', value);
@@ -5379,10 +5462,7 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> _ringIncomingAgentCall(IncomingAgentCall call) async {
     showIncomingCallBrowserAlert(call.callId, call.agentName);
-    if (_supportsDesktopShell) {
-      unawaited(windowManager.show());
-      unawaited(windowManager.focus());
-    }
+    if (_supportsDesktopShell) unawaited(desktopBackground.show());
     unawaited(
       CallBridge.startRinging(
         callId: call.callId,

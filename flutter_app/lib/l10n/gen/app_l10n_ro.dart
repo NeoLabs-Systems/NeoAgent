@@ -14729,4 +14729,32 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get callThinking => 'Se gândește…';
+
+  @override
+  String get desktopStartAtLogin => 'Pornește la autentificare';
+
+  @override
+  String get desktopStartAtLoginDescription =>
+      'Deschide NeoAgent în bara de meniu sau în zona de notificare la autentificare, fără fereastră.';
+
+  @override
+  String get desktopRunInBackground => 'Disponibil cu fereastra închisă';
+
+  @override
+  String get desktopRunInBackgroundDescription =>
+      'Agentul tău poate folosi acest computer cât timp NeoAgent așteaptă în bara de meniu sau în zona de notificare, iar NeoAgent pornește din nou la autentificare.';
+
+  @override
+  String get desktopKeepAvailable => 'Păstrează disponibil în fundal';
+
+  @override
+  String get devicesUseThisComputerTitle =>
+      'Lasă agentul să folosească acest computer';
+
+  @override
+  String get devicesUseThisComputerDetail =>
+      'NeoAgent rulează pe acest computer, așa că agentul tău poate lucra în propriile tale aplicații și fișiere în loc de un computer în cloud – doar cu accesul pe care îl permiți.';
+
+  @override
+  String get devicesUseThisComputer => 'Folosește acest computer';
 }

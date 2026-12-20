@@ -8139,5 +8139,13 @@
   "voiceSpeechGroup": "Spraakherkenning en tekst naar spraak",
   "voiceSpeechGroupDescription": "Gebruikt voor spraakberichten, dicteren en gesproken antwoorden, en voor gesprekken in de modus STT + TTS. Automatische spraakherkenning gebruikt OpenAI, Gemini of Deepgram, afhankelijk van welke API-sleutel er is. Het spraakantwoordmodel is het chatmodel dat antwoordt.",
   "callViaSpeechPipeline": "Via spraakherkenning en tekst naar spraak",
-  "callThinking": "Denkt na…"
+  "callThinking": "Denkt na…",
+  "desktopStartAtLogin": "Starten bij inloggen",
+  "desktopStartAtLoginDescription": "Opent NeoAgent bij het inloggen in de menubalk of het systeemvak, zonder venster.",
+  "desktopRunInBackground": "Beschikbaar met het venster gesloten",
+  "desktopRunInBackgroundDescription": "Je agent kan deze computer gebruiken terwijl NeoAgent in de menubalk of het systeemvak wacht, en NeoAgent start opnieuw wanneer je inlogt.",
+  "desktopKeepAvailable": "Beschikbaar houden op de achtergrond",
+  "devicesUseThisComputerTitle": "Laat je agent deze computer gebruiken",
+  "devicesUseThisComputerDetail": "NeoAgent draait op deze computer, dus je agent kan in je eigen apps en bestanden werken in plaats van op een cloudcomputer – alleen met de toegang die jij toestaat.",
+  "devicesUseThisComputer": "Deze computer gebruiken"
 }
