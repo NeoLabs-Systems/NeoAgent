@@ -36,6 +36,9 @@ jobs:
       - name: Set up Go
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
 
+      - name: Check clean web bundle staging
+        run: bash test/web_bundle_staging.sh
+
       - name: Check formatting
         run: |
           unformatted="$(gofmt -l cmd internal)"

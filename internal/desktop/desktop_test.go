@@ -203,6 +203,10 @@ func TestHostCompanionRunsCommandsAndFiles(t *testing.T) {
 	if out := res.String("stdout"); !strings.Contains(out, "hi") || (!strings.Contains(out, root) && !strings.Contains(out, resolved)) {
 		t.Fatalf("stdout %q (root %s)", out, root)
 	}
+	res, err = r.Dispatch(ctx, 1, "", CmdExecute, map[string]any{"command": `printf %s "$API_TOKEN"`, "env": map[string]string{"API_TOKEN": "s3cret"}}, 0)
+	if err != nil || res.String("stdout") != "s3cret" {
+		t.Fatalf("command variables: %v %v", res, err)
+	}
 	if _, err := r.Dispatch(ctx, 1, "", CmdWriteFile, map[string]any{"path": "notes.txt", "content": "tide"}, 0); err != nil {
 		t.Fatal(err)
 	}
