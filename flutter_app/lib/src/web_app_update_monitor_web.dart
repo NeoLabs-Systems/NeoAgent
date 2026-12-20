@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:web/web.dart' as web;
 
 import 'web_app_update_monitor.dart';
+import 'web_update_location.dart';
 
 const String _currentWebBuildId = String.fromEnvironment(
   'NEOAGENT_WEB_BUILD_ID',
@@ -84,28 +85,31 @@ class _WebPlatformAppUpdateMonitor extends ChangeNotifier
     notifyListeners();
 
     try {
-      final serviceWorker = web.window.navigator.serviceWorker;
-      final registrations = (await serviceWorker.getRegistrations().toDart).toDart;
-      for (final registration in registrations) {
+      final appBase = Uri.parse(web.document.baseURI);
+      final registration = await web.window.navigator.serviceWorker
+          .getRegistration(appBase.toString())
+          .toDart;
+      if (registration != null &&
+          ownsLegacyWebWorker(
+            appBase: appBase,
+            scope: Uri.tryParse(registration.scope),
+            scriptUrls: [
+              if (registration.active case final worker?) worker.scriptURL,
+              if (registration.waiting case final worker?) worker.scriptURL,
+              if (registration.installing case final worker?) worker.scriptURL,
+            ],
+          )) {
         await registration.unregister().toDart;
       }
-    } catch (_) {}
+    } catch (_) {
+      // The hashed release can still reload without service-worker support.
+    }
 
-    try {
-      final caches = web.window.caches;
-      final cacheNames = (await caches.keys().toDart).toDart;
-      for (final cacheName in cacheNames) {
-        await caches.delete(cacheName.toDart).toDart;
-      }
-    } catch (_) {}
-
-    final reloadUri = Uri(
-      path: Uri.base.path.isEmpty ? '/' : Uri.base.path,
-      queryParameters: <String, String>{
-        ...Uri.base.queryParameters,
-        'reload': DateTime.now().microsecondsSinceEpoch.toString(),
-      },
-      fragment: Uri.base.fragment.isEmpty ? null : Uri.base.fragment,
+    // CacheStorage is origin-wide; even Flutter cache names can be shared.
+    // Release entrypoints revalidate and immutable assets are content-hashed.
+    final reloadUri = webUpdateReloadLocation(
+      Uri.base,
+      DateTime.now().microsecondsSinceEpoch.toString(),
     );
     web.window.location.replace(reloadUri.toString());
   }
