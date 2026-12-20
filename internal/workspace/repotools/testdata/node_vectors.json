@@ -1045,9 +1045,11 @@
     "runner": "go test",
     "passed": 1,
     "failed": 0,
-    "summary": "0 failed, 1 passed",
+    "summary": "0 packages failed, 1 package passed",
     "failures": [],
-    "failures_omitted": 0
+    "failures_omitted": 0,
+    "passedUnit": "packages",
+    "failedUnit": "packages"
    }
   }
  },

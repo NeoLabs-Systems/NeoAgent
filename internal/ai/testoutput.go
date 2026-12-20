@@ -87,6 +87,8 @@ type testReport struct {
 	runner         string
 	passed, failed int
 	failures       []testFailure
+	passedUnit     string
+	failedUnit     string
 }
 
 var (
@@ -301,15 +303,15 @@ var (
 	goResultLine  = regexp.MustCompile(`(?m)^\s*--- (?:PASS|FAIL|SKIP): `)
 	goFailure     = regexp.MustCompile(`(?m)^\s*--- FAIL: (\S+).*\n(?:\s*([\w./-]+\.go):(\d+): ([^\n]*))?`)
 	goPassLine    = regexp.MustCompile(`(?m)^\s*--- PASS:`)
-	goOkLine      = regexp.MustCompile(`(?m)^ok\s+\S+\s+(?:\(cached\)|[\d.]+s)`)
-	goFailPackage = regexp.MustCompile(`(?m)^FAIL\s+\S+`)
+	goOkLine      = regexp.MustCompile(`(?m)^ok[ \t]+\S+[ \t]+(?:\(cached\)|[\d.]+s)[^\n]*`)
+	goFailPackage = regexp.MustCompile(`(?m)^FAIL[ \t]+\S+`)
 )
 
 func parseGoTest(text string) *testReport {
 	if !goPackageLine.MatchString(text) && !goResultLine.MatchString(text) {
 		return nil
 	}
-	report := &testReport{runner: "go test"}
+	report := &testReport{runner: "go test", passedUnit: "packages", failedUnit: "packages"}
 	for _, m := range goFailure.FindAllStringSubmatch(text, -1) {
 		f := testFailure{test: clampFailure(m[1]), message: clampFailure(m[4]), hasMessage: true}
 		if m[2] != "" {
@@ -317,9 +319,20 @@ func parseGoTest(text string) *testReport {
 		}
 		report.failures = append(report.failures, f)
 	}
-	report.passed = len(goPassLine.FindAllString(text, -1)) + len(goOkLine.FindAllString(text, -1))
-	report.failed = len(report.failures)
-	if report.failed == 0 {
+	// A verbose output may report both a named test and the package that
+	// contains it. Never add the two. Quiet output only has package counts.
+	if named := len(goPassLine.FindAllString(text, -1)); named > 0 {
+		report.passed, report.passedUnit = named, "tests"
+	} else {
+		for _, line := range goOkLine.FindAllString(text, -1) {
+			if !strings.HasSuffix(strings.TrimSpace(line), "[no tests to run]") {
+				report.passed++
+			}
+		}
+	}
+	if named := len(report.failures); named > 0 {
+		report.failed, report.failedUnit = named, "tests"
+	} else {
 		report.failed = len(goFailPackage.FindAllString(text, -1))
 	}
 	return report
@@ -425,16 +438,38 @@ func readTestReport(stdout, stderr string) dyn.Ordered {
 		for i, f := range shown {
 			failures[i] = f.toMap()
 		}
-		return dyn.Ordered{
+		summary := strconv.Itoa(report.failed) + " failed, " + strconv.Itoa(report.passed) + " passed"
+		if report.runner == "go test" {
+			summary = goTestCount(report.failed, report.failedUnit) + " failed, " + goTestCount(report.passed, report.passedUnit) + " passed"
+		}
+		out := dyn.Ordered{
 			{Key: "runner", Value: report.runner},
 			{Key: "passed", Value: report.passed},
 			{Key: "failed", Value: report.failed},
-			{Key: "summary", Value: strconv.Itoa(report.failed) + " failed, " + strconv.Itoa(report.passed) + " passed"},
+			{Key: "summary", Value: summary},
 			{Key: "failures", Value: failures},
 			{Key: "failures_omitted", Value: max(0, len(report.failures)-maxTestFailures)},
 		}
+		if report.runner == "go test" {
+			out = append(out, dyn.KV{Key: "passedUnit", Value: report.passedUnit}, dyn.KV{Key: "failedUnit", Value: report.failedUnit})
+		}
+		return out
 	}
 	return nil
+}
+
+// goTestCount labels only what the Go output actually counted. Named tests
+// may represent only part of the test run (for example only failed packages
+// print test names in quiet mode).
+func goTestCount(count int, unit string) string {
+	name := "package"
+	if unit == "tests" {
+		name = "named test"
+	}
+	if count != 1 {
+		name += "s"
+	}
+	return strconv.Itoa(count) + " " + name
 }
 
 // ParseTestOutput is nil unless the command was a test command whose report can

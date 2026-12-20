@@ -1190,7 +1190,7 @@
     "runner": "go test",
     "passed": 1,
     "failed": 1,
-    "summary": "1 failed, 1 passed",
+    "summary": "1 named test failed, 1 package passed",
     "failures": [
      {
       "test": "TestX",
@@ -1199,7 +1199,9 @@
       "message": "expected 1"
      }
     ],
-    "failures_omitted": 0
+    "failures_omitted": 0,
+    "passedUnit": "packages",
+    "failedUnit": "tests"
    }
   },
   {
@@ -1212,9 +1214,11 @@
     "runner": "go test",
     "passed": 2,
     "failed": 0,
-    "summary": "0 failed, 2 passed",
+    "summary": "0 packages failed, 2 packages passed",
     "failures": [],
-    "failures_omitted": 0
+    "failures_omitted": 0,
+    "passedUnit": "packages",
+    "failedUnit": "packages"
    }
   },
   {
@@ -1446,14 +1450,16 @@
     "runner": "go test",
     "passed": 0,
     "failed": 1,
-    "summary": "1 failed, 0 passed",
+    "summary": "1 named test failed, 0 packages passed",
     "failures": [
      {
       "test": "TestA",
       "message": ""
      }
     ],
-    "failures_omitted": 0
+    "failures_omitted": 0,
+    "passedUnit": "packages",
+    "failedUnit": "tests"
    }
   }
  ],
