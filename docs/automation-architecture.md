@@ -12,25 +12,25 @@ description: How agents, tasks, and runs share scope, and how the trigger regist
 
 | Concept | Implementation |
 |---|---|
-| Main agent | `ensureMainAgent()` in `services/agents/manager.js` keeps one `main` agent per user |
+| Main agent | `internal/agentscope/agentscope.go` keeps one `main` agent per user |
 | Agent scope | `agent_id` on settings, conversations, memory, runs, connections, MCP servers and tasks |
-| Agent tasks | `loop/agent_tasks.js` runs durable work between agents; rows in `agent_delegations`, messages in `agent_task_messages` |
-| Agent creation | `create_agent` → `services/agents/creation.js`; gated by the `agent_creation` tool policy |
-| Agent restrictions | `agents.tool_restrictions_json`, enforced in `security/tool_security_hook.js` |
-| Subagents | `spawnSubagent()` starts a child run of the same agent; cancelled when the parent ends |
+| Agent tasks | `internal/agent/agenttasks.go` runs durable work between agents; rows in `agent_delegations`, messages in `agent_task_messages` |
+| Agent creation | `create_agent` enters through `internal/ai/handlers/agents.go`; gated by the `agent_creation` tool policy |
+| Agent restrictions | `agents.tool_restrictions_json`, enforced in the Go policy gate |
+| Subagents | The subagent handler starts a child run of the same agent; cancelled when the parent ends |
 
 - **Delegation rule.** The source needs `can_delegate`; the target must allow `can_be_delegated_to`.
 - **Target list.** An empty `delegate_targets_json` allows every eligible agent.
 - **Task lifecycle.** `pending → working → (waiting →) completed | failed | cancelled`. The owner works in its own run (`trigger_source = 'agent_delegation'`); the asking run is never blocked.
 - **Hearing back.** A still-running requester gets a steering note. Otherwise a parent task resumes, or a new run starts on the requester's surface from its resume envelope. `report_pending` makes each update arrive once.
-- **Restart.** `resumeAgentTasks()` requeues `working` tasks and delivers pending reports at boot.
-- **Bounds.** `LIMITS` in `services/agents/tasks.js`: depth 2, 3 tasks per run, 20 open per account, 20 messages and 6 runs per task; 2 task runs at a time per account; no handing back to an agent already on the chain.
+- **Restart.** `Engine.ResumeAgentTasks` requeues `working` tasks and delivers pending reports at boot.
+- **Bounds.** `internal/agent/agenttasks_store.go` and `internal/agent/agenttasks.go`: depth 2, 3 tasks per run, 20 open per account, 20 messages and 6 runs per task; 2 task runs at a time per account; no handing back to an agent already on the chain.
 - **Trust.** Subagents share the parent run's trust record; an agent task shares it while the asking run is alive and otherwise starts untrusted.
 - **Permissions.** A task carries its requesters' restrictions; a created agent gets its creator's restrictions plus any it asked for.
 
 ## Task record
 
-Tasks live in `scheduled_tasks` and are managed by `TaskRuntime` (`services/tasks/runtime.js`).
+Tasks live in `scheduled_tasks` and are managed by `tasks.Runtime` (`internal/tasks/runtime.go`).
 
 | Column | Holds |
 |---|---|
@@ -42,7 +42,7 @@ Tasks live in `scheduled_tasks` and are managed by `TaskRuntime` (`services/task
 
 ## Trigger adapters
 
-`services/tasks/adapters/index.js` lists 42 trigger types; each adapter exports `type`, `label`, `configHint`, `validateConfig()`, `summarize()`, and a `poll` or `event` block.
+`internal/tasks/adapters.go` defines each adapter’s type, label, configuration hint, validation and summary functions, and optional polling or event behavior. Core, event and polling adapters live in the same package.
 
 | Group | Types | Fires by |
 |---|---|---|
@@ -60,15 +60,15 @@ Tasks live in `scheduled_tasks` and are managed by `TaskRuntime` (`services/task
 
 | Path | Module | How |
 |---|---|---|
-| Recurring schedule | `runtime.js` | One `node-cron` job per task, in the user's timezone |
-| One-time schedule | `runtime.js` | Minute poller; the task is deleted after it runs |
-| Finish on time | `runtime.js` | `finishOnTime` tasks start early by their average run time (last 10 runs, at most 1 hour) |
-| Polled trigger | `trigger_polling.js` | Minute tick; `fetchRows()` calls integration tools and returns rows after the checkpoint |
-| Event trigger | `trigger_events.js` | Listens on `runtime`, `messaging`, `mcp`, `wearable` and `whatsapp_personal` emitters |
-| Device events | `routes/triggers.js` | `POST /api/triggers/notification` and `/api/triggers/geofence` publish runtime events |
-| Webhook | `tasks/webhooks.js` | `POST /api/task-webhooks/:taskId/deliver` |
+| Recurring schedule | `internal/tasks/runtime.go` | One scheduled Go cron job per task, in the user's timezone |
+| One-time schedule | `internal/tasks/runtime.go` | Minute poller; the task is deleted after it runs |
+| Finish on time | `internal/tasks/runtime.go` | `finishOnTime` tasks start early by their average run time (last 10 runs, at most 1 hour) |
+| Polled trigger | `internal/tasks/poll.go` | Minute tick; the adapter polls its source and compares results with the stored checkpoint |
+| Event trigger | `internal/tasks/events.go` | Listens on `runtime`, `messaging`, `mcp`, `wearable` and `whatsapp_personal` emitters |
+| Device events | `internal/triggers/triggers.go` | `POST /api/triggers/notification` and `/api/triggers/geofence` publish runtime events |
+| Webhook | `internal/taskwebhooks/taskwebhooks.go` | `POST /api/task-webhooks/:taskId/deliver` |
 
-- **De-duplication.** `fireTaskFromTrigger()` ignores a fingerprint equal to `last_trigger_fingerprint` and stores it after a successful run.
+- **De-duplication.** `Runtime.fireTaskFromTrigger` ignores a fingerprint equal to `last_trigger_fingerprint` and stores it after a successful run.
 - **Event queue.** Events for one task wait for the previous run, so two at once both run.
 - **Chains.** `task_run_finished` stops after a chain depth of 3.
 

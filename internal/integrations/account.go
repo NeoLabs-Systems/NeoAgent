@@ -93,10 +93,10 @@ func (p *AccountProvider) ExecuteTool(ctx context.Context, name string, args map
 		tc.AppID = app
 	}
 	result, err := p.hooks.Execute(ctx, name, args, tc)
-	if err != nil {
+	if err != nil && !tc.updated {
 		return nil, err
 	}
-	return tc.execution(result), nil
+	return tc.execution(result), err
 }
 
 // Disconnect runs the provider's cleanup.

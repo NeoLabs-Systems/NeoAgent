@@ -67,7 +67,7 @@ func (h *CommandHandler) Handle(ctx context.Context, command string, p map[strin
 		if cwd == "" || cwd == "__neoagent_workspace__" {
 			cwd = h.root
 		}
-		o := cli.Options{Cwd: cwd, TimeoutMs: number(p["timeout"])}
+		o := cli.Options{Cwd: cwd, TimeoutMs: number(p["timeout"]), Env: cli.CommandEnv(p["env"])}
 		if s, ok := p["stdin_input"].(string); ok {
 			o.StdinInput = s
 		} else if s, ok := p["stdinInput"].(string); ok {

@@ -330,11 +330,13 @@ func serialize(raw json.RawMessage) (string, bool) {
 	return compact.String(), true
 }
 
-// Update validates and saves a patch for one account and agent. The settings
-// API goes through here; a refused value comes back as *ValidationError.
+// Update validates and saves a patch for one account and agent. Account-only
+// callers can leave agentID empty. A refused value comes back as *ValidationError.
 func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch Patch, source string) error {
-	if err := s.ensureDefaults(ctx, userID, agentID); err != nil {
-		return err
+	if agentID != "" {
+		if err := s.ensureDefaults(ctx, userID, agentID); err != nil {
+			return err
+		}
 	}
 	settings, err := s.normalize(patch)
 	if err != nil {
@@ -343,6 +345,9 @@ func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch 
 	keys := make([]string, 0, len(settings))
 	serialized := make(map[string]string, len(settings))
 	for key, raw := range settings {
+		if agentID == "" && isAgentScoped(key) {
+			return &ValidationError{"An agent is required for " + key + "."}
+		}
 		text, ok := serialize(raw)
 		if !ok {
 			return &ValidationError{"A value is required for " + key + "."}
@@ -352,14 +357,15 @@ func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch 
 	}
 	sort.Strings(keys)
 
-	if err := s.logModelChanges(ctx, userID, agentID, settings, source); err != nil {
-		return err
-	}
 	tx, err := s.DB.W.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
+	changes, err := s.modelChanges(ctx, tx, userID, agentID, settings)
+	if err != nil {
+		return err
+	}
 	for _, key := range keys {
 		switch {
 		case isAgentScoped(key):
@@ -376,35 +382,40 @@ func (s *Store) Update(ctx context.Context, userID int64, agentID string, patch 
 	if err := tx.Commit(); err != nil {
 		return err
 	}
+	for _, change := range changes {
+		s.Log.Info("default model changed", "user", userID, "agent", agentID, "key", change.key,
+			"from", change.before, "to", change.after, "source", source)
+	}
 	s.sideEffects(userID, agentID, keys)
 	return nil
 }
 
-// logModelChanges records who switched the default models, since a changed
-// model changes cost and behavior.
-func (s *Store) logModelChanges(ctx context.Context, userID int64, agentID string, settings Patch, source string) error {
-	previous, err := s.rows(ctx, `SELECT key, value FROM agent_settings WHERE user_id = ? AND agent_id = ?
-		AND key IN ('default_chat_model', 'default_subagent_model')`, userID, agentID)
-	if err != nil {
-		return err
-	}
+type modelChange struct {
+	key           string
+	before, after any
+}
+
+// Read prior values from the transaction that will modify them. The caller
+// publishes the changes only after that transaction commits successfully.
+func (s *Store) modelChanges(ctx context.Context, tx *sql.Tx, userID int64, agentID string, settings Patch) ([]modelChange, error) {
+	var changes []modelChange
 	for _, key := range []string{"default_chat_model", "default_subagent_model"} {
 		raw, changing := settings[key]
 		if !changing {
 			continue
 		}
-		var before any
-		for _, r := range previous {
-			if r.Key == key {
-				before = decode(s.parseStored(key, r.Value))
-			}
+		var value sql.NullString
+		err := tx.QueryRowContext(ctx, `SELECT value FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key = ?`,
+			userID, agentID, key).Scan(&value)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return nil, err
 		}
-		if after := decode(raw); !reflect.DeepEqual(before, after) {
-			s.Log.Info("default model changed", "user", userID, "agent", agentID, "key", key,
-				"from", before, "to", after, "source", source)
+		before, after := decode(s.parseStored(key, value)), decode(raw)
+		if !reflect.DeepEqual(before, after) {
+			changes = append(changes, modelChange{key: key, before: before, after: after})
 		}
 	}
-	return nil
+	return changes, nil
 }
 
 // sideEffects: the prompt clock and recurring task schedules both follow the

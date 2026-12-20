@@ -13,7 +13,7 @@
 - **Voice call screen.** Live during the call, Done on the recap.
 - **Onboarding.** Each step sets its own mood.
 - **Android home-screen widgets.** The status and call widgets.
-- **Landing page.** In the nav, acting out the hero's run log, and in the footer.
+- **Landing page.** In the nav, in the hero, working through the example job, and at the end of the page. On the status page it shows how the server is doing.
 - **Wearable.** The home screen and the status screens.
 
 ## 🎭 What each face means

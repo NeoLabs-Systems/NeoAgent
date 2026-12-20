@@ -207,10 +207,6 @@ func ParseWebVTT(vtt string) (string, error) {
 	return jsTrim(strings.Join(chunks, " ")), nil
 }
 
-func parseSRT(srt string) (string, error) {
-	return ParseWebVTT(strings.ReplaceAll(srt, ",", "."))
-}
-
 func parseJSON3(raw string) string {
 	if len(raw) > MaxVTTBytes {
 		return ""
@@ -255,12 +251,11 @@ func parseTTML(raw string) string {
 // ParseCaptionText reads a caption file of the given extension.
 func ParseCaptionText(raw, extension string) (string, error) {
 	switch ext := normalizeLanguageCode(extension); ext {
-	case "vtt", "webvtt":
+	case "vtt", "webvtt", "srt":
+		// Cue timestamps accept both separators; spoken punctuation must stay intact.
 		return ParseWebVTT(raw)
 	case "ttml", "xml":
 		return parseTTML(raw), nil
-	case "srt":
-		return parseSRT(raw)
 	case "json3", "json":
 		return parseJSON3(raw), nil
 	}

@@ -1,428 +1,202 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeoAgent — the agent that keeps working after the chat ends</title>
-  <meta name="description" content="NeoAgent is an open-source AI agent that runs as a service: it browses, remembers, drives your devices, and keeps working after you close the tab.">
-  <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="NeoAgent — the agent that keeps working after the chat ends">
-  <meta property="og:description" content="An open-source AI agent with a calm control surface. It browses, remembers, drives your devices — and doesn't stop when you do.">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoAgent – You sleep. It works.</title>
+<meta name="description" content="NeoAgent is your own AI agent with a computer, a memory, a schedule and a voice. It runs on a machine you own.">
+<meta property="og:site_name" content="NeoAgent">
+<meta property="og:title" content="NeoAgent – You sleep. It works.">
+<meta property="og:description" content="Your own AI agent with a computer, a memory, a schedule and a voice, on a machine you own.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://neolabs-systems.github.io/NeoAgent/images/favicon.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0b100d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon.png">
+<link rel="preload" href="fonts/geist-variable-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <header class="nav" data-nav>
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="NeoAgent home">
-        <span class="brand-mark mascot" data-mascot="look" aria-hidden="true"></span>
-        NeoAgent
-      </a>
+<canvas id="dots" aria-hidden="true"></canvas>
 
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#surface">The surface</a>
-        <a href="#devices">Devices</a>
-        <a href="#run">Run it</a>
-        <a href="downloads.html">Downloads</a>
-        <a href="/status">Status</a>
-      </nav>
+<nav class="top" id="nav" aria-label="Primary">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="NeoAgent home"><canvas class="face" data-face="look" width="102" height="102" aria-hidden="true"></canvas>NeoAgent</a>
+    <div class="links" id="links"><a href="#job">How it works</a><a href="#memory">Memory</a><a href="#setup">Setup</a><a href="downloads.html">Downloads</a><a href="/status" data-server>Status</a><a class="only-m" href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></div>
+    <div class="nav-r"><a class="hide-m" href="https://github.com/NeoLabs-Systems/NeoAgent" style="padding:9px 12px">GitHub</a><a class="btn btn-p" href="/app" data-server>Sign in</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg></button></div>
+  </div>
+</nav>
 
-      <div class="nav-actions">
-        <a class="btn btn-ghost signin" href="/app">Sign in</a>
-        <a class="btn btn-primary" href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-nav-toggle>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
-          </svg>
-        </button>
+<main id="top">
+<!-- HERO: star trails turn round the agent; stars that fall in are jobs -->
+<section class="hero" id="hero" style="height:190vh">
+  <div class="hero-pin">
+    <div class="hero-tile" id="hero-tile" aria-hidden="true"></div>
+    <div class="hero-ui wrap" id="hero-ui"><div class="hero-bottom">
+      <h1 id="h1" aria-label="You sleep. It works."><span class="line">You sleep.</span><span class="line gold">It works.</span></h1>
+      <a class="down intro-fade" id="down" href="#intro" aria-label="Scroll down"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"></path></svg></a>
+    </div></div>
+  </div>
+</section>
+
+<section class="scene" id="intro" style="height:200vh" data-scene="say">
+  <div class="sticky"><div class="wrap">
+    <p class="say" id="say">NeoAgent is your own AI agent. It has a computer, a memory, a schedule and a voice. <span class="gold">And it runs on a machine you own.</span></p>
+    <div class="actions" id="say-actions"><a class="btn btn-p mag" href="downloads.html">Download NeoAgent <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div>
+  </div></div>
+</section>
+
+<!-- ONE JOB: message, memory, its own browser, your approval, done -->
+<section class="scene" id="job" style="height:480vh" data-scene="job">
+  <div class="sticky"><div class="wrap scene-grid">
+    <div>
+      <h2>One message.<br><span class="dim">The whole job.</span></h2>
+      <ol class="caps">
+        <li>Write to it like you would to a person.</li>
+        <li>It already knows your insurance, so it doesn't ask.</li>
+        <li>It opens a browser on its own computer. Watch it, or take over.</li>
+        <li>Before it uses your login, it asks you.</li>
+        <li>Done. You hear back where you wrote.</li>
+      </ol>
+      <div class="progress" aria-hidden="true"><i data-bar></i></div>
+    </div>
+    <div class="jobstage">
+      <div class="talk">
+        <div class="tile" id="job-tile" aria-hidden="true"></div>
+        <div class="lines"><p class="you" id="j-you"><span class="ghost">Find a dentist who takes my insurance, and book it.</span><span id="j-type"></span></p><p class="it" id="j-it"></p></div>
+      </div>
+      <div class="win" id="j-win" aria-hidden="true">
+        <div class="win-head"><span class="mono" id="j-url">praxis-am-park.example</span><span class="take">Take over</span></div>
+        <div class="win-body">
+          <div class="form"><label>Name<b data-fill="Anna Becker"></b></label><label>Insurance<b data-fill="Norda"></b></label><label>Reason<b data-fill="Check-up"></b></label></div>
+          <div class="slots"><span class="day">Tuesday</span><i>08:40</i><i class="pick" id="j-slot">10:20</i><i class="gone">11:00</i><span class="day">Thursday</span><i class="gone">09:10</i><i>14:30</i><i class="gone">16:00</i></div>
+        </div>
+        <svg id="j-cur" width="26" height="26" viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L9.5 18z" fill="var(--gold)" stroke="var(--bg)" stroke-width="1.4" stroke-linejoin="round"></path></svg>
+      </div>
+      <div class="ask" id="j-ask" role="group" aria-label="Example of an approval question">
+        <strong>Use your saved login?</strong>
+        <p>For praxis-am-park.example. The AI model never sees the password.</p>
+        <div><button type="button" class="btn btn-s" id="j-no">Deny</button><button type="button" class="btn btn-p" id="j-yes">Allow once</button></div>
       </div>
     </div>
+  </div></div>
+</section>
 
-    <div class="mobile-menu" data-mobile-menu>
-      <a href="#surface">The surface</a>
-      <a href="#devices">Devices</a>
-      <a href="#run">Run it</a>
-      <a href="downloads.html">Downloads</a>
-      <a href="/status">Status</a>
-      <a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-      <a class="btn btn-primary signin" href="/app">Sign in</a>
+<!-- MEMORY: the dots become a graph of facts -->
+<section class="scene" id="memory" style="height:300vh" data-scene="mem">
+  <div class="sticky"><div class="wrap scene-grid">
+    <div>
+      <h2>It remembers.<br><span class="dim">You can edit it.</span></h2>
+      <ol class="caps">
+        <li>People, plans and how you like things done, kept apart from the chat.</li>
+        <li>When something changes, the new fact takes over. The history stays.</li>
+        <li>Read, correct or delete any memory, whenever you like.</li>
+      </ol>
+      <div class="progress" aria-hidden="true"><i data-bar></i></div>
     </div>
-  </header>
+    <div class="graph" id="graph" aria-hidden="true"></div>
+  </div></div>
+</section>
 
-  <main id="top">
+<!-- OVERNIGHT: the dots become a clock -->
+<section class="scene" id="night" style="height:420vh" data-scene="night">
+  <div class="sticky"><div class="wrap night">
+    <h2>Good night.<br><span class="dim">It has work to do.</span></h2>
+    <div class="clock" id="clock" aria-hidden="true"></div>
+    <ol class="hours">
+      <li><b>23:10</b>You close your laptop. NeoAgent keeps running at home.</li>
+      <li><b>02:14</b>Your website's update fails. It reads the log and finds the reason.</li>
+      <li><b>05:40</b>An invoice arrives by mail. It goes into the right folder.</li>
+      <li><b>07:00</b>Good morning. Your day, the weather and the night are summed up.</li>
+    </ol>
+  </div></div>
+</section>
 
-    <!-- ============================== HERO ============================== -->
-    <section class="hero">
-      <div class="wrap">
-        <div class="hrun">
+<section class="marquee" id="channels" aria-label="Where you can talk to NeoAgent">
+  <div class="mq-row" data-mq="1" aria-hidden="true"><span>WhatsApp</span><span>Telegram</span><span>Signal</span><span>iMessage</span><span>Discord</span><span>Email</span><span>WhatsApp</span><span>Telegram</span><span>Signal</span><span>iMessage</span><span>Discord</span><span>Email</span></div>
+  <div class="mq-row" data-mq="-1" aria-hidden="true"><span>Slack</span><span>Teams</span><span>Matrix</span><span>Google Chat</span><span>LINE</span><span>Mattermost</span><span>Slack</span><span>Teams</span><span>Matrix</span><span>Google Chat</span><span>LINE</span><span>Mattermost</span></div>
+  <p class="mq-cap">Talk to it where you already chat, or in its own app for web, desktop and Android. Only people you approve can write to it.</p>
+  <div class="wrap stats">
+    <div class="stat"><div class="num" data-odo="25"></div><p>chat services it can answer on</p></div>
+    <div class="stat"><div class="num" data-odo="42"></div><p>things that can wake it, from new mail to rain</p></div>
+    <div class="stat"><div class="num" data-odo="19"></div><p>services to connect, like Gmail and Home Assistant</p></div>
+    <div class="stat g"><div class="num" data-odo="$0"></div><p>for NeoAgent. You only pay for the AI model you pick</p></div>
+  </div>
+</section>
 
-          <p class="hrun-rule reveal">
-            <span class="eyebrow">Left running</span>
-            <span class="hrun-line" aria-hidden="true"></span>
-            <span class="hrun-stage hrun-channel">
-            <span class="hrun-slide" data-slide="1">via WhatsApp · 08:12</span>
-            <span class="hrun-slide" data-slide="2" aria-hidden="true">via Telegram · 23:40</span>
-            <span class="hrun-slide" data-slide="3" aria-hidden="true">via email · Thu 17:05</span>
-            <span class="hrun-slide" data-slide="4" aria-hidden="true">via dashboard · 14:02</span>
-            </span>
-          </p>
-
-          <h1 class="hrun-stage hrun-say reveal" data-d="1">
-            <span class="hrun-slide" data-slide="1">find a dentist that takes my insurance, and book it</span>
-            <span class="hrun-slide" data-slide="2" aria-hidden="true">wake me if the deploy fails overnight</span>
-            <span class="hrun-slide" data-slide="3" aria-hidden="true">every friday, tell me what I actually shipped</span>
-            <span class="hrun-slide" data-slide="4" aria-hidden="true">pull the invoices off the NAS and file them</span>
-          </h1>
-
-          <div class="hrun-offer reveal" data-d="2">
-            <p class="lede">Open source. NeoAgent runs as a service that browses, remembers, drives your devices, and keeps going after you close the tab.</p>
-            <div class="hrun-act">
-              <p class="hero-note">macOS · Windows · Linux — no terminal required</p>
-              <div class="hero-actions">
-                <a class="btn btn-primary btn-lg" href="downloads.html">
-                  Get NeoAgent
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div class="hrun-log reveal" data-d="3">
-            <div class="hrun-log-head">
-              <span class="hrun-who">
-                <span class="mascot hrun-mascot" data-mascot="story" aria-hidden="true"></span>
-                <span class="eyebrow">What it did after you left</span>
-              </span>
-              <span class="hrun-stage hrun-status">
-              <span class="hrun-slide" data-slide="1">Still open · nothing booked yet</span>
-              <span class="hrun-slide" data-slide="2" aria-hidden="true">Closed · 2 h 35 m</span>
-              <span class="hrun-slide" data-slide="3" aria-hidden="true">Closed · runs every week</span>
-              <span class="hrun-slide" data-slide="4" aria-hidden="true">Closed · 7 m</span>
-              </span>
-            </div>
-
-            <div class="hrun-stage hrun-rails">
-              <ol class="hrun-rail hrun-slide" data-slide="1" data-mascot-end="waiting">
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>08:12</time><b>Searched</b><span class="hrun-detail">Practices near you, filtered by the insurer already in its memory.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>08:19</time><b>Browsed</b><span class="hrun-detail">Opened the booking page in a real browser and filled the form.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>08:24</time><b>Asked you</b><span class="hrun-detail">Two slots left. Sent both back to the thread you started in.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-hold"></span><span class="hrun-wire"></span><time>now</time><b>Holding</b><span class="hrun-detail">It won’t confirm an appointment without you.</span></li>
-              </ol>
-              <ol class="hrun-rail hrun-slide" data-slide="2" data-mascot-end="done" aria-hidden="true">
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>23:41</time><b>Set a trigger</b><span class="hrun-detail">Watched the pipeline, then let the machine idle.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>02:14</time><b>Caught the failure</b><span class="hrun-detail">The nightly build broke while you were asleep.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>02:14</time><b>Read the log</b><span class="hrun-detail">Found the failing test and the commit that moved it.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>02:15</time><b>Woke you</b><span class="hrun-detail">Called your phone, with the log already attached.</span></li>
-              </ol>
-              <ol class="hrun-rail hrun-slide" data-slide="3" data-mascot-end="done" aria-hidden="true">
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>Thu 17:05</time><b>Saved a routine</b><span class="hrun-detail">Plain language in. No node editor, no flowchart.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>Fri 17:00</time><b>Ran itself</b><span class="hrun-detail">Read the week’s commits, tickets and calendar.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>Fri 17:02</time><b>Wrote it up</b><span class="hrun-detail">What shipped, what slipped, and what it wasn’t sure about.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>Fri 17:02</time><b>Sent it</b><span class="hrun-detail">Back down the same channel you asked from.</span></li>
-              </ol>
-              <ol class="hrun-rail hrun-slide" data-slide="4" data-mascot-end="done" aria-hidden="true">
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>14:02</time><b>Opened a terminal</b><span class="hrun-detail">Mounted the share on your own desktop, not a sandbox.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>14:05</time><b>Sorted them</b><span class="hrun-detail">By vendor and month, the way the folders already were.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>14:09</time><b>Filed them</b><span class="hrun-detail">Renamed to match everything filed before them.</span></li>
-                <li class="hrun-node"><span class="hrun-mark hrun-done"></span><span class="hrun-wire"></span><time>14:09</time><b>Logged every step</b><span class="hrun-detail">Inspectable line by line. Stoppable at any point.</span></li>
-              </ol>
-            </div>
-
-            <div class="hrun-dots" aria-hidden="true">
-              <i data-slide="1"></i><i data-slide="2"></i><i data-slide="3"></i><i data-slide="4"></i>
-            </div>
-          </div>
-
-        </div>
+<section class="reasons wrap" id="more">
+  <h2>More than<br><span class="dim">a chat window.</span></h2>
+  <div class="cards">
+    <article class="card">
+      <div class="viz ring" id="viz-ring" aria-hidden="true"><i></i><i></i><i></i><canvas class="face" data-face="listening" width="160" height="160"></canvas><span>NeoAgent is calling</span></div>
+      <h3>It can call you</h3>
+      <p>When something can't wait, the NeoAgent app rings like a normal phone call. Pick up and talk it through.</p>
+    </article>
+    <article class="card">
+      <div class="viz" id="viz-teach" aria-hidden="true"><svg viewBox="0 0 300 160" width="100%" height="100%">
+        <g class="t-box"><rect x="14" y="22" width="84" height="36" rx="9"></rect><rect x="196" y="40" width="90" height="36" rx="9"></rect><rect x="92" y="108" width="104" height="36" rx="9"></rect></g>
+        <g class="t-txt"><text x="56" y="45">Export</text><text x="241" y="63">March</text><text x="144" y="131">Save</text></g>
+        <path id="t-path" d="M56 40 C 110 0, 190 10, 241 58 S 230 130, 144 126"></path>
+        <path id="t-again" d="M56 40 C 110 0, 190 10, 241 58 S 230 130, 144 126"></path>
+        <circle id="t-dot" r="7"></circle></svg></div>
+      <h3>Show it once</h3>
+      <p>Do a task on its computer while it watches. NeoAgent writes it down as a skill and can do it again.</p>
+    </article>
+    <article class="card">
+      <div class="viz" id="viz-rules" aria-hidden="true">
+        <div class="rule"><span>Open websites</span><b>Allow</b></div><div class="rule"><span>Use a login</span><b>Ask me</b></div><div class="rule"><span>Change files</span><b>Ask me</b></div><div class="rule"><span>Change its own skills</span><b>Block</b></div>
       </div>
-    </section>
+      <h3>You set the rules</h3>
+      <p>Allow, ask or block, for each kind of action. A mail account set to read-only stays read-only, whatever the model tries.</p>
+    </article>
+  </div>
+</section>
 
-    <!-- ============================== MANIFESTO ============================== -->
-    <section class="section manifesto" id="why">
-      <div class="wrap">
-        <div class="manifesto-inner">
-          <p class="big-line reveal">A chat window forgets you the moment it answers.
-            <span class="dim">NeoAgent is built the other way around:</span> it's a service with
-            memory, hands, and a schedule — and the chat is just one door into it.</p>
-          <div class="manifesto-row">
-            <div class="m-item reveal">
-              <span class="m-num">01</span>
-              <h3>It has hands</h3>
-              <p>A real browser, a terminal, your Android phone, your desktop. It taps, types, and scrolls on actual interfaces — no mocked demos.</p>
-            </div>
-            <div class="m-item reveal" data-d="1">
-              <span class="m-num">02</span>
-              <h3>It has memory</h3>
-              <p>Durable facts stored as structured local data, separate from chat history. Newer information replaces older. You can read, edit, or erase all of it.</p>
-            </div>
-            <div class="m-item reveal" data-d="2">
-              <span class="m-num">03</span>
-              <h3>It has a schedule</h3>
-              <p>Routines and event triggers keep running while you sleep. Every action lands in a log you can inspect — or stop.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="steps wrap" id="setup">
+  <h2>Moves in<br><span class="dim">in three steps.</span></h2>
+  <div class="track" id="track">
+    <svg viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true"><line class="base" x1="0" y1="1" x2="1000" y2="1" stroke-width="2"></line><line id="trk" x1="0" y1="1" x2="1000" y2="1" stroke-width="2" stroke-dasharray="1000" stroke-dashoffset="1000"></line></svg>
+    <ol class="slist">
+      <li><span class="n"></span><h3>Install it</h3><p>Download the app for macOS, Windows or Linux. It sets everything up, no terminal needed. On a home server, use Docker.</p></li>
+      <li><span class="n"></span><h3>Pick its brain</h3><p>Use an AI account you already have, or run a model on your own machine.</p>
+        <div class="modes" id="modes" aria-hidden="true"><i class="pill"></i><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>Local</span></div></li>
+      <li><span class="n"></span><h3>Give it a job</h3><p>Write what you need in your own words. Say "every Friday" and it becomes a routine.</p></li>
+    </ol>
+  </div>
+</section>
 
-    <!-- ============================== SCROLLYTELLING ============================== -->
-    <section class="story-section" id="surface">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <span class="eyebrow">The control surface</span>
-          <h2>Scroll. It's already doing things.</h2>
-        </div>
-
-        <div class="story" data-story>
-          <div class="story-stage-wrap">
-            <div class="story-stage" data-tilt>
-
-              <!-- Panel 1 · Chat -->
-              <div class="story-panel is-active" data-panel="0">
-                <div class="panel-chrome"><span class="pc-dot"></span><span class="pc-title">Chat · live tool stream</span><span class="pc-steps" aria-hidden="true" data-pc-steps><i class="on"></i><i></i><i></i></span></div>
-                <div class="panel-body chat-panel">
-                  <div class="pb-meta">18:42 · from Telegram</div>
-                  <div class="pb-msg user">Book something nice for Friday dinner, two people, near the river.</div>
-                  <div class="pb-tools">
-                    <span class="tool-chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M3 8h18" stroke-linecap="round"></path></svg>Browser</span>
-                    <span class="tool-chip on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path></svg>Memory</span>
-                    <span class="tool-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"></rect><path d="M3 9h18M8 2v4M16 2v4" stroke-linecap="round"></path></svg>Calendar</span>
-                  </div>
-                  <div class="pb-msg agent">Found three with terrace seats. You liked the quiet one on Hafenstraße last time — booked 19:30 for two, confirmation is in your mail. Calendar entry added.</div>
-                  <div class="pb-foot"><i></i>4 tool calls · full log available</div>
-                </div>
-              </div>
-
-              <!-- Panel 2 · Memory -->
-              <div class="story-panel" data-panel="1">
-                <div class="panel-chrome"><span class="pc-dot gold"></span><span class="pc-title">Memory · knowledge graph</span><span class="pc-steps" aria-hidden="true" data-pc-steps><i></i><i class="on"></i><i></i></span></div>
-                <div class="panel-body memory-panel">
-                  <svg class="mem-graph" viewBox="0 0 460 250" data-mem-graph role="img" aria-label="Animated knowledge graph of remembered entities">
-                    <g class="mem-links" stroke-linecap="round"></g>
-                    <g class="mem-nodes"></g>
-                  </svg>
-                  <div class="mem-fact" data-mem-fact>
-                    <div class="mf-chips"><span class="mf-chip kind">episodic</span><span class="mf-chip">Imp 8</span><span class="mf-chip ok">90%</span></div>
-                    <p data-mem-fact-text>Primary workspace is NeoAgent on a local Mac mini with Flutter web as the control surface.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Panel 3 · Automation -->
-              <div class="story-panel" data-panel="2">
-                <div class="panel-chrome"><span class="pc-dot sage"></span><span class="pc-title">Automation · scheduled run</span><span class="pc-steps" aria-hidden="true" data-pc-steps><i></i><i></i><i class="on"></i></span></div>
-                <div class="panel-body run-panel">
-                  <div class="run-head">
-                    <div><h4>Evening wind-down</h4><span class="when">22:00 · every day</span></div>
-                    <span class="run-live"><i></i>Running</span>
-                  </div>
-                  <div class="run-steps" data-run-steps>
-                    <div class="run-step"><span class="rs-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Check the house is asleep</div>
-                    <div class="run-step"><span class="rs-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Dim lights to 40%</div>
-                    <div class="run-step"><span class="rs-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Silence non-urgent channels</div>
-                    <div class="run-step"><span class="rs-chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>Queue tomorrow's brief</div>
-                  </div>
-                  <div class="run-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm0 6v4l3 3" stroke-linecap="round"></path></svg>You were asleep for all of this. It's in the log.</div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <div class="story-steps">
-            <div class="story-step" data-step="0">
-              <span class="eyebrow">Chat</span>
-              <h3>Say it once, in your own words.</h3>
-              <p>Type or talk — from the dashboard, Telegram, WhatsApp, or email. NeoAgent streams its thinking and its tool calls live, so you can watch it work or walk away. Both are fine.</p>
-            </div>
-            <div class="story-step" data-step="1">
-              <span class="eyebrow">Memory</span>
-              <h3>It remembers so you can stop repeating yourself.</h3>
-              <p>Facts, people, preferences, and how they connect — stored as structured data on your machine, not as vibes in a chat log. Hover the graph: everything is inspectable, editable, deletable.</p>
-            </div>
-            <div class="story-step" data-step="2">
-              <span class="eyebrow">Automation</span>
-              <h3>The 10 p.m. version of you has opinions too.</h3>
-              <p>Describe a routine once and it runs on schedule — or fires on events. No node editors, no flowcharts. Plain language in, quiet competence out, and a full run log either way.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== DEVICES ============================== -->
-    <section class="section" id="devices">
-      <div class="wrap">
-        <div class="split">
-          <div class="device-visual reveal" data-tilt>
-            <div class="dv-chrome">
-              <span class="dv-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="dv-url"><span class="live-dot" aria-hidden="true"></span>remote devices</span>
-            </div>
-            <div class="shot-pair">
-              <img class="lm" src="images/remote-devices-light.png" alt="NeoAgent controlling a remote phone and browser" loading="lazy" width="1600" height="1000">
-              <img class="dm" src="images/remote-devices-dark.png" alt="NeoAgent controlling a remote phone and browser" loading="lazy" width="1600" height="1000">
-            </div>
-            <div class="dv-cursor" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L9 19 5 3z" fill="currentColor"></path></svg>
-            </div>
-          </div>
-          <div class="split-copy reveal" data-d="1">
-            <span class="eyebrow">Real hands, real screens</span>
-            <h2>It taps the same buttons you would.</h2>
-            <p>
-              NeoAgent operates a live browser, an Android phone, or a desktop the way a person
-              does — finding the field, typing into it, waiting for the page. When it gets stuck,
-              you take over the same screen with one click. No API for that airline's clunky
-              portal? Doesn't matter.
-            </p>
-            <ul class="plainlist">
-              <li>Live browser, phone &amp; desktop control</li>
-              <li>Watch every session as it happens</li>
-              <li>Take over instantly, hand back just as fast</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CHANNELS ============================== -->
-    <section class="section-tight channels" id="channels">
-      <div class="wrap">
-        <div class="channels-inner reveal">
-          <p class="channels-lede">One agent, whichever door you knock on —</p>
-          <div class="channel-grid" data-stagger>
-            <span class="channel-chip">Telegram</span>
-            <span class="channel-chip">WhatsApp</span>
-            <span class="channel-chip">Email</span>
-            <span class="channel-chip">Voice calls</span>
-            <span class="channel-chip">Live browser</span>
-            <span class="channel-chip">Android</span>
-            <span class="channel-chip">Desktop</span>
-            <span class="channel-chip">Calendar</span>
-            <span class="channel-chip">MCP tools</span>
-            <span class="channel-chip">Home Assistant</span>
-          </div>
-          <p class="channels-note">— and it keeps one shared context across all of them. Tell it something on Telegram, it knows in the dashboard.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== RUN IT ============================== -->
-    <section class="section" id="run">
-      <div class="wrap">
-        <div class="split rev">
-          <div class="split-copy reveal">
-            <span class="eyebrow">Yours, actually</span>
-            <h2>It runs where you put it.</h2>
-            <p>
-              A Mac mini in the closet, an old ThinkPad, a VPS, or a box you never touch.
-              Wherever it runs, your memory, credentials, and logs stay somewhere you can
-              <code>ls</code> them. The desktop installer sets everything up without a terminal;
-              the CLI is there when you'd rather have one.
-            </p>
-            <ul class="plainlist">
-              <li>Open source, AGPL-3.0 — read every line</li>
-              <li>Structured memory stored as local data, erasable any time</li>
-              <li>Every tool call logged and inspectable</li>
-            </ul>
-          </div>
-          <div class="term reveal" data-d="1" data-term>
-            <div class="term-chrome">
-              <span class="dv-traffic" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">neo@mac-mini — zsh</span>
-            </div>
-            <div class="term-body" aria-label="Terminal showing NeoAgent installation">
-              <div class="term-line"><span class="prompt">$</span> <span data-term-cmd="bash &lt;(curl -fsSL https://raw.githubusercontent.com/NeoLabs-Systems/NeoAgent/main/install.sh)"></span></div>
-              <div class="term-out" data-term-out>
-                <div class="ok">✓ repository cloned from GitHub</div>
-                <div class="ok">✓ dependencies ready</div>
-                <div class="ok">✓ backend verified &amp; started</div>
-                <div class="ok">✓ control surface on http://localhost:3000</div>
-                <div class="ok">✓ memory initialized · 0 facts (for now)</div>
-                <div class="dim-line">NeoAgent is running. It'll be here when you get back.</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============================== CTA ============================== -->
-    <section class="section-tight" id="cta">
-      <div class="wrap">
-        <div class="final reveal">
-          <h2>Give it something<br>to do <em>overnight.</em></h2>
-          <p>
-            The honest pitch: install it, hand it one real chore you've been putting off,
-            and check the log in the morning.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="downloads.html">
-              Download NeoAgent
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-            </a>
-            <a class="btn btn-secondary btn-lg" href="https://neolabs-systems.github.io/NeoAgent/">Read the docs</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="#top">
-            <span class="brand-mark mascot" data-mascot="still" aria-hidden="true"></span>
-            NeoAgent
-          </a>
-          <p>An open-source AI agent that keeps working after the chat ends. Built by people who wanted one, for people who want one.</p>
-        </div>
-
-        <div>
-          <h4>Product</h4>
-          <nav class="footer-links" aria-label="Product">
-            <a href="#surface">The surface</a>
-            <a href="#devices">Devices</a>
-            <a href="#run">Run it</a>
-            <a href="downloads.html">Downloads</a>
-            <a href="/app" class="signin">Open app</a>
-          </nav>
-        </div>
-
-        <div>
-          <h4>Resources</h4>
-          <nav class="footer-links" aria-label="Resources">
-            <a href="https://neolabs-systems.github.io/NeoAgent/">Documentation</a>
-            <a href="downloads.html">Download Centre</a>
-            <a href="/status">Status</a>
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a>
-          </nav>
-        </div>
-
-        <div>
-          <h4>Trust</h4>
-          <nav class="footer-links" aria-label="Trust">
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/SECURITY.md">Security</a>
-            <a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/LICENSE">AGPL-3.0 license</a>
-            <a href="https://discord.gg/f59rg2RwUT">Community</a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="footer-bar">
-        <span>© 2026 NeoAgent</span>
-      </div>
+<section class="cta" id="cta">
+  <div class="wrap">
+    <div class="tile" id="cta-tile" aria-hidden="true"></div>
+    <h2>Give it something<br>to do tonight.</h2>
+    <p>Hand it one chore you keep putting off. Check on it in the morning.</p>
+    <div class="actions"><a class="btn btn-p mag" href="downloads.html">Download NeoAgent</a><a class="btn btn-s mag" href="https://neolabs-systems.github.io/NeoAgent/docs/">Read the docs</a></div>
+    <div class="install">
+      <code id="cmd">bash &lt;(curl -fsSL https://raw.githubusercontent.com/NeoLabs-Systems/NeoAgent/main/install.sh)</code>
+      <button type="button" id="copy">Copy</button>
     </div>
-  </footer>
+    <p class="install-note">For servers: installs NeoAgent on macOS or Linux.</p>
+  </div>
+</section>
+</main>
 
-  <script src="js/main.js" defer></script>
-  <script src="js/mascot.js" defer></script>
-  <script src="js/cookie-notice.js" defer></script>
+<footer><div class="wrap fgrid">
+  <div style="max-width:320px;display:flex;flex-direction:column;gap:10px"><span style="color:var(--ink);font-weight:500">NeoAgent</span><span style="line-height:1.6">Your own AI agent, on your own machine. Open source under AGPL-3.0. Still in beta, so expect changes.</span><span>© 2026 NeoLabs</span></div>
+  <div class="fcols">
+    <nav aria-label="Product"><span>Product</span><a href="#job">How it works</a><a href="#memory">Memory</a><a href="downloads.html">Downloads</a><a href="/status" data-server>Status</a></nav>
+    <nav aria-label="Resources"><span>Resources</span><a href="https://neolabs-systems.github.io/NeoAgent/docs/">Documentation</a><a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></nav>
+    <nav aria-label="Trust"><span>Trust</span><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/SECURITY.md">Security</a><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/LICENSE">AGPL-3.0 license</a><a href="https://discord.gg/f59rg2RwUT">Community</a></nav>
+  </div>
+</div></footer>
+
+<script src="js/site.js"></script>
+<script src="js/mascot.js"></script>
+<script src="js/vendor/anime.umd.min.js"></script>
+<script src="js/home.js"></script>
+<script src="js/cookie-notice.js" defer></script>
 </body>
 </html>

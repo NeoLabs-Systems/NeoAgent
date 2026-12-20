@@ -206,9 +206,14 @@ class DesktopBackgroundProcesses {
 
 class _Background {
   _Background(this.id, this.command, this.cwd, this.process, this.readLimit) {
-    process.stdout.listen(_append);
-    process.stderr.listen(_append);
-    process.exitCode.then((code) {
+    final drained = Future.wait<void>(<Future<void>>[
+      process.stdout.listen(_append).asFuture<void>(),
+      process.stderr.listen(_append).asFuture<void>(),
+    ]).then<void>((_) {}, onError: (Object _) {});
+    process.exitCode.then((code) async {
+      // The process can end before its last output has been read. A child it
+      // left behind keeps the pipes open, so the wait is bounded.
+      await drained.timeout(const Duration(seconds: 1), onTimeout: () {});
       exitCode = code;
       ended = DateTime.now();
       finished.complete();

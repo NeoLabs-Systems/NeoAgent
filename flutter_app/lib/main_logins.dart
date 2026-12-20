@@ -72,18 +72,36 @@ class _LoginsTab extends StatelessWidget {
   }
 
   Future<void> _delete(BuildContext context, _SavedLogin login) async {
-    final messenger = ScaffoldMessenger.of(context);
-    try {
-      await controller.backendClient.deleteSavedLogin(
-        controller.backendUrl,
-        login.id,
-      );
-      onChanged();
-    } catch (error) {
-      messenger.showSnackBar(
-        SnackBar(content: Text(controller.friendlyErrorMessage(error))),
-      );
-    }
+    final authCycle = controller._authCycle;
+    final backendUrl = controller.backendUrl;
+    final label = login.label.trim();
+    final item = label.isEmpty || label == login.host
+        ? login.host
+        : '$label (${login.host})';
+
+    bool stillCurrent() =>
+        context.mounted &&
+        controller._isCurrentAuthCycle(authCycle) &&
+        controller.backendUrl == backendUrl;
+
+    await _confirmDelete(
+      context,
+      title: appStrings.delete,
+      message: '$item\n\n${appStrings.itCanTBeUndone}',
+      confirmLabel: appStrings.delete,
+      onConfirm: () async {
+        if (!stillCurrent()) return;
+        try {
+          await controller.backendClient.deleteSavedLogin(backendUrl, login.id);
+          if (stillCurrent()) onChanged();
+        } catch (error) {
+          if (!context.mounted || !stillCurrent()) return;
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(controller.friendlyErrorMessage(error))),
+          );
+        }
+      },
+    );
   }
 
   @override

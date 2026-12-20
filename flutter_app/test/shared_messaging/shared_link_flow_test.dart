@@ -162,6 +162,26 @@ void main() {
     await closeDialog(tester);
   });
 
+  testWidgets('a failed renewal hides the old code and can be retried', (tester) async {
+    final harness = _Harness()..validFor = const Duration(seconds: -1);
+    await harness.open(tester);
+    // The dialog grows to fit the code; until then the button is clipped away.
+    await settle(tester);
+    harness.startError = 'offline';
+    await tester.tap(find.text('Get a new code'));
+    await settle(tester);
+    expect(find.text('failed: offline'), findsOneWidget);
+    expect(find.text('NeoAgent-ABCDEFGH11'), findsNothing);
+    expect(find.text('Open Telegram'), findsNothing);
+    harness.startError = null;
+    harness.validFor = const Duration(minutes: 5);
+    await tester.tap(find.text('Try again'));
+    await settle(tester);
+    expect(find.text('NeoAgent-ABCDEFGH33'), findsOneWidget);
+    expect(find.text('Open Telegram'), findsOneWidget);
+    await closeDialog(tester);
+  });
+
   testWidgets('a failure to start offers a retry that works', (tester) async {
     final harness = _Harness()..startError = 'offline';
     await harness.open(tester);

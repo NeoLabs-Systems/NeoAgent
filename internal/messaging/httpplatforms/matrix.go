@@ -3,6 +3,7 @@ package httpplatforms
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 	"net/url"
@@ -36,7 +37,7 @@ func newMatrix(cfg messaging.Config, ev messaging.Events, deps Deps) *Matrix {
 	}
 	return &Matrix{
 		base: b, homeserver: trimTrailingSlash(b.s.Str("homeserver")), accessToken: b.s.Str("accessToken"),
-		userID: b.s.Str("userId"), poll: b.s["pollEnabled"] != false,
+		poll:         b.s["pollEnabled"] != false,
 		pollInterval: time.Duration(interval) * time.Millisecond, since: b.s.Str("since"), log: log,
 	}
 }
@@ -53,9 +54,21 @@ func (m *Matrix) Connect(ctx context.Context) error {
 	if _, err := requireText(m.accessToken, "Matrix access token"); err != nil {
 		return err
 	}
-	if who, err := m.call(ctx, http.MethodGet, "/account/whoami", nil); err == nil && m.userID == "" {
-		m.userID = text(get(who, "user_id"))
+	who, err := m.call(ctx, http.MethodGet, "/account/whoami", nil)
+	if err != nil {
+		var response *RequestError
+		if errors.As(err, &response) && (response.Status == http.StatusUnauthorized || response.Status == http.StatusForbidden) {
+			return &messaging.ConfigurationRequiredError{Message: "Matrix did not accept the access token. Check the token and homeserver URL."}
+		}
+		return fmt.Errorf("Verify Matrix account: %w", err)
 	}
+	userID, _ := get(who, "user_id").(string)
+	if strings.TrimSpace(userID) == "" {
+		return &messaging.ConfigurationRequiredError{Message: "The server did not return a Matrix account. Check the homeserver URL."}
+	}
+	m.mu.Lock()
+	m.userID = userID
+	m.mu.Unlock()
 	m.connected()
 	if m.poll {
 		m.poller = m.startPoller(0, m.pollInterval, func(ctx context.Context) {
@@ -77,17 +90,24 @@ func (m *Matrix) Disconnect(context.Context) error {
 
 func (m *Matrix) Logout(ctx context.Context) error { return m.Disconnect(ctx) }
 
+func (m *Matrix) accountUserID() string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.userID
+}
+
 func (m *Matrix) AuthInfo() map[string]any {
-	if m.userID == "" {
+	userID := m.accountUserID()
+	if userID == "" {
 		return nil
 	}
-	return map[string]any{"username": m.userID}
+	return map[string]any{"username": userID}
 }
 
 // membership reports joins and leaves. They never start a chat run.
 func (m *Matrix) membership(roomID string, event any) {
 	member := text(get(event, "state_key"))
-	if member == "" || member == m.userID {
+	if member == "" || member == m.accountUserID() {
 		return
 	}
 	now, prev := text(get(event, "content.membership")), text(get(event, "unsigned.prev_content.membership"))
@@ -152,17 +172,18 @@ func (m *Matrix) syncOnce(ctx context.Context) error {
 
 func (m *Matrix) message(roomID string, event any) {
 	sender := text(get(event, "sender"))
-	if sender != "" && m.userID != "" && sender == m.userID {
+	userID := m.accountUserID()
+	if sender != "" && sender == userID {
 		return
 	}
 	content := text(get(event, "content.body"))
 	if content == "" {
 		return
 	}
-	mentioned := m.userID != "" && strings.Contains(content, m.userID)
+	mentioned := userID != "" && strings.Contains(content, userID)
 	clean := content
 	if mentioned {
-		clean = strings.TrimSpace(strings.ReplaceAll(content, m.userID, ""))
+		clean = strings.TrimSpace(strings.ReplaceAll(content, userID, ""))
 	}
 	if clean == "" {
 		return

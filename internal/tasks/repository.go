@@ -113,6 +113,18 @@ func (r repository) delete(ctx context.Context, taskID, userID int64) error {
 	return err
 }
 
+// deleteFired removes a one-time task whose occurrence has run, unless it has
+// been given another time or a schedule since. It reports whether it did.
+func (r repository) deleteFired(ctx context.Context, task taskRow) (bool, error) {
+	res, err := r.db.W.ExecContext(ctx, `DELETE FROM scheduled_tasks WHERE id = ? AND user_id = ? AND one_time = 1 AND run_at IS ?`,
+		task.ID, task.UserID, task.RunAt)
+	if err != nil {
+		return false, err
+	}
+	n, err := res.RowsAffected()
+	return n > 0, err
+}
+
 // get returns the task, or nil when the user has none with that id.
 func (r repository) get(ctx context.Context, taskID, userID int64) (*taskRow, error) {
 	t, err := scanTask(r.db.W.QueryRowContext(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks WHERE id = ? AND user_id = ?`, taskID, userID), false)

@@ -2,7 +2,6 @@ package wiring
 
 import (
 	"context"
-	"encoding/json"
 	"log/slog"
 	"net/http"
 	"os"
@@ -24,6 +23,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
 	"github.com/NeoLabs-Systems/neoagent/internal/streaming"
 	"github.com/NeoLabs-Systems/neoagent/internal/teach"
+	"github.com/NeoLabs-Systems/neoagent/internal/updatestatus"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
 )
 
@@ -273,39 +273,12 @@ func cut120(s string) string {
 	return s
 }
 
-// updateStatus reads the update runner's status file; a runner that died
-// while "running" reads as failed, as the Node reader reports it.
+// updateStatus is the same normalized status the admin update view reads.
 func (h adminHealth) updateStatus() (state, message string, failedRecently bool) {
-	var st struct {
-		State       string `json:"state"`
-		Message     string `json:"message"`
-		RunnerPID   any    `json:"runnerPid"`
-		CompletedAt string `json:"completedAt"`
-		UpdatedAt   string `json:"updatedAt"`
-	}
-	st.State = "idle"
-	if raw, err := os.ReadFile(filepath.Join(h.dataDir, "update-status.json")); err == nil {
-		_ = json.Unmarshal(raw, &st)
-	}
-	if st.State == "running" {
-		pid, _ := st.RunnerPID.(float64)
-		if pid <= 0 || pid != float64(int(pid)) || processGone(int(pid)) {
-			st.State, st.Message = "failed", "The update stopped unexpectedly. Nothing was lost; you can try again."
-			if st.CompletedAt == "" {
-				st.CompletedAt = time.Now().UTC().Format(time.RFC3339Nano)
-			}
-		}
-	}
-	if st.State == "failed" {
-		finished := st.CompletedAt
-		if finished == "" {
-			finished = st.UpdatedAt
-		}
-		if t, err := time.Parse(time.RFC3339Nano, finished); err == nil && time.Since(t) < 24*time.Hour {
-			failedRecently = true
-		}
-	}
-	return st.State, st.Message, failedRecently
+	st := updatestatus.Read(updatestatus.File(h.dataDir))
+	state, _ = st["state"].(string)
+	message, _ = st["message"].(string)
+	return state, message, updatestatus.FailedRecently(st, time.Now())
 }
 
 // providerNames lists the providers available to the account across its

@@ -36,29 +36,41 @@ type JobFilter struct {
 
 // ListIngestionJobs lists the newest ingestion jobs of an agent.
 func (m *Manager) ListIngestionJobs(ctx context.Context, userID int64, f JobFilter) ([]IngestionJob, error) {
+	return m.ingestionJobs(ctx, userID, f, false)
+}
+
+// Connection coverage needs the newest job of each connection, not the newest page across them.
+func (m *Manager) ingestionJobs(ctx context.Context, userID int64, f JobFilter, perConnection bool) ([]IngestionJob, error) {
 	agentID, err := m.agentID(ctx, userID, f.AgentID)
 	if err != nil {
 		return nil, err
 	}
-	query := `SELECT id, source_type, provider_key, connection_id, status, freshness_policy_json, cursor_json, summary_json,
-	       metadata_json, document_count, error_text, started_at, completed_at, next_sync_at, updated_at
-               FROM memory_ingestion_jobs
-               WHERE user_id = ? AND agent_id = ?`
+	const columns = `id, source_type, provider_key, connection_id, status, freshness_policy_json, cursor_json, summary_json,
+        metadata_json, document_count, error_text, started_at, completed_at, next_sync_at, updated_at`
+	from := ` FROM memory_ingestion_jobs WHERE user_id = ? AND agent_id = ?`
 	args := []any{userID, agentID}
 	if f.SourceType != "" {
-		query += ` AND source_type = ?`
+		from += ` AND source_type = ?`
 		args = append(args, jsx.Trim(f.SourceType))
 	}
 	if f.ProviderKey != "" {
-		query += ` AND provider_key = ?`
+		from += ` AND provider_key = ?`
 		args = append(args, jsx.Trim(f.ProviderKey))
 	}
-	limit := f.Limit
-	if limit == 0 {
-		limit = 25
+	var query string
+	if perConnection {
+		query = `WITH ranked AS (SELECT ` + columns + `,
+            ROW_NUMBER() OVER (PARTITION BY connection_id ORDER BY updated_at DESC, rowid DESC) AS position,
+            rowid AS sequence` + from + `)
+            SELECT ` + columns + ` FROM ranked WHERE position = 1 ORDER BY updated_at DESC, sequence DESC`
+	} else {
+		limit := f.Limit
+		if limit == 0 {
+			limit = 25
+		}
+		query = "SELECT " + columns + from + " ORDER BY updated_at DESC LIMIT ?"
+		args = append(args, max(1, min(limit, 100)))
 	}
-	query += ` ORDER BY updated_at DESC LIMIT ?`
-	args = append(args, max(1, min(limit, 100)))
 	return collect(ctx, m.db.R, func(r rowScanner) (IngestionJob, error) {
 		var j IngestionJob
 		var provider, status, freshness, cursor, summary, metadata, errText, started, completed, next, updated sql.NullString

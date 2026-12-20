@@ -1710,13 +1710,20 @@ class _MemoryRow extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(12),
+          // The checkbox is the single keyboard and screen-reader control.
+          canRequestFocus: false,
+          excludeFromSemantics: true,
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Checkbox(value: isSelected, onChanged: onCheck),
+                Checkbox(
+                  value: isSelected,
+                  onChanged: onCheck,
+                  semanticLabel: memory.content,
+                ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Column(
@@ -1748,6 +1755,7 @@ class _MemoryRow extends StatelessWidget {
                           if (onDelete != null)
                             IconButton(
                               onPressed: onDelete,
+                              tooltip: appStrings.delete,
                               icon: Icon(Icons.delete_outline, size: 18),
                             ),
                         ],
@@ -1944,14 +1952,11 @@ class _TaskScheduleDraft {
       'every_15_minutes' => '*/15 * * * *',
       'every_30_minutes' => '*/30 * * * *',
       'hourly' => '0 * * * *',
-      'daily' => appStrings.arg1Arg210(minute, hour),
-      'weekdays' => appStrings.arg1Arg215(minute, hour),
-      'weekly' => appStrings.arg1Arg2Arg34(
-        minute,
-        hour,
-        _cronWeekdays(weekdays),
-      ),
-      'monthly' => appStrings.arg1Arg2Arg35(minute, hour, monthDay),
+      // The server parses cron fields; only display labels are localized.
+      'daily' => '$minute $hour * * *',
+      'weekdays' => '$minute $hour * * 1-5',
+      'weekly' => '$minute $hour * * ${_cronWeekdays(weekdays)}',
+      'monthly' => '$minute $hour $monthDay * *',
       'custom' => customCronExpression,
       _ => '*/30 * * * *',
     };
@@ -3876,6 +3881,17 @@ class _TaskCardState extends State<_TaskCard> {
     return painter.didExceedMaxLines;
   }
 
+  Future<void> _runNow() async {
+    try {
+      await widget.controller.runTaskNow(widget.task.id);
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(widget.controller.friendlyErrorMessage(error))),
+      );
+    }
+  }
+
   void _onMenu(_TaskMenuAction action) {
     final task = widget.task;
     switch (action) {
@@ -4091,9 +4107,9 @@ class _TaskCardState extends State<_TaskCard> {
                   Tooltip(
                     message: _manualRunButtonLabel(appStrings.runNow, remaining),
                     child: IconButton.filledTonal(
-                      onPressed: remaining > 0
-                          ? null
-                          : () => widget.controller.runTaskNow(task.id),
+                      onPressed: widget.controller.canRunTaskNow(task.id)
+                          ? _runNow
+                          : null,
                       icon: const Icon(Icons.play_arrow_rounded),
                     ),
                   ),

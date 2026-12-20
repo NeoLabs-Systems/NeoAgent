@@ -19,12 +19,14 @@ conditional-import pattern; keep the stub in sync when adding a new bridge.
 
 ## Working on it
 
+From the `flutter_app/` directory, use the pinned Flutter SDK:
+
 ```bash
 flutter analyze --no-pub
 ```
 
 ```bash
-npm run flutter:test
+flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget
 ```
 
 UI work must follow [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — use the documented

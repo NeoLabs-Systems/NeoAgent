@@ -98,9 +98,15 @@ func (s *Store) EnqueueInbound(ctx context.Context, userID int64, agentID string
 
 	platformMsgID := string(msg.MessageID)
 	if platformMsgID != "" {
+		// Channel IDs such as Telegram's message_id are only unique inside
+		// the chat. The same chat can also reach separate agents via separate
+		// accounts, so claim redelivery only for this exact route.
 		var existing int64
 		err := tx.QueryRowContext(ctx, `SELECT id FROM messages
-			WHERE user_id = ? AND platform = ? AND platform_msg_id = ? AND role = 'user' LIMIT 1`, userID, msg.Platform, platformMsgID).Scan(&existing)
+			WHERE user_id = ? AND platform = ? AND platform_msg_id = ?
+			AND COALESCE(agent_id, '') = ? AND COALESCE(platform_chat_id, '') = ?
+			AND role = 'user' ORDER BY id LIMIT 1`,
+			userID, msg.Platform, platformMsgID, agentID, msg.ChatID).Scan(&existing)
 		if err == nil {
 			job, err := scanJob(tx.QueryRowContext(ctx, `SELECT `+jobColumns+` FROM messaging_inbound_jobs WHERE message_id = ?`, existing))
 			return Enqueued{Job: job}, err

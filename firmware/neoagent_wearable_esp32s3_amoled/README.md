@@ -19,7 +19,7 @@ ESP-IDF firmware target for the Waveshare `ESP32-S3-Touch-AMOLED-1.8` wearable c
 
 ## Voice
 
-The home screen is the mascot. Hold it (or BOOT) to talk to the agent and let go to send. Calls run on the server's live voice system (`server/services/voice/live/`): microphone audio streams to the live speech-to-speech model, its reply streams back as PCM, and requests it hands off run as ordinary agent runs.
+The home screen is the mascot. Hold it (or BOOT) to talk to the agent and let go to send. Calls enter through the [wearable WebSocket gateway](../../internal/wearable/gateway.go) and use [NeoAgent's voice runtime](../../internal/voice/): microphone audio streams to the live speech-to-speech model, its reply streams back as PCM, and requests it hands off run as ordinary agent runs.
 
 - Wearable calls are always push-to-talk, whatever the agent's input-mode setting. The first hold places the call; what you say while it connects is buffered and sent once it is up.
 - A tap shorter than a quarter second sends nothing; while the agent talks it stops the reply.

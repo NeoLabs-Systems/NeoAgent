@@ -171,6 +171,13 @@ func at(list any, i int) map[string]any {
 	return map[string]any{"v": l[i]}
 }
 
+// conditionCode reads a numeric WMO code without coercing an unavailable
+// reading to zero, which is the explicit code for clear sky.
+func conditionCode(value any) (float64, bool) {
+	code, ok := value.(float64)
+	return code, ok && !math.IsInf(code, 0) && !math.IsNaN(code)
+}
+
 func label(code float64, ok bool) string {
 	if !ok || code != math.Trunc(code) {
 		return "Unknown"
@@ -348,7 +355,7 @@ func (p *Provider) forecast(ctx context.Context, loc location, horizon float64) 
 	times, _ := hourly["time"].([]any)
 	rows := make([]dyn.Ordered, 0, len(times))
 	for i, t := range times {
-		code, codeOK := number(at(hourly["weather_code"], i), "v")
+		code, codeOK := conditionCode(at(hourly["weather_code"], i)["v"])
 		var weatherCode any
 		if codeOK {
 			weatherCode = code
@@ -380,7 +387,7 @@ func (p *Provider) forecast(ctx context.Context, loc location, horizon float64) 
 	for _, k := range orderedKeys(raw, "current") {
 		current = append(current, dyn.KV{Key: k, Value: cur[k]})
 	}
-	code, codeOK := number(cur, "weather_code")
+	code, codeOK := conditionCode(cur["weather_code"])
 	current = current.Set("weather_label", label(code, codeOK))
 	return forecast{
 		location: dyn.Ordered{
