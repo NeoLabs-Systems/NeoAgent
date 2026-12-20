@@ -201,7 +201,7 @@ func TestSpeechActivityMatchesNode(t *testing.T) {
 	}
 }
 
-func TestClassifyVoiceNoteMatchesNode(t *testing.T) {
+func TestClassifyVoiceNoteReplay(t *testing.T) {
 	for _, c := range loadVectors(t).Classify {
 		var vad *SpeechActivity
 		if c.VAD != "unavailable" {
@@ -210,7 +210,14 @@ func TestClassifyVoiceNoteMatchesNode(t *testing.T) {
 				vad.Speech = &b
 			}
 		}
-		if got := ClassifyVoiceNote(vad, c.Source, c.DurationSec, c.Caption, c.Forwarded); got != c.Intent {
+		want := c.Intent
+		// The Node fixture records an old fallback that treated long voice
+		// notes as dictation when ffmpeg was unavailable. The duration limit
+		// now applies regardless of whether VAD could run.
+		if c.VAD == "unavailable" && c.DurationSec > dictationMaxSeconds && want == IntentDictation {
+			want = IntentAudioContext
+		}
+		if got := ClassifyVoiceNote(vad, c.Source, c.DurationSec, c.Caption, c.Forwarded); got != want {
 			t.Errorf("%+v: %q", c, got)
 		}
 	}

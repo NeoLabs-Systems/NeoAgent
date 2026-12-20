@@ -237,7 +237,9 @@ func startingPoll(provider string, fetch func(tool ToolFunc, config *jsv.Object,
 		IntervalMinutes: every(1), Cursor: "ordered", Baseline: "now",
 		FetchRows: func(tool ToolFunc, config *jsv.Object, _ string, now time.Time) ([]Row, error) {
 			lead := time.Duration(jsv.Number(config.Val("minutesBefore"))) * time.Minute
-			events, err := fetch(tool, config, jsv.ISO(now.Add(lead-catchUp)), jsv.ISO(now.Add(lead+time.Minute)))
+			// Provider timestamps and query bounds are expressed in milliseconds.
+			earliestReminder := now.Truncate(time.Millisecond).Add(-catchUp)
+			events, err := fetch(tool, config, jsv.ISO(earliestReminder.Add(lead)), jsv.ISO(now.Add(lead+time.Minute)))
 			if err != nil {
 				return nil, err
 			}
@@ -252,7 +254,8 @@ func startingPoll(provider string, fetch func(tool ToolFunc, config *jsv.Object,
 					continue
 				}
 				remindAt := startAt.Add(-lead)
-				if remindAt.After(now) {
+				// Some providers return events that merely overlap the query window.
+				if remindAt.Before(earliestReminder) || remindAt.After(now) {
 					continue
 				}
 				rows = append(rows, Row{

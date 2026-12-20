@@ -226,7 +226,13 @@ func sendInteraction(ctx context.Context, p Platform, chatID string, in Interact
 // platform (or an interaction) without tappable answers.
 func SendAsText(ctx context.Context, p Platform, chatID string, in Interaction) (InteractionRef, error) {
 	res, err := p.SendMessage(ctx, chatID, in.Text(), SendOptions{})
-	return InteractionRef{MessageID: res.MessageID, Numbered: len(in.Options) > 0}, err
+	if err != nil {
+		return InteractionRef{}, err
+	}
+	if err := res.rejection(); err != nil {
+		return InteractionRef{}, err
+	}
+	return InteractionRef{MessageID: res.MessageID, Numbered: len(in.Options) > 0}, nil
 }
 
 // DeleteInteraction takes an interaction down, where the platform can.

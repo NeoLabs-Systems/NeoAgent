@@ -480,8 +480,11 @@ func TestContextPressureMatchesNode(t *testing.T) {
 			OnEvent: func(e PressureEvent) { events = append(events, map[string]any{"kind": e.Kind, "data": e.Fields}) },
 		}
 		messages := transcripts[c.Name]
+		// These historical Node vectors assume a fixed 16K output
+		// allowance. Keep that behavior covered as an explicit limit.
+		// Unspecified limits on small windows have separate regressions.
 		result, err := controller.Prepare(context.Background(), PrepareRequest{
-			ContextWindow: c.Window, Messages: messages, FixedMessages: []llm.Message{{Role: "system", Content: "fixed"}}, Force: c.Force,
+			MaxOutputTokens: DefaultMaxOutputTokens, ContextWindow: c.Window, Messages: messages, FixedMessages: []llm.Message{{Role: "system", Content: "fixed"}}, Force: c.Force,
 		})
 		if (err != nil) != (c.Error != "") || err != nil && err.Error() != c.Error {
 			t.Errorf("%s: error %v, want %q", name, err, c.Error)

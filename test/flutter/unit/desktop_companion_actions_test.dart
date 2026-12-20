@@ -68,6 +68,20 @@ void main() {
     },
   );
 
+  test('desktop shell command runs with the variables it was sent', () async {
+    final actions = DesktopCompanionActions(
+      screenCapture: _UnsupportedScreenCapture(),
+    );
+
+    final result = await actions.executeShellCommand(
+      commandId: 'variables-command',
+      command: Platform.isWindows ? 'echo %API_TOKEN%' : r'printf "$API_TOKEN"',
+      env: const <String, String>{'API_TOKEN': 's3cret'},
+    );
+
+    expect(result['stdout'], 's3cret');
+  });
+
   test('desktop shell cancellation terminates the tracked process', () async {
     final actions = DesktopCompanionActions(
       screenCapture: _UnsupportedScreenCapture(),

@@ -148,6 +148,23 @@ func TestVoiceSessionEvents(t *testing.T) {
 	st.fake.waitFor(t, "close sess-new reason=client_closed cancel=true")
 }
 
+// Opening a call takes a moment; a client gone by then must not stay on it.
+func TestVoiceSessionOpenedAfterADisconnectIsDetached(t *testing.T) {
+	st := newStack(t)
+	gate := make(chan struct{})
+	st.fake.voiceOpenGates = map[string]chan struct{}{"late": gate}
+	c := st.connect(1)
+	c.emit("voice:session_open", map[string]any{"sessionId": "open"})
+	c.emit("voice:session_open", map[string]any{"sessionId": "late"})
+	st.fake.waitFor(t, `voice-open user=1 agent=agent-main session="open"`)
+	st.fake.waitFor(t, `voice-open user=1 agent=agent-main session="late"`)
+	c.ws.CloseNow()
+	// The disconnect has let go of the sessions it knew.
+	st.fake.waitFor(t, "detach open reason=socket_disconnected")
+	close(gate)
+	st.fake.waitFor(t, "detach late reason=socket_disconnected")
+}
+
 func TestVoiceEventsKeepTheirOrder(t *testing.T) {
 	st := newStack(t)
 	c := st.connect(1)

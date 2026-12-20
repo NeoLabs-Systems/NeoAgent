@@ -69,6 +69,12 @@ func copyPlain(src, dst string, mode os.FileMode) error {
 // copyData copies a tree; SQLite databases are snapshotted (their -wal and
 // -shm files are folded in), everything else copied as is.
 func copyData(ctx context.Context, src, dst string, skip func(rel string) bool) error {
+	// WalkDir does not enter a root that is itself a link, such as a data
+	// folder kept on another disk.
+	src, err := filepath.EvalSymlinks(src)
+	if err != nil {
+		return err
+	}
 	return filepath.WalkDir(src, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err

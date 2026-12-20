@@ -444,8 +444,11 @@ func (r *Runtime) DeleteTask(ctx context.Context, taskID, userID int64) error {
 	if existing == nil {
 		return errTaskNotFound
 	}
+	if err := r.repo.delete(ctx, taskID, userID); err != nil {
+		return err
+	}
 	r.unregisterTask(taskID)
-	return r.repo.delete(ctx, taskID, userID)
+	return nil
 }
 
 // ListTasks lists an agent's tasks, newest first.
