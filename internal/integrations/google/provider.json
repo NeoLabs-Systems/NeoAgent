@@ -560,6 +560,10 @@
             "type": "number",
             "description": "Maximum files to return (default 10)."
           },
+          "page_token": {
+            "type": "string",
+            "description": "Optional nextPageToken from the previous response. Keep the account and query unchanged."
+          },
           "connection_id": {
             "type": "number",
             "description": "Optional connected Drive account ID."

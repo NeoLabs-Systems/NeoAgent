@@ -114,6 +114,9 @@ func (s *session) drive(ctx context.Context, name string, args map[string]any) (
 		if q := trimmed(args["query"]); q != "" {
 			query = append(query, [2]string{"q", q})
 		}
+		if token, ok := args["page_token"].(string); ok && strings.TrimSpace(token) != "" {
+			query = append(query, [2]string{"pageToken", token})
+		}
 		query = append(query, [2]string{"pageSize", integrations.Clamp(args["page_size"], 10, 1, 50)},
 			[2]string{"orderBy", "modifiedTime desc"},
 			[2]string{"fields", "files(" + fileFields + "),nextPageToken"})
@@ -121,18 +124,21 @@ func (s *session) drive(ctx context.Context, name string, args map[string]any) (
 		if err != nil {
 			return nil, err
 		}
+		data := res.object()
 		files := []fileSummary{}
-		if list, ok := res.object()["files"].([]any); ok {
+		if list, ok := data["files"].([]any); ok {
 			for _, f := range list {
 				if m, ok := f.(map[string]any); ok {
 					files = append(files, summarizeFile(m))
 				}
 			}
 		}
+		nextPageToken, _ := data["nextPageToken"].(string)
 		return struct {
-			Count int           `json:"count"`
-			Files []fileSummary `json:"files"`
-		}{len(files), files}, nil
+			Count         int           `json:"count"`
+			Files         []fileSummary `json:"files"`
+			NextPageToken string        `json:"nextPageToken,omitempty"`
+		}{Count: len(files), Files: files, NextPageToken: nextPageToken}, nil
 
 	case "google_workspace_drive_upload_file":
 		path, err := validateReadableFile(args["file_path"])
