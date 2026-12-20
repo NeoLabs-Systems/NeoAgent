@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 )
@@ -117,5 +118,124 @@ func TestOAuthFlowThroughCallback(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("restart hung")
+	}
+}
+
+// rotatingServer wants a bearer token that can run out, and hands out a new
+// refresh token with every refresh, to a client that registered itself.
+type rotatingServer struct {
+	*httptest.Server
+	mu        sync.Mutex
+	issued    int
+	access    string
+	refresh   string
+	refreshes int
+}
+
+// expire ends the current access token, as time would.
+func (s *rotatingServer) expire() {
+	s.mu.Lock()
+	s.access = ""
+	s.mu.Unlock()
+}
+
+func newRotatingServer(t *testing.T) *rotatingServer {
+	s := &rotatingServer{}
+	backend := mcpBackend()
+	mux := http.NewServeMux()
+	write := func(w http.ResponseWriter, code int, v any) {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(code)
+		_ = json.NewEncoder(w).Encode(v)
+	}
+	mux.HandleFunc("/mcp", func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		ok := s.access != "" && r.Header.Get("Authorization") == "Bearer "+s.access
+		s.mu.Unlock()
+		if !ok {
+			w.WriteHeader(401)
+			return
+		}
+		backend.ServeHTTP(w, r)
+	})
+	mux.HandleFunc("/.well-known/oauth-protected-resource/mcp", func(w http.ResponseWriter, r *http.Request) {
+		write(w, 200, map[string]any{"resource": s.URL + "/mcp", "authorization_servers": []string{s.URL}})
+	})
+	mux.HandleFunc("/.well-known/oauth-authorization-server", func(w http.ResponseWriter, r *http.Request) {
+		write(w, 200, map[string]any{
+			"issuer": s.URL, "authorization_endpoint": s.URL + "/authorize", "token_endpoint": s.URL + "/token", "registration_endpoint": s.URL + "/register",
+			"response_types_supported": []string{"code"}, "code_challenge_methods_supported": []string{"S256"},
+		})
+	})
+	mux.HandleFunc("/register", func(w http.ResponseWriter, r *http.Request) {
+		write(w, 201, map[string]any{"client_id": "registered", "client_secret": "s3cret", "token_endpoint_auth_method": "client_secret_post",
+			"redirect_uris": []string{"http://localhost/api/mcp/oauth/callback"}})
+	})
+	mux.HandleFunc("/token", func(w http.ResponseWriter, r *http.Request) {
+		_ = r.ParseForm()
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if r.Form.Get("client_id") != "registered" || r.Form.Get("client_secret") != "s3cret" {
+			write(w, 401, map[string]any{"error": "invalid_client"})
+			return
+		}
+		if r.Form.Get("grant_type") == "refresh_token" {
+			if s.refresh == "" || r.Form.Get("refresh_token") != s.refresh {
+				write(w, 400, map[string]any{"error": "invalid_grant"})
+				return
+			}
+			s.refreshes++
+		}
+		s.issued++
+		s.access, s.refresh = fmt.Sprintf("a%d", s.issued), fmt.Sprintf("r%d", s.issued)
+		// So short that the client refreshes it before the next request.
+		write(w, 200, map[string]any{"access_token": s.access, "token_type": "Bearer", "refresh_token": s.refresh, "expires_in": 1})
+	})
+	s.Server = httptest.NewServer(mux)
+	t.Cleanup(s.Close)
+	return s
+}
+
+func TestOAuthRefreshesAfterARestart(t *testing.T) {
+	e := newEnv(t, nil)
+	as := newRotatingServer(t)
+	t.Cleanup(e.mgr.Shutdown) // connections must close before the server does
+	ctx := context.Background()
+	id, err := e.store.Insert(ctx, 1, "", "Authed", as.URL+"/mcp", map[string]any{
+		"transport": "streamable-http", "auth": map[string]any{"type": "oauth"},
+	}, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	signIn := func(err error) bool { return err != nil && strings.HasPrefix(err.Error(), oauthRedirect) }
+	if _, err := e.mgr.Start(ctx, id, as.URL+"/mcp", "Authed", 1, ""); !signIn(err) {
+		t.Fatalf("first start: %v", err)
+	}
+	if _, err := e.mgr.FinishOAuth(ctx, id, "the-code", ""); err != nil {
+		t.Fatal(err)
+	}
+	if as.refreshes == 0 {
+		t.Fatal("the session did not refresh its token")
+	}
+
+	e.mgr.Stop(id)
+	as.expire()
+	if _, err := e.mgr.Start(ctx, id, as.URL+"/mcp", "Authed", 1, ""); err != nil {
+		t.Fatalf("restart with an expired access token: %v", err)
+	}
+	var raw string
+	_ = e.db.W.QueryRow(`SELECT config FROM mcp_servers WHERE id = ?`, id).Scan(&raw)
+	if strings.Contains(raw, "s3cret") {
+		t.Errorf("the client secret is stored in the clear: %s", raw)
+	}
+
+	// A refresh token the server no longer takes asks for a new sign-in.
+	e.mgr.Stop(id)
+	as.expire()
+	as.mu.Lock()
+	as.refresh = ""
+	as.mu.Unlock()
+	if _, err := e.mgr.Start(ctx, id, as.URL+"/mcp", "Authed", 1, ""); !signIn(err) {
+		t.Errorf("start with a revoked refresh token: %v", err)
 	}
 }

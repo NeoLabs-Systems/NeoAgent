@@ -31,9 +31,13 @@ class ErrorPageFonts(unittest.TestCase):
         self.assertNotIn("fonts.gstatic.com", {t.netloc for t in targets})
         styles = {urljoin(page, link["href"]) for link in links.items
                   if "stylesheet" in link.get("rel", "").split()}
-        css = "https://neoagent.example" + prefix + "/css/fonts.css"
+        css = "https://neoagent.example" + prefix + "/css/site.css"
         self.assertIn(css, styles)
-        urls = re.findall(r"url\(['\"]?([^)'\"]+)", (LANDING / "css/fonts.css").read_text())
+        for style in styles:
+            path = urlparse(style).path
+            self.assertTrue(path.startswith(prefix + "/css/"), path)
+            self.assertTrue((LANDING / path.removeprefix(prefix + "/")).is_file(), path)
+        urls = re.findall(r"url\(['\"]?([^)'\"]+)", (LANDING / "css/site.css").read_text())
         self.assertTrue(urls)
         for font in urls:
             resource = urlparse(urljoin(css, font))

@@ -1,0 +1,54 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:neoagent_flutter/main.dart';
+import 'package:neoagent_flutter/src/backend_client.dart';
+import 'package:neoagent_flutter/src/health_bridge.dart';
+
+class _FailingRooms extends BackendClient {
+  @override
+  Future<Map<String, dynamic>> getMap(
+    String baseUrl,
+    String path, {
+    bool allowUnauthorized = false,
+  }) async => <String, dynamic>{'messages': <dynamic>[]};
+
+  @override
+  Future<Map<String, dynamic>> postMap(
+    String baseUrl,
+    String path,
+    Map<String, dynamic> payload, {
+    bool allowUnauthorized = false,
+  }) async => throw const BackendException('Unavailable', statusCode: 503);
+}
+
+NeoAgentController _controller(BackendClient client) =>
+    NeoAgentController(backendClient: client, healthBridge: HealthBridge());
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const recordChannel = MethodChannel('com.llfbandit.record/messages');
+
+  setUpAll(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(recordChannel, (_) async => null);
+  });
+
+  tearDownAll(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(recordChannel, null);
+  });
+
+  test(
+    'a room message that could not be sent returns to the composer',
+    () async {
+      final controller = _controller(_FailingRooms());
+      addTearDown(controller.dispose);
+      await controller.openRoom('a');
+
+      await controller.sendMessage('A long message');
+
+      expect(controller.errorMessage, isNotNull);
+      expect(controller.peekPendingChatDraft(), 'A long message');
+    },
+  );
+}

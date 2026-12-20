@@ -155,3 +155,33 @@ func waitFor(t *testing.T, what string, cond func() bool) {
 		time.Sleep(10 * time.Millisecond)
 	}
 }
+
+// A sub-agent works on the task its parent run was given, so the restrictions
+// of whoever asked for that task reach it too.
+func TestSubagentKeepsTheRestrictionsOfItsParentsTask(t *testing.T) {
+	st := newStack(t)
+	for _, q := range []string{
+		`INSERT INTO agents (id, user_id, slug, display_name) VALUES ('helper', 1, 'helper', 'Helper')`,
+		`INSERT INTO agent_runs (id, user_id, agent_id, title, trigger_type) VALUES ('run-requester', 1, 'main-agent', 'Ask', 'user')`,
+		`INSERT INTO agent_runs (id, user_id, agent_id, title, trigger_type, parent_run_id) VALUES
+			('run-task', 1, 'helper', 'Task', 'agent_delegation', 'run-requester'),
+			('run-sub', 1, 'helper', 'Part', 'subagent', 'run-task'),
+			('run-other-sub', 1, 'main-agent', 'Part', 'subagent', 'run-requester')`,
+		`INSERT INTO agent_delegations (id, user_id, parent_agent_id, target_agent_id, parent_run_id, child_run_id, task, tool_restrictions_json)
+			VALUES ('task-1', 1, 'main-agent', 'helper', 'run-requester', 'run-task', 'Task', '{"shell":"deny"}')`,
+	} {
+		if _, err := st.db.W.Exec(q); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct{ run, agent, want string }{
+		{"run-task", "helper", "deny"},
+		{"run-sub", "helper", "deny"},
+		{"run-requester", "main-agent", ""},
+		{"run-other-sub", "main-agent", ""},
+	} {
+		if got := RestrictionForRun(context.Background(), st.db, 1, tc.agent, tc.run, "shell"); got != tc.want {
+			t.Errorf("%s: restriction = %q, want %q", tc.run, got, tc.want)
+		}
+	}
+}

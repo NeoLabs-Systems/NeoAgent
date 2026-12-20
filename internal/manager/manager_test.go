@@ -165,6 +165,37 @@ func TestBackupSnapshotsLiveDatabaseAndRestore(t *testing.T) {
 	}
 }
 
+// Data folders moved to another disk and linked back are backed up and restored.
+func TestBackupFollowsALinkedDataFolder(t *testing.T) {
+	a := newTestApp(t)
+	ctx := context.Background()
+	for _, dir := range []string{a.Paths.DataDir, a.Paths.AgentDataDir} {
+		moved := t.TempDir()
+		if err := os.RemoveAll(dir); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.Symlink(moved, dir); err != nil {
+			t.Skip("symlinks are unavailable")
+		}
+		os.WriteFile(filepath.Join(moved, "file.txt"), []byte("kept"), 0o600)
+	}
+	target, err := a.backupRuntimeData(ctx, "manual")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, dir := range []string{a.Paths.DataDir, a.Paths.AgentDataDir} {
+		os.WriteFile(filepath.Join(dir, "file.txt"), []byte("changed"), 0o600)
+	}
+	if err := a.restoreFrom(ctx, target); err != nil {
+		t.Fatal(err)
+	}
+	for _, dir := range []string{a.Paths.DataDir, a.Paths.AgentDataDir} {
+		if raw, _ := os.ReadFile(filepath.Join(dir, "file.txt")); string(raw) != "kept" {
+			t.Errorf("%s holds %q", dir, raw)
+		}
+	}
+}
+
 func TestPruneKeepsNewestThree(t *testing.T) {
 	dir := t.TempDir()
 	for i := range 5 {

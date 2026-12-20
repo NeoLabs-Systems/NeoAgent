@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -224,5 +225,69 @@ func TestCreateTaskFromHTTPJSONHonorsBodyAgentID(t *testing.T) {
 	mainTasks, err := rt.ListTasks(context.Background(), 1, "main")
 	if err != nil || len(mainTasks) != 0 {
 		t.Fatalf("expected 0 tasks on main, got %d (err=%v)", len(mainTasks), err)
+	}
+}
+
+// rescheduleEngine moves the task it runs to another time, as the user or the
+// agent itself can while the run is going.
+type rescheduleEngine struct {
+	rt     *Runtime
+	config *jsv.Object
+}
+
+func (e *rescheduleEngine) RunTask(ctx context.Context, req RunRequest) (RunResult, error) {
+	if e.config != nil {
+		if _, err := e.rt.UpdateTask(ctx, req.TaskID, 1, jsv.NewObject().Set("triggerConfig", e.config)); err != nil {
+			return RunResult{}, err
+		}
+	}
+	return RunResult{RunID: "run-1", Result: jsv.NewObject().Set("content", "Done")}, nil
+}
+
+func TestOneTimeTaskRescheduledDuringItsRunIsKept(t *testing.T) {
+	later := time.Now().Add(24 * time.Hour).UTC().Format(time.RFC3339)
+	for _, tc := range []struct {
+		name   string
+		config *jsv.Object
+		kept   int
+	}{
+		{"left alone", nil, 0},
+		{"another time", jsv.NewObject().Set("mode", "one_time").Set("runAt", later), 1},
+		{"made recurring", jsv.NewObject().Set("mode", "recurring").Set("cronExpression", "0 9 * * *"), 1},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			eng := &rescheduleEngine{config: tc.config}
+			rt, db, em := newTestRuntime(t, eng)
+			eng.rt = rt
+			ctx := context.Background()
+			if _, err := rt.CreateTask(ctx, 1, "main", jsv.NewObject().
+				Set("name", "Remind me").
+				Set("triggerType", "schedule").
+				Set("triggerConfig", jsv.NewObject().Set("mode", "one_time").Set("runAt", later)).
+				Set("taskType", "agent_prompt").
+				Set("taskConfig", jsv.NewObject().Set("prompt", "Remind me")).
+				Set("enabled", true)); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := db.W.Exec(`UPDATE scheduled_tasks SET run_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 minute')`); err != nil {
+				t.Fatal(err)
+			}
+			due, err := rt.repo.listDueOneTime(ctx)
+			if err != nil || len(due) != 1 {
+				t.Fatalf("due = %v, %v", due, err)
+			}
+			rt.runOneTimeTask(ctx, due[0])
+
+			var kept int
+			if err := db.W.QueryRow(`SELECT COUNT(*) FROM scheduled_tasks`).Scan(&kept); err != nil {
+				t.Fatal(err)
+			}
+			if kept != tc.kept {
+				t.Fatalf("tasks left = %d, want %d", kept, tc.kept)
+			}
+			if deleted := slices.Contains(em.events, "tasks:task_deleted"); deleted != (tc.kept == 0) {
+				t.Fatalf("events = %v", em.events)
+			}
+		})
 	}
 }

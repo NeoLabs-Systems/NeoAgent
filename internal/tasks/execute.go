@@ -66,7 +66,8 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	taskConfig := asObject(task.TaskConfig)
 	triggerConfig := asObject(task.TriggerConfig)
 	checkInHere := taskConfig.Val("checkInHere") == true
-	expiry, _ := jsv.ParseDate(taskConfig.Val("checkInExpiresAt"))
+	// Expiry is an optional RFC3339 timestamp, not a coerced JavaScript date.
+	expiry, _ := time.Parse(time.RFC3339Nano, jsv.Text(taskConfig.Val("checkInExpiresAt")))
 	if checkInHere && !expiry.IsZero() && !r.now().Before(expiry) {
 		return skippedResult("check_in_expired")
 	}
@@ -113,9 +114,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		_ = r.repo.updateConfig(ctx, taskID, userID, taskConfig)
 	}
 
-	delivery := &Delivery{}
 	notifyTarget := r.resolveNotifyTarget(ctx, userID, agentID, *task, taskConfig, meta.triggerPayload)
-	delivery.NotifyTarget = notifyTarget
 
 	triggerSummary := r.summarizeTrigger(orString(task.TriggerType.String, "schedule"), triggerConfig)
 	var notifyHint string
@@ -195,8 +194,11 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	var completedRunID string
 	var recoveryNote string
 	var lastErr error
+	var delivery *Delivery
 
 	for attempt := 0; attempt <= maxAutonomousRetries; attempt++ {
+		// What a failed attempt held back to send is not this attempt's.
+		delivery = &Delivery{NotifyTarget: notifyTarget}
 		if r.cfg.Engine == nil {
 			lastErr = errors.New("task engine is not configured")
 			break
