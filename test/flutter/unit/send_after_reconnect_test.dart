@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neoagent_flutter/main.dart';
@@ -26,8 +29,25 @@ class _FailingRuns extends BackendClient {
   }
 }
 
+/// A server that never answers: the socket stays in its handshake instead of
+/// failing on the test binding's mocked responses.
+class _SilentServer extends HttpOverrides {
+  @override
+  HttpClient createHttpClient(SecurityContext? context) => _SilentClient();
+}
+
+class _SilentClient implements HttpClient {
+  @override
+  Future<HttpClientRequest> openUrl(String method, Uri url) =>
+      Completer<HttpClientRequest>().future;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => null;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  HttpOverrides.global = _SilentServer();
   const channels = <MethodChannel>[
     MethodChannel('com.llfbandit.record/messages'),
     MethodChannel('neoagent/health'),
