@@ -1016,6 +1016,11 @@ class DesktopCompanionManager extends ChangeNotifier {
                     .map((value) => value.toString())
                     .toList(growable: false)
               : const <String>[],
+          env: payload['env'] is Map
+              ? (payload['env'] as Map).map(
+                  (key, value) => MapEntry(key.toString(), value.toString()),
+                )
+              : null,
         );
       case 'cancelCommand':
         final targetId = payload['commandId']?.toString() ?? '';
