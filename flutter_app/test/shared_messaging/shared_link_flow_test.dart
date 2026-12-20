@@ -165,6 +165,8 @@ void main() {
   testWidgets('a failed renewal hides the old code and can be retried', (tester) async {
     final harness = _Harness()..validFor = const Duration(seconds: -1);
     await harness.open(tester);
+    // The dialog grows to fit the code; until then the button is clipped away.
+    await settle(tester);
     harness.startError = 'offline';
     await tester.tap(find.text('Get a new code'));
     await settle(tester);
