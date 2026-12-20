@@ -35,6 +35,10 @@
             "type": "number",
             "description": "Maximum results to return, default 10."
           },
+          "start_cursor": {
+            "type": "string",
+            "description": "The previous response's next_cursor when has_more is true. Omit for the first page."
+          },
           "connection_id": {
             "type": "number",
             "description": "Optional connected Notion account ID."
@@ -157,7 +161,7 @@
       "appId": "notion",
       "name": "notion_query_database",
       "access": "read",
-      "description": "Query a Notion database or data source by ID. When multiple Notion accounts are connected, set connection_id or account_email to choose which account to use.",
+      "description": "Query a Notion database by ID. When multiple Notion accounts are connected, set connection_id or account_email to choose which account to use.",
       "parameters": {
         "type": "object",
         "properties": {
@@ -179,6 +183,10 @@
           "page_size": {
             "type": "number",
             "description": "Maximum results to return, default 10."
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "The previous response's next_cursor when has_more is true. Omit for the first page."
           },
           "connection_id": {
             "type": "number",
@@ -209,6 +217,10 @@
           "page_size": {
             "type": "number",
             "description": "Maximum blocks to return, default 25."
+          },
+          "start_cursor": {
+            "type": "string",
+            "description": "The previous response's next_cursor when has_more is true. Omit for the first page."
           },
           "connection_id": {
             "type": "number",

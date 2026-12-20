@@ -233,7 +233,14 @@ func (r toolRuntime) Process(ctx context.Context, userID int64, deviceTarget str
 	return guestMap(r.m.Process(ctx, userKey(userID), deviceTarget, req))
 }
 
-func (r toolRuntime) GuestHostAddress(int64, string) string { return r.m.GuestHostAddress() }
+// GuestHostAddress is "" for every computer but the cloud one: a paired device
+// or a Daytona sandbox cannot reach this server on it.
+func (r toolRuntime) GuestHostAddress(userID int64, deviceTarget string) string {
+	if provider, err := r.m.ResolveProvider(userKey(userID), deviceTarget); err != nil || provider != runtime.ProviderCloud {
+		return ""
+	}
+	return r.m.GuestHostAddress()
+}
 
 func (r toolRuntime) Browser(ctx context.Context, userID int64, deviceTarget string) (handlers.Browser, string, error) {
 	p, err := r.m.Browser(ctx, userKey(userID), deviceTarget)

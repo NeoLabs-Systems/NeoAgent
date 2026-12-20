@@ -130,11 +130,11 @@ Installations from before the Go server update through their Node.js updater, wh
 
 ## Platform signing
 
-Platform signing is optional in `_build-executables.yml` and `_build-apps.yml`; the runtime manifest signature is not.
+Platform signing is optional in `_build-executables.yml` and `_build-apps.yml`, except for Android releases; the runtime manifest signature is not.
 
 | Platform | With secrets | Without secrets |
 |---|---|---|
 | macOS | App and CLI signed with Developer ID and Hardened Runtime; DMG signed, notarized and stapled | Ad-hoc signed app; the build logs a warning |
 | Windows | Authenticode (SHA-256, timestamped) on app binaries, installer and CLI | Unsigned; the build logs a warning |
-| Android | Release keystore from `ANDROID_KEYSTORE_*` secrets | Bundled CI keystore `flutter_app/android/ci-release.keystore` |
+| Android | Releases signed with the private key from `ANDROID_RELEASE_KEYSTORE_BASE64` and `ANDROID_RELEASE_KEYSTORE_PASSWORD` | A release fails; other builds keep the public keystore `flutter_app/android/ci-release.keystore` |
 | Linux | Not signed | Not signed |

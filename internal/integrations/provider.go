@@ -124,7 +124,9 @@ type Provider interface {
 // Execution is the outcome of a tool call. Credentials is set when the call
 // refreshed them and they must be stored again.
 type Execution struct {
-	Result      any
+	Result any
+	// Credentials contains a refresh already completed by the provider.
+	// The manager persists it even when ExecuteTool also reports an error.
 	Credentials oauthclient.Credentials
 }
 
