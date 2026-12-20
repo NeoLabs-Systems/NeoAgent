@@ -5964,6 +5964,7 @@ class NeoAgentController extends ChangeNotifier {
     }
     notifyListeners();
 
+    var sentOverSocket = false;
     try {
       final originDeviceId =
           localComputerSupported &&
@@ -5980,6 +5981,7 @@ class NeoAgentController extends ChangeNotifier {
             if (originDeviceId != null) 'originDeviceId': originDeviceId,
           },
         });
+        sentOverSocket = true;
         return;
       }
 
@@ -6019,7 +6021,9 @@ class NeoAgentController extends ChangeNotifier {
         await refreshRateLimitUsage();
       }
     } finally {
-      if (_socket == null || !socketConnected) {
+      // Run events end a send over the socket. Nothing else ends one over HTTP,
+      // even when the socket came back meanwhile.
+      if (!sentOverSocket) {
         isSendingMessage = false;
         notifyListeners();
       }
