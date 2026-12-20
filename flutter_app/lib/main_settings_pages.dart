@@ -1752,6 +1752,7 @@ class _SmartPoolDialogState extends State<_SmartPoolDialog> {
   }
 
   void _clearAllVisible(List<ModelMeta> filtered) {
+    if (_selected.isEmpty) return;
     setState(() {
       final toRemove = filtered.map((m) => m.id).toSet();
       final remaining = _selected.difference(toRemove);

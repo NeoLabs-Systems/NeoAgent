@@ -13,6 +13,9 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf8"
+
+	"golang.org/x/text/unicode/norm"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
@@ -60,12 +63,14 @@ func normalizeTimestamp(value string, fallback time.Time) string {
 	return jsv.ISO(fallback)
 }
 
-var termSplit = regexp.MustCompile(`[^a-z0-9]+`)
+var termSplit = regexp.MustCompile(`[^\p{L}\p{M}\p{N}]+`)
+
+func matchText(s string) string { return norm.NFC.String(strings.ToLower(s)) }
 
 func queryTerms(value string) []string {
 	var terms []string
-	for _, term := range termSplit.Split(strings.ToLower(normalizeText(value, 240)), -1) {
-		if len(term) >= 4 && !slices.Contains(terms, term) {
+	for _, term := range termSplit.Split(matchText(normalizeText(value, 240)), -1) {
+		if utf8.RuneCountInString(term) >= 4 && !slices.Contains(terms, term) {
 			terms = append(terms, term)
 		}
 	}
@@ -334,7 +339,7 @@ func (s *Service) BuildPromptContext(ctx context.Context, userID int64, o Prompt
 	}
 	scored := make([]scoredItem, len(candidates))
 	for i, item := range candidates {
-		haystack := strings.ToLower(strings.Join(nonEmpty(
+		haystack := matchText(strings.Join(nonEmpty(
 			normalizeText(item.SourceKind, 400), normalizeText(item.EventKind, 400), normalizeText(item.Title, 400), normalizeText(item.Summary, 400),
 			normalizeText(item.Metadata.Val("appName"), 400), normalizeText(item.Metadata.Val("windowTitle"), 400),
 			normalizeText(item.Metadata.Val("deviceLabel"), 400), normalizeText(item.Metadata.Val("previewText"), 400),

@@ -50,6 +50,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/publicstatus"
+	"github.com/NeoLabs-Systems/neoagent/internal/release"
+	"github.com/NeoLabs-Systems/neoagent/internal/releaselist"
 	"github.com/NeoLabs-Systems/neoagent/internal/rooms"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtimeapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/security"
@@ -571,6 +573,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			HasIntegration: func() bool { return true }, HasMCP: func() bool { return true },
 			HasTasks: func() bool { return true }, HasMemory: func() bool { return true },
 		}),
+		releaselist.New(releaselist.Config{Repository: release.Repository, Client: releaseClient(), Log: d.Log}),
 		setupapi.New(setupapi.Config{DB: d.DB, Version: d.Version}),
 		commands.API{},
 		webshares.New(webshares.Config{DB: d.DB, ComputerRunning: func(userID int64) bool {

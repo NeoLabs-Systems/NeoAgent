@@ -199,8 +199,16 @@ func boolInt(b bool) int {
 // ServerConfig reads a server's decrypted config; a missing row or invalid
 // JSON reads as empty, as in Node's `JSON.parse(row.config || '{}')`.
 func (s *Store) ServerConfig(ctx context.Context, id int64) (map[string]any, error) {
+	return s.serverConfig(ctx, s.DB.W, id)
+}
+
+type rowQueryer interface {
+	QueryRowContext(ctx context.Context, query string, args ...any) *sql.Row
+}
+
+func (s *Store) serverConfig(ctx context.Context, q rowQueryer, id int64) (map[string]any, error) {
 	var raw sql.NullString
-	err := s.DB.W.QueryRowContext(ctx, `SELECT config FROM mcp_servers WHERE id = ?`, id).Scan(&raw)
+	err := q.QueryRowContext(ctx, `SELECT config FROM mcp_servers WHERE id = ?`, id).Scan(&raw)
 	if errors.Is(err, sql.ErrNoRows) {
 		return map[string]any{}, nil
 	}
@@ -349,9 +357,15 @@ func authOf(c map[string]any) map[string]any {
 	return auth
 }
 
-// mutateConfig decrypts, edits and re-seals a server's config.
+// mutateConfig decrypts, edits and re-seals a server's config in one
+// transaction, so a change made meanwhile is not undone.
 func (s *Store) mutateConfig(ctx context.Context, id int64, edit func(map[string]any) bool) error {
-	config, err := s.ServerConfig(ctx, id)
+	tx, err := s.DB.W.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	config, err := s.serverConfig(ctx, tx, id)
 	if err != nil {
 		return err
 	}
@@ -362,6 +376,8 @@ func (s *Store) mutateConfig(ctx context.Context, id int64, edit func(map[string
 	if err != nil {
 		return err
 	}
-	_, err = s.DB.W.ExecContext(ctx, `UPDATE mcp_servers SET config = ? WHERE id = ?`, sealed, id)
-	return err
+	if _, err := tx.ExecContext(ctx, `UPDATE mcp_servers SET config = ? WHERE id = ?`, sealed, id); err != nil {
+		return err
+	}
+	return tx.Commit()
 }

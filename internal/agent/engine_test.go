@@ -27,10 +27,11 @@ import (
 // scriptedProvider answers model turns from a script: each turn is either text
 // or tool calls.
 type scriptedProvider struct {
-	mu    sync.Mutex
-	turns []llm.Event
-	seen  [][]llm.Message
-	block chan struct{}
+	window int
+	mu     sync.Mutex
+	turns  []llm.Event
+	seen   [][]llm.Message
+	block  chan struct{}
 	// respond, when set, answers each streamed call from what it was sent
 	// instead of the script, for runs that call the model concurrently.
 	respond func(ctx context.Context, msgs []llm.Message) (llm.Event, error)
@@ -38,8 +39,13 @@ type scriptedProvider struct {
 
 func (p *scriptedProvider) Name() string                                { return "fake" }
 func (p *scriptedProvider) Models(context.Context) ([]llm.Model, error) { return nil, nil }
-func (p *scriptedProvider) ContextWindow(string) int                    { return 128000 }
-func (p *scriptedProvider) SupportsVision() bool                        { return false }
+func (p *scriptedProvider) ContextWindow(string) int {
+	if p.window > 0 {
+		return p.window
+	}
+	return 128000
+}
+func (p *scriptedProvider) SupportsVision() bool { return false }
 
 func (p *scriptedProvider) next(msgs []llm.Message) (llm.Event, bool) {
 	p.mu.Lock()
@@ -320,6 +326,7 @@ func TestRunWithToolTurnCompletesAndDelivers(t *testing.T) {
 
 func TestConversationRunStoresTurnsAndHistory(t *testing.T) {
 	st := newStack(t, llm.Event{Content: "Hi there."}, llm.Event{Content: "Second answer."})
+	st.provider.window = 8000 // ordinary chats must retain short history on small local models too
 	if _, err := st.db.W.Exec(`INSERT INTO conversations (id, user_id, agent_id, platform) VALUES ('conv-1', 1, 'main-agent', 'web')`); err != nil {
 		t.Fatal(err)
 	}

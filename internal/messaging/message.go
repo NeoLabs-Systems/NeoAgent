@@ -3,7 +3,9 @@ package messaging
 import (
 	"encoding/json"
 	"log/slog"
+	"slices"
 	"strings"
+	"sync/atomic"
 )
 
 // nstr is a string that JSON writes as null when empty: Node's `value || null`.
@@ -87,10 +89,11 @@ type BatchEntry struct {
 // logs a hint and reports a BlockedSender so the app can offer to allow them.
 type AccessGuard struct {
 	platform string
-	policy   AccessPolicy
-	gate     func(AccessContext) AccessDecision
-	events   Events
-	log      *slog.Logger
+	// The settings API and platform readers share an immutable revision.
+	policy atomic.Pointer[AccessPolicy]
+	gate   func(AccessContext) AccessDecision
+	events Events
+	log    *slog.Logger
 }
 
 // NewAccessGuard builds the guard of an adapter from its Config.
@@ -103,14 +106,34 @@ func NewAccessGuard(platform string, cfg Config, ev Events) *AccessGuard {
 	if log == nil {
 		log = slog.Default()
 	}
-	return &AccessGuard{platform: platform, policy: policy, gate: cfg.AccessGate, events: ev, log: log}
+	g := &AccessGuard{platform: platform, gate: cfg.AccessGate, events: ev, log: log}
+	g.policy.Store(&policy)
+	return g
 }
 
 // SetPolicy replaces the policy.
-func (g *AccessGuard) SetPolicy(p AccessPolicy) { g.policy = p.Normalize(g.platform) }
+func (g *AccessGuard) SetPolicy(p AccessPolicy) {
+	normalized := p.Normalize(g.platform)
+	g.policy.Store(&normalized)
+}
 
-// Policy is the current policy.
-func (g *AccessGuard) Policy() AccessPolicy { return g.policy }
+func (g *AccessGuard) policySnapshot() AccessPolicy {
+	if p := g.policy.Load(); p != nil {
+		return *p
+	}
+	return AccessPolicy{}
+}
+
+// Policy returns an independently editable copy of the current policy.
+func (g *AccessGuard) Policy() AccessPolicy {
+	p := g.policySnapshot()
+	p.DirectRules = slices.Clone(p.DirectRules)
+	p.SharedSpaceRules = slices.Clone(p.SharedSpaceRules)
+	p.SharedActorRules = slices.Clone(p.SharedActorRules)
+	p.SharedMemberRules = slices.Clone(p.SharedMemberRules)
+	p.SharedParticipationRules = slices.Clone(p.SharedParticipationRules)
+	return p
+}
 
 // Gated reports whether an instance-wide gate decides in place of a policy.
 func (g *AccessGuard) Gated() bool { return g.gate != nil }
@@ -120,7 +143,7 @@ func (g *AccessGuard) Evaluate(c AccessContext) AccessDecision {
 	if g.gate != nil {
 		return g.gate(c)
 	}
-	return EvaluateAccessPolicy(g.policy, c, g.platform)
+	return EvaluateAccessPolicy(g.policySnapshot(), c, g.platform)
 }
 
 var accessDeniedHints = map[string]string{

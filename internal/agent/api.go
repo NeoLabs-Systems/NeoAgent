@@ -221,9 +221,17 @@ func (a *API) handleMultiStep(w http.ResponseWriter, r *http.Request, userID int
 	if steps == nil {
 		steps = []any{}
 	}
+	conversationID := fmtAny(options["conversationId"])
+	if conversationID != "" {
+		var err error
+		if conversationID, err = a.deps.OwnedConversation(r.Context(), userID, conversationID); err != nil {
+			httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
+			return
+		}
+	}
 	id := newOrchestrationID()
 	a.e.Emit(userID, "orchestration:start", map[string]any{"orchestrationId": id, "task": task, "requestedSteps": steps})
-	result, err := a.e.Run(r.Context(), userID, task, Options{RunID: id, AgentID: agentID, ConversationID: fmtAny(options["conversationId"])})
+	result, err := a.e.Run(r.Context(), userID, task, Options{RunID: id, AgentID: agentID, ConversationID: conversationID})
 	if err != nil {
 		a.e.Emit(userID, "orchestration:error", map[string]any{"orchestrationId": id, "error": err.Error()})
 		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": a.sanitize(err)})

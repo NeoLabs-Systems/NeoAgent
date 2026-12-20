@@ -34,7 +34,7 @@
     'background:var(--na-n-bg);border:1px solid var(--na-n-line);',
     '-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);',
     'box-shadow:0 24px 60px -28px rgba(12,16,10,.45),0 6px 18px -12px rgba(12,16,10,.25);',
-    'font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;',
+    'font-family:Geist,Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;',
     'color:var(--na-n-ink);font-size:13.5px;line-height:1.55;',
     'opacity:0;animation:na-notice-in .45s cubic-bezier(.22,1,.36,1) .35s forwards;}',
 
@@ -97,7 +97,7 @@
   var HTML = [
     '<div class="na-n-row">',
     '<p><strong>Storage and privacy.</strong> This site uses browser storage for sign-in and preferences. ',
-    analyticsEnabled ? 'This server is configured to collect coarse usage statistics without analytics cookies.</p>' : '</p>',
+    analyticsEnabled ? 'It also sends coarse usage statistics without analytics cookies.</p>' : '</p>',
     '<div class="na-n-actions">',
     '<button type="button" class="na-n-more" aria-expanded="false">Details</button>',
     '<button type="button" class="na-n-ok">Got it</button>',
@@ -105,8 +105,8 @@
     '<div class="na-n-detail" hidden>',
     '<ul>',
     '<li>Browser storage can keep your sign-in session, app preferences, and this notice’s dismissal.</li>',
-    analyticsEnabled ? '<li>Your browser reports activity counts and timing bands to this NeoAgent server, not directly to the analytics service. The server forwards aggregate statistics without an individual tracking ID.</li>' : '',
-    analyticsEnabled ? '<li>Enable Do Not Track or Global Privacy Control in your browser to skip browser analytics.</li>' : '',
+    analyticsEnabled ? '<li>Your browser sends page views, load time bands and error counts only to this server, without cookies or an individual tracking ID. The server passes the counts on to NeoLabs; your IP address does not leave it.</li>' : '',
+    analyticsEnabled ? '<li>Enable Do Not Track or Global Privacy Control in your browser to skip browser statistics.</li>' : '',
     '</ul>',
     '</div>'
   ].join('');
