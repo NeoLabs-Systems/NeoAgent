@@ -278664,57 +278664,59 @@ case 1:return A.n(q,r)}})
 return A.o($async$aQy,r)},
 amd(a,b){return this.byZ(a,b)},
 b82(a){return this.amd(a,B.nc)},
-byZ(a7,a8){var s=0,r=A.p(t.H),q,p=2,o=[],n=[],m=this,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6
-var $async$amd=A.l(function(a9,b0){if(a9===1){o.push(b0)
-s=p}for(;;)switch(s){case 0:a5=m.de
-if(a5!=null){q=m.aIT(a5,B.b.C(a7))
+byZ(a8,a9){var s=0,r=A.p(t.H),q,p=2,o=[],n=[],m=this,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7
+var $async$amd=A.l(function(b0,b1){if(b0===1){o.push(b1)
+s=p}for(;;)switch(s){case 0:a6=m.de
+if(a6!=null){q=m.aIT(a6,B.b.C(a8))
 s=1
-break}d=B.b.C(a7)
-c=A.H(a8).j("O<1>")
-c=A.E(new A.O(a8,new A.baC(),c),c.j("F.E"))
-c.$flags=1
-b=c
-l=m.caJ(d,b)
-c=m.b7
-a=c&&m.cp!=null&&m.ch!=null&&m.aM
-if(J.b9(l)!==0)c=c&&!a
-else c=!0
-if(c){s=1
-break}if(d.length!==0)c=d
-else c=b.length!==0?"Sent shared attachments from mobile app.":l
-a0=Date.now()
-if(b.length===0)a1=B.a9
-else{a1=A.H(b).j("G<1,a1<q,@>>")
-a1=A.E(new A.G(b,new A.baD(),a1),a1.j("am.E"))
-a1.$flags=1
-a1=A.Q(["sharedAttachments",a1],t.N,t.z)}a2=t.EQ
-a3=A.E(m.abs,a2)
-a3.push(new A.iQ("","user",c,"flutter",null,null,a1,B.c2,new A.bf(a0,0,!1),!1,!1))
-m.abs=a3
+break}c=B.b.C(a8)
+b=A.H(a9).j("O<1>")
+b=A.E(new A.O(a9,new A.baC(),b),b.j("F.E"))
+b.$flags=1
+a=b
+l=m.caJ(c,a)
+b=m.b7
+a0=b&&m.cp!=null&&m.ch!=null&&m.aM
+if(J.b9(l)!==0)b=b&&!a0
+else b=!0
+if(b){s=1
+break}if(c.length!==0)b=c
+else b=a.length!==0?"Sent shared attachments from mobile app.":l
+a1=Date.now()
+if(a.length===0)a2=B.a9
+else{a2=A.H(a).j("G<1,a1<q,@>>")
+a2=A.E(new A.G(a,new A.baD(),a2),a2.j("am.E"))
+a2.$flags=1
+a2=A.Q(["sharedAttachments",a2],t.N,t.z)}a3=t.EQ
+a4=A.E(m.abs,a3)
+a4.push(new A.iQ("","user",b,"flutter",null,null,a2,B.c2,new A.bf(a1,0,!1),!1,!1))
+m.abs=a4
 m.aq=null
 m.bi=!1
-if(!a){m.b7=!0
+if(!a0){m.b7=!0
 m.i5=B.nb
 m.abw=""
 m.cp=A.cB0(l)}m.F()
+k=!1
 p=4
-k=null
-c=m.ch
-if(c!=null&&m.aM){a0=m.bb
-a1=t.N
-a3=t.z
-j=A.z(a1,a3)
-J.d5(j,"agentId",a0)
-if(k!=null)J.d5(j,"originDeviceId",k)
-c.acH("agent:run",A.Q(["task",l,"agentId",a0,"options",j],a1,a3))
+j=null
+b=m.ch
+if(b!=null&&m.aM){a1=m.bb
+a2=t.N
+a4=t.z
+i=A.z(a2,a4)
+J.d5(i,"agentId",a1)
+if(j!=null)J.d5(i,"originDeviceId",j)
+b.acH("agent:run",A.Q(["task",l,"agentId",a1,"options",i],a2,a4))
+k=!0
 n=[1]
 s=5
 break}s=7
-return A.k(m.c.b6c(m.W,l,m.bb,k),$async$amd)
-case 7:i=b0
-j=J.aT(i,"content")
-h=j==null?null:B.b.C(J.t(j))
-if(h!=null&&h.length!==0)m.ax2(h,"web")
+return A.k(m.c.b6c(m.W,l,m.bb,j),$async$amd)
+case 7:h=b1
+i=J.aT(h,"content")
+g=i==null?null:B.b.C(J.t(i))
+if(g!=null&&g.length!==0)m.ax2(g,"web")
 m.cp=null
 s=8
 return A.k(m.aa9(),$async$amd)
@@ -278724,20 +278726,20 @@ case 9:n.push(6)
 s=5
 break
 case 4:p=3
-a6=o.pop()
-g=A.X(a6)
-if(g instanceof A.hf&&g.c==="AI_MODELS_UNAVAILABLE"){m.cp=null
+a7=o.pop()
+f=A.X(a7)
+if(f instanceof A.hf&&f.c==="AI_MODELS_UNAVAILABLE"){m.cp=null
 m.aYC(!0)
 n=[1]
 s=5
-break}f=m.aL(g)
-j=A.E(m.abs,a2)
-e=j
-J.dn(e,new A.iQ("","assistant",f,"flutter",null,null,B.a9,B.c2,new A.bf(Date.now(),0,!1),!1,!1))
-m.abs=e
+break}e=m.aL(f)
+i=A.E(m.abs,a3)
+d=i
+J.dn(d,new A.iQ("","assistant",e,"flutter",null,null,B.a9,B.c2,new A.bf(Date.now(),0,!1),!1,!1))
+m.abs=d
 m.cp=null
-m.aq=f
-s=g instanceof A.hf&&g.b===429?10:11
+m.aq=e
+s=f instanceof A.hf&&f.b===429?10:11
 break
 case 10:s=12
 return A.k(m.alS(),$async$amd)
@@ -278746,7 +278748,7 @@ s=5
 break
 case 3:n=[2]
 case 5:p=2
-if(m.ch==null||!m.aM){m.b7=!1
+if(!k){m.b7=!1
 m.F()}s=n.pop()
 break
 case 6:case 1:return A.n(q,r)
@@ -296271,7 +296273,7 @@ p===$&&A.e()
 if(p.d8&&!p.cz)s.push(new A.azk(p,l))
 i=i.e
 i===$&&A.e()
-if(B.b.C("82a1d95").length!==0&&i.b){o=A.h()===B.d?B.e:B.f
+if(B.b.C("cd6b3bf").length!==0&&i.b){o=A.h()===B.d?B.e:B.f
 n=A.b(new A.a($.c.c,l,l)).gzM()
 s.push(A.cFb(A.b(new A.a($.c.c,l,l)).ga02(),i.c,l,!1,n,i.gcvC(),l,o,l))}if(p.gatJ().gb8r()){i=A.h()===B.d?B.e:B.f
 s.push(new A.am3(i,p.gatJ(),A.d8e(p),l))}i=s.length
@@ -305334,7 +305336,7 @@ s.baB(q,A.dq(0,0,B.m.ae0(r.length*1000,2*s.a)+A.diM(s.b),0,0))},
 $S:0}
 A.a9O.prototype={
 mc(){var s=this
-if(B.b.C("82a1d95").length===0||s.a!=null)return
+if(B.b.C("cd6b3bf").length===0||s.a!=null)return
 s.axf()
 s.a=A.i0(B.Lj,new A.ch1(s))},
 axf(){var s=0,r=A.p(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f
@@ -305352,7 +305354,7 @@ if(!t.f.b(k)){s=1
 break}i=k.i(0,"buildId")
 h=i==null?null:B.b.C(J.t(i))
 j=h==null?"":h
-if(J.b9(j)===0||J.f(j,"82a1d95")){s=1
+if(J.b9(j)===0||J.f(j,"cd6b3bf")){s=1
 break}n.b=!0
 n.F()
 p=2
@@ -305369,7 +305371,7 @@ case 2:return A.m(o.at(-1),r)}})
 return A.o($async$axf,r)},
 aDQ(){var s=0,r=A.p(t.H),q,p=2,o=[],n=this,m,l,k,j,i,h,g,f,e,d,c,b,a,a0
 var $async$aDQ=A.l(function(a1,a2){if(a1===1){o.push(a2)
-s=p}for(;;)switch(s){case 0:if(B.b.C("82a1d95").length===0||n.c){s=1
+s=p}for(;;)switch(s){case 0:if(B.b.C("cd6b3bf").length===0||n.c){s=1
 break}n.c=!0
 n.F()
 p=4
