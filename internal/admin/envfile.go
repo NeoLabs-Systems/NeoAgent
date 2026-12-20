@@ -1,6 +1,7 @@
 package admin
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -57,8 +58,14 @@ func (e *EnvStore) PersistList(key string, ids []string) error {
 func upsertEnvValue(file, key, value string) error {
 	safe := lineBreaks.Replace(value)
 	var lines []string
-	if raw, err := os.ReadFile(file); err == nil && len(raw) > 0 {
+	raw, err := os.ReadFile(file)
+	switch {
+	case err == nil && len(raw) > 0:
 		lines = strings.Split(string(raw), "\n")
+	case err != nil && !os.IsNotExist(err):
+		// A file we could not read is not empty. Replacing it would lose
+		// its existing settings even if the directory itself is writable.
+		return fmt.Errorf("read existing configuration: %w", err)
 	}
 	replaced := false
 	for i, line := range lines {

@@ -1,6 +1,7 @@
 package agentimport
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -27,7 +28,6 @@ func (s *Session) writeReport(bundles []Bundle, now time.Time) (string, error) {
 		return "", err
 	}
 	stamp := strings.ReplaceAll(now.UTC().Format("2006-01-02T15:04:05Z"), ":", "-")
-	file := filepath.Join(dir, "import-"+stamp+".md")
 
 	var sources []string
 	for _, b := range bundles {
@@ -54,7 +54,19 @@ func (s *Session) writeReport(bundles []Bundle, now time.Time) (string, error) {
 		}
 		lines = append(lines, "")
 	}
-	return file, os.WriteFile(file, []byte(strings.Join(lines, "\n")), 0o600)
+	// The timestamp is for people reading the directory. Reserve a distinct,
+	// private file even when two imports both finish within that second.
+	f, err := os.CreateTemp(dir, "import-"+stamp+"-*.md")
+	if err != nil {
+		return "", err
+	}
+	_, writeErr := f.WriteString(strings.Join(lines, "\n"))
+	closeErr := f.Close()
+	if err := errors.Join(writeErr, closeErr); err != nil {
+		_ = os.Remove(f.Name())
+		return "", err
+	}
+	return f.Name(), nil
 }
 
 var kindNames = map[string][2]string{

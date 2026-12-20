@@ -105,7 +105,10 @@ class _SendAction extends Action<_SendIntent> {
 
   // A disabled action lets the key through to the text field.
   @override
-  bool isEnabled(_SendIntent intent) => !controller.value.composing.isValid;
+  bool isEnabled(_SendIntent intent) {
+    final composing = controller.value.composing;
+    return !composing.isValid || composing.isCollapsed;
+  }
 
   @override
   Object? invoke(_SendIntent intent) {
