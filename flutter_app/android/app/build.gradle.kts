@@ -5,18 +5,6 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val releaseKeystorePath = System.getenv("ANDROID_KEYSTORE_PATH")?.trim().orEmpty()
-val releaseKeystorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")?.trim().orEmpty()
-val releaseKeyAlias = System.getenv("ANDROID_KEY_ALIAS")?.trim().orEmpty()
-val releaseKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")?.trim().orEmpty()
-val bundledCiKeystorePath = "${rootProject.projectDir}/ci-release.keystore"
-val hasReleaseSigning =
-    releaseKeystorePath.isNotEmpty() &&
-        releaseKeystorePassword.isNotEmpty() &&
-        releaseKeyAlias.isNotEmpty() &&
-        releaseKeyPassword.isNotEmpty()
-val hasBundledCiSigning = file(bundledCiKeystorePath).exists()
-
 val launcherBuild =
     System.getenv("NEOAGENT_ANDROID_LAUNCHER_MODE")
         ?.trim()
@@ -58,20 +46,15 @@ android {
             launcherHomeEnabledValue
     }
 
+    // This key is public. It gives every build the same signature, so builds
+    // install over each other; releases are then signed with the private key by
+    // .github/actions/sign-android-release.
     signingConfigs {
         create("release") {
-            if (hasReleaseSigning) {
-                storeFile = file(releaseKeystorePath)
-                storePassword = releaseKeystorePassword
-                keyAlias = releaseKeyAlias
-                keyPassword = releaseKeyPassword
-            } else {
-                check(hasBundledCiSigning) { "Android release signing keystore is unavailable." }
-                storeFile = file(bundledCiKeystorePath)
-                storePassword = "neoagent-ci"
-                keyAlias = "neoagent-ci"
-                keyPassword = "neoagent-ci"
-            }
+            storeFile = file("${rootProject.projectDir}/ci-release.keystore")
+            storePassword = "neoagent-ci"
+            keyAlias = "neoagent-ci"
+            keyPassword = "neoagent-ci"
         }
     }
 

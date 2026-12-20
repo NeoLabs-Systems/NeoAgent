@@ -51,6 +51,8 @@ class _SharedAccountsPanelState extends State<SharedAccountsPanel> {
   String? _loadError;
   Timer? _poll;
   int _pendingWrites = 0;
+  int _writeRevision = 0;
+  bool _refreshing = false;
 
   @override
   void initState() {
@@ -78,16 +80,23 @@ class _SharedAccountsPanelState extends State<SharedAccountsPanel> {
 
   // A reply that started before a write would put old values back.
   Future<void> _refreshQuietly() async {
-    if (_accounts == null || _pendingWrites > 0) return;
+    if (_accounts == null || _pendingWrites > 0 || _refreshing) return;
+    final revision = _writeRevision;
+    _refreshing = true;
     try {
       final accounts = await widget.repository.fetch();
-      if (mounted && _pendingWrites == 0) setState(() => _accounts = accounts);
+      if (mounted && revision == _writeRevision) {
+        setState(() => _accounts = accounts);
+      }
     } catch (_) {
       // The next tick tries again; failed writes report themselves.
+    } finally {
+      _refreshing = false;
     }
   }
 
   Future<String?> _write(Future<List<SharedAccount>> Function() action) async {
+    _writeRevision += 1;
     _pendingWrites += 1;
     try {
       final accounts = await action();

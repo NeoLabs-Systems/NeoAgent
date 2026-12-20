@@ -34,10 +34,15 @@ func ContextBudgetFor(contextWindow, maxOutputTokens int) ContextBudget {
 	if contextWindow <= 0 {
 		contextWindow = 128000
 	}
-	if maxOutputTokens <= 0 {
-		maxOutputTokens = DefaultMaxOutputTokens
-	}
 	safety := max(2048, min(32768, int(math.Ceil(float64(contextWindow)*0.05))))
+	if maxOutputTokens <= 0 {
+		// This is an estimate, not a provider request or an explicit output
+		// limit. Never reserve a large model's default response allowance
+		// (or its safety floor) at the expense of the whole conversation.
+		quarter := max(1, contextWindow/4)
+		maxOutputTokens = min(DefaultMaxOutputTokens, quarter)
+		safety = min(safety, quarter)
+	}
 	output := min(maxOutputTokens, max(1, contextWindow-safety-1))
 	input := max(1, contextWindow-output-safety)
 	return ContextBudget{

@@ -1952,14 +1952,11 @@ class _TaskScheduleDraft {
       'every_15_minutes' => '*/15 * * * *',
       'every_30_minutes' => '*/30 * * * *',
       'hourly' => '0 * * * *',
-      'daily' => appStrings.arg1Arg210(minute, hour),
-      'weekdays' => appStrings.arg1Arg215(minute, hour),
-      'weekly' => appStrings.arg1Arg2Arg34(
-        minute,
-        hour,
-        _cronWeekdays(weekdays),
-      ),
-      'monthly' => appStrings.arg1Arg2Arg35(minute, hour, monthDay),
+      // The server parses cron fields; only display labels are localized.
+      'daily' => '$minute $hour * * *',
+      'weekdays' => '$minute $hour * * 1-5',
+      'weekly' => '$minute $hour * * ${_cronWeekdays(weekdays)}',
+      'monthly' => '$minute $hour $monthDay * *',
       'custom' => customCronExpression,
       _ => '*/30 * * * *',
     };
