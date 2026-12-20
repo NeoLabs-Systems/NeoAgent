@@ -827,6 +827,7 @@ class DesktopCompanionActions {
     String? stdinInput,
     bool requestedPty = false,
     List<String> inputs = const <String>[],
+    Map<String, String>? env,
   }) async {
     if (command.trim().isEmpty) {
       throw ArgumentError.value(command, 'command', appStrings.commandIsRequired);
@@ -843,6 +844,7 @@ class DesktopCompanionActions {
         shell,
         args,
         workingDirectory: workingDir,
+        environment: env,
         runInShell: false,
       );
     } catch (_) {

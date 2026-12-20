@@ -158,14 +158,11 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 	if err != nil {
 		return nil, err
 	}
-	_, value, err := p.server.Fetch(ctx, "NeoRecall API", oauthclient.Request{
-		URL: auth.BaseURL + path, Header: map[string]string{"Authorization": "Bearer " + auth.AccessToken},
-	})
-	if err != nil {
-		return nil, err
-	}
 	if auth.Refreshed {
 		tc.UpdateCredentials(auth.Credentials)
 	}
-	return value, nil
+	_, value, err := p.server.Fetch(ctx, "NeoRecall API", oauthclient.Request{
+		URL: auth.BaseURL + path, Header: map[string]string{"Authorization": "Bearer " + auth.AccessToken},
+	})
+	return value, err
 }

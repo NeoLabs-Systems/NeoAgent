@@ -61,6 +61,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
   String _error = '';
   DateTime? _expiresAt;
   bool _copied = false;
+  int _challengeRevision = 0;
   Timer? _tick;
   late final NeoQrPolling _polling = NeoQrPolling(
     poll: _poll,
@@ -83,13 +84,14 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
   }
 
   Future<void> _begin() async {
+    final revision = ++_challengeRevision;
     setState(() {
       _phase = _Phase.loading;
       _copied = false;
     });
     try {
       final started = await widget.start();
-      if (!mounted) return;
+      if (!mounted || revision != _challengeRevision) return;
       setState(() {
         _code = started['code']?.toString() ?? '';
         _command = started['command']?.toString() ?? '';
@@ -109,7 +111,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
       });
       _polling.start(fresh: true);
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || revision != _challengeRevision) return;
       setState(() {
         _error = error.toString();
         _phase = _Phase.failed;
@@ -118,10 +120,14 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
   }
 
   Future<bool?> _poll() async {
-    if (_code.isEmpty) return null;
+    final code = _code;
+    if (code.isEmpty) return null;
+    final revision = _challengeRevision;
+    bool isCurrent() =>
+        mounted && revision == _challengeRevision && _phase == _Phase.waiting;
     try {
-      final st = await widget.status(_code);
-      if (!mounted || _phase != _Phase.waiting) return null;
+      final st = await widget.status(code);
+      if (!isCurrent()) return null;
       switch (st['status']?.toString()) {
         case 'used':
           final device = st['device'];
@@ -133,7 +139,7 @@ class _AddComputerSheetState extends State<AddComputerSheet> {
       }
       return true;
     } catch (_) {
-      return false;
+      return isCurrent() ? false : null;
     }
   }
 

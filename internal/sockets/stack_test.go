@@ -33,19 +33,20 @@ type fakeBackend struct {
 	calls []string
 
 	// behaviour switches
-	runErr       error
-	runResult    RunResult
-	steerable    *SteerableRun
-	steerQueued  bool
-	command      *CommandResult
-	chatWindow   int
-	chatRecent   []map[string]any
-	ownedConv    map[string]bool
-	acceptResult AcceptResult
-	voiceOpenErr error
-	abortErr     error
-	admins       map[int64]bool
-	panicMemory  bool
+	runErr         error
+	runResult      RunResult
+	steerable      *SteerableRun
+	steerQueued    bool
+	command        *CommandResult
+	chatWindow     int
+	chatRecent     []map[string]any
+	ownedConv      map[string]bool
+	acceptResult   AcceptResult
+	voiceOpenErr   error
+	voiceOpenGates map[string]chan struct{} // sessions that open once their gate closes
+	abortErr       error
+	admins         map[int64]bool
+	panicMemory    bool
 }
 
 func (f *fakeBackend) record(format string, args ...any) {
@@ -217,6 +218,9 @@ func (f *fakeBackend) Statuses(userID int64, agentID string) (any, error) {
 // Voice
 func (f *fakeBackend) OpenFlutterSession(_ context.Context, o OpenVoiceSession) (string, error) {
 	f.record("voice-open user=%d agent=%s session=%q peer=%t", o.UserID, o.AgentID, o.SessionID, o.Peer != nil)
+	if gate := f.voiceOpenGates[o.SessionID]; gate != nil {
+		<-gate
+	}
 	if f.voiceOpenErr != nil {
 		return "", f.voiceOpenErr
 	}

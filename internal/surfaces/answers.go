@@ -208,6 +208,10 @@ func (s *Service) HandleInbound(userID int64, agentID, platform string, in *mess
 // settle runs fn once a selection has stayed unchanged for SettleDelay; a
 // newer selection replaces it.
 func (s *Service) settle(id string, fn func()) {
+	s.settleAfter(id, fn, time.AfterFunc)
+}
+
+func (s *Service) settleAfter(id string, fn func(), after func(time.Duration, func()) *time.Timer) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	if s.settling == nil {
@@ -216,12 +220,20 @@ func (s *Service) settle(id string, fn func()) {
 	if t := s.settling[id]; t != nil {
 		t.Stop()
 	}
-	s.settling[id] = time.AfterFunc(s.SettleDelay, func() {
+	// Stop does not wait for a callback that was already dispatched.
+	// Only the timer that still owns this question may deliver a choice.
+	var timer *time.Timer
+	timer = after(s.SettleDelay, func() {
 		s.mu.Lock()
+		if s.settling[id] != timer {
+			s.mu.Unlock()
+			return
+		}
 		delete(s.settling, id)
 		s.mu.Unlock()
 		fn()
 	})
+	s.settling[id] = timer
 }
 
 func (s *Service) cancelSettle(id string) {

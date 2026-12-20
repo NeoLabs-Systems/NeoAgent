@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentimport"
+	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
@@ -32,8 +33,6 @@ type importHost struct {
 
 var _ agentimport.Host = importHost{}
 
-const mainAgentSlug = "main"
-
 func newUUID() string {
 	var b [16]byte
 	_, _ = rand.Read(b[:])
@@ -52,28 +51,21 @@ func (h importHost) agentBy(ctx context.Context, query string, args ...any) (*ag
 	return &a, err
 }
 
-// EnsureMainAgent returns the main agent, making it the default, or creates it.
+// EnsureMainAgent is the import destination, not a request to change the
+// account's selected default. Resolve Main by identity, not by default status.
 func (h importHost) EnsureMainAgent(ctx context.Context, userID int64) (agentimport.AgentInfo, error) {
-	a, err := h.agentBy(ctx, `user_id = ? AND slug = ?`, userID, mainAgentSlug)
+	id, err := (agentscope.Resolver{DB: h.db}).EnsureMain(ctx, userID)
 	if err != nil {
 		return agentimport.AgentInfo{}, err
 	}
-	if a != nil {
-		_, err := h.db.W.ExecContext(ctx, `UPDATE agents SET is_default = CASE WHEN id = ? THEN 1 ELSE 0 END WHERE user_id = ? AND (id = ? AND is_default = 0 OR id != ? AND is_default = 1)`, a.ID, userID, a.ID, a.ID)
-		return *a, err
-	}
-	id := newUUID()
-	if _, err := h.db.W.ExecContext(ctx, `
-		INSERT INTO agents (id, user_id, slug, display_name, description, responsibilities, instructions,
-			status, is_default, can_delegate, can_be_delegated_to, delegate_targets_json)
-		VALUES (?, ?, ?, 'Main', 'Default personal AI contact and fallback agent.', '', '', 'active', 1, 1, 0, '[]')`,
-		id, userID, mainAgentSlug); err != nil {
+	a, err := h.agentBy(ctx, `user_id = ? AND id = ?`, userID, id)
+	if err != nil {
 		return agentimport.AgentInfo{}, err
 	}
-	if _, err := h.db.W.ExecContext(ctx, `UPDATE agents SET is_default = CASE WHEN id = ? THEN 1 ELSE 0 END WHERE user_id = ?`, id, userID); err != nil {
-		return agentimport.AgentInfo{}, err
+	if a == nil {
+		return agentimport.AgentInfo{}, sql.ErrNoRows
 	}
-	return agentimport.AgentInfo{ID: id, Slug: mainAgentSlug, DisplayName: "Main"}, nil
+	return *a, nil
 }
 
 func (h importHost) AgentBySlug(ctx context.Context, userID int64, slug string) (*agentimport.AgentInfo, error) {
