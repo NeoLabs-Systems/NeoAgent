@@ -198,13 +198,17 @@ class _AdminImportSummaryView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        Text(
-          summary.broughtOver.isEmpty
-              ? appStrings.agentImportAlreadyMovedIn
-              : appStrings.agentImportMovedIn,
-          style: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-        const SizedBox(height: 6),
+        if (summary.broughtOver.isNotEmpty ||
+            summary.alreadyThere > 0 ||
+            summary.attention.isEmpty) ...<Widget>[
+          Text(
+            summary.broughtOver.isEmpty
+                ? appStrings.agentImportAlreadyMovedIn
+                : appStrings.agentImportMovedIn,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 6),
+        ],
         for (final line in summary.broughtOver)
           _AdminImportLine(
             icon: Icons.check_rounded,
@@ -230,21 +234,23 @@ class _AdminImportSummaryView extends StatelessWidget {
                   ? Icons.error_outline_rounded
                   : Icons.warning_amber_rounded,
               color: item.failed ? _danger : _warning,
-              text: '${item.kind} ${item.name}',
+              text: '${item.kind} ${item.name}'.trim(),
               detail: item.detail,
             ),
-          if (hidden > 0)
+          if (hidden > 0 && summary.reportFile.isNotEmpty)
             Text(appStrings.agentImportMore(hidden), style: muted),
         ],
         if (summary.finishTask case final task?) ...<Widget>[
           const SizedBox(height: 12),
           Text(appStrings.agentImportFinishQueued(task)),
         ],
-        const SizedBox(height: 12),
-        SelectableText(
-          appStrings.agentImportReport(summary.reportFile),
-          style: muted,
-        ),
+        if (summary.reportFile.isNotEmpty) ...<Widget>[
+          const SizedBox(height: 12),
+          SelectableText(
+            appStrings.agentImportReport(summary.reportFile),
+            style: muted,
+          ),
+        ],
         if (summary.restartRequired) ...<Widget>[
           const SizedBox(height: 12),
           if (canRestart)

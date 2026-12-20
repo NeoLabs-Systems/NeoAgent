@@ -48,16 +48,18 @@ func newID() (string, error) {
 	return fmt.Sprintf("%s-%s-%s-%s-%s", h[:8], h[8:12], h[12:16], h[16:20], h[20:]), nil
 }
 
-// ensureMain returns the id of the user's main agent, creating it (and making
-// it the default) when the account has none yet.
-func (r Resolver) ensureMain(ctx context.Context, userID int64) (string, error) {
+// EnsureMain returns or creates the account's Main profile. Main becomes the
+// default only when the account has no usable default of its own.
+func (r Resolver) EnsureMain(ctx context.Context, userID int64) (string, error) {
 	var id string
-	var isDefault sql.NullInt64
-	err := r.DB.W.QueryRowContext(ctx, `SELECT id, is_default FROM agents WHERE user_id = ? AND slug = ?`, userID, mainSlug).Scan(&id, &isDefault)
+	var hasDefault bool
+	err := r.DB.W.QueryRowContext(ctx, `SELECT id, EXISTS(
+		SELECT 1 FROM agents WHERE user_id = ? AND is_default = 1 AND status != 'archived'
+	) FROM agents WHERE user_id = ? AND slug = ?`, userID, userID, mainSlug).Scan(&id, &hasDefault)
 	switch {
 	case err == nil:
-		if isDefault.Int64 == 0 {
-			err = r.makeDefault(ctx, userID, id)
+		if !hasDefault {
+			err = r.defaultIfMissing(ctx, userID, id)
 		}
 		return id, err
 	case !errors.Is(err, sql.ErrNoRows):
@@ -72,7 +74,7 @@ func (r Resolver) ensureMain(ctx context.Context, userID int64) (string, error) 
 	_, err = r.DB.W.ExecContext(ctx, `INSERT INTO agents (
 		id, user_id, slug, display_name, description, responsibilities, instructions,
 		status, is_default, can_delegate, can_be_delegated_to, delegate_targets_json
-	) VALUES (?, ?, ?, ?, ?, ?, ?, 'active', 1, 1, 0, '[]') ON CONFLICT(user_id, slug) DO NOTHING`,
+	) VALUES (?, ?, ?, ?, ?, ?, ?, 'active', 0, 1, 0, '[]') ON CONFLICT(user_id, slug) DO NOTHING`,
 		id, userID, mainSlug, "Main",
 		"Default personal AI contact and fallback agent.",
 		"Handle general requests. Delegate to specialist agents only when their responsibilities clearly match.", "")
@@ -82,11 +84,16 @@ func (r Resolver) ensureMain(ctx context.Context, userID int64) (string, error) 
 	if err := r.DB.W.QueryRowContext(ctx, `SELECT id FROM agents WHERE user_id = ? AND slug = ?`, userID, mainSlug).Scan(&id); err != nil {
 		return "", err
 	}
-	return id, r.makeDefault(ctx, userID, id)
+	return id, r.defaultIfMissing(ctx, userID, id)
 }
 
-func (r Resolver) makeDefault(ctx context.Context, userID int64, id string) error {
-	_, err := r.DB.W.ExecContext(ctx, `UPDATE agents SET is_default = CASE WHEN id = ? THEN 1 ELSE 0 END WHERE user_id = ?`, id, userID)
+// Repair only an account with no usable default. Check again in the update:
+// a simultaneous change in Settings takes precedence over a fallback.
+func (r Resolver) defaultIfMissing(ctx context.Context, userID int64, id string) error {
+	_, err := r.DB.W.ExecContext(ctx, `UPDATE agents SET is_default = 1
+		WHERE id = ? AND user_id = ? AND status != 'archived' AND NOT EXISTS (
+			SELECT 1 FROM agents WHERE user_id = ? AND is_default = 1 AND status != 'archived'
+		)`, id, userID, userID)
 	return err
 }
 
@@ -95,7 +102,7 @@ func (r Resolver) defaultAgent(ctx context.Context, userID int64) (string, error
 	err := r.DB.W.QueryRowContext(ctx,
 		`SELECT id FROM agents WHERE user_id = ? AND is_default = 1 AND status != 'archived' ORDER BY updated_at DESC LIMIT 1`, userID).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) {
-		return r.ensureMain(ctx, userID)
+		return r.EnsureMain(ctx, userID)
 	}
 	return id, err
 }
@@ -112,7 +119,7 @@ func (r Resolver) lookup(ctx context.Context, query string, args ...any) (string
 // Resolve returns the id of the agent candidate names (an id or a slug) among
 // the user's agents, or the user's default agent when it names none of them.
 func (r Resolver) Resolve(ctx context.Context, userID int64, candidate string) (string, error) {
-	if _, err := r.ensureMain(ctx, userID); err != nil {
+	if _, err := r.EnsureMain(ctx, userID); err != nil {
 		return "", err
 	}
 	raw := strings.TrimSpace(candidate)

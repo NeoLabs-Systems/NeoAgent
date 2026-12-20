@@ -315,13 +315,15 @@ void main() {
     final repository = _FakeRepository(<Map<String, dynamic>>[_live]);
     await _pumpPanel(tester, repository, poll: const Duration(seconds: 1));
 
-    repository.holdFetch = Completer<void>();
+    final delayedRead = repository.holdFetch = Completer<void>();
     await tester.pump(const Duration(seconds: 1));
-    repository.holdFetch!.complete();
-    repository.holdFetch = null;
-    await tester.pump();
-
+    expect(repository.fetches, 2); // Initial load plus the in-flight poll.
     await tester.tap(find.text('Offer to users'));
+    await tester.pump();
+    expect(repository.saves.single['available'], isFalse);
+
+    delayedRead.complete();
+    repository.holdFetch = null;
     await tester.pump();
     await tester.pump();
     final first = tester.widgetList<Switch>(find.byType(Switch)).first;

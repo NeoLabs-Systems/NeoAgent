@@ -360,7 +360,7 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 		if r.err != nil {
 			_, err = fail(s, r.err, false)
 		} else {
-			_, err = m.activate(s, r.sess, handler, version)
+			_, err = m.activate(s, r.sess, version)
 		}
 		flow.finish(err)
 	}
@@ -379,7 +379,7 @@ func (m *Manager) start(ctx context.Context, id int64, endpoint, name string, us
 		if r.err != nil {
 			return fail(s, r.err, false)
 		}
-		return m.activate(s, r.sess, handler, version)
+		return m.activate(s, r.sess, version)
 	case u := <-urls:
 		go finishOAuth()
 		_, err := fail(s, &OAuthRedirect{URL: u}, true)
@@ -403,7 +403,7 @@ func (m *Manager) failPrevious(id int64, previous *server, err error) (StartResu
 }
 
 // activate lists the tools of a fresh connection and marks the server running.
-func (m *Manager) activate(s *server, sess Session, handler *auth.AuthorizationCodeHandler, version int) (StartResult, error) {
+func (m *Manager) activate(s *server, sess Session, version int) (StartResult, error) {
 	m.mu.Lock()
 	s.sess = sess
 	m.mu.Unlock()
@@ -423,9 +423,6 @@ func (m *Manager) activate(s *server, sess Session, handler *auth.AuthorizationC
 		msg := m.recordFailure(s, err, false)
 		m.closeSession(s)
 		return StartResult{}, errors.New(msg)
-	}
-	if handler != nil {
-		m.persistTokens(context.Background(), s.id, handler)
 	}
 	m.mu.Lock()
 	s.tools = tools
@@ -561,12 +558,23 @@ func (m *Manager) CallTool(id int64, tool string, args map[string]any, userID in
 	return nil, fmt.Errorf("MCP tool %q failed: %s", tool, msg)
 }
 
+// hasTool reports whether the server listed the tool; Manager.mu is held.
+func (s *server) hasTool(name string) bool {
+	for _, tool := range s.tools {
+		if listed, _ := tool["name"].(string); strings.TrimSpace(listed) == name {
+			return true
+		}
+	}
+	return false
+}
+
 // CallToolByName runs a tool by its agent-facing name (mcp_<slug>_<tool>). It
 // returns found=false when no running server of the account owns that name.
 func (m *Manager) CallToolByName(fullName string, args map[string]any, userID int64, agentID string) (result map[string]any, found bool, err error) {
 	m.mu.Lock()
 	var id int64
 	var tool string
+	var hasTool bool
 	for sid, s := range m.servers {
 		if userID != 0 && s.userID != userID {
 			continue
@@ -574,9 +582,15 @@ func (m *Manager) CallToolByName(fullName string, args map[string]any, userID in
 		if agentID != "" && s.agentID != "" && s.agentID != agentID {
 			continue
 		}
-		if prefix := "mcp_" + s.slug + "_"; strings.HasPrefix(fullName, prefix) {
-			id, tool, found = sid, strings.TrimPrefix(fullName, prefix), true
-			break
+		name, ok := strings.CutPrefix(fullName, "mcp_"+s.slug+"_")
+		if !ok {
+			continue
+		}
+		// One server's name can begin with another's ("GitHub", "GitHub
+		// Work"): the one that has the tool wins, else the closest name.
+		has := s.status == "running" && s.hasTool(name)
+		if !found || (has && !hasTool) || (has == hasTool && (len(name) < len(tool) || (len(name) == len(tool) && sid < id))) {
+			id, tool, hasTool, found = sid, name, has, true
 		}
 	}
 	m.mu.Unlock()

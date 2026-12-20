@@ -148,42 +148,44 @@ func FormatForChannel(platform, text string, log *slog.Logger) (string, []Channe
 		return text, nil
 	}
 
-	out := text
-	// 1. Flatten tables before link conversion so Slack <url|label> pipes are preserved.
-	if !caps.RendersTables {
-		out = tableRuleRe.ReplaceAllString(out, "")
-		out = tableRowRe.ReplaceAllStringFunc(out, collapseTableRow)
-	}
+	out := transformChatProse(text, func(out string) string {
+		// 1. Flatten tables before link conversion so Slack <url|label> pipes are preserved.
+		if !caps.RendersTables {
+			out = tableRuleRe.ReplaceAllString(out, "")
+			out = tableRowRe.ReplaceAllStringFunc(out, collapseTableRow)
+		}
 
-	// 2. Convert markdown links on platforms that do not render [label](url).
-	if !caps.RendersLinks {
-		out = mdLinkRe.ReplaceAllStringFunc(out, func(match string) string {
-			sub := mdLinkRe.FindStringSubmatch(match)
-			if len(sub) < 3 {
-				return match
-			}
-			label := strings.TrimSpace(sub[1])
-			url := strings.TrimSpace(sub[2])
-			if caps.SlackLinks {
-				if label == "" || label == url {
-					return "<" + url + ">"
+		// 2. Convert markdown links on platforms that do not render [label](url).
+		if !caps.RendersLinks {
+			out = mdLinkRe.ReplaceAllStringFunc(out, func(match string) string {
+				sub := mdLinkRe.FindStringSubmatch(match)
+				if len(sub) < 3 {
+					return match
 				}
-				return "<" + url + "|" + label + ">"
-			}
-			if label == "" || strings.EqualFold(label, url) {
-				return url
-			}
-			return label + " (" + url + ")"
-		})
-	}
+				label := strings.TrimSpace(sub[1])
+				url := strings.TrimSpace(sub[2])
+				if caps.SlackLinks {
+					if label == "" || label == url {
+						return "<" + url + ">"
+					}
+					return "<" + url + "|" + label + ">"
+				}
+				if label == "" || strings.EqualFold(label, url) {
+					return url
+				}
+				return label + " (" + url + ")"
+			})
+		}
 
-	// 3. Flatten headings and multi-level nested lists to single-level lists.
-	if caps.PlainChat {
-		out = headingRe.ReplaceAllString(out, "")
-	}
-	if !caps.RendersNested {
-		out = nestedLstRe.ReplaceAllString(out, "- ")
-	}
+		// 3. Flatten headings and multi-level nested lists to single-level lists.
+		if caps.PlainChat {
+			out = headingRe.ReplaceAllString(out, "")
+		}
+		if !caps.RendersNested {
+			out = nestedLstRe.ReplaceAllString(out, "- ")
+		}
+		return out
+	})
 
 	out = trailingSpaceRe.ReplaceAllString(out, "\n")
 	out = blankRunRe.ReplaceAllString(out, "\n\n")

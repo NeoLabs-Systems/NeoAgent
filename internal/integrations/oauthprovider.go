@@ -236,10 +236,10 @@ func (p *OAuthProviderImpl) ExecuteTool(ctx context.Context, name string, args m
 		tc.AppID = app
 	}
 	result, err := p.hooks.Execute(ctx, name, args, tc)
-	if err != nil {
+	if err != nil && !tc.updated {
 		return nil, err
 	}
-	return tc.execution(result), nil
+	return tc.execution(result), err
 }
 
 // Disconnect revokes access remotely when the provider can.

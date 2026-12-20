@@ -205,7 +205,12 @@ var SendSMTP = func(ctx context.Context, a Account, from string, to []string, ra
 	if err := w.Close(); err != nil {
 		return err
 	}
-	return c.Quit()
+	// Closing DATA successfully means the server already accepted the message.
+	// A failed or slow QUIT is only a shutdown issue, not a reason to resend.
+	if conn.SetDeadline(time.Now().Add(2*time.Second)) == nil {
+		_ = c.Quit()
+	}
+	return nil
 }
 
 // KeepSent puts a copy of a sent message in the Sent folder: most servers

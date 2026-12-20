@@ -304,12 +304,7 @@ func (q *Queues) Process(ctx context.Context, req ProcessRequest) (result QueueR
 	current := &queueItem{msg: req.Message}
 	defer func() {
 		q.mu.Lock()
-		queue.running, queue.collecting, queue.active = false, false, nil
-		cancelPending(queue)
-		queue.cancelRequested = false
-		if q.queues[key] == queue {
-			delete(q.queues, key)
-		}
+		q.retireLocked(key, queue)
 		q.mu.Unlock()
 		if first == nil {
 			c := completionOf(nil, result.Cancelled)
@@ -343,27 +338,41 @@ func (q *Queues) Process(ctx context.Context, req ProcessRequest) (result QueueR
 		failed := outcome.Err != nil && !cancelled
 		if failed {
 			result.FailedCount++
+			// The failure notice can take time to deliver. Choose the next
+			// message only after it returns, so messages received during the
+			// notice cannot fall between the empty check and cleanup.
+			q.mu.Unlock()
+			q.reportError(ctx, req, outcome, current.msg)
+			q.mu.Lock()
 		}
-		if cancelled {
-			cancelPending(queue)
+		if queue.cancelRequested {
+			q.retireLocked(key, queue)
 			result.Cancelled = true
 			q.mu.Unlock()
-			if failed {
-				q.reportError(ctx, req, outcome, current.msg)
-			}
 			break
 		}
 		var next *queueItem
 		if len(queue.pending) > 0 {
 			next, queue.pending = queue.pending[0], queue.pending[1:]
+		} else {
+			q.retireLocked(key, queue)
 		}
 		q.mu.Unlock()
-		if failed {
-			q.reportError(ctx, req, outcome, current.msg)
-		}
 		current = next
 	}
 	return result
+}
+
+// retireLocked closes this revision of the queue before another submitter
+// can attach to it. A deferred cleanup must not remove a replacement queue.
+func (q *Queues) retireLocked(key string, queue *chatQueue) {
+	if q.queues[key] != queue {
+		return
+	}
+	queue.running, queue.collecting, queue.active = false, false, nil
+	cancelPending(queue)
+	queue.cancelRequested = false
+	delete(q.queues, key)
 }
 
 func batchDelay(msg *Message, window time.Duration) time.Duration {
