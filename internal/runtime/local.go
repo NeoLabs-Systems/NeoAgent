@@ -439,9 +439,13 @@ func (d *localDesktop) executeCommand(ctx context.Context, command, cwd string, 
 	if inputs == nil {
 		inputs = []any{}
 	}
+	env := o.Env
+	if env == nil {
+		env = map[string]string{}
+	}
 	return d.call(ctx, desktop.CmdExecute, map[string]any{
 		"command": command, "deviceId": nil, "cwd": nullable(cwd), "timeout": timeoutValue, "stdin_input": stdin,
-		"pty": o.PTY, "inputs": inputs, "runId": nullable(o.RunID), "stepId": nullable(o.StepID),
+		"pty": o.PTY, "inputs": inputs, "env": env, "runId": nullable(o.RunID), "stepId": nullable(o.StepID),
 	}, timeout)
 }
 

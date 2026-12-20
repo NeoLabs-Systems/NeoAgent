@@ -24,6 +24,8 @@ type chatPrompt struct {
 	options                               []security.Option
 	interaction                           messaging.Interaction
 	timedOutNotice                        string
+	// order is the prompt's place among all that were put up.
+	order int
 }
 
 // chatApprovals puts approvals up in the chat a run came from and takes the
@@ -37,6 +39,7 @@ type chatApprovals struct {
 
 	mu      sync.Mutex
 	prompts map[string]*chatPrompt
+	added   int
 }
 
 var _ messaging.InteractionHandler = (*chatApprovals)(nil)
@@ -100,9 +103,7 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 	}
 	entry := &chatPrompt{approvalID: o.ApprovalID, userID: o.UserID, agentID: c.mgr.ResolveAgent(ctx, o.UserID, o.AgentID), platform: origin.Platform,
 		chatID: origin.ChatID, options: options, interaction: in, timedOutNotice: security.TimedOutNotice(copy.Language, copy.Action)}
-	c.mu.Lock()
-	c.prompts[o.ApprovalID] = entry
-	c.mu.Unlock()
+	c.add(entry)
 	ref, err := c.mgr.SendInteraction(ctx, o.UserID, o.AgentID, origin.Platform, origin.ChatID, in)
 	if err != nil {
 		c.log.Warn("Could not ask for approval in chat", "platform", origin.Platform, "error", err)
@@ -118,6 +119,14 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 	if !c.gate.IsPending(o.ApprovalID) {
 		c.remove(entry)
 	}
+}
+
+func (c *chatApprovals) add(entry *chatPrompt) {
+	c.mu.Lock()
+	c.added++
+	entry.order = c.added
+	c.prompts[entry.approvalID] = entry
+	c.mu.Unlock()
 }
 
 func (c *chatApprovals) Withdraw(approvalID string, timedOut bool) {
@@ -180,15 +189,17 @@ func (c *chatApprovals) decide(entry *chatPrompt, choiceID string, actor messagi
 	return c.gate.Decide(context.Background(), security.Decision{ID: entry.approvalID, UserID: entry.userID, Decision: option.Decision, Scope: option.Scope}) != nil
 }
 
+// find returns the oldest matching prompt.
 func (c *chatApprovals) find(userID int64, agentID, platform, chatID string, match func(*chatPrompt) bool) *chatPrompt {
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	var first *chatPrompt
 	for _, p := range c.prompts {
-		if p.platform == platform && p.chatID == chatID && p.userID == userID && p.agentID == agentID && match(p) {
-			return p
+		if p.platform == platform && p.chatID == chatID && p.userID == userID && p.agentID == agentID && match(p) && (first == nil || p.order < first.order) {
+			first = p
 		}
 	}
-	return nil
+	return first
 }
 
 func (c *chatApprovals) HandleResponse(userID int64, agentID string, r messaging.InteractionResponse) bool {
@@ -201,7 +212,13 @@ func (c *chatApprovals) HandleResponse(userID int64, agentID string, r messaging
 }
 
 func (c *chatApprovals) HandleInbound(userID int64, agentID, platform string, in *messaging.Inbound) bool {
-	entry := c.find(userID, agentID, platform, in.ChatID, func(*chatPrompt) bool { return true })
+	var entry *chatPrompt
+	if in.ReplyToMessageID != "" {
+		entry = c.find(userID, agentID, platform, in.ChatID, func(p *chatPrompt) bool { return p.ref.MessageID == in.ReplyToMessageID })
+	}
+	if entry == nil {
+		entry = c.find(userID, agentID, platform, in.ChatID, func(*chatPrompt) bool { return true })
+	}
 	if entry == nil {
 		return false
 	}

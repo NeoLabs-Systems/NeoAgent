@@ -41,3 +41,20 @@ func TestCompactionChunksFitTheSummarizersWindow(t *testing.T) {
 		t.Fatalf("changed=%v calls=%d err=%v", res.Changed, calls, err)
 	}
 }
+
+func TestUnspecifiedOutputBudgetLeavesRoomForAnOrdinarySmallModelChat(t *testing.T) {
+	for _, window := range []int{1024, 4096, 8000, 16000, 32000, 128000} {
+		budget := ContextBudgetFor(window, 0)
+		if budget.InputBudget < window/2 || budget.InputBudget+budget.OutputReserve+budget.SafetyReserve != window || budget.OutputReserve > DefaultMaxOutputTokens {
+			t.Fatalf("unbalanced budget for %d: %+v", window, budget)
+		}
+		p := &ContextPressure{Summarize: func(context.Context, []llm.Message) (string, error) {
+			t.Fatal("short chat should not be summarized")
+			return "", nil
+		}}
+		res, err := p.Prepare(context.Background(), PrepareRequest{ContextWindow: window, Messages: []llm.Message{{Role: "user", Content: "Remember the blue folder"}, {Role: "assistant", Content: "The blue folder."}, {Role: "user", Content: "Which folder?"}}})
+		if err != nil || res.Changed || res.Irreducible {
+			t.Fatalf("window=%d: %+v, %v", window, res, err)
+		}
+	}
+}

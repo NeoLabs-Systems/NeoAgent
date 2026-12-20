@@ -82,14 +82,18 @@ class _SharedLinkFlowState extends State<SharedLinkFlow> {
   }
 
   Future<void> _start() async {
+    if (_starting) return;
+    _ticker?.cancel();
     setState(() {
       _starting = true;
       _error = null;
+      // A replacement request supersedes the previous code. Never offer a
+      // stale link or let that view hide a failed renewal.
+      _link = null;
     });
     try {
       final link = await _session.startLink();
       if (!mounted) return;
-      _ticker?.cancel();
       // Only the countdown needs this, and only while a code is on screen.
       _ticker = Timer.periodic(const Duration(seconds: 1), (_) => _refresh());
       setState(() => _link = link);

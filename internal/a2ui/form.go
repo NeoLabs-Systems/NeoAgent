@@ -286,7 +286,11 @@ func (f *Form) Pick(c Choice, values []string, at time.Time) (Answer, error) {
 		for i, v := range values {
 			picked[i] = v
 		}
-		model = Assign(model, c.field.Path, picked)
+		var ok bool
+		model, ok = assign(model, c.field.Path, picked)
+		if !ok {
+			return Answer{}, ErrNoSuchChoice
+		}
 	}
 	return f.submit(button, model, at), nil
 }
