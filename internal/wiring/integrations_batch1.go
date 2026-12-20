@@ -12,8 +12,10 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials/credentialsapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/airtable"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/bitwarden"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/email"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/gitlab"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/hashicorpvault"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/keepass"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/news"
@@ -61,6 +63,8 @@ func addIntegrationsBatch1(providers *[]integrations.Provider, svc *integrations
 		*providers = append(*providers, v)
 	}
 	*providers = append(*providers,
+		airtable.New(svc),
+		gitlab.New(svc),
 		email.New(svc),
 		news.New(svc),
 		nextcloud.New(svc),

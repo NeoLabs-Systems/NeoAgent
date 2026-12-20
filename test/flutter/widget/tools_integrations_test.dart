@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -56,6 +58,8 @@ Map<String, dynamic> _provider(
 }
 
 void main() {
+  late ScriptedHttpClient http;
+
   Future<NeoAgentController> pumpTools(
     WidgetTester tester, {
     bool signInCoversAllApps = false,
@@ -67,16 +71,21 @@ void main() {
       const MethodChannel('com.llfbandit.record/messages'),
       (call) async => null,
     );
+    http = ScriptedHttpClient(
+      (method, uri, body) => jsonResponse(200, <String, dynamic>{}),
+    );
     final controller = NeoAgentController(
-      backendClient: BackendClient(
-        httpClient: ScriptedHttpClient(
-          (method, uri, body) => jsonResponse(200, <String, dynamic>{}),
-        ),
-      ),
+      backendClient: BackendClient(httpClient: http),
       healthBridge: HealthBridge(),
     );
     controller.backendUrl = 'http://localhost:3333';
     controller.officialIntegrations = <Map<String, dynamic>>[
+      for (final (id, label) in [('gitlab', 'GitLab'), ('airtable', 'Airtable')])
+        <String, dynamic>{
+          ..._provider(id, label, [_app(id, [])]),
+          'connectionMethod': 'user_config',
+          'connectPrompt': 'Use a read-only token for $label.',
+        },
       // One Google account connected to three apps is stored as three
       // connections; the second account is on Gmail only.
       _provider('google_workspace', 'Google Workspace', <Map<String, dynamic>>[
@@ -116,6 +125,63 @@ void main() {
     // are named on it.
     expect(find.text('Reconnect needed'), findsOneWidget);
     expect(find.text('Gmail · Calendar'), findsOneWidget);
+  });
+
+  testWidgets('directory filters show native providers and open scoped token setup', (
+    tester,
+  ) async {
+    final controller = await pumpTools(tester);
+    controller.selectedAgentId = 'agent-qa';
+    await tester.tap(find.text('Engineering'));
+    await tester.pumpAndSettle();
+    expect(find.text('GitLab'), findsOneWidget);
+    expect(find.text('Airtable'), findsNothing);
+
+    // A search that matches only another category must not discard the
+    // selected filter; the category controls remain available to recover.
+    await tester.enterText(find.byType(TextField).first, 'airtab');
+    await tester.pumpAndSettle();
+    expect(find.text('Airtable'), findsNothing);
+    expect(find.text('GitLab'), findsNothing);
+    await tester.tap(find.text('Data'));
+    await tester.pumpAndSettle();
+    expect(find.text('GitLab'), findsNothing);
+    await tester.tap(find.text('Airtable'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(
+      of: find.byType(Dialog),
+      matching: find.text('Connect'),
+    ));
+    await tester.pumpAndSettle();
+    final setup = find.byType(Dialog).last;
+    expect(find.descendant(
+      of: setup,
+      matching: find.text('Use a read-only token for Airtable.'),
+    ), findsOneWidget);
+    final field = tester.widget<TextField>(
+      find.descendant(of: setup, matching: find.byType(TextField)),
+    );
+    expect(field.obscureText, isTrue);
+    expect(field.autocorrect, isFalse);
+    expect(field.enableSuggestions, isFalse);
+    await tester.enterText(
+      find.descendant(of: setup, matching: find.byType(TextField)),
+      'fixture-token',
+    );
+    await tester.pump();
+    await tester.tap(find.descendant(
+      of: setup,
+      matching: find.text('Save & Connect'),
+    ));
+    await tester.pumpAndSettle();
+    final save = http.requests.singleWhere(
+      (request) => request.$1 == 'PUT' &&
+          request.$2.path == '/api/integrations/airtable/config',
+    );
+    expect(jsonDecode(save.$3! as String), {
+      'agentId': 'agent-qa',
+      'config': {'token': 'fixture-token'},
+    });
   });
 
   testWidgets('detail lists each account once across apps', (tester) async {

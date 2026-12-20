@@ -1,0 +1,102 @@
+{
+  "key": "airtable",
+  "label": "Airtable",
+  "description": "Browse the bases, tables and records granted to your Airtable personal access token.",
+  "icon": "airtable",
+  "apps": [
+    {
+      "id": "airtable",
+      "label": "Airtable",
+      "description": "Browse the bases, tables and records granted to your Airtable personal access token."
+    }
+  ],
+  "connectPrompt": "Create a personal access token with schema.bases:read and data.records:read. Grant access only to the bases this agent needs.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tools": [
+    {
+      "appId": "airtable",
+      "name": "airtable_list_bases",
+      "access": "read",
+      "description": "List bases this token can access.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "string",
+            "description": "Opaque offset from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "airtable",
+      "name": "airtable_list_tables",
+      "access": "read",
+      "description": "List table IDs and names in a selected base.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "A base ID returned by airtable_list_bases."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "base_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "airtable",
+      "name": "airtable_list_records",
+      "access": "read",
+      "description": "Read up to 20 records from a selected table, with a pagination offset if available.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "base_id": {
+            "type": "string",
+            "description": "A base ID returned by airtable_list_bases."
+          },
+          "table_id": {
+            "type": "string",
+            "description": "A table ID returned by airtable_list_tables."
+          },
+          "offset": {
+            "type": "string",
+            "description": "Opaque offset from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          },
+          "page_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Records per page, default 20. Use a smaller page for large records."
+          }
+        },
+        "required": [
+          "base_id",
+          "table_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
