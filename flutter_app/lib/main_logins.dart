@@ -95,7 +95,7 @@ class _LoginsTab extends StatelessWidget {
           await controller.backendClient.deleteSavedLogin(backendUrl, login.id);
           if (stillCurrent()) onChanged();
         } catch (error) {
-          if (!stillCurrent()) return;
+          if (!context.mounted || !stillCurrent()) return;
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(controller.friendlyErrorMessage(error))),
           );
