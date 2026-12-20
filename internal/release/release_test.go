@@ -85,9 +85,25 @@ func TestStageRuntimeAndMetadata(t *testing.T) {
 		t.Fatal("missing web client accepted")
 	}
 
+	// Fail after base inputs were copied as well: the old archive must still be intact.
+	if err := StageRuntime(StageOptions{Output: stage, Binary: bin, WebDir: filepath.Join(src, "public"), License: filepath.Join(src, "missing-license"), Platform: "linux"}); err == nil {
+		t.Fatal("missing license accepted")
+	}
+	if got, err := os.ReadFile(filepath.Join(stage, "app", "landing", "index.html")); err != nil || string(got) != "landing" {
+		t.Fatalf("previous complete runtime changed: %q, %v", got, err)
+	}
+	if entries, err := os.ReadDir(stage); err != nil || len(entries) != 1 || entries[0].Name() != "app" {
+		t.Fatalf("partial files left behind: %v, %v", entries, err)
+	}
+
 	dist := t.TempDir()
 	asset := filepath.Join(dist, RuntimeAssetName("linux", "x64", "v1.2.3"))
-	StageRuntime(StageOptions{Output: stage, Binary: bin, WebDir: filepath.Join(src, "public"), Platform: "linux"})
+	if err := StageRuntime(StageOptions{Output: stage, Binary: bin, WebDir: filepath.Join(src, "public"), Platform: "linux"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(stage, "app", "landing")); !os.IsNotExist(err) {
+		t.Fatalf("obsolete landing files retained: %v", err)
+	}
 	if err := nlrelease.CreateZip(stage, asset); err != nil {
 		t.Fatal(err)
 	}
@@ -168,5 +184,30 @@ func TestNodeHandoverFiles(t *testing.T) {
 	npmrc, _ := os.ReadFile("../../.npmrc")
 	if !strings.Contains(string(npmrc), "\ndry-run=true\n") {
 		t.Fatalf(".npmrc lacks dry-run: %q", npmrc)
+	}
+}
+
+func TestRuntimeStageRejectsUnrelatedFilesAndRecursiveInput(t *testing.T) {
+	root := t.TempDir()
+	note := filepath.Join(root, "unrelated.txt")
+	if err := os.WriteFile(note, []byte("keep"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := StageRuntime(StageOptions{Output: root}); err == nil {
+		t.Fatal("unrelated directory accepted")
+	}
+	if got, err := os.ReadFile(note); err != nil || string(got) != "keep" {
+		t.Fatalf("unrelated file lost: %q, %v", got, err)
+	}
+	other := t.TempDir()
+	if err := os.Mkdir(filepath.Join(other, "app"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := StageRuntime(StageOptions{Output: other}); err == nil {
+		t.Fatal("unrelated app directory accepted")
+	}
+
+	if err := StageRuntime(StageOptions{Output: filepath.Join(root, "out"), WebDir: root, Binary: note}); err == nil {
+		t.Fatal("output inside web input accepted")
 	}
 }
