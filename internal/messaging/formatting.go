@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"regexp"
+	"strconv"
 	"strings"
 	"unicode/utf16"
 )
@@ -190,6 +191,29 @@ func coerceMessageContent(content any) string {
 	return strings.TrimRight(buf.String(), "\n")
 }
 
+// Chat formatters change prose, not snippets the reader may copy. Mask
+// conventional fenced and single-backtick spans during transformations
+// that consume markup, then restore their exact text.
+var chatCodeSpan = regexp.MustCompile("(?s)```.*?```|`[^`\n]+`")
+
+func transformChatProse(text string, transform func(string) string) string {
+	var replacements []string
+	prefix := "\uE000"
+	for strings.Contains(text, prefix) {
+		prefix += "\uE000"
+	}
+	masked := chatCodeSpan.ReplaceAllStringFunc(text, func(code string) string {
+		placeholder := prefix + strconv.Itoa(len(replacements)/2) + "\uE001"
+		replacements = append(replacements, placeholder, code)
+		return placeholder
+	})
+	out := transform(masked)
+	if len(replacements) == 0 {
+		return out
+	}
+	return strings.NewReplacer(replacements...).Replace(out)
+}
+
 // NormalizeOutgoingMessage cleans a reply for a platform: line endings, raw
 // HTML (kept where the platform renders Markdown), blank-line runs, and the
 // WhatsApp dialect. stripNoResponse removes the [NO RESPONSE] marker.
@@ -202,12 +226,19 @@ func NormalizeOutgoingMessage(platform string, content any, stripNoResponse bool
 	// GitHub sanitizes HTML itself, and stripping tags here would eat code such
 	// as `Array<string>` from the comment.
 	if profile := formattingProfileFor(platform); !profile.markdownDocument {
-		text = rawHTMLRe.ReplaceAllStringFunc(text, func(tag string) string {
-			if profile.keepTokens != nil && profile.keepTokens.MatchString(tag) {
-				return tag
-			}
-			return ""
-		})
+		stripHTML := func(prose string) string {
+			return rawHTMLRe.ReplaceAllStringFunc(prose, func(tag string) string {
+				if profile.keepTokens != nil && profile.keepTokens.MatchString(tag) {
+					return tag
+				}
+				return ""
+			})
+		}
+		if strings.EqualFold(jsTrim(platform), "whatsapp") {
+			text = stripHTML(text)
+		} else {
+			text = transformChatProse(text, stripHTML)
+		}
 	}
 	text = trailingSpaceRe.ReplaceAllString(text, "\n")
 	text = blankRunRe.ReplaceAllString(text, "\n\n")

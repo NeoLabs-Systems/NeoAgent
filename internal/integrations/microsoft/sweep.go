@@ -52,6 +52,19 @@ func (m outlookMessage) important() bool {
 	return m.Importance == "high" || m.Flag.FlagStatus == "flagged"
 }
 
+func (m outlookMessage) timestamp(sentFolder bool) time.Time {
+	primary, fallback := m.ReceivedDateTime, m.SentDateTime
+	if sentFolder {
+		primary, fallback = fallback, primary
+	}
+	for _, raw := range []string{primary, fallback} {
+		if at, err := time.Parse(time.RFC3339Nano, strings.TrimSpace(raw)); err == nil {
+			return at
+		}
+	}
+	return time.Time{}
+}
+
 func formatAddress(a *outlookAddress) string {
 	if a == nil {
 		return ""
@@ -69,6 +82,7 @@ func formatAddress(a *outlookAddress) string {
 type conversation struct {
 	id       string
 	latest   outlookMessage
+	latestAt time.Time
 	messages []outlookMessage
 }
 
@@ -90,7 +104,7 @@ func (p *provider) sweep(ctx context.Context, tc *integrations.ToolContext, req 
 	since := time.Now().UTC().Add(-365 * 24 * time.Hour).Format("2006-01-02T15:04:05.000Z")
 	byID := map[string]*conversation{}
 	var order []*conversation
-	add := func(limit int) func(outlookMessage) bool {
+	add := func(limit int, sentFolder bool) func(outlookMessage) bool {
 		return func(m outlookMessage) bool {
 			id := m.ConversationID
 			if id == "" {
@@ -99,14 +113,18 @@ func (p *provider) sweep(ctx context.Context, tc *integrations.ToolContext, req 
 			if id == "" || req.SkipObjectIDs[id] {
 				return true
 			}
+			at := m.timestamp(sentFolder)
 			if c := byID[id]; c != nil {
 				c.messages = append(c.messages, m)
+				if !at.IsZero() && (c.latestAt.IsZero() || at.After(c.latestAt)) {
+					c.latest, c.latestAt = m, at
+				}
 				return true
 			}
 			if len(order) >= limit {
 				return false
 			}
-			c := &conversation{id: id, latest: m, messages: []outlookMessage{m}}
+			c := &conversation{id: id, latest: m, latestAt: at, messages: []outlookMessage{m}}
 			byID[id] = c
 			order = append(order, c)
 			if req.OnProgress != nil {
@@ -120,7 +138,7 @@ func (p *provider) sweep(ctx context.Context, tc *integrations.ToolContext, req 
 	}
 	err := p.listMessages(ctx, tc, "/v1.0/me/messages",
 		received("receivedDateTime ge "+since+" and (importance eq 'high' or flag/flagStatus eq 'flagged' or inferenceClassification eq 'focused')"),
-		nil, add(outlookReceivedLimit))
+		nil, add(outlookReceivedLimit, false))
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, err
@@ -129,12 +147,12 @@ func (p *provider) sweep(ctx context.Context, tc *integrations.ToolContext, req 
 		// A later page failing keeps what the earlier pages already gave.
 		if len(order) == 0 {
 			_ = p.listMessages(ctx, tc, "/v1.0/me/messages", received("receivedDateTime ge "+since),
-				func(m outlookMessage) bool { return m.important() || m.InferenceClassification == "focused" }, add(outlookReceivedLimit))
+				func(m outlookMessage) bool { return m.important() || m.InferenceClassification == "focused" }, add(outlookReceivedLimit, false))
 		}
 	}
 	if err := p.listMessages(ctx, tc, "/v1.0/me/mailFolders/sentitems/messages",
 		oauthclient.Query{{"$filter", "sentDateTime ge " + since}, {"$orderby", "sentDateTime desc"}, {"$select", outlookMessageFields}, {"$top", "50"}},
-		nil, add(outlookConversationLimit)); err != nil {
+		nil, add(outlookConversationLimit, true)); err != nil {
 		return nil, err
 	}
 	docs := make([]any, 0, len(order))
@@ -187,12 +205,9 @@ func conversationDocument(c *conversation, collectedAt string) map[string]any {
 			}
 		}
 	}
-	date := latest.ReceivedDateTime
-	if date == "" {
-		date = latest.SentDateTime
-	}
-	if date == "" {
-		date = collectedAt
+	date := collectedAt
+	if !c.latestAt.IsZero() {
+		date = c.latestAt.UTC().Format(time.RFC3339Nano)
 	}
 	body := strings.TrimSpace(latest.Body.Content)
 	if body == "" {

@@ -3,6 +3,7 @@ package agentsapi
 import (
 	"context"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -86,4 +87,30 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 	if m := all.Messages[1]; m["platform"] != "telegram" || m["sender_name"] != "Sam" || m["history_source"] != "message" {
 		t.Fatalf("telegram message = %v", m)
 	}
+	// The cursor is a string in JSON, but the tables use integer IDs. Make
+	// the last digit roll over during a burst in one second and page through it.
+	for i := 0; i < 12; i++ {
+		_, err := db.W.Exec(`INSERT INTO conversation_history (user_id, agent_id, role, content, created_at)
+            VALUES (1, 'a1', 'user', ?, '2026-01-02 12:30:01')`, fmt.Sprint(i))
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	params = url.Values{"limit": {"3"}}
+	for _, want := range [][]string{{"9", "10", "11"}, {"6", "7", "8"}, {"3", "4", "5"}, {"0", "1", "2"}} {
+		p, got := get(params)
+		if !slices.Equal(got, want) {
+			t.Fatalf("same-second page: got %q, want %q", got, want)
+		}
+		params = url.Values{"limit": {"3"}, "beforeCreatedAt": {p.NextBeforeCreatedAt},
+			"beforeSource": {p.NextBeforeSource}, "beforeId": {p.NextBeforeID}}
+	}
+
+	params.Set("beforeId", "not-a-row-id")
+	rec := httptest.NewRecorder()
+	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/agents/chat-history?"+params.Encode(), nil))
+	if rec.Code != http.StatusBadRequest {
+		t.Fatalf("malformed cursor status = %d", rec.Code)
+	}
+
 }

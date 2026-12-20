@@ -1,40 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Live service status for NeoAgent.">
-  <meta name="theme-color" content="#0e1511" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
-  <title>System status · NeoAgent</title>
-  <link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/status.css">
-  <script src="/js/status.js" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status – NeoAgent</title>
+<meta name="theme-color" content="#0b100d" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f1e8" media="(prefers-color-scheme: light)">
+<meta name="description" content="Is this NeoAgent server working? Live status of its parts.">
+<meta property="og:site_name" content="NeoAgent">
+<meta property="og:title" content="Status – NeoAgent">
+<meta property="og:description" content="Is NeoAgent up? Live status of this server and its parts.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://neolabs-systems.github.io/NeoAgent/images/favicon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/favicon.png">
+<link rel="preload" href="/fonts/geist-variable-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/status.css">
 </head>
 <body>
-  <div class="shell">
-    <header class="nav">
-      <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="32" height="32"><span>NeoAgent</span><span class="nav-divider"></span><span class="nav-label">STATUS</span></a>
-      <a class="back" href="/">← <span>Back to product</span></a>
-    </header>
-    <main>
-      <div class="intro"><div><div class="eyebrow"><span></span> SYSTEM STATUS</div><h1>Everything, at a glance.</h1><p>Current service health for this NeoAgent instance.</p></div><div class="live"><span></span> AUTO REFRESH</div></div>
-      <section class="summary" aria-live="polite">
-        <div class="summary-main"><div class="status-icon unknown" id="status-icon"><span></span></div><div><div class="kicker">CURRENT STATUS</div><h2 id="overall">Checking status…</h2><p id="note">Connecting to the status endpoint.</p></div></div>
-        <div class="summary-meta"><span>LAST CHECKED</span><strong id="updated">—</strong><small>Refreshes every minute</small></div>
-      </section>
-      <section class="history-panel" aria-labelledby="history-title">
-        <div class="section-head"><div><div class="kicker">RECENT HISTORY</div><h2 id="history-title">The last 48 hours</h2></div><div class="history-label">HOURLY SAMPLES</div></div>
-        <div class="history" id="history" role="img" aria-label="Status history is loading"></div>
-        <div class="history-axis"><span>48 hours ago</span><span>Now</span></div>
-        <div class="legend"><span><i class="operational"></i>Operational</span><span><i class="degraded"></i>Degraded</span><span><i class="unavailable"></i>Unavailable</span><span><i class="unknown"></i>No data</span></div>
-        <p class="history-help">Each bar shows the worst recorded sample in an hour. Gaps mean no data, not downtime.</p>
-      </section>
-      <section class="services" aria-labelledby="services-title"><div class="section-head"><div><div class="kicker">SERVICE HEALTH</div><h2 id="services-title">Monitored components</h2></div><span class="component-count" id="component-count"></span></div><div class="component-list" id="components" aria-live="polite"></div></section>
-      <p class="disclaimer">Checks describe this instance and do not verify every external provider or user configuration.</p>
-    </main>
-    <footer><span>NeoAgent <span class="footer-separator">/</span> System status</span><a href="/">Back to product ↗</a></footer>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<nav class="top" id="nav" aria-label="Primary">
+  <div class="wrap nav-in">
+    <a class="brand" href="/" aria-label="NeoAgent home"><canvas class="face" data-face="look" width="102" height="102" aria-hidden="true"></canvas>NeoAgent</a>
+    <div class="links" id="links"><a href="/#job">How it works</a><a href="/#memory">Memory</a><a href="/#setup">Setup</a><a href="/downloads.html">Downloads</a><a href="/status" data-server aria-current="page">Status</a><a class="only-m" href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></div>
+    <div class="nav-r"><a class="hide-m" href="https://github.com/NeoLabs-Systems/NeoAgent" style="padding:9px 12px">GitHub</a><a class="btn btn-p" href="/app" data-server>Sign in</a><button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg></button></div>
   </div>
+</nav>
+
+<main class="page" id="top"><div class="wrap">
+  <header class="st-top">
+    <canvas class="face st-face" id="status-icon" data-face="thinking" width="420" height="420" aria-hidden="true"></canvas>
+    <div aria-live="polite">
+      <h1 id="overall">Checking…</h1>
+      <p class="sub" id="note"></p>
+    </div>
+  </header>
+
+  <section class="st-block" id="history-block" aria-labelledby="history-title" hidden>
+    <div class="st-head"><h2 id="history-title">The last 48 hours</h2></div>
+    <div class="st-history" id="history" role="img" aria-label="Status history is loading"></div>
+    <div class="st-axis"><span>48 hours ago</span><span>Now</span></div>
+    <div class="st-legend"><span><i class="operational"></i>Working</span><span><i class="degraded"></i>Partly working</span><span><i class="unavailable"></i>Down</span><span><i class="unknown"></i>No data</span></div>
+    <p class="st-help">Each bar is one hour and shows the worst check in it. No data does not mean it was down.</p>
+  </section>
+
+  <section class="st-block" aria-labelledby="services-title">
+    <div class="st-head"><h2 id="services-title">What is checked</h2><p>Last checked <b id="updated">just now</b></p></div>
+    <div id="components"></div>
+    <p class="st-help">This page is about this server only. It does not test every AI provider, every connected service or your own settings.</p>
+  </section>
+</div></main>
+
+<footer><div class="wrap fgrid">
+  <div style="max-width:320px;display:flex;flex-direction:column;gap:10px"><span style="color:var(--ink);font-weight:500">NeoAgent</span><span style="line-height:1.6">Your own AI agent, on your own machine. Open source under AGPL-3.0. Still in beta, so expect changes.</span><span>© 2026 NeoLabs</span></div>
+  <div class="fcols">
+    <nav aria-label="Product"><span>Product</span><a href="/#job">How it works</a><a href="/#memory">Memory</a><a href="/downloads.html">Downloads</a><a href="/status" data-server>Status</a></nav>
+    <nav aria-label="Resources"><span>Resources</span><a href="https://neolabs-systems.github.io/NeoAgent/docs/">Documentation</a><a href="https://github.com/NeoLabs-Systems/NeoAgent">GitHub</a></nav>
+    <nav aria-label="Trust"><span>Trust</span><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/SECURITY.md">Security</a><a href="https://github.com/NeoLabs-Systems/NeoAgent/blob/main/LICENSE">AGPL-3.0 license</a><a href="https://discord.gg/f59rg2RwUT">Community</a></nav>
+  </div>
+</div></footer>
+
+<script src="/js/site.js"></script>
+<script src="/js/mascot.js"></script>
+<script src="/js/status.js"></script>
+<script src="/js/cookie-notice.js" defer></script>
 </body>
 </html>

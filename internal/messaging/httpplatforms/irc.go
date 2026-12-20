@@ -168,11 +168,17 @@ func (i *IRC) handleLine(line string) {
 	if clean == "" {
 		return
 	}
+	chatID := target
+	if !isGroup {
+		// A private PRIVMSG is addressed to our own nick. The sender is
+		// the conversation partner and the destination for the reply.
+		chatID = nick
+	}
 	in := messaging.Inbound{
-		Platform: i.name, ChatID: target, Sender: nick, SenderName: nick, SenderUsername: nick, SenderTag: nick,
+		Platform: i.name, ChatID: chatID, Sender: nick, SenderName: nick, SenderUsername: nick, SenderTag: nick,
 		Content: clean, IsGroup: isGroup, WasMentioned: mentioned, MessageID: newUUID(), Timestamp: isoNow(),
 	}
-	ctx := messaging.AccessContext{SenderID: nick, ChatID: target, IsDirect: !isGroup, IsShared: isGroup, WasMentioned: mentioned}
+	ctx := messaging.AccessContext{SenderID: nick, ChatID: chatID, IsDirect: !isGroup, IsShared: isGroup, WasMentioned: mentioned}
 	meta := ""
 	if isGroup {
 		ctx.ChannelID = target
