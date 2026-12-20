@@ -2,7 +2,9 @@
 (function () {
   'use strict';
 
-  var KEY = 'neolabs.storage-notice.v2.ack';
+  // The Go telemetry middleware injects this tag only when reporting is enabled.
+  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/telemetry.js"]'));
+  var KEY = analyticsEnabled ? 'neolabs.storage-notice.reporting.v1.ack' : 'neolabs.storage-notice.v2.ack';
 
   function alreadyAcknowledged() {
     try {
@@ -92,7 +94,6 @@
     '--na-n-btn:#e1b052;--na-n-btn-ink:#161d18;--na-n-btn-hover:#eec276;}}'
   ].join('');
 
-  var analyticsEnabled = Boolean(document.querySelector('script[src="/_neolabs/telemetry.js"]'));
   var HTML = [
     '<div class="na-n-row">',
     '<p><strong>Storage and privacy.</strong> This site uses browser storage for sign-in and preferences. ',
