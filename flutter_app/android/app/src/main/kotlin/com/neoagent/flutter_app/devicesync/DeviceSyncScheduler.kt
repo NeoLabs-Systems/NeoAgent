@@ -60,8 +60,13 @@ internal class DeviceSyncScheduler(private val context: Context) {
             stopWatchingAlarms(context)
             return
         }
+        val backendUrl = config.backendUrl.trim()
+        // Command ids are only unique on one server.
+        if (backendUrl != DeviceSyncPrefs.read(context).getString(DeviceSyncPrefs.KEY_BACKEND_URL, null)) {
+            prefs.remove(DeviceSyncPrefs.KEY_EXECUTED)
+        }
         prefs
-            .putString(DeviceSyncPrefs.KEY_BACKEND_URL, config.backendUrl.trim())
+            .putString(DeviceSyncPrefs.KEY_BACKEND_URL, backendUrl)
             .putString(DeviceSyncPrefs.KEY_SESSION_COOKIE, config.sessionCookie.trim())
             .putString(DeviceSyncPrefs.KEY_AGENT_ID, config.agentId)
             .putString(DeviceSyncPrefs.KEY_DEVICE_ID, config.deviceId)

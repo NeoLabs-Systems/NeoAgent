@@ -25,7 +25,7 @@ const (
 	cursorInstant = `julianday(CASE WHEN instr(@beforeCreatedAt, 'T') > 0 THEN @beforeCreatedAt ELSE replace(@beforeCreatedAt, ' ', 'T') || 'Z' END)`
 	beforeCursor  = ` WHERE ` + rowInstant + ` < ` + cursorInstant + `
 		OR (` + rowInstant + ` = ` + cursorInstant + ` AND history_source < @beforeSource)
-		OR (` + rowInstant + ` = ` + cursorInstant + ` AND history_source = @beforeSource AND CAST(id AS TEXT) < @beforeId)`
+		OR (` + rowInstant + ` = ` + cursorInstant + ` AND history_source = @beforeSource AND id < @beforeId)`
 )
 
 // handleChatHistory answers the newest page, or the page before the cursor,
@@ -43,10 +43,15 @@ func (a *API) handleChatHistory(w http.ResponseWriter, r *http.Request, userID i
 	source := strings.TrimSpace(query.Get("beforeSource"))
 	id := strings.TrimSpace(query.Get("beforeId"))
 	if createdAt != "" && source != "" && id != "" {
+		cursorID, err := strconv.ParseInt(id, 10, 64)
+		if err != nil || cursorID <= 0 {
+			httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Invalid message cursor"})
+			return
+		}
 		statement += beforeCursor
-		args = append(args, sql.Named("beforeCreatedAt", createdAt), sql.Named("beforeSource", source), sql.Named("beforeId", id))
+		args = append(args, sql.Named("beforeCreatedAt", createdAt), sql.Named("beforeSource", source), sql.Named("beforeId", cursorID))
 	}
-	statement += ` ORDER BY ` + rowInstant + ` DESC, history_source DESC, CAST(id AS TEXT) DESC LIMIT @limit`
+	statement += ` ORDER BY ` + rowInstant + ` DESC, history_source DESC, id DESC LIMIT @limit`
 
 	var messages []*jsonobj.Object
 	rows, err := a.cfg.DB.R.QueryContext(r.Context(), statement, args...)

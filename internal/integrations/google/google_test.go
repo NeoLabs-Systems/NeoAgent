@@ -196,16 +196,39 @@ func TestOAuthRoundTripConnectsEveryGrantedApp(t *testing.T) {
 	}
 }
 
+func TestSelectedGoogleAppNeedsItsGrantedPermission(t *testing.T) {
+	s, fake := setup(t)
+	existing := connect(t, s, "calendar", "existing@example.test")
+	fake.on("POST /token", 200, `{"access_token":"fixture-grant","refresh_token":"fixture-refresh","scope":"openid https://mail.google.com/ https://www.googleapis.com/auth/calendar"}`)
+	fake.on("GET /userinfo", 200, `{"email":"existing@example.test"}`)
+	ctx := context.Background()
+	start, err := s.Mgr.BeginOAuth(ctx, 1, "google_workspace", integrations.BeginOptions{AppKey: "drive"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out, err := s.Mgr.FinishOAuth(ctx, start.State, "fixture-code"); err == nil || !strings.Contains(err.Error(), "permission for Drive") || out != nil {
+		t.Errorf("Drive should not connect without its grant: result=%v, err=%v", out, err)
+	}
+	agent := s.MainAgent(t, 1)
+	rows, err := s.Svc.ListConnections(ctx, 1, "google_workspace", agent)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) != 1 || rows[0].ID != existing || rows[0].AppKey != "calendar" || s.Svc.Credentials(rows[0]).String("access_token") != "at" {
+		t.Fatal("the refused connection attempt changed other stored connections")
+	}
+}
+
 func TestFinishRefusesGrantsThatWouldExpire(t *testing.T) {
 	s, fake := setup(t)
-	fake.on("POST /token", 200, `{"access_token":"at-1","expires_in":3600,"scope":"openid"}`)
+	fake.on("POST /token", 200, `{"access_token":"at-1","expires_in":3600,"scope":"openid https://mail.google.com/"}`)
 	fake.on("GET /userinfo", 200, `{"email":"zed@example.com"}`)
 	start, _ := s.Mgr.BeginOAuth(context.Background(), 1, "google_workspace", integrations.BeginOptions{AppKey: "gmail"})
 	_, err := s.Mgr.FinishOAuth(context.Background(), start.State, "c")
 	if err == nil || !strings.Contains(err.Error(), "did not return a refresh token") {
 		t.Fatalf("got %v", err)
 	}
-	fake.on("POST /token", 200, `{"access_token":"at-1","refresh_token":"r","scope":"openid"}`)
+	fake.on("POST /token", 200, `{"access_token":"at-1","refresh_token":"r","scope":"openid https://mail.google.com/"}`)
 	fake.on("GET /userinfo", 200, `{}`)
 	start, _ = s.Mgr.BeginOAuth(context.Background(), 1, "google_workspace", integrations.BeginOptions{AppKey: "gmail"})
 	if _, err := s.Mgr.FinishOAuth(context.Background(), start.State, "c"); err == nil || err.Error() != "Google OAuth did not return an account email address." {

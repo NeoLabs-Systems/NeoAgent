@@ -164,6 +164,42 @@ func TestExportHoldsOnlyTheAccountsData(t *testing.T) {
 	}
 }
 
+func TestExportIncludesOnlyTheOwnersRoomTranscriptAndMembers(t *testing.T) {
+	e := newEnv(t, loadVectors(t).Seed)
+	for _, stmt := range []string{
+		`INSERT INTO agents (id,user_id,slug,display_name) VALUES ('agent-a',1,'a','A'),('agent-b',2,'b','B')`,
+		`INSERT INTO rooms (id,user_id,title) VALUES ('room-a',1,'A'),('room-b',2,'B')`,
+		`INSERT INTO room_members (room_id,agent_id,position) VALUES ('room-a','agent-a',0),('room-b','agent-b',0)`,
+		`INSERT INTO room_messages (room_id,content) VALUES ('room-a','first'),('room-b','other account'),('room-a','second')`,
+	} {
+		if _, err := e.data.DB.W.Exec(stmt); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var export struct {
+		Data struct {
+			Members []struct {
+				RoomID  string `json:"room_id"`
+				AgentID string `json:"agent_id"`
+			} `json:"room_members"`
+			Messages []struct {
+				RoomID  string `json:"room_id"`
+				Content string `json:"content"`
+			} `json:"room_messages"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(e.export(t, 1), &export); err != nil {
+		t.Fatal(err)
+	}
+	members, messages := export.Data.Members, export.Data.Messages
+	if len(members) != 1 || members[0].RoomID != "room-a" || members[0].AgentID != "agent-a" {
+		t.Fatalf("room members = %+v", members)
+	}
+	if len(messages) != 2 || messages[0].RoomID != "room-a" || messages[1].RoomID != "room-a" || messages[0].Content != "first" || messages[1].Content != "second" {
+		t.Fatalf("room messages = %+v", messages)
+	}
+}
+
 func TestEraseMatchesNode(t *testing.T) {
 	v := loadVectors(t)
 	e := newEnv(t, v.Seed)

@@ -91,11 +91,12 @@ func (l *Ledger) ExpireDeadLeases(ctx context.Context, olderThan time.Duration) 
 	if olderThan <= 0 {
 		olderThan = DefaultLease
 	}
+	now := l.now()
 	res, err := l.DB.W.ExecContext(ctx, `UPDATE agent_runs
 		SET lease_owner = NULL, lease_expires_at = NULL, updated_at = datetime('now')
 		WHERE lease_owner IS NOT NULL
-		  AND (lease_expires_at IS NULL OR lease_expires_at < datetime('now') OR heartbeat_at < ?)
-		  AND runtime_state NOT IN ('completed', 'cancelled', 'failed')`, ISO(l.now().Add(-olderThan)))
+		  AND (lease_expires_at IS NULL OR julianday(lease_expires_at) <= julianday(?) OR julianday(heartbeat_at) < julianday(?))
+		  AND runtime_state NOT IN ('completed', 'cancelled', 'failed')`, ISO(now), ISO(now.Add(-olderThan)))
 	if err != nil {
 		return 0, err
 	}

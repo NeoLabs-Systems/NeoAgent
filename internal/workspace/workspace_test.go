@@ -272,3 +272,34 @@ func TestQuery(t *testing.T) {
 		}
 	}
 }
+
+// A statement after the first one must not open or write any other file.
+func TestQueryStaysInTheNamedDatabase(t *testing.T) {
+	m := newManager(t)
+	ctx := context.Background()
+	root := must(m.Root("1"))
+	outside := t.TempDir()
+	for path, name := range map[string]string{filepath.Join(root, "t.sqlite"): "mine", filepath.Join(outside, "o.sqlite"): "theirs"} {
+		db, _ := sql.Open("sqlite", path)
+		if _, err := db.Exec(`CREATE TABLE t (name TEXT); INSERT INTO t VALUES ('` + name + `')`); err != nil {
+			t.Fatal(err)
+		}
+		db.Close()
+	}
+	copied := filepath.Join(outside, "copy.sqlite")
+	for _, stmt := range []string{
+		"SELECT 1; ATTACH DATABASE '" + filepath.Join(outside, "o.sqlite") + "' AS o; SELECT name FROM o.t",
+		"SELECT 1; VACUUM INTO '" + copied + "'",
+		"SELECT 1; PRAGMA query_only = 0; VACUUM INTO '" + copied + "'",
+	} {
+		if r, err := m.Query(ctx, "1", Options{"path": "t.sqlite", "sql": stmt}); err == nil {
+			t.Errorf("%q: %s", stmt, j(t, r))
+		}
+	}
+	if _, err := os.Stat(copied); !os.IsNotExist(err) {
+		t.Errorf("a query wrote %s", copied)
+	}
+	if r, err := m.Query(ctx, "1", Options{"path": "t.sqlite", "sql": "SELECT name FROM t;"}); err != nil || j(t, r) != `{"format":"sqlite","columns":["name"],"rows":[{"name":"mine"}]}` {
+		t.Errorf("%v %s", err, j(t, r))
+	}
+}
