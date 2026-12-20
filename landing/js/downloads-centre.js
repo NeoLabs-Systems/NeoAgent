@@ -1,6 +1,5 @@
-/* NeoLabs Download Centre — live GitHub Releases browser
-   Supports Stable / Beta / All versions, OS auto-detection,
-   primary apps & executables, Docker, and collapsible advanced assets. */
+/* Download page: lists the published releases, stable or beta, and puts the
+   file for the visitor's computer first. */
 (() => {
   'use strict';
 
@@ -23,7 +22,10 @@
     regex: new RegExp(r.pattern, r.flags || ''),
   }));
 
-  const API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
+  // A server lists the releases itself. GitHub Pages has no server, so there the browser asks GitHub.
+  const API_URL = location.hostname.endsWith('github.io')
+    ? `https://api.github.com/repos/${REPO}/releases?per_page=100`
+    : '/api/public/releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
 
   const ICONS = {
@@ -31,15 +33,11 @@
     windows: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.55 10.35 4.5v7.1H3V5.55zm0 12.9 7.35 1.05v-7.05H3v6zm8.3 1.18L21 21v-8.55h-9.7v7.18zm0-15.26v7.23H21V3l-9.7 1.37z"/></svg>',
     linux: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M7 9l3 3-3 3"/><path d="M12.5 15h4.5"/><path d="M8 21h8"/></svg>',
     android: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M10 17.5h4"/><path d="M10.5 6.5h3"/></svg>',
-    wearos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><path d="M9.5 6.7 10.2 3h3.6l.7 3.7"/><path d="M14.5 17.3 13.8 21h-3.6l-.7-3.7"/><path d="M12 9.5V12l1.8 1.2"/></svg>',
     cli: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
     docker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="10" width="4" height="3.5" rx="0.6"/><rect x="8" y="10" width="4" height="3.5" rx="0.6"/><rect x="13" y="10" width="4" height="3.5" rx="0.6"/><rect x="8" y="6" width="4" height="3.5" rx="0.6"/><path d="M2 14.5h18.5c.8 0 1.5.5 1.5 1.2 0 2.8-2.7 5.3-8.5 5.3-5.6 0-11.5-2.1-11.5-6.5z"/></svg>',
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
-    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>',
-    external: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-    chevron: '<svg class="dl-adv-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
   };
 
   const els = {
@@ -53,18 +51,14 @@
     recommended: document.getElementById('dl-recommended'),
     appsGroup: document.getElementById('dl-apps-group'),
     appsGrid: document.getElementById('dl-apps-grid'),
-    appsCount: document.getElementById('dl-apps-count'),
     cliGroup: document.getElementById('dl-cli-group'),
-    cliTitle: document.getElementById('dl-cli-title'),
     cliGrid: document.getElementById('dl-cli-grid'),
-    cliCount: document.getElementById('dl-cli-count'),
     dockerWrap: document.getElementById('dl-docker-wrap'),
     advanced: document.getElementById('dl-advanced'),
     advSummaryCount: document.getElementById('dl-adv-count'),
     advBody: document.getElementById('dl-adv-body'),
     historySearch: document.getElementById('dl-history-search'),
     historyList: document.getElementById('dl-version-list'),
-    historyCount: document.getElementById('dl-history-count'),
     showMoreBtn: document.getElementById('dl-show-more'),
     emptyNotice: document.getElementById('dl-empty-notice'),
   };
@@ -99,7 +93,7 @@
     if (!iso) return { full: 'Date unavailable', relative: '', iso: '' };
     const date = new Date(iso);
     if (Number.isNaN(date.getTime())) return { full: 'Date unavailable', relative: '', iso: '' };
-    const full = new Intl.DateTimeFormat(undefined, {
+    const full = new Intl.DateTimeFormat('en-GB', {
       year: 'numeric',
       month: 'short',
       day: 'numeric',
@@ -108,7 +102,7 @@
     const abs = Math.abs(diffSec);
     let relative = '';
     if (typeof Intl.RelativeTimeFormat === 'function') {
-      const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+      const rtf = new Intl.RelativeTimeFormat('en-GB', { numeric: 'auto' });
       if (abs < 3600) relative = rtf.format(Math.round(diffSec / 60), 'minute');
       else if (abs < 86400) relative = rtf.format(Math.round(diffSec / 3600), 'hour');
       else if (abs < 2592000) relative = rtf.format(Math.round(diffSec / 86400), 'day');
@@ -122,7 +116,7 @@
     return Boolean(rel.prerelease) || /-(beta|alpha|rc)\b/i.test(rel.tag_name || '');
   }
 
-  let detectedClient = { os: '', arch: '', distro: '', label: '' };
+  let detectedClient = { os: '', arch: '', distro: '' };
 
   async function detectClientPlatform() {
     const ua = navigator.userAgent || '';
@@ -137,9 +131,9 @@
       } catch { /* ignore denied hints */ }
     }
 
-    if (/android/.test(combined)) {
-      return { os: 'android', arch: 'any', distro: '', label: 'Android' };
-    }
+    if (/android/.test(combined)) return { os: 'android', arch: 'any', distro: '' };
+    // There is no app for iPhones and iPads, which also say "Mac OS X".
+    if (/iphone|ipad/.test(combined)) return { os: '', arch: '', distro: '' };
 
     if (/mac|darwin/.test(combined)) {
       let arch = 'arm64';
@@ -163,7 +157,6 @@
         os: 'macos',
         arch,
         distro: '',
-        label: arch === 'arm64' ? 'macOS · Apple Silicon' : 'macOS · Intel',
       };
     }
 
@@ -173,24 +166,19 @@
         os: 'windows',
         arch: isArm ? 'arm64' : 'x64',
         distro: '',
-        label: isArm ? 'Windows · ARM64' : 'Windows · x64',
       };
     }
 
     if (/linux|x11/.test(combined)) {
       const isArm = /arm/.test(highEntropyArch) || /arm64|aarch64/.test(combined);
-      let distro = '';
-      if (/ubuntu|debian/.test(combined)) distro = 'deb';
-      else if (/arch/.test(combined)) distro = 'arch';
       return {
         os: 'linux',
         arch: isArm ? 'arm64' : 'x64',
-        distro,
-        label: isArm ? 'Linux · ARM64' : 'Linux · x64',
+        distro: /ubuntu|debian/.test(combined) ? 'deb' : /\barch\b/.test(combined) ? 'arch' : '',
       };
     }
 
-    return { os: '', arch: '', distro: '', label: '' };
+    return { os: '', arch: '', distro: '' };
   }
 
   function classifyAsset(asset) {
@@ -247,47 +235,38 @@
     if (!client.os) return null;
     const candidates = items.filter((item) => item.platform === client.os);
     if (!candidates.length) return null;
-    if (client.os === 'linux' && client.distro) {
-      const distroMatch = candidates.find((c) => {
-        const name = (c.asset.name || '').toLowerCase();
-        return client.distro === 'deb' ? name.endsWith('.deb') : name.includes('.pkg.tar.');
-      });
-      if (distroMatch) return distroMatch;
+    if (client.distro) {
+      const distroMatch = candidates.find((c) => (client.distro === 'deb' ? c.asset.name.endsWith('.deb') : c.asset.name.includes('.pkg.tar.')));
+      if (distroMatch && distroMatch.arch === client.arch) return distroMatch;
     }
-    const exact = candidates.find((c) => c.arch === client.arch || c.arch === 'universal');
-    return exact || candidates[0];
+    return candidates.find((c) => c.arch === client.arch || c.arch === 'any') || null;
   }
 
-  function renderCard(item, recommendedAssetName) {
-    const icon = ICONS[item.icon] || ICONS.cli;
-    const size = formatBytes(item.asset.size);
-    const downloads = item.asset.download_count > 0 ? `<span>${item.asset.download_count.toLocaleString()} dl</span>` : '';
-    const isRec = recommendedAssetName && item.asset.name === recommendedAssetName;
+  function renderFile(item, isRec) {
     return `
-      <article class="dl-card${isRec ? ' is-recommended' : ''}">
-        <div class="dl-card-top">
-          <div class="dl-platform-icon">${icon}</div>
-          <div class="dl-card-headings">
-            <div class="dl-card-title-row">
-              <h3 class="dl-card-title">${esc(item.title)}</h3>
-              ${isRec ? '<span class="dl-pill dl-pill-beta">This device</span>' : ''}
-            </div>
-            <p class="dl-card-variant">${esc(item.variant)}</p>
-            <p class="dl-card-file" title="${esc(item.asset.name)}">${esc(item.asset.name)}</p>
-          </div>
+      <article class="dl-row${isRec ? ' is-rec' : ''}">
+        <span class="dl-icon">${ICONS[item.icon] || ICONS.cli}</span>
+        <div class="dl-what">
+          <h3>${esc(item.title)} <span>${esc(item.variant)}</span></h3>
+          <p>${esc(item.asset.name)}</p>
         </div>
-        <div class="dl-card-foot">
-          <div class="dl-card-stats">
-            <span>${esc(size)}</span>
-            ${downloads}
-          </div>
-          <a class="dl-btn" href="${esc(item.asset.browser_download_url)}">
-            ${ICONS.download}
-            Download
-          </a>
-        </div>
+        <span class="dl-size">${esc(formatBytes(item.asset.size))}</span>
+        <a class="dl-get" href="${esc(item.asset.browser_download_url)}" aria-label="Download ${esc(item.asset.name)}">${ICONS.download}<span>Download</span></a>
       </article>
     `;
+  }
+
+  // Copies text and says so on the button for a moment.
+  function wireCopy(id, text, label) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    if (!navigator.clipboard) { btn.remove(); return; }
+    btn.addEventListener('click', () => {
+      navigator.clipboard.writeText(text()).then(() => {
+        btn.innerHTML = `${ICONS.check}<span>Copied</span>`;
+        setTimeout(() => { btn.innerHTML = `${ICONS.copy}<span>${label}</span>`; }, 1800);
+      }).catch(() => {});
+    });
   }
 
   function renderRelease(release) {
@@ -300,13 +279,13 @@
       els.emptyNotice.classList.remove('dl-hidden');
       const hasBeta = filteredReleases('beta').length > 0;
       els.emptyNotice.innerHTML = `
-        <h2>No ${activeChannel === 'stable' ? 'stable' : 'matching'} releases yet</h2>
+        <h2>No ${activeChannel === 'stable' ? 'stable' : 'matching'} version yet</h2>
         <p>${activeChannel === 'stable' && hasBeta
-          ? `${esc(APP_NAME)} is currently publishing builds on the Beta channel.`
-          : 'No published releases with downloadable files were found for this filter.'}</p>
+          ? `${esc(APP_NAME)} is in beta. You can download the beta versions.`
+          : 'There is nothing to download here.'}</p>
         ${activeChannel === 'stable' && hasBeta
-          ? `<button type="button" class="dl-btn" id="dl-switch-beta">Switch to Beta releases</button>`
-          : `<a class="dl-btn" href="${esc(RELEASES_URL)}">Open GitHub Releases</a>`}
+          ? `<button type="button" class="btn btn-p" id="dl-switch-beta">Show beta versions</button>`
+          : `<a class="btn btn-p" href="${esc(RELEASES_URL)}">Open GitHub releases</a>`}
       `;
       const sw = document.getElementById('dl-switch-beta');
       if (sw) sw.addEventListener('click', () => setChannel('beta'));
@@ -322,44 +301,17 @@
     const assets = Array.isArray(release.assets) ? release.assets : [];
 
     els.releaseBar.innerHTML = `
-      <div class="dl-release-meta">
-        <div class="dl-release-title-row">
-          <span class="dl-version-tag">${esc(release.tag_name)}</span>
-          <span class="dl-pill ${beta ? 'dl-pill-beta' : 'dl-pill-stable'}">${beta ? 'Beta' : 'Stable'}</span>
-          ${isLatestInChannel ? `<span class="dl-pill dl-pill-latest">Latest ${beta ? 'beta' : 'stable'}</span>` : ''}
-        </div>
-        <div class="dl-release-date-row">
-          <span class="dl-release-date-item" title="${esc(dateInfo.iso)}">
-            ${ICONS.calendar}
-            Released <strong>${esc(dateInfo.full)}</strong>${dateInfo.relative ? ` (${esc(dateInfo.relative)})` : ''}
-          </span>
-          <span class="dl-dot-sep" aria-hidden="true">·</span>
-          <span>${assets.length} ${assets.length === 1 ? 'file' : 'files'}</span>
-        </div>
+      <div>
+        <h2>${esc(release.tag_name)}</h2>
+        <p>${isLatestInChannel ? `The newest ${beta ? 'beta' : 'stable'} version, released` : `${beta ? 'Beta' : 'Stable'} version, released`}
+          <time datetime="${esc(dateInfo.iso)}">${esc(dateInfo.full)}</time>${dateInfo.relative ? ` (${esc(dateInfo.relative)})` : ''}</p>
       </div>
-      <div class="dl-release-actions">
-        <button type="button" class="dl-action-link" id="dl-copy-link">
-          ${ICONS.copy}
-          <span>Copy link</span>
-        </button>
-        <a class="dl-action-link" href="${esc(release.html_url || `${RELEASES_URL}/tag/${encodeURIComponent(release.tag_name)}`)}" target="_blank" rel="noopener">
-          Release notes
-          ${ICONS.external}
-        </a>
+      <div class="dl-links">
+        <button type="button" class="dl-get" id="dl-copy-link">${ICONS.copy}<span>Copy link</span></button>
+        <a class="dl-get" href="${esc(release.html_url || `${RELEASES_URL}/tag/${encodeURIComponent(release.tag_name)}`)}">Release notes</a>
       </div>
     `;
-
-    const copyLinkBtn = document.getElementById('dl-copy-link');
-    if (copyLinkBtn && navigator.clipboard) {
-      copyLinkBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(window.location.href).then(() => {
-          copyLinkBtn.innerHTML = `${ICONS.check}<span>Copied</span>`;
-          setTimeout(() => {
-            copyLinkBtn.innerHTML = `${ICONS.copy}<span>Copy link</span>`;
-          }, 1800);
-        }).catch(() => {});
-      });
-    }
+    wireCopy('dl-copy-link', () => window.location.href, 'Copy link');
 
     const classified = assets.map(classifyAsset);
     const apps = classified.filter((c) => c.section === 'app').sort((a, b) => a.order - b.order);
@@ -369,107 +321,52 @@
       return a.asset.name.localeCompare(b.asset.name);
     });
 
-    // Recommended banner (auto-detected device)
+    // The file for this device
     const client = detectedClient;
     const rec = findRecommended(apps, client) || findRecommended(clis, client);
-    const recAssetName = rec ? rec.asset.name : '';
+    els.recommended.classList.toggle('dl-hidden', !rec);
     if (rec) {
-      els.recommended.classList.remove('dl-hidden');
       els.recommended.innerHTML = `
-        <div class="dl-rec-info">
-          <div class="dl-rec-icon">${ICONS[rec.icon] || ICONS.download}</div>
-          <div>
-            <div class="dl-rec-kicker">Recommended for your device${client.label ? ` · ${esc(client.label)}` : ''}</div>
-            <h2 class="dl-rec-title">${esc(APP_NAME)} for ${esc(rec.title)} — ${esc(rec.variant)}</h2>
-            <p class="dl-rec-sub">${esc(rec.asset.name)} · ${esc(formatBytes(rec.asset.size))}</p>
-          </div>
+        <span class="dl-icon">${ICONS[rec.icon] || ICONS.cli}</span>
+        <div class="dl-what">
+          <h2>${esc(rec.title)} <span class="dim">${esc(rec.variant)}</span></h2>
+          <p>Looks like the right one for this device. ${esc(formatBytes(rec.asset.size))}, ${esc(release.tag_name)}.</p>
         </div>
-        <a class="dl-rec-cta" href="${esc(rec.asset.browser_download_url)}">
-          ${ICONS.download}
-          Download ${esc(release.tag_name)}
-        </a>
+        <a class="btn btn-p" href="${esc(rec.asset.browser_download_url)}">${ICONS.download} Download</a>
       `;
-    } else {
-      els.recommended.classList.add('dl-hidden');
     }
 
-    // Apps & Installers
-    if (apps.length) {
-      els.appsGroup.classList.remove('dl-hidden');
-      els.appsCount.textContent = `${apps.length} ${apps.length === 1 ? 'package' : 'packages'}`;
-      els.appsGrid.innerHTML = apps.map((item) => renderCard(item, recAssetName)).join('');
-    } else {
-      els.appsGroup.classList.add('dl-hidden');
-    }
+    els.appsGroup.classList.toggle('dl-hidden', !apps.length);
+    els.appsGrid.innerHTML = apps.map((item) => renderFile(item, item === rec)).join('');
 
-    // CLI & Server Executables + Docker
-    if (clis.length || DOCKER_IMAGE) {
-      els.cliGroup.classList.remove('dl-hidden');
-      els.cliTitle.textContent = apps.length ? 'CLI & Server Executables' : 'Executables & Server';
-      els.cliCount.textContent = clis.length
-        ? `${clis.length} ${clis.length === 1 ? 'executable' : 'executables'}`
-        : 'Container image';
-      els.cliGrid.innerHTML = clis.map((item) => renderCard(item, recAssetName)).join('');
-      els.cliGrid.classList.toggle('dl-hidden', clis.length === 0);
-
-      if (DOCKER_IMAGE) {
-        const dockerTag = (release.tag_name || '').replace(/^v/, '');
-        const cmd = `docker pull ${DOCKER_IMAGE}:${dockerTag}`;
-        els.dockerWrap.classList.remove('dl-hidden');
-        els.dockerWrap.innerHTML = `
-          <div class="dl-docker-card">
-            <div class="dl-docker-left">
-              <div class="dl-platform-icon">${ICONS.docker}</div>
-              <div style="min-width:0;flex:1">
-                <h3 class="dl-card-title" style="margin-bottom:6px">Docker Container</h3>
-                <div class="dl-docker-cmd"><code>${esc(cmd)}</code></div>
-              </div>
-            </div>
-            <div class="dl-docker-actions">
-              <button type="button" class="dl-btn dl-btn-subtle" id="dl-copy-docker">
-                ${ICONS.copy}
-                <span>Copy</span>
-              </button>
-              ${DOCKER_PKG_URL ? `<a class="dl-action-link" href="${esc(DOCKER_PKG_URL)}" target="_blank" rel="noopener">GHCR ${ICONS.external}</a>` : ''}
-            </div>
+    // Executables and the Docker image
+    els.cliGroup.classList.toggle('dl-hidden', !clis.length && !DOCKER_IMAGE);
+    els.cliGrid.innerHTML = clis.map((item) => renderFile(item, item === rec)).join('');
+    if (DOCKER_IMAGE) {
+      const cmd = `docker pull ${DOCKER_IMAGE}:${(release.tag_name || '').replace(/^v/, '')}`;
+      els.dockerWrap.classList.remove('dl-hidden');
+      els.dockerWrap.innerHTML = `
+        <article class="dl-row">
+          <span class="dl-icon">${ICONS.docker}</span>
+          <div class="dl-what">
+            <h3>Docker ${DOCKER_PKG_URL ? `<a href="${esc(DOCKER_PKG_URL)}">All images</a>` : ''}</h3>
+            <p>${esc(cmd)}</p>
           </div>
-        `;
-        const copyDocker = document.getElementById('dl-copy-docker');
-        if (copyDocker && navigator.clipboard) {
-          copyDocker.addEventListener('click', () => {
-            navigator.clipboard.writeText(cmd).then(() => {
-              copyDocker.innerHTML = `${ICONS.check}<span>Copied</span>`;
-              setTimeout(() => {
-                copyDocker.innerHTML = `${ICONS.copy}<span>Copy</span>`;
-              }, 1800);
-            }).catch(() => {});
-          });
-        }
-      } else {
-        els.dockerWrap.classList.add('dl-hidden');
-      }
-    } else {
-      els.cliGroup.classList.add('dl-hidden');
+          <button type="button" class="dl-get" id="dl-copy-docker">${ICONS.copy}<span>Copy</span></button>
+        </article>
+      `;
+      wireCopy('dl-copy-docker', () => cmd, 'Copy');
     }
 
-    // Advanced & Other Files
-    if (advanced.length) {
-      els.advanced.classList.remove('dl-hidden');
-      els.advSummaryCount.textContent = `${advanced.length} ${advanced.length === 1 ? 'file' : 'files'}`;
-      els.advBody.innerHTML = advanced.map((item) => `
-        <div class="dl-adv-row">
-          <span class="dl-adv-cat">${esc(item.category)}</span>
-          <span class="dl-adv-name" title="${esc(item.asset.name)}">${esc(item.asset.name)}</span>
-          <span class="dl-adv-size">${esc(formatBytes(item.asset.size))}</span>
-          <a class="dl-btn dl-btn-subtle" href="${esc(item.asset.browser_download_url)}">
-            ${ICONS.download}
-            Download
-          </a>
-        </div>
-      `).join('');
-    } else {
-      els.advanced.classList.add('dl-hidden');
-    }
+    els.advanced.classList.toggle('dl-hidden', !advanced.length);
+    els.advSummaryCount.textContent = String(advanced.length);
+    els.advBody.innerHTML = advanced.map((item) => `
+      <div class="dl-row">
+        <div class="dl-what"><h3><span>${esc(item.category)}</span></h3><p>${esc(item.asset.name)}</p></div>
+        <span class="dl-size">${esc(formatBytes(item.asset.size))}</span>
+        <a class="dl-get" href="${esc(item.asset.browser_download_url)}" aria-label="Download ${esc(item.asset.name)}">${ICONS.download}<span>Download</span></a>
+      </div>
+    `).join('');
   }
 
   function renderVersionSelect() {
@@ -477,7 +374,7 @@
     els.versionSelect.innerHTML = list.length
       ? list.map((r) => {
           const d = formatDate(r.published_at || r.created_at);
-          return `<option value="${esc(r.tag_name)}" ${r.tag_name === selectedTag ? 'selected' : ''}>${esc(r.tag_name)} · ${esc(d.full)}</option>`;
+          return `<option value="${esc(r.tag_name)}" ${r.tag_name === selectedTag ? 'selected' : ''}>${esc(r.tag_name)}, ${esc(d.full)}</option>`;
         }).join('')
       : '<option value="">No releases</option>';
     els.versionSelect.disabled = list.length === 0;
@@ -493,11 +390,10 @@
     const latestStable = filteredReleases('stable')[0]?.tag_name;
     const latestBeta = filteredReleases('beta')[0]?.tag_name;
 
-    els.historyCount.textContent = `${list.length} ${list.length === 1 ? 'release' : 'releases'}`;
     const visible = list.slice(0, historyLimit);
 
     if (!visible.length) {
-      els.historyList.innerHTML = '<div style="padding:24px;text-align:center;color:var(--ink-3);font-size:14px">No releases match your filter.</div>';
+      els.historyList.innerHTML = '<p class="dl-none">No version matches.</p>';
       els.showMoreBtn.classList.add('dl-hidden');
       return;
     }
@@ -506,19 +402,12 @@
       const beta = isBetaRelease(r);
       const isLatest = (!beta && r.tag_name === latestStable) || (beta && r.tag_name === latestBeta);
       const d = formatDate(r.published_at || r.created_at);
-      const count = Array.isArray(r.assets) ? r.assets.length : 0;
       const active = r.tag_name === selectedTag;
       return `
-        <button type="button" class="dl-version-row ${active ? 'is-active' : ''}" data-select-tag="${esc(r.tag_name)}">
-          <span class="dl-version-row-left">
-            <span class="dl-version-row-tag">${esc(r.tag_name)}</span>
-            <span class="dl-pill ${beta ? 'dl-pill-beta' : 'dl-pill-stable'}">${beta ? 'Beta' : 'Stable'}</span>
-            ${isLatest ? '<span class="dl-pill dl-pill-latest">Latest</span>' : ''}
-          </span>
-          <span class="dl-version-row-right">
-            <span class="dl-version-row-assets">${count} files</span>
-            <span class="dl-version-row-date" title="${esc(d.iso)}">${esc(d.full)}</span>
-          </span>
+        <button type="button" class="dl-version${active ? ' is-active' : ''}" data-select-tag="${esc(r.tag_name)}">
+          <b>${esc(r.tag_name)}</b>
+          <span>${isLatest ? 'Newest ' : ''}${beta ? 'Beta' : 'Stable'}</span>
+          <time datetime="${esc(d.iso)}">${esc(d.full)}</time>
         </button>
       `;
     }).join('');
@@ -531,7 +420,7 @@
 
     if (list.length > historyLimit) {
       els.showMoreBtn.classList.remove('dl-hidden');
-      els.showMoreBtn.textContent = `Show more (${list.length - historyLimit} remaining)`;
+      els.showMoreBtn.textContent = `Show more (${list.length - historyLimit})`;
     } else {
       els.showMoreBtn.classList.add('dl-hidden');
     }
@@ -596,9 +485,9 @@
     renderHistory();
   });
 
-  // Boot: auto-detect device and fetch releases from GitHub API in parallel
+  // Boot: auto-detect device and load the releases in parallel
   Promise.all([
-    detectClientPlatform().catch(() => ({ os: '', arch: '', distro: '', label: '' })),
+    detectClientPlatform().catch(() => ({ os: '', arch: '', distro: '' })),
     fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } }).then((res) => {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       return res.json();

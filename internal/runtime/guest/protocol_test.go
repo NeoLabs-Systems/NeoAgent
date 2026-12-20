@@ -65,8 +65,8 @@ func TestExecRunsCommands(t *testing.T) {
 	if r["stdout"] != "typed" {
 		t.Fatalf("%v", r)
 	}
-	r = h.json(h.do("POST", "/exec", map[string]any{"command": `echo "$GOOD $bad"`, "env": map[string]any{"GOOD": "1", "bad": "2", "N": 5}}, nil))
-	if r["stdout"] != "1" {
+	r = h.json(h.do("POST", "/exec", map[string]any{"command": `echo "$GOOD $lower $N"`, "env": map[string]any{"GOOD": "1", "lower": "2", "N": 5}}, nil))
+	if r["stdout"] != "1 2" {
 		t.Fatalf("env filter: %v", r)
 	}
 	r = h.json(h.do("POST", "/exec", map[string]any{"command": "sleep 30", "timeout": "300"}, nil))

@@ -12,7 +12,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	_ "modernc.org/sqlite" // registers the "sqlite" driver
+	"modernc.org/sqlite" // also registers the "sqlite" driver
+	sqlite3 "modernc.org/sqlite/lib"
 )
 
 // ParseDelimited reads CSV or TSV text into one object per row, keyed by the
@@ -332,7 +333,16 @@ func (m *Manager) querySQLite(ctx context.Context, userKey, rel string, o Option
 		return nil, err
 	}
 	defer db.Close()
-	db.SetMaxOpenConns(1)
+	conn, err := db.Conn(ctx)
+	if err != nil {
+		return nil, err
+	}
+	defer conn.Close()
+	// The first word says nothing about a second statement, so the connection
+	// itself may not attach (or VACUUM INTO) any other file.
+	if _, err := sqlite.Limit(conn, sqlite3.SQLITE_LIMIT_ATTACHED, 0); err != nil {
+		return nil, err
+	}
 
 	var args []any
 	switch p := o["parameters"].(type) {
@@ -345,7 +355,7 @@ func (m *Manager) querySQLite(ctx context.Context, userKey, rel string, o Option
 			args = append(args, jsonParam(v))
 		}
 	}
-	rows, err := db.QueryContext(ctx, statement, args...)
+	rows, err := conn.QueryContext(ctx, statement, args...)
 	if err != nil {
 		return nil, err
 	}

@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"log/slog"
+	"slices"
 	"sync"
 	"time"
 
@@ -67,6 +68,9 @@ type ExtractRequest struct {
 	Owner      Owner
 	Metadata   *jsx.Obj
 	OnProgress func(done, total int)
+	// OnUnread is told about each document that could not be read while others
+	// could; it may be told more than once.
+	OnUnread func(Document)
 }
 
 // ExtractFunc reads documents and saves the durable facts it finds as memories
@@ -265,17 +269,6 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		return IngestResult{}, err
 	}
 
-	for _, doc := range normalized {
-		if err := ctx.Err(); err != nil {
-			return fail(errors.New("Memory ingestion aborted."))
-		}
-		id, err := s.mm.UpsertIngestionDocument(ctx, userID, agentID, doc)
-		if err != nil {
-			return fail(err)
-		}
-		documentIDs = append(documentIDs, id)
-	}
-
 	memoryIDs := []string{}
 	s.mu.Lock()
 	extract := s.extract
@@ -285,8 +278,10 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		if o.Owner != nil {
 			owner = *o.Owner
 		}
+		unread := map[string]bool{}
 		ids, err := extract(ctx, userID, agentID, ExtractRequest{
 			Documents: normalized, Owner: owner, Metadata: jsx.O("ingestionJobId", jobID), OnProgress: o.OnProgress,
+			OnUnread: func(doc Document) { unread[doc.ExternalObjectID] = true },
 		})
 		if err != nil {
 			return fail(err)
@@ -294,6 +289,22 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		if ids != nil {
 			memoryIDs = ids
 		}
+		if connectionID > 0 {
+			normalized = slices.DeleteFunc(normalized, func(doc Document) bool { return unread[doc.ExternalObjectID] })
+		}
+	}
+
+	// Stored last: a sweep skips the documents in memory, so one whose facts
+	// could not be learned must not be among them.
+	for _, doc := range normalized {
+		if err := ctx.Err(); err != nil {
+			return fail(errors.New("Memory ingestion aborted."))
+		}
+		id, err := s.mm.UpsertIngestionDocument(ctx, userID, agentID, doc)
+		if err != nil {
+			return fail(err)
+		}
+		documentIDs = append(documentIDs, id)
 	}
 
 	if err := ctx.Err(); err != nil {

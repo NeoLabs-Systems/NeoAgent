@@ -7,3 +7,7 @@
 # Windows batch files need CRLF to run.
 *.bat text eol=crlf
 *.cmd text eol=crlf
+
+# These are build outputs. Content-addressed names and compressed variants
+# must describe the exact bytes emitted by Flutter on every checkout.
+public/** -text

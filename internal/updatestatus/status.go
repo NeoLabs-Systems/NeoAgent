@@ -43,10 +43,8 @@ func normalize(st map[string]any) map[string]any {
 		return st
 	}
 	st["state"], st["progress"], st["phase"] = "failed", 100, "failed"
-	st["message"] = "The update stopped unexpectedly. Nothing was lost; you can try again."
-	if st["completedAt"] == nil {
-		st["completedAt"] = now()
-	}
+	// No runner was alive to record the completion time or confirm rollback.
+	st["message"] = "The updater stopped unexpectedly. Check the update log and backup before retrying."
 	st["runnerPid"] = nil
 	return st
 }
@@ -111,3 +109,21 @@ func AppendLog(path, message string) error {
 }
 
 func now() string { return time.Now().UTC().Format("2006-01-02T15:04:05.000Z") }
+
+// FailedRecently reports a failure observed within the last day. A runner that
+// died has no completion time: use its last *recorded* activity, never the
+// time the admin happened to open the status page.
+func FailedRecently(st map[string]any, at time.Time) bool {
+	if st["state"] != "failed" {
+		return false
+	}
+	for _, key := range []string{"completedAt", "updatedAt", "startedAt"} {
+		value, _ := st[key].(string)
+		t, err := time.Parse(time.RFC3339Nano, value)
+		if err == nil {
+			age := at.Sub(t)
+			return age >= 0 && age < 24*time.Hour
+		}
+	}
+	return false
+}
