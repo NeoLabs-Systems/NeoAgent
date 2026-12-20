@@ -1272,10 +1272,10 @@ class _HomeViewState extends State<HomeView> {
   AppSection? _lastSelectedSection;
   final GlobalKey _devicesPanelKey = GlobalKey();
 
-  /// What the phone triggers were last set to, so a settings change starts or
-  /// stops each one exactly once.
-  bool? _locationTriggersRunning;
-  bool? _notificationTriggersRunning;
+  final _locationBinding = PhoneTriggerBinding();
+  final _notificationBinding = PhoneTriggerBinding();
+  final _locationService = LocationService();
+  final _notificationInterceptor = NotificationInterceptor();
   bool _phoneSyncOffered = false;
 
   @override
@@ -1298,6 +1298,7 @@ class _HomeViewState extends State<HomeView> {
       oldWidget.controller.phoneSync.removeListener(_maybeOfferPhoneSync);
       widget.controller.addListener(_handleControllerChanged);
       widget.controller.phoneSync.addListener(_maybeOfferPhoneSync);
+      _syncPhoneTriggers();
       _lastSelectedSection = widget.controller.selectedSection;
       _expandedSidebarGroup = _sidebarGroupForSection(
         widget.controller.selectedSection,
@@ -1313,52 +1314,58 @@ class _HomeViewState extends State<HomeView> {
     return visibleSection.group;
   }
 
-  /// Starts or stops the phone's location and notification triggers to match
-  /// Settings › General.
+  /// Keep each opt-in independent, even when the account or server changes.
   void _syncPhoneTriggers() {
     if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return;
     final controller = widget.controller;
     final backendUrl = controller.backendUrl;
-    final sessionCookie = controller.sessionCookie?.trim() ?? '';
-    if (backendUrl.trim().isEmpty || sessionCookie.isEmpty) return;
+    final cookie = controller.sessionCookie?.trim() ?? '';
+    final cycle = controller._authCycle;
+    final session =
+        controller.isAuthenticated &&
+            backendUrl.trim().isNotEmpty &&
+            cookie.isNotEmpty
+        ? (controller, cycle, backendUrl, cookie)
+        : null;
+    bool ownsSession() =>
+        mounted &&
+        identical(widget.controller, controller) &&
+        controller._isCurrentAuthCycle(cycle) &&
+        controller.backendUrl == backendUrl &&
+        controller.sessionCookie?.trim() == cookie;
 
-    final location = controller.locationTriggersEnabled;
-    if (location != _locationTriggersRunning) {
-      _locationTriggersRunning = location;
-      final locationService = LocationService();
-      if (location) {
-        locationService
-            .initialize(context)
-            .then((_) {
-              if (mounted && controller.locationTriggersEnabled) {
-                locationService.startGeofenceTracking(
-                  controller.backendClient,
-                  backendUrl,
-                );
-              }
-            })
-            .catchError((error) {
-              if (mounted) {
-                debugPrint(
-                  appStrings.locationserviceInitializationFailedArg1(error),
-                );
-              }
-            });
-      } else {
-        locationService.stopGeofenceTracking();
-      }
-    }
-
-    final notifications =
-        Platform.isAndroid && controller.notificationTriggersEnabled;
-    if (notifications != _notificationTriggersRunning) {
-      _notificationTriggersRunning = notifications;
-      if (notifications) {
-        NotificationInterceptor().initialize(backendUrl, sessionCookie);
-      } else {
-        NotificationInterceptor().stop();
-      }
-    }
+    _locationBinding.sync(
+      controller.locationTriggersEnabled ? session : null,
+      start: (current) {
+        bool active() =>
+            current() && ownsSession() && controller.locationTriggersEnabled;
+        unawaited(
+          _locationService.start(
+            context,
+            controller.backendClient,
+            backendUrl,
+            active: active,
+          ),
+        );
+      },
+      stop: _locationService.stop,
+    );
+    _notificationBinding.sync(
+      Platform.isAndroid && controller.notificationTriggersEnabled
+          ? session
+          : null,
+      start: (current) => unawaited(
+        _notificationInterceptor.start(
+          backendUrl,
+          cookie,
+          active: () =>
+              current() &&
+              ownsSession() &&
+              controller.notificationTriggersEnabled,
+        ),
+      ),
+      stop: _notificationInterceptor.stop,
+    );
   }
 
   void _handleControllerChanged() {
@@ -1404,6 +1411,8 @@ class _HomeViewState extends State<HomeView> {
 
   @override
   void dispose() {
+    _notificationBinding.clear();
+    _locationBinding.clear();
     widget.controller.removeListener(_handleControllerChanged);
     widget.controller.phoneSync.removeListener(_maybeOfferPhoneSync);
     super.dispose();

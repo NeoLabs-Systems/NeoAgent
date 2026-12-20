@@ -7,6 +7,7 @@ import (
 	"mime"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -119,8 +120,14 @@ func (p *Platform) session(ctx context.Context) error {
 	p.setStatus(messaging.StatusConnected)
 	idle := c.Caps().Has(imap.CapIdle)
 	for {
-		if cur, err = p.readNew(ctx, c, cur); err != nil {
+		var backlog bool
+		if cur, backlog, err = p.readNew(ctx, c, cur); err != nil {
 			return err
+		}
+		if backlog {
+			// Resume from the newly saved cursor without waiting for fresh
+			// mail: there are already more messages in the inbox.
+			continue
 		}
 		if !idle {
 			select {
@@ -151,26 +158,32 @@ func (p *Platform) session(ctx context.Context) error {
 	}
 }
 
-// readNew answers the mail after cur and returns where it got to.
-func (p *Platform) readNew(ctx context.Context, c *imapclient.Client, cur cursor) (cursor, error) {
+// readNew answers one batch after the cursor, oldest first. The boolean
+// reports that more messages already wait in the inbox.
+func (p *Platform) readNew(ctx context.Context, c *imapclient.Client, cur cursor) (cursor, bool, error) {
 	var set imap.UIDSet
 	set.AddRange(imap.UID(cur.Last+1), 0)
 	found, err := c.UIDSearch(&imap.SearchCriteria{UID: []imap.UIDSet{set}}, nil).Wait()
 	if err != nil {
-		return cur, err
+		return cur, false, err
 	}
 	uids := found.AllUIDs()
+	slices.Sort(uids)
 	// "n:*" always matches the last message, even one already read.
 	for len(uids) > 0 && uint32(uids[0]) <= cur.Last {
 		uids = uids[1:]
 	}
-	if len(uids) > maxBatch {
-		uids = uids[len(uids)-maxBatch:]
+	backlog := len(uids) > maxBatch
+	if backlog {
+		uids = uids[:maxBatch]
 	}
 	for _, uid := range uids {
+		if err := ctx.Err(); err != nil {
+			return cur, false, err
+		}
 		msgs, err := c.Fetch(imap.UIDSetNum(uid), &imap.FetchOptions{UID: true, BodySection: []*imap.FetchItemBodySection{{Peek: true}}}).Collect()
 		if err != nil {
-			return cur, err
+			return cur, false, err
 		}
 		if len(msgs) == 1 && len(msgs[0].BodySection) > 0 {
 			if p.deliver(ctx, msgs[0].BodySection[0].Bytes) {
@@ -181,7 +194,7 @@ func (p *Platform) readNew(ctx context.Context, c *imapclient.Client, cur cursor
 		cur.Last = uint32(uid)
 		p.saveCursor(cur)
 	}
-	return cur, nil
+	return cur, backlog, nil
 }
 
 // deliver hands a message to the agent if its sender may write to it, and

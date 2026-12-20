@@ -120,3 +120,26 @@ func TestCandidatePrecedence(t *testing.T) {
 		}
 	}
 }
+
+func TestResolvePreservesChosenActiveDefault(t *testing.T) {
+	ctx := context.Background()
+	r := newResolver(t)
+	main, err := r.Resolve(ctx, 1, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := r.DB.W.Exec(`UPDATE agents SET is_default = 0 WHERE user_id = 1;
+		INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('helper', 1, 'scout', 'Scout', 1)`); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ candidate, want string }{{"", "helper"}, {"main", main}, {"unknown", "helper"}, {"", "helper"}} {
+		got, err := r.Resolve(ctx, 1, tc.candidate)
+		if err != nil || got != tc.want {
+			t.Fatalf("Resolve(%q) = %q, %v; want %q", tc.candidate, got, err, tc.want)
+		}
+	}
+	other, err := r.Resolve(ctx, 2, "")
+	if err != nil || other == main || other == "helper" {
+		t.Fatalf("unrelated account default: %q, %v", other, err)
+	}
+}
