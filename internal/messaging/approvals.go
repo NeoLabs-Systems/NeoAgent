@@ -37,6 +37,9 @@ func (m *Manager) SendPlain(ctx context.Context, userID int64, agentID, platform
 	if mc == nil || mc.platform == nil {
 		return errors.New(platform + " is not connected")
 	}
-	_, err := mc.platform.SendMessage(ctx, chatID, text, SendOptions{})
-	return err
+	res, err := mc.platform.SendMessage(ctx, chatID, text, SendOptions{})
+	if err != nil {
+		return err
+	}
+	return res.rejection()
 }

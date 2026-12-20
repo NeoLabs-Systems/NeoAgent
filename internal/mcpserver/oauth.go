@@ -77,37 +77,84 @@ func (m *Manager) oauthHandler(serverID int64, cfg map[string]any, flow *oauthFl
 			ClientName:   "NeoAgent",
 		}}
 	}
+	hc.NewTokenSource = func(ctx context.Context, conf *oauth2.Config, tok *oauth2.Token) (oauth2.TokenSource, error) {
+		return &savedTokens{m: m, serverID: serverID, conf: conf, src: conf.TokenSource(ctx, tok)}, nil
+	}
 	if tokens, _ := authCfg["tokens"].(map[string]any); tokens != nil {
-		if access, _ := tokens["access_token"].(string); access != "" {
-			refresh, _ := tokens["refresh_token"].(string)
-			kind, _ := tokens["token_type"].(string)
-			hc.InitialTokenSource = oauth2.StaticTokenSource(&oauth2.Token{AccessToken: access, RefreshToken: refresh, TokenType: kind})
-		}
+		hc.InitialTokenSource = m.storedTokens(serverID, tokens)
 	}
 	return auth.NewAuthorizationCodeHandler(hc)
 }
 
-// persistTokens keeps the tokens the handler obtained so a restart does not ask
-// the user to sign in again.
-func (m *Manager) persistTokens(ctx context.Context, serverID int64, h *auth.AuthorizationCodeHandler) {
-	src, err := h.TokenSource(ctx)
-	if err != nil || src == nil {
-		return
+// savedTokens stores every token its source hands out, with what a refresh
+// needs, so a restart does not ask the user to sign in again. Refresh tokens
+// often work only once, so the latest one has to be kept.
+type savedTokens struct {
+	m        *Manager
+	serverID int64
+	conf     *oauth2.Config
+
+	mu     sync.Mutex
+	src    oauth2.TokenSource
+	stored *oauth2.Token
+}
+
+func (s *savedTokens) Token() (*oauth2.Token, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	tok, err := s.src.Token()
+	if err != nil {
+		// A server that forgot this client needs a new sign-in: send the old
+		// token, whose refusal starts one.
+		var refused *oauth2.RetrieveError
+		if s.stored != nil && errors.As(err, &refused) && refused.ErrorCode == "invalid_client" {
+			return s.stored, nil
+		}
+		return nil, err
 	}
-	tok, err := src.Token()
-	if err != nil || tok.AccessToken == "" {
-		return
+	if s.stored == nil || s.stored.AccessToken != tok.AccessToken {
+		if err := s.m.store.SaveTokens(context.Background(), s.serverID, tokenRecord(s.conf, tok)); err != nil {
+			s.m.log.Error("saving MCP OAuth tokens failed", "server", s.serverID, "error", err)
+		} else {
+			s.stored = tok
+		}
 	}
-	out := map[string]any{"access_token": tok.AccessToken, "token_type": tok.Type()}
+	return tok, nil
+}
+
+func tokenRecord(conf *oauth2.Config, tok *oauth2.Token) map[string]any {
+	out := map[string]any{"access_token": tok.AccessToken, "token_type": tok.Type(), "token_endpoint": conf.Endpoint.TokenURL,
+		"client_id": conf.ClientID, "auth_style": int(conf.Endpoint.AuthStyle)}
+	if conf.ClientSecret != "" {
+		out["client_secret"] = conf.ClientSecret
+	}
 	if tok.RefreshToken != "" {
 		out["refresh_token"] = tok.RefreshToken
 	}
 	if !tok.Expiry.IsZero() {
 		out["expires_in"] = int64(time.Until(tok.Expiry).Seconds())
+		out["expires_at"] = tok.Expiry.UTC().Format(time.RFC3339)
 	}
-	if err := m.store.SaveTokens(ctx, serverID, out); err != nil {
-		m.log.Error("saving MCP OAuth tokens failed", "server", serverID, "error", err)
+	return out
+}
+
+// storedTokens is the token source of a server that was signed in before, or
+// nil. Tokens stored without their endpoint work until they expire.
+func (m *Manager) storedTokens(serverID int64, tokens map[string]any) oauth2.TokenSource {
+	text := func(key string) string { s, _ := tokens[key].(string); return s }
+	tok := &oauth2.Token{AccessToken: text("access_token"), RefreshToken: text("refresh_token"), TokenType: text("token_type")}
+	if tok.AccessToken == "" {
+		return nil
 	}
+	if text("token_endpoint") == "" {
+		return oauth2.StaticTokenSource(tok)
+	}
+	tok.Expiry, _ = time.Parse(time.RFC3339, text("expires_at"))
+	style, _ := tokens["auth_style"].(float64)
+	conf := &oauth2.Config{ClientID: text("client_id"), ClientSecret: text("client_secret"),
+		Endpoint: oauth2.Endpoint{TokenURL: text("token_endpoint"), AuthStyle: oauth2.AuthStyle(int(style))}}
+	ctx := context.WithValue(context.Background(), oauth2.HTTPClient, m.httpClient)
+	return &savedTokens{m: m, serverID: serverID, conf: conf, src: conf.TokenSource(ctx, tok), stored: tok}
 }
 
 // FinishOAuth hands the authorization code of a callback to the waiting

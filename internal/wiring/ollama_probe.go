@@ -72,8 +72,11 @@ func fetchOllamaTags(ctx context.Context, baseURL string) ollamaProbe {
 	var data struct {
 		Models []any `json:"models"`
 	}
-	raw, _ := io.ReadAll(io.LimitReader(resp.Body, 2<<20))
-	_ = json.Unmarshal(raw, &data)
+	const maxTagsBytes = 2 << 20
+	raw, err := io.ReadAll(io.LimitReader(resp.Body, maxTagsBytes+1))
+	if err != nil || len(raw) > maxTagsBytes || json.Unmarshal(raw, &data) != nil || data.Models == nil {
+		return ollamaProbe{reason: "Ollama did not return a valid model list."}
+	}
 	if n := len(data.Models); n > 0 {
 		return ollamaProbe{healthy: true, reason: fmt.Sprintf("Connected to Ollama with %d local model(s).", n)}
 	}

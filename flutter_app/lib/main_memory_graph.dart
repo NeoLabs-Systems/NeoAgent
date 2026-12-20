@@ -55,9 +55,6 @@ class _EntityGraphModelCache {
       brightness: _appBrightness,
     );
   }
-
-  List<({MemoryEntity entity, int weight})> neighborsOf(String id) =>
-      model?.neighborsOf(id) ?? const <({MemoryEntity entity, int weight})>[];
 }
 
 class _EntityGraphSection extends StatefulWidget {
@@ -238,7 +235,7 @@ class _EntityGraphSectionState extends State<_EntityGraphSection> {
           const SizedBox(height: 14),
           _EntityInspector(
             entity: selected,
-            neighbors: _models.neighborsOf(selected.id),
+            neighbors: _graphNeighbors(graph, selected.id),
             onSelect: _selectById,
           ),
         ],
@@ -329,27 +326,37 @@ class _EntityGraphFullscreenPageState
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-          child: Column(
-            children: <Widget>[
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) => _EntityGraphCanvas(
-                    model: _models.resolve(widget.graph, constraints.biggest),
-                    selectedId: selected?.id,
-                    query: '',
-                    onSelect: _selectById,
+          child: LayoutBuilder(
+            builder: (context, constraints) => Column(
+              children: <Widget>[
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => _EntityGraphCanvas(
+                      model: _models.resolve(widget.graph, constraints.biggest),
+                      selectedId: selected?.id,
+                      query: '',
+                      onSelect: _selectById,
+                    ),
                   ),
                 ),
-              ),
-              if (selected != null) ...<Widget>[
-                const SizedBox(height: 12),
-                _EntityInspector(
-                  entity: selected,
-                  neighbors: _models.neighborsOf(selected.id),
-                  onSelect: _selectById,
-                ),
+                if (selected != null) ...<Widget>[
+                  const SizedBox(height: 12),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: constraints.maxHeight * 0.4,
+                    ),
+                    child: SingleChildScrollView(
+                      primary: false,
+                      child: _EntityInspector(
+                        entity: selected,
+                        neighbors: _graphNeighbors(widget.graph, selected.id),
+                        onSelect: _selectById,
+                      ),
+                    ),
+                  ),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

@@ -13,13 +13,9 @@ on:
         default: ''
         type: string
     secrets:
-      ANDROID_KEYSTORE_BASE64:
+      ANDROID_RELEASE_KEYSTORE_BASE64:
         required: false
-      ANDROID_KEYSTORE_PASSWORD:
-        required: false
-      ANDROID_KEY_ALIAS:
-        required: false
-      ANDROID_KEY_PASSWORD:
+      ANDROID_RELEASE_KEYSTORE_PASSWORD:
         required: false
       WINDOWS_SIGNING_CERTIFICATE_BASE64:
         required: false
@@ -813,28 +809,6 @@ jobs:
         with:
           cache-read-only: ${{ github.event_name == 'pull_request' }}
 
-      - name: Prepare Android signing override
-        shell: bash
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          set -euo pipefail
-          if [ -z "${ANDROID_KEYSTORE_BASE64}" ] || [ -z "${ANDROID_KEYSTORE_PASSWORD}" ] || [ -z "${ANDROID_KEY_ALIAS}" ] || [ -z "${ANDROID_KEY_PASSWORD}" ]; then
-            echo "Using bundled CI keystore from the repository."
-            exit 0
-          fi
-          KEYSTORE_PATH="$RUNNER_TEMP/neoagent-release.jks"
-          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > "$KEYSTORE_PATH"
-          {
-            echo "ANDROID_KEYSTORE_PATH=$KEYSTORE_PATH"
-            echo "ANDROID_KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD"
-            echo "ANDROID_KEY_ALIAS=$ANDROID_KEY_ALIAS"
-            echo "ANDROID_KEY_PASSWORD=$ANDROID_KEY_PASSWORD"
-          } >> "$GITHUB_ENV"
-
       - name: Set up Flutter
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
         with:
@@ -877,6 +851,20 @@ jobs:
             flutter build apk --release -t lib/main_launcher_entry.dart \
             --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-launcher.apk
+
+      - name: Sign Android APKs for release
+        if: inputs.release_tag != ''
+        uses: ./.github/actions/sign-android-release
+        with:
+          apks: |
+            dist/android-build/app-release-standard.apk
+            dist/android-build/app-release-lite.apk
+            dist/android-build/app-release-launcher.apk
+          keystore_base64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          keystore_password: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          certificate_sha256: 6e37117341d59dcccd31a6431d49b1e888f15a7d80e5a0a654d8d3a9a6dd97cb
+          legacy_keystore: flutter_app/android/ci-release.keystore
+          legacy_password: neoagent-ci
 
       - name: Verify Android APK signing
         shell: bash
