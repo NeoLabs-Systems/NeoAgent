@@ -48,6 +48,7 @@ func isCloudRuntimeUnavailable(err error) bool {
 	}
 	msg := err.Error()
 	return strings.Contains(msg, "cloud computer runtime could not be downloaded") ||
+		strings.Contains(msg, "cloud computer runtime is unavailable") ||
 		strings.Contains(msg, "Computer runtime is unavailable")
 }
 

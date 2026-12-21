@@ -234,9 +234,9 @@ func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, ag
 	return rows, counts, avail
 }
 
-// listModelsWithStatus is listModels plus the display names of configured
-// providers whose model endpoints could not be reached.
-func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int, []string) {
+// listModelsWithStatus is listModels plus configured providers whose model
+// endpoints failed, classified by cause.
+func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int, []aimodels.ProviderFailure) {
 	var providers []map[string]any
 	if !c.serverOnly {
 		providers, _ = c.providerCatalog(ctx, userID, agentID)
@@ -244,7 +244,7 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 	// The reference loads first: a provider's own listing, recorded during
 	// discovery, is more specific than the public catalog and must win.
 	_ = modelReference.EnsureFresh(ctx, publicModelHTTP)
-	rows, unreachable := c.discover(ctx, userID, agentID, false)
+	rows, failures := c.discover(ctx, userID, agentID, false)
 	if rows == nil {
 		rows = []map[string]any{}
 	}
@@ -262,7 +262,7 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 					})
 				}
 			} else if ctx.Err() == nil {
-				unreachable = append(unreachable, "NeoRouter")
+				failures = append(failures, aimodels.ProviderFailure{Provider: "NeoRouter", Kind: aimodels.ClassifyProviderError(err)})
 			}
 		}
 	}
@@ -276,7 +276,7 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 			avail[id]++
 		}
 	}
-	return rows, counts, avail, unreachable
+	return rows, counts, avail, failures
 }
 
 // decisionModels is the SystemOne model catalog.

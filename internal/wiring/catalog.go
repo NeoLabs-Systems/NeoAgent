@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/admin"
+	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
@@ -123,9 +124,9 @@ func (c *catalogCache) put(key string, models []llm.CatalogModel, ttl time.Durat
 }
 
 // discover runs the independent provider catalogs concurrently, preserving the
-// provider order returned by the settings store. It also reports the display
-// names of configured providers whose catalog endpoints could not be reached.
-func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) ([]map[string]any, []string) {
+// provider order returned by the settings store. It also reports configured
+// providers whose catalog endpoints failed, classified by cause.
+func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) ([]map[string]any, []aimodels.ProviderFailure) {
 	var statuses []settings.ProviderStatus
 	if c.serverOnly {
 		for _, d := range llm.ProviderDefinitions {
@@ -139,7 +140,7 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 		}
 	}
 	results := make([][]map[string]any, len(statuses))
-	failed := make([]string, len(statuses))
+	failed := make([]*aimodels.ProviderFailure, len(statuses))
 	var wg sync.WaitGroup
 	for i, st := range statuses {
 		rt, ok := runtimeProvider(st)
@@ -168,7 +169,10 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 						if label == "" {
 							label = rt.status.ID
 						}
-						failed[i] = label
+						if err == nil {
+							err = callCtx.Err()
+						}
+						failed[i] = &aimodels.ProviderFailure{Provider: label, Kind: aimodels.ClassifyProviderError(err)}
 					}
 					return
 				}
@@ -225,13 +229,13 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 	for _, list := range results {
 		out = append(out, list...)
 	}
-	var unreachable []string
-	for _, name := range failed {
-		if name != "" {
-			unreachable = append(unreachable, name)
+	var failures []aimodels.ProviderFailure
+	for _, f := range failed {
+		if f != nil {
+			failures = append(failures, *f)
 		}
 	}
-	return out, unreachable
+	return out, failures
 }
 
 func (c settingsCatalogAdapter) applyVisibility(ctx context.Context, userID int64, models []map[string]any, decisions bool) {

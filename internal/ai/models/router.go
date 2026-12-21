@@ -1,11 +1,13 @@
 package models
 
 import (
+	"errors"
 	"slices"
 	"sort"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/textx"
+	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
 // Settings are the routing-relevant AI settings of an account and agent.
@@ -255,6 +257,52 @@ type Route struct {
 	Reason string
 }
 
+// ProviderFailureKind classifies why a configured provider produced no models.
+type ProviderFailureKind string
+
+const (
+	FailureUnreachable ProviderFailureKind = "unreachable"
+	FailureInvalidKey  ProviderFailureKind = "invalid_key"
+	FailureRateLimited ProviderFailureKind = "rate_limited"
+)
+
+// ProviderFailure records one configured provider whose model catalog failed.
+type ProviderFailure struct {
+	Provider string
+	Kind     ProviderFailureKind
+}
+
+// ClassifyProviderError maps a provider discovery error to its root cause.
+func ClassifyProviderError(err error) ProviderFailureKind {
+	if err == nil {
+		return FailureUnreachable
+	}
+	status := 0
+	var llmErr *llm.Error
+	if errors.As(err, &llmErr) {
+		status = llmErr.Status
+	} else {
+		var httpErr interface{ HTTPStatus() int }
+		if errors.As(err, &httpErr) {
+			status = httpErr.HTTPStatus()
+		}
+	}
+	switch status {
+	case 401, 403:
+		return FailureInvalidKey
+	case 429:
+		return FailureRateLimited
+	}
+	low := strings.ToLower(err.Error())
+	if strings.Contains(low, "invalid api key") || strings.Contains(low, "unauthorized") || strings.Contains(low, "authentication") || strings.Contains(low, "forbidden") {
+		return FailureInvalidKey
+	}
+	if strings.Contains(low, "rate limit") || strings.Contains(low, "too many requests") {
+		return FailureRateLimited
+	}
+	return FailureUnreachable
+}
+
 // InitialRequest describes a selection.
 type InitialRequest struct {
 	Models               []Model
@@ -264,25 +312,79 @@ type InitialRequest struct {
 	ModelOverride        string
 	Hint                 Hint
 	UnreachableProviders []string
+	ProviderFailures     []ProviderFailure
 }
 
 // UnreachableError describes the case where one or more AI providers are
 // configured (API key or router connection present) but none could be reached.
 func UnreachableError(providers []string) *Unavailable {
-	var unique []string
+	failures := make([]ProviderFailure, 0, len(providers))
 	for _, p := range providers {
-		if p = textx.Trim(p); p != "" && !slices.Contains(unique, p) {
-			unique = append(unique, p)
+		if p = textx.Trim(p); p != "" {
+			failures = append(failures, ProviderFailure{Provider: p, Kind: FailureUnreachable})
 		}
 	}
-	switch len(unique) {
-	case 0:
-		return &Unavailable{"The configured AI provider could not be reached. Check that it is running and reachable, then try again."}
-	case 1:
-		return &Unavailable{"The configured AI provider (" + unique[0] + ") could not be reached. Check that it is running and reachable, then try again."}
-	default:
-		return &Unavailable{"The configured AI providers (" + strings.Join(unique, ", ") + ") could not be reached. Check that they are running and reachable, then try again."}
+	return ProviderFailureError(failures)
+}
+
+// ProviderFailureError turns configured-provider discovery failures into a
+// clear message stating the actual cause (unreachable, invalid key, or rate limited).
+func ProviderFailureError(failures []ProviderFailure) *Unavailable {
+	seen := map[string]bool{}
+	var unique []ProviderFailure
+	kinds := map[ProviderFailureKind]bool{}
+	for _, f := range failures {
+		name := textx.Trim(f.Provider)
+		if name == "" || seen[name] {
+			continue
+		}
+		kind := f.Kind
+		if kind == "" {
+			kind = FailureUnreachable
+		}
+		seen[name] = true
+		kinds[kind] = true
+		unique = append(unique, ProviderFailure{Provider: name, Kind: kind})
 	}
+	if len(unique) == 0 {
+		return &Unavailable{"The configured AI provider could not be reached. Check that it is running and reachable, then try again."}
+	}
+	names := make([]string, len(unique))
+	for i, f := range unique {
+		names[i] = f.Provider
+	}
+	joined := strings.Join(names, ", ")
+	if len(kinds) == 1 {
+		switch unique[0].Kind {
+		case FailureInvalidKey:
+			if len(unique) == 1 {
+				return &Unavailable{"The API key for " + joined + " was rejected (invalid or unauthorized). Update it in Settings → API keys, then try again."}
+			}
+			return &Unavailable{"The API keys for " + joined + " were rejected (invalid or unauthorized). Update them in Settings → API keys, then try again."}
+		case FailureRateLimited:
+			if len(unique) == 1 {
+				return &Unavailable{"The configured AI provider (" + joined + ") is currently rate-limited. Wait a moment and try again, or enable another provider."}
+			}
+			return &Unavailable{"The configured AI providers (" + joined + ") are currently rate-limited. Wait a moment and try again, or enable another provider."}
+		default:
+			if len(unique) == 1 {
+				return &Unavailable{"The configured AI provider (" + joined + ") could not be reached. Check that it is running and reachable, then try again."}
+			}
+			return &Unavailable{"The configured AI providers (" + joined + ") could not be reached. Check that they are running and reachable, then try again."}
+		}
+	}
+	parts := make([]string, len(unique))
+	for i, f := range unique {
+		label := "unreachable"
+		switch f.Kind {
+		case FailureInvalidKey:
+			label = "API key invalid or rejected"
+		case FailureRateLimited:
+			label = "rate-limited"
+		}
+		parts[i] = f.Provider + " (" + label + ")"
+	}
+	return &Unavailable{"No configured AI provider could be used: " + strings.Join(parts, "; ") + "."}
 }
 
 // SelectInitialModel picks the model a run starts on: the requested one when it
@@ -299,6 +401,9 @@ func SelectInitialModel(req InitialRequest) (Route, error) {
 		}
 		if cooling {
 			return Route{}, &Unavailable{"All AI models are temporarily unavailable after provider errors. The next run will retry after their recovery window."}
+		}
+		if len(req.ProviderFailures) > 0 {
+			return Route{}, ProviderFailureError(req.ProviderFailures)
 		}
 		if len(req.UnreachableProviders) > 0 {
 			return Route{}, UnreachableError(req.UnreachableProviders)

@@ -198,7 +198,12 @@ func (m *QemuManager) ensureQemu(ctx context.Context) error {
 	}
 	m.o.Env.logger().Info("Downloading the verified QEMU computer runtime", "architecture", m.arch)
 	if err := InstallQemuRuntime(ctx, m.o.FetchQemu, stagedQemuRuntimeDirectory(m.o.Dirs.RuntimeHome), m.arch); err != nil {
-		return &CodedError{Message: "The cloud computer runtime could not be downloaded: " + err.Error(), Code: "COMPUTER_RUNTIME_DOWNLOAD_FAILED", Status: 503}
+		m.o.Env.logger().Warn("Cloud computer runtime download failed", "architecture", m.arch, "error", err)
+		return &CodedError{
+			Message: "The cloud computer runtime is unavailable on this server (automatic runtime setup failed). Install QEMU locally, set TERMINAL_ENV=host, or connect a desktop companion device.",
+			Code:    "COMPUTER_RUNTIME_DOWNLOAD_FAILED",
+			Status:  503,
+		}
 	}
 	tools := m.discover()
 	m.toolsMu.Lock()

@@ -3,11 +3,17 @@ package handlers
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
+	"github.com/NeoLabs-Systems/neoagent/internal/timezone"
+	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 var taskHandlers = map[string]handler{
@@ -17,7 +23,77 @@ var taskHandlers = map[string]handler{
 	"update_task": updateTask,
 }
 
-var cron5Field = regexp.MustCompile(`^(\S+\s+){4}\S+$`)
+var (
+	cron5Field  = regexp.MustCompile(`^(\S+\s+){4}\S+$`)
+	zonelessISO = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(:\d{2}(\.\d+)?)?$`)
+	tasksNow    = time.Now
+)
+
+func userTimeLocation(ctx context.Context, db *dbx.DB, userID int64) (*time.Location, string) {
+	if db != nil && userID > 0 {
+		var raw sql.NullString
+		if db.R.QueryRowContext(ctx, `SELECT value FROM user_settings WHERE user_id = ? AND key = 'timezone'`, userID).Scan(&raw) == nil && raw.String != "" {
+			var value string
+			if json.Unmarshal([]byte(raw.String), &value) != nil {
+				value = raw.String
+			}
+			if zone, ok := timezone.Normalize(strings.TrimSpace(value)); ok {
+				if loc, err := time.LoadLocation(zone); err == nil {
+					return loc, zone
+				}
+			}
+		}
+	}
+	if time.Local != nil {
+		return time.Local, time.Local.String()
+	}
+	return time.UTC, "UTC"
+}
+
+func formatClockTime(t time.Time, loc *time.Location, tzName string) string {
+	lt := t.In(loc)
+	if tzName == "" {
+		tzName = loc.String()
+	}
+	return fmt.Sprintf("%s %s (%s)", lt.Weekday().String(), lt.Format("2006-01-02 15:04:05 -07:00"), tzName)
+}
+
+func parseRunAtInLocation(raw string, loc *time.Location) (time.Time, bool) {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return time.Time{}, false
+	}
+	if zonelessISO.MatchString(raw) {
+		normalized := strings.Replace(raw, " ", "T", 1)
+		for _, layout := range []string{"2006-01-02T15:04:05.999999999", "2006-01-02T15:04:05", "2006-01-02T15:04"} {
+			if t, err := time.ParseInLocation(layout, normalized, loc); err == nil {
+				return t, true
+			}
+		}
+	}
+	return jsv.ParseDate(raw)
+}
+
+func checkOneTimeSchedule(now time.Time, loc *time.Location, tzName string, config any) (scheduledFor, errMsg string) {
+	obj, ok := orderedObject(config)
+	if !ok || obj.Get("mode") != "one_time" {
+		return "", ""
+	}
+	raw := strings.TrimSpace(dyn.Str(obj.Get("runAt")))
+	if raw == "" {
+		return "", ""
+	}
+	parsed, ok := parseRunAtInLocation(raw, loc)
+	if !ok {
+		return "", ""
+	}
+	scheduledFor = formatClockTime(parsed, loc, tzName)
+	current := formatClockTime(now, loc, tzName)
+	if parsed.Before(now.Add(-time.Minute)) {
+		return "", fmt.Sprintf("The scheduled runAt (%s) is in the past; the current time is %s. Recompute runAt from the current date and weekday.", scheduledFor, current)
+	}
+	return scheduledFor, ""
+}
 
 // coerceScheduleConfig: models pass the schedule as a JSON string, or as a bare
 // cron expression or ISO date instead of an object.
@@ -228,7 +304,7 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	if c.args["check_in_here"] == true {
 		inbound := c.run.Inbound
 		if c.run.Public != nil || c.run.Tainted || !c.run.PrivateOwnerChat || inbound == nil || inbound.Platform == "" || inbound.ChatID == "" {
-			return errResult("A check-in here requires the owner's private messaging chat. Choose a delivery destination through Tasks instead."), nil
+			return errResult("check_in_here is only available inside the owner's private messaging chat (not in this session). Omit check_in_here and call create_task again without it."), nil
 		}
 		if normalized, _ := orderedObject(config); r.triggerType != "schedule" || normalized.Get("mode") != "one_time" {
 			return errResult("A check-in here needs a one-time schedule and the agreed time."), nil
@@ -242,6 +318,16 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		}
 		taskConfig["checkInExpiresAt"] = expiry
 	}
+	now := tasksNow()
+	loc, tzName := userTimeLocation(ctx, c.b.d.DB, c.run.UserID)
+	var scheduledFor string
+	if r.triggerType == "schedule" {
+		var errMsg string
+		scheduledFor, errMsg = checkOneTimeSchedule(now, loc, tzName, config)
+		if errMsg != "" {
+			return errResult(errMsg), nil
+		}
+	}
 	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, input)
 	if err != nil {
 		if ctx.Err() != nil {
@@ -249,7 +335,11 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		}
 		return c.taskError(err, r.triggerType), nil
 	}
-	return dyn.Ordered{{Key: "success", Value: true}, {Key: "task", Value: task}, {Key: "message", Value: `Task "` + str(c.args["name"]) + `" created.`}}, nil
+	out := dyn.Ordered{{Key: "success", Value: true}, {Key: "task", Value: task}, {Key: "message", Value: `Task "` + str(c.args["name"]) + `" created.`}}
+	if scheduledFor != "" {
+		out = append(out, dyn.KV{Key: "scheduledFor", Value: scheduledFor}, dyn.KV{Key: "currentTime", Value: formatClockTime(now, loc, tzName)})
+	}
+	return out, nil
 }
 
 func listTasks(ctx context.Context, c *call) (any, error) {

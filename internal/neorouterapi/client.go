@@ -25,6 +25,9 @@ func (e *APIError) Error() string {
 	return fmt.Sprintf("NeoRouter: HTTP %d", e.Status)
 }
 
+// HTTPStatus returns the HTTP status code of the NeoRouter response.
+func (e *APIError) HTTPStatus() int { return e.Status }
+
 // CallOptions configures a raw call to a NeoRouter OpenAI-style endpoint.
 type CallOptions struct {
 	Method           string

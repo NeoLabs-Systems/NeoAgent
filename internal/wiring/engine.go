@@ -134,13 +134,13 @@ func modelFromRow(row map[string]any) aimodels.Model {
 }
 
 func (m agentModels) Catalog(ctx context.Context, userID int64, agentID string) ([]aimodels.Model, error) {
-	rows, _, _, unreachable := m.catalog.listModelsWithStatus(ctx, userID, agentID)
+	rows, _, _, failures := m.catalog.listModelsWithStatus(ctx, userID, agentID)
 	out := make([]aimodels.Model, 0, len(rows))
 	for _, row := range rows {
 		out = append(out, modelFromRow(row))
 	}
-	if len(out) == 0 && len(unreachable) > 0 {
-		return nil, aimodels.UnreachableError(unreachable)
+	if len(out) == 0 && len(failures) > 0 {
+		return nil, aimodels.ProviderFailureError(failures)
 	}
 	return out, nil
 }
