@@ -96,11 +96,13 @@ class _SharedAccountsPanelState extends State<SharedAccountsPanel> {
   }
 
   Future<String?> _write(Future<List<SharedAccount>> Function() action) async {
-    _writeRevision += 1;
+    final revision = ++_writeRevision;
     _pendingWrites += 1;
     try {
       final accounts = await action();
-      if (mounted) setState(() => _accounts = accounts);
+      if (mounted && revision == _writeRevision) {
+        setState(() => _accounts = accounts);
+      }
       return null;
     } catch (error) {
       return widget.describeError(error);

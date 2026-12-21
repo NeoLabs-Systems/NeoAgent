@@ -55,14 +55,19 @@ internal class DeviceSyncScheduler(private val context: Context) {
     fun configure(config: Config) {
         val prefs = DeviceSyncPrefs.read(context).edit().putBoolean(DeviceSyncPrefs.KEY_ENABLED, config.enabled)
         if (!config.enabled) {
-            prefs.remove(DeviceSyncPrefs.KEY_CALENDAR_HASH).remove(DeviceSyncPrefs.KEY_CONTACTS_HASH).apply()
+            prefs
+                .remove(DeviceSyncPrefs.KEY_SESSION_COOKIE)
+                .remove(DeviceSyncPrefs.KEY_CALENDAR_HASH)
+                .remove(DeviceSyncPrefs.KEY_CONTACTS_HASH)
+                .apply()
             listOf(PERIODIC_WORK, CHANGE_WORK, NOW_WORK).forEach(workManager::cancelUniqueWork)
             stopWatchingAlarms(context)
             return
         }
-        val backendUrl = config.backendUrl.trim()
+        val backendUrl = config.backendUrl.trim().trimEnd('/')
+        val previousUrl = DeviceSyncPrefs.read(context).getString(DeviceSyncPrefs.KEY_BACKEND_URL, null)?.trim()?.trimEnd('/')
         // Command ids are only unique on one server.
-        if (backendUrl != DeviceSyncPrefs.read(context).getString(DeviceSyncPrefs.KEY_BACKEND_URL, null)) {
+        if (backendUrl != previousUrl) {
             prefs.remove(DeviceSyncPrefs.KEY_EXECUTED)
         }
         prefs

@@ -2256,6 +2256,21 @@ class NeoAgentController extends ChangeNotifier {
     versionInfo = null;
     backendHealthStatus = null;
     activeRun = null;
+    isSendingMessage = false;
+    _pendingManualTaskRuns.clear();
+    _manualRunCooldowns.clear();
+    _ensureManualRunCooldownTicker();
+    _addingTaskRecommendations.clear();
+    _busyOfficialIntegrationKeys.clear();
+    _liveMemorySweeps.clear();
+    _pendingSharedChatAttachments = const <SharedChatAttachment>[];
+    byokProviders = const <Map<String, dynamic>>[];
+    _backgroundRunIds.clear();
+    _detachedChatRunIds.clear();
+    _voiceRunIds.clear();
+    _failedForegroundRunId = null;
+    runsRefreshedAt = null;
+    settingsSaveError = null;
     toolEvents = const <ToolEventItem>[];
     streamingAssistant = '';
     selectedSection = AppSection.chat;
@@ -2975,6 +2990,7 @@ class NeoAgentController extends ChangeNotifier {
     if (!force && messagingAccessCatalogs.containsKey(platform)) {
       return messagingAccessCatalogs[platform]!;
     }
+    final authCycle = _authCycle;
     final agentId = _scopedAgentId;
     final data = await _backendClient.fetchMessagingAccessPolicy(
       backendUrl,
@@ -2982,7 +2998,7 @@ class NeoAgentController extends ChangeNotifier {
       agentId: agentId,
     );
     final catalog = MessagingAccessCatalog.fromJson(platform, data);
-    if (agentId != _scopedAgentId) return catalog;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return catalog;
     messagingAccessCatalogs = <String, MessagingAccessCatalog>{
       ...messagingAccessCatalogs,
       platform: catalog,
@@ -3016,16 +3032,19 @@ class NeoAgentController extends ChangeNotifier {
     QuickAllowSuggestion suggestion, {
     String? chatId,
   }) async {
+    final authCycle = _authCycle;
     final agentId = _scopedAgentId;
     try {
       // Saving replaces the whole policy, so the rule joins the one the server
       // has now: the local copy may not have loaded yet.
       final catalog = await loadMessagingAccessCatalog(platform, force: true);
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       await saveMessagingAccessPolicy(
         platform,
         _policyWithAddedRule(catalog.policy, suggestion),
         agentId: agentId,
       );
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       if (chatId != null) {
         _blockedSenderQueue.removeWhere(
           (notice) => notice.platform == platform && notice.chatId == chatId,
@@ -3034,6 +3053,7 @@ class NeoAgentController extends ChangeNotifier {
       errorMessage = null;
       notifyListeners();
     } catch (error) {
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       errorMessage = _friendlyErrorMessage(error);
       notifyListeners();
     }
@@ -3671,6 +3691,7 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> refreshMessaging() async {
+    final authCycle = _authCycle;
     final qrRevision = _messagingQrRevision;
     final agentId = _scopedAgentId;
     try {
@@ -3681,15 +3702,15 @@ class NeoAgentController extends ChangeNotifier {
       final sharedOptions = await _backendClient.fetchSharedMessagingOptions(
         backendUrl,
       );
-      // A load started before a bot switch must not land the old bot's data.
-      if (agentId != _scopedAgentId) return;
+      // A load started before a sign-out or bot switch must not land old data.
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       _applySharedMessagingOptions(sharedOptions);
       _applyMessagingStatusesSnapshot(statuses, qrRevision);
       final messages = await _backendClient.fetchMessagingMessages(
         backendUrl,
         agentId: agentId,
       );
-      if (agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       messagingMessages = _decodeModelList(
         'messaging_messages',
         messages,
@@ -3715,62 +3736,66 @@ class NeoAgentController extends ChangeNotifier {
           }
         }),
       );
-      if (agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       messagingAccessCatalogs = Map<String, MessagingAccessCatalog>.fromEntries(
         policyResponses,
       );
       notifyListeners();
     } catch (error) {
-      if (agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       errorMessage = _friendlyErrorMessage(error);
       notifyListeners();
     }
   }
 
   Future<void> refreshSkills() async {
+    final authCycle = _authCycle;
+    final agentId = _scopedAgentId;
+    final fetchedSkills = await _backendClient.fetchSkills(backendUrl);
+    if (authCycle != _authCycle) return;
     skills = _decodeModelList(
       'skills',
-      await _backendClient.fetchSkills(backendUrl),
+      fetchedSkills,
       SkillItem.fromJson,
     );
-    final agentId = _scopedAgentId;
     try {
       final integrations = await _backendClient.fetchOfficialIntegrations(
         backendUrl,
         agentId: agentId,
       );
-      if (agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       officialIntegrations = _decodeModelList(
         'official_integrations',
         integrations,
         OfficialIntegrationItem.fromJson,
       );
     } catch (_) {
-      if (agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
       officialIntegrations = const <OfficialIntegrationItem>[];
     }
     notifyListeners();
   }
 
   Future<void> refreshMemory() async {
+    final authCycle = _authCycle;
     final agentId = _scopedAgentId;
     final overview = await _backendClient.fetchMemoryOverview(
       backendUrl,
       agentId: agentId,
     );
-    if (agentId != _scopedAgentId) return;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     memoryOverview = MemoryOverview.fromJson(overview);
     final items = await _backendClient.fetchMemories(
       backendUrl,
       agentId: agentId,
     );
-    if (agentId != _scopedAgentId) return;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     memories = _decodeModelList('memories', items, MemoryItem.fromJson);
     final conversations = await _backendClient.fetchConversations(
       backendUrl,
       agentId: agentId,
     );
-    if (agentId != _scopedAgentId) return;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     memoryConversations = _decodeModelList(
       'memory_conversations',
       conversations,
@@ -3827,9 +3852,10 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> refreshTasks() async {
+    final authCycle = _authCycle;
     final agentId = _scopedAgentId;
     final tasks = await _backendClient.fetchTasks(backendUrl, agentId: agentId);
-    if (agentId != _scopedAgentId) return;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     taskItems = _decodeModelList('tasks', tasks, TaskItem.fromJson);
     notifyListeners();
   }
@@ -3976,13 +4002,15 @@ class NeoAgentController extends ChangeNotifier {
       if (epoch != _roomEpoch) return;
       _addRoomMessage(result);
     } catch (error) {
-      if (epoch != _roomEpoch) return;
-      // The composer is already empty; hand the unsent text back to it.
-      if (activeRoomId == roomId) {
-        _pendingChatDraft = text;
-      } else {
-        holdChatDraftAfterSessionExpiry(text);
+      if (epoch != _roomEpoch) {
+        if (!isAuthenticated && _draftHeldForUserId != null) {
+          holdChatDraftAfterSessionExpiry(text);
+          notifyListeners();
+        }
+        return;
       }
+      // The composer is already empty; hand the unsent text back to it.
+      _pendingChatDraft = text;
       errorMessage = _friendlyErrorMessage(error);
     }
     notifyListeners();
@@ -8209,13 +8237,14 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   Future<void> searchMemories(String query) async {
+    final authCycle = _authCycle;
     final agentId = _scopedAgentId;
     final results = await _backendClient.recallMemory(
       backendUrl,
       query,
       agentId: agentId,
     );
-    if (agentId != _scopedAgentId) return;
+    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     memoryRecallResults = results.map(MemoryItem.fromJson).toList();
     notifyListeners();
   }
@@ -8566,6 +8595,7 @@ class NeoAgentController extends ChangeNotifier {
 
   Future<void> runTaskNow(int id) async {
     if (!canRunTaskNow(id)) return;
+    final authCycle = _authCycle;
     _pendingManualTaskRuns.add(id);
     _startManualRunCooldown('task', '$id');
 
@@ -8582,14 +8612,17 @@ class NeoAgentController extends ChangeNotifier {
       rejected = error.statusCode == 400;
       rethrow;
     } finally {
-      _pendingManualTaskRuns.remove(id);
-      if (rejected) {
-        _manualRunCooldowns.remove(_manualRunCooldownKey('task', '$id'));
-        _ensureManualRunCooldownTicker();
+      if (authCycle == _authCycle) {
+        _pendingManualTaskRuns.remove(id);
+        if (rejected) {
+          _manualRunCooldowns.remove(_manualRunCooldownKey('task', '$id'));
+          _ensureManualRunCooldownTicker();
+        }
+        notifyListeners();
       }
-      notifyListeners();
     }
 
+    if (authCycle != _authCycle) return;
     await refreshTasks();
     await refreshRunsOnly();
   }

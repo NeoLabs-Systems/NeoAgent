@@ -722,8 +722,9 @@ class MainActivity : FlutterFragmentActivity() {
     private fun buildSharedFileDescriptor(uri: Uri): Map<String, Any?> {
         var name: String? = null
         var sizeBytes: Long? = null
-        val type = contentResolver.getType(uri)?.trim().orEmpty()
+        var type = ""
         try {
+            type = contentResolver.getType(uri)?.trim().orEmpty()
             contentResolver.query(uri, null, null, null, null)?.use { cursor ->
                 val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
                 val sizeIndex = cursor.getColumnIndex(OpenableColumns.SIZE)
