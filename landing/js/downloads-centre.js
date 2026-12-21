@@ -23,9 +23,10 @@
   }));
 
   // A server lists the releases itself. GitHub Pages has no server, so there the browser asks GitHub.
-  const API_URL = location.hostname.endsWith('github.io')
-    ? `https://api.github.com/repos/${REPO}/releases?per_page=100`
-    : '/api/public/releases';
+  const API_URL =
+    document.documentElement.hasAttribute('data-static-pages') || location.hostname.endsWith('github.io')
+      ? `https://api.github.com/repos/${REPO}/releases?per_page=100`
+      : '/api/public/releases';
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
 
   const ICONS = {
@@ -507,7 +508,7 @@
       if (!Array.isArray(data)) throw new Error('Unexpected response');
       // Exclude drafts; keep releases with a published timestamp sorted newest-first.
       allReleases = data
-        .filter((r) => !r.draft && (r.published_at || (r.assets && r.assets.length > 0)))
+        .filter((r) => !r.draft && /^v?\d/.test(r.tag_name || '') && (r.published_at || (r.assets && r.assets.length > 0)))
         .sort((a, b) => new Date(b.published_at || b.created_at || 0) - new Date(a.published_at || a.created_at || 0));
 
       els.loading.classList.add('dl-hidden');

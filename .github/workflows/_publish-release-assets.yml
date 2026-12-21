@@ -34,6 +34,9 @@ on:
 permissions:
   contents: write
 
+env:
+  GOWORK: 'off'
+
 jobs:
   publish-release-assets:
     name: Attach ${{ inputs.stage == 'apps' && 'Apps' || inputs.stage == 'executables' && 'Executables' || 'Assets' }} to Release
@@ -259,8 +262,3 @@ jobs:
         with:
           release_tag: ${{ inputs.release_tag }}
           files: ${{ steps.release_files.outputs.files }}
-
-      - name: Refresh release download notes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: go run ./cmd/neoagent-release release-download --tag "${{ inputs.release_tag }}"

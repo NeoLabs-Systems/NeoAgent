@@ -17,7 +17,7 @@
   addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
 
   // GitHub Pages hosts these pages without a server behind them
-  if (location.hostname.endsWith('github.io')) {
+  if (document.documentElement.hasAttribute('data-static-pages') || location.hostname.endsWith('github.io')) {
     document.querySelectorAll('[data-server]').forEach((a) => { a.style.display = 'none'; });
   }
 })();

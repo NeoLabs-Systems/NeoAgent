@@ -122,16 +122,34 @@
 
   minis.forEach((m) => draw(m, 0));
   if (reduced) return;
-  const io = new IntersectionObserver((es) => es.forEach((e) => { minis.find((m) => m.el === e.target).seen = e.isIntersecting; }));
+  let rafId = 0;
+  let last = performance.now();
+  function syncLoop() {
+    const active = !document.hidden && minis.some((m) => m.seen);
+    if (active && !rafId) {
+      last = performance.now();
+      rafId = requestAnimationFrame(tick);
+    } else if (!active && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  }
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => { minis.find((m) => m.el === e.target).seen = e.isIntersecting; });
+    syncLoop();
+  });
   minis.forEach((m) => io.observe(m.el));
+  document.addEventListener('visibilitychange', syncLoop);
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
     minis.filter((m) => m.look).forEach((m) => { const b = m.el.getBoundingClientRect(); m.face.look = [Math.sign(Math.round((e.clientX - b.left - b.width / 2) / 60)), Math.sign(Math.round((e.clientY - b.top - b.height / 2) / 90))]; });
   }, { passive: true });
-  let last = performance.now();
-  (function tick(now) {
+  function tick(now) {
+    rafId = 0;
+    if (document.hidden || !minis.some((m) => m.seen)) return;
     const dt = Math.min(.04, Math.max(0, (now - last) / 1000)); last = now;
     minis.forEach((m) => { if (m.seen) draw(m, dt); });
-    requestAnimationFrame(tick);
-  })(last);
+    rafId = requestAnimationFrame(tick);
+  }
+  syncLoop();
 })();

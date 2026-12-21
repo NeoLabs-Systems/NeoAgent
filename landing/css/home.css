@@ -118,8 +118,8 @@ main,footer{position:relative;z-index:1}
 .track .base{stroke:rgb(var(--ink-rgb) / .1)}.track #trk{stroke:var(--gold)}
 .slist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .slist li{padding-top:44px;position:relative}
-.slist .n{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:border-color .4s,background .4s,box-shadow .4s}
-.slist li.on .n{border-color:var(--gold);background:var(--gold);box-shadow:0 0 18px rgb(var(--gold-rgb) / .55)}
+.slist .n{position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--line2);transition:border-color .4s,background .4s}
+.slist li.on .n{border-color:var(--gold);background:var(--gold)}
 .slist h3{margin:0 0 10px;font-size:22px;font-weight:500;letter-spacing:-.01em}
 .slist p{margin:0;font-size:15px;line-height:1.65;color:var(--ink2)}
 .modes{position:relative;display:inline-flex;gap:2px;margin-top:20px;padding:4px;border:1px solid var(--line2);border-radius:999px;font-size:13px}

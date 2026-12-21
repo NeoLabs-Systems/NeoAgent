@@ -234,6 +234,7 @@ Future<void> runNeoAgentApp({
   List<String> launchArguments = const <String>[],
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
+  GoogleFonts.config.allowRuntimeFetching = false;
   await ensureAppLanguageLoaded();
   final background = DesktopBackground(launchArguments: launchArguments);
   if (_supportsDesktopShell) {

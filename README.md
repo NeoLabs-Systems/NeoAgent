@@ -102,7 +102,7 @@ Then open **http://localhost:3333** (or your server's address). The first accoun
   </tr>
   <tr>
     <td valign="top"><b>🎙️ Voice</b><br>Live voice chats, a ringing call when it needs you, and an ESP32 wearable.</td>
-    <td valign="top"><b>💬 24 chat channels</b><br>WhatsApp, Telegram, Signal, Discord, Slack, Teams, Matrix, iMessage and more.</td>
+    <td valign="top"><b>💬 25 chat channels</b><br>WhatsApp, Telegram, Signal, Discord, Slack, Teams, Matrix, iMessage and more.</td>
     <td valign="top"><b>📱 Devices</b><br>Its own Android emulator, plus your desktop with per-capability permission.</td>
   </tr>
   <tr>

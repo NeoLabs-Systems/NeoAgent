@@ -470,9 +470,6 @@ class _AuthViewState extends State<AuthView> {
   }
 
   Widget? _passwordVisibilityToggle() {
-    // Toggling obscureText on an autofill field leaves iOS Safari unable to
-    // reopen the keyboard (flutter#193267), fixed only from Flutter 3.50.
-    if (kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) return null;
     return IconButton(
       tooltip: _obscurePassword
           ? appStrings.authShowPassword

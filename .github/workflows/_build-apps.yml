@@ -37,6 +37,9 @@ on:
 permissions:
   contents: write
 
+env:
+  GOWORK: 'off'
+
 jobs:
   build-windows-app:
     name: Build Windows App (${{ matrix.architecture }})

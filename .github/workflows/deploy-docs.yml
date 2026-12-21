@@ -7,8 +7,8 @@ on:
     paths:
       - docs/**
       - landing/**
-      - README.md
-      - scripts/prepare_pages_404.py
+      - scripts/build-pages-landing.py
+      - test/landing/**
       - website/**
       - .github/workflows/deploy-docs.yml
   workflow_dispatch:
@@ -26,6 +26,7 @@ jobs:
   build:
     name: Build site
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -58,7 +59,7 @@ jobs:
           mkdir -p _site
           cp -r landing/* _site/
           cp -r website/build _site/docs
-          python3 scripts/prepare_pages_404.py _site/404.html "$PAGES_BASE_PATH"
+          python3 scripts/build-pages-landing.py _site "$PAGES_BASE_PATH"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5

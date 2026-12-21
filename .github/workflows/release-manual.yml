@@ -23,6 +23,9 @@ concurrency:
   group: release-manual
   cancel-in-progress: false
 
+env:
+  GOWORK: 'off'
+
 jobs:
   ci:
     name: CI
@@ -184,7 +187,9 @@ jobs:
 
   notify-discord:
     name: Notify Discord
-    needs: release
+    needs:
+      - release
+      - publish-executables
     if: needs.release.outputs.release_tag != ''
     uses: ./.github/workflows/discord-release.yml
     with:

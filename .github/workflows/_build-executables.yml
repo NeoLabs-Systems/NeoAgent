@@ -38,6 +38,9 @@ on:
 permissions:
   contents: write
 
+env:
+  GOWORK: 'off'
+
 jobs:
   # The runtimes bundle the web client. Release runs reuse the one CI built;
   # otherwise it is built once here for every platform.
@@ -128,6 +131,12 @@ jobs:
           }
           $version = $raw.TrimStart('v', 'V')
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+
+      - name: Clean existing web bundle directory
+        shell: pwsh
+        run: |
+          if (Test-Path public) { Remove-Item -Recurse -Force public }
+          New-Item -ItemType Directory -Force -Path public | Out-Null
 
       - name: Download web client for Windows runtime
         uses: actions/download-artifact@v7
@@ -353,6 +362,9 @@ jobs:
           VERSION="${RAW_VERSION#v}"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Clean existing web bundle directory
+        run: rm -rf public && mkdir -p public
+
       - name: Download web client for macOS runtime
         uses: actions/download-artifact@v7
         with:
@@ -484,6 +496,9 @@ jobs:
           DEB_VERSION="$(printf '%s' "$VERSION" | sed 's/-/~/g')"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "deb_version=$DEB_VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Clean existing web bundle directory
+        run: rm -rf public && mkdir -p public
 
       - name: Download web client for Linux runtime
         uses: actions/download-artifact@v7

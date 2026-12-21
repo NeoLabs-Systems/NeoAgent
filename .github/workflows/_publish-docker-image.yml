@@ -31,6 +31,10 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
 
+      - name: Clean existing web bundle directory
+        if: ${{ inputs.use_ci_web == true }}
+        run: rm -rf public && mkdir -p public
+
       - name: Download bundled web client from CI
         id: dl_web
         if: ${{ inputs.use_ci_web == true }}
