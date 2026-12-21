@@ -861,6 +861,8 @@ Future<void> _showReadOnlyTokenSetup(
       .where((item) => item.id == providerId)
       .firstOrNull;
   if (item == null) return;
+  final authCycle = controller._authCycle;
+  final backendUrl = controller.backendUrl;
   final agentId = controller.selectedAgentId;
   final token = await showDialog<String>(
     context: context,
@@ -881,7 +883,11 @@ Future<void> _showReadOnlyTokenSetup(
       ),
     ),
   );
-  if (token == null || !context.mounted || agentId != controller.selectedAgentId) {
+  if (token == null ||
+      !context.mounted ||
+      authCycle != controller._authCycle ||
+      backendUrl != controller.backendUrl ||
+      agentId != controller.selectedAgentId) {
     return;
   }
   try {

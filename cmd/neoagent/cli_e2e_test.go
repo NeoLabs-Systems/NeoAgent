@@ -156,6 +156,12 @@ func TestMigrateAndExec(t *testing.T) {
 	if out, err := c.run("account", "create", "--username", "owner", "--password", "Correct-Horse-Battery-9!"); err != nil {
 		t.Fatalf("account: %v\n%s", err, out)
 	}
+	if out, err := c.run("exec", "--yes", "Say hello"); err == nil || !strings.Contains(out, "No AI model is available") {
+		t.Fatalf("exec without an AI: %v\n%s", err, out)
+	}
+	if out, err := c.run("exec", "--yes", "--model", "nope/none", "x"); err == nil || !strings.Contains(out, "is not available to this account") {
+		t.Fatalf("exec with unknown model: %v\n%s", err, out)
+	}
 	from := filepath.Join(c.home, "openclaw", ".openclaw")
 	if out, err := c.run("migrate", "--from", from, "--dry-run"); err != nil || !strings.Contains(out, "OpenClaw") {
 		t.Fatalf("dry run: %v\n%s", err, out)
@@ -189,10 +195,7 @@ func TestMigrateAndExec(t *testing.T) {
 	}
 
 	out, err = c.run("exec", "--yes", "Say hello")
-	if err == nil || !strings.Contains(out, "No AI model is available") {
-		t.Fatalf("exec without an AI: %v\n%s", err, out)
-	}
-	if out, err := c.run("exec", "--yes", "--model", "nope/none", "x"); err == nil || !strings.Contains(out, "is not available to this account") {
-		t.Fatalf("exec with unknown model: %v\n%s", err, out)
+	if err == nil || !strings.Contains(out, "could not be reached") {
+		t.Fatalf("exec with unreachable migrated providers: %v\n%s", err, out)
 	}
 }
