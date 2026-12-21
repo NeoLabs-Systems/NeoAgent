@@ -21,7 +21,6 @@ concurrency:
 
 jobs:
   build-executables:
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     uses: ./.github/workflows/_build-executables.yml
     secrets: inherit
     with:
@@ -29,7 +28,6 @@ jobs:
       release_tag: ${{ github.event.inputs.release_tag || '' }}
 
   build-apps:
-    if: github.event_name != 'push' || github.actor != 'github-actions[bot]'
     uses: ./.github/workflows/_build-apps.yml
     secrets: inherit
     with:

@@ -14,6 +14,9 @@ on:
       - main
     paths:
       - internal/release/qemu.go
+      - cmd/neoagent-release/main.go
+      - go.mod
+      - go.sum
       - .github/workflows/qemu-runtime.yml
   schedule:
     # Weekly, so a new QEMU release is built before the next release needs it.
@@ -40,10 +43,10 @@ jobs:
     timeout-minutes: 360
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       # The key must match the one in _build-executables.yml.
       - name: Read the QEMU version
@@ -56,7 +59,7 @@ jobs:
 
       - name: Look for a cached runtime
         id: qemu-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}
           key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
@@ -76,7 +79,7 @@ jobs:
 
       - name: Save the runtime
         if: steps.qemu-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}
           key: ${{ steps.qemu-cache.outputs.cache-primary-key }}

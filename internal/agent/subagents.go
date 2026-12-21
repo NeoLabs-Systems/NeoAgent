@@ -187,9 +187,9 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 	e.subagents.mu.Unlock()
 	e.Emit(userID, "run:subagent", map[string]any{"runId": parentRunID, "handle": record.handle, "childRunId": record.childRunID, "status": "running", "task": ai.ClampRunContext(task, 180)})
 
-	timer := time.AfterFunc(time.Duration(max(o.MaxSeconds, 0)*float64(time.Second)), func() { cancel(errors.New("The sub-agent ran out of time.")) })
-	if o.MaxSeconds <= 0 {
-		timer.Stop()
+	var timer *time.Timer
+	if o.MaxSeconds > 0 {
+		timer = time.AfterFunc(time.Duration(o.MaxSeconds*float64(time.Second)), func() { cancel(errors.New("The sub-agent ran out of time.")) })
 	}
 	options := Options{RunID: record.childRunID, AgentID: o.AgentID, Title: task, TriggerType: "subagent", TriggerSource: "agent", SubagentDepth: parent.SubagentDepth + 1,
 		DisallowedToolNames: []string{"spawn_subagent", "delegate_to_agent", "agent_task", "create_agent"}, DeviceTarget: parent.CurrentDeviceTarget(), OriginDeviceID: parent.OriginDeviceID, WorkspaceRoot: parent.WorkspaceRoot,
@@ -199,7 +199,9 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 	go func() {
 		defer e.work.Done()
 		defer close(record.done)
-		defer timer.Stop()
+		if timer != nil {
+			defer timer.Stop()
+		}
 		result, err := e.run(childCtx, userID, contract, options)
 		record.mu.Lock()
 		defer func() {

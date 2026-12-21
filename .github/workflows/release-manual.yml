@@ -19,6 +19,10 @@ permissions:
   pull-requests: write
   id-token: write
 
+concurrency:
+  group: release-manual
+  cancel-in-progress: false
+
 jobs:
   ci:
     name: CI
@@ -35,13 +39,20 @@ jobs:
       release_tag: ${{ steps.bump.outputs.version }}
       release_sha: ${{ steps.capture_release_sha.outputs.release_sha }}
     steps:
+      - name: Verify branch
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::Release Manual must be dispatched from main (got ${{ github.ref }})."
+            exit 1
+          fi
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Configure Git identity
         run: |
@@ -51,9 +62,10 @@ jobs:
       - name: Resolve latest tag and bump version
         id: bump
         run: |
+          set -euo pipefail
           git fetch --tags --force
 
-          LATEST_TAG=$(git tag --list "v*" --sort=-v:refname | head -n 1)
+          LATEST_TAG=$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } | sort -V | tail -n 1)
           if [ -z "$LATEST_TAG" ]; then
             LATEST_TAG="v1.0.0"
           fi
@@ -76,13 +88,16 @@ jobs:
 
       - name: Push version bump
         run: |
-          git push origin HEAD
-          git push origin "${{ env.NEW_VERSION }}"
+          git push --atomic origin HEAD:main "${{ env.NEW_VERSION }}"
 
       - name: Create GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if gh release view "${{ env.NEW_VERSION }}" >/dev/null 2>&1; then
+            echo "GitHub release ${{ env.NEW_VERSION }} already exists."
+            exit 0
+          fi
           gh release create "${{ env.NEW_VERSION }}" \
             --title "Release ${{ env.NEW_VERSION }}" \
             --generate-notes \

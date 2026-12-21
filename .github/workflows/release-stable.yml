@@ -9,6 +9,10 @@ permissions:
   pull-requests: write
   id-token: write
 
+concurrency:
+  group: release-stable
+  cancel-in-progress: false
+
 jobs:
   ci:
     name: CI
@@ -18,14 +22,20 @@ jobs:
   release:
     name: Promote beta and publish stable release
     needs: ci
-    if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     outputs:
       release_tag: ${{ steps.capture_release_tag.outputs.release_tag }}
       release_sha: ${{ steps.capture_release_sha.outputs.release_sha }}
     steps:
+      - name: Verify branch
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ]; then
+            echo "::error::Release Stable must be dispatched from main (got ${{ github.ref }})."
+            exit 1
+          fi
+
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: main
@@ -53,12 +63,12 @@ jobs:
           git push origin HEAD:main
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       # semantic-release is a CI tool here: it decides the stable version from
       # the commit history and creates the tag and GitHub release.
       - name: Set up Node.js for semantic-release
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: 22
 

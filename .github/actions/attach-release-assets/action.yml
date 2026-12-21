@@ -54,10 +54,16 @@ runs:
           for f in "${files[@]}"; do
             name="$(basename "$f")"
             size="$(wc -c < "$f" | tr -d ' ')"
-            if jq --exit-status --arg name "$name" --argjson size "$size" \
-              '.assets | any(.name == $name and .size == $size)' <<<"$existing_assets" >/dev/null; then
-              continue
-            fi
+            case "$name" in
+              *.sig|*.sha256|*.json)
+                ;;
+              *)
+                if jq --exit-status --arg name "$name" --argjson size "$size" \
+                  '.assets | any(.name == $name and .size == $size)' <<<"$existing_assets" >/dev/null; then
+                  continue
+                fi
+                ;;
+            esac
             pending_files+=("$f")
           done
           if [ "${#pending_files[@]}" -eq 0 ]; then
@@ -80,7 +86,7 @@ runs:
         # release-assets job, which refreshes them once everything is attached.
         if [ -d cmd/neoagent-release ] && command -v go >/dev/null 2>&1; then
           for attempt in 1 2 3 4 5; do
-            if go run ./cmd/neoagent-release release-download --tag "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"; then
+            if GOWORK=off go run ./cmd/neoagent-release release-download --tag "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY"; then
               exit 0
             fi
             echo "Release download notes update failed (attempt ${attempt}); retrying..."
