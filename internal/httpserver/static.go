@@ -87,7 +87,7 @@ func flutterApp(webDir string, inject func(string) string) http.Handler {
 			return page
 		},
 		MissingHandler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-			http.Error(w, `Flutter web build not found. Run "npm run flutter:build:web" to generate the bundled client.`, http.StatusServiceUnavailable)
+			http.Error(w, `Flutter web build not found. Run "./scripts/build-web-client.sh" to generate the bundled client.`, http.StatusServiceUnavailable)
 		}),
 	})
 }

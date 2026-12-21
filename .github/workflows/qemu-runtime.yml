@@ -30,6 +30,9 @@ concurrency:
   group: qemu-runtime-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  GOWORK: 'off'
+
 jobs:
   qemu:
     name: QEMU runtime (${{ matrix.architecture }})

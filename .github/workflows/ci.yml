@@ -28,6 +28,9 @@ jobs:
   go-test:
     name: Go vet and tests
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GOWORK: 'off'
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -67,6 +70,9 @@ jobs:
   go-lint-build:
     name: Go lint and static builds
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GOWORK: 'off'
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -94,6 +100,9 @@ jobs:
   flutter-test:
     name: Flutter tests
     runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GOWORK: 'off'
     steps:
       - name: Checkout
         uses: actions/checkout@v5

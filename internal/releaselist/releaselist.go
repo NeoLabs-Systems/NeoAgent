@@ -60,7 +60,8 @@ type API struct {
 
 	mu       sync.Mutex
 	releases []Release
-	next     time.Time // when to ask GitHub again
+	next     time.Time     // when to ask GitHub again
+	loading  chan struct{} // closed when the in-flight GitHub fetch finishes
 }
 
 // New creates a release list API.
@@ -95,22 +96,50 @@ func (a *API) handleList(w http.ResponseWriter, r *http.Request) {
 // asks GitHub, so a visitor's address never reaches it. An old list outlives a
 // failed load.
 func (a *API) list(ctx context.Context) []Release {
-	a.mu.Lock()
-	defer a.mu.Unlock()
-	if a.cfg.Now().Before(a.next) {
-		return a.releases
+	for {
+		a.mu.Lock()
+		if a.cfg.Now().Before(a.next) {
+			out := a.releases
+			a.mu.Unlock()
+			return out
+		}
+		if a.loading != nil {
+			if a.releases != nil {
+				out := a.releases
+				a.mu.Unlock()
+				return out
+			}
+			wait := a.loading
+			a.mu.Unlock()
+			select {
+			case <-wait:
+				continue
+			case <-ctx.Done():
+				return nil
+			}
+		}
+		done := make(chan struct{})
+		a.loading = done
+		a.mu.Unlock()
+
+		// The answer is for every visitor, so the one who asked may leave.
+		fetchCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), loadTimeout)
+		releases, err := a.load(fetchCtx)
+		cancel()
+
+		a.mu.Lock()
+		if err != nil {
+			a.cfg.Log.Warn("The release list could not be loaded", "error", err)
+			a.next = a.cfg.Now().Add(retryAfter)
+			releases = a.releases
+		} else {
+			a.releases, a.next = releases, a.cfg.Now().Add(keepFor)
+		}
+		a.loading = nil
+		close(done)
+		a.mu.Unlock()
+		return releases
 	}
-	// The answer is for every visitor, so the one who asked may leave.
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), loadTimeout)
-	defer cancel()
-	releases, err := a.load(ctx)
-	if err != nil {
-		a.cfg.Log.Warn("The release list could not be loaded", "error", err)
-		a.next = a.cfg.Now().Add(retryAfter)
-		return a.releases
-	}
-	a.releases, a.next = releases, a.cfg.Now().Add(keepFor)
-	return releases
 }
 
 func (a *API) load(ctx context.Context) ([]Release, error) {

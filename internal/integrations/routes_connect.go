@@ -153,27 +153,27 @@ func escapeHTML(s string) string {
 	return strings.ReplaceAll(html.EscapeString(s), "&#34;", "&quot;")
 }
 
-const connectPageTemplate = `
+const connectPageTemplate = `<!doctype html>
       <html>
         <head>
           <meta charset="utf-8" />
           <meta name="viewport" content="width=device-width, initial-scale=1" />
           <title>Connect {{label}}</title>
           <style>
-            body { font-family: ui-sans-serif, system-ui, sans-serif; background: #0b1220; color: #f8fafc; margin: 0; padding: 24px; }
-            .card { max-width: 560px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 20px; padding: 24px; }
-            .muted { color: #94a3b8; }
-            .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: #1f2937; font-size: 12px; }
-            img { display: block; margin: 24px auto; background: white; padding: 12px; border-radius: 16px; max-width: min(320px, 100%); }
-            code { background: #0f172a; padding: 2px 6px; border-radius: 6px; }
+            :root { color-scheme: dark light; --bg: #0e1511; --surface: #151e18; --border: #24332a; --text: #ecefe5; --muted: #a3b1a6; --accent: #c89d3c; --accent-ink: #0e1511; }
+            @media (prefers-color-scheme: light) { :root { --bg: #f4f1e8; --surface: #faf8f2; --border: #dcd6c7; --text: #141c17; --muted: #556259; --accent: #a67c22; --accent-ink: #faf8f2; } }
+            body { font-family: "Geist", ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 24px; }
+            .card { max-width: 560px; margin: 0 auto; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+            .muted { color: var(--muted); }
+            img { display: block; margin: 24px auto; background: #fff; padding: 12px; border-radius: 12px; max-width: min(320px, 100%); }
+            code { background: var(--bg); border: 1px solid var(--border); padding: 2px 6px; border-radius: 6px; }
             .actions { margin: 20px 0 8px; }
-            a.button { display: inline-block; background: #0082c9; color: #fff; text-decoration: none; font-weight: 650; padding: 10px 14px; border-radius: 12px; }
-            a.button:hover { filter: brightness(1.08); }
+            a.button { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 600; padding: 10px 14px; border-radius: 10px; }
+            a.button:hover { filter: brightness(1.06); }
           </style>
         </head>
         <body>
           <div class="card">
-            <div class="pill">Official integration</div>
             <h1>Connect {{label}}</h1>
             <p class="muted">Complete connection for {{appLabel}}. This window closes automatically when linking is finished.</p>
             <div id="status" class="muted">Starting connection…</div>

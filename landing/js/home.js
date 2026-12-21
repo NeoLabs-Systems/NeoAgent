@@ -2,6 +2,11 @@
    Uses anime.js v4 (MIT) for tweens and text splitting. */
 (function () {
   'use strict';
+  if (!window.anime || !window.NeoMascot) {
+    document.documentElement.classList.add('rm');
+    document.querySelectorAll('[data-odo]').forEach((el) => { el.textContent = el.dataset.odo; });
+    return;
+  }
   const A = window.anime, E = A.eases;
   const { Face, tileGrid, drawTile, SCREEN_GOLD, SCREEN_RED } = window.NeoMascot;
   const $ = (s, r = document) => r.querySelector(s);
@@ -558,7 +563,10 @@
 
   /* =============== MAIN LOOP =============== */
   let lastT = performance.now();
+  let rafId = 0;
   function frame(now) {
+    rafId = 0;
+    if (document.hidden) return;
     const dt = clamp((now - lastT) / 1000, 0, .04); lastT = now; // the first frame can carry a time from before this script ran
     renderHero();
     scenes.forEach((s) => {
@@ -569,7 +577,16 @@
     });
     drawDots(dt);
     renderMarquee(dt); renderTrack();
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
+  }
+  function syncFrame() {
+    if (!document.hidden && !rafId) {
+      lastT = performance.now();
+      rafId = requestAnimationFrame(frame);
+    } else if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
   }
 
   /* =============== BOOT =============== */
@@ -587,5 +604,6 @@
     return;
   }
   intro(); vignettes(); odometers(); headingReveals(); magnets();
-  requestAnimationFrame(frame);
+  document.addEventListener('visibilitychange', syncFrame);
+  syncFrame();
 })();
