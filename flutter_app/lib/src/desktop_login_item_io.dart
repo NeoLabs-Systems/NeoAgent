@@ -12,11 +12,10 @@ class DesktopLoginItem {
   DesktopLoginItem({
     String? operatingSystem,
     Map<String, String>? environment,
-    String? executable,
+    this._executable,
     LoginItemRunner? run,
   }) : _os = operatingSystem ?? Platform.operatingSystem,
        _env = environment ?? Platform.environment,
-       _executable = executable,
        _run = run ?? _runProcess;
 
   /// A launch from the login item carries this argument (Windows, Linux) or
