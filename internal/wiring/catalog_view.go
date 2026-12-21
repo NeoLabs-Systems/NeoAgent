@@ -230,6 +230,13 @@ func floatOrNil(f *float64) any {
 
 // listModels is the chat model catalog with per-provider counts.
 func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int) {
+	rows, counts, avail, _ := c.listModelsWithStatus(ctx, userID, agentID)
+	return rows, counts, avail
+}
+
+// listModelsWithStatus is listModels plus the display names of configured
+// providers whose model endpoints could not be reached.
+func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int, []string) {
 	var providers []map[string]any
 	if !c.serverOnly {
 		providers, _ = c.providerCatalog(ctx, userID, agentID)
@@ -237,7 +244,7 @@ func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, ag
 	// The reference loads first: a provider's own listing, recorded during
 	// discovery, is more specific than the public catalog and must win.
 	_ = modelReference.EnsureFresh(ctx, publicModelHTTP)
-	rows := c.discover(ctx, userID, agentID, false)
+	rows, unreachable := c.discover(ctx, userID, agentID, false)
 	if rows == nil {
 		rows = []map[string]any{}
 	}
@@ -254,6 +261,8 @@ func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, ag
 						"available": true, "priceTier": tier, "createdAt": nil, "supportsTools": nil, "isByok": false, "byokLabel": "", "adminGranted": false,
 					})
 				}
+			} else if ctx.Err() == nil {
+				unreachable = append(unreachable, "NeoRouter")
 			}
 		}
 	}
@@ -267,13 +276,13 @@ func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, ag
 			avail[id]++
 		}
 	}
-	return rows, counts, avail
+	return rows, counts, avail, unreachable
 }
 
 // decisionModels is the SystemOne model catalog.
 func (c settingsCatalogAdapter) decisionModels(ctx context.Context, userID int64, agentID string) []map[string]any {
 	_ = modelReference.EnsureFresh(ctx, publicModelHTTP)
-	rows := c.discover(ctx, userID, agentID, true)
+	rows, _ := c.discover(ctx, userID, agentID, true)
 	if rows == nil {
 		rows = []map[string]any{}
 	}

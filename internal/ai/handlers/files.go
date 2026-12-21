@@ -457,12 +457,14 @@ func listDirectory(ctx context.Context, c *call) (any, error) {
 }
 
 func searchFiles(ctx context.Context, c *call) (any, error) {
-	if shell := c.workspaceShell(ctx); shell != nil {
-		result, err := repotools.Search(ctx, shell, c.args)
-		if err != nil {
-			return failure(ctx, err)
+	if !c.b.usesLocalWorkspace(c.run) {
+		if shell := c.workspaceShell(ctx); shell != nil {
+			result, err := repotools.Search(ctx, shell, c.args)
+			if err != nil {
+				return failure(ctx, err)
+			}
+			return result, nil
 		}
-		return result, nil
 	}
 	// No computer to run on, so only the server's own workspace can be searched.
 	ws := c.b.d.Workspace
@@ -582,7 +584,7 @@ func (c *call) withDiagnostics(ctx context.Context, result dyn.Map, file string)
 
 func (c *call) runDiagnostics(ctx context.Context, file string) dyn.Ordered {
 	command := diagnosticsCommand(file)
-	if command == "" || c.b.d.Runtime == nil {
+	if command == "" || c.b.d.Runtime == nil || c.b.usesLocalWorkspace(c.run) {
 		return nil
 	}
 	result, err := c.b.d.Runtime.ExecuteCommand(ctx, c.run.UserID, command, CommandOptions{

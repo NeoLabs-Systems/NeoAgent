@@ -12,6 +12,7 @@ import (
 	"net"
 	"net/netip"
 	"net/url"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -44,8 +45,28 @@ var blockedSchemes = map[string]bool{
 // Adult-content TLDs, with the dot so ".com" is not matched.
 var blockedTLDs = []string{".xxx", ".porn", ".sex", ".adult", ".sexy"}
 
+// AllowPrivateEnv is the opt-in environment variable that allows private and
+// loopback network addresses for self-hosted / lab instances. Link-local cloud
+// metadata addresses (169.254.0.0/16, fe80::/10) are always blocked.
+const AllowPrivateEnv = "NEOAGENT_HTTP_ALLOW_PRIVATE"
+
+// AllowPrivate reports whether NEOAGENT_HTTP_ALLOW_PRIVATE=true is set.
+func AllowPrivate() bool {
+	return strings.EqualFold(strings.TrimSpace(os.Getenv(AllowPrivateEnv)), "true")
+}
+
+// DefaultChecker returns a Checker configured from the environment.
+func DefaultChecker() Checker {
+	return Checker{AllowPrivate: AllowPrivate()}
+}
+
 // Check validates the URL without touching the network.
-func Check(raw string) Result {
+func Check(raw string) Result { return check(raw, false) }
+
+// Check validates the URL without touching the network, honoring c.AllowPrivate.
+func (c Checker) Check(raw string) Result { return check(raw, c.AllowPrivate) }
+
+func check(raw string, allowPrivate bool) Result {
 	if raw == "" {
 		return blocked("No URL was given.")
 	}
@@ -65,7 +86,11 @@ func Check(raw string) Result {
 	if strings.Contains(host, ":") {
 		shown = "[" + host + "]"
 	}
-	if isPrivateHost(host) {
+	if allowPrivate {
+		if isLinkLocalHost(host) {
+			return blocked(shown + " is a local or private network address, which is not reachable from here.")
+		}
+	} else if isPrivateHost(host) {
 		return blocked(shown + " is a local or private network address, which is not reachable from here.")
 	}
 	if isBlockedTLD(host) {
@@ -79,10 +104,13 @@ type Lookup func(ctx context.Context, host string) ([]netip.Addr, error)
 
 // Checker adds the DNS step: a hostname that resolves to a private address is
 // refused as well. The zero value resolves through the system resolver with a
-// five second limit.
+// five second limit. Setting AllowPrivate permits private and loopback
+// addresses for lab / self-hosted instances while still blocking link-local
+// cloud metadata addresses.
 type Checker struct {
-	Lookup  Lookup
-	Timeout time.Duration
+	Lookup       Lookup
+	Timeout      time.Duration
+	AllowPrivate bool
 }
 
 // Validate runs Check, then resolves a hostname and checks every address. The
@@ -91,7 +119,7 @@ func (c Checker) Validate(ctx context.Context, raw string) (Result, error) {
 	if err := ctx.Err(); err != nil {
 		return Result{}, err
 	}
-	if verdict := Check(raw); !verdict.Allowed {
+	if verdict := check(raw, c.AllowPrivate); !verdict.Allowed {
 		return verdict, nil
 	}
 	_, host, _ := parseURL(raw)
@@ -121,7 +149,11 @@ func (c Checker) Validate(ctx context.Context, raw string) (Result, error) {
 		return blocked(describeLookupFailure(host, false, nil)), nil
 	}
 	for _, addr := range addrs {
-		if isPrivateAddr(addr) {
+		if c.AllowPrivate {
+			if isLinkLocalAddr(addr) {
+				return blocked(host + " resolves to a local or private network address, which is not reachable from here."), nil
+			}
+		} else if isPrivateAddr(addr) {
 			return blocked(host + " resolves to a local or private network address, which is not reachable from here."), nil
 		}
 	}
@@ -141,6 +173,22 @@ func describeLookupFailure(host string, timedOut bool, err error) string {
 		code = " (EAI_AGAIN)"
 	}
 	return fmt.Sprintf("Could not resolve %s%s. Check that the domain is spelled correctly and exists.", host, code)
+}
+
+func isLinkLocalHost(host string) bool {
+	addr, err := netip.ParseAddr(host)
+	return err == nil && isLinkLocalAddr(addr)
+}
+
+func isLinkLocalAddr(addr netip.Addr) bool {
+	addr = addr.Unmap()
+	if addr.Is6() && addr != netip.IPv6Unspecified() && addr != netip.IPv6Loopback() {
+		raw := addr.As16()
+		if allZero(raw[:12]) {
+			addr = netip.AddrFrom4([4]byte(raw[12:]))
+		}
+	}
+	return addr.IsLinkLocalUnicast() || addr.IsLinkLocalMulticast()
 }
 
 func isPrivateHost(host string) bool {

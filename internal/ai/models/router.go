@@ -257,12 +257,32 @@ type Route struct {
 
 // InitialRequest describes a selection.
 type InitialRequest struct {
-	Models        []Model
-	Settings      Settings
-	Health        HealthSnapshot
-	IsSubagent    bool
-	ModelOverride string
-	Hint          Hint
+	Models               []Model
+	Settings             Settings
+	Health               HealthSnapshot
+	IsSubagent           bool
+	ModelOverride        string
+	Hint                 Hint
+	UnreachableProviders []string
+}
+
+// UnreachableError describes the case where one or more AI providers are
+// configured (API key or router connection present) but none could be reached.
+func UnreachableError(providers []string) *Unavailable {
+	var unique []string
+	for _, p := range providers {
+		if p = textx.Trim(p); p != "" && !slices.Contains(unique, p) {
+			unique = append(unique, p)
+		}
+	}
+	switch len(unique) {
+	case 0:
+		return &Unavailable{"The configured AI provider could not be reached. Check that it is running and reachable, then try again."}
+	case 1:
+		return &Unavailable{"The configured AI provider (" + unique[0] + ") could not be reached. Check that it is running and reachable, then try again."}
+	default:
+		return &Unavailable{"The configured AI providers (" + strings.Join(unique, ", ") + ") could not be reached. Check that they are running and reachable, then try again."}
+	}
 }
 
 // SelectInitialModel picks the model a run starts on: the requested one when it
@@ -279,6 +299,9 @@ func SelectInitialModel(req InitialRequest) (Route, error) {
 		}
 		if cooling {
 			return Route{}, &Unavailable{"All AI models are temporarily unavailable after provider errors. The next run will retry after their recovery window."}
+		}
+		if len(req.UnreachableProviders) > 0 {
+			return Route{}, UnreachableError(req.UnreachableProviders)
 		}
 		return Route{}, &Unavailable{"No AI model is available. Add a provider API key in Settings → API keys (or ask your server admin), then try again."}
 	}

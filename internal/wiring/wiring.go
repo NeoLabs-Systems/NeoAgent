@@ -30,6 +30,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
+	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/datasharing"
 	"github.com/NeoLabs-Systems/neoagent/internal/delegation"
@@ -192,14 +193,18 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	_ = os.MkdirAll(agentDataDir, 0o700)
 	_ = os.MkdirAll(artifactsDir, 0o700)
 
+	urlChecker := cloudsec.DefaultChecker()
 	baseSettings := settings.New(settings.Config{
 		DB: d.DB, Box: localBox, Log: d.Log, TrustProxy: d.Cfg.TrustProxy,
 		RuntimeBackend: settings.RuntimeBackendFor(os.Getenv("TERMINAL_ENV")),
+		URLChecker:     urlChecker,
 	})
 	nrSvc := neorouterapi.New(neorouterapi.Config{
 		Env:      envAdapter{env: envStore, getenv: os.Getenv},
 		Settings: nrSettingsAdapter{store: baseSettings.Store},
 		Accounts: nrAccountsAdapter{users: d.Users, agents: agents}, Log: d.Log,
+		Checker:    &urlChecker,
+		HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 30 * time.Second, AllowPrivate: cloudsec.AllowPrivate()}),
 	})
 	app.router = nrSvc
 	modelCache := &catalogCache{}
@@ -386,6 +391,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	settingsAPI := settings.New(settings.Config{
 		DB: d.DB, Box: localBox, Log: d.Log, TrustProxy: d.Cfg.TrustProxy,
 		RuntimeBackend: settings.RuntimeBackendFor(os.Getenv("TERMINAL_ENV")),
+		URLChecker:     urlChecker,
 		Catalog:        settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, cache: modelCache, failures: failures},
 	})
 	settingsAPI.Store.Hooks.VoiceCapabilities = voiceCapabilities

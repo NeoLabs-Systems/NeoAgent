@@ -480,11 +480,36 @@ func names(list []tools.Definition) []string {
 	return out
 }
 
+// IsPrivateOwnerChat reports whether this run is answering the authenticated
+// owner in a private (non-group) messaging chat.
+func (r *Run) IsPrivateOwnerChat() bool {
+	if r == nil || r.Public != nil || r.TriggerSource != "messaging" {
+		return false
+	}
+	o := r.Options
+	social := o.Context.Social
+	return social != nil && !social.IsGroup &&
+		o.Audience == "owner" && o.MemoryAudience != "shared" &&
+		o.Source != "" && o.ChatID != ""
+}
+
+func (r *Run) catalogRequest() CatalogRequest {
+	return CatalogRequest{
+		UserID:           r.UserID,
+		AgentID:          r.AgentID,
+		TriggerType:      r.TriggerType,
+		TriggerSource:    r.TriggerSource,
+		DeviceTarget:     r.CurrentDeviceTarget(),
+		Public:           r.Public,
+		PrivateOwnerChat: r.IsPrivateOwnerChat(),
+	}
+}
+
 // refreshCatalog rebuilds a run's eligible catalog from the registered
 // services, never from a model-proposed name.
 func (e *Engine) refreshCatalog(r *Run) []tools.Definition {
 	ctx := r.Context()
-	builtIn := e.deps.Tools.Available(ctx, CatalogRequest{UserID: r.UserID, AgentID: r.AgentID, TriggerType: r.TriggerType, TriggerSource: r.TriggerSource, Public: r.Public})
+	builtIn := e.deps.Tools.Available(ctx, r.catalogRequest())
 	var external []tools.Definition
 	if r.Public == nil {
 		external = e.deps.Tools.External(ctx, r.UserID, r.AgentID)

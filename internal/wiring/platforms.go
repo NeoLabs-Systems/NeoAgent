@@ -77,6 +77,6 @@ func (a androidArtifacts) CreateBufferArtifact(ctx context.Context, userID strin
 
 // checkIntentURL refuses web addresses an Android intent must not open.
 func checkIntentURL(ctx context.Context, raw string) (bool, string, error) {
-	verdict, err := cloudsec.Checker{}.Validate(ctx, raw)
+	verdict, err := cloudsec.DefaultChecker().Validate(ctx, raw)
 	return verdict.Allowed, verdict.Reason, err
 }

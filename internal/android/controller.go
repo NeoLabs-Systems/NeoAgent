@@ -138,6 +138,19 @@ func (h *Host) Controller(userID string) (*Controller, error) {
 	return c, nil
 }
 
+// Available reports whether this host has an Android emulator running for
+// userID, and whether an Android emulator binary is installed locally.
+func (h *Host) Available(userID string) (running bool, installed bool) {
+	if h == nil {
+		return false, false
+	}
+	c, err := h.Controller(userID)
+	if err != nil {
+		return false, false
+	}
+	return c.LiveAdbSerial() != "", fileExists(emulatorBin(c.sdkDir))
+}
+
 // CloseAll stops every emulator this process started.
 func (h *Host) CloseAll() {
 	h.mu.Lock()

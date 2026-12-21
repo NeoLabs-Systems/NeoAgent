@@ -215,7 +215,7 @@ func (a *API) handleListRuns(w http.ResponseWriter, r *http.Request, userID int6
 	agentID := a.agentFromRequest(r, userID)
 	var total int
 	_ = a.cfg.DB.R.QueryRowContext(r.Context(), `SELECT COUNT(*) FROM agent_runs WHERE user_id = ? AND agent_id = ?`, userID, agentID).Scan(&total)
-	rows, err := a.cfg.DB.R.QueryContext(r.Context(), `SELECT * FROM agent_runs WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC LIMIT ? OFFSET ?`, userID, agentID, limit, offset)
+	rows, err := a.cfg.DB.R.QueryContext(r.Context(), `SELECT * FROM agent_runs WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ? OFFSET ?`, userID, agentID, limit, offset)
 	if err != nil {
 		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Internal server error"})
 		return

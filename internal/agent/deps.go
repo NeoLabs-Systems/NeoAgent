@@ -50,8 +50,12 @@ type CatalogRequest struct {
 	AgentID       string
 	TriggerType   string
 	TriggerSource string
+	DeviceTarget  string
 	// Public is set for runs that answer a public thread.
 	Public *PublicScope
+	// PrivateOwnerChat is true when the run is answering the owner in a
+	// private messaging chat (the only context where check_in_here works).
+	PrivateOwnerChat bool
 }
 
 // Tools is the tool catalog: built-ins, integrated tools, skills, the

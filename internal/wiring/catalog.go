@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/admin"
+	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -23,7 +24,7 @@ var publicModelHTTP = ssrf.NewClient(ssrf.Options{Timeout: time.Hour})
 var trustedModelHTTP = ssrf.NewClient(ssrf.Options{Timeout: time.Hour, AllowPrivate: true})
 
 func modelHTTP(trusted bool) *http.Client {
-	if trusted {
+	if trusted || cloudsec.AllowPrivate() {
 		return trustedModelHTTP
 	}
 	return publicModelHTTP
@@ -122,8 +123,9 @@ func (c *catalogCache) put(key string, models []llm.CatalogModel, ttl time.Durat
 }
 
 // discover runs the independent provider catalogs concurrently, preserving the
-// provider order returned by the settings store.
-func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) []map[string]any {
+// provider order returned by the settings store. It also reports the display
+// names of configured providers whose catalog endpoints could not be reached.
+func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) ([]map[string]any, []string) {
 	var statuses []settings.ProviderStatus
 	if c.serverOnly {
 		for _, d := range llm.ProviderDefinitions {
@@ -133,10 +135,11 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 		var err error
 		statuses, err = c.store.ProviderStatuses(ctx, userID, agentID)
 		if err != nil {
-			return nil
+			return nil, nil
 		}
 	}
 	results := make([][]map[string]any, len(statuses))
+	failed := make([]string, len(statuses))
 	var wg sync.WaitGroup
 	for i, st := range statuses {
 		rt, ok := runtimeProvider(st)
@@ -159,6 +162,14 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 				var err error
 				found, err = listCatalog(callCtx, rt.provider, decisions)
 				if err != nil || callCtx.Err() != nil {
+					if ctx.Err() == nil {
+						def, _ := llm.ProviderDefinitionFor(rt.status.ID)
+						label := def.Label
+						if label == "" {
+							label = rt.status.ID
+						}
+						failed[i] = label
+					}
 					return
 				}
 				// OpenRouter's own listing is the reference catalog's source,
@@ -214,7 +225,13 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 	for _, list := range results {
 		out = append(out, list...)
 	}
-	return out
+	var unreachable []string
+	for _, name := range failed {
+		if name != "" {
+			unreachable = append(unreachable, name)
+		}
+	}
+	return out, unreachable
 }
 
 func (c settingsCatalogAdapter) applyVisibility(ctx context.Context, userID int64, models []map[string]any, decisions bool) {

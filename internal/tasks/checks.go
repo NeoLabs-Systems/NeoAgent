@@ -331,7 +331,7 @@ var urlCheck = Check{
 		if err != nil {
 			return nil, err
 		}
-		if check := cloudsec.Check(address); !check.Allowed {
+		if check := cloudsec.DefaultChecker().Check(address); !check.Allowed {
 			return nil, errors.New(check.Reason)
 		}
 		status, err := optionalNumber(config.Val("status"))

@@ -76,10 +76,19 @@ type Gate struct {
 	Describer Describer
 	Log       *slog.Logger
 
-	mu      sync.Mutex
-	pending map[string]*pendingApproval
-	grants  map[string]bool
-	chat    ChatDelivery
+	mu        sync.Mutex
+	pending   map[string]*pendingApproval
+	grants    map[string]bool
+	chat      ChatDelivery
+	hasClient func(userID int64) bool
+}
+
+// SetHasClient installs a check for whether a user has any connected client
+// capable of answering approval prompts.
+func (g *Gate) SetHasClient(fn func(userID int64) bool) {
+	g.mu.Lock()
+	g.hasClient = fn
+	g.mu.Unlock()
 }
 
 // NewGate creates the gate and loads the session grants still in force.
@@ -163,6 +172,7 @@ func (g *Gate) logDecision(userID int64, runID, tool string, args map[string]any
 type ApprovalRequest struct {
 	UserID            int64
 	RunID, AgentID    string
+	TriggerSource     string
 	ToolName          string
 	Args              map[string]any
 	ArgOrder          []string
@@ -177,13 +187,22 @@ type ApprovalRequest struct {
 }
 
 // Request emits tool:approval_required and waits for a decision: "approved",
-// "denied", "timeout" or "expired".
+// "denied", "timeout", "expired" or "no_approver".
 func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 	id := uuid.NewString()
 	g.mu.Lock()
 	chat := g.chat
+	hasClient := g.hasClient
 	g.mu.Unlock()
 	inChat := chat != nil && chat.CanOffer(req.UserID, req.AgentID, req.Trust)
+	if !inChat && req.TriggerSource != "acp" && hasClient != nil && !hasClient(req.UserID) {
+		args := req.Args
+		if args == nil {
+			args = map[string]any{}
+		}
+		g.logDecision(req.UserID, req.RunID, req.ToolName, args, "denied", "once", "no_approver")
+		return "no_approver"
+	}
 	timeout := approvalTimeout
 	if inChat {
 		timeout = chatApprovalTimeout
@@ -657,7 +676,7 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 		g.Approvals.logDecision(userID, r.ID, name, args, "approved", "once", "smart")
 		return false, ""
 	}
-	req := ApprovalRequest{UserID: userID, RunID: r.ID, AgentID: r.AgentID, ToolName: name, Args: args, ArgOrder: argOrder(call), Trust: trust,
+	req := ApprovalRequest{UserID: userID, RunID: r.ID, AgentID: r.AgentID, TriggerSource: r.TriggerSource, ToolName: name, Args: args, ArgOrder: argOrder(call), Trust: trust,
 		Protected: protected, SmartReviewed: smart}
 	if escalation != nil {
 		req.Reason, req.ReasonKey, req.ReasonParams = escalation.Reason, escalation.ReasonKey, escalation.ReasonParams
@@ -667,6 +686,9 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 	case "approved":
 		approved = true
 		return false, ""
+	case "no_approver":
+		by = "no_approver"
+		return true, fmt.Sprintf(`"%s" requires the user's approval, but no client or chat is connected to answer approval prompts right now. Do not try other tools that require approval; report what you could not run and why.`, name)
 	case "expired":
 		by, gated = "approval_expired", false
 		return true, fmt.Sprintf(`Approval for "%s" expired because the server restarted or the run was interrupted. Do not retry unless the user explicitly asks you to try again.`, name)

@@ -93,6 +93,11 @@ func (s *Server) EmitToUser(userID int64, event string, payload any) {
 	s.hub.EmitToUser(userID, event, payload)
 }
 
+// HasUser reports whether the account has at least one connected socket.
+func (s *Server) HasUser(userID int64) bool {
+	return len(s.hub.Sockets(realtime.UserRoom(userID))) > 0
+}
+
 // EmitToRoom sends an event to all sockets in a room.
 func (s *Server) EmitToRoom(room, event string, payload any) {
 	s.hub.EmitToRoom(room, event, payload)

@@ -404,7 +404,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 		window = 20
 	}
 
-	builtIn := e.deps.Tools.Available(ctx, CatalogRequest{UserID: r.UserID, AgentID: r.AgentID, TriggerType: r.TriggerType, TriggerSource: r.TriggerSource, Public: r.Public})
+	builtIn := e.deps.Tools.Available(ctx, r.catalogRequest())
 	var external []tools.Definition
 	if r.Public == nil {
 		external = e.deps.Tools.External(ctx, r.UserID, r.AgentID)

@@ -123,6 +123,9 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 	if parent.SubagentDepth >= 1 {
 		return map[string]any{"error": "Sub-agents cannot spawn additional sub-agents. Continue the current child run or return results to the parent run."}, nil
 	}
+	if o.AgentID == "" {
+		o.AgentID = parent.AgentID
+	}
 	if o.Write && e.HasWritingSubagent(parentRunID) {
 		return map[string]any{"error": "Another sub-agent of this run is already changing the workspace. Wait for it, or start this one read-only."}, nil
 	}

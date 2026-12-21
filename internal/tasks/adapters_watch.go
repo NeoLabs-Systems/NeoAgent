@@ -56,7 +56,7 @@ var webWatchAdapter = Adapter{
 		if err != nil {
 			return nil, err
 		}
-		if check := cloudsec.Check(address); !check.Allowed {
+		if check := cloudsec.DefaultChecker().Check(address); !check.Allowed {
 			return nil, errors.New(check.Reason)
 		}
 		mode := strings.ToLower(trimText(config.Val("mode"), 10))

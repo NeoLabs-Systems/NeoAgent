@@ -10,6 +10,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -37,6 +38,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/security"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/skilllearning"
@@ -132,10 +134,13 @@ func modelFromRow(row map[string]any) aimodels.Model {
 }
 
 func (m agentModels) Catalog(ctx context.Context, userID int64, agentID string) ([]aimodels.Model, error) {
-	rows, _, _ := m.catalog.listModels(ctx, userID, agentID)
+	rows, _, _, unreachable := m.catalog.listModelsWithStatus(ctx, userID, agentID)
 	out := make([]aimodels.Model, 0, len(rows))
 	for _, row := range rows {
 		out = append(out, modelFromRow(row))
+	}
+	if len(out) == 0 && len(unreachable) > 0 {
+		return nil, aimodels.UnreachableError(unreachable)
 	}
 	return out, nil
 }
@@ -189,6 +194,8 @@ type agentCatalog struct {
 	mcp          *mcpserver.Manager
 	systemOne    systemOneEnabled
 	policies     *security.Policies
+	android      *android.Host
+	computer     *runtime.Manager
 	getenv       func(string) string
 }
 
@@ -237,6 +244,11 @@ func (c agentCatalog) Available(ctx context.Context, req agent.CatalogRequest) [
 	// browser_act runs on a SystemOne model, so it is offered only while SystemOne is on.
 	systemOneOn := c.systemOne != nil && c.systemOne(ctx, req.UserID, req.AgentID)
 	visibleAgent := c.visibleAgentTools(ctx, req)
+	androidRunning, androidInstalled := false, false
+	if c.android != nil {
+		androidRunning, androidInstalled = c.android.Available(userKey(req.UserID))
+	}
+	desktopAvailable := c.computer == nil || c.computer.HasDesktop(userKey(req.UserID), req.DeviceTarget)
 	var out []tools.Definition
 	for _, d := range list {
 		if d.Name == "browser_act" && !systemOneOn {
@@ -245,8 +257,19 @@ func (c agentCatalog) Available(ctx context.Context, req agent.CatalogRequest) [
 		if agentTools[d.Name] && !visibleAgent[d.Name] {
 			continue
 		}
+		if slices.Contains(d.Prerequisites, "android") {
+			if !androidRunning && (!androidInstalled || (d.Name != "android_start_emulator" && d.Name != "android_list_devices")) {
+				continue
+			}
+		}
+		if slices.Contains(d.Prerequisites, "desktop") && !desktopAvailable {
+			continue
+		}
 		if req.Public != nil && !req.Public.ToolNames[d.Name] {
 			continue
+		}
+		if d.Name == "create_task" && !req.PrivateOwnerChat {
+			d = withoutCheckInHere(d)
 		}
 		if _, ok := tools.Compact(d, true); !ok {
 			continue
@@ -256,10 +279,40 @@ func (c agentCatalog) Available(ctx context.Context, req agent.CatalogRequest) [
 	return out
 }
 
+// withoutCheckInHere returns a shallow-cloned create_task definition without
+// the check_in_here options that only work in a private owner messaging chat.
+func withoutCheckInHere(d tools.Definition) tools.Definition {
+	if idx := strings.Index(d.Description, " When the owner in a private messaging chat asks you to check back"); idx > 0 {
+		d.Description = d.Description[:idx]
+	}
+	if d.Parameters == nil {
+		return d
+	}
+	params := make(map[string]any, len(d.Parameters))
+	for k, v := range d.Parameters {
+		params[k] = v
+	}
+	if rawProps, ok := params["properties"].(map[string]any); ok {
+		props := make(map[string]any, len(rawProps))
+		for k, v := range rawProps {
+			if k == "check_in_here" || k == "check_in_expires_at" {
+				continue
+			}
+			props[k] = v
+		}
+		params["properties"] = props
+	}
+	d.Parameters = params
+	return d
+}
+
 // visibleAgentTools: handing work on needs an agent to hand it to, and
 // creating agents is off in task runs and where the policy says never.
 func (c agentCatalog) visibleAgentTools(ctx context.Context, req agent.CatalogRequest) map[string]bool {
 	visible := map[string]bool{}
+	if c.db == nil {
+		return visible
+	}
 	agentID, err := agentscope.Resolver{DB: c.db}.Resolve(ctx, req.UserID, req.AgentID)
 	if err != nil {
 		return visible
@@ -515,6 +568,8 @@ type engineSources struct {
 	validateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
 	onRunEnded           func(runID string)
 	computers            agent.Computers
+	android              *android.Host
+	computer             *runtime.Manager
 }
 
 // tools is the agent's tool catalog.
@@ -526,7 +581,7 @@ func (s engineSources) tools() agentCatalog {
 		}
 		return value != "" && value != "off"
 	}
-	return agentCatalog{db: s.db, registry: s.registry, skills: s.skills, integrations: s.integrations, mcp: s.mcp, systemOne: systemOneOn, policies: s.policies, getenv: os.Getenv}
+	return agentCatalog{db: s.db, registry: s.registry, skills: s.skills, integrations: s.integrations, mcp: s.mcp, systemOne: systemOneOn, policies: s.policies, android: s.android, computer: s.computer, getenv: os.Getenv}
 }
 
 func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllearning.Service) *agent.Engine {
@@ -854,7 +909,7 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 			in.Sender = social.Message.Sender
 		}
 		run.Inbound = in
-		run.PrivateOwnerChat = o.Audience == "owner" && o.MemoryAudience != "shared" && r.Public == nil && !social.IsGroup
+		run.PrivateOwnerChat = r.IsPrivateOwnerChat()
 	}
 	if r.Public != nil {
 		run.Public = &handlers.PublicScope{Platform: r.Public.Platform, ChatID: r.Public.ChatID, ToolNames: r.Public.ToolNames, ProviderKey: r.Public.IntegrationProvider, AppKey: r.Public.IntegrationApp}
@@ -1143,6 +1198,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	policies := &security.Policies{DB: w.d.DB, Catalog: security.NewCatalog(registry), ModeOverride: os.Getenv("NEOAGENT_TOOL_SECURITY_MODE")}
 	approvals := security.NewGate(w.d.DB, w.emitter, policies, w.d.Log)
+	approvals.SetHasClient(w.emitter.HasUser)
 	guard := &security.Guard{DB: w.d.DB, Policies: policies, Approvals: approvals, Registry: registry, Log: w.d.Log,
 		Reviewer:     smartReviewer{w.systemOne},
 		HostTerminal: registryEnvironment{db: w.d.DB}.HostTerminal,
@@ -1205,8 +1261,9 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	sources := engineSources{db: w.d.DB, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
 		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
-		surfaces: questions}
+		surfaces: questions, android: w.android}
 	if a.computer != nil && a.computer.Manager != nil {
+		sources.computer = a.computer.Manager
 		sources.workspace = toolRuntime{m: a.computer.Manager, android: w.android}
 		sources.computers = jobComputers{m: a.computer.Manager}
 		sources.onRunEnded = func(runID string) {

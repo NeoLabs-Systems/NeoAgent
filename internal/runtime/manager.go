@@ -84,11 +84,12 @@ type Manager struct {
 	local   *LocalBackend
 	daytona *DaytonaBackend
 
-	mu       sync.Mutex
-	leases   map[string]*Lease
-	displays map[string]*DisplaySession
-	startups map[string]chan struct{}
-	modes    map[string]string
+	mu          sync.Mutex
+	leases      map[string]*Lease
+	displays    map[string]*DisplaySession
+	startups    map[string]chan struct{}
+	modes       map[string]string
+	lastEmitted map[string]string
 	// keepAwake reports a user whose cloud computer runs work that must
 	// outlast idle time, such as a background job an agent waits on.
 	keepAwake func(key string) bool
@@ -96,7 +97,7 @@ type Manager struct {
 
 // NewManager creates the manager.
 func NewManager(o ManagerOptions) *Manager {
-	m := &Manager{o: o, backend: o.Backend, local: o.Local, daytona: o.Daytona, leases: map[string]*Lease{}, displays: map[string]*DisplaySession{}, startups: map[string]chan struct{}{}, modes: map[string]string{}}
+	m := &Manager{o: o, backend: o.Backend, local: o.Local, daytona: o.Daytona, leases: map[string]*Lease{}, displays: map[string]*DisplaySession{}, startups: map[string]chan struct{}{}, modes: map[string]string{}, lastEmitted: map[string]string{}}
 	switch {
 	case o.Backend != nil:
 		m.cloud = o.Backend
@@ -358,6 +359,52 @@ func computerLabel(provider string) string {
 	return "Cloud computer"
 }
 
+// CloudWorkspaceLocal reports whether plain workspace file operations for this
+// target should run directly against the server's per-user workspace rather
+// than booting or downloading a cloud VM runtime.
+func (m *Manager) CloudWorkspaceLocal(key, deviceTarget string) bool {
+	t, err := m.ResolveTarget(key, deviceTarget)
+	if err != nil || t.Provider != ProviderCloud {
+		return false
+	}
+	if m.backend == nil || m.backend.Alive(key) {
+		return false
+	}
+	if q, ok := m.backend.vm.(interface{ Installed() bool }); ok {
+		return !q.Installed()
+	}
+	if r := m.backend.vm.Readiness(); r != nil && !r.Bool("ready") {
+		return true
+	}
+	return false
+}
+
+// HasDesktop reports whether the target computer can provide an interactive
+// desktop right now (without downloading a missing VM runtime).
+func (m *Manager) HasDesktop(key, deviceTarget string) bool {
+	t, err := m.ResolveTarget(key, deviceTarget)
+	if err != nil {
+		return false
+	}
+	if t.Provider == ProviderCloud && m.CloudWorkspaceLocal(key, deviceTarget) {
+		return false
+	}
+	c := m.computerOf(t)
+	if c == nil {
+		return false
+	}
+	st := c.Status(context.Background(), key)
+	if st == nil {
+		return false
+	}
+	if raw, ok := st.Get("capabilities"); ok {
+		if caps, ok := raw.([]string); ok {
+			return contains(caps, "desktop")
+		}
+	}
+	return false
+}
+
 // EmitStatus sends the user's computer status to their clients.
 func (m *Manager) EmitStatus(key string) { m.emit(key) }
 
@@ -365,9 +412,21 @@ func (m *Manager) emit(key string) {
 	if key == "" || m.o.EmitStatus == nil {
 		return
 	}
-	if status, err := m.Status(key, ""); err == nil {
-		m.o.EmitStatus(key, status)
+	status, err := m.Status(key, "")
+	if err != nil {
+		return
 	}
+	if encoded, err := json.Marshal(status); err == nil {
+		sig := string(encoded)
+		m.mu.Lock()
+		if m.lastEmitted[key] == sig {
+			m.mu.Unlock()
+			return
+		}
+		m.lastEmitted[key] = sig
+		m.mu.Unlock()
+	}
+	m.o.EmitStatus(key, status)
 }
 
 func (m *Manager) notifyLeaseChange(key string) {

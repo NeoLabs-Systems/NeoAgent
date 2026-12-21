@@ -110,7 +110,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		BraveSearchKey:     getenv("BRAVE_SEARCH_API_KEY"),
 		HTTP:               handlers.NewHTTPRequester(s.Version, getenv),
 		URLCheck: func(ctx context.Context, raw string) (bool, string) {
-			r, err := cloudsec.Checker{}.Validate(ctx, raw)
+			r, err := cloudsec.DefaultChecker().Validate(ctx, raw)
 			if err != nil {
 				return false, err.Error()
 			}
@@ -125,6 +125,10 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 				return guestMap(s.Computer.RequestComputer(ctx, userKey(userID), method, path, body, deviceTarget, runtime.RequestOptions{}))
 			},
 			Resolve: resolverOf(s.Workspaces),
+			Local:   s.Workspaces,
+			UseLocal: func(userID int64, deviceTarget string) bool {
+				return s.Computer.CloudWorkspaceLocal(userKey(userID), deviceTarget)
+			},
 		}
 	}
 	if s.Memory != nil {

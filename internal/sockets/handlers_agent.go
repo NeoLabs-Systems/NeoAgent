@@ -331,7 +331,7 @@ func (c *client) agentHistory(ev *realtime.Event) {
 	}
 	limit := boundedInt(data, "limit", 20, 1, 100)
 	runs, err := queryRows(ctx, c.srv.cfg.DB.R,
-		`SELECT * FROM agent_runs WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC LIMIT ?`,
+		`SELECT * FROM agent_runs WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC, rowid DESC LIMIT ?`,
 		c.userID, nullString(agentID), limit)
 	if err != nil {
 		fail(err)

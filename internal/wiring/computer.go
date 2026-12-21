@@ -16,6 +16,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
+	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/daytona"
 	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
@@ -41,9 +42,11 @@ type computer struct {
 	teach *teach.Service
 }
 
-// daytonaHTTP reaches Daytona: public addresses only, since users name the
-// API URL of a self-hosted Daytona themselves.
-var daytonaHTTP = ssrf.NewClient(ssrf.Options{Timeout: 35 * time.Minute})
+// daytonaHTTP reaches Daytona: public addresses by default, or private
+// addresses when NEOAGENT_HTTP_ALLOW_PRIVATE=true is set for lab instances.
+func newDaytonaHTTP() *http.Client {
+	return ssrf.NewClient(ssrf.Options{Timeout: 35 * time.Minute, AllowPrivate: cloudsec.AllowPrivate()})
+}
 
 // newComputer builds the runtime TERMINAL_ENV selects. Teach Mode and agent
 // pausing are attached later by whoever owns them (SetTeach, SetRuns).
@@ -71,7 +74,7 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 		Backend:     backend,
 		Host:        host,
 		Local:       &runtime.LocalBackend{Registry: devices, Artifacts: art},
-		Daytona:     &runtime.DaytonaBackend{Store: &daytona.Store{DB: d.DB, Box: d.Box}, HTTP: daytonaHTTP},
+		Daytona:     &runtime.DaytonaBackend{Store: &daytona.Store{DB: d.DB, Box: d.Box}, HTTP: newDaytonaHTTP()},
 		TerminalEnv: runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")),
 		Artifacts:   art,
 		DB:          d.DB,

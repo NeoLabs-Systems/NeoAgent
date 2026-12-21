@@ -432,6 +432,13 @@ func (d *deferredEmitter) EmitToUser(userID int64, event string, payload any) {
 	}
 }
 
+func (d *deferredEmitter) HasUser(userID int64) bool {
+	d.mu.RLock()
+	s := d.srv
+	d.mu.RUnlock()
+	return s != nil && s.HasUser(userID)
+}
+
 // socketServices implements sockets.Services over the domain packages.
 type socketServices struct {
 	link         *engineLink

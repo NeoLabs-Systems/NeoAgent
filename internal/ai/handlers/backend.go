@@ -366,8 +366,27 @@ func publicRefusal(scope *PublicScope, name string, args dyn.Map) string {
 	return ""
 }
 
+func (b *Backend) usesLocalWorkspace(run *Run) bool {
+	if b == nil || b.d.Workspace == nil || run == nil {
+		return false
+	}
+	u, ok := b.d.Workspace.(interface{ UsesLocal(int64, string) bool })
+	return ok && u.UsesLocal(run.UserID, run.DeviceTarget)
+}
+
+func isWorkspaceFileTool(name string) bool {
+	switch name {
+	case "read_file", "read_files", "write_file", "edit_file", "replace_file_range", "list_directory", "search_files":
+		return true
+	}
+	return false
+}
+
 func (b *Backend) acquireComputerControl(c *call) error {
 	if b.d.Runtime == nil || b.d.Tools == nil {
+		return nil
+	}
+	if isWorkspaceFileTool(c.name) && b.usesLocalWorkspace(c.run) {
 		return nil
 	}
 	prereq := b.d.Tools.Meta(c.name, nil).Prerequisites

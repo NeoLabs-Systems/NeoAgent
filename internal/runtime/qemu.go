@@ -178,6 +178,10 @@ func (m *QemuManager) current() qemuTools {
 	return m.tools
 }
 
+// Installed reports whether QEMU binaries are already installed locally
+// without needing a runtime download.
+func (m *QemuManager) Installed() bool { return m.current().installed() }
+
 // ensureQemu downloads the computer runtime the first time a computer starts
 // on a machine without QEMU, then picks it up without a restart.
 func (m *QemuManager) ensureQemu(ctx context.Context) error {
