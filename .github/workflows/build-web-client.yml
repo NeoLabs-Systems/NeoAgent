@@ -15,6 +15,8 @@ on:
       - 'flutter_app/**'
       - '.github/actions/build-web/**'
       - 'scripts/build-web-client.sh'
+      - 'cmd/neoagent-release/**'
+      - 'internal/release/**'
       - '.github/workflows/build-web-client.yml'
   workflow_dispatch:
 
@@ -28,16 +30,16 @@ concurrency:
 jobs:
   build:
     name: Build and commit bundled web client
-    if: github.actor != 'github-actions[bot]'
+    if: github.event_name == 'workflow_dispatch' || github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Set up Flutter
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e

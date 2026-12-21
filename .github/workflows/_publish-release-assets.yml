@@ -46,7 +46,7 @@ jobs:
       STAGE: ${{ contains(github.workflow_ref, '/_publish-release-assets.yml@') && 'all' || inputs.stage }}
     steps:
       - name: Checkout release tooling
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # By hand, the tooling of the branch it was started on, which may
           # postdate the release.
@@ -60,11 +60,11 @@ jobs:
         run: gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --dir dist
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Download Windows artifact
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           pattern: neoagent-windows-installer-*
@@ -73,7 +73,7 @@ jobs:
 
       - name: Download macOS artifact
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           pattern: neoagent-macos-installer-*
@@ -82,7 +82,7 @@ jobs:
 
       - name: Download Linux artifact
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           name: neoagent-linux-installer
@@ -91,7 +91,7 @@ jobs:
 
       - name: Download Windows runtime
         if: env.FROM_RELEASE != 'true'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           pattern: neoagent-windows-runtime-*
@@ -99,7 +99,7 @@ jobs:
 
       - name: Download macOS runtime
         if: env.FROM_RELEASE != 'true'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           pattern: neoagent-macos-runtime-*
@@ -107,7 +107,7 @@ jobs:
 
       - name: Download Linux runtime
         if: env.FROM_RELEASE != 'true'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           name: neoagent-linux-runtime
@@ -115,7 +115,7 @@ jobs:
 
       - name: Download Android artifact
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           name: neoagent-android-installer
@@ -124,7 +124,7 @@ jobs:
 
       - name: Download firmware artifact
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           name: neoagent-wearable-firmware
@@ -134,7 +134,7 @@ jobs:
       # signed, so it is the same file and not signed again.
       - name: Download runtime manifest
         if: env.STAGE == 'apps'
-        uses: actions/download-artifact@v4.2.0
+        uses: actions/download-artifact@v7
         with:
           path: dist
           name: neoagent-runtime-manifest
@@ -180,7 +180,7 @@ jobs:
 
       - name: Keep runtime manifest for the apps stage
         if: env.STAGE == 'executables'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-runtime-manifest
           path: |

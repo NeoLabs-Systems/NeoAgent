@@ -47,12 +47,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Set up Flutter
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
@@ -61,7 +61,7 @@ jobs:
         uses: ./.github/actions/build-web
 
       - name: Upload web client
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-ci-web-bundle
           path: public
@@ -84,12 +84,12 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Resolve Windows signing configuration
         shell: pwsh
@@ -130,7 +130,7 @@ jobs:
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
 
       - name: Download web client for Windows runtime
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: neoagent-ci-web-bundle
           path: public
@@ -155,6 +155,9 @@ jobs:
             Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
             Sort-Object FullName -Descending |
             Select-Object -First 1
+          if (-not $signTool) {
+            throw "signtool.exe was not found."
+          }
           Get-ChildItem "dist/neoagent-cli-windows-*.exe" |
             ForEach-Object {
               & $signTool.FullName sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f $env:NEOAGENT_WINDOWS_CERTIFICATE /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD $_.FullName
@@ -241,7 +244,7 @@ jobs:
           computer-runtime: ${{ env.QEMU_RUNTIME }}
 
       - name: Upload Windows runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-windows-runtime-${{ matrix.architecture }}
           path: |
@@ -277,12 +280,12 @@ jobs:
     runs-on: ${{ matrix.runner }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Resolve macOS signing configuration
         env:
@@ -351,7 +354,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Download web client for macOS runtime
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: neoagent-ci-web-bundle
           path: public
@@ -396,7 +399,7 @@ jobs:
 
       - name: Restore portable macOS QEMU runtime
         id: qemu-cache
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}
           key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
@@ -417,7 +420,7 @@ jobs:
 
       - name: Save portable macOS QEMU runtime
         if: steps.qemu-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}
           key: ${{ steps.qemu-cache.outputs.cache-primary-key }}
@@ -433,7 +436,7 @@ jobs:
           computer-runtime: ${{ env.QEMU_RUNTIME }}
 
       - name: Upload macOS runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-macos-runtime-${{ matrix.architecture }}
           path: |
@@ -461,12 +464,12 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Resolve app version
         id: version
@@ -483,7 +486,7 @@ jobs:
           echo "deb_version=$DEB_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Download web client for Linux runtime
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: neoagent-ci-web-bundle
           path: public
@@ -517,7 +520,7 @@ jobs:
           computer-runtime: ${{ env.QEMU_RUNTIME }}
 
       - name: Upload Linux runtime
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-linux-runtime
           path: |

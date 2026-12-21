@@ -65,6 +65,12 @@ type API struct {
 
 // New creates a release list API.
 func New(cfg Config) *API {
+	if cfg.Log == nil {
+		cfg.Log = slog.Default()
+	}
+	if cfg.Client == nil {
+		cfg.Client = &release.Client{}
+	}
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}

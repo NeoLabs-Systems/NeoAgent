@@ -117,7 +117,7 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 	c.mu.Unlock()
 	// The app can answer while the prompt is on its way.
 	if !c.gate.IsPending(o.ApprovalID) {
-		c.remove(entry)
+		c.remove(entry, ref)
 	}
 }
 
@@ -133,12 +133,16 @@ func (c *chatApprovals) Withdraw(approvalID string, timedOut bool) {
 	c.mu.Lock()
 	entry := c.prompts[approvalID]
 	delete(c.prompts, approvalID)
+	var ref messaging.InteractionRef
+	if entry != nil {
+		ref = entry.ref
+	}
 	c.mu.Unlock()
 	if entry == nil {
 		return
 	}
-	if entry.ref.MessageID != "" {
-		c.remove(entry)
+	if ref.MessageID != "" {
+		c.remove(entry, ref)
 	}
 	if timedOut {
 		go func() {
@@ -149,12 +153,12 @@ func (c *chatApprovals) Withdraw(approvalID string, timedOut bool) {
 	}
 }
 
-func (c *chatApprovals) remove(entry *chatPrompt) {
+func (c *chatApprovals) remove(entry *chatPrompt, ref messaging.InteractionRef) {
 	c.mu.Lock()
 	delete(c.prompts, entry.approvalID)
 	c.mu.Unlock()
 	go func() {
-		if err := c.mgr.DeleteInteraction(context.Background(), entry.userID, entry.agentID, entry.platform, entry.chatID, entry.ref); err != nil {
+		if err := c.mgr.DeleteInteraction(context.Background(), entry.userID, entry.agentID, entry.platform, entry.chatID, ref); err != nil {
 			c.log.Warn("Could not remove an approval prompt", "error", err)
 		}
 	}()

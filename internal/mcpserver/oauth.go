@@ -112,7 +112,7 @@ func (s *savedTokens) Token() (*oauth2.Token, error) {
 		}
 		return nil, err
 	}
-	if s.stored == nil || s.stored.AccessToken != tok.AccessToken {
+	if s.stored == nil || s.stored.AccessToken != tok.AccessToken || s.stored.RefreshToken != tok.RefreshToken {
 		if err := s.m.store.SaveTokens(context.Background(), s.serverID, tokenRecord(s.conf, tok)); err != nil {
 			s.m.log.Error("saving MCP OAuth tokens failed", "server", s.serverID, "error", err)
 		} else {

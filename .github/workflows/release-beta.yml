@@ -34,13 +34,13 @@ jobs:
       release_sha: ${{ steps.capture_release_sha.outputs.release_sha }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
           ref: beta
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Configure Git identity
         run: |
@@ -56,7 +56,7 @@ jobs:
           git fetch --tags --force
           file_version="$(go run ./cmd/neoagent-release version)"
           file_base="${file_version%%-*}"
-          latest_stable="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | sed 's/^v//' | sort -V | tail -n 1)"
+          latest_stable="$(git tag --list 'v[0-9]*.[0-9]*.[0-9]*' | { grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' || true; } | sed 's/^v//' | sort -V | tail -n 1)"
           latest_stable="${latest_stable:-0.0.0}"
           IFS=. read -r major minor patch <<< "$latest_stable"
           stable_next="${major}.${minor}.$((patch + 1))"
@@ -82,10 +82,10 @@ jobs:
         run: |
           for attempt in 1 2 3 4 5; do
             git fetch origin beta
-            git rebase origin/beta
+            git rebase -X theirs origin/beta
             git tag --force "${{ env.NEW_VERSION }}" -m "chore(beta-release): v${{ steps.beta_version.outputs.version }}"
 
-            if git push origin HEAD:beta && git push origin "${{ env.NEW_VERSION }}"; then
+            if git push --atomic origin HEAD:beta "${{ env.NEW_VERSION }}"; then
               exit 0
             fi
 

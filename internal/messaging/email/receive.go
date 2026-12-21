@@ -71,9 +71,12 @@ func (p *Platform) saveCursor(c cursor) {
 func (p *Platform) receive(ctx context.Context) {
 	wait := retryMin
 	for ctx.Err() == nil {
-		err := p.session(ctx)
+		connected, err := p.session(ctx)
 		if ctx.Err() != nil {
 			return
+		}
+		if connected {
+			wait = retryMin
 		}
 		p.log.Warn("email: receiving stopped, retrying", "error", err, "in", wait)
 		p.setStatus(messaging.StatusReconnecting)
@@ -89,7 +92,7 @@ func (p *Platform) receive(ctx context.Context) {
 
 // session is one IMAP connection: it answers what came in, then waits for
 // more with IDLE, or by asking again a minute later.
-func (p *Platform) session(ctx context.Context) error {
+func (p *Platform) session(ctx context.Context) (connected bool, err error) {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	arrived := make(chan struct{}, 1)
@@ -104,25 +107,30 @@ func (p *Platform) session(ctx context.Context) error {
 		},
 	}})
 	if err != nil {
-		return err
+		return false, err
 	}
 	defer c.Close()
 	selected, err := c.Select("INBOX", nil).Wait()
 	if err != nil {
-		return err
+		return false, err
 	}
 	cur, ok := p.loadCursor()
 	if !ok || cur.Validity != selected.UIDValidity {
 		// A new mailbox, or one the server renumbered: start from now.
-		cur = cursor{Validity: selected.UIDValidity, Last: uint32(selected.UIDNext) - 1}
+		var last uint32
+		if selected.UIDNext > 0 {
+			last = uint32(selected.UIDNext) - 1
+		}
+		cur = cursor{Validity: selected.UIDValidity, Last: last}
 		p.saveCursor(cur)
 	}
 	p.setStatus(messaging.StatusConnected)
+	connected = true
 	idle := c.Caps().Has(imap.CapIdle)
 	for {
 		var backlog bool
 		if cur, backlog, err = p.readNew(ctx, c, cur); err != nil {
-			return err
+			return connected, err
 		}
 		if backlog {
 			// Resume from the newly saved cursor without waiting for fresh
@@ -132,14 +140,14 @@ func (p *Platform) session(ctx context.Context) error {
 		if !idle {
 			select {
 			case <-ctx.Done():
-				return ctx.Err()
+				return connected, ctx.Err()
 			case <-time.After(pollEvery):
 			}
 			continue
 		}
 		cmd, err := c.Idle()
 		if err != nil {
-			return err
+			return connected, err
 		}
 		select {
 		case <-ctx.Done():
@@ -147,13 +155,13 @@ func (p *Platform) session(ctx context.Context) error {
 		case <-time.After(idleFor):
 		}
 		if err := cmd.Close(); err != nil {
-			return err
+			return connected, err
 		}
 		if err := cmd.Wait(); err != nil {
-			return err
+			return connected, err
 		}
 		if ctx.Err() != nil {
-			return ctx.Err()
+			return connected, ctx.Err()
 		}
 	}
 }

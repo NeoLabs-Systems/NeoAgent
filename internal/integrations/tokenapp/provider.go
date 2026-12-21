@@ -91,7 +91,9 @@ func (p *Provider) get(token string) Get {
 			}
 			// Only the retry hint is needed by the integration manager.
 			headers := http.Header{}
-			headers.Set("Retry-After", resp.Header.Get("Retry-After"))
+			if retryAfter := resp.Header.Get("Retry-After"); retryAfter != "" {
+				headers.Set("Retry-After", retryAfter)
+			}
 			return &oauthclient.Error{Status: resp.Status, Message: message, Header: headers}
 		}
 		if err := json.Unmarshal(resp.Body, dest); err != nil {

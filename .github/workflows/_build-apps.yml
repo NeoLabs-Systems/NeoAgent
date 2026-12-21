@@ -54,12 +54,12 @@ jobs:
         working-directory: flutter_app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       # flutter-action unpacks the SDK with unzip, which some windows-latest
       # images no longer ship in Git Bash.
@@ -187,7 +187,7 @@ jobs:
       - name: Build Windows app
         shell: pwsh
         run: |
-          $channel = if ("${{ inputs.release_tag }}" -match "-beta\\.") { "beta" } else { "stable" }
+          $channel = if ("${{ inputs.release_tag }}" -match '-beta\.') { "beta" } else { "stable" }
           flutter build windows --release "--dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=$($env:RUNTIME_SIGNING_PUBLIC_KEY)" "--dart-define=NEOAGENT_RELEASE_CHANNEL=$channel" "--dart-define=NEOLABS_APP_VERSION=${{ inputs.release_tag }}"
 
       - name: Sign Windows application
@@ -303,6 +303,9 @@ jobs:
             Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } |
             Sort-Object FullName -Descending |
             Select-Object -First 1
+          if (-not $signTool) {
+            throw "signtool.exe was not found."
+          }
           Get-ChildItem "$env:GITHUB_WORKSPACE\dist\neoagent-windows-${{ matrix.architecture }}-setup-*.exe" |
             ForEach-Object {
               & $signTool.FullName sign /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 /f $env:NEOAGENT_WINDOWS_CERTIFICATE /p $env:WINDOWS_SIGNING_CERTIFICATE_PASSWORD $_.FullName
@@ -310,7 +313,7 @@ jobs:
             }
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-windows-installer-${{ matrix.architecture }}
           path: dist/neoagent-windows-${{ matrix.architecture }}-setup-*.exe
@@ -334,12 +337,12 @@ jobs:
         working-directory: flutter_app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Set up Flutter
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
@@ -438,7 +441,7 @@ jobs:
             exit 1
           fi
 
-          if [ -n "${APPLE_DEVELOPER_ID_IDENTITY:-}" ]; then
+          if [ "${APPLE_SIGN_ENABLED:-}" = "true" ] && [ -n "${APPLE_DEVELOPER_ID_IDENTITY:-}" ]; then
             codesign \
               --force \
               --deep \
@@ -526,7 +529,7 @@ jobs:
           rm "$UNIVERSAL"
 
       - name: Upload macOS artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-macos-installer-universal
           path: dist/neoagent-macos-*.dmg
@@ -547,12 +550,12 @@ jobs:
         working-directory: flutter_app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
       - name: Set up Go
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@1cd3668653c972a8c10cffcf52be95638bba74f8
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
 
       - name: Install Linux build dependencies
         run: |
@@ -767,7 +770,7 @@ jobs:
             "$APPDIR" "$DIST_DIR/neoagent-linux-x86_64-$VERSION.AppImage"
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-linux-installer
           path: |
@@ -794,7 +797,7 @@ jobs:
         working-directory: flutter_app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}
 
@@ -921,7 +924,7 @@ jobs:
           ls -la ../dist
 
       - name: Upload Android artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: neoagent-android-installer
           path: dist/*.apk
