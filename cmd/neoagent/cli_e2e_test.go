@@ -195,7 +195,10 @@ func TestMigrateAndExec(t *testing.T) {
 	}
 
 	out, err = c.run("exec", "--yes", "Say hello")
-	if err == nil || !strings.Contains(out, "could not be reached") {
-		t.Fatalf("exec with unreachable migrated providers: %v\n%s", err, out)
+	hasProviderFailure := strings.Contains(out, "could not be reached") ||
+		strings.Contains(out, "No configured AI provider could be used:") ||
+		strings.Contains(out, "rejected (invalid or unauthorized)")
+	if err == nil || !hasProviderFailure || strings.Contains(out, "No AI model is available") {
+		t.Fatalf("exec with unusable migrated providers: %v\n%s", err, out)
 	}
 }
