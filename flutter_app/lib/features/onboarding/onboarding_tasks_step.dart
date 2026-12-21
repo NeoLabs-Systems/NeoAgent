@@ -217,7 +217,7 @@ class _RoutineRow extends StatelessWidget {
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    recommendation.scheduleLabel,
+                    recommendation.triggerLabel,
                     style: GoogleFonts.geist(color: p.textMuted, fontSize: 12),
                   ),
                 ],

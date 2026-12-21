@@ -159,13 +159,6 @@ func assembleRuntime(o StageOptions, app string) error {
 	return nil
 }
 
-func exe(platform, name string) string {
-	if platform == "windows" {
-		return name + ".exe"
-	}
-	return name
-}
-
 func copyFile(src, dst string, mode os.FileMode) error {
 	data, err := os.ReadFile(src)
 	if err != nil {
