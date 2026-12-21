@@ -423,7 +423,7 @@ class _LauncherHomeViewState extends State<LauncherHomeView> {
                 _SectionTitle(appStrings.appUpdates),
                 const SizedBox(height: 14),
                 if (controller.appUpdaterConfigured)
-                  _AppUpdatePanel(controller: controller)
+                  _AppUpdatePanel(controller: controller, framed: false)
                 else
                   Text(
                     appStrings.updatesAreNotConfiguredForThis,

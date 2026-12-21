@@ -618,21 +618,10 @@ class _ServerPanelState extends State<ServerPanel> {
     );
   }
 
-  Widget _appUpdateCard() {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            _cardTitle(appStrings.desktopApp),
-            const SizedBox(height: 14),
-            _AppUpdatePanel(controller: widget.controller),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget _appUpdateCard() => _AppUpdatePanel(
+    controller: widget.controller,
+    title: appStrings.desktopApp,
+  );
 
   String _channelLabel(String channel) => channel == 'beta' ? 'Beta' : 'Stable';
 }

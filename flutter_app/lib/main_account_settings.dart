@@ -446,14 +446,13 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
         _SettingsGroup(
           title: appStrings.thisDevice,
           children: <Widget>[
-            _SettingsRow(
-              anchor: 'signOut',
-              label: appStrings.signOut,
-              description: appStrings.settingsSignOutDescription,
-              control: OutlinedButton.icon(
-                onPressed: controller.logout,
-                icon: Icon(Icons.logout, size: 18),
-                label: Text(appStrings.signOut),
+            _SettingsAnchor(
+              id: 'signOut',
+              child: NeoSettingsSignOutRow(
+                palette: _palette,
+                label: appStrings.signOut,
+                description: appStrings.settingsSignOutDescription,
+                onSignOut: controller.logout,
               ),
             ),
             _DataSharingSetting(controller: controller),
@@ -855,7 +854,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
               ? appStrings.arg1RecoveryCodesAreStillAvailable(recoveryCount)
               : appStrings.useAnAuthenticatorAppSuchAs,
           trailing: _StatusPill(
-            label: twoFactorEnabled ? 'Enabled' : 'Disabled',
+            label: twoFactorEnabled ? appStrings.enabled : appStrings.disabled,
             color: twoFactorEnabled ? _success : _warning,
           ),
           children: <Widget>[
@@ -883,7 +882,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
               appStrings.signInWithAHardwareKey + appStrings.aKeyThatAsksForA,
           trailing: _StatusPill(
             label: keys.isEmpty
-                ? 'None'
+                ? appStrings.none
                 : appStrings.arg1Registered(keys.length),
             color: keys.isEmpty ? _warning : _success,
           ),
@@ -893,7 +892,7 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
                 securityKey: key,
                 busy: controller.isConfiguringTwoFactor,
                 onRename: () => _renameSecurityKey(key),
-                onRemove: () => controller.removeSecurityKey(key.id),
+                onRemove: () => unawaited(_confirmRemoveSecurityKey(key)),
               ),
             _SettingsBlock(child: _buildAddSecurityKey()),
           ],
@@ -967,10 +966,57 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
               ].join(' · ');
             },
             describeError: _formatCaughtError,
+            confirmSignOutEverywhere: _confirmSignOutEverywhere,
           ),
         ),
       ],
     );
+  }
+
+  Future<bool> _confirmSignOutEverywhere() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(appStrings.signOutEverywhere),
+        content: Text(appStrings.settingsSignOutDescription),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(appStrings.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: _danger),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(appStrings.signOutEverywhere),
+          ),
+        ],
+      ),
+    );
+    return confirmed == true;
+  }
+
+  Future<void> _confirmRemoveSecurityKey(SecurityKeyItem key) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(appStrings.securityKeys),
+        content: Text('${appStrings.remove} "${key.label}"?'),
+        actions: <Widget>[
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(appStrings.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: _danger),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(appStrings.remove),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true && mounted) {
+      await widget.controller.removeSecurityKey(key.id);
+    }
   }
 
   Future<void> _addSecurityKey() async {

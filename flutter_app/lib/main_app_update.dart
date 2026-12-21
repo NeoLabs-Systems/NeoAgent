@@ -44,9 +44,15 @@ NeoAppUpdateStrings _appUpdateStrings(NeoAgentController controller) =>
 
 /// The app's own updates in settings, on desktop and in the Android launcher.
 class _AppUpdatePanel extends StatelessWidget {
-  const _AppUpdatePanel({required this.controller});
+  const _AppUpdatePanel({
+    required this.controller,
+    this.title,
+    this.framed = true,
+  });
 
   final NeoAgentController controller;
+  final String? title;
+  final bool framed;
 
   @override
   Widget build(BuildContext context) => NeoAppUpdatePanel(
@@ -59,5 +65,7 @@ class _AppUpdatePanel extends StatelessWidget {
     checkAutomatically: controller.appUpdateAutoCheckEnabled,
     onCheckAutomaticallyChanged: (enabled) =>
         unawaited(controller.setAppUpdateAutoCheckEnabled(enabled)),
+    title: title,
+    framed: framed,
   );
 }

@@ -213,44 +213,13 @@ class _SettingsNavItem extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 2),
-      child: Material(
-        color: selected ? _accentMuted : Colors.transparent,
-        borderRadius: BorderRadius.circular(10),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(10),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-            child: Row(
-              children: <Widget>[
-                Icon(
-                  page.icon,
-                  size: 18,
-                  color: selected ? _accent : _textMuted,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    page.label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected ? _textPrimary : _textSecondary,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NeoSettingsNavRailItem(
+    palette: _palette,
+    icon: page.icon,
+    label: page.label,
+    selected: selected,
+    onTap: onTap,
+  );
 }
 
 class _SettingsSearchField extends StatelessWidget {
@@ -263,28 +232,12 @@ class _SettingsSearchField extends StatelessWidget {
   final VoidCallback onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    return TextField(
-      controller: controller,
-      onChanged: (_) => onChanged(),
-      textInputAction: TextInputAction.search,
-      decoration: InputDecoration(
-        isDense: true,
-        hintText: appStrings.settingsSearchHint,
-        prefixIcon: Icon(Icons.search, size: 18, color: _textMuted),
-        suffixIcon: controller.text.isEmpty
-            ? null
-            : IconButton(
-                tooltip: appStrings.clear,
-                icon: Icon(Icons.close, size: 18, color: _textMuted),
-                onPressed: () {
-                  controller.clear();
-                  onChanged();
-                },
-              ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NeoSettingsSearchField(
+    palette: _palette,
+    controller: controller,
+    hintText: appStrings.settingsSearchHint,
+    onChanged: (_) => onChanged(),
+  );
 }
 
 /// One searchable setting: the page it lives on and the anchor its row
@@ -753,46 +706,27 @@ class _SettingsPageView extends StatelessWidget {
   final VoidCallback? onBack;
 
   @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: _pagePadding(context),
-      children: <Widget>[
-        Align(
-          alignment: Alignment.topLeft,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 880),
-            child: _SettingsHighlightScope(
-              highlight: highlight,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  if (onBack != null)
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: TextButton.icon(
-                        onPressed: onBack,
-                        icon: Icon(Icons.arrow_back_ios_new_rounded, size: 16),
-                        label: Text(appStrings.settings),
-                      ),
-                    ),
-                  _SettingsPageHeader(controller: controller, page: page),
-                  const SizedBox(height: 26),
-                  if (controller.errorMessage != null) ...<Widget>[
-                    _InlineError(
-                      message: controller.errorMessage!,
-                      onDismiss: controller.clearInlineError,
-                    ),
-                    const SizedBox(height: 18),
-                  ],
-                  _settingsPageBody(controller, page),
-                ],
-              ),
+  Widget build(BuildContext context) => _SettingsHighlightScope(
+    highlight: highlight,
+    child: NeoSettingsPageView(
+      onBack: onBack,
+      backLabel: appStrings.settings,
+      header: _SettingsPageHeader(controller: controller, page: page),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          if (controller.errorMessage != null) ...<Widget>[
+            _InlineError(
+              message: controller.errorMessage!,
+              onDismiss: controller.clearInlineError,
             ),
-          ),
-        ),
-      ],
-    );
-  }
+            const SizedBox(height: 18),
+          ],
+          _settingsPageBody(controller, page),
+        ],
+      ),
+    ),
+  );
 }
 
 Widget _settingsPageBody(NeoAgentController controller, SettingsPage page) {
@@ -831,63 +765,14 @@ class _SettingsPageHeader extends StatelessWidget {
   final SettingsPage page;
 
   @override
-  Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 760;
-    final heading = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(page.scope.label.toUpperCase(), style: _sectionEyebrowStyle()),
-        const SizedBox(height: 8),
-        Text(page.label, style: _displayTitleStyle(compact ? 24 : 30)),
-        const SizedBox(height: 8),
-        Text(
-          page.description,
-          style: TextStyle(color: _textSecondary, height: 1.5),
-        ),
-      ],
-    );
-    final scope = _scopeIndicator();
-    final status = ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 300),
-      child: _SettingsSaveStatus(controller: controller),
-    );
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        if (constraints.maxWidth < 640) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              heading,
-              const SizedBox(height: 14),
-              Wrap(
-                spacing: 14,
-                runSpacing: 10,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: <Widget>[if (scope != null) scope, status],
-              ),
-            ],
-          );
-        }
-        return Row(
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: <Widget>[
-            Expanded(child: heading),
-            const SizedBox(width: 24),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: <Widget>[
-                if (scope != null) ...<Widget>[
-                  scope,
-                  const SizedBox(height: 10),
-                ],
-                status,
-              ],
-            ),
-          ],
-        );
-      },
-    );
-  }
+  Widget build(BuildContext context) => NeoSettingsPageHeader(
+    palette: _palette,
+    eyebrow: page.scope.label,
+    title: page.label,
+    description: page.description,
+    trailing: _scopeIndicator(),
+    status: _SettingsSaveStatus(controller: controller),
+  );
 
   Widget? _scopeIndicator() {
     switch (page.scope) {
@@ -927,29 +812,8 @@ class _SettingsScopePill extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-      decoration: BoxDecoration(
-        color: _bgTertiary,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: _border),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(icon, size: 14, color: _textSecondary),
-          const SizedBox(width: 7),
-          Flexible(
-            child: Text(
-              label,
-              style: TextStyle(color: _textSecondary, fontSize: 12.5),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) =>
+      NeoSettingsScopePill(palette: _palette, icon: icon, label: label);
 }
 
 /// Settings save as they change; this says so, and shows when a save is
@@ -966,38 +830,15 @@ class _SettingsSaveStatus extends StatelessWidget {
     final failed =
         controller.settingsSaveError != null &&
         controller.settingsSaveError == controller.errorMessage;
-    return Semantics(
-      liveRegion: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          if (saving)
-            SizedBox.square(
-              dimension: 12,
-              child: CircularProgressIndicator(
-                strokeWidth: 1.6,
-                color: _textMuted,
-              ),
-            )
-          else
-            Icon(
-              failed ? Icons.error_outline_rounded : Icons.info_outline_rounded,
-              size: 15,
-              color: failed ? _danger : _textSecondary,
-            ),
-          const SizedBox(width: 6),
-          Flexible(
-            child: Text(
-              saving
-                  ? appStrings.settingsSaving
-                  : failed
-                  ? appStrings.uxSettingsSaveFailed
-                  : appStrings.uxSettingsSaveHint,
-              style: TextStyle(color: _textMuted, fontSize: 12.5),
-            ),
-          ),
-        ],
-      ),
+    return NeoSettingsSaveStatus(
+      palette: _palette,
+      saving: saving,
+      failed: failed,
+      label: saving
+          ? appStrings.settingsSaving
+          : failed
+          ? appStrings.uxSettingsSaveFailed
+          : appStrings.uxSettingsSaveHint,
     );
   }
 }
@@ -1089,7 +930,7 @@ class _SettingsBlock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = Padding(padding: const EdgeInsets.all(20), child: child);
+    final body = NeoSettingsBlock(child: child);
     return anchor == null ? body : _SettingsAnchor(id: anchor!, child: body);
   }
 }
@@ -1110,58 +951,16 @@ class _SettingsListTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-        child: Row(
-          children: <Widget>[
-            Container(
-              width: 32,
-              height: 32,
-              decoration: BoxDecoration(
-                color: _bgTertiary,
-                borderRadius: BorderRadius.circular(9),
-              ),
-              child: Icon(icon, size: 17, color: _textSecondary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    title,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w500,
-                      color: _textPrimary,
-                    ),
-                  ),
-                  if (subtitle != null) ...<Widget>[
-                    const SizedBox(height: 2),
-                    Text(
-                      subtitle!,
-                      style: GoogleFonts.geistMono(
-                        fontSize: 11.5,
-                        color: _textMuted,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-            Icon(Icons.chevron_right_rounded, size: 20, color: _textMuted),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NeoSettingsListTile(
+    palette: _palette,
+    icon: icon,
+    title: title,
+    subtitle: subtitle,
+    onTap: onTap,
+  );
 }
 
-/// A one-of-a-few choice. Beside a label it keeps its natural width; under a
-/// label on a phone it fills the row.
+/// A one-of-a-few choice using the calm neutral NeoLabs theme.
 class _SettingsChoice<T extends Object> extends StatelessWidget {
   const _SettingsChoice({
     required this.value,
@@ -1174,28 +973,11 @@ class _SettingsChoice<T extends Object> extends StatelessWidget {
   final ValueChanged<T>? onChanged;
 
   @override
-  Widget build(BuildContext context) {
-    final onChanged = this.onChanged;
-    return SegmentedButton<T>(
-      segments: <ButtonSegment<T>>[
-        for (final (option, label) in options)
-          ButtonSegment<T>(value: option, label: Text(label)),
-      ],
-      selected: <T>{value},
-      showSelectedIcon: false,
-      onSelectionChanged: onChanged == null
-          ? null
-          : (selection) => onChanged(selection.first),
-      style: SegmentedButton.styleFrom(
-        visualDensity: VisualDensity.compact,
-        selectedBackgroundColor: _accentMuted,
-        selectedForegroundColor: _textPrimary,
-        foregroundColor: _textSecondary,
-        side: BorderSide(color: _borderLight),
-        textStyle: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => NeoSettingsChoice<T>(
+    value: value,
+    options: options,
+    onChanged: onChanged,
+  );
 }
 
 /// A text setting that saves itself: shortly after typing stops, when the

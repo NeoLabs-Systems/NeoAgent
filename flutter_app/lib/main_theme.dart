@@ -75,128 +75,11 @@ TextStyle _heroTitleStyle([double size = 24]) => TextStyle(
   color: _textPrimary,
 );
 
-// Eyebrow labels ("CONTROL SURFACE") use the mono typeface for telemetry
-// flavor, matching the design system's `--mono` eyebrow treatment (Geist Mono).
-TextStyle _sectionEyebrowStyle() => GoogleFonts.geistMono(
-  fontSize: 11,
-  fontWeight: FontWeight.w600,
-  letterSpacing: 1.7,
-  color: _accentHover,
-);
+TextStyle _sectionEyebrowStyle() => neoSectionEyebrowStyle(_palette);
 
 ThemeData _buildNeoAgentTheme(NeoAgentPalette palette, Brightness brightness) {
-  final base = ThemeData(
-    useMaterial3: true,
-    colorScheme: ColorScheme.fromSeed(
-      seedColor: palette.accent,
-      brightness: brightness,
-    ),
-  );
-
+  final base = NeoLabsTheme.build(brightness, palette: palette);
   return base.copyWith(
-    focusColor: palette.accent.withValues(alpha: 0.2),
-    scaffoldBackgroundColor: palette.bgPrimary,
-    colorScheme: base.colorScheme.copyWith(
-      primary: palette.accent,
-      secondary: palette.accentHover,
-      surface: palette.bgCard,
-      onSurface: palette.textPrimary,
-      error: palette.danger,
-    ),
-    textTheme: GoogleFonts.geistTextTheme(
-      base.textTheme,
-    ).apply(bodyColor: palette.textPrimary, displayColor: palette.textPrimary),
-    cardTheme: CardThemeData(
-      color: palette.bgCard.withValues(
-        alpha: brightness == Brightness.dark ? 0.86 : 0.96,
-      ),
-      shadowColor: Colors.black.withValues(
-        alpha: brightness == Brightness.dark ? 0.24 : 0.12,
-      ),
-      surfaceTintColor: Colors.transparent,
-      elevation: brightness == Brightness.dark ? 8 : 3,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.panel),
-        side: BorderSide(
-          color: Colors.white.withValues(
-            alpha: brightness == Brightness.dark ? 0.08 : 0.22,
-          ),
-        ),
-      ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: palette.bgSecondary.withValues(
-        alpha: brightness == Brightness.dark ? 0.82 : 0.84,
-      ),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: BorderSide(color: palette.borderLight),
-      ),
-      enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: BorderSide(color: palette.borderLight),
-      ),
-      focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppRadius.input),
-        borderSide: BorderSide(color: palette.accentHover, width: 1.4),
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-      labelStyle: TextStyle(
-        color: palette.textSecondary,
-        fontSize: 12,
-        fontWeight: FontWeight.w600,
-        letterSpacing: 0.15,
-      ),
-      hintStyle: TextStyle(color: palette.textMuted),
-    ),
-    dividerColor: palette.border,
-    iconTheme: IconThemeData(color: palette.textSecondary),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        backgroundColor: palette.accent,
-        foregroundColor: brightness == Brightness.dark
-            ? palette.bgPrimary
-            : Colors.white,
-        disabledBackgroundColor: palette.bgTertiary,
-        disabledForegroundColor: palette.textMuted,
-        shadowColor: palette.accent.withValues(alpha: 0.28),
-        elevation: 0,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.input),
-          side: BorderSide(
-            color: Colors.white.withValues(
-              alpha: brightness == Brightness.dark ? 0.14 : 0.22,
-            ),
-          ),
-        ),
-        textStyle: const TextStyle(
-          fontSize: 14.5,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.1,
-        ),
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: palette.textPrimary,
-        side: BorderSide(
-          color: Colors.white.withValues(
-            alpha: brightness == Brightness.dark ? 0.12 : 0.26,
-          ),
-        ),
-        backgroundColor: palette.bgCard.withValues(
-          alpha: brightness == Brightness.dark ? 0.2 : 0.5,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.input),
-        ),
-        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-      ),
-    ),
     pageTransitionsTheme: const PageTransitionsTheme(
       builders: <TargetPlatform, PageTransitionsBuilder>{
         TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
@@ -206,16 +89,6 @@ ThemeData _buildNeoAgentTheme(NeoAgentPalette palette, Brightness brightness) {
         TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
       },
     ),
-    textButtonTheme: TextButtonThemeData(
-      style: TextButton.styleFrom(
-        foregroundColor: palette.accentHover,
-        textStyle: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.05,
-        ),
-      ),
-    ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(
@@ -223,31 +96,6 @@ ThemeData _buildNeoAgentTheme(NeoAgentPalette palette, Brightness brightness) {
           vertical: AppSpacing.sm,
         ),
       ),
-    ),
-    appBarTheme: AppBarTheme(
-      backgroundColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
-      foregroundColor: palette.textPrimary,
-      elevation: 0,
-      titleTextStyle: TextStyle(
-        color: palette.textPrimary,
-        fontSize: 18,
-        fontWeight: FontWeight.w600,
-        letterSpacing: -0.3,
-      ),
-    ),
-    dialogTheme: DialogThemeData(
-      // Opaque: a see-through dialog shows the page's text behind its fields.
-      backgroundColor: palette.bgCard,
-      surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.panel),
-        side: BorderSide(color: palette.borderLight),
-      ),
-    ),
-    snackBarTheme: SnackBarThemeData(
-      backgroundColor: palette.bgCard,
-      contentTextStyle: TextStyle(color: palette.textPrimary),
     ),
   );
 }
