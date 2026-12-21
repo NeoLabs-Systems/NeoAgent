@@ -568,6 +568,10 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	if tasksNote != "" {
 		notes = append(notes, llm.Message{Role: "system", Content: tasksNote})
 	}
+	ledgerNote := e.carryLedger(ctx, r)
+	if ledgerNote != "" {
+		notes = append(notes, llm.Message{Role: "system", Content: ledgerNote})
+	}
 	messages = append(messages, notes...)
 	if carrier := ai.SummaryCarrier(summary); carrier != nil {
 		messages = append(messages, *carrier)
@@ -581,11 +585,11 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	r.requestTurn = &turn
 	s.Messages = ai.SanitizeConversationMessages(messages)
 
-	// The trust record reads only what the owner wrote: the tool catalog and the
-	// agents' task notes are third-party or harness text.
+	// The trust record reads only what the owner wrote: the tool catalog, the
+	// agents' task notes and the carried ledger are third-party or harness text.
 	var trustMessages []llm.Message
 	for _, m := range messages {
-		if text, _ := m.Content.(string); m.Role == "system" && (text == discoveryNote.Content || (tasksNote != "" && text == tasksNote)) {
+		if text, _ := m.Content.(string); m.Role == "system" && (text == discoveryNote.Content || (tasksNote != "" && text == tasksNote) || (ledgerNote != "" && text == ledgerNote)) {
 			continue
 		}
 		trustMessages = append(trustMessages, m)

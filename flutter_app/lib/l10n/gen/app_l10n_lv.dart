@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14666,6 +14665,172 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get callThinking => 'Domā…';
+
+  @override
+  String get webWatchTrigger => 'Tīmekļa lapa, plūsma vai API mainījās';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Palaist, kad publiska lapa, RSS plūsma vai JSON vērtība mainās vai izpilda nosacījumu.';
+
+  @override
+  String get webWatchUrl => 'Adrese';
+
+  @override
+  String get webWatchUrlHelper => 'Publiska http(s) lapa, plūsma vai API';
+
+  @override
+  String get webWatchMode => 'Vērot';
+
+  @override
+  String get webWatchModePage => 'Lapas teksts';
+
+  @override
+  String get webWatchModeJson => 'JSON vērtība';
+
+  @override
+  String get webWatchModeFeed => 'Jauni plūsmas ieraksti';
+
+  @override
+  String get webWatchPath => 'JSON ceļš (neobligāti)';
+
+  @override
+  String get webWatchPathHelper =>
+      'JSON gadījumā: kur ir vērtība, piem., data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Lapa: palaist, kad tas parādās. Plūsma: tikai ieraksti, kas to piemin.';
+
+  @override
+  String get webWatchEquals => 'Vienāds ar (neobligāti)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'JSON gadījumā: palaist, kad vērtība kļūst tieši šāda';
+
+  @override
+  String get webWatchInterval => 'Pārbaudīt ik pēc (minūtēm)';
+
+  @override
+  String get resultChecks => 'Rezultāta pārbaudes';
+
+  @override
+  String get resultChecksHint =>
+      'Katrai palaišanai tās jāiztur, pirms rezultāts tiek nosūtīts. Palaišana, kas kādu neiztur, tiek atkārtota un pēc tam paziņota.';
+
+  @override
+  String get addCheck => 'Pievienot pārbaudi';
+
+  @override
+  String get checkDelivers => 'Vienmēr nosūta rezultātu';
+
+  @override
+  String get checkDeliversHint => 'Klusēšana skaitās kļūda.';
+
+  @override
+  String get checkResultText => 'Rezultāts piemin';
+
+  @override
+  String get checkResultTextHint =>
+      'Nosūtītajam jāsatur teksts vai jāatbilst paraugam.';
+
+  @override
+  String get checkPattern => 'Paraugs (regulārā izteiksme, neobligāti)';
+
+  @override
+  String get checkAbsent => 'Nedrīkst parādīties';
+
+  @override
+  String get checkToolSucceeded => 'Rīka izsaukums izdevās';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Palaišanai jāizsauc šis rīks bez kļūdas.';
+
+  @override
+  String get checkTool => 'Rīka nosaukums';
+
+  @override
+  String get checkToolHelper =>
+      'Kā redzams palaišanas žurnālā, piem., send_message';
+
+  @override
+  String get checkMinCount => 'Vismaz tik reizes';
+
+  @override
+  String get checkUrlOk => 'Adrese atbild';
+
+  @override
+  String get checkUrlOkHint =>
+      'Pēc palaišanas šai adresei jāatbild, piem., lapai, ko palaišana publicē.';
+
+  @override
+  String get checkStatus =>
+      'HTTP statuss (neobligāti, pēc noklusējuma jebkurš 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Pievienots izslēgts';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Vajadzīgs konts';
+
+  @override
+  String get hubRoutineExists => 'Jau eksistē';
+
+  @override
+  String get hubRoutineInvalid => 'Nevar pievienot';
+
+  @override
+  String get hubExportSetup => 'Eksportēt manu iestatījumu';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Iestatījums saglabāts. Augšupielādējiet zip jebkurā NeoAgent, lai to instalētu.';
+
+  @override
+  String get templatePageWatch => 'Brīdinājums par lapas izmaiņām';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Pastāsta, kas mainījies tev svarīgā lapā.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Vērotā lapa mainījās. Pasaki vienā vai divos teikumos, kas mainījās un vai tas ir svarīgi. Ja izmaiņa ir tikai kosmētiska, klusē.';
+
+  @override
+  String get templatePriceDrop => 'Brīdinājums par cenas kritumu';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Vēro cenu API un ziņo, kad tā nokrītas zem tava limita.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Vērotā cena nokritās zem mana limita. Pasaki jauno cenu un kur pirkt.';
+
+  @override
+  String get templateFeedDigest => 'Jaunu ierakstu kopsavilkums';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Apkopo jaunus ierakstus no emuāra vai RSS plūsmas.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Apkopo jaunos plūsmas ierakstus dažos īsos punktos, katru ar saiti.';
+
+  @override
+  String get templateStatusPage => 'Statusa lapas vērošana';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Brīdina, kad pakalpojuma statusa lapa ziņo par problēmu.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Statusa lapa tagad ziņo par problēmu. Pasaki, kurš pakalpojums ir skarts, kopš kura laika un ko lapa saka par labojumu.';
 
   @override
   String get desktopStartAtLogin => 'Palaist pierakstoties';

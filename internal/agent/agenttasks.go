@@ -311,8 +311,8 @@ func (e *Engine) startTaskRun(ctx context.Context, t *AgentTask) {
 		e.finishTask(ctx, t, "failed", "", name+" is paused or archived.")
 		return
 	}
-	if t.Attempts >= attemptsPerTask {
-		e.finishTask(ctx, t, "failed", "", "The task took too many runs without finishing.")
+	if t.Attempts >= attemptsWithoutProgress {
+		e.finishTask(ctx, t, "failed", "", "The task took several runs in a row without getting further.")
 		return
 	}
 	store := e.tasks()
@@ -372,6 +372,9 @@ func (e *Engine) settleOwnerRun(taskID, runID string, result Result, brief taskB
 		content := strings.TrimSpace(result.Content)
 		waiting := t.AwaitingReply || len(store.openDelegatedChildren(ctx, t.ID)) > 0 || len(store.unreportedChildren(ctx, t.ID)) > 0 || store.hasMessagesFor(ctx, t.ID, t.TargetAgentID)
 		if waiting {
+			if content != t.ResultSummary {
+				store.resetAttempts(ctx, t.ID)
+			}
 			if updated := store.update(ctx, t.ID, taskUpdate{status: ptr("waiting"), result: &content}, "working"); updated != nil {
 				e.recordTaskEvent(ctx, updated, "waiting")
 			}
@@ -498,64 +501,32 @@ func (e *Engine) notifyRequester(ctx context.Context, t *AgentTask) {
 }
 
 func (e *Engine) enqueueTaskSteering(runID, content, reason, taskID string, messageIDs []int64) bool {
-	r, ok := e.RunInfo(runID)
-	if !ok {
-		return false
-	}
-	if !e.EnqueueSystemSteering(runID, content, reason) {
-		return false
-	}
-	r.mu.Lock()
-	if n := len(r.systemSteering); n > 0 {
-		r.systemSteering[n-1].metadata = map[string]any{"agentTaskId": taskID, "agentTaskMessageIds": messageIDs}
-	}
-	r.mu.Unlock()
-	return true
+	return e.enqueueNote(runID, content, reason, map[string]any{"agentTaskId": taskID, "agentTaskMessageIds": messageIDs})
 }
 
 func (e *Engine) startReportRun(ctx context.Context, t *AgentTask) {
 	if e.ShuttingDown() || !e.tasks().claimReport(ctx, t.ID) {
 		return
 	}
-	var o Options
-	routeAgent := t.ParentAgentID
-	if t.ReplyRoute != "" {
-		var route resumeRoute
-		if json.Unmarshal([]byte(t.ReplyRoute), &route) == nil {
-			o = route.options()
-			o.Context.RawUserMessage = ""
-			o.MediaAttachments = nil
-			if route.AgentID != "" {
-				routeAgent = route.AgentID
-			}
-		}
-	}
-	if t.ReplyRoute == "" {
-		o = Options{TriggerType: "agent_task", TriggerSource: "web", AgentID: routeAgent}
-		if e.deps.Memory != nil {
-			o.ConversationID, _ = e.deps.Memory.DefaultWebConversationID(ctx, t.UserID, routeAgent)
-		}
-	}
 	owner := e.agentName(ctx, t.UserID, t.TargetAgentID)
 	instruction := "Nothing new came from the user. Carry on with the request this belongs to: tell the user what matters in your own words, or act on it. Answer an agent's question yourself when you can, and ask the user only when you cannot."
 	if t.Mode == "handoff" {
 		instruction = owner + " took this request over from you. Pass its outcome on to the user in your own words; do not redo the work."
 	}
-	o.Title = "Update: " + ai.ClampRunContext(t.Task, 80)
 	message := e.renderTaskUpdate(ctx, []*AgentTask{t}, instruction)
-	userID, taskID := t.UserID, t.ID
-	go func() {
-		if _, err := e.RunOnRoute(e.lifecycle, userID, message, o); err != nil {
-			e.log.Error("Reporting agent task failed", "task", taskID, "error", err)
-			e.tasks().update(context.Background(), taskID, taskUpdate{reportPending: ptr(true)})
-		}
-	}()
+	taskID := t.ID
+	e.startRunOnRoute(ctx, reportRun{userID: t.UserID, route: t.ReplyRoute, agentID: t.ParentAgentID, triggerType: "agent_task",
+		title: "Update: " + ai.ClampRunContext(t.Task, 80), message: message}, func(err error) {
+		e.log.Error("Reporting agent task failed", "task", taskID, "error", err)
+		e.tasks().update(context.Background(), taskID, taskUpdate{reportPending: ptr(true)})
+	})
 }
 
 // onAgentTaskRunEnded: notes a run never read are owed again, a run the user
 // stopped takes the work it handed out with it, and anything it asked for that
 // has news is reported now that it cannot read it.
 func (e *Engine) onAgentTaskRunEnded(r *Run) {
+	e.onJobRunEnded(r)
 	ctx := context.Background()
 	store := e.tasks()
 	r.mu.Lock()

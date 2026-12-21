@@ -14,10 +14,13 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
+	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/installscan"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/skills"
+	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
+	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/registry"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
@@ -314,4 +317,81 @@ func asError(err error, target **Error) bool {
 		*target = e
 	}
 	return ok
+}
+
+func TestSetupExportInstallsAsAPluginWithRoutines(t *testing.T) {
+	e := newEnv(t)
+	ctx := context.Background()
+	if _, err := e.db.W.Exec(`INSERT INTO users (id, username, password) VALUES (2, 'b', 'x')`); err != nil {
+		t.Fatal(err)
+	}
+	rt := tasks.New(tasks.Config{DB: e.db, Agents: agentscope.Resolver{DB: e.db}})
+	e.svc.routines = rt
+	if _, err := e.run.Create(ctx, e.user, "digest-style", "How digests read", "Keep it short.", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rt.CreateTask(ctx, e.user, "", jsv.NewObject().Set("name", "Morning digest").Set("triggerType", "manual").
+		Set("taskConfig", jsv.NewObject().Set("prompt", "Summarize the news").Set("notifyPlatform", "telegram").Set("notifyTo", "42")).
+		Set("checks", []any{jsv.NewObject().Set("type", "delivers")})); err != nil {
+		t.Fatal(err)
+	}
+
+	archive, err := e.svc.Export(ctx, e.user, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	files, err := skills.ReadZip(archive)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var manifest string
+	for _, f := range files {
+		if f.Path == ManifestFile {
+			manifest = string(f.Data)
+		}
+	}
+	if !strings.Contains(manifest, `"Morning digest"`) || strings.Contains(manifest, "notifyTo") || len(files) != 2 {
+		t.Fatalf("export = %d files, manifest %s", len(files), manifest)
+	}
+
+	// Another account installs it like any plugin, and a routine whose
+	// account is missing is reported, not installed.
+	files = append(files[:0:0], files...)
+	for i, f := range files {
+		if f.Path == ManifestFile {
+			files[i].Data = []byte(strings.Replace(manifest, `"routines": [`,
+				`"routines": [{"name": "Mail", "triggerType": "gmail_message_received", "taskConfig": {"prompt": "Sort it"}},`, 1))
+		}
+	}
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	for _, f := range files {
+		w, _ := zw.Create(f.Path)
+		_, _ = w.Write(f.Data)
+	}
+	_ = zw.Close()
+	in, err := e.svc.Inspect(ctx, 2, "", InspectRequest{Archive: buf.Bytes(), Filename: "setup.zip"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(in.Routines) != 2 || in.Routines[0].Status != tasks.PlanNeedsAccount || in.Routines[1].Status != tasks.PlanReady {
+		t.Fatalf("plan = %+v", in.Routines)
+	}
+	p, skipped, err := e.svc.Install(ctx, 2, in.Token, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(p.Routines) != 1 || len(p.Skills) != 1 || len(skipped) != 1 || skipped[0].Name != "Mail" {
+		t.Fatalf("installed %+v, skipped %+v", p, skipped)
+	}
+	list, _ := rt.ListTasks(ctx, 2, "")
+	if len(list) != 1 || list[0].Val("enabled") != false {
+		t.Fatalf("routines = %v", list)
+	}
+	if err := e.svc.Remove(ctx, 2, p.ID); err != nil {
+		t.Fatal(err)
+	}
+	if list, _ := rt.ListTasks(ctx, 2, ""); len(list) != 0 {
+		t.Fatalf("%d routines left after removing the package", len(list))
+	}
 }

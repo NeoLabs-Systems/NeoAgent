@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14637,6 +14636,170 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get callThinking => 'Mõtleb…';
+
+  @override
+  String get webWatchTrigger => 'Veebileht, voog või API muutus';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Käivita, kui avalik leht, RSS-voog või JSON-väärtus muutub või täidab tingimuse.';
+
+  @override
+  String get webWatchUrl => 'Aadress';
+
+  @override
+  String get webWatchUrlHelper => 'Avalik http(s) leht, voog või API';
+
+  @override
+  String get webWatchMode => 'Jälgi';
+
+  @override
+  String get webWatchModePage => 'Lehe tekst';
+
+  @override
+  String get webWatchModeJson => 'JSON-väärtus';
+
+  @override
+  String get webWatchModeFeed => 'Uued vookirjed';
+
+  @override
+  String get webWatchPath => 'JSON-tee (valikuline)';
+
+  @override
+  String get webWatchPathHelper =>
+      'JSON-i puhul: kus väärtus asub, nt data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Leht: käivita, kui see ilmub. Voog: ainult seda mainivad kirjed.';
+
+  @override
+  String get webWatchEquals => 'Võrdub (valikuline)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'JSON-i puhul: käivita, kui väärtus saab täpselt selleks';
+
+  @override
+  String get webWatchInterval => 'Kontrolli iga (minuti järel)';
+
+  @override
+  String get resultChecks => 'Tulemuse kontrollid';
+
+  @override
+  String get resultChecksHint =>
+      'Iga käivitus peab need läbima enne tulemuse saatmist. Käivitus, mis mõne läbi kukub, proovitakse uuesti ja seejärel teatatakse.';
+
+  @override
+  String get addCheck => 'Lisa kontroll';
+
+  @override
+  String get checkDelivers => 'Saadab alati tulemuse';
+
+  @override
+  String get checkDeliversHint => 'Vaikimine loetakse veaks.';
+
+  @override
+  String get checkResultText => 'Tulemus mainib';
+
+  @override
+  String get checkResultTextHint =>
+      'Saadetav peab sisaldama teksti või vastama mustrile.';
+
+  @override
+  String get checkPattern => 'Muster (regulaaravaldis, valikuline)';
+
+  @override
+  String get checkAbsent => 'Ei tohi esineda';
+
+  @override
+  String get checkToolSucceeded => 'Tööriista kutse õnnestus';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Käivitus peab selle tööriista vigadeta välja kutsuma.';
+
+  @override
+  String get checkTool => 'Tööriista nimi';
+
+  @override
+  String get checkToolHelper => 'Nagu käivituslogis, nt send_message';
+
+  @override
+  String get checkMinCount => 'Vähemalt nii mitu korda';
+
+  @override
+  String get checkUrlOk => 'Aadress vastab';
+
+  @override
+  String get checkUrlOkHint =>
+      'Pärast käivitust peab see aadress vastama, nt leht, mille käivitus avaldab.';
+
+  @override
+  String get checkStatus => 'HTTP-olek (valikuline, vaikimisi mis tahes 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Lisatakse väljalülitatuna';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Vajab kontot';
+
+  @override
+  String get hubRoutineExists => 'On juba olemas';
+
+  @override
+  String get hubRoutineInvalid => 'Ei saa lisada';
+
+  @override
+  String get hubExportSetup => 'Ekspordi minu seadistus';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Seadistus salvestatud. Laadi zip üles mis tahes NeoAgenti, et see paigaldada.';
+
+  @override
+  String get templatePageWatch => 'Lehe muutuse teade';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Ütleb, mis muutus sulle olulisel lehel.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Jälgitav leht muutus. Ütle ühe-kahe lausega, mis muutus ja kas see on oluline. Kui muutus on ainult kosmeetiline, vaiki.';
+
+  @override
+  String get templatePriceDrop => 'Hinnalanguse teade';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Jälgib hinda API-s ja annab märku, kui see langeb alla su piiri.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Jälgitav hind langes alla minu piiri. Ütle uus hind ja kust osta.';
+
+  @override
+  String get templateFeedDigest => 'Uute postituste kokkuvõte';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Teeb kokkuvõtte blogi või RSS-voo uutest postitustest.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Tee uutest vookirjetest paar lühikest punkti, igaüks oma lingiga.';
+
+  @override
+  String get templateStatusPage => 'Olekulehe jälgimine';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Hoiatab, kui teenuse olekuleht teatab probleemist.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Olekuleht teatab nüüd probleemist. Ütle, milline teenus on mõjutatud, alates millal ja mida leht parandusest ütleb.';
 
   @override
   String get desktopStartAtLogin => 'Käivita sisselogimisel';

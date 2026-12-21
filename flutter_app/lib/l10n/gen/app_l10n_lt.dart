@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14704,6 +14703,173 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get callThinking => 'Galvoja…';
+
+  @override
+  String get webWatchTrigger =>
+      'Tinklalapis, sklaidos kanalas ar API pasikeitė';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Vykdyti, kai viešas puslapis, RSS kanalas ar JSON reikšmė pasikeičia arba atitinka sąlygą.';
+
+  @override
+  String get webWatchUrl => 'Adresas';
+
+  @override
+  String get webWatchUrlHelper => 'Viešas http(s) puslapis, kanalas ar API';
+
+  @override
+  String get webWatchMode => 'Stebėti';
+
+  @override
+  String get webWatchModePage => 'Puslapio tekstas';
+
+  @override
+  String get webWatchModeJson => 'JSON reikšmė';
+
+  @override
+  String get webWatchModeFeed => 'Nauji kanalo įrašai';
+
+  @override
+  String get webWatchPath => 'JSON kelias (neprivaloma)';
+
+  @override
+  String get webWatchPathHelper =>
+      'JSON atveju: kur yra reikšmė, pvz., data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Puslapis: vykdyti, kai tai atsiranda. Kanalas: tik tai minintys įrašai.';
+
+  @override
+  String get webWatchEquals => 'Lygu (neprivaloma)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'JSON atveju: vykdyti, kai reikšmė tampa būtent tokia';
+
+  @override
+  String get webWatchInterval => 'Tikrinti kas (minutės)';
+
+  @override
+  String get resultChecks => 'Rezultato patikros';
+
+  @override
+  String get resultChecksHint =>
+      'Kiekvienas vykdymas turi jas įveikti prieš išsiunčiant rezultatą. Vykdymas, neįveikęs vienos, kartojamas, o tada pranešama.';
+
+  @override
+  String get addCheck => 'Pridėti patikrą';
+
+  @override
+  String get checkDelivers => 'Visada siunčia rezultatą';
+
+  @override
+  String get checkDeliversHint => 'Tylėjimas laikomas klaida.';
+
+  @override
+  String get checkResultText => 'Rezultatas mini';
+
+  @override
+  String get checkResultTextHint =>
+      'Tai, kas siunčiama, turi turėti tekstą arba atitikti šabloną.';
+
+  @override
+  String get checkPattern => 'Šablonas (reguliarioji išraiška, neprivaloma)';
+
+  @override
+  String get checkAbsent => 'Negali pasirodyti';
+
+  @override
+  String get checkToolSucceeded => 'Įrankio iškvietimas pavyko';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Vykdymas turi iškviesti šį įrankį be klaidos.';
+
+  @override
+  String get checkTool => 'Įrankio pavadinimas';
+
+  @override
+  String get checkToolHelper =>
+      'Kaip rodo vykdymo žurnalas, pvz., send_message';
+
+  @override
+  String get checkMinCount => 'Bent tiek kartų';
+
+  @override
+  String get checkUrlOk => 'Adresas atsako';
+
+  @override
+  String get checkUrlOkHint =>
+      'Po vykdymo šis adresas turi atsakyti, pvz., puslapis, kurį vykdymas paskelbia.';
+
+  @override
+  String get checkStatus =>
+      'HTTP būsena (neprivaloma, numatytoji bet kuri 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Pridedama išjungta';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Reikia paskyros';
+
+  @override
+  String get hubRoutineExists => 'Jau yra';
+
+  @override
+  String get hubRoutineInvalid => 'Negalima pridėti';
+
+  @override
+  String get hubExportSetup => 'Eksportuoti mano sąranką';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Sąranka išsaugota. Įkelkite zip į bet kurį NeoAgent, kad ją įdiegtumėte.';
+
+  @override
+  String get templatePageWatch => 'Įspėjimas apie puslapio pakeitimą';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Pasako, kas pasikeitė jums svarbiame puslapyje.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Stebimas puslapis pasikeitė. Vienu ar dviem sakiniais pasakyk, kas pasikeitė ir ar tai svarbu. Jei pakeitimas tik kosmetinis, tylėk.';
+
+  @override
+  String get templatePriceDrop => 'Įspėjimas apie kainos kritimą';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Stebi kainą API ir praneša, kai ji nukrenta žemiau jūsų ribos.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Stebima kaina nukrito žemiau mano ribos. Pasakyk naują kainą ir kur pirkti.';
+
+  @override
+  String get templateFeedDigest => 'Naujų įrašų santrauka';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Apibendrina naujus tinklaraščio ar RSS kanalo įrašus.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Apibendrink naujus kanalo įrašus keliais trumpais punktais, kiekvieną su nuoroda.';
+
+  @override
+  String get templateStatusPage => 'Būsenos puslapio stebėjimas';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Įspėja, kai paslaugos būsenos puslapis praneša apie problemą.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Būsenos puslapis dabar praneša apie problemą. Pasakyk, kuri paslauga paveikta, nuo kada ir ką puslapis sako apie taisymą.';
 
   @override
   String get desktopStartAtLogin => 'Paleisti prisijungus';

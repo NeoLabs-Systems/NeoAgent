@@ -1,11 +1,15 @@
 package agent
 
 import (
+	"context"
+	"database/sql"
+	"encoding/json"
 	"fmt"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 )
 
 // The state a long run must not lose: what it is doing, what it has verified
@@ -76,6 +80,12 @@ func (e *Engine) UpdateTaskLedger(runID string, args map[string]any) map[string]
 	}
 	if dyn.Truthy(args["blockers"]) {
 		next["blockers"] = textList(args["blockers"], 12, 240)
+	}
+	// Recording more work reopens a ledger marked finished.
+	if dyn.Truthy(args["finished"]) {
+		next["finished"] = true
+	} else {
+		delete(next, "finished")
 	}
 	r.ledger = next
 	r.mu.Unlock()
@@ -175,4 +185,73 @@ func (e *Engine) AgentCreated(runID string, userID int64, agentID, createdID str
 	}
 	e.RecordEvent(userID, runID, agentID, "agent.created", map[string]any{"agent_id": createdID})
 	e.Emit(userID, "agents:changed", map[string]any{"agentId": createdID})
+}
+
+// A ledger with work left outlives its run: it is kept on the conversation and
+// the next run there starts from it, so work spread over many runs (a
+// routine's wake-ups share one conversation) keeps one plan. Runs that only
+// borrow a conversation (sub-agents, delegated tasks) neither read nor keep it.
+
+func (r *Run) carriesLedger() bool {
+	return r.ConversationID != "" && !r.Options.SkipConversationHistory && r.SubagentDepth == 0
+}
+
+// unfinished says whether a ledger still has work: a step not done or a
+// blocker, and the model did not mark it finished.
+func unfinished(ledger map[string]any) bool {
+	if len(ledger) == 0 || dyn.Truthy(ledger["finished"]) {
+		return false
+	}
+	if len(dyn.List(ledger["blockers"])) > 0 {
+		return true
+	}
+	for _, step := range dyn.List(ledger["steps"]) {
+		if dyn.Obj(step)["status"] != "done" {
+			return true
+		}
+	}
+	return false
+}
+
+// carryLedger starts the run from its conversation's unfinished ledger and
+// returns the note that shows it to the model, or "".
+func (e *Engine) carryLedger(ctx context.Context, r *Run) string {
+	if !r.carriesLedger() {
+		return ""
+	}
+	var raw sql.NullString
+	if e.deps.DB.R.QueryRowContext(ctx, `SELECT task_ledger_json FROM conversations WHERE id = ?`, r.ConversationID).Scan(&raw) != nil || raw.String == "" {
+		return ""
+	}
+	var ledger map[string]any
+	if json.Unmarshal([]byte(raw.String), &ledger) != nil || !unfinished(ledger) {
+		return ""
+	}
+	r.mu.Lock()
+	if len(r.ledger) == 0 {
+		r.ledger = ledger
+	}
+	r.mu.Unlock()
+	lines := append([]string{"Goal: " + fmtAny(ledger["goal"])}, r.taskStateLines()...)
+	return prompts.Render("runtime/carried_ledger.md", map[string]string{"ledger": ai.FenceUntrusted("task_ledger", strings.Join(lines, "\n"))})
+}
+
+// keepLedger stores the run's ledger on its conversation while work is left,
+// and clears it once the work is done or dropped.
+func (e *Engine) keepLedger(ctx context.Context, r *Run) {
+	if !r.carriesLedger() {
+		return
+	}
+	r.mu.Lock()
+	ledger := r.ledger
+	r.mu.Unlock()
+	if len(ledger) == 0 {
+		return
+	}
+	var stored any
+	if unfinished(ledger) {
+		encoded, _ := json.Marshal(ledger)
+		stored = string(encoded)
+	}
+	e.execDB(ctx, `UPDATE conversations SET task_ledger_json = ? WHERE id = ?`, stored, r.ConversationID)
 }

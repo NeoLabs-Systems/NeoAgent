@@ -27,6 +27,7 @@ type Package struct {
 	LatestRevision string             `json:"latestRevision,omitempty"`
 	Skills         []string           `json:"skills"`
 	MCP            []int64            `json:"mcpServers"`
+	Routines       []int64            `json:"routines"`
 	Settings       *Settings          `json:"-"`
 	Values         map[string]any     `json:"-"`
 	Scan           installscan.Report `json:"scan"`
@@ -53,26 +54,27 @@ func (p Package) UpdateAvailable() bool {
 type store struct{ db *dbx.DB }
 
 const columns = `id, user_id, agent_id, slug, kind, name, description, source, registry_id, tier, revision, latest_revision,
-	skills_json, mcp_json, settings_surface, settings_json, scan_json, held_json, enabled, auto_update, checked_at, installed_at, updated_at`
+	skills_json, mcp_json, routines_json, settings_surface, settings_json, scan_json, held_json, enabled, auto_update, checked_at, installed_at, updated_at`
 
 type scanner interface{ Scan(...any) error }
 
 func scanPackage(row scanner) (Package, error) {
 	var p Package
 	var agent, checked sql.NullString
-	var skillsJSON, mcpJSON, settingsJSON, valuesJSON, scanJSON, heldJSON string
+	var skillsJSON, mcpJSON, routinesJSON, settingsJSON, valuesJSON, scanJSON, heldJSON string
 	var enabled, auto int
 	err := row.Scan(&p.ID, &p.UserID, &agent, &p.Slug, &p.Kind, &p.Name, &p.Description, &p.Source, &p.RegistryID, &p.Tier,
-		&p.Revision, &p.LatestRevision, &skillsJSON, &mcpJSON, &settingsJSON, &valuesJSON, &scanJSON, &heldJSON,
+		&p.Revision, &p.LatestRevision, &skillsJSON, &mcpJSON, &routinesJSON, &settingsJSON, &valuesJSON, &scanJSON, &heldJSON,
 		&enabled, &auto, &checked, &p.InstalledAt, &p.UpdatedAt)
 	if err != nil {
 		return Package{}, err
 	}
 	p.AgentID, p.CheckedAt = agent.String, checked.String
 	p.Enabled, p.AutoUpdate = enabled != 0, auto != 0
-	p.Skills, p.MCP = []string{}, []int64{}
+	p.Skills, p.MCP, p.Routines = []string{}, []int64{}, []int64{}
 	_ = json.Unmarshal([]byte(skillsJSON), &p.Skills)
 	_ = json.Unmarshal([]byte(mcpJSON), &p.MCP)
+	_ = json.Unmarshal([]byte(routinesJSON), &p.Routines)
 	_ = json.Unmarshal([]byte(valuesJSON), &p.Values)
 	_ = json.Unmarshal([]byte(scanJSON), &p.Scan)
 	if p.Scan.Risk == "" {
@@ -164,16 +166,16 @@ func (s store) save(ctx context.Context, p *Package) error {
 		agent = p.AgentID
 	}
 	_, err := s.db.W.ExecContext(ctx, `INSERT INTO hub_packages (id, user_id, agent_id, slug, kind, name, description, source, registry_id, tier,
-			revision, latest_revision, skills_json, mcp_json, settings_surface, settings_json, scan_json, held_json, enabled, auto_update, checked_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+			revision, latest_revision, skills_json, mcp_json, routines_json, settings_surface, settings_json, scan_json, held_json, enabled, auto_update, checked_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(id) DO UPDATE SET agent_id = excluded.agent_id, slug = excluded.slug, kind = excluded.kind, name = excluded.name,
 			description = excluded.description, source = excluded.source, registry_id = excluded.registry_id, tier = excluded.tier,
 			revision = excluded.revision, latest_revision = excluded.latest_revision, skills_json = excluded.skills_json,
-			mcp_json = excluded.mcp_json, settings_surface = excluded.settings_surface, settings_json = excluded.settings_json,
+			mcp_json = excluded.mcp_json, routines_json = excluded.routines_json, settings_surface = excluded.settings_surface, settings_json = excluded.settings_json,
 			scan_json = excluded.scan_json, held_json = excluded.held_json, enabled = excluded.enabled,
 			auto_update = excluded.auto_update, checked_at = excluded.checked_at, updated_at = datetime('now')`,
 		p.ID, p.UserID, agent, p.Slug, p.Kind, p.Name, p.Description, p.Source, p.RegistryID, p.Tier,
-		p.Revision, p.LatestRevision, encode(p.Skills), encode(p.MCP), settings, values, encode(p.Scan), held,
+		p.Revision, p.LatestRevision, encode(p.Skills), encode(p.MCP), encode(p.Routines), settings, values, encode(p.Scan), held,
 		boolInt(p.Enabled), boolInt(p.AutoUpdate), nullable(p.CheckedAt))
 	return err
 }

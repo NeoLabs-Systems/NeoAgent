@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14635,6 +14634,171 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get callThinking => 'Tænker…';
+
+  @override
+  String get webWatchTrigger => 'Webside, feed eller API ændret';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Kør, når en offentlig side, et RSS-feed eller en JSON-værdi ændres eller opfylder en betingelse.';
+
+  @override
+  String get webWatchUrl => 'Adresse';
+
+  @override
+  String get webWatchUrlHelper =>
+      'En offentlig http(s)-side, et feed eller et API';
+
+  @override
+  String get webWatchMode => 'Overvåg';
+
+  @override
+  String get webWatchModePage => 'Sidetekst';
+
+  @override
+  String get webWatchModeJson => 'JSON-værdi';
+
+  @override
+  String get webWatchModeFeed => 'Nye feed-elementer';
+
+  @override
+  String get webWatchPath => 'JSON-sti (valgfri)';
+
+  @override
+  String get webWatchPathHelper =>
+      'For JSON: hvor værdien står, f.eks. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Side: kør, når dette dukker op. Feed: kun elementer, der nævner det.';
+
+  @override
+  String get webWatchEquals => 'Lig med (valgfri)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'For JSON: kør, når værdien bliver præcis dette';
+
+  @override
+  String get webWatchInterval => 'Tjek hvert (minutter)';
+
+  @override
+  String get resultChecks => 'Resultattjek';
+
+  @override
+  String get resultChecksHint =>
+      'Hver kørsel skal bestå disse, før resultatet sendes. En kørsel, der fejler et, køres igen og rapporteres derefter.';
+
+  @override
+  String get addCheck => 'Tilføj tjek';
+
+  @override
+  String get checkDelivers => 'Sender altid et resultat';
+
+  @override
+  String get checkDeliversHint => 'At tie tæller som en fejl.';
+
+  @override
+  String get checkResultText => 'Resultatet nævner';
+
+  @override
+  String get checkResultTextHint =>
+      'Det, der sendes, skal indeholde teksten eller matche mønsteret.';
+
+  @override
+  String get checkPattern => 'Mønster (regulært udtryk, valgfrit)';
+
+  @override
+  String get checkAbsent => 'Må ikke forekomme';
+
+  @override
+  String get checkToolSucceeded => 'Et værktøjskald lykkedes';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Kørslen skal kalde dette værktøj uden fejl.';
+
+  @override
+  String get checkTool => 'Værktøjsnavn';
+
+  @override
+  String get checkToolHelper => 'Som i kørselsloggen, f.eks. send_message';
+
+  @override
+  String get checkMinCount => 'Mindst så mange gange';
+
+  @override
+  String get checkUrlOk => 'En adresse svarer';
+
+  @override
+  String get checkUrlOkHint =>
+      'Efter kørslen skal denne adresse svare, f.eks. en side, som kørslen udgiver.';
+
+  @override
+  String get checkStatus => 'HTTP-status (valgfri, standard alle 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Tilføjet slået fra';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Kræver en konto';
+
+  @override
+  String get hubRoutineExists => 'Findes allerede';
+
+  @override
+  String get hubRoutineInvalid => 'Kan ikke tilføjes';
+
+  @override
+  String get hubExportSetup => 'Eksportér min opsætning';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Opsætning gemt. Upload zip-filen på enhver NeoAgent for at installere den.';
+
+  @override
+  String get templatePageWatch => 'Besked ved sideændring';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Fortæller dig, hvad der er ændret på en side, du holder øje med.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Den overvågede side er ændret. Fortæl mig i en eller to sætninger, hvad der er ændret, og om det betyder noget. Er ændringen kun kosmetisk, så ti stille.';
+
+  @override
+  String get templatePriceDrop => 'Besked ved prisfald';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Overvåger en pris i et API og giver lyd under din grænse.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Den overvågede pris er faldet under min grænse. Fortæl mig den nye pris, og hvor jeg kan købe.';
+
+  @override
+  String get templateFeedDigest => 'Sammendrag af nye indlæg';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Opsummerer nye indlæg fra en blog eller et RSS-feed.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Opsummer de nye feed-elementer i nogle få korte punkter, hver med sit link.';
+
+  @override
+  String get templateStatusPage => 'Overvåg statusside';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Advarer dig, når en tjenestes statusside melder om problemer.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Statussiden melder nu om et problem. Fortæl mig, hvilken tjeneste der er ramt, siden hvornår, og hvad siden siger om en løsning.';
 
   @override
   String get desktopStartAtLogin => 'Start ved login';

@@ -1011,23 +1011,8 @@ var githubCommitAdapter = Adapter{
 
 var settledStates = map[string]bool{"unavailable": true, "unknown": true}
 
-func matchesCondition(config *jsv.Object, state string) bool {
-	if to := config.Val("toState"); jsv.Truthy(to) {
-		return state == jsv.String(to)
-	}
-	numeric := jsv.Number(state)
-	if above := config.Val("above"); above != nil && !(numeric > jsv.Number(above)) {
-		return false
-	}
-	if below := config.Val("below"); below != nil && !(numeric < jsv.Number(below)) {
-		return false
-	}
-	return true
-}
-
-func hasCondition(config *jsv.Object) bool {
-	return jsv.Truthy(config.Val("toState")) || config.Val("above") != nil || config.Val("below") != nil
-}
+// homeAssistantCondition: a target state or a numeric range.
+const homeAssistantCondition = condEquals | condRange
 
 var entityPattern = regexp.MustCompile(`^[a-z_]+\.[a-z0-9_]+$`)
 
@@ -1045,26 +1030,18 @@ var homeAssistantAdapter = Adapter{
 		if !entityPattern.MatchString(entity) {
 			return nil, errors.New(`Home Assistant entity ID must look like "light.kitchen".`)
 		}
-		toState := trimText(pick(config, "toState", "to_state"), 100)
-		above, err := optionalNumber(config.Val("above"))
+		cond, err := readCondition(config, "toState", homeAssistantCondition)
 		if err != nil {
 			return nil, err
-		}
-		below, err := optionalNumber(config.Val("below"))
-		if err != nil {
-			return nil, err
-		}
-		if toState != "" && (above != nil || below != nil) {
-			return nil, errors.New("Use either a target state or a numeric range, not both.")
 		}
 		return vc.withConnection(config, "home_assistant", "home_assistant", func(out *jsv.Object) error {
-			out.Set("entityId", entity).Set("toState", toState).Set("above", above).Set("below", below)
+			out.Set("entityId", entity)
+			cond.writeTo(out, "toState", homeAssistantCondition)
 			return nil
 		})
 	},
 	Summarize: func(config *jsv.Object) string {
-		return summaryParts("Home Assistant", config.Val("entityId"), when(config.Val("toState"), "to "+str(config.Val("toState"))),
-			when(config.Val("above") != nil, "above "+str(config.Val("above"))), when(config.Val("below") != nil, "below "+str(config.Val("below"))))
+		return summaryParts("Home Assistant", append([]any{config.Val("entityId")}, conditionOf(config, "toState").summary()...)...)
 	},
 	Poll: &Poll{
 		IntervalMinutes: every(1), Cursor: "list",
@@ -1081,25 +1058,15 @@ var homeAssistantAdapter = Adapter{
 			if state == "" || !jsv.Truthy(changedAt) {
 				return nil, nil
 			}
-			matched := !settledStates[state] && matchesCondition(config, state)
-			kind := "idle"
-			if matched {
-				kind = "match"
-			}
-			fingerprint := fmt.Sprintf("%s:%s:%s", kind, jsv.String(config.Val("entityId")), jsv.String(changedAt))
-			stillMatching := hasCondition(config) && strings.HasPrefix(checkpoint, "match:")
-			if !matched || stillMatching {
-				return []Row{{Fingerprint: fingerprint, Timestamp: jsv.String(changedAt), Silent: true}}, nil
-			}
+			cond := conditionOf(config, "toState")
 			name := dig(entity, "attributes", "friendly_name")
 			if !jsv.Truthy(name) {
 				name = config.Val("entityId")
 			}
-			return []Row{{
-				Fingerprint: fingerprint, Timestamp: jsv.String(changedAt),
-				Context: event("home_assistant", "event", "state_changed", "entityId", config.Val("entityId"), "name", name, "state", state,
-					"unit", orNil(dig(entity, "attributes", "unit_of_measurement")), "changedAt", changedAt),
-			}}, nil
+			return edgeRows(cond.set(), !settledStates[state] && cond.matches(state),
+				jsv.String(config.Val("entityId"))+":"+jsv.String(changedAt), checkpoint, jsv.String(changedAt),
+				event("home_assistant", "event", "state_changed", "entityId", config.Val("entityId"), "name", name, "state", state,
+					"unit", orNil(dig(entity, "attributes", "unit_of_measurement")), "changedAt", changedAt)), nil
 		},
 	},
 }
@@ -1547,7 +1514,7 @@ var triggerAdapters = []*Adapter{
 	// Home, media, and memory
 	&homeAssistantAdapter, &spotifyAdapter, &neorecallMemoryAdapter, &neorecallSummaryAdapter, &neorecallConversationAdapter,
 	// World
-	&weatherAdapter, &worldNewsAdapter,
+	&weatherAdapter, &worldNewsAdapter, &webWatchAdapter,
 	// Devices and tasks
 	&androidNotificationAdapter, &geofenceAdapter, &healthMetricAdapter, &phoneAlarmAdapter, &wearableAdapter, &taskRunFinishedAdapter,
 }

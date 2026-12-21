@@ -86,7 +86,7 @@ func (r *Runtime) Start(ctx context.Context) error {
 	for _, p := range []struct {
 		name string
 		run  func(ctx context.Context) error
-	}{{"one_time", r.runDueOneTimeTasks}, {"lead_time", r.runDueLeadTimeTasks}, {"integration", r.pollIntegrations}} {
+	}{{"one_time", r.runDueOneTimeTasks}, {"lead_time", r.runDueLeadTimeTasks}, {"triggers", r.pollTriggers}, {"catch_up", r.runDueCatchUps}} {
 		job, err := cron.Schedule(everyMinute, func(cron.Execution) { r.runPoll(p.name, p.run) }, cron.Options{Clock: r.clock(), Logger: r.log})
 		if err != nil {
 			r.mu.Lock()
@@ -403,6 +403,8 @@ type execMeta struct {
 	runID            string
 	resumedFromRunID string
 	resumeNote       string
+	// catchUp runs an occurrence held while no model could run it.
+	catchUp bool
 }
 
 // RunTaskNow starts a task in the background, as the Run button does.

@@ -1982,14 +1982,26 @@ class _TaskScheduleDraft {
   }
 }
 
-/// Copies a recommendation's recurring schedule into the task form draft.
+/// Fills the task form from a template: its trigger, its fields or recurring
+/// schedule, and its result checks.
 void _applyTaskInspiration(
   TaskRecommendation recommendation, {
+  required ValueNotifier<String> triggerType,
+  required _TaskTriggerDraft triggerDraft,
+  required List<_TaskCheckDraft> checkDrafts,
   required _TaskScheduleDraft scheduleDraft,
   required TextEditingController customCronController,
   required TextEditingController runAtController,
 }) {
-  final cron = recommendation.cronExpression;
+  triggerType.value = recommendation.triggerType;
+  checkDrafts
+    ..clear()
+    ..addAll(_TaskCheckDraft.listFrom(recommendation.checks));
+  final cron = recommendation.triggerConfig['cronExpression']?.toString();
+  if (recommendation.triggerType != 'schedule' || cron == null) {
+    triggerDraft.load(recommendation.triggerConfig);
+    return;
+  }
   final parsed = _parseCronExpression(cron);
   scheduleDraft
     ..mode = 'recurring'
@@ -2716,7 +2728,9 @@ class _TaskRecommendationsGallery extends StatelessWidget {
                   return Wrap(
                     spacing: spacing,
                     runSpacing: spacing,
-                    children: taskRecommendations.map((recommendation) {
+                    children: taskRecommendations
+                        .where((recommendation) => recommendation.oneClick)
+                        .map((recommendation) {
                       return SizedBox(
                         width: cardWidth,
                         child: TaskRecommendationCard(
@@ -3006,6 +3020,7 @@ class _TasksPanelState extends State<TasksPanel> {
     final triggerDraft = _TaskTriggerDraft(
       task?.triggerConfig ?? const <String, dynamic>{},
     );
+    final checkDrafts = _TaskCheckDraft.listFrom(task?.taskConfig['checks']);
     final promptController = TextEditingController(text: task?.prompt ?? '');
     final formKey = GlobalKey<FormState>();
     var saving = false;
@@ -3095,13 +3110,15 @@ class _TasksPanelState extends State<TasksPanel> {
                               onPicked: (recommendation) => setLocalState(() {
                                 _applyTaskInspiration(
                                   recommendation,
+                                  triggerType: triggerType,
+                                  triggerDraft: triggerDraft,
+                                  checkDrafts: checkDrafts,
                                   scheduleDraft: scheduleDraft,
                                   customCronController: customCronController,
                                   runAtController: runAtController,
                                 );
                                 nameController.text = recommendation.title;
                                 promptController.text = recommendation.prompt;
-                                triggerType.value = 'schedule';
                                 selectedConnectionId.value = null;
                                 connectionIdController.clear();
                               }),
@@ -3694,6 +3711,10 @@ class _TasksPanelState extends State<TasksPanel> {
                               onChanged: (value) =>
                                   setLocalState(() => loopPaused = value),
                             ),
+                            _buildTaskChecksEditor(
+                              drafts: checkDrafts,
+                              setLocalState: setLocalState,
+                            ),
                           ],
                         ),
                       ],
@@ -3783,9 +3804,21 @@ class _TasksPanelState extends State<TasksPanel> {
                           return;
                         }
                       }
+                      final checks = <Map<String, dynamic>>[];
+                      final invalidCheck = _writeTaskChecks(
+                        checkDrafts,
+                        checks,
+                      );
+                      if (invalidCheck != null) {
+                        showError(
+                          appStrings.fieldMissingOrInvalidArg1(invalidCheck),
+                        );
+                        return;
+                      }
                       final taskConfig = <String, dynamic>{
                         ...?task?.taskConfig,
                         'loopPaused': loopPaused,
+                        'checks': checks,
                       };
                       taskConfig.remove('loopBudget');
                       taskConfig.remove('loop_paused');

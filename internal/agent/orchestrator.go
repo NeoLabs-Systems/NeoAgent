@@ -253,6 +253,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 		e.execDB(bg, `UPDATE agent_runs SET prompt_metrics = ? WHERE id = ?`, string(encoded), runID)
 	}
 	e.ledger.PersistRunMetrics(bg, runID, e.toolGroup)
+	e.keepLedger(bg, r)
 	e.ledger.Release(bg, runID, workerID)
 	if b := e.broker(r); b != nil {
 		b.halt()

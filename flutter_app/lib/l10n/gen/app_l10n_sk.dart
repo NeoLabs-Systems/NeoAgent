@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14686,6 +14685,171 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get callThinking => 'Premýšľa…';
+
+  @override
+  String get webWatchTrigger => 'Webová stránka, kanál alebo API sa zmenili';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Spustiť, keď sa verejná stránka, kanál RSS alebo hodnota JSON zmení alebo splní podmienku.';
+
+  @override
+  String get webWatchUrl => 'Adresa';
+
+  @override
+  String get webWatchUrlHelper => 'Verejná stránka, kanál alebo API http(s)';
+
+  @override
+  String get webWatchMode => 'Sledovať';
+
+  @override
+  String get webWatchModePage => 'Text stránky';
+
+  @override
+  String get webWatchModeJson => 'Hodnota JSON';
+
+  @override
+  String get webWatchModeFeed => 'Nové položky kanála';
+
+  @override
+  String get webWatchPath => 'Cesta JSON (nepovinné)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Pre JSON: kde je hodnota, napr. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Stránka: spustiť, keď sa to objaví. Kanál: len položky, ktoré to spomínajú.';
+
+  @override
+  String get webWatchEquals => 'Rovná sa (nepovinné)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Pre JSON: spustiť, keď hodnota bude presne táto';
+
+  @override
+  String get webWatchInterval => 'Kontrolovať každých (minút)';
+
+  @override
+  String get resultChecks => 'Kontroly výsledku';
+
+  @override
+  String get resultChecksHint =>
+      'Každé spustenie ich musí splniť, kým sa odošle výsledok. Spustenie, ktoré jednu nesplní, sa zopakuje a potom nahlási.';
+
+  @override
+  String get addCheck => 'Pridať kontrolu';
+
+  @override
+  String get checkDelivers => 'Vždy odošle výsledok';
+
+  @override
+  String get checkDeliversHint => 'Mlčanie sa počíta ako chyba.';
+
+  @override
+  String get checkResultText => 'Výsledok spomína';
+
+  @override
+  String get checkResultTextHint =>
+      'Odosielaný text musí obsahovať daný text alebo zodpovedať vzoru.';
+
+  @override
+  String get checkPattern => 'Vzor (regulárny výraz, nepovinné)';
+
+  @override
+  String get checkAbsent => 'Nesmie sa objaviť';
+
+  @override
+  String get checkToolSucceeded => 'Volanie nástroja uspelo';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Spustenie musí zavolať tento nástroj bez chyby.';
+
+  @override
+  String get checkTool => 'Názov nástroja';
+
+  @override
+  String get checkToolHelper =>
+      'Ako ho ukazuje protokol spustenia, napr. send_message';
+
+  @override
+  String get checkMinCount => 'Aspoň toľkokrát';
+
+  @override
+  String get checkUrlOk => 'Adresa odpovedá';
+
+  @override
+  String get checkUrlOkHint =>
+      'Po spustení musí táto adresa odpovedať, napr. stránka, ktorú spustenie zverejní.';
+
+  @override
+  String get checkStatus => 'Stav HTTP (nepovinné, predvolene akýkoľvek 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Pridané vypnuté';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Potrebuje účet';
+
+  @override
+  String get hubRoutineExists => 'Už existuje';
+
+  @override
+  String get hubRoutineInvalid => 'Nedá sa pridať';
+
+  @override
+  String get hubExportSetup => 'Exportovať moje nastavenie';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Nastavenie uložené. Nahrajte zip do ľubovoľného NeoAgenta a nainštalujte ho.';
+
+  @override
+  String get templatePageWatch => 'Upozornenie na zmenu stránky';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Povie vám, čo sa zmenilo na stránke, na ktorej vám záleží.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Sledovaná stránka sa zmenila. Povedz mi v jednej alebo dvoch vetách, čo sa zmenilo a či na tom záleží. Ak je zmena len kozmetická, mlč.';
+
+  @override
+  String get templatePriceDrop => 'Upozornenie na pokles ceny';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Sleduje cenu v API a ozve sa pod vaším limitom.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Sledovaná cena klesla pod môj limit. Povedz mi novú cenu a kde kúpiť.';
+
+  @override
+  String get templateFeedDigest => 'Súhrn nových príspevkov';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Zhrnie nové príspevky z blogu alebo kanála RSS.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Zhrň nové položky kanála do niekoľkých krátkych bodov, každý s odkazom.';
+
+  @override
+  String get templateStatusPage => 'Sledovanie stavovej stránky';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Upozorní vás, keď stavová stránka služby hlási problémy.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Stavová stránka teraz hlási problém. Povedz mi, ktorej služby sa týka, odkedy a čo stránka hovorí o oprave.';
 
   @override
   String get desktopStartAtLogin => 'Spustiť po prihlásení';

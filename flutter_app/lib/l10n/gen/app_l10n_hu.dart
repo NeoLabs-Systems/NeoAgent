@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14711,6 +14710,171 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get callThinking => 'Gondolkodik…';
+
+  @override
+  String get webWatchTrigger => 'Weboldal, hírcsatorna vagy API megváltozott';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Futtatás, amikor egy nyilvános oldal, RSS-csatorna vagy JSON-érték megváltozik vagy teljesít egy feltételt.';
+
+  @override
+  String get webWatchUrl => 'Cím';
+
+  @override
+  String get webWatchUrlHelper => 'Nyilvános http(s) oldal, csatorna vagy API';
+
+  @override
+  String get webWatchMode => 'Figyelés';
+
+  @override
+  String get webWatchModePage => 'Oldal szövege';
+
+  @override
+  String get webWatchModeJson => 'JSON-érték';
+
+  @override
+  String get webWatchModeFeed => 'Új csatornaelemek';
+
+  @override
+  String get webWatchPath => 'JSON-útvonal (nem kötelező)';
+
+  @override
+  String get webWatchPathHelper =>
+      'JSON esetén: hol van az érték, pl. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Oldal: futtatás, amikor ez megjelenik. Csatorna: csak az ezt említő elemek.';
+
+  @override
+  String get webWatchEquals => 'Egyenlő (nem kötelező)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'JSON esetén: futtatás, amikor az érték pontosan ez lesz';
+
+  @override
+  String get webWatchInterval => 'Ellenőrzés gyakorisága (perc)';
+
+  @override
+  String get resultChecks => 'Eredmény-ellenőrzések';
+
+  @override
+  String get resultChecksHint =>
+      'Minden futásnak teljesítenie kell ezeket, mielőtt az eredmény elmegy. Ha egy futás egyet nem teljesít, újrapróbáljuk, majd jelentjük.';
+
+  @override
+  String get addCheck => 'Ellenőrzés hozzáadása';
+
+  @override
+  String get checkDelivers => 'Mindig küld eredményt';
+
+  @override
+  String get checkDeliversHint => 'A hallgatás hibának számít.';
+
+  @override
+  String get checkResultText => 'Az eredmény említi';
+
+  @override
+  String get checkResultTextHint =>
+      'Az elküldöttnek tartalmaznia kell a szöveget vagy illeszkednie kell a mintára.';
+
+  @override
+  String get checkPattern => 'Minta (reguláris kifejezés, nem kötelező)';
+
+  @override
+  String get checkAbsent => 'Nem szerepelhet';
+
+  @override
+  String get checkToolSucceeded => 'Egy eszközhívás sikerült';
+
+  @override
+  String get checkToolSucceededHint =>
+      'A futásnak hiba nélkül kell meghívnia ezt az eszközt.';
+
+  @override
+  String get checkTool => 'Eszköz neve';
+
+  @override
+  String get checkToolHelper =>
+      'Ahogy a futási napló mutatja, pl. send_message';
+
+  @override
+  String get checkMinCount => 'Legalább ennyiszer';
+
+  @override
+  String get checkUrlOk => 'Egy cím válaszol';
+
+  @override
+  String get checkUrlOkHint =>
+      'A futás után ennek a címnek válaszolnia kell, pl. egy oldal, amelyet a futás közzétesz.';
+
+  @override
+  String get checkStatus => 'HTTP-állapot (nem kötelező, alapból bármely 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Kikapcsolva kerül be';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Fiók szükséges';
+
+  @override
+  String get hubRoutineExists => 'Már létezik';
+
+  @override
+  String get hubRoutineInvalid => 'Nem adható hozzá';
+
+  @override
+  String get hubExportSetup => 'Beállításaim exportálása';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Beállítások mentve. Töltsd fel a zip-et bármelyik NeoAgentre a telepítéshez.';
+
+  @override
+  String get templatePageWatch => 'Oldalváltozás-értesítő';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Elmondja, mi változott egy fontos oldalon.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'A figyelt oldal megváltozott. Mondd el egy-két mondatban, mi változott és számít-e. Ha a változás csak kozmetikai, maradj csendben.';
+
+  @override
+  String get templatePriceDrop => 'Árcsökkenés-értesítő';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Figyel egy árat egy API-ban, és szól, ha a határod alá esik.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'A figyelt ár a határom alá esett. Mondd meg az új árat és hol vehetem meg.';
+
+  @override
+  String get templateFeedDigest => 'Új bejegyzések összefoglalója';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Összefoglalja egy blog vagy RSS-csatorna új bejegyzéseit.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Foglald össze az új csatornaelemeket néhány rövid pontban, mindegyiket a linkjével.';
+
+  @override
+  String get templateStatusPage => 'Állapotoldal figyelése';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Figyelmeztet, ha egy szolgáltatás állapotoldala hibát jelez.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Az állapotoldal most hibát jelez. Mondd el, melyik szolgáltatás érintett, mióta, és mit ír az oldal a javításról.';
 
   @override
   String get desktopStartAtLogin => 'Indítás bejelentkezéskor';

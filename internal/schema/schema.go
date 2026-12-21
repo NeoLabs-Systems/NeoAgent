@@ -265,6 +265,48 @@ func Steps() []dbx.Step {
 			DROP TABLE credential_audit_links`)
 			return err
 		},
+		// 16: the routines a hub package installed, so updating or removing
+		// it reaches them too.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE hub_packages ADD COLUMN routines_json TEXT NOT NULL DEFAULT '[]'`)
+			return err
+		},
+		// 17: the occurrence of a routine that no model could run, held to be
+		// caught up once one can: when it was due, the catch-ups tried and when
+		// the next may start.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE scheduled_tasks ADD COLUMN held_slot TEXT;
+			ALTER TABLE scheduled_tasks ADD COLUMN held_attempts INTEGER NOT NULL DEFAULT 0;
+			ALTER TABLE scheduled_tasks ADD COLUMN held_retry_at TEXT`)
+			return err
+		},
+		// 18: the task ledger of a conversation's unfinished work, carried from
+		// one run to the next (a routine's wake-ups share one conversation).
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE conversations ADD COLUMN task_ledger_json TEXT`)
+			return err
+		},
+		// 19: commands a run left running in the background, watched so the run
+		// (or, once it ended, a run on its route) hears when one finishes.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE background_jobs (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT,
+				run_id TEXT NOT NULL,
+				device_target TEXT NOT NULL DEFAULT '',
+				process_id TEXT NOT NULL,
+				command TEXT NOT NULL,
+				route_json TEXT NOT NULL DEFAULT '{}',
+				status TEXT NOT NULL DEFAULT 'running',
+				exit_code INTEGER,
+				started_at TEXT NOT NULL DEFAULT (datetime('now')),
+				finished_at TEXT,
+				reported_at TEXT
+			);
+			CREATE INDEX idx_background_jobs_running ON background_jobs(user_id, device_target) WHERE status = 'running'`)
+			return err
+		},
 	)
 }
 

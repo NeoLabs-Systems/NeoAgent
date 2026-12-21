@@ -19,12 +19,15 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/release"
 	"github.com/NeoLabs-Systems/neoagent/internal/setupcontract"
 	"github.com/NeoLabs-Systems/neolabs-go/cli"
 	nlrelease "github.com/NeoLabs-Systems/neolabs-go/cli/release"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neolabs-go/storekeep"
 )
 
 func TestParseSetupArguments(t *testing.T) {
@@ -196,16 +199,28 @@ func TestBackupFollowsALinkedDataFolder(t *testing.T) {
 	}
 }
 
-func TestPruneKeepsNewestThree(t *testing.T) {
-	dir := t.TempDir()
+func TestBackupRotationKeepsTheNewestOfEachKind(t *testing.T) {
+	home := t.TempDir()
+	dir := filepath.Join(home, "backups")
+	at := time.Now().Add(-time.Hour)
 	for i := range 5 {
-		os.MkdirAll(filepath.Join(dir, fmt.Sprintf("pre-update-%d", i)), 0o700)
+		for _, kind := range []string{"pre-update", "pre-install"} {
+			path := filepath.Join(dir, fmt.Sprintf("%s-%d", kind, i))
+			os.MkdirAll(path, 0o700)
+			os.Chtimes(path, at.Add(time.Duration(i)*time.Minute), at.Add(time.Duration(i)*time.Minute))
+		}
 	}
 	os.MkdirAll(filepath.Join(dir, "manual-1"), 0o700)
-	pruneBackups(dir, "pre-update-", 3)
+	for _, rule := range config.BackupRotation(home) {
+		storekeep.KeepNewest(rule.Dir, rule.Match, rule.Keep)
+	}
+	var left []string
 	entries, _ := os.ReadDir(dir)
-	if len(entries) != 4 {
-		t.Fatal(len(entries))
+	for _, e := range entries {
+		left = append(left, e.Name())
+	}
+	if strings.Join(left, ",") != "manual-1,pre-install-4,pre-update-2,pre-update-3,pre-update-4" {
+		t.Fatal(left)
 	}
 }
 

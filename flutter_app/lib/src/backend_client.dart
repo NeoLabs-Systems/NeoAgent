@@ -2102,6 +2102,24 @@ class BackendClient {
     return _asMap(_decodeJson(response.body));
   }
 
+  /// The agent's routines and the person's own skills as a plugin archive
+  /// that [inspectHubArchive] installs on any server.
+  Future<NeoDownload> exportHubSetup(String baseUrl, {String? agentId}) async {
+    final response = await _request(
+      'GET',
+      _resolveUri(baseUrl, _withAgentQuery('/api/hub/export', agentId)),
+    );
+    _throwIfError(response);
+    return NeoDownload(
+      bytes: response.bodyBytes,
+      filename: NeoDownload.filenameFrom(
+        response.headers['content-disposition'],
+        'neoagent-setup.zip',
+      ),
+      mimeType: response.headers['content-type'] ?? 'application/zip',
+    );
+  }
+
   /// Installs what an inspection staged. [accept] confirms a high-risk scan.
   Future<Map<String, dynamic>> installHubPackage(
     String baseUrl, {

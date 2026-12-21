@@ -171,7 +171,7 @@ var restState = []string{
 	"ai/tools.Definition.Integration", "integrations.AccountHooks.Decorate", "integrations.AccountHooks.Disconnect",
 	"integrations.AccountHooks.Summarize", "integrations.AccountHooks.Test", "integrations.OAuthHooks.Disconnect",
 	"integrations.OAuthHooks.FilterTools", "integrations.OAuthHooks.Sweep", "integrations/companion.Product.FilterTools",
-	"tasks.Adapter.Event", "tasks.Adapter.Poll", "tasks.Adapter.ReplyTarget", "tasks.Poll.InitialCheckpoint",
+	"tasks.Adapter.Event", "tasks.Adapter.Poll", "tasks.Adapter.ReplyTarget", "tasks.Poll.FetchRows", "tasks.Poll.FetchWeb", "tasks.Poll.InitialCheckpoint",
 	"tasks.Poll.IntervalMinutes",
 	// TERMINAL_ENV=host, which the test uses, has no cloud computers; cmd
 	// sets OpenSignup.
@@ -191,7 +191,6 @@ var knownGaps = []string{
 	"socialreach.Config.Runtime",   // no cookie import from the cloud computer
 	"socialvideo.Config.Artifacts", // video stills are not kept
 	"socialvideo.Config.Browser",   // no browser fallback for social videos
-	"tasks.Config.Failures",        // task runs do not tell passing provider limits apart
 	"wearable.ServiceConfig.Geo",   // no GeoIP database: wearables get the server's zone
 }
 

@@ -511,6 +511,7 @@ Future<void> _installFromHub(
           scan: package.scan,
           skills: inspection.skills,
           servers: inspection.servers,
+          routines: inspection.routines,
           hasSettings: inspection.hasSettings,
           replaces: replaced?.name ?? '',
         );
@@ -583,6 +584,7 @@ class _HubReview {
     required this.scan,
     required this.skills,
     required this.servers,
+    this.routines = const <HubRoutinePlan>[],
     required this.hasSettings,
     required this.replaces,
   });
@@ -596,6 +598,7 @@ class _HubReview {
   final ScanReport scan;
   final List<String> skills;
   final List<HubPluginServer> servers;
+  final List<HubRoutinePlan> routines;
   final bool hasSettings;
 
   /// The installed package this one replaces, by name, or empty.
@@ -769,7 +772,9 @@ class _HubReviewDialogState extends State<_HubReviewDialog> {
         const SizedBox(height: 10),
         _IntegrationHint(appStrings.hubReplaces(review.replaces)),
       ],
-      if (review.skills.isNotEmpty || review.servers.isNotEmpty)
+      if (review.skills.isNotEmpty ||
+          review.servers.isNotEmpty ||
+          review.routines.isNotEmpty)
         _TaskEditorSectionLabel(appStrings.hubWhatItAdds),
       Wrap(
         spacing: 6,
@@ -815,6 +820,10 @@ class _HubReviewDialogState extends State<_HubReviewDialog> {
             _ToolTag(label: _mcpAuthLabel(server.auth), color: _accentAlt),
           ],
         ),
+      ],
+      for (final routine in review.routines) ...<Widget>[
+        const SizedBox(height: 8),
+        _HubRoutineRow(routine: routine),
       ],
       if (review.hasSettings) ...<Widget>[
         const SizedBox(height: 8),
@@ -1385,6 +1394,89 @@ class _HubCatalogCard extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// One routine a plugin brings: its trigger and whether it goes in. A routine
+/// goes in switched off, so the person looks at it before it runs.
+class _HubRoutineRow extends StatelessWidget {
+  const _HubRoutineRow({required this.routine});
+
+  final HubRoutinePlan routine;
+
+  @override
+  Widget build(BuildContext context) {
+    final (label, color) = switch (routine.status) {
+      'ready' => (appStrings.hubRoutineReady, _accentAlt),
+      'needs_account' => (appStrings.hubRoutineNeedsAccount, _warning),
+      'exists' => (appStrings.hubRoutineExists, _textMuted),
+      _ => (appStrings.hubRoutineInvalid, _danger),
+    };
+    final detail = <String>[
+      routine.reason,
+      routine.summary,
+      _taskTriggerOptionForType(routine.triggerType).label,
+    ].firstWhere((text) => text.isNotEmpty);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Icon(Icons.event_repeat_rounded, size: 16, color: _textMuted),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Text(
+                routine.name,
+                style: TextStyle(
+                  color: _textPrimary,
+                  fontWeight: FontWeight.w600,
+                  fontSize: 13,
+                ),
+              ),
+              Text(
+                detail,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: _textSecondary, fontSize: 12),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        _ToolTag(label: label, color: color),
+      ],
+    );
+  }
+}
+
+/// Saves the agent's routines and the person's own skills as a plugin zip,
+/// which the upload above installs on any NeoAgent.
+Future<void> _exportHubSetup(
+  BuildContext context,
+  NeoAgentController controller,
+) async {
+  final messenger = ScaffoldMessenger.of(context);
+  try {
+    final file = await controller.exportHubSetup();
+    final saved = await saveBytesFile(
+      fileName: file.filename,
+      bytes: file.bytes,
+      mimeType: file.mimeType,
+      dialogTitle: appStrings.hubExportSetup,
+    );
+    if (saved) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(appStrings.hubExportSetupSaved)),
+      );
+    }
+  } catch (error) {
+    messenger.showSnackBar(
+      SnackBar(content: Text(controller.friendlyErrorMessage(error))),
     );
   }
 }

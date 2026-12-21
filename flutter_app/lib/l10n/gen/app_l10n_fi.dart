@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14664,6 +14663,170 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get callThinking => 'Miettii…';
+
+  @override
+  String get webWatchTrigger => 'Verkkosivu, syöte tai API muuttui';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Suorita, kun julkinen sivu, RSS-syöte tai JSON-arvo muuttuu tai täyttää ehdon.';
+
+  @override
+  String get webWatchUrl => 'Osoite';
+
+  @override
+  String get webWatchUrlHelper => 'Julkinen http(s)-sivu, syöte tai API';
+
+  @override
+  String get webWatchMode => 'Seuraa';
+
+  @override
+  String get webWatchModePage => 'Sivun teksti';
+
+  @override
+  String get webWatchModeJson => 'JSON-arvo';
+
+  @override
+  String get webWatchModeFeed => 'Uudet syötteen kohteet';
+
+  @override
+  String get webWatchPath => 'JSON-polku (valinnainen)';
+
+  @override
+  String get webWatchPathHelper =>
+      'JSONille: missä arvo on, esim. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Sivu: suorita, kun tämä ilmestyy. Syöte: vain sen mainitsevat kohteet.';
+
+  @override
+  String get webWatchEquals => 'Yhtä kuin (valinnainen)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'JSONille: suorita, kun arvosta tulee täsmälleen tämä';
+
+  @override
+  String get webWatchInterval => 'Tarkista joka (minuutti)';
+
+  @override
+  String get resultChecks => 'Tuloksen tarkistukset';
+
+  @override
+  String get resultChecksHint =>
+      'Jokaisen ajon on läpäistävä nämä ennen kuin tulos lähetetään. Ajo, joka ei läpäise jotakin, yritetään uudelleen ja raportoidaan sitten.';
+
+  @override
+  String get addCheck => 'Lisää tarkistus';
+
+  @override
+  String get checkDelivers => 'Lähettää aina tuloksen';
+
+  @override
+  String get checkDeliversHint => 'Hiljaa pysyminen lasketaan virheeksi.';
+
+  @override
+  String get checkResultText => 'Tulos mainitsee';
+
+  @override
+  String get checkResultTextHint =>
+      'Lähetettävän on sisällettävä teksti tai vastattava mallia.';
+
+  @override
+  String get checkPattern => 'Malli (säännöllinen lauseke, valinnainen)';
+
+  @override
+  String get checkAbsent => 'Ei saa esiintyä';
+
+  @override
+  String get checkToolSucceeded => 'Työkalukutsu onnistui';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Ajon on kutsuttava tätä työkalua ilman virhettä.';
+
+  @override
+  String get checkTool => 'Työkalun nimi';
+
+  @override
+  String get checkToolHelper => 'Kuten ajolokissa, esim. send_message';
+
+  @override
+  String get checkMinCount => 'Vähintään näin monta kertaa';
+
+  @override
+  String get checkUrlOk => 'Osoite vastaa';
+
+  @override
+  String get checkUrlOkHint =>
+      'Ajon jälkeen tämän osoitteen on vastattava, esim. sivu, jonka ajo julkaisee.';
+
+  @override
+  String get checkStatus => 'HTTP-tila (valinnainen, oletus mikä tahansa 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Lisätään pois päältä';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Tarvitsee tilin';
+
+  @override
+  String get hubRoutineExists => 'On jo olemassa';
+
+  @override
+  String get hubRoutineInvalid => 'Ei voi lisätä';
+
+  @override
+  String get hubExportSetup => 'Vie asetukseni';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Asetukset tallennettu. Lataa zip mihin tahansa NeoAgentiin asentaaksesi ne.';
+
+  @override
+  String get templatePageWatch => 'Ilmoitus sivun muutoksesta';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Kertoo, mikä muuttui sinulle tärkeällä sivulla.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Seurattu sivu muuttui. Kerro yhdellä tai kahdella lauseella, mikä muuttui ja onko sillä väliä. Jos muutos on vain kosmeettinen, pysy hiljaa.';
+
+  @override
+  String get templatePriceDrop => 'Hinnanlaskuilmoitus';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Seuraa hintaa API:ssa ja ilmoittaa, kun se alittaa rajasi.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Seurattu hinta laski alle rajani. Kerro uusi hinta ja mistä voin ostaa.';
+
+  @override
+  String get templateFeedDigest => 'Uusien julkaisujen kooste';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Tiivistää blogin tai RSS-syötteen uudet julkaisut.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Tiivistä uudet syötteen kohteet muutamaan lyhyeen kohtaan, kukin linkkeineen.';
+
+  @override
+  String get templateStatusPage => 'Tilasivun seuranta';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Varoittaa, kun palvelun tilasivu ilmoittaa ongelmista.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Tilasivu ilmoittaa nyt ongelmasta. Kerro, mikä palvelu on kyseessä, mistä lähtien ja mitä sivu sanoo korjauksesta.';
 
   @override
   String get desktopStartAtLogin => 'Käynnistä kirjautuessa';

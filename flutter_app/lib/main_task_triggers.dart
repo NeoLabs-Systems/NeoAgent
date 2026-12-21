@@ -657,6 +657,56 @@ List<_TaskTriggerOption> get _taskTriggerOptions => <_TaskTriggerOption>[
     ],
   ),
   _TaskTriggerOption(
+    type: 'web_watch',
+    section: appStrings.triggerSectionNews,
+    label: appStrings.webWatchTrigger,
+    description: appStrings.webWatchTriggerHint,
+    icon: Icons.travel_explore_rounded,
+    fields: <_TaskTriggerField>[
+      _TaskTriggerField(
+        'url',
+        appStrings.webWatchUrl,
+        helper: appStrings.webWatchUrlHelper,
+        required: true,
+      ),
+      _TaskTriggerField(
+        'mode',
+        appStrings.webWatchMode,
+        kind: _TaskTriggerFieldKind.choice,
+        required: true,
+        defaultValue: 'page',
+        choices: <_TaskTriggerChoice>[
+          _TaskTriggerChoice('page', appStrings.webWatchModePage),
+          _TaskTriggerChoice('json', appStrings.webWatchModeJson),
+          _TaskTriggerChoice('feed', appStrings.webWatchModeFeed),
+        ],
+      ),
+      _TaskTriggerField(
+        'path',
+        appStrings.webWatchPath,
+        helper: appStrings.webWatchPathHelper,
+      ),
+      _TaskTriggerField(
+        'contains',
+        appStrings.containsTextOptional,
+        helper: appStrings.webWatchContainsHelper,
+      ),
+      _TaskTriggerField(
+        'equals',
+        appStrings.webWatchEquals,
+        helper: appStrings.webWatchEqualsHelper,
+      ),
+      _aboveField(),
+      _belowField(),
+      _TaskTriggerField(
+        'checkIntervalMinutes',
+        appStrings.webWatchInterval,
+        kind: _TaskTriggerFieldKind.number,
+        defaultValue: 15,
+      ),
+    ],
+  ),
+  _TaskTriggerOption(
     type: 'android_notification_received',
     section: appStrings.triggerSectionSystem,
     label: appStrings.androidNotificationReceived,
@@ -817,6 +867,22 @@ class _TaskTriggerDraft {
 
   void pick(_TaskTriggerField field, Object? value) {
     _picked[field.key] = value;
+  }
+
+  /// Replaces what was entered with [config], as a template fills the form;
+  /// a field the template leaves out is emptied, so the server's default
+  /// applies.
+  void load(Map<String, dynamic> config) {
+    _saved
+      ..clear()
+      ..addAll(config);
+    _picked.clear();
+    for (final entry in _controllers.entries) {
+      final saved = config[entry.key];
+      entry.value.text = saved is List
+          ? saved.join(', ')
+          : (saved?.toString() ?? '');
+    }
   }
 
   /// Writes the fields into [config] and returns the label of the first

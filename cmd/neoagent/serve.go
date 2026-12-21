@@ -37,6 +37,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/servicemail"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
+	"github.com/NeoLabs-Systems/neolabs-go/storekeep"
 	"github.com/NeoLabs-Systems/neolabs-go/webauthnx"
 )
 
@@ -106,6 +107,9 @@ func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context,
 		return err
 	}
 	go sweepSessions(ctx, store, log)
+	// Expired sessions leave free pages behind; the main database's plan starts
+	// with the app.
+	storekeep.Start(ctx, storekeep.Plan{DB: sessionsDB.W, Path: sessionsDB.Path, Log: log})
 
 	mainDB, err := dbx.Open(ctx, filepath.Join(cfg.Paths.DataDir, "neoagent.db"), dbx.Options{})
 	if err != nil {

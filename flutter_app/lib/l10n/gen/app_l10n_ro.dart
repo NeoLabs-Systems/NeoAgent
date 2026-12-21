@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14729,6 +14728,171 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get callThinking => 'Se gândește…';
+
+  @override
+  String get webWatchTrigger => 'Pagină web, flux sau API modificat';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Rulează când o pagină publică, un flux RSS sau o valoare JSON se schimbă sau îndeplinește o condiție.';
+
+  @override
+  String get webWatchUrl => 'Adresă';
+
+  @override
+  String get webWatchUrlHelper => 'O pagină, un flux sau un API http(s) public';
+
+  @override
+  String get webWatchMode => 'Urmărește';
+
+  @override
+  String get webWatchModePage => 'Textul paginii';
+
+  @override
+  String get webWatchModeJson => 'Valoare JSON';
+
+  @override
+  String get webWatchModeFeed => 'Elemente noi în flux';
+
+  @override
+  String get webWatchPath => 'Cale JSON (opțional)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Pentru JSON: unde se află valoarea, de ex. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Pagină: rulează când apare. Flux: doar elementele care îl menționează.';
+
+  @override
+  String get webWatchEquals => 'Egal cu (opțional)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Pentru JSON: rulează când valoarea devine exact aceasta';
+
+  @override
+  String get webWatchInterval => 'Verifică la fiecare (minute)';
+
+  @override
+  String get resultChecks => 'Verificări ale rezultatului';
+
+  @override
+  String get resultChecksHint =>
+      'Fiecare rulare trebuie să le treacă înainte ca rezultatul să fie trimis. O rulare care pică una este reluată, apoi raportată.';
+
+  @override
+  String get addCheck => 'Adaugă verificare';
+
+  @override
+  String get checkDelivers => 'Trimite mereu un rezultat';
+
+  @override
+  String get checkDeliversHint => 'Tăcerea contează ca eșec.';
+
+  @override
+  String get checkResultText => 'Rezultatul menționează';
+
+  @override
+  String get checkResultTextHint =>
+      'Ce se trimite trebuie să conțină textul sau să se potrivească modelului.';
+
+  @override
+  String get checkPattern => 'Model (expresie regulată, opțional)';
+
+  @override
+  String get checkAbsent => 'Nu trebuie să apară';
+
+  @override
+  String get checkToolSucceeded => 'Un apel de instrument a reușit';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Rularea trebuie să apeleze acest instrument fără eroare.';
+
+  @override
+  String get checkTool => 'Numele instrumentului';
+
+  @override
+  String get checkToolHelper =>
+      'Cum apare în jurnalul rulării, de ex. send_message';
+
+  @override
+  String get checkMinCount => 'De cel puțin atâtea ori';
+
+  @override
+  String get checkUrlOk => 'O adresă răspunde';
+
+  @override
+  String get checkUrlOkHint =>
+      'După rulare, această adresă trebuie să răspundă, de ex. o pagină publicată de rulare.';
+
+  @override
+  String get checkStatus => 'Stare HTTP (opțional, implicit orice 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Adăugată dezactivată';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Necesită un cont';
+
+  @override
+  String get hubRoutineExists => 'Există deja';
+
+  @override
+  String get hubRoutineInvalid => 'Nu poate fi adăugată';
+
+  @override
+  String get hubExportSetup => 'Exportă configurarea mea';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Configurare salvată. Încarcă arhiva zip pe orice NeoAgent pentru a o instala.';
+
+  @override
+  String get templatePageWatch => 'Alertă la schimbarea paginii';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Îți spune ce s-a schimbat pe o pagină care contează pentru tine.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Pagina urmărită s-a schimbat. Spune-mi în una-două propoziții ce s-a schimbat și dacă are importanță. Dacă schimbarea e doar cosmetică, nu spune nimic.';
+
+  @override
+  String get templatePriceDrop => 'Alertă la scăderea prețului';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Urmărește un preț într-un API și te anunță sub limita ta.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Prețul urmărit a scăzut sub limita mea. Spune-mi noul preț și de unde pot cumpăra.';
+
+  @override
+  String get templateFeedDigest => 'Rezumatul postărilor noi';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Rezumă postările noi dintr-un blog sau flux RSS.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Rezumă elementele noi din flux în câteva puncte scurte, fiecare cu linkul său.';
+
+  @override
+  String get templateStatusPage => 'Urmărirea paginii de stare';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Te avertizează când pagina de stare a unui serviciu raportează probleme.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Pagina de stare raportează acum o problemă. Spune-mi ce serviciu e afectat, de când și ce spune pagina despre o remediere.';
 
   @override
   String get desktopStartAtLogin => 'Pornește la autentificare';

@@ -17,13 +17,14 @@ description: Run the agent unattended on schedules, account events, phone signal
 5. Check **Enabled** before saving. Turn it off to keep the routine without running it automatically. Required-field and save errors appear inside the dialog so you can correct them without losing your input.
 
 - **From chat.** Ask the agent for a reminder or a recurring check; it creates the routine with its `create_task` tool.
-- **Starter ideas.** **Get inspired** fills in ready-made routines such as Morning briefing, Hourly inbox check and Weekly review.
+- **Starter ideas.** **Get inspired** fills in ready-made routines such as Morning briefing, Hourly inbox check and Weekly review, and web watches (page change, price drop, new feed posts, status page) that need only an address.
 - **Run Now.** Any routine can be started by hand from its card.
 
 ## ⚙️ How triggers fire
 
 - **Code checks, the model runs.** Each trigger tests its condition in server code; a model run starts only when it fires.
-- **Polling triggers** query the connected account every 1 to 15 minutes; World News every 30 by default.
+- **Polling triggers** query the connected account every 1 to 15 minutes; World News every 30 by default; web watches every 15 unless set otherwise.
+- **Edges, not levels.** A trigger with a condition (a Home Assistant state, a watched value above or below a limit) fires when the condition starts holding, and again only after it stopped holding.
 - **Event triggers** (messaging, MCP, phone, wearable, other routines) fire as soon as the event arrives.
 - **Baseline first.** Items that existed when the routine was created never fire.
 - **No duplicates.** Every event carries a fingerprint, so the same email, row or reading fires once.
@@ -72,6 +73,7 @@ The Go task runtime registers the supported triggers. The adapter contract lives
 | | `neorecall_conversation_recorded` | NeoRecall records a conversation | NeoRecall |
 | **Weather and news** | `weather_event` | The forecast shows rain or snow starting, strong wind, or a temperature threshold | Weather (Open-Meteo, no key) |
 | | `world_news` | New headlines match your keywords or category; the run decides if they matter | World News (GNews API key) |
+| **Web** | `web_watch` | A public page's text changes or starts containing a text, a JSON value changes, crosses a limit or equals a value, or an RSS/Atom feed has new items (one run for all of them) | Nothing; private addresses are refused |
 | **Devices and places** | `android_notification_received` | A notification arrives on your phone, optionally from one app package | Android app, **Notification triggers** on |
 | | `geofence_event` | Your phone enters or leaves a place (radius 50 m to 50 km, default 200 m) | Android app, **Location triggers** on |
 | | `health_metric_recorded` | A phone health sync contains a matching metric, optionally above or below a value | Android app with Health Connect |
@@ -82,6 +84,19 @@ The Go task runtime registers the supported triggers. The adapter contract lives
 `task_run_finished` chains stop after three linked runs, so routines that trigger each other cannot loop forever.
 :::
 
+## ✅ Result checks {#result-checks}
+
+Checks are tests in server code that every run must pass before its result is delivered. A run that fails one is retried once with the reason; if the retry fails too, the reason is reported like any failed run. Add them under **Advanced settings** in the routine editor, or ask the agent (`checks` on `create_task` and `update_task`).
+
+| Check | Passes when |
+| --- | --- |
+| `delivers` | The run sends a result; staying silent with `[NO RESPONSE]` fails |
+| `result_text` | What is sent contains a text (`contains`, case ignored) or matches `pattern`; with `absent`, it must not. A silent run passes, so pair it with `delivers` to forbid silence |
+| `tool_succeeded` | The run called `tool` without an error at least `minCount` times, read from the run's own record |
+| `url_ok` | After the run, `url` answers with `status` (any 2xx by default), optionally containing a text |
+
+Every routine also has the built-in check that a run answered at all. A routine takes up to 8 checks.
+
 ## ⏰ Schedules
 
 - **Presets.** Every 15 minutes, Every 30 minutes, Hourly, Daily, Weekdays, Weekly, Monthly, or Custom cron.
@@ -89,7 +104,7 @@ The Go task runtime registers the supported triggers. The adapter contract lives
 - **Cron.** Five fields, `minute hour day-of-month month day-of-week`. Seconds are not supported.
 - **Your time zone.** Cron slots and dates without an offset use the account **Time zone** under **Settings › General**.
 - **Finish at the scheduled time.** Starts early by the routine's measured average run time, so the result lands on time.
-- **Missed slots are skipped.** A recurring run that cannot start within 90 seconds of its slot waits for the next one.
+- **Missed slots are skipped.** A recurring run that cannot start within 90 seconds of its slot waits for the next one. A run no AI model could carry is the exception, described under **Failures reach you**.
 
 | Expression | Runs |
 | --- | --- |
@@ -105,7 +120,8 @@ A run's final answer is what it delivers. When there is nothing worth sending, t
 - **One path.** The agent does not send the result itself; a `send_message` it does send counts as the delivery, and nothing is sent twice.
 - **Destination.** **Result Delivery** sets the channel; **Use default channel** picks the chat you last used with this agent.
 - **Quiet by default.** Built-in rules report only what changed and skip empty results. Your instructions override them.
-- **Failures reach you.** After one automatic retry, a failed run sends its reason. Provider outages and rate limits stay quiet.
+- **Failures reach you.** After one automatic retry, a failed run sends a short notice in your app language; the run history has the reason.
+- **Outages wait for a model.** When no AI model can run a routine (providers down, rate limited or out of quota), the run is held instead of failed. You get one notice for all routines that are waiting. A held run catches up 20 minutes, 1 hour and 3 hours later, until one attempt works, and stops once the next scheduled run would come first.
 - **Delivery needs a channel.** Connect a [messaging channel](integrations.md#messaging-channels); a run can succeed while its delivery fails.
 
 ## ✍️ Write instructions that run alone
@@ -164,3 +180,12 @@ curl -X POST "$PUBLIC_URL/api/task-webhooks/$TASK_ID/deliver" \
 - **No secrets in instructions.** Use the [credential broker](security-boundaries.md) instead.
 - **Restrict senders.** Messaging allowlists decide who can start runs.
 - **Treat trigger content as untrusted.** Emails, pages, messages and webhook bodies can carry prompt injection.
+
+## 📦 Share a setup {#share-a-setup}
+
+**Tools › Add › Export my setup** saves a plugin zip with the current agent's routines and your own skills. Upload it on any NeoAgent with **Tools › Add › Upload skill library** to install it.
+
+- **No accounts travel.** Routines leave their connected account, delivery chat and run history behind; private check-ins are not exported.
+- **Accounts are found again.** A routine whose trigger needs an account uses the agent's first connected account of that app, or is listed as needing one.
+- **Off until you look.** Imported routines arrive switched off; the review lists each one with what will happen to it.
+- **One package.** The import is an ordinary hub package: removing it removes its routines and skills, and importing a newer export replaces it.

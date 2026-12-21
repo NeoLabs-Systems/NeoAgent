@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14697,6 +14696,170 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get callThinking => 'Denkt na…';
+
+  @override
+  String get webWatchTrigger => 'Webpagina, feed of API gewijzigd';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Uitvoeren wanneer een openbare pagina, RSS-feed of JSON-waarde verandert of aan een voorwaarde voldoet.';
+
+  @override
+  String get webWatchUrl => 'Adres';
+
+  @override
+  String get webWatchUrlHelper => 'Een openbare http(s)-pagina, feed of API';
+
+  @override
+  String get webWatchMode => 'Volgen';
+
+  @override
+  String get webWatchModePage => 'Paginatekst';
+
+  @override
+  String get webWatchModeJson => 'JSON-waarde';
+
+  @override
+  String get webWatchModeFeed => 'Nieuwe feed-items';
+
+  @override
+  String get webWatchPath => 'JSON-pad (optioneel)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Voor JSON: waar de waarde staat, bijv. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Pagina: uitvoeren zodra dit verschijnt. Feed: alleen items die het noemen.';
+
+  @override
+  String get webWatchEquals => 'Gelijk aan (optioneel)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Voor JSON: uitvoeren wanneer de waarde precies dit wordt';
+
+  @override
+  String get webWatchInterval => 'Controleren elke (minuten)';
+
+  @override
+  String get resultChecks => 'Resultaatcontroles';
+
+  @override
+  String get resultChecksHint =>
+      'Elke run moet deze doorstaan voordat het resultaat wordt verstuurd. Een run die er een niet haalt, wordt opnieuw geprobeerd en daarna gemeld.';
+
+  @override
+  String get addCheck => 'Controle toevoegen';
+
+  @override
+  String get checkDelivers => 'Stuurt altijd een resultaat';
+
+  @override
+  String get checkDeliversHint => 'Stil blijven telt als mislukking.';
+
+  @override
+  String get checkResultText => 'Resultaat noemt';
+
+  @override
+  String get checkResultTextHint =>
+      'Wat verstuurd wordt, moet de tekst bevatten of bij het patroon passen.';
+
+  @override
+  String get checkPattern => 'Patroon (reguliere expressie, optioneel)';
+
+  @override
+  String get checkAbsent => 'Mag niet voorkomen';
+
+  @override
+  String get checkToolSucceeded => 'Een toolaanroep is gelukt';
+
+  @override
+  String get checkToolSucceededHint =>
+      'De run moet deze tool zonder fout aanroepen.';
+
+  @override
+  String get checkTool => 'Toolnaam';
+
+  @override
+  String get checkToolHelper => 'Zoals in het runlogboek, bijv. send_message';
+
+  @override
+  String get checkMinCount => 'Minstens zo vaak';
+
+  @override
+  String get checkUrlOk => 'Een adres antwoordt';
+
+  @override
+  String get checkUrlOkHint =>
+      'Na de run moet dit adres antwoorden, bijv. een pagina die de run publiceert.';
+
+  @override
+  String get checkStatus => 'HTTP-status (optioneel, standaard elke 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Uitgeschakeld toegevoegd';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Account nodig';
+
+  @override
+  String get hubRoutineExists => 'Bestaat al';
+
+  @override
+  String get hubRoutineInvalid => 'Kan niet worden toegevoegd';
+
+  @override
+  String get hubExportSetup => 'Mijn setup exporteren';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Setup opgeslagen. Upload de zip op elke NeoAgent om hem te installeren.';
+
+  @override
+  String get templatePageWatch => 'Melding bij paginawijziging';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Vertelt je wat er veranderde op een pagina die ertoe doet.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'De gevolgde pagina is veranderd. Vertel me in een of twee zinnen wat er veranderde en of het ertoe doet. Is de wijziging alleen cosmetisch, blijf dan stil.';
+
+  @override
+  String get templatePriceDrop => 'Prijsdalingsmelding';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Volgt een prijs in een API en meldt zich onder je limiet.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'De gevolgde prijs is onder mijn limiet gezakt. Noem de nieuwe prijs en waar ik kan kopen.';
+
+  @override
+  String get templateFeedDigest => 'Overzicht nieuwe berichten';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Vat nieuwe berichten van een blog of RSS-feed samen.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Vat de nieuwe feed-items samen in een paar korte punten, elk met link.';
+
+  @override
+  String get templateStatusPage => 'Statuspagina volgen';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Waarschuwt je wanneer de statuspagina van een dienst problemen meldt.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'De statuspagina meldt nu een probleem. Vertel me welke dienst getroffen is, sinds wanneer en wat de pagina zegt over een oplossing.';
 
   @override
   String get desktopStartAtLogin => 'Starten bij inloggen';

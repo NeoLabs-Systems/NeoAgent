@@ -167,6 +167,19 @@ type TaskResumer interface {
 	ResumeInterruptedTask(ctx context.Context, taskID, userID int64, scheduledAt, triggerSource, runID, resumedFromRunID, note string) error
 }
 
+// Computers are the user's computers as the background job watcher sees them.
+type Computers interface {
+	// Target is the computer a device target names now, in canonical form
+	// ("cloud", "daytona", "local:<id>"); "" falls back to the user's default.
+	Target(userID int64, deviceTarget string) string
+	// State says, without starting it, whether that computer is on ("on"),
+	// off with its processes gone ("off"), or a device out of reach for now
+	// ("away").
+	State(userID int64, deviceTarget string) string
+	// Process is a process request ({action: list|read, ...}) on that computer.
+	Process(ctx context.Context, userID int64, deviceTarget string, req map[string]any) (map[string]any, error)
+}
+
 // GateFactory builds the policy gate for a run's trust record.
 type GateFactory interface {
 	Gate(run *Run) ai.Gate
@@ -219,6 +232,9 @@ type Deps struct {
 	Stats Stats
 	// ValidateOriginDevice reports whether deviceID is a non-revoked device owned by userID.
 	ValidateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
+	// Computers lets the engine watch the commands runs left running in the
+	// background; nil leaves them unwatched.
+	Computers Computers
 }
 
 // Stats receives the anonymous product counts of runs, tool calls and model

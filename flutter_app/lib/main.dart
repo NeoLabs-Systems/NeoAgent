@@ -204,6 +204,7 @@ part 'main_approvals.dart';
 part 'main_model_picker.dart';
 part 'main_operations.dart';
 part 'main_task_triggers.dart';
+part 'main_task_checks.dart';
 part 'main_memory_graph.dart';
 part 'main_memory_graph_layout.dart';
 part 'main_admin.dart';

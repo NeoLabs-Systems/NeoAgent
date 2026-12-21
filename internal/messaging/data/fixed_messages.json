@@ -5,7 +5,9 @@
   "done": "Done.",
   "unknownCommand": "Unknown command: /{command}. Type /help to see what’s available.",
   "commandFailed": "That command didn’t work: {error}",
-  "runFailed": "NeoAgent could not finish the {platform} request. Check the run history for details."
+  "runFailed": "NeoAgent could not finish the {platform} request. Check the run history for details.",
+  "routinesWaiting": "Your routines are waiting: no AI model can run them right now. Each one runs as soon as a model answers again. The run history shows the provider’s error.",
+  "routineFailed": "The routine “{name}” could not finish. The run history has the details."
  },
  "de": {
   "stopped": "Gestoppt.",
@@ -13,7 +15,9 @@
   "done": "Erledigt.",
   "unknownCommand": "Unbekannter Befehl: /{command}. Mit /help siehst du, was verfügbar ist.",
   "commandFailed": "Der Befehl hat nicht funktioniert: {error}",
-  "runFailed": "Die {platform}-Anfrage konnte nicht abgeschlossen werden. Details findest du im Ausführungsverlauf."
+  "runFailed": "Die {platform}-Anfrage konnte nicht abgeschlossen werden. Details findest du im Ausführungsverlauf.",
+  "routinesWaiting": "Deine Routinen warten: Gerade kann kein KI-Modell sie ausführen. Jede läuft, sobald wieder ein Modell antwortet. Den Fehler des Anbieters findest du im Ausführungsverlauf.",
+  "routineFailed": "Die Routine „{name}“ konnte nicht abgeschlossen werden. Details findest du im Ausführungsverlauf."
  },
  "bg": {
   "stopped": "Спряно.",
@@ -21,7 +25,9 @@
   "done": "Готово.",
   "unknownCommand": "Непозната команда: /{command}. Напиши /help, за да видиш наличните.",
   "commandFailed": "Командата не успя: {error}",
-  "runFailed": "Заявката от {platform} не можа да бъде завършена. Виж подробности в историята на изпълненията."
+  "runFailed": "Заявката от {platform} не можа да бъде завършена. Виж подробности в историята на изпълненията.",
+  "routinesWaiting": "Рутините ви чакат: в момента нито един AI модел не може да ги изпълни. Всяка ще се изпълни веднага щом модел отговори отново. Грешката на доставчика е в историята на изпълненията.",
+  "routineFailed": "Рутината „{name}“ не можа да завърши. Подробностите са в историята на изпълненията."
  },
  "hr": {
   "stopped": "Zaustavljeno.",
@@ -29,7 +35,9 @@
   "done": "Gotovo.",
   "unknownCommand": "Nepoznata naredba: /{command}. Upiši /help za dostupne naredbe.",
   "commandFailed": "Naredba nije uspjela: {error}",
-  "runFailed": "Zahtjev s {platform} nije dovršen. Pojedinosti su u povijesti pokretanja."
+  "runFailed": "Zahtjev s {platform} nije dovršen. Pojedinosti su u povijesti pokretanja.",
+  "routinesWaiting": "Tvoje rutine čekaju: trenutno ih nijedan AI model ne može pokrenuti. Svaka će se pokrenuti čim neki model ponovno odgovori. Pogrešku pružatelja vidiš u povijesti izvođenja.",
+  "routineFailed": "Rutina „{name}” nije se mogla dovršiti. Pojedinosti su u povijesti izvođenja."
  },
  "cs": {
   "stopped": "Zastaveno.",
@@ -37,7 +45,9 @@
   "done": "Hotovo.",
   "unknownCommand": "Neznámý příkaz: /{command}. Zadej /help a uvidíš, co je k dispozici.",
   "commandFailed": "Příkaz se nezdařil: {error}",
-  "runFailed": "Požadavek z {platform} se nepodařilo dokončit. Podrobnosti najdeš v historii běhů."
+  "runFailed": "Požadavek z {platform} se nepodařilo dokončit. Podrobnosti najdeš v historii běhů.",
+  "routinesWaiting": "Tvoje rutiny čekají: teď je nemůže spustit žádný AI model. Každá se spustí, jakmile model znovu odpoví. Chybu poskytovatele najdeš v historii běhů.",
+  "routineFailed": "Rutinu „{name}“ se nepodařilo dokončit. Podrobnosti najdeš v historii běhů."
  },
  "da": {
   "stopped": "Stoppet.",
@@ -45,7 +55,9 @@
   "done": "Færdig.",
   "unknownCommand": "Ukendt kommando: /{command}. Skriv /help for at se mulighederne.",
   "commandFailed": "Kommandoen virkede ikke: {error}",
-  "runFailed": "{platform}-anmodningen kunne ikke gøres færdig. Se detaljer i kørselshistorikken."
+  "runFailed": "{platform}-anmodningen kunne ikke gøres færdig. Se detaljer i kørselshistorikken.",
+  "routinesWaiting": "Dine rutiner venter: Ingen AI-model kan køre dem lige nu. Hver kører, så snart en model svarer igen. Udbyderens fejl står i kørselshistorikken.",
+  "routineFailed": "Rutinen “{name}” kunne ikke gøres færdig. Detaljerne står i kørselshistorikken."
  },
  "nl": {
   "stopped": "Gestopt.",
@@ -53,7 +65,9 @@
   "done": "Klaar.",
   "unknownCommand": "Onbekende opdracht: /{command}. Typ /help om te zien wat er is.",
   "commandFailed": "Die opdracht is niet gelukt: {error}",
-  "runFailed": "Het {platform}-verzoek kon niet worden afgerond. Bekijk de details in de uitvoergeschiedenis."
+  "runFailed": "Het {platform}-verzoek kon niet worden afgerond. Bekijk de details in de uitvoergeschiedenis.",
+  "routinesWaiting": "Je routines wachten: er kan nu geen AI-model ze uitvoeren. Elke routine draait zodra een model weer antwoordt. De fout van de provider staat in de uitvoergeschiedenis.",
+  "routineFailed": "De routine ‘{name}’ kon niet worden afgerond. De details staan in de uitvoergeschiedenis."
  },
  "et": {
   "stopped": "Peatatud.",
@@ -61,7 +75,9 @@
   "done": "Valmis.",
   "unknownCommand": "Tundmatu käsk: /{command}. Sisesta /help, et näha valikuid.",
   "commandFailed": "Käsk ei õnnestunud: {error}",
-  "runFailed": "Päringut {platform} ei saanud lõpetada. Üksikasjad on käivituste ajaloos."
+  "runFailed": "Päringut {platform} ei saanud lõpetada. Üksikasjad on käivituste ajaloos.",
+  "routinesWaiting": "Sinu rutiinid ootavad: praegu ei saa ükski tehisintellekti mudel neid käivitada. Iga rutiin käivitub kohe, kui mõni mudel jälle vastab. Teenusepakkuja viga on käivituste ajaloos.",
+  "routineFailed": "Rutiini „{name}“ ei õnnestunud lõpetada. Üksikasjad on käivituste ajaloos."
  },
  "fi": {
   "stopped": "Pysäytetty.",
@@ -69,7 +85,9 @@
   "done": "Valmis.",
   "unknownCommand": "Tuntematon komento: /{command}. Kirjoita /help nähdäksesi vaihtoehdot.",
   "commandFailed": "Komento ei onnistunut: {error}",
-  "runFailed": "Pyyntöä {platform} ei voitu viedä loppuun. Katso tiedot ajohistoriasta."
+  "runFailed": "Pyyntöä {platform} ei voitu viedä loppuun. Katso tiedot ajohistoriasta.",
+  "routinesWaiting": "Rutiinisi odottavat: mikään tekoälymalli ei voi ajaa niitä juuri nyt. Jokainen ajetaan heti, kun jokin malli vastaa taas. Palveluntarjoajan virhe näkyy ajohistoriassa.",
+  "routineFailed": "Rutiinia ”{name}” ei voitu viedä loppuun. Tiedot löytyvät ajohistoriasta."
  },
  "fr": {
   "stopped": "Arrêté.",
@@ -77,7 +95,9 @@
   "done": "C’est fait.",
   "unknownCommand": "Commande inconnue : /{command}. Tape /help pour voir ce qui est disponible.",
   "commandFailed": "Cette commande n’a pas fonctionné : {error}",
-  "runFailed": "La demande {platform} n’a pas pu aboutir. Consulte l’historique des exécutions pour les détails."
+  "runFailed": "La demande {platform} n’a pas pu aboutir. Consulte l’historique des exécutions pour les détails.",
+  "routinesWaiting": "Tes routines attendent : aucun modèle d’IA ne peut les exécuter pour l’instant. Chacune s’exécutera dès qu’un modèle répondra à nouveau. L’erreur du fournisseur figure dans l’historique des exécutions.",
+  "routineFailed": "La routine « {name} » n’a pas pu se terminer. Les détails figurent dans l’historique des exécutions."
  },
  "el": {
   "stopped": "Διακόπηκε.",
@@ -85,7 +105,9 @@
   "done": "Έγινε.",
   "unknownCommand": "Άγνωστη εντολή: /{command}. Γράψε /help για να δεις τι υπάρχει.",
   "commandFailed": "Η εντολή δεν λειτούργησε: {error}",
-  "runFailed": "Το αίτημα {platform} δεν ολοκληρώθηκε. Δες λεπτομέρειες στο ιστορικό εκτελέσεων."
+  "runFailed": "Το αίτημα {platform} δεν ολοκληρώθηκε. Δες λεπτομέρειες στο ιστορικό εκτελέσεων.",
+  "routinesWaiting": "Οι ρουτίνες σου περιμένουν: κανένα μοντέλο AI δεν μπορεί να τις εκτελέσει αυτή τη στιγμή. Η καθεμία θα εκτελεστεί μόλις κάποιο μοντέλο απαντήσει ξανά. Το σφάλμα του παρόχου υπάρχει στο ιστορικό εκτελέσεων.",
+  "routineFailed": "Η ρουτίνα «{name}» δεν ολοκληρώθηκε. Οι λεπτομέρειες υπάρχουν στο ιστορικό εκτελέσεων."
  },
  "hu": {
   "stopped": "Leállítva.",
@@ -93,7 +115,9 @@
   "done": "Kész.",
   "unknownCommand": "Ismeretlen parancs: /{command}. A /help megmutatja, mi érhető el.",
   "commandFailed": "A parancs nem sikerült: {error}",
-  "runFailed": "A(z) {platform}-kérést nem sikerült befejezni. A részleteket a futási előzményekben találod."
+  "runFailed": "A(z) {platform}-kérést nem sikerült befejezni. A részleteket a futási előzményekben találod.",
+  "routinesWaiting": "A rutinjaid várakoznak: most egyetlen MI-modell sem tudja futtatni őket. Mindegyik lefut, amint egy modell újra válaszol. A szolgáltató hibáját a futtatási előzményekben találod.",
+  "routineFailed": "A(z) „{name}” rutin nem tudott befejeződni. A részletek a futtatási előzményekben vannak."
  },
  "ga": {
   "stopped": "Stoptha.",
@@ -101,7 +125,9 @@
   "done": "Déanta.",
   "unknownCommand": "Ordú anaithnid: /{command}. Clóscríobh /help le feiceáil cad atá ar fáil.",
   "commandFailed": "Níor oibrigh an t-ordú sin: {error}",
-  "runFailed": "Níorbh fhéidir an iarratas {platform} a chríochnú. Féach ar stair na rití le haghaidh sonraí."
+  "runFailed": "Níorbh fhéidir an iarratas {platform} a chríochnú. Féach ar stair na rití le haghaidh sonraí.",
+  "routinesWaiting": "Tá do ghnáthaimh ag fanacht: ní féidir le haon mhúnla AI iad a rith faoi láthair. Rithfear gach ceann chomh luath agus a fhreagraíonn múnla arís. Tá earráid an tsoláthraí sa stair rite.",
+  "routineFailed": "Níorbh fhéidir an gnáthamh “{name}” a chríochnú. Tá na sonraí sa stair rite."
  },
  "it": {
   "stopped": "Fermato.",
@@ -109,7 +135,9 @@
   "done": "Fatto.",
   "unknownCommand": "Comando sconosciuto: /{command}. Scrivi /help per vedere cosa è disponibile.",
   "commandFailed": "Il comando non ha funzionato: {error}",
-  "runFailed": "Non è stato possibile completare la richiesta {platform}. Controlla i dettagli nella cronologia delle esecuzioni."
+  "runFailed": "Non è stato possibile completare la richiesta {platform}. Controlla i dettagli nella cronologia delle esecuzioni.",
+  "routinesWaiting": "Le tue routine sono in attesa: al momento nessun modello di IA può eseguirle. Ognuna partirà appena un modello risponderà di nuovo. L’errore del provider è nella cronologia delle esecuzioni.",
+  "routineFailed": "La routine “{name}” non è riuscita a terminare. I dettagli sono nella cronologia delle esecuzioni."
  },
  "lv": {
   "stopped": "Apturēts.",
@@ -117,7 +145,9 @@
   "done": "Gatavs.",
   "unknownCommand": "Nezināma komanda: /{command}. Ieraksti /help, lai redzētu pieejamās.",
   "commandFailed": "Komanda neizdevās: {error}",
-  "runFailed": "{platform} pieprasījumu neizdevās pabeigt. Sīkāka informācija ir izpildes vēsturē."
+  "runFailed": "{platform} pieprasījumu neizdevās pabeigt. Sīkāka informācija ir izpildes vēsturē.",
+  "routinesWaiting": "Tavas rutīnas gaida: pašlaik neviens MI modelis tās nevar palaist. Katra tiks palaista, tiklīdz kāds modelis atkal atbildēs. Pakalpojuma sniedzēja kļūda ir izpildes vēsturē.",
+  "routineFailed": "Rutīnu “{name}” neizdevās pabeigt. Sīkāka informācija ir izpildes vēsturē."
  },
  "lt": {
   "stopped": "Sustabdyta.",
@@ -125,7 +155,9 @@
   "done": "Atlikta.",
   "unknownCommand": "Nežinoma komanda: /{command}. Įvesk /help, kad pamatytum galimybes.",
   "commandFailed": "Komanda nepavyko: {error}",
-  "runFailed": "Nepavyko užbaigti {platform} užklausos. Daugiau informacijos rasi vykdymų istorijoje."
+  "runFailed": "Nepavyko užbaigti {platform} užklausos. Daugiau informacijos rasi vykdymų istorijoje.",
+  "routinesWaiting": "Tavo rutinos laukia: šiuo metu nė vienas DI modelis negali jų paleisti. Kiekviena bus paleista, kai tik modelis vėl atsakys. Teikėjo klaida matoma vykdymų istorijoje.",
+  "routineFailed": "Rutinos „{name}“ nepavyko užbaigti. Išsami informacija yra vykdymų istorijoje."
  },
  "mt": {
   "stopped": "Twaqqaf.",
@@ -133,7 +165,9 @@
   "done": "Lest.",
   "unknownCommand": "Kmand mhux magħruf: /{command}. Ikteb /help biex tara x’hemm disponibbli.",
   "commandFailed": "Il-kmand ma ħadimx: {error}",
-  "runFailed": "It-talba ta’ {platform} ma setgħetx titlesta. Ara l-istorja tat-tħaddim għad-dettalji."
+  "runFailed": "It-talba ta’ {platform} ma setgħetx titlesta. Ara l-istorja tat-tħaddim għad-dettalji.",
+  "routinesWaiting": "Ir-rutini tiegħek qed jistennew: bħalissa l-ebda mudell tal-IA ma jista’ jħaddimhom. Kull waħda titħaddem hekk kif mudell jerġa’ jwieġeb. L-iżball tal-fornitur jidher fl-istorja tat-tħaddim.",
+  "routineFailed": "Ir-rutina “{name}” ma setgħetx titlesta. Id-dettalji jinsabu fl-istorja tat-tħaddim."
  },
  "pl": {
   "stopped": "Zatrzymano.",
@@ -141,7 +175,9 @@
   "done": "Gotowe.",
   "unknownCommand": "Nieznane polecenie: /{command}. Wpisz /help, aby zobaczyć dostępne.",
   "commandFailed": "To polecenie nie zadziałało: {error}",
-  "runFailed": "Nie udało się ukończyć żądania {platform}. Szczegóły znajdziesz w historii uruchomień."
+  "runFailed": "Nie udało się ukończyć żądania {platform}. Szczegóły znajdziesz w historii uruchomień.",
+  "routinesWaiting": "Twoje rutyny czekają: żaden model AI nie może ich teraz uruchomić. Każda ruszy, gdy tylko model znów odpowie. Błąd dostawcy znajdziesz w historii uruchomień.",
+  "routineFailed": "Rutyny „{name}” nie udało się dokończyć. Szczegóły znajdziesz w historii uruchomień."
  },
  "pt": {
   "stopped": "Parado.",
@@ -149,7 +185,9 @@
   "done": "Feito.",
   "unknownCommand": "Comando desconhecido: /{command}. Escreve /help para ver o que está disponível.",
   "commandFailed": "Esse comando não funcionou: {error}",
-  "runFailed": "Não foi possível concluir o pedido de {platform}. Consulta o histórico de execuções para ver os detalhes."
+  "runFailed": "Não foi possível concluir o pedido de {platform}. Consulta o histórico de execuções para ver os detalhes.",
+  "routinesWaiting": "As tuas rotinas estão à espera: nenhum modelo de IA as consegue executar agora. Cada uma será executada assim que um modelo voltar a responder. O erro do fornecedor está no histórico de execuções.",
+  "routineFailed": "Não foi possível concluir a rotina “{name}”. Os detalhes estão no histórico de execuções."
  },
  "ro": {
   "stopped": "Oprit.",
@@ -157,7 +195,9 @@
   "done": "Gata.",
   "unknownCommand": "Comandă necunoscută: /{command}. Scrie /help ca să vezi ce este disponibil.",
   "commandFailed": "Comanda nu a funcționat: {error}",
-  "runFailed": "Cererea {platform} nu a putut fi finalizată. Vezi detaliile în istoricul rulărilor."
+  "runFailed": "Cererea {platform} nu a putut fi finalizată. Vezi detaliile în istoricul rulărilor.",
+  "routinesWaiting": "Rutinele tale așteaptă: niciun model AI nu le poate rula acum. Fiecare va rula imediat ce un model răspunde din nou. Eroarea furnizorului apare în istoricul rulărilor.",
+  "routineFailed": "Rutina „{name}” nu s-a putut încheia. Detaliile sunt în istoricul rulărilor."
  },
  "sk": {
   "stopped": "Zastavené.",
@@ -165,7 +205,9 @@
   "done": "Hotovo.",
   "unknownCommand": "Neznámy príkaz: /{command}. Zadaj /help a uvidíš, čo je k dispozícii.",
   "commandFailed": "Príkaz sa nepodaril: {error}",
-  "runFailed": "Požiadavku z {platform} sa nepodarilo dokončiť. Podrobnosti nájdeš v histórii behov."
+  "runFailed": "Požiadavku z {platform} sa nepodarilo dokončiť. Podrobnosti nájdeš v histórii behov.",
+  "routinesWaiting": "Tvoje rutiny čakajú: teraz ich nemôže spustiť žiadny AI model. Každá sa spustí, len čo model znova odpovie. Chybu poskytovateľa nájdeš v histórii behov.",
+  "routineFailed": "Rutinu „{name}“ sa nepodarilo dokončiť. Podrobnosti nájdeš v histórii behov."
  },
  "sl": {
   "stopped": "Ustavljeno.",
@@ -173,7 +215,9 @@
   "done": "Končano.",
   "unknownCommand": "Neznan ukaz: /{command}. Vnesi /help za seznam možnosti.",
   "commandFailed": "Ukaz ni uspel: {error}",
-  "runFailed": "Zahteve {platform} ni bilo mogoče dokončati. Podrobnosti so v zgodovini zagonov."
+  "runFailed": "Zahteve {platform} ni bilo mogoče dokončati. Podrobnosti so v zgodovini zagonov.",
+  "routinesWaiting": "Tvoje rutine čakajo: trenutno jih ne more zagnati noben model UI. Vsaka se bo zagnala, takoj ko bo model spet odgovoril. Napako ponudnika najdeš v zgodovini izvajanj.",
+  "routineFailed": "Rutine »{name}« ni bilo mogoče dokončati. Podrobnosti so v zgodovini izvajanj."
  },
  "es": {
   "stopped": "Detenido.",
@@ -181,7 +225,9 @@
   "done": "Hecho.",
   "unknownCommand": "Comando desconocido: /{command}. Escribe /help para ver lo disponible.",
   "commandFailed": "Ese comando no funcionó: {error}",
-  "runFailed": "No se pudo completar la solicitud de {platform}. Consulta los detalles en el historial de ejecuciones."
+  "runFailed": "No se pudo completar la solicitud de {platform}. Consulta los detalles en el historial de ejecuciones.",
+  "routinesWaiting": "Tus rutinas están esperando: ahora mismo ningún modelo de IA puede ejecutarlas. Cada una se ejecutará en cuanto un modelo vuelva a responder. El error del proveedor está en el historial de ejecuciones.",
+  "routineFailed": "La rutina «{name}» no pudo terminar. Los detalles están en el historial de ejecuciones."
  },
  "sv": {
   "stopped": "Stoppad.",
@@ -189,6 +235,8 @@
   "done": "Klart.",
   "unknownCommand": "Okänt kommando: /{command}. Skriv /help för att se vad som finns.",
   "commandFailed": "Kommandot fungerade inte: {error}",
-  "runFailed": "{platform}-begäran kunde inte slutföras. Se detaljer i körhistoriken."
+  "runFailed": "{platform}-begäran kunde inte slutföras. Se detaljer i körhistoriken.",
+  "routinesWaiting": "Dina rutiner väntar: ingen AI-modell kan köra dem just nu. Var och en körs så snart en modell svarar igen. Leverantörens fel finns i körhistoriken.",
+  "routineFailed": "Rutinen ”{name}” kunde inte slutföras. Detaljerna finns i körhistoriken."
  }
 }

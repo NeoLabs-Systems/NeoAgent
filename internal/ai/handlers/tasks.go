@@ -189,7 +189,7 @@ func firstNonNil(m dyn.Map, keys ...string) any {
 
 func (c *call) taskError(err error, triggerType string) any {
 	if c.b.d.Tasks != nil {
-		if hint := c.b.d.Tasks.ConfigHint(strings.TrimSpace(triggerType)); hint != "" {
+		if hint := c.b.d.Tasks.ConfigHint(strings.TrimSpace(triggerType), err); hint != "" {
 			return dyn.Ordered{{Key: "error", Value: err.Error()}, {Key: "expectedConfig", Value: strings.TrimSpace(triggerType) + ": " + hint}}
 		}
 	}
@@ -221,6 +221,9 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		"enabled":       c.args["enabled"] != false,
 		"model":         truthyOrNil(c.args["model"]),
 		"agentId":       c.run.AgentID,
+	}
+	if checks, ok := c.args["checks"]; ok {
+		input["checks"] = checks
 	}
 	if c.args["check_in_here"] == true {
 		inbound := c.run.Inbound
@@ -344,6 +347,9 @@ func updateTask(ctx context.Context, c *call) (any, error) {
 	}
 	if v, ok := c.args["model"]; ok {
 		updates["model"] = truthyOrNil(v)
+	}
+	if v, ok := c.args["checks"]; ok {
+		updates["checks"] = v
 	}
 	updated, err := tasks.Update(ctx, c.run.UserID, c.args["task_id"], updates)
 	if err != nil {

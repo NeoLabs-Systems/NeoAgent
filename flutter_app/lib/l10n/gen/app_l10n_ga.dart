@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14739,6 +14738,171 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get callThinking => 'Ag smaoineamh…';
+
+  @override
+  String get webWatchTrigger => 'Leathanach gréasáin, fotha nó API athraithe';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Rith nuair a athraíonn leathanach poiblí, fotha RSS nó luach JSON nó nuair a chomhlíonann sé coinníoll.';
+
+  @override
+  String get webWatchUrl => 'Seoladh';
+
+  @override
+  String get webWatchUrlHelper => 'Leathanach, fotha nó API http(s) poiblí';
+
+  @override
+  String get webWatchMode => 'Faire';
+
+  @override
+  String get webWatchModePage => 'Téacs an leathanaigh';
+
+  @override
+  String get webWatchModeJson => 'Luach JSON';
+
+  @override
+  String get webWatchModeFeed => 'Míreanna nua san fhotha';
+
+  @override
+  String get webWatchPath => 'Conair JSON (roghnach)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Do JSON: cá bhfuil an luach, m.sh. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Leathanach: rith nuair a thagann sé seo chun solais. Fotha: míreanna a luann é amháin.';
+
+  @override
+  String get webWatchEquals => 'Cothrom le (roghnach)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Do JSON: rith nuair a bhíonn an luach díreach mar seo';
+
+  @override
+  String get webWatchInterval => 'Seiceáil gach (nóiméad)';
+
+  @override
+  String get resultChecks => 'Seiceálacha toraidh';
+
+  @override
+  String get resultChecksHint =>
+      'Caithfidh gach rith iad seo a shárú sula seoltar a thoradh. Déantar rith a theipeann ar cheann acu arís, agus tuairiscítear ansin é.';
+
+  @override
+  String get addCheck => 'Cuir seiceáil leis';
+
+  @override
+  String get checkDelivers => 'Seolann toradh i gcónaí';
+
+  @override
+  String get checkDeliversHint => 'Má fhantar ciúin, áirítear é mar theip.';
+
+  @override
+  String get checkResultText => 'Luann an toradh';
+
+  @override
+  String get checkResultTextHint =>
+      'Caithfidh an téacs a sheoltar an téacs a bheith ann nó an patrún a mheaitseáil.';
+
+  @override
+  String get checkPattern => 'Patrún (slonn ionadaíochta, roghnach)';
+
+  @override
+  String get checkAbsent => 'Ní ceadmhach é a bheith ann';
+
+  @override
+  String get checkToolSucceeded => 'D\'éirigh le glao uirlise';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Caithfidh an rith an uirlis seo a ghlaoch gan earráid.';
+
+  @override
+  String get checkTool => 'Ainm na huirlise';
+
+  @override
+  String get checkToolHelper =>
+      'Mar a thaispeántar sa loga rite, m.sh. send_message';
+
+  @override
+  String get checkMinCount => 'Ar a laghad an oiread seo uaireanta';
+
+  @override
+  String get checkUrlOk => 'Freagraíonn seoladh';
+
+  @override
+  String get checkUrlOkHint =>
+      'Tar éis an rite, caithfidh an seoladh seo freagairt, m.sh. leathanach a fhoilsíonn an rith.';
+
+  @override
+  String get checkStatus => 'Stádas HTTP (roghnach, réamhshocrú aon 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Curtha leis múchta';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Teastaíonn cuntas';
+
+  @override
+  String get hubRoutineExists => 'Ann cheana';
+
+  @override
+  String get hubRoutineInvalid => 'Ní féidir é a chur leis';
+
+  @override
+  String get hubExportSetup => 'Easpórtáil mo shocrú';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Socrú sábháilte. Uaslódáil an zip ar aon NeoAgent chun é a shuiteáil.';
+
+  @override
+  String get templatePageWatch => 'Foláireamh faoi athrú leathanaigh';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Insíonn sé duit cad a d\'athraigh ar leathanach is cás leat.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'D\'athraigh an leathanach faoi fhaire. Inis dom in abairt nó dhó cad a d\'athraigh agus an bhfuil tábhacht leis. Mura bhfuil ann ach athrú cosmaideach, fan ciúin.';
+
+  @override
+  String get templatePriceDrop => 'Foláireamh faoi thitim praghais';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Faireann sé ar phraghas in API agus cuireann sé in iúl duit faoi do theorainn.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Thit an praghas faoi fhaire faoi mo theorainn. Inis dom an praghas nua agus cá háit le ceannach.';
+
+  @override
+  String get templateFeedDigest => 'Achoimre ar phoist nua';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Déanann sé achoimre ar phoist nua ó bhlag nó ó fhotha RSS.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Déan achoimre ar na míreanna nua san fhotha i gcúpla pointe gearr, gach ceann lena nasc.';
+
+  @override
+  String get templateStatusPage => 'Faire ar leathanach stádais';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Tugann sé rabhadh duit nuair a thuairiscíonn leathanach stádais seirbhíse fadhb.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Tuairiscíonn an leathanach stádais fadhb anois. Inis dom cén tseirbhís atá i gceist, ó cathain, agus cad a deir an leathanach faoi réiteach.';
 
   @override
   String get desktopStartAtLogin => 'Tosaigh ag logáil isteach';

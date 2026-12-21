@@ -71,6 +71,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	route("GET /api/hub/installed", a.installed)
 	route("POST /api/hub/check", a.check)
 	route("POST /api/hub/inspect", a.inspect)
+	route("GET /api/hub/export", a.export)
 	route("POST /api/hub/install", a.install)
 	route("POST /api/hub/update-all", a.updateAll)
 	route("PUT /api/hub/packages/{id}", a.patch)
@@ -301,4 +302,21 @@ func (a *API) saveSettings(w http.ResponseWriter, r *http.Request, userID int64)
 		return
 	}
 	httpx.WriteJSON(w, http.StatusOK, out)
+}
+
+// export downloads the agent's setup as a plugin archive.
+func (a *API) export(w http.ResponseWriter, r *http.Request, userID int64) {
+	agentID, err := a.agents.Resolve(r.Context(), userID, agentscope.Candidate(r, nil))
+	if err != nil {
+		a.fail(w, err)
+		return
+	}
+	archive, err := a.svc.Export(r.Context(), userID, agentID)
+	if err != nil {
+		a.fail(w, err)
+		return
+	}
+	w.Header().Set("Content-Type", "application/zip")
+	w.Header().Set("Content-Disposition", `attachment; filename="`+exportName+`.zip"`)
+	_, _ = w.Write(archive)
 }

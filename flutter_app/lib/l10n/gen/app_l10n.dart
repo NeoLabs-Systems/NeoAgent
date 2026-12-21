@@ -24247,6 +24247,300 @@ abstract class AppL10n {
   /// **'Thinking…'**
   String get callThinking;
 
+  /// No description provided for @webWatchTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Web Page, Feed or API Changed'**
+  String get webWatchTrigger;
+
+  /// No description provided for @webWatchTriggerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Run when a public page, RSS feed or JSON value changes or meets a condition.'**
+  String get webWatchTriggerHint;
+
+  /// No description provided for @webWatchUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get webWatchUrl;
+
+  /// No description provided for @webWatchUrlHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'A public http(s) page, feed or API'**
+  String get webWatchUrlHelper;
+
+  /// No description provided for @webWatchMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch'**
+  String get webWatchMode;
+
+  /// No description provided for @webWatchModePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page text'**
+  String get webWatchModePage;
+
+  /// No description provided for @webWatchModeJson.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON value'**
+  String get webWatchModeJson;
+
+  /// No description provided for @webWatchModeFeed.
+  ///
+  /// In en, this message translates to:
+  /// **'New feed items'**
+  String get webWatchModeFeed;
+
+  /// No description provided for @webWatchPath.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON path (optional)'**
+  String get webWatchPath;
+
+  /// No description provided for @webWatchPathHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For JSON: where the value is, e.g. data.items.0.price'**
+  String get webWatchPathHelper;
+
+  /// No description provided for @webWatchContainsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Page: run when this appears. Feed: only items that mention it.'**
+  String get webWatchContainsHelper;
+
+  /// No description provided for @webWatchEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'Equals (optional)'**
+  String get webWatchEquals;
+
+  /// No description provided for @webWatchEqualsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'For JSON: run when the value becomes exactly this'**
+  String get webWatchEqualsHelper;
+
+  /// No description provided for @webWatchInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Check every (minutes)'**
+  String get webWatchInterval;
+
+  /// No description provided for @resultChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Result checks'**
+  String get resultChecks;
+
+  /// No description provided for @resultChecksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every run must pass these before its result is sent. A run that fails one is retried, then reported.'**
+  String get resultChecksHint;
+
+  /// No description provided for @addCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Add check'**
+  String get addCheck;
+
+  /// No description provided for @checkDelivers.
+  ///
+  /// In en, this message translates to:
+  /// **'Always sends a result'**
+  String get checkDelivers;
+
+  /// No description provided for @checkDeliversHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Staying silent counts as a failure.'**
+  String get checkDeliversHint;
+
+  /// No description provided for @checkResultText.
+  ///
+  /// In en, this message translates to:
+  /// **'Result mentions'**
+  String get checkResultText;
+
+  /// No description provided for @checkResultTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is sent must contain the text or match the pattern.'**
+  String get checkResultTextHint;
+
+  /// No description provided for @checkPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern (regular expression, optional)'**
+  String get checkPattern;
+
+  /// No description provided for @checkAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Must not appear'**
+  String get checkAbsent;
+
+  /// No description provided for @checkToolSucceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'A tool call succeeded'**
+  String get checkToolSucceeded;
+
+  /// No description provided for @checkToolSucceededHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The run must call this tool without an error.'**
+  String get checkToolSucceededHint;
+
+  /// No description provided for @checkTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool name'**
+  String get checkTool;
+
+  /// No description provided for @checkToolHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'As the run log shows it, e.g. send_message'**
+  String get checkToolHelper;
+
+  /// No description provided for @checkMinCount.
+  ///
+  /// In en, this message translates to:
+  /// **'At least this many times'**
+  String get checkMinCount;
+
+  /// No description provided for @checkUrlOk.
+  ///
+  /// In en, this message translates to:
+  /// **'An address answers'**
+  String get checkUrlOk;
+
+  /// No description provided for @checkUrlOkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'After the run, this address must answer, e.g. a page the run publishes.'**
+  String get checkUrlOkHint;
+
+  /// No description provided for @checkStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'HTTP status (optional, default any 2xx)'**
+  String get checkStatus;
+
+  /// No description provided for @hubRoutineReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Added switched off'**
+  String get hubRoutineReady;
+
+  /// No description provided for @hubRoutineNeedsAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs an account'**
+  String get hubRoutineNeedsAccount;
+
+  /// No description provided for @hubRoutineExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Already there'**
+  String get hubRoutineExists;
+
+  /// No description provided for @hubRoutineInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be added'**
+  String get hubRoutineInvalid;
+
+  /// No description provided for @hubExportSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Export my setup'**
+  String get hubExportSetup;
+
+  /// No description provided for @hubExportSetupSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup saved. Upload the zip on any NeoAgent to install it.'**
+  String get hubExportSetupSaved;
+
+  /// No description provided for @templatePageWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Page change alert'**
+  String get templatePageWatch;
+
+  /// No description provided for @templatePageWatchDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tells you what changed on a page you care about.'**
+  String get templatePageWatchDescription;
+
+  /// No description provided for @taskPromptPageWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The watched page changed. Tell me in one or two sentences what changed and whether it matters. If the change is only cosmetic, stay silent.'**
+  String get taskPromptPageWatch;
+
+  /// No description provided for @templatePriceDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Price drop alert'**
+  String get templatePriceDrop;
+
+  /// No description provided for @templatePriceDropDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Watches a price in an API and pings you below your limit.'**
+  String get templatePriceDropDescription;
+
+  /// No description provided for @taskPromptPriceDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'The watched price fell below my limit. Tell me the new price and where to buy.'**
+  String get taskPromptPriceDrop;
+
+  /// No description provided for @templateFeedDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'New posts digest'**
+  String get templateFeedDigest;
+
+  /// No description provided for @templateFeedDigestDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Sums up new posts from a blog or RSS feed.'**
+  String get templateFeedDigestDescription;
+
+  /// No description provided for @taskPromptFeedDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Summarize the new feed items in a few short bullets, each with its link.'**
+  String get taskPromptFeedDigest;
+
+  /// No description provided for @templateStatusPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Status page watch'**
+  String get templateStatusPage;
+
+  /// No description provided for @templateStatusPageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts you when a service\'s status page reports trouble.'**
+  String get templateStatusPageDescription;
+
+  /// No description provided for @taskPromptStatusPage.
+  ///
+  /// In en, this message translates to:
+  /// **'The status page now reports a problem. Tell me which service is affected, since when, and what the page says about a fix.'**
+  String get taskPromptStatusPage;
+
   /// No description provided for @desktopStartAtLogin.
   ///
   /// In en, this message translates to:

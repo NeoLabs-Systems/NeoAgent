@@ -81,6 +81,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
+	"github.com/NeoLabs-Systems/neolabs-go/storekeep"
 )
 
 // Deps are the core server dependencies constructed in main.go.
@@ -115,6 +116,7 @@ type App struct {
 	Routes           []interface{ Routes(*http.ServeMux) }
 
 	db        *dbx.DB
+	home      string
 	log       *slog.Logger
 	mcp       *mcpserver.Manager
 	mcpCancel context.CancelFunc
@@ -158,7 +160,7 @@ func (a *App) RuntimeValidation() (ready bool, issues []string) { return a.compu
 
 // Build constructs and wires all domain packages.
 func Build(ctx context.Context, d Deps) (*App, error) {
-	app := &App{db: d.DB, log: d.Log}
+	app := &App{db: d.DB, home: d.Cfg.Paths.Home, log: d.Log}
 	if app.log == nil {
 		app.log = slog.Default()
 	}
@@ -316,6 +318,9 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Timeline:     tlSvc,
 		Messaging:    taskMessaging,
 		Integrations: taskIntegrationsAdapter{mgr: intMgr},
+		Web:          newTaskWeb(d.Version, os.Getenv),
+		Failures:     taskFailures{health: failures},
+		Notices:      fixedMessages{baseSettings.Store},
 	})
 	app.tasks = taskRt
 	batch2.bind(intMgr, taskRt)
@@ -459,7 +464,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	_ = skillRunner.Load(ctx)
 	skillsSh := newSkillsSh()
 	app.hub = hub.New(hub.Config{
-		DB: d.DB, Runner: skillRunner, Catalog: catalogClient, MCP: mcpMgr, Log: d.Log,
+		DB: d.DB, Runner: skillRunner, Catalog: catalogClient, MCP: mcpMgr, Routines: taskRt, Log: d.Log,
 		Fetcher: &hub.Fetcher{HTTP: ssrf.NewClient(ssrf.Options{}), GithubToken: os.Getenv("GITHUB_TOKEN"), Runner: skillRunner, SkillsSh: skillsSh},
 	})
 	app.importer = agentimport.New(agentimport.Config{Env: agentimport.Env{
@@ -682,6 +687,7 @@ func (a *App) Start(ctx context.Context) error {
 		a.Stop()
 		return err
 	}
+	storekeep.Start(ctx, a.storagePlan())
 	return nil
 }
 

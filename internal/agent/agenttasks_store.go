@@ -26,8 +26,10 @@ const (
 	tasksPerRunLimit     = 3
 	openTasksPerUser     = 20
 	messagesPerTaskLimit = 20
-	attemptsPerTask      = 6
-	taskResultMaxChars   = 20000
+	// Runs in a row a task may take without its result changing; a run that
+	// moves the result on starts the count again.
+	attemptsWithoutProgress = 6
+	taskResultMaxChars      = 20000
 )
 
 // AgentTask is one agent_delegations row.
@@ -220,6 +222,11 @@ func (s taskStore) update(ctx context.Context, id string, u taskUpdate, fromStat
 		return nil
 	}
 	return s.byID(ctx, id)
+}
+
+// resetAttempts starts the count of runs without progress again.
+func (s taskStore) resetAttempts(ctx context.Context, id string) {
+	_, _ = s.db.W.ExecContext(ctx, `UPDATE agent_delegations SET attempts = 0 WHERE id = ?`, id)
 }
 
 func (s taskStore) claimForRun(ctx context.Context, id, runID string) *AgentTask {

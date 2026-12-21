@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14704,6 +14703,170 @@ class AppL10nSl extends AppL10n {
 
   @override
   String get callThinking => 'Razmišlja…';
+
+  @override
+  String get webWatchTrigger => 'Spletna stran, vir ali API spremenjen';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Zaženi, ko se javna stran, vir RSS ali vrednost JSON spremeni ali izpolni pogoj.';
+
+  @override
+  String get webWatchUrl => 'Naslov';
+
+  @override
+  String get webWatchUrlHelper => 'Javna stran, vir ali API http(s)';
+
+  @override
+  String get webWatchMode => 'Spremljaj';
+
+  @override
+  String get webWatchModePage => 'Besedilo strani';
+
+  @override
+  String get webWatchModeJson => 'Vrednost JSON';
+
+  @override
+  String get webWatchModeFeed => 'Novi vnosi vira';
+
+  @override
+  String get webWatchPath => 'Pot JSON (neobvezno)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Za JSON: kje je vrednost, npr. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Stran: zaženi, ko se to pojavi. Vir: le vnosi, ki to omenjajo.';
+
+  @override
+  String get webWatchEquals => 'Enako (neobvezno)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Za JSON: zaženi, ko vrednost postane natanko ta';
+
+  @override
+  String get webWatchInterval => 'Preveri vsakih (minut)';
+
+  @override
+  String get resultChecks => 'Preverjanja rezultata';
+
+  @override
+  String get resultChecksHint =>
+      'Vsak zagon jih mora prestati, preden se rezultat pošlje. Zagon, ki enega ne prestane, se ponovi in nato sporoči.';
+
+  @override
+  String get addCheck => 'Dodaj preverjanje';
+
+  @override
+  String get checkDelivers => 'Vedno pošlje rezultat';
+
+  @override
+  String get checkDeliversHint => 'Molk šteje kot napaka.';
+
+  @override
+  String get checkResultText => 'Rezultat omenja';
+
+  @override
+  String get checkResultTextHint =>
+      'Poslano mora vsebovati besedilo ali ustrezati vzorcu.';
+
+  @override
+  String get checkPattern => 'Vzorec (regularni izraz, neobvezno)';
+
+  @override
+  String get checkAbsent => 'Se ne sme pojaviti';
+
+  @override
+  String get checkToolSucceeded => 'Klic orodja je uspel';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Zagon mora to orodje poklicati brez napake.';
+
+  @override
+  String get checkTool => 'Ime orodja';
+
+  @override
+  String get checkToolHelper => 'Kot ga kaže dnevnik zagona, npr. send_message';
+
+  @override
+  String get checkMinCount => 'Vsaj tolikokrat';
+
+  @override
+  String get checkUrlOk => 'Naslov odgovarja';
+
+  @override
+  String get checkUrlOkHint =>
+      'Po zagonu mora ta naslov odgovoriti, npr. stran, ki jo zagon objavi.';
+
+  @override
+  String get checkStatus => 'Stanje HTTP (neobvezno, privzeto katerikoli 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Dodano izklopljeno';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Potrebuje račun';
+
+  @override
+  String get hubRoutineExists => 'Že obstaja';
+
+  @override
+  String get hubRoutineInvalid => 'Ni mogoče dodati';
+
+  @override
+  String get hubExportSetup => 'Izvozi mojo nastavitev';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Nastavitev shranjena. Naložite zip na katerikoli NeoAgent, da jo namestite.';
+
+  @override
+  String get templatePageWatch => 'Opozorilo o spremembi strani';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Pove vam, kaj se je spremenilo na strani, ki vam je pomembna.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Spremljana stran se je spremenila. V enem ali dveh stavkih mi povej, kaj se je spremenilo in ali je pomembno. Če je sprememba le kozmetična, molči.';
+
+  @override
+  String get templatePriceDrop => 'Opozorilo o padcu cene';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Spremlja ceno v API-ju in se oglasi pod vašo mejo.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Spremljana cena je padla pod mojo mejo. Povej mi novo ceno in kje kupiti.';
+
+  @override
+  String get templateFeedDigest => 'Povzetek novih objav';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Povzame nove objave z bloga ali vira RSS.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Povzemi nove vnose vira v nekaj kratkih točkah, vsako s povezavo.';
+
+  @override
+  String get templateStatusPage => 'Spremljanje statusne strani';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Opozori vas, ko statusna stran storitve poroča o težavah.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Statusna stran zdaj poroča o težavi. Povej mi, katera storitev je prizadeta, od kdaj in kaj stran pravi o popravku.';
 
   @override
   String get desktopStartAtLogin => 'Zaženi ob prijavi';

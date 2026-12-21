@@ -22,20 +22,9 @@ import (
 // Sub-agents are for real parallel work or isolated context. They are a tool
 // the model chooses; nothing here runs on its own.
 
-type subagentLimit struct{ fallback, ceiling int }
-
-var (
-	subagentTurns   = subagentLimit{30, 60}
-	subagentTokens  = subagentLimit{300_000, 1_000_000}
-	subagentSeconds = subagentLimit{600, 1_800}
-)
-
-func (l subagentLimit) of(requested float64) int {
-	if requested > 0 {
-		return min(int(requested), l.ceiling)
-	}
-	return l.fallback
-}
+// A sub-agent stops like any run: when it is done, or when its turns stop
+// making progress (idle or failing turns in a row). Turn, token and time
+// budgets apply only when the parent sets them for one sub-agent.
 
 // SubagentOptions are what the parent asks of a sub-agent.
 type SubagentOptions struct {
@@ -198,10 +187,13 @@ func (e *Engine) SpawnSubagent(ctx context.Context, userID int64, parentRunID, t
 	e.subagents.mu.Unlock()
 	e.Emit(userID, "run:subagent", map[string]any{"runId": parentRunID, "handle": record.handle, "childRunId": record.childRunID, "status": "running", "task": ai.ClampRunContext(task, 180)})
 
-	timer := time.AfterFunc(time.Duration(subagentSeconds.of(o.MaxSeconds))*time.Second, func() { cancel(errors.New("The sub-agent ran out of time.")) })
+	timer := time.AfterFunc(time.Duration(max(o.MaxSeconds, 0)*float64(time.Second)), func() { cancel(errors.New("The sub-agent ran out of time.")) })
+	if o.MaxSeconds <= 0 {
+		timer.Stop()
+	}
 	options := Options{RunID: record.childRunID, AgentID: o.AgentID, Title: task, TriggerType: "subagent", TriggerSource: "agent", SubagentDepth: parent.SubagentDepth + 1,
 		DisallowedToolNames: []string{"spawn_subagent", "delegate_to_agent", "agent_task", "create_agent"}, DeviceTarget: parent.CurrentDeviceTarget(), OriginDeviceID: parent.OriginDeviceID, WorkspaceRoot: parent.WorkspaceRoot,
-		AllowedToolNames: o.AllowedTools, ReadOnly: !o.Write, MaxIterations: subagentTurns.of(o.MaxTurns), MaxTotalTokens: subagentTokens.of(o.MaxTokens),
+		AllowedToolNames: o.AllowedTools, ReadOnly: !o.Write, MaxIterations: int(max(o.MaxTurns, 0)), MaxTotalTokens: int(max(o.MaxTokens, 0)),
 		ParentTrust: parent.Trust(), ParentRunID: parentRunID, Model: o.Model}
 	e.work.Add(1)
 	go func() {

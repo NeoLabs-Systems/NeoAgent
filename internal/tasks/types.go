@@ -104,15 +104,15 @@ type Engine interface {
 // Failures classifies the errors an engine run can end with. A nil Failures
 // treats every error as an ordinary failure.
 type Failures interface {
-	// IsTransient: a rate or quota limit that will pass; the run is skipped.
-	IsTransient(err error) bool
-	// IsProviderHealthIssue: the model routing already tracks this failure.
-	IsProviderHealthIssue(err error) bool
-	// IsModelsUnavailable: routing found no usable model (AI_MODELS_UNAVAILABLE).
-	IsModelsUnavailable(err error) bool
-	// EnvelopeMessage is the human message inside a provider's JSON error
-	// envelope, or "" when there is none.
-	EnvelopeMessage(err error) string
+	// IsOutage: no model could carry the run (none available, a provider down,
+	// rate limited or out of quota), which says nothing about the task.
+	IsOutage(err error) bool
+}
+
+// Notices are the runtime's fixed texts in the owner's language, for what no
+// model can write.
+type Notices interface {
+	Fixed(ctx context.Context, userID int64, agentID, key string, values map[string]string) string
 }
 
 // SendRequest is a task result to deliver to a chat.
@@ -173,6 +173,26 @@ type Integrations interface {
 	ExecuteTool(ctx context.Context, userID int64, agentID, name string, args *jsv.Object) (any, error)
 }
 
+// Web reads public web addresses with http_request's safeguards: public
+// addresses only, every redirect hop checked, the body cut at a safety limit.
+// A nil Web leaves the triggers and checks that read the web unavailable.
+type Web interface {
+	// Fetch requests the address with GET.
+	Fetch(ctx context.Context, url string) (WebResponse, error)
+	// Read is a page's readable text: an HTML page's main content as Markdown.
+	Read(ctx context.Context, url string) (WebPage, error)
+}
+
+// WebResponse is what an address answered.
+type WebResponse struct {
+	Status           int
+	URL, ContentType string
+	Body             string
+}
+
+// WebPage is the readable part of a page.
+type WebPage struct{ URL, Title, Content string }
+
 // Agents finds the agent a request is about; internal/agentscope's Resolver
 // satisfies it.
 type Agents interface {
@@ -205,7 +225,9 @@ type Config struct {
 	Timeline     Timeline
 	Messaging    Messaging
 	Integrations Integrations
+	Web          Web
 	Failures     Failures
+	Notices      Notices
 	// UserID returns the signed-in account of a request. Nil reads "userId"
 	// from the session.
 	UserID func(*http.Request) (int64, bool)

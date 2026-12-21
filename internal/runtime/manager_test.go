@@ -290,6 +290,43 @@ func TestIdleComputerIsPutToSleep(t *testing.T) {
 	}
 }
 
+// A computer running a background job the agent waits on stays on through
+// idle time, and goes to sleep once the job is done.
+func TestKeptAwakeComputerOutlastsIdleTime(t *testing.T) {
+	m, f, _ := newTestManager(t, 50*time.Millisecond)
+	m.backend.PreflightRuntimes = []RuntimeSpec{}
+	var mu sync.Mutex
+	jobRunning := true
+	m.SetKeepAwake(func(key string) bool {
+		mu.Lock()
+		defer mu.Unlock()
+		return key == "1" && jobRunning
+	})
+	if _, err := m.ExecuteCommand(context.Background(), "1", "true", "", ExecOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if state := m.ComputerState("1", ""); state != ComputerOn {
+		t.Fatalf("state %s", state)
+	}
+	time.Sleep(300 * time.Millisecond)
+	if !f.Tracked("1") {
+		t.Fatal("the computer slept with a job running")
+	}
+	mu.Lock()
+	jobRunning = false
+	mu.Unlock()
+	waitUntil := time.Now().Add(5 * time.Second)
+	for f.Tracked("1") && time.Now().Before(waitUntil) {
+		time.Sleep(20 * time.Millisecond)
+	}
+	if f.Tracked("1") {
+		t.Fatal("the computer stayed on after the job ended")
+	}
+	if state := m.ComputerState("1", ""); state != ComputerOff {
+		t.Fatalf("state %s after sleep", state)
+	}
+}
+
 func TestValidation(t *testing.T) {
 	env := func(v map[string]string) func(string) string { return func(k string) string { return v[k] } }
 	ready, issues := ValidationIssues(Validation(nil, env(nil)))

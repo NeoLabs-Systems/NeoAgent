@@ -7,32 +7,78 @@ import 'package:neoagent_flutter/src/l10n/app_language.dart';
 /// What a recommendation needs before it can do anything useful.
 enum TaskRequirement { email, calendar }
 
-/// A ready-made scheduled task offered to users who have none yet.
+/// A ready-made routine: a recurring schedule, or another trigger the
+/// person finishes in the editor (a watched address, say).
 class TaskRecommendation {
   const TaskRecommendation({
     required this.title,
     required this.description,
-    required this.scheduleLabel,
-    required this.cronExpression,
+    required this.triggerLabel,
+    required this.triggerType,
+    required this.triggerConfig,
     required this.prompt,
     required this.icon,
     required this.accent,
+    this.checks = const <Map<String, dynamic>>[],
     this.requirement,
   });
 
+  /// A routine on a recurring schedule.
+  TaskRecommendation.recurring({
+    required String title,
+    required String description,
+    required String scheduleLabel,
+    required String cronExpression,
+    required String prompt,
+    required IconData icon,
+    required Color accent,
+    List<Map<String, dynamic>> checks = const <Map<String, dynamic>>[],
+    TaskRequirement? requirement,
+  }) : this(
+         title: title,
+         description: description,
+         triggerLabel: scheduleLabel,
+         triggerType: 'schedule',
+         triggerConfig: <String, dynamic>{
+           'mode': 'recurring',
+           'cronExpression': cronExpression,
+           'finishOnTime': false,
+         },
+         prompt: prompt,
+         icon: icon,
+         accent: accent,
+         checks: checks,
+         requirement: requirement,
+       );
+
   final String title;
   final String description;
-  final String scheduleLabel;
-  final String cronExpression;
+
+  /// When it runs, in a few words.
+  final String triggerLabel;
+  final String triggerType;
+  final Map<String, dynamic> triggerConfig;
   final String prompt;
   final IconData icon;
   final Color accent;
+
+  /// The result checks every run must pass.
+  final List<Map<String, dynamic>> checks;
   final TaskRequirement? requirement;
+
+  /// Whether it can be added as it is, without the editor: a schedule needs
+  /// nothing more, a watched address does.
+  bool get oneClick => triggerType == 'schedule';
 }
+
+/// A run that must always say something.
+const List<Map<String, dynamic>> _mustDeliver = <Map<String, dynamic>>[
+  <String, dynamic>{'type': 'delivers'},
+];
 
 /// Built on each read so the texts follow the current app language.
 List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.dailyRecap,
     description: appStrings.anEveningSummaryOfWhatHappened,
     scheduleLabel: appStrings.everyDay2000,
@@ -41,7 +87,7 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     icon: Icons.nightlight_round,
     accent: const Color(0xFF8B7CF6),
   ),
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.hourlyInboxCheck,
     description: appStrings.scansNewEmailAndOnlyPings,
     scheduleLabel: appStrings.everyHour,
@@ -51,7 +97,7 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     accent: const Color(0xFF3B82F6),
     requirement: TaskRequirement.email,
   ),
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.morningBriefing,
     description: appStrings.weatherCalendarAndPrioritiesBeforeYour,
     scheduleLabel: appStrings.weekdays0730,
@@ -59,8 +105,9 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     prompt: appStrings.taskPromptMorningBriefing,
     icon: Icons.wb_sunny_rounded,
     accent: const Color(0xFFF59E0B),
+    checks: _mustDeliver,
   ),
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.tomorrowPrep,
     description: appStrings.looksAheadAtTomorrowSMeetings,
     scheduleLabel: appStrings.weekdays1800,
@@ -70,7 +117,7 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     accent: const Color(0xFF10B981),
     requirement: TaskRequirement.calendar,
   ),
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.newsDigest,
     description: appStrings.headlinesOnTheTopicsYouCare,
     scheduleLabel: appStrings.everyDay0800,
@@ -78,8 +125,9 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     prompt: appStrings.taskPromptNewsDigest,
     icon: Icons.newspaper_rounded,
     accent: const Color(0xFFEF4444),
+    checks: _mustDeliver,
   ),
-  TaskRecommendation(
+  TaskRecommendation.recurring(
     title: appStrings.weeklyReview,
     description: appStrings.aFridayLookBackAtThe,
     scheduleLabel: appStrings.fridays1700,
@@ -87,6 +135,59 @@ List<TaskRecommendation> get taskRecommendations => <TaskRecommendation>[
     prompt: appStrings.taskPromptWeeklyReview,
     icon: Icons.insights_rounded,
     accent: const Color(0xFF14B8A6),
+    checks: _mustDeliver,
+  ),
+  TaskRecommendation(
+    title: appStrings.templatePageWatch,
+    description: appStrings.templatePageWatchDescription,
+    triggerLabel: appStrings.webWatchModePage,
+    triggerType: 'web_watch',
+    triggerConfig: const <String, dynamic>{'mode': 'page'},
+    prompt: appStrings.taskPromptPageWatch,
+    icon: Icons.difference_outlined,
+    accent: const Color(0xFF6366F1),
+  ),
+  TaskRecommendation(
+    title: appStrings.templatePriceDrop,
+    description: appStrings.templatePriceDropDescription,
+    triggerLabel: appStrings.webWatchModeJson,
+    triggerType: 'web_watch',
+    triggerConfig: const <String, dynamic>{
+      'mode': 'json',
+      'checkIntervalMinutes': 60,
+    },
+    prompt: appStrings.taskPromptPriceDrop,
+    icon: Icons.trending_down_rounded,
+    accent: const Color(0xFF22C55E),
+  ),
+  TaskRecommendation(
+    title: appStrings.templateFeedDigest,
+    description: appStrings.templateFeedDigestDescription,
+    triggerLabel: appStrings.webWatchModeFeed,
+    triggerType: 'web_watch',
+    triggerConfig: const <String, dynamic>{
+      'mode': 'feed',
+      'checkIntervalMinutes': 60,
+    },
+    prompt: appStrings.taskPromptFeedDigest,
+    icon: Icons.rss_feed_rounded,
+    accent: const Color(0xFFF97316),
+    checks: _mustDeliver,
+  ),
+  TaskRecommendation(
+    title: appStrings.templateStatusPage,
+    description: appStrings.templateStatusPageDescription,
+    triggerLabel: appStrings.webWatchModePage,
+    triggerType: 'web_watch',
+    // Status pages are mostly written in English.
+    triggerConfig: const <String, dynamic>{
+      'mode': 'page',
+      'contains': 'outage',
+      'checkIntervalMinutes': 5,
+    },
+    prompt: appStrings.taskPromptStatusPage,
+    icon: Icons.monitor_heart_outlined,
+    accent: const Color(0xFFE11D48),
   ),
 ];
 
@@ -159,7 +260,7 @@ class TaskRecommendationCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      recommendation.scheduleLabel.toUpperCase(),
+                      recommendation.triggerLabel.toUpperCase(),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.geistMono(
@@ -469,7 +570,7 @@ class _InspirationTileState extends State<_InspirationTile> {
                             ),
                             const SizedBox(width: 8),
                             Text(
-                              recommendation.scheduleLabel.toUpperCase(),
+                              recommendation.triggerLabel.toUpperCase(),
                               maxLines: 1,
                               style: GoogleFonts.geistMono(
                                 color: p.textMuted,

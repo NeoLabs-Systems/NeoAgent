@@ -48,6 +48,13 @@ type HTTPRequester struct {
 	MaxResponseBytes int
 }
 
+// NewHTTPRequester is the requester the server uses for every public fetch:
+// it names this NeoAgent version and lifts the private-address refusal only
+// when NEOAGENT_HTTP_ALLOW_PRIVATE is "true".
+func NewHTTPRequester(version string, getenv func(string) string) *HTTPRequester {
+	return &HTTPRequester{UserAgent: "NeoAgent/" + version, AllowPrivate: getenv("NEOAGENT_HTTP_ALLOW_PRIVATE") == "true"}
+}
+
 // errRequest is a refusal the tool reports as {error}.
 type errRequest struct{ msg string }
 

@@ -35,14 +35,20 @@ func (s *Service) Installed(ctx context.Context, userID int64) ([]Package, error
 				owned[name] = true
 			}
 		}
-		if len(kept) == 0 && len(p.MCP) == 0 {
+		routines := p.Routines
+		if len(routines) > 0 {
+			if routines, err = s.routines.ExistingRoutines(ctx, userID, p.Routines); err != nil {
+				return nil, err
+			}
+		}
+		if len(kept) == 0 && len(p.MCP) == 0 && len(routines) == 0 {
 			if err := s.store.remove(ctx, userID, p.ID); err != nil {
 				return nil, err
 			}
 			continue
 		}
-		if len(kept) != len(p.Skills) {
-			p.Skills = kept
+		if len(kept) != len(p.Skills) || len(routines) != len(p.Routines) {
+			p.Skills, p.Routines = kept, routines
 			if err := s.store.save(ctx, &p); err != nil {
 				return nil, err
 			}

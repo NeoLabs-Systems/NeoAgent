@@ -47,7 +47,7 @@ Search the "Invoices" Drive folder for files from the last 30 days...
 
 ### Writing a plugin
 
-A plugin is a skill pack with a `neoagent-plugin.json` at its root. Next to its skills (folders with a `SKILL.md`, anywhere in the repository), it can bring remote MCP servers and a settings panel:
+A plugin is a skill pack with a `neoagent-plugin.json` at its root. Next to its skills (folders with a `SKILL.md`, anywhere in the repository), it can bring remote MCP servers, routines and a settings panel:
 
 ```json
 {
@@ -57,6 +57,10 @@ A plugin is a skill pack with a `neoagent-plugin.json` at its root. Next to its 
   "mcp": [
     { "name": "Linear", "url": "https://mcp.linear.app/mcp", "transport": "streamable-http", "auth": "oauth" }
   ],
+  "routines": [
+    { "name": "Triage new issues", "triggerType": "github_issue_opened", "triggerConfig": { "repo": "acme/app" },
+      "taskConfig": { "prompt": "Label the new issue and draft a reply.", "checks": [{ "type": "delivers" }] } }
+  ],
   "settings": {
     "surface": { "version": "1.0", "createSurface": { "surfaceId": "settings", "catalogId": "…", "components": [] } },
     "defaults": { "team": "core" }
@@ -65,6 +69,7 @@ A plugin is a skill pack with a `neoagent-plugin.json` at its root. Next to its 
 ```
 
 - **MCP servers** must be `https://`. `auth` is `none`, `bearer` or `oauth`. They are added for the installing agent; reinstalling keeps sign-ins for servers whose URL did not change.
+- **Routines** take the shape `POST /api/tasks` does (up to 50). They install switched off for the installing agent; a trigger that needs an account uses the agent's connected one, and a routine whose account is missing or whose name is taken is skipped and listed. Updating keeps the routines still in the manifest as the person left them; removing the plugin removes them. See [Share a setup](automation.md#share-a-setup).
 - **Settings** is an [A2UI](questions.md) `createSurface` message using the basic catalog, checked when the package is inspected. The app renders it under **Settings**; the values the person saves reach the plugin's skills as a JSON block after their instructions.
 
 To list a package or MCP app in the catalog, see `registry/README.md`.

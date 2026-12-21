@@ -249,8 +249,10 @@ func (r *Runtime) TriggerCatalog(ctx context.Context, userID int64, agentID stri
 	out := make([]CatalogEntry, 0, len(r.adapterList))
 	for _, a := range r.adapterList {
 		available := true
-		switch a.Type {
-		case "schedule", "manual", "webhook":
+		switch {
+		case a.Type == "schedule", a.Type == "manual", a.Type == "webhook":
+		case a.Poll != nil && a.Poll.FetchWeb != nil:
+			available = r.cfg.Web != nil
 		default:
 			if available, err = r.hasConnectedApp(ctx, userID, agentID, a.ProviderKey, a.AppKey); err != nil {
 				return nil, err
@@ -396,6 +398,9 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 	setFirst("enabled", existing.Enabled, "enabled")
 	if v, ok := updates.Get("model"); ok {
 		input.Set("model", v)
+	}
+	if v, ok := updates.Get("checks"); ok {
+		input.Set("checks", v)
 	}
 	setFirst("taskType", existing.TaskType.String, "taskType", "task_type")
 	setFirst("taskConfig", asObject(existing.TaskConfig), "taskConfig", "task_config")
@@ -545,6 +550,18 @@ func (r *Runtime) normalizeTaskInput(ctx context.Context, userID int64, input *j
 	}
 	if jsv.Trim(jsv.Text(taskConfig.Val("prompt"))) == "" {
 		return normalizedTask{}, errTaskPrompt
+	}
+	if v, ok := input.Get("checks"); ok {
+		taskConfig.Set("checks", v)
+	}
+	checks, err := normalizeChecks(taskConfig.Val("checks"))
+	if err != nil {
+		return normalizedTask{}, err
+	}
+	if len(checks) == 0 {
+		taskConfig.Delete("checks")
+	} else {
+		taskConfig.Set("checks", checks)
 	}
 
 	var rawTrigger any

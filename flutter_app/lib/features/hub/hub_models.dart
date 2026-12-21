@@ -248,6 +248,38 @@ class HubPluginServer {
   final String auth;
 }
 
+/// What installing one of a plugin's routines would do.
+class HubRoutinePlan {
+  const HubRoutinePlan({
+    required this.name,
+    required this.triggerType,
+    required this.summary,
+    required this.status,
+    required this.reason,
+    required this.providerKey,
+  });
+
+  factory HubRoutinePlan.fromJson(Map<String, dynamic> json) => HubRoutinePlan(
+    name: _string(json['name']),
+    triggerType: _string(json['triggerType']),
+    summary: _string(json['summary']),
+    status: _string(json['status']),
+    reason: _string(json['reason']),
+    providerKey: _string(json['providerKey']),
+  );
+
+  final String name;
+  final String triggerType;
+  final String summary;
+
+  /// ready, needs_account, exists or invalid.
+  final String status;
+  final String reason;
+
+  /// The provider whose account a needs_account routine waits for.
+  final String providerKey;
+}
+
 /// A package fetched and scanned, waiting for the person to confirm.
 class HubInspection {
   const HubInspection({
@@ -255,6 +287,7 @@ class HubInspection {
     required this.package,
     required this.skills,
     required this.servers,
+    required this.routines,
     required this.hasSettings,
     required this.replaces,
   });
@@ -268,6 +301,7 @@ class HubInspection {
     ),
     skills: _maps(json['skills']).map((skill) => _string(skill['name'])).toList(),
     servers: _maps(json['mcp']).map(HubPluginServer.fromJson).toList(),
+    routines: _maps(json['routines']).map(HubRoutinePlan.fromJson).toList(),
     hasSettings: json['hasSettings'] == true,
     replaces: _string(json['replaces']),
   );
@@ -276,6 +310,7 @@ class HubInspection {
   final HubPackage package;
   final List<String> skills;
   final List<HubPluginServer> servers;
+  final List<HubRoutinePlan> routines;
   final bool hasSettings;
 
   /// The installed package this one replaces, or empty.

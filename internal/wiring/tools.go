@@ -108,7 +108,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		Tools:              s.Tools,
 		SetRunDeviceTarget: s.SetRunDeviceTarget,
 		BraveSearchKey:     getenv("BRAVE_SEARCH_API_KEY"),
-		HTTP:               &handlers.HTTPRequester{UserAgent: "NeoAgent/" + s.Version, AllowPrivate: getenv("NEOAGENT_HTTP_ALLOW_PRIVATE") == "true"},
+		HTTP:               handlers.NewHTTPRequester(s.Version, getenv),
 		URLCheck: func(ctx context.Context, raw string) (bool, string) {
 			r, err := cloudsec.Checker{}.Validate(ctx, raw)
 			if err != nil {
@@ -628,7 +628,10 @@ func (t toolTasks) Update(ctx context.Context, userID int64, id any, updates dyn
 	return t.r.UpdateTask(ctx, taskID(id), userID, jsvObject(updates))
 }
 
-func (t toolTasks) ConfigHint(triggerType string) string {
+func (t toolTasks) ConfigHint(triggerType string, err error) string {
+	if tasks.IsChecksError(err) {
+		return ""
+	}
 	for _, a := range t.r.Adapters() {
 		if a.Type == triggerType {
 			return a.ConfigHint

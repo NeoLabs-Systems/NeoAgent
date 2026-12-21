@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -17,16 +18,19 @@ import (
 
 // A run cut off by a restart is picked up again only if it was alive this
 // recently, by its last heartbeat.
-const resumeWindow = "-60 minutes"
-
 // StaleRunError is what a run the restart cut off records.
 const StaleRunError = "Server restarted while run was in progress."
 
 // Surfaces whose person or chat is still there after a restart.
 var resumableSources = map[string]bool{"web": true, "messaging": true}
 
+// A run is resumed however long the server was down, unless its conversation
+// moved on: a later run there means the person, or the routine, went on
+// without it.
 const resumableRunsWhere = `status = 'interrupted' AND final_delivery_id IS NULL
-	AND json_extract(metadata_json, '$.resume') IS NOT NULL AND datetime(heartbeat_at) >= datetime('now', ?)`
+	AND json_extract(metadata_json, '$.resume') IS NOT NULL
+	AND NOT EXISTS (SELECT 1 FROM agent_runs later WHERE later.conversation_id = agent_runs.conversation_id
+		AND later.created_at > agent_runs.created_at)`
 
 // resumeRoute is the plain data a resumed run needs to work on the same surface
 // and deliver to the same place.
@@ -206,7 +210,13 @@ func (e *Engine) interruptedRunNote(ctx context.Context, runID, situation, reque
 	if len(sent) > 0 {
 		log += "\n\nMessages it already sent to the user:\n" + strings.Join(sent, "\n")
 	}
-	return strings.Join(nonEmpty("[Resumed after a restart]", situation, request,
+	var stopped sql.NullString
+	_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT heartbeat_at FROM agent_runs WHERE id = ?`, runID).Scan(&stopped)
+	when := ""
+	if stopped.String != "" {
+		when = "It stopped at " + stopped.String + " UTC; it is now " + time.Now().UTC().Format(time.DateTime) + " UTC, so check what changed meanwhile."
+	}
+	return strings.Join(nonEmpty("[Resumed after a restart]", situation, when, request,
 		"What the interrupted run already did:\n"+ai.FenceUntrusted("external_interrupted_run", log),
 		"Pick up where it stopped. Do not repeat completed actions or resend messages already sent. A call that was cut off may or may not have taken effect, so check before redoing it. Then finish as you normally would."), "\n\n")
 }
@@ -227,7 +237,7 @@ func (e *Engine) RunOnRoute(ctx context.Context, userID int64, message string, o
 // ResumeInterruptedRuns starts a new run for every recent run a restart cut
 // off. Runs start concurrently; boot never waits on agent work.
 func (e *Engine) ResumeInterruptedRuns(ctx context.Context) int {
-	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT id, user_id, agent_id, json_extract(metadata_json, '$.resume.task') IS NOT NULL FROM agent_runs WHERE `+resumableRunsWhere+` ORDER BY heartbeat_at ASC`, resumeWindow)
+	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT id, user_id, agent_id, json_extract(metadata_json, '$.resume.task') IS NOT NULL FROM agent_runs WHERE `+resumableRunsWhere+` ORDER BY heartbeat_at ASC`)
 	if err != nil {
 		e.log.Warn("Listing resumable runs failed", "error", err)
 		return 0
@@ -304,7 +314,7 @@ func (e *Engine) CountResumableRuns(ctx context.Context) int { return CountResum
 // database will resume.
 func CountResumable(ctx context.Context, db *dbx.DB) int {
 	var n int
-	_ = db.R.QueryRowContext(ctx, `SELECT COUNT(*) FROM agent_runs WHERE `+resumableRunsWhere, resumeWindow).Scan(&n)
+	_ = db.R.QueryRowContext(ctx, `SELECT COUNT(*) FROM agent_runs WHERE `+resumableRunsWhere).Scan(&n)
 	return n
 }
 

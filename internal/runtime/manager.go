@@ -89,6 +89,9 @@ type Manager struct {
 	displays map[string]*DisplaySession
 	startups map[string]chan struct{}
 	modes    map[string]string
+	// keepAwake reports a user whose cloud computer runs work that must
+	// outlast idle time, such as a background job an agent waits on.
+	keepAwake func(key string) bool
 }
 
 // NewManager creates the manager.
@@ -101,12 +104,53 @@ func NewManager(o ManagerOptions) *Manager {
 		m.cloud = o.Host
 	}
 	if m.backend != nil {
-		m.backend.IdleProtected = func(key string) bool { return m.ControlLease(key, ProviderCloud) != nil }
+		m.backend.IdleProtected = func(key string) bool { return m.ControlLease(key, ProviderCloud) != nil || m.keptAwake(key) }
 		// A viewer of a stopped computer watches an address that no longer
 		// answers; dropping its session makes the page reconnect.
 		m.backend.vm.OnStopped(func(key string) { m.RevokeDisplaySessions(key) })
 	}
 	return m
+}
+
+// SetKeepAwake installs what keeps a user's idle cloud computer running.
+func (m *Manager) SetKeepAwake(keep func(key string) bool) {
+	m.mu.Lock()
+	m.keepAwake = keep
+	m.mu.Unlock()
+}
+
+func (m *Manager) keptAwake(key string) bool {
+	m.mu.Lock()
+	keep := m.keepAwake
+	m.mu.Unlock()
+	return keep != nil && keep(key)
+}
+
+// Computer states as ComputerState reports them.
+const (
+	// ComputerOn answers process requests without being started.
+	ComputerOn = "on"
+	// ComputerOff is stopped; the processes it ran went with it.
+	ComputerOff = "off"
+	// ComputerAway is a person's device out of reach for now; what it runs
+	// may still be running.
+	ComputerAway = "away"
+)
+
+// ComputerState says how the computer a target names is doing, without
+// starting it.
+func (m *Manager) ComputerState(key, deviceTarget string) string {
+	c, _, err := m.computerFor(key, deviceTarget)
+	if err != nil {
+		return ComputerOff
+	}
+	if c.Alive(key) {
+		return ComputerOn
+	}
+	if _, device := c.(*LocalBackend); device {
+		return ComputerAway
+	}
+	return ComputerOff
 }
 
 // Backend is the guest backend, or nil.

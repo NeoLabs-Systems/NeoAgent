@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14598,6 +14597,170 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get callThinking => 'Thinking…';
+
+  @override
+  String get webWatchTrigger => 'Web Page, Feed or API Changed';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Run when a public page, RSS feed or JSON value changes or meets a condition.';
+
+  @override
+  String get webWatchUrl => 'Address';
+
+  @override
+  String get webWatchUrlHelper => 'A public http(s) page, feed or API';
+
+  @override
+  String get webWatchMode => 'Watch';
+
+  @override
+  String get webWatchModePage => 'Page text';
+
+  @override
+  String get webWatchModeJson => 'JSON value';
+
+  @override
+  String get webWatchModeFeed => 'New feed items';
+
+  @override
+  String get webWatchPath => 'JSON path (optional)';
+
+  @override
+  String get webWatchPathHelper =>
+      'For JSON: where the value is, e.g. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Page: run when this appears. Feed: only items that mention it.';
+
+  @override
+  String get webWatchEquals => 'Equals (optional)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'For JSON: run when the value becomes exactly this';
+
+  @override
+  String get webWatchInterval => 'Check every (minutes)';
+
+  @override
+  String get resultChecks => 'Result checks';
+
+  @override
+  String get resultChecksHint =>
+      'Every run must pass these before its result is sent. A run that fails one is retried, then reported.';
+
+  @override
+  String get addCheck => 'Add check';
+
+  @override
+  String get checkDelivers => 'Always sends a result';
+
+  @override
+  String get checkDeliversHint => 'Staying silent counts as a failure.';
+
+  @override
+  String get checkResultText => 'Result mentions';
+
+  @override
+  String get checkResultTextHint =>
+      'What is sent must contain the text or match the pattern.';
+
+  @override
+  String get checkPattern => 'Pattern (regular expression, optional)';
+
+  @override
+  String get checkAbsent => 'Must not appear';
+
+  @override
+  String get checkToolSucceeded => 'A tool call succeeded';
+
+  @override
+  String get checkToolSucceededHint =>
+      'The run must call this tool without an error.';
+
+  @override
+  String get checkTool => 'Tool name';
+
+  @override
+  String get checkToolHelper => 'As the run log shows it, e.g. send_message';
+
+  @override
+  String get checkMinCount => 'At least this many times';
+
+  @override
+  String get checkUrlOk => 'An address answers';
+
+  @override
+  String get checkUrlOkHint =>
+      'After the run, this address must answer, e.g. a page the run publishes.';
+
+  @override
+  String get checkStatus => 'HTTP status (optional, default any 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Added switched off';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Needs an account';
+
+  @override
+  String get hubRoutineExists => 'Already there';
+
+  @override
+  String get hubRoutineInvalid => 'Can\'t be added';
+
+  @override
+  String get hubExportSetup => 'Export my setup';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Setup saved. Upload the zip on any NeoAgent to install it.';
+
+  @override
+  String get templatePageWatch => 'Page change alert';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Tells you what changed on a page you care about.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'The watched page changed. Tell me in one or two sentences what changed and whether it matters. If the change is only cosmetic, stay silent.';
+
+  @override
+  String get templatePriceDrop => 'Price drop alert';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Watches a price in an API and pings you below your limit.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'The watched price fell below my limit. Tell me the new price and where to buy.';
+
+  @override
+  String get templateFeedDigest => 'New posts digest';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Sums up new posts from a blog or RSS feed.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Summarize the new feed items in a few short bullets, each with its link.';
+
+  @override
+  String get templateStatusPage => 'Status page watch';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Alerts you when a service\'s status page reports trouble.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'The status page now reports a problem. Tell me which service is affected, since when, and what the page says about a fix.';
 
   @override
   String get desktopStartAtLogin => 'Start at login';

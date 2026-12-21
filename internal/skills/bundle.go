@@ -3,6 +3,8 @@ package skills
 import (
 	"context"
 	"path"
+	"path/filepath"
+	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/installscan"
 )
@@ -100,4 +102,18 @@ func (s *SkillsSh) Files(ctx context.Context, ref Ref) ([]installscan.File, erro
 		files = append(files, installscan.File{Path: dir + "/" + f.relative, Data: f.data})
 	}
 	return files, nil
+}
+
+// BundleFiles are a skill's files as a bundle carries them: in a folder named
+// after the skill, its instructions in SKILL.md.
+func BundleFiles(s Skill) []installscan.File {
+	files := skillFiles(s)
+	single := !strings.EqualFold(filepath.Base(s.FilePath), "SKILL.md")
+	for i := range files {
+		if single {
+			files[i].Path = "SKILL.md"
+		}
+		files[i].Path = s.Name + "/" + files[i].Path
+	}
+	return files
 }

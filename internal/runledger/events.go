@@ -226,3 +226,23 @@ func (l *Ledger) List(ctx context.Context, runID string, afterSequence int64, li
 	}
 	return out, rows.Err()
 }
+
+// ToolOutcome is what one tool call of a run came to: its tool's name and
+// "success", "failed" or "suppressed".
+type ToolOutcome struct{ Name, Status string }
+
+// ToolOutcomes lists a run's tool results in the order they finished.
+func (l *Ledger) ToolOutcomes(ctx context.Context, runID string) ([]ToolOutcome, error) {
+	events, err := l.List(ctx, runID, 0, 0)
+	if err != nil {
+		return nil, err
+	}
+	var out []ToolOutcome
+	for _, e := range ofType(events, EventToolResult) {
+		out = append(out, ToolOutcome{
+			Name:   dyn.Str(dyn.Get(e.Payload, "tool", "name")),
+			Status: dyn.Str(dyn.Get(e.Payload, "outcome", "status")),
+		})
+	}
+	return out, nil
+}

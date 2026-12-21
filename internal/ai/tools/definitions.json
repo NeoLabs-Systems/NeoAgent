@@ -43,7 +43,7 @@
      },
      "background": {
       "type": "boolean",
-      "description": "Start it and return at once for servers, watchers and long jobs that keep running; it answers with a process id for process_manage. The timeout does not apply."
+      "description": "Start it and return at once for servers, watchers and long jobs that keep running; it answers with a process id for process_manage. The timeout does not apply. The computer stays on while it runs, and when it ends by itself you are told how it ended with the end of its output, in this run or a new one, so do not poll it."
      },
      "stdin_input": {
       "type": "string",
@@ -110,7 +110,7 @@
    "whenNotToUse": [
     "a command that finishes on its own (execute_command)"
    ],
-   "description": "Manage the background processes on a computer, started with execute_command background. list: every process and its status. read: its status and the output it printed since the last read (the newest kept when there is a lot). input: type a line into it and see its reply. kill: stop it and everything it started.",
+   "description": "Manage the background processes on a computer, started with execute_command background. list: every process and its status. read: its status and the output it printed since the last read (the newest kept when there is a lot). input: type a line into it and see its reply. kill: stop it and everything it started. A process that ends by itself is reported to the run that started it without polling; read it only for output you need sooner.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -3546,7 +3546,7 @@
     "anything a couple of calls can settle",
     "as a turn on its own"
    ],
-   "description": "Keep the record of a multi-step task: its goal, constraints, steps, what you have found, and what blocks you. It survives context compaction and the user can see it. Send only the fields that changed.",
+   "description": "Keep the record of a multi-step task: its goal, constraints, steps, what you have found, and what blocks you. It survives context compaction, the user can see it, and while work is left it carries over to the next run in this conversation (a routine's runs share one). Send only the fields that changed.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -3600,6 +3600,10 @@
        "type": "string"
       },
       "description": "What stops progress right now."
+     },
+     "finished": {
+      "type": "boolean",
+      "description": "Set when the task is done or no longer wanted, so it is not carried over."
      }
     }
    }
@@ -3772,15 +3776,15 @@
      },
      "max_turns": {
       "type": "integer",
-      "description": "Model turns it may use. Default 30, at most 60."
+      "description": "Model turns it may use. Unset, it runs until done or until it stops making progress."
      },
      "max_tokens": {
       "type": "integer",
-      "description": "Tokens it may use. Default 300000."
+      "description": "Tokens it may use. Unset, there is no token budget."
      },
      "max_seconds": {
       "type": "integer",
-      "description": "Time it may take. Default 600, at most 1800."
+      "description": "Time it may take. Unset, there is no time limit."
      }
     },
     "required": [
@@ -4123,7 +4127,7 @@
      },
      "trigger_type": {
       "type": "string",
-      "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
+      "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, web_watch, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
      },
      "trigger_config": {
       "type": "object",
@@ -4140,6 +4144,13 @@
      "model": {
       "type": "string",
       "description": "Optional model override."
+     },
+     "checks": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok."
      },
      "check_in_here": {
       "type": "boolean",
@@ -4259,6 +4270,13 @@
      "model": {
       "type": "string",
       "description": "Specific AI model ID for this task. Set to empty string to clear the override."
+     },
+     "checks": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok."
      }
     },
     "required": [
@@ -4280,6 +4298,9 @@
     "server",
     "connect"
    ],
+   "policy": {
+    "category": "shell"
+   },
    "description": "Register and optionally start a new MCP (Model Context Protocol) server connection. Use this when the user asks to connect a new MCP server or when you discover a useful one. The server will appear in the MCP Servers page and its tools will be available to you immediately if auto_start is true.",
    "parameters": {
     "type": "object",

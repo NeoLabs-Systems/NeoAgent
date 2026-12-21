@@ -72,7 +72,7 @@ One owner at a time drives a computer's input.
 
 - **Expiry.** A lease lasts 35 minutes from its last acquire.
 - **Display sessions.** Viewer tokens last 5 minutes and are revoked when control changes or the computer stops.
-- **Idle shutdown.** A computer stops after `NEOAGENT_VM_IDLE_TIMEOUT_MS` (10 minutes) idle; a cloud control lease keeps it awake; disks are kept.
+- **Idle shutdown.** A computer stops after `NEOAGENT_VM_IDLE_TIMEOUT_MS` (10 minutes) idle; a cloud control lease or a running background job keeps it awake; disks are kept.
 
 ## Local computer
 
@@ -120,7 +120,7 @@ The tools a run codes with work through the workspace service and `executeCliCom
 | `edit_file` | Exact-text edits to one file | All or nothing; a failed match reports the nearby lines; `services/workspace/text_edits.js` |
 | `repo_diff` | Changed files and a bounded diff | By default the run's own changes, read from its checkpoints; `services/workspace/repo_diff.js` |
 | `run_tests` | Runs the tests, returns counts and only the failures | The full log is an artifact; asks for approval as `shell` does; `services/workspace/run_tests.js` |
-| `execute_command` with `background` | Starts a server, watcher or long build and returns at once with a process id | The computer keeps up to 8 running and 24 in all, with the newest 256 KiB of each one's output |
+| `execute_command` with `background` | Starts a server, watcher or long build and returns at once with a process id. The engine watches it (`background_jobs`): when it ends by itself, the run that started it gets a note with the exit code and the end of its output, or, once that run is over, a new run starts where it answered its user. A job the agent stopped ends quietly; one whose computer went away is reported as cut off, also across restarts | The computer keeps up to 8 running and 24 in all, with the newest 256 KiB of each one's output |
 | `process_manage` | Lists background processes, reads their new output (optionally waiting for it), types a line into one, or stops one and what it started | Typing a line asks for approval as `shell` does |
 | `execute_code` | Runs a Python script whose `tools.<name>(...)` calls run the agent's own tools | Each call goes through the same gate, approvals and step record as a direct one; only what the script prints comes back |
 

@@ -13,7 +13,7 @@ const pollTickSlack = 5 * time.Second
 func (r *Runtime) polledTriggerTypes() []string {
 	var types []string
 	for _, a := range r.adapterList {
-		if a.Poll != nil {
+		if a.Poll != nil && r.canPoll(a.Poll) {
 			types = append(types, a.Type)
 		}
 	}
@@ -42,11 +42,23 @@ func (r *Runtime) claimPoll(taskID int64, p *Poll, config *jsv.Object, now time.
 	return true
 }
 
-// FetchTriggerRows runs a polled adapter's FetchRows for the given task config.
+// canPoll reports whether the runtime has what the poll reads: the account
+// tools or the web.
+func (r *Runtime) canPoll(p *Poll) bool {
+	if p.FetchWeb != nil {
+		return r.cfg.Web != nil
+	}
+	return r.cfg.Integrations != nil
+}
+
+// FetchTriggerRows runs a polled adapter's fetch for the given task config.
 func (r *Runtime) FetchTriggerRows(ctx context.Context, userID int64, agentID, triggerType string, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error) {
 	a := r.adapter(triggerType)
-	if a == nil || a.Poll == nil || r.cfg.Integrations == nil {
+	if a == nil || a.Poll == nil || !r.canPoll(a.Poll) {
 		return nil, nil
+	}
+	if a.Poll.FetchWeb != nil {
+		return a.Poll.FetchWeb(ctx, r.cfg.Web, config, checkpoint, now)
 	}
 	scopedAgent, err := r.resolveAgent(ctx, userID, agentID)
 	if err != nil {
@@ -134,7 +146,7 @@ func (r *Runtime) pollTriggerTask(ctx context.Context, task taskRow, now time.Ti
 	}
 	rows, err := r.FetchTriggerRows(ctx, task.UserID, task.AgentID.String, task.TriggerType.String, config, task.LastTriggerFingerprint.String, now)
 	if err != nil {
-		r.log.Error("integration trigger poll failed", "task", task.ID, "triggerType", task.TriggerType.String, "error", err)
+		r.log.Error("trigger poll failed", "task", task.ID, "triggerType", task.TriggerType.String, "error", err)
 		return
 	}
 	for _, row := range r.pendingRows(ctx, task, a.Poll, rows, now) {
@@ -165,9 +177,9 @@ func (r *Runtime) pollTriggerTask(ctx context.Context, task taskRow, now time.Ti
 	}
 }
 
-func (r *Runtime) pollIntegrations(ctx context.Context) error {
+func (r *Runtime) pollTriggers(ctx context.Context) error {
 	types := r.polledTriggerTypes()
-	if len(types) == 0 || r.cfg.Integrations == nil {
+	if len(types) == 0 {
 		return nil
 	}
 	tasks, err := r.repo.listEnabledByTriggerTypes(ctx, types)

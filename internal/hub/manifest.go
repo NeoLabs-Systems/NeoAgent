@@ -2,6 +2,7 @@ package hub
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strings"
 
@@ -12,17 +13,19 @@ import (
 
 // ManifestFile at a package's root makes it a plugin. A plugin bundles
 // skills (folders with a SKILL.md, anywhere in the package), remote MCP
-// servers and, optionally, a settings panel: an A2UI createSurface message the
-// app renders, whose answers the plugin's skills receive.
+// servers, routines (portable tasks.Runtime routines, installed switched off)
+// and, optionally, a settings panel: an A2UI createSurface message the app
+// renders, whose answers the plugin's skills receive.
 const ManifestFile = "neoagent-plugin.json"
 
 // Manifest is a plugin's neoagent-plugin.json.
 type Manifest struct {
-	Name        string        `json:"name"`
-	Title       string        `json:"title"`
-	Description string        `json:"description"`
-	MCP         []ManifestMCP `json:"mcp"`
-	Settings    *Settings     `json:"settings,omitempty"`
+	Name        string            `json:"name"`
+	Title       string            `json:"title"`
+	Description string            `json:"description"`
+	MCP         []ManifestMCP     `json:"mcp"`
+	Routines    []json.RawMessage `json:"routines,omitempty"`
+	Settings    *Settings         `json:"settings,omitempty"`
 }
 
 // ManifestMCP is a remote MCP server a plugin adds.
@@ -82,6 +85,9 @@ func readManifest(files []installscan.File) (*Manifest, []installscan.File, erro
 		if strings.TrimSpace(s.Name) == "" {
 			m.MCP[i].Name = m.Name
 		}
+	}
+	if len(m.Routines) > maxRoutines {
+		return nil, nil, invalidManifest(fmt.Sprintf("a plugin installs at most %d routines", maxRoutines))
 	}
 	if m.Settings != nil {
 		surface, err := a2ui.ParseSurface(m.Settings.Surface)

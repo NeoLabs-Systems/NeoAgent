@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14706,6 +14705,171 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get callThinking => 'Мисли…';
+
+  @override
+  String get webWatchTrigger => 'Уеб страница, емисия или API са променени';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Изпълнение, когато публична страница, RSS емисия или JSON стойност се промени или изпълни условие.';
+
+  @override
+  String get webWatchUrl => 'Адрес';
+
+  @override
+  String get webWatchUrlHelper => 'Публична http(s) страница, емисия или API';
+
+  @override
+  String get webWatchMode => 'Наблюдение';
+
+  @override
+  String get webWatchModePage => 'Текст на страницата';
+
+  @override
+  String get webWatchModeJson => 'JSON стойност';
+
+  @override
+  String get webWatchModeFeed => 'Нови елементи в емисията';
+
+  @override
+  String get webWatchPath => 'JSON път (по избор)';
+
+  @override
+  String get webWatchPathHelper =>
+      'За JSON: къде е стойността, напр. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Страница: изпълнение, когато това се появи. Емисия: само елементи, които го споменават.';
+
+  @override
+  String get webWatchEquals => 'Равно на (по избор)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'За JSON: изпълнение, когато стойността стане точно тази';
+
+  @override
+  String get webWatchInterval => 'Проверка на всеки (минути)';
+
+  @override
+  String get resultChecks => 'Проверки на резултата';
+
+  @override
+  String get resultChecksHint =>
+      'Всяко изпълнение трябва да ги премине, преди резултатът да бъде изпратен. Изпълнение, което не премине една, се повтаря и после се докладва.';
+
+  @override
+  String get addCheck => 'Добавяне на проверка';
+
+  @override
+  String get checkDelivers => 'Винаги изпраща резултат';
+
+  @override
+  String get checkDeliversHint => 'Мълчанието се брои за неуспех.';
+
+  @override
+  String get checkResultText => 'Резултатът споменава';
+
+  @override
+  String get checkResultTextHint =>
+      'Изпратеното трябва да съдържа текста или да съвпада с шаблона.';
+
+  @override
+  String get checkPattern => 'Шаблон (регулярен израз, по избор)';
+
+  @override
+  String get checkAbsent => 'Не трябва да се появява';
+
+  @override
+  String get checkToolSucceeded => 'Извикване на инструмент е успешно';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Изпълнението трябва да извика този инструмент без грешка.';
+
+  @override
+  String get checkTool => 'Име на инструмента';
+
+  @override
+  String get checkToolHelper =>
+      'Както е в дневника на изпълнението, напр. send_message';
+
+  @override
+  String get checkMinCount => 'Поне толкова пъти';
+
+  @override
+  String get checkUrlOk => 'Адрес отговаря';
+
+  @override
+  String get checkUrlOkHint =>
+      'След изпълнението този адрес трябва да отговори, напр. страница, която изпълнението публикува.';
+
+  @override
+  String get checkStatus => 'HTTP статус (по избор, по подразбиране всеки 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Добавя се изключено';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Нужен е акаунт';
+
+  @override
+  String get hubRoutineExists => 'Вече съществува';
+
+  @override
+  String get hubRoutineInvalid => 'Не може да се добави';
+
+  @override
+  String get hubExportSetup => 'Експортиране на моята настройка';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Настройката е запазена. Качете zip файла във всеки NeoAgent, за да я инсталирате.';
+
+  @override
+  String get templatePageWatch => 'Известие за промяна на страница';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Казва ви какво се е променило на важна за вас страница.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Наблюдаваната страница се промени. Кажи ми с едно-две изречения какво се е променило и дали е важно. Ако промяната е само козметична, замълчи.';
+
+  @override
+  String get templatePriceDrop => 'Известие за спад на цена';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Следи цена в API и ви известява под вашата граница.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Наблюдаваната цена падна под моята граница. Кажи ми новата цена и откъде да купя.';
+
+  @override
+  String get templateFeedDigest => 'Обобщение на нови публикации';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Обобщава нови публикации от блог или RSS емисия.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Обобщи новите елементи от емисията в няколко кратки точки, всяка с връзката си.';
+
+  @override
+  String get templateStatusPage => 'Наблюдение на страница за статус';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Предупреждава ви, когато страницата за статус на услуга съобщи за проблем.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Страницата за статус вече съобщава за проблем. Кажи ми коя услуга е засегната, от кога и какво казва страницата за поправка.';
 
   @override
   String get desktopStartAtLogin => 'Стартиране при вход';

@@ -7010,6 +7010,11 @@ class NeoAgentController extends ChangeNotifier {
     );
   }
 
+  /// The current agent's setup as a plugin archive.
+  Future<NeoDownload> exportHubSetup() {
+    return _backendClient.exportHubSetup(backendUrl, agentId: _scopedAgentId);
+  }
+
   /// Installs an inspected package. [accept] confirms a high-risk scan.
   Future<List<HubSkipped>> installHub(String token, {bool accept = false}) async {
     final result = await _backendClient.installHubPackage(
@@ -8319,13 +8324,10 @@ class NeoAgentController extends ChangeNotifier {
     try {
       await saveTask(
         name: recommendation.title,
-        triggerType: 'schedule',
-        triggerConfig: <String, dynamic>{
-          'mode': 'recurring',
-          'cronExpression': recommendation.cronExpression,
-          'finishOnTime': false,
-        },
+        triggerType: recommendation.triggerType,
+        triggerConfig: recommendation.triggerConfig,
         prompt: recommendation.prompt,
+        taskConfig: <String, dynamic>{'checks': recommendation.checks},
       );
     } finally {
       _addingTaskRecommendations.remove(recommendation.title);

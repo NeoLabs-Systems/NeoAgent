@@ -52,6 +52,7 @@ type Engine struct {
 	queues  map[string]chan struct{}
 
 	subagents *subagentRegistry
+	jobs      jobWatch
 }
 
 // New creates the engine.
@@ -92,6 +93,9 @@ func (e *Engine) RunInfo(runID string) (*Run, bool) {
 	r, ok := e.runs[runID]
 	return r, ok
 }
+
+// Idle reports that no run is working.
+func (e *Engine) Idle() bool { return len(e.activeRuns()) == 0 }
 
 func (e *Engine) activeRuns() []*Run {
 	e.mu.Lock()

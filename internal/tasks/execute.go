@@ -80,7 +80,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		}
 	}
 
-	if !meta.manual && !meta.oneTime && meta.resumedFromRunID == "" && meta.triggerType == "schedule" && meta.scheduledAt != "" {
+	if !meta.manual && !meta.oneTime && !meta.catchUp && meta.resumedFromRunID == "" && meta.triggerType == "schedule" && meta.scheduledAt != "" {
 		if scheduledAt, err := time.Parse(time.RFC3339Nano, meta.scheduledAt); err == nil {
 			if r.now().Sub(scheduledAt) > maxRecurringStartDelay {
 				r.record(ctx, lifecycle{userID: userID, taskID: taskID, name: orString(task.Name, fmt.Sprintf("Task %d", taskID)),
@@ -168,6 +168,10 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	if note := buildLastRunNote(lastRunRow); note != "" {
 		parts = append(parts, note)
 	}
+	checks := routineChecks(taskConfig)
+	if note := checksNote(checks); note != "" {
+		parts = append(parts, note)
+	}
 	if meta.resumeNote != "" {
 		parts = append(parts, meta.resumeNote)
 	}
@@ -248,14 +252,14 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 					return skippedResult("check_in_changed").Set("runId", completedRunID)
 				}
 			}
-			deliveryErr := r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, res.Result, delivery, deliveryScope)
-			if deliveryErr != nil {
-				lastErr = deliveryErr
-				break
-			}
-			if len(delivery.Sent) == 0 && !delivery.NoResponse && strings.TrimSpace(stringifyResult(res.Result)) == "" {
-				err = errors.New("Background task completed without producing a result or an explicit no-response decision.")
-			} else {
+			// The run is checked before anything it produced is delivered, so a
+			// failing run is retried instead of reported.
+			if err = r.verifyRun(ctx, checks, r.evidence(res, delivery)); err == nil {
+				if deliveryErr := r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, res.Result, delivery, deliveryScope); deliveryErr != nil {
+					lastErr = deliveryErr
+					break
+				}
+				r.release(ctx, taskID, userID)
 				r.emit(userID, "tasks:task_complete", jsv.NewObject().Set("taskId", float64(taskID)).Set("result", res.Result))
 				r.record(ctx, lifecycle{userID: userID, taskID: taskID, name: taskName, agentID: agentID,
 					kind: "task_completed", runID: completedRunID, meta: meta})
@@ -266,16 +270,20 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		if (errors.Is(err, context.Canceled) || ctx.Err() != nil) && r.isStopping() {
 			return skippedResult("runtime_stopping").Set("runId", completedRunID)
 		}
-		transient := r.cfg.Failures != nil && r.cfg.Failures.IsTransient(err)
-		if completedRunID != "" && !transient {
-			_ = r.repo.markRunFailed(ctx, completedRunID, userID, err.Error())
-		}
-		if transient {
+		// Retrying at once cannot help a run no model could carry: it waits for
+		// one instead.
+		if r.outage(err) {
+			if holdable(task, meta) {
+				r.hold(ctx, task, agentID, meta, notifyTarget)
+			}
 			r.record(ctx, lifecycle{userID: userID, taskID: taskID, name: taskName, agentID: agentID,
-				kind: "task_skipped", runID: completedRunID, reason: "transient_rate_limit", err: err.Error(), meta: meta})
+				kind: "task_skipped", runID: completedRunID, reason: "models_unavailable", err: err.Error(), meta: meta})
 			r.emit(userID, "tasks:task_skipped", jsv.NewObject().Set("taskId", float64(taskID)).
-				Set("reason", "transient_rate_limit").Set("timestamp", jsv.ISO(r.now())))
-			return skippedResult("transient_rate_limit").Set("runId", completedRunID).Set("error", err.Error())
+				Set("reason", "models_unavailable").Set("timestamp", jsv.ISO(r.now())))
+			return skippedResult("models_unavailable").Set("runId", completedRunID).Set("error", err.Error())
+		}
+		if completedRunID != "" {
+			_ = r.repo.markRunFailed(ctx, completedRunID, userID, err.Error())
 		}
 
 		lastErr = err
@@ -293,10 +301,10 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		lastErr = errors.New("Routine execution failed.")
 	}
 	r.log.Error("task execution failed", "task", taskID, "error", lastErr)
-	if !checkInHere && !errors.Is(lastErr, errDeliveryFailed) {
-		if msg := r.buildTaskFailureMessage(taskName, lastErr); msg != "" {
-			_ = r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, jsv.NewObject().Set("content", msg), delivery, "")
-		}
+	r.release(ctx, taskID, userID)
+	if !checkInHere && !errors.Is(lastErr, errDeliveryFailed) && r.cfg.Notices != nil {
+		msg := r.cfg.Notices.Fixed(ctx, userID, agentID, "routineFailed", map[string]string{"name": taskName})
+		_ = r.deliverTaskResultIfNeeded(ctx, userID, agentID, taskID, jsv.NewObject().Set("content", msg), delivery, "")
 	}
 	r.emit(userID, "tasks:task_skipped", jsv.NewObject().Set("taskId", float64(taskID)).
 		Set("reason", "execution_failed").Set("error", lastErr.Error()).Set("timestamp", jsv.ISO(r.now())))
@@ -386,24 +394,6 @@ func (r *Runtime) deliverTaskResultIfNeeded(ctx context.Context, userID int64, a
 	delivery.FinalDelivered = true
 	delivery.Sent = append(delivery.Sent, formatted)
 	return nil
-}
-
-func (r *Runtime) buildTaskFailureMessage(taskName string, err error) string {
-	if err == nil {
-		return ""
-	}
-	if r.cfg.Failures != nil {
-		if r.cfg.Failures.IsTransient(err) || r.cfg.Failures.IsProviderHealthIssue(err) {
-			return ""
-		}
-		if r.cfg.Failures.IsModelsUnavailable(err) {
-			return fmt.Sprintf("Task \"%s\" could not run because no AI model is currently available.", taskName)
-		}
-		if msg := r.cfg.Failures.EnvelopeMessage(err); msg != "" {
-			return fmt.Sprintf("Task \"%s\" failed: %s", taskName, msg)
-		}
-	}
-	return fmt.Sprintf("Task \"%s\" failed: %s", taskName, err.Error())
 }
 
 // buildLastRunNote tells the next run what the previous run of the task

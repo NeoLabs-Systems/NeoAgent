@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14671,6 +14670,171 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get callThinking => 'Razmišlja…';
+
+  @override
+  String get webWatchTrigger => 'Web-stranica, feed ili API promijenjeni';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Pokreni kada se javna stranica, RSS feed ili JSON vrijednost promijeni ili ispuni uvjet.';
+
+  @override
+  String get webWatchUrl => 'Adresa';
+
+  @override
+  String get webWatchUrlHelper => 'Javna http(s) stranica, feed ili API';
+
+  @override
+  String get webWatchMode => 'Prati';
+
+  @override
+  String get webWatchModePage => 'Tekst stranice';
+
+  @override
+  String get webWatchModeJson => 'JSON vrijednost';
+
+  @override
+  String get webWatchModeFeed => 'Nove stavke feeda';
+
+  @override
+  String get webWatchPath => 'JSON putanja (neobavezno)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Za JSON: gdje je vrijednost, npr. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Stranica: pokreni kada se ovo pojavi. Feed: samo stavke koje to spominju.';
+
+  @override
+  String get webWatchEquals => 'Jednako (neobavezno)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Za JSON: pokreni kada vrijednost postane točno ova';
+
+  @override
+  String get webWatchInterval => 'Provjeravaj svakih (minuta)';
+
+  @override
+  String get resultChecks => 'Provjere rezultata';
+
+  @override
+  String get resultChecksHint =>
+      'Svako pokretanje mora ih proći prije slanja rezultata. Pokretanje koje ne prođe jednu ponavlja se, a zatim prijavljuje.';
+
+  @override
+  String get addCheck => 'Dodaj provjeru';
+
+  @override
+  String get checkDelivers => 'Uvijek šalje rezultat';
+
+  @override
+  String get checkDeliversHint => 'Šutnja se računa kao neuspjeh.';
+
+  @override
+  String get checkResultText => 'Rezultat spominje';
+
+  @override
+  String get checkResultTextHint =>
+      'Poslano mora sadržavati tekst ili odgovarati uzorku.';
+
+  @override
+  String get checkPattern => 'Uzorak (regularni izraz, neobavezno)';
+
+  @override
+  String get checkAbsent => 'Ne smije se pojaviti';
+
+  @override
+  String get checkToolSucceeded => 'Poziv alata je uspio';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Pokretanje mora pozvati ovaj alat bez pogreške.';
+
+  @override
+  String get checkTool => 'Naziv alata';
+
+  @override
+  String get checkToolHelper =>
+      'Kako ga prikazuje zapis pokretanja, npr. send_message';
+
+  @override
+  String get checkMinCount => 'Najmanje ovoliko puta';
+
+  @override
+  String get checkUrlOk => 'Adresa odgovara';
+
+  @override
+  String get checkUrlOkHint =>
+      'Nakon pokretanja ova adresa mora odgovoriti, npr. stranica koju pokretanje objavi.';
+
+  @override
+  String get checkStatus => 'HTTP status (neobavezno, zadano bilo koji 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Dodano isključeno';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Treba račun';
+
+  @override
+  String get hubRoutineExists => 'Već postoji';
+
+  @override
+  String get hubRoutineInvalid => 'Ne može se dodati';
+
+  @override
+  String get hubExportSetup => 'Izvezi moje postavke';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Postavke spremljene. Učitajte zip na bilo koji NeoAgent da ih instalirate.';
+
+  @override
+  String get templatePageWatch => 'Upozorenje o promjeni stranice';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Kaže vam što se promijenilo na stranici do koje vam je stalo.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Praćena stranica se promijenila. Reci mi u jednoj ili dvije rečenice što se promijenilo i je li važno. Ako je promjena samo kozmetička, šuti.';
+
+  @override
+  String get templatePriceDrop => 'Upozorenje o padu cijene';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Prati cijenu u API-ju i javlja se ispod vaše granice.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Praćena cijena pala je ispod moje granice. Reci mi novu cijenu i gdje kupiti.';
+
+  @override
+  String get templateFeedDigest => 'Sažetak novih objava';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Sažima nove objave s bloga ili RSS feeda.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Sažmi nove stavke feeda u nekoliko kratkih točaka, svaku s poveznicom.';
+
+  @override
+  String get templateStatusPage => 'Praćenje statusne stranice';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Upozorava vas kada statusna stranica usluge prijavi probleme.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Statusna stranica sada prijavljuje problem. Reci mi koja je usluga pogođena, od kada i što stranica kaže o popravku.';
 
   @override
   String get desktopStartAtLogin => 'Pokreni pri prijavi';

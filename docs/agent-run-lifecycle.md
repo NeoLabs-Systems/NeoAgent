@@ -106,6 +106,7 @@ A delivery whose outcome is unknown marks the run `failed` instead of sending tw
 After delivery, these run in the background and never change the run's outcome:
 
 - **Thread state.** `refreshConversationState()` updates the thread summary, open commitments and questions.
+- **Unfinished work.** A task ledger with steps not done or blockers is kept on the conversation (`conversations.task_ledger_json`), and the next run there starts from it. A routine's wake-ups share one conversation, so a plan spread over many runs stays one plan. The model clears it with `task_ledger` `finished`, or by finishing every step. Sub-agents and delegated runs neither read nor keep it.
 - **Memory.** The same call extracts memory candidates; `consolidateMemoryCandidates()` stores them and invalidates the prompt cache.
 - **Skills.** `skillLearningService.enqueueCompletedRun()` queues the run for skill learning.
 - **Cleanup.** The lease is released, unfinished subagents are cancelled, and the workspace checkpoint is dropped if the run completed. A failed run keeps its checkpoint.
@@ -140,7 +141,7 @@ A sub-agent's run and a delegation to another agent store the run that started t
 | User takes the computer | Pauses the agent that holds the control lease |
 | Server restart | Marks open runs `interrupted`, then resumes eligible ones |
 
-- **Resume window.** Only runs with a heartbeat in the last 60 minutes are resumed, each once, as a new run told what the cut-off run already did.
+- **What resumes.** An interrupted run resumes however long the server was down, each once, as a new run told what the cut-off run already did and when it stopped. It is skipped when its conversation went on without it (a later run started there).
 - **Chats.** `web` and `messaging` runs start again on the same surface.
 - **Scheduled tasks.** A recurring or run-now task run goes back to the task runtime for the same occurrence: same execution instant, same delivery, and not skipped as a late start. A one-time task needs none of this, because it stays until a run of it finishes.
 - **Not resumed.** Event-triggered routine runs (their payload is not kept), subagents, delegations, live voice calls and `neoagent exec`.
@@ -162,7 +163,7 @@ A live model talks while ordinary runs do the work, so a hand-off goes through t
 
 ## What a run can do
 
-Every tool call is checked at dispatch, not only when tools are offered to the model. A tool outside the run's catalog is refused, a read-only run cannot change anything, and a tool the run has not turned on yet is turned on and run. Sub-agents are read-only unless started with `write`, only one may write at a time while the parent waits, and each has a turn, token and time limit.
+Every tool call is checked at dispatch, not only when tools are offered to the model. A tool outside the run's catalog is refused, a read-only run cannot change anything, and a tool the run has not turned on yet is turned on and run. Sub-agents are read-only unless started with `write`, only one may write at a time while the parent waits. A sub-agent stops like any run, when done or when its turns stop making progress; turn, token and time budgets apply only when the parent sets them.
 
 A resumed run does not repeat an external action that already succeeded, and it refuses to redo one that was in flight when the process died, because it may have happened.
 

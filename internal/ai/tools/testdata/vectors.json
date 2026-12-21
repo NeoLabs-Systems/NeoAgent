@@ -4379,7 +4379,7 @@
    "name": "task_ledger",
    "withDescriptions": {
     "access": "read",
-    "description": "Keep the record of a multi-step task: its goal, constraints, steps, what you have found, and what blocks you. It survives context compaction and the user can see it. Send only the fields that changed. Use for: multi-step work you need to keep track of, alongside your next real action. Not for: anything a couple of calls can settle; as a turn on its own.",
+    "description": "Keep the record of a multi-step task: its goal, constraints, steps, what you have found, and what blocks you. It survives context compaction, the user can see it, and while work is left it carries over to the next run in this conversation (a routine's runs share one). Send only the fields that changed. Use for: multi-step work you need to keep track of, alongside your next real action. Not for: anything a couple of calls can settle; as a turn on its own.",
     "name": "task_ledger",
     "parameters": {
      "properties": {
@@ -4433,6 +4433,10 @@
         "type": "object"
        },
        "type": "array"
+      },
+      "finished": {
+       "type": "boolean",
+       "description": "Set when the task is done or no longer wanted, so it is not carried over."
       }
      },
      "type": "object"
@@ -4487,6 +4491,9 @@
         "type": "object"
        },
        "type": "array"
+      },
+      "finished": {
+       "type": "boolean"
       }
      },
      "type": "object"
@@ -4652,15 +4659,15 @@
        "type": "string"
       },
       "max_seconds": {
-       "description": "Time it may take. Default 600, at most 1800.",
+       "description": "Time it may take. Unset, there is no time limit.",
        "type": "integer"
       },
       "max_tokens": {
-       "description": "Tokens it may use. Default 300000.",
+       "description": "Tokens it may use. Unset, there is no token budget.",
        "type": "integer"
       },
       "max_turns": {
-       "description": "Model turns it may use. Default 30, at most 60.",
+       "description": "Model turns it may use. Unset, it runs until done or until it stops making progress.",
        "type": "integer"
       },
       "model": {
@@ -5156,6 +5163,13 @@
        "description": "Optional model override.",
        "type": "string"
       },
+      "checks": {
+       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      },
       "name": {
        "description": "Short descriptive name for the routine.",
        "type": "string"
@@ -5200,6 +5214,12 @@
       },
       "model": {
        "type": "string"
+      },
+      "checks": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "name": {
        "type": "string"
@@ -5296,6 +5316,13 @@
        "description": "Specific AI model ID for this task. Set to empty string to clear the override.",
        "type": "string"
       },
+      "checks": {
+       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      },
       "name": {
        "description": "New name for the routine.",
        "type": "string"
@@ -5337,6 +5364,12 @@
       },
       "model": {
        "type": "string"
+      },
+      "checks": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "name": {
        "type": "string"
@@ -16714,7 +16747,7 @@
       },
       "trigger_type": {
        "type": "string",
-       "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
+       "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, web_watch, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
       },
       "trigger_config": {
        "type": "object",
@@ -16731,6 +16764,13 @@
       "model": {
        "type": "string",
        "description": "Optional model override."
+      },
+      "checks": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       },
+       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok."
       }
      },
      "required": [
@@ -17058,6 +17098,13 @@
       "model": {
        "type": "string",
        "description": "Specific AI model ID for this task. Set to empty string to clear the override."
+      },
+      "checks": {
+       "type": "array",
+       "items": {
+        "type": "object"
+       },
+       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok."
       }
      },
      "required": [
@@ -17142,7 +17189,9 @@
      "connect"
     ],
     "prerequisites": [],
-    "policy": {},
+    "policy": {
+     "category": "shell"
+    },
     "whenToUse": [],
     "whenNotToUse": [],
     "selection": null,

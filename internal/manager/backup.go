@@ -9,11 +9,12 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"sort"
 	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neolabs-go/cli"
+	"github.com/NeoLabs-Systems/neolabs-go/storekeep"
 	"github.com/NeoLabs-Systems/neolabs-go/vm"
 )
 
@@ -112,8 +113,8 @@ func copyData(ctx context.Context, src, dst string, skip func(rel string) bool) 
 }
 
 // backupRuntimeData saves .env, data/ (without computer disks) and
-// agent-data/ into <home>/backups/<prefix>-<timestamp>. Only the newest three
-// pre-update backups are kept.
+// agent-data/ into <home>/backups/<prefix>-<timestamp>, then rotates the
+// backups as config.BackupRotation says.
 func (a *App) backupRuntimeData(ctx context.Context, prefix string) (string, error) {
 	backups := filepath.Join(a.Paths.Home, "backups")
 	stamp := strings.ReplaceAll(time.Now().UTC().Format("2006-01-02T15:04:05Z"), ":", "-")
@@ -147,39 +148,10 @@ func (a *App) backupRuntimeData(ctx context.Context, prefix string) (string, err
 			return "", fmt.Errorf("backing up %s: %w", a.Paths.AgentDataDir, err)
 		}
 	}
-	pruneBackups(backups, "pre-update-", 3)
+	for _, rule := range config.BackupRotation(a.Paths.Home) {
+		_, _ = storekeep.KeepNewest(rule.Dir, rule.Match, rule.Keep)
+	}
 	return target, nil
-}
-
-func pruneBackups(dir, prefix string, keep int) {
-	entries, err := os.ReadDir(dir)
-	if err != nil {
-		return
-	}
-	type entry struct {
-		path string
-		mod  time.Time
-	}
-	var list []entry
-	for _, e := range entries {
-		if !e.IsDir() || !strings.HasPrefix(e.Name(), prefix) {
-			continue
-		}
-		info, err := e.Info()
-		if err != nil {
-			continue
-		}
-		list = append(list, entry{filepath.Join(dir, e.Name()), info.ModTime()})
-	}
-	sort.Slice(list, func(i, j int) bool {
-		if !list[i].mod.Equal(list[j].mod) {
-			return list[i].mod.After(list[j].mod)
-		}
-		return list[i].path > list[j].path
-	})
-	for i := keep; i < len(list); i++ {
-		_ = os.RemoveAll(list[i].path)
-	}
 }
 
 func (a *App) qemuImg() string {

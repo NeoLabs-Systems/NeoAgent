@@ -61,7 +61,9 @@ type Row struct {
 // arguments are added to args.
 type ToolFunc func(name string, args *jsv.Object) (any, error)
 
-// Poll describes how an integration trigger looks for news.
+// Poll describes how a trigger looks for news: through the tools of a
+// connected account (FetchRows) or by reading the public web (FetchWeb).
+// Exactly one of the two is set.
 type Poll struct {
 	// IntervalMinutes is how often to look; nil means every minute.
 	IntervalMinutes func(config *jsv.Object) float64
@@ -76,6 +78,8 @@ type Poll struct {
 	InitialCheckpoint func() string
 	// FetchRows returns the rows, oldest first.
 	FetchRows func(tool ToolFunc, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error)
+	// FetchWeb returns the rows of a trigger that reads the public web, oldest first.
+	FetchWeb func(ctx context.Context, web Web, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error)
 }
 
 // Payload is what an event hands a task: a fingerprint (so the same event never

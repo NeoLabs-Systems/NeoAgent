@@ -82,7 +82,7 @@ neoagent backup
 3. Adds compressed, verified copies of the cloud computer disks (QEMU).
 4. Starts NeoAgent again.
 
-- **Automatic backups.** `update` and `repair` save a `pre-update-<time>` copy first. Only the three newest are kept.
+- **Automatic backups.** `update` and `repair` save a `pre-update-<time>` copy first. The three newest are kept, along with the newest `pre-install` copy and the two newest `pre-restore` copies. Manual backups are never removed.
 - **By hand.** Stop the service or take a filesystem snapshot, then copy the paths below.
 - **Treat backups as secrets.** They contain credentials and personal data.
 
@@ -93,6 +93,25 @@ neoagent backup
 | `~/.neoagent/agent-data/` | Skills and memory files |
 
 With `NEOAGENT_HOME` set, these live under that directory instead.
+
+### Storage upkeep
+
+Once a day the server removes old rows from the tables that only record what happened. It then rotates the backups and gives the freed database pages back to the disk.
+
+| Table | Kept for |
+| --- | --- |
+| `agent_run_events` | 90 days |
+| `agent_runtime_checkpoints` | 30 days |
+| `agent_steps` (finished, no screenshot) | 180 days |
+| `health_sync_runs` | 90 days |
+| `task_webhook_deliveries` (finished) | 90 days |
+| `device_sync_commands` (finished) | 30 days |
+| `background_jobs` (ended and reported) | 30 days |
+| `memory_ingestion_jobs` (finished, not the newest of a source) | 60 days |
+
+Chats, memories, routines, files and accounts are never removed this way. To change how long a table is kept, set `NEOAGENT_KEEP_DAYS_<TABLE>`, for example `NEOAGENT_KEEP_DAYS_AGENT_RUN_EVENTS=365`; `0` keeps every row.
+
+A database created before incremental vacuum is rewritten once to switch over. This happens only while no run is working and when the disk has room for a copy.
 
 ## 🚑 Recovery
 

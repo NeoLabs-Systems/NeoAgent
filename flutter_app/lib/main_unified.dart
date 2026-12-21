@@ -441,6 +441,11 @@ class _ToolsAddMenu extends StatelessWidget {
           onPressed: () => _openHubUpload(context, controller),
           child: Text(appStrings.skillLibraryUpload),
         ),
+        MenuItemButton(
+          leadingIcon: Icon(Icons.ios_share_rounded, size: 18),
+          onPressed: () => _exportHubSetup(context, controller),
+          child: Text(appStrings.hubExportSetup),
+        ),
       ],
     );
   }

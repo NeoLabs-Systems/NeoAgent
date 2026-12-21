@@ -54,6 +54,7 @@ Tasks live in `scheduled_tasks` and are managed by `tasks.Runtime` (`internal/ta
 | Developer | `github_issue_opened`, `github_pr_opened`, `github_workflow_run_failed`, `github_commit_pushed`, `mcp_server_disconnected` | Poll; MCP by event |
 | Home, media, memory | `home_assistant_state_changed`, `spotify_track_changed`, `neorecall_memory_created`, `neorecall_daily_summary_created`, `neorecall_conversation_recorded` | Poll |
 | World | `weather_event`, `world_news` | Poll |
+| Web | `web_watch` | Poll through `tasks.Web` (the `http_request` requester), no account |
 | Devices and tasks | `android_notification_received`, `geofence_event`, `health_metric_recorded`, `wearable_connection_changed`, `task_run_finished` | Event |
 
 ## Firing paths

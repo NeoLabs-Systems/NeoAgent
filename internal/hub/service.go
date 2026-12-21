@@ -23,6 +23,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/installscan"
 	"github.com/NeoLabs-Systems/neoagent/internal/skills"
+	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/registry"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
@@ -48,24 +49,26 @@ type MCPServers interface {
 
 // Config wires the service.
 type Config struct {
-	DB      *dbx.DB
-	Runner  *skills.Runner
-	Fetcher *Fetcher
-	Catalog Catalog
-	MCP     MCPServers
-	Log     *slog.Logger
-	Now     func() time.Time
+	DB       *dbx.DB
+	Runner   *skills.Runner
+	Fetcher  *Fetcher
+	Catalog  Catalog
+	MCP      MCPServers
+	Routines Routines
+	Log      *slog.Logger
+	Now      func() time.Time
 }
 
 // Service installs and updates packages.
 type Service struct {
-	store   store
-	runner  *skills.Runner
-	fetcher *Fetcher
-	catalog Catalog
-	mcp     MCPServers
-	log     *slog.Logger
-	now     func() time.Time
+	store    store
+	runner   *skills.Runner
+	fetcher  *Fetcher
+	catalog  Catalog
+	mcp      MCPServers
+	routines Routines
+	log      *slog.Logger
+	now      func() time.Time
 
 	mu     sync.Mutex
 	staged map[string]*staged
@@ -80,7 +83,7 @@ func New(cfg Config) *Service {
 		cfg.Log = slog.Default()
 	}
 	return &Service{store: store{cfg.DB}, runner: cfg.Runner, fetcher: cfg.Fetcher, catalog: cfg.Catalog, mcp: cfg.MCP,
-		log: cfg.Log, now: cfg.Now, staged: map[string]*staged{}}
+		routines: cfg.Routines, log: cfg.Log, now: cfg.Now, staged: map[string]*staged{}}
 }
 
 // staged is a fetched, scanned package waiting for the person's yes.
@@ -101,6 +104,7 @@ type Inspection struct {
 	Package     Package               `json:"package"`
 	Skills      []skills.BuiltinSkill `json:"skills"`
 	MCP         []ManifestMCP         `json:"mcp"`
+	Routines    []tasks.RoutinePlan   `json:"routines"`
 	HasSettings bool                  `json:"hasSettings"`
 	// Replaces is the installed package this one would replace.
 	Replaces string `json:"replaces,omitempty"`
@@ -136,6 +140,9 @@ func (s *Service) Inspect(ctx context.Context, userID int64, agentID string, req
 	s.mu.Unlock()
 
 	out := Inspection{Token: token, Package: st.pkg, Skills: st.found, MCP: []ManifestMCP{}}
+	if out.Routines, err = s.planRoutines(ctx, st); err != nil {
+		return Inspection{}, err
+	}
 	if st.manifest != nil {
 		out.MCP = st.manifest.MCP
 		out.HasSettings = st.manifest.Settings != nil
@@ -211,13 +218,13 @@ func assemble(src Source, b bundle) (*staged, error) {
 		return nil, err
 	}
 	found := skills.SkillsIn(rest)
-	if len(found) == 0 && (manifest == nil || len(manifest.MCP) == 0) {
+	if len(found) == 0 && (manifest == nil || len(manifest.MCP)+len(manifest.Routines) == 0) {
 		return nil, &Error{Status: http.StatusUnprocessableEntity, Code: "nothing_to_install",
-			Message: "No skills found: the package needs folders with a SKILL.md, or a " + ManifestFile + "."}
+			Message: "Nothing to install: the package needs folders with a SKILL.md, or a " + ManifestFile + " with servers or routines."}
 	}
 	report := skills.ScanFiles(b.files)
 	p := Package{Kind: "skills", Source: src.String(), Tier: "community", Revision: b.revision, LatestRevision: b.revision,
-		Skills: []string{}, MCP: []int64{}, Scan: report, Enabled: true}
+		Skills: []string{}, MCP: []int64{}, Routines: []int64{}, Scan: report, Enabled: true}
 	switch {
 	case manifest != nil:
 		p.Kind, p.Slug, p.Description = "plugin", skills.NormalizeName(manifest.Name), manifest.Description
@@ -307,6 +314,11 @@ func (s *Service) commit(ctx context.Context, p *Package, st *staged) ([]skills.
 	if err != nil {
 		return nil, err
 	}
+	routines, notes, err := s.syncRoutines(ctx, p, st.manifest)
+	if err != nil {
+		return nil, err
+	}
+	skipped = append(skipped, notes...)
 	values := p.Values
 	if values == nil && st.pkg.Settings != nil && st.pkg.Settings.Defaults != nil {
 		values = st.pkg.Settings.Defaults
@@ -315,7 +327,7 @@ func (s *Service) commit(ctx context.Context, p *Package, st *staged) ([]skills.
 	*p = Package{
 		ID: p.ID, UserID: p.UserID, AgentID: agent, Slug: p.Slug, Kind: st.pkg.Kind, Name: st.pkg.Name,
 		Description: st.pkg.Description, Source: st.pkg.Source, RegistryID: st.pkg.RegistryID, Tier: st.pkg.Tier,
-		Revision: st.pkg.Revision, LatestRevision: st.pkg.Revision, Skills: installed, MCP: servers,
+		Revision: st.pkg.Revision, LatestRevision: st.pkg.Revision, Skills: installed, MCP: servers, Routines: routines,
 		Settings: st.pkg.Settings, Values: values, Scan: st.pkg.Scan, Enabled: true, AutoUpdate: auto,
 		CheckedAt: s.stamp(),
 	}
@@ -558,6 +570,11 @@ func (s *Service) Remove(ctx context.Context, userID int64, id string) error {
 	s.deleteSkills(ctx, &p)
 	for _, server := range p.MCP {
 		if err := s.mcp.RemoveServer(ctx, server); err != nil {
+			return err
+		}
+	}
+	if len(p.Routines) > 0 {
+		if err := s.routines.RemoveRoutines(ctx, userID, p.Routines); err != nil {
 			return err
 		}
 	}

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -14723,6 +14722,172 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get callThinking => 'Qed jaħseb…';
+
+  @override
+  String get webWatchTrigger => 'Paġna web, feed jew API inbidlu';
+
+  @override
+  String get webWatchTriggerHint =>
+      'Ħaddem meta paġna pubblika, feed RSS jew valur JSON jinbidel jew jissodisfa kundizzjoni.';
+
+  @override
+  String get webWatchUrl => 'Indirizz';
+
+  @override
+  String get webWatchUrlHelper => 'Paġna, feed jew API http(s) pubbliċi';
+
+  @override
+  String get webWatchMode => 'Osserva';
+
+  @override
+  String get webWatchModePage => 'Test tal-paġna';
+
+  @override
+  String get webWatchModeJson => 'Valur JSON';
+
+  @override
+  String get webWatchModeFeed => 'Elementi ġodda fil-feed';
+
+  @override
+  String get webWatchPath => 'Triq JSON (mhux obbligatorju)';
+
+  @override
+  String get webWatchPathHelper =>
+      'Għal JSON: fejn hu l-valur, eż. data.items.0.price';
+
+  @override
+  String get webWatchContainsHelper =>
+      'Paġna: ħaddem meta jidher dan. Feed: elementi li jsemmuh biss.';
+
+  @override
+  String get webWatchEquals => 'Daqs (mhux obbligatorju)';
+
+  @override
+  String get webWatchEqualsHelper =>
+      'Għal JSON: ħaddem meta l-valur isir eżattament dan';
+
+  @override
+  String get webWatchInterval => 'Iċċekkja kull (minuti)';
+
+  @override
+  String get resultChecks => 'Kontrolli tar-riżultat';
+
+  @override
+  String get resultChecksHint =>
+      'Kull ġirja trid tgħaddi minn dawn qabel ma jintbagħat ir-riżultat. Ġirja li tfalli waħda terġa\' ssir, imbagħad tiġi rrappurtata.';
+
+  @override
+  String get addCheck => 'Żid kontroll';
+
+  @override
+  String get checkDelivers => 'Dejjem jibgħat riżultat';
+
+  @override
+  String get checkDeliversHint => 'Is-skiet jgħodd bħala falliment.';
+
+  @override
+  String get checkResultText => 'Ir-riżultat isemmi';
+
+  @override
+  String get checkResultTextHint =>
+      'Dak li jintbagħat irid ikun fih it-test jew jaqbel mal-mudell.';
+
+  @override
+  String get checkPattern => 'Mudell (espressjoni regolari, mhux obbligatorju)';
+
+  @override
+  String get checkAbsent => 'M\'għandux jidher';
+
+  @override
+  String get checkToolSucceeded => 'Sejħa ta\' għodda rnexxiet';
+
+  @override
+  String get checkToolSucceededHint =>
+      'Il-ġirja trid issejjaħ din l-għodda mingħajr żball.';
+
+  @override
+  String get checkTool => 'Isem l-għodda';
+
+  @override
+  String get checkToolHelper =>
+      'Kif jidher fir-reġistru tal-ġirja, eż. send_message';
+
+  @override
+  String get checkMinCount => 'Mill-inqas dawn id-darbiet';
+
+  @override
+  String get checkUrlOk => 'Indirizz iwieġeb';
+
+  @override
+  String get checkUrlOkHint =>
+      'Wara l-ġirja, dan l-indirizz irid iwieġeb, eż. paġna li tippubblika l-ġirja.';
+
+  @override
+  String get checkStatus =>
+      'Status HTTP (mhux obbligatorju, awtomatikament kwalunkwe 2xx)';
+
+  @override
+  String get hubRoutineReady => 'Miżjuda mitfija';
+
+  @override
+  String get hubRoutineNeedsAccount => 'Jeħtieġ kont';
+
+  @override
+  String get hubRoutineExists => 'Diġà jeżisti';
+
+  @override
+  String get hubRoutineInvalid => 'Ma jistax jiżdied';
+
+  @override
+  String get hubExportSetup => 'Esporta s-setup tiegħi';
+
+  @override
+  String get hubExportSetupSaved =>
+      'Is-setup ġie ssejvjat. Tella\' l-zip fuq kwalunkwe NeoAgent biex tinstallah.';
+
+  @override
+  String get templatePageWatch => 'Twissija ta\' bidla fil-paġna';
+
+  @override
+  String get templatePageWatchDescription =>
+      'Jgħidlek x\'inbidel f\'paġna li tgħoddlek.';
+
+  @override
+  String get taskPromptPageWatch =>
+      'Il-paġna osservata nbidlet. Għidli f\'sentenza jew tnejn x\'inbidel u jekk huwiex importanti. Jekk il-bidla hija biss kożmetika, ibqa\' sieket.';
+
+  @override
+  String get templatePriceDrop => 'Twissija ta\' tnaqqis fil-prezz';
+
+  @override
+  String get templatePriceDropDescription =>
+      'Josserva prezz f\'API u javżak taħt il-limitu tiegħek.';
+
+  @override
+  String get taskPromptPriceDrop =>
+      'Il-prezz osservat niżel taħt il-limitu tiegħi. Għidli l-prezz il-ġdid u fejn nixtri.';
+
+  @override
+  String get templateFeedDigest => 'Sommarju ta\' postijiet ġodda';
+
+  @override
+  String get templateFeedDigestDescription =>
+      'Jagħti sommarju tal-postijiet ġodda minn blog jew feed RSS.';
+
+  @override
+  String get taskPromptFeedDigest =>
+      'Agħti sommarju tal-elementi l-ġodda tal-feed f\'ftit punti qosra, kull wieħed bil-link tiegħu.';
+
+  @override
+  String get templateStatusPage => 'Osservazzjoni tal-paġna tal-istatus';
+
+  @override
+  String get templateStatusPageDescription =>
+      'Iwissik meta l-paġna tal-istatus ta\' servizz tirrapporta problema.';
+
+  @override
+  String get taskPromptStatusPage =>
+      'Il-paġna tal-istatus issa qed tirrapporta problema. Għidli liema servizz huwa affettwat, minn meta, u x\'tgħid il-paġna dwar soluzzjoni.';
 
   @override
   String get desktopStartAtLogin => 'Ibda mal-login';

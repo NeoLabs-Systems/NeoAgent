@@ -514,6 +514,7 @@ type engineSources struct {
 	stats                agent.Stats
 	validateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
 	onRunEnded           func(runID string)
+	computers            agent.Computers
 }
 
 // tools is the agent's tool catalog.
@@ -562,6 +563,9 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 	}
 	if s.stats != nil {
 		deps.Stats = s.stats
+	}
+	if s.computers != nil {
+		deps.Computers = s.computers
 	}
 	deps.Embedder, deps.DataDir = s.embedder, s.dataDir
 	if learning != nil {
@@ -1204,6 +1208,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		surfaces: questions}
 	if a.computer != nil && a.computer.Manager != nil {
 		sources.workspace = toolRuntime{m: a.computer.Manager, android: w.android}
+		sources.computers = jobComputers{m: a.computer.Manager}
 		sources.onRunEnded = func(runID string) {
 			a.computer.Manager.ReleaseOwner(runID)
 		}
@@ -1233,6 +1238,9 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		a.ingestion.SetExtractor(e.ExtractDocumentFacts)
 	}
 	a.engine = e
+	if a.computer != nil && a.computer.Manager != nil {
+		keepJobComputersAwake(a.computer.Manager, e)
+	}
 	a.Front = (&webshares.Proxy{Store: &webshares.Store{DB: w.d.DB, Getenv: os.Getenv}, Guests: a.computer.Manager, PublicURL: w.d.Cfg.PublicURL,
 		TrustProxy: w.d.Cfg.TrustProxy}).Wrap
 	newTeach(a.computer, w.d.Cfg.Paths.DataDir, teachLearner{learning}, teachImages{w.link}, roomEmitter{w.emitter}, w.d.Log)
@@ -1273,6 +1281,7 @@ func (a *App) startEngine(ctx context.Context) error {
 	a.engine.RecoverOrphanedRuns(ctx)
 	a.engine.ResumeInterruptedRuns(ctx)
 	a.engine.ResumeAgentTasks(ctx)
+	a.engine.ResumeBackgroundJobs(ctx)
 	return nil
 }
 

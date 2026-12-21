@@ -38,18 +38,17 @@ func webExtract(ctx context.Context, c *call) (any, error) {
 	if len(urls) == 0 || len(urls) > extractMaxURLs {
 		return errResult(fmt.Sprintf("urls must list 1 to %d page addresses.", extractMaxURLs)), nil
 	}
-	fetcher := HTTPRequester{}
+	fetcher := &HTTPRequester{}
 	if c.b.d.HTTP != nil {
-		fetcher = *c.b.d.HTTP
+		fetcher = c.b.d.HTTP
 	}
-	fetcher.MaxResponseBytes = extractMaxPageBytes
 	pages := make([]any, len(urls))
 	var wg sync.WaitGroup
 	for i, u := range urls {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			pages[i] = extractPage(ctx, &fetcher, u)
+			pages[i] = fetcher.Extract(ctx, u)
 		}()
 	}
 	wg.Wait()
@@ -57,6 +56,15 @@ func webExtract(ctx context.Context, c *call) (any, error) {
 		return nil, ctx.Err()
 	}
 	return dyn.Map{"count": float64(len(pages)), "pages": pages}, nil
+}
+
+// Extract fetches one page and reduces it to its readable content: url,
+// finalUrl when redirected, title and the other metadata found, content, and
+// truncated; or error.
+func (h *HTTPRequester) Extract(ctx context.Context, address string) dyn.Map {
+	fetcher := *h
+	fetcher.MaxResponseBytes = extractMaxPageBytes
+	return extractPage(ctx, &fetcher, address)
 }
 
 // extractPage fetches one address and reduces it to its readable content.
