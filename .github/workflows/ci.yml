@@ -41,10 +41,17 @@ jobs:
 
       - name: Check formatting
         run: |
-          unformatted="$(gofmt -l cmd internal)"
+          unformatted="$(gofmt -l cmd internal registry)"
           if [ -n "$unformatted" ]; then
             echo "::error::gofmt needed:"; echo "$unformatted"; exit 1
           fi
+
+      - name: Test landing pages and firmware resampler
+        run: |
+          python3 -m unittest discover -s test/landing
+          node --test test/landing/notice-display.test.cjs
+          cc -Wall -Wextra -Werror -std=c11 -Ifirmware/neoagent_wearable_esp32s3_amoled/components/voice/include test/firmware/pcm_resampler_test.c firmware/neoagent_wearable_esp32s3_amoled/components/voice/pcm_resampler.c -o "$RUNNER_TEMP/pcm_resampler_test"
+          "$RUNNER_TEMP/pcm_resampler_test"
 
       - name: Vet
         run: go vet ./...
@@ -101,7 +108,9 @@ jobs:
 
       - name: Run Flutter unit and widget tests
         working-directory: flutter_app
-        run: flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget
+        run: |
+          flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget
+          dart run ../test/dart/integration_directory_smoke.dart
 
       - name: Set up Go for web build
         if: ${{ inputs.upload_web == true }}
@@ -110,16 +119,6 @@ jobs:
       - name: Build web client
         if: ${{ inputs.upload_web == true }}
         uses: ./.github/actions/build-web
-
-      - name: Upload CI web bundle
-        if: ${{ inputs.upload_web == true }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: neoagent-ci-web-bundle
-          path: public
-          include-hidden-files: true
-          retention-days: 1
-          if-no-files-found: error
 
       - name: Verify web build ID is embedded
         if: ${{ inputs.upload_web == true }}
@@ -136,3 +135,13 @@ jobs:
           test -s public/index.html
           test -s public/flutter_bootstrap.js
           test -s public/.last_build_id
+
+      - name: Upload CI web bundle
+        if: ${{ inputs.upload_web == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: neoagent-ci-web-bundle
+          path: public
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error

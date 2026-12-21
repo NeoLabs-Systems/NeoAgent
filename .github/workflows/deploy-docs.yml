@@ -8,6 +8,7 @@ on:
       - docs/**
       - landing/**
       - README.md
+      - scripts/prepare_pages_404.py
       - website/**
       - .github/workflows/deploy-docs.yml
   workflow_dispatch:

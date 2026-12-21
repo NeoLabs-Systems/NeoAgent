@@ -55,6 +55,9 @@ func New(cfg Config) *API {
 	if userID == nil {
 		userID = sessionUserID
 	}
+	if cfg.Log == nil {
+		cfg.Log = slog.Default()
+	}
 	return &API{
 		Store: &Store{
 			DB: cfg.DB, Agents: agentscope.Resolver{DB: cfg.DB}, Box: cfg.Box,

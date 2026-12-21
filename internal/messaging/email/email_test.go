@@ -60,6 +60,25 @@ type outgoing struct {
 	raw string
 }
 
+type imapMemSession interface {
+	imapserver.SessionIMAP4rev2
+	Login(username, password string) error
+}
+
+// idleFlushSession flushes any queued mailbox updates at IDLE start so updates
+// appended just before IDLE begins are delivered immediately instead of sitting
+// queued in go-imap/v2's SessionTracker until the idle timeout.
+type idleFlushSession struct {
+	imapMemSession
+}
+
+func (s *idleFlushSession) Idle(w *imapserver.UpdateWriter, stop <-chan struct{}) error {
+	if err := s.Poll(w, true); err != nil {
+		return err
+	}
+	return s.imapMemSession.Idle(w, stop)
+}
+
 // mailServer runs an in-memory IMAP server with IDLE and catches SMTP sends.
 func mailServer(t *testing.T) (deliver func(raw string), outbox func() []outgoing) {
 	t.Helper()
@@ -73,7 +92,7 @@ func mailServer(t *testing.T) (deliver func(raw string), outbox func() []outgoin
 	mem.AddUser(user)
 	srv := imapserver.New(&imapserver.Options{
 		NewSession: func(*imapserver.Conn) (imapserver.Session, *imapserver.GreetingData, error) {
-			return mem.NewSession(), nil, nil
+			return &idleFlushSession{imapMemSession: mem.NewSession().(imapMemSession)}, nil, nil
 		},
 		Caps:         imap.CapSet{imap.CapIMAP4rev1: {}, imap.CapIMAP4rev2: {}, imap.CapIdle: {}},
 		InsecureAuth: true,

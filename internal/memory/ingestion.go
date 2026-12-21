@@ -281,7 +281,11 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 		unread := map[string]bool{}
 		ids, err := extract(ctx, userID, agentID, ExtractRequest{
 			Documents: normalized, Owner: owner, Metadata: jsx.O("ingestionJobId", jobID), OnProgress: o.OnProgress,
-			OnUnread: func(doc Document) { unread[doc.ExternalObjectID] = true },
+			OnUnread: func(doc Document) {
+				if doc.ExternalObjectID != "" {
+					unread[doc.ExternalObjectID] = true
+				}
+			},
 		})
 		if err != nil {
 			return fail(err)
@@ -290,7 +294,7 @@ func (s *IngestionService) IngestDocuments(ctx context.Context, userID int64, do
 			memoryIDs = ids
 		}
 		if connectionID > 0 {
-			normalized = slices.DeleteFunc(normalized, func(doc Document) bool { return unread[doc.ExternalObjectID] })
+			normalized = slices.DeleteFunc(normalized, func(doc Document) bool { return doc.ExternalObjectID != "" && unread[doc.ExternalObjectID] })
 		}
 	}
 
