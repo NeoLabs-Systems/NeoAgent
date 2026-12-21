@@ -134,6 +134,14 @@ void main() {
     expect(find.text('iPhone · Safari'), findsOneWidget);
     await tester.tap(find.text('Sign out everywhere'));
     await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.widgetWithText(FilledButton, 'Sign out everywhere'),
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(
       http.requests.where(
         (r) =>
