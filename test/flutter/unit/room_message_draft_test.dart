@@ -26,16 +26,26 @@ NeoAgentController _controller(BackendClient client) =>
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const recordChannel = MethodChannel('com.llfbandit.record/messages');
+  const channels = <MethodChannel>[
+    MethodChannel('com.llfbandit.record/messages'),
+    MethodChannel('neoagent/health'),
+    MethodChannel('neoagent/device_sync'),
+  ];
 
   setUpAll(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(recordChannel, (_) async => null);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final channel in channels) {
+      messenger.setMockMethodCallHandler(channel, (_) async => null);
+    }
   });
 
   tearDownAll(() {
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(recordChannel, null);
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    for (final channel in channels) {
+      messenger.setMockMethodCallHandler(channel, null);
+    }
   });
 
   test(

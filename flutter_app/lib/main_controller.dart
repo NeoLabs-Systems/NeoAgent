@@ -3038,7 +3038,7 @@ class NeoAgentController extends ChangeNotifier {
       // Saving replaces the whole policy, so the rule joins the one the server
       // has now: the local copy may not have loaded yet.
       final catalog = await loadMessagingAccessCatalog(platform, force: true);
-      if (authCycle != _authCycle || agentId != _scopedAgentId) return;
+      if (authCycle != _authCycle) return;
       await saveMessagingAccessPolicy(
         platform,
         _policyWithAddedRule(catalog.policy, suggestion),
