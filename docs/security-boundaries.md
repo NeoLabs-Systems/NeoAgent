@@ -26,7 +26,7 @@ Set them under **Settings › Permissions**. Built-in tools outside these catego
 | Call User | `call_user` | Ask me |
 | Chat Moderation | `discord_admin` deleting messages, channels or roles, changing members’ roles, timeouts, kicks and bans | Ask me |
 | Skill Changes | `create_skill`, `update_skill`, `delete_skill` | Block |
-| External & MCP Tools | Integration tools, MCP tools and any other tool not built into NeoAgent | Ask me |
+| External & MCP Tools | Integration tools, MCP tools and any other tool not built into NeoAgent. Until you choose a setting here, tools that only read a connected account run without asking, unless the run has already read something from elsewhere, such as a web page | Ask me |
 
 | Setting | Effect |
 | --- | --- |

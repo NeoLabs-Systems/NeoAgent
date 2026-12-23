@@ -585,6 +585,16 @@ func (rg *runGate) publish(s *ai.Session, payload map[string]any) {
 	}
 }
 
+// readsOwnAccount: a tool an official integration declares as reading. It
+// changes nothing and the owner connected the account to have it read, so it
+// asks only when the owner chose to be asked, or once the run read something
+// from outside those accounts, which could be what wants to see them. Raw API
+// requests are not covered (some services take writes over GET), nor are MCP
+// servers, whose declarations are their own.
+func readsOwnAccount(meta tools.Meta, trust *agent.Trust) bool {
+	return !meta.Known && meta.Group == "integration" && meta.Access == "read" && !trust.ReadOutside()
+}
+
 // BeforeToolCall runs the security checks of a call.
 func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Call, meta tools.Meta) (block bool, reason string) {
 	g, r := rg.g, rg.r
@@ -644,6 +654,11 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 	policy := "allow"
 	if category != "" {
 		policy = g.Policies.Policy(ctx, userID, name, args)
+		if policy == "require_approval" && readsOwnAccount(meta, trust) {
+			if chosen, err := g.Policies.chosenPolicy(ctx, userID, category); err == nil && chosen == "" {
+				policy = "allow"
+			}
+		}
 	}
 	if policy == "deny" && mode != ModeOff && rule != "allow" {
 		by, gated = "policy", true

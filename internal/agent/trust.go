@@ -25,6 +25,8 @@ type Trust struct {
 	Origin          *TrustOrigin
 	MediaPaths      map[string]bool
 	taintSources    []string
+	// readOutside: some of the taint is not from the owner's connected accounts.
+	readOutside     bool
 	trustedText     strings.Builder
 	ownerStatements []string
 	trustedNumbers  map[string]bool
@@ -125,6 +127,7 @@ func NewTrust(audience string, approvedSpeaker bool, triggerSource string, messa
 		t.taintSources = append(t.taintSources, source+" trigger")
 	}
 	startsTainted := len(t.taintSources) > 0
+	t.readOutside = startsTainted
 	for _, m := range messages {
 		if m.Role != "system" && m.Role != "user" {
 			continue
@@ -187,11 +190,16 @@ func (t *Trust) OwnerStatements() []string {
 // RecordToolOutput taints the run with a tool's result unless the harness wrote
 // that result itself.
 func (t *Trust) RecordToolOutput(registry *tools.Registry, toolName string, definition *tools.Definition) {
-	if t == nil || registry == nil || !registry.Meta(toolName, definition).Untrusted {
+	if t == nil || registry == nil {
+		return
+	}
+	meta := registry.Meta(toolName, definition)
+	if !meta.Untrusted {
 		return
 	}
 	t.mu.Lock()
 	defer t.mu.Unlock()
+	t.readOutside = t.readOutside || meta.Group != "integration"
 	for _, s := range t.taintSources {
 		if s == toolName {
 			return
@@ -208,6 +216,17 @@ func (t *Trust) Tainted() bool {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	return len(t.taintSources) > 0
+}
+
+// ReadOutside says whether that content came from anywhere but the accounts the
+// owner connected: a web page, an MCP server, a shell, another sender.
+func (t *Trust) ReadOutside() bool {
+	if t == nil {
+		return false
+	}
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return t.readOutside
 }
 
 // DescribeTaint names where outside content came from.

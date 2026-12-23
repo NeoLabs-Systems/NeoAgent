@@ -305,6 +305,79 @@ func TestGuardAsksAndBlocksOnDenial(t *testing.T) {
 	}
 }
 
+// Reading a connected account runs without a prompt; everything else that
+// guards it still holds.
+func TestIntegrationReadsDoNotAsk(t *testing.T) {
+	db := testDB(t)
+	reg := registry(t)
+	policies := &Policies{DB: db, Catalog: NewCatalog(reg)}
+	gate := NewGate(db, &recorder{}, policies, nil)
+	gate.SetHasClient(func(int64) bool { return false }) // whatever asks is refused at once
+	if _, err := db.W.Exec(`INSERT INTO agent_runs (id, user_id, title, status) VALUES ('r1', 1, 'x', 'running')`); err != nil {
+		t.Fatal(err)
+	}
+	addAgent(t, db, "a1")
+	guard := &Guard{DB: db, Policies: policies, Approvals: gate, Registry: reg}
+	ctx := context.Background()
+	meta := func(name, access, server string) tools.Meta {
+		return reg.Meta(name, &tools.Definition{Name: name, Integration: "x", ServerID: server, Traits: tools.Traits{Access: access}})
+	}
+	blocked := func(name string, m tools.Meta, args map[string]any) bool {
+		// A run of its own per call, so refusals do not add up to the denial limit.
+		block, _ := guard.Gate(&agent.Run{ID: "r1", UserID: 1, AgentID: "a1"}).BeforeToolCall(ctx, nil, aiCall(name, args), m)
+		return block
+	}
+	read := func() bool { return blocked("x_list", meta("x_list", "read", ""), nil) }
+	if read() {
+		t.Error("a read asked")
+	}
+	get := map[string]any{"method": "GET"}
+	for name, m := range map[string]tools.Meta{"x_write": meta("x_write", "write", ""), "x_api": meta("x_api", "dynamic_http_method", ""),
+		"mcp_1_list": meta("mcp_1_list", "read", "1"), "x_plain": meta("x_plain", "", "")} {
+		if !blocked(name, m, get) {
+			t.Errorf("%s ran without asking", name)
+		}
+	}
+	// Another connected account changes nothing; a web page or an outside trigger does.
+	trust := agent.NewTrust("owner", false, "web", nil, nil, nil)
+	trust.RecordToolOutput(reg, "y_list", &tools.Definition{Name: "y_list", Integration: "y", Traits: tools.Traits{Access: "read"}})
+	if !trust.Tainted() || !readsOwnAccount(meta("x_list", "read", ""), trust) {
+		t.Error("a read asks after reading another connected account")
+	}
+	trust.RecordToolOutput(reg, "web_extract", nil)
+	if readsOwnAccount(meta("x_list", "read", ""), trust) {
+		t.Error("a read does not ask after the run read a web page")
+	}
+	if readsOwnAccount(meta("x_list", "read", ""), agent.NewTrust("owner", false, "email_received", nil, nil, nil)) {
+		t.Error("a read does not ask in a run an outside event started")
+	}
+	for _, policy := range []string{"require_approval", "deny"} {
+		if err := policies.SetPolicy(ctx, 1, "external", policy); err != nil {
+			t.Fatal(err)
+		}
+		if !read() {
+			t.Errorf("a read ignored the owner's choice %s", policy)
+		}
+	}
+	if _, err := db.W.Exec(`DELETE FROM tool_policies`); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := policies.Rules().Add(ctx, 1, Rule{Effect: "deny", Tool: "x_list"}); err != nil {
+		t.Fatal(err)
+	}
+	if !read() {
+		t.Error("a read ignored a deny rule")
+	}
+	if _, err := db.W.Exec(`DELETE FROM approval_rules`); err != nil {
+		t.Fatal(err)
+	}
+	_, _ = db.W.Exec(`INSERT INTO users (id, username, password) VALUES (9, 'boss', 'x')`)
+	_, _ = db.W.Exec(`INSERT INTO user_delegations (managed_user_id, manager_user_id, allowed_permissions_json) VALUES (1, 9, '[]')`)
+	if !read() {
+		t.Error("a read ignored the manager")
+	}
+}
+
 func aiCall(name string, args map[string]any) ai.Call {
 	raw, _ := json.Marshal(args)
 	return ai.Call{Name: name, Arguments: args, Raw: llm.ToolCall{Function: llm.FunctionCall{Name: name, Arguments: string(raw)}}}

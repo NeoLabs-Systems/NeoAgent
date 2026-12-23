@@ -9,6 +9,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -173,20 +174,25 @@ func (p *Policies) Policy(ctx context.Context, userID int64, name string, args m
 	if category == "" {
 		return "allow"
 	}
-	var policy string
-	if p.DB.R.QueryRowContext(ctx, `SELECT policy FROM tool_policies WHERE user_id = ? AND category = ?`, userID, category).Scan(&policy) == nil && policy != "" {
+	if policy := p.CategoryPolicy(ctx, userID, category); policy != "" {
 		return policy
-	}
-	if d := DefaultPolicy[category]; d != "" {
-		return d
 	}
 	return "allow"
 }
 
+// chosenPolicy is the policy the owner set for a category, "" when they never did.
+func (p *Policies) chosenPolicy(ctx context.Context, userID int64, category string) (string, error) {
+	var policy string
+	err := p.DB.R.QueryRowContext(ctx, `SELECT policy FROM tool_policies WHERE user_id = ? AND category = ?`, userID, category).Scan(&policy)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = nil
+	}
+	return policy, err
+}
+
 // CategoryPolicy is the stored policy of a category, or its default.
 func (p *Policies) CategoryPolicy(ctx context.Context, userID int64, category string) string {
-	var policy string
-	if p.DB.R.QueryRowContext(ctx, `SELECT policy FROM tool_policies WHERE user_id = ? AND category = ?`, userID, category).Scan(&policy) == nil && policy != "" {
+	if policy, err := p.chosenPolicy(ctx, userID, category); err == nil && policy != "" {
 		return policy
 	}
 	return DefaultPolicy[category]
