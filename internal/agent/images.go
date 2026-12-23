@@ -76,7 +76,7 @@ func (e *Engine) AnalyzeImage(ctx context.Context, userID int64, agentID, imageP
 			candidates = append(candidates, candidate{preferred.ProviderName, preferred.Model, preferred.Provider})
 		}
 	}
-	if catalog, err := e.deps.Models.Catalog(ctx, userID, agentID); err == nil {
+	if catalog, _, err := e.deps.Models.Catalog(ctx, userID, agentID, false); err == nil {
 		for _, m := range catalog {
 			if !m.Available {
 				continue

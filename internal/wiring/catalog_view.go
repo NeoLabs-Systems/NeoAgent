@@ -230,13 +230,14 @@ func floatOrNil(f *float64) any {
 
 // listModels is the chat model catalog with per-provider counts.
 func (c settingsCatalogAdapter) listModels(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int) {
-	rows, counts, avail, _ := c.listModelsWithStatus(ctx, userID, agentID)
+	rows, counts, avail, _, _ := c.listModelsWithStatus(ctx, userID, agentID)
 	return rows, counts, avail
 }
 
 // listModelsWithStatus is listModels plus configured providers whose model
-// endpoints failed, classified by cause.
-func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int, []aimodels.ProviderFailure) {
+// endpoints failed, classified by cause, and whether a held list it used is
+// past its time.
+func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID int64, agentID string) ([]map[string]any, map[string]int, map[string]int, []aimodels.ProviderFailure, bool) {
 	var providers []map[string]any
 	if !c.serverOnly {
 		providers, _ = c.providerCatalog(ctx, userID, agentID)
@@ -244,21 +245,19 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 	// The reference loads first: a provider's own listing, recorded during
 	// discovery, is more specific than the public catalog and must win.
 	_ = modelReference.EnsureFresh(ctx, publicModelHTTP)
-	rows, failures := c.discover(ctx, userID, agentID, false)
+	rows, failures, stale := c.discover(ctx, userID, agentID, false)
 	if rows == nil {
 		rows = []map[string]any{}
 	}
 	if c.nr != nil {
 		if conn := c.routerForRole(ctx, userID, agentID, "chat"); conn != nil {
-			if ms, err := c.nr.ListModels(ctx, conn, "chat"); err == nil {
+			every := func(neorouterapi.Model) bool { return true }
+			if ms, old, err := c.routerModels(ctx, conn, "chat", every); err == nil {
+				stale = stale || old
 				for _, m := range ms {
-					if m.ID == "" {
-						continue
-					}
-					tier, _ := m.Raw["priceTier"].(string)
 					rows = append(rows, map[string]any{
 						"id": "neorouter::" + m.ID, "modelId": m.ID, "label": m.ID + " (NeoRouter)", "provider": "neorouter",
-						"available": true, "priceTier": tier, "createdAt": nil, "supportsTools": nil, "isByok": false, "byokLabel": "", "adminGranted": false,
+						"available": true, "priceTier": m.PriceTier, "createdAt": nil, "supportsTools": nil, "isByok": false, "byokLabel": "", "adminGranted": false,
 					})
 				}
 			} else if ctx.Err() == nil {
@@ -276,26 +275,24 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 			avail[id]++
 		}
 	}
-	return rows, counts, avail, failures
+	return rows, counts, avail, failures, stale
 }
 
 // decisionModels is the SystemOne model catalog.
 func (c settingsCatalogAdapter) decisionModels(ctx context.Context, userID int64, agentID string) []map[string]any {
 	_ = modelReference.EnsureFresh(ctx, publicModelHTTP)
-	rows, _ := c.discover(ctx, userID, agentID, true)
+	rows, _, _ := c.discover(ctx, userID, agentID, true)
 	if rows == nil {
 		rows = []map[string]any{}
 	}
 	if c.nr != nil {
 		if conn := c.routerForRole(ctx, userID, agentID, "system_one"); conn != nil {
-			if list, err := c.nr.ListModels(ctx, conn, "moderation"); err == nil {
+			if list, _, err := c.routerModels(ctx, conn, "moderation", neorouterapi.IsDecisionModel); err == nil {
 				for _, m := range list {
-					if neorouterapi.IsDecisionModel(m) {
-						rows = append(rows, map[string]any{
-							"id": "neorouter::" + m.ID, "modelId": m.ID, "label": m.ID + " (NeoRouter)", "provider": "neorouter",
-							"available": true, "createdAt": nil, "supportsTools": nil, "isByok": false, "byokLabel": "",
-						})
-					}
+					rows = append(rows, map[string]any{
+						"id": "neorouter::" + m.ID, "modelId": m.ID, "label": m.ID + " (NeoRouter)", "provider": "neorouter",
+						"available": true, "createdAt": nil, "supportsTools": nil, "isByok": false, "byokLabel": "",
+					})
 				}
 			}
 		}

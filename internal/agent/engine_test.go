@@ -31,7 +31,9 @@ type scriptedProvider struct {
 	mu     sync.Mutex
 	turns  []llm.Event
 	seen   [][]llm.Message
-	block  chan struct{}
+	// offered are the tools of the latest streamed request.
+	offered []llm.Tool
+	block   chan struct{}
 	// respond, when set, answers each streamed call from what it was sent
 	// instead of the script, for runs that call the model concurrently.
 	respond func(ctx context.Context, msgs []llm.Message) (llm.Event, error)
@@ -67,7 +69,10 @@ func (p *scriptedProvider) Chat(ctx context.Context, msgs []llm.Message, _ []llm
 	return &llm.Result{Content: turn.Content, ToolCalls: turn.ToolCalls, Usage: turn.Usage}, nil
 }
 
-func (p *scriptedProvider) Stream(ctx context.Context, msgs []llm.Message, _ []llm.Tool, _ llm.Options) iter.Seq2[llm.Event, error] {
+func (p *scriptedProvider) Stream(ctx context.Context, msgs []llm.Message, offered []llm.Tool, _ llm.Options) iter.Seq2[llm.Event, error] {
+	p.mu.Lock()
+	p.offered = offered
+	p.mu.Unlock()
 	if p.respond != nil {
 		return func(yield func(llm.Event, error) bool) {
 			p.mu.Lock()
@@ -120,9 +125,9 @@ func (fakeSettings) AISettings(context.Context, int64, string) (dyn.Map, error) 
 
 type fakeModels struct{ provider llm.Provider }
 
-func (m fakeModels) Catalog(context.Context, int64, string) ([]aimodels.Model, error) {
+func (m fakeModels) Catalog(context.Context, int64, string, bool) ([]aimodels.Model, bool, error) {
 	tools := true
-	return []aimodels.Model{{ID: "fake::model-1", ModelID: "model-1", Provider: "fake", Available: true, SupportsTools: &tools, Purpose: "general", ProviderStatus: "configured"}}, nil
+	return []aimodels.Model{{ID: "fake::model-1", ModelID: "model-1", Provider: "fake", Available: true, SupportsTools: &tools, Purpose: "general", ProviderStatus: "configured"}}, false, nil
 }
 func (m fakeModels) Provider(context.Context, int64, string, aimodels.Model) (llm.Provider, error) {
 	return m.provider, nil

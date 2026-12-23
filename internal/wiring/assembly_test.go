@@ -25,6 +25,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 )
 
@@ -179,6 +180,8 @@ var restState = []string{
 	// The prompt is assembled per run and settings are read per message, so
 	// there is no cache for these to drop.
 	"behavior.Config.OnChange", "settings.Hooks.PromptChanged",
+	// Set for the settings screens only; see TestRunsDoNotAskForVoiceModels.
+	"settings.Hooks.VoiceCapabilities",
 }
 
 // knownGaps are collaborators with no Go implementation to connect yet.
@@ -208,6 +211,23 @@ func TestAssemblyHasNoUnsetCollaborators(t *testing.T) {
 		if !slices.Contains(unset, name) {
 			t.Errorf("%s is set now (or gone): remove it from the lists", name)
 		}
+	}
+}
+
+// TestRunsDoNotAskForVoiceModels checks that the voice section, which asks
+// NeoRouter for its voice models, is built for the settings screens and not
+// each time a run reads its settings.
+func TestRunsDoNotAskForVoiceModels(t *testing.T) {
+	app := assemble(t)
+	screens := slices.IndexFunc(app.Routes, func(r interface{ Routes(*http.ServeMux) }) bool {
+		api, ok := r.(*settings.API)
+		return ok && api.Store.Hooks.VoiceCapabilities != nil
+	})
+	if screens < 0 {
+		t.Error("the settings screens have no voice section")
+	}
+	if app.models.catalog.store.Hooks.VoiceCapabilities != nil {
+		t.Error("runs build the voice section")
 	}
 }
 

@@ -17,11 +17,11 @@ import (
 
 type twoPersonalityModels struct{ fakeModels }
 
-func (m twoPersonalityModels) Catalog(ctx context.Context, userID int64, agentID string) ([]aimodels.Model, error) {
-	models, _ := m.fakeModels.Catalog(ctx, userID, agentID)
+func (m twoPersonalityModels) Catalog(ctx context.Context, userID int64, agentID string, fresh bool) ([]aimodels.Model, bool, error) {
+	models, stale, _ := m.fakeModels.Catalog(ctx, userID, agentID, fresh)
 	second := models[0]
 	second.Provider, second.ModelID, second.ID = "alternate", "model-2", "alternate::model-2"
-	return append(models, second), nil
+	return append(models, second), stale, nil
 }
 
 func TestOwnerCorrectionsAndCallbacksReachLaterRuns(t *testing.T) {

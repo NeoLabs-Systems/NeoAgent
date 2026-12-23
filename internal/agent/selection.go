@@ -54,14 +54,11 @@ func (e *Engine) aiSettings(ctx context.Context, userID int64, agentID string) d
 // usable, else NeoRouter's profile, else the best of the automatic pool.
 func (e *Engine) selectModel(ctx context.Context, userID int64, agentID string, isSubagent bool, override string, hint aimodels.Hint, onFallback func(string)) (selectedModel, error) {
 	settings := e.aiSettings(ctx, userID, agentID)
-	catalog, err := e.deps.Models.Catalog(ctx, userID, agentID)
-	if err != nil {
-		return selectedModel{}, err
+	route, stale, err := e.initialRoute(ctx, userID, agentID, isSubagent, override, hint, settings, false)
+	if stale && (err != nil || route.Reason != "") {
+		// The lists in memory may be too old to know the requested model.
+		route, _, err = e.initialRoute(ctx, userID, agentID, isSubagent, override, hint, settings, true)
 	}
-	route, err := aimodels.SelectInitialModel(aimodels.InitialRequest{
-		Models: catalog, Settings: routingSettings(settings), Health: e.deps.Failures.Snapshot(ctx, userID, agentID),
-		IsSubagent: isSubagent, ModelOverride: override, Hint: hint,
-	})
 	if err != nil {
 		return selectedModel{}, err
 	}
@@ -90,10 +87,24 @@ func (e *Engine) selectModel(ctx context.Context, userID int64, agentID string, 
 	return selectedModel{Provider: provider, ProviderName: route.Model.Provider, Model: aimodels.RawModelID(route.Model), SelectionID: route.Model.ID}, nil
 }
 
+// initialRoute is the choice among the models in the catalog, and whether that
+// catalog is out of date.
+func (e *Engine) initialRoute(ctx context.Context, userID int64, agentID string, isSubagent bool, override string, hint aimodels.Hint, settings dyn.Map, fresh bool) (aimodels.Route, bool, error) {
+	catalog, stale, err := e.deps.Models.Catalog(ctx, userID, agentID, fresh)
+	if err != nil {
+		return aimodels.Route{}, stale, err
+	}
+	route, err := aimodels.SelectInitialModel(aimodels.InitialRequest{
+		Models: catalog, Settings: routingSettings(settings), Health: e.deps.Failures.Snapshot(ctx, userID, agentID),
+		IsSubagent: isSubagent, ModelOverride: override, Hint: hint,
+	})
+	return route, stale, err
+}
+
 // fallbackModelID is the model to move to after a failure, or "".
 func (e *Engine) fallbackModelID(ctx context.Context, userID int64, agentID, currentID string, failure error, failed map[string]bool) (string, error) {
 	settings := e.aiSettings(ctx, userID, agentID)
-	catalog, err := e.deps.Models.Catalog(ctx, userID, agentID)
+	catalog, _, err := e.deps.Models.Catalog(ctx, userID, agentID, false)
 	if err != nil {
 		return "", err
 	}

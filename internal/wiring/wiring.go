@@ -211,8 +211,11 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	failures := &aimodels.Failures{Store: &aimodels.HealthStore{DB: d.DB, Log: d.Log}, Providers: providerTraits{}, Cooldowns: aimodels.CooldownsFromEnv(os.Getenv), Log: d.Log}
 	catalog := settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, cache: modelCache, failures: failures}
 	app.models = agentModels{catalog}
+	// What runs before or beside a model call does not wait for model lists.
+	heldCatalog := catalog
+	heldCatalog.held = true
 
-	embedder := memoryEmbeddingAdapter{router: nrSvc, store: baseSettings.Store, catalog: catalog, client: embedding.New()}
+	embedder := memoryEmbeddingAdapter{router: nrSvc, store: baseSettings.Store, catalog: heldCatalog, client: embedding.New()}
 	memMgr, err := memory.New(ctx, memory.Config{
 		DB:           d.DB,
 		AgentDataDir: agentDataDir,
@@ -358,7 +361,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		},
 		Fail: modelFlows.Fail,
 	}
-	app.SystemOne = &systemone.Service{Source: systemOneSource{store: baseSettings.Store, catalog: catalog, router: nrSvc, failures: failures}, Observer: systemOneObserver{db: d.DB, failures: failures, log: d.Log}}
+	app.SystemOne = &systemone.Service{Source: systemOneSource{store: baseSettings.Store, catalog: heldCatalog, router: nrSvc, failures: failures}, Observer: systemOneObserver{db: d.DB, failures: failures, log: d.Log}}
 	sanitize := func(message string) string { return publicerr.Sanitize(message, d.Cfg.Paths.Home, "") }
 	// speechModel is the agent's voice reply model (default_speech_model), for
 	// voice notes and calls through the speech pipeline alike.
@@ -380,10 +383,6 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	agentCalls := voice.NewCoordinator(voiceRealtime{emitter: emitter}, voiceMgr, voiceAgents{r: agents}, d.Log)
 	voiceMgr.SetCallNotifier(agentCalls)
 	app.voice, app.calls = voiceMgr, agentCalls
-	voiceCapabilities := func(ctx context.Context, userID int64, agentID string) (any, error) {
-		return voiceMgr.GetCapabilities(ctx, userID, agentID), nil
-	}
-	baseSettings.Store.Hooks.VoiceCapabilities = voiceCapabilities
 	inbound.commands = func() *commands.Router { return app.commands }
 	inbound.messages = fixedMessages{baseSettings.Store}
 	inbound.voiceNotes = &voice.NoteProcessor{Transcriber: voiceMgr.Transcriber(), Log: d.Log, FFmpeg: os.Getenv("FFMPEG_BIN")}
@@ -394,7 +393,11 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		URLChecker:     urlChecker,
 		Catalog:        settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, cache: modelCache, failures: failures},
 	})
-	settingsAPI.Store.Hooks.VoiceCapabilities = voiceCapabilities
+	// Only the settings screens show this. It asks NeoRouter for its voice
+	// models, so the store that runs read from goes without.
+	settingsAPI.Store.Hooks.VoiceCapabilities = func(ctx context.Context, userID int64, agentID string) (any, error) {
+		return voiceMgr.GetCapabilities(ctx, userID, agentID), nil
+	}
 
 	accountData := &accounterase.Data{
 		DB:           d.DB,

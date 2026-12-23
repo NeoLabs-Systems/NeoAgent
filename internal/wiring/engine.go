@@ -133,16 +133,18 @@ func modelFromRow(row map[string]any) aimodels.Model {
 	return m
 }
 
-func (m agentModels) Catalog(ctx context.Context, userID int64, agentID string) ([]aimodels.Model, error) {
-	rows, _, _, failures := m.catalog.listModelsWithStatus(ctx, userID, agentID)
+func (m agentModels) Catalog(ctx context.Context, userID int64, agentID string, fresh bool) ([]aimodels.Model, bool, error) {
+	source := m.catalog
+	source.held = !fresh
+	rows, _, _, failures, stale := source.listModelsWithStatus(ctx, userID, agentID)
 	out := make([]aimodels.Model, 0, len(rows))
 	for _, row := range rows {
 		out = append(out, modelFromRow(row))
 	}
 	if len(out) == 0 && len(failures) > 0 {
-		return nil, aimodels.ProviderFailureError(failures)
+		return nil, stale, aimodels.ProviderFailureError(failures)
 	}
-	return out, nil
+	return out, stale, nil
 }
 
 func (m agentModels) Provider(ctx context.Context, userID int64, agentID string, model aimodels.Model) (llm.Provider, error) {

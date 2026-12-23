@@ -36,8 +36,10 @@ type Settings interface {
 
 // Models is the live model catalog and the clients behind it.
 type Models interface {
-	// Catalog is every model the account can route to, with availability.
-	Catalog(ctx context.Context, userID int64, agentID string) ([]aimodels.Model, error)
+	// Catalog is every model the account can route to, with availability. It
+	// answers from the lists in memory and reports whether one of them is past
+	// its time, so that a new model may be missing; fresh waits for new lists.
+	Catalog(ctx context.Context, userID int64, agentID string, fresh bool) (models []aimodels.Model, stale bool, err error)
 	// Provider builds the client for a catalog model.
 	Provider(ctx context.Context, userID int64, agentID string, model aimodels.Model) (llm.Provider, error)
 	// IsBYOK reports a provider the account configured with its own credentials.

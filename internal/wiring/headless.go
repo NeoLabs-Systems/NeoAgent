@@ -145,7 +145,7 @@ func selectionFor(provider, model string) (string, error) {
 // would quietly fall back to another one, and a caller that named a model
 // wants that model.
 func (a *App) assertModelAvailable(ctx context.Context, userID int64, agentID, selection string) error {
-	models, err := a.models.Catalog(ctx, userID, agentID)
+	models, _, err := a.models.Catalog(ctx, userID, agentID, true)
 	if err != nil {
 		return err
 	}

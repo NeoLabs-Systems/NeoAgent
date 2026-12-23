@@ -23,7 +23,7 @@ Desktop installs have no `neoagent` command; use **Admin › Providers** and **S
 
 ## 🧩 Providers {#providers}
 
-Model lists come live from each provider, so this page lists providers, not models.
+Model lists come live from each provider, so this page lists providers, not models. Settings always shows the current NeoRouter list and other lists at most five minutes old. A run starts with the lists already in memory, up to a day old, and replaces old ones in the background; it asks the providers first only when its model is missing from them.
 
 | Provider | Connect with | Notes |
 | --- | --- | --- |

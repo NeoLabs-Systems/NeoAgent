@@ -113,7 +113,7 @@ func TestAgentModelsCatalogReportsUnreachableNeoRouter(t *testing.T) {
 		nr:         nr,
 		serverOnly: true,
 	}}
-	_, err := m.Catalog(context.Background(), 1, "main")
+	_, _, err := m.Catalog(context.Background(), 1, "main", false)
 	var unavail *aimodels.Unavailable
 	if !errors.As(err, &unavail) {
 		t.Fatalf("expected *aimodels.Unavailable, got %T (%v)", err, err)

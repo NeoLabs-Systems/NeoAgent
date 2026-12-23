@@ -173,6 +173,10 @@ type settingsCatalogAdapter struct {
 	users      *accounts.Repo
 	serverOnly bool
 	cache      *catalogCache
+	// held answers from model lists already in memory, however old, so what is
+	// about to call a model does not wait for them. Screens that show the
+	// models leave it off.
+	held bool
 	// failures is the model health memory; nil leaves every model unblocked.
 	failures *aimodels.Failures
 }

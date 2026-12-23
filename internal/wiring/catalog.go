@@ -6,8 +6,10 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/admin"
@@ -84,49 +86,83 @@ func runtimeProvider(st settings.ProviderStatus) (providerRuntime, bool) {
 	return providerRuntime{status: st, provider: p, cacheKey: keyHash}, true
 }
 
-type cachedCatalog struct {
-	expires time.Time
-	models  []llm.CatalogModel
-}
+// maxHeldListAge is how old a model list may be and still start a run.
+const maxHeldListAge = 24 * time.Hour
+
+// catalogCache holds the model lists the providers answered with.
 type catalogCache struct {
-	mu      sync.Mutex
-	entries map[string]cachedCatalog
+	mu    sync.Mutex
+	lists map[string]*modelList
 }
 
-func (c *catalogCache) get(key string) ([]llm.CatalogModel, bool) {
+type modelList struct {
+	models     []llm.CatalogModel
+	loaded     time.Time
+	refreshing bool
+}
+
+// list is the model list under key: the one in memory while it is younger than
+// ttl, else what load answers. With held, an older list is used at once and
+// reported as stale while load replaces it in the background; when that fails
+// the list is dropped, so the next caller waits and learns of the failure.
+func (c *catalogCache) list(ctx context.Context, key string, ttl time.Duration, held bool, load func(context.Context) ([]llm.CatalogModel, error)) (models []llm.CatalogModel, stale bool, err error) {
 	if c == nil {
-		return nil, false
+		models, err = load(ctx)
+		return models, false, err
 	}
 	c.mu.Lock()
-	defer c.mu.Unlock()
-	entry, ok := c.entries[key]
-	if !ok || time.Now().After(entry.expires) {
-		return nil, false
+	if l := c.lists[key]; l != nil {
+		age := time.Since(l.loaded)
+		stale = age >= ttl
+		if !stale || (held && age < maxHeldListAge) {
+			if stale && !l.refreshing {
+				l.refreshing = true
+				go c.refresh(context.WithoutCancel(ctx), key, l, load)
+			}
+			c.mu.Unlock()
+			return slices.Clone(l.models), stale, nil
+		}
 	}
-	return append([]llm.CatalogModel(nil), entry.models...), true
+	c.mu.Unlock()
+	if models, err = load(ctx); err != nil {
+		return nil, false, err
+	}
+	c.put(key, models)
+	return models, false, nil
 }
-func (c *catalogCache) put(key string, models []llm.CatalogModel, ttl time.Duration) {
-	if c == nil {
+
+func (c *catalogCache) refresh(ctx context.Context, key string, old *modelList, load func(context.Context) ([]llm.CatalogModel, error)) {
+	models, err := load(ctx)
+	if err == nil {
+		c.put(key, models)
 		return
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if c.entries == nil {
-		c.entries = map[string]cachedCatalog{}
+	if c.lists[key] == old {
+		delete(c.lists, key)
 	}
-	now := time.Now()
-	for k, entry := range c.entries {
-		if !entry.expires.After(now) {
-			delete(c.entries, k)
+}
+
+func (c *catalogCache) put(key string, models []llm.CatalogModel) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.lists == nil {
+		c.lists = map[string]*modelList{}
+	}
+	for k, l := range c.lists {
+		if time.Since(l.loaded) >= maxHeldListAge {
+			delete(c.lists, k)
 		}
 	}
-	c.entries[key] = cachedCatalog{expires: now.Add(ttl), models: append([]llm.CatalogModel(nil), models...)}
+	c.lists[key] = &modelList{models: slices.Clone(models), loaded: time.Now()}
 }
 
 // discover runs the independent provider catalogs concurrently, preserving the
 // provider order returned by the settings store. It also reports configured
-// providers whose catalog endpoints failed, classified by cause.
-func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) ([]map[string]any, []aimodels.ProviderFailure) {
+// providers whose catalog endpoints failed, classified by cause, and whether a
+// list it used is past its time.
+func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agentID string, decisions bool) ([]map[string]any, []aimodels.ProviderFailure, bool) {
 	var statuses []settings.ProviderStatus
 	if c.serverOnly {
 		for _, d := range llm.ProviderDefinitions {
@@ -136,11 +172,12 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 		var err error
 		statuses, err = c.store.ProviderStatuses(ctx, userID, agentID)
 		if err != nil {
-			return nil, nil
+			return nil, nil, false
 		}
 	}
 	results := make([][]map[string]any, len(statuses))
 	failed := make([]*aimodels.ProviderFailure, len(statuses))
+	var anyStale atomic.Bool
 	var wg sync.WaitGroup
 	for i, st := range statuses {
 		rt, ok := runtimeProvider(st)
@@ -155,45 +192,27 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 		wg.Add(1)
 		go func(i int, rt providerRuntime) {
 			defer wg.Done()
-			callCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
-			defer cancel()
-			cacheKey := fmt.Sprintf("%x:%t", rt.cacheKey, decisions)
-			found, cached := c.cache.get(cacheKey)
-			if !cached {
-				var err error
-				found, err = listCatalog(callCtx, rt.provider, decisions)
-				if err != nil || callCtx.Err() != nil {
-					if ctx.Err() == nil {
-						def, _ := llm.ProviderDefinitionFor(rt.status.ID)
-						label := def.Label
-						if label == "" {
-							label = rt.status.ID
-						}
-						if err == nil {
-							err = callCtx.Err()
-						}
-						failed[i] = &aimodels.ProviderFailure{Provider: label, Kind: aimodels.ClassifyProviderError(err)}
-					}
-					return
-				}
-				// OpenRouter's own listing is the reference catalog's source,
-				// so what it states about its models is recorded there too.
-				if rt.status.ID == "openrouter" {
-					raw := make([]any, 0, len(found))
-					for _, m := range found {
-						if m.Raw != nil {
-							raw = append(raw, m.Raw)
-						}
-					}
-					modelReference.Record(raw)
-				}
-				ttl := 5 * time.Minute
-				if rt.status.ID == "ollama" {
-					ttl = 30 * time.Second
-				}
-				c.cache.put(cacheKey, found, ttl)
-			}
 			def, _ := llm.ProviderDefinitionFor(rt.status.ID)
+			ttl := 5 * time.Minute
+			if rt.status.ID == "ollama" {
+				ttl = 30 * time.Second
+			}
+			found, stale, err := c.cache.list(ctx, fmt.Sprintf("%x:%t", rt.cacheKey, decisions), ttl, c.held, func(ctx context.Context) ([]llm.CatalogModel, error) {
+				return loadProviderList(ctx, rt, decisions)
+			})
+			if err != nil {
+				if ctx.Err() == nil {
+					label := def.Label
+					if label == "" {
+						label = rt.status.ID
+					}
+					failed[i] = &aimodels.ProviderFailure{Provider: label, Kind: aimodels.ClassifyProviderError(err)}
+				}
+				return
+			}
+			if stale {
+				anyStale.Store(true)
+			}
 			seen := map[string]bool{}
 			for _, model := range found {
 				id := strings.TrimSpace(model.ID)
@@ -235,7 +254,54 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 			failures = append(failures, *f)
 		}
 	}
-	return out, failures
+	return out, failures, anyStale.Load()
+}
+
+// loadProviderList asks a provider for its models.
+func loadProviderList(ctx context.Context, rt providerRuntime, decisions bool) ([]llm.CatalogModel, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	found, err := listCatalog(ctx, rt.provider, decisions)
+	if err == nil {
+		err = ctx.Err()
+	}
+	if err != nil {
+		return nil, err
+	}
+	// OpenRouter's own listing is the reference catalog's source, so what it
+	// states about its models is recorded there too.
+	if rt.status.ID == "openrouter" {
+		raw := make([]any, 0, len(found))
+		for _, m := range found {
+			if m.Raw != nil {
+				raw = append(raw, m.Raw)
+			}
+		}
+		modelReference.Record(raw)
+	}
+	return found, nil
+}
+
+// routerModels are the models of typ a NeoRouter connection may use, those
+// keep accepts. They change whenever its owner changes something there, so a
+// held list is always replaced behind the caller.
+func (c settingsCatalogAdapter) routerModels(ctx context.Context, conn *neorouterapi.Connection, typ string, keep func(neorouterapi.Model) bool) ([]llm.CatalogModel, bool, error) {
+	key := fmt.Sprintf("neorouter:%x:%s", sha256.Sum256([]byte(conn.APIBase+"\x00"+conn.APIKey)), typ)
+	return c.cache.list(ctx, key, 0, c.held, func(ctx context.Context) ([]llm.CatalogModel, error) {
+		found, err := c.nr.ListModels(ctx, conn, typ)
+		if err != nil {
+			return nil, err
+		}
+		out := make([]llm.CatalogModel, 0, len(found))
+		for _, m := range found {
+			if m.ID == "" || !keep(m) {
+				continue
+			}
+			tier, _ := m.Raw["priceTier"].(string)
+			out = append(out, llm.CatalogModel{Model: llm.Model{ID: m.ID}, PriceTier: tier})
+		}
+		return out, nil
+	})
 }
 
 func (c settingsCatalogAdapter) applyVisibility(ctx context.Context, userID int64, models []map[string]any, decisions bool) {
