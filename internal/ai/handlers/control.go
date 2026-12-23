@@ -2,13 +2,16 @@ package handlers
 
 import (
 	"context"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 )
 
 var controlHandlers = map[string]handler{
-	"task_ledger":     taskLedger,
-	"search_tools":    searchTools,
-	"activate_tools":  activateTools,
-	"background_task": backgroundTask,
+	"task_ledger":      taskLedger,
+	"search_tools":     searchTools,
+	"activate_tools":   activateTools,
+	"background_task":  backgroundTask,
+	"reply_on_success": replyOnSuccess,
 }
 
 func (c *call) engine() (Engine, error) {
@@ -24,6 +27,16 @@ func taskLedger(ctx context.Context, c *call) (any, error) {
 		return nil, err
 	}
 	return e.UpdateTaskLedger(ctx, c.run.RunID, c.args)
+}
+
+// replyOnSuccess only takes the reply in. The loop delivers it once the whole
+// turn went well and then the run is over, so a model that gets to read this
+// result still owes its answer.
+func replyOnSuccess(context.Context, *call) (any, error) {
+	return dyn.Ordered{
+		{Key: "status", Value: "held"},
+		{Key: "note", Value: "The reply is delivered only by ending the run with this turn. If you are reading this, the run goes on and the user did not receive it: check the other results and anything new, finish the work, then answer with what is true now."},
+	}, nil
 }
 
 func searchTools(ctx context.Context, c *call) (any, error) {

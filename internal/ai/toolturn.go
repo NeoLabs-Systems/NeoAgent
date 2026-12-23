@@ -119,6 +119,9 @@ type callOutcome struct {
 // as the end of its work.
 var terminalSendPurposes = []string{"final_result", "blocker", "no_response"}
 
+// replyTool carries the final reply in the turn of the actions it reports.
+const replyTool = "reply_on_success"
+
 func wireToolCall(call Call) llm.ToolCall { return call.Raw }
 
 func (s *Session) definitionFor(name string) *tools.Definition {
@@ -538,9 +541,17 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 			(o.endsTurn || o.call.Name == "send_message" && (o.answeredOrigin || slices.Contains(terminalSendPurposes, purpose)))
 	}
 
-	out := ToolTurnOutcome{AllFailed: len(outcomes) > 0}
+	// The reply given along with the work is not work itself, so the guards
+	// judge the turn by the other calls.
+	var out ToolTurnOutcome
 	var keys, sent []string
 	for _, o := range outcomes {
+		if o.call.Name == replyTool {
+			continue
+		}
+		if len(keys) == 0 {
+			out.AllFailed = true
+		}
 		out.Progressed = out.Progressed || o.progressed
 		out.AllFailed = out.AllFailed && !o.success && !o.suppressed
 		keys = append(keys, o.fingerprint)
@@ -567,6 +578,30 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 			answer = "[NO RESPONSE]"
 		}
 		out.TerminalAnswer = &answer
+	} else if reply := s.replyWithActions(outcomes); reply != "" {
+		out.TerminalAnswer, out.ReplyOwed = &reply, true
 	}
 	return out, nil
+}
+
+// replyWithActions is the final reply the model gave in the same turn as its
+// actions, or "" when it cannot stand: a call failed, was held back, or has a
+// result worth reading, or an earlier failure is still open. The run then goes
+// on and the model answers knowing how it went.
+func (s *Session) replyWithActions(outcomes []callOutcome) string {
+	reply := ""
+	for _, o := range outcomes {
+		switch {
+		case !o.success || o.suppressed:
+			return ""
+		case o.call.Name == replyTool && reply == "":
+			reply = strings.TrimSpace(SanitizeModelOutput(dyn.Str(o.call.Arguments["reply"]), s.Env.Sanitize))
+		case o.call.Name == replyTool || !tools.SettledBySuccess(o.meta, o.call.Arguments):
+			return ""
+		}
+	}
+	if IsRawToolCall(reply) || s.unresolvedFailure() != "" {
+		return ""
+	}
+	return reply
 }

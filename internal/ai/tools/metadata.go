@@ -133,6 +133,7 @@ func metaFromDefinition(name string, definition *Definition) Meta {
 	if definition != nil {
 		traits.ResultShape = definition.ResultShape
 		traits.FileArgs = definition.FileArgs
+		traits.ReadResult = definition.ReadResult
 	}
 	return Meta{Traits: traits, Name: name}
 }
@@ -227,6 +228,20 @@ func ChangesState(meta Meta, args map[string]any) bool {
 		return false
 	}
 	return CallAccess(meta, args) == "write"
+}
+
+// settledEffects are the side effects a tool's own success vouches for. What a
+// click, a command, a sub-agent or a generated file came to is only in the result.
+var settledEffects = []string{"workspace", "external", "message", "memory", "task", "config"}
+
+// SettledBySuccess reports whether success is all there is to know about a
+// call, so an answer written before its result was read can stand. A tool that
+// does not declare its access, a raw API request and an MCP server make no such
+// promise: they can report a failure as text.
+func SettledBySuccess(meta Meta, args map[string]any) bool {
+	return CallAccess(meta, args) == "write" && slices.Contains(settledEffects, meta.SideEffect) &&
+		!meta.ReadResult && !meta.EndsTurn && meta.Access != "dynamic_http_method" &&
+		!IsShellCall(meta) && meta.Group != "agents" && meta.Group != "mcp"
 }
 
 // StepType is the kind a run step of this tool is recorded under.

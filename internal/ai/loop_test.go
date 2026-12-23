@@ -41,6 +41,8 @@ type fakeProvider struct {
 	script   []turn
 	requests []request
 	window   int
+	// onRequest runs before a turn is answered, with its number.
+	onRequest func(n int)
 }
 
 func (p *fakeProvider) Name() string                                { return "fake" }
@@ -51,6 +53,9 @@ func (p *fakeProvider) next(msgs []llm.Message, ts []llm.Tool) (turn, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.requests = append(p.requests, request{append([]llm.Message{}, msgs...), ts})
+	if p.onRequest != nil {
+		p.onRequest(len(p.requests))
+	}
 	if len(p.script) == 0 {
 		return turn{}, fmt.Errorf("script exhausted after %d requests", len(p.requests))
 	}
@@ -401,6 +406,80 @@ func TestAReplyInTheChatEndsTheRun(t *testing.T) {
 	got := r.run(t)
 	if got.Type != "answer" || got.Content != "Hey, alles gut hier." || len(r.provider.requests) != 1 {
 		t.Errorf("%+v after %d requests", got, len(r.provider.requests))
+	}
+}
+
+func withReply(reply string, calls ...scriptedCall) turn {
+	return turn{tools: append(calls, scriptedCall{"reply_on_success", dyn.Map{"reply": reply}})}
+}
+
+func TestAReplyGivenWithSuccessfulActionsEndsTheRun(t *testing.T) {
+	r := newRig(t, []turn{{
+		text: "Ich speichere das.",
+		tools: []scriptedCall{
+			{"memory_save", dyn.Map{"content": "Neo likes tea"}},
+			{"reply_on_success", dyn.Map{"reply": "Hab ich mir gemerkt."}},
+			{"create_task", dyn.Map{"name": "tea", "prompt": "make tea"}},
+		},
+	}}, nil)
+	got := r.run(t)
+	if got.Type != "answer" || got.Content != "Hab ich mir gemerkt." || len(r.provider.requests) != 1 {
+		t.Errorf("%+v after %d requests", got, len(r.provider.requests))
+	}
+	if names := r.backend.names(); !slices.Equal(names, []string{"memory_save", "reply_on_success", "create_task"}) {
+		t.Errorf("ran %v", names)
+	}
+}
+
+// The reply was written before anything ran, so it only stands when nothing
+// that ran since could have changed it.
+func TestAReplyGivenWithActionsIsHeldBack(t *testing.T) {
+	save := scriptedCall{"memory_save", dyn.Map{"content": "x"}}
+	failing := map[string]func(dyn.Map) any{"memory_save": fixedResult(dyn.Map{"error": "disk full"})}
+	for _, tc := range []struct {
+		name    string
+		first   turn
+		results map[string]func(dyn.Map) any
+		setup   func(*rig)
+	}{
+		{"an action failed", withReply("Gespeichert.", save), failing, nil},
+		{"one of several actions failed", withReply("Erledigt.", save, scriptedCall{"create_task", dyn.Map{"name": "t", "prompt": "p"}}), failing, nil},
+		{"something was read", withReply("Alles gut.", save, scriptedCall{"read_file", dyn.Map{"path": "a"}}), nil, nil},
+		{"only tools were activated", withReply("Licht ist an.", scriptedCall{"activate_tools", dyn.Map{"names": []any{"x"}}}), nil, nil},
+		{"a command ran", withReply("Installiert.", scriptedCall{"execute_command", dyn.Map{"command": "make install"}}), map[string]func(dyn.Map) any{"execute_command": fixedResult(dyn.Map{"exitCode": 0})}, nil},
+		{"the call to the user is open", withReply("Ich rufe an.", scriptedCall{"call_user", dyn.Map{"opening_message": "hi"}}), nil, nil},
+		{"the user is asked", withReply("Fertig.", save, scriptedCall{"ask_user", dyn.Map{"question": "Und jetzt?"}}), map[string]func(dyn.Map) any{"ask_user": fixedResult(dyn.Map{"success": true, "content": "Und jetzt?"})}, nil},
+		{"an earlier failure is open", withReply("Fertig."), nil, func(r *rig) { r.session.Evidence.LastTestFailed = "2 tests failed" }},
+		{"a tool call written as text", withReply(`<tool_call>{"name":"x","arguments":{}}</tool_call>`, save), nil, nil},
+		{"two replies", turn{tools: []scriptedCall{save, {"reply_on_success", dyn.Map{"reply": "A"}}, {"reply_on_success", dyn.Map{"reply": "B"}}}}, nil, nil},
+		{"new input arrived", withReply("Gespeichert.", save), nil, func(r *rig) { r.controls.pendingSteering = true }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r := newRig(t, []turn{tc.first, say("So ist es wirklich."), say("So ist es wirklich.")}, tc.results)
+			if tc.setup != nil {
+				tc.setup(r)
+			}
+			if tc.name == "new input arrived" {
+				r.provider.onRequest = func(n int) { r.controls.pendingSteering = n < 2 }
+			}
+			got := r.run(t)
+			if got.Type != "answer" || got.Content != "So ist es wirklich." || len(r.provider.requests) < 2 {
+				t.Fatalf("%+v after %d requests", got, len(r.provider.requests))
+			}
+		})
+	}
+}
+
+// Attaching a reply must not make a turn in which everything failed look
+// healthy, or the failure guard would never fire.
+func TestAHeldReplyDoesNotHideFailures(t *testing.T) {
+	var script []turn
+	for i := range 12 {
+		script = append(script, withReply("Gespeichert.", scriptedCall{"memory_save", dyn.Map{"content": fmt.Sprint(i)}}))
+	}
+	r := newRig(t, script, map[string]func(dyn.Map) any{"memory_save": fixedResult(dyn.Map{"error": "disk full"})})
+	if got := r.run(t); got.Type != "wrap_up" || got.Reason != "tool_failures" {
+		t.Errorf("%+v", got)
 	}
 }
 

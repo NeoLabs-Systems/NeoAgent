@@ -277,18 +277,18 @@ func TestAvailabilityRules(t *testing.T) {
 	}
 	r := newRegistry(t)
 	// Every definition that carries a rule must be one the rules know.
-	known := []string{"background_task", "send_interim_update", "ask_user", "react_to_message", "code_navigate", "query_structured_data", "share_web_page", "a2a_list", "a2a_call"}
+	known := []string{"background_task", "send_interim_update", "ask_user", "reply_on_success", "react_to_message", "code_navigate", "query_structured_data", "share_web_page", "a2a_list", "a2a_call"}
 	for _, d := range r.Definitions() {
 		if d.AvailableWhen && !slices.Contains(known, d.Name) {
 			t.Errorf("%s has an availability rule that Go does not implement", d.Name)
 		}
 	}
 	guest := count(r, Options{UserID: &user, TriggerType: "user", TriggerSource: "web"})
-	if !guest["background_task"] || !guest["send_interim_update"] || !guest["ask_user"] || guest["react_to_message"] || guest["code_navigate"] || guest["share_web_page"] {
+	if !guest["background_task"] || !guest["send_interim_update"] || !guest["ask_user"] || !guest["reply_on_success"] || guest["react_to_message"] || guest["code_navigate"] || guest["share_web_page"] {
 		t.Errorf("web run on a guest computer: %v", guest)
 	}
 	sub := count(r, Options{TriggerType: "subagent", TriggerSource: "web"})
-	if sub["send_interim_update"] || sub["background_task"] || sub["ask_user"] {
+	if sub["send_interim_update"] || sub["background_task"] || sub["ask_user"] || sub["reply_on_success"] {
 		t.Errorf("a subagent must not send updates or manage background tasks: %v", sub)
 	}
 	chat := count(r, Options{TriggerType: "user", TriggerSource: "messaging"})
@@ -309,5 +309,46 @@ func TestAvailabilityRules(t *testing.T) {
 	remote, _ := NewRegistry(testEnv{remotes: true})
 	if got := count(remote, Options{UserID: &user}); !got["a2a_call"] || !got["a2a_list"] {
 		t.Errorf("connected remote agent: %v", got)
+	}
+}
+
+// A reply written before the result was read may only rest on tools whose
+// success says it all.
+func TestSettledBySuccess(t *testing.T) {
+	r := newRegistry(t)
+	integration := func(access string, readResult bool) *Definition {
+		return &Definition{Integration: map[string]any{"key": "x"}, Traits: Traits{Access: access, ReadResult: readResult}}
+	}
+	post := map[string]any{"method": "POST"}
+	for _, tc := range []struct {
+		name string
+		def  *Definition
+		args map[string]any
+		want bool
+	}{
+		{"memory_save", nil, nil, true},
+		{"create_task", nil, nil, true},
+		{"send_message", nil, nil, true},
+		{"write_file", nil, nil, true},
+		{"calendar_create", integration("write", false), nil, true},
+		{"calendar_list", integration("read", false), nil, false},
+		{"home_call_service", integration("write", true), nil, false},
+		{"raw_request", integration("dynamic_http_method", false), post, false},
+		{"mcp_1_switch", &Definition{ServerID: "1", Traits: Traits{Access: "write"}}, nil, false},
+		{"some_skill", nil, nil, false},
+		{"http_request", nil, post, false},
+		{"execute_command", nil, map[string]any{"command": "make install"}, false},
+		{"browser_click", nil, nil, false},
+		{"desktop_click", nil, nil, false},
+		{"spawn_subagent", nil, nil, false},
+		{"generate_image", nil, nil, false},
+		{"call_user", nil, nil, false},
+		{"ask_user", nil, nil, false},
+		{"activate_tools", nil, nil, false},
+		{"task_ledger", nil, nil, false},
+	} {
+		if got := SettledBySuccess(r.Meta(tc.name, tc.def), tc.args); got != tc.want {
+			t.Errorf("%s: %v, want %v", tc.name, got, tc.want)
+		}
 	}
 }

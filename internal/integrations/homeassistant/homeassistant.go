@@ -104,7 +104,7 @@ func summarize(s integrations.Snapshot) string {
 	case !s.Connection.Connected:
 		return "Home Assistant: setup is ready, but no Home Assistant instance is connected yet. Tell the user to open Official Integrations and connect it."
 	}
-	return "Home Assistant: native Home Assistant access is connected in this run with tools for config, states, entity state, service calls, and /api requests."
+	return "Home Assistant: native Home Assistant access is connected in this run with tools for config, states, entity state, control by device name, service calls, and /api requests."
 }
 
 func connectionCredentials(creds map[string]any) (credentials, error) {
@@ -209,6 +209,8 @@ func (p *provider) execute(ctx context.Context, name string, args map[string]any
 			return nil, err
 		}
 		return p.request(ctx, c, requestOptions{method: "GET", path: "/api/states/" + encodeComponent(id)})
+	case "home_assistant_control":
+		return p.control(ctx, c, args)
 	case "home_assistant_call_service":
 		domain, err := validateSegment(args["domain"], "domain")
 		if err != nil {

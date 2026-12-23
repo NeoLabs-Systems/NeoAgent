@@ -42,6 +42,9 @@ type ToolTurnOutcome struct {
 	// TerminalAnswer is the run's answer when the turn only delivered it; nil
 	// means the run goes on.
 	TerminalAnswer *string
+	// ReplyOwed: TerminalAnswer has not reached the user yet, so delivery still
+	// sends it.
+	ReplyOwed bool
 }
 
 // RecordToolTurn updates the streaks after a tool turn.

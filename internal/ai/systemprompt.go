@@ -143,11 +143,14 @@ type PromptSources interface {
 	RuntimeDetails() string
 }
 
-// PromptSections is a prompt split at the cache boundary: Stable first, so a
-// change in what follows cannot invalidate the provider's prompt cache.
+// PromptSections is a prompt split by how often it changes: Stable first, so a
+// change in what follows cannot invalidate the provider's prompt cache. Current
+// holds for this moment only (the time), so it goes after everything that is
+// the same for the next request.
 type PromptSections struct {
 	Stable        string
 	Dynamic       string
+	Current       string
 	PromptVersion prompts.Version
 }
 
@@ -259,8 +262,8 @@ func nonEmpty(parts []string) []string {
 }
 
 // Sections builds the prompt for a user: the stable head (prompt fragments and
-// the behaviour prompt) and the dynamic tail (current time, behaviour, memory,
-// extra context).
+// the behaviour prompt), the dynamic part (behaviour, memory, extra context) and
+// the current time.
 func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptContext) (PromptSections, error) {
 	triggerSource := promptKeyPart(c.TriggerSource, "web")
 	key := strings.Join([]string{
@@ -320,7 +323,7 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 		}
 		timeLine = fmt.Sprintf("Current server clock: %s. Use it for date arithmetic only; it does not establish the user's location or timezone.", local)
 	}
-	dynamic := append([]string{timeLine}, behavior.Dynamic...)
+	dynamic := append([]string(nil), behavior.Dynamic...)
 	if !c.PublicAudience && (c.IncludeRuntimeDetails || c.AdditionalContext != "") {
 		dynamic = append(dynamic, "Runtime details:\n"+p.Sources.RuntimeDetails())
 	}
@@ -339,6 +342,7 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 	sections := PromptSections{
 		Stable:        strings.Join(nonEmpty(stable), "\n\n"),
 		Dynamic:       strings.Join(nonEmpty(dynamic), "\n\n"),
+		Current:       timeLine,
 		PromptVersion: prompts.VersionOf(fragments),
 	}
 	if !extra {
@@ -347,13 +351,18 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 	return sections, nil
 }
 
-// Build is the whole prompt: stable part, then dynamic part.
+// Text is the whole prompt in one piece.
+func (s PromptSections) Text() string {
+	return strings.Join(nonEmpty([]string{s.Stable, s.Dynamic, s.Current}), "\n\n")
+}
+
+// Build is the whole prompt.
 func (p *SystemPrompts) Build(ctx context.Context, userID int64, c PromptContext) (string, error) {
 	sections, err := p.Sections(ctx, userID, c)
 	if err != nil {
 		return "", err
 	}
-	return strings.Join(nonEmpty([]string{sections.Stable, sections.Dynamic}), "\n\n"), nil
+	return sections.Text(), nil
 }
 
 // FormatRuntimeDetails is the host description shown to the model.

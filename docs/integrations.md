@@ -40,7 +40,7 @@ Connect accounts under **Tools › Integrations**; each agent keeps its own conn
 | Bitwarden | [Credential broker](security-boundaries.md); no tools of its own | Email, then master password once (never stored) |
 
 - **Several accounts.** Most providers accept many accounts per agent. Home Assistant, World News, Trello and Bitwarden take one.
-- **Approval.** Integration tools fall under **External & MCP Tools**, which asks first by default.
+- **Approval.** Integration tools fall under **External & MCP Tools**, which asks first by default. [Reading a connected account](security-boundaries.md) does not ask unless you choose **Ask me** yourself.
 
 ### Read Only accounts
 
@@ -115,6 +115,8 @@ The NeoAgent app on Android or iOS shares the calendars and contacts already on 
 
 ### Home Assistant
 
+- **By name.** `home_assistant_control` lets Home Assistant find one device itself, among those exposed to **Assist** (**Settings › Voice assistants › Expose** in Home Assistant). Short names or aliases such as “kitchen light” make this work best; without a match the agent gets the most similar devices. Whole rooms and everything else go through entity states and service calls.
+- **An unreachable device** counts as failed, so a confirmation never covers a device that did not switch.
 - **HTTPS only**, on port 443 or 8123.
 - **Private addresses are blocked.** Local, loopback and private-network addresses are refused, also after DNS resolution.
 

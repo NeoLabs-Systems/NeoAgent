@@ -33,6 +33,9 @@ func (r *Registry) availableWhen(name string, o Options) bool {
 	// Someone has to be there to see an update or answer a question.
 	case "send_interim_update", "ask_user":
 		return slices.Contains(interactiveSources, o.TriggerSource) && o.TriggerType != "subagent"
+	// Another agent waits for the answer just the same.
+	case "reply_on_success":
+		return (slices.Contains(interactiveSources, o.TriggerSource) || o.TriggerSource == "a2a") && o.TriggerType != "subagent"
 	case "react_to_message":
 		return o.TriggerSource == "messaging" && o.TriggerType == "user"
 	// These read the server's own disk. With a guest computer that is not where

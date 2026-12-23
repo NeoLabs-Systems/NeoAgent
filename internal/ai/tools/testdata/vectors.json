@@ -3047,6 +3047,41 @@
    }
   },
   {
+   "name": "reply_on_success",
+   "withDescriptions": {
+    "access": "read",
+    "description": "Give your final reply in the same turn as the actions it reports, so the user does not wait for another turn. Call it next to those actions. It reaches the user only if every one of them succeeds; if anything fails or new input arrives it is dropped, and you see the results and carry on. Use it when success is all you need to know before you answer: something switched, sent, saved, changed, or scheduled. Do not use it when your answer depends on what a call returns, when you also read or look something up in this turn, or when more steps follow.",
+    "name": "reply_on_success",
+    "parameters": {
+     "properties": {
+      "reply": {
+       "description": "The complete final reply, worded for when the actions have succeeded. No other text of this turn reaches the user.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "reply"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "read",
+    "name": "reply_on_success",
+    "parameters": {
+     "properties": {
+      "reply": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "reply"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
    "name": "react_to_message",
    "withDescriptions": {
     "access": "write",
@@ -8312,7 +8347,8 @@
       "url"
      ]
     },
-    "known": true
+    "known": true,
+    "readResult": true
    },
    "stepType": "tool",
    "budget": "default",
@@ -11419,7 +11455,8 @@
       "action"
      ]
     },
-    "known": true
+    "known": true,
+    "readResult": true
    },
    "stepType": "tool",
    "budget": "default",
@@ -12574,7 +12611,8 @@
       "opening_message"
      ]
     },
-    "known": true
+    "known": true,
+    "readResult": true
    },
    "stepType": "voice",
    "budget": "default",
@@ -19462,6 +19500,7 @@
    "call_user",
    "ask_user",
    "send_interim_update",
+   "reply_on_success",
    "react_to_message",
    "read_artifact",
    "task_ledger",
@@ -19549,6 +19588,7 @@
   "read_messages",
   "ask_user",
   "send_interim_update",
+  "reply_on_success",
   "react_to_message",
   "discord_admin",
   "read_file",

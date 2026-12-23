@@ -11,7 +11,7 @@ import (
 // NotNested are the tools a call made from inside another may not use: those
 // that end the turn or talk to the user (the model answers, not a script),
 // and those that start agents or more nested work.
-var NotNested = []string{"execute_code", "ask_user", "call_user", "send_interim_update", "send_message", "notify_user", "react_to_message", "task_ledger",
+var NotNested = []string{"execute_code", "ask_user", "call_user", "send_interim_update", "reply_on_success", "send_message", "notify_user", "react_to_message", "task_ledger",
 	"spawn_subagent", "wait_subagent", "cancel_subagent", "delegate_to_agent", "agent_task", "create_agent",
 	"search_tools", "activate_tools"}
 

@@ -366,26 +366,24 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	r.journal.Phase("model", "Choosing a model")
 
 	turnCtx := r.Context()
+	request := requestText(o, s)
 	// Independent startup work runs while the model is chosen.
 	promptCh := make(chan struct {
 		sections ai.PromptSections
 		err      error
 	}, 1)
 	go func() {
-		sections, err := e.buildSystemPrompt(turnCtx, r, message(s))
+		sections, err := e.buildSystemPrompt(turnCtx, r, request)
 		promptCh <- struct {
 			sections ai.PromptSections
 			err      error
 		}{sections, err}
 	}()
+	vector := e.embedRequest(turnCtx, request, r.UserID, r.AgentID)
 	var recall chan string
 	if !o.SkipGlobalRecall {
 		recall = make(chan string, 1)
-		query := o.Context.RawUserMessage
-		if query == "" {
-			query = s.UserMessage
-		}
-		go func() { recall <- e.memoryRecall(turnCtx, r, query) }()
+		go func() { recall <- e.memoryRecall(turnCtx, r, request, vector) }()
 	}
 
 	selected, err := e.selectModel(turnCtx, r.UserID, r.AgentID, r.TriggerType == "subagent", o.Model, aimodels.Hint{}, e.statusNotifier(r))
@@ -477,9 +475,12 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		for _, c := range decision.ToolCalls {
 			sent = sent || c.Name == "send_message"
 		}
-		r.Delivery.afterToolTurn(turn.TerminalAnswer != nil, sent)
+		r.Delivery.afterToolTurn(turn.TerminalAnswer != nil && !turn.ReplyOwed, sent)
 		e.applyTaskModel(ctx, r, s, decision.ToolCalls, base, explicit, unroutable)
-		broker.maybePublish(r.Context())
+		// The reply itself follows at once.
+		if !turn.ReplyOwed {
+			broker.maybePublish(r.Context())
+		}
 	}
 
 	prompt := <-promptCh
@@ -487,9 +488,9 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		return Result{}, prompt.err
 	}
 	r.mu.Lock()
-	r.systemPrompt = strings.Join(nonEmpty(prompt.sections.Stable, prompt.sections.Dynamic), "\n\n")
+	r.systemPrompt = prompt.sections.Text()
 	r.mu.Unlock()
-	e.assembleContext(turnCtx, r, s, settings, prompt.sections, startedAt, providerMs, recall)
+	e.assembleContext(turnCtx, r, s, settings, prompt.sections, startedAt, providerMs, vector, recall)
 	if r.ConversationID != "" && o.ResumedFromRunID == "" {
 		e.storeUserMessage(r, s.UserMessage)
 	}
@@ -551,8 +552,6 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	return result, nil
 }
 
-func message(s *ai.Session) string { return s.UserMessage }
-
 func nonEmpty(values ...string) []string {
 	var out []string
 	for _, v := range values {
@@ -597,7 +596,7 @@ func collectProgressDelta(s *ai.Session, since int) progressDelta {
 	return progressDelta{Completed: completed, Evidence: s.Shaper.SummarizeProgressToolExecutions(fresh, 5), Through: len(executions)}
 }
 
-func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, userMessage string) (ai.PromptSections, error) {
+func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, request string) (ai.PromptSections, error) {
 	o := r.Options
 	audience := o.MemoryAudience
 	if audience == "" {
@@ -619,15 +618,11 @@ func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, userMessage stri
 		return ai.PromptSections{}, err
 	}
 	if e.deps.Extras != nil {
-		query := o.Context.RawUserMessage
-		if query == "" {
-			query = userMessage
-		}
 		if skills := e.deps.Extras.Skills(ctx, r.UserID); skills != "" {
 			sections.Stable = strings.Join(nonEmpty(sections.Stable, skills), "\n\n")
 		}
-		if timeline := e.deps.Extras.Timeline(ctx, r.UserID, r.AgentID, query); timeline != "" {
-			sections.Dynamic = strings.Join(nonEmpty(sections.Dynamic, timeline), "\n\n")
+		if timeline := e.deps.Extras.Timeline(ctx, r.UserID, r.AgentID, request); timeline != "" {
+			sections.Current = strings.Join(nonEmpty(sections.Current, timeline), "\n\n")
 		}
 	}
 	if r.Public != nil && r.Public.PromptGuide != "" {

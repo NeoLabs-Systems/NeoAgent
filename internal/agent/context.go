@@ -26,6 +26,9 @@ const (
 	historyBudgetShare     = 0.5
 	conversationToolRuns   = 3
 	conversationToolLimit  = 8
+	frequentToolRuns       = 100
+	frequentToolMinRuns    = 3
+	frequentToolLimit      = 6
 	memoryMinSignal        = 0.35
 	memoryRecallLimit      = 6
 	memoryThreads          = 3
@@ -56,21 +59,44 @@ func fitHistory(history []llm.Message, budget int) ([]llm.Message, int) {
 	return history[start:], start
 }
 
-func (e *Engine) recentConversationTools(ctx context.Context, conversationID, runID string) []string {
-	if conversationID == "" {
+// recentConversationTools are the tools the last runs of a conversation used.
+func (e *Engine) recentConversationTools(ctx context.Context, r *Run) []string {
+	if r.ConversationID == "" {
 		return nil
 	}
-	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT DISTINCT s.tool_name FROM agent_steps s WHERE s.tool_name IS NOT NULL AND s.run_id IN (
-		SELECT id FROM agent_runs WHERE conversation_id = ? AND id != ? ORDER BY created_at DESC LIMIT ?) LIMIT ?`,
-		conversationID, runID, conversationToolRuns, conversationToolLimit)
+	return e.usedTools(ctx, `conversation_id = ?`, []any{r.ConversationID}, r.ID, conversationToolRuns, 1, conversationToolLimit)
+}
+
+// frequentTools are the tools this agent keeps being asked to use on this
+// channel, so a run has them without a turn to turn them on first. What a room
+// speaker is asked for differs from what a chat is.
+func (e *Engine) frequentTools(ctx context.Context, r *Run) []string {
+	if r.Public != nil {
+		return nil
+	}
+	return e.usedTools(ctx, `user_id = ? AND agent_id = ? AND trigger_source = ?`, []any{r.UserID, r.AgentID, r.TriggerSource}, r.ID,
+		frequentToolRuns, frequentToolMinRuns, frequentToolLimit)
+}
+
+// usedTools are the tools at least minRuns of the last runs matching where
+// used, most used first. Those every run starts with anyway are left out.
+func (e *Engine) usedTools(ctx context.Context, where string, args []any, runID string, lastRuns, minRuns, limit int) []string {
+	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT tool_name FROM agent_steps WHERE tool_name IS NOT NULL AND run_id IN (
+		SELECT id FROM agent_runs WHERE `+where+` AND id != ? ORDER BY created_at DESC LIMIT ?)
+		GROUP BY tool_name HAVING COUNT(DISTINCT run_id) >= ? ORDER BY COUNT(DISTINCT run_id) DESC, tool_name`,
+		append(args, runID, lastRuns, minRuns)...)
 	if err != nil {
 		return nil
 	}
 	defer rows.Close()
+	registry := e.deps.Tools.Registry()
 	var out []string
-	for rows.Next() {
+	for rows.Next() && len(out) < limit {
 		var name string
-		if rows.Scan(&name) == nil {
+		if rows.Scan(&name) != nil {
+			continue
+		}
+		if selection := registry.Meta(name, nil).Selection; selection != "always" && selection != "default" {
 			out = append(out, name)
 		}
 	}
@@ -265,7 +291,7 @@ func memoryTokens(message string) int {
 
 // memoryRecall is the memory relevant to the request, found by direct search
 // and handed to the agent before its first turn.
-func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string {
+func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string, vector *requestVector) string {
 	started := time.Now()
 	record := func(payload map[string]any) {
 		payload["duration_ms"] = time.Since(started).Milliseconds()
@@ -280,7 +306,14 @@ func (e *Engine) memoryRecall(ctx context.Context, r *Run, query string) string 
 	}
 	// The system prompt's brief shows its memories already.
 	brief, _ := e.deps.Memory.Brief(ctx, r.UserID, r.AgentID)
-	found, err := e.deps.Memory.RecallMemory(ctx, r.UserID, query, memoryRecallLimit, memory.RecallOptions{AgentID: r.AgentID, NoReinforce: true, Exclude: brief.IDs})
+	options := memory.RecallOptions{AgentID: r.AgentID, NoReinforce: true, Exclude: brief.IDs}
+	if vector != nil {
+		options.QueryEmbedding = []float32{}
+		if v := vector.wait(ctx); v != nil {
+			options.QueryEmbedding, options.QueryEmbeddingProvider, options.QueryEmbeddingModel = v.Vector, v.Provider, v.Model
+		}
+	}
+	found, err := e.deps.Memory.RecallMemory(ctx, r.UserID, query, memoryRecallLimit, options)
 	if err != nil {
 		if ctx.Err() == nil {
 			e.log.Warn("Memory recall failed", "error", err)
@@ -388,12 +421,21 @@ func userTurn(message string, attachments []Attachment) llm.Message {
 	return llm.Message{Role: "user", Content: parts}
 }
 
+// requestText is what the person wrote, without what the harness put around it.
+func requestText(o Options, s *ai.Session) string {
+	if o.Context.RawUserMessage != "" {
+		return o.Context.RawUserMessage
+	}
+	return s.UserMessage
+}
+
 // openTasksNote is implemented with agent tasks.
 
 // assembleContext builds what the model sees on its first turn, in the order
 // that keeps the most of it cacheable: stable policy, per-run state, the tool
-// catalog, history, the memory relevant to this request, and the request.
-func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, settings dyn.Map, sections ai.PromptSections, startedAt time.Time, providerMs int64, recall <-chan string) {
+// catalog, what holds only right now, history, the memory relevant to this
+// request, and the request.
+func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, settings dyn.Map, sections ai.PromptSections, startedAt time.Time, providerMs int64, vector *requestVector, recall <-chan string) {
 	o := r.Options
 	r.journal.Phase("context", "Gathering context")
 	window := o.HistoryWindow
@@ -492,10 +534,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 		background = e.ListBackgroundRuns(r.UserID, r.AgentID, r.ID, false)
 	}
 
-	request := o.Context.RawUserMessage
-	if request == "" {
-		request = s.UserMessage
-	}
+	request := requestText(o, s)
 	var preferred []string
 	for _, name := range []string{"neorecall_list_daily_summaries", "neorecall_search", "neorecall_list_conversations"} {
 		if containsTool(all, name) {
@@ -507,8 +546,8 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	}
 	sel := selector{registry}
 	selectStarted := time.Now()
-	retrieved := e.retrieveTools(ctx, registry, all, request, r.UserID, r.AgentID)
-	active, candidates := sel.selectCandidates(all, request, e.recentConversationTools(ctx, r.ConversationID, r.ID), preferred, retrieved)
+	retrieved := e.retrieveTools(registry, all, request, vector.wait(ctx), r.UserID, r.AgentID)
+	active, candidates := sel.selectCandidates(all, request, e.recentConversationTools(ctx, r), preferred, e.frequentTools(ctx, r), retrieved)
 	selection := map[string]Candidate{}
 	candidatePayload := make([]map[string]any, len(candidates))
 	for i, c := range candidates {
@@ -571,6 +610,9 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	ledgerNote := e.carryLedger(ctx, r)
 	if ledgerNote != "" {
 		notes = append(notes, llm.Message{Role: "system", Content: ledgerNote})
+	}
+	if sections.Current != "" {
+		notes = append(notes, llm.Message{Role: "system", Content: sections.Current})
 	}
 	messages = append(messages, notes...)
 	if carrier := ai.SummaryCarrier(summary); carrier != nil {

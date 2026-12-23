@@ -29,6 +29,7 @@ type promptVectors struct {
 		Sections struct {
 			Stable        string          `json:"stable"`
 			Dynamic       string          `json:"dynamic"`
+			Current       string          `json:"current"`
 			PromptVersion prompts.Version `json:"promptVersion"`
 		} `json:"sections"`
 		Full string `json:"full"`
@@ -96,8 +97,8 @@ func TestSystemPromptMatchesNode(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", c.Name, err)
 		}
-		if got.Stable != c.Sections.Stable || got.Dynamic != c.Sections.Dynamic {
-			t.Errorf("%s:\n stable %q\n want   %q\n dynamic %q\n want    %q", c.Name, got.Stable, c.Sections.Stable, got.Dynamic, c.Sections.Dynamic)
+		if got.Stable != c.Sections.Stable || got.Dynamic != c.Sections.Dynamic || got.Current != c.Sections.Current {
+			t.Errorf("%s:\n stable %q\n want   %q\n dynamic %q\n want    %q\n current %q\n want    %q", c.Name, got.Stable, c.Sections.Stable, got.Dynamic, c.Sections.Dynamic, got.Current, c.Sections.Current)
 		}
 		if got.PromptVersion.Digest != c.Sections.PromptVersion.Digest {
 			t.Errorf("%s: prompt version %v, want %v", c.Name, got.PromptVersion, c.Sections.PromptVersion)

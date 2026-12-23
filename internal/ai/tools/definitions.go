@@ -43,7 +43,10 @@ type Traits struct {
 	Exclusive bool `json:"exclusive"`
 	// EndsTurn: a successful call is the run's answer, the content of its
 	// result what the user receives (a question the run waits on).
-	EndsTurn      bool           `json:"endsTurn"`
+	EndsTurn bool `json:"endsTurn"`
+	// ReadResult: a successful call can still have come to nothing, or to
+	// something the answer needs, so its result has to be read first.
+	ReadResult    bool           `json:"readResult"`
 	Capabilities  []string       `json:"capabilities"`
 	Prerequisites []string       `json:"prerequisites"`
 	Policy        map[string]any `json:"policy"`

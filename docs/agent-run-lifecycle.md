@@ -44,8 +44,9 @@ These steps run concurrently where possible:
 | Tools | Built-in, integration, skill and MCP tools |
 | Trust record | `createRunTrust()`: audience and taint for the tool security hook |
 
-- **Bounded tool set.** `selectInitialTools()` activates at most 20 tools: a fixed core plus defaults such as `web_search` and `execute_command`.
-- **By meaning.** When the memory system has an embedding provider, up to three more tools closest to the request are added (`tool_retrieval.js`), in any language. It is not a model turn, and without a provider a run goes without it.
+- **Bounded tool set.** `selectInitialTools()` activates at most 24 tools: a fixed core plus defaults such as `web_search` and `execute_command`, the tools the last runs of the conversation used, and up to six the agent used in at least three of its last 100 runs from the same source, such as chats or another agent.
+- **By meaning.** When the memory system has an embedding provider, up to three more tools closest to the request are added (`tool_retrieval.js`), in any language; the rest of their families only fills places the frequent tools leave free. It is not a model turn, and without a provider a run goes without it. The request is embedded once, for this and for memory recall; after five seconds both go by words instead.
+- **Cacheable order.** What stays the same comes first. The current time and the recent-activity timeline follow the tool catalog, so providers can reuse everything before them for the next request.
 - **Self-activation.** The model finds the rest with `search_tools` and turns them on with `activate_tools`.
 
 ## 3. Run the loop
@@ -63,7 +64,7 @@ These steps run concurrently where possible:
 
 - **Ordering.** Contiguous read-only calls run in parallel; a state-changing call is a barrier.
 - **Progress.** Interactive chat runs post a model-written progress line when tool work finished since the last one, never on a timer alone. The narrator sees only that new work and its own previous line, and an empty answer means nothing to say. Each line waits twice as long as the one before (up to 16 times the first gap). Calls report on the line themselves, with gaps that also keep growing; schedules and subagents stay quiet.
-- **Ending.** A turn whose only calls send a text reply to the chat a messaging run answers ends the run: that reply is the answer, and a status that is not the end goes through `send_interim_update`. A turn that only asks the user with `ask_user` ends it too: the question is the answer, and the person's reply starts the next run (see [Questions](questions.md)).
+- **Ending.** A turn whose only calls send a text reply to the chat a messaging run answers ends the run: that reply is the answer, and a status that is not the end goes through `send_interim_update`. A turn that only asks the user with `ask_user` ends it too: the question is the answer, and the person's reply starts the next run (see [Questions](questions.md)). With `reply_on_success` the model gives its reply in the same turn as its last actions; it is delivered, and the run ends, only if every one of them succeeded and success is all there is to know about them. Otherwise the reply is held back and the model goes on with the results. App, chat, voice and A2A runs have it.
 - **Recipients.** `send_message` always names its chat. `to: "owner"` means the owner's own chat on that platform, and only a verified one: the chat a shared-bot link was made from, or the connection's own account where the platform can tell it is the owner's (WhatsApp in self-chat mode). Otherwise the call fails; the last chat someone wrote from is never used, since it may be a group or another person.
 - **Waiting.** A shell command gets 3 minutes unless it asks for more. A model stream that sends nothing for 2 minutes, first chunk included, counts as failed, so the next model can take over.
 

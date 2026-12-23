@@ -24,11 +24,11 @@ import (
 type aiDefinition = tools.Definition
 
 const (
-	maxTools       = 20
+	maxTools       = 24
 	retrievedTools = 3
 )
 
-var candidateScores = map[string]float64{"control": 1, "named": 0.9, "conversation": 0.85, "run_setup": 0.8, "default": 0.7, "retrieved": 0.65}
+var candidateScores = map[string]float64{"control": 1, "named": 0.9, "conversation": 0.85, "run_setup": 0.8, "default": 0.7, "retrieved": 0.65, "frequent": 0.6, "related": 0.55}
 
 // Candidate is a tool a run starts with and why.
 type Candidate struct {
@@ -314,7 +314,7 @@ func (s selector) namedTools(request string, all []tools.Definition) []string {
 
 // selectCandidates picks the tools a run starts with, and says why. A catalog
 // within the schema cap is simply all active.
-func (s selector) selectCandidates(all []tools.Definition, request string, conversationTools, preferred []string, retrieved []Retrieved) ([]tools.Definition, []Candidate) {
+func (s selector) selectCandidates(all []tools.Definition, request string, conversationTools, preferred, frequent []string, retrieved []Retrieved) ([]tools.Definition, []Candidate) {
 	if len(all) <= maxTools {
 		candidates := make([]Candidate, len(all))
 		for i, t := range all {
@@ -332,6 +332,10 @@ func (s selector) selectCandidates(all []tools.Definition, request string, conve
 		for _, name := range expandByFamily(names, all) {
 			if _, ok := byName[name]; ok && seen[name] == nil {
 				c := &Candidate{Name: name, Source: source, Score: candidateScores[source]}
+				// The rest of a hit's family is a guess: tools in frequent use go first.
+				if source == "retrieved" && !slices.Contains(names, name) {
+					c.Score = candidateScores["related"]
+				}
 				seen[name] = c
 				ranked = append(ranked, c)
 			}
@@ -361,6 +365,7 @@ func (s selector) selectCandidates(all []tools.Definition, request string, conve
 	if slices.ContainsFunc(missing, func(n string) bool { return slices.Contains(coding, n) }) {
 		add(coding, "retrieved")
 	}
+	add(frequent, "frequent")
 	for _, c := range ranked {
 		if c.Source == "retrieved" {
 			if v, ok := similarity[c.Name]; ok {

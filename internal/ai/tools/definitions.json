@@ -589,6 +589,7 @@
    "sideEffect": "external",
    "stateScope": "external",
    "latencyClass": "remote",
+   "readResult": true,
    "repeatable": true,
    "capabilities": [
     "http",
@@ -1779,6 +1780,7 @@
    "sideEffect": "external",
    "stateScope": "external",
    "latencyClass": "local",
+   "readResult": true,
    "untrusted": false,
    "persistent": true,
    "egress": true,
@@ -2244,6 +2246,7 @@
    "sideEffect": "message",
    "stateScope": "messages",
    "latencyClass": "remote",
+   "readResult": true,
    "untrusted": false,
    "capabilities": [
     "call",
@@ -2475,6 +2478,40 @@
     "required": [
      "content",
      "kind"
+    ]
+   },
+   "availableWhen": true
+  },
+  {
+   "name": "reply_on_success",
+   "selection": "always",
+   "fullDescription": true,
+   "group": "control",
+   "stepType": "note",
+   "access": "read",
+   "latencyClass": "instant",
+   "untrusted": false,
+   "repeatable": true,
+   "capabilities": [
+    "reply",
+    "answer",
+    "confirm",
+    "finish"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "description": "Give your final reply in the same turn as the actions it reports, so the user does not wait for another turn. Call it next to those actions. It reaches the user only if every one of them succeeds; if anything fails or new input arrives it is dropped, and you see the results and carry on. Use it when success is all you need to know before you answer: something switched, sent, saved, changed, or scheduled. Do not use it when your answer depends on what a call returns, when you also read or look something up in this turn, or when more steps follow.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "reply": {
+      "type": "string",
+      "description": "The complete final reply, worded for when the actions have succeeded. No other text of this turn reaches the user."
+     }
+    },
+    "required": [
+     "reply"
     ]
    },
    "availableWhen": true

@@ -2,9 +2,11 @@ package agent
 
 import (
 	"context"
+	"log/slog"
 	"math"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -43,15 +45,17 @@ func TestRetrieveToolsByMeaningThenWords(t *testing.T) {
 
 	// Without an embedder, a word of a tool's own name finds it.
 	e := &Engine{vectors: newToolVectors(dir)}
-	words := e.retrieveTools(context.Background(), registry, all, "web search for news", 1, "a")
+	words := e.retrieveTools(registry, all, "web search for news", e.embedRequest(context.Background(), "web search for news", 1, "a").wait(context.Background()), 1, "a")
 	if len(words) == 0 || !math.IsNaN(words[0].Similarity) {
 		t.Fatalf("word retrieval %+v", words)
 	}
 
 	emb := &keywordEmbedder{}
 	e = &Engine{vectors: newToolVectors(dir), deps: Deps{Embedder: emb, DataDir: dir}}
+	const request = "wie wird das wetter"
+	query := e.embedRequest(context.Background(), request, 1, "a").wait(context.Background())
 	// The first run warms the vectors in the background.
-	e.retrieveTools(context.Background(), registry, all, "wie wird das wetter", 1, "a")
+	e.retrieveTools(registry, all, request, query, 1, "a")
 	deadline := time.Now().Add(5 * time.Second)
 	for {
 		e.vectors.mu.Lock()
@@ -62,7 +66,7 @@ func TestRetrieveToolsByMeaningThenWords(t *testing.T) {
 		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	ranked := e.retrieveTools(context.Background(), registry, all, "wie wird das wetter", 1, "a")
+	ranked := e.retrieveTools(registry, all, request, query, 1, "a")
 	if len(ranked) != rankedTools || math.IsNaN(ranked[0].Similarity) || ranked[0].Similarity < 0.9 {
 		t.Fatalf("ranked %+v", ranked)
 	}
@@ -71,5 +75,54 @@ func TestRetrieveToolsByMeaningThenWords(t *testing.T) {
 	reloaded.load()
 	if len(reloaded.vectors) < len(all) {
 		t.Fatalf("reloaded %d of %d", len(reloaded.vectors), len(all))
+	}
+}
+
+// slowEmbedder answers when released.
+type slowEmbedder struct {
+	release chan struct{}
+	queries atomic.Int32
+}
+
+func (s *slowEmbedder) Embed(ctx context.Context, req memory.EmbedRequest) (*memory.Embedding, error) {
+	if req.InputType == "query" {
+		s.queries.Add(1)
+	}
+	select {
+	case <-s.release:
+		return &memory.Embedding{Vector: []float32{1, 0}, Provider: "fake", Model: "m", Dimensions: 2}, nil
+	case <-ctx.Done():
+		return nil, ctx.Err()
+	}
+}
+
+// Recall and tool retrieval share one embedding, and a slow provider costs a
+// request its budget once instead of holding it up.
+func TestARequestIsEmbeddedOnceWithinABudget(t *testing.T) {
+	ctx := context.Background()
+	emb := &slowEmbedder{release: make(chan struct{})}
+	e := &Engine{deps: Deps{Embedder: emb}, log: slog.New(slog.DiscardHandler)}
+
+	late := e.embedRequest(ctx, "wie wird das wetter", 1, "a")
+	late.deadline = time.Now().Add(20 * time.Millisecond)
+	started := time.Now()
+	for range 2 { // recall and tool retrieval
+		if late.wait(ctx) != nil {
+			t.Fatal("an embedding that never came")
+		}
+	}
+	if waited := time.Since(started); waited > time.Second {
+		t.Errorf("waited %v past the budget", waited)
+	}
+	close(emb.release)
+	<-late.done
+	if late.wait(ctx) == nil {
+		t.Error("an embedding that arrived later was thrown away")
+	}
+	if emb.queries.Load() != 1 {
+		t.Errorf("%d embedding calls for one request", emb.queries.Load())
+	}
+	if e.embedRequest(ctx, "  ", 1, "a") != nil || (&Engine{}).embedRequest(ctx, "hi", 1, "a").wait(ctx) != nil {
+		t.Error("an embedding without a text or a provider")
 	}
 }

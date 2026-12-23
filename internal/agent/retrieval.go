@@ -26,7 +26,7 @@ import (
 // Without one, or when it is slow or failing, matching words is what is left.
 
 const (
-	retrievalQueryBudget = 800 * time.Millisecond
+	requestVectorBudget  = 5 * time.Second
 	rankedTools          = 12
 	maxToolDocumentChars = 2000
 	warmConcurrency      = 3
@@ -36,6 +36,60 @@ const (
 
 // One embedding space, as its provider declares it: "provider:model:dimensions:digest".
 var vectorKeyPattern = regexp.MustCompile(`^[^:]+:[^:]+:\d+:[0-9a-f]{64}$`)
+
+// requestVector is what a request means, embedded once for everything that
+// looks something up by it. Whoever needs it waits for it at most until the
+// budget is over and then matches words; the call itself goes on, so a provider
+// that is still loading its model has it for the next request.
+type requestVector struct {
+	done     chan struct{}
+	deadline time.Time
+	value    *memory.Embedding
+}
+
+// embedRequest starts embedding a request; nil without an embedding provider.
+func (e *Engine) embedRequest(ctx context.Context, request string, userID int64, agentID string) *requestVector {
+	embedder, text := e.deps.Embedder, strings.TrimSpace(request)
+	if embedder == nil || text == "" {
+		return nil
+	}
+	v := &requestVector{done: make(chan struct{}), deadline: time.Now().Add(requestVectorBudget)}
+	go func() {
+		defer close(v.done)
+		value, err := embedder.Embed(ctx, memory.EmbedRequest{Text: text, InputType: "query", UserID: userID, AgentID: agentID})
+		if err != nil {
+			if ctx.Err() == nil {
+				e.log.Warn("Embedding the request failed", "error", err)
+			}
+			return
+		}
+		if value != nil && len(value.Vector) > 0 {
+			v.value = value
+		}
+	}()
+	return v
+}
+
+// wait is the embedding, or nil when there is none in time.
+func (v *requestVector) wait(ctx context.Context) *memory.Embedding {
+	if v == nil {
+		return nil
+	}
+	select {
+	case <-v.done:
+		return v.value
+	default:
+	}
+	budget := time.NewTimer(time.Until(v.deadline))
+	defer budget.Stop()
+	select {
+	case <-v.done:
+		return v.value
+	case <-budget.C:
+	case <-ctx.Done():
+	}
+	return nil
+}
 
 // toolVectors are the embedded tool documents. They change rarely and cost a
 // call each, so they outlive a restart in tool_vectors.json.
@@ -219,35 +273,30 @@ func (v *toolVectors) warm(embedder memory.Embedder, registry *tools.Registry, a
 
 // retrieveTools returns the tools closest to a request, best first; which of
 // them get activated is the selector's call.
-func (e *Engine) retrieveTools(ctx context.Context, registry *tools.Registry, all []tools.Definition, request string, userID int64, agentID string) []Retrieved {
+func (e *Engine) retrieveTools(registry *tools.Registry, all []tools.Definition, request string, query *memory.Embedding, userID int64, agentID string) []Retrieved {
 	text := strings.TrimSpace(request)
 	if text == "" {
 		return nil
 	}
-	if embedder := e.deps.Embedder; embedder != nil {
+	if query != nil {
 		e.vectors.load()
-		budget, cancel := context.WithTimeout(ctx, retrievalQueryBudget)
-		query, err := embedder.Embed(budget, memory.EmbedRequest{Text: text, InputType: "query", UserID: userID, AgentID: agentID})
-		cancel()
-		if err == nil && query != nil && len(query.Vector) > 0 {
-			e.vectors.warm(embedder, registry, all, query, userID, agentID)
-			var ranked []Retrieved
-			e.vectors.mu.Lock()
-			for i := range all {
-				vector := e.vectors.vectors[vectorKey(query, toolDocument(registry, &all[i]))]
-				if len(vector) == len(query.Vector) {
-					ranked = append(ranked, Retrieved{Name: all[i].Name, Similarity: math.Round(cosine(query.Vector, vector)*1000) / 1000})
-				}
+		e.vectors.warm(e.deps.Embedder, registry, all, query, userID, agentID)
+		var ranked []Retrieved
+		e.vectors.mu.Lock()
+		for i := range all {
+			vector := e.vectors.vectors[vectorKey(query, toolDocument(registry, &all[i]))]
+			if len(vector) == len(query.Vector) {
+				ranked = append(ranked, Retrieved{Name: all[i].Name, Similarity: math.Round(cosine(query.Vector, vector)*1000) / 1000})
 			}
-			e.vectors.mu.Unlock()
-			sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].Similarity > ranked[j].Similarity })
-			// Part of the list is no ranking at all: a tool not embedded yet could not win.
-			if float64(len(ranked)) >= float64(len(all))*minEmbeddedShare {
-				if len(ranked) > rankedTools {
-					ranked = ranked[:rankedTools]
-				}
-				return ranked
+		}
+		e.vectors.mu.Unlock()
+		sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].Similarity > ranked[j].Similarity })
+		// Part of the list is no ranking at all: a tool not embedded yet could not win.
+		if float64(len(ranked)) >= float64(len(all))*minEmbeddedShare {
+			if len(ranked) > rankedTools {
+				ranked = ranked[:rankedTools]
 			}
+			return ranked
 		}
 	}
 	// Sharing a common word with a description says nothing: it takes a word of the tool's own name.

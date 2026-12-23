@@ -484,6 +484,15 @@ func (s *Session) applyRecovery() {
 	})
 }
 
+// unresolvedFailure is what the run last did that failed, until the model was
+// asked about it once.
+func (s *Session) unresolvedFailure() string {
+	if s.EvidenceChecked {
+		return ""
+	}
+	return firstNonEmpty(s.Evidence.LastActionFailed, s.Evidence.LastTestFailed)
+}
+
 func contains(list []string, v string) bool {
 	for _, item := range list {
 		if item == v {
@@ -649,7 +658,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 				continue
 			}
 			// Once, if what the run last did failed: the answer should deal with that.
-			if unresolved := firstNonEmpty(s.Evidence.LastActionFailed, s.Evidence.LastTestFailed); unresolved != "" && !s.EvidenceChecked {
+			if unresolved := s.unresolvedFailure(); unresolved != "" {
 				s.EvidenceChecked = true
 				s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/evidence_check.md", map[string]string{"finding": unresolved})})
 				continue

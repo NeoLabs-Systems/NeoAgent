@@ -28,6 +28,7 @@
     {
       "appId": "home_assistant",
       "name": "home_assistant_list_states",
+      "family": "home_assistant_devices",
       "access": "read",
       "description": "List Home Assistant entity states. Use entity_domain to narrow results such as light, sensor, switch, climate, or automation.",
       "parameters": {
@@ -64,8 +65,75 @@
     },
     {
       "appId": "home_assistant",
-      "name": "home_assistant_call_service",
+      "name": "home_assistant_control",
+      "family": "home_assistant_devices",
       "access": "write",
+      "fullDescription": true,
+      "description": "Control one device by its name or alias, without looking up its entity ID first: Home Assistant finds it itself among the devices exposed to its Assist. Success means the device was reachable and took the command, so nothing needs to be read back and the confirmation can go along in the same turn with reply_on_success. Intents: HassTurnOn and HassTurnOff (switch lights and devices, open and close blinds and other covers, run scenes and scripts; HassTurnOn locks a lock and HassTurnOff unlocks it), HassSetPosition (position), HassStopMoving, HassLightSet (brightness, color, temperature), HassClimateSetTemperature (temperature), HassFanSetSpeed (percentage), HassSetVolume (volume_level), HassMediaPause, HassMediaUnpause, HassMediaNext, HassMediaPrevious, HassVacuumStart, HassVacuumReturnToBase, and any intent this instance defines. For a whole room or several devices, or if nothing matches, look the devices up with home_assistant_list_states and use home_assistant_call_service: many lights are switches, next to sockets and cameras that must not change with them.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "intent": {
+            "type": "string",
+            "description": "Name of the Home Assistant intent, for example HassTurnOn."
+          },
+          "name": {
+            "type": "string",
+            "description": "Device name or alias in Home Assistant."
+          },
+          "area": {
+            "type": "string",
+            "description": "Room of the device, to tell devices with the same name apart."
+          },
+          "floor": {
+            "type": "string",
+            "description": "Floor of the device, for the same purpose."
+          },
+          "domain": {
+            "type": "string",
+            "description": "Kind of device, for example light, cover, switch, climate, fan, or media_player, for the same purpose."
+          },
+          "position": {
+            "type": "number",
+            "description": "Cover or valve position, 0 closed to 100 open."
+          },
+          "brightness": {
+            "type": "number",
+            "description": "Light brightness, 0 to 100 percent."
+          },
+          "color": {
+            "type": "string",
+            "description": "Light color name in English."
+          },
+          "temperature": {
+            "type": "number",
+            "description": "Target temperature for climate; color temperature in kelvin for lights."
+          },
+          "percentage": {
+            "type": "number",
+            "description": "Fan speed, 0 to 100 percent."
+          },
+          "volume_level": {
+            "type": "number",
+            "description": "Volume, 0 to 100 percent."
+          },
+          "slots": {
+            "type": "object",
+            "description": "Further slots an intent needs."
+          }
+        },
+        "required": [
+          "intent",
+          "name"
+        ]
+      }
+    },
+    {
+      "appId": "home_assistant",
+      "name": "home_assistant_call_service",
+      "family": "home_assistant_devices",
+      "access": "write",
+      "readResult": true,
       "description": "Call a Home Assistant service such as light.turn_on or script.turn_on.",
       "parameters": {
         "type": "object",
