@@ -318,6 +318,18 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		}
 		taskConfig["checkInExpiresAt"] = expiry
 	}
+	wakes := ""
+	if c.args["wake_here"] == true {
+		if c.args["check_in_here"] == true || c.args["checks"] != nil || dyn.Truthy(c.args["model"]) {
+			return errResult("wake_here gives the routine no run of its own, so it takes no check_in_here, checks or model."), nil
+		}
+		if c.b.d.Engine != nil {
+			wakes = c.b.d.Engine.WakeOrigin(c.run.RunID)
+		}
+		if wakes == "" {
+			return errResult("wake_here works only in a chat with the user, which this run is not. Omit it and the routine runs on its own."), nil
+		}
+	}
 	now := tasksNow()
 	loc, tzName := userTimeLocation(ctx, c.b.d.DB, c.run.UserID)
 	var scheduledFor string
@@ -328,7 +340,7 @@ func createTask(ctx context.Context, c *call) (any, error) {
 			return errResult(errMsg), nil
 		}
 	}
-	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, input)
+	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, input, wakes)
 	if err != nil {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()

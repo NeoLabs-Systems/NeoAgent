@@ -669,3 +669,33 @@ func TestLeakedProviderToolErrorTriggersRetryInsteadOfAnswering(t *testing.T) {
 		t.Fatalf("requests = %d, want 2", len(r.provider.requests))
 	}
 }
+
+type countingGate struct{ asked []string }
+
+func (g *countingGate) BeforeToolCall(_ context.Context, _ *Session, call Call, _ tools.Meta) (bool, string) {
+	g.asked = append(g.asked, call.Name)
+	return false, ""
+}
+func (*countingGate) WorkspaceBusy(*Session) bool { return false }
+
+// Nobody is asked to approve a call whose arguments were thrown away, and the
+// model reads why they were.
+func TestDiscardedCallIsAnsweredBeforeAnyoneIsAsked(t *testing.T) {
+	r := newRig(t, []turn{call("execute_command", dyn.Map{"_discarded": "no such argument"}), say("I will send it again.")}, nil)
+	gate := &countingGate{}
+	r.session.Env.Gate = gate
+	r.run(t)
+	if len(gate.asked) != 0 || len(r.backend.calls) != 0 || !strings.Contains(lastToolMessage(r.session), "no such argument") {
+		t.Errorf("asked %v, ran %v, the model read %q", gate.asked, r.backend.names(), lastToolMessage(r.session))
+	}
+}
+
+func TestCommandStartedInTheBackgroundSucceeded(t *testing.T) {
+	r := newRig(t, []turn{call("execute_command", dyn.Map{"command": "make", "background": true}), say("It is building.")}, map[string]func(dyn.Map) any{
+		"execute_command": fixedResult(dyn.Map{"id": "p1", "status": "running", "command": "make"}),
+	})
+	r.run(t)
+	if len(r.journal.steps) != 1 || r.journal.steps[0].Status != "completed" {
+		t.Errorf("steps %+v", r.journal.steps)
+	}
+}

@@ -608,8 +608,8 @@ func taskID(v any) int64 {
 	return int64(n)
 }
 
-func (t toolTasks) Create(ctx context.Context, userID int64, agentID string, task dyn.Map) (any, error) {
-	return t.r.CreateTask(ctx, userID, agentID, jsvObject(task))
+func (t toolTasks) Create(ctx context.Context, userID int64, agentID string, task dyn.Map, wakes string) (any, error) {
+	return t.r.CreateWakingTask(ctx, userID, agentID, jsvObject(task), wakes)
 }
 
 func (t toolTasks) List(ctx context.Context, userID int64, agentID string) ([]any, error) {

@@ -228,6 +228,9 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	e.mu.Lock()
 	e.runs[runID] = r
 	e.mu.Unlock()
+	if o.OnStarted != nil {
+		o.OnStarted()
+	}
 
 	session := &ai.Session{RunID: runID, AgentID: agentID, UserMessage: message, UserID: userID, TriggerType: o.TriggerType, TriggerSource: o.TriggerSource,
 		Guards: ai.NewRunGuards(settings, o.guardOptions()), Repetition: r.Repetition, Shaper: &ai.Shaper{Tools: e.deps.Tools.Registry()}, FailedModelIDs: map[string]bool{}}

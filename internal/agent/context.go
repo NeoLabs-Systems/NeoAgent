@@ -151,9 +151,7 @@ func (e *Engine) isLastingAction(step actionStep) bool {
 	if meta.SideEffect == "workspace" && !tools.IsShellCall(meta) {
 		return false
 	}
-	var args map[string]any
-	_ = json.Unmarshal([]byte(step.input), &args)
-	return !canRepeat(meta, args)
+	return !canRepeat(meta, stepArguments(step.input))
 }
 
 // canRepeat: reads and run-local control or navigation repeat without
@@ -199,17 +197,9 @@ func actionReceipt(step actionStep) string {
 	return dyn.Stringify(out)
 }
 
-func clampArguments(text string) string {
-	var args any
-	if json.Unmarshal([]byte(text), &args) != nil {
-		return "{}"
-	}
-	obj, ok := args.(map[string]any)
-	if !ok {
-		return "{}"
-	}
+func clampArguments(input string) string {
 	out := map[string]any{}
-	for k, v := range obj {
+	for k, v := range stepArguments(input) {
 		if s, ok := v.(string); ok {
 			out[k] = ai.ClampRunContext(s, maxActionArgumentChars)
 		} else {
@@ -660,7 +650,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 		for _, a := range o.MediaAttachments {
 			media = append(media, a.Path)
 		}
-		trust = NewTrust(audience, r.Public == nil && o.ApprovedSpeaker, r.TriggerSource, trustMessages, origin, media)
+		trust = NewTrust(audience, r.Public == nil && o.ApprovedSpeaker, o.openedBy(), trustMessages, origin, media)
 	}
 	r.mu.Lock()
 	r.trust = trust

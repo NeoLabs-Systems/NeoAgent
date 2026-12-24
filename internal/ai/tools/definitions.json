@@ -4145,7 +4145,8 @@
     "safe": true
    },
    "whenToUse": [
-    "work that must happen later or repeat"
+    "work that must happen later or repeat",
+    "being woken here by something new on a page, in a feed or in an app (wake_here)"
    ],
    "whenNotToUse": [
     "work you can do right now"
@@ -4164,7 +4165,7 @@
      },
      "trigger_type": {
       "type": "string",
-      "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, web_watch, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
+      "description": "One of: schedule, manual, web_watch (a page, feed or JSON address changed), webhook, or an app event; a wrong name is answered with the list. App events: gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
      },
      "trigger_config": {
       "type": "object",
@@ -4188,6 +4189,10 @@
        "type": "object"
       },
       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok."
+     },
+     "wake_here": {
+      "type": "boolean",
+      "description": "Wake you here instead of running on its own: when the trigger fires, the event reaches the run at work in this conversation, or starts your next turn in it. Takes no checks, model or check_in_here."
      },
      "check_in_here": {
       "type": "boolean",

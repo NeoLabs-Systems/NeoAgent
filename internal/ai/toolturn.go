@@ -161,11 +161,15 @@ func (s *Session) reviewCall(ctx context.Context, planned *plannedCall, stepInde
 		s.Env.Journal.Publish("permission_decision", map[string]any{"tool": call.Name, "decision": "deny", "by": "run_limits"})
 		return reviewResult{message: refusal, result: dyn.Map{"error": refusal, "blocked": true}}
 	}
-	// A call without an argument its tool requires is a mistake in that call
-	// alone: it is answered here, before anything runs, so it never counts
-	// against the tool. A discarded call carries its own reason to the tool.
+	// A call whose arguments the runtime discarded, or that leaves out one its
+	// tool requires, is a mistake in that call alone: it is answered here, before
+	// anyone is asked and anything runs, so it never counts against the tool.
+	if why, ok := call.Arguments["_discarded"].(string); ok {
+		s.Env.Journal.Publish("tool_suppressed", map[string]any{"tool": map[string]any{"name": call.Name, "call_fingerprint": planned.fingerprint}, "reason": "discarded_arguments"})
+		return reviewResult{message: why, result: dyn.Map{"error": why}}
+	}
 	var missing []string
-	if _, discarded := call.Arguments["_discarded"].(string); !discarded && planned.definition != nil {
+	if planned.definition != nil {
 		missing = tools.MissingRequiredArgs(call.Arguments, planned.definition.Parameters)
 	}
 	if len(missing) > 0 {

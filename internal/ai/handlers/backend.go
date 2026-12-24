@@ -276,11 +276,6 @@ func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name str
 			return dyn.Map{"error": refusal}, nil
 		}
 	}
-	// The runtime replaced runaway streamed arguments with this marker.
-	if discarded, ok := args["_discarded"].(string); ok {
-		return dyn.Map{"success": false, "error": discarded}, nil
-	}
-
 	target, deviceInfo, explicit, cleanArgs, err := b.resolveTarget(ctx, run, name, args)
 	if err != nil {
 		if fallback, ok := tryServerReadFallback(ctx, b, run.UserID, name, cleanArgs); ok {

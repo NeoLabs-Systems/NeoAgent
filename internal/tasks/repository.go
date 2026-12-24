@@ -29,16 +29,20 @@ type taskRow struct {
 	LastRun                sql.NullString
 	LastTriggeredAt        sql.NullString
 	LastTriggerFingerprint sql.NullString
-	LatestRunID            sql.NullString
-	LatestRunStatus        sql.NullString
-	LatestRunError         sql.NullString
-	LatestRunStartedAt     sql.NullString
+	// Wakes is the engine's record of the work the task wakes when it fires;
+	// a task without one runs on its own.
+	Wakes              sql.NullString
+	LatestRunID        sql.NullString
+	LatestRunStatus    sql.NullString
+	LatestRunError     sql.NullString
+	LatestRunStartedAt sql.NullString
 }
 
 const taskColumns = `scheduled_tasks.id, scheduled_tasks.user_id, scheduled_tasks.agent_id, scheduled_tasks.name,
   scheduled_tasks.trigger_type, scheduled_tasks.trigger_config, scheduled_tasks.cron_expression, scheduled_tasks.run_at,
   scheduled_tasks.one_time, scheduled_tasks.task_type, scheduled_tasks.task_config, scheduled_tasks.enabled,
-  scheduled_tasks.last_run, scheduled_tasks.last_triggered_at, scheduled_tasks.last_trigger_fingerprint`
+  scheduled_tasks.last_run, scheduled_tasks.last_triggered_at, scheduled_tasks.last_trigger_fingerprint,
+  scheduled_tasks.wakes_json`
 
 type scanner interface{ Scan(dest ...any) error }
 
@@ -46,7 +50,7 @@ func scanTask(row scanner, withLatestRun bool) (taskRow, error) {
 	var t taskRow
 	var enabled sql.NullInt64
 	dest := []any{&t.ID, &t.UserID, &t.AgentID, &t.Name, &t.TriggerType, &t.TriggerConfig, &t.CronExpression, &t.RunAt,
-		&t.OneTime, &t.TaskType, &t.TaskConfig, &enabled, &t.LastRun, &t.LastTriggeredAt, &t.LastTriggerFingerprint}
+		&t.OneTime, &t.TaskType, &t.TaskConfig, &enabled, &t.LastRun, &t.LastTriggeredAt, &t.LastTriggerFingerprint, &t.Wakes}
 	if withLatestRun {
 		dest = append(dest, &t.LatestRunID, &t.LatestRunStatus, &t.LatestRunError, &t.LatestRunStartedAt)
 	}
@@ -64,6 +68,8 @@ type normalizedTask struct {
 	TaskType      string
 	TaskConfig    *jsv.Object
 	Enabled       bool
+	// Wakes is set once, when the task is created.
+	Wakes string
 	// The schedule trigger also keeps its time in the table's legacy columns.
 	LegacyCron    any
 	LegacyRunAt   any
@@ -83,16 +89,18 @@ type repository struct{ db *dbx.DB }
 func (r repository) create(ctx context.Context, userID int64, t normalizedTask) (int64, error) {
 	res, err := r.db.W.ExecContext(ctx, `INSERT INTO scheduled_tasks (
         user_id, agent_id, name, trigger_type, trigger_config, cron_expression, run_at, one_time,
-        execution_mode, task_type, task_config, enabled
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        execution_mode, task_type, task_config, enabled, wakes_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
 		userID, t.AgentID, t.Name, t.TriggerType, jsv.Stringify(t.TriggerConfig), t.LegacyCron, t.LegacyRunAt, boolInt(t.LegacyOneTime),
-		"prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled))
+		"prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled), orNil(t.Wakes))
 	if err != nil {
 		return 0, err
 	}
 	return res.LastInsertId()
 }
 
+// update stores a changed task. One given to another agent no longer wakes the
+// work of the agent that set it up.
 func (r repository) update(ctx context.Context, taskID, userID int64, t normalizedTask) error {
 	config := jsv.Stringify(t.TriggerConfig)
 	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks
@@ -100,10 +108,11 @@ func (r repository) update(ctx context.Context, taskID, userID int64, t normaliz
              WHEN trigger_type = ? AND trigger_config = ? THEN last_trigger_fingerprint
              ELSE NULL
            END,
+           wakes_json = CASE WHEN agent_id = ? THEN wakes_json END,
            agent_id = ?, name = ?, trigger_type = ?, trigger_config = ?, cron_expression = ?, run_at = ?,
            one_time = ?, execution_mode = ?, task_type = ?, task_config = ?, enabled = ?
        WHERE id = ? AND user_id = ?`,
-		t.TriggerType, config, t.AgentID, t.Name, t.TriggerType, config, t.LegacyCron, t.LegacyRunAt,
+		t.TriggerType, config, t.AgentID, t.AgentID, t.Name, t.TriggerType, config, t.LegacyCron, t.LegacyRunAt,
 		boolInt(t.LegacyOneTime), "prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled), taskID, userID)
 	return err
 }

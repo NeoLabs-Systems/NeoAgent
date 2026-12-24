@@ -53,17 +53,7 @@ type jobReport struct {
 }
 
 func (rep jobReport) render(instruction string) string {
-	return prompts.Render("runtime/background_job.md", map[string]string{"command": rep.Command, "outcome": rep.Outcome, "output": rep.Output, "instruction": instruction})
-}
-
-// answersAgain: a run on these surfaces can be followed by another that
-// reaches the same person.
-func answersAgain(o Options) bool {
-	source := o.TriggerSource
-	if source == "" {
-		source = "web"
-	}
-	return resumableSources[source] && o.TriggerType != "agent_delegation" && o.Audience != "public" && o.Public == nil
+	return prompts.Render("runtime/background_job.md", map[string]string{"command": ai.FenceUntrusted("external_command", rep.Command), "outcome": rep.Outcome, "output": rep.Output, "instruction": instruction})
 }
 
 // RecordBackgroundJob starts watching a process a run started in the
@@ -73,15 +63,13 @@ func (e *Engine) RecordBackgroundJob(ctx context.Context, runID, deviceTarget, p
 	if !ok || e.deps.Computers == nil || processID == "" {
 		return
 	}
-	owner := r
-	if r.SubagentDepth > 0 {
-		if parent, ok := e.RunInfo(r.Options.ParentRunID); ok {
-			owner = parent
-		}
+	owner, answersOn := e.reportsTo(runID)
+	if owner == nil {
+		return
 	}
 	route := "{}"
-	if answersAgain(owner.Options) {
-		if raw, err := json.Marshal(routeOf(owner.Options)); err == nil {
+	if answersOn != nil {
+		if raw, err := json.Marshal(answersOn); err == nil {
 			route = string(raw)
 		}
 	}
@@ -271,7 +259,7 @@ func (e *Engine) jobOutput(ctx context.Context, j *backgroundJob) string {
 	if skipped, _ := dyn.Float(read["skippedBytes"]); skipped > 0 || len(text) > jobOutputTail {
 		label = "The end of its output since you last read it:"
 	}
-	return label + "\n" + ai.FenceUntrusted("background_command_output", tail(text, jobOutputTail))
+	return label + "\n" + ai.FenceUntrusted("external_command_output", tail(text, jobOutputTail))
 }
 
 func describeJobEnd(j *backgroundJob, signal string, ran time.Duration) string {
@@ -298,16 +286,8 @@ func tail(text string, n int) string {
 // deliverJobReport tells the run that started the job, or the run a restart
 // resumed it as, while it is going; otherwise a new run on its route.
 func (e *Engine) deliverJobReport(ctx context.Context, j *backgroundJob, rep jobReport) {
-	runID := j.RunID
-	if _, ok := e.RunInfo(runID); !ok {
-		var next sql.NullString
-		_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT json_extract(metadata_json, '$.resumedAs') FROM agent_runs WHERE id = ?`, runID).Scan(&next)
-		if next.String != "" {
-			runID = next.String
-		}
-	}
-	if r, ok := e.RunInfo(runID); ok && !r.Aborted() &&
-		e.enqueueNote(runID, rep.render(jobLiveInstruction), "background_job", map[string]any{"backgroundJobId": j.ID, "backgroundJobReport": rep}) {
+	if r := e.liveRun(ctx, j.RunID); r != nil &&
+		e.enqueueNote(r.ID, rep.render(jobLiveInstruction), "background_job", "background_job", map[string]any{"backgroundJobId": j.ID, "backgroundJobReport": rep}) {
 		e.execDB(ctx, `UPDATE background_jobs SET reported_at = datetime('now') WHERE id = ?`, j.ID)
 		return
 	}

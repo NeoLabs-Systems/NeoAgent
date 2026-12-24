@@ -710,6 +710,15 @@ func taskResult(result agent.Result) *jsv.Object {
 
 // ── Scheduled tasks ─────────────────────────────────────────────────────────
 
+func (l *engineLink) WakeForTask(ctx context.Context, req tasks.WakeRequest) error {
+	e := l.get()
+	if e == nil {
+		return errEngineNotReady
+	}
+	return e.Wake(ctx, agent.Wake{UserID: req.UserID, Origin: req.Wakes, TaskID: req.TaskID, Name: req.Name, Prompt: req.Prompt,
+		Trigger: req.TriggerType, Summary: req.Trigger, Event: req.Event, At: req.FiredAt})
+}
+
 func (l *engineLink) RunTask(ctx context.Context, req tasks.RunRequest) (tasks.RunResult, error) {
 	e := l.get()
 	if e == nil {
@@ -1041,6 +1050,14 @@ func (h handlerEngine) CancelSubagent(ctx context.Context, runID, handle string)
 		return nil, err
 	}
 	return e.CancelSubagent(handle, runID), nil
+}
+
+func (h handlerEngine) WakeOrigin(runID string) string {
+	e := h.link.get()
+	if e == nil {
+		return ""
+	}
+	return e.WakeOrigin(runID)
 }
 
 func (h handlerEngine) CreatedAgentInRun(runID string) bool {

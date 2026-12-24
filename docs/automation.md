@@ -18,6 +18,7 @@ description: Run the agent unattended on schedules, account events, phone signal
 
 - **From chat.** Ask the agent for a reminder or a recurring check; it creates the routine with its `create_task` tool.
 - **Starter ideas.** **Get inspired** fills in ready-made routines such as Morning briefing, Hourly inbox check and Weekly review, and web watches (page change, price drop, new feed posts, status page) that need only an address.
+- **Wake me here.** Ask the agent to stay on something ("answer new posts in this forum") and it can create a routine that wakes it in this chat. A new event reaches the run still at work, or starts one here that knows the conversation. **Run Now** gives such a routine an ordinary run.
 - **Run Now.** Any routine can be started by hand from its card.
 
 ## ⚙️ How triggers fire

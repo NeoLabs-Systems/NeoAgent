@@ -296,7 +296,7 @@ func (e *Engine) reportSubagent(r *subagentRecord) {
 	r.reported = true
 	report, _ := json.Marshal(map[string]any{"handle": r.handle, "status": r.status, "result": r.result, "error": nullString(r.errText)})
 	r.mu.Unlock()
-	note := prompts.Render("runtime/subagent_result.md", map[string]string{"report": ai.FenceUntrusted("subagent_report", string(report))})
+	note := prompts.Render("runtime/subagent_result.md", map[string]string{"report": ai.FenceUntrusted("external_subagent_report", string(report))})
 	if !e.EnqueueSystemSteering(r.parentRunID, note, "subagent_result") {
 		e.log.Info("Sub-agent finished after its parent stopped reading", "run_id", r.parentRunID, "handle", r.handle)
 	}

@@ -12,10 +12,11 @@ import (
 
 type stubTasks struct {
 	created []dyn.Map
+	wakes   string
 }
 
-func (s *stubTasks) Create(_ context.Context, _ int64, _ string, input dyn.Map) (any, error) {
-	s.created = append(s.created, input)
+func (s *stubTasks) Create(_ context.Context, _ int64, _ string, input dyn.Map, wakes string) (any, error) {
+	s.created, s.wakes = append(s.created, input), wakes
 	return dyn.Map{"id": 1, "name": input["name"]}, nil
 }
 func (s *stubTasks) List(context.Context, int64, string) ([]any, error)       { return nil, nil }
@@ -86,5 +87,44 @@ func TestCreateTaskRejectsPastRunAtAndReturnsResolvedClock(t *testing.T) {
 	}
 	if msg := dyn.Str(asMap(res)["error"]); !strings.Contains(msg, "Omit check_in_here") {
 		t.Fatalf("expected clear remedy in check_in_here error, got: %q", msg)
+	}
+}
+
+// wakeEngine is an engine that knows only what a run's work is.
+type wakeEngine struct {
+	Engine
+	origin string
+}
+
+func (e wakeEngine) WakeOrigin(string) string { return e.origin }
+
+func TestCreateTaskWakeHere(t *testing.T) {
+	reg, err := tools.NewRegistry(noEnv{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	create := func(origin string, extra dyn.Map) (*stubTasks, dyn.Map) {
+		t.Helper()
+		st := &stubTasks{}
+		args := dyn.Map{"name": "Forum", "trigger_type": "web_watch", "trigger_config": dyn.Map{"url": "https://forum.example"},
+			"prompt": "Answer new posts", "wake_here": true}
+		for k, v := range extra {
+			args[k] = v
+		}
+		res, err := New(Deps{Tools: reg, Tasks: st, Engine: wakeEngine{origin: origin}}).
+			ExecuteFor(context.Background(), &Run{UserID: 1, AgentID: "main", RunID: "r"}, "create_task", args, "s1")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st, asMap(res)
+	}
+	if st, res := create("origin", nil); len(st.created) != 1 || st.wakes != "origin" {
+		t.Fatalf("created %v waking %q: %v", st.created, st.wakes, res)
+	}
+	if st, res := create("", nil); len(st.created) != 0 || !strings.Contains(dyn.Str(res["error"]), "Omit it") {
+		t.Fatalf("a run without a chat may set wake_here: %v", res)
+	}
+	if st, res := create("origin", dyn.Map{"model": "gpt"}); len(st.created) != 0 || !strings.Contains(dyn.Str(res["error"]), "no run of its own") {
+		t.Fatalf("a waking routine takes a model: %v", res)
 	}
 }

@@ -3,6 +3,7 @@ package agent
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"strings"
 	"sync"
 
@@ -49,6 +50,11 @@ var ownerTriggerSources = map[string]bool{
 var phoneLike = regexp.MustCompile(`\+?\d[\d\s().-]{4,}\d`)
 var fenceOpen = regexp.MustCompile(`<(external_[a-z_]+)>`)
 
+// ownSpeech are the fences around what someone sent by chat or voice. In a run
+// the owner started that is the owner; every other fence holds someone else's
+// text, such as an event that woke an earlier run of the conversation.
+var ownSpeech = []string{"external_message", "external_spoken_request"}
+
 func digitsOf(text string) string {
 	var b strings.Builder
 	for _, r := range text {
@@ -59,8 +65,9 @@ func digitsOf(text string) string {
 	return b.String()
 }
 
-// StripFencedSpans removes the fenced untrusted spans from a text.
-func StripFencedSpans(text string) string {
+// StripFencedSpans removes the fenced untrusted spans from a text, except those
+// in the fences to keep.
+func StripFencedSpans(text string, keep ...string) string {
 	var out strings.Builder
 	for {
 		loc := fenceOpen.FindStringSubmatchIndex(text)
@@ -76,8 +83,13 @@ func StripFencedSpans(text string) string {
 			text = text[loc[1]:]
 			continue
 		}
-		out.WriteString(text[:loc[0]])
-		text = text[loc[1]+end+len(closing):]
+		rest := loc[1] + end + len(closing)
+		if slices.Contains(keep, tag) {
+			out.WriteString(text[:rest])
+		} else {
+			out.WriteString(text[:loc[0]])
+		}
+		text = text[rest:]
 	}
 }
 
@@ -119,25 +131,20 @@ func NewTrust(audience string, approvedSpeaker bool, triggerSource string, messa
 	if audience != "owner" {
 		t.taintSources = append(t.taintSources, audience+" conversation")
 	}
-	if !ownerTriggerSources[triggerSource] {
-		source := triggerSource
-		if source == "" {
-			source = "unknown"
-		}
-		t.taintSources = append(t.taintSources, source+" trigger")
-	}
+	t.RecordTrigger(triggerSource)
 	startsTainted := len(t.taintSources) > 0
 	t.readOutside = startsTainted
+	var own []string
+	if !startsTainted {
+		own = ownSpeech
+	}
 	for _, m := range messages {
 		if m.Role != "system" && m.Role != "user" {
 			continue
 		}
-		text := messageText(m)
+		text := StripFencedSpans(messageText(m), own...)
 		if !startsTainted && m.Role == "user" {
 			t.ownerStatements = append(t.ownerStatements, text)
-		}
-		if startsTainted {
-			text = StripFencedSpans(text)
 		}
 		t.addTrustedTextLocked(text)
 	}
@@ -187,6 +194,24 @@ func (t *Trust) OwnerStatements() []string {
 	return append([]string(nil), t.ownerStatements...)
 }
 
+// RecordTrigger taints the run with what a trigger brought in, unless the
+// trigger is the owner's own.
+func (t *Trust) RecordTrigger(source string) {
+	if t == nil || ownerTriggerSources[source] {
+		return
+	}
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.readOutside = true
+	t.taintLocked(orText(source, "unknown") + " trigger")
+}
+
+func (t *Trust) taintLocked(source string) {
+	if !slices.Contains(t.taintSources, source) {
+		t.taintSources = append(t.taintSources, source)
+	}
+}
+
 // RecordToolOutput taints the run with a tool's result unless the harness wrote
 // that result itself.
 func (t *Trust) RecordToolOutput(registry *tools.Registry, toolName string, definition *tools.Definition) {
@@ -200,12 +225,7 @@ func (t *Trust) RecordToolOutput(registry *tools.Registry, toolName string, defi
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	t.readOutside = t.readOutside || meta.Group != "integration"
-	for _, s := range t.taintSources {
-		if s == toolName {
-			return
-		}
-	}
-	t.taintSources = append(t.taintSources, toolName)
+	t.taintLocked(toolName)
 }
 
 // Tainted says whether content the owner did not write reached the run.

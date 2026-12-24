@@ -77,7 +77,7 @@ Server code tracks who each run acts for and what it has read, so a persuaded mo
 
 ### What it has read
 
-A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, an event-triggered task's payload, a task another agent sent over A2A, or a group-room turn that reads another agent's reply), and then asks you before it:
+A run becomes **tainted** once it reads outside content (any tool result except the agent's own bookkeeping, an event-triggered task's payload, a task another agent sent over A2A, news of a background command or of work another agent did, or a group-room turn that reads another agent's reply), and then asks you before it:
 
 | Call | Why |
 | --- | --- |
@@ -87,6 +87,7 @@ A run becomes **tainted** once it reads outside content (any tool result except 
 | Creates or edits a task, core memory or skill, or adds an MCP server | The injection would outlive the run |
 
 - **Replies stay quiet.** Answers to the originating chat, and notifications to a task's configured target, do not ask.
+- **Events stay events.** The text of an event, a command or another agent stays in the conversation, but later runs never count it as something you named.
 - **Marked memories.** Memories saved by a tainted run are tagged external-source and cannot silently replace established facts.
 - **Shared trust.** Subagents and delegated agents share their parent's trust record.
 - **Allow all** skips taint checks but never the who-is-asking checks.

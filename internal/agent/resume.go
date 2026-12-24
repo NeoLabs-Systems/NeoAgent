@@ -38,6 +38,7 @@ type resumeRoute struct {
 	Title              string       `json:"title,omitempty"`
 	TriggerType        string       `json:"triggerType,omitempty"`
 	TriggerSource      string       `json:"triggerSource,omitempty"`
+	WokenBy            string       `json:"wokenBy,omitempty"`
 	AgentID            string       `json:"agentId,omitempty"`
 	ConversationID     string       `json:"conversationId,omitempty"`
 	Source             string       `json:"source,omitempty"`
@@ -65,7 +66,7 @@ type resumeEnvelope struct {
 }
 
 func routeOf(o Options) *resumeRoute {
-	route := &resumeRoute{Title: o.Title, TriggerType: o.TriggerType, TriggerSource: o.TriggerSource, AgentID: o.AgentID, ConversationID: o.ConversationID,
+	route := &resumeRoute{Title: o.Title, TriggerType: o.TriggerType, TriggerSource: o.TriggerSource, WokenBy: o.WokenBy, AgentID: o.AgentID, ConversationID: o.ConversationID,
 		Source: o.Source, ChatID: o.ChatID, DeviceTarget: o.DeviceTarget, OriginDeviceID: o.OriginDeviceID, WorkspaceRoot: o.WorkspaceRoot, Audience: o.Audience, ApprovedSpeaker: o.ApprovedSpeaker,
 		MemoryAudience: o.MemoryAudience, SkipGlobalRecall: o.SkipGlobalRecall, MediaAttachments: o.MediaAttachments, Model: o.Model,
 		LatencyProfile: o.LatencyProfile, LatencyPriority: o.LatencyPriority, ReasoningEffort: o.ReasoningEffort, ModelCallTimeoutMs: o.ModelCallTimeout.Milliseconds()}
@@ -83,7 +84,7 @@ func routeOf(o Options) *resumeRoute {
 }
 
 func (route *resumeRoute) options() Options {
-	o := Options{Title: route.Title, TriggerType: route.TriggerType, TriggerSource: route.TriggerSource, AgentID: route.AgentID, ConversationID: route.ConversationID,
+	o := Options{Title: route.Title, TriggerType: route.TriggerType, TriggerSource: route.TriggerSource, WokenBy: route.WokenBy, AgentID: route.AgentID, ConversationID: route.ConversationID,
 		Source: route.Source, ChatID: route.ChatID, DeviceTarget: route.DeviceTarget, OriginDeviceID: route.OriginDeviceID, WorkspaceRoot: route.WorkspaceRoot, Audience: route.Audience,
 		ApprovedSpeaker: route.ApprovedSpeaker, MemoryAudience: route.MemoryAudience, SkipGlobalRecall: route.SkipGlobalRecall,
 		MediaAttachments: route.MediaAttachments, Model: route.Model, LatencyProfile: route.LatencyProfile, LatencyPriority: route.LatencyPriority,
@@ -436,10 +437,7 @@ func (v *resumeReviewer) load() {
 		if runledger.ParseObject(result.String)["blocked"] == true {
 			continue
 		}
-		var args map[string]any
-		if json.Unmarshal([]byte(input.String), &args) != nil {
-			args = map[string]any{}
-		}
+		args := stepArguments(input.String)
 		if canRepeat(registry.Meta(name, nil), args) {
 			continue
 		}

@@ -66,6 +66,20 @@ func (j *runJournal) Publish(eventType string, payload map[string]any) {
 	j.publish(strings.Replace(eventType, "_", ".", 1), payload, "", "")
 }
 
+// stepDevice is where a stored step names the device it ran on, beside the
+// call's arguments: the app shows it, and it is not the model's.
+const stepDevice = "_device"
+
+// stepArguments are the arguments of a stored step as the model sent them.
+func stepArguments(input string) map[string]any {
+	var args map[string]any
+	if json.Unmarshal([]byte(input), &args) != nil || args == nil {
+		return map[string]any{}
+	}
+	delete(args, stepDevice)
+	return args
+}
+
 func (j *runJournal) StepStart(s *ai.Session, step ai.StepStart) string {
 	id := uuid.NewString()
 	storedInput := step.Input
@@ -74,7 +88,7 @@ func (j *runJournal) StepStart(s *ai.Session, step ai.StepStart) string {
 		for k, v := range step.Input {
 			cloned[k] = v
 		}
-		cloned["_device"] = step.Device
+		cloned[stepDevice] = step.Device
 		storedInput = cloned
 	}
 	input, _ := json.Marshal(storedInput)

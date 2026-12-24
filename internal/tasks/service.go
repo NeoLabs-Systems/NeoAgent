@@ -310,6 +310,13 @@ type previousTarget struct {
 
 // CreateTask stores a task from a request body and schedules it.
 func (r *Runtime) CreateTask(ctx context.Context, userID int64, agentID string, input *jsv.Object) (*jsv.Object, error) {
+	return r.CreateWakingTask(ctx, userID, agentID, input, "")
+}
+
+// CreateWakingTask is CreateTask for a task that, when it fires, wakes the
+// work wakes names (see Waker) instead of running on its own. wakes is the
+// engine's to write, so it is no part of the request body.
+func (r *Runtime) CreateWakingTask(ctx context.Context, userID int64, agentID string, input *jsv.Object, wakes string) (*jsv.Object, error) {
 	agent, err := r.resolveAgent(ctx, userID, agentID)
 	if err != nil {
 		return nil, err
@@ -322,6 +329,7 @@ func (r *Runtime) CreateTask(ctx context.Context, userID int64, agentID string, 
 	if err != nil {
 		return nil, err
 	}
+	normalized.Wakes = wakes
 	taskID, err := r.repo.create(ctx, userID, normalized)
 	if err != nil {
 		return nil, err
@@ -675,7 +683,7 @@ func (r *Runtime) serialize(ctx context.Context, row taskRow, userID int64) (*js
 	if lastRun == nil {
 		lastRun = orNil(row.LastRun.String)
 	}
-	return jsv.NewObject().
+	out := jsv.NewObject().
 		Set("id", float64(row.ID)).Set("name", row.Name).Set("triggerType", triggerType).Set("triggerConfig", triggerConfig).
 		Set("triggerSummary", r.summarizeTrigger(triggerType, triggerConfig)).Set("nextRun", nextRun).
 		Set("averageRunSeconds", average).Set("enabled", row.Enabled).Set("lastRun", lastRun).
@@ -684,7 +692,11 @@ func (r *Runtime) serialize(ctx context.Context, row taskRow, userID int64) (*js
 		Set("taskType", orString(row.TaskType.String, "agent_prompt")).Set("taskConfig", taskConfig).
 		Set("loopPaused", isTaskLoopPaused(taskConfig)).Set("prompt", textOrEmpty(taskConfig.Val("prompt"))).
 		Set("model", orNil(taskConfig.Val("model"))).Set("agentId", agentID).
-		Set("connectionLabel", orNil(triggerConfig.Val("accountEmail"))), nil
+		Set("connectionLabel", orNil(triggerConfig.Val("accountEmail")))
+	if row.Wakes.String != "" {
+		out.Set("wakesConversation", true)
+	}
+	return out, nil
 }
 
 func (r *Runtime) summarizeTrigger(triggerType string, config *jsv.Object) string {

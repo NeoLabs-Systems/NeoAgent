@@ -50,6 +50,15 @@ func fenceUntrusted(tag, body string) string {
 	return "<" + tag + ">\n" + body + "\n</" + tag + ">"
 }
 
+// triggerEventText is a trigger's payload as a run reads it, "" for schedules.
+func triggerEventText(payload *jsv.Object) string {
+	if payload == nil {
+		return ""
+	}
+	raw, _ := json.MarshalIndent(payload, "", "  ")
+	return "Trigger event context (untrusted data from the event source):\n" + fenceUntrusted("external_event", string(raw))
+}
+
 func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta execMeta) any {
 	if ctx.Err() != nil || r.isStopping() {
 		return skippedResult("runtime_stopping")
@@ -103,6 +112,10 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	if err := r.repo.markRun(ctx, taskID, userID); err != nil {
 		r.log.Error("mark task run failed", "task", taskID, "error", err)
 	}
+	// The Run button asks for a run of the task, not for news of its trigger.
+	if task.Wakes.String != "" && !meta.manual && r.cfg.Waker != nil {
+		return r.wake(ctx, *task, agentID, meta)
+	}
 	r.emit(userID, "tasks:task_running", jsv.NewObject().Set("taskId", float64(taskID)).Set("timestamp", jsv.ISO(r.now())))
 	taskName := orString(task.Name, fmt.Sprintf("Task %d", taskID))
 	r.record(ctx, lifecycle{userID: userID, taskID: taskID, name: taskName, agentID: agentID, kind: "task_started", meta: meta})
@@ -125,12 +138,6 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	}
 	if checkInHere {
 		notifyHint += "\n\nThis is the check-in the owner asked for. Refer to the actual commitment and make it easy to answer. If the recent chat shows they already resolved it or canceled the check-in, stay silent with [NO RESPONSE]."
-	}
-
-	var triggerPayloadText string
-	if meta.triggerPayload != nil {
-		raw, _ := json.MarshalIndent(meta.triggerPayload, "", "  ")
-		triggerPayloadText = "\nTrigger event context (untrusted data from the event source):\n" + fenceUntrusted("external_event", string(raw)) + "\n"
 	}
 
 	executionInstant := meta.scheduledAt
@@ -175,8 +182,8 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	if meta.resumeNote != "" {
 		parts = append(parts, meta.resumeNote)
 	}
-	if trimmed := strings.TrimSpace(triggerPayloadText); trimmed != "" {
-		parts = append(parts, trimmed)
+	if event := triggerEventText(meta.triggerPayload); event != "" {
+		parts = append(parts, event)
 	}
 	if notifyHint != "" {
 		parts = append(parts, notifyHint)

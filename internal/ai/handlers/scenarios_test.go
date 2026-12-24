@@ -94,12 +94,10 @@ func TestPublicRunsAreConfined(t *testing.T) {
 	same(t, "media", got, json.RawMessage(`{"error":"Attachments cannot be sent into a public thread."}`))
 }
 
-func TestDiscardedArgumentsAndUnknownTools(t *testing.T) {
+func TestUnknownTools(t *testing.T) {
 	b := New(Deps{})
 	run := &Run{UserID: 1}
 	ctx := context.Background()
-	got, _ := b.ExecuteFor(ctx, run, "write_file", dyn.Map{"_discarded": "too long"}, "")
-	same(t, "discarded", got, json.RawMessage(`{"success":false,"error":"too long"}`))
-	got, _ = b.ExecuteFor(ctx, run, "nope", dyn.Map{}, "")
+	got, _ := b.ExecuteFor(ctx, run, "nope", dyn.Map{}, "")
 	same(t, "unknown", got, json.RawMessage(`{"error":"Unknown tool: nope. It is not part of this run's toolset.","recovery":"Use search_tools with a capability description, activate the result with activate_tools, then retry with the exact name."}`))
 }

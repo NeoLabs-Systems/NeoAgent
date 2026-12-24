@@ -144,7 +144,8 @@ func (s *Shaper) inferToolFailureMessage(toolName string, result any) string {
 		if msg := commandFailureMessage(result); msg != "" {
 			return msg
 		}
-		if _, hasExit := dyn.Float(m["exitCode"]); !hasExit {
+		// One started in the background has no exit code until it ends.
+		if _, hasExit := dyn.Float(m["exitCode"]); !hasExit && m["status"] != "running" {
 			return "Command did not report an exit code."
 		}
 		return ""

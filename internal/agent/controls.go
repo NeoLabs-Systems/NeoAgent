@@ -472,6 +472,9 @@ func (e *Engine) applySteering(r *Run, s *ai.Session) {
 			"pendingCount": pending, "latestContent": queued[len(queued)-1].content})
 	}
 	for _, item := range system {
+		if item.trigger != "" {
+			trust.RecordTrigger(item.trigger)
+		}
 		s.Messages = append(s.Messages, llm.Message{Role: "system", Content: item.content})
 	}
 	if len(queued) > 0 || len(system) > 0 {

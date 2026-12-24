@@ -20,7 +20,7 @@ description: The five stages of a durable agent run, from context resolution to 
 | Subagent, delegation | `spawnSubagent()`, `delegateToAgent()` | `agent`, `agent_delegation` |
 
 - **One path.** All callers reach `DurableRunRuntime.run()` in `services/ai/runtime/run_orchestrator.js`.
-- **Steering first.** A Socket.IO chat message sent while a run is active joins that run instead of starting a new one.
+- **Steering first.** A Socket.IO chat message sent while a run is active joins that run instead of starting a new one. An event the agent asked to be [woken by](automation-architecture.md#execution-and-delivery) does the same.
 - **`neoagent exec` on an isolated computer.** The guest workspace is set aside, the directory is copied in (without `node_modules`, `__pycache__` and `.neobench`), changes and deletions are copied back (`.git` is never written back), and the workspace is restored. A file changed on both sides stays as it is on the server, and the run's files are kept on the computer.
 
 ## 1. Accept

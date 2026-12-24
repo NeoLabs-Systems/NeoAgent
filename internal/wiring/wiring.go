@@ -323,6 +323,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Agents:       agentScopeAdapter{r: agents},
 		Emitter:      emitter,
 		Engine:       link,
+		Waker:        link,
 		Timeline:     tlSvc,
 		Messaging:    taskMessaging,
 		Integrations: taskIntegrationsAdapter{mgr: intMgr},

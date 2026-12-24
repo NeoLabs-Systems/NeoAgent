@@ -115,6 +115,7 @@ func TestFinishedJobReachesItsLiveRunOnce(t *testing.T) {
 		r, ok := st.engine.RunInfo("run-train")
 		return ok && r.Status() == "running"
 	})
+	r, _ := st.engine.RunInfo("run-train")
 	computers.set("p1", map[string]any{"id": "p1", "command": "make train", "status": "running"})
 	st.engine.RecordBackgroundJob(context.Background(), "run-train", "", "p1", "make train")
 	if got := st.scalar(t, `SELECT run_id || ' ' || device_target || ' ' || status FROM background_jobs`); got != "run-train cloud running" {
@@ -133,6 +134,9 @@ func TestFinishedJobReachesItsLiveRunOnce(t *testing.T) {
 	close(st.provider.block)
 	if result := <-done; result.Status != "completed" {
 		t.Fatalf("result = %+v", result)
+	}
+	if r.Trust().DescribeTaint() != "background_job trigger" {
+		t.Fatalf("what the command printed left the run tainted by %q", r.Trust().DescribeTaint())
 	}
 	if n := st.modelSaw("[Background command ended]"); n != 1 {
 		t.Fatalf("the note reached the model %d times", n)

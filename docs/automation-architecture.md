@@ -95,6 +95,7 @@ Tasks live in `scheduled_tasks` and are managed by `tasks.Runtime` (`internal/ta
 6. **Retry.** A failed run retries once with the error attached; rate-limit errors skip the run instead.
 7. **Publish.** A `task_run_finished` event lets other tasks react.
 
+- **Waking a conversation.** A routine the agent created with `wake_here` stops after the gate: `Runtime.wake` hands the event to `Engine.Wake` (`internal/agent/wakes.go`) instead of starting a run of its own. The event becomes a note in the run that created the routine, or in the run now at work in that conversation, or else starts a run there. `scheduled_tasks.wakes_json` holds where that is. A run it reaches counts as having read outside text. If the hand-over fails, a polled trigger fires again on the next poll.
 - **Default target.** Without a configured target, the agent's last messaging chat (`last_platform`, `last_chat_id`) is used.
 - **Delivery failure.** A failed send fails the task (`TASK_DELIVERY_FAILED`) without re-running the agent.
 

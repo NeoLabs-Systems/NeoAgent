@@ -5178,13 +5178,17 @@
    "name": "create_task",
    "withDescriptions": {
     "access": "write",
-    "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use for: work that must happen later or repeat. Not for: work you can do right now.",
+    "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use for: work that must happen later or repeat; being woken here by something new on a page, in a feed or in an app (wake_here). Not for: work you can do right now.",
     "name": "create_task",
     "parameters": {
      "properties": {
       "check_in_expires_at": {
        "description": "For check_in_here, the latest time the owner agreed to receive it, as an ISO timestamp with an offset. Omit when no cutoff was agreed.",
        "type": "string"
+      },
+      "wake_here": {
+       "description": "Wake you here instead of running on its own: when the trigger fires, the event reaches the run at work in this conversation, or starts your next turn in it.",
+       "type": "boolean"
       },
       "check_in_here": {
        "description": "Deliver an explicitly requested one-time check-in to this same private messaging chat.",
@@ -5222,7 +5226,7 @@
        "type": "object"
       },
       "trigger_type": {
-       "description": "Trigger type, one of: schedule, manual, webhook, gmail_message_received, outlook_email_received, slack_message_received, teams_message_received,",
+       "description": "One of: schedule, manual, web_watch (a page, feed or JSON address changed), webhook, or an app event; a wrong name is answered with the list.",
        "type": "string"
       }
      },
@@ -5240,6 +5244,9 @@
      "properties": {
       "check_in_expires_at": {
        "type": "string"
+      },
+      "wake_here": {
+       "type": "boolean"
       },
       "check_in_here": {
        "type": "boolean"
@@ -16759,7 +16766,8 @@
      "safe": true
     },
     "whenToUse": [
-     "work that must happen later or repeat"
+     "work that must happen later or repeat",
+     "being woken here by something new on a page, in a feed or in an app (wake_here)"
     ],
     "whenNotToUse": [
      "work you can do right now"

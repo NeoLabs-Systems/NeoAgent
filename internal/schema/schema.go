@@ -307,6 +307,12 @@ func Steps() []dbx.Step {
 			CREATE INDEX idx_background_jobs_running ON background_jobs(user_id, device_target) WHERE status = 'running'`)
 			return err
 		},
+		// 20: the run that set a routine up and where it answers, for a routine
+		// that wakes that work instead of running on its own.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE scheduled_tasks ADD COLUMN wakes_json TEXT`)
+			return err
+		},
 	)
 }
 

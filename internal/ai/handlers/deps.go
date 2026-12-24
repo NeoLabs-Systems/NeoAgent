@@ -213,7 +213,9 @@ type BehaviorResult struct {
 
 // Tasks is the task runtime.
 type Tasks interface {
-	Create(ctx context.Context, userID int64, agentID string, task dyn.Map) (any, error)
+	// Create stores a task; wakes, when set, is the Engine's record of the work
+	// it wakes instead of running on its own.
+	Create(ctx context.Context, userID int64, agentID string, task dyn.Map, wakes string) (any, error)
 	List(ctx context.Context, userID int64, agentID string) ([]any, error)
 	Delete(ctx context.Context, userID int64, taskID any) error
 	Update(ctx context.Context, userID int64, taskID any, updates dyn.Map) (any, error)

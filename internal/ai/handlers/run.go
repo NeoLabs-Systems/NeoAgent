@@ -193,6 +193,9 @@ type Engine interface {
 	CancelSubagent(ctx context.Context, runID, handle string) (any, error)
 	// AgentCreated records an agent create_agent made, once per run.
 	CreatedAgentInRun(runID string) bool
+	// WakeOrigin records the run's work for a task that wakes it, "" when the
+	// run's surface cannot be answered later.
+	WakeOrigin(runID string) string
 	AgentCreated(ctx context.Context, run *Run, agentID string)
 
 	PublishInterimUpdate(ctx context.Context, u InterimUpdate) (any, error)

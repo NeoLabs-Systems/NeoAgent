@@ -501,7 +501,9 @@ func (e *Engine) notifyRequester(ctx context.Context, t *AgentTask) {
 }
 
 func (e *Engine) enqueueTaskSteering(runID, content, reason, taskID string, messageIDs []int64) bool {
-	return e.enqueueNote(runID, content, reason, map[string]any{"agentTaskId": taskID, "agentTaskMessageIds": messageIDs})
+	// An agent shares the trust record of the run that asked it, so what it read
+	// is on that record already.
+	return e.enqueueNote(runID, content, reason, "", map[string]any{"agentTaskId": taskID, "agentTaskMessageIds": messageIDs})
 }
 
 func (e *Engine) startReportRun(ctx context.Context, t *AgentTask) {
@@ -527,6 +529,7 @@ func (e *Engine) startReportRun(ctx context.Context, t *AgentTask) {
 // has news is reported now that it cannot read it.
 func (e *Engine) onAgentTaskRunEnded(r *Run) {
 	e.onJobRunEnded(r)
+	e.onWokenRunEnded(r)
 	ctx := context.Background()
 	store := e.tasks()
 	r.mu.Lock()

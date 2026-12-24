@@ -101,6 +101,26 @@ type Engine interface {
 	RunTask(ctx context.Context, req RunRequest) (RunResult, error)
 }
 
+// WakeRequest is a task firing for the work it wakes.
+type WakeRequest struct {
+	UserID int64
+	// Wakes is the engine's record of that work, as the task was created with.
+	Wakes        string
+	TaskID       int64
+	Name, Prompt string
+	// TriggerType is the trigger's type, Trigger what it watches in words.
+	TriggerType, Trigger string
+	// Event is the trigger's payload, fenced as untrusted; empty for schedules.
+	Event   string
+	FiredAt string
+}
+
+// Waker hands a task's firing to the work it wakes and returns once a run has
+// it. With a nil Waker every task runs on its own.
+type Waker interface {
+	WakeForTask(ctx context.Context, req WakeRequest) error
+}
+
 // Failures classifies the errors an engine run can end with. A nil Failures
 // treats every error as an ordinary failure.
 type Failures interface {
@@ -222,6 +242,7 @@ type Config struct {
 	Agents       Agents
 	Emitter      Emitter
 	Engine       Engine
+	Waker        Waker
 	Timeline     Timeline
 	Messaging    Messaging
 	Integrations Integrations

@@ -60,6 +60,10 @@ type Options struct {
 	// TriggerType is "user", "task", "subagent", "agent_delegation", ...;
 	// TriggerSource the surface ("web", "messaging", "voice_live", "tasks", ...).
 	TriggerType, TriggerSource string
+	// WokenBy is what opened the run on its user's surface in the user's place:
+	// a routine's trigger, a background command or another agent. The opening
+	// message is then not the user's.
+	WokenBy string
 	// Source is the messaging platform; ChatID the chat a messaging run answers.
 	Source, ChatID string
 	DeviceTarget   string
@@ -114,6 +118,8 @@ type Options struct {
 	// Delivery is shared with a caller that owns the delivery view (a task
 	// resolves the target and sends what the run staged).
 	Delivery *Delivery
+	// OnStarted is told when the run is active and takes notes.
+	OnStarted func()
 	// OnBackground is told when the run moves to the background.
 	OnBackground func()
 
@@ -122,8 +128,12 @@ type Options struct {
 	ParentTrust   *Trust
 }
 
+// openedBy is what wrote the run's opening message: the trigger that woke it,
+// else the surface it answers on.
+func (o Options) openedBy() string { return orText(o.WokenBy, o.TriggerSource) }
+
 func (o Options) privateOwnerText() bool {
-	if o.Public != nil || (o.Audience != "" && o.Audience != "owner") ||
+	if o.Public != nil || o.WokenBy != "" || (o.Audience != "" && o.Audience != "owner") ||
 		o.MemoryAudience == "shared" || o.TaskID != 0 || o.LatencyProfile == "voice" ||
 		(o.Context.Social != nil && o.Context.Social.IsGroup) {
 		return false
@@ -273,6 +283,9 @@ type steeringItem struct {
 	id, content, reason, signature string
 	metadata                       map[string]any
 	createdAt                      string
+	// trigger brought in the text a harness note carries, if that text is not
+	// covered by the run's trust record yet; reading the note taints the run.
+	trigger string
 }
 
 // Run is an active run as the engine and the tool handlers see it.

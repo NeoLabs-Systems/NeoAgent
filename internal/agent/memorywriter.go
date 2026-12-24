@@ -231,7 +231,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 		}
 	}
 	grounded, dropped := memory.GroundMemoryCandidates(ordinary, memMessages, results)
-	outside := NewTrust(orText(o.Audience, "owner"), false, r.TriggerSource, nil, nil, nil).Tainted()
+	outside := NewTrust(orText(o.Audience, "owner"), false, o.openedBy(), nil, nil, nil).Tainted()
 	for _, g := range grounded {
 		trust := g.TrustLevel
 		switch {
