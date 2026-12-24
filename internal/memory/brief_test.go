@@ -129,3 +129,37 @@ func TestRecentThreads(t *testing.T) {
 		t.Fatalf("threads\n got  %q\n want %q", got, want)
 	}
 }
+
+// What a run sums up of a conversation is kept, unless the conversation was
+// cleared while it did.
+func TestClearedConversationTakesNoLateSummary(t *testing.T) {
+	mm, _, _ := newTestMemory(t)
+	ctx := context.Background()
+	id, err := mm.DefaultWebConversationID(ctx, 1, "main")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mm.db.W.ExecContext(ctx, `INSERT INTO conversation_messages (conversation_id, run_id, role, content) VALUES (?, 'run-1', 'user', 'Book Lisbon')`, id); err != nil {
+		t.Fatal(err)
+	}
+	summary := func() any {
+		t.Helper()
+		if err := mm.UpdateConversationState(ctx, id, "run-1", jsx.O("summary", "Booking Lisbon.")); err != nil {
+			t.Fatal(err)
+		}
+		state, err := mm.ConversationState(ctx, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return state.Value("summary")
+	}
+	if got := summary(); got != "Booking Lisbon." {
+		t.Fatalf("summary = %v", got)
+	}
+	if err := mm.ClearConversation(ctx, id); err != nil {
+		t.Fatal(err)
+	}
+	if got := summary(); !jsx.Nullish(got) {
+		t.Fatalf("the cleared conversation got %v back", got)
+	}
+}

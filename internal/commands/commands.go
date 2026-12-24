@@ -159,22 +159,24 @@ type Catalog interface {
 	EnabledSkills() []string
 }
 
-// Summaries clears the stored summary of the web chat.
-type Summaries interface {
+// Conversations empties what the model reads of a chat.
+type Conversations interface {
+	Clear(ctx context.Context, conversationID string) error
+	// ClearWebChat does it for the app's chat.
 	ClearWebChat(ctx context.Context, userID int64, agentID string) error
 }
 
-// Config wires the router. Engine, Queues, Messaging and Summaries may be nil
+// Config wires the router. Engine, Queues and Messaging may be nil
 // where a deployment lacks them, as in Node.
 type Config struct {
-	DB        *dbx.DB
-	Agents    Agents
-	Messages  Messages
-	Engine    Engine
-	Queues    Queues
-	Messaging Messaging
-	Catalog   Catalog
-	Summaries Summaries
+	DB            *dbx.DB
+	Agents        Agents
+	Messages      Messages
+	Engine        Engine
+	Queues        Queues
+	Messaging     Messaging
+	Catalog       Catalog
+	Conversations Conversations
 }
 
 // Router dispatches commands.
@@ -246,7 +248,7 @@ func (r *Router) clear(ctx context.Context, p Parsed, c Context) (Result, error)
 				return Result{}, err
 			}
 			for _, id := range ids {
-				if _, err := r.cfg.DB.W.ExecContext(ctx, `DELETE FROM conversations WHERE id = ?`, id); err != nil {
+				if err := r.cfg.Conversations.Clear(ctx, id); err != nil {
 					return Result{}, err
 				}
 			}
@@ -259,10 +261,8 @@ func (r *Router) clear(ctx context.Context, p Parsed, c Context) (Result, error)
 	if _, err := r.cfg.DB.W.ExecContext(ctx, `DELETE FROM conversation_history WHERE user_id = ? AND agent_id = ?`, c.UserID, c.AgentID); err != nil {
 		return Result{}, err
 	}
-	if r.cfg.Summaries != nil {
-		if err := r.cfg.Summaries.ClearWebChat(ctx, c.UserID, c.AgentID); err != nil {
-			return Result{}, err
-		}
+	if err := r.cfg.Conversations.ClearWebChat(ctx, c.UserID, c.AgentID); err != nil {
+		return Result{}, err
 	}
 	if p.Source == "web" && r.cfg.Engine != nil {
 		// The model words the acknowledgement; there is no canned text.

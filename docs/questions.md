@@ -44,7 +44,7 @@ A component a chat cannot ask, such as a hidden password field, makes `ask_user`
 
 The model is told to ask only when the answer changes what it does, and to fill each input in with its own choice (or mark the button it would press as `primary`) so the person can just confirm. `internal/surfaces/guard.go` then turns a question down, from stored answers only:
 
-- **Same question again.** Answered in this conversation in the last 24 hours: the earlier answer goes back to the model.
+- **Same question again.** Answered in this conversation in the last 24 hours, and not cleared with `/new` since: the earlier answer goes back to the model.
 - **Suggestions taken.** The person took the agent's suggestion the last 3 times it asked: the model decides with its suggestion and says what it chose. It can still ask in its reply when a wrong choice would be costly. One different answer resets this.
 
 A declined question is guidance for the model, not a failure, so the run simply goes on.

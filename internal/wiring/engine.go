@@ -1310,7 +1310,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	sources.commands = commands.New(commands.Config{DB: w.d.DB, Agents: w.agents, Messages: fixedMessages{w.settings}, Engine: commandEngine{w.link},
 		Queues: commandQueues{w.messaging}, Messaging: commandMessaging{mgr: w.messaging, db: w.d.DB},
-		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Summaries: webSummaries{db: w.d.DB}})
+		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Conversations: commandConversations{db: w.d.DB, memory: sources.memory}})
 	a.commands = sources.commands
 	e := buildEngine(sources, backend, learning)
 	w.link.set(e)

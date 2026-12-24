@@ -9,6 +9,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
+	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/skills"
@@ -133,12 +134,26 @@ func (c commandCatalog) EnabledSkills() []string {
 	return names
 }
 
-type webSummaries struct{ db *dbx.DB }
+type commandConversations struct {
+	db     *dbx.DB
+	memory *memory.Manager
+}
 
-// ClearWebChat drops the web chat's stored summary (clearWebChatSummary).
-func (s webSummaries) ClearWebChat(ctx context.Context, userID int64, agentID string) error {
-	_, err := s.db.W.ExecContext(ctx, `DELETE FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key IN (?, ?)`, userID, agentID, ai.WebSummaryKey, ai.WebSummaryCountKey)
-	return err
+func (c commandConversations) Clear(ctx context.Context, conversationID string) error {
+	return c.memory.ClearConversation(ctx, conversationID)
+}
+
+// ClearWebChat also drops the summary of the visible chat, which is kept in
+// the settings.
+func (c commandConversations) ClearWebChat(ctx context.Context, userID int64, agentID string) error {
+	if _, err := c.db.W.ExecContext(ctx, `DELETE FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key IN (?, ?)`, userID, agentID, ai.WebSummaryKey, ai.WebSummaryCountKey); err != nil {
+		return err
+	}
+	id, err := c.memory.DefaultWebConversationID(ctx, userID, agentID)
+	if err != nil {
+		return err
+	}
+	return c.Clear(ctx, id)
 }
 
 // socketCommands is the router as the app's chat socket uses it; the router

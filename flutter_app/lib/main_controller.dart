@@ -10285,6 +10285,11 @@ class NeoAgentController extends ChangeNotifier {
       _noteChatGeneration(payload, runId);
       notifyListeners();
     });
+    socket.on('chat:cleared', (dynamic _) {
+      chatMessages = const <ChatEntry>[];
+      _resetChatHistoryPagination();
+      notifyListeners();
+    });
     socket.on('run:complete', (dynamic data) {
       final payload = _jsonMap(data);
       final runId = payload['runId']?.toString() ?? '';

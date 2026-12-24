@@ -283,6 +283,10 @@ func TestGuardRepeatAndSuggestionStreak(t *testing.T) {
 		_, err = s.Answer(ctx, 1, msg, nil)
 		return err
 	}
+	if _, err := s.DB.W.Exec(`INSERT INTO conversations (id, user_id, platform) VALUES ('c1', 1, 'web');
+		INSERT INTO conversation_messages (conversation_id, run_id, role, content) VALUES ('c1', 'r1', 'user', 'The invoice is ready.')`); err != nil {
+		t.Fatal(err)
+	}
 	if err := answerApp(confirmQuestion, "yes"); err != nil {
 		t.Fatal(err)
 	}
@@ -299,6 +303,13 @@ func TestGuardRepeatAndSuggestionStreak(t *testing.T) {
 	next := strings.Replace(confirmQuestion, "Send the invoice now?", "Book the train?", 1)
 	if err := answerApp(next, "yes"); !isDeclined(err) || !strings.Contains(err.Error(), "suggested") {
 		t.Fatalf("three suggestions taken in a row: %v", err)
+	}
+	// Once the conversation was cleared, only the streak stands in the way.
+	if _, err := s.DB.W.Exec(`DELETE FROM conversation_messages`); err != nil {
+		t.Fatal(err)
+	}
+	if err := answerApp(confirmQuestion, "yes"); !isDeclined(err) || strings.Contains(err.Error(), "already") {
+		t.Fatalf("an answer from before the clear still counts: %v", err)
 	}
 	// Taking another answer once resets the streak.
 	if _, err := s.DB.W.Exec(`UPDATE ui_surfaces SET kept_default = 0 WHERE signature = (SELECT signature FROM ui_surfaces ORDER BY answered_at DESC LIMIT 1)`); err != nil {

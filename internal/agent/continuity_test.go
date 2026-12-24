@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
+	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
@@ -102,5 +103,62 @@ func TestDelegatedTaskAttemptsCountOnlyRunsWithoutProgress(t *testing.T) {
 	st.engine.settleOwnerRun("t1", "r2", Result{Status: "completed", Content: "part two"}, taskBrief{})
 	if got := st.scalar(t, `SELECT attempts FROM agent_delegations WHERE id = 't1'`); got != "5" {
 		t.Fatalf("attempts after a run that changed nothing = %s", got)
+	}
+}
+
+// A cleared conversation starts over: the next run reads nothing of what was
+// said, summed up or left to do before. A command started before it still
+// reports back there.
+func TestClearedConversationStartsOverAndStillGetsItsReports(t *testing.T) {
+	st, computers := jobStack(t,
+		llm.Event{ToolCalls: []llm.ToolCall{
+			toolCall("c1", "task_ledger", map[string]any{"goal": "ledger of the pelican site", "steps": []any{map[string]any{"id": "deploy", "status": "pending"}}}),
+			toolCall("c2", "execute_command", map[string]any{"command": "make site", "background": true}),
+		}},
+		llm.Event{Content: "Building the pelican site."},
+		llm.Event{Content: "The build passed."},
+		llm.Event{Content: "Hello."},
+	)
+	st.backend.handle = map[string]func(context.Context, *ai.Session, ai.Call) (any, error){
+		"task_ledger": func(_ context.Context, s *ai.Session, call ai.Call) (any, error) {
+			return st.engine.UpdateTaskLedger(s.RunID, call.Arguments), nil
+		},
+		"execute_command": func(ctx context.Context, s *ai.Session, _ ai.Call) (any, error) {
+			computers.set("p1", map[string]any{"id": "p1", "command": "make site", "status": "running"})
+			st.engine.RecordBackgroundJob(ctx, s.RunID, "", "p1", "make site")
+			return map[string]any{"status": "running"}, nil
+		},
+	}
+	ctx := context.Background()
+	mm, err := memory.New(ctx, memory.Config{DB: st.db})
+	if err != nil {
+		t.Fatal(err)
+	}
+	conversation, err := mm.DefaultWebConversationID(ctx, 1, "main-agent")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.engine.Run(ctx, 1, "Build the pelican site", Options{RunID: "before", ConversationID: conversation, TriggerSource: "web"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.db.W.Exec(`UPDATE conversations SET summary = 'They talked about a pelican.' WHERE id = ?`, conversation); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := mm.ClearConversation(ctx, conversation); err != nil {
+		t.Fatal(err)
+	}
+	before := st.modelSaw("pelican")
+	computers.set("p1", map[string]any{"id": "p1", "command": "make site", "status": "exited", "exitCode": float64(0)})
+	const reported = `SELECT COUNT(*) FROM conversation_messages WHERE conversation_id = ? AND role = 'assistant' AND content = 'The build passed.'`
+	waitFor(t, "the command's end never reached the conversation", func() bool { return st.scalar(t, reported, conversation) == "1" })
+	if _, err := st.engine.Run(ctx, 1, "Good morning", Options{RunID: "after", ConversationID: conversation, TriggerSource: "web"}); err != nil {
+		t.Fatal(err)
+	}
+	if n := st.modelSaw("pelican") - before; n != 0 {
+		t.Errorf("%d model calls after the clear still read the old conversation", n)
+	}
+	if st.modelSaw("The build passed.") != 1 {
+		t.Error("the next run does not know what was reported since")
 	}
 }

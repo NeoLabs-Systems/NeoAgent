@@ -108,6 +108,7 @@ After delivery, these run in the background and never change the run's outcome:
 
 - **Thread state.** `refreshConversationState()` updates the thread summary, open commitments and questions.
 - **Unfinished work.** A task ledger with steps not done or blockers is kept on the conversation (`conversations.task_ledger_json`), and the next run there starts from it. A routine's wake-ups share one conversation, so a plan spread over many runs stays one plan. The model clears it with `task_ledger` `finished`, or by finishing every step. Sub-agents and delegated runs neither read nor keep it.
+- **Starting over.** `/new` (or `/clear`) empties the chat's conversation: its messages, summary, thread state and unfinished work. The conversation itself stays, so background commands, agent tasks and routines started before still report back to it.
 - **Memory.** The same call extracts memory candidates; `consolidateMemoryCandidates()` stores them and invalidates the prompt cache.
 - **Skills.** `skillLearningService.enqueueCompletedRun()` queues the run for skill learning.
 - **Cleanup.** The lease is released, unfinished subagents are cancelled, and the workspace checkpoint is dropped if the run completed. A failed run keeps its checkpoint.

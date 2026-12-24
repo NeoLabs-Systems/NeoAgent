@@ -130,8 +130,24 @@ func (m *Manager) ConversationState(ctx context.Context, conversationID string) 
 	return state.Set("last_verified_facts", facts), nil
 }
 
-// UpdateConversationState stores the working state of a thread.
-func (m *Manager) UpdateConversationState(ctx context.Context, conversationID string, state *jsx.Obj) error {
+// ClearConversation empties a conversation: its messages and what was derived
+// from them. The conversation itself stays, since work still under way reports
+// back to it.
+func (m *Manager) ClearConversation(ctx context.Context, conversationID string) error {
+	return atomically(ctx, m.db.W, func(tx queryer) error {
+		if _, err := tx.ExecContext(ctx, `DELETE FROM conversation_messages WHERE conversation_id = ?`, conversationID); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, `UPDATE conversations
+       SET summary = NULL, working_state_json = NULL, last_verified_facts_json = NULL, task_ledger_json = NULL, updated_at = datetime('now')
+       WHERE id = ?`, conversationID)
+		return err
+	})
+}
+
+// UpdateConversationState stores the working state of a thread as summed up
+// after runID, unless the conversation was cleared meanwhile.
+func (m *Manager) UpdateConversationState(ctx context.Context, conversationID, runID string, state *jsx.Obj) error {
 	state = objOrEmpty(state)
 	verified, _ := state.Value("last_verified_facts").([]any)
 	if verified == nil {
@@ -140,7 +156,8 @@ func (m *Manager) UpdateConversationState(ctx context.Context, conversationID st
 	_, err := m.db.W.ExecContext(ctx,
 		`UPDATE conversations
        SET working_state_json = ?, last_verified_facts_json = ?, updated_at = datetime('now')
-       WHERE id = ?`, jsx.Marshal(state), jsx.Marshal(verified), conversationID)
+       WHERE id = ? AND EXISTS (SELECT 1 FROM conversation_messages WHERE conversation_id = conversations.id AND run_id = ?)`,
+		jsx.Marshal(state), jsx.Marshal(verified), conversationID, runID)
 	return err
 }
 

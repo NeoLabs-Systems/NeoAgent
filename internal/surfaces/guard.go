@@ -11,8 +11,8 @@ import (
 // The asking guard turns a question down when what the person did with the
 // agent's earlier questions says it is not needed:
 //
-//   - the same question was answered in this conversation recently: the
-//     answer is handed back instead;
+//   - the same question was answered in this conversation recently, and the
+//     conversation was not cleared since: the answer is handed back instead;
 //   - the person took the agent's own suggestion the last few times it asked:
 //     the agent decides with its suggestion and says what it chose.
 //
@@ -24,7 +24,8 @@ const (
 )
 
 func (s *Service) admit(ctx context.Context, a Ask, sig string) (string, error) {
-	place, args := "conversation_id = ?", []any{a.ConversationID}
+	place, args := `conversation_id = ? AND EXISTS (SELECT 1 FROM conversation_messages m
+		WHERE m.conversation_id = ui_surfaces.conversation_id AND m.run_id = ui_surfaces.run_id)`, []any{a.ConversationID}
 	if a.ConversationID == "" {
 		place, args = "platform = ? AND chat_id = ?", []any{a.Platform, a.ChatID}
 	}

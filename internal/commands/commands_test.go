@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
@@ -200,9 +201,16 @@ func (fakeCatalog) ToolNames(int64, string) []string                       { ret
 func (fakeCatalog) Models(context.Context, int64, string) ([]Model, error) { return nil, nil }
 func (fakeCatalog) EnabledSkills() []string                                { return []string{"beta", "alpha"} }
 
-type fakeSummaries struct{ cleared int }
+type fakeConversations struct {
+	cleared []string
+	web     int
+}
 
-func (f *fakeSummaries) ClearWebChat(context.Context, int64, string) error { f.cleared++; return nil }
+func (f *fakeConversations) Clear(_ context.Context, id string) error {
+	f.cleared = append(f.cleared, id)
+	return nil
+}
+func (f *fakeConversations) ClearWebChat(context.Context, int64, string) error { f.web++; return nil }
 
 func TestScenarioMatchesNode(t *testing.T) {
 	sc := load(t)
@@ -251,10 +259,10 @@ func TestScenarioMatchesNode(t *testing.T) {
 		"1:" + mainID + ":tg":  {pending: 1},
 		"2:x:y":                {running: true, pending: 1},
 	}}
-	summaries := &fakeSummaries{}
+	conversations := &fakeConversations{}
 	router := New(Config{
 		DB: db, Agents: fakeAgents{mainID}, Messages: fakeMessages{}, Engine: engine, Queues: queues,
-		Messaging: fakeMessaging{}, Catalog: fakeCatalog{}, Summaries: summaries,
+		Messaging: fakeMessaging{}, Catalog: fakeCatalog{}, Conversations: conversations,
 	})
 
 	for _, step := range sc.Results {
@@ -302,7 +310,10 @@ func TestScenarioMatchesNode(t *testing.T) {
 			for rows.Next() {
 				var id string
 				rows.Scan(&id)
-				ids = append(ids, id)
+				// Node deleted what is emptied here.
+				if !slices.Contains(conversations.cleared, id) {
+					ids = append(ids, id)
+				}
 			}
 			rows.Close()
 			if !reflect.DeepEqual(orNilS(ids), orNilS(step.Conversation)) {
@@ -315,8 +326,8 @@ func TestScenarioMatchesNode(t *testing.T) {
 			}
 		})
 	}
-	if summaries.cleared != 1 {
-		t.Errorf("web summary cleared %d times, want 1", summaries.cleared)
+	if conversations.web != 1 {
+		t.Errorf("web chat cleared %d times, want 1", conversations.web)
 	}
 }
 
@@ -340,7 +351,7 @@ func TestClearFallsBackWhenTheModelFails(t *testing.T) {
 	db, _ := dbx.Open(ctx, filepath.Join(t.TempDir(), "n.db"), dbx.Options{})
 	defer db.Close()
 	schema.Ensure(ctx, db.W)
-	router := New(Config{DB: db, Agents: fakeAgents{"a"}, Messages: fakeMessages{}, Engine: &failingEngine{}})
+	router := New(Config{DB: db, Agents: fakeAgents{"a"}, Messages: fakeMessages{}, Engine: &failingEngine{}, Conversations: &fakeConversations{}})
 	got, err := router.Dispatch(ctx, "/clear", Context{UserID: 1, Source: "web"})
 	if err != nil || got.Content != "Context cleared. Fresh start." || got.Error != "model down" {
 		t.Fatalf("%+v %v", got, err)

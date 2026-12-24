@@ -201,7 +201,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 	}
 	state := jsx.O("summary", nextSummary, "open_commitments", stringList(parsed["open_commitments"], 8), "unresolved_questions", stringList(parsed["unresolved_questions"], 8),
 		"referenced_entities", stringList(parsed["referenced_entities"], 12), "last_verified_facts", verified)
-	if err := e.deps.Memory.UpdateConversationState(ctx, r.ConversationID, state); err != nil {
+	if err := e.deps.Memory.UpdateConversationState(ctx, r.ConversationID, r.ID, state); err != nil {
 		return err
 	}
 	candidates := memory.NormalizeCandidates(toJSX(parsed).Value("memory_candidates"), 12)
