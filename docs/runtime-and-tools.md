@@ -28,7 +28,7 @@ description: One Computer provider contract, the QEMU guest, control leases, ADB
 
 | Part | Detail |
 |---|---|
-| QEMU | Downloaded on the first start when missing; see [Runtime packaging](runtime-packaging.md#computer-runtime-on-demand) |
+| QEMU | Downloaded on the first start when missing; see [Runtime packaging](runtime-packaging.md#computer-runtime-on-demand). While a failed download of QEMU or the image is under 10 minutes old, agents are offered only the workspace file tools and told why, unless another computer of the user's runs commands |
 | Base image | Digest-verified Debian 13 cloud image in `data/computers/images/` |
 | System disk | `system.qcow2` overlay on the base image; kept as `system.previous.qcow2` when the image revision changes |
 | Data disk | Sparse `data.qcow2` mounted at `/home/neo`; the agent works in `/home/neo/workspace` |

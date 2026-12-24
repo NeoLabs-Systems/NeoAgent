@@ -201,7 +201,7 @@ func (m *QemuManager) ensureQemu(ctx context.Context) error {
 		m.o.Env.logger().Warn("Cloud computer runtime download failed", "architecture", m.arch, "error", err)
 		return &CodedError{
 			Message: "The cloud computer runtime is unavailable on this server (automatic runtime setup failed). Install QEMU locally, set TERMINAL_ENV=host, or connect a desktop companion device.",
-			Code:    "COMPUTER_RUNTIME_DOWNLOAD_FAILED",
+			Code:    codeRuntimeDownloadFailed,
 			Status:  503,
 		}
 	}
@@ -550,7 +550,7 @@ func (m *QemuManager) ensureBaseImage(ctx context.Context) (string, error) {
 		download = downloadFile
 	}
 	if err := download(ctx, pinned.URL, temporary); err != nil {
-		return "", err
+		return "", &CodedError{Message: fmt.Sprintf("The cloud computer's system image could not be downloaded: %v", err), Code: codeRuntimeDownloadFailed, Status: 503}
 	}
 	if digest, _ := hashFile(temporary, sha512.New()); digest != pinned.SHA512 {
 		return "", &CodedError{Message: "Downloaded cloud computer image failed SHA-512 verification.", Code: "COMPUTER_IMAGE_HASH_MISMATCH"}

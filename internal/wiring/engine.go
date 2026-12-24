@@ -251,6 +251,7 @@ func (c agentCatalog) Available(ctx context.Context, req agent.CatalogRequest) [
 		androidRunning, androidInstalled = c.android.Available(userKey(req.UserID))
 	}
 	desktopAvailable := c.computer == nil || c.computer.HasDesktop(userKey(req.UserID), req.DeviceTarget)
+	runsCommands := c.computer == nil || c.computer.RunsCommands(ctx, userKey(req.UserID), req.DeviceTarget)
 	var out []tools.Definition
 	for _, d := range list {
 		if d.Name == "browser_act" && !systemOneOn {
@@ -265,6 +266,9 @@ func (c agentCatalog) Available(ctx context.Context, req agent.CatalogRequest) [
 			}
 		}
 		if slices.Contains(d.Prerequisites, "desktop") && !desktopAvailable {
+			continue
+		}
+		if slices.Contains(d.Prerequisites, "computer") && !runsCommands && !handlers.IsWorkspaceFileTool(d.Name) {
 			continue
 		}
 		if req.Public != nil && !req.Public.ToolNames[d.Name] {

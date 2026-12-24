@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/NeoLabs-Systems/neolabs-go/vm"
@@ -102,5 +103,20 @@ func TestFirstComputerStartDownloadsQemu(t *testing.T) {
 	}
 	if calls != 1 || !m.Readiness().Bool("qemuAvailable") {
 		t.Fatalf("calls %d, readiness %v", calls, m.Readiness())
+	}
+}
+
+func TestAnUnreachableGuestImageIsAFailedRuntimeDownload(t *testing.T) {
+	dir := t.TempDir()
+	m := NewQemuManager(QemuOptions{
+		Dirs: Dirs{AppDir: dir, RuntimeHome: dir, DataDir: filepath.Join(dir, "data")},
+		Env:  Env{Getenv: func(string) string { return "" }}, Architecture: "x64",
+		QemuBinary: "-", QemuImgBinary: "-", Accelerators: []string{"tcg"}, Profile: &ResourceProfile{},
+		Download: func(context.Context, string, string) error { return errors.New("HTTP 502") },
+	})
+	_, err := m.ensureBaseImage(context.Background())
+	var coded *CodedError
+	if !errors.As(err, &coded) || coded.Code != codeRuntimeDownloadFailed || !strings.Contains(coded.Message, "HTTP 502") {
+		t.Fatalf("err = %v", err)
 	}
 }

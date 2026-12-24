@@ -442,3 +442,35 @@ func TestHostRuntimeRunsOnThisServer(t *testing.T) {
 		t.Fatalf("display after shutdown %v", err)
 	}
 }
+
+// A cloud computer whose runtime could not be downloaded is not offered for
+// commands for a while, and then again, so an agent's next try may succeed.
+func TestAFailedRuntimeDownloadTakesTheShellAwayForAWhile(t *testing.T) {
+	m, f, _ := newTestManager(t, -1)
+	ctx := context.Background()
+	if !m.RunsCommands(ctx, "1", "") || m.CloudWorkspaceLocal("1", "") {
+		t.Fatal("a computer that never started counts as unusable")
+	}
+	f.starts.fail("1", errors.New("the guest did not answer"))
+	if !m.RunsCommands(ctx, "1", "") {
+		t.Fatal("a computer that failed to boot is no longer offered")
+	}
+	f.starts.fail("1", &CodedError{Message: "HTTP 502", Code: codeRuntimeDownloadFailed})
+	if m.RunsCommands(ctx, "1", "") || !m.CloudWorkspaceLocal("1", "") {
+		t.Fatal("the shell is still offered, or files wait for the computer")
+	}
+	if !m.RunsCommands(ctx, "2", "") {
+		t.Fatal("another user's failed start counts")
+	}
+	f.starts.transient["1"].Set("failedAt", isoTime(time.Now().Add(-runtimeRetryAfter)))
+	if !m.RunsCommands(ctx, "1", "") {
+		t.Fatal("the download is never tried again")
+	}
+	f.starts.fail("1", &CodedError{Message: "HTTP 502", Code: codeRuntimeDownloadFailed})
+	if _, err := m.EnsureDisplay(ctx, "1", ""); err != nil {
+		t.Fatalf("the user cannot start the computer: %v", err)
+	}
+	if !m.RunsCommands(ctx, "1", "") || m.CloudWorkspaceLocal("1", "") {
+		t.Fatal("a running computer is not offered")
+	}
+}

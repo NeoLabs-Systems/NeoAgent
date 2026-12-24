@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"sync"
 	"time"
@@ -20,6 +21,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/proc"
 	"github.com/NeoLabs-Systems/neolabs-go/vm"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 )
 
@@ -30,6 +32,11 @@ const (
 	// user's own device through the desktop companion.
 	ProviderCloud = "cloud"
 	ProviderLocal = "local"
+	// codeRuntimeDownloadFailed is a start that could not fetch QEMU or the
+	// guest image; runtimeRetryAfter is how long the computer then counts as
+	// unusable before an agent may have it tried again.
+	codeRuntimeDownloadFailed = "COMPUTER_RUNTIME_DOWNLOAD_FAILED"
+	runtimeRetryAfter         = 10 * time.Minute
 )
 
 // ManagerOptions configure a Manager.
@@ -370,13 +377,44 @@ func (m *Manager) CloudWorkspaceLocal(key, deviceTarget string) bool {
 	if m.backend == nil || m.backend.Alive(key) {
 		return false
 	}
-	if q, ok := m.backend.vm.(interface{ Installed() bool }); ok {
-		return !q.Installed()
-	}
-	if r := m.backend.vm.Readiness(); r != nil && !r.Bool("ready") {
+	if q, ok := m.backend.vm.(interface{ Installed() bool }); ok && !q.Installed() {
 		return true
 	}
-	return false
+	return !m.cloudRuns(key)
+}
+
+// cloudRuns reports whether the user's cloud computer runs or can be started.
+// Nothing remembers a failed download but the status of the failed start, so
+// starting it from the devices page tries again at any time.
+func (m *Manager) cloudRuns(key string) bool {
+	if m.cloud == nil {
+		return false
+	}
+	if m.cloud.Alive(key) {
+		return true
+	}
+	if !m.cloud.Readiness().Bool("ready") {
+		return false
+	}
+	st := m.cloud.Status(context.Background(), key)
+	if st.String("errorCode") != codeRuntimeDownloadFailed {
+		return true
+	}
+	failedAt, err := time.Parse(time.RFC3339, st.String("failedAt"))
+	return err != nil || time.Since(failedAt) >= runtimeRetryAfter
+}
+
+// RunsCommands reports whether an agent has a computer for commands, code and
+// the browser: the one its run uses, or another of the user's it can name.
+func (m *Manager) RunsCommands(ctx context.Context, key, deviceTarget string) bool {
+	t, err := m.ResolveTarget(key, deviceTarget)
+	if err != nil || !t.IsCloud() || m.cloudRuns(key) || m.DaytonaConnected(ctx, key) {
+		return true
+	}
+	reg := m.LocalRegistry()
+	return reg != nil && slices.ContainsFunc(reg.ListDevices(ctx, userID(key)), func(d desktop.Device) bool {
+		return d.RevokedAt == nil && d.Online && d.Can("shell")
+	})
 }
 
 // HasDesktop reports whether the target computer can provide an interactive

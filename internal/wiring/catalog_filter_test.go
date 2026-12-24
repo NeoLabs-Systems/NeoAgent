@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 
@@ -13,6 +14,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 )
 
@@ -120,5 +122,55 @@ func TestAgentModelsCatalogReportsUnreachableNeoRouter(t *testing.T) {
 	}
 	if !strings.Contains(unavail.Error(), "NeoRouter") || !strings.Contains(unavail.Error(), "could not be reached") {
 		t.Fatalf("unexpected error: %q", unavail.Error())
+	}
+}
+
+// Without a computer that runs commands the agent is offered the workspace's
+// file tools only, and told why; one of the user's own devices stands in.
+func TestAgentCatalogOffersNoShellWithoutAComputer(t *testing.T) {
+	db, reg, _ := setupMultiDeviceTest(t)
+	dir := t.TempDir()
+	backend := runtime.NewVMBackend(runtime.BackendOptions{IdleTimeout: -1, Manager: runtime.NewQemuManager(runtime.QemuOptions{
+		Dirs: runtime.Dirs{AppDir: dir, RuntimeHome: dir, DataDir: dir}, Env: runtime.Env{Getenv: func(string) string { return "" }},
+		QemuBinary: "-", QemuImgBinary: "-", Accelerators: []string{"tcg"}, Profile: &runtime.ResourceProfile{},
+	})})
+	mgr := runtime.NewManager(runtime.ManagerOptions{Backend: backend, Local: &runtime.LocalBackend{Registry: reg}, DB: db})
+	t.Cleanup(mgr.Shutdown)
+	registry, err := tools.NewRegistry(testToolsEnv{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	cat := agentCatalog{registry: registry, computer: mgr, getenv: func(string) string { return "" }}
+	offered := func() (names []string) {
+		for _, d := range cat.Available(context.Background(), agent.CatalogRequest{UserID: 1, AgentID: "main"}) {
+			names = append(names, d.Name)
+		}
+		return names
+	}
+	status := func() string {
+		return capabilityHealth{computer: mgr}.Summary(context.Background(), 1, "main", "web", "", "")
+	}
+
+	names := offered()
+	for _, name := range []string{"execute_command", "execute_code", "browser_navigate", "run_tests"} {
+		if slices.Contains(names, name) {
+			t.Errorf("%s is offered without a computer", name)
+		}
+	}
+	for _, name := range []string{"read_file", "write_file", "search_files", "web_search"} {
+		if !slices.Contains(names, name) {
+			t.Errorf("%s needs no computer and is missing", name)
+		}
+	}
+	if got := status(); !strings.Contains(got, "you have no shell") {
+		t.Errorf("the agent is not told: %q", got)
+	}
+
+	connectTestDevice(t, reg, 1, "lin-1", "Linux Tower", "linux", false)
+	if !slices.Contains(offered(), "execute_command") {
+		t.Error("the user's own computer does not stand in")
+	}
+	if got := status(); strings.Contains(got, "you have no shell") {
+		t.Errorf("the agent is told it has no shell: %q", got)
 	}
 }

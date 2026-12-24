@@ -29,7 +29,7 @@ func (c capabilityHealth) Summary(ctx context.Context, userID int64, agentID, tr
 	if line := c.devicesLine(ctx, userID); line != "" {
 		lines = append(lines, line)
 	}
-	if line := c.browser(userID, deviceTarget); line != "" {
+	if line := c.computerLine(ctx, userID, deviceTarget); line != "" {
 		lines = append(lines, line)
 	}
 	if line := c.messagingLine(ctx, userID, agentID, platform); line != "" {
@@ -148,10 +148,27 @@ func (c capabilityHealth) cloudUnavailable(userID int64) bool {
 	return false
 }
 
-func (c capabilityHealth) browser(userID int64, deviceTarget string) string {
+// computerLine tells why the run's computer is unusable, and what the agent
+// has to do without while no other computer of the user's stands in.
+func (c capabilityHealth) computerLine(ctx context.Context, userID int64, deviceTarget string) string {
 	if c.computer == nil {
 		return ""
 	}
+	summary := c.computerError(userID, deviceTarget)
+	if !c.computer.RunsCommands(ctx, userKey(userID), deviceTarget) {
+		if summary == "" {
+			summary = "The cloud computer's runtime is not installed on this server."
+		}
+		summary += " Until that changes you have no shell, code execution or browser; the file tools still work in your workspace."
+	}
+	if summary == "" {
+		return ""
+	}
+	return "computer: unhealthy - " + summary
+}
+
+// computerError is why the computer last failed, or "".
+func (c capabilityHealth) computerError(userID int64, deviceTarget string) string {
 	snapshot, err := c.computer.CapabilitySnapshot(userKey(userID), deviceTarget)
 	if err != nil || snapshot == nil {
 		return ""
@@ -161,14 +178,12 @@ func (c capabilityHealth) browser(userID int64, deviceTarget string) string {
 	if fmt.Sprint(computer["state"]) != "error" {
 		return ""
 	}
-	summary := "Cloud computer failed to start."
 	for _, key := range []string{"error", "lastError"} {
 		if s, ok := computer[key].(string); ok && s != "" {
-			summary = s
-			break
+			return s
 		}
 	}
-	return "browser: unhealthy - " + summary
+	return "Cloud computer failed to start."
 }
 
 // messagingLine: the platform this run's message came through is proof it

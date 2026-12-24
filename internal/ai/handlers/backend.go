@@ -374,7 +374,9 @@ func (b *Backend) usesLocalWorkspace(run *Run) bool {
 	return ok && u.UsesLocal(run.UserID, run.DeviceTarget)
 }
 
-func isWorkspaceFileTool(name string) bool {
+// IsWorkspaceFileTool names the computer tools that also work on the server's
+// copy of the workspace, without a computer.
+func IsWorkspaceFileTool(name string) bool {
 	switch name {
 	case "read_file", "read_files", "write_file", "edit_file", "replace_file_range", "list_directory", "search_files":
 		return true
@@ -386,7 +388,7 @@ func (b *Backend) acquireComputerControl(c *call) error {
 	if b.d.Runtime == nil || b.d.Tools == nil {
 		return nil
 	}
-	if isWorkspaceFileTool(c.name) && b.usesLocalWorkspace(c.run) {
+	if IsWorkspaceFileTool(c.name) && b.usesLocalWorkspace(c.run) {
 		return nil
 	}
 	prereq := b.d.Tools.Meta(c.name, nil).Prerequisites

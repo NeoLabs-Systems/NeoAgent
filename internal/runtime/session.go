@@ -232,7 +232,7 @@ func (t *startTracker) failLocked(key string, err error) {
 	if errors.As(err, &coded) {
 		code = coded.Code
 	}
-	t.transient[key] = obj("state", state, "lastError", message, "error", message, "errorCode", code)
+	t.transient[key] = obj("state", state, "lastError", message, "error", message, "errorCode", code, "failedAt", isoNow())
 }
 
 func (t *startTracker) sleep(key string) {

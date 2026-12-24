@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -579,6 +580,9 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	discovery := []string{"[Tool discovery]"}
 	if summary := sel.discoverySummary(all, active); summary != "" {
 		discovery = append(discovery, summary)
+	}
+	if slices.Contains(names(all), "execute_command") {
+		discovery = append(discovery, prompts.Render("runtime/shell.md", nil))
 	}
 	discovery = append(discovery, prompts.Render("runtime/tool_discovery.md", nil))
 	if notes := e.DescribeIntegrations(r.ID, active); notes != "" {
