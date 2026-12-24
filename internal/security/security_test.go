@@ -400,3 +400,21 @@ func TestActionsNarrowACategory(t *testing.T) {
 		}
 	}
 }
+
+// Someone else in a chat gets an answer there without the owner being asked,
+// but may not set anything up or write elsewhere, though no policy covers those
+// tools.
+func TestSomeoneElseMayOnlyBeAnswered(t *testing.T) {
+	reg := registry(t)
+	guest := agent.NewTrust("shared", false, "messaging", nil, &agent.TrustOrigin{Platform: "telegram", ChatID: "42"}, nil)
+	for name, args := range map[string]map[string]any{"send_message": {"to": "42"}, "ask_user": nil, "reply_on_success": nil, "task_ledger": nil} {
+		if r := ReviewCall(reg, name, args, "", guest); r != nil {
+			t.Errorf("%s asks the owner: %s", name, r.Reason)
+		}
+	}
+	for name, args := range map[string]map[string]any{"send_message": {"to": "43"}, "create_task": nil, "memory_update_core": nil} {
+		if ReviewCall(reg, name, args, "", guest) == nil {
+			t.Errorf("%s runs unasked", name)
+		}
+	}
+}

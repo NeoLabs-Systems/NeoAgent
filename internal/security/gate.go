@@ -629,8 +629,10 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 			rg.publish(s, map[string]any{"tool": name, "category": cat, "decision": decision, "by": who, "tainted": trust.Tainted()})
 		}
 	}()
-	safe := g.Policies.Catalog.Safe(name)
-	if safe {
+	// A safe tool has no policy to pass, but who steers the run and what it has
+	// read still decide whether the call needs the owner.
+	review := ReviewCall(g.Registry, name, args, category, trust)
+	if review == nil && g.Policies.Catalog.Safe(name) {
 		return false, ""
 	}
 	userID := r.UserID
@@ -664,7 +666,6 @@ func (rg *runGate) BeforeToolCall(ctx context.Context, s *ai.Session, call ai.Ca
 		by, gated = "policy", true
 		return true, fmt.Sprintf(`The tool "%s" is disabled by your security policy. To use it, go to Settings → Permissions and set the category to "Allow" or "Ask me".`, name)
 	}
-	review := ReviewCall(g.Registry, name, args, category, trust)
 	noBoundary := g.HostTerminal != nil && g.HostTerminal()
 	var escalation *Review
 	if review != nil && (review.Kind == "audience" || mode != ModeOff || noBoundary) {
