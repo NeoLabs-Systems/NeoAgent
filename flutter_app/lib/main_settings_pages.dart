@@ -1461,6 +1461,14 @@ class _GeneralSettingsPageState extends State<_GeneralSettingsPage> {
                 onChanged: (mode) => unawaited(controller.setThemeMode(mode)),
               ),
             ),
+            if (controller.festive.isSeasonActive)
+              NeoFestiveSettingsRow(
+                palette: _palette,
+                controller: controller.festive,
+                label: appStrings.settingsFestiveThemes,
+                description: appStrings.settingsFestiveThemesDescription,
+                tag: appStrings.thisDevice,
+              ),
             _SettingsRow(
               anchor: 'language',
               label: appStrings.accountLanguageTitle,

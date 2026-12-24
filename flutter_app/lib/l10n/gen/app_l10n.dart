@@ -16699,6 +16699,18 @@ abstract class AppL10n {
   /// **'Dark'**
   String get settingsThemeDark;
 
+  /// No description provided for @settingsFestiveThemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Festive themes'**
+  String get settingsFestiveThemes;
+
+  /// No description provided for @settingsFestiveThemesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Show subtle seasonal effects during holidays and winter.'**
+  String get settingsFestiveThemesDescription;
+
   /// No description provided for @settingsCloseWindow.
   ///
   /// In en, this message translates to:

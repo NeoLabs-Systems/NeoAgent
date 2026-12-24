@@ -688,6 +688,7 @@ class NeoAgentController extends ChangeNotifier {
 
   @override
   void dispose() {
+    festive.dispose();
     _AppNotificationService.onCallAction = null;
     _AppNotificationService.onApprovalAction = null;
     _AppNotificationService.stopListeningForActions();
@@ -730,6 +731,12 @@ class NeoAgentController extends ChangeNotifier {
   ComposerSendKey get composerSendKey => _composerSendKey;
 
   ThemeMode get themeMode => _appThemeMode;
+
+  late final NeoFestiveController festive = NeoFestiveController(
+    onPersist: (enabled) async {
+      await _prefs?.setBool('app.festiveThemes', enabled);
+    },
+  )..addListener(notifyListeners);
 
   /// Whether this phone checks its location against the account's geofences.
   bool get locationTriggersEnabled => _locationTriggersEnabled;
@@ -1035,6 +1042,9 @@ class NeoAgentController extends ChangeNotifier {
     _appThemeMode = ThemeMode.values.firstWhere(
       (mode) => mode.name == _prefs?.getString('app.themeMode'),
       orElse: () => ThemeMode.system,
+    );
+    festive.hydrateEnabled(
+      parseNeoFestiveEnabled(_prefs?.getBool('app.festiveThemes')),
     );
     _locationTriggersEnabled =
         _prefs?.getBool('mobile.locationTriggersEnabled') ?? true;

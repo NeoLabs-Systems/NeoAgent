@@ -518,7 +518,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
             _paintedBrightness = brightness;
             // Signed-in visitors of the landing page are sent here; offer
             // the way back.
-            return NeoHomeBanner(
+            final content = NeoHomeBanner(
               ready:
                   !_desktopAssistantPopupWindowMode &&
                   !_controller.isBooting &&
@@ -585,6 +585,11 @@ class _NeoAgentAppState extends State<NeoAgentApp>
                     ),
                 ],
               ),
+            );
+            if (_desktopAssistantPopupWindowMode) return content;
+            return NeoFestiveOverlay(
+              controller: _controller.festive,
+              child: content,
             );
           },
           home: _desktopAssistantPopupWindowMode

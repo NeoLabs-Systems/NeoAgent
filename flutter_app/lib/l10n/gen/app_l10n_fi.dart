@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_l10n.dart';
 
 // ignore_for_file: type=lint
@@ -10022,6 +10023,13 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get settingsThemeDark => 'Tumma';
+
+  @override
+  String get settingsFestiveThemes => 'Festive themes';
+
+  @override
+  String get settingsFestiveThemesDescription =>
+      'Show subtle seasonal effects during holidays and winter.';
 
   @override
   String get settingsCloseWindow => 'Kun suljet ikkunan';

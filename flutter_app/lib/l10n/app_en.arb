@@ -6359,6 +6359,8 @@
   "settingsThemeSystem": "System",
   "settingsThemeLight": "Light",
   "settingsThemeDark": "Dark",
+  "settingsFestiveThemes": "Festive themes",
+  "settingsFestiveThemesDescription": "Show subtle seasonal effects during holidays and winter.",
   "settingsCloseWindow": "When you close the window",
   "settingsCloseAsk": "Ask",
   "settingsCloseKeepRunningDescription": "NeoAgent keeps running in the background and stays reachable.",
