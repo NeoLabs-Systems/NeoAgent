@@ -19,9 +19,14 @@ func fakeNeoRouter(t *testing.T) *httptest.Server {
 			http.NotFound(w, r)
 			return
 		}
-		if r.Header.Get("Authorization") != "Bearer app-key" {
+		if auth := r.Header.Get("Authorization"); auth != "Bearer app-key" && auth != "Bearer mail-off-key" {
 			w.WriteHeader(http.StatusUnauthorized)
 			_, _ = w.Write([]byte(`{"error":{"code":"unauthorized","message":"Invalid key"}}`))
+			return
+		}
+		if r.Header.Get("Authorization") == "Bearer mail-off-key" {
+			w.WriteHeader(http.StatusForbidden)
+			_, _ = w.Write([]byte(`{"error":{"code":"EXTENSION_OFF","message":"Email is turned off for this account.","details":{"extension":"mail"}}}`))
 			return
 		}
 		_, _ = w.Write([]byte(`{"mailboxes":[` +
@@ -108,6 +113,18 @@ func TestEmailFromNeoRouterMailbox(t *testing.T) {
 	status, body = admin.do("GET", "/api/admin/config/email/neorouter-mailboxes", nil)
 	if status != 502 || !strings.Contains(string(body), "NeoRouter mailboxes could not be loaded.") {
 		t.Errorf("unreachable list: %d %s", status, body)
+	}
+
+	// With NeoRouter's email extension off the admin learns what to do, and the
+	// saved mailbox is kept for when it is on again.
+	s.connectNeoRouter(router.URL+"/v1", "mail-off-key")
+	status, body = admin.do("GET", "/api/admin/config/email/neorouter-mailboxes", nil)
+	if status != 409 || !strings.Contains(string(body), codeMailOff) || !strings.Contains(string(body), "Extensions") {
+		t.Errorf("email off: %d %s", status, body)
+	}
+	status, body = admin.do("PUT", "/api/admin/config/email", json.RawMessage(`{`+goodEmailForm+`,"neorouterMailbox":"mb_send"}`))
+	if status != 200 {
+		t.Errorf("keep mailbox while email is off: %d %s", status, body)
 	}
 
 	// Back to SMTP: the mailbox is cleared and SMTP's missing fields show.

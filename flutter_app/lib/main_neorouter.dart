@@ -1,7 +1,8 @@
 part of 'main.dart';
 
 /// "Connect NeoRouter": one sign-in sends chat, System One, speech to text,
-/// live voice, memory search, images and web search through a NeoRouter.
+/// live voice, memory search, images, web search and the cloud sandbox
+/// through a NeoRouter.
 /// The admin console shows it for the whole server ([scope] 'server'); for a
 /// person's own account ('user') it is a row in Settings → Models → Bring
 /// your own key, laid out like the other providers there. Each kind of work
@@ -410,17 +411,27 @@ class _NeoRouterRolesDialogState extends State<_NeoRouterRolesDialog> {
     'embeddings' => appStrings.neoRouterRoleEmbeddings,
     'images' => appStrings.neoRouterRoleImages,
     'search' => appStrings.neoRouterRoleSearch,
+    'sandbox' => appStrings.sandboxName,
     _ => role,
   };
 
   // How many models NeoRouter has for this work; when there are none, why:
   // the key may not use them, or (System One) only safety classifiers exist.
+  // Sandboxes are no models: they are there or refused.
   String _roleAvailability(
     String role,
     Map<String, dynamic> counts,
     Map<String, dynamic> notAllowed,
+    Map<String, dynamic> unavailable,
   ) {
+    final refused = unavailable[role]?.toString() ?? '';
+    if (refused.isNotEmpty) return CloudSandbox.refusalText(refused);
     final available = _asInt(counts[role]);
+    if (role == 'sandbox') {
+      return available > 0
+          ? appStrings.sandboxAvailable
+          : appStrings.neoRouterUnreachable;
+    }
     if (available > 0) return appStrings.neoRouterModelCountArg1(available);
     final hidden = _asInt(notAllowed[role]);
     if (hidden > 0) return appStrings.neoRouterNotAllowedArg1(hidden);
@@ -435,6 +446,7 @@ class _NeoRouterRolesDialogState extends State<_NeoRouterRolesDialog> {
         : null;
     final counts = _neoMap(offer?['roles']);
     final notAllowed = _neoMap(offer?['notAllowed']);
+    final unavailable = _neoMap(offer?['unavailable']);
     return AlertDialog(
       title: const Text('NeoRouter'),
       content: SizedBox(
@@ -460,7 +472,12 @@ class _NeoRouterRolesDialogState extends State<_NeoRouterRolesDialog> {
                   subtitle: offer == null
                       ? null
                       : Text(
-                          _roleAvailability(role, counts, notAllowed),
+                          _roleAvailability(
+                            role,
+                            counts,
+                            notAllowed,
+                            unavailable,
+                          ),
                           style: TextStyle(color: _textSecondary),
                         ),
                   value: _roles.contains(role),

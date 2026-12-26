@@ -9,7 +9,7 @@
 //   - A usage is a place a secret goes: "browser" fills a login form in
 //     protected mode, "http" adds authentication to an HTTPS request, "env"
 //     puts fields into a command's environment on a computer (cloud VM,
-//     Daytona sandbox, paired device), "android" types a login into an app.
+//     sandbox, paired device), "android" types a login into an app.
 //     Each usage owns its policy (origins, request target, computers, app
 //     packages), checked when the binding is saved and again on every use.
 //

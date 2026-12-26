@@ -10144,83 +10144,57 @@ class AppL10nEt extends AppL10n {
       'Allikate otsimine, lugemine ja kokkuvõtete tegemine.';
 
   @override
-  String get daytonaSandbox => 'Daytona liivakast';
+  String get sandboxName => 'NeoRouter liivakast';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB ketas';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Käivitamine…';
-
-  @override
-  String get daytonaFailed => 'Liivakasti viga';
-
-  @override
-  String get daytonaStopped => 'Peatatud – käivitub järgmise käsuga';
-
-  @override
-  String get daytonaNotCreated => 'Luuakse esimese käsuga';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktiivne';
-
-  @override
-  String get daytonaEdit => 'Muuda ühendust';
-
-  @override
-  String get daytonaRemoveTitle => 'Kas eemaldada Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agent ei saa enam sinu Daytona liivakastis käske käivitada.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Kustuta ka liivakast ja selle failid';
-
-  @override
-  String get daytonaConnectTitle => 'Ühenda Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Käivita agendi käsud ja failid Daytona pilveliivakastis. See luuakse esimesel kasutamisel ja peatub jõudeolekus ise.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Loo võti Daytona juhtpaneelil jaotises API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Jäta tühjaks, et säilitada võti, mis lõpeb $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'kustutatakse pärast $minutes min jõudeolekut';
   }
 
   @override
-  String get daytonaRegion => 'Piirkond';
+  String get sandboxStarting => 'Käivitamine…';
 
   @override
-  String get daytonaAdvanced => 'Täpsem';
+  String get sandboxFailed => 'Liivakasti viga';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Luuakse esimese käsuga';
 
   @override
-  String get daytonaApiUrlHelp => 'Ainult isehostitud Daytona jaoks.';
+  String get sandboxOff =>
+      'Liivakastid on NeoRouteris välja lülitatud. Lülita need seal jaotises Extensions sisse.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'NeoAgenti võti ei tohi veel liivakaste kasutada. Luba need NeoAgentile NeoRouteri API-võtmete all.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Tõmmis, millest uued liivakastid käivituvad. Tühi kasutab Daytona vaikimisi tõmmist.';
+  String get sandboxUnsupported =>
+      'Sellel NeoRouteril pole liivakaste. Nende kasutamiseks uuenda seda.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Võti töötab · $ms ms';
-  }
+  String get sandboxAvailable => 'Saadaval';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktiivne';
+
+  @override
+  String get sandboxStopTitle => 'Kas peatada liivakast?';
+
+  @override
+  String get sandboxStopBody =>
+      'See kustutab liivakasti ja selle failid. Järgmine käsk loob uue.';
+
+  @override
+  String get sandboxSetUp => 'Seadista NeoRouteri liivakast';
+
+  @override
+  String get sandboxNoScreen =>
       'Liivakastid käivitavad ainult käske ja faile; ekraani pole.';
 
   @override
@@ -12979,6 +12953,10 @@ class AppL10nEt extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'NeoRouteri postkasti kasutamiseks lubage sellel rakendusel saata sellest NeoRouteris jaotises API võtmed → E-posti juurdepääs.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-post on NeoRouteris välja lülitatud. Lülita see seal jaotises Extensions sisse.';
 
   @override
   String get adminProvidersModels => 'Tehisintellekti mudelid';

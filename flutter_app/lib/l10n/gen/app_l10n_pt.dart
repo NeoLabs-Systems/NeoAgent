@@ -10187,83 +10187,57 @@ class AppL10nPt extends AppL10n {
       'Pesquisando, lendo e resumindo fontes.';
 
   @override
-  String get daytonaSandbox => 'Sandbox Daytona';
+  String get sandboxName => 'Sandbox NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disco';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Iniciando…';
-
-  @override
-  String get daytonaFailed => 'Erro no sandbox';
-
-  @override
-  String get daytonaStopped => 'Parado — inicia no próximo comando';
-
-  @override
-  String get daytonaNotCreated => 'Criado no primeiro comando';
-
-  @override
-  String get daytonaAgentActive => 'Agente ativo';
-
-  @override
-  String get daytonaEdit => 'Editar conexão';
-
-  @override
-  String get daytonaRemoveTitle => 'Remover Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'O agente não poderá mais executar comandos no seu sandbox Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Excluir também o sandbox e seus arquivos';
-
-  @override
-  String get daytonaConnectTitle => 'Conectar Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Execute os comandos e arquivos do agente em um sandbox na nuvem Daytona. Ele é criado no primeiro uso e para sozinho quando ocioso.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Crie uma chave no painel do Daytona, em API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Deixe vazio para manter a chave terminada em $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'excluído após $minutes min de inatividade';
   }
 
   @override
-  String get daytonaRegion => 'Região';
+  String get sandboxStarting => 'Iniciando…';
 
   @override
-  String get daytonaAdvanced => 'Avançado';
+  String get sandboxFailed => 'Erro no sandbox';
 
   @override
-  String get daytonaApiUrl => 'URL da API';
+  String get sandboxNotCreated => 'Criado no primeiro comando';
 
   @override
-  String get daytonaApiUrlHelp => 'Apenas para um Daytona auto-hospedado.';
+  String get sandboxOff =>
+      'Os sandboxes estão desativados no NeoRouter. Ative-os lá, em Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'A chave do NeoAgent ainda não pode usar sandboxes. Permita-os para o NeoAgent em Chaves de API no NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'A imagem da qual novos sandboxes iniciam. Vazio usa o padrão do Daytona.';
+  String get sandboxUnsupported =>
+      'Este NeoRouter não tem sandboxes. Atualize-o para usá-los.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Chave funcionando · $ms ms';
-  }
+  String get sandboxAvailable => 'Disponível';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agente ativo';
+
+  @override
+  String get sandboxStopTitle => 'Parar o sandbox?';
+
+  @override
+  String get sandboxStopBody =>
+      'Isso exclui o sandbox e seus arquivos. O próximo comando cria um novo.';
+
+  @override
+  String get sandboxSetUp => 'Configurar sandbox NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Sandboxes executam apenas comandos e arquivos; não há tela para mostrar.';
 
   @override
@@ -13044,6 +13018,10 @@ class AppL10nPt extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Para usar uma caixa de correio NeoRouter, permita que esta app envie a partir dela no NeoRouter em Chaves de API → Acesso a email.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'O email está desativado no NeoRouter. Ative-o lá, em Extensions.';
 
   @override
   String get adminProvidersModels => 'Modelos de IA';

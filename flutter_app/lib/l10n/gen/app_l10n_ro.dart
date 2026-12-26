@@ -10184,83 +10184,57 @@ class AppL10nRo extends AppL10n {
       'Căutarea, citirea și rezumarea surselor.';
 
   @override
-  String get daytonaSandbox => 'Sandbox Daytona';
+  String get sandboxName => 'Sandbox NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disc';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Se pornește…';
-
-  @override
-  String get daytonaFailed => 'Eroare sandbox';
-
-  @override
-  String get daytonaStopped => 'Oprit — pornește la următoarea comandă';
-
-  @override
-  String get daytonaNotCreated => 'Creat la prima comandă';
-
-  @override
-  String get daytonaAgentActive => 'Agent activ';
-
-  @override
-  String get daytonaEdit => 'Editați conexiunea';
-
-  @override
-  String get daytonaRemoveTitle => 'Eliminați Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agentul nu va mai putea rula comenzi în sandboxul dvs. Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Ștergeți și sandboxul și fișierele sale';
-
-  @override
-  String get daytonaConnectTitle => 'Conectați Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Rulați comenzile și fișierele agentului într-un sandbox cloud Daytona. Este creat la prima utilizare și se oprește singur când este inactiv.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Creați o cheie în tabloul de bord Daytona, la API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Lăsați gol pentru a păstra cheia care se termină în $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'se șterge după $minutes min de inactivitate';
   }
 
   @override
-  String get daytonaRegion => 'Regiune';
+  String get sandboxStarting => 'Se pornește…';
 
   @override
-  String get daytonaAdvanced => 'Avansat';
+  String get sandboxFailed => 'Eroare sandbox';
 
   @override
-  String get daytonaApiUrl => 'URL API';
+  String get sandboxNotCreated => 'Creat la prima comandă';
 
   @override
-  String get daytonaApiUrlHelp => 'Doar pentru un Daytona găzduit de dvs.';
+  String get sandboxOff =>
+      'Sandboxurile sunt dezactivate în NeoRouter. Activați-le acolo, la Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Cheia NeoAgent nu poate folosi încă sandboxuri. Permiteți-le pentru NeoAgent la Chei API în NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Imaginea din care pornesc sandboxurile noi. Gol folosește imaginea implicită Daytona.';
+  String get sandboxUnsupported =>
+      'Acest NeoRouter nu are sandboxuri. Actualizați-l pentru a le folosi.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Cheia funcționează · $ms ms';
-  }
+  String get sandboxAvailable => 'Disponibil';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent activ';
+
+  @override
+  String get sandboxStopTitle => 'Opriți sandboxul?';
+
+  @override
+  String get sandboxStopBody =>
+      'Sandboxul și fișierele sale vor fi șterse. Următoarea comandă creează unul nou.';
+
+  @override
+  String get sandboxSetUp => 'Configurați sandboxul NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Sandboxurile rulează doar comenzi și fișiere; nu există ecran de afișat.';
 
   @override
@@ -13047,6 +13021,10 @@ class AppL10nRo extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Pentru a folosi o căsuță NeoRouter, permite acestei aplicații să trimită din ea în NeoRouter, la Chei API → Acces e-mail.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-mailul este dezactivat în NeoRouter. Activați-l acolo, la Extensions.';
 
   @override
   String get adminProvidersModels => 'Modele de IA';

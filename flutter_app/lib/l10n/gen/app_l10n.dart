@@ -16903,143 +16903,95 @@ abstract class AppL10n {
   /// **'Searching, reading and summarizing sources.'**
   String get settingsTaskModelResearchDescription;
 
-  /// No description provided for @daytonaSandbox.
+  /// No description provided for @sandboxName.
   ///
   /// In en, this message translates to:
-  /// **'Daytona sandbox'**
-  String get daytonaSandbox;
+  /// **'NeoRouter sandbox'**
+  String get sandboxName;
 
-  /// No description provided for @daytonaResources.
+  /// No description provided for @sandboxResources.
   ///
   /// In en, this message translates to:
-  /// **'{cpu} CPU · {memory} GB RAM · {disk} GB disk'**
-  String daytonaResources(String cpu, String memory, String disk);
+  /// **'{cpu} CPU · {memory} GB RAM'**
+  String sandboxResources(String cpu, String memory);
 
-  /// No description provided for @daytonaStarting.
+  /// No description provided for @sandboxDeletedWhenIdle.
+  ///
+  /// In en, this message translates to:
+  /// **'deleted after {minutes} min idle'**
+  String sandboxDeletedWhenIdle(int minutes);
+
+  /// No description provided for @sandboxStarting.
   ///
   /// In en, this message translates to:
   /// **'Starting…'**
-  String get daytonaStarting;
+  String get sandboxStarting;
 
-  /// No description provided for @daytonaFailed.
+  /// No description provided for @sandboxFailed.
   ///
   /// In en, this message translates to:
   /// **'Sandbox error'**
-  String get daytonaFailed;
+  String get sandboxFailed;
 
-  /// No description provided for @daytonaStopped.
-  ///
-  /// In en, this message translates to:
-  /// **'Stopped — starts with the next command'**
-  String get daytonaStopped;
-
-  /// No description provided for @daytonaNotCreated.
+  /// No description provided for @sandboxNotCreated.
   ///
   /// In en, this message translates to:
   /// **'Created with the first command'**
-  String get daytonaNotCreated;
+  String get sandboxNotCreated;
 
-  /// No description provided for @daytonaAgentActive.
+  /// No description provided for @sandboxOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sandboxes are turned off in NeoRouter. Turn them on there under Extensions.'**
+  String get sandboxOff;
+
+  /// No description provided for @sandboxNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'NeoAgent\'s key may not use sandboxes yet. Allow them for NeoAgent under API keys in NeoRouter.'**
+  String get sandboxNotAllowed;
+
+  /// No description provided for @sandboxUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This NeoRouter has no sandboxes. Update it to use them.'**
+  String get sandboxUnsupported;
+
+  /// No description provided for @sandboxAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get sandboxAvailable;
+
+  /// No description provided for @sandboxAgentActive.
   ///
   /// In en, this message translates to:
   /// **'Agent active'**
-  String get daytonaAgentActive;
+  String get sandboxAgentActive;
 
-  /// No description provided for @daytonaEdit.
+  /// No description provided for @sandboxStopTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit connection'**
-  String get daytonaEdit;
+  /// **'Stop the sandbox?'**
+  String get sandboxStopTitle;
 
-  /// No description provided for @daytonaRemoveTitle.
+  /// No description provided for @sandboxStopBody.
   ///
   /// In en, this message translates to:
-  /// **'Remove Daytona?'**
-  String get daytonaRemoveTitle;
+  /// **'This deletes the sandbox and its files. The next command creates a new one.'**
+  String get sandboxStopBody;
 
-  /// No description provided for @daytonaRemoveBody.
+  /// No description provided for @sandboxSetUp.
   ///
   /// In en, this message translates to:
-  /// **'The agent can no longer run commands in your Daytona sandbox.'**
-  String get daytonaRemoveBody;
+  /// **'Set up NeoRouter sandbox'**
+  String get sandboxSetUp;
 
-  /// No description provided for @daytonaDeleteSandbox.
-  ///
-  /// In en, this message translates to:
-  /// **'Also delete the sandbox and its files'**
-  String get daytonaDeleteSandbox;
-
-  /// No description provided for @daytonaConnectTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect Daytona'**
-  String get daytonaConnectTitle;
-
-  /// No description provided for @daytonaConnectDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Run the agent\'s commands and files in a Daytona cloud sandbox. It is created on first use and stops itself when idle.'**
-  String get daytonaConnectDescription;
-
-  /// No description provided for @daytonaKeyHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a key in the Daytona dashboard under API Keys.'**
-  String get daytonaKeyHelp;
-
-  /// No description provided for @daytonaKeyReplaces.
-  ///
-  /// In en, this message translates to:
-  /// **'Leave empty to keep the key ending in {hint}'**
-  String daytonaKeyReplaces(String hint);
-
-  /// No description provided for @daytonaRegion.
-  ///
-  /// In en, this message translates to:
-  /// **'Region'**
-  String get daytonaRegion;
-
-  /// No description provided for @daytonaAdvanced.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced'**
-  String get daytonaAdvanced;
-
-  /// No description provided for @daytonaApiUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'API URL'**
-  String get daytonaApiUrl;
-
-  /// No description provided for @daytonaApiUrlHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Only for a self-hosted Daytona.'**
-  String get daytonaApiUrlHelp;
-
-  /// No description provided for @daytonaSnapshot.
-  ///
-  /// In en, this message translates to:
-  /// **'Snapshot'**
-  String get daytonaSnapshot;
-
-  /// No description provided for @daytonaSnapshotHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The image new sandboxes start from. Empty uses Daytona\'s default.'**
-  String get daytonaSnapshotHelp;
-
-  /// No description provided for @daytonaKeyWorks.
-  ///
-  /// In en, this message translates to:
-  /// **'Key works · {ms} ms'**
-  String daytonaKeyWorks(int ms);
-
-  /// No description provided for @daytonaNoScreen.
+  /// No description provided for @sandboxNoScreen.
   ///
   /// In en, this message translates to:
   /// **'Sandboxes run commands and files only; there is no screen to show.'**
-  String get daytonaNoScreen;
+  String get sandboxNoScreen;
 
   /// No description provided for @endpointApiMode.
   ///
@@ -21636,6 +21588,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'To use a NeoRouter mailbox, allow this app to send from it in NeoRouter under API keys → Email access.'**
   String get adminEmailNeoRouterMailboxHint;
+
+  /// No description provided for @adminEmailNeoRouterMailOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Email is turned off in NeoRouter. Turn it on there under Extensions.'**
+  String get adminEmailNeoRouterMailOff;
 
   /// No description provided for @adminProvidersModels.
   ///

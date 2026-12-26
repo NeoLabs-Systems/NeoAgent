@@ -1,9 +1,6 @@
-// Package neorouterapi connects NeoAgent to a NeoRouter: the "Connect
-// NeoRouter" settings routes (/api/neorouter), the device sign-in that fetches
-// a key, the router's connection (the server's own, set by an admin, or a
-// person's), what the router offers per role, and the client that calls its
-// OpenAI-style API.
-//
-// The AI engine uses Service to find the connection for a role and to call the
-// router (models, embeddings, images, search).
+// Package neorouterapi is NeoAgent's side of "Connect NeoRouter": whose
+// connection handles which kind of work (a person's own, else the server's),
+// the /api/neorouter settings routes and the live-voice provider that follows
+// from it. The connection itself, the sign-in and the API client are
+// neolabs-go's neorouter package.
 package neorouterapi

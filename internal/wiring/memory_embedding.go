@@ -30,12 +30,12 @@ func (a memoryEmbeddingAdapter) Embed(ctx context.Context, req memory.EmbedReque
 	conn, err := a.router.ForRole(ctx, req.UserID, req.AgentID, "embeddings")
 	if err == nil && conn != nil {
 		result, callErr := a.router.Embed(ctx, conn, embedding.Truncate(req.Text), req.InputType)
-		if callErr == nil && result != nil {
+		if callErr == nil {
 			vector := make([]float32, len(result.Vector))
 			for i, v := range result.Vector {
 				vector[i] = float32(v)
 			}
-			return &memory.Embedding{Vector: vector, Provider: "neorouter", Model: result.Model, Dimensions: len(vector)}, nil
+			return &memory.Embedding{Vector: vector, Provider: "neorouter", Model: result.Space, Dimensions: len(vector)}, nil
 		}
 	}
 	if err := ctx.Err(); err != nil {

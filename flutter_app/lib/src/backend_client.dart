@@ -1453,32 +1453,6 @@ class BackendClient {
     );
   }
 
-  /// Checks a Daytona API key without saving it: `{ok, latencyMs}`.
-  Future<Map<String, dynamic>> testDaytona(
-    String baseUrl,
-    Map<String, dynamic> connection,
-  ) {
-    return postMap(baseUrl, '/api/computer/daytona/test', connection);
-  }
-
-  /// Saves the user's Daytona account; the sandbox is made on first use.
-  Future<Map<String, dynamic>> connectDaytona(
-    String baseUrl,
-    Map<String, dynamic> connection,
-  ) {
-    return putMap(baseUrl, '/api/computer/daytona', connection);
-  }
-
-  Future<Map<String, dynamic>> disconnectDaytona(
-    String baseUrl, {
-    required bool deleteSandbox,
-  }) {
-    return deleteMap(
-      baseUrl,
-      '/api/computer/daytona?deleteSandbox=$deleteSandbox',
-    );
-  }
-
   /// A one-time code another machine uses with `neoagent connect`.
   Future<Map<String, dynamic>> startComputerPairing(String baseUrl) {
     return postMap(

@@ -60,9 +60,7 @@ func (s systemOneSource) Provider(ctx context.Context, user int64, agent string,
 		if conn == nil {
 			return nil, errors.New("NeoRouter does not serve SystemOne for this agent.")
 		}
-		server := s.router.ServerConnection()
-		trusted := conn.Scope == "server" || (server != nil && server.APIBase == conn.APIBase)
-		p, err := providers.New("neorouter", providers.Config{Config: transport.Config{APIKey: conn.APIKey, BaseURL: conn.APIBase, HTTPClient: modelHTTP(trusted)}})
+		p, err := providers.New("neorouter", providers.Config{Config: transport.Config{APIKey: conn.APIKey, BaseURL: conn.APIBase, HTTPClient: modelHTTP(s.router.Trusts(conn))}})
 		if err != nil {
 			return nil, err
 		}

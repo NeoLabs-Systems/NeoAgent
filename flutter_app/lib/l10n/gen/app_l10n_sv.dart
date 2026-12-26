@@ -10140,83 +10140,57 @@ class AppL10nSv extends AppL10n {
       'Söka, läsa och sammanfatta källor.';
 
   @override
-  String get daytonaSandbox => 'Daytona-sandlåda';
+  String get sandboxName => 'NeoRouter-sandlåda';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Startar…';
-
-  @override
-  String get daytonaFailed => 'Fel i sandlådan';
-
-  @override
-  String get daytonaStopped => 'Stoppad – startar vid nästa kommando';
-
-  @override
-  String get daytonaNotCreated => 'Skapas vid första kommandot';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktiv';
-
-  @override
-  String get daytonaEdit => 'Redigera anslutning';
-
-  @override
-  String get daytonaRemoveTitle => 'Ta bort Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agenten kan inte längre köra kommandon i din Daytona-sandlåda.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Ta även bort sandlådan och dess filer';
-
-  @override
-  String get daytonaConnectTitle => 'Anslut Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Kör agentens kommandon och filer i en Daytona-sandlåda i molnet. Den skapas vid första användningen och stoppas av sig själv vid inaktivitet.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Skapa en nyckel i Daytonas instrumentpanel under API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Lämna tomt för att behålla nyckeln som slutar på $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'tas bort efter $minutes min inaktivitet';
   }
 
   @override
-  String get daytonaRegion => 'Region';
+  String get sandboxStarting => 'Startar…';
 
   @override
-  String get daytonaAdvanced => 'Avancerat';
+  String get sandboxFailed => 'Fel i sandlådan';
 
   @override
-  String get daytonaApiUrl => 'API-URL';
+  String get sandboxNotCreated => 'Skapas vid första kommandot';
 
   @override
-  String get daytonaApiUrlHelp => 'Endast för ett egenhostat Daytona.';
+  String get sandboxOff =>
+      'Sandlådor är avstängda i NeoRouter. Slå på dem där under Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'NeoAgents nyckel får inte använda sandlådor än. Tillåt dem för NeoAgent under API-nycklar i NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Avbildningen som nya sandlådor startar från. Tomt använder Daytonas standard.';
+  String get sandboxUnsupported =>
+      'Den här NeoRoutern har inga sandlådor. Uppdatera den för att använda dem.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Nyckeln fungerar · $ms ms';
-  }
+  String get sandboxAvailable => 'Tillgänglig';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktiv';
+
+  @override
+  String get sandboxStopTitle => 'Stoppa sandlådan?';
+
+  @override
+  String get sandboxStopBody =>
+      'Det tar bort sandlådan och dess filer. Nästa kommando skapar en ny.';
+
+  @override
+  String get sandboxSetUp => 'Konfigurera NeoRouter-sandlåda';
+
+  @override
+  String get sandboxNoScreen =>
       'Sandlådor kör bara kommandon och filer; det finns ingen skärm att visa.';
 
   @override
@@ -12989,6 +12963,10 @@ class AppL10nSv extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'För att använda en NeoRouter-brevlåda, tillåt den här appen att skicka från den i NeoRouter under API-nycklar → E-poståtkomst.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-post är avstängd i NeoRouter. Slå på det där under Extensions.';
 
   @override
   String get adminProvidersModels => 'AI-modeller';

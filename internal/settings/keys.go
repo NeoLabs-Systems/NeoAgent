@@ -20,7 +20,7 @@ var agentSettingKeys = setOf(
 // Data-sharing consent is only changed through /api/account/data-sharing.
 var serverManagedKeys = setOf("ai_provider_configs", "ai_provider_api_keys", "usage_data_sharing")
 
-var hiddenKeys = setOf("ai_provider_api_keys", "usage_data_sharing")
+var hiddenKeys = setOf("ai_provider_api_keys", "usage_data_sharing", "sandbox_session")
 
 var retiredKeys = setOf(
 	"voice_tts_provider", "voice_tts_model", "voice_tts_voice", "voice_media_mode", "browser_backend",

@@ -96,7 +96,6 @@ func (c *ComputerAPI) Routes(mux *http.ServeMux) {
 	route("POST /api/computer/devices/{id}/pause", c.pauseDevice)
 	route("DELETE /api/computer/devices/{id}", c.revokeDevice)
 	c.pairingRoutes(mux)
-	c.daytonaRoutes(route)
 	route("GET /api/computer/provider", c.getProvider)
 	route("PUT /api/computer/provider", c.putProvider)
 	route("POST /api/computer/start", c.start)
@@ -348,9 +347,9 @@ func DevicesSnapshot(ctx context.Context, mgr *runtime.Manager, reg *desktop.Reg
 		"leases":           leasesOut,
 	}
 	if mgr != nil {
-		sandbox := mgr.DaytonaConnection(ctx, userKey)
-		sandbox.Set("control", leasesOut[runtime.ProviderDaytona])
-		out["daytona"] = sandbox
+		sandbox := mgr.Sandbox().Status(ctx, userKey)
+		sandbox.Set("control", leasesOut[runtime.ProviderSandbox])
+		out[runtime.ProviderSandbox] = sandbox
 	}
 	return out
 }

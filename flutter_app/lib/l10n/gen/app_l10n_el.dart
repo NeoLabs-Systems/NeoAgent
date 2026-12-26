@@ -10225,84 +10225,57 @@ class AppL10nEl extends AppL10n {
       'Αναζήτηση, ανάγνωση και σύνοψη πηγών.';
 
   @override
-  String get daytonaSandbox => 'Sandbox Daytona';
+  String get sandboxName => 'Sandbox NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB δίσκος';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Εκκίνηση…';
-
-  @override
-  String get daytonaFailed => 'Σφάλμα sandbox';
-
-  @override
-  String get daytonaStopped => 'Σταματημένο – ξεκινά με την επόμενη εντολή';
-
-  @override
-  String get daytonaNotCreated => 'Δημιουργείται με την πρώτη εντολή';
-
-  @override
-  String get daytonaAgentActive => 'Ο πράκτορας είναι ενεργός';
-
-  @override
-  String get daytonaEdit => 'Επεξεργασία σύνδεσης';
-
-  @override
-  String get daytonaRemoveTitle => 'Κατάργηση του Daytona;';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Ο πράκτορας δεν θα μπορεί πλέον να εκτελεί εντολές στο sandbox σας Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Διαγραφή και του sandbox και των αρχείων του';
-
-  @override
-  String get daytonaConnectTitle => 'Σύνδεση Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Εκτελέστε τις εντολές και τα αρχεία του πράκτορα σε ένα cloud sandbox Daytona. Δημιουργείται στην πρώτη χρήση και σταματά μόνο του όταν είναι αδρανές.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Δημιουργήστε ένα κλειδί στον πίνακα ελέγχου του Daytona, στην ενότητα API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Αφήστε κενό για να διατηρήσετε το κλειδί που λήγει σε $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'διαγράφεται μετά από $minutes λεπτά αδράνειας';
   }
 
   @override
-  String get daytonaRegion => 'Περιοχή';
+  String get sandboxStarting => 'Εκκίνηση…';
 
   @override
-  String get daytonaAdvanced => 'Για προχωρημένους';
+  String get sandboxFailed => 'Σφάλμα sandbox';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Δημιουργείται με την πρώτη εντολή';
 
   @override
-  String get daytonaApiUrlHelp => 'Μόνο για αυτο-φιλοξενούμενο Daytona.';
+  String get sandboxOff =>
+      'Τα sandbox είναι απενεργοποιημένα στο NeoRouter. Ενεργοποιήστε τα εκεί, στο Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Το κλειδί του NeoAgent δεν μπορεί ακόμη να χρησιμοποιήσει sandbox. Επιτρέψτε τα για το NeoAgent στα Κλειδιά API του NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Η εικόνα από την οποία ξεκινούν τα νέα sandbox. Κενό χρησιμοποιεί την προεπιλογή του Daytona.';
+  String get sandboxUnsupported =>
+      'Αυτό το NeoRouter δεν έχει sandbox. Ενημερώστε το για να τα χρησιμοποιήσετε.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Το κλειδί λειτουργεί · $ms ms';
-  }
+  String get sandboxAvailable => 'Διαθέσιμο';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Ο πράκτορας είναι ενεργός';
+
+  @override
+  String get sandboxStopTitle => 'Διακοπή του sandbox;';
+
+  @override
+  String get sandboxStopBody =>
+      'Θα διαγραφούν το sandbox και τα αρχεία του. Η επόμενη εντολή δημιουργεί νέο.';
+
+  @override
+  String get sandboxSetUp => 'Ρύθμιση sandbox NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Τα sandbox εκτελούν μόνο εντολές και αρχεία· δεν υπάρχει οθόνη για προβολή.';
 
   @override
@@ -13101,6 +13074,10 @@ class AppL10nEl extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Για να χρησιμοποιήσετε γραμματοκιβώτιο NeoRouter, επιτρέψτε σε αυτήν την εφαρμογή να στέλνει από αυτό στο NeoRouter, στο Κλειδιά API → Πρόσβαση email.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'Το email είναι απενεργοποιημένο στο NeoRouter. Ενεργοποιήστε το εκεί, στο Extensions.';
 
   @override
   String get adminProvidersModels => 'Μοντέλα AI';

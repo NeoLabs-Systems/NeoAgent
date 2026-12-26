@@ -2347,7 +2347,7 @@ class RunStepItem {
         final lower = explicit.toLowerCase();
         return ToolDeviceInfo(
           label: lower == 'cloud' ? 'Cloud' : explicit,
-          provider: lower == 'cloud' || lower == DaytonaSandbox.target
+          provider: lower == 'cloud' || lower == CloudSandbox.target
               ? lower
               : 'local',
         );

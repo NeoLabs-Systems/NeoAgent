@@ -10182,84 +10182,57 @@ class AppL10nPl extends AppL10n {
       'Wyszukiwanie, czytanie i podsumowywanie źródeł.';
 
   @override
-  String get daytonaSandbox => 'Środowisko Daytona';
+  String get sandboxName => 'Środowisko NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB dysku';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Uruchamianie…';
-
-  @override
-  String get daytonaFailed => 'Błąd środowiska';
-
-  @override
-  String get daytonaStopped =>
-      'Zatrzymane — uruchomi się przy następnym poleceniu';
-
-  @override
-  String get daytonaNotCreated => 'Zostanie utworzone przy pierwszym poleceniu';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktywny';
-
-  @override
-  String get daytonaEdit => 'Edytuj połączenie';
-
-  @override
-  String get daytonaRemoveTitle => 'Usunąć Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agent nie będzie już mógł uruchamiać poleceń w Twoim środowisku Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Usuń też środowisko i jego pliki';
-
-  @override
-  String get daytonaConnectTitle => 'Połącz Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Uruchamiaj polecenia i pliki agenta w chmurowym środowisku Daytona. Jest tworzone przy pierwszym użyciu i samo się zatrzymuje, gdy jest bezczynne.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Utwórz klucz w panelu Daytona w sekcji API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Pozostaw puste, aby zachować klucz kończący się na $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'usuwane po $minutes min bezczynności';
   }
 
   @override
-  String get daytonaRegion => 'Region';
+  String get sandboxStarting => 'Uruchamianie…';
 
   @override
-  String get daytonaAdvanced => 'Zaawansowane';
+  String get sandboxFailed => 'Błąd środowiska';
 
   @override
-  String get daytonaApiUrl => 'URL API';
+  String get sandboxNotCreated => 'Zostanie utworzone przy pierwszym poleceniu';
 
   @override
-  String get daytonaApiUrlHelp => 'Tylko dla samodzielnie hostowanego Daytona.';
+  String get sandboxOff =>
+      'Środowiska są wyłączone w NeoRouterze. Włącz je tam w sekcji Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Klucz NeoAgenta nie może jeszcze używać środowisk. Zezwól na nie dla NeoAgenta w sekcji Klucze API w NeoRouterze.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Obraz, z którego startują nowe środowiska. Puste — domyślny obraz Daytona.';
+  String get sandboxUnsupported =>
+      'Ten NeoRouter nie ma środowisk. Zaktualizuj go, aby z nich korzystać.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Klucz działa · $ms ms';
-  }
+  String get sandboxAvailable => 'Dostępne';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktywny';
+
+  @override
+  String get sandboxStopTitle => 'Zatrzymać środowisko?';
+
+  @override
+  String get sandboxStopBody =>
+      'Spowoduje to usunięcie środowiska i jego plików. Następne polecenie utworzy nowe.';
+
+  @override
+  String get sandboxSetUp => 'Skonfiguruj środowisko NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Środowiska uruchamiają tylko polecenia i pliki; nie ma ekranu do pokazania.';
 
   @override
@@ -13052,6 +13025,10 @@ class AppL10nPl extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Aby użyć skrzynki NeoRouter, zezwól tej aplikacji na wysyłanie z niej w NeoRouter w Klucze API → Dostęp do e-maili.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-mail jest wyłączony w NeoRouterze. Włącz go tam w sekcji Extensions.';
 
   @override
   String get adminProvidersModels => 'Modele AI';

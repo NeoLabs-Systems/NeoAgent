@@ -238,7 +238,7 @@ func (r toolRuntime) Process(ctx context.Context, userID int64, deviceTarget str
 }
 
 // GuestHostAddress is "" for every computer but the cloud one: a paired device
-// or a Daytona sandbox cannot reach this server on it.
+// or a sandbox cannot reach this server on it.
 func (r toolRuntime) GuestHostAddress(userID int64, deviceTarget string) string {
 	if provider, err := r.m.ResolveProvider(userKey(userID), deviceTarget); err != nil || provider != runtime.ProviderCloud {
 		return ""

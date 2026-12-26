@@ -9,9 +9,9 @@ import (
 
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
-	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 )
 
 // modelReference holds the release dates, prices and tool support most
@@ -251,7 +251,7 @@ func (c settingsCatalogAdapter) listModelsWithStatus(ctx context.Context, userID
 	}
 	if c.nr != nil {
 		if conn := c.routerForRole(ctx, userID, agentID, "chat"); conn != nil {
-			every := func(neorouterapi.Model) bool { return true }
+			every := func(neorouter.Model) bool { return true }
 			if ms, old, err := c.routerModels(ctx, conn, "chat", every); err == nil {
 				stale = stale || old
 				for _, m := range ms {
@@ -287,7 +287,7 @@ func (c settingsCatalogAdapter) decisionModels(ctx context.Context, userID int64
 	}
 	if c.nr != nil {
 		if conn := c.routerForRole(ctx, userID, agentID, "system_one"); conn != nil {
-			if list, _, err := c.routerModels(ctx, conn, "moderation", neorouterapi.IsDecisionModel); err == nil {
+			if list, _, err := c.routerModels(ctx, conn, "moderation", neorouter.IsDecisionModel); err == nil {
 				for _, m := range list {
 					rows = append(rows, map[string]any{
 						"id": "neorouter::" + m.ID, "modelId": m.ID, "label": m.ID + " (NeoRouter)", "provider": "neorouter",

@@ -90,8 +90,8 @@ func TestLocalBrowserUnsupportedMethodsGuideToSupportedPaths(t *testing.T) {
 	}
 }
 
-func TestNoDaytonaScreenDistinguishesInteractiveDesktop(t *testing.T) {
-	err := noDaytonaScreen()
+func TestNoSandboxScreenDistinguishesInteractiveDesktop(t *testing.T) {
+	err := noSandboxScreen()
 	var coded *CodedError
 	if !errors.As(err, &coded) {
 		t.Fatalf("expected *CodedError, got %T", err)

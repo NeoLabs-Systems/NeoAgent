@@ -4,12 +4,9 @@ import (
 	"context"
 	"log/slog"
 	"net/http"
-	"os"
-	"sync"
-	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
-	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 )
 
 // EnvStore reads and persists server-wide environment settings.
@@ -37,38 +34,25 @@ type Accounts interface {
 
 // Config configures the NeoRouter service.
 type Config struct {
-	Env        EnvStore
-	Settings   SettingsStore
-	Accounts   Accounts
+	Env      EnvStore
+	Settings SettingsStore
+	Accounts Accounts
+	Checker  *cloudsec.Checker
+	// AllowPrivate lets people connect a NeoRouter on a private network. The
+	// server's own may always be on one.
+	AllowPrivate bool
+	// HTTPClient replaces the guarded clients, for tests.
 	HTTPClient *http.Client
-	Checker    *cloudsec.Checker
-	Now        func() time.Time
-	Hostname   func() (string, error)
 	Log        *slog.Logger
 }
 
-// Service manages NeoRouter connections, offers, device sign-in, and API calls.
+// Service is the NeoRouter client with NeoAgent's connections.
 type Service struct {
-	env         EnvStore
-	settings    SettingsStore
-	accounts    Accounts
-	http        *http.Client
-	trustedHTTP *http.Client
-	checker     *cloudsec.Checker
-	now         func() time.Time
-	hostname    func() (string, error)
-	log         *slog.Logger
-
-	offerMu    sync.Mutex
-	offerCache map[string]cachedOffer
-
-	flowMu sync.Mutex
-	flows  map[string]*signInFlow
-
-	ctxMu  sync.Mutex
-	ctx    context.Context
-	cancel context.CancelFunc
-	wg     sync.WaitGroup
+	*neorouter.Client
+	env      EnvStore
+	settings SettingsStore
+	accounts Accounts
+	checker  *cloudsec.Checker
 }
 
 type nopEnv struct{}
@@ -76,77 +60,18 @@ type nopEnv struct{}
 func (nopEnv) Get(string) string        { return "" }
 func (nopEnv) Set(string, string) error { return nil }
 
-// New creates a NeoRouter Service.
+// New creates a NeoRouter Service. Close it when the app stops.
 func New(cfg Config) *Service {
-	env := cfg.Env
-	if env == nil {
-		env = nopEnv{}
+	s := &Service{env: cfg.Env, settings: cfg.Settings, accounts: cfg.Accounts, checker: cfg.Checker}
+	if s.env == nil {
+		s.env = nopEnv{}
 	}
-	httpClient := cfg.HTTPClient
-	if httpClient == nil {
-		httpClient = ssrf.NewClient(ssrf.Options{Timeout: 30 * time.Second})
+	if s.checker == nil {
+		s.checker = &cloudsec.Checker{}
 	}
-	trustedHTTP := cfg.HTTPClient
-	if trustedHTTP == nil {
-		trustedHTTP = ssrf.NewClient(ssrf.Options{Timeout: 30 * time.Second, AllowPrivate: true})
-	}
-	checker := cfg.Checker
-	if checker == nil {
-		checker = &cloudsec.Checker{}
-	}
-	now := cfg.Now
-	if now == nil {
-		now = time.Now
-	}
-	hostname := cfg.Hostname
-	if hostname == nil {
-		hostname = os.Hostname
-	}
-	log := cfg.Log
-	if log == nil {
-		log = slog.Default()
-	}
-	ctx, cancel := context.WithCancel(context.Background())
-	return &Service{
-		env:         env,
-		settings:    cfg.Settings,
-		accounts:    cfg.Accounts,
-		http:        httpClient,
-		trustedHTTP: trustedHTTP,
-		checker:     checker,
-		now:         now,
-		hostname:    hostname,
-		log:         log,
-		offerCache:  make(map[string]cachedOffer),
-		flows:       make(map[string]*signInFlow),
-		ctx:         ctx,
-		cancel:      cancel,
-	}
-}
-
-// Start satisfies the optional lifecycle contract.
-func (s *Service) Start(ctx context.Context) error {
-	s.ctxMu.Lock()
-	defer s.ctxMu.Unlock()
-	if s.ctx == nil || s.ctx.Err() != nil {
-		s.ctx, s.cancel = context.WithCancel(ctx)
-	}
-	return nil
-}
-
-// Stop cancels any in-flight device-flow pollers and waits for them to exit.
-func (s *Service) Stop() {
-	s.ctxMu.Lock()
-	cancel := s.cancel
-	s.ctxMu.Unlock()
-	if cancel != nil {
-		cancel()
-	}
-	s.wg.Wait()
-}
-
-func (s *Service) bgContext() context.Context {
-	s.ctxMu.Lock()
-	defer s.ctxMu.Unlock()
-	return s.ctx
+	s.Client = neorouter.New(neorouter.Options{
+		ClientID: "neoagent", AppName: "NeoAgent", Roles: Roles,
+		Server: s.ServerConnection, AllowPrivate: cfg.AllowPrivate, HTTPClient: cfg.HTTPClient, Log: cfg.Log,
+	})
+	return s
 }

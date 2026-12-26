@@ -1999,6 +1999,9 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
   List<Map<String, dynamic>> _mailboxes = const <Map<String, dynamic>>[];
   bool _mailboxesLoaded = false;
 
+  /// Email is switched off under Extensions in the server's NeoRouter.
+  bool _neorouterMailOff = false;
+
   @override
   NeoAgentController get _controller => widget.controller;
 
@@ -2029,6 +2032,7 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
   Future<void> _fetchMailboxes() async {
     _mailboxes = const <Map<String, dynamic>>[];
     _mailboxesLoaded = false;
+    _neorouterMailOff = false;
     if (!_neorouterConnected) return;
     try {
       final data = await _client.fetchAdminEmailMailboxes(_baseUrl);
@@ -2036,9 +2040,11 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
         data['mailboxes'],
       ).where((m) => (m['id']?.toString() ?? '').isNotEmpty).toList();
       _mailboxesLoaded = true;
-    } catch (_) {
-      // Shown as if NeoRouter had nothing to offer, without the hint.
-    }
+    } on BackendException catch (error) {
+      // Any other failure shows as if NeoRouter had nothing to offer, without
+      // the hint.
+      _neorouterMailOff = error.code == 'NEOROUTER_MAIL_OFF';
+    } catch (_) {}
   }
 
   /// Takes the `{configured, missing, settings}` shape both GET and PUT return.
@@ -2147,6 +2153,9 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
     if (!_neorouterConnected) return null;
     final known = _mailboxes.any((m) => m['id']?.toString() == _mailbox);
     if (_mailboxes.isEmpty && _mailbox.isEmpty) {
+      if (_neorouterMailOff) {
+        return _InlineNote(message: appStrings.adminEmailNeoRouterMailOff);
+      }
       if (!_mailboxesLoaded) return null;
       return _InlineNote(message: appStrings.adminEmailNeoRouterMailboxHint);
     }
@@ -2156,10 +2165,15 @@ class _AdminCfgEmailCardState extends State<_AdminCfgEmailCard>
       isExpanded: true,
       decoration: InputDecoration(
         labelText: appStrings.adminEmailSendWith,
-        helperText: _mailbox.isEmpty
+        helperText: _mailbox.isEmpty || _neorouterMailOff
             ? null
             : appStrings.adminEmailSendWithMailboxHelper,
         helperMaxLines: 2,
+        // A mailbox is chosen, but its mail cannot go out now.
+        errorText: _mailbox.isNotEmpty && _neorouterMailOff
+            ? appStrings.adminEmailNeoRouterMailOff
+            : null,
+        errorMaxLines: 3,
       ),
       items: <DropdownMenuItem<String>>[
         DropdownMenuItem(

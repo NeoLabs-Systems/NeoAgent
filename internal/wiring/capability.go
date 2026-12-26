@@ -71,11 +71,11 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 			}
 		}
 	}
-	daytona := c.computer.DaytonaConnected(ctx, userKey(userID))
-	if len(active) == 0 && !daytona {
+	def := c.computer.DefaultTarget(userKey(userID))
+	sandbox := c.computer.Sandbox().Usable(ctx, userKey(userID))
+	if len(active) == 0 && !sandbox && !def.IsSandbox() {
 		return ""
 	}
-	def := c.computer.DefaultTarget(userKey(userID))
 	origin := desktop.OriginDeviceFromContext(ctx)
 	lines := []string{"Devices (omit device to use the default computer; pass device=\"<name>\" only to target another):"}
 	cloudTags := []string{"cloud"}
@@ -86,12 +86,15 @@ func (c capabilityHealth) devicesLine(ctx context.Context, userID int64) string 
 		cloudTags = append(cloudTags, "default")
 	}
 	lines = append(lines, "- Cloud ("+strings.Join(cloudTags, ", ")+")")
-	if daytona {
-		tags := "daytona, sandbox, no interactive desktop; shell and files only"
-		if def.IsDaytona() {
-			tags += ", default"
+	if sandbox || def.IsSandbox() {
+		tags := []string{"cloud sandbox, deleted with its files when idle", "no interactive desktop; shell and files only"}
+		if !sandbox {
+			tags = append(tags, "unavailable")
 		}
-		lines = append(lines, "- Daytona ("+tags+")")
+		if def.IsSandbox() {
+			tags = append(tags, "default")
+		}
+		lines = append(lines, "- Sandbox ("+strings.Join(tags, ", ")+")")
 	}
 	for _, d := range active {
 		var tags []string

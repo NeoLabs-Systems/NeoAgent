@@ -10198,83 +10198,57 @@ class AppL10nHu extends AppL10n {
       'Források keresése, olvasása, összegzése.';
 
   @override
-  String get daytonaSandbox => 'Daytona homokozó';
+  String get sandboxName => 'NeoRouter homokozó';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB lemez';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Indítás…';
-
-  @override
-  String get daytonaFailed => 'Homokozóhiba';
-
-  @override
-  String get daytonaStopped => 'Leállítva – a következő paranccsal indul';
-
-  @override
-  String get daytonaNotCreated => 'Az első paranccsal jön létre';
-
-  @override
-  String get daytonaAgentActive => 'Ügynök aktív';
-
-  @override
-  String get daytonaEdit => 'Kapcsolat szerkesztése';
-
-  @override
-  String get daytonaRemoveTitle => 'Eltávolítod a Daytonát?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Az ügynök többé nem futtathat parancsokat a Daytona homokozódban.';
-
-  @override
-  String get daytonaDeleteSandbox => 'A homokozó és a fájljai törlése is';
-
-  @override
-  String get daytonaConnectTitle => 'Daytona csatlakoztatása';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Az ügynök parancsai és fájljai egy Daytona felhős homokozóban futnak. Első használatkor jön létre, és tétlenség esetén magától leáll.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Hozz létre kulcsot a Daytona irányítópultján, az API Keys alatt.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Hagyd üresen a(z) $hint végű kulcs megtartásához';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return '$minutes perc tétlenség után törlődik';
   }
 
   @override
-  String get daytonaRegion => 'Régió';
+  String get sandboxStarting => 'Indítás…';
 
   @override
-  String get daytonaAdvanced => 'Speciális';
+  String get sandboxFailed => 'Homokozóhiba';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Az első paranccsal jön létre';
 
   @override
-  String get daytonaApiUrlHelp => 'Csak saját üzemeltetésű Daytonához.';
+  String get sandboxOff =>
+      'A homokozók ki vannak kapcsolva a NeoRouterben. Kapcsold be őket ott, az Extensions alatt.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'A NeoAgent kulcsa még nem használhat homokozókat. Engedélyezd őket a NeoAgentnek a NeoRouter API-kulcsok részében.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'A lemezkép, amelyből az új homokozók indulnak. Üresen a Daytona alapértelmezettje.';
+  String get sandboxUnsupported =>
+      'Ebben a NeoRouterben nincsenek homokozók. A használatukhoz frissítsd.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'A kulcs működik · $ms ms';
-  }
+  String get sandboxAvailable => 'Elérhető';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Ügynök aktív';
+
+  @override
+  String get sandboxStopTitle => 'Leállítod a homokozót?';
+
+  @override
+  String get sandboxStopBody =>
+      'Ez törli a homokozót és a fájljait. A következő parancs újat hoz létre.';
+
+  @override
+  String get sandboxSetUp => 'NeoRouter homokozó beállítása';
+
+  @override
+  String get sandboxNoScreen =>
       'A homokozók csak parancsokat és fájlokat futtatnak; nincs megjeleníthető képernyő.';
 
   @override
@@ -13043,6 +13017,10 @@ class AppL10nHu extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'NeoRouter-postafiók használatához engedélyezze ennek az alkalmazásnak a küldést a NeoRouterben az API-kulcsok → E-mail-hozzáférés alatt.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'Az e-mail ki van kapcsolva a NeoRouterben. Kapcsold be ott, az Extensions alatt.';
 
   @override
   String get adminProvidersModels => 'MI-modellek';

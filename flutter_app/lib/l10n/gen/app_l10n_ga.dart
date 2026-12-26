@@ -10210,84 +10210,57 @@ class AppL10nGa extends AppL10n {
       'Foinsí a chuardach, a léamh agus a achoimriú.';
 
   @override
-  String get daytonaSandbox => 'Bosca gainimh Daytona';
+  String get sandboxName => 'Bosca gainimh NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB diosca';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Á thosú…';
-
-  @override
-  String get daytonaFailed => 'Earráid bhosca gainimh';
-
-  @override
-  String get daytonaStopped => 'Stoptha — tosóidh sé leis an gcéad ordú eile';
-
-  @override
-  String get daytonaNotCreated => 'Cruthófar é leis an gcéad ordú';
-
-  @override
-  String get daytonaAgentActive => 'Gníomhaire gníomhach';
-
-  @override
-  String get daytonaEdit => 'Cuir an ceangal in eagar';
-
-  @override
-  String get daytonaRemoveTitle => 'Bain Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Ní bheidh an gníomhaire in ann orduithe a rith i do bhosca gainimh Daytona níos mó.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Scrios an bosca gainimh agus a chomhaid freisin';
-
-  @override
-  String get daytonaConnectTitle => 'Ceangail Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Rith orduithe agus comhaid an ghníomhaire i mbosca gainimh scamaill Daytona. Cruthaítear é an chéad uair a úsáidtear é agus stopann sé féin nuair atá sé díomhaoin.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Cruthaigh eochair i ndeais Daytona faoi API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Fág folamh chun an eochair dar críoch $hint a choinneáil';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'scriostar é tar éis $minutes nóim díomhaoin';
   }
 
   @override
-  String get daytonaRegion => 'Réigiún';
+  String get sandboxStarting => 'Á thosú…';
 
   @override
-  String get daytonaAdvanced => 'Ardleibhéal';
+  String get sandboxFailed => 'Earráid bhosca gainimh';
 
   @override
-  String get daytonaApiUrl => 'URL an API';
+  String get sandboxNotCreated => 'Cruthófar é leis an gcéad ordú';
 
   @override
-  String get daytonaApiUrlHelp => 'Do Daytona féinóstáilte amháin.';
+  String get sandboxOff =>
+      'Tá boscaí gainimh múchta i NeoRouter. Cuir ar siúl ansin iad faoi Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Ní féidir le heochair NeoAgent boscaí gainimh a úsáid fós. Ceadaigh iad do NeoAgent faoi Eochracha API in NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'An íomhá óna dtosaíonn boscaí gainimh nua. Úsáideann folamh réamhshocrú Daytona.';
+  String get sandboxUnsupported =>
+      'Níl boscaí gainimh ag an NeoRouter seo. Nuashonraigh é chun iad a úsáid.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Oibríonn an eochair · $ms ms';
-  }
+  String get sandboxAvailable => 'Ar fáil';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Gníomhaire gníomhach';
+
+  @override
+  String get sandboxStopTitle => 'Stop an bosca gainimh?';
+
+  @override
+  String get sandboxStopBody =>
+      'Scriosfar an bosca gainimh agus a chomhaid. Cruthóidh an chéad ordú eile ceann nua.';
+
+  @override
+  String get sandboxSetUp => 'Socraigh bosca gainimh NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Ní ritheann boscaí gainimh ach orduithe agus comhaid; níl scáileán le taispeáint.';
 
   @override
@@ -13068,6 +13041,10 @@ class AppL10nGa extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Chun bosca poist NeoRouter a úsáid, ceadaigh don aip seo seoladh uaidh i NeoRouter faoi Eochracha API → Rochtain ríomhphoist.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'Tá ríomhphost múchta i NeoRouter. Cuir ar siúl ansin é faoi Extensions.';
 
   @override
   String get adminProvidersModels => 'Múnlaí AI';

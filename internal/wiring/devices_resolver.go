@@ -14,8 +14,8 @@ type toolDeviceResolver struct {
 	m *runtime.Manager
 }
 
-// daytonaDevice is the user's Daytona sandbox as a tool's device.
-var daytonaDevice = &handlers.DeviceInfo{Label: "Daytona", Provider: runtime.ProviderDaytona}
+// sandboxDevice is the sandbox of the user's NeoRouter as a tool's device.
+var sandboxDevice = &handlers.DeviceInfo{Label: "Sandbox", Provider: runtime.ProviderSandbox}
 
 func deviceDisplayLabel(d *desktop.Device) string {
 	if d == nil {
@@ -43,12 +43,12 @@ func (r toolDeviceResolver) ResolveDeviceArg(ctx context.Context, userID int64, 
 		if lower == runtime.ProviderCloud {
 			return runtime.ProviderCloud, &handlers.DeviceInfo{Label: "Cloud", Provider: runtime.ProviderCloud}, nil
 		}
-		if lower == runtime.ProviderDaytona {
-			t, err := r.m.ResolveTarget(userKey(userID), runtime.ProviderDaytona)
+		if lower == runtime.ProviderSandbox {
+			t, err := r.m.ResolveTarget(userKey(userID), runtime.ProviderSandbox)
 			if err != nil {
 				return "", nil, err
 			}
-			return t.String(), daytonaDevice, nil
+			return t.String(), sandboxDevice, nil
 		}
 		if lower == runtime.ProviderLocal {
 			if reg == nil {
@@ -141,8 +141,8 @@ func (r toolDeviceResolver) ResolveDeviceArg(ctx context.Context, userID int64, 
 	if t.IsCloud() {
 		return runtime.ProviderCloud, &handlers.DeviceInfo{Label: "Cloud", Provider: runtime.ProviderCloud}, nil
 	}
-	if t.IsDaytona() {
-		return t.String(), daytonaDevice, nil
+	if t.IsSandbox() {
+		return t.String(), sandboxDevice, nil
 	}
 	if reg == nil {
 		return runtime.ProviderLocal, &handlers.DeviceInfo{Label: "Local", Provider: runtime.ProviderLocal}, nil

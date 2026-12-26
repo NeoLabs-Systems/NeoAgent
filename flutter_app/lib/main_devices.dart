@@ -164,7 +164,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
     final teachStatus = controller.teachRuntime['status']?.toString() ?? 'idle';
     final hasOtherComputers =
         controller.computerDevices.any(_isComputerDevice) ||
-        controller.daytonaSandbox.connected;
+        controller.cloudSandbox.connected;
     final teaching = <String>{
       'recording',
       'synthesizing',
@@ -204,7 +204,7 @@ class _DevicesPanelState extends State<DevicesPanel> {
                   deviceTarget: widget.deviceTarget,
                 )
               : null,
-          onTeach: !local && provider != DaytonaSandbox.target && running && !teaching
+          onTeach: !local && provider != CloudSandbox.target && running && !teaching
               ? () => setState(
                   () => _teachComposerVisible = !_teachComposerVisible,
                 )
@@ -282,53 +282,49 @@ class _DevicesPanelState extends State<DevicesPanel> {
 
   List<Widget> _computerAddActions(BuildContext context) {
     final controller = widget.controller;
-    final daytona = controller.daytonaSandbox;
     return <Widget>[
       TextButton.icon(
         onPressed: () => _openAddComputer(context, controller),
         icon: const Icon(Icons.add_rounded, size: 18),
         label: Text(appStrings.devicesAddComputer),
       ),
-      if (daytona.available && !daytona.connected)
+      if (!controller.cloudSandbox.connected)
         TextButton.icon(
-          onPressed: () => _openDaytona(context, controller),
+          onPressed: controller.openNeoRouterSettings,
           icon: const Icon(Icons.cloud_queue_rounded, size: 18),
-          label: Text(appStrings.daytonaConnectTitle),
+          label: Text(appStrings.sandboxSetUp),
         ),
     ];
   }
 
-  /// Cloud, a Daytona sandbox, desktops and command-line machines. Phones
+  /// Cloud, the NeoRouter sandbox, desktops and command-line machines. Phones
   /// live in the Android tab.
   Widget _buildComputerBar(BuildContext context) {
     final controller = widget.controller;
-    final daytona = controller.daytonaSandbox;
+    final sandbox = controller.cloudSandbox;
     return _DeviceBar(
       controller: controller,
       defaultLabel: appStrings.deviceBarDefaultComputer,
       includes: _isComputerDevice,
       targets: <_DeviceBarTarget>[
         _DeviceBarTarget(target: 'cloud', label: appStrings.devicesCloud),
-        if (daytona.connected)
+        if (sandbox.connected)
           _DeviceBarTarget(
-            target: DaytonaSandbox.target,
-            label: 'Daytona',
-            // A connected sandbox counts as online: it starts on the next
-            // command.
-            online: daytona.state != 'error',
+            target: CloudSandbox.target,
+            label: appStrings.sandboxName,
+            // It counts as online while stopped: the next command makes one.
+            online: sandbox.usable,
           ),
       ],
       leadingRows: <Widget>[
-        if (daytona.connected)
-          DaytonaSandboxRow(
-            sandbox: daytona,
-            busy: controller.isDaytonaBusy,
+        if (sandbox.connected)
+          CloudSandboxRow(
+            sandbox: sandbox,
+            busy: controller.isCloudSandboxBusy,
             readyColor: _success,
             pendingColor: _warning,
-            onStop: controller.stopDaytona,
-            onEdit: () => _openDaytona(context, controller),
-            onRemove: (deleteSandbox) =>
-                controller.disconnectDaytona(deleteSandbox: deleteSandbox),
+            onStop: controller.stopCloudSandbox,
+            onManage: controller.openNeoRouterSettings,
           ),
       ],
       addActions: _computerAddActions(context),
@@ -389,12 +385,12 @@ class _DevicesPanelState extends State<DevicesPanel> {
         state: state,
       );
     }
-    if (provider == DaytonaSandbox.target) {
+    if (provider == CloudSandbox.target) {
       return _ComputerEmptyState(
         icon: Icons.cloud_queue_rounded,
-        title: appStrings.daytonaSandbox,
-        message: '${controller.daytonaSandbox.statusLine}\n'
-            '${appStrings.daytonaNoScreen}',
+        title: appStrings.sandboxName,
+        message: '${controller.cloudSandbox.statusLine}\n'
+            '${appStrings.sandboxNoScreen}',
       );
     }
     final theme = Theme.of(context);
@@ -2117,17 +2113,5 @@ Future<void> _openAddComputer(
     start: controller.startComputerPairing,
     status: controller.computerPairingStatus,
     onConnected: controller.refreshComputerDevices,
-  );
-}
-
-Future<void> _openDaytona(
-  BuildContext context,
-  NeoAgentController controller,
-) {
-  return DaytonaConnectSheet.show(
-    context,
-    current: controller.daytonaSandbox,
-    test: controller.testDaytona,
-    connect: controller.connectDaytona,
   );
 }

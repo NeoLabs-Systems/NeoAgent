@@ -10143,83 +10143,57 @@ class AppL10nCs extends AppL10n {
       'Vyhledávání, čtení a sumarizace zdrojů.';
 
   @override
-  String get daytonaSandbox => 'Pískoviště Daytona';
+  String get sandboxName => 'Pískoviště NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disk';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Spouštění…';
-
-  @override
-  String get daytonaFailed => 'Chyba pískoviště';
-
-  @override
-  String get daytonaStopped => 'Zastaveno – spustí se dalším příkazem';
-
-  @override
-  String get daytonaNotCreated => 'Vytvoří se prvním příkazem';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktivní';
-
-  @override
-  String get daytonaEdit => 'Upravit připojení';
-
-  @override
-  String get daytonaRemoveTitle => 'Odebrat Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agent už nebude moci spouštět příkazy ve vašem pískovišti Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Smazat také pískoviště a jeho soubory';
-
-  @override
-  String get daytonaConnectTitle => 'Připojit Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Spouštějte příkazy a soubory agenta v cloudovém pískovišti Daytona. Vytvoří se při prvním použití a při nečinnosti se samo zastaví.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Vytvořte klíč v ovládacím panelu Daytona v části API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Ponechte prázdné, chcete-li zachovat klíč končící na $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'smaže se po $minutes min nečinnosti';
   }
 
   @override
-  String get daytonaRegion => 'Oblast';
+  String get sandboxStarting => 'Spouštění…';
 
   @override
-  String get daytonaAdvanced => 'Pokročilé';
+  String get sandboxFailed => 'Chyba pískoviště';
 
   @override
-  String get daytonaApiUrl => 'URL API';
+  String get sandboxNotCreated => 'Vytvoří se prvním příkazem';
 
   @override
-  String get daytonaApiUrlHelp => 'Pouze pro vlastní hostovanou Daytona.';
+  String get sandboxOff =>
+      'Pískoviště jsou v NeoRouteru vypnutá. Zapněte je tam v části Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Klíč NeoAgentu zatím nesmí používat pískoviště. Povolte je pro NeoAgent v NeoRouteru v části Klíče API.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Obraz, ze kterého startují nová pískoviště. Prázdné použije výchozí obraz Daytona.';
+  String get sandboxUnsupported =>
+      'Tento NeoRouter nemá pískoviště. Chcete-li je používat, aktualizujte ho.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Klíč funguje · $ms ms';
-  }
+  String get sandboxAvailable => 'K dispozici';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktivní';
+
+  @override
+  String get sandboxStopTitle => 'Zastavit pískoviště?';
+
+  @override
+  String get sandboxStopBody =>
+      'Tím se smaže pískoviště i jeho soubory. Další příkaz vytvoří nové.';
+
+  @override
+  String get sandboxSetUp => 'Nastavit pískoviště NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Pískoviště spouštějí jen příkazy a soubory; není zde žádná obrazovka.';
 
   @override
@@ -12988,6 +12962,10 @@ class AppL10nCs extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Chcete-li použít schránku NeoRouteru, povolte této aplikaci odesílání z ní v NeoRouteru v části Klíče API → Přístup k e-mailu.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-mail je v NeoRouteru vypnutý. Zapněte ho tam v části Extensions.';
 
   @override
   String get adminProvidersModels => 'Modely AI';

@@ -10149,84 +10149,57 @@ class AppL10nSl extends AppL10n {
       'Iskanje, branje in povzemanje virov.';
 
   @override
-  String get daytonaSandbox => 'Peskovnik Daytona';
+  String get sandboxName => 'Peskovnik NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Zaganjanje…';
-
-  @override
-  String get daytonaFailed => 'Napaka peskovnika';
-
-  @override
-  String get daytonaStopped => 'Ustavljen – zažene se ob naslednjem ukazu';
-
-  @override
-  String get daytonaNotCreated => 'Ustvari se ob prvem ukazu';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktiven';
-
-  @override
-  String get daytonaEdit => 'Uredi povezavo';
-
-  @override
-  String get daytonaRemoveTitle => 'Odstranim Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agent ne bo več mogel izvajati ukazov v vašem peskovniku Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Izbriši tudi peskovnik in njegove datoteke';
-
-  @override
-  String get daytonaConnectTitle => 'Poveži Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Izvajajte ukaze in datoteke agenta v oblačnem peskovniku Daytona. Ustvari se ob prvi uporabi in se ob nedejavnosti sam ustavi.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Ustvarite ključ na nadzorni plošči Daytona pod API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Pustite prazno, da ohranite ključ, ki se konča s $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'izbriše se po $minutes min nedejavnosti';
   }
 
   @override
-  String get daytonaRegion => 'Regija';
+  String get sandboxStarting => 'Zaganjanje…';
 
   @override
-  String get daytonaAdvanced => 'Napredno';
+  String get sandboxFailed => 'Napaka peskovnika';
 
   @override
-  String get daytonaApiUrl => 'URL API-ja';
+  String get sandboxNotCreated => 'Ustvari se ob prvem ukazu';
 
   @override
-  String get daytonaApiUrlHelp => 'Samo za samostojno gostovano Daytona.';
+  String get sandboxOff =>
+      'Peskovniki so v NeoRouterju izklopljeni. Vklopite jih tam pod Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Ključ NeoAgenta še ne sme uporabljati peskovnikov. Dovolite jih za NeoAgent pod API ključi v NeoRouterju.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Slika, iz katere se zaženejo novi peskovniki. Prazno uporabi privzeto sliko Daytona.';
+  String get sandboxUnsupported =>
+      'Ta NeoRouter nima peskovnikov. Za uporabo ga posodobite.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Ključ deluje · $ms ms';
-  }
+  String get sandboxAvailable => 'Na voljo';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktiven';
+
+  @override
+  String get sandboxStopTitle => 'Ustaviti peskovnik?';
+
+  @override
+  String get sandboxStopBody =>
+      'S tem se izbrišejo peskovnik in njegove datoteke. Naslednji ukaz ustvari novega.';
+
+  @override
+  String get sandboxSetUp => 'Nastavi peskovnik NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Peskovniki izvajajo le ukaze in datoteke; zaslona ni.';
 
   @override
@@ -13008,6 +12981,10 @@ class AppL10nSl extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Za uporabo nabiralnika NeoRouter v NeoRouter pod Ključi API → Dostop do e-pošte dovolite tej aplikaciji pošiljanje iz njega.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-pošta je v NeoRouterju izklopljena. Vklopite jo tam pod Extensions.';
 
   @override
   String get adminProvidersModels => 'Modeli UI';

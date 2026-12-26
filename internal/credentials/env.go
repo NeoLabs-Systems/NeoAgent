@@ -11,7 +11,7 @@ const maxCommandBindings = 8
 
 // CommandEnv resolves env bindings into the variables one command receives on
 // the computer rc names. rc.DeviceTarget must be the resolved target
-// ("cloud", "daytona", "local:<id>"): a binding limited to some computers is
+// ("cloud", "sandbox", "local:<id>"): a binding limited to some computers is
 // refused anywhere else, and on an unresolved target. Every value is
 // remembered for the run, so its later tool results are scrubbed of it.
 func (b *Broker) CommandEnv(ctx context.Context, userID int64, agentID string, bindingIDs []string, rc RunContext) (map[string]string, error) {

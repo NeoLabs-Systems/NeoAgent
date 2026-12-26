@@ -51,7 +51,7 @@ String _usageHint(Object? usageType) => switch (usageType) {
 
 String _computerLabel(String computer) => switch (computer) {
   'cloud' => appStrings.cloudComputer,
-  'daytona' => appStrings.daytonaSandbox,
+  'sandbox' => appStrings.sandboxName,
   _ when computer.startsWith('local') => appStrings.pairedDevices,
   _ => computer,
 };
@@ -828,8 +828,8 @@ class _CredentialBindingDialogState extends State<_CredentialBindingDialog> {
             child: Text(appStrings.cloudComputer),
           ),
           DropdownMenuItem(
-            value: 'daytona',
-            child: Text(appStrings.daytonaSandbox),
+            value: 'sandbox',
+            child: Text(appStrings.sandboxName),
           ),
           DropdownMenuItem(
             value: 'local',

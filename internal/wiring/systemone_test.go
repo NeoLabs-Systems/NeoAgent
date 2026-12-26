@@ -66,7 +66,7 @@ func TestSystemOneUsesOperatorNeoRouter(t *testing.T) {
 	nr := neorouterapi.New(neorouterapi.Config{Env: envAdapter{getenv: func(k string) string {
 		return map[string]string{"NEOROUTER_BASE_URL": server.URL, "NEOROUTER_API_KEY": "key"}[k]
 	}}, Settings: nrSettingsAdapter{store: store}})
-	defer nr.Stop()
+	defer nr.Close()
 	failures := &aimodels.Failures{Cooldowns: aimodels.DefaultCooldowns()}
 	catalog := settingsCatalogAdapter{store: store, nr: nr}
 	svc := systemone.Service{Source: systemOneSource{store: store, catalog: catalog, router: nr, failures: failures}}

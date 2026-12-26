@@ -10162,83 +10162,57 @@ class AppL10nMt extends AppL10n {
       'Tiftix, qari u sommarju tas-sorsi.';
 
   @override
-  String get daytonaSandbox => 'Sandbox ta\' Daytona';
+  String get sandboxName => 'Sandbox ta\' NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Qed jibda…';
-
-  @override
-  String get daytonaFailed => 'Żball fis-sandbox';
-
-  @override
-  String get daytonaStopped => 'Imwaqqaf — jibda mal-kmand li jmiss';
-
-  @override
-  String get daytonaNotCreated => 'Jinħoloq mal-ewwel kmand';
-
-  @override
-  String get daytonaAgentActive => 'Aġent attiv';
-
-  @override
-  String get daytonaEdit => 'Editja l-konnessjoni';
-
-  @override
-  String get daytonaRemoveTitle => 'Neħħi Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'L-aġent ma jkunx jista\' jibqa\' jħaddem kmandi fis-sandbox tiegħek ta\' Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Ħassar ukoll is-sandbox u l-fajls tiegħu';
-
-  @override
-  String get daytonaConnectTitle => 'Qabbad Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Ħaddem il-kmandi u l-fajls tal-aġent f\'sandbox ta\' Daytona fil-cloud. Jinħoloq mal-ewwel użu u jieqaf waħdu meta ma jkunx qed jintuża.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Oħloq ċavetta fid-dashboard ta\' Daytona taħt API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Ħallih vojt biex iżżomm iċ-ċavetta li tispiċċa b\'$hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'jitħassar wara $minutes min bla użu';
   }
 
   @override
-  String get daytonaRegion => 'Reġjun';
+  String get sandboxStarting => 'Qed jibda…';
 
   @override
-  String get daytonaAdvanced => 'Avvanzat';
+  String get sandboxFailed => 'Żball fis-sandbox';
 
   @override
-  String get daytonaApiUrl => 'URL tal-API';
+  String get sandboxNotCreated => 'Jinħoloq mal-ewwel kmand';
 
   @override
-  String get daytonaApiUrlHelp => 'Biss għal Daytona ospitat minnek.';
+  String get sandboxOff =>
+      'Is-sandboxes huma mitfija f\'NeoRouter. Ixgħelhom hemm taħt Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Iċ-ċavetta ta\' NeoAgent għadha ma tistax tuża sandboxes. Ippermettihom għal NeoAgent taħt Ċwievet API fin-NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'L-immaġni li minnha jibdew is-sandboxes il-ġodda. Vojt juża dik standard ta\' Daytona.';
+  String get sandboxUnsupported =>
+      'Dan in-NeoRouter m\'għandux sandboxes. Aġġornah biex tużahom.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Iċ-ċavetta taħdem · $ms ms';
-  }
+  String get sandboxAvailable => 'Disponibbli';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Aġent attiv';
+
+  @override
+  String get sandboxStopTitle => 'Twaqqaf is-sandbox?';
+
+  @override
+  String get sandboxStopBody =>
+      'Dan iħassar is-sandbox u l-fajls tiegħu. Il-kmand li jmiss joħloq wieħed ġdid.';
+
+  @override
+  String get sandboxSetUp => 'Issettja s-sandbox ta\' NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Is-sandboxes iħaddmu biss kmandi u fajls; m\'hemmx skrin x\'juru.';
 
   @override
@@ -13032,6 +13006,10 @@ class AppL10nMt extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Biex tuża kaxxa postali ta\' NeoRouter, ħalli lil din l-app tibgħat minnha f\'NeoRouter taħt Ċwievet API → Aċċess għall-email.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'L-email hija mitfija f\'NeoRouter. Ixgħelha hemm taħt Extensions.';
 
   @override
   String get adminProvidersModels => 'Mudelli tal-AI';

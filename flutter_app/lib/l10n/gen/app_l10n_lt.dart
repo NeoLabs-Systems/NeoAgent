@@ -10164,84 +10164,57 @@ class AppL10nLt extends AppL10n {
       'Šaltinių paieška, skaitymas ir apibendrinimas.';
 
   @override
-  String get daytonaSandbox => 'Daytona smėlio dėžė';
+  String get sandboxName => 'NeoRouter smėlio dėžė';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disko';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Paleidžiama…';
-
-  @override
-  String get daytonaFailed => 'Smėlio dėžės klaida';
-
-  @override
-  String get daytonaStopped => 'Sustabdyta – pasileis su kita komanda';
-
-  @override
-  String get daytonaNotCreated => 'Sukuriama su pirmąja komanda';
-
-  @override
-  String get daytonaAgentActive => 'Agentas aktyvus';
-
-  @override
-  String get daytonaEdit => 'Redaguoti ryšį';
-
-  @override
-  String get daytonaRemoveTitle => 'Pašalinti Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agentas nebegalės vykdyti komandų jūsų Daytona smėlio dėžėje.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Taip pat ištrinti smėlio dėžę ir jos failus';
-
-  @override
-  String get daytonaConnectTitle => 'Prijungti Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Vykdykite agento komandas ir failus Daytona debesies smėlio dėžėje. Ji sukuriama pirmą kartą naudojant ir neveikdama sustoja pati.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Sukurkite raktą Daytona valdymo skydelio skiltyje API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Palikite tuščią, kad išliktų raktas, kurio pabaiga $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'ištrinama po $minutes min. neveiklumo';
   }
 
   @override
-  String get daytonaRegion => 'Regionas';
+  String get sandboxStarting => 'Paleidžiama…';
 
   @override
-  String get daytonaAdvanced => 'Išplėstiniai';
+  String get sandboxFailed => 'Smėlio dėžės klaida';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Sukuriama su pirmąja komanda';
 
   @override
-  String get daytonaApiUrlHelp => 'Tik savarankiškai talpinamai Daytona.';
+  String get sandboxOff =>
+      'Smėlio dėžės NeoRouter išjungtos. Įjunkite jas ten, skiltyje Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'NeoAgent raktas dar negali naudoti smėlio dėžių. Leiskite jas NeoAgent NeoRouter skiltyje API raktai.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Atvaizdas, iš kurio paleidžiamos naujos smėlio dėžės. Tuščia – numatytasis Daytona.';
+  String get sandboxUnsupported =>
+      'Šis NeoRouter neturi smėlio dėžių. Norėdami jas naudoti, atnaujinkite jį.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Raktas veikia · $ms ms';
-  }
+  String get sandboxAvailable => 'Pasiekiama';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agentas aktyvus';
+
+  @override
+  String get sandboxStopTitle => 'Sustabdyti smėlio dėžę?';
+
+  @override
+  String get sandboxStopBody =>
+      'Smėlio dėžė ir jos failai bus ištrinti. Kita komanda sukurs naują.';
+
+  @override
+  String get sandboxSetUp => 'Nustatyti NeoRouter smėlio dėžę';
+
+  @override
+  String get sandboxNoScreen =>
       'Smėlio dėžės vykdo tik komandas ir failus; ekrano nėra.';
 
   @override
@@ -13018,6 +12991,10 @@ class AppL10nLt extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Norėdami naudoti „NeoRouter“ pašto dėžutę, leiskite šiai programai siųsti iš jos „NeoRouter“ skiltyje API raktai → El. pašto prieiga.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'El. paštas NeoRouter išjungtas. Įjunkite jį ten, skiltyje Extensions.';
 
   @override
   String get adminProvidersModels => 'DI modeliai';

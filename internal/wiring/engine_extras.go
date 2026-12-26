@@ -11,12 +11,12 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
-	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/skilllearning"
 	"github.com/NeoLabs-Systems/neoagent/internal/teach"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
 )
 
@@ -86,7 +86,7 @@ func (v voiceDirectory) NeoRouterFor(userID int64, agentID, role string) (voice.
 }
 
 func (v voiceDirectory) NeoRouterModels(ctx context.Context, router voice.Router, role string) ([]voice.RouterModel, error) {
-	models, err := v.catalog.nr.ListModels(ctx, &neorouterapi.Connection{APIKey: router.APIKey, APIBase: router.APIBase}, role)
+	models, err := v.catalog.nr.ListModels(ctx, &neorouter.Connection{APIKey: router.APIKey, APIBase: router.APIBase}, role)
 	if err != nil {
 		return nil, err
 	}

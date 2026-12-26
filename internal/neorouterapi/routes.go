@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/ratelimit"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -64,21 +65,15 @@ func (s *Service) agentOf(r *http.Request, userID int64) string {
 	if raw == "" {
 		raw = strings.TrimSpace(r.Header.Get("X-Agent-Id"))
 	}
-	if s.accounts != nil {
-		return s.accounts.ResolveAgentID(r.Context(), userID, raw)
-	}
-	if raw == "" {
-		return "main"
-	}
-	return raw
+	return s.agentID(r.Context(), userID, raw)
 }
 
 func (s *Service) scopeOf(w http.ResponseWriter, r *http.Request, userID int64, rawScope string) (string, bool) {
-	if rawScope != "server" && rawScope != "user" {
+	if rawScope != neorouter.ScopeServer && rawScope != neorouter.ScopeUser {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": `scope must be "server" or "user".`})
 		return "", false
 	}
-	if rawScope == "server" && !s.isAdmin(r.Context(), userID) {
+	if rawScope == neorouter.ScopeServer && !s.isAdmin(r.Context(), userID) {
 		httpx.WriteJSON(w, http.StatusForbidden, map[string]any{
 			"error": "Only an admin can connect NeoRouter for the whole server.",
 			"code":  "ADMIN_REQUIRED",
@@ -89,31 +84,27 @@ func (s *Service) scopeOf(w http.ResponseWriter, r *http.Request, userID int64, 
 }
 
 type connectionState struct {
-	Connected bool     `json:"connected"`
-	Address   *string  `json:"address"`
-	Roles     []string `json:"roles"`
-	Offer     *Offer   `json:"offer"`
-	Reachable *bool    `json:"reachable,omitempty"`
+	Connected bool             `json:"connected"`
+	Address   *string          `json:"address"`
+	Roles     []string         `json:"roles"`
+	Offer     *neorouter.Offer `json:"offer"`
+	Reachable *bool            `json:"reachable,omitempty"`
 }
 
-func (s *Service) describe(ctx context.Context, conn *Connection, scope string, userID int64, agentID string) connectionState {
+func (s *Service) describe(ctx context.Context, conn *neorouter.Connection, scope string, userID int64, agentID string) connectionState {
 	if conn == nil {
 		return connectionState{Connected: false, Address: nil, Roles: []string{}, Offer: nil}
 	}
 	offer, _ := s.DescribeOffer(ctx, conn, true)
 	if offer != nil {
-		_ = s.ApplyLiveChoice(ctx, conn, scope, userID, agentID, true, offer)
+		_ = s.applyLiveChoice(ctx, conn, scope, userID, agentID, true, offer)
 	}
-	addr := conn.Origin
-	roles := append([]string(nil), conn.Roles...)
-	if roles == nil {
-		roles = []string{}
-	}
+	addr := conn.Origin()
 	reachable := offer != nil
 	return connectionState{
 		Connected: true,
 		Address:   &addr,
-		Roles:     roles,
+		Roles:     conn.Roles,
 		Offer:     offer,
 		Reachable: &reachable,
 	}
@@ -135,19 +126,19 @@ func (s *Service) handleGet(w http.ResponseWriter, r *http.Request, userID int64
 	go func() {
 		defer wg.Done()
 		if isAdmin {
-			serverState = s.describe(ctx, server, "server", userID, "")
+			serverState = s.describe(ctx, server, neorouter.ScopeServer, userID, "")
 		} else {
 			serverState = map[string]any{"connected": server != nil}
 		}
 	}()
 	go func() {
 		defer wg.Done()
-		userState = s.describe(ctx, userConn, "user", userID, agentID)
+		userState = s.describe(ctx, userConn, neorouter.ScopeUser, userID, agentID)
 	}()
 	wg.Wait()
 
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{
-		"roles":   Roles,
+		"roles":   Roles.Names(),
 		"isAdmin": isAdmin,
 		"server":  serverState,
 		"user":    userState,
@@ -168,9 +159,9 @@ func (s *Service) handleConnect(w http.ResponseWriter, r *http.Request, userID i
 		return
 	}
 	address := strings.TrimSpace(body.Address)
-	apiBase := APIBaseFor(address)
+	apiBase := neorouter.APIBase(address)
 	serverConn := s.ServerConnection()
-	if scope == "user" && apiBase != "" && (serverConn == nil || apiBase != serverConn.APIBase) {
+	if scope == neorouter.ScopeUser && apiBase != "" && (serverConn == nil || apiBase != serverConn.APIBase) {
 		res, err := s.checker.Validate(r.Context(), apiBase)
 		if err != nil {
 			httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": publicerr.Sanitize(err.Error(), "", "")})
@@ -182,15 +173,10 @@ func (s *Service) handleConnect(w http.ResponseWriter, r *http.Request, userID i
 		}
 	}
 	agentID := ""
-	if scope == "user" {
+	if scope == neorouter.ScopeUser {
 		agentID = s.agentOf(r, userID)
 	}
-	out, err := s.BeginSignIn(r.Context(), BeginSignInInput{
-		Scope:   scope,
-		UserID:  userID,
-		AgentID: agentID,
-		Address: address,
-	})
+	out, err := s.connect(r.Context(), scope, userID, agentID, address)
 	if err != nil {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": publicerr.Sanitize(err.Error(), "", "")})
 		return
@@ -199,7 +185,7 @@ func (s *Service) handleConnect(w http.ResponseWriter, r *http.Request, userID i
 }
 
 func (s *Service) handleConnectStatus(w http.ResponseWriter, r *http.Request, userID int64) {
-	res, ok := s.SignInStatus(r.PathValue("id"), userID)
+	res, ok := s.SignInStatus(r.PathValue("id"), owner(userID))
 	if !ok {
 		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "This sign-in expired. Start again."})
 		return
@@ -219,7 +205,7 @@ func (s *Service) handleUpdateRoles(w http.ResponseWriter, r *http.Request, user
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "roles must be a list."})
 		return
 	}
-	roles, err := s.UpdateRoles(r.Context(), scope, userID, s.agentOf(r, userID), body.Roles)
+	roles, err := s.updateRoles(r.Context(), scope, userID, s.agentOf(r, userID), body.Roles)
 	if err != nil {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": publicerr.Sanitize(err.Error(), "", "")})
 		return
@@ -232,7 +218,7 @@ func (s *Service) handleDisconnect(w http.ResponseWriter, r *http.Request, userI
 	if !ok {
 		return
 	}
-	if err := s.Disconnect(r.Context(), scope, userID, s.agentOf(r, userID)); err != nil {
+	if err := s.disconnect(r.Context(), scope, userID, s.agentOf(r, userID)); err != nil {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": publicerr.Sanitize(err.Error(), "", "")})
 		return
 	}

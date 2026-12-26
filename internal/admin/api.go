@@ -513,6 +513,9 @@ func (a *API) neorouterConnection(ctx context.Context) (baseURL, key string) {
 	return a.neorouter(ctx)
 }
 
+// codeMailOff is NeoRouter with its email extension switched off.
+const codeMailOff = "NEOROUTER_MAIL_OFF"
+
 // sendableMailboxes lists the NeoRouter mailboxes service email may send from.
 func (a *API) sendableMailboxes(ctx context.Context) ([]servicemail.NeoRouterMailbox, bool, error) {
 	baseURL, key := a.neorouterConnection(ctx)
@@ -520,6 +523,9 @@ func (a *API) sendableMailboxes(ctx context.Context) ([]servicemail.NeoRouterMai
 		return nil, false, nil
 	}
 	list, err := servicemail.SendableNeoRouterMailboxes(ctx, a.neorouterWeb, baseURL, key)
+	if errors.Is(err, servicemail.ErrNeoRouterMailOff) {
+		return nil, true, fail(http.StatusConflict, "Email is turned off in NeoRouter. Turn it on there under Extensions.", codeMailOff)
+	}
 	if err != nil {
 		a.log.Warn("could not list NeoRouter mailboxes", "error", err)
 		return nil, true, fail(http.StatusBadGateway, "NeoRouter mailboxes could not be loaded.", "NEOROUTER_UNAVAILABLE")

@@ -25,6 +25,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/providers"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/transport"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/realtime"
 )
 
@@ -101,7 +102,7 @@ func loadLiveModels(ctx context.Context, provider string, creds voice.Credential
 	ctx, cancel := context.WithTimeout(ctx, voiceModelTimeout)
 	defer cancel()
 	if provider == "neorouter" {
-		models, err := nr.ListModels(ctx, &neorouterapi.Connection{APIKey: creds.APIKey, APIBase: creds.BaseURL}, "live")
+		models, err := nr.ListModels(ctx, &neorouter.Connection{APIKey: creds.APIKey, APIBase: creds.BaseURL}, "live")
 		if err != nil {
 			return nil, err
 		}

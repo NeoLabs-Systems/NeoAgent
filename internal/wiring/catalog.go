@@ -15,11 +15,11 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/admin"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
-	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/providers"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/transport"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
 )
 
@@ -285,7 +285,7 @@ func loadProviderList(ctx context.Context, rt providerRuntime, decisions bool) (
 // routerModels are the models of typ a NeoRouter connection may use, those
 // keep accepts. They change whenever its owner changes something there, so a
 // held list is always replaced behind the caller.
-func (c settingsCatalogAdapter) routerModels(ctx context.Context, conn *neorouterapi.Connection, typ string, keep func(neorouterapi.Model) bool) ([]llm.CatalogModel, bool, error) {
+func (c settingsCatalogAdapter) routerModels(ctx context.Context, conn *neorouter.Connection, typ string, keep func(neorouter.Model) bool) ([]llm.CatalogModel, bool, error) {
 	key := fmt.Sprintf("neorouter:%x:%s", sha256.Sum256([]byte(conn.APIBase+"\x00"+conn.APIKey)), typ)
 	return c.cache.list(ctx, key, 0, c.held, func(ctx context.Context) ([]llm.CatalogModel, error) {
 		found, err := c.nr.ListModels(ctx, conn, typ)
@@ -334,7 +334,7 @@ func (c settingsCatalogAdapter) applyVisibility(ctx context.Context, userID int6
 	}
 }
 
-func (c settingsCatalogAdapter) routerForRole(ctx context.Context, userID int64, agentID, role string) *neorouterapi.Connection {
+func (c settingsCatalogAdapter) routerForRole(ctx context.Context, userID int64, agentID, role string) *neorouter.Connection {
 	if c.nr == nil {
 		return nil
 	}

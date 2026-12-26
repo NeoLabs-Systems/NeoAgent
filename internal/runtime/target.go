@@ -6,13 +6,13 @@ import (
 )
 
 // Target identifies which computer a run or command addresses.
-// Provider is "", "cloud", "daytona", or "local"; DeviceID is optional and only valid with "local".
+// Provider is "", "cloud", "sandbox", or "local"; DeviceID is optional and only valid with "local".
 type Target struct {
 	Provider string
 	DeviceID string
 }
 
-// ParseTarget parses "", "cloud", "daytona", "local", or "local:<deviceId>".
+// ParseTarget parses "", "cloud", "sandbox", "local", or "local:<deviceId>".
 func ParseTarget(s string) (Target, error) {
 	raw := strings.TrimSpace(s)
 	if raw == "" {
@@ -25,8 +25,8 @@ func ParseTarget(s string) (Target, error) {
 	if lower == ProviderLocal {
 		return Target{Provider: ProviderLocal}, nil
 	}
-	if lower == ProviderDaytona {
-		return Target{Provider: ProviderDaytona}, nil
+	if lower == ProviderSandbox {
+		return Target{Provider: ProviderSandbox}, nil
 	}
 	if strings.HasPrefix(lower, ProviderLocal+":") {
 		deviceID := strings.TrimSpace(raw[len(ProviderLocal)+1:])
@@ -38,10 +38,10 @@ func ParseTarget(s string) (Target, error) {
 		}
 		return Target{Provider: ProviderLocal, DeviceID: deviceID}, nil
 	}
-	return Target{}, &CodedError{Message: fmt.Sprintf("Computer provider must be cloud, daytona, local, or local:<deviceId> (got %q).", raw), Code: "INVALID_DEVICE_TARGET", Status: 400}
+	return Target{}, &CodedError{Message: fmt.Sprintf("Computer provider must be cloud, sandbox, local, or local:<deviceId> (got %q).", raw), Code: "INVALID_DEVICE_TARGET", Status: 400}
 }
 
-// String returns the canonical form: "", "cloud", "daytona", "local", or "local:<deviceId>".
+// String returns the canonical form: "", "cloud", "sandbox", "local", or "local:<deviceId>".
 func (t Target) String() string {
 	switch t.Provider {
 	case "":
@@ -64,8 +64,8 @@ func (t Target) IsZero() bool { return t.Provider == "" }
 // IsLocal reports a local computer target (with or without an explicit device ID).
 func (t Target) IsLocal() bool { return t.Provider == ProviderLocal }
 
-// IsDaytona reports the user's Daytona sandbox.
-func (t Target) IsDaytona() bool { return t.Provider == ProviderDaytona }
+// IsSandbox reports the sandbox of the user's NeoRouter.
+func (t Target) IsSandbox() bool { return t.Provider == ProviderSandbox }
 
 // IsCloud reports a cloud computer target.
 func (t Target) IsCloud() bool { return t.Provider == ProviderCloud }

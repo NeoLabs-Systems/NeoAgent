@@ -78,6 +78,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/embedding"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -203,8 +204,8 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Env:      envAdapter{env: envStore, getenv: os.Getenv},
 		Settings: nrSettingsAdapter{store: baseSettings.Store},
 		Accounts: nrAccountsAdapter{users: d.Users, agents: agents}, Log: d.Log,
-		Checker:    &urlChecker,
-		HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 30 * time.Second, AllowPrivate: cloudsec.AllowPrivate()}),
+		Checker:      &urlChecker,
+		AllowPrivate: cloudsec.AllowPrivate(),
 	})
 	app.router = nrSvc
 	modelCache := &catalogCache{}
@@ -421,7 +422,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		TrustProxy: d.Cfg.TrustProxy,
 		Log:        d.Log,
 		Telemetry:  d.Telemetry.StatusHandler(),
-		NeoRouter:  neorouterapi.ServerMail(os.Getenv),
+		NeoRouter:  neorouter.ServerMail(os.Getenv),
 		ModelCatalog: func(ctx context.Context) ([]string, error) {
 			catalog := settingsCatalogAdapter{store: baseSettings.Store, nr: nrSvc, users: d.Users, serverOnly: true, cache: modelCache, failures: failures}
 			models, _, _ := catalog.listModels(ctx, 0, "")
@@ -464,7 +465,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	_ = os.MkdirAll(skillsDir, 0o700)
 	inbound.workspaces = workspaces
 	taskMessaging.sender = toolMessaging{m: msgMgr, mem: memMgr, db: d.DB}
-	app.computer = newComputer(d, emitter, &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces, runPauser{link})
+	app.computer = newComputer(d, emitter, &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces, nrSvc, runPauser{link})
 	batch2.bindComputer(app.computer.Manager)
 	batch1.broker.SetBrowsers(credentialBrowsers{app.computer.Manager})
 	accountData.Runtime = app.computer.Manager
@@ -628,11 +629,6 @@ func (a *App) Start(ctx context.Context) error {
 	if a.Admin != nil {
 		a.Admin.StartUpdateChecks(ctx)
 	}
-	if a.router != nil {
-		if err := a.router.Start(ctx); err != nil {
-			return err
-		}
-	}
 	if a.memory != nil {
 		a.memory.Start(ctx)
 	}
@@ -721,7 +717,7 @@ func (a *App) Stop() {
 		a.mcp.Shutdown()
 	}
 	if a.router != nil {
-		defer a.router.Stop()
+		defer a.router.Close()
 	}
 	if a.tasks != nil {
 		a.tasks.Stop()

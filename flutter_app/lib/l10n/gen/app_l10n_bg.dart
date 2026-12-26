@@ -10181,83 +10181,57 @@ class AppL10nBg extends AppL10n {
       'Търсене, четене и обобщаване на източници.';
 
   @override
-  String get daytonaSandbox => 'Пясъчник Daytona';
+  String get sandboxName => 'Пясъчник NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB диск';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Стартиране…';
-
-  @override
-  String get daytonaFailed => 'Грешка в пясъчника';
-
-  @override
-  String get daytonaStopped => 'Спрян – стартира със следващата команда';
-
-  @override
-  String get daytonaNotCreated => 'Създава се с първата команда';
-
-  @override
-  String get daytonaAgentActive => 'Агентът е активен';
-
-  @override
-  String get daytonaEdit => 'Редактиране на връзката';
-
-  @override
-  String get daytonaRemoveTitle => 'Премахване на Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Агентът вече няма да може да изпълнява команди във вашия пясъчник Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Изтриване и на пясъчника и файловете му';
-
-  @override
-  String get daytonaConnectTitle => 'Свързване на Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Изпълнявайте командите и файловете на агента в облачен пясъчник Daytona. Създава се при първа употреба и спира сам при неактивност.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Създайте ключ в таблото на Daytona, в раздел API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Оставете празно, за да запазите ключа, завършващ на $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'изтрива се след $minutes мин бездействие';
   }
 
   @override
-  String get daytonaRegion => 'Регион';
+  String get sandboxStarting => 'Стартиране…';
 
   @override
-  String get daytonaAdvanced => 'Разширени';
+  String get sandboxFailed => 'Грешка в пясъчника';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Създава се с първата команда';
 
   @override
-  String get daytonaApiUrlHelp => 'Само за самостоятелно хостван Daytona.';
+  String get sandboxOff =>
+      'Пясъчниците са изключени в NeoRouter. Включете ги там в Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Ключът на NeoAgent още не може да използва пясъчници. Разрешете ги за NeoAgent в API ключове в NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Образът, от който стартират новите пясъчници. Празно използва стандартния на Daytona.';
+  String get sandboxUnsupported =>
+      'Този NeoRouter няма пясъчници. Актуализирайте го, за да ги използвате.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Ключът работи · $ms ms';
-  }
+  String get sandboxAvailable => 'Налично';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Агентът е активен';
+
+  @override
+  String get sandboxStopTitle => 'Спиране на пясъчника?';
+
+  @override
+  String get sandboxStopBody =>
+      'Това изтрива пясъчника и файловете му. Следващата команда създава нов.';
+
+  @override
+  String get sandboxSetUp => 'Настройване на пясъчник NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Пясъчниците изпълняват само команди и файлове; няма екран за показване.';
 
   @override
@@ -13035,6 +13009,10 @@ class AppL10nBg extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'За да използвате пощенска кутия на NeoRouter, разрешете на това приложение да изпраща от нея в NeoRouter под API ключове → Достъп до имейл.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'Имейлът е изключен в NeoRouter. Включете го там в Extensions.';
 
   @override
   String get adminProvidersModels => 'AI модели';

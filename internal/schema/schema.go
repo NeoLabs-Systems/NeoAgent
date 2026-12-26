@@ -313,6 +313,13 @@ func Steps() []dbx.Step {
 			_, err := tx.ExecContext(ctx, `ALTER TABLE scheduled_tasks ADD COLUMN wakes_json TEXT`)
 			return err
 		},
+		// 21: sandboxes come from NeoRouter now; the API keys of the Daytona
+		// accounts people connected before are of no more use.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `DELETE FROM user_settings
+				WHERE key = 'daytona_connection' OR (key = 'computer_provider' AND value = 'daytona')`)
+			return err
+		},
 	)
 }
 

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -13,6 +14,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
 
@@ -133,73 +135,19 @@ func withSession(t *testing.T, mgr *sessionx.Manager, userID int64, h http.Handl
 	}))
 }
 
-func TestAPIBaseForAndNormalizeRoles(t *testing.T) {
-	if got := APIBaseFor("router.local:3333"); got != "https://router.local:3333/v1" {
-		t.Fatalf("got %q", got)
-	}
-	if got := APIBaseFor("http://router.example.com:80/app/"); got != "http://router.example.com/v1" {
-		t.Fatalf("got %q", got)
-	}
-	if got := APIBaseFor("https://user:pass@router.example.com"); got != "" {
-		t.Fatalf("expected empty for credentials, got %q", got)
-	}
-	roles := NormalizeRoles([]any{"search", "chat", "unknown"})
-	if len(roles) != 2 || roles[0] != "chat" || roles[1] != "search" {
-		t.Fatalf("unexpected roles: %v", roles)
-	}
-}
-
-func TestClientAndOffer(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "Bearer nrt_test" {
-			w.WriteHeader(http.StatusUnauthorized)
-			return
+func TestStoredRoles(t *testing.T) {
+	for _, test := range []struct {
+		stored any
+		want   []string
+	}{
+		{nil, Roles.Names()},
+		{[]any{"search", "chat", "unknown", 3.0}, []string{"chat", "search"}},
+		{"images, chat", []string{"chat", "images"}},
+		{[]any{}, []string{}},
+	} {
+		if got := storedRoles(test.stored); !slices.Equal(got, test.want) {
+			t.Errorf("storedRoles(%v) = %v", test.stored, got)
 		}
-		switch {
-		case r.URL.Path == "/v1/models" && r.URL.Query().Get("type") == "chat":
-			w.Write([]byte(`{"data":[{"id":"auto"},{"id":"gpt-4o"}],"neorouter":{"not_allowed_for_key":{"free":1,"plan":2}}}`))
-		case r.URL.Path == "/v1/models" && r.URL.Query().Get("type") == "moderation":
-			w.Write([]byte(`{"data":[{"id":"dec-1","neorouter":{"decision":true}},{"id":"safe-1","neorouter":{"decision":false}}],"neorouter":{"not_allowed_for_key":{"decision_models":{"paid":3}}}}`))
-		case r.URL.Path == "/v1/models" && r.URL.Query().Get("type") == "live":
-			w.Write([]byte(`{"data":[{"id":"gem-live","neorouter":{"protocols":["gemini_live"]}}]}`))
-		case r.URL.Path == "/v1/models":
-			w.Write([]byte(`{"data":[]}`))
-		case r.URL.Path == "/v1/embeddings":
-			w.Header().Set("x-neorouter-embedding-pin", "e5-small:384")
-			w.Write([]byte(`{"model":"host/e5","data":[{"embedding":[0.1,0.2]}]}`))
-		case r.URL.Path == "/v1/search":
-			w.Write([]byte(`{"results":[{"title":"Go","url":"https://go.dev","content":"Go lang"}]}`))
-		default:
-			w.WriteHeader(http.StatusNotFound)
-		}
-	}))
-	defer srv.Close()
-
-	svc := New(Config{HTTPClient: srv.Client()})
-	defer svc.Stop()
-	conn := &Connection{APIBase: srv.URL + "/v1", APIKey: "nrt_test", Roles: Roles}
-
-	offer, err := svc.DescribeOffer(context.Background(), conn, true)
-	if err != nil {
-		t.Fatalf("DescribeOffer: %v", err)
-	}
-	if offer.Roles["chat"] != 1 || offer.Roles["system_one"] != 1 || offer.Roles["live"] != 1 {
-		t.Fatalf("unexpected roles counts: %+v", offer.Roles)
-	}
-	if offer.NotAllowed["chat"] != 3 || offer.NotAllowed["system_one"] != 3 {
-		t.Fatalf("unexpected notAllowed: %+v", offer.NotAllowed)
-	}
-	if len(offer.LiveProtocols) != 1 || offer.LiveProtocols[0] != "gemini_live" {
-		t.Fatalf("unexpected liveProtocols: %+v", offer.LiveProtocols)
-	}
-
-	emb, err := svc.Embed(context.Background(), conn, "hello", "query")
-	if err != nil || emb == nil || emb.Model != "e5-small:384" || len(emb.Vector) != 2 {
-		t.Fatalf("Embed: %+v, err=%v", emb, err)
-	}
-	sr, err := svc.SearchWeb(context.Background(), conn, "golang", 5, "pw")
-	if err != nil || len(sr) != 1 || sr[0].Rank != 1 || sr[0].Title != "Go" {
-		t.Fatalf("SearchWeb: %+v, err=%v", sr, err)
 	}
 }
 
@@ -238,7 +186,7 @@ func TestRoutesAndDeviceSignIn(t *testing.T) {
 			},
 		},
 	})
-	defer svc.Stop()
+	defer svc.Close()
 
 	mux := http.NewServeMux()
 	svc.Routes(mux)
@@ -266,7 +214,7 @@ func TestRoutesAndDeviceSignIn(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("connect status %d: %s", rec.Code, rec.Body.String())
 	}
-	var started BeginSignInResult
+	var started neorouter.SignInStarted
 	if err := json.Unmarshal(rec.Body.Bytes(), &started); err != nil || started.ID == "" || started.UserCode != "ABCD-1234" {
 		t.Fatalf("unexpected start response: %s", rec.Body.String())
 	}
@@ -277,7 +225,7 @@ func TestRoutesAndDeviceSignIn(t *testing.T) {
 		rec = httptest.NewRecorder()
 		withSession(t, mgr, 1, mux).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/api/neorouter/connect/"+started.ID, nil))
 		if rec.Code == http.StatusOK {
-			var st SignInStatus
+			var st neorouter.SignInStatus
 			_ = json.Unmarshal(rec.Body.Bytes(), &st)
 			if st.Status == "completed" {
 				break
@@ -285,8 +233,8 @@ func TestRoutesAndDeviceSignIn(t *testing.T) {
 		}
 		time.Sleep(100 * time.Millisecond)
 	}
-	if env.Get(envAPIKey) != "nrt_new_key" {
-		t.Fatalf("expected server key saved, got %q", env.Get(envAPIKey))
+	if env.Get(neorouter.EnvAPIKey) != "nrt_new_key" {
+		t.Fatalf("expected server key saved, got %q", env.Get(neorouter.EnvAPIKey))
 	}
 
 	// Update roles & disconnect
@@ -296,8 +244,39 @@ func TestRoutesAndDeviceSignIn(t *testing.T) {
 	if rec.Code != http.StatusOK {
 		t.Fatalf("update roles status %d: %s", rec.Code, rec.Body.String())
 	}
-	if env.Get(envRoles) != "chat,search" {
-		t.Fatalf("expected roles chat,search, got %q", env.Get(envRoles))
+	if env.Get(neorouter.EnvRoles) != "chat,search" {
+		t.Fatalf("expected roles chat,search, got %q", env.Get(neorouter.EnvRoles))
+	}
+	// Switching every role off is not the same as never having chosen any.
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodPut, "/api/neorouter/server/roles", strings.NewReader(`{"roles":[]}`))
+	withSession(t, mgr, 1, mux).ServeHTTP(rec, req)
+	if server := svc.ServerConnection(); rec.Code != http.StatusOK || server == nil || len(server.Roles) != 0 {
+		t.Fatalf("all roles off: %d, %+v", rec.Code, server)
+	}
+
+	// A person connects their own, then disconnects it.
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodPost, "/api/neorouter/connect", strings.NewReader(`{"scope":"user","address":"`+routerSrv.URL+`"}`))
+	withSession(t, mgr, 2, mux).ServeHTTP(rec, req)
+	if err := json.Unmarshal(rec.Body.Bytes(), &started); err != nil || rec.Code != http.StatusOK {
+		t.Fatalf("user connect: %d %s", rec.Code, rec.Body)
+	}
+	for deadline := time.Now().Add(5 * time.Second); ; time.Sleep(50 * time.Millisecond) {
+		if own, _ := svc.UserConnection(context.Background(), 2, "main"); own != nil {
+			if own.Scope != neorouter.ScopeUser || own.APIKey != "nrt_new_key" || !own.HasRole(RoleSandbox) {
+				t.Fatalf("own connection = %+v", own)
+			}
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatal("the person's key was not saved")
+		}
+	}
+	rec = httptest.NewRecorder()
+	withSession(t, mgr, 2, mux).ServeHTTP(rec, httptest.NewRequest(http.MethodDelete, "/api/neorouter/user", nil))
+	if own, _ := svc.UserConnection(context.Background(), 2, "main"); rec.Code != http.StatusOK || own != nil {
+		t.Fatalf("disconnect: %d, %+v", rec.Code, own)
 	}
 }
 
@@ -308,48 +287,17 @@ func TestOperatorRouterMayBePrivateButUserRouterMayNot(t *testing.T) {
 	defer other.Close()
 	env := &memEnv{vals: map[string]string{"NEOROUTER_BASE_URL": srv.URL, "NEOROUTER_API_KEY": "key"}}
 	svc := New(Config{Env: env})
-	defer svc.Stop()
+	defer svc.Close()
 	server := svc.ServerConnection()
 	if _, err := svc.ListModels(context.Background(), server, "moderation"); err != nil {
 		t.Fatalf("operator router: %v", err)
 	}
-	same := &Connection{Scope: "user", APIBase: server.APIBase, APIKey: "user-key"}
+	same := &neorouter.Connection{Scope: "user", APIBase: server.APIBase, APIKey: "user-key"}
 	if _, err := svc.ListModels(context.Background(), same, "moderation"); err != nil {
 		t.Fatalf("user key on operator router: %v", err)
 	}
-	user := &Connection{Scope: "user", APIBase: other.URL + "/v1", APIKey: "key"}
+	user := &neorouter.Connection{Scope: "user", APIBase: other.URL + "/v1", APIKey: "key"}
 	if _, err := svc.ListModels(context.Background(), user, "moderation"); err == nil {
 		t.Fatal("user supplied private router accepted")
-	}
-}
-
-func TestServerDeviceSignInAllowsOperatorLocalRouter(t *testing.T) {
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/oauth/device/code" {
-			t.Errorf("unexpected path %s", r.URL.Path)
-		}
-		_, _ = w.Write([]byte(`{"device_code":"device","user_code":"ABCD","verification_uri":"https://router.example/verify","interval":30,"expires_in":600}`))
-	}))
-	defer srv.Close()
-	svc := New(Config{})
-	defer svc.Stop()
-	if _, err := svc.BeginSignIn(context.Background(), BeginSignInInput{Scope: "server", UserID: 1, Address: srv.URL}); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := svc.BeginSignIn(context.Background(), BeginSignInInput{Scope: "user", UserID: 1, Address: srv.URL}); err == nil {
-		t.Fatal("user supplied private router accepted")
-	}
-}
-
-func TestServerMailReadsTheServerConnectionAtSendTime(t *testing.T) {
-	env := &memEnv{vals: map[string]string{}}
-	conn := ServerMail(env.Get)
-	if base, key := conn(context.Background()); base != "" || key != "" {
-		t.Fatalf("not connected: got %q %q", base, key)
-	}
-	_ = env.Set(envBaseURL, "router.example.com")
-	_ = env.Set(envAPIKey, " app-key ")
-	if base, key := conn(context.Background()); base != "https://router.example.com/v1" || key != "app-key" {
-		t.Fatalf("connected: got %q %q", base, key)
 	}
 }

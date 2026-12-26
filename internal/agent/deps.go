@@ -176,7 +176,7 @@ type TaskResumer interface {
 // Computers are the user's computers as the background job watcher sees them.
 type Computers interface {
 	// Target is the computer a device target names now, in canonical form
-	// ("cloud", "daytona", "local:<id>"); "" falls back to the user's default.
+	// ("cloud", "sandbox", "local:<id>"); "" falls back to the user's default.
 	Target(userID int64, deviceTarget string) string
 	// State says, without starting it, whether that computer is on ("on"),
 	// off with its processes gone ("off"), or a device out of reach for now

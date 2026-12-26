@@ -173,7 +173,7 @@ func TestRunsDoNotWaitForNeoRouterModels(t *testing.T) {
 	nr := neorouterapi.New(neorouterapi.Config{HTTPClient: srv.Client(), Env: envAdapter{getenv: func(k string) string {
 		return map[string]string{"NEOROUTER_BASE_URL": srv.URL, "NEOROUTER_API_KEY": "key"}[k]
 	}}})
-	defer nr.Stop()
+	defer nr.Close()
 	catalog := settingsCatalogAdapter{store: &settings.Store{}, nr: nr, serverOnly: true, cache: &catalogCache{}}
 	runs := agentModels{catalog: catalog}
 	ctx := context.Background()

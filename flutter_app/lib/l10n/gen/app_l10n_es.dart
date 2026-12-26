@@ -10230,84 +10230,57 @@ class AppL10nEs extends AppL10n {
       'Buscar, leer y resumir fuentes.';
 
   @override
-  String get daytonaSandbox => 'Zona de pruebas de Daytona';
+  String get sandboxName => 'Zona de pruebas de NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disco';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Iniciando…';
-
-  @override
-  String get daytonaFailed => 'Error de la zona de pruebas';
-
-  @override
-  String get daytonaStopped => 'Detenida: se inicia con el próximo comando';
-
-  @override
-  String get daytonaNotCreated => 'Se crea con el primer comando';
-
-  @override
-  String get daytonaAgentActive => 'Agente activo';
-
-  @override
-  String get daytonaEdit => 'Editar conexión';
-
-  @override
-  String get daytonaRemoveTitle => '¿Quitar Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'El agente ya no podrá ejecutar comandos en tu zona de pruebas de Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Eliminar también la zona de pruebas y sus archivos';
-
-  @override
-  String get daytonaConnectTitle => 'Conectar Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Ejecuta los comandos y archivos del agente en una zona de pruebas en la nube de Daytona. Se crea al primer uso y se detiene sola cuando está inactiva.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Crea una clave en el panel de Daytona, en API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Déjalo vacío para conservar la clave que termina en $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'se elimina tras $minutes min de inactividad';
   }
 
   @override
-  String get daytonaRegion => 'Región';
+  String get sandboxStarting => 'Iniciando…';
 
   @override
-  String get daytonaAdvanced => 'Avanzado';
+  String get sandboxFailed => 'Error de la zona de pruebas';
 
   @override
-  String get daytonaApiUrl => 'URL de la API';
+  String get sandboxNotCreated => 'Se crea con el primer comando';
 
   @override
-  String get daytonaApiUrlHelp => 'Solo para un Daytona autoalojado.';
+  String get sandboxOff =>
+      'Las zonas de pruebas están desactivadas en NeoRouter. Actívalas allí, en Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'La clave de NeoAgent aún no puede usar zonas de pruebas. Permítelas para NeoAgent en Claves API de NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'La imagen desde la que arrancan las nuevas zonas de pruebas. Vacío usa la de Daytona.';
+  String get sandboxUnsupported =>
+      'Este NeoRouter no tiene zonas de pruebas. Actualízalo para usarlas.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'La clave funciona · $ms ms';
-  }
+  String get sandboxAvailable => 'Disponible';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agente activo';
+
+  @override
+  String get sandboxStopTitle => '¿Detener la zona de pruebas?';
+
+  @override
+  String get sandboxStopBody =>
+      'Se eliminarán la zona de pruebas y sus archivos. El próximo comando crea una nueva.';
+
+  @override
+  String get sandboxSetUp => 'Configurar zona de pruebas de NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Las zonas de pruebas solo ejecutan comandos y archivos; no hay pantalla que mostrar.';
 
   @override
@@ -13096,6 +13069,10 @@ class AppL10nEs extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Para usar un buzón de NeoRouter, permita que esta aplicación envíe desde él en NeoRouter, en Claves API → Acceso al correo.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'El correo está desactivado en NeoRouter. Actívalo allí, en Extensions.';
 
   @override
   String get adminProvidersModels => 'Modelos de IA';

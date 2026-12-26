@@ -21,7 +21,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/buildinfo"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/httpserver"
-	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/providersignin"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
@@ -30,6 +29,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/wiring"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
+	"github.com/NeoLabs-Systems/neolabs-go/neorouter"
 	"github.com/NeoLabs-Systems/neolabs-go/oauthlogin"
 	"github.com/NeoLabs-Systems/neolabs-go/pairing"
 	"github.com/NeoLabs-Systems/neolabs-go/qrlogin"
@@ -141,7 +141,7 @@ func withApp(log *slog.Logger, start, report bool, use func(ctx context.Context,
 		Lockout:  throttle,
 		Log:      log,
 	}
-	auth.Mail = servicemail.Sender{Cfg: cfg.Mail, NeoRouter: neorouterapi.ServerMail(os.Getenv)}
+	auth.Mail = servicemail.Sender{Cfg: cfg.Mail, NeoRouter: neorouter.ServerMail(os.Getenv)}
 	auth.QR = &qrlogin.Store{DB: mainDB}
 	auth.Pairing = &pairing.Store{DB: mainDB, Scheme: "neoagent"}
 	if box != nil {

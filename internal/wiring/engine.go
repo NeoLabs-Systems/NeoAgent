@@ -153,9 +153,7 @@ func (m agentModels) Provider(ctx context.Context, userID int64, agentID string,
 		if conn == nil {
 			return nil, errors.New("NeoRouter is not connected for this agent.")
 		}
-		server := m.catalog.nr.ServerConnection()
-		trusted := conn.Scope == "server" || (server != nil && server.APIBase == conn.APIBase)
-		return providers.New("neorouter", providers.Config{Config: transport.Config{APIKey: conn.APIKey, BaseURL: conn.APIBase, HTTPClient: modelHTTP(trusted)}})
+		return providers.New("neorouter", providers.Config{Config: transport.Config{APIKey: conn.APIKey, BaseURL: conn.APIBase, HTTPClient: modelHTTP(m.catalog.nr.Trusts(conn))}})
 	}
 	statuses, err := m.catalog.store.ProviderStatuses(ctx, userID, agentID)
 	if err != nil {

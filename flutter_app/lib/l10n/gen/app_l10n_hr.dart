@@ -10144,83 +10144,57 @@ class AppL10nHr extends AppL10n {
       'Pretraživanje, čitanje i sažimanje izvora.';
 
   @override
-  String get daytonaSandbox => 'Daytona sandbox';
+  String get sandboxName => 'NeoRouter sandbox';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB diska';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Pokretanje…';
-
-  @override
-  String get daytonaFailed => 'Pogreška sandboxa';
-
-  @override
-  String get daytonaStopped => 'Zaustavljen – pokreće se sljedećom naredbom';
-
-  @override
-  String get daytonaNotCreated => 'Stvara se prvom naredbom';
-
-  @override
-  String get daytonaAgentActive => 'Agent aktivan';
-
-  @override
-  String get daytonaEdit => 'Uredi vezu';
-
-  @override
-  String get daytonaRemoveTitle => 'Ukloniti Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agent više neće moći izvoditi naredbe u vašem Daytona sandboxu.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Izbriši i sandbox i njegove datoteke';
-
-  @override
-  String get daytonaConnectTitle => 'Poveži Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Izvodite naredbe i datoteke agenta u Daytona sandboxu u oblaku. Stvara se pri prvoj upotrebi i sam se zaustavlja kad miruje.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Izradite ključ na nadzornoj ploči Daytona pod API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Ostavite prazno da zadržite ključ koji završava s $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'briše se nakon $minutes min neaktivnosti';
   }
 
   @override
-  String get daytonaRegion => 'Regija';
+  String get sandboxStarting => 'Pokretanje…';
 
   @override
-  String get daytonaAdvanced => 'Napredno';
+  String get sandboxFailed => 'Pogreška sandboxa';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Stvara se prvom naredbom';
 
   @override
-  String get daytonaApiUrlHelp => 'Samo za samostalno hostiranu Daytonu.';
+  String get sandboxOff =>
+      'Sandboxi su isključeni u NeoRouteru. Uključite ih ondje pod Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'Ključ NeoAgenta još ne smije koristiti sandboxe. Dopustite ih za NeoAgent pod API ključevi u NeoRouteru.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Slika iz koje se pokreću novi sandboxi. Prazno koristi zadanu sliku Daytone.';
+  String get sandboxUnsupported =>
+      'Ovaj NeoRouter nema sandboxe. Ažurirajte ga da biste ih koristili.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Ključ radi · $ms ms';
-  }
+  String get sandboxAvailable => 'Dostupno';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent aktivan';
+
+  @override
+  String get sandboxStopTitle => 'Zaustaviti sandbox?';
+
+  @override
+  String get sandboxStopBody =>
+      'Time se brišu sandbox i njegove datoteke. Sljedeća naredba stvara novi.';
+
+  @override
+  String get sandboxSetUp => 'Postavi NeoRouter sandbox';
+
+  @override
+  String get sandboxNoScreen =>
       'Sandboxi izvode samo naredbe i datoteke; nema zaslona za prikaz.';
 
   @override
@@ -12993,6 +12967,10 @@ class AppL10nHr extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Za korištenje NeoRouter sandučića dopusti ovoj aplikaciji slanje s njega u NeoRouteru pod API ključevi → Pristup e-pošti.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-pošta je isključena u NeoRouteru. Uključite je ondje pod Extensions.';
 
   @override
   String get adminProvidersModels => 'AI modeli';

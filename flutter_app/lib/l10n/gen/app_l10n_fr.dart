@@ -10238,84 +10238,57 @@ class AppL10nFr extends AppL10n {
       'Rechercher, lire et résumer des sources.';
 
   @override
-  String get daytonaSandbox => 'Bac à sable Daytona';
+  String get sandboxName => 'Bac à sable NeoRouter';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disque';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Démarrage…';
-
-  @override
-  String get daytonaFailed => 'Erreur du bac à sable';
-
-  @override
-  String get daytonaStopped => 'Arrêté — démarre à la prochaine commande';
-
-  @override
-  String get daytonaNotCreated => 'Créé à la première commande';
-
-  @override
-  String get daytonaAgentActive => 'Agent actif';
-
-  @override
-  String get daytonaEdit => 'Modifier la connexion';
-
-  @override
-  String get daytonaRemoveTitle => 'Supprimer Daytona ?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'L\'agent ne pourra plus exécuter de commandes dans votre bac à sable Daytona.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Supprimer aussi le bac à sable et ses fichiers';
-
-  @override
-  String get daytonaConnectTitle => 'Connecter Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Exécutez les commandes et fichiers de l\'agent dans un bac à sable cloud Daytona. Il est créé à la première utilisation et s\'arrête seul en cas d\'inactivité.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Créez une clé dans le tableau de bord Daytona, sous API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Laissez vide pour conserver la clé se terminant par $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'supprimé après $minutes min d\'inactivité';
   }
 
   @override
-  String get daytonaRegion => 'Région';
+  String get sandboxStarting => 'Démarrage…';
 
   @override
-  String get daytonaAdvanced => 'Avancé';
+  String get sandboxFailed => 'Erreur du bac à sable';
 
   @override
-  String get daytonaApiUrl => 'URL de l\'API';
+  String get sandboxNotCreated => 'Créé à la première commande';
 
   @override
-  String get daytonaApiUrlHelp => 'Uniquement pour un Daytona auto-hébergé.';
+  String get sandboxOff =>
+      'Les bacs à sable sont désactivés dans NeoRouter. Activez-les là-bas, sous Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'La clé de NeoAgent ne peut pas encore utiliser de bacs à sable. Autorisez-les pour NeoAgent sous Clés API dans NeoRouter.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'L\'image de départ des nouveaux bacs à sable. Vide : image par défaut de Daytona.';
+  String get sandboxUnsupported =>
+      'Ce NeoRouter n\'a pas de bacs à sable. Mettez-le à jour pour les utiliser.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Clé valide · $ms ms';
-  }
+  String get sandboxAvailable => 'Disponible';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agent actif';
+
+  @override
+  String get sandboxStopTitle => 'Arrêter le bac à sable ?';
+
+  @override
+  String get sandboxStopBody =>
+      'Le bac à sable et ses fichiers seront supprimés. La prochaine commande en crée un nouveau.';
+
+  @override
+  String get sandboxSetUp => 'Configurer le bac à sable NeoRouter';
+
+  @override
+  String get sandboxNoScreen =>
       'Les bacs à sable n\'exécutent que des commandes et des fichiers ; aucun écran à afficher.';
 
   @override
@@ -13112,6 +13085,10 @@ class AppL10nFr extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Pour utiliser une boîte aux lettres NeoRouter, autorisez cette application à envoyer depuis celle-ci dans NeoRouter, sous Clés API → Accès e-mail.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'L\'e-mail est désactivé dans NeoRouter. Activez-le là-bas, sous Extensions.';
 
   @override
   String get adminProvidersModels => 'Modèles d\'IA';

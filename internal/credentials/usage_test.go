@@ -54,7 +54,7 @@ func TestEnvBindingsReachOnlyTheirComputers(t *testing.T) {
 	if env["GH_TOKEN"] != "ghp_secret_token" || env["GH_USER"] != "octocat" {
 		t.Fatalf("env = %v", env)
 	}
-	if _, err := b.CommandEnv(ctx, 1, "", []string{bd.ID}, RunContext{DeviceTarget: "daytona"}); err == nil {
+	if _, err := b.CommandEnv(ctx, 1, "", []string{bd.ID}, RunContext{DeviceTarget: "sandbox"}); err == nil {
 		t.Fatal("env reached a computer the binding does not name")
 	}
 	if _, err := b.CommandEnv(ctx, 1, "", []string{bd.ID}, RunContext{}); err == nil {

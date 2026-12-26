@@ -10151,84 +10151,57 @@ class AppL10nFi extends AppL10n {
       'Lähteiden etsiminen, lukeminen ja yhteenveto.';
 
   @override
-  String get daytonaSandbox => 'Daytona-hiekkalaatikko';
+  String get sandboxName => 'NeoRouter-hiekkalaatikko';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB levy';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Käynnistetään…';
-
-  @override
-  String get daytonaFailed => 'Hiekkalaatikon virhe';
-
-  @override
-  String get daytonaStopped => 'Pysäytetty – käynnistyy seuraavasta komennosta';
-
-  @override
-  String get daytonaNotCreated => 'Luodaan ensimmäisestä komennosta';
-
-  @override
-  String get daytonaAgentActive => 'Agentti aktiivinen';
-
-  @override
-  String get daytonaEdit => 'Muokkaa yhteyttä';
-
-  @override
-  String get daytonaRemoveTitle => 'Poistetaanko Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Agentti ei voi enää suorittaa komentoja Daytona-hiekkalaatikossasi.';
-
-  @override
-  String get daytonaDeleteSandbox =>
-      'Poista myös hiekkalaatikko ja sen tiedostot';
-
-  @override
-  String get daytonaConnectTitle => 'Yhdistä Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Suorita agentin komennot ja tiedostot Daytonan pilvihiekkalaatikossa. Se luodaan ensimmäisellä käyttökerralla ja pysähtyy itsestään, kun se on käyttämättä.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Luo avain Daytonan hallintapaneelin kohdassa API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Jätä tyhjäksi, niin avain, joka päättyy $hint, säilyy';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'poistetaan $minutes min käyttämättömyyden jälkeen';
   }
 
   @override
-  String get daytonaRegion => 'Alue';
+  String get sandboxStarting => 'Käynnistetään…';
 
   @override
-  String get daytonaAdvanced => 'Lisäasetukset';
+  String get sandboxFailed => 'Hiekkalaatikon virhe';
 
   @override
-  String get daytonaApiUrl => 'API-URL';
+  String get sandboxNotCreated => 'Luodaan ensimmäisestä komennosta';
 
   @override
-  String get daytonaApiUrlHelp => 'Vain itse ylläpidetylle Daytonalle.';
+  String get sandboxOff =>
+      'Hiekkalaatikot on poistettu käytöstä NeoRouterissa. Ota ne siellä käyttöön kohdassa Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'NeoAgentin avain ei vielä saa käyttää hiekkalaatikoita. Salli ne NeoAgentille NeoRouterin API-avaimissa.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Levykuva, josta uudet hiekkalaatikot käynnistyvät. Tyhjä käyttää Daytonan oletusta.';
+  String get sandboxUnsupported =>
+      'Tässä NeoRouterissa ei ole hiekkalaatikoita. Päivitä se käyttääksesi niitä.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Avain toimii · $ms ms';
-  }
+  String get sandboxAvailable => 'Saatavilla';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Agentti aktiivinen';
+
+  @override
+  String get sandboxStopTitle => 'Pysäytetäänkö hiekkalaatikko?';
+
+  @override
+  String get sandboxStopBody =>
+      'Tämä poistaa hiekkalaatikon ja sen tiedostot. Seuraava komento luo uuden.';
+
+  @override
+  String get sandboxSetUp => 'Ota NeoRouter-hiekkalaatikko käyttöön';
+
+  @override
+  String get sandboxNoScreen =>
       'Hiekkalaatikot suorittavat vain komentoja ja tiedostoja; näyttöä ei ole.';
 
   @override
@@ -12994,6 +12967,10 @@ class AppL10nFi extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Käyttääksesi NeoRouter-postilaatikkoa salli tämän sovelluksen lähettää sen kautta NeoRouterissa kohdassa API-avaimet → Sähköpostin käyttö.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'Sähköposti on poistettu käytöstä NeoRouterissa. Ota se siellä käyttöön kohdassa Extensions.';
 
   @override
   String get adminProvidersModels => 'Tekoälymallit';

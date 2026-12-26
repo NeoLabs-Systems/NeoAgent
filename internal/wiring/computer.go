@@ -12,13 +12,11 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/pairing"
-	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
-	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
-	"github.com/NeoLabs-Systems/neoagent/internal/daytona"
 	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
+	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtimeapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
@@ -42,15 +40,9 @@ type computer struct {
 	teach *teach.Service
 }
 
-// daytonaHTTP reaches Daytona: public addresses by default, or private
-// addresses when NEOAGENT_HTTP_ALLOW_PRIVATE=true is set for lab instances.
-func newDaytonaHTTP() *http.Client {
-	return ssrf.NewClient(ssrf.Options{Timeout: 35 * time.Minute, AllowPrivate: cloudsec.AllowPrivate()})
-}
-
 // newComputer builds the runtime TERMINAL_ENV selects. Teach Mode and agent
 // pausing are attached later by whoever owns them (SetTeach, SetRuns).
-func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, workspaces *workspace.Manager, runs runtimeapi.RunPauser) *computer {
+func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, workspaces *workspace.Manager, router *neorouterapi.Service, runs runtimeapi.RunPauser) *computer {
 	env := runtime.Env{Getenv: os.Getenv, Log: d.Log}
 	dirs := runtime.Dirs{AppDir: d.Cfg.AppDir, RuntimeHome: d.Cfg.Paths.Home, DataDir: d.Cfg.Paths.DataDir}
 	var backend *runtime.VMBackend
@@ -74,7 +66,7 @@ func newComputer(d Deps, emitter *deferredEmitter, store *artifacts.Store, works
 		Backend:     backend,
 		Host:        host,
 		Local:       &runtime.LocalBackend{Registry: devices, Artifacts: art},
-		Daytona:     &runtime.DaytonaBackend{Store: &daytona.Store{DB: d.DB, Box: d.Box}, HTTP: newDaytonaHTTP()},
+		Sandbox:     &runtime.SandboxBackend{Find: router.SandboxesFor, DB: d.DB},
 		TerminalEnv: runtime.ParseTerminalEnv(os.Getenv("TERMINAL_ENV")),
 		Artifacts:   art,
 		DB:          d.DB,

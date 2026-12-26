@@ -18,9 +18,10 @@ description: One Computer provider contract, the QEMU guest, control leases, ADB
 | `cloud`, `TERMINAL_ENV=docker` | `LocalVmExecutionBackend` + `DockerVMManager` | Container `neoagent-guest-<user>`, home volume `neoagent-home-<user>` |
 | `cloud`, `TERMINAL_ENV=host` | `LocalComputerBackend` + `HostCompanionRegistrar` | The server's own OS session |
 | `local` | `LocalComputerBackend` + `DesktopCompanionRegistry` | A signed-in desktop app |
+| `sandbox` | `SandboxBackend` | A cloud sandbox of the user's NeoRouter; shell and files only |
 
 - **One factory.** `services/runtime/backend_factory.js` turns `TERMINAL_ENV` into a backend for both the server and the CLI.
-- **Selection.** The user's choice is stored as `computer_provider` in `user_settings`; a run can target `cloud` or `local` with `deviceTarget`.
+- **Selection.** The user's choice is stored as `computer_provider` in `user_settings`; a run can target `cloud`, `sandbox` or `local` with `deviceTarget`.
 - **No silent fallback.** A missing provider returns an error; switching is refused while an agent or Teach Mode holds control.
 - **Browser.** The browser runs inside the computer; the host browser controller is disabled.
 
@@ -43,6 +44,15 @@ description: One Computer provider contract, the QEMU guest, control leases, ADB
 - **Storage.** A start is refused (`COMPUTER_STORAGE_CAPACITY`) when free space minus the reserve cannot cover unwritten sparse disks.
 - **Settings.** The `NEOAGENT_COMPUTER_*` limits are listed in [Configuration](configuration.md).
 - **Shared web pages.** `server/services/web_shares/proxy.js` serves `/<username>/<slug>/…` ahead of the other middleware. It never boots a computer: it finds the running guest with `runningGuestForUser`, relays through the guest agent's `/proxy/<port>` route, filters headers, adds the sandbox policy and puts the user-made notice into HTML documents. Shares are stored in `web_shares`; `share_web_page` is offered only while `web_sharing_enabled` is on. WebSocket upgrades are not relayed.
+
+## Cloud sandbox from NeoRouter
+
+A NeoRouter connection with the **Sandboxes** role gives its user one more computer. The person's own connection comes before the server's.
+
+- **Life.** The first command makes the sandbox. NeoRouter deletes it, files included, when it has been idle (30 minutes are asked for), has reached its longest life, or is stopped in Devices. The next command makes a new one; after a sandbox that ended by itself, its result also says that the old files are gone.
+- **Limits.** Commands, background processes and files; no screen, browser or Teach Mode.
+- **Existing connections.** Switch the role on under **Manage** at the NeoRouter connection. In NeoRouter, the key must be allowed to use sandboxes.
+- **Switched off.** Sandboxes are an extension of NeoRouter. While they are off there, not allowed for the key, or missing in an older version, Devices says which, and agents are not offered the sandbox unless it is their default computer; commands then fail with that reason.
 
 ## Default guest runtimes
 
@@ -206,7 +216,7 @@ Typed answers also work where the approval has buttons or a poll, by word (numbe
 |---|---|---|
 | `browser` | `credential_fill_browser`, then `credential_submit_browser` or `credential_cancel_browser` | HTTPS origins saved on the item |
 | `http` | `credential_http_request` | One origin, path prefix and methods |
-| `env` | `execute_command` with `credentials: [binding ids]` | Named variables; optionally only some computers (`cloud`, `daytona`, `local`, `local:<id>`) |
+| `env` | `execute_command` with `credentials: [binding ids]` | Named variables; optionally only some computers (`cloud`, `sandbox`, `local`, `local:<id>`) |
 | `android` | `credential_fill_android` | App packages; typed only while one is in the foreground |
 
 - **Secrecy.** The model handles opaque IDs and results, never the secret; each use is logged in `credential_usage_audit`. Values handed to a computer (`env`, `android`) are remembered for the run, and every later tool result and error of that run is scrubbed of them in all common encodings.

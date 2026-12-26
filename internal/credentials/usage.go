@@ -213,7 +213,7 @@ func orUndefined(s string) string {
 // ---- env ----------------------------------------------------------------------
 
 // envUsage puts item fields into the environment of the commands the agent
-// runs on a computer (the cloud VM, the Daytona sandbox, a paired device), for
+// runs on a computer (the cloud VM, a sandbox, a paired device), for
 // CLIs and scripts that read a token from a variable. The variable names are
 // public; which fields feed them stays sealed.
 type envUsage struct{}
@@ -222,9 +222,9 @@ const maxEnvVariables = 8
 
 var (
 	envName = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]{0,63}$`)
-	// computerTarget is a device target a binding may name: cloud, daytona,
+	// computerTarget is a device target a binding may name: cloud, sandbox,
 	// local (any paired device) or local:<deviceId>.
-	computerTarget = regexp.MustCompile(`^(cloud|daytona|local(:\S+)?)$`)
+	computerTarget = regexp.MustCompile(`^(cloud|sandbox|local(:\S+)?)$`)
 	// reservedEnv are variables the computer or NeoAgent's own proxies set.
 	reservedEnv         = map[string]bool{"PATH": true, "HOME": true, "SHELL": true, "USER": true, "PWD": true, "TERM": true, "LD_PRELOAD": true, "LD_LIBRARY_PATH": true, "DYLD_INSERT_LIBRARIES": true}
 	reservedEnvPrefixes = []string{"NEOAGENT_", "GIT_", "BW_"}
@@ -284,7 +284,7 @@ func computerList(v any) ([]string, error) {
 			target = "local:" + strings.TrimSpace(trimText(c)[len("local:"):])
 		}
 		if !computerTarget.MatchString(target) {
-			return nil, fmt.Errorf("%q is not a computer: use cloud, daytona, local or local:<deviceId>.", trimText(c))
+			return nil, fmt.Errorf("%q is not a computer: use cloud, sandbox, local or local:<deviceId>.", trimText(c))
 		}
 		if !contains(out, target) {
 			out = append(out, target)
@@ -307,7 +307,7 @@ func (envUsage) describe(t targetConfig) string {
 }
 
 // allowsComputer reports whether a resolved device target ("cloud",
-// "daytona", "local:<id>") is one the binding may reach.
+// "sandbox", "local:<id>") is one the binding may reach.
 func allowsComputer(computers []string, target string) bool {
 	if len(computers) == 0 {
 		return true

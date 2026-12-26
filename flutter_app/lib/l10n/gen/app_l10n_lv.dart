@@ -10161,83 +10161,57 @@ class AppL10nLv extends AppL10n {
       'Avotu meklēšana, lasīšana un apkopošana.';
 
   @override
-  String get daytonaSandbox => 'Daytona smilšu kaste';
+  String get sandboxName => 'NeoRouter smilšu kaste';
 
   @override
-  String daytonaResources(String cpu, String memory, String disk) {
-    return '$cpu CPU · $memory GB RAM · $disk GB disks';
+  String sandboxResources(String cpu, String memory) {
+    return '$cpu CPU · $memory GB RAM';
   }
 
   @override
-  String get daytonaStarting => 'Startē…';
-
-  @override
-  String get daytonaFailed => 'Smilšu kastes kļūda';
-
-  @override
-  String get daytonaStopped => 'Apturēta – startēs ar nākamo komandu';
-
-  @override
-  String get daytonaNotCreated => 'Tiek izveidota ar pirmo komandu';
-
-  @override
-  String get daytonaAgentActive => 'Aģents aktīvs';
-
-  @override
-  String get daytonaEdit => 'Rediģēt savienojumu';
-
-  @override
-  String get daytonaRemoveTitle => 'Noņemt Daytona?';
-
-  @override
-  String get daytonaRemoveBody =>
-      'Aģents vairs nevarēs izpildīt komandas jūsu Daytona smilšu kastē.';
-
-  @override
-  String get daytonaDeleteSandbox => 'Dzēst arī smilšu kasti un tās failus';
-
-  @override
-  String get daytonaConnectTitle => 'Savienot Daytona';
-
-  @override
-  String get daytonaConnectDescription =>
-      'Izpildiet aģenta komandas un failus Daytona mākoņa smilšu kastē. Tā tiek izveidota pirmajā lietošanas reizē un dīkstāvē apstājas pati.';
-
-  @override
-  String get daytonaKeyHelp =>
-      'Izveidojiet atslēgu Daytona informācijas panelī sadaļā API Keys.';
-
-  @override
-  String daytonaKeyReplaces(String hint) {
-    return 'Atstājiet tukšu, lai saglabātu atslēgu, kas beidzas ar $hint';
+  String sandboxDeletedWhenIdle(int minutes) {
+    return 'tiek dzēsta pēc $minutes min dīkstāves';
   }
 
   @override
-  String get daytonaRegion => 'Reģions';
+  String get sandboxStarting => 'Startē…';
 
   @override
-  String get daytonaAdvanced => 'Papildu';
+  String get sandboxFailed => 'Smilšu kastes kļūda';
 
   @override
-  String get daytonaApiUrl => 'API URL';
+  String get sandboxNotCreated => 'Tiek izveidota ar pirmo komandu';
 
   @override
-  String get daytonaApiUrlHelp => 'Tikai pašmitinātai Daytona.';
+  String get sandboxOff =>
+      'Smilšu kastes NeoRouter ir izslēgtas. Ieslēdziet tās tur, sadaļā Extensions.';
 
   @override
-  String get daytonaSnapshot => 'Snapshot';
+  String get sandboxNotAllowed =>
+      'NeoAgent atslēga vēl nedrīkst izmantot smilšu kastes. Atļaujiet tās NeoAgent NeoRouter sadaļā API atslēgas.';
 
   @override
-  String get daytonaSnapshotHelp =>
-      'Attēls, no kura startē jaunās smilšu kastes. Tukšs izmanto Daytona noklusējumu.';
+  String get sandboxUnsupported =>
+      'Šim NeoRouter nav smilšu kastu. Lai tās izmantotu, atjauniniet to.';
 
   @override
-  String daytonaKeyWorks(int ms) {
-    return 'Atslēga darbojas · $ms ms';
-  }
+  String get sandboxAvailable => 'Pieejama';
 
   @override
-  String get daytonaNoScreen =>
+  String get sandboxAgentActive => 'Aģents aktīvs';
+
+  @override
+  String get sandboxStopTitle => 'Vai apturēt smilšu kasti?';
+
+  @override
+  String get sandboxStopBody =>
+      'Smilšu kaste un tās faili tiks dzēsti. Nākamā komanda izveido jaunu.';
+
+  @override
+  String get sandboxSetUp => 'Iestatīt NeoRouter smilšu kasti';
+
+  @override
+  String get sandboxNoScreen =>
       'Smilšu kastes izpilda tikai komandas un failus; ekrāna nav.';
 
   @override
@@ -13008,6 +12982,10 @@ class AppL10nLv extends AppL10n {
   @override
   String get adminEmailNeoRouterMailboxHint =>
       'Lai izmantotu NeoRouter pastkasti, NeoRouter sadaļā API atslēgas → E-pasta piekļuve atļaujiet šai lietotnei sūtīt no tās.';
+
+  @override
+  String get adminEmailNeoRouterMailOff =>
+      'E-pasts NeoRouter ir izslēgts. Ieslēdziet to tur, sadaļā Extensions.';
 
   @override
   String get adminProvidersModels => 'MI modeļi';

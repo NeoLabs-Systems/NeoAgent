@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 /// A target a device bar can make the default that is not one of the user's
-/// own devices, such as the cloud computer or a Daytona sandbox. [online]
+/// own devices, such as the cloud computer or a cloud sandbox. [online]
 /// counts it in the bar's online total; null leaves it out of the count.
 class _DeviceBarTarget {
   const _DeviceBarTarget({
@@ -115,8 +115,8 @@ class _DeviceBarState extends State<_DeviceBar> {
     if (defaultTarget.isEmpty || defaultTarget == 'cloud') {
       return appStrings.devicesCloud;
     }
-    if (defaultTarget == DaytonaSandbox.target) {
-      return appStrings.daytonaSandbox;
+    if (defaultTarget == CloudSandbox.target) {
+      return appStrings.sandboxName;
     }
     for (final d in controller.computerDevices) {
       if (_defaultTargetIsDevice(controller, defaultTarget, d)) return d.label;
