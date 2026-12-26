@@ -119,6 +119,7 @@ type fakeModels struct {
 
 func (m *fakeModels) Failed(_ context.Context, id string, err error) { m.failed = append(m.failed, id) }
 func (m *fakeModels) Succeeded(context.Context, string)              {}
+func (m *fakeModels) Await(context.Context, *Session) bool           { return false }
 func (m *fakeModels) ShouldSwitch(err error) bool                    { return m.fallback != nil }
 func (m *fakeModels) Switch(_ context.Context, s *Session, _ error) (bool, error) {
 	if m.fallback == nil {

@@ -456,6 +456,35 @@ func (f *Failures) IsCoolingDown(ctx context.Context, userID int64, agentID, sel
 	return snap.ModelIDs[selected] || snap.ProviderIDs[providerFromSelectionID(selected)]
 }
 
+// passingFailures are the failure classes that end on their own; a rejected
+// key, an empty balance or a missing model does not.
+var passingFailures = map[string]bool{"provider_transient": true, "provider_rate_limit": true, "model_rate_limit": true, "model_transient": true}
+
+// RecoversAt is when the first model or provider that is only resting after a
+// passing failure may be asked again; ok is false when none is.
+func (f *Failures) RecoversAt(ctx context.Context, userID int64, agentID string) (at time.Time, ok bool) {
+	now, agent := f.now().UnixMilli(), scopedAgentID(agentID)
+	earliest := int64(0)
+	consider := func(class string, until int64) {
+		if passingFailures[class] && until > now && (earliest == 0 || until < earliest) {
+			earliest = until
+		}
+	}
+	f.mu.Lock()
+	for _, entry := range f.failures {
+		if entry.UserID == userID && entry.AgentID == agent {
+			consider(entry.FailureClass, entry.ExpiresAtMs)
+		}
+	}
+	f.mu.Unlock()
+	if f.Store != nil {
+		for _, row := range f.Store.ListActive(ctx, userID, agent, now) {
+			consider(row.FailureClass, row.CooldownUntilMs)
+		}
+	}
+	return time.UnixMilli(earliest), earliest != 0
+}
+
 // Reset forgets the in-memory cooldowns.
 func (f *Failures) Reset() {
 	f.mu.Lock()

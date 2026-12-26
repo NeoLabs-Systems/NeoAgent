@@ -61,8 +61,8 @@ type progressBroker struct {
 	acceptedAt      time.Time
 	phase           string
 	runningTools    int
-	stop            chan struct{}
-	ticking         bool
+	stop            context.CancelFunc // nil while no heartbeat runs
+	wake            chan struct{}
 }
 
 func (e *Engine) broker(r *Run) *progressBroker {
@@ -86,7 +86,7 @@ func newProgressBroker(e *Engine, r *Run, collect func(int) progressDelta) *prog
 	}
 	now := time.Now()
 	return &progressBroker{e: e, r: r, maxSilence: maxSilence, firstUpdate: first, repeatUpdate: repeat, collect: collect,
-		lastActivityAt: now, acceptedAt: now, phase: "idle"}
+		lastActivityAt: now, acceptedAt: now, phase: "idle", wake: make(chan struct{}, 1)}
 }
 
 func (b *progressBroker) noteActivity(kind string) {
@@ -210,7 +210,7 @@ func (b *progressBroker) maybePublish(ctx context.Context) {
 		b.mu.Unlock()
 		return
 	}
-	if b.suppressed() {
+	if ctx.Err() != nil || b.suppressed() {
 		return
 	}
 	metadata := b.r.progressMetadata()
@@ -229,43 +229,44 @@ func (b *progressBroker) maybePublish(ctx context.Context) {
 	}
 }
 
-func (b *progressBroker) start() {
+// start runs the heartbeat beside the loop: an update is a model call of its
+// own, so the run never waits for one.
+func (b *progressBroker) start(ctx context.Context) {
 	b.mu.Lock()
+	defer b.mu.Unlock()
 	if b.stop != nil {
-		b.mu.Unlock()
 		return
 	}
-	b.stop = make(chan struct{})
-	stop := b.stop
-	b.mu.Unlock()
+	ctx, b.stop = context.WithCancel(ctx)
 	go func() {
 		ticker := time.NewTicker(progressTick)
 		defer ticker.Stop()
 		for {
 			select {
-			case <-stop:
+			case <-ctx.Done():
 				return
 			case <-ticker.C:
-				b.mu.Lock()
-				busy := b.ticking
-				b.ticking = true
-				b.mu.Unlock()
-				if !busy {
-					b.maybePublish(b.r.Context())
-					b.mu.Lock()
-					b.ticking = false
-					b.mu.Unlock()
-				}
+			case <-b.wake:
 			}
+			b.maybePublish(ctx)
 		}
 	}()
 }
 
+// nudge has a running heartbeat look for news now instead of at its next tick.
+func (b *progressBroker) nudge() {
+	select {
+	case b.wake <- struct{}{}:
+	default:
+	}
+}
+
+// halt ends the heartbeat along with an update still being written.
 func (b *progressBroker) halt() {
 	b.mu.Lock()
 	defer b.mu.Unlock()
 	if b.stop != nil {
-		close(b.stop)
+		b.stop()
 		b.stop = nil
 	}
 }
@@ -274,7 +275,7 @@ var lineBreaks = strings.NewReplacer("\r\n", "\n", "\r", "\n")
 
 // narrateProgress phrases an observed progress delta. The run's own system
 // prompt supplies voice and formatting; the delta is the only permitted source
-// of facts, and an empty answer means "no useful update".
+// of facts, and [NO RESPONSE] means "no useful update".
 func (e *Engine) narrateProgress(ctx context.Context, r *Run, delta progressDelta, live liveness, previous string) string {
 	model := r.Model()
 	if model.Provider == nil {
@@ -306,13 +307,18 @@ func (e *Engine) narrateProgress(ctx context.Context, r *Run, delta progressDelt
 	if delta.Evidence != "" {
 		parts = append(parts, "Tool activity since then (newest last) — describe ONLY this:\n"+delta.Evidence)
 	}
+	ctx, cancel := context.WithTimeout(ctx, narrationTimeout)
+	defer cancel()
 	messages = append(messages, llm.Message{Role: "system", Content: instruction}, llm.Message{Role: "user", Content: strings.Join(parts, "\n\n")})
 	res, err := model.Provider.Chat(ctx, messages, nil, llm.Options{Model: model.Model, MaxTokens: narrationMaxTokens, ReasoningEffort: e.reasoningEffort(r.Options),
-		Extra: map[string]any{"phase": "progress_narration"}})
+		Extra: map[string]any{"phase": narrationPhase}})
 	if err != nil {
 		return ""
 	}
 	text := ai.SanitizeModelOutput(strings.TrimSpace(res.Content), ai.SanitizeOptions{Model: model.Model})
+	if strings.Contains(text, "[NO RESPONSE]") {
+		return ""
+	}
 	platform := r.MessagingPlatform
 	if e.deps.Messaging != nil && e.deps.Messaging.Normalize(platform, text) == "" {
 		return ""

@@ -242,7 +242,7 @@ func (e *Engine) ExtractDocumentFacts(ctx context.Context, userID int64, agentID
 			answer, err := e.InferStructured(ctx, StructuredRequest{UserID: userID, AgentID: agentID, Purpose: "general",
 				Prompt: buildDocumentFactsPrompt(req.Owner, batch, append(append([]string{}, learned...), known...), time.Now()),
 				// Thinking models spend most of it on reasoning; the facts themselves are short.
-				MaxTokens: 8000, Phase: "document_extraction"})
+				MaxTokens: 8000, Phase: "document_extraction", Background: true})
 			if err != nil {
 				return err
 			}

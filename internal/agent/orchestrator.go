@@ -368,7 +368,9 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		"parentRunId": nullString(r.Options.ParentRunID)})
 	r.journal.Phase("model", "Choosing a model")
 
-	turnCtx := r.Context()
+	// Preparation runs through a pause, which the loop then honors at its first
+	// boundary.
+	prepareCtx := r.runCtx
 	request := requestText(o, s)
 	// Independent startup work runs while the model is chosen.
 	promptCh := make(chan struct {
@@ -376,20 +378,20 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		err      error
 	}, 1)
 	go func() {
-		sections, err := e.buildSystemPrompt(turnCtx, r, request)
+		sections, err := e.buildSystemPrompt(prepareCtx, r, request)
 		promptCh <- struct {
 			sections ai.PromptSections
 			err      error
 		}{sections, err}
 	}()
-	vector := e.embedRequest(turnCtx, request, r.UserID, r.AgentID)
+	vector := e.embedRequest(prepareCtx, request, r.UserID, r.AgentID)
 	var recall chan string
 	if !o.SkipGlobalRecall {
 		recall = make(chan string, 1)
-		go func() { recall <- e.memoryRecall(turnCtx, r, request, vector) }()
+		go func() { recall <- e.memoryRecall(prepareCtx, r, request, vector) }()
 	}
 
-	selected, err := e.selectModel(turnCtx, r.UserID, r.AgentID, r.TriggerType == "subagent", o.Model, aimodels.Hint{}, e.statusNotifier(r))
+	selected, err := e.selectWhenReady(prepareCtx, r, startedAt)
 	if err != nil {
 		return Result{}, err
 	}
@@ -482,7 +484,7 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		e.applyTaskModel(ctx, r, s, decision.ToolCalls, base, explicit, unroutable)
 		// The reply itself follows at once.
 		if !turn.ReplyOwed {
-			broker.maybePublish(r.Context())
+			broker.nudge()
 		}
 	}
 
@@ -493,7 +495,7 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	r.mu.Lock()
 	r.systemPrompt = prompt.sections.Text()
 	r.mu.Unlock()
-	e.assembleContext(turnCtx, r, s, settings, prompt.sections, startedAt, providerMs, vector, recall)
+	e.assembleContext(prepareCtx, r, s, settings, prompt.sections, startedAt, providerMs, vector, recall)
 	if r.ConversationID != "" && o.ResumedFromRunID == "" {
 		e.storeUserMessage(r, s.UserMessage)
 	}
@@ -502,7 +504,7 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	// The heartbeat keeps a run inside a long tool or model call from going
 	// silent. Background automation reports through its own target.
 	if o.TaskID == 0 && r.TriggerType != "subagent" {
-		broker.start()
+		broker.start(r.runCtx)
 	}
 	outcome, err := ai.RunAgentLoop(r.runCtx, s)
 	broker.halt()

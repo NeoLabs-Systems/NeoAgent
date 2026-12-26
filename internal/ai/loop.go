@@ -74,6 +74,9 @@ type Models interface {
 	ShouldSwitch(err error) bool
 	// Switch moves the session to a fallback model; false means none is left.
 	Switch(ctx context.Context, s *Session, cause error) (bool, error)
+	// Await waits until a model can be asked again; false means that is not in
+	// sight.
+	Await(ctx context.Context, s *Session) bool
 }
 
 // Journal records what the run does: its events for clients, and its steps.
@@ -333,7 +336,8 @@ type requested struct {
 
 // requestTurn makes one model request. A context overflow is compacted and
 // retried once; other provider failures switch to a fallback model, and a
-// timeout with no fallback left retries the same model.
+// timeout with no fallback left retries the same model. When no model is left,
+// the turn waits for one to recover.
 func (s *Session) requestTurn(ctx context.Context) (requested, error) {
 	env := s.Env
 	overflowRetried, reasoningRetried, stallRetries := false, false, 0
@@ -389,6 +393,14 @@ func (s *Session) requestTurn(ctx context.Context) (requested, error) {
 			// Drop the partial text the stalled stream already showed.
 			env.Journal.Stream("", s.Iterations)
 			continue
+		}
+		if env.Models.ShouldSwitch(err) && env.Models.Await(ctx, s) {
+			env.Journal.Stream("", s.Iterations)
+			dropReasoningState(s.Messages)
+			continue
+		}
+		if ctx.Err() != nil {
+			return requested{aborted: true}, nil
 		}
 		return requested{}, err
 	}

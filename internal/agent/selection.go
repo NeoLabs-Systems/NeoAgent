@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
@@ -166,13 +167,19 @@ func (e *Engine) reasoningEffort(o Options) string {
 type runModels struct {
 	e *Engine
 	r *Run
+	// failingSince is the first failure since a model last answered.
+	failingSince time.Time
 }
 
 func (m *runModels) Failed(ctx context.Context, selectionID string, err error) {
+	if m.failingSince.IsZero() {
+		m.failingSince = time.Now()
+	}
 	m.e.deps.Failures.RecordFailure(context.Background(), m.r.UserID, m.r.AgentID, selectionID, err)
 }
 
 func (m *runModels) Succeeded(ctx context.Context, selectionID string) {
+	m.failingSince = time.Time{}
 	m.e.deps.Failures.RecordSuccess(context.Background(), m.r.UserID, m.r.AgentID, selectionID)
 }
 

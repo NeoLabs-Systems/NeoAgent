@@ -25,6 +25,9 @@ const (
 	// A progress line is trimmed to 400 characters after the call; there is no
 	// reason to let the model write more than that.
 	narrationMaxTokens = 300
+	narrationPhase     = "progress_narration"
+	// An update that takes longer than this is no longer news.
+	narrationTimeout = 20 * time.Second
 )
 
 // meteredProvider is a run's model client: every call is recorded in the usage
@@ -202,9 +205,7 @@ func (m *meteredProvider) announceRetry(info llm.RetryInfo, iteration int, strea
 	if stream {
 		m.e.Emit(m.r.UserID, "run:stream", map[string]any{"runId": m.r.ID, "content": "", "iteration": iteration})
 	}
-	m.e.Emit(m.r.UserID, "run:interim", map[string]any{"runId": m.r.ID,
-		"message": fmt.Sprintf("Model service busy; retrying (attempt %d) in %ds.", info.Attempt, max(1, int(math.Round(info.Delay.Seconds())))),
-		"phase":   "recovering"})
+	m.e.announceWait(m.r, fmt.Sprintf("Model service busy; retrying (attempt %d) in %ds.", info.Attempt, max(1, int(math.Round(info.Delay.Seconds())))))
 }
 
 // discardedCall turns arguments that ran away into that same call with them
@@ -373,7 +374,8 @@ func (m *meteredProvider) Chat(ctx context.Context, msgs []llm.Message, list []l
 	m.recordRequest(phase, iteration, opt.Model, msgs, list)
 	retries := 0
 	policy := m.retry
-	policy.IsRetryable = func(err error) bool { return m.retryable(ctx, err) }
+	// The next heartbeat is the retry of a progress update.
+	policy.IsRetryable = func(err error) bool { return phase != narrationPhase && m.retryable(ctx, err) }
 	policy.OnRetry = func(info llm.RetryInfo) {
 		retries = info.Attempt
 		m.announceRetry(info, iteration, false)
@@ -481,8 +483,12 @@ type StructuredRequest struct {
 	System    string
 	Prompt    string
 	MaxTokens int
-	RunID     string
-	Phase     string
+	// RunID is the run the call belongs to; its usage is recorded there.
+	RunID string
+	Phase string
+	// Background work waits for its next chance: when it finds a provider
+	// down, that does not take the provider away from the runs.
+	Background bool
 }
 
 // StructuredAnswer is the model's JSON object and how it was produced.
@@ -523,15 +529,21 @@ func (e *Engine) InferStructured(ctx context.Context, req StructuredRequest) (St
 		}
 		messages = ai.SanitizeConversationMessages(append(messages, llm.Message{Role: "system", Content: req.Prompt}))
 		provider := selected.Provider
-		if r, ok := e.RunInfo(req.RunID); ok {
+		r, live := e.RunInfo(req.RunID)
+		if live {
 			provider = e.meter(r, provider, selected.ProviderName)
 		}
+		started := time.Now()
 		res, err := provider.Chat(ctx, messages, nil, llm.Options{Model: selected.Model, MaxTokens: req.MaxTokens, ReasoningEffort: e.reasoningEffort(Options{}),
 			Extra: map[string]any{"structured": true, "phase": req.Phase}})
 		if err == nil {
 			e.deps.Failures.RecordSuccess(ctx, req.UserID, req.AgentID, selected.SelectionID)
 			parsed := extractJSONObject(res.Content)
 			norm := aimodels.FromLLM(res.Usage)
+			if !live {
+				_, _ = aimodels.RecordUsage(ctx, e.deps.DB, aimodels.UsageRecord{RunID: req.RunID, UserID: req.UserID, AgentID: req.AgentID,
+					Provider: selected.ProviderName, Model: selected.Model, Phase: req.Phase, Usage: norm, LatencyMs: time.Since(started).Milliseconds()})
+			}
 			total := 0
 			if norm != nil {
 				total = norm.TotalTokens
@@ -542,7 +554,9 @@ func (e *Engine) InferStructured(ctx context.Context, req StructuredRequest) (St
 			return StructuredAnswer{}, err
 		}
 		lastErr = err
-		e.deps.Failures.RecordFailure(ctx, req.UserID, req.AgentID, selected.SelectionID, err)
+		if !req.Background {
+			e.deps.Failures.RecordFailure(ctx, req.UserID, req.AgentID, selected.SelectionID, err)
+		}
 		failed[selected.SelectionID] = true
 		if attempt >= 2 {
 			break
