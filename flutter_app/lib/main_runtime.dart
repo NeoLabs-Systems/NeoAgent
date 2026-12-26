@@ -17,7 +17,7 @@ class NeoAgentApp extends StatefulWidget {
 class _NeoAgentAppState extends State<NeoAgentApp>
     with WindowListener, TrayListener, WidgetsBindingObserver {
   late final NeoAgentController _controller;
-  late final WebAppUpdateMonitor _webAppUpdateMonitor;
+  late final NeoWebUpdateMonitor _webUpdateMonitor;
   final AppLaunchBridge _appLaunchBridge = AppLaunchBridge();
   StreamSubscription<AppLaunchRequest>? _appLaunchSubscription;
   _HomeWidgetSync? _homeWidgetSync;
@@ -51,7 +51,9 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       healthBridge: HealthBridge(),
       desktopBackground: widget.desktopBackground,
     )..bootstrap();
-    _webAppUpdateMonitor = createWebAppUpdateMonitor()..start();
+    _webUpdateMonitor = NeoWebUpdateMonitor(
+      buildId: const String.fromEnvironment('NEOAGENT_WEB_BUILD_ID'),
+    )..start();
     _controller.addListener(_handleControllerChanged);
     WidgetsBinding.instance.addObserver(this);
     _appLaunchSubscription = _appLaunchBridge.launchRequests.listen(
@@ -81,7 +83,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       }
       unawaited(trayManager.destroy());
     }
-    _webAppUpdateMonitor.dispose();
+    _webUpdateMonitor.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -468,7 +470,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
     return AnimatedBuilder(
       animation: Listenable.merge(<Listenable>[
         _controller,
-        _webAppUpdateMonitor,
+        _webUpdateMonitor,
       ]),
       builder: (context, _) {
         // Do not include isRefreshing here — remounting MaterialApp on every
@@ -550,16 +552,17 @@ class _NeoAgentAppState extends State<NeoAgentApp>
                                     _GlobalNetworkBanner(
                                       controller: _controller,
                                     ),
-                                  if (_webAppUpdateMonitor.isSupported &&
-                                      _webAppUpdateMonitor.updateAvailable)
-                                    NeoUpdateNotice(
+                                  if (_webUpdateMonitor.showBanner)
+                                    NeoWebUpdateBanner(
                                       palette: _palette,
-                                      message:
-                                          appStrings.aNewerWebBuildIsAvailable,
-                                      actionLabel: appStrings.reloadNow,
-                                      onAction:
-                                          _webAppUpdateMonitor.reloadToLatest,
-                                      busy: _webAppUpdateMonitor.isReloading,
+                                      monitor: _webUpdateMonitor,
+                                      strings: NeoWebUpdateStrings(
+                                        title: appStrings.webUpdateReady,
+                                        detail: appStrings.webUpdateReadyDetail,
+                                        reload: appStrings.reloadNow,
+                                        reloading: appStrings.webUpdateLoading,
+                                        notNow: appStrings.notNow,
+                                      ),
                                     ),
                                   if (_controller.appUpdater.showBanner)
                                     NeoAppUpdateBanner(

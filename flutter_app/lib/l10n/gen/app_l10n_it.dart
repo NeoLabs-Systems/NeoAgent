@@ -254,8 +254,13 @@ class AppL10nIt extends AppL10n {
       'Un file di metadati di installazione di NeoAgent ha superato il limite di dimensione sicura.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Sul server è disponibile una build Web più recente. Ricarica per recuperare l\'ultimo pacchetto.';
+  String get webUpdateReady => 'È pronta una nuova versione';
+
+  @override
+  String get webUpdateReadyDetail => 'Ricarica la pagina per usarla.';
+
+  @override
+  String get webUpdateLoading => 'Caricamento della nuova versione…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

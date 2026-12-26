@@ -244,8 +244,13 @@ class AppL10nSl extends AppL10n {
       'Nastavitvena metapodatkovna datoteka NeoAgent je presegla varno omejitev velikosti.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Na strežniku je na voljo novejša spletna zgradba. Znova naložite, da pridobite najnovejši sveženj.';
+  String get webUpdateReady => 'Nova različica je pripravljena';
+
+  @override
+  String get webUpdateReadyDetail => 'Za uporabo znova naložite stran.';
+
+  @override
+  String get webUpdateLoading => 'Nalaganje nove različice…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

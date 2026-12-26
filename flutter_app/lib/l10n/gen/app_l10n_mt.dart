@@ -244,8 +244,13 @@ class AppL10nMt extends AppL10n {
       'Fajl ta\' metadejta ta\' setup ta\' NeoAgent qabeż il-limitu ta\' daqs sikur tiegħu.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Web build aktar ġdid huwa disponibbli fuq is-server. Reload biex iġġib l-aħħar pakkett.';
+  String get webUpdateReady => 'Verżjoni ġdida hija lesta';
+
+  @override
+  String get webUpdateReadyDetail => 'Erġa’ għabbi l-paġna biex tibda tużaha.';
+
+  @override
+  String get webUpdateLoading => 'Il-verżjoni l-ġdida qed titgħabba…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

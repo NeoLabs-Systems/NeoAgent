@@ -246,8 +246,14 @@ class AppL10nLt extends AppL10n {
       '„NeoAgent“ sąrankos metaduomenų failas viršijo saugaus dydžio ribą.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Serveryje yra naujesnė žiniatinklio versija. Įkelkite iš naujo, kad gautumėte naujausią rinkinį.';
+  String get webUpdateReady => 'Paruošta nauja versija';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Norėdami ją naudoti, įkelkite puslapį iš naujo.';
+
+  @override
+  String get webUpdateLoading => 'Įkeliama nauja versija…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

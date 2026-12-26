@@ -531,11 +531,23 @@ abstract class AppL10n {
   /// **'A NeoAgent setup metadata file exceeded its safe size limit.'**
   String get aNeoagentSetupMetadataFileExceeded;
 
-  /// No description provided for @aNewerWebBuildIsAvailable.
+  /// No description provided for @webUpdateReady.
   ///
   /// In en, this message translates to:
-  /// **'A newer web build is available on the server. Reload to fetch the latest bundle.'**
-  String get aNewerWebBuildIsAvailable;
+  /// **'A new version is ready'**
+  String get webUpdateReady;
+
+  /// No description provided for @webUpdateReadyDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload the page to start using it.'**
+  String get webUpdateReadyDetail;
+
+  /// No description provided for @webUpdateLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the new version…'**
+  String get webUpdateLoading;
 
   /// No description provided for @aPrivateDesktopWithChromiumFiles.
   ///

@@ -245,8 +245,13 @@ class AppL10nEt extends AppL10n {
       'NeoAgenti häälestuse metaandmete fail ületas oma ohutu suuruse piiri.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Serveris on saadaval uuem veebiversioon. Laadige uuesti, et tuua uusim kogum.';
+  String get webUpdateReady => 'Uus versioon on valmis';
+
+  @override
+  String get webUpdateReadyDetail => 'Selle kasutamiseks laadige leht uuesti.';
+
+  @override
+  String get webUpdateLoading => 'Uue versiooni laadimine…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

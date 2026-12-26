@@ -246,8 +246,14 @@ class AppL10nBg extends AppL10n {
       'Файл с метаданни за настройка на NeoAgent надхвърли ограничението за безопасен размер.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'На сървъра е налична по-нова уеб компилация. Презаредете, за да изтеглите най-новия пакет.';
+  String get webUpdateReady => 'Готова е нова версия';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Презаредете страницата, за да я използвате.';
+
+  @override
+  String get webUpdateLoading => 'Новата версия се зарежда…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

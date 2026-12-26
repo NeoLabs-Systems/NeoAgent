@@ -245,8 +245,13 @@ class AppL10nRo extends AppL10n {
       'Un fișier de metadate de configurare NeoAgent și-a depășit limita de dimensiune sigură.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'O versiune web mai nouă este disponibilă pe server. Reîncărcați pentru a prelua cel mai recent pachet.';
+  String get webUpdateReady => 'O versiune nouă este gata';
+
+  @override
+  String get webUpdateReadyDetail => 'Reîncărcați pagina pentru a o folosi.';
+
+  @override
+  String get webUpdateLoading => 'Se încarcă noua versiune…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

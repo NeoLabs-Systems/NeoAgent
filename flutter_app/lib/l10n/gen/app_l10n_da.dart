@@ -244,8 +244,13 @@ class AppL10nDa extends AppL10n {
       'En NeoAgent-opsætningsmetadatafil overskred sin sikre størrelsesgrænse.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'En nyere webbuild er tilgængelig på serveren. Genindlæs for at hente den seneste pakke.';
+  String get webUpdateReady => 'En ny version er klar';
+
+  @override
+  String get webUpdateReadyDetail => 'Genindlæs siden for at bruge den.';
+
+  @override
+  String get webUpdateLoading => 'Indlæser den nye version…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

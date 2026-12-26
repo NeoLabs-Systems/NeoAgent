@@ -248,8 +248,14 @@ class AppL10nEl extends AppL10n {
       'Ένα αρχείο μεταδεδομένων ρύθμισης NeoAgent υπερέβη το όριο ασφαλούς μεγέθους του.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Μια νεότερη έκδοση ιστού είναι διαθέσιμη στον διακομιστή. Επαναλάβετε τη φόρτωση για να λάβετε το πιο πρόσφατο πακέτο.';
+  String get webUpdateReady => 'Μια νέα έκδοση είναι έτοιμη';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Φορτώστε ξανά τη σελίδα για να τη χρησιμοποιήσετε.';
+
+  @override
+  String get webUpdateLoading => 'Φόρτωση της νέας έκδοσης…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

@@ -245,8 +245,13 @@ class AppL10nHu extends AppL10n {
       'Egy NeoAgent beállítási metaadatfájl túllépte a biztonságos méretkorlátot.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'A szerveren elérhető egy újabb web build. Töltse be újra a legújabb csomag letöltéséhez.';
+  String get webUpdateReady => 'Elkészült egy új verzió';
+
+  @override
+  String get webUpdateReadyDetail => 'A használatához töltse újra az oldalt.';
+
+  @override
+  String get webUpdateLoading => 'Az új verzió betöltése…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

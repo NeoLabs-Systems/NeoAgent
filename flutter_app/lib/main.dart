@@ -27,7 +27,6 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoAppUpdatePanel,
         NeoAppUpdateStrings,
         NeoAppUpdater,
-        NeoUpdateNotice,
         NeoBootSplash,
         NeoFestiveController,
         NeoFestiveOverlay,
@@ -82,7 +81,10 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoUpdateBanner,
         NeoUpdateController,
         NeoUpdateSettings,
-        NeoUpdateStrings;
+        NeoUpdateStrings,
+        NeoWebUpdateBanner,
+        NeoWebUpdateMonitor,
+        NeoWebUpdateStrings;
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart' as url_launcher;
@@ -135,7 +137,6 @@ import 'src/agent_import_service.dart';
 import 'src/telecom_bridge.dart';
 import 'src/text_file_saver.dart';
 import 'src/theme/palette.dart';
-import 'src/web_app_update_monitor.dart';
 import 'src/webauthn_client.dart';
 
 import 'features/a2ui/a2ui_question.dart';

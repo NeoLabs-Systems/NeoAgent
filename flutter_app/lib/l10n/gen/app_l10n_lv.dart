@@ -247,8 +247,13 @@ class AppL10nLv extends AppL10n {
       'NeoAgent iestatīšanas metadatu fails pārsniedza drošā izmēra ierobežojumu.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Serverī ir pieejama jaunāka tīmekļa versija. Atkārtoti ielādējiet, lai iegūtu jaunāko komplektu.';
+  String get webUpdateReady => 'Ir gatava jauna versija';
+
+  @override
+  String get webUpdateReadyDetail => 'Lai to izmantotu, pārlādējiet lapu.';
+
+  @override
+  String get webUpdateLoading => 'Notiek jaunās versijas ielāde…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

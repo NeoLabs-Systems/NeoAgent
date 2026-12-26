@@ -246,8 +246,14 @@ class AppL10nCs extends AppL10n {
       'Soubor metadat nastavení NeoAgent překročil limit bezpečné velikosti.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Na serveru je k dispozici novější webové sestavení. Chcete-li načíst nejnovější balíček, znovu načtěte.';
+  String get webUpdateReady => 'Je připravena nová verze';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Chcete-li ji používat, načtěte stránku znovu.';
+
+  @override
+  String get webUpdateLoading => 'Načítá se nová verze…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

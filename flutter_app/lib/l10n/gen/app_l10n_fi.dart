@@ -244,8 +244,14 @@ class AppL10nFi extends AppL10n {
       'NeoAgent-asetusten metatietotiedosto ylitti turvallisen kokorajan.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Palvelimella on saatavilla uudempi verkkoversio. Lataa uusin paketti uudelleen.';
+  String get webUpdateReady => 'Uusi versio on valmis';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Ota se käyttöön lataamalla sivu uudelleen.';
+
+  @override
+  String get webUpdateLoading => 'Ladataan uutta versiota…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

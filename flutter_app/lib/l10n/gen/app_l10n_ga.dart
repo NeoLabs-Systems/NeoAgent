@@ -247,8 +247,13 @@ class AppL10nGa extends AppL10n {
       'Sháraigh comhad meiteashonraí socraithe NeoAgent a theorainn shábháilte mhéide.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Tá tógáil gréasáin níos nuaí ar fáil ar an bhfreastalaí. Athlódáil chun an tsraith is déanaí a fháil.';
+  String get webUpdateReady => 'Tá leagan nua réidh';
+
+  @override
+  String get webUpdateReadyDetail => 'Athlódáil an leathanach chun é a úsáid.';
+
+  @override
+  String get webUpdateLoading => 'An leagan nua á lódáil…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>

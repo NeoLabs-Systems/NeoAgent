@@ -246,8 +246,14 @@ class AppL10nHr extends AppL10n {
       'Datoteka s metapodacima za postavljanje NeoAgenta premašila je sigurno ograničenje veličine.';
 
   @override
-  String get aNewerWebBuildIsAvailable =>
-      'Na poslužitelju je dostupna novija web verzija. Ponovno učitajte da biste dohvatili najnoviji paket.';
+  String get webUpdateReady => 'Nova verzija je spremna';
+
+  @override
+  String get webUpdateReadyDetail =>
+      'Ponovno učitajte stranicu da biste je koristili.';
+
+  @override
+  String get webUpdateLoading => 'Učitavanje nove verzije…';
 
   @override
   String get aPrivateDesktopWithChromiumFiles =>
