@@ -280,7 +280,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-26
+          # Intel too: GitHub has not been handing out Apple silicon runners
+          # since 2026-12-21. Go cross-compiles the binaries, and QEMU comes
+          # from an earlier release (see below).
+          - runner: macos-26-intel
             architecture: arm64
           - runner: macos-26-intel
             architecture: x64
@@ -409,7 +412,33 @@ jobs:
           echo "version=$(brew info --json=v2 qemu | jq -r '.formulae[0].versions.stable')" >> "$GITHUB_OUTPUT"
           echo "QEMU_RUNTIME=$RUNNER_TEMP/neoagent-qemu-macos-${{ matrix.architecture }}" >> "$GITHUB_ENV"
 
+      # QEMU can only be staged on the architecture it is for, so the Apple
+      # silicon runtime (QEMU 11.1.4) is the one built on the last Apple silicon
+      # runner. Every release ships it again unchanged, so any release that has
+      # the file with this checksum will do. It stays at this version until the
+      # job is back on an Apple silicon runner.
+      - name: Reuse the published Apple silicon QEMU runtime
+        if: matrix.architecture == 'arm64'
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNTIME_SHA256: 3ad757c00932d1bcfab5e3685095fb0efbccbd25a304865bc67e9a5086fb249f
+        run: |
+          set -euo pipefail
+          urls="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq ".[].assets[] | select(.digest == \"sha256:$RUNTIME_SHA256\") | .url")"
+          if [ -z "$urls" ]; then
+            echo "::error::No release has the Apple silicon QEMU runtime with checksum $RUNTIME_SHA256."
+            exit 1
+          fi
+          archive="$RUNNER_TEMP/qemu-macos-arm64.zip"
+          gh api -H "Accept: application/octet-stream" "${urls%%$'\n'*}" > "$archive"
+          echo "$RUNTIME_SHA256  $archive" | shasum -a 256 --check
+          unzip -q "$archive" -d "$QEMU_RUNTIME"
+          lipo "$QEMU_RUNTIME/bin/qemu-system-aarch64" -verify_arch arm64
+
       - name: Restore portable macOS QEMU runtime
+        if: matrix.architecture != 'arm64'
         id: qemu-cache
         uses: actions/cache/restore@v5
         with:
@@ -417,7 +446,7 @@ jobs:
           key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
 
       - name: Prepare portable macOS QEMU runtime
-        if: steps.qemu-cache.outputs.cache-hit != 'true'
+        if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true'
         working-directory: ${{ github.workspace }}
         timeout-minutes: 240
         env:
@@ -431,7 +460,7 @@ jobs:
           go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
 
       - name: Save portable macOS QEMU runtime
-        if: steps.qemu-cache.outputs.cache-hit != 'true'
+        if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}

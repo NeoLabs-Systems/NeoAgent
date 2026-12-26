@@ -329,12 +329,13 @@ jobs:
           release_tag: ${{ inputs.release_tag }}
           files: dist/neoagent-windows-${{ matrix.architecture }}-setup-*.exe
 
-  # Flutter's release build is universal (arm64 + x86_64), so one Apple
-  # Silicon build serves both DMGs. Building it again on an Intel runner
-  # produced the same app and took about 27 extra minutes.
+  # Flutter's release build is universal (arm64 + x86_64), so one build serves
+  # both DMGs. It runs on Intel because GitHub has not been handing out Apple
+  # silicon runners since 2026-12-21; an Apple silicon runner builds the same
+  # app faster.
   build-macos-app:
     name: Build macOS App (universal)
-    runs-on: macos-26
+    runs-on: macos-26-intel
     defaults:
       run:
         working-directory: flutter_app
