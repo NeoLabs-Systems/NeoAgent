@@ -1240,7 +1240,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	w.socket.surfaces = questions
 	w.socket.approvals = approvals
-	learning := &skilllearning.Service{DB: w.d.DB, Skills: w.skills, Infer: w.link.inferStructured, Emitter: w.emitter, Log: w.d.Log,
+	learning := &skilllearning.Service{DB: w.d.DB, Skills: w.skills, Infer: w.link.inferForLearning, Emitter: w.emitter, Log: w.d.Log,
 		AutoLearning: func(ctx context.Context, userID int64, agentID string) bool {
 			raw, err := w.settings.ReadValue(ctx, userID, agentID, "auto_skill_learning")
 			if err != nil || len(raw) == 0 || string(raw) == "null" {
@@ -1269,7 +1269,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 			return e.Vector, nil
 		},
 		InferStructured: func(ctx context.Context, userID int64, agentID, system, prompt string, maxTokens int) (dyn.Map, error) {
-			return w.link.inferStructured(ctx, userID, agentID, "fast", system, prompt, maxTokens)
+			return w.link.inferStructured(ctx, agent.StructuredRequest{UserID: userID, AgentID: agentID, Purpose: "fast", System: system, Prompt: prompt, MaxTokens: maxTokens})
 		},
 		SetRunDeviceTarget: func(runID, target string) {
 			if e := w.link.get(); e != nil {

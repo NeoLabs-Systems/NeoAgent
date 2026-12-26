@@ -22,16 +22,22 @@ import (
 
 // ── Structured inference, image analysis, transcription ─────────────────────
 
-func (l *engineLink) inferStructured(ctx context.Context, userID int64, agentID, purpose, system, prompt string, maxTokens int) (map[string]any, error) {
+func (l *engineLink) inferStructured(ctx context.Context, req agent.StructuredRequest) (map[string]any, error) {
 	e := l.get()
 	if e == nil {
 		return nil, errEngineNotReady
 	}
-	answer, err := e.InferStructured(ctx, agent.StructuredRequest{UserID: userID, AgentID: agentID, Purpose: purpose, System: system, Prompt: prompt, MaxTokens: maxTokens})
+	answer, err := e.InferStructured(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 	return answer.Parsed, nil
+}
+
+// inferForLearning asks for skill learning, which runs behind the person's work.
+func (l *engineLink) inferForLearning(ctx context.Context, req skilllearning.Request) (map[string]any, error) {
+	return l.inferStructured(ctx, agent.StructuredRequest{UserID: req.UserID, AgentID: req.AgentID, RunID: req.RunID, Purpose: req.Purpose, Phase: req.Phase,
+		System: req.System, Prompt: req.Prompt, MaxTokens: req.MaxTokens, Background: true})
 }
 
 func (l *engineLink) analyzeImage(ctx context.Context, userID int64, agentID, path, question string) (any, error) {

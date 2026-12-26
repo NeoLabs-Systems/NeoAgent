@@ -33,8 +33,18 @@ const (
 	retirementMaxSuccessRate = 0.25
 )
 
-// Inference asks a model for a JSON object (purpose "fast" or "general").
-type Inference func(ctx context.Context, userID int64, agentID, purpose, system, prompt string, maxTokens int) (map[string]any, error)
+// Request is one question to a model that answers with a JSON object. Purpose
+// is "fast" or "general"; RunID is the run the usage is booked on.
+type Request struct {
+	UserID         int64
+	AgentID, RunID string
+	Purpose, Phase string
+	System, Prompt string
+	MaxTokens      int
+}
+
+// Inference asks a model for a JSON object.
+type Inference func(ctx context.Context, req Request) (map[string]any, error)
 
 // Emitter sends realtime events to a user's clients.
 type Emitter interface {
@@ -583,7 +593,9 @@ type Result struct {
 	Error       string `json:"error,omitempty"`
 }
 
-func (s *Service) persist(ctx context.Context, userID int64, runID string, p Proposal, review Review, existing *skills.Skill, observations int, sourceKind string) Result {
+// persist saves a proposal as a new skill or over a managed one. A nil opened
+// allows any managed skill; otherwise only one the run had opened.
+func (s *Service) persist(ctx context.Context, userID int64, runID string, p Proposal, review Review, existing *skills.Skill, observations int, sourceKind string, opened map[string]bool) Result {
 	if !p.usable() {
 		return Result{Ignored: true, Error: p.failure()}
 	}
@@ -597,6 +609,9 @@ func (s *Service) persist(ctx context.Context, userID int64, runID string, p Pro
 	}
 	if target != nil && !managed(*target, true) {
 		target = nil
+	}
+	if target != nil && opened != nil && !opened[target.Name] {
+		return Result{Ignored: true, Error: "The run did not use the skill it would change."}
 	}
 	prior := workspace.Obj{}
 	meta := workspace.Obj{}
@@ -687,7 +702,7 @@ func orText(s, fallback string) string {
 
 // ── Service ─────────────────────────────────────────────────────────────────
 
-const reviewSystem = "You review completed agent work for durable procedural learning. Return JSON only with decision, workflowKey, title, summary, existingSkillName, confidence, and reason. decision must be ignore, observe, create, or update. Skills are reusable procedures, not facts, conversation summaries, outputs, or one-off task narratives. Create when a proven reusable procedure was taught in detail or is clearly represented by repeated evidence. Observe when a reusable pattern is plausible but needs another occurrence. Use a stable class-level workflowKey. Update only an existing skill whose catalog entry says learningManaged=true and only when this run produced a concrete correction or improvement. A catalog entry may carry invocations and failures counted from real use. Treat a high failure share as evidence that the skill is wrong, and prefer update when this run shows what it should do instead. Ignore unresolved failures, transient environment problems, and work with no reusable method. Do not preserve secrets, credentials, literal private data, brittle coordinates, or session-specific identifiers."
+const reviewSystem = "You review completed agent work for durable procedural learning. Return JSON only with decision, workflowKey, title, summary, existingSkillName, confidence, and reason. decision must be ignore, observe, create, or update. Skills are reusable procedures, not facts, conversation summaries, outputs, or one-off task narratives. Create when a proven reusable procedure was taught in detail or is clearly represented by repeated evidence. Observe when a reusable pattern is plausible but needs another occurrence. Use a stable class-level workflowKey. Update only an existing skill whose catalog entry says learningManaged=true, which this run opened with list_skills, and only when the run produced a concrete correction or improvement. A catalog entry may carry invocations and failures counted from real use. Treat a high failure share as evidence that the skill is wrong, and prefer update when this run shows what it should do instead. Ignore unresolved failures, transient environment problems, and work with no reusable method. Do not preserve secrets, credentials, literal private data, brittle coordinates, or session-specific identifiers."
 
 func jsonPrompt(v any, limit int) string {
 	encoded, _ := json.Marshal(v)
@@ -709,7 +724,7 @@ func clipUTF16(s string, n int) string {
 	return s
 }
 
-func (s *Service) synthesize(ctx context.Context, userID int64, agentID, sourceKind string, experience map[string]any, review map[string]any, existing *skills.Skill) (Proposal, bool, error) {
+func (s *Service) synthesize(ctx context.Context, userID int64, agentID, runID, sourceKind string, experience map[string]any, review map[string]any, existing *skills.Skill) (Proposal, bool, error) {
 	contract := "Reject with approved=false if the evidence does not prove a safe reusable procedure."
 	if sourceKind == "computer-demonstration" {
 		contract = "The user explicitly taught this computer workflow. Approve a reusable skill from the demonstration. Use semantic UI state and never coordinates, recorded timing, brittle selectors, clipboard contents, or macro replay. Reject with approved=false only when the demonstration exposes secrets or has no observable method."
@@ -722,11 +737,12 @@ func (s *Service) synthesize(ctx context.Context, userID int64, agentID, sourceK
 		"Verification must describe observable proof, not an assumption of success.", contract}, " ")
 	var existingSkill any
 	if existing != nil {
+		system += " existingSkill is in use: return it whole and as it is, with only the correction this experience proves."
 		existingSkill = map[string]any{"name": existing.Name, "description": existing.Description, "instructions": existing.Instructions, "metadata": existing.Metadata}
 	}
 	prompt := jsonPrompt(map[string]any{"sourceKind": sourceKind, "review": review, "experience": experience, "existingSkill": existingSkill,
 		"installedSkills": s.catalog(ctx, userID)}, 48000)
-	parsed, err := s.Infer(ctx, userID, agentID, "general", system, prompt, 2200)
+	parsed, err := s.Infer(ctx, Request{UserID: userID, AgentID: agentID, RunID: runID, Purpose: "general", Phase: "skill_synthesis", System: system, Prompt: prompt, MaxTokens: 2200})
 	if err != nil {
 		return Proposal{}, false, err
 	}
@@ -743,7 +759,7 @@ func (s *Service) LearnFromComputerDemonstration(ctx context.Context, userID int
 	if userID == 0 || goal == "" {
 		return Result{}, fmt.Errorf("Computer learning requires a user and demonstrated goal.")
 	}
-	p, _, err := s.synthesize(ctx, userID, agentID, "computer-demonstration", map[string]any{"goal": goal, "demonstration": evidence},
+	p, _, err := s.synthesize(ctx, userID, agentID, "", "computer-demonstration", map[string]any{"goal": goal, "demonstration": evidence},
 		map[string]any{"workflowKey": "", "title": goal, "summary": "A user-demonstrated computer workflow.", "confidence": 1}, nil)
 	if err != nil {
 		return Result{}, err
@@ -760,7 +776,7 @@ func (s *Service) LearnFromComputerDemonstration(ctx context.Context, userID int
 		s.log().Warn("Computer demonstration synthesis needed taught-goal defaults", "reason", p.failure())
 		p = demonstrationDefaults(p, goal)
 	}
-	result := s.persist(ctx, userID, "", p, Review{WorkflowKey: p.WorkflowKey, Confidence: 1}, nil, 1, "computer-demonstration")
+	result := s.persist(ctx, userID, "", p, Review{WorkflowKey: p.WorkflowKey, Confidence: 1}, nil, 1, "computer-demonstration", nil)
 	if !result.Success {
 		s.log().Warn("Computer demonstration did not produce a skill", "error", result.Error)
 	}
@@ -815,6 +831,27 @@ func (s *Service) EnqueueCompletedRun(run CompletedRun) {
 	}()
 }
 
+// openedSkill is the skill whose instructions a step loaded, or "".
+func openedSkill(tool, input string) string {
+	var args struct {
+		Name string `json:"name"`
+	}
+	if tool != "list_skills" || json.Unmarshal([]byte(input), &args) != nil {
+		return ""
+	}
+	return strings.TrimSpace(args.Name)
+}
+
+// anyManaged says whether one of the named skills is a learned one.
+func (s *Service) anyManaged(userID int64, names map[string]bool) bool {
+	for name := range names {
+		if sk, ok := s.Skills.GetSkill(name, userID); managed(sk, ok) {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Service) observe(ctx context.Context, run CompletedRun) error {
 	agentID := text(run.AgentID, 128)
 	runID := text(run.RunID, 128)
@@ -832,26 +869,35 @@ func (s *Service) observe(ctx context.Context, run CompletedRun) error {
 		return nil
 	}
 	s.retireFailing(ctx, run.UserID)
-	rows, err := s.DB.R.QueryContext(ctx, `SELECT step_index, tool_name, status, description, error FROM agent_steps WHERE run_id = ? ORDER BY step_index ASC`, runID)
+	rows, err := s.DB.R.QueryContext(ctx, `SELECT step_index, tool_name, status, description, error, tool_input FROM agent_steps WHERE run_id = ? ORDER BY step_index ASC`, runID)
 	if err != nil {
 		return err
 	}
 	var steps []map[string]any
 	completed := 0
+	opened := map[string]bool{}
 	for rows.Next() {
 		var index sql.NullInt64
-		var tool, status, desc, errText sql.NullString
-		if rows.Scan(&index, &tool, &status, &desc, &errText) != nil || tool.String == "" {
+		var tool, status, desc, errText, input sql.NullString
+		if rows.Scan(&index, &tool, &status, &desc, &errText, &input) != nil || tool.String == "" {
 			continue
 		}
 		if status.String == "completed" {
 			completed++
+			if name := openedSkill(tool.String, input.String); name != "" {
+				opened[name] = true
+			}
 		}
 		steps = append(steps, map[string]any{"index": index.Int64, "tool": tool.String, "status": status.String, "description": text(desc.String, 300), "error": text(errText.String, 240)})
 	}
 	rows.Close()
 	if steps == nil {
 		steps = []map[string]any{}
+	}
+	// A routine repeats its own prompt, which is no evidence of a method worth
+	// keeping. What it can prove is that a skill it followed is wrong.
+	if triggerType != "user" && !s.anyManaged(run.UserID, opened) {
+		return nil
 	}
 	dialogue := compactDialogue(run.Messages, 10)
 	explained := 0
@@ -870,12 +916,15 @@ func (s *Service) observe(ctx context.Context, run CompletedRun) error {
 	}
 	experience := map[string]any{"triggerSource": triggerSource, "triggerType": triggerType, "userRequest": task, "recentDialogue": dialogue,
 		"finalResponse": final, "toolSteps": steps, "modelIterations": max(0, run.Iterations)}
-	parsed, err := s.Infer(ctx, run.UserID, agentID, "fast", reviewSystem,
-		jsonPrompt(map[string]any{"installedSkills": s.catalog(ctx, run.UserID), "candidates": s.listCandidates(ctx, run.UserID), "experience": experience}, 36000), 900)
+	parsed, err := s.Infer(ctx, Request{UserID: run.UserID, AgentID: agentID, RunID: runID, Purpose: "fast", Phase: "skill_review", System: reviewSystem, MaxTokens: 900,
+		Prompt: jsonPrompt(map[string]any{"installedSkills": s.catalog(ctx, run.UserID), "candidates": s.listCandidates(ctx, run.UserID), "experience": experience}, 36000)})
 	if err != nil {
 		return err
 	}
 	review := normalizeReview(parsed)
+	if triggerType != "user" && review.Decision != "update" {
+		return nil
+	}
 	reviewMap := map[string]any{"decision": review.Decision, "workflowKey": review.WorkflowKey, "title": review.Title, "summary": review.Summary,
 		"existingSkillName": review.ExistingSkillName, "confidence": review.Confidence, "reason": review.Reason}
 	switch review.Decision {
@@ -883,14 +932,14 @@ func (s *Service) observe(ctx context.Context, run CompletedRun) error {
 		return nil
 	case "update":
 		existing, ok := s.Skills.GetSkill(review.ExistingSkillName, run.UserID)
-		if !managed(existing, ok) {
+		if !managed(existing, ok) || !opened[existing.Name] {
 			return nil
 		}
-		p, _, err := s.synthesize(ctx, run.UserID, agentID, "agent-run", experience, reviewMap, &existing)
+		p, _, err := s.synthesize(ctx, run.UserID, agentID, runID, "agent-run", experience, reviewMap, &existing)
 		if err != nil {
 			return err
 		}
-		s.persist(ctx, run.UserID, runID, p, review, &existing, 1, "agent-run")
+		s.persist(ctx, run.UserID, runID, p, review, &existing, 1, "agent-run", opened)
 		return nil
 	}
 	if review.WorkflowKey == "" || review.Title == "" || review.Summary == "" {
@@ -902,14 +951,17 @@ func (s *Service) observe(ctx context.Context, run CompletedRun) error {
 	}
 	var existing *skills.Skill
 	if sk, ok := s.findManaged(run.UserID, review.WorkflowKey); ok {
+		if !opened[sk.Name] {
+			return nil
+		}
 		existing = &sk
 	}
 	experience["repeatedEvidence"] = c.Evidence
-	p, _, err := s.synthesize(ctx, run.UserID, agentID, "agent-run", experience, reviewMap, existing)
+	p, _, err := s.synthesize(ctx, run.UserID, agentID, runID, "agent-run", experience, reviewMap, existing)
 	if err != nil {
 		return err
 	}
-	result := s.persist(ctx, run.UserID, runID, p, review, existing, c.ObservationCount, "agent-run")
+	result := s.persist(ctx, run.UserID, runID, p, review, existing, c.ObservationCount, "agent-run", opened)
 	if result.Success {
 		_, _ = s.DB.W.ExecContext(ctx, `UPDATE skill_learning_candidates SET status = 'promoted', skill_name = ?, updated_at = datetime('now') WHERE user_id = ? AND workflow_key = ?`,
 			result.Name, run.UserID, review.WorkflowKey)
