@@ -410,6 +410,9 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 	if v, ok := updates.Get("checks"); ok {
 		input.Set("checks", v)
 	}
+	if v, ok := updates.Get("until"); ok {
+		input.Set("until", v)
+	}
 	setFirst("taskType", existing.TaskType.String, "taskType", "task_type")
 	setFirst("taskConfig", asObject(existing.TaskConfig), "taskConfig", "task_config")
 	normalized, err := r.normalizeTaskInput(ctx, userID, input, newAgent, existing)
@@ -558,6 +561,13 @@ func (r *Runtime) normalizeTaskInput(ctx context.Context, userID int64, input *j
 	}
 	if jsv.Trim(jsv.Text(taskConfig.Val("prompt"))) == "" {
 		return normalizedTask{}, errTaskPrompt
+	}
+	if v, ok := input.Get("until"); ok {
+		if until := jsv.Trim(jsv.Text(v)); until != "" {
+			taskConfig.Set("until", until)
+		} else {
+			taskConfig.Delete("until")
+		}
 	}
 	if v, ok := input.Get("checks"); ok {
 		taskConfig.Set("checks", v)

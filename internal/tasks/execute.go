@@ -172,6 +172,9 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	if promptBody != "" {
 		parts = append(parts, promptBody)
 	}
+	if until := jsv.Trim(jsv.Text(taskConfig.Val("until"))); until != "" {
+		parts = append(parts, prompts.Render("runtime/routine_until.md", map[string]string{"task_id": fmt.Sprint(taskID), "until": until}))
+	}
 	if note := buildLastRunNote(lastRunRow); note != "" {
 		parts = append(parts, note)
 	}

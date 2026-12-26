@@ -223,7 +223,7 @@
    "name": "prompt default",
    "call": "prompt",
    "userId": 1,
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
   },
   {
    "name": "prompt limit 2",
@@ -250,7 +250,7 @@
    "options": {
     "query": "quantum physics"
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
   },
   {
    "name": "prompt query short words",
@@ -259,7 +259,7 @@
    "options": {
     "query": "a to be"
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
   },
   {
    "name": "prompt agent b",
@@ -268,7 +268,7 @@
    "options": {
     "agentId": "agent-b"
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
   },
   {
    "name": "prompt agent and query",
@@ -279,7 +279,7 @@
     "query": "mail check",
     "limit": 3
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-20 10:00] Morning mail check · task_started — schedule\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom"
   },
   {
    "name": "prompt tasks",
@@ -291,7 +291,7 @@
     ],
     "limit": 12
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-20 10:00] Morning mail check · task_started — schedule\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay"
   },
   {
    "name": "prompt other source",
@@ -317,7 +317,7 @@
    "options": {
     "limit": 99
    },
-   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [run 2026-11-19 08:30] Untimed · focus\n- [task 2026-11-20 10:00] Morning mail check · task_started — schedule\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [task 2026-11-22 11:00] xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx · task_started — geofence_event\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
+   "out": "Recent timeline context (user-wide, recent activity only; use as soft situational context, not as authoritative proof):\n- [run 2026-11-19 08:30] Untimed · focus\n- [task 2026-11-20 10:02] Morning mail check · task_completed · run run-1 — schedule\n- [task 2026-11-21 10:00] Weather alerts for Berlin · task_failed · run run-2 — Provider said: \"rate limit\" retry later\n- [task 2026-11-22 10:00] Task 9 · task_skipped — stale_start_delay\n- [run 2026-11-23 10:00] Plan the trip to Lisbon · run_started — running\n- [run 2026-11-23 12:00] Summarize inbox · run_completed — completed\n- [run 2026-11-23 12:00] Untitled run · run_failed — boom\n- [run 2026-11-23 13:00] Browser · focus — Reading Lisbon flight prices"
   }
  ]
 }

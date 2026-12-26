@@ -3583,7 +3583,7 @@
     "anything a couple of calls can settle",
     "as a turn on its own"
    ],
-   "description": "Keep the record of a multi-step task: its goal, constraints, steps, what you have found, and what blocks you. It survives context compaction, the user can see it, and while work is left it carries over to the next run in this conversation (a routine's runs share one). Send only the fields that changed.",
+   "description": "Keep the record of a multi-step task: goal, constraints, steps, findings, blockers. It survives compaction, the user can see it, and open work carries over to this conversation's next run. A routine's runs share one: keep what the next run needs here, not in a growing log file. Send only the fields that changed.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -4183,6 +4183,10 @@
       "type": "string",
       "description": "Optional model override."
      },
+     "until": {
+      "type": "string",
+      "description": "What ends the routine, if it only runs until something happens (\"Marta is back\"). Its runs and your chats are told, so whichever learns of it can switch it off."
+     },
      "checks": {
       "type": "array",
       "items": {
@@ -4312,6 +4316,10 @@
      "model": {
       "type": "string",
       "description": "Specific AI model ID for this task. Set to empty string to clear the override."
+     },
+     "until": {
+      "type": "string",
+      "description": "What ends the routine, as in create_task. Set to empty string to clear it."
      },
      "checks": {
       "type": "array",

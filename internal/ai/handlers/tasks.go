@@ -301,6 +301,9 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	if checks, ok := c.args["checks"]; ok {
 		input["checks"] = checks
 	}
+	if until, ok := c.args["until"]; ok {
+		input["until"] = until
+	}
 	if c.args["check_in_here"] == true {
 		inbound := c.run.Inbound
 		if c.run.Public != nil || c.run.Tainted || !c.run.PrivateOwnerChat || inbound == nil || inbound.Platform == "" || inbound.ChatID == "" {
@@ -452,6 +455,9 @@ func updateTask(ctx context.Context, c *call) (any, error) {
 	}
 	if v, ok := c.args["checks"]; ok {
 		updates["checks"] = v
+	}
+	if v, ok := c.args["until"]; ok {
+		updates["until"] = v
 	}
 	updated, err := tasks.Update(ctx, c.run.UserID, c.args["task_id"], updates)
 	if err != nil {

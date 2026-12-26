@@ -330,6 +330,11 @@ func (s *Service) BuildPromptContext(ctx context.Context, userID int64, o Prompt
 	if err != nil || len(candidates) == 0 {
 		return "", err
 	}
+	// That a task started says nothing its outcome does not say better.
+	candidates = slices.DeleteFunc(candidates, func(it *Item) bool { return it.SourceKind == "tasks" && it.EventKind == "task_started" })
+	if len(candidates) == 0 {
+		return "", nil
+	}
 	terms := queryTerms(jsv.Trim(o.Query))
 	preferred := jsv.Trim(o.AgentID)
 	type scoredItem struct {

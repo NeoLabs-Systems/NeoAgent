@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"maps"
+	"slices"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
@@ -196,6 +198,24 @@ func (r *Run) carriesLedger() bool {
 	return r.ConversationID != "" && !r.Options.SkipConversationHistory && r.SubagentDepth == 0
 }
 
+// carriedLedger is what of a ledger the next run starts from, nil for nothing.
+// A routine ticks off its steps on every run and still needs what it noted, so
+// its notes stay until the model marks the ledger finished.
+func (r *Run) carriedLedger(ledger map[string]any) map[string]any {
+	if r.Options.TaskID == 0 {
+		if !unfinished(ledger) {
+			return nil
+		}
+		return ledger
+	}
+	if dyn.Truthy(ledger["finished"]) {
+		return nil
+	}
+	next := maps.Clone(ledger)
+	next["steps"] = slices.DeleteFunc(slices.Clone(dyn.List(ledger["steps"])), func(step any) bool { return dyn.Obj(step)["status"] == "done" })
+	return next
+}
+
 // unfinished says whether a ledger still has work: a step not done or a
 // blocker, and the model did not mark it finished.
 func unfinished(ledger map[string]any) bool {
@@ -224,7 +244,7 @@ func (e *Engine) carryLedger(ctx context.Context, r *Run) string {
 		return ""
 	}
 	var ledger map[string]any
-	if json.Unmarshal([]byte(raw.String), &ledger) != nil || !unfinished(ledger) {
+	if json.Unmarshal([]byte(raw.String), &ledger) != nil || r.carriedLedger(ledger) == nil {
 		return ""
 	}
 	r.mu.Lock()
@@ -233,11 +253,15 @@ func (e *Engine) carryLedger(ctx context.Context, r *Run) string {
 	}
 	r.mu.Unlock()
 	lines := append([]string{"Goal: " + fmtAny(ledger["goal"])}, r.taskStateLines()...)
-	return prompts.Render("runtime/carried_ledger.md", map[string]string{"ledger": ai.FenceUntrusted("task_ledger", strings.Join(lines, "\n"))})
+	note := "runtime/carried_ledger.md"
+	if r.Options.TaskID != 0 {
+		note = "runtime/routine_ledger.md"
+	}
+	return prompts.Render(note, map[string]string{"ledger": ai.FenceUntrusted("task_ledger", strings.Join(lines, "\n"))})
 }
 
-// keepLedger stores the run's ledger on its conversation while work is left,
-// and clears it once the work is done or dropped.
+// keepLedger stores on the conversation what the next run starts from, and
+// clears it once the work is done or dropped.
 func (e *Engine) keepLedger(ctx context.Context, r *Run) {
 	if !r.carriesLedger() {
 		return
@@ -249,8 +273,8 @@ func (e *Engine) keepLedger(ctx context.Context, r *Run) {
 		return
 	}
 	var stored any
-	if unfinished(ledger) {
-		encoded, _ := json.Marshal(ledger)
+	if carried := r.carriedLedger(ledger); carried != nil {
+		encoded, _ := json.Marshal(carried)
 		stored = string(encoded)
 	}
 	e.execDB(ctx, `UPDATE conversations SET task_ledger_json = ? WHERE id = ?`, stored, r.ConversationID)

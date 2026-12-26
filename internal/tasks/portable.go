@@ -19,7 +19,7 @@ import (
 
 // portableTaskKeys are the task settings a routine carries; the rest of a
 // task config is where it reports or its loop state.
-var portableTaskKeys = []string{"prompt", "model", "checks", "allowMultipleMessages", "loopBudget"}
+var portableTaskKeys = []string{"prompt", "model", "until", "checks", "allowMultipleMessages", "loopBudget"}
 
 // accountKeys are the trigger settings that name one account.
 var accountKeys = []string{"connectionId", "accountEmail"}

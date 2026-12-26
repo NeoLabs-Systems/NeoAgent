@@ -602,8 +602,11 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 		notes = append(notes, llm.Message{Role: "system", Content: tasksNote})
 	}
 	ledgerNote := e.carryLedger(ctx, r)
-	if ledgerNote != "" {
-		notes = append(notes, llm.Message{Role: "system", Content: ledgerNote})
+	otherRuns, waiting := e.otherRunsNote(ctx, r, all), e.waitingRoutinesNote(ctx, r)
+	for _, note := range []string{ledgerNote, otherRuns, waiting} {
+		if note != "" {
+			notes = append(notes, llm.Message{Role: "system", Content: note})
+		}
 	}
 	if sections.Current != "" {
 		notes = append(notes, llm.Message{Role: "system", Content: sections.Current})
@@ -621,11 +624,12 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	r.requestTurn = &turn
 	s.Messages = ai.SanitizeConversationMessages(messages)
 
-	// The trust record reads only what the owner wrote: the tool catalog, the
-	// agents' task notes and the carried ledger are third-party or harness text.
+	// The trust record reads only what the owner wrote: the tool catalog and the
+	// notes on agents' tasks and on other runs are third-party or harness text.
+	harnessText := nonEmpty(discoveryNote.Content.(string), tasksNote, ledgerNote, otherRuns, waiting)
 	var trustMessages []llm.Message
 	for _, m := range messages {
-		if text, _ := m.Content.(string); m.Role == "system" && (text == discoveryNote.Content || (tasksNote != "" && text == tasksNote) || (ledgerNote != "" && text == ledgerNote)) {
+		if text, _ := m.Content.(string); m.Role == "system" && slices.Contains(harnessText, text) {
 			continue
 		}
 		trustMessages = append(trustMessages, m)
