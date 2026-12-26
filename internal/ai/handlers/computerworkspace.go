@@ -5,6 +5,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"math"
 	"net/http"
@@ -217,17 +218,32 @@ func (w *ComputerWorkspace) write(ctx context.Context, r FileRequest, path any, 
 	return out, nil
 }
 
+// WriteFile creates a file, adds to it or replaces it. Replacing content takes
+// an explicit mode: a forgotten "append" would otherwise wipe the file and
+// report the same success.
 func (w *ComputerWorkspace) WriteFile(ctx context.Context, r FileRequest) (dyn.Map, error) {
-	content := guestproto.CoerceWritableText(r.Args["content"])
-	if strings.ToLower(str(r.Args["mode"])) == "append" {
-		current, err := w.readExact(ctx, r)
-		// Appending to a file that is not there yet creates it.
-		if err != nil && !strings.Contains(err.Error(), guestproto.PathNotExists) {
-			return dyn.Map{"success": false, "error": err.Error(), "path": pathOrNil(r.Args["path"])}, nil
-		}
-		content = current + content
+	refuse := func(reason string) (dyn.Map, error) {
+		return dyn.Map{"success": false, "error": reason, "path": pathOrNil(r.Args["path"])}, nil
 	}
-	return w.write(ctx, r, r.Args["path"], content)
+	content := guestproto.CoerceWritableText(r.Args["content"])
+	if mode := strings.ToLower(str(r.Args["mode"])); mode != "write" {
+		current, err := w.readExact(ctx, r)
+		switch {
+		case err != nil && strings.Contains(err.Error(), guestproto.PathNotExists):
+			// Either mode creates a file that is not there yet.
+		case err != nil:
+			return refuse(err.Error())
+		case mode == "append":
+			content = current + content
+		case current != "":
+			return refuse(fmt.Sprintf(`Nothing was written: this file already holds %d bytes. Set mode to "append" to add to its end, or to "write" to replace all of it.`, len(current)))
+		}
+	}
+	result, err := w.write(ctx, r, r.Args["path"], content)
+	if err == nil && result["success"] == true {
+		result["byteSize"] = len(content)
+	}
+	return result, err
 }
 
 func (w *ComputerWorkspace) EditFile(ctx context.Context, r FileRequest) (dyn.Map, error) {

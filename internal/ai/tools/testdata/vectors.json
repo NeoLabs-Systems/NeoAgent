@@ -3574,7 +3574,7 @@
        "type": "string"
       },
       "mode": {
-       "description": "Write mode (default write)",
+       "description": "append adds to the end, write replaces the whole file. Required when the file already has content; a new file needs none.",
        "enum": [
         "write",
         "append"
@@ -13682,7 +13682,7 @@
         "write",
         "append"
        ],
-       "description": "Write mode (default write)"
+       "description": "append adds to the end, write replaces the whole file. Required when the file already has content; a new file needs none."
       }
      },
      "required": [

@@ -83,6 +83,9 @@ func TestComputerFileChangesKeepTheWholeFile(t *testing.T) {
 		"binary append": func() (dyn.Map, error) {
 			return ws.WriteFile(ctx, call(dyn.Map{"path": "blob", "content": "x", "mode": "append"}))
 		},
+		"write over content without a mode": func() (dyn.Map, error) {
+			return ws.WriteFile(ctx, call(dyn.Map{"path": "log.txt", "content": "second\n"}))
+		},
 		"range without content": func() (dyn.Map, error) {
 			return ws.ReplaceFileRange(ctx, call(dyn.Map{"path": "log.txt", "start_line": 1.0}))
 		},
@@ -96,5 +99,10 @@ func TestComputerFileChangesKeepTheWholeFile(t *testing.T) {
 	}
 	if onDisk("blob") != string(binary) || onDisk("log.txt") != "first\n" {
 		t.Fatalf("a refused change was written: %q %q", onDisk("blob"), onDisk("log.txt"))
+	}
+	for _, name := range []string{"log.txt", "blob"} {
+		if r, err := ws.WriteFile(ctx, call(dyn.Map{"path": name, "content": "new\n", "mode": "write"})); err != nil || r["success"] != true || r["byteSize"] != 4 || onDisk(name) != "new\n" {
+			t.Fatalf("replacing %s: %v %v", name, r, err)
+		}
 	}
 }
