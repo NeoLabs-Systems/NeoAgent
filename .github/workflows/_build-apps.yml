@@ -547,8 +547,16 @@ jobs:
           files: dist/neoagent-macos-*.dmg
 
   build-linux-app:
-    name: Build Linux App
-    runs-on: ubuntu-24.04
+    name: Build Linux App (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: x64
+          - runner: ubuntu-24.04-arm
+            architecture: arm64
+    runs-on: ${{ matrix.runner }}
     defaults:
       run:
         working-directory: flutter_app
@@ -583,10 +591,29 @@ jobs:
             patchelf
           sudo gem install --no-document fpm
 
-      - name: Set up Flutter
+      - name: Set up Flutter (x64)
+        if: matrix.architecture == 'x64'
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
         with:
           pub-get: 'false'
+
+      # Flutter does not publish official prebuilt Linux ARM64 tarballs for
+      # flutter-action, so clone the pinned SDK tag and let Flutter download
+      # the native linux-arm64 Dart SDK and engine.
+      - name: Set up Flutter (arm64)
+        if: matrix.architecture == 'arm64'
+        run: |
+          FLUTTER_ROOT="$RUNNER_TEMP/flutter"
+          git clone --depth 1 --branch 3.50.2 https://github.com/flutter/flutter.git "$FLUTTER_ROOT"
+          echo "$FLUTTER_ROOT/bin" >> "$GITHUB_PATH"
+          "$FLUTTER_ROOT/bin/flutter" --version
+          DART_VER="$("$FLUTTER_ROOT/bin/dart" --version 2>&1)"
+          echo "$DART_VER"
+          if ! printf '%s' "$DART_VER" | grep -q 'linux_arm64'; then
+            echo "Flutter did not install the Linux ARM64 Dart SDK." >&2
+            exit 1
+          fi
+          "$FLUTTER_ROOT/bin/flutter" precache --linux
 
       - name: Enable desktop platforms
         run: flutter config --enable-linux-desktop
@@ -607,29 +634,23 @@ jobs:
           echo "RUNTIME_SIGNING_PUBLIC_KEY=$PUBLIC_KEY" >> "$GITHUB_ENV"
 
       - name: Build Linux app
+        env:
+          # flutter_soloud only ships prebuilt x86_64 codec libs; NeoAgent only
+          # uses SoLoud's built-in PCM/WAV paths, so disable external Ogg/Opus
+          # linking on arm64.
+          NO_OPUS_OGG_LIBS: ${{ matrix.architecture == 'arm64' && '1' || '' }}
         run: |
           CHANNEL="stable"
           case "${{ inputs.release_tag }}" in
             *-beta.*) CHANNEL="beta" ;;
           esac
+          if [ -z "$NO_OPUS_OGG_LIBS" ]; then
+            unset NO_OPUS_OGG_LIBS
+          fi
           flutter build linux --release \
             --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY="$RUNTIME_SIGNING_PUBLIC_KEY" \
             --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL" \
             --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
-
-      - name: Bundle flutter_soloud codec libraries
-        # flutter_soloud links its own libFLAC/ogg/opus/vorbis builds but does
-        # not bundle them, so the plugin fails to load sound wherever the
-        # distro lacks that exact soname (Ubuntu 24.04 has no libFLAC.so.14).
-        run: |
-          BUNDLE_LIB="build/linux/x64/release/bundle/lib"
-          SOLOUD_DIR=$(python3 -c "import json,pathlib,urllib.parse as u; c=json.load(open('.dart_tool/package_config.json')); p=next(x for x in c['packages'] if x['name']=='flutter_soloud'); r=p['rootUri']; print(u.urlparse(r).path if r.startswith('file:') else (pathlib.Path('.dart_tool')/r).resolve())")
-          cp -P "$SOLOUD_DIR"/linux/libs/*.so.* "$BUNDLE_LIB/"
-          patchelf --set-rpath '$ORIGIN' "$BUNDLE_LIB/libflutter_soloud_plugin.so"
-          ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -E "FLAC|ogg|opus|vorbis"
-          if ldd "$BUNDLE_LIB/libflutter_soloud_plugin.so" | grep -q "not found"; then
-            echo "flutter_soloud still has unresolved libraries"; exit 1
-          fi
 
       - name: Resolve app version
         id: version
@@ -641,146 +662,30 @@ jobs:
             RAW_VERSION="0.0.${{ github.run_number }}"
           fi
           VERSION="${RAW_VERSION#v}"
-          DEB_VERSION="$(printf '%s' "$VERSION" | sed 's/-/~/g')"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "deb_version=$DEB_VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Build Linux installers
+      - name: Package Linux installers
+        working-directory: ${{ github.workspace }}
+        env:
+          NO_OPUS_OGG_LIBS: ${{ matrix.architecture == 'arm64' && '1' || '' }}
         run: |
-          DIST_DIR="$GITHUB_WORKSPACE/dist"
-          PKG_ROOT="$RUNNER_TEMP/neoagent-deb"
-          ARCH_ROOT="$RUNNER_TEMP/neoagent-arch"
-          BUNDLE_DIR="build/linux/x64/release/bundle"
-          APP_DIR="$PKG_ROOT/opt/neoagent"
-          DESKTOP_DIR="$PKG_ROOT/usr/share/applications"
-          BIN_LINK_DIR="$PKG_ROOT/usr/local/bin"
-          ARCH_APP_DIR="$ARCH_ROOT/opt/neoagent"
-          ARCH_DESKTOP_DIR="$ARCH_ROOT/usr/share/applications"
-          ARCH_BIN_LINK_DIR="$ARCH_ROOT/usr/bin"
-          APP_BIN=$(find "$BUNDLE_DIR" -maxdepth 1 -type f -executable | head -n 1)
-          if [ -z "$APP_BIN" ]; then
-            echo "No executable found in $BUNDLE_DIR"
-            exit 1
+          if [ -z "$NO_OPUS_OGG_LIBS" ]; then
+            unset NO_OPUS_OGG_LIBS
           fi
-          APP_BIN_NAME=$(basename "$APP_BIN")
-          rm -rf "$PKG_ROOT" "$ARCH_ROOT"
-          mkdir -p "$PKG_ROOT/DEBIAN" "$APP_DIR" "$DESKTOP_DIR" "$BIN_LINK_DIR" "$DIST_DIR"
-          mkdir -p "$ARCH_APP_DIR" "$ARCH_DESKTOP_DIR" "$ARCH_BIN_LINK_DIR"
-          cp -R "$BUNDLE_DIR"/* "$APP_DIR/"
-          cp "linux/runner/resources/app_icon.png" "$APP_DIR/app_icon.png"
-          ln -sf "/opt/neoagent/$APP_BIN_NAME" "$BIN_LINK_DIR/neoagent"
-          cp -R "$BUNDLE_DIR"/* "$ARCH_APP_DIR/"
-          cp "linux/runner/resources/app_icon.png" "$ARCH_APP_DIR/app_icon.png"
-          ln -sf "/opt/neoagent/$APP_BIN_NAME" "$ARCH_BIN_LINK_DIR/neoagent"
-          printf '%s\n' \
-            'Package: neoagent' \
-            'Version: ${{ steps.version.outputs.deb_version }}' \
-            'Section: utils' \
-            'Priority: optional' \
-            'Architecture: amd64' \
-            'Maintainer: NeoAgent <https://github.com/NeoLabs-Systems/NeoAgent>' \
-            'Depends: libgtk-3-0t64 | libgtk-3-0, libkeybinder-3.0-0, libayatana-appindicator3-1' \
-            'Recommends: xdotool, gnome-screenshot | grim | kde-spectacle' \
-            'Description: NeoAgent Flutter desktop app' \
-            ' Lets NeoAgent see and control this computer. Screen capture uses' \
-            ' gnome-screenshot, grim or spectacle; mouse and keyboard control uses' \
-            ' xdotool and needs an X11 (Xorg) session.' \
-            > "$PKG_ROOT/DEBIAN/control"
-          printf '%s\n' \
-            '[Desktop Entry]' \
-            'Name=NeoAgent' \
-            "Exec=/opt/neoagent/$APP_BIN_NAME" \
-            'Icon=/opt/neoagent/app_icon.png' \
-            'Terminal=false' \
-            'Type=Application' \
-            'Categories=Utility;' \
-            > "$DESKTOP_DIR/neoagent.desktop"
-          printf '%s\n' \
-            '[Desktop Entry]' \
-            'Name=NeoAgent' \
-            "Exec=/opt/neoagent/$APP_BIN_NAME" \
-            'Icon=/opt/neoagent/app_icon.png' \
-            'Terminal=false' \
-            'Type=Application' \
-            'Categories=Utility;' \
-            > "$ARCH_DESKTOP_DIR/neoagent.desktop"
-          chmod 0755 "$PKG_ROOT/DEBIAN"
-          chmod 0644 "$PKG_ROOT/DEBIAN/control"
-          dpkg-deb --build "$PKG_ROOT" "$DIST_DIR/neoagent-linux-amd64-${{ steps.version.outputs.version }}.deb"
-          fpm -s dir -t pacman \
-            -n neoagent \
-            -v "${{ steps.version.outputs.deb_version }}" \
-            --iteration 1 \
-            --architecture x86_64 \
-            --maintainer "NeoAgent <https://github.com/NeoLabs-Systems/NeoAgent>" \
-            --description "NeoAgent Flutter desktop app" \
-            --depends gtk3 \
-            --depends libkeybinder3 \
-            --depends libayatana-appindicator \
-            --pacman-optional-depends "xdotool: mouse and keyboard control (X11 session)" \
-            --pacman-optional-depends "grim: screen capture on wlroots compositors" \
-            --pacman-optional-depends "gnome-screenshot: screen capture on GNOME" \
-            --pacman-optional-depends "spectacle: screen capture on KDE" \
-            -C "$ARCH_ROOT" \
-            --package "$DIST_DIR/neoagent-arch-x86_64-${{ steps.version.outputs.version }}-1.pkg.tar.zst" \
-            .
-
-      - name: Build AppImage
-        run: |
-          DIST_DIR="$GITHUB_WORKSPACE/dist"
-          BUNDLE_DIR="build/linux/x64/release/bundle"
-          APPDIR="$RUNNER_TEMP/NeoAgent.AppDir"
-          VERSION="${{ steps.version.outputs.version }}"
-
-          APP_BIN=$(find "$BUNDLE_DIR" -maxdepth 1 -type f -executable | head -n 1)
-          if [ -z "$APP_BIN" ]; then
-            echo "No executable found in $BUNDLE_DIR"
-            exit 1
-          fi
-          APP_BIN_NAME=$(basename "$APP_BIN")
-
-          rm -rf "$APPDIR"
-          mkdir -p "$APPDIR/usr"
-          cp -R "$BUNDLE_DIR"/. "$APPDIR/usr/"
-          cp "linux/runner/resources/app_icon.png" "$APPDIR/app_icon.png"
-
-          printf '%s\n' \
-            '[Desktop Entry]' \
-            'Name=NeoAgent' \
-            'Exec=neoagent' \
-            'Icon=app_icon' \
-            'Terminal=false' \
-            'Type=Application' \
-            'Categories=Utility;' \
-            > "$APPDIR/neoagent.desktop"
-
-          {
-            printf '%s\n' '#!/bin/sh'
-            # shellcheck disable=SC2016
-            printf '%s\n' 'HERE="$(dirname "$(readlink -f "$0")")"'
-            # shellcheck disable=SC2016
-            printf '%s\n' 'export LD_LIBRARY_PATH="$HERE/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"'
-            # shellcheck disable=SC2016
-            printf 'exec "$HERE/usr/%s" "$@"\n' "$APP_BIN_NAME"
-          } > "$APPDIR/AppRun"
-          chmod +x "$APPDIR/AppRun"
-
-          APPIMAGETOOL="$RUNNER_TEMP/appimagetool"
-          curl -fsSL -o "$APPIMAGETOOL" \
-            "https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage"
-          chmod +x "$APPIMAGETOOL"
-
-          ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$APPIMAGETOOL" \
-            "$APPDIR" "$DIST_DIR/neoagent-linux-x86_64-$VERSION.AppImage"
+          bash scripts/package_linux_app.sh \
+            --arch "${{ matrix.architecture }}" \
+            --version "${{ steps.version.outputs.version }}" \
+            --flutter-dir flutter_app \
+            --dist-dir dist
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v6
         with:
-          name: neoagent-linux-installer
+          name: neoagent-linux-installer-${{ matrix.architecture }}
           path: |
-            dist/neoagent-linux-amd64-*.deb
-            dist/neoagent-arch-x86_64-*.pkg.tar.zst
-            dist/neoagent-linux-x86_64-*.AppImage
+            dist/neoagent-linux-*.deb
+            dist/neoagent-arch-*.pkg.tar.zst
+            dist/neoagent-linux-*.AppImage
           if-no-files-found: error
 
       - name: Attach Linux installers to release
@@ -789,9 +694,9 @@ jobs:
         with:
           release_tag: ${{ inputs.release_tag }}
           files: |
-            dist/neoagent-linux-amd64-*.deb
-            dist/neoagent-arch-x86_64-*.pkg.tar.zst
-            dist/neoagent-linux-x86_64-*.AppImage
+            dist/neoagent-linux-*.deb
+            dist/neoagent-arch-*.pkg.tar.zst
+            dist/neoagent-linux-*.AppImage
 
   build-android-apks:
     name: Build Android APKs
