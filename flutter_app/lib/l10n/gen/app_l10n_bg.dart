@@ -14972,4 +14972,50 @@ class AppL10nBg extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Тази актуализация важи за всички на този сървър.';
+
+  @override
+  String get runThinking => 'Мислене';
+
+  @override
+  String get runThinkingHint => 'Някои доставчици споделят само обобщение.';
+
+  @override
+  String get runThinkingShow => 'Показване на мисленето';
+
+  @override
+  String get runThinkingHide => 'Скриване на мисленето';
+
+  @override
+  String get runThinkingNone => 'Моделът не върна мислене за това изпълнение.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Моделът е мислил ($tokens токена), но доставчикът му не споделя текста.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Мисленето за това изпълнение е изтрито, защото срокът за съхранение е изтекъл.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'За това изпълнение не е запазено мислене. То е по-старо от тази функция.';
+
+  @override
+  String get runThinkingOff =>
+      'Запазването на мисленето е било изключено за това изпълнение.';
+
+  @override
+  String get runThinkingInterrupted => 'Тук моделът е бил прекъснат.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Съкратено, защото текстът беше твърде дълъг, за да се запази изцяло.';
+
+  @override
+  String get saveRunThinking => 'Запазване на мисленето на модела';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Показва в изпълненията какво е мислил моделът преди всяка стъпка. Само вие го виждате и след известно време се изтрива автоматично. Важи за нови изпълнения.';
 }

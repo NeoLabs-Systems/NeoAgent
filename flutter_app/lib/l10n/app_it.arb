@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Interrompere la condivisione di {name}?",
   "customIntegrationUnshareBody": "Gli account delle altre persone vengono scollegati e le loro attività che la usano smettono di funzionare.",
   "customIntegrationRemoveSharedBody": "Viene rimossa per tutti su questo server. Tutti gli account vengono scollegati e le attività che la usano smettono di funzionare.",
-  "customIntegrationUpdatesShared": "Questo aggiornamento vale per tutti su questo server."
+  "customIntegrationUpdatesShared": "Questo aggiornamento vale per tutti su questo server.",
+  "runThinking": "Ragionamento",
+  "runThinkingHint": "Alcuni fornitori condividono solo un riassunto.",
+  "runThinkingShow": "Mostra ragionamento",
+  "runThinkingHide": "Nascondi ragionamento",
+  "runThinkingNone": "Il modello non ha restituito alcun ragionamento per questa esecuzione.",
+  "runThinkingHidden": "Il modello ha ragionato ({tokens} token), ma il suo fornitore non condivide il testo.",
+  "runThinkingExpired": "Il ragionamento di questa esecuzione è stato eliminato perché il periodo di conservazione è terminato.",
+  "runThinkingNotRecorded": "Nessun ragionamento è stato salvato per questa esecuzione. È precedente a questa funzione.",
+  "runThinkingOff": "Il salvataggio del ragionamento era disattivato per questa esecuzione.",
+  "runThinkingInterrupted": "Il modello è stato interrotto qui.",
+  "runThinkingTruncated": "Accorciato, perché il testo era troppo lungo per essere salvato per intero.",
+  "saveRunThinking": "Salva il ragionamento del modello",
+  "saveRunThinkingDescription": "Mostra nelle esecuzioni cosa ha pensato il modello prima di ogni passaggio. Solo tu puoi vederlo e viene eliminato automaticamente dopo un po'. Vale per le nuove esecuzioni."
 }

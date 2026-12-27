@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Prestati dijeliti {name}?",
   "customIntegrationUnshareBody": "Računi drugih osoba se odspajaju, a njihovi zadaci koji je koriste prestaju raditi.",
   "customIntegrationRemoveSharedBody": "Uklanja se svima na ovom poslužitelju. Svi se računi odspajaju, a zadaci koji je koriste prestaju raditi.",
-  "customIntegrationUpdatesShared": "Ovo ažuriranje vrijedi za sve na ovom poslužitelju."
+  "customIntegrationUpdatesShared": "Ovo ažuriranje vrijedi za sve na ovom poslužitelju.",
+  "runThinking": "Razmišljanje",
+  "runThinkingHint": "Neki pružatelji dijele samo sažetak.",
+  "runThinkingShow": "Prikaži razmišljanje",
+  "runThinkingHide": "Sakrij razmišljanje",
+  "runThinkingNone": "Model nije vratio razmišljanje za ovo izvršavanje.",
+  "runThinkingHidden": "Model je razmišljao ({tokens} tokena), ali njegov pružatelj ne dijeli tekst.",
+  "runThinkingExpired": "Razmišljanje ovog izvršavanja izbrisano je jer je isteklo razdoblje čuvanja.",
+  "runThinkingNotRecorded": "Za ovo izvršavanje nije spremljeno razmišljanje. Starije je od ove značajke.",
+  "runThinkingOff": "Spremanje razmišljanja bilo je isključeno za ovo izvršavanje.",
+  "runThinkingInterrupted": "Model je ovdje prekinut.",
+  "runThinkingTruncated": "Skraćeno jer je tekst bio predug za spremanje u cijelosti.",
+  "saveRunThinking": "Spremaj razmišljanje modela",
+  "saveRunThinkingDescription": "U izvršavanjima prikazuje što je model mislio prije svakog koraka. Samo vi to vidite i nakon nekog vremena automatski se briše. Vrijedi za nova izvršavanja."
 }

@@ -14900,4 +14900,51 @@ class AppL10nDa extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Denne opdatering gælder for alle på denne server.';
+
+  @override
+  String get runThinking => 'Tankegang';
+
+  @override
+  String get runThinkingHint => 'Nogle udbydere deler kun et resumé.';
+
+  @override
+  String get runThinkingShow => 'Vis tankegang';
+
+  @override
+  String get runThinkingHide => 'Skjul tankegang';
+
+  @override
+  String get runThinkingNone =>
+      'Modellen returnerede ingen tankegang for denne kørsel.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Modellen tænkte ($tokens tokens), men udbyderen deler ikke teksten.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Tankegangen for denne kørsel er slettet, fordi opbevaringsperioden er udløbet.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Der blev ikke gemt nogen tankegang for denne kørsel. Den er ældre end denne funktion.';
+
+  @override
+  String get runThinkingOff =>
+      'Lagring af tankegangen var slået fra for denne kørsel.';
+
+  @override
+  String get runThinkingInterrupted => 'Modellen blev afbrudt her.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Forkortet, fordi teksten var for lang til at blive gemt i sin helhed.';
+
+  @override
+  String get saveRunThinking => 'Gem modellens tankegang';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Viser under kørsler, hvad modellen tænkte før hvert trin. Kun du kan se det, og det slettes automatisk efter et stykke tid. Gælder nye kørsler.';
 }

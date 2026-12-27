@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Kas lõpetada {name} jagamine?",
   "customIntegrationUnshareBody": "Teiste inimeste kontod ühendatakse lahti ja nende ülesanded, mis seda kasutavad, lakkavad töötamast.",
   "customIntegrationRemoveSharedBody": "See eemaldatakse kõigi jaoks selles serveris. Kõik kontod ühendatakse lahti ja seda kasutavad ülesanded lakkavad töötamast.",
-  "customIntegrationUpdatesShared": "See värskendus kehtib kõigile selles serveris."
+  "customIntegrationUpdatesShared": "See värskendus kehtib kõigile selles serveris.",
+  "runThinking": "Mõttekäik",
+  "runThinkingHint": "Mõni teenusepakkuja jagab ainult kokkuvõtet.",
+  "runThinkingShow": "Kuva mõttekäik",
+  "runThinkingHide": "Peida mõttekäik",
+  "runThinkingNone": "Mudel ei tagastanud selle käivituse kohta mõttekäiku.",
+  "runThinkingHidden": "Mudel mõtles ({tokens} tokenit), kuid selle pakkuja ei jaga teksti.",
+  "runThinkingExpired": "Selle käivituse mõttekäik on kustutatud, sest säilitusaeg on läbi.",
+  "runThinkingNotRecorded": "Selle käivituse kohta ei salvestatud mõttekäiku. See on vanem kui see funktsioon.",
+  "runThinkingOff": "Mõttekäigu salvestamine oli selle käivituse ajal välja lülitatud.",
+  "runThinkingInterrupted": "Siin mudel katkestati.",
+  "runThinkingTruncated": "Lühendatud, sest tekst oli täies mahus salvestamiseks liiga pikk.",
+  "saveRunThinking": "Salvesta mudeli mõttekäik",
+  "saveRunThinkingDescription": "Näitab käivituste all, mida mudel enne iga sammu mõtles. Seda näete ainult teie ja see kustutatakse mõne aja pärast automaatselt. Kehtib uutele käivitustele."
 }

@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Ne plus partager {name} ?",
   "customIntegrationUnshareBody": "Les comptes des autres personnes sont déconnectés et leurs tâches qui l’utilisent cessent de fonctionner.",
   "customIntegrationRemoveSharedBody": "Elle est supprimée pour tous sur ce serveur. Tous les comptes sont déconnectés et les tâches qui l’utilisent cessent de fonctionner.",
-  "customIntegrationUpdatesShared": "Cette mise à jour s’applique à tous sur ce serveur."
+  "customIntegrationUpdatesShared": "Cette mise à jour s’applique à tous sur ce serveur.",
+  "runThinking": "Réflexion",
+  "runThinkingHint": "Certains fournisseurs ne partagent qu'un résumé.",
+  "runThinkingShow": "Afficher la réflexion",
+  "runThinkingHide": "Masquer la réflexion",
+  "runThinkingNone": "Le modèle n'a renvoyé aucune réflexion pour cette exécution.",
+  "runThinkingHidden": "Le modèle a réfléchi ({tokens} tokens), mais son fournisseur ne partage pas le texte.",
+  "runThinkingExpired": "La réflexion de cette exécution a été supprimée, car sa durée de conservation est écoulée.",
+  "runThinkingNotRecorded": "Aucune réflexion n'a été enregistrée pour cette exécution. Elle est antérieure à cette fonction.",
+  "runThinkingOff": "L'enregistrement de la réflexion était désactivé pour cette exécution.",
+  "runThinkingInterrupted": "Le modèle a été interrompu ici.",
+  "runThinkingTruncated": "Raccourci, car le texte était trop long pour être enregistré en entier.",
+  "saveRunThinking": "Enregistrer la réflexion du modèle",
+  "saveRunThinkingDescription": "Montre dans les exécutions ce que le modèle a pensé avant chaque étape. Vous seul pouvez le voir, et c'est supprimé automatiquement après un certain temps. S'applique aux nouvelles exécutions."
 }

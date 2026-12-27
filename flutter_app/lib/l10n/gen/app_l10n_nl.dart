@@ -14960,4 +14960,52 @@ class AppL10nNl extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Deze update geldt voor iedereen op deze server.';
+
+  @override
+  String get runThinking => 'Denkproces';
+
+  @override
+  String get runThinkingHint =>
+      'Sommige aanbieders delen alleen een samenvatting.';
+
+  @override
+  String get runThinkingShow => 'Denkproces tonen';
+
+  @override
+  String get runThinkingHide => 'Denkproces verbergen';
+
+  @override
+  String get runThinkingNone =>
+      'Het model gaf voor deze uitvoering geen denkproces terug.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Het model heeft nagedacht ($tokens tokens), maar de aanbieder deelt de tekst niet.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Het denkproces van deze uitvoering is verwijderd omdat de bewaartermijn voorbij is.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Voor deze uitvoering is geen denkproces opgeslagen. Ze is ouder dan deze functie.';
+
+  @override
+  String get runThinkingOff =>
+      'Het opslaan van het denkproces stond uit voor deze uitvoering.';
+
+  @override
+  String get runThinkingInterrupted => 'Het model werd hier onderbroken.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Ingekort, omdat de tekst te lang was om helemaal op te slaan.';
+
+  @override
+  String get saveRunThinking => 'Denkproces van het model opslaan';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Toont bij Uitvoeringen wat het model vóór elke stap dacht. Alleen jij kunt het zien en het wordt na een tijdje automatisch verwijderd. Geldt voor nieuwe uitvoeringen.';
 }

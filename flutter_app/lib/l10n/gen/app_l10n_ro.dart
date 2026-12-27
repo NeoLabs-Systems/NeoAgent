@@ -14994,4 +14994,51 @@ class AppL10nRo extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Această actualizare se aplică tuturor de pe acest server.';
+
+  @override
+  String get runThinking => 'Raționament';
+
+  @override
+  String get runThinkingHint => 'Unii furnizori oferă doar un rezumat.';
+
+  @override
+  String get runThinkingShow => 'Afișează raționamentul';
+
+  @override
+  String get runThinkingHide => 'Ascunde raționamentul';
+
+  @override
+  String get runThinkingNone =>
+      'Modelul nu a returnat niciun raționament pentru această execuție.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Modelul a raționat ($tokens tokenuri), dar furnizorul lui nu oferă textul.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Raționamentul acestei execuții a fost șters, deoarece perioada de păstrare s-a încheiat.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Nu a fost salvat niciun raționament pentru această execuție. Este mai veche decât această funcție.';
+
+  @override
+  String get runThinkingOff =>
+      'Salvarea raționamentului era dezactivată pentru această execuție.';
+
+  @override
+  String get runThinkingInterrupted => 'Modelul a fost întrerupt aici.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Scurtat, deoarece textul era prea lung pentru a fi salvat integral.';
+
+  @override
+  String get saveRunThinking => 'Salvează raționamentul modelului';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Arată în execuții ce a gândit modelul înainte de fiecare pas. Doar dvs. îl puteți vedea și se șterge automat după un timp. Se aplică execuțiilor noi.';
 }

@@ -15003,4 +15003,52 @@ class AppL10nGa extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Baineann an nuashonrú seo le cách ar an bhfreastalaí seo.';
+
+  @override
+  String get runThinking => 'Smaointeoireacht';
+
+  @override
+  String get runThinkingHint =>
+      'Ní roinneann roinnt soláthraithe ach achoimre.';
+
+  @override
+  String get runThinkingShow => 'Taispeáin an smaointeoireacht';
+
+  @override
+  String get runThinkingHide => 'Folaigh an smaointeoireacht';
+
+  @override
+  String get runThinkingNone =>
+      'Níor thug an tsamhail aon smaointeoireacht ar ais don rith seo.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Rinne an tsamhail smaointeoireacht ($tokens token), ach ní roinneann a soláthraí an téacs.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Scriosadh smaointeoireacht an reatha seo mar tá an tréimhse stórála thart.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Níor sábháladh aon smaointeoireacht don rith seo. Tá sé níos sine ná an ghné seo.';
+
+  @override
+  String get runThinkingOff =>
+      'Bhí sábháil na smaointeoireachta múchta don rith seo.';
+
+  @override
+  String get runThinkingInterrupted => 'Cuireadh isteach ar an tsamhail anseo.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Giorraithe, mar bhí an téacs rófhada le sábháil ina iomláine.';
+
+  @override
+  String get saveRunThinking => 'Sábháil smaointeoireacht na samhla';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Taispeánann sé sna reathanna cad a bhí ar intinn ag an tsamhail roimh gach céim. Is tusa amháin a fheiceann é, agus scriostar go huathoibríoch é tar éis tamaill. Baineann sé le reathanna nua.';
 }

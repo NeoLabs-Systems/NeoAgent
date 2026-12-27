@@ -393,6 +393,8 @@ class NeoAgentController extends ChangeNotifier {
   String? workspaceSelectedFilePath;
   String workspaceEditorContent = '';
   List<Map<String, dynamic>> workspaceEntries = const <Map<String, dynamic>>[];
+  final StreamController<RunThinkingEvent> _runThinkingEvents =
+      StreamController<RunThinkingEvent>.broadcast();
   final Map<String, RunDetailSnapshot> _runDetailsCache =
       <String, RunDetailSnapshot>{};
   String? _pendingChatDraft;
@@ -703,6 +705,7 @@ class NeoAgentController extends ChangeNotifier {
     _systemCallActions?.cancel();
     _socket?.dispose();
     runActivity.dispose();
+    unawaited(_runThinkingEvents.close());
     _diagnosticLogSubscription?.cancel();
     _connectivitySubscription?.cancel();
     appUpdater.dispose();
@@ -5952,6 +5955,15 @@ class NeoAgentController extends ChangeNotifier {
     return detail;
   }
 
+  /// What models are thinking right now, of every run of the account.
+  Stream<RunThinkingEvent> get runThinkingEvents => _runThinkingEvents.stream;
+
+  Future<RunThinkingSnapshot> fetchRunThinking(String runId) async {
+    return RunThinkingSnapshot.fromJson(
+      await _backendClient.fetchRunThinking(backendUrl, runId),
+    );
+  }
+
   Future<List<RunPromptTurn>> fetchRunPromptTurns(String runId) async {
     final response = await _backendClient.fetchRunPromptTurns(
       backendUrl,
@@ -8140,6 +8152,9 @@ class NeoAgentController extends ChangeNotifier {
     await refreshWebShares();
   }
 
+  /// Whether the agent keeps what the model thinks, for the Runs tab.
+  bool get savesRunThinking => settings['save_run_thinking'] != false;
+
   bool get webSharingEnabled => settings['web_sharing_enabled'] != false;
 
   Future<Map<String, dynamic>> importSocialReachCookies(String platform) async {
@@ -9951,6 +9966,7 @@ class NeoAgentController extends ChangeNotifier {
     });
     socket.on('run:thinking', (dynamic data) {
       final payload = _jsonMap(data);
+      _runThinkingEvents.add(RunThinkingEvent.fromJson(payload));
       final runId = payload['runId']?.toString() ?? '';
       if (_voiceRunIds.contains(runId)) {
         return;
@@ -9958,11 +9974,13 @@ class NeoAgentController extends ChangeNotifier {
       if (_backgroundRunIds.contains(runId)) {
         return;
       }
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(
-          phase: 'Thinking',
-          iteration: _asInt(payload['iteration']),
-        );
+      // Comes with every bit of thinking; only a change is worth a rebuild.
+      final run = activeRun;
+      final iteration = _asInt(payload['iteration']);
+      if (run?.runId == runId &&
+          payload['status'] == 'live' &&
+          (run!.phase != 'Thinking' || run.iteration != iteration)) {
+        activeRun = run.copyWith(phase: 'Thinking', iteration: iteration);
         notifyListeners();
       }
     });

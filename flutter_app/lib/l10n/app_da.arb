@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Stop deling af {name}?",
   "customIntegrationUnshareBody": "Andres konti afbrydes, og deres opgaver, der bruger den, holder op med at virke.",
   "customIntegrationRemoveSharedBody": "Den fjernes for alle på denne server. Alle konti afbrydes, og opgaver, der bruger den, holder op med at virke.",
-  "customIntegrationUpdatesShared": "Denne opdatering gælder for alle på denne server."
+  "customIntegrationUpdatesShared": "Denne opdatering gælder for alle på denne server.",
+  "runThinking": "Tankegang",
+  "runThinkingHint": "Nogle udbydere deler kun et resumé.",
+  "runThinkingShow": "Vis tankegang",
+  "runThinkingHide": "Skjul tankegang",
+  "runThinkingNone": "Modellen returnerede ingen tankegang for denne kørsel.",
+  "runThinkingHidden": "Modellen tænkte ({tokens} tokens), men udbyderen deler ikke teksten.",
+  "runThinkingExpired": "Tankegangen for denne kørsel er slettet, fordi opbevaringsperioden er udløbet.",
+  "runThinkingNotRecorded": "Der blev ikke gemt nogen tankegang for denne kørsel. Den er ældre end denne funktion.",
+  "runThinkingOff": "Lagring af tankegangen var slået fra for denne kørsel.",
+  "runThinkingInterrupted": "Modellen blev afbrudt her.",
+  "runThinkingTruncated": "Forkortet, fordi teksten var for lang til at blive gemt i sin helhed.",
+  "saveRunThinking": "Gem modellens tankegang",
+  "saveRunThinkingDescription": "Viser under kørsler, hvad modellen tænkte før hvert trin. Kun du kan se det, og det slettes automatisk efter et stykke tid. Gælder nye kørsler."
 }

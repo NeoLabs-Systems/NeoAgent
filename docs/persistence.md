@@ -19,7 +19,7 @@ The server opens both databases in the configured data directory in `cmd/neoagen
 | Accounts | `users`, `user_settings`, `user_sessions`, `user_two_factor`, `user_webauthn_credentials`, `user_auth_providers` |
 | Agents | `agents`, `agent_settings`, `agent_delegations` |
 | Conversations | `conversations`, `conversation_messages`, `conversation_history`, `messages` |
-| Runs | `agent_runs`, `agent_steps`, `agent_run_events`, `agent_model_usage`, `agent_run_controls`, `agent_run_checkpoints`, `agent_outbox`, `agent_delivery_attempts` |
+| Runs | `agent_runs`, `agent_steps`, `agent_run_events`, `agent_run_thinking`, `agent_model_usage`, `agent_run_controls`, `agent_run_checkpoints`, `agent_outbox`, `agent_delivery_attempts` |
 | Tasks | `scheduled_tasks`, `task_webhook_secrets`, `task_webhook_deliveries` |
 | Connections | `integration_connections`, `integration_oauth_states`, `platform_connections`, `messaging_inbound_jobs`, `mcp_servers` |
 | Memory | `memories`, `memory_facts`, `memory_relations`, `memory_entities`, `core_memory`, ingestion and retrieval tables |

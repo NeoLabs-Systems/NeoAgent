@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "{name} niet meer delen?",
   "customIntegrationUnshareBody": "De accounts van anderen worden losgekoppeld en hun taken die de integratie gebruiken, werken niet meer.",
   "customIntegrationRemoveSharedBody": "De integratie wordt voor iedereen op deze server verwijderd. Alle accounts worden losgekoppeld en taken die haar gebruiken, werken niet meer.",
-  "customIntegrationUpdatesShared": "Deze update geldt voor iedereen op deze server."
+  "customIntegrationUpdatesShared": "Deze update geldt voor iedereen op deze server.",
+  "runThinking": "Denkproces",
+  "runThinkingHint": "Sommige aanbieders delen alleen een samenvatting.",
+  "runThinkingShow": "Denkproces tonen",
+  "runThinkingHide": "Denkproces verbergen",
+  "runThinkingNone": "Het model gaf voor deze uitvoering geen denkproces terug.",
+  "runThinkingHidden": "Het model heeft nagedacht ({tokens} tokens), maar de aanbieder deelt de tekst niet.",
+  "runThinkingExpired": "Het denkproces van deze uitvoering is verwijderd omdat de bewaartermijn voorbij is.",
+  "runThinkingNotRecorded": "Voor deze uitvoering is geen denkproces opgeslagen. Ze is ouder dan deze functie.",
+  "runThinkingOff": "Het opslaan van het denkproces stond uit voor deze uitvoering.",
+  "runThinkingInterrupted": "Het model werd hier onderbroken.",
+  "runThinkingTruncated": "Ingekort, omdat de tekst te lang was om helemaal op te slaan.",
+  "saveRunThinking": "Denkproces van het model opslaan",
+  "saveRunThinkingDescription": "Toont bij Uitvoeringen wat het model vóór elke stap dacht. Alleen jij kunt het zien en het wordt na een tijdje automatisch verwijderd. Geldt voor nieuwe uitvoeringen."
 }

@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Lopetetaanko kohteen {name} jakaminen?",
   "customIntegrationUnshareBody": "Muiden tilit katkaistaan, ja heidän tehtävänsä, jotka käyttävät sitä, lakkaavat toimimasta.",
   "customIntegrationRemoveSharedBody": "Se poistetaan kaikilta tällä palvelimella. Kaikki tilit katkaistaan, ja sitä käyttävät tehtävät lakkaavat toimimasta.",
-  "customIntegrationUpdatesShared": "Tämä päivitys koskee kaikkia tällä palvelimella."
+  "customIntegrationUpdatesShared": "Tämä päivitys koskee kaikkia tällä palvelimella.",
+  "runThinking": "Ajattelu",
+  "runThinkingHint": "Jotkin palveluntarjoajat jakavat vain tiivistelmän.",
+  "runThinkingShow": "Näytä ajattelu",
+  "runThinkingHide": "Piilota ajattelu",
+  "runThinkingNone": "Malli ei palauttanut ajattelua tästä suorituksesta.",
+  "runThinkingHidden": "Malli ajatteli ({tokens} tokenia), mutta sen tarjoaja ei jaa tekstiä.",
+  "runThinkingExpired": "Tämän suorituksen ajattelu on poistettu, koska säilytysaika on päättynyt.",
+  "runThinkingNotRecorded": "Tästä suorituksesta ei tallennettu ajattelua. Se on vanhempi kuin tämä ominaisuus.",
+  "runThinkingOff": "Ajattelun tallennus oli pois päältä tässä suorituksessa.",
+  "runThinkingInterrupted": "Malli keskeytettiin tässä.",
+  "runThinkingTruncated": "Lyhennetty, koska teksti oli liian pitkä tallennettavaksi kokonaan.",
+  "saveRunThinking": "Tallenna mallin ajattelu",
+  "saveRunThinkingDescription": "Näyttää suorituksissa, mitä malli ajatteli ennen kutakin vaihetta. Vain sinä näet sen, ja se poistetaan automaattisesti jonkin ajan kuluttua. Koskee uusia suorituksia."
 }

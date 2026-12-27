@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Prestať zdieľať {name}?",
   "customIntegrationUnshareBody": "Účty iných ľudí sa odpoja a ich úlohy, ktoré ju používajú, prestanú fungovať.",
   "customIntegrationRemoveSharedBody": "Odstráni sa všetkým na tomto serveri. Všetky účty sa odpoja a úlohy, ktoré ju používajú, prestanú fungovať.",
-  "customIntegrationUpdatesShared": "Táto aktualizácia platí pre všetkých na tomto serveri."
+  "customIntegrationUpdatesShared": "Táto aktualizácia platí pre všetkých na tomto serveri.",
+  "runThinking": "Uvažovanie",
+  "runThinkingHint": "Niektorí poskytovatelia zdieľajú len zhrnutie.",
+  "runThinkingShow": "Zobraziť uvažovanie",
+  "runThinkingHide": "Skryť uvažovanie",
+  "runThinkingNone": "Model pre toto spustenie nevrátil žiadne uvažovanie.",
+  "runThinkingHidden": "Model uvažoval ({tokens} tokenov), ale jeho poskytovateľ text nezdieľa.",
+  "runThinkingExpired": "Uvažovanie tohto spustenia bolo vymazané, pretože uplynul čas uchovávania.",
+  "runThinkingNotRecorded": "Pre toto spustenie nebolo uložené žiadne uvažovanie. Je staršie ako táto funkcia.",
+  "runThinkingOff": "Ukladanie uvažovania bolo pre toto spustenie vypnuté.",
+  "runThinkingInterrupted": "Tu bol model prerušený.",
+  "runThinkingTruncated": "Skrátené, pretože text bol príliš dlhý na uloženie celý.",
+  "saveRunThinking": "Ukladať uvažovanie modelu",
+  "saveRunThinkingDescription": "V spusteniach ukáže, čo si model myslel pred každým krokom. Vidíte to len vy a po čase sa to automaticky vymaže. Platí pre nové spustenia."
 }

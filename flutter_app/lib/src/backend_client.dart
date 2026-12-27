@@ -1324,6 +1324,11 @@ class BackendClient {
     return getMap(baseUrl, '/api/agents/$runId/steps');
   }
 
+  /// What the model thought during a run.
+  Future<Map<String, dynamic>> fetchRunThinking(String baseUrl, String runId) {
+    return getMap(baseUrl, '/api/agents/$runId/thinking');
+  }
+
   Future<Map<String, dynamic>> fetchHarnessReport(
     String baseUrl, {
     String? agentId,

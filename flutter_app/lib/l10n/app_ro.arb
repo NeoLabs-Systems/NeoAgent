@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Oprești partajarea {name}?",
   "customIntegrationUnshareBody": "Conturile altor persoane sunt deconectate, iar sarcinile lor care o folosesc nu mai funcționează.",
   "customIntegrationRemoveSharedBody": "Este eliminată pentru toți de pe acest server. Toate conturile sunt deconectate, iar sarcinile care o folosesc nu mai funcționează.",
-  "customIntegrationUpdatesShared": "Această actualizare se aplică tuturor de pe acest server."
+  "customIntegrationUpdatesShared": "Această actualizare se aplică tuturor de pe acest server.",
+  "runThinking": "Raționament",
+  "runThinkingHint": "Unii furnizori oferă doar un rezumat.",
+  "runThinkingShow": "Afișează raționamentul",
+  "runThinkingHide": "Ascunde raționamentul",
+  "runThinkingNone": "Modelul nu a returnat niciun raționament pentru această execuție.",
+  "runThinkingHidden": "Modelul a raționat ({tokens} tokenuri), dar furnizorul lui nu oferă textul.",
+  "runThinkingExpired": "Raționamentul acestei execuții a fost șters, deoarece perioada de păstrare s-a încheiat.",
+  "runThinkingNotRecorded": "Nu a fost salvat niciun raționament pentru această execuție. Este mai veche decât această funcție.",
+  "runThinkingOff": "Salvarea raționamentului era dezactivată pentru această execuție.",
+  "runThinkingInterrupted": "Modelul a fost întrerupt aici.",
+  "runThinkingTruncated": "Scurtat, deoarece textul era prea lung pentru a fi salvat integral.",
+  "saveRunThinking": "Salvează raționamentul modelului",
+  "saveRunThinkingDescription": "Arată în execuții ce a gândit modelul înainte de fiecare pas. Doar dvs. îl puteți vedea și se șterge automat după un timp. Se aplică execuțiilor noi."
 }

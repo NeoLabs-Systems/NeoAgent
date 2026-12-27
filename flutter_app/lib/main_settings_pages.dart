@@ -535,6 +535,23 @@ class _BehaviorSettingsPageState extends State<_BehaviorSettingsPage> {
           ],
         ),
         _SettingsGroup(
+          title: appStrings.runs,
+          children: <Widget>[
+            _SettingsRow(
+              anchor: 'runThinking',
+              label: appStrings.saveRunThinking,
+              description: appStrings.saveRunThinkingDescription,
+              control: Switch(
+                value: controller.savesRunThinking,
+                onChanged: (value) => _autosaveSettings(
+                  controller,
+                  <String, dynamic>{'save_run_thinking': value},
+                ),
+              ),
+            ),
+          ],
+        ),
+        _SettingsGroup(
           title: appStrings.socialIntelligence2,
           description: appStrings.oneRuntimeControlsPersonaGroupTurn,
           children: <Widget>[

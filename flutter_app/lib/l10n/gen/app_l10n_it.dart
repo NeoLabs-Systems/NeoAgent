@@ -15034,4 +15034,52 @@ class AppL10nIt extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Questo aggiornamento vale per tutti su questo server.';
+
+  @override
+  String get runThinking => 'Ragionamento';
+
+  @override
+  String get runThinkingHint =>
+      'Alcuni fornitori condividono solo un riassunto.';
+
+  @override
+  String get runThinkingShow => 'Mostra ragionamento';
+
+  @override
+  String get runThinkingHide => 'Nascondi ragionamento';
+
+  @override
+  String get runThinkingNone =>
+      'Il modello non ha restituito alcun ragionamento per questa esecuzione.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Il modello ha ragionato ($tokens token), ma il suo fornitore non condivide il testo.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Il ragionamento di questa esecuzione è stato eliminato perché il periodo di conservazione è terminato.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Nessun ragionamento è stato salvato per questa esecuzione. È precedente a questa funzione.';
+
+  @override
+  String get runThinkingOff =>
+      'Il salvataggio del ragionamento era disattivato per questa esecuzione.';
+
+  @override
+  String get runThinkingInterrupted => 'Il modello è stato interrotto qui.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Accorciato, perché il testo era troppo lungo per essere salvato per intero.';
+
+  @override
+  String get saveRunThinking => 'Salva il ragionamento del modello';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Mostra nelle esecuzioni cosa ha pensato il modello prima di ogni passaggio. Solo tu puoi vederlo e viene eliminato automaticamente dopo un po\'. Vale per le nuove esecuzioni.';
 }

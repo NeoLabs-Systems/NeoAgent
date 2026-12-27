@@ -339,6 +339,7 @@ type Run struct {
 	selection           map[string]Candidate
 	modelEventID        string
 	generation          GenerationStats
+	thinking            *thinkingLog
 	broker              *progressBroker
 	systemPrompt        string
 	journal             *runJournal

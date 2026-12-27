@@ -14989,4 +14989,51 @@ class AppL10nMt extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Dan l-aġġornament japplika għal kulħadd fuq dan is-server.';
+
+  @override
+  String get runThinking => 'Ħsieb';
+
+  @override
+  String get runThinkingHint => 'Xi fornituri jaqsmu biss sommarju.';
+
+  @override
+  String get runThinkingShow => 'Uri l-ħsieb';
+
+  @override
+  String get runThinkingHide => 'Aħbi l-ħsieb';
+
+  @override
+  String get runThinkingNone =>
+      'Il-mudell ma rritorna l-ebda ħsieb għal din l-eżekuzzjoni.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Il-mudell ħaseb ($tokens tokens), iżda l-fornitur tiegħu ma jaqsamx it-test.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Il-ħsieb ta\' din l-eżekuzzjoni tħassar għax għalaq iż-żmien tal-ħażna.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Ma ġie salvat l-ebda ħsieb għal din l-eżekuzzjoni. Hija eqdem minn din il-funzjoni.';
+
+  @override
+  String get runThinkingOff =>
+      'Is-salvataġġ tal-ħsieb kien mitfi għal din l-eżekuzzjoni.';
+
+  @override
+  String get runThinkingInterrupted => 'Il-mudell ġie interrott hawn.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Imqassar, għax it-test kien twil wisq biex jiġi salvat kollu.';
+
+  @override
+  String get saveRunThinking => 'Issejvja l-ħsieb tal-mudell';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Juri fl-eżekuzzjonijiet x\'ħaseb il-mudell qabel kull pass. Int biss tista\' tarah, u jitħassar awtomatikament wara ftit żmien. Japplika għal eżekuzzjonijiet ġodda.';
 }

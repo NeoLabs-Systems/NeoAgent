@@ -54,6 +54,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/agents/multi-step", a.auth(a.handleMultiStep))
 	mux.HandleFunc("GET /api/agents/{runId}", a.auth(a.handleGetRun))
 	mux.HandleFunc("GET /api/agents/{runId}/steps", a.auth(a.handleSteps))
+	mux.HandleFunc("GET /api/agents/{runId}/thinking", a.auth(a.handleThinking))
 	mux.HandleFunc("GET /api/agents/{runId}/prompt", a.auth(a.handlePrompt))
 	mux.HandleFunc("GET /api/agents/{runId}/prompt/{requestId}", a.auth(a.handlePromptTurn))
 	mux.HandleFunc("POST /api/agents/{runId}/abort", a.auth(a.handleAbort))
@@ -480,6 +481,19 @@ func (a *API) handleSteps(w http.ResponseWriter, r *http.Request, userID int64) 
 		"metrics": metricsOut, "diagnostics": runledger.DiagnoseRun(metrics), "ledger": ledger, "response": response,
 		"usage": a.usageSummary(ctx, id), "lifecycle": life,
 	})
+}
+
+func (a *API) handleThinking(w http.ResponseWriter, r *http.Request, userID int64) {
+	run := a.ownedRun(w, r, userID)
+	if run == nil {
+		return
+	}
+	thinking, err := a.e.runThinking(r.Context(), run)
+	if err != nil {
+		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": a.sanitize(err)})
+		return
+	}
+	httpx.WriteJSON(w, http.StatusOK, thinking)
 }
 
 func renderBlock(block any) string {

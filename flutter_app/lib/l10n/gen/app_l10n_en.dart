@@ -14860,4 +14860,50 @@ class AppL10nEn extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'This update applies to everyone on this server.';
+
+  @override
+  String get runThinking => 'Thinking';
+
+  @override
+  String get runThinkingHint => 'Some providers share only a summary.';
+
+  @override
+  String get runThinkingShow => 'Show thinking';
+
+  @override
+  String get runThinkingHide => 'Hide thinking';
+
+  @override
+  String get runThinkingNone => 'The model returned no thinking for this run.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'The model did think ($tokens tokens), but its provider does not share the text.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'The thinking for this run has been deleted because its storage period is over.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'No thinking was saved for this run. It is older than this feature.';
+
+  @override
+  String get runThinkingOff =>
+      'Saving the thinking was turned off for this run.';
+
+  @override
+  String get runThinkingInterrupted => 'The model was interrupted here.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Shortened, because the text was too long to save in full.';
+
+  @override
+  String get saveRunThinking => 'Save the model\'s thinking';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs.';
 }

@@ -14931,4 +14931,51 @@ class AppL10nLv extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Šis atjauninājums attiecas uz visiem šajā serverī.';
+
+  @override
+  String get runThinking => 'Domu gaita';
+
+  @override
+  String get runThinkingHint =>
+      'Daži pakalpojumu sniedzēji kopīgo tikai kopsavilkumu.';
+
+  @override
+  String get runThinkingShow => 'Rādīt domu gaitu';
+
+  @override
+  String get runThinkingHide => 'Slēpt domu gaitu';
+
+  @override
+  String get runThinkingNone => 'Modelis šai izpildei neatgrieza domu gaitu.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Modelis domāja (marķieri: $tokens), bet tā nodrošinātājs tekstu nekopīgo.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Šīs izpildes domu gaita ir dzēsta, jo beidzies glabāšanas laiks.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Šai izpildei domu gaita nav saglabāta. Tā ir vecāka par šo funkciju.';
+
+  @override
+  String get runThinkingOff =>
+      'Domu gaitas saglabāšana šai izpildei bija izslēgta.';
+
+  @override
+  String get runThinkingInterrupted => 'Šeit modelis tika pārtraukts.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Saīsināts, jo teksts bija pārāk garš, lai to saglabātu pilnībā.';
+
+  @override
+  String get saveRunThinking => 'Saglabāt modeļa domu gaitu';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Izpildēs rāda, ko modelis domāja pirms katra soļa. To redzat tikai jūs, un pēc kāda laika tas tiek automātiski dzēsts. Attiecas uz jaunām izpildēm.';
 }

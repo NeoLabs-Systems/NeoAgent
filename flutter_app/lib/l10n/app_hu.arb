@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Megszünteti a(z) {name} megosztását?",
   "customIntegrationUnshareBody": "Mások fiókjai lecsatlakoznak, és az ezt használó feladataik nem működnek tovább.",
   "customIntegrationRemoveSharedBody": "A kiszolgálón mindenkinél törlődik. Minden fiók lecsatlakozik, és az ezt használó feladatok nem működnek tovább.",
-  "customIntegrationUpdatesShared": "Ez a frissítés a kiszolgálón mindenkire érvényes."
+  "customIntegrationUpdatesShared": "Ez a frissítés a kiszolgálón mindenkire érvényes.",
+  "runThinking": "Gondolkodás",
+  "runThinkingHint": "Egyes szolgáltatók csak összefoglalót adnak meg.",
+  "runThinkingShow": "Gondolkodás megjelenítése",
+  "runThinkingHide": "Gondolkodás elrejtése",
+  "runThinkingNone": "A modell nem adott vissza gondolkodást ehhez a futtatáshoz.",
+  "runThinkingHidden": "A modell gondolkodott ({tokens} token), de a szolgáltatója nem adja ki a szöveget.",
+  "runThinkingExpired": "Ennek a futtatásnak a gondolkodása törlődött, mert lejárt a megőrzési ideje.",
+  "runThinkingNotRecorded": "Ehhez a futtatáshoz nem mentettünk gondolkodást. Régebbi ennél a funkciónál.",
+  "runThinkingOff": "A gondolkodás mentése ki volt kapcsolva ennél a futtatásnál.",
+  "runThinkingInterrupted": "A modell itt megszakadt.",
+  "runThinkingTruncated": "Rövidítve, mert a szöveg túl hosszú volt a teljes mentéshez.",
+  "saveRunThinking": "A modell gondolkodásának mentése",
+  "saveRunThinkingDescription": "A futtatásoknál megmutatja, mit gondolt a modell az egyes lépések előtt. Csak te láthatod, és egy idő után automatikusan törlődik. Az új futtatásokra vonatkozik."
 }

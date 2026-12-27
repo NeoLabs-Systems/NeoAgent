@@ -14976,4 +14976,52 @@ class AppL10nHu extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Ez a frissítés a kiszolgálón mindenkire érvényes.';
+
+  @override
+  String get runThinking => 'Gondolkodás';
+
+  @override
+  String get runThinkingHint =>
+      'Egyes szolgáltatók csak összefoglalót adnak meg.';
+
+  @override
+  String get runThinkingShow => 'Gondolkodás megjelenítése';
+
+  @override
+  String get runThinkingHide => 'Gondolkodás elrejtése';
+
+  @override
+  String get runThinkingNone =>
+      'A modell nem adott vissza gondolkodást ehhez a futtatáshoz.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'A modell gondolkodott ($tokens token), de a szolgáltatója nem adja ki a szöveget.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Ennek a futtatásnak a gondolkodása törlődött, mert lejárt a megőrzési ideje.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Ehhez a futtatáshoz nem mentettünk gondolkodást. Régebbi ennél a funkciónál.';
+
+  @override
+  String get runThinkingOff =>
+      'A gondolkodás mentése ki volt kapcsolva ennél a futtatásnál.';
+
+  @override
+  String get runThinkingInterrupted => 'A modell itt megszakadt.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Rövidítve, mert a szöveg túl hosszú volt a teljes mentéshez.';
+
+  @override
+  String get saveRunThinking => 'A modell gondolkodásának mentése';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'A futtatásoknál megmutatja, mit gondolt a modell az egyes lépések előtt. Csak te láthatod, és egy idő után automatikusan törlődik. Az új futtatásokra vonatkozik.';
 }

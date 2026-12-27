@@ -459,3 +459,28 @@ func TestAdminDeleteGuards(t *testing.T) {
 		t.Errorf("only carol may be gone: %d accounts left", n)
 	}
 }
+
+// Thinking is a user's own: only their export carries it, and it goes with
+// their account.
+func TestThinkingFollowsItsAccount(t *testing.T) {
+	e := newEnv(t, loadVectors(t).Seed)
+	for _, stmt := range []string{
+		`INSERT INTO agent_runs (id, user_id) VALUES ('think-1', 1), ('think-2', 2)`,
+		`INSERT INTO agent_run_thinking (id, run_id, user_id, content, status, started_at) VALUES
+			('t1', 'think-1', 1, 'thought of one', 'complete', ''), ('t2', 'think-2', 2, 'thought of two', 'complete', '')`,
+	} {
+		if _, err := e.data.DB.W.Exec(stmt); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := string(e.export(t, 1)); !strings.Contains(got, "thought of one") || strings.Contains(got, "thought of two") {
+		t.Error("the export does not hold exactly the account's own thinking")
+	}
+	if _, err := e.data.Deleter().Delete(context.Background(), e.account(t, 1)); err != nil {
+		t.Fatal(err)
+	}
+	var left string
+	if err := e.data.DB.W.QueryRow(`SELECT group_concat(id) FROM agent_run_thinking`).Scan(&left); err != nil || left != "t2" {
+		t.Fatalf("thinking left %q, %v", left, err)
+	}
+}

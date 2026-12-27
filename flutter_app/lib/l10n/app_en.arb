@@ -9061,5 +9061,25 @@
   },
   "customIntegrationUnshareBody": "The accounts other people connected are disconnected, and their tasks that use it stop working.",
   "customIntegrationRemoveSharedBody": "It is removed for everyone on this server. All accounts are disconnected, and tasks that use it stop working.",
-  "customIntegrationUpdatesShared": "This update applies to everyone on this server."
+  "customIntegrationUpdatesShared": "This update applies to everyone on this server.",
+  "runThinking": "Thinking",
+  "runThinkingHint": "Some providers share only a summary.",
+  "runThinkingShow": "Show thinking",
+  "runThinkingHide": "Hide thinking",
+  "runThinkingNone": "The model returned no thinking for this run.",
+  "runThinkingHidden": "The model did think ({tokens} tokens), but its provider does not share the text.",
+  "@runThinkingHidden": {
+    "placeholders": {
+      "tokens": {
+        "type": "String"
+      }
+    }
+  },
+  "runThinkingExpired": "The thinking for this run has been deleted because its storage period is over.",
+  "runThinkingNotRecorded": "No thinking was saved for this run. It is older than this feature.",
+  "runThinkingOff": "Saving the thinking was turned off for this run.",
+  "runThinkingInterrupted": "The model was interrupted here.",
+  "runThinkingTruncated": "Shortened, because the text was too long to save in full.",
+  "saveRunThinking": "Save the model's thinking",
+  "saveRunThinkingDescription": "Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs."
 }

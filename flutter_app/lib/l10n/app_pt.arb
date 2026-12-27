@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Parar de compartilhar {name}?",
   "customIntegrationUnshareBody": "As contas de outras pessoas são desconectadas, e as tarefas delas que a usam deixam de funcionar.",
   "customIntegrationRemoveSharedBody": "Ela é removida para todos neste servidor. Todas as contas são desconectadas, e as tarefas que a usam deixam de funcionar.",
-  "customIntegrationUpdatesShared": "Esta atualização vale para todos neste servidor."
+  "customIntegrationUpdatesShared": "Esta atualização vale para todos neste servidor.",
+  "runThinking": "Raciocínio",
+  "runThinkingHint": "Alguns fornecedores partilham apenas um resumo.",
+  "runThinkingShow": "Mostrar raciocínio",
+  "runThinkingHide": "Ocultar raciocínio",
+  "runThinkingNone": "O modelo não devolveu nenhum raciocínio para esta execução.",
+  "runThinkingHidden": "O modelo raciocinou ({tokens} tokens), mas o fornecedor não partilha o texto.",
+  "runThinkingExpired": "O raciocínio desta execução foi eliminado porque o prazo de conservação terminou.",
+  "runThinkingNotRecorded": "Não foi guardado nenhum raciocínio para esta execução. É anterior a esta funcionalidade.",
+  "runThinkingOff": "Guardar o raciocínio estava desativado para esta execução.",
+  "runThinkingInterrupted": "O modelo foi interrompido aqui.",
+  "runThinkingTruncated": "Encurtado, porque o texto era demasiado longo para ser guardado por inteiro.",
+  "saveRunThinking": "Guardar o raciocínio do modelo",
+  "saveRunThinkingDescription": "Mostra nas execuções o que o modelo pensou antes de cada passo. Só você pode vê-lo e é eliminado automaticamente ao fim de algum tempo. Aplica-se a novas execuções."
 }

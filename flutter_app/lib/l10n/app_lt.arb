@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Nebebendrinti {name}?",
   "customIntegrationUnshareBody": "Kitų žmonių paskyros atjungiamos, o ją naudojančios jų užduotys nustoja veikti.",
   "customIntegrationRemoveSharedBody": "Ji pašalinama visiems šiame serveryje. Visos paskyros atjungiamos, o ją naudojančios užduotys nustoja veikti.",
-  "customIntegrationUpdatesShared": "Šis naujinimas galioja visiems šiame serveryje."
+  "customIntegrationUpdatesShared": "Šis naujinimas galioja visiems šiame serveryje.",
+  "runThinking": "Mąstymas",
+  "runThinkingHint": "Kai kurie teikėjai pateikia tik santrauką.",
+  "runThinkingShow": "Rodyti mąstymą",
+  "runThinkingHide": "Slėpti mąstymą",
+  "runThinkingNone": "Modelis nepateikė šio vykdymo mąstymo.",
+  "runThinkingHidden": "Modelis mąstė (žetonų: {tokens}), bet jo teikėjas teksto nepateikia.",
+  "runThinkingExpired": "Šio vykdymo mąstymas ištrintas, nes baigėsi saugojimo laikas.",
+  "runThinkingNotRecorded": "Šio vykdymo mąstymas neišsaugotas. Jis senesnis už šią funkciją.",
+  "runThinkingOff": "Mąstymo išsaugojimas šiam vykdymui buvo išjungtas.",
+  "runThinkingInterrupted": "Čia modelis buvo pertrauktas.",
+  "runThinkingTruncated": "Sutrumpinta, nes tekstas buvo per ilgas išsaugoti visą.",
+  "saveRunThinking": "Išsaugoti modelio mąstymą",
+  "saveRunThinkingDescription": "Vykdymuose rodo, ką modelis galvojo prieš kiekvieną žingsnį. Matote tik jūs, o po kurio laiko tai automatiškai ištrinama. Taikoma naujiems vykdymams."
 }

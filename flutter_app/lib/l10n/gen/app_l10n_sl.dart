@@ -14965,4 +14965,50 @@ class AppL10nSl extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Ta posodobitev velja za vse v tem strežniku.';
+
+  @override
+  String get runThinking => 'Razmišljanje';
+
+  @override
+  String get runThinkingHint => 'Nekateri ponudniki delijo samo povzetek.';
+
+  @override
+  String get runThinkingShow => 'Pokaži razmišljanje';
+
+  @override
+  String get runThinkingHide => 'Skrij razmišljanje';
+
+  @override
+  String get runThinkingNone => 'Model za to izvajanje ni vrnil razmišljanja.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Model je razmišljal (žetoni: $tokens), vendar njegov ponudnik besedila ne deli.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Razmišljanje tega izvajanja je izbrisano, ker je obdobje hrambe poteklo.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Za to izvajanje ni shranjenega razmišljanja. Starejše je od te funkcije.';
+
+  @override
+  String get runThinkingOff =>
+      'Shranjevanje razmišljanja je bilo za to izvajanje izklopljeno.';
+
+  @override
+  String get runThinkingInterrupted => 'Tukaj je bil model prekinjen.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Skrajšano, ker je bilo besedilo predolgo, da bi ga shranili v celoti.';
+
+  @override
+  String get saveRunThinking => 'Shrani razmišljanje modela';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'V izvajanjih pokaže, kaj je model mislil pred vsakim korakom. To vidite samo vi in po nekaj časa se samodejno izbriše. Velja za nova izvajanja.';
 }

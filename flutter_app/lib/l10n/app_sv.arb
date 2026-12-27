@@ -8213,5 +8213,18 @@
   "customIntegrationUnshareTitle": "Sluta dela {name}?",
   "customIntegrationUnshareBody": "Andra personers konton kopplas från, och deras uppgifter som använder den slutar fungera.",
   "customIntegrationRemoveSharedBody": "Den tas bort för alla på den här servern. Alla konton kopplas från, och uppgifter som använder den slutar fungera.",
-  "customIntegrationUpdatesShared": "Den här uppdateringen gäller alla på den här servern."
+  "customIntegrationUpdatesShared": "Den här uppdateringen gäller alla på den här servern.",
+  "runThinking": "Tankegång",
+  "runThinkingHint": "Vissa leverantörer delar bara en sammanfattning.",
+  "runThinkingShow": "Visa tankegång",
+  "runThinkingHide": "Dölj tankegång",
+  "runThinkingNone": "Modellen returnerade ingen tankegång för den här körningen.",
+  "runThinkingHidden": "Modellen tänkte ({tokens} tokens), men dess leverantör delar inte texten.",
+  "runThinkingExpired": "Tankegången för den här körningen har raderats eftersom lagringstiden har gått ut.",
+  "runThinkingNotRecorded": "Ingen tankegång sparades för den här körningen. Den är äldre än den här funktionen.",
+  "runThinkingOff": "Sparandet av tankegången var avstängt för den här körningen.",
+  "runThinkingInterrupted": "Modellen avbröts här.",
+  "runThinkingTruncated": "Förkortad, eftersom texten var för lång för att sparas i sin helhet.",
+  "saveRunThinking": "Spara modellens tankegång",
+  "saveRunThinkingDescription": "Visar under körningar vad modellen tänkte före varje steg. Bara du kan se det, och det raderas automatiskt efter ett tag. Gäller nya körningar."
 }

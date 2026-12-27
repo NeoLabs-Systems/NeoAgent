@@ -14933,4 +14933,51 @@ class AppL10nCs extends AppL10n {
   @override
   String get customIntegrationUpdatesShared =>
       'Tato aktualizace platí pro všechny na tomto serveru.';
+
+  @override
+  String get runThinking => 'Uvažování';
+
+  @override
+  String get runThinkingHint => 'Někteří poskytovatelé sdílejí jen shrnutí.';
+
+  @override
+  String get runThinkingShow => 'Zobrazit uvažování';
+
+  @override
+  String get runThinkingHide => 'Skrýt uvažování';
+
+  @override
+  String get runThinkingNone =>
+      'Model pro toto spuštění nevrátil žádné uvažování.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Model uvažoval ($tokens tokenů), ale jeho poskytovatel text nesdílí.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Uvažování tohoto spuštění bylo smazáno, protože uplynula doba uchování.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Pro toto spuštění nebylo uloženo žádné uvažování. Je starší než tato funkce.';
+
+  @override
+  String get runThinkingOff =>
+      'Ukládání uvažování bylo pro toto spuštění vypnuté.';
+
+  @override
+  String get runThinkingInterrupted => 'Zde byl model přerušen.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Zkráceno, protože text byl příliš dlouhý na uložení celý.';
+
+  @override
+  String get saveRunThinking => 'Ukládat uvažování modelu';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Ve spuštěních ukáže, co si model myslel před každým krokem. Vidíte to jen vy a po čase se to automaticky smaže. Platí pro nová spuštění.';
 }

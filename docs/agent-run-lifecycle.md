@@ -78,7 +78,7 @@ These steps run concurrently where possible:
 
 A guard's job is to end a spinning run; recovery tries to unstick it first. After two failing, repeating, or empty turns the next turn carries a note with the goal, the last actions, and the failures. That adds no model call, happens at most three times in a run, and a healthy run never pays for it. If a guard still fires, the run gets a wrap-up turn to report its status, and fails if the model writes nothing twice.
 
-- **Reasoning.** Private reasoning returned with a tool call goes back to the model on its next turn, so it keeps its train of thought. It stays in memory for the run and is dropped when another model takes over.
+- **Reasoning.** Private reasoning returned with a tool call goes back to the model on its next turn, so it keeps its train of thought. It stays in memory for the run and is dropped when another model takes over. The readable text a provider returns with it is for the person who opens the run, see [Thinking](#thinking).
 - **Task state.** A multi-step run keeps its goal, steps, and notes with `task_ledger`, next to what the harness itself recorded. That record and the files it changed go back in after every compaction.
 
 ## 4. Deliver
@@ -191,11 +191,30 @@ The Runs tab also spells out what looks wrong in a run, computed from the summar
 
 Full prompts are kept apart in `agent_run_captures`, only for failed runs and runs someone asked to capture, without private reasoning.
 
+### Thinking
+
+The Runs tab shows what the model thought in front of the steps it led to, collapsed to two lines, and live while the run works. It is the text the provider returns: some send all of it, some only a summary, some nothing.
+
+The text is taken off the model stream in `internal/agent/thinking.go` and goes to two places: `agent_run_thinking`, and the `run:thinking` socket event to the owner's apps. The agent loop never gets it from there, so what is saved adds nothing to a prompt, ledger event, log or answer. What a model gets back of its own reasoning during the run is the separate mechanism described under Reasoning above. Encrypted reasoning state is neither shown nor stored.
+
+`GET /api/agents/{runId}/thinking` returns the thoughts of a run to its owner. When there are none, `status` says why:
+
+| `status` | Meaning |
+|---|---|
+| `none` | The model returned no reasoning |
+| `hidden` | It used reasoning tokens, but the provider does not share the text |
+| `expired` | Removed by the retention period |
+| `not_recorded` | The run is older than this feature |
+| `off` | Saving was off when the run started |
+
+Saving is on by default, per agent, because the run already keeps the inputs and results of its steps. **Settings > Behavior > Save the model's thinking** (`save_run_thinking`) turns it off for new runs: nothing is stored or sent live. One model call keeps at most 64 KiB and a run 1 MiB; what is cut is marked. The text is deleted with its run and its account.
+
 | Kept | For how long |
 |---|---|
 | Ledger events | Metadata only: argument digests and counts, never argument or error text |
 | Step inputs and results | While the run can resume, then seven days |
 | Prompt captures | Seven days |
+| Thinking | 30 days, see [storage upkeep](operations.md#storage-upkeep) |
 | Conversations, task notes, artifacts, final answers, outbox | Their own retention, untouched by the above |
 
 All of this stays on the server.
