@@ -23704,12 +23704,6 @@ abstract class AppL10n {
   /// **'Type on {arg1}'**
   String typeOnDevice(Object? arg1);
 
-  /// No description provided for @typeOnDeviceSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Send text'**
-  String get typeOnDeviceSend;
-
   /// No description provided for @phoneControlRestrictedHint.
   ///
   /// In en, this message translates to:

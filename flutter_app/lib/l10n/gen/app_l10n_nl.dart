@@ -14378,9 +14378,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Tekst versturen';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Is de schakelaar grijs, open dan App-info van NeoAgent, tik op ⋮ en kies Beperkte instellingen toestaan.';
 

@@ -14351,9 +14351,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Sūtīt tekstu';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus.';
 

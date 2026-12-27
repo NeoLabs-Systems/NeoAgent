@@ -14369,9 +14369,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Odoslať text';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ak je prepínač sivý, otvorte Informácie o aplikácii NeoAgent, klepnite na ⋮ a vyberte Povoliť obmedzené nastavenia.';
 

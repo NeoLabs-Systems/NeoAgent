@@ -14419,9 +14419,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Seol téacs';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Má tá an lasc liathaithe, oscail faisnéis aipe NeoAgent, tapáil ⋮ agus roghnaigh Ceadaigh socruithe srianta.';
 

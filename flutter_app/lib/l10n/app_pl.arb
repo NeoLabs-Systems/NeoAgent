@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Wyślij tekst",
   "phoneControlRestrictedHint": "Jeśli przełącznik jest wyszarzony, otwórz informacje o aplikacji NeoAgent, stuknij ⋮ i wybierz Zezwól na ustawienia z ograniczeniami.",
   "deviceBarDefaultComputer": "Domyślny komputer",
   "deviceBarDefaultPhone": "Domyślny telefon",

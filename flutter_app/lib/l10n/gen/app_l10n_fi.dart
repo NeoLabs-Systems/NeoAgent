@@ -14347,9 +14347,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Lähetä teksti';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset.';
 

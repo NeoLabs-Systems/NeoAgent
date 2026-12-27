@@ -14466,9 +14466,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Envoyer le texte';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Si l\'interrupteur est grisé, ouvrez les infos de l\'appli NeoAgent, touchez ⋮ et choisissez Autoriser les paramètres restreints.';
 

@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Pošalji tekst",
   "phoneControlRestrictedHint": "Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke.",
   "deviceBarDefaultComputer": "Zadano računalo",
   "deviceBarDefaultPhone": "Zadani telefon",

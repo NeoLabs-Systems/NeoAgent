@@ -14429,9 +14429,6 @@ class AppL10nPl extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Wyślij tekst';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Jeśli przełącznik jest wyszarzony, otwórz informacje o aplikacji NeoAgent, stuknij ⋮ i wybierz Zezwól na ustawienia z ograniczeniami.';
 

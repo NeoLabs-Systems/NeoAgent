@@ -14335,9 +14335,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Skicka text';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Om reglaget är gråtonat öppnar du appinfo för NeoAgent, trycker på ⋮ och väljer Tillåt begränsade inställningar.';
 

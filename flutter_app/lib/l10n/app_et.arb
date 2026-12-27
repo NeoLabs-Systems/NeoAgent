@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Saada tekst",
   "phoneControlRestrictedHint": "Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded.",
   "deviceBarDefaultComputer": "Vaikearvuti",
   "deviceBarDefaultPhone": "Vaiketelefon",

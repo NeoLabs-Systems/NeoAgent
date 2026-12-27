@@ -14404,9 +14404,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Ibgħat it-test';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Jekk is-swiċċ huwa griż, iftaħ l-informazzjoni tal-app ta\' NeoAgent, agħfas ⋮ u agħżel Ippermetti settings ristretti.';
 

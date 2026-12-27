@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Skicka text",
   "phoneControlRestrictedHint": "Om reglaget är gråtonat öppnar du appinfo för NeoAgent, trycker på ⋮ och väljer Tillåt begränsade inställningar.",
   "deviceBarDefaultComputer": "Standarddator",
   "deviceBarDefaultPhone": "Standardtelefon",

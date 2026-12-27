@@ -14453,9 +14453,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Αποστολή κειμένου';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Αν ο διακόπτης είναι γκρι, ανοίξτε τις πληροφορίες εφαρμογής του NeoAgent, πατήστε ⋮ και επιλέξτε Να επιτρέπονται οι περιορισμένες ρυθμίσεις.';
 

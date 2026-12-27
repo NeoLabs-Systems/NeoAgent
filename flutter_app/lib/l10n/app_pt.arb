@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Enviar texto",
   "phoneControlRestrictedHint": "Se o interruptor estiver a cinzento, abra as informações da app NeoAgent, toque em ⋮ e escolha Permitir definições restritas.",
   "deviceBarDefaultComputer": "Computador predefinido",
   "deviceBarDefaultPhone": "Telemóvel predefinido",

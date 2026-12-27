@@ -14284,9 +14284,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Send text';
-
-  @override
   String get phoneControlRestrictedHint =>
       'If the switch is greyed out, open NeoAgent\'s App info, tap ⋮ and choose Allow restricted settings.';
 

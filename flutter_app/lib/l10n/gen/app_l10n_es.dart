@@ -14448,9 +14448,6 @@ class AppL10nEs extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Enviar texto';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Si el interruptor aparece en gris, abre la información de la app de NeoAgent, toca ⋮ y elige Permitir ajustes restringidos.';
 

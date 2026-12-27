@@ -14397,9 +14397,6 @@ class AppL10nPt extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Enviar texto';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Se o interruptor estiver a cinzento, abra as informações da app NeoAgent, toque em ⋮ e escolha Permitir definições restritas.';
 

@@ -8826,7 +8826,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Send text",
   "phoneControlRestrictedHint": "If the switch is greyed out, open NeoAgent's App info, tap ⋮ and choose Allow restricted settings.",
   "deviceBarDefaultComputer": "Default computer",
   "deviceBarDefaultPhone": "Default phone",

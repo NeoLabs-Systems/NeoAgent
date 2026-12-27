@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Pošlji besedilo",
   "phoneControlRestrictedHint": "Če je stikalo sivo, odprite podatke o aplikaciji NeoAgent, tapnite ⋮ in izberite Dovoli omejene nastavitve.",
   "deviceBarDefaultComputer": "Privzeti računalnik",
   "deviceBarDefaultPhone": "Privzeti telefon",

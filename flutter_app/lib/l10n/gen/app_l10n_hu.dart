@@ -14395,9 +14395,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Szöveg küldése';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget.';
 

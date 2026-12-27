@@ -14439,9 +14439,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Text senden';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ist der Schalter ausgegraut, öffne die App-Info von NeoAgent, tippe auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“.';
 

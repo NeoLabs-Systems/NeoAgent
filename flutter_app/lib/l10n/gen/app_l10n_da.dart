@@ -14319,9 +14319,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Send tekst';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger.';
 

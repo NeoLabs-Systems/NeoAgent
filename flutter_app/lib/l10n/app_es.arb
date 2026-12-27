@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Enviar texto",
   "phoneControlRestrictedHint": "Si el interruptor aparece en gris, abre la información de la app de NeoAgent, toca ⋮ y elige Permitir ajustes restringidos.",
   "deviceBarDefaultComputer": "Computadora predeterminada",
   "deviceBarDefaultPhone": "Teléfono predeterminado",

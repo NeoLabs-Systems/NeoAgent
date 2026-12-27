@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Изпрати текст",
   "phoneControlRestrictedHint": "Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки.",
   "deviceBarDefaultComputer": "Компютър по подразбиране",
   "deviceBarDefaultPhone": "Телефон по подразбиране",

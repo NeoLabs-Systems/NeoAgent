@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Send tekst",
   "phoneControlRestrictedHint": "Hvis kontakten er nedtonet, skal du åbne appinfo for NeoAgent, trykke på ⋮ og vælge Tillad begrænsede indstillinger.",
   "deviceBarDefaultComputer": "Standardcomputer",
   "deviceBarDefaultPhone": "Standardtelefon",

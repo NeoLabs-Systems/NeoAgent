@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Szöveg küldése",
   "phoneControlRestrictedHint": "Ha a kapcsoló szürke, nyisd meg a NeoAgent alkalmazásinformációit, koppints a ⋮ ikonra, és válaszd a Korlátozott beállítások engedélyezése lehetőséget.",
   "deviceBarDefaultComputer": "Alapértelmezett számítógép",
   "deviceBarDefaultPhone": "Alapértelmezett telefon",

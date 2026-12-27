@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Lähetä teksti",
   "phoneControlRestrictedHint": "Jos kytkin on harmaana, avaa NeoAgentin sovellustiedot, napauta ⋮ ja valitse Salli rajoitetut asetukset.",
   "deviceBarDefaultComputer": "Oletustietokone",
   "deviceBarDefaultPhone": "Oletuspuhelin",

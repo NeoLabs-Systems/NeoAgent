@@ -14386,9 +14386,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Siųsti tekstą';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus.';
 

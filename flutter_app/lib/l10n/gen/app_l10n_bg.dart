@@ -14392,9 +14392,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Изпрати текст';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ако превключвателят е сив, отворете информацията за приложението NeoAgent, докоснете ⋮ и изберете Разрешаване на ограничените настройки.';
 

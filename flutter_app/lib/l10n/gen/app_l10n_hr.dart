@@ -14354,9 +14354,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Pošalji tekst';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Ako je prekidač siv, otvorite informacije o aplikaciji NeoAgent, dodirnite ⋮ i odaberite Dopusti ograničene postavke.';
 

@@ -14385,9 +14385,6 @@ class AppL10nSl extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Pošlji besedilo';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Če je stikalo sivo, odprite podatke o aplikaciji NeoAgent, tapnite ⋮ in izberite Dovoli omejene nastavitve.';
 

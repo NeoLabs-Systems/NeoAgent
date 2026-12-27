@@ -14350,9 +14350,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Odeslat text';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Pokud je přepínač šedý, otevřete Informace o aplikaci NeoAgent, klepněte na ⋮ a zvolte Povolit omezená nastavení.';
 

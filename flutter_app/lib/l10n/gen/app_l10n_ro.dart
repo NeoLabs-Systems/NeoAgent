@@ -14412,9 +14412,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Trimite textul';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate.';
 

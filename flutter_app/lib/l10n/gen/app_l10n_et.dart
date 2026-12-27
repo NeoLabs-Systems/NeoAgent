@@ -14322,9 +14322,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Saada tekst';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Kui lüliti on hall, ava NeoAgenti rakenduse teave, puuduta ⋮ ja vali Luba piiratud seaded.';
 

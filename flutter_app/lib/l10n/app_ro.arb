@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Trimite textul",
   "phoneControlRestrictedHint": "Dacă butonul este gri, deschide informațiile aplicației NeoAgent, atinge ⋮ și alege Permite setările restricționate.",
   "deviceBarDefaultComputer": "Computer implicit",
   "deviceBarDefaultPhone": "Telefon implicit",

@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Siųsti tekstą",
   "phoneControlRestrictedHint": "Jei jungiklis pilkas, atidarykite NeoAgent programos informaciją, palieskite ⋮ ir pasirinkite Leisti apribotus nustatymus.",
   "deviceBarDefaultComputer": "Numatytasis kompiuteris",
   "deviceBarDefaultPhone": "Numatytasis telefonas",

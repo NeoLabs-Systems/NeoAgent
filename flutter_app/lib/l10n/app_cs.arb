@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Odeslat text",
   "phoneControlRestrictedHint": "Pokud je přepínač šedý, otevřete Informace o aplikaci NeoAgent, klepněte na ⋮ a zvolte Povolit omezená nastavení.",
   "deviceBarDefaultComputer": "Výchozí počítač",
   "deviceBarDefaultPhone": "Výchozí telefon",

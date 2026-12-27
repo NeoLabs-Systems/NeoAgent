@@ -8035,7 +8035,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Text senden",
   "phoneControlRestrictedHint": "Ist der Schalter ausgegraut, öffne die App-Info von NeoAgent, tippe auf ⋮ und wähle „Eingeschränkte Einstellungen zulassen“.",
   "deviceBarDefaultComputer": "Standardcomputer",
   "deviceBarDefaultPhone": "Standardhandy",

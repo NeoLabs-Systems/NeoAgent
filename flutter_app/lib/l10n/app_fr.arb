@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Envoyer le texte",
   "phoneControlRestrictedHint": "Si l'interrupteur est grisé, ouvrez les infos de l'appli NeoAgent, touchez ⋮ et choisissez Autoriser les paramètres restreints.",
   "deviceBarDefaultComputer": "Ordinateur par défaut",
   "deviceBarDefaultPhone": "Téléphone par défaut",

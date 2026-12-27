@@ -8000,7 +8000,6 @@
       }
     }
   },
-  "typeOnDeviceSend": "Sūtīt tekstu",
   "phoneControlRestrictedHint": "Ja slēdzis ir pelēks, atveriet NeoAgent lietotnes informāciju, pieskarieties ⋮ un izvēlieties Atļaut ierobežotos iestatījumus.",
   "deviceBarDefaultComputer": "Noklusējuma dators",
   "deviceBarDefaultPhone": "Noklusējuma tālrunis",

@@ -14450,9 +14450,6 @@ class AppL10nIt extends AppL10n {
   }
 
   @override
-  String get typeOnDeviceSend => 'Invia testo';
-
-  @override
   String get phoneControlRestrictedHint =>
       'Se l\'interruttore è disattivato, apri le informazioni sull\'app NeoAgent, tocca ⋮ e scegli Consenti impostazioni con limitazioni.';
 

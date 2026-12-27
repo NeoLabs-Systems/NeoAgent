@@ -29,7 +29,7 @@ bool _isPhonePlatform(String platform) =>
     platform.toLowerCase().contains('android');
 
 /// Another of the user's devices, live: its screen streams in, and a tap,
-/// swipe, scroll or typed text goes back to it under the person's own control
+/// swipe, scroll or keystroke goes back to it under the person's own control
 /// lease. Desktops and phones share this view; a phone adds its Back, Home
 /// and Recents keys underneath.
 class _CompanionLiveView extends StatefulWidget {
@@ -46,7 +46,37 @@ class _CompanionLiveViewState extends State<_CompanionLiveView> {
   static const int _desktopFps = 8;
   static const int _quality = 60;
 
-  final TextEditingController _typing = TextEditingController();
+  /// What the unseen keyboard field holds between keystrokes. It gives a
+  /// touch keyboard's backspace, which sends no key event, something to erase.
+  static const String _typingRest = '\u200b';
+  static const TextEditingValue _typingIdle = TextEditingValue(
+    text: _typingRest,
+    selection: TextSelection.collapsed(offset: _typingRest.length),
+  );
+
+  /// Keys that type no character, by the name every companion understands.
+  static final Map<LogicalKeyboardKey, String> _namedKeys =
+      <LogicalKeyboardKey, String>{
+        LogicalKeyboardKey.enter: 'enter',
+        LogicalKeyboardKey.numpadEnter: 'enter',
+        LogicalKeyboardKey.backspace: 'backspace',
+        LogicalKeyboardKey.tab: 'tab',
+        LogicalKeyboardKey.escape: 'escape',
+        LogicalKeyboardKey.arrowLeft: 'left',
+        LogicalKeyboardKey.arrowRight: 'right',
+        LogicalKeyboardKey.arrowUp: 'up',
+        LogicalKeyboardKey.arrowDown: 'down',
+      };
+
+  // A field nobody sees, because only a text field gets composed characters
+  // (dead keys, input methods) and opens a phone's on-screen keyboard.
+  final TextEditingController _typing = TextEditingController.fromValue(
+    _typingIdle,
+  );
+  late final FocusNode _keyboard = FocusNode(onKeyEvent: _onKey);
+  final List<({String target, String action, Map<String, Object?> payload})>
+  _outbox = <({String target, String action, Map<String, Object?> payload})>[];
+  bool _sending = false;
   String? _streamingDeviceId;
   bool _noPicture = false;
 
@@ -55,9 +85,15 @@ class _CompanionLiveViewState extends State<_CompanionLiveView> {
   bool get _isPhone => _isPhonePlatform(_device.platform);
   bool get _live => _device.online && !_device.paused;
 
+  /// Whether focusing the keyboard field covers the screen with a keyboard.
+  bool get _onTouchViewer =>
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS;
+
   @override
   void initState() {
     super.initState();
+    _typing.addListener(_onTyped);
     _syncStream();
   }
 
@@ -71,6 +107,7 @@ class _CompanionLiveViewState extends State<_CompanionLiveView> {
   void dispose() {
     _stopStream();
     _typing.dispose();
+    _keyboard.dispose();
     super.dispose();
   }
 
@@ -105,32 +142,81 @@ class _CompanionLiveViewState extends State<_CompanionLiveView> {
     );
   }
 
-  Future<void> _send(String action, Map<String, Object?> payload) =>
-      _controller.sendComputerInput(
-        action,
-        payload,
-        deviceTarget: _device.target,
+  /// Input leaves one request at a time, so it arrives in the order it was
+  /// made. Characters typed while one is under way go out together.
+  void _send(String action, Map<String, Object?> payload) {
+    final target = _device.target;
+    final last = _outbox.lastOrNull;
+    if (action == 'type' &&
+        last != null &&
+        last.action == 'type' &&
+        last.target == target &&
+        last.payload['pressEnter'] != true) {
+      _outbox.removeLast();
+      payload = <String, Object?>{
+        ...payload,
+        'text': '${last.payload['text']}${payload['text']}',
+      };
+    }
+    _outbox.add((target: target, action: action, payload: payload));
+    unawaited(_drainOutbox());
+  }
+
+  Future<void> _drainOutbox() async {
+    if (_sending) return;
+    _sending = true;
+    while (_outbox.isNotEmpty) {
+      final next = _outbox.removeAt(0);
+      await _controller.sendComputerInput(
+        next.action,
+        next.payload,
+        deviceTarget: next.target,
       );
+    }
+    _sending = false;
+  }
 
   void _onPointerSignal(PointerSignalEvent event) {
     if (event is! PointerScrollEvent) return;
     // Wheel deltas go out in the desktop convention: 120 a notch, negative
     // to scroll down.
-    unawaited(
-      _send('scroll', <String, Object?>{
-        'deltaX': -event.scrollDelta.dx.round(),
-        'deltaY': -event.scrollDelta.dy.round(),
-      }),
-    );
+    _send('scroll', <String, Object?>{
+      'deltaX': -event.scrollDelta.dx.round(),
+      'deltaY': -event.scrollDelta.dy.round(),
+    });
   }
 
-  void _submitTyping() {
-    final text = _typing.text;
-    if (text.isEmpty) return;
-    _typing.clear();
-    unawaited(
-      _send('type', <String, Object?>{'text': text, 'pressEnter': false}),
-    );
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    // While an input method composes, Enter and Backspace belong to it.
+    final composing = _typing.value.composing;
+    final key = _namedKeys[event.logicalKey];
+    if (key == null || (composing.isValid && !composing.isCollapsed)) {
+      return KeyEventResult.ignored;
+    }
+    if (event is! KeyUpEvent) _send('key', <String, Object?>{'key': key});
+    return KeyEventResult.handled;
+  }
+
+  /// Passes on whatever the keyboard or a paste put into the unseen field.
+  void _onTyped() {
+    final value = _typing.value;
+    if (value.text == _typingRest) return;
+    if (value.composing.isValid && !value.composing.isCollapsed) return;
+    _typing.value = _typingIdle;
+    if (value.text.isEmpty) {
+      _send('key', <String, Object?>{'key': 'backspace'});
+      return;
+    }
+    final lines = value.text.replaceAll(_typingRest, '').split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      final enter = i < lines.length - 1;
+      if (lines[i].isEmpty && !enter) continue;
+      _send('type', <String, Object?>{'text': lines[i], 'pressEnter': enter});
+    }
+  }
+
+  void _focusKeyboard() {
+    if (!_onTouchViewer) _keyboard.requestFocus();
   }
 
   @override
@@ -194,90 +280,119 @@ class _CompanionLiveViewState extends State<_CompanionLiveView> {
         platform: 'desktop',
         onTap: agentActive
             ? null
-            : (x, y) => unawaited(
-                _send('click', <String, Object?>{'x': x.round(), 'y': y.round()}),
-              ),
+            : (x, y) {
+                _focusKeyboard();
+                _send('click', <String, Object?>{
+                  'x': x.round(),
+                  'y': y.round(),
+                });
+              },
         onSwipe: agentActive
             ? null
-            : (x1, y1, x2, y2) => unawaited(
+            : (x1, y1, x2, y2) {
+                _focusKeyboard();
                 _send('drag', <String, Object?>{
                   'x1': x1.round(),
                   'y1': y1.round(),
                   'x2': x2.round(),
                   'y2': y2.round(),
                   'durationMs': 280,
-                }),
-              ),
+                });
+              },
         onFrameTimeout: () {
           if (mounted) setState(() => _noPicture = true);
         },
         firstFrameTimeout: const Duration(seconds: 12),
       ),
     );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: <Widget>[
-        Expanded(
-          child: Semantics(
-            label: appStrings.liveViewHint(device.label),
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFF111111),
-                border: Border.all(color: theme.colorScheme.outlineVariant),
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(13),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: <Widget>[
-                    screen,
-                    if (agentActive)
-                      Positioned(
-                        left: 12,
-                        right: 12,
-                        bottom: 12,
-                        child: _LiveViewNotice(
-                          text: appStrings.liveViewAgentActive(device.label),
+    // Taps on the picture and the keys below it leave the keyboard focused.
+    return TextFieldTapRegion(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Expanded(
+            child: Semantics(
+              label: appStrings.liveViewHint(device.label),
+              child: ListenableBuilder(
+                listenable: _keyboard,
+                builder: (context, child) => DecoratedBox(
+                  position: DecorationPosition.foreground,
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: _keyboard.hasFocus
+                          ? theme.colorScheme.primary
+                          : theme.colorScheme.outlineVariant,
+                    ),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: child,
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(14),
+                  child: ColoredBox(
+                    color: const Color(0xFF111111),
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: <Widget>[
+                        Positioned(
+                          left: 0,
+                          top: 0,
+                          width: 1,
+                          height: 1,
+                          child: Opacity(
+                            opacity: 0,
+                            child: TextField(
+                              key: const ValueKey<String>('companion-keyboard'),
+                              controller: _typing,
+                              focusNode: _keyboard,
+                              enabled: !agentActive,
+                              maxLines: null,
+                              autocorrect: false,
+                              enableSuggestions: false,
+                              decoration: const InputDecoration.collapsed(
+                                hintText: null,
+                              ),
+                            ),
+                          ),
                         ),
-                      ),
-                  ],
+                        screen,
+                        if (_onTouchViewer && !agentActive)
+                          Positioned(
+                            right: 8,
+                            bottom: 8,
+                            child: IconButton.filledTonal(
+                              tooltip: appStrings.typeOnDevice(device.label),
+                              onPressed: () => _keyboard.hasFocus
+                                  ? _keyboard.unfocus()
+                                  : _keyboard.requestFocus(),
+                              icon: const Icon(Icons.keyboard_rounded),
+                            ),
+                          ),
+                        if (agentActive)
+                          Positioned(
+                            left: 12,
+                            right: 12,
+                            bottom: 12,
+                            child: _LiveViewNotice(
+                              text: appStrings.liveViewAgentActive(
+                                device.label,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: 6),
-        Row(
-          children: <Widget>[
-            Expanded(
-              child: TextField(
-                controller: _typing,
-                enabled: !agentActive,
-                textInputAction: TextInputAction.send,
-                onSubmitted: (_) => _submitTyping(),
-                decoration: InputDecoration(
-                  isDense: true,
-                  prefixIcon: const Icon(Icons.keyboard_rounded, size: 18),
-                  hintText: appStrings.typeOnDevice(device.label),
-                  border: const OutlineInputBorder(),
-                ),
-              ),
+          if (_isPhone)
+            _AndroidKeyBar(
+              enabled: !agentActive,
+              onKey: (key) async => _send('key', <String, Object?>{'key': key}),
             ),
-            const SizedBox(width: 4),
-            IconButton(
-              tooltip: appStrings.typeOnDeviceSend,
-              onPressed: agentActive ? null : _submitTyping,
-              icon: const Icon(Icons.send_rounded),
-            ),
-          ],
-        ),
-        if (_isPhone)
-          _AndroidKeyBar(
-            enabled: !agentActive,
-            onKey: (key) => _send('key', <String, Object?>{'key': key}),
-          ),
-      ],
+        ],
+      ),
     );
   }
 }

@@ -10,6 +10,7 @@ import 'desktop_background_processes.dart';
 import 'desktop_command_output.dart';
 import 'desktop_native_bridge.dart';
 import 'desktop_screen_capture.dart';
+
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 
 // ─── Isolate helpers for JPEG compression ────────────────────────────────────
@@ -150,8 +151,7 @@ class DesktopCompanionActions {
       'deviceId': deviceId,
       'activationId': activationId,
       'label': label,
-      'hostname':
-          platformStatus['deviceName']?.toString() ?? _localHostname(),
+      'hostname': platformStatus['deviceName']?.toString() ?? _localHostname(),
       'platform': defaultTargetPlatform.name,
       'platformVersion': Platform.operatingSystemVersion,
       'appVersion': packageInfo.version,
@@ -322,7 +322,8 @@ class DesktopCompanionActions {
       return <String, Object?>{
         ...result,
         'tree': tree?['nodes'],
-        if (tree?['frontmostApp'] != null) 'frontmostApp': tree!['frontmostApp'],
+        if (tree?['frontmostApp'] != null)
+          'frontmostApp': tree!['frontmostApp'],
         'treeSupported': true,
       };
     }
@@ -508,6 +509,17 @@ class DesktopCompanionActions {
     };
   }
 
+  static const Map<String, String> _xKeysyms = <String, String>{
+    'enter': 'Return',
+    'backspace': 'BackSpace',
+    'tab': 'Tab',
+    'escape': 'Escape',
+    'left': 'Left',
+    'right': 'Right',
+    'up': 'Up',
+    'down': 'Down',
+  };
+
   Future<Map<String, Object?>> pressKey({required String key}) async {
     await _assertInputSupported('press keys');
     if (_usesNativeDesktopBridge) {
@@ -517,7 +529,9 @@ class DesktopCompanionActions {
       if (normalized.isEmpty) {
         throw Exception(appStrings.keyIsRequired);
       }
-      await _run(_ShellCommand('xdotool', <String>['key', normalized]));
+      // xdotool takes X keysym names, which differ in case and spelling.
+      final keysym = _xKeysyms[normalized.toLowerCase()] ?? normalized;
+      await _run(_ShellCommand('xdotool', <String>['key', keysym]));
     } else {
       throw Exception(appStrings.pressKeysIsNotSupportedOn);
     }
@@ -541,11 +555,8 @@ class DesktopCompanionActions {
         '-lc',
         'if command -v ${_shQuote(app)} >/dev/null 2>&1; then ${_shQuote(app)} >/dev/null 2>&1 & disown; else gtk-launch ${_shQuote(app)} >/dev/null 2>&1 & disown; fi',
       ]),
-      TargetPlatform.android ||
-      TargetPlatform.iOS ||
-      TargetPlatform.fuchsia => throw Exception(
-        appStrings.launchingDesktopAppsIsNotSupported,
-      ),
+      TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia =>
+        throw Exception(appStrings.launchingDesktopAppsIsNotSupported),
     };
     await _run(command);
     return <String, Object?>{'success': true, 'app': app};
@@ -557,11 +568,7 @@ class DesktopCompanionActions {
     if (parsed == null ||
         !parsed.hasScheme ||
         !<String>{'http', 'https'}.contains(parsed.scheme)) {
-      throw ArgumentError.value(
-        uri,
-        'uri',
-        appStrings.anHttpOrHttpsUrlIs,
-      );
+      throw ArgumentError.value(uri, 'uri', appStrings.anHttpOrHttpsUrlIs);
     }
     final command = switch (defaultTargetPlatform) {
       TargetPlatform.macOS => _ShellCommand('open', <String>[
@@ -577,11 +584,8 @@ class DesktopCompanionActions {
         '-lc',
         'command -v xdg-open >/dev/null 2>&1 || { echo "xdg-open is not installed on this Linux device." >&2; exit 127; }; nohup xdg-open ${_shQuote(parsed.toString())} >/dev/null 2>&1 </dev/null &',
       ]),
-      TargetPlatform.android ||
-      TargetPlatform.iOS ||
-      TargetPlatform.fuchsia => throw Exception(
-        appStrings.openingDesktopUrlsIsNotSupported,
-      ),
+      TargetPlatform.android || TargetPlatform.iOS || TargetPlatform.fuchsia =>
+        throw Exception(appStrings.openingDesktopUrlsIsNotSupported),
     };
     await _run(command);
     return <String, Object?>{'success': true, 'url': parsed.toString()};
@@ -671,11 +675,10 @@ class DesktopCompanionActions {
     String? workspaceRoot,
   }) async {
     final directory = await _workspaceEntity(
-          path,
-          directory: true,
-          workspaceRoot: workspaceRoot,
-        )
-        as Directory;
+      path,
+      directory: true,
+      workspaceRoot: workspaceRoot,
+    ) as Directory;
     if (!await directory.exists()) {
       throw FileSystemException(appStrings.directoryDoesNotExist, path);
     }
@@ -720,15 +723,17 @@ class DesktopCompanionActions {
     String? workspaceRoot,
   }) async {
     final file = await _workspaceEntity(
-          path,
-          directory: false,
-          workspaceRoot: workspaceRoot,
-        )
-        as File;
+      path,
+      directory: false,
+      workspaceRoot: workspaceRoot,
+    ) as File;
     final size = await file.length();
     final maximum = base64 ? 24 * 1024 * 1024 : 1024 * 1024;
     if (size > maximum) {
-      throw FileSystemException(appStrings.fileExceedsTheSupportedSizeLimit, path);
+      throw FileSystemException(
+        appStrings.fileExceedsTheSupportedSizeLimit,
+        path,
+      );
     }
     final bytes = await file.readAsBytes();
     return <String, Object?>{
@@ -750,11 +755,10 @@ class DesktopCompanionActions {
       throw FileSystemException(appStrings.fileExceedsThe1MibEditor, path);
     }
     final file = await _workspaceEntity(
-          path,
-          directory: false,
-          workspaceRoot: workspaceRoot,
-        )
-        as File;
+      path,
+      directory: false,
+      workspaceRoot: workspaceRoot,
+    ) as File;
     await file.parent.create(recursive: true);
     await file.writeAsString(content, flush: true);
     return <String, Object?>{
@@ -772,11 +776,10 @@ class DesktopCompanionActions {
     String? workspaceRoot,
   }) async {
     final directory = await _workspaceEntity(
-          path,
-          directory: true,
-          workspaceRoot: workspaceRoot,
-        )
-        as Directory;
+      path,
+      directory: true,
+      workspaceRoot: workspaceRoot,
+    ) as Directory;
     final rootPath = _resolveWorkspaceDirectory(workspaceRoot).absolute.path;
     final normalizedQuery = query.toLowerCase();
     final normalizedPattern = pattern.toLowerCase().replaceAll('*', '');
@@ -830,7 +833,11 @@ class DesktopCompanionActions {
     Map<String, String>? env,
   }) async {
     if (command.trim().isEmpty) {
-      throw ArgumentError.value(command, 'command', appStrings.commandIsRequired);
+      throw ArgumentError.value(
+        command,
+        'command',
+        appStrings.commandIsRequired,
+      );
     }
     final (:shell, :args) = _shellInvocation(command);
     final workingDir = await _workingDirectory(cwd);
@@ -1055,8 +1062,7 @@ class DesktopCompanionActions {
       case TargetPlatform.android:
         final status = platformStatus ?? await _platformStatus();
         final permissions = status['permissions'];
-        return permissions is Map &&
-            permissions['inputControl'] == 'available';
+        return permissions is Map && permissions['inputControl'] == 'available';
       case TargetPlatform.iOS:
       case TargetPlatform.fuchsia:
         return false;
@@ -1318,7 +1324,9 @@ class DesktopCompanionActions {
       final details = stderr?.isNotEmpty == true
           ? stderr
           : (stdout?.isNotEmpty == true ? stdout : appStrings.unknownError);
-      throw Exception(appStrings.commandFailedArg1Arg2(command.command, details));
+      throw Exception(
+        appStrings.commandFailedArg1Arg2(command.command, details),
+      );
     }
   }
 }
