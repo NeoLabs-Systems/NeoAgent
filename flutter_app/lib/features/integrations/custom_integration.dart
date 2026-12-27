@@ -103,7 +103,8 @@ class CustomIntegrationReview {
       tools = _list(json['tools'], CustomIntegrationTool.fromJson),
       triggers = CustomIntegrationTrigger.list(json['triggers']),
       replaces = _string(json['replaces']),
-      reconnect = json['reconnect'] == true;
+      reconnect = json['reconnect'] == true,
+      shared = json['shared'] == true;
 
   /// The provider key it gets in the integration list.
   final String id;
@@ -122,4 +123,7 @@ class CustomIntegrationReview {
 
   /// Whether connected accounts have to sign in again afterwards.
   final bool reconnect;
+
+  /// Whether it updates an integration everybody on the server has.
+  final bool shared;
 }

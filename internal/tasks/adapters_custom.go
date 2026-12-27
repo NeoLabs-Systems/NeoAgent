@@ -39,8 +39,9 @@ const (
 // time, or whether old ones disappear.
 var customIntegrationAdapter = Adapter{
 	Type: "custom_integration", Label: "Custom Integration", ProviderPrefix: customProviderPrefix, AppKey: "api",
-	ConfigHint: "{ connectionId, trigger: id of one of the integration's triggers, params?: the trigger's parameters, checkIntervalMinutes?: 5-1440 (60) }; " +
-		"each run receives the items that are new since the last check",
+	ConfigHint: "{ connectionId, trigger: id of one of the integration's triggers, params?: the trigger's parameters, checkIntervalMinutes?: 5-1440 (60), " +
+		`path?: where a value is in the trigger's data ("stats.0.count"), equals? or contains?/above?/below?: condition on that value }; ` +
+		"each run receives the items that are new since the last check; with a condition only items that meet it, and a single watched value fires when it starts meeting it",
 	Validate: func(vc *validation, config *jsv.Object) (*jsv.Object, error) {
 		c, err := vc.findConnection(config, "api", func(key string) bool { return strings.HasPrefix(key, customProviderPrefix) })
 		if err != nil {
@@ -60,14 +61,22 @@ var customIntegrationAdapter = Adapter{
 		if err := vc.checkCustomTrigger(c.Provider, trigger, params); err != nil {
 			return nil, err
 		}
-		return jsv.NewObject().Set("connectionId", float64(c.ID)).Set("accountEmail", c.email()).Set("provider", c.Provider).
+		cond, err := readCondition(config, "equals", condEquals|condContains|condRange)
+		if err != nil {
+			return nil, err
+		}
+		out := jsv.NewObject().Set("connectionId", float64(c.ID)).Set("accountEmail", c.email()).Set("provider", c.Provider).
 			Set("trigger", trigger).Set("params", params).
 			Set("checkIntervalMinutes", float64(boundedInteger(orDefaultInterval(pick(config, "checkIntervalMinutes", "check_interval_minutes")),
-				customDefaultInterval, customMinInterval, customMaxInterval))), nil
+				customDefaultInterval, customMinInterval, customMaxInterval))).
+			Set("path", trimText(config.Val("path"), 300))
+		cond.writeTo(out, "equals", condEquals|condContains|condRange)
+		return out, nil
 	},
 	Summarize: func(config *jsv.Object) string {
-		return summaryParts("Custom integration", strings.TrimPrefix(str(config.Val("provider")), customProviderPrefix), config.Val("trigger"),
-			fmt.Sprintf("every %s min", str(config.Val("checkIntervalMinutes"))))
+		parts := []any{strings.TrimPrefix(str(config.Val("provider")), customProviderPrefix), config.Val("trigger"), config.Val("path")}
+		parts = append(parts, conditionOf(config, "equals").summary()...)
+		return summaryParts("Custom integration", append(parts, fmt.Sprintf("every %s min", str(config.Val("checkIntervalMinutes"))))...)
 	},
 	Poll: &Poll{
 		IntervalMinutes: func(config *jsv.Object) float64 {
@@ -78,6 +87,7 @@ var customIntegrationAdapter = Adapter{
 		},
 		Cursor:    "list",
 		FetchRows: fetchCustomRows,
+		Sample:    sampleCustom,
 	},
 }
 
@@ -89,28 +99,66 @@ func orDefaultInterval(v any) any {
 	return float64(customDefaultInterval)
 }
 
-// fetchCustomRows returns at most one row: everything new since the last
-// check, with the checkpoint that remembers it. The first check only takes
-// stock, so a task does not start with everything that is already there.
-func fetchCustomRows(tool ToolFunc, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error) {
-	provider := str(config.Val("provider"))
-	answer, err := tool(customPollTool(provider), args("trigger", config.Val("trigger"), "params", config.Val("params")))
+// readCustom asks the integration for the trigger's current items. single says
+// the trigger watches one value rather than a list.
+func readCustom(tool ToolFunc, config *jsv.Object) (items []*jsv.Object, single bool, err error) {
+	answer, err := tool(customPollTool(str(config.Val("provider"))), args("trigger", config.Val("trigger"), "params", config.Val("params")))
 	if err != nil {
-		return nil, err
+		return nil, false, err
 	}
-	items, ok := dig(answer, "items").([]any)
+	list, ok := dig(answer, "items").([]any)
 	if !ok {
 		message := str(dig(answer, "error"))
 		if message == "" || message == "no_provider_support" {
 			message = "The integration is not available."
 		}
-		return nil, errors.New(message)
+		return nil, false, errors.New(message)
+	}
+	return objects(list), dig(answer, "single") == true, nil
+}
+
+// sampleCustom is the data a condition's path starts from: the first item's.
+func sampleCustom(tool ToolFunc, config *jsv.Object) (any, error) {
+	items, _, err := readCustom(tool, config)
+	if err != nil {
+		return nil, err
+	}
+	if len(items) == 0 {
+		return nil, errNothingToSample
+	}
+	return items[0].Val("data"), nil
+}
+
+// fetchCustomRows returns at most one row: everything new since the last
+// check, with the checkpoint that remembers it. The first check only takes
+// stock, so a task does not start with everything that is already there.
+//
+// The task may narrow this to a value at a path and a condition on it. In a
+// list only items that meet the condition count, so one that meets it later is
+// new then.
+func fetchCustomRows(tool ToolFunc, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error) {
+	items, single, err := readCustom(tool, config)
+	if err != nil {
+		return nil, err
+	}
+	path, cond := jsv.Text(config.Val("path")), conditionOf(config, "equals")
+	if single && (path != "" || cond.set()) {
+		if len(items) == 0 {
+			return nil, nil // nothing to judge; the last state stands
+		}
+		return watchCustomValue(items[0], path, cond, config, checkpoint, now)
+	}
+	if cond.set() {
+		items = slices.DeleteFunc(items, func(item *jsv.Object) bool {
+			value, ok := jsonAt(item.Val("data"), path)
+			return !ok || !cond.matches(valueText(value))
+		})
 	}
 
 	current := make([]string, 0, len(items))
 	var fresh []*jsv.Object
 	seen := strings.Split(strings.TrimPrefix(checkpoint, customCheckpoint), ",")
-	for _, item := range objects(items) {
+	for _, item := range items {
 		mark := itemMark(str(item.Val("id")))
 		if slices.Contains(current, mark) {
 			continue
@@ -126,7 +174,7 @@ func fetchCustomRows(tool ToolFunc, config *jsv.Object, checkpoint string, now t
 	}
 	// A list remembers what left it, so an item that comes back is not news. A
 	// single watched value is compared with its last state only.
-	if !first && dig(answer, "single") != true {
+	if !first && !single {
 		for _, mark := range seen {
 			if len(current) >= customSeen {
 				break
@@ -161,8 +209,24 @@ func fetchCustomRows(tool ToolFunc, config *jsv.Object, checkpoint string, now t
 	if left := len(fresh) - len(list); left > 0 {
 		pairs = append(pairs, "omitted", float64(left))
 	}
-	row.Context = event(provider, pairs...)
+	row.Context = event(str(config.Val("provider")), pairs...)
 	return []Row{row}, nil
+}
+
+// watchCustomValue reports the value at path of a trigger that watches one
+// thing: each change of it, or with a condition when it starts meeting it.
+func watchCustomValue(item *jsv.Object, path string, cond valueCondition, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error) {
+	value, ok := jsonAt(item.Val("data"), path)
+	if !ok {
+		return nil, fmt.Errorf("The integration's answer has nothing at %q.", path)
+	}
+	text := valueText(value)
+	shown := value
+	if jsv.Units(text) > customMaxContext {
+		shown = jsv.Slice(text, customMaxContext) + "…"
+	}
+	return edgeRows(cond.set(), cond.matches(text), itemMark(text), checkpoint, jsv.ISO(now),
+		event(str(config.Val("provider")), "eventType", config.Val("trigger"), "path", orNil(path), "value", shown)), nil
 }
 
 // customCheckpoint starts the checkpoints fetchCustomRows writes.

@@ -9044,5 +9044,22 @@
         "type": "String"
       }
     }
-  }
+  },
+  "triggerValue": "Value to watch (optional)",
+  "triggerValueHelper": "The conditions below test this value of the answer. The task starts when it begins to meet them.",
+  "triggerValueChoose": "Choose from current values",
+  "customIntegrationShare": "Share with everyone",
+  "customIntegrationShareHint": "Everyone on this server can connect their own account. Nobody sees your account or the secrets.",
+  "customIntegrationShared": "Shared by an admin of this server",
+  "customIntegrationUnshareTitle": "Stop sharing {name}?",
+  "@customIntegrationUnshareTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customIntegrationUnshareBody": "The accounts other people connected are disconnected, and their tasks that use it stop working.",
+  "customIntegrationRemoveSharedBody": "It is removed for everyone on this server. All accounts are disconnected, and tasks that use it stop working.",
+  "customIntegrationUpdatesShared": "This update applies to everyone on this server."
 }

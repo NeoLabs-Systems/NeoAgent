@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Sen tilit katkaistaan kaikilta agenteiltasi, ja sitä käyttävät tehtävät lakkaavat toimimasta.",
   "noIntegrationsAreAvailableYet": "Integraatioita ei ole vielä saatavilla.",
   "integrationDidNotReturnA": "Integraatio ei palauttanut yhteyden URL-osoitetta.",
-  "customIntegrationSecrets": "Zip sisältää salaisuuksia: {names}. Ne tallennetaan salattuina eikä niitä näytetä enää."
+  "customIntegrationSecrets": "Zip sisältää salaisuuksia: {names}. Ne tallennetaan salattuina eikä niitä näytetä enää.",
+  "triggerValue": "Seurattava arvo (valinnainen)",
+  "triggerValueHelper": "Alla olevat ehdot testaavat tätä vastauksen arvoa. Tehtävä käynnistyy, kun arvo alkaa täyttää ne.",
+  "triggerValueChoose": "Valitse nykyisistä arvoista",
+  "customIntegrationShare": "Jaa kaikille",
+  "customIntegrationShareHint": "Kaikki tällä palvelimella voivat yhdistää oman tilinsä. Kukaan ei näe tiliäsi eikä salaisuuksia.",
+  "customIntegrationShared": "Tämän palvelimen ylläpitäjän jakama",
+  "customIntegrationUnshareTitle": "Lopetetaanko kohteen {name} jakaminen?",
+  "customIntegrationUnshareBody": "Muiden tilit katkaistaan, ja heidän tehtävänsä, jotka käyttävät sitä, lakkaavat toimimasta.",
+  "customIntegrationRemoveSharedBody": "Se poistetaan kaikilta tällä palvelimella. Kaikki tilit katkaistaan, ja sitä käyttävät tehtävät lakkaavat toimimasta.",
+  "customIntegrationUpdatesShared": "Tämä päivitys koskee kaikkia tällä palvelimella."
 }

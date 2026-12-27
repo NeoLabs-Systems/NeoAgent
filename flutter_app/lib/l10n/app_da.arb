@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Dens konti afbrydes for alle dine agenter, og opgaver, der bruger den, holder op med at virke.",
   "noIntegrationsAreAvailableYet": "Ingen integrationer er tilgængelige endnu.",
   "integrationDidNotReturnA": "Integrationen returnerede ikke en forbindelses-URL.",
-  "customIntegrationSecrets": "Zip-filen indeholder hemmeligheder: {names}. De gemmes krypteret og vises aldrig igen."
+  "customIntegrationSecrets": "Zip-filen indeholder hemmeligheder: {names}. De gemmes krypteret og vises aldrig igen.",
+  "triggerValue": "Overvåget værdi (valgfrit)",
+  "triggerValueHelper": "Betingelserne nedenfor tester denne værdi i svaret. Opgaven starter, når den begynder at opfylde dem.",
+  "triggerValueChoose": "Vælg blandt aktuelle værdier",
+  "customIntegrationShare": "Del med alle",
+  "customIntegrationShareHint": "Alle på denne server kan forbinde deres egen konto. Ingen ser din konto eller hemmelighederne.",
+  "customIntegrationShared": "Delt af en administrator på denne server",
+  "customIntegrationUnshareTitle": "Stop deling af {name}?",
+  "customIntegrationUnshareBody": "Andres konti afbrydes, og deres opgaver, der bruger den, holder op med at virke.",
+  "customIntegrationRemoveSharedBody": "Den fjernes for alle på denne server. Alle konti afbrydes, og opgaver, der bruger den, holder op med at virke.",
+  "customIntegrationUpdatesShared": "Denne opdatering gælder for alle på denne server."
 }

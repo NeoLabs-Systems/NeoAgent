@@ -60,13 +60,18 @@ func (r *Runtime) FetchTriggerRows(ctx context.Context, userID int64, agentID, t
 	if a.Poll.FetchWeb != nil {
 		return a.Poll.FetchWeb(ctx, r.cfg.Web, config, checkpoint, now)
 	}
+	return a.Poll.FetchRows(r.accountTools(ctx, userID, agentID, config), config, checkpoint, now)
+}
+
+// accountTools runs integration tools with the account a trigger's settings name.
+func (r *Runtime) accountTools(ctx context.Context, userID int64, agentID string, config *jsv.Object) ToolFunc {
 	scopedAgent, err := r.resolveAgent(ctx, userID, agentID)
 	if err != nil {
 		scopedAgent = agentID
 	}
 	connID := config.Val("connectionId")
 	accountEmail := config.Val("accountEmail")
-	tool := func(name string, args *jsv.Object) (any, error) {
+	return func(name string, args *jsv.Object) (any, error) {
 		merged := jsv.NewObject()
 		if connID != nil && connID != "" {
 			merged.Set("connection_id", connID)
@@ -81,7 +86,6 @@ func (r *Runtime) FetchTriggerRows(ctx context.Context, userID int64, agentID, t
 		}
 		return r.cfg.Integrations.ExecuteTool(ctx, userID, scopedAgent, name, merged)
 	}
-	return a.Poll.FetchRows(tool, config, checkpoint, now)
 }
 
 func (r *Runtime) pendingRows(ctx context.Context, task taskRow, p *Poll, rows []Row, now time.Time) []Row {

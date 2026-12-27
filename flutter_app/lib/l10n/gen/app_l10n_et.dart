@@ -14863,4 +14863,42 @@ class AppL10nEt extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip sisaldab saladusi: $names. Need salvestatakse krüpteeritult ja neid ei näidata enam kunagi.';
   }
+
+  @override
+  String get triggerValue => 'Jälgitav väärtus (valikuline)';
+
+  @override
+  String get triggerValueHelper =>
+      'Allolevad tingimused kontrollivad seda vastuse väärtust. Ülesanne käivitub, kui väärtus hakkab neile vastama.';
+
+  @override
+  String get triggerValueChoose => 'Vali praeguste väärtuste hulgast';
+
+  @override
+  String get customIntegrationShare => 'Jaga kõigiga';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Kõik selles serveris saavad ühendada oma konto. Keegi ei näe teie kontot ega saladusi.';
+
+  @override
+  String get customIntegrationShared =>
+      'Jagatud selle serveri administraatori poolt';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Kas lõpetada $name jagamine?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Teiste inimeste kontod ühendatakse lahti ja nende ülesanded, mis seda kasutavad, lakkavad töötamast.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'See eemaldatakse kõigi jaoks selles serveris. Kõik kontod ühendatakse lahti ja seda kasutavad ülesanded lakkavad töötamast.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'See värskendus kehtib kõigile selles serveris.';
 }

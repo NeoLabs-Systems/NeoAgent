@@ -86,6 +86,9 @@ type Poll struct {
 	FetchRows func(tool ToolFunc, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error)
 	// FetchWeb returns the rows of a trigger that reads the public web, oldest first.
 	FetchWeb func(ctx context.Context, web Web, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error)
+	// Sample, when set, reads the data the trigger's "path" setting points
+	// into, so an editor can offer its values to choose from.
+	Sample func(tool ToolFunc, config *jsv.Object) (any, error)
 }
 
 // Payload is what an event hands a task: a fingerprint (so the same event never

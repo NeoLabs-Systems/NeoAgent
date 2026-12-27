@@ -14934,4 +14934,42 @@ class AppL10nBg extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip файлът съдържа тайни: $names. Те се съхраняват шифровани и никога не се показват отново.';
   }
+
+  @override
+  String get triggerValue => 'Наблюдавана стойност (по избор)';
+
+  @override
+  String get triggerValueHelper =>
+      'Условията по-долу проверяват тази стойност от отговора. Задачата стартира, когато тя започне да ги изпълнява.';
+
+  @override
+  String get triggerValueChoose => 'Избор от текущите стойности';
+
+  @override
+  String get customIntegrationShare => 'Споделяне с всички';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Всеки на този сървър може да свърже собствен акаунт. Никой не вижда вашия акаунт или тайните.';
+
+  @override
+  String get customIntegrationShared =>
+      'Споделена от администратор на този сървър';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Спиране на споделянето на $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Акаунтите на другите хора се прекъсват, а техните задачи, които я използват, спират да работят.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Премахва се за всички на този сървър. Всички акаунти се прекъсват, а задачите, които я използват, спират да работят.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Тази актуализация важи за всички на този сървър.';
 }

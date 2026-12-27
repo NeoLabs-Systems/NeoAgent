@@ -42,8 +42,9 @@ description: The integration registry, tool execution path, memory ingestion, an
 `internal/integrations/custom` turns an uploaded manifest into an ordinary provider, so connections, Read Only accounts, approvals and tests work as for the built-in ones. The format is described in [Custom integrations](custom-integrations.md).
 
 - **Per account.** The manifest and `secrets.json` are sealed separately in `custom_integrations`. The Manager asks `Hooks.UserProviders` for the providers of the account a request belongs to; built-in providers stay in one shared list.
+- **Shared.** `custom_integrations.shared` adds a row to what every account is offered, unless it has its own of that name. Everything after that is the same path: connections always belong to the account that signed in. Accounts connected to an integration end or expire with it for everyone it was offered to, so credentials never reach another integration that later has its name.
 - **Names.** The provider key is `custom_<name>`, a tool is `custom_<name>_<tool>`.
-- **Triggers.** All use the task trigger `custom_integration`. It calls the provider's internal `custom_<name>__poll` tool, which is never offered to an agent, and keeps the ids it has seen as its checkpoint.
+- **Triggers.** All use the task trigger `custom_integration`. It calls the provider's internal `custom_<name>__poll` tool, which is never offered to an agent, and keeps the ids it has seen as its checkpoint. Conditions are part of the task's settings and tested in `internal/tasks`, with the same code as web watches and Home Assistant.
 
 ## Connecting an account
 

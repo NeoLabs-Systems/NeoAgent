@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Il-kontijiet tagħha jiġu skonnettjati għall-aġenti kollha tiegħek, u l-kompiti li jużawha jieqfu jaħdmu.",
   "noIntegrationsAreAvailableYet": "L-ebda integrazzjoni għadha disponibbli.",
   "integrationDidNotReturnA": "L-integrazzjoni ma rritornatx URL tal-konnessjoni.",
-  "customIntegrationSecrets": "Iz-zip fih sigrieti: {names}. Jinħażnu kriptati u ma jerġgħux jintwerew."
+  "customIntegrationSecrets": "Iz-zip fih sigrieti: {names}. Jinħażnu kriptati u ma jerġgħux jintwerew.",
+  "triggerValue": "Valur li jiġi osservat (mhux obbligatorju)",
+  "triggerValueHelper": "Il-kundizzjonijiet ta’ hawn taħt jittestjaw dan il-valur tar-risposta. Il-kompitu jibda meta l-valur jibda jissodisfahom.",
+  "triggerValueChoose": "Agħżel mill-valuri attwali",
+  "customIntegrationShare": "Aqsam ma’ kulħadd",
+  "customIntegrationShareHint": "Kulħadd fuq dan is-server jista’ jqabbad il-kont tiegħu. Ħadd ma jara l-kont tiegħek jew is-sigrieti.",
+  "customIntegrationShared": "Maqsuma minn amministratur ta’ dan is-server",
+  "customIntegrationUnshareTitle": "Tieqaf taqsam {name}?",
+  "customIntegrationUnshareBody": "Il-kontijiet ta’ nies oħra jiġu skonnettjati, u l-kompiti tagħhom li jużawha jieqfu jaħdmu.",
+  "customIntegrationRemoveSharedBody": "Titneħħa għal kulħadd fuq dan is-server. Il-kontijiet kollha jiġu skonnettjati, u l-kompiti li jużawha jieqfu jaħdmu.",
+  "customIntegrationUpdatesShared": "Dan l-aġġornament japplika għal kulħadd fuq dan is-server."
 }

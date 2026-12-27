@@ -118,15 +118,18 @@ type Tool struct {
 
 // Trigger is one request a task can poll for news.
 type Trigger struct {
-	ID              string         `json:"id"`
-	Label           string         `json:"label"`
-	Description     string         `json:"description,omitempty"`
-	Parameters      map[string]any `json:"parameters,omitempty"`
-	Request         Request        `json:"request"`
-	Items           string         `json:"items,omitempty"`
-	ItemID          string         `json:"itemId,omitempty"`
-	Timestamp       string         `json:"timestamp,omitempty"`
-	IntervalMinutes int            `json:"intervalMinutes,omitempty"`
+	ID          string         `json:"id"`
+	Label       string         `json:"label"`
+	Description string         `json:"description,omitempty"`
+	Parameters  map[string]any `json:"parameters,omitempty"`
+	Request     Request        `json:"request"`
+	Items       string         `json:"items,omitempty"`
+	// Single says the answer is about one thing, even when it comes as a list
+	// with one entry.
+	Single          bool   `json:"single,omitempty"`
+	ItemID          string `json:"itemId,omitempty"`
+	Timestamp       string `json:"timestamp,omitempty"`
+	IntervalMinutes int    `json:"intervalMinutes,omitempty"`
 }
 
 // Key is the integration's provider key.

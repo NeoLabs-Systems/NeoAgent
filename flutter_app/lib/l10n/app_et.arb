@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Selle kontod ühendatakse lahti kõigi teie agentide jaoks ja seda kasutavad ülesanded lakkavad töötamast.",
   "noIntegrationsAreAvailableYet": "Integratsioone pole veel saadaval.",
   "integrationDidNotReturnA": "Integratsioon ei tagastanud ühenduse URL-i.",
-  "customIntegrationSecrets": "Zip sisaldab saladusi: {names}. Need salvestatakse krüpteeritult ja neid ei näidata enam kunagi."
+  "customIntegrationSecrets": "Zip sisaldab saladusi: {names}. Need salvestatakse krüpteeritult ja neid ei näidata enam kunagi.",
+  "triggerValue": "Jälgitav väärtus (valikuline)",
+  "triggerValueHelper": "Allolevad tingimused kontrollivad seda vastuse väärtust. Ülesanne käivitub, kui väärtus hakkab neile vastama.",
+  "triggerValueChoose": "Vali praeguste väärtuste hulgast",
+  "customIntegrationShare": "Jaga kõigiga",
+  "customIntegrationShareHint": "Kõik selles serveris saavad ühendada oma konto. Keegi ei näe teie kontot ega saladusi.",
+  "customIntegrationShared": "Jagatud selle serveri administraatori poolt",
+  "customIntegrationUnshareTitle": "Kas lõpetada {name} jagamine?",
+  "customIntegrationUnshareBody": "Teiste inimeste kontod ühendatakse lahti ja nende ülesanded, mis seda kasutavad, lakkavad töötamast.",
+  "customIntegrationRemoveSharedBody": "See eemaldatakse kõigi jaoks selles serveris. Kõik kontod ühendatakse lahti ja seda kasutavad ülesanded lakkavad töötamast.",
+  "customIntegrationUpdatesShared": "See värskendus kehtib kõigile selles serveris."
 }

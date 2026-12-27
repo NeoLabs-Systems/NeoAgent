@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Njeni računi se prekinejo za vse vaše agente, opravila, ki jo uporabljajo, pa prenehajo delovati.",
   "noIntegrationsAreAvailableYet": "Integracije še niso na voljo.",
   "integrationDidNotReturnA": "Integracija ni vrnila URL-ja povezave.",
-  "customIntegrationSecrets": "Zip vsebuje skrivnosti: {names}. Shranijo se šifrirano in se nikoli več ne prikažejo."
+  "customIntegrationSecrets": "Zip vsebuje skrivnosti: {names}. Shranijo se šifrirano in se nikoli več ne prikažejo.",
+  "triggerValue": "Opazovana vrednost (neobvezno)",
+  "triggerValueHelper": "Spodnji pogoji preverjajo to vrednost odgovora. Opravilo se zažene, ko jih začne izpolnjevati.",
+  "triggerValueChoose": "Izberi med trenutnimi vrednostmi",
+  "customIntegrationShare": "Deli z vsemi",
+  "customIntegrationShareHint": "Vsi v tem strežniku lahko povežejo svoj račun. Nihče ne vidi vašega računa ali skrivnosti.",
+  "customIntegrationShared": "Deli skrbnik tega strežnika",
+  "customIntegrationUnshareTitle": "Želite prenehati deliti {name}?",
+  "customIntegrationUnshareBody": "Računi drugih oseb se prekinejo, njihova opravila, ki jo uporabljajo, pa prenehajo delovati.",
+  "customIntegrationRemoveSharedBody": "Odstrani se za vse v tem strežniku. Vsi računi se prekinejo, opravila, ki jo uporabljajo, pa prenehajo delovati.",
+  "customIntegrationUpdatesShared": "Ta posodobitev velja za vse v tem strežniku."
 }

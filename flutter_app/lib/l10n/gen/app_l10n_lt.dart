@@ -14931,4 +14931,42 @@ class AppL10nLt extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip faile yra slaptų duomenų: $names. Jie saugomi užšifruoti ir daugiau niekada nerodomi.';
   }
+
+  @override
+  String get triggerValue => 'Stebima reikšmė (neprivaloma)';
+
+  @override
+  String get triggerValueHelper =>
+      'Toliau pateiktos sąlygos tikrina šią atsakymo reikšmę. Užduotis paleidžiama, kai ji pradeda jas atitikti.';
+
+  @override
+  String get triggerValueChoose => 'Pasirinkti iš dabartinių reikšmių';
+
+  @override
+  String get customIntegrationShare => 'Bendrinti su visais';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Visi šiame serveryje gali prijungti savo paskyrą. Niekas nemato jūsų paskyros ar slaptų duomenų.';
+
+  @override
+  String get customIntegrationShared =>
+      'Bendrina šio serverio administratorius';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Nebebendrinti $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Kitų žmonių paskyros atjungiamos, o ją naudojančios jų užduotys nustoja veikti.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Ji pašalinama visiems šiame serveryje. Visos paskyros atjungiamos, o ją naudojančios užduotys nustoja veikti.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Šis naujinimas galioja visiems šiame serveryje.';
 }

@@ -14928,4 +14928,41 @@ class AppL10nSl extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip vsebuje skrivnosti: $names. Shranijo se šifrirano in se nikoli več ne prikažejo.';
   }
+
+  @override
+  String get triggerValue => 'Opazovana vrednost (neobvezno)';
+
+  @override
+  String get triggerValueHelper =>
+      'Spodnji pogoji preverjajo to vrednost odgovora. Opravilo se zažene, ko jih začne izpolnjevati.';
+
+  @override
+  String get triggerValueChoose => 'Izberi med trenutnimi vrednostmi';
+
+  @override
+  String get customIntegrationShare => 'Deli z vsemi';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Vsi v tem strežniku lahko povežejo svoj račun. Nihče ne vidi vašega računa ali skrivnosti.';
+
+  @override
+  String get customIntegrationShared => 'Deli skrbnik tega strežnika';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Želite prenehati deliti $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Računi drugih oseb se prekinejo, njihova opravila, ki jo uporabljajo, pa prenehajo delovati.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Odstrani se za vse v tem strežniku. Vsi računi se prekinejo, opravila, ki jo uporabljajo, pa prenehajo delovati.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Ta posodobitev velja za vse v tem strežniku.';
 }

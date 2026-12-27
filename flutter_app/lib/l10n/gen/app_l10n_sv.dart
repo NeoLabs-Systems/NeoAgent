@@ -14880,4 +14880,42 @@ class AppL10nSv extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip-filen innehåller hemligheter: $names. De lagras krypterat och visas aldrig igen.';
   }
+
+  @override
+  String get triggerValue => 'Värde att bevaka (valfritt)';
+
+  @override
+  String get triggerValueHelper =>
+      'Villkoren nedan testar det här värdet i svaret. Uppgiften startar när det börjar uppfylla dem.';
+
+  @override
+  String get triggerValueChoose => 'Välj bland aktuella värden';
+
+  @override
+  String get customIntegrationShare => 'Dela med alla';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Alla på den här servern kan ansluta sitt eget konto. Ingen ser ditt konto eller hemligheterna.';
+
+  @override
+  String get customIntegrationShared =>
+      'Delad av en administratör på den här servern';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Sluta dela $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Andra personers konton kopplas från, och deras uppgifter som använder den slutar fungera.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Den tas bort för alla på den här servern. Alla konton kopplas från, och uppgifter som använder den slutar fungera.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Den här uppdateringen gäller alla på den här servern.';
 }

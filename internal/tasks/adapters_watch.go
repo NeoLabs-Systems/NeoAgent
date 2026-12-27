@@ -161,10 +161,7 @@ func watchJSON(ctx context.Context, web Web, config *jsv.Object, checkpoint stri
 	if !ok {
 		return nil, fmt.Errorf("The JSON answer has nothing at %q.", path)
 	}
-	text, ok := value.(string)
-	if !ok {
-		text = jsv.Stringify(value)
-	}
+	text := valueText(value)
 	cond := conditionOf(config, "equals")
 	return edgeRows(cond.set(), cond.matches(text), "json:"+digest(text), checkpoint, jsv.ISO(now),
 		event("web", "event", cmpText(when(cond.set(), "value_matched"), "value_changed"), "url", resp.URL,

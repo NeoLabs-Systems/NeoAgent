@@ -14914,4 +14914,41 @@ class AppL10nSk extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip obsahuje tajné údaje: $names. Ukladajú sa šifrovane a už sa nikdy nezobrazia.';
   }
+
+  @override
+  String get triggerValue => 'Sledovaná hodnota (voliteľné)';
+
+  @override
+  String get triggerValueHelper =>
+      'Podmienky nižšie testujú túto hodnotu odpovede. Úloha sa spustí, keď ich začne spĺňať.';
+
+  @override
+  String get triggerValueChoose => 'Vybrať z aktuálnych hodnôt';
+
+  @override
+  String get customIntegrationShare => 'Zdieľať so všetkými';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Každý na tomto serveri si môže pripojiť vlastný účet. Nikto neuvidí váš účet ani tajné údaje.';
+
+  @override
+  String get customIntegrationShared => 'Zdieľa administrátor tohto servera';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Prestať zdieľať $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Účty iných ľudí sa odpoja a ich úlohy, ktoré ju používajú, prestanú fungovať.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Odstráni sa všetkým na tomto serveri. Všetky účty sa odpoja a úlohy, ktoré ju používajú, prestanú fungovať.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Táto aktualizácia platí pre všetkých na tomto serveri.';
 }

@@ -14956,4 +14956,42 @@ class AppL10nRo extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Fișierul zip conține secrete: $names. Sunt stocate criptat și nu mai sunt afișate niciodată.';
   }
+
+  @override
+  String get triggerValue => 'Valoare urmărită (opțional)';
+
+  @override
+  String get triggerValueHelper =>
+      'Condițiile de mai jos testează această valoare din răspuns. Sarcina pornește când valoarea începe să le îndeplinească.';
+
+  @override
+  String get triggerValueChoose => 'Alege dintre valorile actuale';
+
+  @override
+  String get customIntegrationShare => 'Partajează cu toți';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Oricine de pe acest server își poate conecta propriul cont. Nimeni nu vede contul dvs. sau secretele.';
+
+  @override
+  String get customIntegrationShared =>
+      'Partajată de un administrator al acestui server';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Oprești partajarea $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Conturile altor persoane sunt deconectate, iar sarcinile lor care o folosesc nu mai funcționează.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Este eliminată pentru toți de pe acest server. Toate conturile sunt deconectate, iar sarcinile care o folosesc nu mai funcționează.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Această actualizare se aplică tuturor de pe acest server.';
 }

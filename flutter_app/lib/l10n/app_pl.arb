@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Jej konta zostaną odłączone u wszystkich agentów, a zadania, które z niej korzystają, przestaną działać.",
   "noIntegrationsAreAvailableYet": "Nie są jeszcze dostępne żadne integracje.",
   "integrationDidNotReturnA": "Integracja nie zwróciła adresu URL połączenia.",
-  "customIntegrationSecrets": "Plik zip zawiera sekrety: {names}. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane."
+  "customIntegrationSecrets": "Plik zip zawiera sekrety: {names}. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane.",
+  "triggerValue": "Obserwowana wartość (opcjonalnie)",
+  "triggerValueHelper": "Poniższe warunki sprawdzają tę wartość odpowiedzi. Zadanie uruchamia się, gdy zacznie je spełniać.",
+  "triggerValueChoose": "Wybierz z bieżących wartości",
+  "customIntegrationShare": "Udostępnij wszystkim",
+  "customIntegrationShareHint": "Każdy na tym serwerze może połączyć własne konto. Nikt nie widzi Twojego konta ani sekretów.",
+  "customIntegrationShared": "Udostępniona przez administratora tego serwera",
+  "customIntegrationUnshareTitle": "Przestać udostępniać {name}?",
+  "customIntegrationUnshareBody": "Konta innych osób zostaną odłączone, a ich zadania, które z niej korzystają, przestaną działać.",
+  "customIntegrationRemoveSharedBody": "Zostanie usunięta u wszystkich na tym serwerze. Wszystkie konta zostaną odłączone, a zadania, które z niej korzystają, przestaną działać.",
+  "customIntegrationUpdatesShared": "Ta aktualizacja dotyczy wszystkich na tym serwerze."
 }

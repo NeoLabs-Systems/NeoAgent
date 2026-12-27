@@ -335,6 +335,15 @@ func Steps() []dbx.Step {
 			)`)
 			return err
 		},
+		// 23: admins can share such an integration with everybody, one of a
+		// name at a time.
+		func(ctx context.Context, tx *sql.Tx) error {
+			if _, err := tx.ExecContext(ctx, `ALTER TABLE custom_integrations ADD COLUMN shared INTEGER NOT NULL DEFAULT 0`); err != nil {
+				return err
+			}
+			_, err := tx.ExecContext(ctx, `CREATE UNIQUE INDEX idx_custom_integrations_shared ON custom_integrations(name) WHERE shared = 1`)
+			return err
+		},
 	)
 }
 

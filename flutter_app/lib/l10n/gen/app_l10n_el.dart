@@ -14999,4 +14999,42 @@ class AppL10nEl extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Το zip περιέχει μυστικά: $names. Αποθηκεύονται κρυπτογραφημένα και δεν εμφανίζονται ποτέ ξανά.';
   }
+
+  @override
+  String get triggerValue => 'Τιμή προς παρακολούθηση (προαιρετικό)';
+
+  @override
+  String get triggerValueHelper =>
+      'Οι παρακάτω συνθήκες ελέγχουν αυτή την τιμή της απάντησης. Η εργασία ξεκινά μόλις αρχίσει να τις πληροί.';
+
+  @override
+  String get triggerValueChoose => 'Επιλογή από τις τρέχουσες τιμές';
+
+  @override
+  String get customIntegrationShare => 'Κοινή χρήση με όλους';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Όλοι σε αυτόν τον διακομιστή μπορούν να συνδέσουν τον δικό τους λογαριασμό. Κανείς δεν βλέπει τον λογαριασμό σας ή τα μυστικά.';
+
+  @override
+  String get customIntegrationShared =>
+      'Κοινόχρηστη από διαχειριστή αυτού του διακομιστή';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Διακοπή κοινής χρήσης του $name;';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Οι λογαριασμοί των άλλων αποσυνδέονται και οι εργασίες τους που τη χρησιμοποιούν σταματούν να λειτουργούν.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Αφαιρείται για όλους σε αυτόν τον διακομιστή. Όλοι οι λογαριασμοί αποσυνδέονται και οι εργασίες που τη χρησιμοποιούν σταματούν να λειτουργούν.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Αυτή η ενημέρωση ισχύει για όλους σε αυτόν τον διακομιστή.';
 }

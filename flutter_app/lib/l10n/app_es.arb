@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Sus cuentas se desconectan para todos sus agentes y las tareas que la usan dejan de funcionar.",
   "noIntegrationsAreAvailableYet": "Aún no hay integraciones disponibles.",
   "integrationDidNotReturnA": "La integración no devolvió una URL de conexión.",
-  "customIntegrationSecrets": "El zip incluye secretos: {names}. Se guardan cifrados y no se vuelven a mostrar."
+  "customIntegrationSecrets": "El zip incluye secretos: {names}. Se guardan cifrados y no se vuelven a mostrar.",
+  "triggerValue": "Valor que observar (opcional)",
+  "triggerValueHelper": "Las condiciones siguientes comprueban este valor de la respuesta. La tarea se inicia cuando empieza a cumplirlas.",
+  "triggerValueChoose": "Elegir entre los valores actuales",
+  "customIntegrationShare": "Compartir con todos",
+  "customIntegrationShareHint": "Todos en este servidor pueden conectar su propia cuenta. Nadie ve su cuenta ni los secretos.",
+  "customIntegrationShared": "Compartida por un administrador de este servidor",
+  "customIntegrationUnshareTitle": "¿Dejar de compartir {name}?",
+  "customIntegrationUnshareBody": "Las cuentas de otras personas se desconectan y sus tareas que la usan dejan de funcionar.",
+  "customIntegrationRemoveSharedBody": "Se elimina para todos en este servidor. Todas las cuentas se desconectan y las tareas que la usan dejan de funcionar.",
+  "customIntegrationUpdatesShared": "Esta actualización se aplica a todos en este servidor."
 }

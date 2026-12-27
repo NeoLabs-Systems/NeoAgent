@@ -14951,4 +14951,42 @@ class AppL10nMt extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Iz-zip fih sigrieti: $names. Jinħażnu kriptati u ma jerġgħux jintwerew.';
   }
+
+  @override
+  String get triggerValue => 'Valur li jiġi osservat (mhux obbligatorju)';
+
+  @override
+  String get triggerValueHelper =>
+      'Il-kundizzjonijiet ta’ hawn taħt jittestjaw dan il-valur tar-risposta. Il-kompitu jibda meta l-valur jibda jissodisfahom.';
+
+  @override
+  String get triggerValueChoose => 'Agħżel mill-valuri attwali';
+
+  @override
+  String get customIntegrationShare => 'Aqsam ma’ kulħadd';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Kulħadd fuq dan is-server jista’ jqabbad il-kont tiegħu. Ħadd ma jara l-kont tiegħek jew is-sigrieti.';
+
+  @override
+  String get customIntegrationShared =>
+      'Maqsuma minn amministratur ta’ dan is-server';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Tieqaf taqsam $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Il-kontijiet ta’ nies oħra jiġu skonnettjati, u l-kompiti tagħhom li jużawha jieqfu jaħdmu.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Titneħħa għal kulħadd fuq dan is-server. Il-kontijiet kollha jiġu skonnettjati, u l-kompiti li jużawha jieqfu jaħdmu.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Dan l-aġġornament japplika għal kulħadd fuq dan is-server.';
 }

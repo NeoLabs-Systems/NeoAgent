@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Dess konton kopplas från för alla dina agenter, och uppgifter som använder den slutar fungera.",
   "noIntegrationsAreAvailableYet": "Inga integrationer är tillgängliga ännu.",
   "integrationDidNotReturnA": "Integrationen returnerade ingen anslutnings-URL.",
-  "customIntegrationSecrets": "Zip-filen innehåller hemligheter: {names}. De lagras krypterat och visas aldrig igen."
+  "customIntegrationSecrets": "Zip-filen innehåller hemligheter: {names}. De lagras krypterat och visas aldrig igen.",
+  "triggerValue": "Värde att bevaka (valfritt)",
+  "triggerValueHelper": "Villkoren nedan testar det här värdet i svaret. Uppgiften startar när det börjar uppfylla dem.",
+  "triggerValueChoose": "Välj bland aktuella värden",
+  "customIntegrationShare": "Dela med alla",
+  "customIntegrationShareHint": "Alla på den här servern kan ansluta sitt eget konto. Ingen ser ditt konto eller hemligheterna.",
+  "customIntegrationShared": "Delad av en administratör på den här servern",
+  "customIntegrationUnshareTitle": "Sluta dela {name}?",
+  "customIntegrationUnshareBody": "Andra personers konton kopplas från, och deras uppgifter som använder den slutar fungera.",
+  "customIntegrationRemoveSharedBody": "Den tas bort för alla på den här servern. Alla konton kopplas från, och uppgifter som använder den slutar fungera.",
+  "customIntegrationUpdatesShared": "Den här uppdateringen gäller alla på den här servern."
 }

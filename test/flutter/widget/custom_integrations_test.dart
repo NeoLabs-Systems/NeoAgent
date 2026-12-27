@@ -28,13 +28,19 @@ const _triggers = <Map<String, dynamic>>[
   },
 ];
 
-Map<String, dynamic> _shop({required bool connected}) => <String, dynamic>{
+Map<String, dynamic> _shop({
+  required bool connected,
+  bool shared = false,
+  bool manageable = true,
+}) => <String, dynamic>{
   'id': 'custom_shop',
   'label': 'Shop',
   'icon': 'custom',
   'description': 'Orders of the shop.',
   'connectionMethod': 'user_config',
   'custom': true,
+  'shared': shared,
+  'manageable': manageable,
   'triggers': _triggers,
   'env': <String, dynamic>{'configured': true, 'setupMode': 'user'},
   'connection': <String, dynamic>{
@@ -110,6 +116,20 @@ class _TaskController extends NeoAgentController {
 
   String? savedType;
   Map<String, dynamic>? savedConfig;
+  Map<String, dynamic>? sampledConfig;
+
+  @override
+  Future<List<TaskTriggerValue>> fetchTaskTriggerValues({
+    required String triggerType,
+    required Map<String, dynamic> triggerConfig,
+    String? agentId,
+  }) async {
+    sampledConfig = triggerConfig;
+    return const <TaskTriggerValue>[
+      TaskTriggerValue(path: 'total', value: '42'),
+      TaskTriggerValue(path: 'buyer.name', value: 'Bea'),
+    ];
+  }
 
   /// Null makes the integration missing, as after it was removed.
   List<OfficialIntegrationItem> integrations = <OfficialIntegrationItem>[
@@ -138,6 +158,8 @@ class _TaskController extends NeoAgentController {
   }
 }
 
+final _shareSwitch = find.widgetWithText(SwitchListTile, 'Share with everyone');
+
 void _useWindow(WidgetTester tester) {
   tester.view.physicalSize = const Size(1280, 1800);
   tester.view.devicePixelRatio = 1;
@@ -152,15 +174,24 @@ void main() {
   late ScriptedHttpClient http;
   late bool installed;
   late bool connected;
+  late bool shared;
 
   Future<void> pumpTools(
     WidgetTester tester, {
     bool enabled = true,
     bool alreadyInstalled = false,
+    bool sharedByAdmin = false,
+    bool admin = false,
   }) async {
     _useWindow(tester);
     installed = alreadyInstalled;
     connected = alreadyInstalled;
+    shared = sharedByAdmin;
+    Map<String, dynamic> shop() => _shop(
+      connected: connected,
+      shared: shared,
+      manageable: admin || !shared,
+    );
     http = ScriptedHttpClient((method, uri, body) {
       switch ((method, uri.path)) {
         case ('GET', '/api/custom-integrations'):
@@ -173,6 +204,9 @@ void main() {
         case ('DELETE', '/api/custom-integrations/shop'):
           installed = false;
           return jsonResponse(200, <String, dynamic>{'removed': true});
+        case ('PUT', '/api/custom-integrations/shop/shared'):
+          shared = (jsonDecode(body! as String) as Map)['shared'] == true;
+          return jsonResponse(200, <String, dynamic>{'shared': shared});
         case ('GET', '/api/integrations/custom_shop/config'):
           return jsonResponse(200, <String, dynamic>{
             'config': <String, dynamic>{
@@ -193,7 +227,7 @@ void main() {
           return jsonResponse(200, <Object>[]);
         case ('GET', '/api/integrations'):
           return jsonResponse(200, <Object>[
-            if (installed) _shop(connected: connected),
+            if (installed) shop(),
           ]);
       }
       return jsonResponse(200, <String, dynamic>{});
@@ -203,9 +237,10 @@ void main() {
       healthBridge: HealthBridge(),
     );
     controller.backendUrl = 'http://localhost:3333';
+    controller.user = <String, dynamic>{'isAdmin': admin};
     if (alreadyInstalled) {
       controller.officialIntegrations = <OfficialIntegrationItem>[
-        OfficialIntegrationItem.fromJson(_shop(connected: true)),
+        OfficialIntegrationItem.fromJson(shop()),
       ];
     }
     addTearDown(controller.dispose);
@@ -298,6 +333,53 @@ void main() {
     expect(find.text('Shop'), findsNothing);
   });
 
+  testWidgets('an admin shares an integration and takes it back', (
+    tester,
+  ) async {
+    await pumpTools(tester, alreadyInstalled: true, admin: true);
+    await tester.tap(find.text('Shop'));
+    await tester.pumpAndSettle();
+    bool on() => tester.widget<SwitchListTile>(_shareSwitch).value;
+    expect(on(), isFalse);
+    await tester.tap(_shareSwitch);
+    await tester.pumpAndSettle();
+    expect(on(), isTrue);
+
+    // Taking it back disconnects people, so it asks first.
+    await tester.tap(_shareSwitch);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(on(), isTrue);
+    await tester.tap(_shareSwitch);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Stop sharing'));
+    await tester.pumpAndSettle();
+    expect(on(), isFalse);
+    expect(sent('PUT').length, 2);
+  });
+
+  testWidgets('only those in charge can share, update or remove', (
+    tester,
+  ) async {
+    await pumpTools(tester, alreadyInstalled: true, sharedByAdmin: true);
+    await tester.tap(find.text('Shop'));
+    await tester.pumpAndSettle();
+    expect(find.text('Shared by an admin of this server'), findsOneWidget);
+    expect(find.text('New order'), findsOneWidget);
+    expect(_shareSwitch, findsNothing);
+    expect(find.text('Upload new version'), findsNothing);
+    expect(find.text('Remove'), findsNothing);
+  });
+
+  testWidgets('sharing is not offered to others', (tester) async {
+    await pumpTools(tester, alreadyInstalled: true);
+    await tester.tap(find.text('Shop'));
+    await tester.pumpAndSettle();
+    expect(find.text('Remove'), findsOneWidget);
+    expect(_shareSwitch, findsNothing);
+  });
+
   Future<_TaskController> openTask(
     WidgetTester tester,
     Map<String, dynamic> task, {
@@ -380,6 +462,32 @@ void main() {
     expect(find.widgetWithText(TextField, 'open'), findsOneWidget);
     await save(tester);
     expect(controller.savedConfig, <String, dynamic>{...saved}..remove('provider'));
+  });
+
+  testWidgets('a condition watches a value picked from the answer', (
+    tester,
+  ) async {
+    final controller = await openTask(tester, <String, dynamic>{
+      'triggerType': 'custom_integration',
+      'triggerConfig': saved,
+    });
+    final choose = find.byTooltip('Choose from current values');
+    await tester.ensureVisible(choose);
+    await tester.tap(choose);
+    await tester.pumpAndSettle();
+    expect(controller.sampledConfig!['connectionId'], 5);
+    expect(controller.sampledConfig!['trigger'], 'new_order');
+    expect(find.text('buyer.name'), findsOneWidget);
+    await tester.tap(find.text('42'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Below (optional)'),
+      '20',
+    );
+    await save(tester);
+    expect(controller.savedConfig!['path'], 'total');
+    expect(controller.savedConfig!['below'], 20);
+    expect(controller.savedConfig!.containsKey('above'), isFalse);
   });
 
   testWidgets('a trigger keeps its settings without its integration', (

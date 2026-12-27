@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Dícheanglaítear a chuntais do do ghníomhairí uile, agus stopann tascanna a úsáideann é ag obair.",
   "noIntegrationsAreAvailableYet": "Níl aon chomhtháthú ar fáil go fóill.",
   "integrationDidNotReturnA": "Níor chuir an comhtháthú URL ceangail ar ais.",
-  "customIntegrationSecrets": "Tá rúin sa zip: {names}. Stóráiltear criptithe iad agus ní thaispeántar arís iad."
+  "customIntegrationSecrets": "Tá rúin sa zip: {names}. Stóráiltear criptithe iad agus ní thaispeántar arís iad.",
+  "triggerValue": "Luach le faire (roghnach)",
+  "triggerValueHelper": "Tástálann na coinníollacha thíos an luach seo sa fhreagra. Tosaíonn an tasc nuair a thosaíonn sé á gcomhlíonadh.",
+  "triggerValueChoose": "Roghnaigh ó na luachanna reatha",
+  "customIntegrationShare": "Comhroinn le cách",
+  "customIntegrationShareHint": "Is féidir le cách ar an bhfreastalaí seo a gcuntas féin a nascadh. Ní fheiceann aon duine do chuntas ná na rúin.",
+  "customIntegrationShared": "Comhroinnte ag riarthóir an fhreastalaí seo",
+  "customIntegrationUnshareTitle": "Stop de {name} a chomhroinnt?",
+  "customIntegrationUnshareBody": "Dícheanglaítear cuntais daoine eile, agus stopann a gcuid tascanna a úsáideann é ag obair.",
+  "customIntegrationRemoveSharedBody": "Baintear é do chách ar an bhfreastalaí seo. Dícheanglaítear gach cuntas, agus stopann tascanna a úsáideann é ag obair.",
+  "customIntegrationUpdatesShared": "Baineann an nuashonrú seo le cách ar an bhfreastalaí seo."
 }

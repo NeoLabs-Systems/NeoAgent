@@ -2,6 +2,7 @@ package tasks
 
 import (
 	"errors"
+	"math"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
@@ -42,6 +43,9 @@ func (c valueCondition) matches(value string) bool {
 		return false
 	}
 	numeric := jsv.Number(value)
+	if jsv.Trim(value) == "" {
+		numeric = math.NaN() // JavaScript reads empty text as 0
+	}
 	if c.above != nil && !(numeric > jsv.Number(c.above)) {
 		return false
 	}
@@ -121,6 +125,14 @@ func edgeRows(conditioned, matched bool, id, checkpoint, timestamp string, ctx *
 		row.Context = ctx
 	}
 	return []Row{row}
+}
+
+// valueText is a JSON value as a condition reads it.
+func valueText(v any) string {
+	if text, ok := v.(string); ok {
+		return text
+	}
+	return jsv.Stringify(v)
 }
 
 // toSnake is the snake_case spelling a request may use for a camelCase key.

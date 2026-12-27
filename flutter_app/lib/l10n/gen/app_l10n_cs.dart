@@ -14896,4 +14896,41 @@ class AppL10nCs extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip obsahuje tajné údaje: $names. Ukládají se šifrovaně a už se nikdy nezobrazí.';
   }
+
+  @override
+  String get triggerValue => 'Sledovaná hodnota (volitelné)';
+
+  @override
+  String get triggerValueHelper =>
+      'Podmínky níže testují tuto hodnotu odpovědi. Úkol se spustí, jakmile je začne splňovat.';
+
+  @override
+  String get triggerValueChoose => 'Vybrat z aktuálních hodnot';
+
+  @override
+  String get customIntegrationShare => 'Sdílet se všemi';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Každý na tomto serveru si může připojit vlastní účet. Nikdo neuvidí váš účet ani tajné údaje.';
+
+  @override
+  String get customIntegrationShared => 'Sdílí administrátor tohoto serveru';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Přestat sdílet $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Účty ostatních se odpojí a jejich úkoly, které ji používají, přestanou fungovat.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Odebere se všem na tomto serveru. Všechny účty se odpojí a úkoly, které ji používají, přestanou fungovat.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Tato aktualizace platí pro všechny na tomto serveru.';
 }

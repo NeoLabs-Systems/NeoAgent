@@ -30,6 +30,7 @@ func (a API) Routes(mux *http.ServeMux) {
 	mux.Handle("POST /api/custom-integrations/inspect", a.Integrations.Scoped(a.inspect))
 	mux.Handle("POST /api/custom-integrations", a.Integrations.Scoped(a.install))
 	mux.Handle("DELETE /api/custom-integrations/{name}", a.Integrations.Scoped(a.remove))
+	mux.Handle("PUT /api/custom-integrations/{name}/shared", a.Integrations.Scoped(a.share))
 }
 
 // status says whether people may add integrations here.
@@ -114,9 +115,20 @@ func (a API) remove(w http.ResponseWriter, r *http.Request, scope integrations.S
 	a.answer(w, map[string]bool{"removed": true}, err)
 }
 
+// share takes {"shared": true or false}.
+func (a API) share(w http.ResponseWriter, r *http.Request, scope integrations.Scope, body map[string]any) {
+	shared, ok := body["shared"].(bool)
+	if !ok {
+		httpx.Error(w, http.StatusBadRequest, "shared must be true or false.")
+		return
+	}
+	err := a.Service.Share(r.Context(), scope.UserID, r.PathValue("name"), shared)
+	a.answer(w, map[string]bool{"shared": shared}, err)
+}
+
 func (a API) answer(w http.ResponseWriter, v any, err error) {
 	switch {
-	case errors.Is(err, errDisabled):
+	case errors.Is(err, errDisabled), errors.Is(err, errAdmins):
 		a.Integrations.FailWithCode(w, http.StatusForbidden, err)
 	case errors.Is(err, errNotFound):
 		a.Integrations.FailWithCode(w, http.StatusNotFound, err)

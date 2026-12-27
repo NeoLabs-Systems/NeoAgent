@@ -14890,4 +14890,41 @@ class AppL10nFi extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip sisältää salaisuuksia: $names. Ne tallennetaan salattuina eikä niitä näytetä enää.';
   }
+
+  @override
+  String get triggerValue => 'Seurattava arvo (valinnainen)';
+
+  @override
+  String get triggerValueHelper =>
+      'Alla olevat ehdot testaavat tätä vastauksen arvoa. Tehtävä käynnistyy, kun arvo alkaa täyttää ne.';
+
+  @override
+  String get triggerValueChoose => 'Valitse nykyisistä arvoista';
+
+  @override
+  String get customIntegrationShare => 'Jaa kaikille';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Kaikki tällä palvelimella voivat yhdistää oman tilinsä. Kukaan ei näe tiliäsi eikä salaisuuksia.';
+
+  @override
+  String get customIntegrationShared => 'Tämän palvelimen ylläpitäjän jakama';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Lopetetaanko kohteen $name jakaminen?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Muiden tilit katkaistaan, ja heidän tehtävänsä, jotka käyttävät sitä, lakkaavat toimimasta.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Se poistetaan kaikilta tällä palvelimella. Kaikki tilit katkaistaan, ja sitä käyttävät tehtävät lakkaavat toimimasta.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Tämä päivitys koskee kaikkia tällä palvelimella.';
 }

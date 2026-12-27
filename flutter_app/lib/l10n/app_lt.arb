@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Jos paskyros atjungiamos visiems jūsų agentams, o ją naudojančios užduotys nustoja veikti.",
   "noIntegrationsAreAvailableYet": "Dar nėra integracijų.",
   "integrationDidNotReturnA": "Integracija nepateikė ryšio URL.",
-  "customIntegrationSecrets": "Zip faile yra slaptų duomenų: {names}. Jie saugomi užšifruoti ir daugiau niekada nerodomi."
+  "customIntegrationSecrets": "Zip faile yra slaptų duomenų: {names}. Jie saugomi užšifruoti ir daugiau niekada nerodomi.",
+  "triggerValue": "Stebima reikšmė (neprivaloma)",
+  "triggerValueHelper": "Toliau pateiktos sąlygos tikrina šią atsakymo reikšmę. Užduotis paleidžiama, kai ji pradeda jas atitikti.",
+  "triggerValueChoose": "Pasirinkti iš dabartinių reikšmių",
+  "customIntegrationShare": "Bendrinti su visais",
+  "customIntegrationShareHint": "Visi šiame serveryje gali prijungti savo paskyrą. Niekas nemato jūsų paskyros ar slaptų duomenų.",
+  "customIntegrationShared": "Bendrina šio serverio administratorius",
+  "customIntegrationUnshareTitle": "Nebebendrinti {name}?",
+  "customIntegrationUnshareBody": "Kitų žmonių paskyros atjungiamos, o ją naudojančios jų užduotys nustoja veikti.",
+  "customIntegrationRemoveSharedBody": "Ji pašalinama visiems šiame serveryje. Visos paskyros atjungiamos, o ją naudojančios užduotys nustoja veikti.",
+  "customIntegrationUpdatesShared": "Šis naujinimas galioja visiems šiame serveryje."
 }

@@ -166,6 +166,13 @@ class _CustomIntegrationUploadDialogState
         ),
       if (review.replaces.isNotEmpty)
         _IntegrationHint(appStrings.hubReplaces(review.replaces)),
+      if (review.shared) ...<Widget>[
+        const SizedBox(height: 12),
+        _IntegrationNotice(
+          text: appStrings.customIntegrationUpdatesShared,
+          color: _info,
+        ),
+      ],
       if (review.reconnect) ...<Widget>[
         const SizedBox(height: 12),
         _IntegrationNotice(
@@ -425,8 +432,8 @@ class _CustomIntegrationConnectDialogState
   }
 }
 
-/// What only an integration of one's own has on its page: the triggers it
-/// brings, and updating or removing it.
+/// What only a custom integration has on its page: the triggers it brings and,
+/// for those in charge of it, sharing, updating and removing it.
 class _CustomIntegrationSection extends StatelessWidget {
   const _CustomIntegrationSection({
     required this.controller,
@@ -440,13 +447,32 @@ class _CustomIntegrationSection extends StatelessWidget {
     final confirmed = await _confirmIntegrationAction(
       context,
       title: appStrings.customIntegrationRemoveTitle(item.label),
-      body: appStrings.customIntegrationRemoveBody,
+      body: item.shared
+          ? appStrings.customIntegrationRemoveSharedBody
+          : appStrings.customIntegrationRemoveBody,
       confirmLabel: appStrings.remove,
     );
     if (!confirmed) return;
     try {
       await controller.removeCustomIntegration(item.id);
       if (context.mounted) Navigator.of(context).pop();
+    } catch (error) {
+      if (context.mounted) _showControllerError(context, controller, error);
+    }
+  }
+
+  Future<void> _share(BuildContext context, bool shared) async {
+    if (!shared &&
+        !await _confirmIntegrationAction(
+          context,
+          title: appStrings.customIntegrationUnshareTitle(item.label),
+          body: appStrings.customIntegrationUnshareBody,
+          confirmLabel: appStrings.stopSharing,
+        )) {
+      return;
+    }
+    try {
+      await controller.shareCustomIntegration(item.id, shared: shared);
     } catch (error) {
       if (context.mounted) _showControllerError(context, controller, error);
     }
@@ -463,30 +489,48 @@ class _CustomIntegrationSection extends StatelessWidget {
           _CustomIntegrationTriggers(triggers: item.triggers),
         ],
         const SizedBox(height: 18),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: <Widget>[
-            TextButton.icon(
-              onPressed: () =>
-                  _openCustomIntegrationUpload(context, controller),
-              icon: const Icon(Icons.upload_file_rounded, size: 18),
-              label: Text(appStrings.customIntegrationUpdate),
+        if (item.manageable && controller.isAdmin)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(appStrings.customIntegrationShare),
+            subtitle: Text(
+              appStrings.customIntegrationShareHint,
+              style: TextStyle(color: _textSecondary, fontSize: 12.5),
             ),
-            TextButton.icon(
-              style: TextButton.styleFrom(foregroundColor: _danger),
-              onPressed: () => _remove(context),
-              icon: const Icon(Icons.delete_outline_rounded, size: 18),
-              label: Text(appStrings.remove),
-            ),
-          ],
-        ),
+            value: item.shared,
+            onChanged: (shared) => _share(context, shared),
+          )
+        else if (item.shared)
+          _IntegrationHint(
+            appStrings.customIntegrationShared,
+            icon: Icons.group_outlined,
+          ),
+        if (item.manageable)
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: <Widget>[
+              TextButton.icon(
+                onPressed: () =>
+                    _openCustomIntegrationUpload(context, controller),
+                icon: const Icon(Icons.upload_file_rounded, size: 18),
+                label: Text(appStrings.customIntegrationUpdate),
+              ),
+              TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: _danger),
+                onPressed: () => _remove(context),
+                icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                label: Text(appStrings.remove),
+              ),
+            ],
+          ),
       ],
     );
   }
 }
 
-/// The task triggers the person's own integrations bring.
+/// The task triggers custom integrations bring. Conditions are the task's own:
+/// every trigger offers the same ones, whatever its integration describes.
 List<_TaskTriggerOption> _customTriggerOptions(
   List<OfficialIntegrationItem> integrations,
 ) => <_TaskTriggerOption>[
@@ -526,6 +570,16 @@ List<_TaskTriggerOption> _customTriggerOptions(
                   _TaskTriggerChoice(choice, choice),
               ],
             ),
+          _TaskTriggerField(
+            'path',
+            appStrings.triggerValue,
+            helper: appStrings.triggerValueHelper,
+            kind: _TaskTriggerFieldKind.value,
+          ),
+          _aboveField(),
+          _belowField(),
+          _TaskTriggerField('equals', appStrings.webWatchEquals),
+          _TaskTriggerField('contains', appStrings.containsTextOptional),
           _TaskTriggerField(
             'checkIntervalMinutes',
             appStrings.webWatchInterval,

@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "A fiókjai minden ügynöknél lecsatlakoznak, és az ezt használó feladatok nem működnek tovább.",
   "noIntegrationsAreAvailableYet": "Integrációk még nem állnak rendelkezésre.",
   "integrationDidNotReturnA": "Az integráció nem adott vissza kapcsolati URL-t.",
-  "customIntegrationSecrets": "A zip titkos adatokat tartalmaz: {names}. Titkosítva tároljuk őket, és soha többé nem jelennek meg."
+  "customIntegrationSecrets": "A zip titkos adatokat tartalmaz: {names}. Titkosítva tároljuk őket, és soha többé nem jelennek meg.",
+  "triggerValue": "Figyelt érték (nem kötelező)",
+  "triggerValueHelper": "Az alábbi feltételek a válasz ezen értékét vizsgálják. A feladat akkor indul, amikor az érték teljesíteni kezdi őket.",
+  "triggerValueChoose": "Választás a jelenlegi értékek közül",
+  "customIntegrationShare": "Megosztás mindenkivel",
+  "customIntegrationShareHint": "Ezen a kiszolgálón mindenki csatlakoztathatja a saját fiókját. Senki sem látja az Ön fiókját vagy a titkos adatokat.",
+  "customIntegrationShared": "A kiszolgáló egyik adminisztrátora osztotta meg",
+  "customIntegrationUnshareTitle": "Megszünteti a(z) {name} megosztását?",
+  "customIntegrationUnshareBody": "Mások fiókjai lecsatlakoznak, és az ezt használó feladataik nem működnek tovább.",
+  "customIntegrationRemoveSharedBody": "A kiszolgálón mindenkinél törlődik. Minden fiók lecsatlakozik, és az ezt használó feladatok nem működnek tovább.",
+  "customIntegrationUpdatesShared": "Ez a frissítés a kiszolgálón mindenkire érvényes."
 }

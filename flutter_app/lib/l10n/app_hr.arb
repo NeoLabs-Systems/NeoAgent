@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Njezini se računi odspajaju za sve vaše agente, a zadaci koji je koriste prestaju raditi.",
   "noIntegrationsAreAvailableYet": "Još uvijek nisu dostupne integracije.",
   "integrationDidNotReturnA": "Integracija nije vratila URL veze.",
-  "customIntegrationSecrets": "Zip sadrži tajne podatke: {names}. Pohranjuju se šifrirano i više se nikada ne prikazuju."
+  "customIntegrationSecrets": "Zip sadrži tajne podatke: {names}. Pohranjuju se šifrirano i više se nikada ne prikazuju.",
+  "triggerValue": "Praćena vrijednost (neobavezno)",
+  "triggerValueHelper": "Uvjeti u nastavku provjeravaju ovu vrijednost odgovora. Zadatak se pokreće kada ih ona počne ispunjavati.",
+  "triggerValueChoose": "Odaberi među trenutačnim vrijednostima",
+  "customIntegrationShare": "Dijeli sa svima",
+  "customIntegrationShareHint": "Svi na ovom poslužitelju mogu povezati vlastiti račun. Nitko ne vidi vaš račun ni tajne podatke.",
+  "customIntegrationShared": "Dijeli administrator ovog poslužitelja",
+  "customIntegrationUnshareTitle": "Prestati dijeliti {name}?",
+  "customIntegrationUnshareBody": "Računi drugih osoba se odspajaju, a njihovi zadaci koji je koriste prestaju raditi.",
+  "customIntegrationRemoveSharedBody": "Uklanja se svima na ovom poslužitelju. Svi se računi odspajaju, a zadaci koji je koriste prestaju raditi.",
+  "customIntegrationUpdatesShared": "Ovo ažuriranje vrijedi za sve na ovom poslužitelju."
 }

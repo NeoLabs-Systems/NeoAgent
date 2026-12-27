@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Její účty se odpojí u všech vašich agentů a úkoly, které ji používají, přestanou fungovat.",
   "noIntegrationsAreAvailableYet": "Zatím nejsou k dispozici žádné integrace.",
   "integrationDidNotReturnA": "Integrace nevrátila adresu URL připojení.",
-  "customIntegrationSecrets": "Zip obsahuje tajné údaje: {names}. Ukládají se šifrovaně a už se nikdy nezobrazí."
+  "customIntegrationSecrets": "Zip obsahuje tajné údaje: {names}. Ukládají se šifrovaně a už se nikdy nezobrazí.",
+  "triggerValue": "Sledovaná hodnota (volitelné)",
+  "triggerValueHelper": "Podmínky níže testují tuto hodnotu odpovědi. Úkol se spustí, jakmile je začne splňovat.",
+  "triggerValueChoose": "Vybrat z aktuálních hodnot",
+  "customIntegrationShare": "Sdílet se všemi",
+  "customIntegrationShareHint": "Každý na tomto serveru si může připojit vlastní účet. Nikdo neuvidí váš účet ani tajné údaje.",
+  "customIntegrationShared": "Sdílí administrátor tohoto serveru",
+  "customIntegrationUnshareTitle": "Přestat sdílet {name}?",
+  "customIntegrationUnshareBody": "Účty ostatních se odpojí a jejich úkoly, které ji používají, přestanou fungovat.",
+  "customIntegrationRemoveSharedBody": "Odebere se všem na tomto serveru. Všechny účty se odpojí a úkoly, které ji používají, přestanou fungovat.",
+  "customIntegrationUpdatesShared": "Tato aktualizace platí pro všechny na tomto serveru."
 }

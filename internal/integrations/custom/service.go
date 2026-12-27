@@ -23,31 +23,36 @@ const maxPerUser = 20
 var (
 	errDisabled = errors.New("Custom integrations are turned off on this server.")
 	errNotFound = errors.New("That integration is not installed.")
+	errAdmins   = errors.New("Only admins can share an integration or change a shared one.")
 )
 
-// Service installs custom integrations and offers them to the Manager.
+// Service installs custom integrations and offers them to the Manager. An
+// integration belongs to the account that installed it; an admin can share one
+// with everybody, and then it is in the hands of the admins. Sharing never
+// covers accounts: everyone connects their own.
 type Service struct {
-	svc   *integrations.Services
-	store store
-	log   *slog.Logger
+	svc     *integrations.Services
+	store   store
+	log     *slog.Logger
+	isAdmin func(ctx context.Context, userID int64) bool
 
 	mu sync.Mutex
-	// built holds the provider of each installed row, with the sealed manifest
-	// and secrets it was built from.
+	// built holds the provider of each installed row, as it was
+	// when built.
 	built map[int64]builtProvider
 }
 
 type builtProvider struct {
-	sealed   [2]string
+	row      row
 	provider *Provider
 }
 
-// NewService builds the service.
-func NewService(svc *integrations.Services, log *slog.Logger) *Service {
+// NewService builds the service. isAdmin tells who may share.
+func NewService(svc *integrations.Services, log *slog.Logger, isAdmin func(ctx context.Context, userID int64) bool) *Service {
 	if log == nil {
 		log = slog.Default()
 	}
-	return &Service{svc: svc, store: store{db: svc.DB}, log: log, built: map[int64]builtProvider{}}
+	return &Service{svc: svc, store: store{db: svc.DB}, log: log, isAdmin: isAdmin, built: map[int64]builtProvider{}}
 }
 
 // Enabled is the admin's switch. Turning it off keeps what people installed
@@ -60,7 +65,8 @@ func (s *Service) Enabled() bool {
 	return false
 }
 
-// Providers are the integrations one account installed.
+// Providers are the integrations one account is offered: its own and the
+// shared ones.
 func (s *Service) Providers(ctx context.Context, userID int64) ([]integrations.Provider, error) {
 	if !s.Enabled() {
 		return nil, nil
@@ -85,19 +91,45 @@ func (s *Service) Providers(ctx context.Context, userID int64) ([]integrations.P
 func (s *Service) provider(r row) (*Provider, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	if b, ok := s.built[r.ID]; ok && b.sealed == [2]string{r.Sealed, r.Secrets} {
+	if b, ok := s.built[r.ID]; ok && b.row == r {
 		return b.provider, nil
 	}
 	m, err := s.manifest(r)
 	if err != nil {
 		return nil, err
 	}
-	p, err := newProvider(s.svc, m)
+	p, err := newProvider(s.svc, m, func(snap *integrations.Snapshot, scope integrations.Scope) {
+		snap.Extra["shared"] = r.Shared
+		snap.Extra["manageable"] = s.manages(context.Background(), scope.UserID, &r)
+	})
 	if err != nil {
 		return nil, err
 	}
-	s.built[r.ID] = builtProvider{sealed: [2]string{r.Sealed, r.Secrets}, provider: p}
+	s.built[r.ID] = builtProvider{row: r, provider: p}
 	return p, nil
+}
+
+// manages says who may update, remove or share an integration: its owner, or
+// the admins once it is shared.
+func (s *Service) manages(ctx context.Context, userID int64, r *row) bool {
+	if r.Shared {
+		return s.isAdmin(ctx, userID)
+	}
+	return r.UserID == userID
+}
+
+// managed finds an integration the account may change.
+func (s *Service) managed(ctx context.Context, userID int64, name string) (*row, error) {
+	r, err := s.store.find(ctx, userID, name)
+	switch {
+	case err != nil:
+		return nil, err
+	case r == nil:
+		return nil, errNotFound
+	case !s.manages(ctx, userID, r):
+		return nil, errAdmins
+	}
+	return r, nil
 }
 
 func (s *Service) manifest(r row) (*Manifest, error) {
@@ -122,28 +154,23 @@ func (s *Service) Inspect(ctx context.Context, userID int64, archive []byte) (*R
 		return nil, err
 	}
 	review := m.review()
-	previous, err := s.installed(ctx, userID, m.Name)
-	if err != nil {
-		return nil, err
-	}
-	if previous != nil {
-		review.Replaces = previous.Label
-		review.Reconnect = needsReconnect(previous, m)
-	}
-	return review, nil
-}
-
-func (s *Service) installed(ctx context.Context, userID int64, name string) (*Manifest, error) {
-	r, err := s.store.find(ctx, userID, name)
+	r, err := s.store.find(ctx, userID, m.Name)
 	if err != nil || r == nil {
-		return nil, err
+		return review, err
 	}
-	m, err := s.manifest(*r)
+	// Someone else's shared one stays as it is; this account gets its own.
+	if review.previous = r; r.UserID == userID && !s.manages(ctx, userID, r) {
+		return nil, errAdmins
+	}
+	previous, err := s.manifest(*r)
 	if err != nil {
 		// Unreadable, so anything may have changed.
-		return &Manifest{Label: name}, nil
+		previous = &Manifest{Label: m.Name}
 	}
-	return m, nil
+	review.Replaces = previous.Label
+	review.Reconnect = needsReconnect(previous, m)
+	review.Shared = r.Shared && s.manages(ctx, userID, r)
+	return review, nil
 }
 
 // needsReconnect reports an update that would send stored sign-in details
@@ -167,7 +194,7 @@ func needsReconnect(old, next *Manifest) bool {
 }
 
 // Install adds the integration of an archive, or updates the one of the same
-// name.
+// name. An admin's upload updates a shared one for everybody.
 func (s *Service) Install(ctx context.Context, userID int64, archive []byte) (*Review, error) {
 	review, err := s.Inspect(ctx, userID, archive)
 	if err != nil {
@@ -185,7 +212,22 @@ func (s *Service) Install(ctx context.Context, userID int64, archive []byte) (*R
 	if err != nil {
 		return nil, err
 	}
-	ok, err := s.store.save(ctx, userID, review.Name, sealed, secrets, maxPerUser, review.Reconnect)
+	next := &row{UserID: userID, Name: review.Name}
+	replace := review.previous != nil && s.manages(ctx, userID, review.previous)
+	if replace {
+		*next = *review.previous
+	}
+	next.Sealed, next.Secrets = sealed, secrets
+	// First of all, so the new manifest never meets credentials it may not have.
+	if review.Reconnect {
+		if err := s.store.expire(ctx, next); err != nil {
+			return nil, err
+		}
+	}
+	if replace {
+		return review, s.store.update(ctx, next)
+	}
+	ok, err := s.store.add(ctx, next, maxPerUser, review.previous != nil)
 	if err != nil {
 		return nil, err
 	}
@@ -195,17 +237,37 @@ func (s *Service) Install(ctx context.Context, userID int64, archive []byte) (*R
 	return review, nil
 }
 
-// Remove uninstalls an integration and disconnects its accounts. It works
-// while the feature is off, so people can still clean up.
-func (s *Service) Remove(ctx context.Context, userID int64, name string) error {
-	ok, err := s.store.remove(ctx, userID, name)
+// Share offers an integration to everybody on the server, or takes it back
+// and disconnects the accounts other people connected to it.
+func (s *Service) Share(ctx context.Context, userID int64, name string, shared bool) error {
+	if shared && !s.Enabled() {
+		return errDisabled
+	}
+	r, err := s.managed(ctx, userID, name)
 	if err != nil {
 		return err
 	}
-	if !ok {
-		return errNotFound
+	if !s.isAdmin(ctx, userID) {
+		return errAdmins
 	}
-	return nil
+	if r.Shared == shared {
+		return nil
+	}
+	ok, err := s.store.share(ctx, r, shared)
+	if err == nil && !ok {
+		err = fmt.Errorf("Another integration named %q is already shared.", name)
+	}
+	return err
+}
+
+// Remove uninstalls an integration and disconnects its accounts. It works
+// while the feature is off, so people can still clean up.
+func (s *Service) Remove(ctx context.Context, userID int64, name string) error {
+	r, err := s.managed(ctx, userID, name)
+	if err != nil {
+		return err
+	}
+	return s.store.remove(ctx, r)
 }
 
 // CheckTrigger says what is wrong with a task's choice of trigger.

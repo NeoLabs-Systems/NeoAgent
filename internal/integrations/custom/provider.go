@@ -28,7 +28,9 @@ type Provider struct {
 	m   *Manifest
 }
 
-func newProvider(svc *integrations.Services, m *Manifest) (*Provider, error) {
+// newProvider builds the provider; decorate adds to the snapshot what depends
+// on who asks.
+func newProvider(svc *integrations.Services, m *Manifest, decorate func(*integrations.Snapshot, integrations.Scope)) (*Provider, error) {
 	p := &Provider{svc: svc, m: m}
 	multiple := true
 	spec := integrations.Spec{
@@ -49,9 +51,10 @@ func newProvider(svc *integrations.Services, m *Manifest) (*Provider, error) {
 		},
 		Execute:   p.execute,
 		Summarize: p.summarize,
-		Decorate: func(snap *integrations.Snapshot, _ integrations.Scope) {
+		Decorate: func(snap *integrations.Snapshot, scope integrations.Scope) {
 			snap.Extra["custom"] = true
 			snap.Extra["triggers"] = m.triggerViews()
+			decorate(snap, scope)
 		},
 	}
 	if m.Test != nil || m.Auth != nil && m.Auth.Login != nil {
@@ -210,7 +213,10 @@ func (p *Provider) poll(ctx context.Context, c *client, id string, params map[st
 	if len(list) > maxTriggerItems {
 		list = list[:maxTriggerItems]
 	}
-	out := pollResult{Items: []item{}, Single: !isList && found != nil}
+	if t.Single && len(list) > 1 {
+		list = list[:1]
+	}
+	out := pollResult{Items: []item{}, Single: !isList || t.Single}
 	for _, data := range list {
 		it := item{ID: scalar(at(data, t.ItemID)), Data: data}
 		if t.ItemID == "" || it.ID == "" {

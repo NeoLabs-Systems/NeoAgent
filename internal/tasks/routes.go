@@ -22,6 +22,7 @@ func (r *Runtime) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("PUT /api/tasks/{id}", r.requireAuth(r.handleUpdate))
 	mux.HandleFunc("DELETE /api/tasks/{id}", r.requireAuth(r.handleDelete))
 	mux.HandleFunc("POST /api/tasks/{id}/run", r.requireAuth(r.handleRunNow))
+	mux.HandleFunc("POST /api/tasks/trigger-values", r.requireAuth(r.handleSample))
 }
 
 func (r *Runtime) authUserID(req *http.Request) (int64, bool) {

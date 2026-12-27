@@ -8235,5 +8235,15 @@
   "customIntegrationRemoveBody": "Die Konten werden für alle Ihre Agenten getrennt, und Aufgaben, die sie nutzen, funktionieren nicht mehr.",
   "noIntegrationsAreAvailableYet": "Noch keine Integrationen verfügbar.",
   "integrationDidNotReturnA": "Die Integration hat keine Verbindungs-URL zurückgegeben.",
-  "customIntegrationSecrets": "Die Zip bringt Geheimnisse mit: {names}. Sie werden verschlüsselt gespeichert und nie wieder angezeigt."
+  "customIntegrationSecrets": "Die Zip bringt Geheimnisse mit: {names}. Sie werden verschlüsselt gespeichert und nie wieder angezeigt.",
+  "triggerValue": "Beobachteter Wert (optional)",
+  "triggerValueHelper": "Die Bedingungen darunter prüfen diesen Wert der Antwort. Die Aufgabe startet, sobald er sie erfüllt.",
+  "triggerValueChoose": "Aus aktuellen Werten wählen",
+  "customIntegrationShare": "Für alle freigeben",
+  "customIntegrationShareHint": "Alle auf diesem Server können ihr eigenes Konto verbinden. Niemand sieht Ihr Konto oder die Geheimnisse.",
+  "customIntegrationShared": "Von einem Admin dieses Servers freigegeben",
+  "customIntegrationUnshareTitle": "{name} nicht mehr freigeben?",
+  "customIntegrationUnshareBody": "Die Konten anderer Personen werden getrennt, und ihre Aufgaben, die sie nutzen, funktionieren nicht mehr.",
+  "customIntegrationRemoveSharedBody": "Sie wird für alle auf diesem Server entfernt. Alle Konten werden getrennt, und Aufgaben, die sie nutzen, funktionieren nicht mehr.",
+  "customIntegrationUpdatesShared": "Dieses Update gilt für alle auf diesem Server."
 }

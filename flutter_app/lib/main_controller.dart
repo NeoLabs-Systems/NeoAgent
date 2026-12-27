@@ -7024,6 +7024,19 @@ class NeoAgentController extends ChangeNotifier {
     await refreshSkills();
   }
 
+  /// Offers an integration to everybody on the server, or takes it back.
+  Future<void> shareCustomIntegration(
+    String providerId, {
+    required bool shared,
+  }) async {
+    await _backendClient.shareCustomIntegration(
+      backendUrl,
+      providerId.replaceFirst('custom_', ''),
+      shared: shared,
+    );
+    await refreshSkills();
+  }
+
   Future<NeoDownload> downloadCustomIntegrationStarter() =>
       _backendClient.downloadCustomIntegrationStarter(backendUrl);
 
@@ -8363,6 +8376,20 @@ class NeoAgentController extends ChangeNotifier {
     );
     await refreshTasks();
   }
+
+  /// The values a trigger finds right now, for a condition to watch one.
+  Future<List<TaskTriggerValue>> fetchTaskTriggerValues({
+    required String triggerType,
+    required Map<String, dynamic> triggerConfig,
+    String? agentId,
+  }) async => TaskTriggerValue.list(
+    (await _backendClient.fetchTaskTriggerValues(
+      backendUrl,
+      triggerType: triggerType,
+      triggerConfig: triggerConfig,
+      agentId: agentId ?? _scopedAgentId,
+    ))['values'],
+  );
 
   TaskRecommendationStatus taskRecommendationStatus(
     TaskRecommendation recommendation,

@@ -243,7 +243,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	batch1 := addIntegrationsBatch1(&providers, intSvc, d.DB, localBox, d.Cfg.Paths.DataDir)
 	batch2 := addIntegrationsBatch2(&providers, intSvc, d.DB, localBox, emitter, agentDataDir)
 	sortProvidersLikeNode(providers)
-	customIntegrations := custom.NewService(intSvc, d.Log)
+	customIntegrations := custom.NewService(intSvc, d.Log, d.Users.IsAdmin)
 	var ingestion *memory.IngestionService
 	intMgr, err := integrations.NewManager(intSvc, providers, integrations.Hooks{
 		OnConnected: func(conn integrations.Connection, memorySweep bool) {

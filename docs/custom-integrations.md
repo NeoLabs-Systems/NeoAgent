@@ -182,12 +182,25 @@ Every value can hold placeholders:
 | `items` | Where the list is in the answer; the whole answer if left out |
 | `itemId` | Where an item's id is; without it an item is known by its content |
 | `timestamp` | Where an item's time is, passed on to the run |
+| `single` | `true` when the answer is about one thing but comes as a list with one entry |
 | `intervalMinutes` | Suggested time between checks, 5 to 1440 (60) |
 
 - **What is new.** NeoAgent remembers the items it has seen, so their order does not matter. All new items of one check go to a single run, the first 25 with their data.
 - **The first check takes stock.** Items that already exist do not start a run.
-- **A single value.** When `items` leads to one object or value instead of a list, the task runs whenever it changes.
+- **A single value.** When `items` leads to one object or value instead of a list, or `single` is set, the task runs whenever it changes.
 - **Leave out what always changes.** Without `itemId`, a counter or a time inside an item makes it look new every time.
+
+### Conditions {#conditions}
+
+Conditions are not part of the zip. Whoever creates a task sets them in the task editor, for any trigger of any custom integration: "run when the count is below 20".
+
+- **Value to watch.** Where the value is in what the trigger finds, such as `stats.0.count`. The search button lists the current values to pick from.
+- **Above, below, equals, contains.** Tests of that value; without a value to watch, of everything the trigger finds.
+
+What a condition does depends on the trigger:
+
+- **A single value.** The task runs once when the value starts to meet the condition, and again only after it stopped meeting it. If it already does when you create the task, that does not count. A value to watch without a condition runs the task on every change of that value alone.
+- **A list.** Only items that meet the condition count, each one once. An item that meets it later is new then.
 
 ## 🔒 What an integration can reach
 
@@ -203,6 +216,15 @@ Limits: a zip of 1 MB with up to 32 files, 20 integrations per account, 1 MB per
 ## 🛠️ For admins
 
 **Admin › Integrations › Custom integrations** switches the feature for the whole server at once. It is on by default and saved as `NEOAGENT_CUSTOM_INTEGRATIONS_ENABLED`. While it is off, nobody can upload an integration, and the installed ones offer no tools and start no tasks. They come back when you switch it on again.
+
+### Share with everyone {#share}
+
+Everyone can upload integrations for themselves. As an admin you can also share one: open it in **Tools** and turn on **Share with everyone**. It then appears in everyone's tools like any other integration.
+
+- **Own accounts.** Each person connects their own. Nobody sees your account, the manifest or the values in `secrets.json`; requests made with their accounts do use those secrets.
+- **Admins are in charge.** Any admin can update, remove or stop sharing it, whoever uploaded it. Uploading a new version updates it for everyone; if it contacts new addresses, everyone has to sign in again.
+- **Stop sharing.** The accounts of other people are disconnected. The integration stays with the account that uploaded it.
+- **Same name.** An integration a person uploaded themselves takes the place of a shared one with the same `name`, for them only.
 
 ## 🩺 Troubleshooting
 

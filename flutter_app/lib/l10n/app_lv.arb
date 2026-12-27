@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Tās konti tiek atvienoti visiem jūsu aģentiem, un uzdevumi, kas to izmanto, pārstāj darboties.",
   "noIntegrationsAreAvailableYet": "Neviena integrācija vēl nav pieejama.",
   "integrationDidNotReturnA": "Integrācija neatgrieza savienojuma URL.",
-  "customIntegrationSecrets": "Zip satur slepenus datus: {names}. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti."
+  "customIntegrationSecrets": "Zip satur slepenus datus: {names}. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti.",
+  "triggerValue": "Novērojamā vērtība (nav obligāti)",
+  "triggerValueHelper": "Tālāk norādītie nosacījumi pārbauda šo atbildes vērtību. Uzdevums sākas, kad tā sāk tiem atbilst.",
+  "triggerValueChoose": "Izvēlēties no pašreizējām vērtībām",
+  "customIntegrationShare": "Kopīgot ar visiem",
+  "customIntegrationShareHint": "Ikviens šajā serverī var savienot savu kontu. Neviens neredz jūsu kontu vai slepenos datus.",
+  "customIntegrationShared": "Kopīgo šī servera administrators",
+  "customIntegrationUnshareTitle": "Vai pārtraukt {name} kopīgošanu?",
+  "customIntegrationUnshareBody": "Citu cilvēku konti tiek atvienoti, un viņu uzdevumi, kas to izmanto, pārstāj darboties.",
+  "customIntegrationRemoveSharedBody": "Tā tiek noņemta visiem šajā serverī. Visi konti tiek atvienoti, un uzdevumi, kas to izmanto, pārstāj darboties.",
+  "customIntegrationUpdatesShared": "Šis atjauninājums attiecas uz visiem šajā serverī."
 }

@@ -110,6 +110,7 @@ type world struct {
 	shop    *shop
 	service *custom.Service
 	now     time.Time
+	admins  map[int64]bool
 }
 
 func start(t *testing.T) *world {
@@ -117,7 +118,7 @@ func start(t *testing.T) *world {
 	w.Stack = integrationstest.New(t, func(svc *integrations.Services) []integrations.Provider {
 		svc.HTTP = &http.Client{Transport: w.shop}
 		svc.Now = func() time.Time { return w.now }
-		w.service = custom.NewService(svc, nil)
+		w.service = custom.NewService(svc, nil, func(_ context.Context, userID int64) bool { return w.admins[userID] })
 		return nil
 	}, integrations.Hooks{UserProviders: func(ctx context.Context, userID int64) ([]integrations.Provider, error) {
 		return w.service.Providers(ctx, userID)
@@ -316,6 +317,9 @@ func TestTriggerItems(t *testing.T) {
 	tool := custom.PollTool("custom_shop")
 	expect(t, "items", w.run(t, 1, tool, map[string]any{"trigger": "new_order"}),
 		`{"items":[{"id":"7","timestamp":"2026-01-01","data":{"at":"2026-01-01","id":7}}],"single":false}`)
+	w.install(t, strings.Replace(manifest, `"items": "data"`, `"single": true, "items": "data"`, 1))
+	expect(t, "a list with one entry", w.run(t, 1, tool, map[string]any{"trigger": "new_order"}),
+		`{"items":[{"id":"7","timestamp":"2026-01-01","data":{"at":"2026-01-01","id":7}}],"single":true}`)
 	if out := w.run(t, 1, tool, map[string]any{"trigger": "nope"}); !strings.Contains(out, "Use one of: new_order") {
 		t.Errorf("unknown trigger: %s", out)
 	}
@@ -385,6 +389,138 @@ func TestUpdateAndRemove(t *testing.T) {
 		t.Errorf("remove: %d %s", r.Status, r.Raw)
 	}
 	expect(t, "removed", status(), "gone")
+}
+
+func (w *world) share(t *testing.T, user int, shared bool) int {
+	t.Helper()
+	return w.Call(t, "PUT", "/api/custom-integrations/shop/shared", user, fmt.Sprintf(`{"shared":%t}`, shared), nil).Status
+}
+
+// status is the state of an account's connection to the shop.
+func (w *world) status(t *testing.T, user int64) (s string) {
+	t.Helper()
+	if err := w.DB.W.QueryRow(`SELECT COALESCE(MAX(status), 'none') FROM integration_connections WHERE provider_key = 'custom_shop' AND user_id = ?`, user).Scan(&s); err != nil {
+		t.Fatal(err)
+	}
+	return s
+}
+
+// Account 1 is an admin, account 2 is not.
+func shared(t *testing.T) *world {
+	w := ready(t)
+	w.admins = map[int64]bool{1: true}
+	if got := w.share(t, 1, true); got != 200 {
+		t.Fatalf("share: %d", got)
+	}
+	return w
+}
+
+func TestSharedWithEverybody(t *testing.T) {
+	w := ready(t)
+	if got := w.share(t, 1, true); got != 403 {
+		t.Errorf("shared by someone who is no admin: %d", got)
+	}
+	w = shared(t)
+	list := w.Call(t, "GET", "/api/integrations", 2, "", nil).Raw
+	if !strings.Contains(list, `"manageable":false`) || !strings.Contains(list, `"shared":true`) || strings.Contains(list, "app-secret") || strings.Contains(list, `"ann"`) {
+		t.Errorf("another account sees %s", list)
+	}
+	if out := w.run(t, 2, "custom_shop_orders", nil); strings.Contains(out, `"id"`) {
+		t.Errorf("used the admin's account: %s", out)
+	}
+	if r := w.Call(t, "PUT", "/api/integrations/custom_shop/config", 2, `{"config":{"user":"bob","password":"hunter22"}}`, nil); r.Status != 200 {
+		t.Fatalf("connect: %d %s", r.Status, r.Raw)
+	}
+	expect(t, "own account", w.run(t, 2, "custom_shop_orders", nil), `[{"at":"2026-01-01","id":7}]`)
+	if err := w.service.CheckTrigger(context.Background(), 2, "custom_shop", "new_order", nil); err != nil {
+		t.Error(err)
+	}
+
+	for what, got := range map[string]int{
+		"remove": w.Call(t, "DELETE", "/api/custom-integrations/shop", 2, "", nil).Status, "unshare": w.share(t, 2, false),
+	} {
+		if got != 403 {
+			t.Errorf("%s by another account: %d", what, got)
+		}
+	}
+	// An update by an admin that adds a host reaches everybody's accounts.
+	if out := w.install(t, strings.Replace(manifest, `"allowedHosts": [`, `"allowedHosts": ["new.example", `, 1)); out["shared"] != true {
+		t.Errorf("the review does not say it is shared: %v", out)
+	}
+	expect(t, "admin after a new host", w.status(t, 1), "expired")
+	expect(t, "other after a new host", w.status(t, 2), "expired")
+
+	if got := w.share(t, 1, false); got != 200 {
+		t.Fatalf("unshare: %d", got)
+	}
+	expect(t, "other after unsharing", w.status(t, 2), "none")
+	expect(t, "admin after unsharing", w.status(t, 1), "expired")
+	expect(t, "tool after unsharing", w.run(t, 2, "custom_shop_orders", nil), `{"error":"no_provider_support"}`)
+}
+
+// Someone's own integration takes the place of a shared one of its name, and
+// neither ever receives credentials given to the other's hosts.
+func TestOwnIntegrationBesideASharedOne(t *testing.T) {
+	w := shared(t)
+	w.Connect(t, 2, "custom_shop", "api", "bob", `{"fields":{}}`)
+	own := strings.Replace(strings.Replace(manifest, `"label": "Shop"`, `"label": "Mine"`, 1), `"allowedHosts": [`, `"allowedHosts": ["mine.example", `, 1)
+	if status, out := w.upload(t, "/api/custom-integrations", own, 2); status != 200 || out["shared"] != false || out["reconnect"] != true {
+		t.Fatalf("install: %d %v", status, out)
+	}
+	expect(t, "moved to other hosts", w.status(t, 2), "expired")
+	expect(t, "the admin's account", w.status(t, 1), "connected")
+	list := func(user int) string { return w.Call(t, "GET", "/api/integrations", user, "", nil).Raw }
+	if got := list(2); !strings.Contains(got, `"Mine"`) || strings.Count(got, `"id":"custom_shop"`) != 1 {
+		t.Error("the own integration is not offered instead")
+	}
+	if strings.Contains(list(1), `"Mine"`) {
+		t.Error("the upload changed the shared one")
+	}
+	// The shared one's end does not touch it; its own end brings none back.
+	if r := w.Call(t, "DELETE", "/api/custom-integrations/shop", 2, "", nil); r.Status != 200 {
+		t.Fatalf("remove: %d", r.Status)
+	}
+	expect(t, "own removed", w.status(t, 2), "none")
+	if !strings.Contains(list(2), `"Shop"`) {
+		t.Error("the shared one is not back")
+	}
+}
+
+// Shared integrations are in the hands of the admins, whoever uploaded them.
+func TestAdminsManageSharedOnes(t *testing.T) {
+	w := shared(t)
+	w.admins = map[int64]bool{2: true}
+	if status, _ := w.upload(t, "/api/custom-integrations", manifest, 1); status != 403 {
+		t.Errorf("updated by an account that is no admin any more: %d", status)
+	}
+	if status, _ := w.upload(t, "/api/custom-integrations", strings.Replace(manifest, "Orders.", "By two.", 1), 2); status != 200 {
+		t.Fatalf("update: %d", status)
+	}
+	if !strings.Contains(w.Call(t, "GET", "/api/integrations", 1, "", nil).Raw, "By two.") {
+		t.Error("another admin's upload did not update the shared one")
+	}
+	expect(t, "same hosts", w.status(t, 1), "connected")
+	if r := w.Call(t, "DELETE", "/api/custom-integrations/shop", 2, "", nil); r.Status != 200 {
+		t.Errorf("remove: %d", r.Status)
+	}
+	expect(t, "removed for everybody", w.status(t, 1), "none")
+}
+
+// One of a name can be shared, and accounts left from an earlier one of that
+// name are gone.
+func TestSharingStartsClean(t *testing.T) {
+	w := shared(t)
+	w.admins[2] = true
+	w.Exec(t, `UPDATE custom_integrations SET shared = 0`)
+	w.Connect(t, 2, "custom_shop", "api", "left over", `{"fields":{}}`)
+	if got := w.share(t, 1, true); got != 200 {
+		t.Fatalf("share: %d", got)
+	}
+	expect(t, "left over", w.status(t, 2), "none")
+	w.Exec(t, `INSERT INTO custom_integrations (user_id, name, manifest, secrets) SELECT 2, name, manifest, secrets FROM custom_integrations`)
+	if got := w.share(t, 2, true); got != 400 {
+		t.Errorf("shared twice: %d", got)
+	}
 }
 
 // The client people get refuses private addresses, however a name resolves.

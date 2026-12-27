@@ -14922,4 +14922,42 @@ class AppL10nNl extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'De zip bevat geheimen: $names. Ze worden versleuteld opgeslagen en nooit meer getoond.';
   }
+
+  @override
+  String get triggerValue => 'Te volgen waarde (optioneel)';
+
+  @override
+  String get triggerValueHelper =>
+      'De voorwaarden hieronder toetsen deze waarde uit het antwoord. De taak start zodra de waarde eraan gaat voldoen.';
+
+  @override
+  String get triggerValueChoose => 'Kiezen uit huidige waarden';
+
+  @override
+  String get customIntegrationShare => 'Delen met iedereen';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Iedereen op deze server kan een eigen account verbinden. Niemand ziet je account of de geheimen.';
+
+  @override
+  String get customIntegrationShared =>
+      'Gedeeld door een beheerder van deze server';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return '$name niet meer delen?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'De accounts van anderen worden losgekoppeld en hun taken die de integratie gebruiken, werken niet meer.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'De integratie wordt voor iedereen op deze server verwijderd. Alle accounts worden losgekoppeld en taken die haar gebruiken, werken niet meer.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Deze update geldt voor iedereen op deze server.';
 }

@@ -14965,4 +14965,42 @@ class AppL10nGa extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Tá rúin sa zip: $names. Stóráiltear criptithe iad agus ní thaispeántar arís iad.';
   }
+
+  @override
+  String get triggerValue => 'Luach le faire (roghnach)';
+
+  @override
+  String get triggerValueHelper =>
+      'Tástálann na coinníollacha thíos an luach seo sa fhreagra. Tosaíonn an tasc nuair a thosaíonn sé á gcomhlíonadh.';
+
+  @override
+  String get triggerValueChoose => 'Roghnaigh ó na luachanna reatha';
+
+  @override
+  String get customIntegrationShare => 'Comhroinn le cách';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Is féidir le cách ar an bhfreastalaí seo a gcuntas féin a nascadh. Ní fheiceann aon duine do chuntas ná na rúin.';
+
+  @override
+  String get customIntegrationShared =>
+      'Comhroinnte ag riarthóir an fhreastalaí seo';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Stop de $name a chomhroinnt?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Dícheanglaítear cuntais daoine eile, agus stopann a gcuid tascanna a úsáideann é ag obair.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Baintear é do chách ar an bhfreastalaí seo. Dícheanglaítear gach cuntas, agus stopann tascanna a úsáideann é ag obair.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Baineann an nuashonrú seo le cách ar an bhfreastalaí seo.';
 }

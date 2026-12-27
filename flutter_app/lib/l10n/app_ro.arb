@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "Conturile ei sunt deconectate pentru toți agenții, iar sarcinile care o folosesc nu mai funcționează.",
   "noIntegrationsAreAvailableYet": "Nu sunt încă disponibile integrări.",
   "integrationDidNotReturnA": "Integrarea nu a returnat o adresă URL de conectare.",
-  "customIntegrationSecrets": "Fișierul zip conține secrete: {names}. Sunt stocate criptat și nu mai sunt afișate niciodată."
+  "customIntegrationSecrets": "Fișierul zip conține secrete: {names}. Sunt stocate criptat și nu mai sunt afișate niciodată.",
+  "triggerValue": "Valoare urmărită (opțional)",
+  "triggerValueHelper": "Condițiile de mai jos testează această valoare din răspuns. Sarcina pornește când valoarea începe să le îndeplinească.",
+  "triggerValueChoose": "Alege dintre valorile actuale",
+  "customIntegrationShare": "Partajează cu toți",
+  "customIntegrationShareHint": "Oricine de pe acest server își poate conecta propriul cont. Nimeni nu vede contul dvs. sau secretele.",
+  "customIntegrationShared": "Partajată de un administrator al acestui server",
+  "customIntegrationUnshareTitle": "Oprești partajarea {name}?",
+  "customIntegrationUnshareBody": "Conturile altor persoane sunt deconectate, iar sarcinile lor care o folosesc nu mai funcționează.",
+  "customIntegrationRemoveSharedBody": "Este eliminată pentru toți de pe acest server. Toate conturile sunt deconectate, iar sarcinile care o folosesc nu mai funcționează.",
+  "customIntegrationUpdatesShared": "Această actualizare se aplică tuturor de pe acest server."
 }

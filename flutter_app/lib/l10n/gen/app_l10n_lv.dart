@@ -14894,4 +14894,41 @@ class AppL10nLv extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip satur slepenus datus: $names. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti.';
   }
+
+  @override
+  String get triggerValue => 'Novērojamā vērtība (nav obligāti)';
+
+  @override
+  String get triggerValueHelper =>
+      'Tālāk norādītie nosacījumi pārbauda šo atbildes vērtību. Uzdevums sākas, kad tā sāk tiem atbilst.';
+
+  @override
+  String get triggerValueChoose => 'Izvēlēties no pašreizējām vērtībām';
+
+  @override
+  String get customIntegrationShare => 'Kopīgot ar visiem';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Ikviens šajā serverī var savienot savu kontu. Neviens neredz jūsu kontu vai slepenos datus.';
+
+  @override
+  String get customIntegrationShared => 'Kopīgo šī servera administrators';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Vai pārtraukt $name kopīgošanu?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Citu cilvēku konti tiek atvienoti, un viņu uzdevumi, kas to izmanto, pārstāj darboties.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Tā tiek noņemta visiem šajā serverī. Visi konti tiek atvienoti, un uzdevumi, kas to izmanto, pārstāj darboties.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Šis atjauninājums attiecas uz visiem šajā serverī.';
 }

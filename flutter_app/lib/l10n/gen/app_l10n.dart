@@ -24639,6 +24639,66 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The zip brings secrets: {names}. They are stored encrypted and never shown again.'**
   String customIntegrationSecrets(String names);
+
+  /// No description provided for @triggerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value to watch (optional)'**
+  String get triggerValue;
+
+  /// No description provided for @triggerValueHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The conditions below test this value of the answer. The task starts when it begins to meet them.'**
+  String get triggerValueHelper;
+
+  /// No description provided for @triggerValueChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from current values'**
+  String get triggerValueChoose;
+
+  /// No description provided for @customIntegrationShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with everyone'**
+  String get customIntegrationShare;
+
+  /// No description provided for @customIntegrationShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone on this server can connect their own account. Nobody sees your account or the secrets.'**
+  String get customIntegrationShareHint;
+
+  /// No description provided for @customIntegrationShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared by an admin of this server'**
+  String get customIntegrationShared;
+
+  /// No description provided for @customIntegrationUnshareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing {name}?'**
+  String customIntegrationUnshareTitle(String name);
+
+  /// No description provided for @customIntegrationUnshareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The accounts other people connected are disconnected, and their tasks that use it stop working.'**
+  String get customIntegrationUnshareBody;
+
+  /// No description provided for @customIntegrationRemoveSharedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is removed for everyone on this server. All accounts are disconnected, and tasks that use it stop working.'**
+  String get customIntegrationRemoveSharedBody;
+
+  /// No description provided for @customIntegrationUpdatesShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This update applies to everyone on this server.'**
+  String get customIntegrationUpdatesShared;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

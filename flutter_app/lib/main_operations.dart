@@ -3083,6 +3083,40 @@ class _TasksPanelState extends State<TasksPanel> {
       integrations: agentIntegrations.value,
       saved: triggerDraft.saved,
     );
+    // Writes the settings of a trigger with fields into [config]; the answer
+    // is what is missing, or null.
+    String? writeTriggerFields(
+      _TaskTriggerOption option,
+      Map<String, dynamic> config,
+    ) {
+      config.addAll(option.fixedConfig);
+      if (option.providerKey != null) {
+        final connectionId =
+            selectedConnectionId.value ??
+            int.tryParse(connectionIdController.text.trim());
+        if (connectionId == null || connectionId <= 0) {
+          return appStrings.pleaseSelectAnAccountOrEnter;
+        }
+        config['connectionId'] = connectionId;
+      }
+      final invalidField = triggerDraft.writeTo(option.fields, config);
+      return invalidField == null
+          ? null
+          : appStrings.fieldMissingOrInvalidArg1(invalidField);
+    }
+
+    Future<List<TaskTriggerValue>> loadTriggerValues() async {
+      final option = selectedTrigger();
+      final config = <String, dynamic>{};
+      final problem = writeTriggerFields(option, config);
+      if (problem != null) throw StateError(problem);
+      return controller.fetchTaskTriggerValues(
+        triggerType: option.type,
+        triggerConfig: config,
+        agentId: selectedAgentId,
+      );
+    }
+
     final triggerChanges = Listenable.merge(<Listenable>[
       triggerKey,
       agentIntegrations,
@@ -3507,6 +3541,7 @@ class _TasksPanelState extends State<TasksPanel> {
                                   otherTasks: controller.taskItems
                                       .where((other) => other.id != task?.id)
                                       .toList(),
+                                  loadValues: loadTriggerValues,
                                   setLocalState: setLocalState,
                                 ),
                               ],
@@ -3786,26 +3821,12 @@ class _TasksPanelState extends State<TasksPanel> {
                           triggerConfig['runAt'] = runAt;
                         }
                       } else {
-                        triggerConfig.addAll(option.fixedConfig);
-                        if (option.providerKey != null) {
-                          final parsedConnectionId =
-                              selectedConnectionId.value ??
-                              int.tryParse(connectionIdController.text.trim());
-                          if (parsedConnectionId == null ||
-                              parsedConnectionId <= 0) {
-                            showError(appStrings.pleaseSelectAnAccountOrEnter);
-                            return;
-                          }
-                          triggerConfig['connectionId'] = parsedConnectionId;
-                        }
-                        final invalidField = triggerDraft.writeTo(
-                          option.fields,
+                        final problem = writeTriggerFields(
+                          option,
                           triggerConfig,
                         );
-                        if (invalidField != null) {
-                          showError(
-                            appStrings.fieldMissingOrInvalidArg1(invalidField),
-                          );
+                        if (problem != null) {
+                          showError(problem);
                           return;
                         }
                       }

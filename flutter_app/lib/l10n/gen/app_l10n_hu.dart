@@ -14938,4 +14938,42 @@ class AppL10nHu extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'A zip titkos adatokat tartalmaz: $names. Titkosítva tároljuk őket, és soha többé nem jelennek meg.';
   }
+
+  @override
+  String get triggerValue => 'Figyelt érték (nem kötelező)';
+
+  @override
+  String get triggerValueHelper =>
+      'Az alábbi feltételek a válasz ezen értékét vizsgálják. A feladat akkor indul, amikor az érték teljesíteni kezdi őket.';
+
+  @override
+  String get triggerValueChoose => 'Választás a jelenlegi értékek közül';
+
+  @override
+  String get customIntegrationShare => 'Megosztás mindenkivel';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Ezen a kiszolgálón mindenki csatlakoztathatja a saját fiókját. Senki sem látja az Ön fiókját vagy a titkos adatokat.';
+
+  @override
+  String get customIntegrationShared =>
+      'A kiszolgáló egyik adminisztrátora osztotta meg';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return 'Megszünteti a(z) $name megosztását?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Mások fiókjai lecsatlakoznak, és az ezt használó feladataik nem működnek tovább.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'A kiszolgálón mindenkinél törlődik. Minden fiók lecsatlakozik, és az ezt használó feladatok nem működnek tovább.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Ez a frissítés a kiszolgálón mindenkire érvényes.';
 }

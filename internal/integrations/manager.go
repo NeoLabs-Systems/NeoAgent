@@ -28,8 +28,8 @@ type Hooks struct {
 	// DecorateSnapshot adds what other domains know about a provider (memory
 	// ingestion coverage) to a snapshot.
 	DecorateSnapshot func(ctx context.Context, snap *Snapshot, userID int64, agentID string)
-	// UserProviders are the integrations an account added itself; nobody else
-	// sees them.
+	// UserProviders are the integrations offered to one account only: those it
+	// added itself or was given.
 	UserProviders func(ctx context.Context, userID int64) ([]Provider, error)
 }
 

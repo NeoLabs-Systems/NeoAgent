@@ -75,7 +75,7 @@ The Go task runtime registers the supported triggers. The adapter contract lives
 | **Weather and news** | `weather_event` | The forecast shows rain or snow starting, strong wind, or a temperature threshold | Weather (Open-Meteo, no key) |
 | | `world_news` | New headlines match your keywords or category; the run decides if they matter | World News (GNews API key) |
 | **Web** | `web_watch` | A public page's text changes or starts containing a text, a JSON value changes, crosses a limit or equals a value, or an RSS/Atom feed has new items (one run for all of them) | Nothing; private addresses are refused |
-| **Custom** | `custom_integration` | A trigger of an integration you uploaded finds new items, or its value changes | [Custom integration](custom-integrations.md) |
+| **Custom** | `custom_integration` | A trigger of a custom integration finds new items, or its value changes or starts to meet a [condition](custom-integrations.md#conditions) | [Custom integration](custom-integrations.md) |
 | **Devices and places** | `android_notification_received` | A notification arrives on your phone, optionally from one app package | Android app, **Notification triggers** on |
 | | `geofence_event` | Your phone enters or leaves a place (radius 50 m to 50 km, default 200 m) | Android app, **Location triggers** on |
 | | `health_metric_recorded` | A phone health sync contains a matching metric, optionally above or below a value | Android app with Health Connect |

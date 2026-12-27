@@ -25,8 +25,11 @@ type Review struct {
 	Replaces string `json:"replaces,omitempty"`
 	// Reconnect says connected accounts have to sign in again afterwards.
 	Reconnect bool `json:"reconnect"`
+	// Shared says the update reaches everybody on the server.
+	Shared bool `json:"shared"`
 
 	manifest *Manifest
+	previous *row
 }
 
 // ToolView is a tool in the review.

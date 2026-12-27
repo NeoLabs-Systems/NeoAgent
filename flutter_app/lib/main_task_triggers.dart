@@ -4,7 +4,18 @@ part of 'main.dart';
 // fields, and the editor builds the form and the saved config from them, so a
 // new trigger is one entry here and one adapter on the server.
 
-enum _TaskTriggerFieldKind { text, number, toggle, list, choice, task }
+enum _TaskTriggerFieldKind {
+  text,
+  number,
+  toggle,
+  list,
+  choice,
+  task,
+
+  /// The path of a value in what the trigger finds, picked from what it finds
+  /// right now or typed.
+  value,
+}
 
 class _TaskTriggerChoice {
   const _TaskTriggerChoice(this.value, this.label);
@@ -988,6 +999,7 @@ class _TaskTriggerDraft {
           if (number == null) return field.label;
           _write(config, field.key, number);
         case _TaskTriggerFieldKind.text:
+        case _TaskTriggerFieldKind.value:
           final text = textFor(field).text.trim();
           if (text.isEmpty) {
             if (field.required) return field.label;
@@ -1004,6 +1016,7 @@ Widget _buildTaskTriggerFields({
   required _TaskTriggerOption option,
   required _TaskTriggerDraft draft,
   required List<TaskItem> otherTasks,
+  Future<List<TaskTriggerValue>> Function()? loadValues,
   required StateSetter setLocalState,
 }) {
   return Column(
@@ -1015,6 +1028,7 @@ Widget _buildTaskTriggerFields({
             field: field,
             draft: draft,
             otherTasks: otherTasks,
+            loadValues: loadValues,
             setLocalState: setLocalState,
           ),
         ),
@@ -1026,6 +1040,7 @@ Widget _buildTaskTriggerField({
   required _TaskTriggerField field,
   required _TaskTriggerDraft draft,
   required List<TaskItem> otherTasks,
+  Future<List<TaskTriggerValue>> Function()? loadValues,
   required StateSetter setLocalState,
 }) {
   final decoration = InputDecoration(
@@ -1088,12 +1103,130 @@ Widget _buildTaskTriggerField({
         ),
         decoration: decoration,
       );
+    case _TaskTriggerFieldKind.value:
+      return _TaskTriggerValueField(
+        controller: draft.textFor(field),
+        decoration: decoration,
+        load: loadValues,
+      );
     case _TaskTriggerFieldKind.list:
     case _TaskTriggerFieldKind.text:
       return TextField(
         controller: draft.textFor(field),
         decoration: decoration,
       );
+  }
+}
+
+/// A path that can be typed, or picked from the values [load] finds now, as
+/// few people know how an API nests its answers.
+class _TaskTriggerValueField extends StatefulWidget {
+  const _TaskTriggerValueField({
+    required this.controller,
+    required this.decoration,
+    required this.load,
+  });
+
+  final TextEditingController controller;
+  final InputDecoration decoration;
+
+  /// Null leaves only typing.
+  final Future<List<TaskTriggerValue>> Function()? load;
+
+  @override
+  State<_TaskTriggerValueField> createState() => _TaskTriggerValueFieldState();
+}
+
+class _TaskTriggerValueFieldState extends State<_TaskTriggerValueField> {
+  final FocusNode _focus = FocusNode();
+  bool _loading = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  Future<void> _choose(
+    Future<List<TaskTriggerValue>> Function() load,
+  ) async {
+    // Closing the list gives focus back, and the form scrolls to it.
+    _focus.requestFocus();
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    List<TaskTriggerValue> values = const <TaskTriggerValue>[];
+    String? error;
+    try {
+      values = await load();
+    } catch (caught) {
+      error = formatCaughtError(caught);
+    }
+    if (!mounted) return;
+    setState(() {
+      _loading = false;
+      _error = error;
+    });
+    if (error != null) return;
+    final picked = await showDialog<TaskTriggerValue>(
+      context: context,
+      builder: (context) => _IntegrationDialog(
+        title: appStrings.triggerValueChoose,
+        onClose: () => Navigator.of(context).pop(),
+        body: <Widget>[
+          _IntegrationGroupedList(
+            children: <Widget>[
+              for (final value in values)
+                Material(
+                  type: MaterialType.transparency,
+                  child: ListTile(
+                    title: Text(
+                      value.value,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    subtitle: value.path.isEmpty ? null : Text(value.path),
+                    selected: value.path == widget.controller.text.trim(),
+                    onTap: () => Navigator.of(context).pop(value),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+    if (picked != null && mounted) widget.controller.text = picked.path;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final load = widget.load;
+    return TextField(
+      controller: widget.controller,
+      focusNode: _focus,
+      autocorrect: false,
+      decoration: widget.decoration.copyWith(
+        errorText: _error,
+        errorMaxLines: 3,
+        suffixIcon: _loading
+            ? const Padding(
+                padding: EdgeInsets.all(14),
+                child: SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              )
+            : load == null
+            ? null
+            : IconButton(
+                tooltip: appStrings.triggerValueChoose,
+                icon: const Icon(Icons.manage_search_rounded),
+                onPressed: () => _choose(load),
+              ),
+      ),
+    );
   }
 }
 

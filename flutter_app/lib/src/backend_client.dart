@@ -2070,6 +2070,18 @@ class BackendClient {
     );
   }
 
+  Future<Map<String, dynamic>> shareCustomIntegration(
+    String baseUrl,
+    String name, {
+    required bool shared,
+  }) {
+    return putMap(
+      baseUrl,
+      '/api/custom-integrations/${Uri.encodeComponent(name)}/shared',
+      <String, dynamic>{'shared': shared},
+    );
+  }
+
   /// An example integration to edit and upload.
   Future<NeoDownload> downloadCustomIntegrationStarter(String baseUrl) async {
     final response = await _request(
@@ -2847,6 +2859,23 @@ class BackendClient {
     Map<String, dynamic> payload,
   ) async {
     return putMap(baseUrl, '/api/tasks/$id', payload);
+  }
+
+  /// What a trigger with these settings finds right now, value by value.
+  Future<Map<String, dynamic>> fetchTaskTriggerValues(
+    String baseUrl, {
+    required String triggerType,
+    required Map<String, dynamic> triggerConfig,
+    String? agentId,
+  }) {
+    return postMap(
+      baseUrl,
+      '/api/tasks/trigger-values',
+      _withAgentId(<String, dynamic>{
+        'triggerType': triggerType,
+        'triggerConfig': triggerConfig,
+      }, agentId),
+    );
   }
 
   Future<Map<String, dynamic>> runSavedTask(String baseUrl, int id) async {

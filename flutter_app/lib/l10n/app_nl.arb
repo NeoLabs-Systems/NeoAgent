@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "De accounts worden voor al je agents losgekoppeld en taken die de integratie gebruiken, werken niet meer.",
   "noIntegrationsAreAvailableYet": "Er zijn nog geen integraties beschikbaar.",
   "integrationDidNotReturnA": "De integratie heeft geen verbindings-URL geretourneerd.",
-  "customIntegrationSecrets": "De zip bevat geheimen: {names}. Ze worden versleuteld opgeslagen en nooit meer getoond."
+  "customIntegrationSecrets": "De zip bevat geheimen: {names}. Ze worden versleuteld opgeslagen en nooit meer getoond.",
+  "triggerValue": "Te volgen waarde (optioneel)",
+  "triggerValueHelper": "De voorwaarden hieronder toetsen deze waarde uit het antwoord. De taak start zodra de waarde eraan gaat voldoen.",
+  "triggerValueChoose": "Kiezen uit huidige waarden",
+  "customIntegrationShare": "Delen met iedereen",
+  "customIntegrationShareHint": "Iedereen op deze server kan een eigen account verbinden. Niemand ziet je account of de geheimen.",
+  "customIntegrationShared": "Gedeeld door een beheerder van deze server",
+  "customIntegrationUnshareTitle": "{name} niet meer delen?",
+  "customIntegrationUnshareBody": "De accounts van anderen worden losgekoppeld en hun taken die de integratie gebruiken, werken niet meer.",
+  "customIntegrationRemoveSharedBody": "De integratie wordt voor iedereen op deze server verwijderd. Alle accounts worden losgekoppeld en taken die haar gebruiken, werken niet meer.",
+  "customIntegrationUpdatesShared": "Deze update geldt voor iedereen op deze server."
 }

@@ -14994,4 +14994,42 @@ class AppL10nEs extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'El zip incluye secretos: $names. Se guardan cifrados y no se vuelven a mostrar.';
   }
+
+  @override
+  String get triggerValue => 'Valor que observar (opcional)';
+
+  @override
+  String get triggerValueHelper =>
+      'Las condiciones siguientes comprueban este valor de la respuesta. La tarea se inicia cuando empieza a cumplirlas.';
+
+  @override
+  String get triggerValueChoose => 'Elegir entre los valores actuales';
+
+  @override
+  String get customIntegrationShare => 'Compartir con todos';
+
+  @override
+  String get customIntegrationShareHint =>
+      'Todos en este servidor pueden conectar su propia cuenta. Nadie ve su cuenta ni los secretos.';
+
+  @override
+  String get customIntegrationShared =>
+      'Compartida por un administrador de este servidor';
+
+  @override
+  String customIntegrationUnshareTitle(String name) {
+    return '¿Dejar de compartir $name?';
+  }
+
+  @override
+  String get customIntegrationUnshareBody =>
+      'Las cuentas de otras personas se desconectan y sus tareas que la usan dejan de funcionar.';
+
+  @override
+  String get customIntegrationRemoveSharedBody =>
+      'Se elimina para todos en este servidor. Todas las cuentas se desconectan y las tareas que la usan dejan de funcionar.';
+
+  @override
+  String get customIntegrationUpdatesShared =>
+      'Esta actualización se aplica a todos en este servidor.';
 }

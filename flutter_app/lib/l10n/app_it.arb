@@ -8203,5 +8203,15 @@
   "customIntegrationRemoveBody": "I suoi account vengono scollegati per tutti i tuoi agenti e le attività che la usano smettono di funzionare.",
   "noIntegrationsAreAvailableYet": "Non sono ancora disponibili integrazioni.",
   "integrationDidNotReturnA": "L’integrazione non ha restituito un URL di connessione.",
-  "customIntegrationSecrets": "Lo zip contiene segreti: {names}. Vengono salvati cifrati e non vengono più mostrati."
+  "customIntegrationSecrets": "Lo zip contiene segreti: {names}. Vengono salvati cifrati e non vengono più mostrati.",
+  "triggerValue": "Valore da osservare (facoltativo)",
+  "triggerValueHelper": "Le condizioni seguenti verificano questo valore della risposta. L’attività parte quando inizia a soddisfarle.",
+  "triggerValueChoose": "Scegli tra i valori attuali",
+  "customIntegrationShare": "Condividi con tutti",
+  "customIntegrationShareHint": "Chiunque su questo server può collegare il proprio account. Nessuno vede il tuo account o i segreti.",
+  "customIntegrationShared": "Condivisa da un amministratore di questo server",
+  "customIntegrationUnshareTitle": "Interrompere la condivisione di {name}?",
+  "customIntegrationUnshareBody": "Gli account delle altre persone vengono scollegati e le loro attività che la usano smettono di funzionare.",
+  "customIntegrationRemoveSharedBody": "Viene rimossa per tutti su questo server. Tutti gli account vengono scollegati e le attività che la usano smettono di funzionare.",
+  "customIntegrationUpdatesShared": "Questo aggiornamento vale per tutti su questo server."
 }

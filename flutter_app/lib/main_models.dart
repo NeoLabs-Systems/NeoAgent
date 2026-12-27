@@ -794,6 +794,23 @@ class MessagingMessage {
   }
 }
 
+/// A value a trigger finds right now, with the path a condition names it by.
+class TaskTriggerValue {
+  const TaskTriggerValue({required this.path, required this.value});
+
+  static List<TaskTriggerValue> list(Object? rows) => <TaskTriggerValue>[
+    if (rows is List)
+      for (final row in rows.whereType<Map<dynamic, dynamic>>())
+        TaskTriggerValue(
+          path: row['path']?.toString() ?? '',
+          value: row['value']?.toString() ?? '',
+        ),
+  ];
+
+  final String path;
+  final String value;
+}
+
 class TaskDeliveryTarget {
   const TaskDeliveryTarget({
     required this.platform,
@@ -3604,6 +3621,8 @@ class OfficialIntegrationItem {
     this.memoryCoverage = const OfficialIntegrationMemoryCoverage(),
     this.signInCoversAllApps = false,
     this.custom = false,
+    this.shared = false,
+    this.manageable = false,
     this.triggers = const <CustomIntegrationTrigger>[],
   });
 
@@ -3633,6 +3652,8 @@ class OfficialIntegrationItem {
       ),
       signInCoversAllApps: json['signInCoversAllApps'] == true,
       custom: json['custom'] == true,
+      shared: json['shared'] == true,
+      manageable: json['manageable'] == true,
       triggers: CustomIntegrationTrigger.list(json['triggers']),
     );
   }
@@ -3654,8 +3675,12 @@ class OfficialIntegrationItem {
   /// apps need no connect buttons of their own.
   final bool signInCoversAllApps;
 
-  /// Added by this person from a zip, with the task triggers it brings.
+  /// Added from a zip, with the task triggers it brings: by this person, or
+  /// [shared] with everybody by an admin. [manageable] ones can be updated and
+  /// removed by this person.
   final bool custom;
+  final bool shared;
+  final bool manageable;
   final List<CustomIntegrationTrigger> triggers;
 
   bool get isConnected => connection.connected;
