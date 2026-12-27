@@ -542,7 +542,7 @@ func TestMisplacedTokenNamesTheMembers(t *testing.T) {
 	w := start(t)
 	w.install(t, strings.Replace(manifest, `"token": "data.token"`, `"token": "accessToken"`, 1))
 	r := w.connect(t, "hunter22")
-	if r.Status < 400 || !strings.Contains(r.Raw, "The answer has: data.refresh, data.token.") || strings.Contains(r.Raw, "token-1") {
+	if r.Status < 400 || !strings.Contains(r.Raw, "The answer has: data.token, data.refresh.") || strings.Contains(r.Raw, "token-1") {
 		t.Errorf("connect: %d %s", r.Status, r.Raw)
 	}
 }
@@ -565,7 +565,7 @@ func TestKeepsValuesOfTheSignInAnswer(t *testing.T) {
 	if calls := w.shop.calls(); len(calls) != 2 || !strings.Contains(calls[0], "/refresh") || !strings.HasSuffix(calls[1], "/orders?shop=s-9") {
 		t.Errorf("after a refresh: %q", calls)
 	}
-	if r := w.connect(t, "hunter22"); r.Status < 400 || !strings.Contains(r.Raw, "The answer has: data.refresh, data.token.") {
+	if r := w.connect(t, "hunter22"); r.Status < 400 || !strings.Contains(r.Raw, "The answer has: data.token, data.refresh.") {
 		t.Errorf("missing value: %d %s", r.Status, r.Raw)
 	}
 }

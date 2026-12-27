@@ -186,14 +186,14 @@ func (c *client) obtain(ctx context.Context, r *Request) (refused bool, err erro
 	token := scalar(at(answer, c.m.Auth.Token))
 	if token == "" {
 		return false, fmt.Errorf("%s answered the sign-in without a token at %q. The answer has: %s.",
-			c.m.Label, c.m.Auth.Token, strings.Join(memberPaths(answer), ", "))
+			c.m.Label, c.m.Auth.Token, memberPaths(answer, c.m.Auth.Token))
 	}
 	for id, path := range c.m.Auth.Keep {
 		if value := at(answer, path); value != nil && scalar(value) != "" {
 			c.kept[id] = value
 		} else if c.kept[id] == nil {
 			return false, fmt.Errorf("%s answered the sign-in without %q at %q. The answer has: %s.",
-				c.m.Label, id, path, strings.Join(memberPaths(answer), ", "))
+				c.m.Label, id, path, memberPaths(answer, path))
 		}
 	}
 	c.token, c.changed = token, true
@@ -219,13 +219,15 @@ func (c *client) obtain(ctx context.Context, r *Request) (refused bool, err erro
 }
 
 // memberPaths lists where an answer holds values, as a manifest would write
-// them. It names members only: the values of a sign-in answer are secret.
-func memberPaths(answer any) []string {
-	const limit, depth = 20, 4
+// them, starting with those most like the wanted one: a sign-in answer can
+// carry a whole profile around its token. It names members only: the values of
+// a sign-in answer are secret.
+func memberPaths(answer any, wanted string) string {
+	const limit, collected, depth = 30, 2000, 6
 	paths := []string{}
 	var walk func(v any, prefix string, level int)
 	walk = func(v any, prefix string, level int) {
-		if len(paths) >= limit {
+		if len(paths) >= collected {
 			return
 		}
 		switch v := v.(type) {
@@ -249,9 +251,21 @@ func memberPaths(answer any) []string {
 	}
 	walk(answer, "", 0)
 	if len(paths) == 0 {
-		return []string{"no named values"}
+		return "no named values"
 	}
-	return paths
+	wanted = strings.ToLower(wanted[strings.LastIndex(wanted, ".")+1:])
+	rank := func(path string) int {
+		path = strings.ToLower(path)
+		if strings.Contains(path, wanted) || strings.Contains(path, "token") {
+			return 0
+		}
+		return 1 + strings.Count(path, ".")
+	}
+	slices.SortStableFunc(paths, func(a, b string) int { return rank(a) - rank(b) })
+	if more := len(paths) - limit; more > 0 {
+		return fmt.Sprintf("%s and %d more", strings.Join(paths[:limit], ", "), more)
+	}
+	return strings.Join(paths, ", ")
 }
 
 func number(v any) (float64, bool) {
