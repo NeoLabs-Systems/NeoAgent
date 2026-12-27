@@ -403,7 +403,8 @@ jobs:
       # QEMU and its libraries from source, which takes well over an hour. The
       # staged runtime is self-contained, so it is cached per QEMU version and
       # staging code; qemu-runtime.yml fills the cache where no push cancels the
-      # build, and a miss here still builds it.
+      # build. On a miss, the release ships the last published runtime again
+      # instead of waiting for that build.
       - name: Read the QEMU version
         id: qemu
         env:
@@ -445,8 +446,30 @@ jobs:
           path: ${{ env.QEMU_RUNTIME }}
           key: qemu-runtime-${{ matrix.runner }}-${{ steps.qemu.outputs.version }}-${{ hashFiles('internal/release/qemu.go') }}
 
-      - name: Prepare portable macOS QEMU runtime
+      - name: Reuse the last published Intel QEMU runtime
         if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true'
+        id: qemu-published
+        working-directory: ${{ github.workspace }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          assets="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq '.[].assets[] | select(.state == "uploaded" and .digest != null and (.name | startswith("neoagent-computer-runtime-macos-x64-"))) | "\(.digest) \(.url)"')"
+          if [ -z "$assets" ]; then
+            echo "No release has an Intel QEMU runtime yet, so it is built here."
+            exit 0
+          fi
+          read -r digest url <<< "${assets%%$'\n'*}"
+          archive="$RUNNER_TEMP/qemu-macos-x64.zip"
+          gh api -H "Accept: application/octet-stream" "$url" > "$archive"
+          echo "${digest#sha256:}  $archive" | shasum -a 256 --check
+          unzip -q "$archive" -d "$QEMU_RUNTIME"
+          lipo "$QEMU_RUNTIME/bin/qemu-system-x86_64" -verify_arch x86_64
+          echo "found=true" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare portable macOS QEMU runtime
+        if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true' && steps.qemu-published.outputs.found != 'true'
         working-directory: ${{ github.workspace }}
         timeout-minutes: 240
         env:
@@ -460,7 +483,7 @@ jobs:
           go run ./cmd/neoagent-release stage-qemu --output "$QEMU_RUNTIME"
 
       - name: Save portable macOS QEMU runtime
-        if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true'
+        if: matrix.architecture != 'arm64' && steps.qemu-cache.outputs.cache-hit != 'true' && steps.qemu-published.outputs.found != 'true'
         uses: actions/cache/save@v5
         with:
           path: ${{ env.QEMU_RUNTIME }}
