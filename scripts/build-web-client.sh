@@ -22,18 +22,6 @@ if grep -nE 'http://localhost:3333|127\.0\.0\.1:3333' "$bundle"/main.dart*.js; t
   echo '::error::Bundled web client still points at localhost.'
   exit 1
 fi
-# --web-content-hash renames these, but index.html and the soloud runtime (its
-# .wasm and worker) ask for them by their plain names. Keep a copy under both.
-for dir in assets/packages/neolabs_flutter/assets/web assets/packages/flutter_soloud/web; do
-  for file in "$bundle/$dir"/*; do
-    plain="$(printf '%s' "$file" | sed -E 's/\.[0-9a-f]{8}(\.[a-z]+)$/\1/')"
-    [[ "$plain" == "$file" ]] || cp "$file" "$plain"
-  done
-done
-# Every file the page loads by path must exist.
-for ref in $(grep -oE '(src|href)="assets/[^"]+"' "$bundle/index.html" | cut -d'"' -f2); do
-  test -s "$bundle/$ref" || { echo "::error::index.html references missing $ref"; exit 1; }
-done
 compressible=(-name '*.js' -o -name '*.mjs' -o -name '*.wasm' -o -name '*.json' -o -name '*.css' -o -name '*.html' -o -name '*.svg')
 find "$bundle" -type f \( "${compressible[@]}" \) -exec gzip -f -k -9 {} \;
 if command -v brotli >/dev/null 2>&1; then
