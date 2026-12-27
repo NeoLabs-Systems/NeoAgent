@@ -27,31 +27,41 @@ import (
 )
 
 const (
-	pinnedDebianBuild = "20260810-2566"
-	// The genericcloud images ship Debian's "cloud" kernel without DRM drivers,
-	// so the guest could never program a scanout; the generic images carry them.
-	guestImageVariant = "generic"
-	// GuestImageRevision is bumped whenever the guest image changes, so
-	// existing system disks are rebuilt from it.
-	GuestImageRevision  = pinnedDebianBuild + "-" + guestImageVariant
+	// NeoAgentOSManifestURL points to the rolling prebuilt, zero-secrets
+	// NeoAgent OS VM release manifest (amd64 + arm64 qcow2 + SHA-512).
+	NeoAgentOSManifestURL = "https://github.com/NeoLabs-Systems/NeoAgent-OS/releases/download/vm-latest/vm-manifest.json"
+	neoAgentOSReleaseBase = "https://github.com/NeoLabs-Systems/NeoAgent-OS/releases/download/vm-latest"
+	// GuestImageRevision is the baseline NeoAgent OS revision; when the
+	// release manifest publishes a newer revision, QemuManager uses it so
+	// existing system disks are cleanly refreshed while preserving data.qcow2.
+	GuestImageRevision  = "neoagent-os-vm-latest"
 	maxBootAssetBytes   = 128 << 20
 	startupTargetMs     = 10_000
 	defaultQemuBootTime = 20 * time.Minute
 )
 
-type pinnedImage struct{ Filename, URL, SHA512 string }
+type pinnedImage struct {
+	Filename string `json:"filename"`
+	URL      string `json:"url"`
+	SHA512   string `json:"sha512"`
+}
 
-// PinnedImages are the digest-verified Debian images computers boot from.
+type vmReleaseManifest struct {
+	Revision string                 `json:"revision"`
+	Images   map[string]pinnedImage `json:"images"`
+}
+
+// PinnedImages are the default NeoAgent OS VM image coordinates (digest is
+// resolved and verified dynamically against vm-manifest.json from the
+// NeoAgent-OS vm-latest GitHub release).
 var PinnedImages = map[string]pinnedImage{
 	"x64": {
-		Filename: "debian-13-" + GuestImageRevision + "-amd64.qcow2",
-		URL:      "https://cloud.debian.org/images/cloud/trixie/" + pinnedDebianBuild + "/debian-13-" + guestImageVariant + "-amd64-" + pinnedDebianBuild + ".qcow2",
-		SHA512:   "f6978100d8031c266d55d7815ceea7fcdeacf28e1e5834fdb9c94ac96880a054a6e6f8681c2d3b0584e0057eaf3ef7353856b85212d04134744faa9b3bb1f24f",
+		Filename: "neoagent-os-vm-amd64.qcow2",
+		URL:      neoAgentOSReleaseBase + "/neoagent-os-vm-amd64.qcow2",
 	},
 	"arm64": {
-		Filename: "debian-13-" + GuestImageRevision + "-arm64.qcow2",
-		URL:      "https://cloud.debian.org/images/cloud/trixie/" + pinnedDebianBuild + "/debian-13-" + guestImageVariant + "-arm64-" + pinnedDebianBuild + ".qcow2",
-		SHA512:   "60a2cc628f0dd114c25d70ce8388631c3f165f25c8932bc9f147987467680bcc39bda38c471c31d35056ae3eb089d22ab295583a7cbff323f21caabb467b0656",
+		Filename: "neoagent-os-vm-arm64.qcow2",
+		URL:      neoAgentOSReleaseBase + "/neoagent-os-vm-arm64.qcow2",
 	},
 }
 
@@ -86,12 +96,14 @@ type QemuManager struct {
 	guestAgentPort int
 	baseImagePath  string
 
-	mu        sync.Mutex
-	instances map[string]*Session
-	starting  map[string]bool
-	starts    *startTracker
-	imageMu   sync.Mutex
-	onStopped func(string)
+	mu               sync.Mutex
+	instances        map[string]*Session
+	starting         map[string]bool
+	starts           *startTracker
+	imageMu          sync.Mutex
+	resolvedImage    *pinnedImage
+	resolvedRevision string
+	onStopped        func(string)
 }
 
 // qemuTools is what discovery found. It changes once at most: when the
@@ -349,7 +361,66 @@ func (m *QemuManager) imagePath() string {
 	if m.baseImagePath != "" {
 		return m.baseImagePath
 	}
+	m.mu.Lock()
+	resolved := m.resolvedImage
+	m.mu.Unlock()
+	if resolved != nil && resolved.Filename != "" {
+		return filepath.Join(m.o.Dirs.imageRoot(), resolved.Filename)
+	}
 	return filepath.Join(m.o.Dirs.imageRoot(), PinnedImages[m.arch].Filename)
+}
+
+func (m *QemuManager) activeImageRevision() string {
+	m.mu.Lock()
+	rev := m.resolvedRevision
+	m.mu.Unlock()
+	if rev != "" {
+		return rev
+	}
+	return GuestImageRevision
+}
+
+func (m *QemuManager) fetchGuestManifest(ctx context.Context) (pinnedImage, string, error) {
+	manifestURL := trimmed(m.o.Env.get("NEOAGENT_VM_MANIFEST_URL"))
+	if manifestURL == "" {
+		manifestURL = NeoAgentOSManifestURL
+	}
+	reqCtx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(reqCtx, http.MethodGet, manifestURL, nil)
+	if err != nil {
+		return pinnedImage{}, "", err
+	}
+	req.Header.Set("User-Agent", "NeoAgent-Computer-Runtime/1")
+	client := &http.Client{CheckRedirect: func(_ *http.Request, via []*http.Request) error {
+		if len(via) > 5 {
+			return errors.New("Too many redirects while fetching the NeoAgent OS VM manifest.")
+		}
+		return nil
+	}}
+	resp, err := client.Do(req)
+	if err != nil {
+		return pinnedImage{}, "", err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return pinnedImage{}, "", fmt.Errorf("NeoAgent OS VM manifest returned HTTP %d.", resp.StatusCode)
+	}
+	var manifest vmReleaseManifest
+	if err := json.NewDecoder(io.LimitReader(resp.Body, 1<<20)).Decode(&manifest); err != nil {
+		return pinnedImage{}, "", fmt.Errorf("Invalid NeoAgent OS VM manifest: %w", err)
+	}
+	img, ok := manifest.Images[m.arch]
+	if !ok || strings.TrimSpace(img.URL) == "" || strings.TrimSpace(img.Filename) == "" || len(strings.TrimSpace(img.SHA512)) != 128 {
+		return pinnedImage{}, "", fmt.Errorf("NeoAgent OS VM manifest is missing a valid %s image entry.", m.arch)
+	}
+	rev := strings.TrimSpace(manifest.Revision)
+	if rev == "" {
+		rev = GuestImageRevision
+	} else {
+		rev = "neoagent-os-" + rev
+	}
+	return img, rev, nil
 }
 
 func nullable(s string) any {
@@ -535,8 +606,25 @@ func (m *QemuManager) ensureBaseImage(ctx context.Context) (string, error) {
 		return m.baseImagePath, nil
 	}
 	pinned := PinnedImages[m.arch]
+	revision := GuestImageRevision
+	if m.o.Download == nil {
+		resolved, rev, err := m.fetchGuestManifest(ctx)
+		if err != nil {
+			return "", &CodedError{Message: fmt.Sprintf("The NeoAgent OS VM image manifest could not be fetched: %v", err), Code: codeRuntimeDownloadFailed, Status: 503}
+		}
+		pinned = resolved
+		revision = rev
+		m.mu.Lock()
+		imgCopy := resolved
+		m.resolvedImage = &imgCopy
+		m.resolvedRevision = rev
+		m.mu.Unlock()
+	}
 	destination := filepath.Join(m.o.Dirs.imageRoot(), pinned.Filename)
 	if _, err := os.Stat(destination); err == nil {
+		if pinned.SHA512 == "" {
+			return destination, nil
+		}
 		if digest, _ := hashFile(destination, sha512.New()); digest == pinned.SHA512 {
 			return destination, nil
 		}
@@ -544,7 +632,7 @@ func (m *QemuManager) ensureBaseImage(ctx context.Context) (string, error) {
 	}
 	temporary := fmt.Sprintf("%s.%d.%s.download", destination, os.Getpid(), randomHex(6))
 	defer os.Remove(temporary)
-	m.o.Env.logger().Info("Downloading digest-verified Debian guest image", "architecture", m.arch)
+	m.o.Env.logger().Info("Downloading digest-verified NeoAgent OS guest image", "architecture", m.arch, "revision", revision)
 	download := m.o.Download
 	if download == nil {
 		download = downloadFile
@@ -552,8 +640,10 @@ func (m *QemuManager) ensureBaseImage(ctx context.Context) (string, error) {
 	if err := download(ctx, pinned.URL, temporary); err != nil {
 		return "", &CodedError{Message: fmt.Sprintf("The cloud computer's system image could not be downloaded: %v", err), Code: codeRuntimeDownloadFailed, Status: 503}
 	}
-	if digest, _ := hashFile(temporary, sha512.New()); digest != pinned.SHA512 {
-		return "", &CodedError{Message: "Downloaded cloud computer image failed SHA-512 verification.", Code: "COMPUTER_IMAGE_HASH_MISMATCH"}
+	if pinned.SHA512 != "" {
+		if digest, _ := hashFile(temporary, sha512.New()); digest != pinned.SHA512 {
+			return "", &CodedError{Message: "Downloaded cloud computer image failed SHA-512 verification.", Code: "COMPUTER_IMAGE_HASH_MISMATCH"}
+		}
 	}
 	if err := os.Rename(temporary, destination); err != nil {
 		return "", err
@@ -690,11 +780,12 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 	systemDisk := filepath.Join(instanceDir, "system.qcow2")
 	dataDisk := filepath.Join(instanceDir, "data.qcow2")
 	buildMarker := filepath.Join(instanceDir, "base-build")
-	previousBuild := GuestImageRevision
+	activeRevision := m.activeImageRevision()
+	previousBuild := activeRevision
 	if fileExists(buildMarker) {
 		previousBuild = readTrimmed(buildMarker)
 	}
-	replaceSystem := fileExists(systemDisk) && previousBuild != GuestImageRevision
+	replaceSystem := fileExists(systemDisk) && previousBuild != activeRevision
 	createsSystem := !fileExists(systemDisk) || replaceSystem
 	available, _ := vm.DiskCapacity(m.o.Dirs.instanceRoot())
 	m.mu.Lock()
@@ -739,10 +830,10 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 			return nil, err
 		}
 	}
-	if err := img.EnsureSize(ctx, systemDisk, 8); err != nil {
+	if err := img.EnsureSize(ctx, systemDisk, 10); err != nil {
 		return nil, err
 	}
-	if err := writePrivate(buildMarker, GuestImageRevision+"\n"); err != nil {
+	if err := writePrivate(buildMarker, activeRevision+"\n"); err != nil {
 		return nil, err
 	}
 	if !fileExists(dataDisk) {
