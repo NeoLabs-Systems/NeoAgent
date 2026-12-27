@@ -394,6 +394,28 @@ func jsString(v any) string {
 	return ""
 }
 
+// triggerLabel names what starts a routine: its triggers, or "manual".
+func triggerLabel(triggersJSON string) string {
+	var triggers []struct {
+		Type   string
+		Config map[string]any
+	}
+	_ = json.Unmarshal([]byte(triggersJSON), &triggers)
+	labels := make([]string, len(triggers))
+	for i, t := range triggers {
+		labels[i] = t.Type
+		if t.Type != "schedule" {
+			continue
+		}
+		if jsString(t.Config["mode"]) == "one_time" {
+			labels[i] = "one-time at " + orDefault(jsString(t.Config["runAt"]), "unknown")
+		} else {
+			labels[i] = orDefault(jsString(t.Config["cronExpression"]), "schedule")
+		}
+	}
+	return orDefault(strings.Join(labels, " or "), "manual")
+}
+
 func (r *Router) tasks(ctx context.Context, userID int64, args []string, agentID string) (Result, error) {
 	mode := "recent"
 	if len(args) > 0 {
@@ -401,7 +423,9 @@ func (r *Router) tasks(ctx context.Context, userID int64, args []string, agentID
 	}
 	if mode == "scheduled" {
 		rows, err := r.cfg.DB.W.QueryContext(ctx,
-			`SELECT id, name, enabled, trigger_type, trigger_config FROM scheduled_tasks WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC`, userID, agentID)
+			`SELECT id, name, enabled, (SELECT json_group_array(json_object('type', type, 'config', json(config)))
+				FROM (SELECT type, config FROM task_triggers WHERE task_id = scheduled_tasks.id ORDER BY position, id))
+			 FROM scheduled_tasks WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC`, userID, agentID)
 		if err != nil {
 			return Result{}, err
 		}
@@ -411,23 +435,11 @@ func (r *Router) tasks(ctx context.Context, userID int64, args []string, agentID
 			var id int64
 			var name string
 			var enabled sql.NullInt64
-			var triggerType, triggerConfig sql.NullString
-			if err := rows.Scan(&id, &name, &enabled, &triggerType, &triggerConfig); err != nil {
+			var triggers string
+			if err := rows.Scan(&id, &name, &enabled, &triggers); err != nil {
 				return Result{}, err
 			}
-			label := triggerType.String
-			if label == "" {
-				label = "schedule"
-			}
-			if label == "schedule" {
-				var config map[string]any
-				_ = json.Unmarshal([]byte(orDefault(triggerConfig.String, "{}")), &config)
-				if jsString(config["mode"]) == "one_time" {
-					label = "one-time at " + orDefault(jsString(config["runAt"]), "unknown")
-				} else {
-					label = orDefault(jsString(config["cronExpression"]), "schedule")
-				}
-			}
+			label := triggerLabel(triggers)
 			state := "disabled"
 			if enabled.Int64 != 0 {
 				state = "enabled"

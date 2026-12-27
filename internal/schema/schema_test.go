@@ -167,3 +167,54 @@ func TestCredentialBindingsTakeAnyUsage(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+// Migration 25 moves each routine's trigger to a table of its own.
+func TestTriggersMoveOutOfTheTask(t *testing.T) {
+	d := open(t)
+	ctx := context.Background()
+	if err := applyBaseline(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	steps := Steps()
+	if err := dbx.Migrate(ctx, d.W, steps[:24]); err != nil {
+		t.Fatal(err)
+	}
+	if err := Verify(ctx, d.W); err != nil {
+		t.Fatalf("before: %v", err)
+	}
+	if _, err := d.W.ExecContext(ctx, `
+		INSERT INTO users (id, username, password) VALUES (1, 'u', 'x');
+		INSERT INTO scheduled_tasks (id, user_id, name, trigger_type, trigger_config, cron_expression, run_at, one_time, last_trigger_fingerprint, last_triggered_at) VALUES
+			(3, 1, 'cron', 'schedule', '{"mode":"recurring","cronExpression":"0 7 * * *"}', '0 7 * * *', NULL, 0, NULL, NULL),
+			(4, 1, 'old cron', NULL, NULL, '0 8 * * *', NULL, 0, NULL, NULL),
+			(5, 1, 'old once', 'schedule', '{}', NULL, '2027-01-01T00:00:00.000Z', 1, NULL, NULL),
+			(6, 1, 'manual', 'manual', '{}', NULL, NULL, 0, NULL, NULL),
+			(7, 1, 'place', 'geofence_event', '{"label":"Home"}', NULL, NULL, 0, 'fp', '2026-12-01 00:00:00'),
+			(9, 1, 'broken', 'webhook', 'not json', NULL, NULL, 0, NULL, NULL);
+		INSERT INTO task_webhook_secrets (task_id, user_id, secret_encrypted, secret_fingerprint) VALUES (9, 1, 's', 'f')`); err != nil {
+		t.Fatal(err)
+	}
+	if err := Ensure(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	var got string
+	if err := d.W.QueryRowContext(ctx, `SELECT group_concat(id || '=' || task_id || ' ' || type || ' ' || config || ' ' || COALESCE(fingerprint, '-'), char(10))
+		FROM (SELECT * FROM task_triggers ORDER BY id)`).Scan(&got); err != nil {
+		t.Fatal(err)
+	}
+	want := `3=3 schedule {"mode":"recurring","cronExpression":"0 7 * * *"} -
+4=4 schedule {"mode":"recurring","cronExpression":"0 8 * * *"} -
+5=5 schedule {"mode":"one_time","runAt":"2027-01-01T00:00:00.000Z"} -
+7=7 geofence_event {"label":"Home"} fp
+9=9 webhook {} -`
+	if got != want {
+		t.Fatalf("triggers\n%s\nwant\n%s", got, want)
+	}
+	var secrets int
+	if d.W.QueryRowContext(ctx, `SELECT COUNT(*) FROM task_webhook_secrets`).Scan(&secrets); secrets != 1 {
+		t.Fatal("a webhook lost its secret")
+	}
+	if err := Ensure(ctx, d.W); err != nil {
+		t.Fatalf("second start: %v", err)
+	}
+}

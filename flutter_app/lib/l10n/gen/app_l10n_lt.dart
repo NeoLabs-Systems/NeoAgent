@@ -474,10 +474,6 @@ class AppL10nLt extends AppL10n {
       'Čia rodomos administratoriaus dotacijos, kvietimų nuorodos ir valdymo pakeitimai.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Išplėstinis rankinis tvarkaraštis ypatingiems atvejams.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Išplėstinė: minutė valanda diena mėnuo savaitės diena.';
 
@@ -648,9 +644,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get androidCouldNotStart => '„Android“ nepavyko paleisti';
-
-  @override
-  String get androidNotificationReceived => 'Gautas Android pranešimas';
 
   @override
   String get androidOnly => 'Tik Android';
@@ -995,11 +988,6 @@ class AppL10nLt extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 ir $arg3';
   }
 
   @override
@@ -1593,9 +1581,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Perėmėjas (neprivaloma)';
-
-  @override
   String get assistant => 'Padėjėjas';
 
   @override
@@ -1649,9 +1634,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get authenticatorCode => 'Autentifikatoriaus kodas';
-
-  @override
-  String get authorOptional => 'Autorius (neprivaloma)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1962,10 +1944,6 @@ class AppL10nLt extends AppL10n {
       'Pasirinkite, kiek norite konfigūruoti dabar. Abi parinktys gali būti pakeistos vėliau.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Pasirinkite, kaip ši rutina turėtų prasidėti. Rankinis režimas veikia tik naudojant Vykdyti dabar. Tvarkaraštis pagrįstas laiku. Integracijos paleidikliai suveikia iš prijungtų oficialių programų.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Pasirinkite vieną, kad pradėtumėte dabar. Vėliau galėsite pridėti daugiau.';
 
@@ -2113,10 +2091,6 @@ class AppL10nLt extends AppL10n {
       'Atskirti kableliais, pvz., #general, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Atskirtas kableliu. Problema turi turėti juos visus.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Nepavyko atlikti komandos ($arg1): $arg2';
   }
@@ -2261,10 +2235,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get connectInstance => 'Prisijungimo egzempliorius';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Pirmiausia prijunkite šią integraciją, kad pasirinktumėte paskyrą.';
 
   @override
   String get connectToThisServer => 'Prisijunkite prie šio serverio';
@@ -2615,10 +2585,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get credentialUse => 'Kredencialų naudojimas';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron pagrįsti pasikartojantys paleidimai ir vienkartinis vykdymas su laiku.';
 
   @override
   String get cronExpression => 'Krono išraiška';
@@ -3212,9 +3178,6 @@ class AppL10nLt extends AppL10n {
   String get errorsProblemsFailures => 'klaidos problemos gedimai';
 
   @override
-  String get eventTypesCommaSeparated => 'Įvykių tipai (atskirti kableliais)';
-
-  @override
   String get every15Minutes => 'Kas 15 minučių';
 
   @override
@@ -3486,9 +3449,6 @@ class AppL10nLt extends AppL10n {
   String get focusedExecutionProfile => 'Sutelktas vykdymo profilis';
 
   @override
-  String get folderIdOptional => 'Aplanko ID (neprivaloma)';
-
-  @override
   String get folderUnavailable => 'Aplankas nepasiekiamas';
 
   @override
@@ -3599,12 +3559,6 @@ class AppL10nLt extends AppL10n {
       '„GitHub Copilot“ ir „OpenAI Codex“.';
 
   @override
-  String get githubIssueOpened => 'Atidaryta „GitHub“ problema';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall atmintis sukurta';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Nepavyko „GitHub“ leidimo patikrinti naudojant HTTP $arg1.';
   }
@@ -3612,13 +3566,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       '„GitHub“ leidimų naudingoji apkrova nebuvo leidimų sąrašas.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      '„GitHub“ naudotojo vardas, dėl kurio kilo problema';
-
-  @override
-  String get gmailMessageReceived => 'Gautas Gmail pranešimas';
 
   @override
   String get good => 'Gerai';
@@ -3837,9 +3784,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Jei paslaugai reikalingas prieigos raktas siunčiamoms užklausoms.';
-
-  @override
-  String get ignoreGroups => 'Ignoruoti grupes';
 
   @override
   String get ignoreThisChat => 'Ignoruoti šį pokalbį';
@@ -4138,9 +4082,6 @@ class AppL10nLt extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etiketė (ją matote tik jūs)';
 
   @override
-  String get labelsOptional => 'Etiketės (neprivaloma)';
-
-  @override
   String get last24Hours => 'Paskutines 24 valandas';
 
   @override
@@ -4412,9 +4353,6 @@ class AppL10nLt extends AppL10n {
   String get localSetup => 'VIETINĖ NUSTATYMA';
 
   @override
-  String get locationCityOrPlace => 'Vieta (miestas arba vieta)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Norint suaktyvinti orų įvykius, būtina nustatyti vietą';
 
@@ -4514,16 +4452,10 @@ class AppL10nLt extends AppL10n {
   String get manualDestination => 'Rankinis tikslas';
 
   @override
-  String get manualTrigger => 'Rankinis trigeris';
-
-  @override
   String get masterPassword => 'Pagrindinis slaptažodis';
 
   @override
   String get matchThisDevice => 'Suderinkite šį įrenginį';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Atitinka pavadinimą ir turinį';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5415,9 +5347,6 @@ class AppL10nLt extends AppL10n {
       'Įjungta pagal numatytuosius nustatymus naujoms grupėms';
 
   @override
-  String get onDemand => 'Pagal pareikalavimą';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Įjungta $arg1 iš $arg2 grupių';
   }
@@ -5443,9 +5372,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Vienas vykdymo laikas valdo asmenį, grupės eilutę, kambario atmintį, normas, proto teoriją ir pristatymą.';
-
-  @override
-  String get oneTimeRun => 'Vienkartinis bėgimas';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5618,9 +5544,6 @@ class AppL10nLt extends AppL10n {
   String get outgoingWebhookUrl => 'Siunčiamas „Webhook“ URL';
 
   @override
-  String get outlookEmailReceived => 'Gautas Outlook el. laiškas';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Perrašyti elgesio pastabas iš importavimo.';
 
@@ -5786,9 +5709,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Pasirinkite tvarkaraštį.';
-
-  @override
   String get pleaseEnterAFilename => 'Įveskite failo pavadinimą.';
 
   @override
@@ -5806,10 +5726,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Įveskite, kada rutina turėtų būti vykdoma.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Pasirinkite paskyrą arba įveskite galiojantį ryšio ID.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5968,9 +5884,6 @@ class AppL10nLt extends AppL10n {
       'vykdomos užklausos; viskas, kas rašo, yra atmetama.';
 
   @override
-  String get queryFilter => 'Užklausa / filtras';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Eilėje kaip vairavimo priemonė dabartiniam važiavimui: $arg1';
   }
@@ -5983,9 +5896,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'Paleido scenarijų puslapyje';
@@ -6240,13 +6150,6 @@ class AppL10nLt extends AppL10n {
       'Reikalingas už HTTPS arba TLS tarpinio serverio. Taikoma po serverio ';
 
   @override
-  String get requiredExampleBerlinDe => 'Privaloma. Pavyzdys: Berlynas, DE';
-
-  @override
-  String get requiredFormatOwnerRepo =>
-      'Privaloma. Formatas: savininkas/atpirkimas';
-
-  @override
   String get reserveAssistantHotkey => 'Reserve asistento spartusis klavišas';
 
   @override
@@ -6354,10 +6257,6 @@ class AppL10nLt extends AppL10n {
   String get runNow => 'Vykdyti dabar';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Vykdykite gaunamus asmeninius WhatsApp pranešimus.';
-
-  @override
   String get runQuery => 'Vykdyti užklausą';
 
   @override
@@ -6382,38 +6281,6 @@ class AppL10nLt extends AppL10n {
       'Paleiskite šį serverį: paskyros, naujinimai, teikėjai, konfigūracija ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Vykdyti, kai gaunamas atitinkamas „Gmail“ pranešimas.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Vykdyti, kai gaunamas atitinkamas Outlook el.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Paleisti, kai saugykloje atidaroma nauja, filtrus atitinkanti problema.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Paleiskite, kai sukuriama nauja filtrus atitinkanti NeoRecall atmintis.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Vykdykite, kai į įrenginį gausite pranešimą.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Vykdyti, kai Slack pranešimas atitinka pasirinktą sritį.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Vykdyti, kai Teams pokalbio pranešimas atitinka pasirinktą sritį.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Vykdyti, kai tam tikroje vietoje prognozuojami sukonfigūruoti orų įvykiai.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'paleisti. Kol bet kuris modelis išjungtas, modeliai, kuriuos prideda tiekėjai ';
 
@@ -6435,36 +6302,12 @@ class AppL10nLt extends AppL10n {
   String get runs => 'Vykdymai';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Veikia kiekvieną dieną pasirinktu laiku.';
-
-  @override
-  String get runsFourTimesPerHour => 'Važiuoja keturis kartus per valandą.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— paleidimai, pranešimai, atmintis, integracijos, failai ir ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'paleidimai, pranešimai, prisiminimai, integracijos, failai ir seansai. ';
-
-  @override
-  String get runsMondayThroughFriday =>
-      'Veikia nuo pirmadienio iki penktadienio.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Veikia pasirinktomis darbo dienomis.';
-
-  @override
-  String get runsOncePerHour => 'Veikia kartą per valandą.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Veikia kartą per mėnesį pasirinktą dieną.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Veikia tik paspaudus Vykdyti dabar.';
 
   @override
   String get runsPerDay => 'Veikia per dieną';
@@ -6484,9 +6327,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Čia rasite paleidimus, įrankius, atmintį, planavimą, įgūdžius ir MCP.';
-
-  @override
-  String get runsTwicePerHour => 'Veikia du kartus per valandą.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6787,9 +6627,6 @@ class AppL10nLt extends AppL10n {
   String get senderAddress => 'Siuntėjo adresas';
 
   @override
-  String get senderFilterOptional => 'Siuntėjo filtras (pasirenkamas)';
-
-  @override
   String get sentSharedAttachments => 'Išsiuntė bendrinamus priedus.';
 
   @override
@@ -7073,9 +6910,6 @@ class AppL10nLt extends AppL10n {
       'Praleiskite šią rutiną prieš iškviečiant modelį.';
 
   @override
-  String get slackMessageReceived => 'Gautas silpnas pranešimas';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Miegokite $arg1 seansus';
   }
@@ -7349,10 +7183,6 @@ class AppL10nLt extends AppL10n {
   String get supportUrl => 'Palaikymo URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Palaikoma: rain_start, snow_start, wind_alert, temperatūra_aukščiau, temperatūra_žemiau';
-
-  @override
   String get switchAgent => 'Perjungti agentą';
 
   @override
@@ -7397,9 +7227,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Komandos erdvės, kambariai, kanalai ir gyvos bendruomenės.';
-
-  @override
-  String get teamsMessageReceived => 'Gautas komandos pranešimas';
 
   @override
   String get templates => 'Šablonai';
@@ -7903,10 +7730,6 @@ class AppL10nLt extends AppL10n {
       'Ši rutina dar neturi užbaigto vykdymo, todėl ji vis tiek prasideda ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Ši rutina bus vykdoma tik tada, kai paspausite Vykdyti dabar.';
-
-  @override
   String get thisWeek => 'Šią savaitę';
 
   @override
@@ -8263,9 +8086,6 @@ class AppL10nLt extends AppL10n {
   String get unlink => 'Atsieti';
 
   @override
-  String get unreadOnly => 'Tik neskaitytas';
-
-  @override
   String get unsavedChanges => 'Neišsaugoti pakeitimai';
 
   @override
@@ -8342,10 +8162,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Naudokite daugiau nei 8 simbolius. Gerai veikia ilgesnės slaptafrazės.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Naudokite datą ir laiką, pavyzdžiui, 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8598,9 +8414,6 @@ class AppL10nLt extends AppL10n {
       'Orai, kalendorius ir prioritetai prieš prasidedant dienai.';
 
   @override
-  String get weatherEvent => 'Orų įvykis';
-
-  @override
   String get web => 'Žiniatinklis';
 
   @override
@@ -8671,10 +8484,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Tai, ką sakote jūs ir „NeoAgent“, rodoma čia ir pokalbyje.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Gauta WhatsApp asmeninė žinutė';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9176,9 +8985,6 @@ class AppL10nLt extends AppL10n {
   String get addCoreMemoryEntry => 'Pridėti pagrindinės atminties įrašą';
 
   @override
-  String get channelId => 'Kanalo ID';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Dirbtinio intelekto sukurtos ir nenurodytos rutinos naudoja dabartinę numatytąją reikšmę.';
 
@@ -9219,9 +9025,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get inProgress => 'Vykdoma';
-
-  @override
-  String get taskTrigger => 'Rutinos paleidiklis';
 
   @override
   String get bearerToken => 'Nešėjo žetonas';
@@ -9675,16 +9478,6 @@ class AppL10nLt extends AppL10n {
   String inArg1(Object? arg1) {
     return ' $arg1';
   }
-
-  @override
-  String get worldNews => 'Pasaulio naujienos';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Paleiskite, kai pasirodys naujos pasaulio antraštės. Jūsų raginimas nusprendžia, ar jums pranešti.';
-
-  @override
-  String get newsKeywordsOptional => 'Raktiniai žodžiai (neprivaloma)';
 
   @override
   String get worldNewsSetup => 'Pasaulio naujienų sąranka';
@@ -10389,341 +10182,7 @@ class AppL10nLt extends AppL10n {
   String get triggerSectionCalendar => 'Kalendorius';
 
   @override
-  String get triggerSectionFiles => 'Failai ir dokumentai';
-
-  @override
-  String get triggerSectionHome => 'Namai ir žiniasklaida';
-
-  @override
-  String get triggerSectionDevices => 'Prietaisai ir vietos';
-
-  @override
-  String get triggerSectionTasks => 'Rutinos';
-
-  @override
-  String get messagingMemberJoined => 'Narys prisijungė';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Paleiskite, kai kas nors prisijungia prie „Discord“ serverio, „Telegram“ ar „WhatsApp“ grupės, „Slack“ kanalo ar „Matrix“ kambario.';
-
-  @override
-  String get messagingMemberLeft => 'Narys išėjo';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Paleiskite, kai kas nors palieka „Discord“ serverį, „Telegram“ ar „WhatsApp“ grupę, „Slack“ kanalą ar „Matrix“ kambarį.';
-
-  @override
-  String get messagingReactionAdded => 'Pridėta reakcija';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Paleisti, kai leidžiamas asmuo reaguoja į pranešimą privačiame pokalbyje.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Susirašinėjimas atjungtas';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Paleiskite, kai pranešimų ryšys nutrūksta ir jums reikia, pvz., atsijungus.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      '„Google“ kalendoriaus įvykis prasideda';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Sukurtas „Google“ kalendoriaus įvykis';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Vykdykite, kai pasirodys naujas įvykis arba kvietimas.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      '„Outlook“ kalendoriaus įvykis prasideda';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      '„Nextcloud“ kalendoriaus įvykis prasideda';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Prieš kiekvieną įvykį paleiskite nustatytą minučių skaičių.';
-
-  @override
-  String get googleDriveFileAdded => 'Pridėtas „Google“ disko failas';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Paleisti, kai failas įtraukiamas į Diską arba jame esantį aplanką.';
-
-  @override
-  String get googleSheetsRowAdded => 'Pridėta „Google“ skaičiuoklių eilutė';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Vykdyti, kai lape atsiranda naujų eilučių.';
-
-  @override
-  String get onedriveFileAdded => 'Pridėtas OneDrive failas';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Vykdyti, kai failas įtraukiamas į OneDrive aplanką.';
-
-  @override
-  String get nextcloudFileAdded => 'Pridėtas Nextcloud failas';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Vykdyti, kai failas įtraukiamas į Nextcloud aplanką.';
-
-  @override
-  String get nextcloudShareReceived =>
-      '„Nextcloud“ failas bendrinamas su jumis';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Paleiskite, kai kas nors bendrina failą ar aplanką su jumis.';
-
-  @override
-  String get notionItemAdded => 'Pridėtas sąvokų duomenų bazės elementas';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Vykdyti, kai elementas įtraukiamas į Notion duomenų bazę.';
-
-  @override
-  String get notionItemUpdated => 'Sąvokų duomenų bazės elementas atnaujintas';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Vykdyti, kai pasikeičia elementas Notion duomenų bazėje.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello kortelė įtraukta į sąrašą';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Vykdyti, kai kortelė sukuriama arba perkeliama į sąrašą.';
-
-  @override
-  String get figmaCommentAdded => 'Pridėtas Figma komentaras';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Paleisti, kai kas nors komentuoja Figma failą.';
-
-  @override
-  String get githubPrOpened => 'Atidaryta „GitHub“ ištraukimo užklausa';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Vykdyti, kai saugykloje atidaroma nauja ištraukimo užklausa.';
-
-  @override
-  String get githubWorkflowRunFailed => 'Nepavyko vykdyti „GitHub“ darbo eigos';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Vykdykite, kai nepavyksta paleisti „GitHub Actions“.';
-
-  @override
-  String get githubCommitPushed => '„GitHub“ įsipareigojimas nustumtas';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Vykdykite, kai nauji įsipareigojimai pasiekia šaką.';
-
-  @override
-  String get mcpServerFailed => 'MCP serveris nepavyko';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Paleiskite, kai veikiantis MCP serveris sugenda arba reikia prisijungti.';
-
-  @override
-  String get homeAssistantStateChanged => 'Pasikeitė namų asistento būsena';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Vykdyti, kai objektas pasikeičia, pasiekia būseną arba kerta vertę.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify takelis pakeistas';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Paleiskite, kai pradeda groti kitas takelis.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall dienos suvestinė paruošta';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Vykdykite, kai dienos santrauka yra galutinė.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall pokalbis įrašytas';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Paleiskite, kai baigiasi įrašytas pokalbis.';
-
-  @override
-  String get geofenceTrigger => 'Vietos geotvora';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Bėkite, kai telefonas atkeliauja į vietą arba išvažiuoja iš jos. Reikia telefono buvimo vietos sekimo.';
-
-  @override
-  String get healthMetricRecorded => 'Užregistruota sveikatos metrika';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Paleisti, kai gaunamas sinchronizuotas būklės rodmuo, pasirinktinai virš arba mažesnis už vertę.';
-
-  @override
-  String get wearableConnectionChanged =>
-      'Nešiojamas prijungtas arba atjungtas';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Paleiskite, kai nešiojamasis prietaisas prisijungia arba atsijungia.';
-
-  @override
-  String get taskRunFinished => 'Kita rutina baigta';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Vykdyti, kai kita rutina baigiama, pavyksta arba nepavyksta.';
-
-  @override
-  String get appPackageOptional => 'Programų paketas (neprivaloma)';
-
-  @override
-  String get appPackageHelper => 'Pavyzdžiui, com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Bet kokia platforma';
-
-  @override
-  String get spaceIdOptional =>
-      'Serverio, grupės, kanalo arba patalpos ID (neprivaloma)';
-
-  @override
-  String get spaceIdHelper => 'Tušti laikrodžiai, kuriuose yra robotas.';
-
-  @override
-  String get emojiOptional => 'Jaustukai (neprivaloma)';
-
-  @override
-  String get chatIdOptional => 'Pokalbio ID (neprivaloma)';
-
-  @override
-  String get platformOptional => 'Platforma (neprivaloma)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Pavyzdžiui, whatsapp. Tušti visi laikrodžiai.';
-
-  @override
-  String get minutesBefore => 'Minutės prieš';
-
-  @override
-  String get calendarIdOptional => 'Kalendoriaus ID (pasirenkama)';
-
-  @override
-  String get calendarIdHelper => 'Tuščias naudoja pagrindinį kalendorių.';
-
-  @override
-  String get invitesOnly => 'Tik kvietimai iš kitų';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalendorius';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Jos pavadinimas Nextcloud kalendorių sąraše, pavyzdžiui, asmeninis';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Tušti laikrodžiai visame Diske.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Empty stebi šakninį aplanką.';
-
-  @override
-  String get driveFolderIdOptional => 'Aplanko ID (neprivaloma)';
-
-  @override
-  String get spreadsheetId => 'Skaičiuoklės ID';
-
-  @override
-  String get sheetRange => 'Diapazonas';
-
-  @override
-  String get sheetRangeHelper => 'Lentelės stulpeliai, pvz., Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Aplanko kelias (neprivaloma)';
-
-  @override
-  String get folderPathHelper => 'Pavyzdžiui, dokumentai';
-
-  @override
-  String get notionDatabaseId => 'Duomenų bazės ID';
-
-  @override
-  String get trelloListId => 'Sąrašo ID';
-
-  @override
-  String get figmaFileKey => 'Failo raktas';
-
-  @override
-  String get figmaFileKeyHelper => 'Iš failo nuorodos: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Saugykla';
-
-  @override
-  String get workflowOptional => 'Darbo eiga (neprivaloma)';
-
-  @override
-  String get workflowHelper => 'Failo pavadinimas, pvz., ci.yml';
-
-  @override
-  String get branchOptional => 'Filialas (neprivaloma)';
-
-  @override
-  String get branchHelper => 'Empty naudoja numatytąją šaką.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP serverio ID (neprivaloma)';
-
-  @override
   String get entityId => 'Subjekto ID';
-
-  @override
-  String get entityIdHelper => 'Pavyzdžiui, binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Tikslinė būsena (neprivaloma)';
-
-  @override
-  String get targetStateHelper => 'Pavyzdžiui, ant';
-
-  @override
-  String get aboveOptional => 'Aukščiau (neprivaloma)';
-
-  @override
-  String get belowOptional => 'Žemiau (neprivaloma)';
-
-  @override
-  String get placeName => 'Vietos pavadinimas';
 
   @override
   String get latitude => 'Platuma';
@@ -10732,63 +10191,18 @@ class AppL10nLt extends AppL10n {
   String get longitude => 'Ilguma';
 
   @override
-  String get radiusMeters => 'Spindulys metrais';
-
-  @override
-  String get geofenceTransition => 'Kada';
-
-  @override
   String get arriving => 'Atvyksta';
 
   @override
   String get leaving => 'Išvykimas';
 
   @override
-  String get healthMetric => 'Sveikatos metrika';
-
-  @override
-  String get healthMetricHelper => 'Pavyzdžiui, pulsas, žingsniai, svoris';
-
-  @override
-  String get wearableTransition => 'Kai nešiojamas';
-
-  @override
-  String get wearableConnects => 'Jungiasi';
-
-  @override
-  String get wearableDisconnects => 'Atsijungia';
-
-  @override
-  String get sourceTask => 'Po rutinos';
-
-  @override
   String get taskOutcome => 'Rezultatas';
-
-  @override
-  String get anyOutcome => 'Bet koks rezultatas';
-
-  @override
-  String get succeeded => 'Pavyko';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return 'Trūksta $arg1 arba jis negalioja.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Susirašinėjimas žinutėmis';
-
-  @override
-  String get triggerSectionDeveloper => 'Kūrėjas';
-
-  @override
-  String get triggerSectionMemory => 'Atmintis';
-
-  @override
-  String get triggerSectionNews => 'Naujienos';
-
-  @override
-  String get triggerSectionSystem => 'Sistema';
 
   @override
   String get searchTriggersHint => 'Paieškos aktyvikliai, programos ar įvykiai';
@@ -10797,15 +10211,7 @@ class AppL10nLt extends AppL10n {
   String get noTriggersMatch => 'Joks aktyviklis neatitinka jūsų paieškos.';
 
   @override
-  String get triggerAccountMissing => 'Dar nėra paskyros';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter pasirenka pirmąjį rezultatą';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 paleidikliai';
-  }
 
   @override
   String get addFromSkillsSh => 'Pridėti iš įgūdžių.sh';
@@ -11519,13 +10925,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Vardai, el. pašto adresai ir telefono numeriai';
-
-  @override
-  String get phoneAlarmTrigger => 'Telefono žadintuvas';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Vykdoma, kai ateina kito bendrinamo „Android“ žadintuvo laikas (maždaug per minutę). Pakeitimai pasiekia serverį, kai telefonas sinchronizuojasi.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14674,21 +14073,7 @@ class AppL10nLt extends AppL10n {
   String get callThinking => 'Galvoja…';
 
   @override
-  String get webWatchTrigger =>
-      'Tinklalapis, sklaidos kanalas ar API pasikeitė';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Vykdyti, kai viešas puslapis, RSS kanalas ar JSON reikšmė pasikeičia arba atitinka sąlygą.';
-
-  @override
   String get webWatchUrl => 'Adresas';
-
-  @override
-  String get webWatchUrlHelper => 'Viešas http(s) puslapis, kanalas ar API';
-
-  @override
-  String get webWatchMode => 'Stebėti';
 
   @override
   String get webWatchModePage => 'Puslapio tekstas';
@@ -14698,27 +14083,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nauji kanalo įrašai';
-
-  @override
-  String get webWatchPath => 'JSON kelias (neprivaloma)';
-
-  @override
-  String get webWatchPathHelper =>
-      'JSON atveju: kur yra reikšmė, pvz., data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Puslapis: vykdyti, kai tai atsiranda. Kanalas: tik tai minintys įrašai.';
-
-  @override
-  String get webWatchEquals => 'Lygu (neprivaloma)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'JSON atveju: vykdyti, kai reikšmė tampa būtent tokia';
-
-  @override
-  String get webWatchInterval => 'Tikrinti kas (minutės)';
 
   @override
   String get resultChecks => 'Rezultato patikros';
@@ -14930,13 +14294,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Stebima reikšmė (neprivaloma)';
-
-  @override
-  String get triggerValueHelper =>
-      'Toliau pateiktos sąlygos tikrina šią atsakymo reikšmę. Užduotis paleidžiama, kai ji pradeda jas atitikti.';
-
-  @override
   String get triggerValueChoose => 'Pasirinkti iš dabartinių reikšmių';
 
   @override
@@ -14945,6 +14302,10 @@ class AppL10nLt extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Visi šiame serveryje gali prijungti savo paskyrą. Niekas nemato jūsų paskyros ar slaptų duomenų.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Šį jungiklį mato tik administratoriai.';
 
   @override
   String get customIntegrationShared =>
@@ -15012,4 +14373,198 @@ class AppL10nLt extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Vykdymuose rodo, ką modelis galvojo prieš kiekvieną žingsnį. Matote tik jūs, o po kurio laiko tai automatiškai ištrinama. Taikoma naujiems vykdymams.';
+
+  @override
+  String get routineWhen => 'Kai įvyksta kuris nors iš šių dalykų';
+
+  @override
+  String get routineOnlyWhile => 'Bet tik kol';
+
+  @override
+  String get routineThen => 'Tada tuo pasirūpina jūsų agentas';
+
+  @override
+  String get routineOr => 'arba';
+
+  @override
+  String get routineAnd => 'ir';
+
+  @override
+  String get routineMatchAll => 'viskas tinka';
+
+  @override
+  String get routineMatchAny => 'kas nors iš to tinka';
+
+  @override
+  String get routineAddTrigger => 'Pridėti paleidiklį';
+
+  @override
+  String get routineNoTriggers =>
+      'Be paleidiklio rutina vykdoma tik tada, kai ją paleidžiate.';
+
+  @override
+  String get routineNoConditions => 'Be sąlygos ji vykdoma kiekvieną kartą.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Pasirinkite, kas paleidžia rutiną. Galite pridėti kelis; užtenka bet kurio iš jų.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Daugiau atsiras, kai prijungsite kitų programų.';
+
+  @override
+  String get routineSentenceOnDemand => 'Vykdoma tik tada, kai ją paleidžiate.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Vykdoma, kai: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Vykdoma, kai: $arg1 – bet tik kol: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'ne: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'nuo $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'iki $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'turi „$arg1“';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'yra „$arg1“';
+  }
+
+  @override
+  String get routineContains => 'turi';
+
+  @override
+  String get routineEquals => 'yra tiksliai';
+
+  @override
+  String get routineAbove => 'yra virš';
+
+  @override
+  String get routineBelow => 'yra žemiau';
+
+  @override
+  String get routineBetween => 'yra tarp';
+
+  @override
+  String get routineFrom => 'Nuo';
+
+  @override
+  String get routineUntil => 'Iki';
+
+  @override
+  String get routineEveryDay => 'Diena nepasirinkta: galioja kasdien.';
+
+  @override
+  String get routineValue => 'Reikšmė';
+
+  @override
+  String get routineEventValue => 'Į ką žiūrėti';
+
+  @override
+  String get routineEventOther => 'Kažkas kita…';
+
+  @override
+  String get routineEventPath => 'Reikšmės pavadinimas';
+
+  @override
+  String get routineEventPathHelp =>
+      'Kaip ji vadinama įvykyje, pavyzdžiui, order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Žiūri į tai, ką paleidiklis atneša, pavyzdžiui, el. laišką. Tvarkaraštis nieko neatneša, todėl ten tai praleidžiama.';
+
+  @override
+  String get routineWords => 'Kas turi būti tiesa?';
+
+  @override
+  String get routineWordsExample => 'Pavyzdžiui: tai tikrai skubu';
+
+  @override
+  String get routineInverted => 'Apversti';
+
+  @override
+  String get routineInvertedHelp => 'Vykdoma tik kol tai netinka.';
+
+  @override
+  String get routineGroup => 'Grupė';
+
+  @override
+  String get routineGroupHelp =>
+      'Tarpusavyje sujungtos sąlygos, pavyzdžiui, „A ir (B arba C)“.';
+
+  @override
+  String get routineAccountMissing => 'Pasirinkite prijungtą paskyrą.';
+
+  @override
+  String get routineBlockGone =>
+      'Čia to nebėra. Lieka taip, kaip įrašyta; pašalinkite, jei nereikia.';
+
+  @override
+  String get routineTimeMissing =>
+      'Pasirinkite laikotarpį arba savaitės dieną.';
+
+  @override
+  String get routineValueMissing =>
+      'Pasirinkite, į ką žiūrėti, ir įveskite reikšmę.';
+
+  @override
+  String get routineWordsMissing => 'Parašykite, kas turi būti tiesa.';
+
+  @override
+  String get routineCheckNow => 'Tikrinti dabar';
+
+  @override
+  String get routineCheckMet => 'Šiuo metu tinka';
+
+  @override
+  String get routineCheckUnmet => 'Šiuo metu netinka';
+
+  @override
+  String get routineCheckUnknown => 'Nepavyko nuskaityti';
+
+  @override
+  String get routineCheckLater => 'Paaiškės paleidžiant';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Kitas vykdymas: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Sulaikyta $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Pridėti sąlygą';
+
+  @override
+  String get routineComparison => 'Palyginimas';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1“';
+  }
 }

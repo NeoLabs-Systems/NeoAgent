@@ -4151,7 +4151,7 @@
    "whenNotToUse": [
     "work you can do right now"
    ],
-   "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use manual for run-on-demand, schedule for one-time/recurring time triggers, and an integration trigger for incoming app events. A successful result is required before claiming the routine exists. When the owner in a private messaging chat asks you to check back at an agreed time, create a one-time schedule with check_in_here. This binds it to the same chat. Write a self-contained check-in about the thing they care about. Schedule contact only when the user asks for it.",
+   "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Give it the triggers that start it (times, app events, or none for run-on-demand) and, when it should run only under certain circumstances, conditions. The prompt says what you then do. A successful result is required before claiming the routine exists. When the owner in a private messaging chat asks you to check back at an agreed time, create a one-time schedule with check_in_here. This binds it to the same chat. Write a self-contained check-in about the thing they care about. Schedule contact only when the user asks for it.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -4159,17 +4159,16 @@
       "type": "string",
       "description": "Short descriptive name for the routine."
      },
-     "trigger": {
-      "type": "object",
-      "description": "Unified trigger object. Prefer { type: \"manual\" | \"schedule\" | integration_trigger_type, config: {...} }."
+     "triggers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "What starts the routine: a list of { type, config }; any one of them is enough. [] runs only on demand. Types: schedule, web_watch (a page, feed or JSON address changed), webhook, or an app event. For schedule use config { mode: \"recurring\", cronExpression: \"m h dom mon dow\" } or { mode: \"one_time\", runAt: ISO datetime }, in the user's timezone unless runAt carries an offset. App events take the connectionId of the connected account; list_task_blocks shows each type's config, the accounts and custom integrations' triggers, and a wrong config is answered with the fields it expects. App events: gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
      },
-     "trigger_type": {
-      "type": "string",
-      "description": "One of: schedule, manual, web_watch (a page, feed or JSON address changed), webhook, or an app event; a wrong name is answered with the list. App events: gmail_message_received, outlook_email_received, slack_message_received, teams_message_received, whatsapp_personal_message_received, messaging_member_joined, messaging_member_left, messaging_reaction_added, messaging_platform_disconnected, google_calendar_event_starting, google_calendar_event_created, outlook_calendar_event_starting, nextcloud_calendar_event_starting, google_drive_file_added, google_sheets_row_added, onedrive_file_added, nextcloud_file_added, nextcloud_share_received, notion_database_item_added, notion_database_item_updated, trello_card_entered_list, figma_comment_added, github_issue_opened, github_pr_opened, github_workflow_run_failed, github_commit_pushed, mcp_server_disconnected, home_assistant_state_changed, spotify_track_changed, neorecall_memory_created, neorecall_daily_summary_created, neorecall_conversation_recorded, weather_event, world_news, android_notification_received, geofence_event, health_metric_recorded, phone_alarm, wearable_connection_changed, task_run_finished."
-     },
-     "trigger_config": {
+     "conditions": {
       "type": "object",
-      "description": "Trigger-specific configuration object. For schedule triggers prefer { mode: \"recurring\", cronExpression: \"m h dom mon dow\" } or { mode: \"one_time\", runAt: ISO datetime }. Cron fields and runAt values without an offset are read in the user's timezone. 5-field cron only (seconds unsupported). Integration triggers take the connectionId of the connected account. A config the trigger cannot use is answered with the fields it expects."
+      "description": "What must also hold when a trigger fires, otherwise the routine does not run: { match: \"all\" | \"any\", items: [...] }. Items are { kind: \"time\", after?: \"HH:MM\", before?: \"HH:MM\", days?: [\"mon\", ...] }, { kind: \"event\", path: \"subject\", contains? | equals? | above? | below? } on what the trigger brought, { kind: \"state\", type: a watching trigger type, config } read at that moment, { kind: \"ai\", text: \"in words\" }, or a nested group; not: true turns one around. Use this instead of telling the prompt to check first: a run that would find nothing costs nothing."
      },
      "prompt": {
       "type": "string",
@@ -4209,6 +4208,7 @@
     },
     "required": [
      "name",
+     "triggers",
      "prompt"
     ]
    }
@@ -4230,7 +4230,7 @@
    "policy": {
     "safe": true
    },
-   "description": "List the user's saved routines (scheduled, triggered or manual automations) for this agent. Do not use for ordinary immediate replies.",
+   "description": "List the user's saved routines (scheduled, triggered or manual automations) for this agent, with their triggers, conditions, next run, and why one last held back. Do not use for ordinary immediate replies.",
    "parameters": {
     "type": "object",
     "properties": {}
@@ -4281,7 +4281,7 @@
    "policy": {
     "safe": true
    },
-   "description": "Update a saved routine, including its trigger, prompt, or enabled state.",
+   "description": "Update a saved routine: its triggers, conditions, prompt, or enabled state. Only what you give changes.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -4293,17 +4293,30 @@
       "type": "string",
       "description": "New name for the routine."
      },
-     "trigger": {
-      "type": "object",
-      "description": "Unified trigger object. Use { type, config } to update trigger in one section."
+     "add_triggers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Triggers to add, each { type, config } as in create_task."
      },
-     "trigger_type": {
-      "type": "string",
-      "description": "Updated trigger type, e.g. manual, schedule, or integration trigger type."
+     "remove_triggers": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "description": "Ids of triggers to remove, from list_tasks."
      },
-     "trigger_config": {
+     "triggers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "The whole new list of triggers, replacing the present one; keep an entry's id to change it. [] runs only on demand."
+     },
+     "conditions": {
       "type": "object",
-      "description": "Updated trigger-specific configuration. For schedule triggers use mode+cronExpression (recurring) or mode+runAt (one_time), both read in the user's timezone unless runAt carries an offset."
+      "description": "The whole new conditions, as in create_task; { items: [] } removes them."
      },
      "prompt": {
       "type": "string",
@@ -4332,6 +4345,75 @@
     "required": [
      "task_id"
     ]
+   }
+  },
+  {
+   "name": "list_task_blocks",
+   "resultShape": "status",
+   "group": "tasks",
+   "access": "read",
+   "stateScope": "tasks",
+   "latencyClass": "local",
+   "untrusted": false,
+   "repeatable": true,
+   "capabilities": [
+    "task",
+    "trigger",
+    "condition",
+    "list"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "description": "List the triggers and conditions routines can be put together from, how each is written, and the connected accounts they can use. Use before setting up a trigger you do not know.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string",
+      "description": "Only triggers matching this word, such as mail, calendar or a type name."
+     }
+    }
+   }
+  },
+  {
+   "name": "test_task",
+   "resultShape": "status",
+   "group": "tasks",
+   "access": "read",
+   "stateScope": "tasks",
+   "latencyClass": "remote",
+   "untrusted": true,
+   "repeatable": true,
+   "capabilities": [
+    "task",
+    "trigger",
+    "condition",
+    "test"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "description": "Try out a routine without saving or running it: checks triggers and conditions, shows the next run, what the triggers find now, and how each condition stands. Use before saving one with app events or conditions, and to find out why one does not run.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "task_id": {
+      "type": "number",
+      "description": "A saved routine to test; triggers and conditions given with it are tested in place of its own."
+     },
+     "triggers": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Triggers to test, as in create_task."
+     },
+     "conditions": {
+      "type": "object",
+      "description": "Conditions to test, as in create_task."
+     }
+    }
    }
   },
   {

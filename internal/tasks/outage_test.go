@@ -89,13 +89,7 @@ func TestRoutinesWaitForAModelAndCatchUp(t *testing.T) {
 	ctx := context.Background()
 
 	routine := func(name string) int64 {
-		res, err := db.W.Exec(`INSERT INTO scheduled_tasks (user_id, agent_id, name, trigger_type, trigger_config, task_type, task_config, enabled)
-			VALUES (1, 'main', ?, 'schedule', '{"cronExpression":"0 7 * * *"}', 'agent_prompt', '{"prompt":"news","notifyPlatform":"whatsapp","notifyTo":"me"}', 1)`, name)
-		if err != nil {
-			t.Fatal(err)
-		}
-		id, _ := res.LastInsertId()
-		return id
+		return storedTask(t, db, name, `{"prompt":"news","notifyPlatform":"whatsapp","notifyTo":"me"}`, "schedule", `{"cronExpression":"0 7 * * *"}`)
 	}
 	news, recap := routine("News"), routine("Recap")
 	// Hours late, as a catch-up is: only the catch-up may start this late.
@@ -167,15 +161,14 @@ func TestCatchUpsStopBeforeTheNextOccurrence(t *testing.T) {
 	rt, db, _ := newTestRuntime(t, eng)
 	rt.cfg.Failures = outageFailures{}
 	ctx := context.Background()
-	res, _ := db.W.Exec(`INSERT INTO scheduled_tasks (user_id, agent_id, name, trigger_type, trigger_config, task_type, task_config, enabled)
-		VALUES (1, 'main', 'Every ten', 'schedule', '{"cronExpression":"*/10 * * * *"}', 'agent_prompt', '{"prompt":"x"}', 1)`)
-	id, _ := res.LastInsertId()
+	id := storedTask(t, db, "Every ten", `{"prompt":"x"}`, "schedule", `{"cronExpression":"*/10 * * * *"}`)
 	rt.executeTask(ctx, id, 1, execMeta{scheduledAt: jsv.ISO(time.Now()), triggerType: "schedule", triggerSource: "schedule"})
 	if h := held(t, rt, id); h.slot == "" || h.retry != "" {
 		t.Fatalf("every ten minutes: %+v, want held without a catch-up", h)
 	}
 
-	db.W.Exec(`UPDATE scheduled_tasks SET trigger_config = '{"cronExpression":"0 7 1 1 *"}', held_attempts = ? WHERE id = ?`, len(catchUpBackoff)-1, id)
+	db.W.Exec(`UPDATE task_triggers SET config = '{"cronExpression":"0 7 1 1 *"}' WHERE task_id = ?`, id)
+	db.W.Exec(`UPDATE scheduled_tasks SET held_attempts = ? WHERE id = ?`, len(catchUpBackoff)-1, id)
 	rt.executeTask(ctx, id, 1, execMeta{scheduledAt: jsv.ISO(time.Now()), triggerType: "schedule", triggerSource: "catch_up", catchUp: true})
 	if h := held(t, rt, id); h.attempts != len(catchUpBackoff) || h.retry != "" {
 		t.Fatalf("after the last attempt: %+v", h)

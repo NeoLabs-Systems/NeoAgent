@@ -2247,6 +2247,8 @@ class NeoAgentController extends ChangeNotifier {
     memoryRecallResults = const <MemoryItem>[];
     memoryConversations = const <ConversationItem>[];
     taskItems = const <TaskItem>[];
+    taskBlocks = TaskBlocks.empty;
+    _taskBlocksFor = null;
     mcpServers = const <McpServerItem>[];
     a2a = A2AOverview.empty;
     rooms = const <RoomItem>[];
@@ -3874,6 +3876,7 @@ class NeoAgentController extends ChangeNotifier {
     final tasks = await _backendClient.fetchTasks(backendUrl, agentId: agentId);
     if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     taskItems = _decodeModelList('tasks', tasks, TaskItem.fromJson);
+    if (taskBlocks.isEmpty) _taskBlocksFor = null;
     notifyListeners();
   }
 
@@ -8366,11 +8369,12 @@ class NeoAgentController extends ChangeNotifier {
     await refreshMemory();
   }
 
+  /// Creates a routine, or changes the one with [id]. [rules] says when it
+  /// runs: its `triggers` and `conditions`; what is left out stays.
   Future<void> saveTask({
     int? id,
     required String name,
-    required String triggerType,
-    required Map<String, dynamic> triggerConfig,
+    required Map<String, dynamic> rules,
     required String prompt,
     Map<String, dynamic>? taskConfig,
     String? model,
@@ -8381,8 +8385,7 @@ class NeoAgentController extends ChangeNotifier {
       backendUrl,
       id: id,
       name: name,
-      triggerType: triggerType,
-      triggerConfig: triggerConfig,
+      rules: rules,
       prompt: prompt,
       taskConfig: taskConfig,
       model: model,
@@ -8391,6 +8394,48 @@ class NeoAgentController extends ChangeNotifier {
     );
     await refreshTasks();
   }
+
+  /// What the triggers and conditions of the scoped agent's routines are
+  /// called; empty until [ensureTaskBlocks] loaded them.
+  TaskBlocks taskBlocks = TaskBlocks.empty;
+  (String?, AppLanguage)? _taskBlocksFor;
+
+  /// Loads [taskBlocks] unless they are there for this agent and language.
+  void ensureTaskBlocks() {
+    final wanted = (_scopedAgentId, currentAppLanguage);
+    if (_taskBlocksFor == wanted) return;
+    _taskBlocksFor = wanted;
+    unawaited(
+      fetchTaskBlocks().then<void>((blocks) {
+        if (_taskBlocksFor != wanted) return;
+        taskBlocks = blocks;
+        notifyListeners();
+      }, onError: (Object _) {}),
+    );
+  }
+
+  /// What a routine of the agent can be put together from.
+  Future<TaskBlocks> fetchTaskBlocks({String? agentId}) async =>
+      TaskBlocks.fromJson(
+        await _backendClient.fetchTaskBlocks(
+          backendUrl,
+          language: currentAppLanguage.code,
+          agentId: agentId ?? _scopedAgentId,
+        ),
+      );
+
+  /// Checks a routine without saving or running it: its next run, and how its
+  /// conditions stand now.
+  Future<Map<String, dynamic>> previewTask({
+    int? id,
+    required Map<String, dynamic> rules,
+    String? agentId,
+  }) => _backendClient.previewTask(
+    backendUrl,
+    id: id,
+    rules: rules,
+    agentId: agentId ?? _scopedAgentId,
+  );
 
   /// The values a trigger finds right now, for a condition to watch one.
   Future<List<TaskTriggerValue>> fetchTaskTriggerValues({
@@ -8443,8 +8488,14 @@ class NeoAgentController extends ChangeNotifier {
     try {
       await saveTask(
         name: recommendation.title,
-        triggerType: recommendation.triggerType,
-        triggerConfig: recommendation.triggerConfig,
+        rules: <String, dynamic>{
+          'triggers': <Map<String, dynamic>>[
+            <String, dynamic>{
+              'type': recommendation.triggerType,
+              'config': recommendation.triggerConfig,
+            },
+          ],
+        },
         prompt: recommendation.prompt,
         taskConfig: <String, dynamic>{'checks': recommendation.checks},
       );

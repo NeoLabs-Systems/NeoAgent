@@ -13,11 +13,11 @@ import (
 // not on every reading while it keeps passing; without one, every change
 // fires.
 
-// conditionKinds are the tests a trigger offers.
-type conditionKinds uint8
+// conditionTests are the tests a trigger offers.
+type conditionTests uint8
 
 const (
-	condEquals conditionKinds = 1 << iota
+	condEquals conditionTests = 1 << iota
 	condContains
 	condRange
 )
@@ -65,7 +65,7 @@ func conditionOf(config *jsv.Object, equalsKey string) valueCondition {
 }
 
 // readCondition checks the condition a request sets, allowing only kinds.
-func readCondition(config *jsv.Object, equalsKey string, kinds conditionKinds) (valueCondition, error) {
+func readCondition(config *jsv.Object, equalsKey string, kinds conditionTests) (valueCondition, error) {
 	var c valueCondition
 	var err error
 	c.equals = trimText(pick(config, equalsKey, toSnake(equalsKey)), 200)
@@ -91,7 +91,7 @@ func readCondition(config *jsv.Object, equalsKey string, kinds conditionKinds) (
 }
 
 // writeTo stores the condition's allowed kinds in a trigger's settings.
-func (c valueCondition) writeTo(out *jsv.Object, equalsKey string, kinds conditionKinds) {
+func (c valueCondition) writeTo(out *jsv.Object, equalsKey string, kinds conditionTests) {
 	if kinds&condEquals != 0 {
 		out.Set(equalsKey, c.equals)
 	}

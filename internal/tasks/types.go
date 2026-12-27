@@ -194,6 +194,9 @@ type Integrations interface {
 	// CheckCustomTrigger says what is wrong with a trigger of an integration
 	// the account added itself, or nil.
 	CheckCustomTrigger(ctx context.Context, userID int64, providerKey, trigger string, params *jsv.Object) error
+	// CustomTriggers lists the triggers of the integrations the account is
+	// offered that somebody added.
+	CustomTriggers(ctx context.Context, userID int64) ([]CustomTrigger, error)
 }
 
 // Web reads public web addresses with http_request's safeguards: public
@@ -251,7 +254,10 @@ type Config struct {
 	Integrations Integrations
 	Web          Web
 	Failures     Failures
-	Notices      Notices
+	// Judge answers conditions written in the owner's own words; nil leaves
+	// them to the run.
+	Judge   Judge
+	Notices Notices
 	// UserID returns the signed-in account of a request. Nil reads "userId"
 	// from the session.
 	UserID func(*http.Request) (int64, bool)

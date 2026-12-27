@@ -25,7 +25,7 @@ func forumModel(t *testing.T) *httptest.Server {
 		raw, _ := io.ReadAll(r.Body)
 		body := string(raw)
 		createTask := func(name, prompt string) map[string]any {
-			args, _ := json.Marshal(map[string]any{"name": name, "trigger_type": "webhook", "trigger_config": map[string]any{}, "prompt": prompt, "wake_here": true})
+			args, _ := json.Marshal(map[string]any{"name": name, "triggers": []any{map[string]any{"type": "webhook"}}, "prompt": prompt, "wake_here": true})
 			return map[string]any{"tool_calls": []any{map[string]any{"index": 0, "id": "call-" + name, "type": "function",
 				"function": map[string]any{"name": "create_task", "arguments": string(args)}}}}
 		}

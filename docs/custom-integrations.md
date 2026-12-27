@@ -20,7 +20,7 @@ description: Connect any HTTPS API with a small zip that describes how to sign i
 4. Check which addresses it contacts and what it can do, then **Install**.
 5. Enter your sign-in details. They are tried once before they are saved.
 
-The agent now has the tools, and **Tasks › Add task › Trigger** lists the triggers under **Custom**.
+The agent now has the tools, and **Routines › Add Routine › Add trigger** lists its triggers under **Custom**.
 
 - **Update.** Upload a zip with the same `name`. Connected accounts stay, unless the new version contacts a new address or needs another required field; then they have to sign in again.
 - **Remove.** Open the integration and choose **Remove**. This disconnects its accounts for all your agents.
@@ -201,6 +201,8 @@ What a condition does depends on the trigger:
 
 - **A single value.** The task runs once when the value starts to meet the condition, and again only after it stopped meeting it. If it already does when you create the task, that does not count. A value to watch without a condition runs the task on every change of that value alone.
 - **A list.** Only items that meet the condition count, each one once. An item that meets it later is new then.
+
+The same trigger can also be a condition of a routine that something else starts, such as "every morning, but only while the count is below 20"; see [conditions of a routine](automation.md#conditions).
 
 ## 🔒 What an integration can reach
 

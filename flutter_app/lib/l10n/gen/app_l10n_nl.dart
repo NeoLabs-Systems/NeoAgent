@@ -479,10 +479,6 @@ class AppL10nNl extends AppL10n {
       'Beheerderstoekenningen, uitnodigingslinks en beheerwijzigingen worden hier weergegeven.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Geavanceerd handmatig schema voor speciale gevallen.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Gevorderd: minuut uur dag maand weekdag.';
 
@@ -654,9 +650,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android kon niet starten';
-
-  @override
-  String get androidNotificationReceived => 'Android-melding ontvangen';
 
   @override
   String get androidOnly => 'Alleen Android';
@@ -1002,11 +995,6 @@ class AppL10nNl extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 en $arg3';
   }
 
   @override
@@ -1599,9 +1587,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Ontvanger (optioneel)';
-
-  @override
   String get assistant => 'Assistent';
 
   @override
@@ -1655,9 +1640,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get authenticatorCode => 'Authenticatiecode';
-
-  @override
-  String get authorOptional => 'Auteur (optioneel)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1966,10 +1948,6 @@ class AppL10nNl extends AppL10n {
       'Kies nu hoeveel u wilt configureren. Beide opties kunnen later worden gewijzigd.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Kies hoe deze routine moet starten. Handmatig werkt alleen via Nu uitvoeren. Het schema is op tijd gebaseerd. Integratietriggers worden geactiveerd vanuit verbonden officiële apps.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Kies er één om nu aan de slag te gaan. Je kunt er later meer toevoegen.';
 
@@ -2117,10 +2095,6 @@ class AppL10nNl extends AppL10n {
       'Door komma\'s gescheiden, bijvoorbeeld #algemeen, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Komma gescheiden. De kwestie moet ze allemaal hebben.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Opdracht mislukt ($arg1): $arg2';
   }
@@ -2263,10 +2237,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get connectInstance => 'Connect-instantie';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Sluit eerst deze integratie aan om een account te kiezen.';
 
   @override
   String get connectToThisServer => 'Maak verbinding met deze server';
@@ -2616,10 +2586,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get credentialUse => 'Referentiegebruik';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron-gebaseerde terugkerende runs en eenmalige getimede uitvoering.';
 
   @override
   String get cronExpression => 'Cron-expressie';
@@ -3217,10 +3183,6 @@ class AppL10nNl extends AppL10n {
   String get errorsProblemsFailures => 'fouten problemen mislukkingen';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Gebeurtenistypen (door komma\'s gescheiden)';
-
-  @override
   String get every15Minutes => 'Elke 15 minuten';
 
   @override
@@ -3490,9 +3452,6 @@ class AppL10nNl extends AppL10n {
   String get focusedExecutionProfile => 'Gericht uitvoeringsprofiel';
 
   @override
-  String get folderIdOptional => 'Map-ID (optioneel)';
-
-  @override
   String get folderUnavailable => 'Map niet beschikbaar';
 
   @override
@@ -3604,12 +3563,6 @@ class AppL10nNl extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot en OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'GitHub-probleem geopend';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall-geheugen gemaakt';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'GitHub-releasecontrole mislukt met HTTP $arg1.';
   }
@@ -3617,13 +3570,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'De releasepayload van GitHub was geen releaselijst.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub-gebruikersnaam waarmee het probleem is geopend';
-
-  @override
-  String get gmailMessageReceived => 'Gmail-bericht ontvangen';
 
   @override
   String get good => 'Goed';
@@ -3843,9 +3789,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Als de service een token vereist voor uitgaande verzoeken.';
-
-  @override
-  String get ignoreGroups => 'Negeer groepen';
 
   @override
   String get ignoreThisChat => 'Negeer deze chat';
@@ -4143,9 +4086,6 @@ class AppL10nNl extends AppL10n {
   String get labelOnlyYouSeeIt => 'Label (alleen jij ziet het)';
 
   @override
-  String get labelsOptional => 'Etiketten (optioneel)';
-
-  @override
   String get last24Hours => 'Afgelopen 24 uur';
 
   @override
@@ -4417,9 +4357,6 @@ class AppL10nNl extends AppL10n {
   String get localSetup => 'LOKALE INSTELLING';
 
   @override
-  String get locationCityOrPlace => 'Locatie (stad of plaats)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Locatie is vereist voor triggers van weergebeurtenissen';
 
@@ -4519,16 +4456,10 @@ class AppL10nNl extends AppL10n {
   String get manualDestination => 'Handmatige bestemming';
 
   @override
-  String get manualTrigger => 'Handmatige trigger';
-
-  @override
   String get masterPassword => 'Hoofdwachtwoord';
 
   @override
   String get matchThisDevice => 'Match dit apparaat';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Afgestemd op titel en lichaam';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5427,9 +5358,6 @@ class AppL10nNl extends AppL10n {
       'Standaard ingeschakeld voor nieuwe groepen';
 
   @override
-  String get onDemand => 'Op aanvraag';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Aan voor $arg1- of $arg2-groepen';
   }
@@ -5455,9 +5383,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Eén runtime regelt persona, groepsbeurten, ruimtegeheugen, normen, Theory of Mind en levering.';
-
-  @override
-  String get oneTimeRun => 'Eenmalige run';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5629,9 +5554,6 @@ class AppL10nNl extends AppL10n {
   String get outgoingWebhookUrl => 'Uitgaande webhook-URL';
 
   @override
-  String get outlookEmailReceived => 'Outlook-e-mail ontvangen';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Gedragsnotities van de import overschrijven.';
 
@@ -5797,9 +5719,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Kies een schema.';
-
-  @override
   String get pleaseEnterAFilename => 'Voer een bestandsnaam in.';
 
   @override
@@ -5817,10 +5736,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Voer in wanneer de routine moet worden uitgevoerd.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Selecteer een account of voer een geldige verbindings-ID in.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5980,9 +5895,6 @@ class AppL10nNl extends AppL10n {
       'zoekopdrachten worden uitgevoerd; alles wat schrijft wordt afgewezen.';
 
   @override
-  String get queryFilter => 'Opvragen/filteren';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'In de wachtrij als besturing voor de huidige run: $arg1';
   }
@@ -5995,9 +5907,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'regen_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'Voerde een script uit op de pagina';
@@ -6252,12 +6161,6 @@ class AppL10nNl extends AppL10n {
       'Vereist achter HTTPS of een TLS-proxy. Geldt na een server ';
 
   @override
-  String get requiredExampleBerlinDe => 'Vereist. Voorbeeld: Berlijn, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Vereist. Formaat: eigenaar/repository';
-
-  @override
   String get reserveAssistantHotkey => 'Reserve-assistent sneltoets';
 
   @override
@@ -6364,10 +6267,6 @@ class AppL10nNl extends AppL10n {
   String get runNow => 'Nu uitvoeren';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Run op inkomende persoonlijke WhatsApp-berichten.';
-
-  @override
   String get runQuery => 'Query uitvoeren';
 
   @override
@@ -6392,38 +6291,6 @@ class AppL10nNl extends AppL10n {
       'Voer deze server uit: accounts, updates, providers, configuratie ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Uitvoeren wanneer een bijbehorend Gmail-bericht binnenkomt.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Uitvoeren wanneer een overeenkomende Outlook-e-mail binnenkomt.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Uitvoeren wanneer een nieuw probleem dat overeenkomt met uw filters wordt geopend in een repository.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Wordt uitgevoerd wanneer er een nieuw NeoRecall-geheugen is aangemaakt dat overeenkomt met uw filters.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Uitvoeren wanneer er een melding op uw apparaat binnenkomt.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Wordt uitgevoerd wanneer een Slack-bericht overeenkomt met het geselecteerde bereik.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Uitvoeren wanneer een Teams-chatbericht overeenkomt met het geselecteerde bereik.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Wordt uitgevoerd wanneer geconfigureerde weersomstandigheden worden voorspeld voor een locatie.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'loop. Terwijl elk model is uitgeschakeld, worden modellen die providers toevoegen ';
 
@@ -6445,36 +6312,12 @@ class AppL10nNl extends AppL10n {
   String get runs => 'Uitvoeringen';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Wordt elke dag op het geselecteerde tijdstip uitgevoerd.';
-
-  @override
-  String get runsFourTimesPerHour => 'Rijdt vier keer per uur.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— runs, berichten, herinneringen, integraties, bestanden en ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'runs, berichten, herinneringen, integraties, bestanden en sessies. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Loopt van maandag tot en met vrijdag.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Werkt op geselecteerde weekdagen.';
-
-  @override
-  String get runsOncePerHour => 'Draait één keer per uur.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Wordt één keer per maand uitgevoerd op de geselecteerde dag.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Wordt alleen uitgevoerd als u op Nu uitvoeren drukt.';
 
   @override
   String get runsPerDay => 'Draait per dag';
@@ -6494,9 +6337,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Uitvoeringen, tools, geheugen, planning, vaardigheden en MCP zijn hier allemaal beschikbaar.';
-
-  @override
-  String get runsTwicePerHour => 'Rijdt tweemaal per uur.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6792,9 +6632,6 @@ class AppL10nNl extends AppL10n {
   String get senderAddress => 'Afzender adres';
 
   @override
-  String get senderFilterOptional => 'Afzenderfilter (optioneel)';
-
-  @override
   String get sentSharedAttachments => 'Gedeelde bijlagen verzonden.';
 
   @override
@@ -7077,9 +6914,6 @@ class AppL10nNl extends AppL10n {
       'Sla deze routine over voordat het model wordt aangeroepen.';
 
   @override
-  String get slackMessageReceived => 'Slack-bericht ontvangen';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Slaap $arg1-sessies';
   }
@@ -7352,10 +7186,6 @@ class AppL10nNl extends AppL10n {
   String get supportUrl => 'Ondersteunings-URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Ondersteund: rain_start, snow_start, wind_alert, temperatuur_boven, temperatuur_onder';
-
-  @override
   String get switchAgent => 'Schakel tussen agent';
 
   @override
@@ -7400,9 +7230,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Teamruimtes, kamers, kanalen en live communities.';
-
-  @override
-  String get teamsMessageReceived => 'Teamsbericht ontvangen';
 
   @override
   String get templates => 'Sjablonen';
@@ -7908,10 +7735,6 @@ class AppL10nNl extends AppL10n {
       'Deze routine is nog niet voltooid en begint dus nog steeds op het ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Deze routine wordt alleen uitgevoerd als u op Nu uitvoeren drukt.';
-
-  @override
   String get thisWeek => 'Deze week';
 
   @override
@@ -8265,9 +8088,6 @@ class AppL10nNl extends AppL10n {
   String get unlink => 'Ontkoppelen';
 
   @override
-  String get unreadOnly => 'Alleen ongelezen';
-
-  @override
   String get unsavedChanges => 'Niet-opgeslagen wijzigingen';
 
   @override
@@ -8344,10 +8164,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Gebruik meer dan 8 tekens. Langere wachtwoordzinnen werken goed.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Gebruik een datum en tijd, bijvoorbeeld 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8599,9 +8415,6 @@ class AppL10nNl extends AppL10n {
       'Weer, kalender en prioriteiten voordat uw dag begint.';
 
   @override
-  String get weatherEvent => 'Weer evenement';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8671,10 +8484,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Wat jij en NeoAgent zeggen, verschijnt hier en in de chat.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'WhatsApp persoonlijk bericht ontvangen';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9177,9 +8986,6 @@ class AppL10nNl extends AppL10n {
   String get addCoreMemoryEntry => 'Kerngeheugeninvoer toevoegen';
 
   @override
-  String get channelId => 'Kanaal-ID';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Door AI gemaakte en niet-gespecificeerde routines gebruiken de huidige standaard.';
 
@@ -9219,9 +9025,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get inProgress => 'In uitvoering';
-
-  @override
-  String get taskTrigger => 'Routinetrigger';
 
   @override
   String get bearerToken => 'Token aan toonder';
@@ -9676,16 +9479,6 @@ class AppL10nNl extends AppL10n {
   String inArg1(Object? arg1) {
     return ' in $arg1';
   }
-
-  @override
-  String get worldNews => 'Wereldnieuws';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Ren wanneer nieuwe wereldnieuws verschijnen. Uw prompt bepaalt of u op de hoogte wordt gesteld.';
-
-  @override
-  String get newsKeywordsOptional => 'Trefwoorden (optioneel)';
 
   @override
   String get worldNewsSetup => 'Wereldnieuws instellen';
@@ -10393,341 +10186,7 @@ class AppL10nNl extends AppL10n {
   String get triggerSectionCalendar => 'Kalender';
 
   @override
-  String get triggerSectionFiles => 'Bestanden en documenten';
-
-  @override
-  String get triggerSectionHome => 'Thuis en media';
-
-  @override
-  String get triggerSectionDevices => 'Apparaten en plaatsen';
-
-  @override
-  String get triggerSectionTasks => 'Routines';
-
-  @override
-  String get messagingMemberJoined => 'Lid is toegetreden';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Wordt uitgevoerd wanneer iemand lid wordt van een Discord-server, Telegram- of WhatsApp-groep, Slack-kanaal of Matrix-ruimte.';
-
-  @override
-  String get messagingMemberLeft => 'Lid is vertrokken';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Wordt uitgevoerd wanneer iemand een Discord-server, Telegram- of WhatsApp-groep, Slack-kanaal of Matrix-kamer verlaat.';
-
-  @override
-  String get messagingReactionAdded => 'Reactie toegevoegd';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Wordt uitgevoerd wanneer een toegestane persoon reageert op een bericht in een privéchat.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Berichten verbroken';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Uitvoeren wanneer een berichtenverbinding stopt en u nodig heeft, bijvoorbeeld na het afmelden.';
-
-  @override
-  String get googleCalendarEventStarting => 'Google Agenda-evenement begint';
-
-  @override
-  String get googleCalendarEventCreated => 'Google Agenda-afspraak gemaakt';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Wordt uitgevoerd wanneer er een nieuwe gebeurtenis of uitnodiging verschijnt.';
-
-  @override
-  String get outlookCalendarEventStarting => 'Outlook Agenda-evenement begint';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Volgendecloud Agenda-evenement begint';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Voer een vast aantal minuten uit vóór elke gebeurtenis.';
-
-  @override
-  String get googleDriveFileAdded => 'Google Drive-bestand toegevoegd';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Wordt uitgevoerd wanneer een bestand wordt toegevoegd aan Drive of een map daarin.';
-
-  @override
-  String get googleSheetsRowAdded => 'Google Spreadsheets-rij toegevoegd';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Uitvoeren wanneer er nieuwe rijen in een blad verschijnen.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive-bestand toegevoegd';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Uitvoeren wanneer een bestand wordt toegevoegd aan een OneDrive-map.';
-
-  @override
-  String get nextcloudFileAdded => 'Nextcloud-bestand toegevoegd';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Uitvoeren wanneer een bestand wordt toegevoegd aan een Nextcloud-map.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud-bestand met u gedeeld';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Uitvoeren wanneer iemand een bestand of map met u deelt.';
-
-  @override
-  String get notionItemAdded => 'Begrip database-item toegevoegd';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Wordt uitgevoerd wanneer een item wordt toegevoegd aan een Notion-database.';
-
-  @override
-  String get notionItemUpdated => 'Begrip database-item bijgewerkt';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Uitvoeren wanneer een item in een Notion-database verandert.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello-kaart toegevoegd aan de lijst';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Uitvoeren wanneer een kaart wordt aangemaakt in of verplaatst naar een lijst.';
-
-  @override
-  String get figmaCommentAdded => 'Figma-opmerking toegevoegd';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Wordt uitgevoerd wanneer iemand commentaar geeft op een Figma-bestand.';
-
-  @override
-  String get githubPrOpened => 'GitHub-pullverzoek geopend';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Wordt uitgevoerd wanneer een nieuw pull-verzoek wordt geopend in een repository.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'GitHub-werkstroomuitvoering is mislukt';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Uitvoeren wanneer een uitvoering van GitHub Actions mislukt.';
-
-  @override
-  String get githubCommitPushed => 'GitHub-commit gepusht';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Wordt uitgevoerd wanneer nieuwe commits een branch bereiken.';
-
-  @override
-  String get mcpServerFailed => 'MCP-server is mislukt';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Uitvoeren wanneer een werkende MCP-server faalt of moet worden aangemeld.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'De status van de Home Assistant is gewijzigd';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Wordt uitgevoerd wanneer een entiteit verandert, een status bereikt of een waarde overschrijdt.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify-track gewijzigd';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Wordt uitgevoerd wanneer een ander nummer begint te spelen.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall dagelijkse samenvatting klaar';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Wordt uitgevoerd wanneer de samenvatting van een dag definitief is.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall-gesprek opgenomen';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Wordt uitgevoerd wanneer een opgenomen gesprek eindigt.';
-
-  @override
-  String get geofenceTrigger => 'Locatie geofence';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Ren wanneer uw telefoon een plaats arriveert of verlaat. Locatietracking op de telefoon vereist.';
-
-  @override
-  String get healthMetricRecorded => 'Gezondheidsstatistiek geregistreerd';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Uitvoeren wanneer een gesynchroniseerde statusmeting binnenkomt, optioneel boven of onder een waarde.';
-
-  @override
-  String get wearableConnectionChanged => 'Draagbaar verbonden of losgekoppeld';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Ren wanneer uw wearable verbinding maakt of de verbinding verbreekt.';
-
-  @override
-  String get taskRunFinished => 'Andere routine afgerond';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Uitvoeren nadat een andere routine is voltooid, geslaagd of mislukt.';
-
-  @override
-  String get appPackageOptional => 'App-pakket (optioneel)';
-
-  @override
-  String get appPackageHelper => 'Bijvoorbeeld com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Elk platform';
-
-  @override
-  String get spaceIdOptional =>
-      'Server-, groeps-, kanaal- of kamer-ID (optioneel)';
-
-  @override
-  String get spaceIdHelper => 'Empty kijkt naar iedereen waar de bot in zit.';
-
-  @override
-  String get emojiOptional => 'Emoji (optioneel)';
-
-  @override
-  String get chatIdOptional => 'Chat-ID (optioneel)';
-
-  @override
-  String get platformOptional => 'Platform (optioneel)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Bijvoorbeeld whatsappen. Lege horloges allemaal.';
-
-  @override
-  String get minutesBefore => 'Minuten eerder';
-
-  @override
-  String get calendarIdOptional => 'Agenda-ID (optioneel)';
-
-  @override
-  String get calendarIdHelper => 'Leeg gebruikt uw primaire agenda.';
-
-  @override
-  String get invitesOnly => 'Alleen uitnodigingen van anderen';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalender';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'De naam ervan in de Nextcloud-agendalijst, bijvoorbeeld persoonlijk';
-
-  @override
-  String get folderIdOptionalHelperDrive =>
-      'Empty houdt heel Drive in de gaten.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Empty bewaakt de hoofdmap.';
-
-  @override
-  String get driveFolderIdOptional => 'Map-ID (optioneel)';
-
-  @override
-  String get spreadsheetId => 'Spreadsheet-ID';
-
-  @override
-  String get sheetRange => 'Bereik';
-
-  @override
-  String get sheetRangeHelper =>
-      'De kolommen van de tabel, bijvoorbeeld Blad1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mappad (optioneel)';
-
-  @override
-  String get folderPathHelper => 'Bijvoorbeeld Documenten';
-
-  @override
-  String get notionDatabaseId => 'Database-ID';
-
-  @override
-  String get trelloListId => 'Lijst-ID';
-
-  @override
-  String get figmaFileKey => 'Bestandssleutel';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'Via de bestandslink: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Bewaarplaats';
-
-  @override
-  String get workflowOptional => 'Werkstroom (optioneel)';
-
-  @override
-  String get workflowHelper => 'Bestandsnaam zoals ci.yml';
-
-  @override
-  String get branchOptional => 'Filiaal (optioneel)';
-
-  @override
-  String get branchHelper => 'Leeg gebruikt de standaardvertakking.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP-server-ID (optioneel)';
-
-  @override
   String get entityId => 'Entiteits-ID';
-
-  @override
-  String get entityIdHelper => 'Bijvoorbeeld binaire_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Doelstatus (optioneel)';
-
-  @override
-  String get targetStateHelper => 'Bijvoorbeeld op';
-
-  @override
-  String get aboveOptional => 'Boven (optioneel)';
-
-  @override
-  String get belowOptional => 'Hieronder (optioneel)';
-
-  @override
-  String get placeName => 'Plaatsnaam';
 
   @override
   String get latitude => 'Breedtegraad';
@@ -10736,63 +10195,18 @@ class AppL10nNl extends AppL10n {
   String get longitude => 'Lengtegraad';
 
   @override
-  String get radiusMeters => 'Straal in meters';
-
-  @override
-  String get geofenceTransition => 'Wanneer';
-
-  @override
   String get arriving => 'Aankomst';
 
   @override
   String get leaving => 'Vertrekkend';
 
   @override
-  String get healthMetric => 'Gezondheidsstatistiek';
-
-  @override
-  String get healthMetricHelper => 'Bijvoorbeeld hartslag, stappen, gewicht';
-
-  @override
-  String get wearableTransition => 'Wanneer het draagbare';
-
-  @override
-  String get wearableConnects => 'Verbindt';
-
-  @override
-  String get wearableDisconnects => 'Verbreekt de verbinding';
-
-  @override
-  String get sourceTask => 'Na routine';
-
-  @override
   String get taskOutcome => 'Resultaat';
-
-  @override
-  String get anyOutcome => 'Enige uitkomst';
-
-  @override
-  String get succeeded => 'Geslaagd';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 ontbreekt of is niet geldig.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Berichten';
-
-  @override
-  String get triggerSectionDeveloper => 'Ontwikkelaar';
-
-  @override
-  String get triggerSectionMemory => 'Geheugen';
-
-  @override
-  String get triggerSectionNews => 'Nieuws';
-
-  @override
-  String get triggerSectionSystem => 'Systeem';
 
   @override
   String get searchTriggersHint => 'Zoektriggers, apps of gebeurtenissen';
@@ -10802,15 +10216,7 @@ class AppL10nNl extends AppL10n {
       'Geen enkele trigger komt overeen met uw zoekopdracht.';
 
   @override
-  String get triggerAccountMissing => 'Nog geen account';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter kiest het eerste resultaat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1-triggers';
-  }
 
   @override
   String get addFromSkillsSh => 'Toevoegen vanuit skills.sh';
@@ -11520,13 +10926,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Namen, e-mailadressen en telefoonnummers';
-
-  @override
-  String get phoneAlarmTrigger => 'Telefoonwekker';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Wordt uitgevoerd wanneer de eerstvolgende gedeelde Android-wekker afgaat, binnen ongeveer een minuut. Wijzigingen bereiken de server zodra de telefoon synchroniseert.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14666,20 +14065,7 @@ class AppL10nNl extends AppL10n {
   String get callThinking => 'Denkt na…';
 
   @override
-  String get webWatchTrigger => 'Webpagina, feed of API gewijzigd';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Uitvoeren wanneer een openbare pagina, RSS-feed of JSON-waarde verandert of aan een voorwaarde voldoet.';
-
-  @override
   String get webWatchUrl => 'Adres';
-
-  @override
-  String get webWatchUrlHelper => 'Een openbare http(s)-pagina, feed of API';
-
-  @override
-  String get webWatchMode => 'Volgen';
 
   @override
   String get webWatchModePage => 'Paginatekst';
@@ -14689,27 +14075,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nieuwe feed-items';
-
-  @override
-  String get webWatchPath => 'JSON-pad (optioneel)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Voor JSON: waar de waarde staat, bijv. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Pagina: uitvoeren zodra dit verschijnt. Feed: alleen items die het noemen.';
-
-  @override
-  String get webWatchEquals => 'Gelijk aan (optioneel)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Voor JSON: uitvoeren wanneer de waarde precies dit wordt';
-
-  @override
-  String get webWatchInterval => 'Controleren elke (minuten)';
 
   @override
   String get resultChecks => 'Resultaatcontroles';
@@ -14921,13 +14286,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Te volgen waarde (optioneel)';
-
-  @override
-  String get triggerValueHelper =>
-      'De voorwaarden hieronder toetsen deze waarde uit het antwoord. De taak start zodra de waarde eraan gaat voldoen.';
-
-  @override
   String get triggerValueChoose => 'Kiezen uit huidige waarden';
 
   @override
@@ -14936,6 +14294,10 @@ class AppL10nNl extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Iedereen op deze server kan een eigen account verbinden. Niemand ziet je account of de geheimen.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Alleen beheerders zien deze schakelaar.';
 
   @override
   String get customIntegrationShared =>
@@ -15005,4 +14367,197 @@ class AppL10nNl extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Toont bij Uitvoeringen wat het model vóór elke stap dacht. Alleen jij kunt het zien en het wordt na een tijdje automatisch verwijderd. Geldt voor nieuwe uitvoeringen.';
+
+  @override
+  String get routineWhen => 'Wanneer een van deze dingen gebeurt';
+
+  @override
+  String get routineOnlyWhile => 'Maar alleen zolang';
+
+  @override
+  String get routineThen => 'Dan regelt je agent het';
+
+  @override
+  String get routineOr => 'of';
+
+  @override
+  String get routineAnd => 'en';
+
+  @override
+  String get routineMatchAll => 'alles klopt';
+
+  @override
+  String get routineMatchAny => 'een ervan klopt';
+
+  @override
+  String get routineAddTrigger => 'Trigger toevoegen';
+
+  @override
+  String get routineNoTriggers =>
+      'Zonder trigger draait de routine alleen wanneer je haar start.';
+
+  @override
+  String get routineNoConditions => 'Zonder voorwaarde draait ze elke keer.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Kies wat de routine start. Je kunt er meerdere toevoegen; één ervan is genoeg.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Er verschijnen er meer zodra je andere apps koppelt.';
+
+  @override
+  String get routineSentenceOnDemand => 'Draait alleen wanneer je haar start.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Draait bij: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Draait bij: $arg1 – maar alleen zolang: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'niet: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'vanaf $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'tot $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'bevat “$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'is “$arg1”';
+  }
+
+  @override
+  String get routineContains => 'bevat';
+
+  @override
+  String get routineEquals => 'is precies';
+
+  @override
+  String get routineAbove => 'is boven';
+
+  @override
+  String get routineBelow => 'is onder';
+
+  @override
+  String get routineBetween => 'ligt tussen';
+
+  @override
+  String get routineFrom => 'Van';
+
+  @override
+  String get routineUntil => 'Tot';
+
+  @override
+  String get routineEveryDay => 'Geen dag gekozen: geldt elke dag.';
+
+  @override
+  String get routineValue => 'Waarde';
+
+  @override
+  String get routineEventValue => 'Waarnaar wordt gekeken';
+
+  @override
+  String get routineEventOther => 'Iets anders…';
+
+  @override
+  String get routineEventPath => 'Naam van de waarde';
+
+  @override
+  String get routineEventPathHelp =>
+      'Zoals die in de gebeurtenis heet, bijvoorbeeld order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Kijkt naar wat een trigger meebrengt, zoals een e-mail. Een schema brengt niets mee, dus daar wordt dit overgeslagen.';
+
+  @override
+  String get routineWords => 'Wat moet waar zijn?';
+
+  @override
+  String get routineWordsExample => 'Bijvoorbeeld: het is echt dringend';
+
+  @override
+  String get routineInverted => 'Omkeren';
+
+  @override
+  String get routineInvertedHelp => 'Draait alleen zolang dit niet klopt.';
+
+  @override
+  String get routineGroup => 'Groep';
+
+  @override
+  String get routineGroupHelp =>
+      'Voorwaarden die onderling verbonden zijn, zoals “A en (B of C)”.';
+
+  @override
+  String get routineAccountMissing => 'Kies het gekoppelde account.';
+
+  @override
+  String get routineBlockGone =>
+      'Dit is hier niet meer beschikbaar. Het blijft zoals het is opgeslagen; verwijder het als je het niet nodig hebt.';
+
+  @override
+  String get routineTimeMissing => 'Kies een tijdspanne of een weekdag.';
+
+  @override
+  String get routineValueMissing =>
+      'Kies waarnaar wordt gekeken en vul een waarde in.';
+
+  @override
+  String get routineWordsMissing => 'Schrijf wat waar moet zijn.';
+
+  @override
+  String get routineCheckNow => 'Nu controleren';
+
+  @override
+  String get routineCheckMet => 'Klopt op dit moment';
+
+  @override
+  String get routineCheckUnmet => 'Klopt op dit moment niet';
+
+  @override
+  String get routineCheckUnknown => 'Kon niet worden gelezen';
+
+  @override
+  String get routineCheckLater => 'Wordt bij de start bepaald';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Volgende uitvoering: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Tegengehouden $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Voorwaarde toevoegen';
+
+  @override
+  String get routineComparison => 'Vergelijking';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '“$arg1”';
+  }
 }

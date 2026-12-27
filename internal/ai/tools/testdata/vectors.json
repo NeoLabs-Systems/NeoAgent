@@ -4432,6 +4432,10 @@
        },
        "type": "array"
       },
+      "finished": {
+       "description": "Set when the task is done or no longer wanted, so it is not carried over.",
+       "type": "boolean"
+      },
       "goal": {
        "description": "What the whole task is meant to achieve.",
        "type": "string"
@@ -4468,10 +4472,6 @@
         "type": "object"
        },
        "type": "array"
-      },
-      "finished": {
-       "type": "boolean",
-       "description": "Set when the task is done or no longer wanted, so it is not carried over."
       }
      },
      "type": "object"
@@ -4493,6 +4493,9 @@
         "type": "string"
        },
        "type": "array"
+      },
+      "finished": {
+       "type": "boolean"
       },
       "goal": {
        "type": "string"
@@ -4526,9 +4529,6 @@
         "type": "object"
        },
        "type": "array"
-      },
-      "finished": {
-       "type": "boolean"
       }
      },
      "type": "object"
@@ -5186,13 +5186,20 @@
        "description": "For check_in_here, the latest time the owner agreed to receive it, as an ISO timestamp with an offset. Omit when no cutoff was agreed.",
        "type": "string"
       },
-      "wake_here": {
-       "description": "Wake you here instead of running on its own: when the trigger fires, the event reaches the run at work in this conversation, or starts your next turn in it.",
-       "type": "boolean"
-      },
       "check_in_here": {
        "description": "Deliver an explicitly requested one-time check-in to this same private messaging chat.",
        "type": "boolean"
+      },
+      "checks": {
+       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "conditions": {
+       "description": "What must also hold when a trigger fires, otherwise the routine does not run: { match: \"all\" | \"any\", items: [...] }. Items are { kind: \"time\",",
+       "type": "object"
       },
       "enabled": {
        "description": "Whether to activate immediately.",
@@ -5202,17 +5209,6 @@
        "description": "Optional model override.",
        "type": "string"
       },
-      "until": {
-       "description": "What ends the routine, if it only runs until something happens (\"Marta is back\"). Its runs and your chats are told, so whichever learns of it can switch it off.",
-       "type": "string"
-      },
-      "checks": {
-       "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok.",
-       "items": {
-        "type": "object"
-       },
-       "type": "array"
-      },
       "name": {
        "description": "Short descriptive name for the routine.",
        "type": "string"
@@ -5221,21 +5217,25 @@
        "description": "The instructions the agent will run when the trigger fires.",
        "type": "string"
       },
-      "trigger": {
-       "description": "Unified trigger object. Prefer { type: \"manual\" | \"schedule\" | integration_trigger_type, config: {...} }.",
-       "type": "object"
+      "triggers": {
+       "description": "What starts the routine: a list of { type, config }; any one of them is enough. [] runs only on demand. Types: schedule, web_watch (a page,",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
-      "trigger_config": {
-       "description": "Trigger-specific configuration object. For schedule triggers prefer { mode: \"recurring\", cronExpression: \"m h dom mon dow\" } or { mode: \"one_time\",",
-       "type": "object"
-      },
-      "trigger_type": {
-       "description": "One of: schedule, manual, web_watch (a page, feed or JSON address changed), webhook, or an app event; a wrong name is answered with the list.",
+      "until": {
+       "description": "What ends the routine, if it only runs until something happens (\"Marta is back\"). Its runs and your chats are told, so whichever learns of it can switch it off.",
        "type": "string"
+      },
+      "wake_here": {
+       "description": "Wake you here instead of running on its own: when the trigger fires, the event reaches the run at work in this conversation, or starts your next turn in it.",
+       "type": "boolean"
       }
      },
      "required": [
       "name",
+      "triggers",
       "prompt"
      ],
      "type": "object"
@@ -5249,17 +5249,8 @@
       "check_in_expires_at": {
        "type": "string"
       },
-      "wake_here": {
-       "type": "boolean"
-      },
       "check_in_here": {
        "type": "boolean"
-      },
-      "enabled": {
-       "type": "boolean"
-      },
-      "model": {
-       "type": "string"
       },
       "checks": {
        "items": {
@@ -5267,27 +5258,37 @@
        },
        "type": "array"
       },
+      "conditions": {
+       "type": "object"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "model": {
+       "type": "string"
+      },
       "name": {
        "type": "string"
       },
       "prompt": {
        "type": "string"
       },
-      "trigger": {
-       "type": "object"
-      },
-      "trigger_config": {
-       "type": "object"
-      },
-      "trigger_type": {
-       "type": "string"
+      "triggers": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "until": {
        "type": "string"
+      },
+      "wake_here": {
+       "type": "boolean"
       }
      },
      "required": [
       "name",
+      "triggers",
       "prompt"
      ],
      "type": "object"
@@ -5298,7 +5299,7 @@
    "name": "list_tasks",
    "withDescriptions": {
     "access": "read",
-    "description": "List the user's saved routines (scheduled, triggered or manual automations) for this agent. Do not use for ordinary immediate replies.",
+    "description": "List the user's saved routines (scheduled, triggered or manual automations) for this agent, with their triggers, conditions, next run, and why one last held back. Do not use for ordinary immediate replies.",
     "name": "list_tasks",
     "parameters": {
      "properties": {},
@@ -5353,21 +5354,16 @@
    "name": "update_task",
    "withDescriptions": {
     "access": "write",
-    "description": "Update a saved routine, including its trigger, prompt, or enabled state.",
+    "description": "Update a saved routine: its triggers, conditions, prompt, or enabled state. Only what you give changes.",
     "name": "update_task",
     "parameters": {
      "properties": {
-      "enabled": {
-       "description": "Enable or disable the task.",
-       "type": "boolean"
-      },
-      "model": {
-       "description": "Specific AI model ID for this task. Set to empty string to clear the override.",
-       "type": "string"
-      },
-      "until": {
-       "description": "What ends the routine, as in create_task. Set to empty string to clear it.",
-       "type": "string"
+      "add_triggers": {
+       "description": "Triggers to add, each { type, config } as in create_task.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "checks": {
        "description": "Checks every run must pass before its result is delivered; a failing run is retried. Each is { type, ... }: delivers, result_text, tool_succeeded or url_ok.",
@@ -5375,6 +5371,18 @@
         "type": "object"
        },
        "type": "array"
+      },
+      "conditions": {
+       "description": "The whole new conditions, as in create_task; { items: [] } removes them.",
+       "type": "object"
+      },
+      "enabled": {
+       "description": "Enable or disable the task.",
+       "type": "boolean"
+      },
+      "model": {
+       "description": "Specific AI model ID for this task. Set to empty string to clear the override.",
+       "type": "string"
       },
       "name": {
        "description": "New name for the routine.",
@@ -5384,20 +5392,26 @@
        "description": "Updated task prompt.",
        "type": "string"
       },
+      "remove_triggers": {
+       "description": "Ids of triggers to remove, from list_tasks.",
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
       "task_id": {
        "description": "The numeric ID of the routine to update.",
        "type": "number"
       },
-      "trigger": {
-       "description": "Unified trigger object. Use { type, config } to update trigger in one section.",
-       "type": "object"
+      "triggers": {
+       "description": "The whole new list of triggers, replacing the present one; keep an entry's id to change it. [] runs only on demand.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
-      "trigger_config": {
-       "description": "Updated trigger-specific configuration. For schedule triggers use mode+cronExpression (recurring) or mode+runAt (one_time),",
-       "type": "object"
-      },
-      "trigger_type": {
-       "description": "Updated trigger type, e.g. manual, schedule, or integration trigger type.",
+      "until": {
+       "description": "What ends the routine, as in create_task. Set to empty string to clear it.",
        "type": "string"
       }
      },
@@ -5412,11 +5426,11 @@
     "name": "update_task",
     "parameters": {
      "properties": {
-      "enabled": {
-       "type": "boolean"
-      },
-      "model": {
-       "type": "string"
+      "add_triggers": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "checks": {
        "items": {
@@ -5424,23 +5438,35 @@
        },
        "type": "array"
       },
+      "conditions": {
+       "type": "object"
+      },
+      "enabled": {
+       "type": "boolean"
+      },
+      "model": {
+       "type": "string"
+      },
       "name": {
        "type": "string"
       },
       "prompt": {
        "type": "string"
       },
+      "remove_triggers": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
       "task_id": {
        "type": "number"
       },
-      "trigger": {
-       "type": "object"
-      },
-      "trigger_config": {
-       "type": "object"
-      },
-      "trigger_type": {
-       "type": "string"
+      "triggers": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
       },
       "until": {
        "type": "string"
@@ -5449,6 +5475,84 @@
      "required": [
       "task_id"
      ],
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "list_task_blocks",
+   "withDescriptions": {
+    "access": "read",
+    "description": "List the triggers and conditions routines can be put together from, how each is written, and the connected accounts they can use. Use before setting up a trigger you do not know.",
+    "name": "list_task_blocks",
+    "parameters": {
+     "properties": {
+      "query": {
+       "description": "Only triggers matching this word, such as mail, calendar or a type name.",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "read",
+    "name": "list_task_blocks",
+    "parameters": {
+     "properties": {
+      "query": {
+       "type": "string"
+      }
+     },
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "test_task",
+   "withDescriptions": {
+    "access": "read",
+    "description": "Try out a routine without saving or running it: checks triggers and conditions, shows the next run, what the triggers find now, and how each condition stands. Use before saving one with app events or conditions, and to find out why one does not run.",
+    "name": "test_task",
+    "parameters": {
+     "properties": {
+      "conditions": {
+       "description": "Conditions to test, as in create_task.",
+       "type": "object"
+      },
+      "task_id": {
+       "description": "A saved routine to test; triggers and conditions given with it are tested in place of its own.",
+       "type": "number"
+      },
+      "triggers": {
+       "description": "Triggers to test, as in create_task.",
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "read",
+    "name": "test_task",
+    "parameters": {
+     "properties": {
+      "conditions": {
+       "type": "object"
+      },
+      "task_id": {
+       "type": "number"
+      },
+      "triggers": {
+       "items": {
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
      "type": "object"
     }
    }
@@ -5846,27 +5950,26 @@
     "description": "Speak text aloud as an audio file with the text-to-speech model set in Settings → Voice. Returns the file path; send it with send_message and media_path to share it as a voice message on WhatsApp, Telegram, Discord, etc.",
     "name": "generate_speech",
     "parameters": {
-     "type": "object",
      "properties": {
       "text": {
-       "type": "string",
-       "description": "Exactly what to say, written as it should be spoken"
+       "description": "Exactly what to say, written as it should be spoken",
+       "type": "string"
       },
       "voice": {
-       "type": "string",
-       "description": "Optional voice name or ID the speech model offers; leave out for its default voice"
+       "description": "Optional voice name or ID the speech model offers; leave out for its default voice",
+       "type": "string"
       }
      },
      "required": [
       "text"
-     ]
+     ],
+     "type": "object"
     }
    },
    "withoutDescriptions": {
     "access": "write",
     "name": "generate_speech",
     "parameters": {
-     "type": "object",
      "properties": {
       "text": {
        "type": "string"
@@ -5877,7 +5980,8 @@
      },
      "required": [
       "text"
-     ]
+     ],
+     "type": "object"
     }
    }
   },
@@ -19654,6 +19758,8 @@
   "list_tasks",
   "delete_task",
   "update_task",
+  "list_task_blocks",
+  "test_task",
   "mcp_add_server",
   "mcp_list_servers",
   "mcp_remove_server",

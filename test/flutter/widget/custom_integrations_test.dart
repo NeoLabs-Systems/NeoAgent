@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:neoagent_flutter/features/tasks/task_blocks.dart';
 import 'package:neoagent_flutter/main.dart';
 import 'package:neoagent_flutter/src/backend_client.dart';
 import 'package:neoagent_flutter/src/health_bridge.dart';
@@ -27,6 +28,46 @@ const _triggers = <Map<String, dynamic>>[
     ],
   },
 ];
+
+/// What the server makes of the integration's trigger.
+const _blocks = <String, dynamic>{
+  'triggers': <Map<String, dynamic>>[
+    <String, dynamic>{
+      'key': 'custom_shop:new_order',
+      'type': 'custom_integration',
+      'section': 'Shop',
+      'label': 'Shop: New order',
+      'description': 'Runs when orders appear.',
+      'icon': 'extension',
+      'providerKey': 'custom_shop',
+      'accounts': <Map<String, dynamic>>[
+        <String, dynamic>{'id': 5, 'label': 'ann'},
+        <String, dynamic>{'id': 6, 'label': 'bob'},
+      ],
+      'available': true,
+      'fixed': <String, dynamic>{
+        'provider': 'custom_shop',
+        'trigger': 'new_order',
+      },
+      'fields': <Map<String, dynamic>>[
+        <String, dynamic>{
+          'key': 'params.status',
+          'label': 'Order status',
+          'kind': 'text',
+        },
+        <String, dynamic>{'key': 'path', 'label': 'Value', 'kind': 'value'},
+        <String, dynamic>{'key': 'below', 'label': 'Below', 'kind': 'number'},
+        <String, dynamic>{
+          'key': 'checkIntervalMinutes',
+          'label': 'Interval',
+          'kind': 'number',
+          'default': 30,
+        },
+      ],
+    },
+  ],
+  'conditions': <Map<String, dynamic>>[],
+};
 
 Map<String, dynamic> _shop({
   required bool connected,
@@ -114,8 +155,7 @@ class _TaskController extends NeoAgentController {
   _TaskController()
     : super(backendClient: BackendClient(), healthBridge: HealthBridge());
 
-  String? savedType;
-  Map<String, dynamic>? savedConfig;
+  Map<String, dynamic>? savedRules;
   Map<String, dynamic>? sampledConfig;
 
   @override
@@ -131,30 +171,30 @@ class _TaskController extends NeoAgentController {
     ];
   }
 
-  /// Null makes the integration missing, as after it was removed.
-  List<OfficialIntegrationItem> integrations = <OfficialIntegrationItem>[
-    OfficialIntegrationItem.fromJson(_shop(connected: true)),
-  ];
+  TaskBlocks blocks = TaskBlocks.fromJson(_blocks);
 
   @override
-  Future<List<OfficialIntegrationItem>> fetchOfficialIntegrationsForAgent(
-    String? agentId,
-  ) async => integrations;
+  Future<TaskBlocks> fetchTaskBlocks({String? agentId}) async => blocks;
+
+  /// The settings of the only trigger that was saved.
+  Map<String, dynamic> get savedConfig {
+    final trigger = (savedRules!['triggers'] as List).single as Map;
+    expect(trigger['type'], 'custom_integration');
+    return trigger['config'] as Map<String, dynamic>;
+  }
 
   @override
   Future<void> saveTask({
     int? id,
     required String name,
-    required String triggerType,
-    required Map<String, dynamic> triggerConfig,
+    required Map<String, dynamic> rules,
     required String prompt,
     Map<String, dynamic>? taskConfig,
     String? model,
     bool enabled = true,
     String? agentId,
   }) async {
-    savedType = triggerType;
-    savedConfig = triggerConfig;
+    savedRules = rules;
   }
 }
 
@@ -341,6 +381,7 @@ void main() {
     await tester.pumpAndSettle();
     bool on() => tester.widget<SwitchListTile>(_shareSwitch).value;
     expect(on(), isFalse);
+    expect(find.text('Only admins see this switch.'), findsOneWidget);
     await tester.tap(_shareSwitch);
     await tester.pumpAndSettle();
     expect(on(), isTrue);
@@ -378,6 +419,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Remove'), findsOneWidget);
     expect(_shareSwitch, findsNothing);
+    expect(find.text('Only admins see this switch.'), findsNothing);
   });
 
   Future<_TaskController> openTask(
@@ -388,7 +430,7 @@ void main() {
     _useWindow(tester);
     final controller = _TaskController();
     addTearDown(controller.dispose);
-    if (removed) controller.integrations = const <OfficialIntegrationItem>[];
+    if (removed) controller.blocks = TaskBlocks.empty;
     controller.taskItems = <TaskItem>[
       TaskItem.fromJson(<String, dynamic>{
         'id': 7,
@@ -428,14 +470,14 @@ void main() {
       'triggerType': 'manual',
       'triggerConfig': <String, dynamic>{},
     });
-    await tester.tap(find.text('Manual Trigger'));
+    await tester.tap(find.text('Add trigger'));
     await tester.pumpAndSettle();
     // The list is lazy; searching brings the trigger into view.
     await tester.enterText(find.byType(TextField).last, 'shop');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Shop: New order'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownButtonFormField<int>));
+    await tester.tap(find.text('Account'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ann').last);
     await tester.pumpAndSettle();
@@ -444,24 +486,37 @@ void main() {
       'open',
     );
     await save(tester);
-    expect(controller.savedType, 'custom_integration');
     expect(controller.savedConfig, <String, dynamic>{
       'connectionId': 5,
+      'provider': 'custom_shop',
       'trigger': 'new_order',
       'params': <String, dynamic>{'status': 'open'},
       'checkIntervalMinutes': 30,
     });
   });
 
+  Future<void> openTrigger(WidgetTester tester) async {
+    final block = find.descendant(
+      of: find.byType(Dialog),
+      matching: find.textContaining('Shop: New order ('),
+    );
+    await tester.tap(block.first);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a saved trigger opens with its settings', (tester) async {
     final controller = await openTask(tester, <String, dynamic>{
       'triggerType': 'custom_integration',
       'triggerConfig': saved,
     });
-    expect(find.text('Shop: New order'), findsOneWidget);
+    await openTrigger(tester);
     expect(find.widgetWithText(TextField, 'open'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'open'), 'paid');
     await save(tester);
-    expect(controller.savedConfig, <String, dynamic>{...saved}..remove('provider'));
+    expect(controller.savedConfig, <String, dynamic>{
+      ...saved,
+      'params': <String, dynamic>{'status': 'paid'},
+    });
   });
 
   testWidgets('a condition watches a value picked from the answer', (
@@ -471,6 +526,7 @@ void main() {
       'triggerType': 'custom_integration',
       'triggerConfig': saved,
     });
+    await openTrigger(tester);
     final choose = find.byTooltip('Choose from current values');
     await tester.ensureVisible(choose);
     await tester.tap(choose);
@@ -481,13 +537,13 @@ void main() {
     await tester.tap(find.text('42'));
     await tester.pumpAndSettle();
     await tester.enterText(
-      find.widgetWithText(TextField, 'Below (optional)'),
+      find.widgetWithText(TextField, 'Below'),
       '20',
     );
     await save(tester);
-    expect(controller.savedConfig!['path'], 'total');
-    expect(controller.savedConfig!['below'], 20);
-    expect(controller.savedConfig!.containsKey('above'), isFalse);
+    expect(controller.savedConfig['path'], 'total');
+    expect(controller.savedConfig['below'], 20);
+    expect(controller.savedConfig.containsKey('above'), isFalse);
   });
 
   testWidgets('a trigger keeps its settings without its integration', (
@@ -502,7 +558,6 @@ void main() {
       removed: true,
     );
     await save(tester);
-    expect(controller.savedType, 'custom_integration');
-    expect(controller.savedConfig, saved);
+    expect(controller.savedRules, isEmpty);
   });
 }

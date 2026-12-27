@@ -476,10 +476,6 @@ class AppL10nBg extends AppL10n {
       'Тук се показват административни субсидии, връзки за покани и промени в управлението.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Разширен ръчен график за специални случаи.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Разширено: минута час ден месец делничен ден.';
 
@@ -650,9 +646,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android не може да стартира';
-
-  @override
-  String get androidNotificationReceived => 'Получено известие за Android';
 
   @override
   String get androidOnly => 'Само за Android';
@@ -997,11 +990,6 @@ class AppL10nBg extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 при $arg3';
   }
 
   @override
@@ -1593,9 +1581,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Assignee (optional)';
-
-  @override
   String get assistant => 'Помощник';
 
   @override
@@ -1649,9 +1634,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get authenticatorCode => 'Код за удостоверяване';
-
-  @override
-  String get authorOptional => 'Автор (по избор)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1961,10 +1943,6 @@ class AppL10nBg extends AppL10n {
       'Choose how much you want to configure now. Both options can be changed later.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Изберете как да започва тази рутина. Ръчният режим се изпълнява само с Изпълни сега. Графикът е базиран на времето. Тригерите за интеграция се задействат от свързани официални приложения.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Choose one to get started now. Можете да добавите още по-късно.';
 
@@ -2111,10 +2089,6 @@ class AppL10nBg extends AppL10n {
       'Comma-separated, for example #general, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Разделени със запетая. Броят трябва да има всички от тях.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Command failed ($arg1): $arg2';
   }
@@ -2257,10 +2231,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get connectInstance => 'Свържете екземпляр';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Първо свържете тази интеграция, за да изберете акаунт.';
 
   @override
   String get connectToThisServer => 'Свържете се с този сървър';
@@ -2614,10 +2584,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get credentialUse => 'Използване на идентификационни данни';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Базирани на Cron повтарящи се изпълнявания и еднократно изпълнение във време.';
 
   @override
   String get cronExpression => 'Cron израз';
@@ -3213,10 +3179,6 @@ class AppL10nBg extends AppL10n {
   String get errorsProblemsFailures => 'грешки проблеми неуспехи';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Типове събития (разделени със запетая)';
-
-  @override
   String get every15Minutes => 'На всеки 15 минути';
 
   @override
@@ -3487,9 +3449,6 @@ class AppL10nBg extends AppL10n {
   String get focusedExecutionProfile => 'Фокусиран профил на изпълнение';
 
   @override
-  String get folderIdOptional => 'ID на папка (по избор)';
-
-  @override
   String get folderUnavailable => 'Папката е недостъпна';
 
   @override
@@ -3599,12 +3558,6 @@ class AppL10nBg extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot и OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Проблемът с GitHub е отворен';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall памет е създадена';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Проверката на версията на GitHub е неуспешна с HTTP $arg1.';
   }
@@ -3612,13 +3565,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'Полезният товар на изданието на GitHub не беше списък с версии.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'Потребителско име на GitHub, което е отворило проблема';
-
-  @override
-  String get gmailMessageReceived => 'Съобщението в Gmail е получено';
 
   @override
   String get good => 'добре';
@@ -3837,9 +3783,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Ако услугата изисква токен при изходящи заявки.';
-
-  @override
-  String get ignoreGroups => 'Игнориране на групи';
 
   @override
   String get ignoreThisChat => 'Игнорирайте този чат';
@@ -4139,9 +4082,6 @@ class AppL10nBg extends AppL10n {
   String get labelOnlyYouSeeIt => 'Етикет (само вие го виждате)';
 
   @override
-  String get labelsOptional => 'Етикети (по избор)';
-
-  @override
   String get last24Hours => 'Последни 24 часа';
 
   @override
@@ -4415,9 +4355,6 @@ class AppL10nBg extends AppL10n {
   String get localSetup => 'ЛОКАЛНА НАСТРОЙКА';
 
   @override
-  String get locationCityOrPlace => 'Местоположение (град или място)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Изисква се местоположение за задействане на метеорологични събития';
 
@@ -4517,17 +4454,10 @@ class AppL10nBg extends AppL10n {
   String get manualDestination => 'Ръчна дестинация';
 
   @override
-  String get manualTrigger => 'Ръчно задействане';
-
-  @override
   String get masterPassword => 'Главна парола';
 
   @override
   String get matchThisDevice => 'Съпоставете това устройство';
-
-  @override
-  String get matchedAgainstTitleAndBody =>
-      'Съпоставени със заглавието и тялото';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5423,9 +5353,6 @@ class AppL10nBg extends AppL10n {
       'Включено по подразбиране за нови групи';
 
   @override
-  String get onDemand => 'При поискване';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Включено за $arg1 от $arg2 групи';
   }
@@ -5451,9 +5378,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Едно време за изпълнение контролира личността, груповото редуване, паметта на стаята, нормите, теорията на ума и доставката.';
-
-  @override
-  String get oneTimeRun => 'Еднократно бягане';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5626,9 +5550,6 @@ class AppL10nBg extends AppL10n {
   String get outgoingWebhookUrl => 'URL адрес на изходящ уеб кукичка';
 
   @override
-  String get outlookEmailReceived => 'Имейлът на Outlook е получен';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Презаписване на бележки за поведение от импортирането.';
 
@@ -5793,9 +5714,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Моля, изберете график.';
-
-  @override
   String get pleaseEnterAFilename => 'Моля, въведете име на файл.';
 
   @override
@@ -5814,10 +5732,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Моля, въведете кога трябва да се изпълни рутината.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Моля, изберете акаунт или въведете валиден ID за връзка.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5978,9 +5892,6 @@ class AppL10nBg extends AppL10n {
       'изпълнение на заявки; всичко, което пише, се отхвърля.';
 
   @override
-  String get queryFilter => 'Заявка / Филтър';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'На опашка като управление за текущото изпълнение: $arg1';
   }
@@ -5993,9 +5904,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'дъжд_начало, вятър_предупреждение';
 
   @override
   String get ranAScriptInThePage => 'Стартира скрипт в страницата';
@@ -6252,13 +6160,6 @@ class AppL10nBg extends AppL10n {
       'Изисква се зад HTTPS или TLS прокси. Прилага се след сървър ';
 
   @override
-  String get requiredExampleBerlinDe =>
-      'Задължително. Пример: Берлин, Германия';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Задължително. Формат: собственик/репо';
-
-  @override
   String get reserveAssistantHotkey => 'Бърз клавиш за резервен асистент';
 
   @override
@@ -6365,10 +6266,6 @@ class AppL10nBg extends AppL10n {
   String get runNow => 'Изпълни сега';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Работете с входящи лични съобщения в WhatsApp.';
-
-  @override
   String get runQuery => 'Изпълнение на заявка';
 
   @override
@@ -6393,38 +6290,6 @@ class AppL10nBg extends AppL10n {
       'Стартирайте този сървър: акаунти, актуализации, доставчици, конфигурация ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Стартирайте, когато пристигне съответстващо съобщение в Gmail.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Стартирайте, когато пристигне съответстващ имейл на Outlook.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Стартирайте, когато нов проблем, съответстващ на вашите филтри, се отвори в хранилище.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Стартирайте, когато бъде създадена нова NeoRecall памет, съответстваща на вашите филтри.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Стартирайте, когато на вашето устройство пристигне известие.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Изпълнение, когато Slack съобщение отговаря на избрания обхват.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Изпълнение, когато съобщение за чат на Teams съответства на избрания обхват.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Стартирайте, когато се прогнозират конфигурирани метеорологични събития за местоположение.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'тичам. Докато всеки модел е изключен, моделите, които доставчиците добавят ';
 
@@ -6446,36 +6311,12 @@ class AppL10nBg extends AppL10n {
   String get runs => 'Изпълнения';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Изпълнява се всеки ден в избрания час.';
-
-  @override
-  String get runsFourTimesPerHour => 'Работи четири пъти на час.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— работи, съобщения, спомени, интеграции, файлове и ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'работи, съобщения, спомени, интеграции, файлове и сесии. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Работи от понеделник до петък.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Работи в избрани дни от седмицата.';
-
-  @override
-  String get runsOncePerHour => 'Пуска се веднъж на час.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Изпълнява се веднъж месечно в избрания ден.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Стартира само когато натиснете Run Now.';
 
   @override
   String get runsPerDay => 'Работи на ден';
@@ -6495,9 +6336,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Изпълнения, инструменти, памет, планиране, умения и MCP са налични тук.';
-
-  @override
-  String get runsTwicePerHour => 'Работи два пъти на час.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6796,9 +6634,6 @@ class AppL10nBg extends AppL10n {
   String get senderAddress => 'Адрес на изпращача';
 
   @override
-  String get senderFilterOptional => 'Филтър за подателя (по избор)';
-
-  @override
   String get sentSharedAttachments => 'Изпратени споделени прикачени файлове.';
 
   @override
@@ -7082,9 +6917,6 @@ class AppL10nBg extends AppL10n {
       'Пропуснете тази рутина, преди да извика модела.';
 
   @override
-  String get slackMessageReceived => 'Получено е слабо съобщение';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Сън $arg1 сесии';
   }
@@ -7358,10 +7190,6 @@ class AppL10nBg extends AppL10n {
   String get supportUrl => 'URL адрес за поддръжка';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Поддържани: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Превключете агент';
 
   @override
@@ -7406,9 +7234,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Екипни пространства, стаи, канали и общности на живо.';
-
-  @override
-  String get teamsMessageReceived => 'Съобщението на екипите е получено';
 
   @override
   String get templates => 'Шаблони';
@@ -7915,10 +7740,6 @@ class AppL10nBg extends AppL10n {
       'Тази рутина все още няма завършено изпълнение, така че все още започва от ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Тази рутина ще се изпълни само когато натиснете Изпълни сега.';
-
-  @override
   String get thisWeek => 'Тази седмица';
 
   @override
@@ -8276,9 +8097,6 @@ class AppL10nBg extends AppL10n {
   String get unlink => 'Прекратете връзката';
 
   @override
-  String get unreadOnly => 'Само непрочетени';
-
-  @override
   String get unsavedChanges => 'Незапазени промени';
 
   @override
@@ -8355,10 +8173,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Използвайте 8+ знака. По-дългите пароли работят добре.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Използвайте дата и час, например 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8609,9 +8423,6 @@ class AppL10nBg extends AppL10n {
       'Време, календар и приоритети преди началото на деня ви.';
 
   @override
-  String get weatherEvent => 'Времето Събитие';
-
-  @override
   String get web => 'Мрежа';
 
   @override
@@ -8682,10 +8493,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Това, което вие и NeoAgent казвате, се появява тук и в чата.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Получено е лично съобщение в WhatsApp';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9191,9 +8998,6 @@ class AppL10nBg extends AppL10n {
   String get addCoreMemoryEntry => 'Добавяне на запис за основна памет';
 
   @override
-  String get channelId => 'ID на канала';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Създадените от AI и неопределените рутини използват текущата настройка по подразбиране.';
 
@@ -9234,9 +9038,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get inProgress => 'В ход';
-
-  @override
-  String get taskTrigger => 'Задействане на рутина';
 
   @override
   String get bearerToken => 'Токен на носител';
@@ -9692,16 +9493,6 @@ class AppL10nBg extends AppL10n {
   String inArg1(Object? arg1) {
     return ' в $arg1';
   }
-
-  @override
-  String get worldNews => 'Световни новини';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Стартирайте, когато се появят нови световни заглавия. Вашата подкана решава дали да ви уведоми.';
-
-  @override
-  String get newsKeywordsOptional => 'Ключови думи (по избор)';
 
   @override
   String get worldNewsSetup => 'Настройка на световните новини';
@@ -10406,345 +10197,7 @@ class AppL10nBg extends AppL10n {
   String get triggerSectionCalendar => 'Календар';
 
   @override
-  String get triggerSectionFiles => 'Файлове и документи';
-
-  @override
-  String get triggerSectionHome => 'Начало и медии';
-
-  @override
-  String get triggerSectionDevices => 'Устройства и места';
-
-  @override
-  String get triggerSectionTasks => 'Рутини';
-
-  @override
-  String get messagingMemberJoined => 'Член се присъедини';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Стартирайте, когато някой се присъедини към Discord сървър, Telegram или WhatsApp група, Slack канал или Matrix стая.';
-
-  @override
-  String get messagingMemberLeft => 'Напуснал член';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Стартирайте, когато някой напусне сървър на Discord, група в Telegram или WhatsApp, канал Slack или стая на Matrix.';
-
-  @override
-  String get messagingReactionAdded => 'Добавена е реакция';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Стартирайте, когато разрешено лице реагира на съобщение в личен чат.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Съобщенията са прекъснати';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Стартирайте, когато връзката за съобщения спре и се нуждае от вас, като например след излизане.';
-
-  @override
-  String get googleCalendarEventStarting => 'Започва събитие в Google Календар';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Създадено събитие в Google Календар';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Стартирайте, когато се появи ново събитие или покана.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Стартира събитие в календара на Outlook';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Започва събитие в календара на Nextcloud';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Пуснете определен брой минути преди всяко събитие.';
-
-  @override
-  String get googleDriveFileAdded => 'Добавен е файл в Google Диск';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Изпълнява се, когато файл се добави към Диск или папка в него.';
-
-  @override
-  String get googleSheetsRowAdded => 'Добавен е ред в Google Таблици';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Изпълнение, когато се появят нови редове в лист.';
-
-  @override
-  String get onedriveFileAdded => 'Файлът на OneDrive е добавен';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Стартирайте, когато файл е добавен към папка на OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Добавен файл Nextcloud';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Стартирайте, когато файл е добавен към папка Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud файл, споделен с вас';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Стартирайте, когато някой сподели файл или папка с вас.';
-
-  @override
-  String get notionItemAdded =>
-      'Добавен е елемент от базата данни на понятието';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Изпълнява се, когато даден елемент е добавен към база данни на Notion.';
-
-  @override
-  String get notionItemUpdated =>
-      'Актуализиран е елемент от базата данни на Notion';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Стартирайте, когато се промени елемент в база данни на Notion.';
-
-  @override
-  String get trelloCardEnteredList => 'Картата Trello е добавена към списъка';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Изпълнява се, когато карта е създадена в или преместена в списък.';
-
-  @override
-  String get figmaCommentAdded => 'Добавен е коментар на Figma';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Стартирайте, когато някой коментира файл на Figma.';
-
-  @override
-  String get githubPrOpened => 'Заявката за изтегляне на GitHub е отворена';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Изпълнение, когато в хранилище се отвори нова заявка за изтегляне.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'Неуспешно изпълнение на работния поток на GitHub';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Изпълнение при неуспешно изпълнение на GitHub Actions.';
-
-  @override
-  String get githubCommitPushed => 'Изпратен ангажимент на GitHub';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Стартирайте, когато новите ангажименти достигнат клон.';
-
-  @override
-  String get mcpServerFailed => 'MCP сървърът е неуспешен';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Стартирайте, когато работещ MCP сървър се повреди или се нуждае от влизане.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'Състоянието на Home Assistant е променено';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Изпълнение, когато обект се промени, достигне състояние или пресече стойност.';
-
-  @override
-  String get spotifyTrackChanged => 'Песента на Spotify е променена';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Стартирайте, когато започне да се възпроизвежда друга песен.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'Готово ежедневно резюме на NeoRecall';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Стартирайте, когато обобщението за деня е окончателно.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'Разговорът на NeoRecall е записан';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Стартирайте, когато записан разговор приключи.';
-
-  @override
-  String get geofenceTrigger => 'Геопреграда за местоположение';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Стартирайте, когато телефонът ви пристигне или напусне дадено място. Нуждае се от проследяване на местоположението на телефона.';
-
-  @override
-  String get healthMetricRecorded => 'Здравният показател е записан';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Изпълнение, когато пристигне синхронизирано отчитане на здравето, по желание над или под стойност.';
-
-  @override
-  String get wearableConnectionChanged => 'Носимо свързано или изключено';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Стартирайте, когато вашето носимо устройство се свързва или прекъсва.';
-
-  @override
-  String get taskRunFinished => 'Друга рутина приключи';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Стартирайте, след като друга рутина приключи, успее или се провали.';
-
-  @override
-  String get appPackageOptional => 'Пакет за приложения (по избор)';
-
-  @override
-  String get appPackageHelper => 'Например com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Всякаква платформа';
-
-  @override
-  String get spaceIdOptional =>
-      'ID на сървър, група, канал или стая (по избор)';
-
-  @override
-  String get spaceIdHelper => 'Empty наблюдава всеки, в който е ботът.';
-
-  @override
-  String get emojiOptional => 'Емоджи (по избор)';
-
-  @override
-  String get chatIdOptional => 'ID на чата (по избор)';
-
-  @override
-  String get platformOptional => 'Платформа (по избор)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Например whatsapp. Празни часовници всички.';
-
-  @override
-  String get minutesBefore => 'Минути преди';
-
-  @override
-  String get calendarIdOptional => 'ID на календара (по избор)';
-
-  @override
-  String get calendarIdHelper => 'Empty използва основния ви календар.';
-
-  @override
-  String get invitesOnly => 'Само покани от други';
-
-  @override
-  String get nextcloudCalendarPath => 'Календар';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Името му в списъка с календари Nextcloud, например лично';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Празните часовници на целия Диск.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Empty наблюдава основната папка.';
-
-  @override
-  String get driveFolderIdOptional => 'ID на папка (по избор)';
-
-  @override
-  String get spreadsheetId => 'ИД на електронна таблица';
-
-  @override
-  String get sheetRange => 'Обхват';
-
-  @override
-  String get sheetRangeHelper => 'Колоните на таблицата, например Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Път на папката (по избор)';
-
-  @override
-  String get folderPathHelper => 'Например Документи';
-
-  @override
-  String get notionDatabaseId => 'ID на база данни';
-
-  @override
-  String get trelloListId => 'ID на списъка';
-
-  @override
-  String get figmaFileKey => 'Файлов ключ';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'От връзката към файла: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Хранилище';
-
-  @override
-  String get workflowOptional => 'Работен процес (по избор)';
-
-  @override
-  String get workflowHelper => 'Име на файл като ci.yml';
-
-  @override
-  String get branchOptional => 'Клон (по избор)';
-
-  @override
-  String get branchHelper => 'Empty използва клона по подразбиране.';
-
-  @override
-  String get mcpServerIdOptional => 'ID на MCP сървър (по избор)';
-
-  @override
   String get entityId => 'ID на обекта';
-
-  @override
-  String get entityIdHelper => 'Например binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Целево състояние (по избор)';
-
-  @override
-  String get targetStateHelper => 'Например на';
-
-  @override
-  String get aboveOptional => 'Горе (по избор)';
-
-  @override
-  String get belowOptional => 'По-долу (по избор)';
-
-  @override
-  String get placeName => 'Име на място';
 
   @override
   String get latitude => 'Географска ширина';
@@ -10753,63 +10206,18 @@ class AppL10nBg extends AppL10n {
   String get longitude => 'Географска дължина';
 
   @override
-  String get radiusMeters => 'Радиус в метри';
-
-  @override
-  String get geofenceTransition => 'Кога';
-
-  @override
   String get arriving => 'Пристигане';
 
   @override
   String get leaving => 'напускане';
 
   @override
-  String get healthMetric => 'Здравен показател';
-
-  @override
-  String get healthMetricHelper => 'Например heart_rate, стъпки, тегло';
-
-  @override
-  String get wearableTransition => 'Когато носими';
-
-  @override
-  String get wearableConnects => 'Свързва се';
-
-  @override
-  String get wearableDisconnects => 'Прекъсва връзката';
-
-  @override
-  String get sourceTask => 'След рутина';
-
-  @override
   String get taskOutcome => 'Резултат';
-
-  @override
-  String get anyOutcome => 'Всякакъв резултат';
-
-  @override
-  String get succeeded => 'Успял';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 липсва или не е валиден.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Съобщения';
-
-  @override
-  String get triggerSectionDeveloper => 'Разработчик';
-
-  @override
-  String get triggerSectionMemory => 'памет';
-
-  @override
-  String get triggerSectionNews => 'Новини';
-
-  @override
-  String get triggerSectionSystem => 'система';
 
   @override
   String get searchTriggersHint =>
@@ -10820,15 +10228,7 @@ class AppL10nBg extends AppL10n {
       'Нито един тригер не отговаря на вашето търсене.';
 
   @override
-  String get triggerAccountMissing => 'Все още няма акаунт';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter избира първия резултат';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 задейства';
-  }
 
   @override
   String get addFromSkillsSh => 'Добавете от skills.sh';
@@ -11543,13 +10943,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get phoneSyncContactsHint => 'Имена, имейл адреси и телефонни номера';
-
-  @override
-  String get phoneAlarmTrigger => 'Аларма на телефона';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Изпълнява се, когато наближи срокът на следващата споделена аларма на Android, с точност около минута. Промените стигат до сървъра при синхронизиране на телефона.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14677,20 +14070,7 @@ class AppL10nBg extends AppL10n {
   String get callThinking => 'Мисли…';
 
   @override
-  String get webWatchTrigger => 'Уеб страница, емисия или API са променени';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Изпълнение, когато публична страница, RSS емисия или JSON стойност се промени или изпълни условие.';
-
-  @override
   String get webWatchUrl => 'Адрес';
-
-  @override
-  String get webWatchUrlHelper => 'Публична http(s) страница, емисия или API';
-
-  @override
-  String get webWatchMode => 'Наблюдение';
 
   @override
   String get webWatchModePage => 'Текст на страницата';
@@ -14700,27 +14080,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Нови елементи в емисията';
-
-  @override
-  String get webWatchPath => 'JSON път (по избор)';
-
-  @override
-  String get webWatchPathHelper =>
-      'За JSON: къде е стойността, напр. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Страница: изпълнение, когато това се появи. Емисия: само елементи, които го споменават.';
-
-  @override
-  String get webWatchEquals => 'Равно на (по избор)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'За JSON: изпълнение, когато стойността стане точно тази';
-
-  @override
-  String get webWatchInterval => 'Проверка на всеки (минути)';
 
   @override
   String get resultChecks => 'Проверки на резултата';
@@ -14933,13 +14292,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Наблюдавана стойност (по избор)';
-
-  @override
-  String get triggerValueHelper =>
-      'Условията по-долу проверяват тази стойност от отговора. Задачата стартира, когато тя започне да ги изпълнява.';
-
-  @override
   String get triggerValueChoose => 'Избор от текущите стойности';
 
   @override
@@ -14948,6 +14300,10 @@ class AppL10nBg extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Всеки на този сървър може да свърже собствен акаунт. Никой не вижда вашия акаунт или тайните.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Само администраторите виждат този превключвател.';
 
   @override
   String get customIntegrationShared =>
@@ -15015,4 +14371,199 @@ class AppL10nBg extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Показва в изпълненията какво е мислил моделът преди всяка стъпка. Само вие го виждате и след известно време се изтрива автоматично. Важи за нови изпълнения.';
+
+  @override
+  String get routineWhen => 'Когато се случи едно от тези неща';
+
+  @override
+  String get routineOnlyWhile => 'Но само докато';
+
+  @override
+  String get routineThen => 'Тогава вашият агент се погрижва';
+
+  @override
+  String get routineOr => 'или';
+
+  @override
+  String get routineAnd => 'и';
+
+  @override
+  String get routineMatchAll => 'всичко е изпълнено';
+
+  @override
+  String get routineMatchAny => 'едно от тях е изпълнено';
+
+  @override
+  String get routineAddTrigger => 'Добавяне на тригер';
+
+  @override
+  String get routineNoTriggers =>
+      'Без тригер рутината се изпълнява само когато я стартирате.';
+
+  @override
+  String get routineNoConditions => 'Без условие се изпълнява всеки път.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Изберете какво стартира рутината. Можете да добавите няколко; достатъчен е един от тях.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Още ще се появят, когато свържете други приложения.';
+
+  @override
+  String get routineSentenceOnDemand =>
+      'Изпълнява се само когато я стартирате.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Изпълнява се при: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Изпълнява се при: $arg1 – но само докато: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'не: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'от $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'до $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'съдържа „$arg1“';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'е „$arg1“';
+  }
+
+  @override
+  String get routineContains => 'съдържа';
+
+  @override
+  String get routineEquals => 'е точно';
+
+  @override
+  String get routineAbove => 'е над';
+
+  @override
+  String get routineBelow => 'е под';
+
+  @override
+  String get routineBetween => 'е между';
+
+  @override
+  String get routineFrom => 'От';
+
+  @override
+  String get routineUntil => 'До';
+
+  @override
+  String get routineEveryDay => 'Няма избран ден: важи всеки ден.';
+
+  @override
+  String get routineValue => 'Стойност';
+
+  @override
+  String get routineEventValue => 'Какво да се провери';
+
+  @override
+  String get routineEventOther => 'Нещо друго…';
+
+  @override
+  String get routineEventPath => 'Име на стойността';
+
+  @override
+  String get routineEventPathHelp =>
+      'Както се нарича в събитието, например order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Проверява това, което тригерът носи, например имейл. Графикът не носи нищо, затова там това се пропуска.';
+
+  @override
+  String get routineWords => 'Какво трябва да е вярно?';
+
+  @override
+  String get routineWordsExample => 'Например: наистина е спешно';
+
+  @override
+  String get routineInverted => 'Обръщане';
+
+  @override
+  String get routineInvertedHelp => 'Изпълнява се само докато това не важи.';
+
+  @override
+  String get routineGroup => 'Група';
+
+  @override
+  String get routineGroupHelp =>
+      'Условия, свързани помежду си, например „А и (Б или В)“.';
+
+  @override
+  String get routineAccountMissing => 'Изберете свързания акаунт.';
+
+  @override
+  String get routineBlockGone =>
+      'Това вече не е налично тук. Остава както е запазено; премахнете го, ако не ви трябва.';
+
+  @override
+  String get routineTimeMissing =>
+      'Изберете времеви интервал или ден от седмицата.';
+
+  @override
+  String get routineValueMissing =>
+      'Изберете какво да се провери и въведете стойност.';
+
+  @override
+  String get routineWordsMissing => 'Напишете какво трябва да е вярно.';
+
+  @override
+  String get routineCheckNow => 'Проверка сега';
+
+  @override
+  String get routineCheckMet => 'Важи в момента';
+
+  @override
+  String get routineCheckUnmet => 'Не важи в момента';
+
+  @override
+  String get routineCheckUnknown => 'Не можа да се прочете';
+
+  @override
+  String get routineCheckLater => 'Решава се при стартиране';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Следващо изпълнение: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Задържана $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Добавяне на условие';
+
+  @override
+  String get routineComparison => 'Сравнение';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1“';
+  }
 }

@@ -471,10 +471,6 @@ class AppL10nMt extends AppL10n {
       'L-għotjiet tal-amministrazzjoni, il-links tal-istedina u l-bidliet fil-ġestjoni jidhru hawn.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Skeda manwali avvanzata għal każijiet speċjali.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Avvanzat: minuta siegħa jum xahar jum tal-ġimgħa.';
 
@@ -646,9 +642,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android ma setax jibda';
-
-  @override
-  String get androidNotificationReceived => 'Notifika Android Riċevuta';
 
   @override
   String get androidOnly => 'Android biss';
@@ -993,11 +986,6 @@ class AppL10nMt extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 fi $arg3';
   }
 
   @override
@@ -1590,9 +1578,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Assenjatur (mhux obbligatorju)';
-
-  @override
   String get assistant => 'Assistent';
 
   @override
@@ -1645,9 +1630,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get authenticatorCode => 'Kodiċi awtentikatur';
-
-  @override
-  String get authorOptional => 'Awtur (mhux obbligatorju)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1956,10 +1938,6 @@ class AppL10nMt extends AppL10n {
       'Agħżel kemm trid tikkonfigura issa. Iż-żewġ għażliet jistgħu jinbidlu aktar tard.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Agħżel kif għandha tibda din ir-rutina. Il-manwal jaħdem biss fuq Run Now. L-iskeda hija bbażata fuq il-ħin. It-triggers tal-integrazzjoni jinxtegħlu minn apps uffiċjali konnessi.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Agħżel waħda biex tibda issa. Tista \'żżid aktar aktar tard.';
 
@@ -2106,10 +2084,6 @@ class AppL10nMt extends AppL10n {
       'Separati bil-virgola, pereżempju #ġenerali, #għajnuna';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Virgola separata. Il-kwistjoni għandu jkollha kollha kemm huma.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Kmand falla ($arg1): $arg2';
   }
@@ -2251,10 +2225,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get connectInstance => 'Qabbad Istanza';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Qabbad din l-integrazzjoni l-ewwel biex tagħżel kont.';
 
   @override
   String get connectToThisServer => 'Qabbad ma\' dan is-server';
@@ -2609,10 +2579,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get credentialUse => 'Użu tal-Kredenzjali';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Tiġrijiet rikorrenti bbażati fuq Cron u eżekuzzjoni f\'ħin ta\' darba.';
 
   @override
   String get cronExpression => 'Cron espressjoni';
@@ -3212,10 +3178,6 @@ class AppL10nMt extends AppL10n {
   String get errorsProblemsFailures => 'żbalji problemi fallimenti';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Tipi ta\' Avvenimenti (separati bil-virgola)';
-
-  @override
   String get every15Minutes => 'Kull 15-il minuta';
 
   @override
@@ -3486,9 +3448,6 @@ class AppL10nMt extends AppL10n {
   String get focusedExecutionProfile => 'Profil ta\' eżekuzzjoni ffukat';
 
   @override
-  String get folderIdOptional => 'ID tal-folder (mhux obbligatorju)';
-
-  @override
   String get folderUnavailable => 'Folder mhux disponibbli';
 
   @override
@@ -3599,12 +3558,6 @@ class AppL10nMt extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot u OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Kwistjoni GitHub Miftuħa';
-
-  @override
-  String get neorecallMemoryCreated => 'Memorja NeoRecall Maħluqa';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Il-kontroll tar-rilaxx ta\' GitHub falla b\'HTTP $arg1.';
   }
@@ -3612,13 +3565,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'It-tagħbija ta \'rilaxx ta\' GitHub ma kinitx lista ta \'rilaxx.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'L-isem tal-utent GitHub li fetaħ il-kwistjoni';
-
-  @override
-  String get gmailMessageReceived => 'Messaġġ tal-Gmail Riċevut';
 
   @override
   String get good => 'Tajjeb';
@@ -3839,9 +3785,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Jekk is-servizz jeħtieġ token fuq talbiet ħerġin.';
-
-  @override
-  String get ignoreGroups => 'Injora Gruppi';
 
   @override
   String get ignoreThisChat => 'Injora dan iċ-chat';
@@ -4141,9 +4084,6 @@ class AppL10nMt extends AppL10n {
   String get labelOnlyYouSeeIt => 'Tikketta (tarah biss int)';
 
   @override
-  String get labelsOptional => 'Tikketti (mhux obbligatorju)';
-
-  @override
   String get last24Hours => 'L-aħħar 24 siegħa';
 
   @override
@@ -4416,9 +4356,6 @@ class AppL10nMt extends AppL10n {
   String get localSetup => 'SETUP LOKALI';
 
   @override
-  String get locationCityOrPlace => 'Post (belt jew post)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Il-post huwa meħtieġ għal avveniment tat-temp li jqajjem';
 
@@ -4518,16 +4455,10 @@ class AppL10nMt extends AppL10n {
   String get manualDestination => 'Destinazzjoni manwali';
 
   @override
-  String get manualTrigger => 'Trigger Manwal';
-
-  @override
   String get masterPassword => 'Password prinċipali';
 
   @override
   String get matchThisDevice => 'Qabbel dan l-apparat';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Imqabbla mat-titlu u l-korp';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5423,9 +5354,6 @@ class AppL10nMt extends AppL10n {
       'Ixgħel awtomatikament għal gruppi ġodda';
 
   @override
-  String get onDemand => 'Fuq Talba';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Fuq għal $arg1 ta \'gruppi $arg2';
   }
@@ -5451,9 +5379,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Runtime wieħed jikkontrolla l-persuna, it-teħid tad-dawran tal-grupp, il-memorja tal-kamra, in-normi, it-Teorija tal-Moħħ, u l-kunsinna.';
-
-  @override
-  String get oneTimeRun => 'Ġirja ta\' darba';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5625,9 +5550,6 @@ class AppL10nMt extends AppL10n {
   String get outgoingWebhookUrl => 'URL tal-webhook li joħroġ';
 
   @override
-  String get outlookEmailReceived => 'Email Outlook Riċevut';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Ikteb fuq l-imġiba noti mill-importazzjoni.';
 
@@ -5793,9 +5715,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Jekk jogħġbok agħżel skeda.';
-
-  @override
   String get pleaseEnterAFilename => 'Jekk jogħġbok daħħal isem tal-fajl.';
 
   @override
@@ -5814,10 +5733,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Jekk jogħġbok daħħal meta r-rutina għandha tibda.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Jekk jogħġbok agħżel kont jew daħħal ID ta\' konnessjoni valida.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5974,9 +5889,6 @@ class AppL10nMt extends AppL10n {
       'mistoqsijiet jitmexxew; kull ħaġa li tikteb tiġi miċħuda.';
 
   @override
-  String get queryFilter => 'Mistoqsija / Iffiltra';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Fil-kju bħala istering għall-ġirja kurrenti: $arg1';
   }
@@ -5989,9 +5901,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'Mexxa script fil-paġna';
@@ -6246,12 +6155,6 @@ class AppL10nMt extends AppL10n {
       'Meħtieġa wara HTTPS jew proxy TLS. Japplika wara server ';
 
   @override
-  String get requiredExampleBerlinDe => 'Meħtieġa. Eżempju: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Meħtieġa. Format: sid/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Riżerva hotkey assistent';
 
   @override
@@ -6358,10 +6261,6 @@ class AppL10nMt extends AppL10n {
   String get runNow => 'Esegwixxi issa';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Mexxi fuq messaġġi WhatsApp personali deħlin.';
-
-  @override
   String get runQuery => 'Mexxi mistoqsija';
 
   @override
@@ -6386,38 +6285,6 @@ class AppL10nMt extends AppL10n {
       'Mexxi dan is-server: kontijiet, aġġornamenti, fornituri, konfigurazzjoni ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Mexxi meta jasal messaġġ tal-Gmail li jaqbel.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Mexxi meta tasal email ta\' Outlook li taqbel.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Mexxi meta tinfetaħ kwistjoni ġdida li taqbel mal-filtri tiegħek f\'repożitorju.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Mexxi meta tinħoloq memorja NeoRecall ġdida li taqbel mal-filtri tiegħek.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Mexxi meta tasal notifika fuq it-tagħmir tiegħek.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Mexxi meta messaġġ Slack jaqbel mal-ambitu magħżul.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Mexxi meta messaġġ taċ-chat tat-Timijiet jaqbel mal-ambitu magħżul.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Mexxi meta l-avvenimenti tat-temp konfigurati jkunu mbassra għal post.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'run. Filwaqt li kull mudell huwa mitfi, mudelli li l-fornituri jżidu ';
 
@@ -6439,33 +6306,12 @@ class AppL10nMt extends AppL10n {
   String get runs => 'Eżekuzzjonijiet';
 
   @override
-  String get runsEveryDayAtTheSelected => 'Tmexxi kuljum fil-ħin magħżul.';
-
-  @override
-  String get runsFourTimesPerHour => 'Runs erba \'darbiet fis-siegħa.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— ġirjiet, messaġġi, memorji, integrazzjonijiet, fajls u ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'runs, messaġġi, memorji, integrazzjonijiet, fajls u sessjonijiet. ';
-
-  @override
-  String get runsMondayThroughFriday => 'It-Tnejn sal-Ġimgħa.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Timxi fuq ġranet tal-ġimgħa magħżula.';
-
-  @override
-  String get runsOncePerHour => 'Jiġi darba fis-siegħa.';
-
-  @override
-  String get runsOncePerMonthOnThe => 'Tmexxi darba fix-xahar fil-jum magħżul.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Jiġi biss meta tagħfas Run Now.';
 
   @override
   String get runsPerDay => 'Runs kuljum';
@@ -6485,9 +6331,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Runs, għodod, memorja, skedar, ħiliet, u MCP huma kollha disponibbli hawn.';
-
-  @override
-  String get runsTwicePerHour => 'Runs darbtejn fis-siegħa.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6785,9 +6628,6 @@ class AppL10nMt extends AppL10n {
   String get senderAddress => 'Indirizz tal-mittent';
 
   @override
-  String get senderFilterOptional => 'Filtru mittenti (mhux obbligatorju)';
-
-  @override
   String get sentSharedAttachments => 'Mibgħuta attachments kondiviżi.';
 
   @override
@@ -7071,9 +6911,6 @@ class AppL10nMt extends AppL10n {
       'Aqbeż din ir-rutina qabel ma ssejjaħ il-mudell.';
 
   @override
-  String get slackMessageReceived => 'Messaġġ Slack Riċevut';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Sleep $arg1 sessjonijiet';
   }
@@ -7346,10 +7183,6 @@ class AppL10nMt extends AppL10n {
   String get supportUrl => 'Appoġġ URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Appoġġjati: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Aġent tal-iswiċċ';
 
   @override
@@ -7394,9 +7227,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Spazji tat-tim, kmamar, kanali, u komunitajiet ħajjin.';
-
-  @override
-  String get teamsMessageReceived => 'Messaġġ tat-Timijiet Riċevut';
 
   @override
   String get templates => 'Mudelli';
@@ -7903,10 +7733,6 @@ class AppL10nMt extends AppL10n {
       'Din ir-rutina għadha ma tlestietx, għalhekk għadha tibda fil- ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Din ir-rutina tibda biss meta tagħfas Run Now.';
-
-  @override
   String get thisWeek => 'Din il-ġimgħa';
 
   @override
@@ -8259,9 +8085,6 @@ class AppL10nMt extends AppL10n {
   String get unlink => 'Unlink';
 
   @override
-  String get unreadOnly => 'Mhux moqrija Biss';
-
-  @override
   String get unsavedChanges => 'Bidliet mhux salvati';
 
   @override
@@ -8339,10 +8162,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Uża 8+ karattri. Passphrases itwal jaħdmu tajjeb.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Uża data u ħin, pereżempju 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8593,9 +8412,6 @@ class AppL10nMt extends AppL10n {
       'It-temp, il-kalendarju u l-prijoritajiet qabel tibda l-ġurnata tiegħek.';
 
   @override
-  String get weatherEvent => 'Avveniment tat-Temp';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8666,10 +8482,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Dak li inti u NeoAgent tgħid jidher hawn u fiċ-chat.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Messaġġ Personali WhatsApp Riċevut';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9171,9 +8983,6 @@ class AppL10nMt extends AppL10n {
   String get addCoreMemoryEntry => 'Żid Dħul tal-Memorja Core';
 
   @override
-  String get channelId => 'ID tal-kanal';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutini maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.';
 
@@ -9214,9 +9023,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get inProgress => 'Fil-progress';
-
-  @override
-  String get taskTrigger => 'Trigger tar-rutina';
 
   @override
   String get bearerToken => 'Token tal-bearer';
@@ -9672,16 +9478,6 @@ class AppL10nMt extends AppL10n {
   String inArg1(Object? arg1) {
     return ' fi $arg1';
   }
-
-  @override
-  String get worldNews => 'Aħbarijiet Dinjija';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Mexxi meta jidhru aħbarijiet tad-dinja ġodda. Il-pront tiegħek jiddeċiedi jekk jinnotifikakx.';
-
-  @override
-  String get newsKeywordsOptional => 'Kliem ewlieni (mhux obbligatorju)';
 
   @override
   String get worldNewsSetup => 'Setup tal-Aħbarijiet Dinjija';
@@ -10386,346 +10182,7 @@ class AppL10nMt extends AppL10n {
   String get triggerSectionCalendar => 'Kalendarju';
 
   @override
-  String get triggerSectionFiles => 'Fajls u dokumenti';
-
-  @override
-  String get triggerSectionHome => 'Dar u midja';
-
-  @override
-  String get triggerSectionDevices => 'Apparati u postijiet';
-
-  @override
-  String get triggerSectionTasks => 'Rutini';
-
-  @override
-  String get messagingMemberJoined => 'Membru ingħaqad';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Mexxi meta xi ħadd jingħaqad ma\' server Discord, grupp Telegram jew WhatsApp, kanal Slack, jew kamra Matrix.';
-
-  @override
-  String get messagingMemberLeft => 'Membru telaq';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Mexxi meta xi ħadd iħalli server Discord, Telegram jew grupp WhatsApp, kanal Slack, jew kamra Matrix.';
-
-  @override
-  String get messagingReactionAdded => 'Reazzjoni miżjuda';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Mexxi meta persuna permessa tirreaġixxi għal messaġġ f\'chat privat.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Messaġġi skonnettjati';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Mexxi meta konnessjoni ta\' messaġġi tieqaf u teħtieġek, bħal wara d-logout.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      'Jibda l-avveniment tal-Google Calendar';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Maħluq avveniment tal-Google Calendar';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Mexxi meta tidher avveniment jew stedina ġdida.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Avveniment tal-Kalendarju tal-Outlook jibda';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Jibda l-avveniment tal-Kalendarju Nextcloud';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Mexxi numru stabbilit ta\' minuti qabel kull avveniment.';
-
-  @override
-  String get googleDriveFileAdded => 'Miżjud fajl Google Drive';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Mexxi meta fajl jiżdied ma\' Drive jew folder fih.';
-
-  @override
-  String get googleSheetsRowAdded => 'Miżjud ir-ringiela ta\' Google Sheets';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Mexxi meta ringieli ġodda jidhru f\'folja.';
-
-  @override
-  String get onedriveFileAdded => 'Miżjud fajl OneDrive';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Mexxi meta fajl jiżdied ma\' folder ta\' OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Miżjud fajl Nextcloud';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Mexxi meta fajl jiġi miżjud ma \'folder Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Fajl Nextcloud maqsum miegħek';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Mexxi meta xi ħadd jaqsam fajl jew folder miegħek.';
-
-  @override
-  String get notionItemAdded => 'Oġġett tad-database tal-kunċetti miżjud';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Mexxi meta oġġett jiġi miżjud ma \'database Notion.';
-
-  @override
-  String get notionItemUpdated => 'Oġġett tad-database tal-kunċetti aġġornat';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Mexxi meta oġġett f\'database Notion jinbidel.';
-
-  @override
-  String get trelloCardEnteredList => 'Karta Trello miżjuda mal-lista';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Mexxi meta karta tinħoloq jew titmexxa f\'lista.';
-
-  @override
-  String get figmaCommentAdded => 'Kumment Figma miżjud';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Mexxi meta xi ħadd jikkummenta fuq fajl Figma.';
-
-  @override
-  String get githubPrOpened => 'It-talba tal-ġibda tal-GitHub infetħet';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Mexxi meta tinfetaħ talba ġdida tal-ġibda f\'repożitorju.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'It-tmexxija tal-fluss tax-xogħol GitHub falliet';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Mexxi meta tħaddim ta\' GitHub Actions jonqos.';
-
-  @override
-  String get githubCommitPushed => 'GitHub impenn imbuttat';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Mexxi meta kommessi ġodda jilħqu fergħa.';
-
-  @override
-  String get mcpServerFailed => 'Is-server MCP falla';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Mexxi meta server MCP li kien qed jaħdem jonqos jew jeħtieġ li tidħol.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'L-istat tal-Assistent tad-Dar inbidel';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Mexxi meta entità tinbidel, tilħaq stat, jew taqsam valur.';
-
-  @override
-  String get spotifyTrackChanged => 'Il-binarju ta\' Spotify inbidel';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Mexxi meta tibda tindaqq track differenti.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall sommarju ta\' kuljum lest';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Mexxi meta s-sommarju ta\' jum ikun finali.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'Konverżazzjoni NeoRecall irreġistrata';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Mexxi meta tispiċċa konverżazzjoni rreġistrata.';
-
-  @override
-  String get geofenceTrigger => 'Ġeofence tal-post';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Mexxi meta t-telefown tiegħek jasal jew iħalli post. Jeħtieġ traċċar tal-post fuq it-telefon.';
-
-  @override
-  String get healthMetricRecorded => 'Metrika tas-saħħa rreġistrata';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Mexxi meta jasal qari tas-saħħa sinkronizzat, b\'għażla \'l fuq jew taħt valur.';
-
-  @override
-  String get wearableConnectionChanged =>
-      'Li jintlibes konness jew skonnettjat';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Mexxi meta l-ilbies tiegħek jgħaqqad jew jiskonnettja.';
-
-  @override
-  String get taskRunFinished => 'Rutina oħra lesta';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Mexxi wara li rutina oħra tispiċċa, tirnexxi jew tfalli.';
-
-  @override
-  String get appPackageOptional => 'Pakkett tal-app (mhux obbligatorju)';
-
-  @override
-  String get appPackageHelper => 'Per eżempju com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Kwalunkwe pjattaforma';
-
-  @override
-  String get spaceIdOptional =>
-      'Server, grupp, kanal, jew ID tal-kamra (mhux obbligatorju)';
-
-  @override
-  String get spaceIdHelper => 'Arloġġi vojta kull wieħed fih il-bot.';
-
-  @override
-  String get emojiOptional => 'Emoji (mhux obbligatorju)';
-
-  @override
-  String get chatIdOptional => 'Chat ID (mhux obbligatorju)';
-
-  @override
-  String get platformOptional => 'Pjattaforma (mhux obbligatorja)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Per eżempju whatsapp. Arloġġi vojta kollha.';
-
-  @override
-  String get minutesBefore => 'Minuti qabel';
-
-  @override
-  String get calendarIdOptional => 'ID tal-kalendarju (mhux obbligatorju)';
-
-  @override
-  String get calendarIdHelper => 'Vojta juża l-kalendarju primarju tiegħek.';
-
-  @override
-  String get invitesOnly => 'Stediniet biss minn ħaddieħor';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalendarju';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Isem fil-lista tal-kalendarju Nextcloud, pereżempju personali';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Arloġġi vojta kollha ta\' Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Vojt jara l-fowlder tal-għeruq.';
-
-  @override
-  String get driveFolderIdOptional => 'ID tal-folder (mhux obbligatorju)';
-
-  @override
-  String get spreadsheetId => 'ID tal-ispreadsheet';
-
-  @override
-  String get sheetRange => 'Firxa';
-
-  @override
-  String get sheetRangeHelper =>
-      'Il-kolonni tat-tabella, pereżempju Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mogħdija tal-folder (mhux obbligatorja)';
-
-  @override
-  String get folderPathHelper => 'Per eżempju Dokumenti';
-
-  @override
-  String get notionDatabaseId => 'ID tad-database';
-
-  @override
-  String get trelloListId => 'Lista ID';
-
-  @override
-  String get figmaFileKey => 'Ċavetta tal-fajl';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'Mill-link tal-fajl: figma.com/file/<key>/...';
-
-  @override
-  String get githubRepository => 'Repożitorju';
-
-  @override
-  String get workflowOptional => 'Fluss tax-xogħol (mhux obbligatorju)';
-
-  @override
-  String get workflowHelper => 'Isem tal-fajl bħal ci.yml';
-
-  @override
-  String get branchOptional => 'Fergħa (mhux obbligatorja)';
-
-  @override
-  String get branchHelper => 'Vojt juża l-fergħa default.';
-
-  @override
-  String get mcpServerIdOptional => 'ID tas-server MCP (mhux obbligatorju)';
-
-  @override
   String get entityId => 'ID tal-Entità';
-
-  @override
-  String get entityIdHelper => 'Per eżempju binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Stat fil-mira (mhux obbligatorju)';
-
-  @override
-  String get targetStateHelper => 'Per eżempju fuq';
-
-  @override
-  String get aboveOptional => 'Fuq (mhux obbligatorju)';
-
-  @override
-  String get belowOptional => 'Hawn taħt (mhux obbligatorju)';
-
-  @override
-  String get placeName => 'Isem tal-post';
 
   @override
   String get latitude => 'Latitudni';
@@ -10734,63 +10191,18 @@ class AppL10nMt extends AppL10n {
   String get longitude => 'Lonġitudni';
 
   @override
-  String get radiusMeters => 'Raġġ f\'metri';
-
-  @override
-  String get geofenceTransition => 'Meta';
-
-  @override
   String get arriving => 'Wasal';
 
   @override
   String get leaving => 'Nitilqu';
 
   @override
-  String get healthMetric => 'Metrika tas-saħħa';
-
-  @override
-  String get healthMetricHelper => 'Per eżempju heart_rate, passi, piż';
-
-  @override
-  String get wearableTransition => 'Meta l-wearable';
-
-  @override
-  String get wearableConnects => 'Tgħaqqad';
-
-  @override
-  String get wearableDisconnects => 'Skonnettja';
-
-  @override
-  String get sourceTask => 'Wara r-rutina';
-
-  @override
   String get taskOutcome => 'Riżultat';
-
-  @override
-  String get anyOutcome => 'Kwalunkwe riżultat';
-
-  @override
-  String get succeeded => 'Irnexxielu';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 huwa nieqes jew mhux validu.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Messaġġi';
-
-  @override
-  String get triggerSectionDeveloper => 'Żviluppatur';
-
-  @override
-  String get triggerSectionMemory => 'Memorja';
-
-  @override
-  String get triggerSectionNews => 'Aħbarijiet';
-
-  @override
-  String get triggerSectionSystem => 'Sistema';
 
   @override
   String get searchTriggersHint => 'Fittex triggers, apps, jew avvenimenti';
@@ -10800,15 +10212,7 @@ class AppL10nMt extends AppL10n {
       'L-ebda trigger ma jaqbel mat-tfittxija tiegħek.';
 
   @override
-  String get triggerAccountMissing => 'Għadu l-ebda kont';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter jagħżel l-ewwel riżultat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 iqanqal';
-  }
 
   @override
   String get addFromSkillsSh => 'Żid minn skills.sh';
@@ -11522,13 +10926,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Ismijiet, indirizzi tal-email u numri tat-telefon';
-
-  @override
-  String get phoneAlarmTrigger => 'Alarm tat-telefon';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Jaħdem meta jasal iż-żmien tal-alarm kondiviż li jmiss ta\' Android, fi żmien madwar minuta. Il-bidliet jaslu fis-server meta t-telefon jissinkronizza.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14693,20 +14090,7 @@ class AppL10nMt extends AppL10n {
   String get callThinking => 'Qed jaħseb…';
 
   @override
-  String get webWatchTrigger => 'Paġna web, feed jew API inbidlu';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Ħaddem meta paġna pubblika, feed RSS jew valur JSON jinbidel jew jissodisfa kundizzjoni.';
-
-  @override
   String get webWatchUrl => 'Indirizz';
-
-  @override
-  String get webWatchUrlHelper => 'Paġna, feed jew API http(s) pubbliċi';
-
-  @override
-  String get webWatchMode => 'Osserva';
 
   @override
   String get webWatchModePage => 'Test tal-paġna';
@@ -14716,27 +14100,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Elementi ġodda fil-feed';
-
-  @override
-  String get webWatchPath => 'Triq JSON (mhux obbligatorju)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Għal JSON: fejn hu l-valur, eż. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Paġna: ħaddem meta jidher dan. Feed: elementi li jsemmuh biss.';
-
-  @override
-  String get webWatchEquals => 'Daqs (mhux obbligatorju)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Għal JSON: ħaddem meta l-valur isir eżattament dan';
-
-  @override
-  String get webWatchInterval => 'Iċċekkja kull (minuti)';
 
   @override
   String get resultChecks => 'Kontrolli tar-riżultat';
@@ -14950,13 +14313,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Valur li jiġi osservat (mhux obbligatorju)';
-
-  @override
-  String get triggerValueHelper =>
-      'Il-kundizzjonijiet ta’ hawn taħt jittestjaw dan il-valur tar-risposta. Il-kompitu jibda meta l-valur jibda jissodisfahom.';
-
-  @override
   String get triggerValueChoose => 'Agħżel mill-valuri attwali';
 
   @override
@@ -14965,6 +14321,10 @@ class AppL10nMt extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Kulħadd fuq dan is-server jista’ jqabbad il-kont tiegħu. Ħadd ma jara l-kont tiegħek jew is-sigrieti.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'L-amministraturi biss jaraw dan is-swiċċ.';
 
   @override
   String get customIntegrationShared =>
@@ -15033,4 +14393,195 @@ class AppL10nMt extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Juri fl-eżekuzzjonijiet x\'ħaseb il-mudell qabel kull pass. Int biss tista\' tarah, u jitħassar awtomatikament wara ftit żmien. Japplika għal eżekuzzjonijiet ġodda.';
+
+  @override
+  String get routineWhen => 'Meta jiġri xi ħaġa minn dawn';
+
+  @override
+  String get routineOnlyWhile => 'Iżda biss sakemm';
+
+  @override
+  String get routineThen => 'Imbagħad jieħu ħsiebha l-aġent tiegħek';
+
+  @override
+  String get routineOr => 'jew';
+
+  @override
+  String get routineAnd => 'u';
+
+  @override
+  String get routineMatchAll => 'kollox japplika';
+
+  @override
+  String get routineMatchAny => 'xi waħda minnhom tapplika';
+
+  @override
+  String get routineAddTrigger => 'Żid skattatur';
+
+  @override
+  String get routineNoTriggers =>
+      'Mingħajr skattatur, ir-rutina taħdem biss meta tibdieha int.';
+
+  @override
+  String get routineNoConditions => 'Mingħajr kundizzjoni, taħdem kull darba.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Agħżel x’jibda r-rutina. Tista’ żżid diversi; wieħed minnhom biżżejjed.';
+
+  @override
+  String get routineMoreTriggers => 'Jidhru aktar meta tqabbad aktar apps.';
+
+  @override
+  String get routineSentenceOnDemand => 'Taħdem biss meta tibdieha int.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Taħdem ma’: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Taħdem ma’: $arg1 – iżda biss sakemm: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'mhux: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'minn $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'sa $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'fiha “$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'hija “$arg1”';
+  }
+
+  @override
+  String get routineContains => 'fiha';
+
+  @override
+  String get routineEquals => 'hija eżattament';
+
+  @override
+  String get routineAbove => 'hija ’l fuq minn';
+
+  @override
+  String get routineBelow => 'hija taħt';
+
+  @override
+  String get routineBetween => 'hija bejn';
+
+  @override
+  String get routineFrom => 'Minn';
+
+  @override
+  String get routineUntil => 'Sa';
+
+  @override
+  String get routineEveryDay => 'L-ebda jum magħżul: tapplika kuljum.';
+
+  @override
+  String get routineValue => 'Valur';
+
+  @override
+  String get routineEventValue => 'X’jiġi eżaminat';
+
+  @override
+  String get routineEventOther => 'Xi ħaġa oħra…';
+
+  @override
+  String get routineEventPath => 'Isem il-valur';
+
+  @override
+  String get routineEventPathHelp =>
+      'Kif jissejjaħ fl-avveniment, pereżempju order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Jeżamina dak li jġib miegħu skattatur, bħal email. Skeda ma ġġib xejn, għalhekk hemm dan jinqabeż.';
+
+  @override
+  String get routineWords => 'X’għandu jkun minnu?';
+
+  @override
+  String get routineWordsExample => 'Pereżempju: hija tassew urġenti';
+
+  @override
+  String get routineInverted => 'Aqleb';
+
+  @override
+  String get routineInvertedHelp => 'Taħdem biss sakemm dan ma japplikax.';
+
+  @override
+  String get routineGroup => 'Grupp';
+
+  @override
+  String get routineGroupHelp =>
+      'Kundizzjonijiet marbuta bejniethom, bħal “A u (B jew C)”.';
+
+  @override
+  String get routineAccountMissing => 'Agħżel il-kont imqabbad.';
+
+  @override
+  String get routineBlockGone =>
+      'Dan m’għadux disponibbli hawn. Jibqa’ kif ġie ssejvjat; neħħih jekk m’għandekx bżonnu.';
+
+  @override
+  String get routineTimeMissing => 'Agħżel medda ta’ ħin jew jum tal-ġimgħa.';
+
+  @override
+  String get routineValueMissing => 'Agħżel x’jiġi eżaminat u daħħal valur.';
+
+  @override
+  String get routineWordsMissing => 'Ikteb x’għandu jkun minnu.';
+
+  @override
+  String get routineCheckNow => 'Iċċekkja issa';
+
+  @override
+  String get routineCheckMet => 'Japplika bħalissa';
+
+  @override
+  String get routineCheckUnmet => 'Ma japplikax bħalissa';
+
+  @override
+  String get routineCheckUnknown => 'Ma setax jinqara';
+
+  @override
+  String get routineCheckLater => 'Jiġi deċiż meta tibda';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'It-tħaddim li jmiss: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Miżmuma $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Żid kundizzjoni';
+
+  @override
+  String get routineComparison => 'Tqabbil';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '“$arg1”';
+  }
 }

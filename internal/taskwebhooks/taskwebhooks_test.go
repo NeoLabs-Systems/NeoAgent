@@ -55,8 +55,9 @@ func newFixture(t *testing.T) *fixture {
 	for _, statement := range []string{
 		`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x')`,
 		`INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('main', 1, 'main', 'Main', 1)`,
-		`INSERT INTO scheduled_tasks (id, user_id, agent_id, name, trigger_type, trigger_config, task_type, task_config, enabled)
-			VALUES (5, 1, 'main', 'Hook', 'webhook', '{}', 'agent_prompt', '{"prompt":"handle it"}', 1)`,
+		`INSERT INTO scheduled_tasks (id, user_id, agent_id, name, task_type, task_config, enabled)
+			VALUES (5, 1, 'main', 'Hook', 'agent_prompt', '{"prompt":"handle it"}', 1)`,
+		`INSERT INTO task_triggers (task_id, type) VALUES (5, 'webhook')`,
 	} {
 		if _, err := db.W.ExecContext(ctx, statement); err != nil {
 			t.Fatal(err)

@@ -4,8 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"log/slog"
-	"strings"
+	"maps"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
@@ -120,8 +119,7 @@ func (r *Runtime) load(ctx context.Context) error {
 func (r *Runtime) stopScheduling() {
 	r.mu.Lock()
 	jobs, pollers := r.jobs, r.pollers
-	r.jobs, r.pollers = map[int64]*cron.Job{}, nil
-	r.leadTimes = map[int64]string{}
+	r.jobs, r.pollers = map[triggerKey]*cron.Job{}, nil
 	r.mu.Unlock()
 	for _, job := range jobs {
 		job.Stop()
@@ -222,48 +220,49 @@ func (r *Runtime) RescheduleUserTasks(ctx context.Context, userID int64) error {
 	return nil
 }
 
+// registerTask schedules the recurring triggers of a task. One-time runs
+// belong to the one-time poller; schedules that start early to finish on time
+// belong to the lead-time poller, and registering them here too would run them
+// twice.
 func (r *Runtime) registerTask(ctx context.Context, task taskRow) {
 	r.unregisterTask(task.ID)
-	if !task.Enabled || orString(task.TriggerType.String, "schedule") != "schedule" {
+	if !task.Enabled {
 		return
 	}
-	config := asObject(task.TriggerConfig)
-	// The expression is in the structured config, or in the legacy column an
-	// older migration may have left it in. One-time runs have none and belong to
-	// the one-time poller; tasks that start early to finish on time belong to
-	// the lead-time poller, and registering them here too would run them twice.
-	expression := jsv.Trim(jsv.Text(pick(config, "cronExpression")))
-	if expression == "" {
-		expression = jsv.Trim(task.CronExpression.String)
+	for _, t := range task.Triggers {
+		expression := t.expression()
+		if expression == "" || finishesOnTime(t.config()) {
+			continue
+		}
+		job, err := cron.Schedule(expression, func(e cron.Execution) {
+			r.spawnExecution(task.ID, task.UserID, execMeta{scheduledAt: jsv.ISO(e.Slot), triggerID: t.ID, triggerType: scheduleType, triggerSource: scheduleType})
+		}, cron.Options{
+			// A tick that starts late is let through: lateness is judged by the
+			// start-delay check, which measures it from the slot the tick was for.
+			MissedTolerance: maxRecurringStartDelay, Location: r.userZone(ctx, task.UserID), Clock: r.clock(), Logger: r.log,
+		})
+		if err != nil {
+			r.log.Error("could not schedule task", "task", task.ID, "trigger", t.ID, "error", err)
+			continue
+		}
+		r.mu.Lock()
+		r.jobs[triggerKey{task.ID, t.ID}] = job
+		r.mu.Unlock()
 	}
-	if expression == "" || finishesOnTime(config) {
-		return
-	}
-	userID, taskID := task.UserID, task.ID
-	job, err := cron.Schedule(expression, func(e cron.Execution) {
-		r.spawnExecution(taskID, userID, execMeta{scheduledAt: jsv.ISO(e.Slot), triggerType: "schedule", triggerSource: "schedule"})
-	}, cron.Options{
-		// A tick that starts late is let through: lateness is judged by the
-		// start-delay check, which measures it from the slot the tick was for.
-		MissedTolerance: maxRecurringStartDelay, Location: r.userZone(ctx, userID), Clock: r.clock(), Logger: r.log,
-	})
-	if err != nil {
-		r.log.Error("could not schedule task", "task", taskID, "error", err)
-		return
-	}
-	r.mu.Lock()
-	r.jobs[taskID] = job
-	r.mu.Unlock()
 }
 
 func (r *Runtime) unregisterTask(taskID int64) {
+	var stopped []*cron.Job
 	r.mu.Lock()
-	job := r.jobs[taskID]
-	delete(r.jobs, taskID)
-	delete(r.leadTimes, taskID)
-	delete(r.polledAt, taskID)
+	for key, job := range r.jobs {
+		if key.task == taskID {
+			stopped = append(stopped, job)
+			delete(r.jobs, key)
+		}
+	}
+	maps.DeleteFunc(r.polledAt, func(key triggerKey, _ time.Time) bool { return key.task == taskID })
 	r.mu.Unlock()
-	if job != nil {
+	for _, job := range stopped {
 		job.Stop()
 	}
 }
@@ -273,71 +272,67 @@ func (r *Runtime) spawnExecution(taskID, userID int64, meta execMeta) {
 	r.spawn(func() { r.executeTask(r.context(), taskID, userID, meta) })
 }
 
-// runDueOneTimeTasks launches every one-time task whose time has come. Runs
+// runDueOneTimeTasks launches every one-time trigger whose time has come. Runs
 // are launched, not awaited: the poll must finish every tick, or one hung run
 // would hold it open and no later one-time task would ever fire.
 func (r *Runtime) runDueOneTimeTasks(ctx context.Context) error {
-	tasks, err := r.repo.listDueOneTime(ctx)
+	due, err := r.repo.listDueOneTime(ctx)
 	if err != nil {
 		return err
 	}
-	for _, task := range tasks {
+	for _, f := range due {
 		if ctx.Err() != nil {
 			break
 		}
-		if r.isRunning(task.UserID, task.ID) {
+		if r.isRunning(f.task.ID) {
 			continue
 		}
-		r.unregisterTask(task.ID)
-		r.spawn(func() { r.runOneTimeTask(ctx, task) })
+		r.spawn(func() { r.runOneTimeTask(ctx, f) })
 	}
 	return nil
 }
 
-func (r *Runtime) runOneTimeTask(ctx context.Context, task taskRow) {
-	runAt := task.RunAt.String
+func (r *Runtime) runOneTimeTask(ctx context.Context, f firing) {
+	task, runAt := f.task, jsv.Text(f.trigger.config().Val("runAt"))
 	if runAt == "" {
 		runAt = jsv.ISO(time.Now())
 	}
-	result := r.executeTask(ctx, task.ID, task.UserID, execMeta{scheduledAt: runAt, oneTime: true, triggerType: "schedule", triggerSource: "schedule"})
+	result := r.executeTask(ctx, task.ID, task.UserID, execMeta{scheduledAt: runAt, oneTime: true, triggerID: f.trigger.ID,
+		triggerType: scheduleType, triggerSource: scheduleType})
 	// Retry skipped occurrences that can still run. Expired check-ins and
-	// completed or failed one-time tasks have no next occurrence.
-	if skipped, _, _ := resultFields(result); skipped && asObject(result).Val("reason") != "check_in_expired" {
+	// completed or failed one-time runs have no next occurrence.
+	if skipped, _, _ := resultFields(result); skipped && asObject(result).Val("reason") != "check_in_expired" && !consumed(result) {
 		return
 	}
-	deleted, err := r.repo.deleteFired(ctx, task)
+	gone, deleted, err := r.repo.consumeOneTime(ctx, f.trigger)
 	if err != nil {
 		r.log.Error("one-time task could not be removed", "task", task.ID, "error", err)
 		return
 	}
-	if !deleted {
-		return
+	switch {
+	case deleted:
+		r.unregisterTask(task.ID)
+		r.emit(task.UserID, "tasks:task_deleted", jsv.NewObject().Set("taskId", float64(task.ID)))
+	case gone:
+		r.emit(task.UserID, "tasks:task_updated", jsv.NewObject().Set("taskId", float64(task.ID)))
 	}
-	r.emit(task.UserID, "tasks:task_deleted", jsv.NewObject().Set("taskId", float64(task.ID)))
 }
 
-// runDueLeadTimeTasks starts the tasks that compensate for their own run
+// runDueLeadTimeTasks starts the schedules that compensate for their own run
 // duration: cron can only fire at the configured time, while these start a
 // computed head start earlier so the run ends at it.
 func (r *Runtime) runDueLeadTimeTasks(ctx context.Context) error {
 	now := r.now()
-	tasks, err := r.repo.listEnabledByTriggerTypes(ctx, []string{"schedule"})
+	schedules, err := r.repo.listByTriggerTypes(ctx, []string{scheduleType})
 	if err != nil {
 		return err
 	}
-	for _, task := range tasks {
+	for _, f := range schedules {
 		if ctx.Err() != nil {
 			break
 		}
-		config := asObject(task.TriggerConfig)
-		if !finishesOnTime(config) {
-			continue
-		}
-		expression := jsv.Trim(jsv.Text(pick(config, "cronExpression")))
-		if expression == "" {
-			expression = jsv.Trim(task.CronExpression.String)
-		}
-		if expression == "" {
+		task, expression := f.task, f.trigger.expression()
+		if expression == "" || !finishesOnTime(f.trigger.config()) {
 			continue
 		}
 		// Look ahead from the previous minute so that the occurrence falling in
@@ -348,54 +343,48 @@ func (r *Runtime) runDueLeadTimeTasks(ctx context.Context) error {
 			r.log.Error("lead-time task has an unusable cron expression", "task", task.ID, "error", err)
 			continue
 		}
-		if !ok {
-			continue
-		}
+		// The checkpoint is the occurrence last started, so neither the next
+		// tick nor a restart starts it again.
 		iso := jsv.ISO(occurrence)
-		r.mu.Lock()
-		seen := r.leadTimes[task.ID] == iso
-		r.mu.Unlock()
-		if seen {
+		if !ok || f.trigger.Fingerprint == iso {
 			continue
 		}
 		average, _, err := r.repo.averageRunSeconds(ctx, task.ID, task.UserID)
 		if err != nil {
 			return err
 		}
-		windowStart := occurrence.Add(-leadTime(average))
-		if windowStart.After(now) {
+		if occurrence.Add(-leadTime(average)).After(now) {
 			continue
 		}
-		r.mu.Lock()
-		r.leadTimes[task.ID] = iso
-		r.mu.Unlock()
-		// A restart clears the bookkeeping above, so the recorded last run tells
-		// whether this occurrence was already started before the restart.
-		if ran, err := r.repo.ranSince(ctx, task.ID, task.UserID, now.Sub(windowStart).Seconds()); err != nil {
+		if err := r.repo.markTriggered(ctx, f.trigger.ID, iso); err != nil {
 			return err
-		} else if ran {
-			continue
 		}
 		// Not awaited: a head start is only accurate if every due task is launched
 		// on this tick rather than after the previous one has finished running.
-		r.spawnExecution(task.ID, task.UserID, execMeta{scheduledAt: iso, triggerType: "schedule", triggerSource: "schedule"})
+		r.spawnExecution(task.ID, task.UserID, execMeta{scheduledAt: iso, triggerID: f.trigger.ID, triggerType: scheduleType, triggerSource: scheduleType})
 	}
 	return nil
 }
 
-func (r *Runtime) isRunning(userID, taskID int64) bool {
+func (r *Runtime) isRunning(taskID int64) bool { return r.runningUntil(taskID) != nil }
+
+// runningUntil is closed when the task's present run ends, nil when none runs.
+func (r *Runtime) runningUntil(taskID int64) <-chan struct{} {
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	return r.running[fmt.Sprintf("%d:%d", userID, taskID)]
+	return r.running[taskID]
 }
 
 // ---- running a task ----------------------------------------------------------------------
 
 // execMeta says why and for when a task runs.
 type execMeta struct {
-	scheduledAt   string
-	manual        bool
-	oneTime       bool
+	scheduledAt string
+	manual      bool
+	oneTime     bool
+	// triggerID is the trigger that fired, 0 when none did (the Run button) or
+	// it is not known any more (a catch-up).
+	triggerID     int64
 	triggerType   string
 	triggerSource string
 	// triggerPayload is the event that fired the task, nil for schedules.
@@ -406,6 +395,10 @@ type execMeta struct {
 	// catchUp runs an occurrence held while no model could run it.
 	catchUp bool
 }
+
+// canWait: an event or a one-time run may start a little later; a recurring
+// one has its next turn.
+func (m execMeta) canWait() bool { return m.oneTime || m.triggerPayload != nil }
 
 // RunTaskNow starts a task in the background, as the Run button does.
 func (r *Runtime) RunTaskNow(ctx context.Context, taskID, userID int64) (*jsv.Object, error) {
@@ -421,7 +414,7 @@ func (r *Runtime) RunTaskNow(ctx context.Context, taskID, userID int64) (*jsv.Ob
 	}
 	r.spawnExecution(taskID, userID, execMeta{
 		scheduledAt: jsv.ISO(time.Now()), manual: true,
-		triggerType: orString(task.TriggerType.String, "schedule"), triggerSource: "manual",
+		triggerType: task.firstTrigger().Type, triggerSource: "manual",
 	})
 	return jsv.NewObject().Set("running", true), nil
 }
@@ -458,9 +451,8 @@ func (r *Runtime) executeTask(ctx context.Context, taskID, userID int64, meta ex
 	if ctx.Err() != nil || r.isStopping() {
 		return skippedResult("runtime_stopping")
 	}
-	key := fmt.Sprintf("%d:%d", userID, taskID)
 	r.mu.Lock()
-	if r.running[key] {
+	if r.running[taskID] != nil {
 		r.mu.Unlock()
 		name, agent := fmt.Sprintf("Task %d", taskID), ""
 		if task, _ := r.repo.get(ctx, taskID, userID); task != nil {
@@ -472,12 +464,14 @@ func (r *Runtime) executeTask(ctx context.Context, taskID, userID int64, meta ex
 			Set("reason", "already_running_or_queued").Set("timestamp", jsv.ISO(time.Now())))
 		return skippedResult("already_running_or_queued")
 	}
-	r.running[key] = true
+	done := make(chan struct{})
+	r.running[taskID] = done
 	r.mu.Unlock()
 	defer func() {
 		r.mu.Lock()
-		delete(r.running, key)
+		delete(r.running, taskID)
 		r.mu.Unlock()
+		close(done)
 	}()
 	result := r.executeSerial(ctx, taskID, userID, meta)
 	r.publishRunFinished(ctx, taskID, userID, meta, result)
@@ -559,6 +553,3 @@ func (r *Runtime) record(ctx context.Context, l lifecycle) {
 		r.log.Error("timeline entry failed", "task", l.taskID, "error", err)
 	}
 }
-
-var _ = slog.Default
-var _ = strings.TrimSpace

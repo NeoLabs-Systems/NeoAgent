@@ -2838,8 +2838,7 @@ class BackendClient {
     String baseUrl, {
     int? id,
     required String name,
-    required String triggerType,
-    required Map<String, dynamic> triggerConfig,
+    required Map<String, dynamic> rules,
     required String prompt,
     Map<String, dynamic>? taskConfig,
     String? model,
@@ -2848,8 +2847,7 @@ class BackendClient {
   }) async {
     final payload = _withAgentId(<String, dynamic>{
       'name': name,
-      'triggerType': triggerType,
-      'triggerConfig': triggerConfig,
+      ...rules,
       if (taskConfig != null) 'taskConfig': taskConfig,
       'prompt': prompt,
       'model': model,
@@ -2865,6 +2863,26 @@ class BackendClient {
   ) async {
     return putMap(baseUrl, '/api/tasks/$id', payload);
   }
+
+  /// The triggers and conditions a routine can be put together from.
+  Future<Map<String, dynamic>> fetchTaskBlocks(
+    String baseUrl, {
+    required String language,
+    String? agentId,
+  }) =>
+      getMap(baseUrl, _withAgentQuery('/api/tasks/blocks?lang=$language', agentId));
+
+  /// How a routine with these rules would behave, without saving it.
+  Future<Map<String, dynamic>> previewTask(
+    String baseUrl, {
+    int? id,
+    required Map<String, dynamic> rules,
+    String? agentId,
+  }) => postMap(
+    baseUrl,
+    '/api/tasks/preview',
+    _withAgentId(<String, dynamic>{'taskId': ?id, ...rules}, agentId),
+  );
 
   /// What a trigger with these settings finds right now, value by value.
   Future<Map<String, dynamic>> fetchTaskTriggerValues(

@@ -89,6 +89,10 @@ type Poll struct {
 	// Sample, when set, reads the data the trigger's "path" setting points
 	// into, so an editor can offer its values to choose from.
 	Sample func(tool ToolFunc, config *jsv.Object) (any, error)
+	// State, when set, makes what the trigger watches usable as a condition.
+	State *StateSpec
+	// Enrich, when set, reads what the list left out of an event about to fire.
+	Enrich func(tool ToolFunc, event *jsv.Object) (*jsv.Object, error)
 }
 
 // Payload is what an event hands a task: a fingerprint (so the same event never
@@ -104,7 +108,7 @@ type EventSpec struct {
 	// Source and Name identify the event: "runtime" events are raised by this
 	// package's PublishEvent, the others come through HandleEvent.
 	Source, Name string
-	Matches      func(config *jsv.Object, event map[string]any, task taskRow) bool
+	Matches      func(config *jsv.Object, event map[string]any, t triggerRow) bool
 	ToPayload    func(event map[string]any, config *jsv.Object) Payload
 }
 

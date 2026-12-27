@@ -147,13 +147,12 @@ func TestHandleEventDeduplicatesFingerprint(t *testing.T) {
 
 	ctx := context.Background()
 	_, err := rt.repo.create(ctx, 1, normalizedTask{
-		AgentID:       "main",
-		Name:          "Welcome",
-		TriggerType:   "messaging_member_joined",
-		TriggerConfig: jsv.NewObject().Set("platform", "discord"),
-		TaskType:      "agent_prompt",
-		TaskConfig:    jsv.NewObject().Set("prompt", "Say hi"),
-		Enabled:       true,
+		AgentID:    "main",
+		Name:       "Welcome",
+		Triggers:   []normalizedTrigger{{Type: "messaging_member_joined", Config: jsv.NewObject().Set("platform", "discord")}},
+		TaskType:   "agent_prompt",
+		TaskConfig: jsv.NewObject().Set("prompt", "Say hi"),
+		Enabled:    true,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -269,7 +268,7 @@ func TestOneTimeTaskRescheduledDuringItsRunIsKept(t *testing.T) {
 				Set("enabled", true)); err != nil {
 				t.Fatal(err)
 			}
-			if _, err := db.W.Exec(`UPDATE scheduled_tasks SET run_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 minute')`); err != nil {
+			if _, err := db.W.Exec(`UPDATE task_triggers SET config = json_set(config, '$.runAt', strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-1 minute'))`); err != nil {
 				t.Fatal(err)
 			}
 			due, err := rt.repo.listDueOneTime(ctx)

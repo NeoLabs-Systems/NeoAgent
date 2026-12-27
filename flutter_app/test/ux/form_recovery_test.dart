@@ -35,8 +35,7 @@ class _FormController extends NeoAgentController {
   Future<void> saveTask({
     int? id,
     required String name,
-    required String triggerType,
-    required Map<String, dynamic> triggerConfig,
+    required Map<String, dynamic> rules,
     required String prompt,
     Map<String, dynamic>? taskConfig,
     String? model,
@@ -141,7 +140,7 @@ void main() {
   });
 
   testWidgets(
-    'task validation is inside the dialog with purpose before schedule',
+    'task validation is inside the dialog, which reads from when to what',
     (tester) async {
       final controller = _FormController();
       addTearDown(controller.dispose);
@@ -149,9 +148,9 @@ void main() {
       await tester.tap(find.text(appStrings.addTask));
       await tester.pumpAndSettle();
       expect(
-        tester.getTopLeft(field('What should the agent do?')).dy,
+        tester.getTopLeft(find.text(appStrings.routineWhen)).dy,
         lessThan(
-          tester.getTopLeft(find.text(appStrings.triggerType.toUpperCase())).dy,
+          tester.getTopLeft(field('What should the agent do?')).dy,
         ),
       );
       await tester.tap(find.text('Save'));

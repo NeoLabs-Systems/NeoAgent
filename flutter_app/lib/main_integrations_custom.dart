@@ -493,9 +493,18 @@ class _CustomIntegrationSection extends StatelessWidget {
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(appStrings.customIntegrationShare),
-            subtitle: Text(
-              appStrings.customIntegrationShareHint,
-              style: TextStyle(color: _textSecondary, fontSize: 12.5),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  appStrings.customIntegrationShareHint,
+                  style: TextStyle(color: _textSecondary, fontSize: 12.5),
+                ),
+                _IntegrationHint(
+                  appStrings.customIntegrationShareAdminsOnly,
+                  icon: Icons.admin_panel_settings_outlined,
+                ),
+              ],
             ),
             value: item.shared,
             onChanged: (shared) => _share(context, shared),
@@ -505,7 +514,8 @@ class _CustomIntegrationSection extends StatelessWidget {
             appStrings.customIntegrationShared,
             icon: Icons.group_outlined,
           ),
-        if (item.manageable)
+        if (item.manageable) ...<Widget>[
+          if (item.shared || controller.isAdmin) const SizedBox(height: 16),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -524,68 +534,8 @@ class _CustomIntegrationSection extends StatelessWidget {
               ),
             ],
           ),
+        ],
       ],
     );
   }
 }
-
-/// The task triggers custom integrations bring. Conditions are the task's own:
-/// every trigger offers the same ones, whatever its integration describes.
-List<_TaskTriggerOption> _customTriggerOptions(
-  List<OfficialIntegrationItem> integrations,
-) => <_TaskTriggerOption>[
-  for (final item in integrations)
-    for (final trigger in item.triggers)
-      _TaskTriggerOption(
-        type: _customTriggerType,
-        section: appStrings.catalogCategoryCustom,
-        label: '${item.label}: ${trigger.label}',
-        description: trigger.description.isEmpty
-            ? item.description
-            : trigger.description,
-        icon: Icons.extension_rounded,
-        providerKey: item.id,
-        fixedConfig: <String, dynamic>{'trigger': trigger.id},
-        fields: <_TaskTriggerField>[
-          for (final parameter in trigger.parameters)
-            _TaskTriggerField(
-              '$_paramsPrefix${parameter.id}',
-              parameter.label,
-              helper: parameter.description.isEmpty
-                  ? null
-                  : parameter.description,
-              required: parameter.required,
-              kind: switch (parameter.type) {
-                'number' || 'integer' => _TaskTriggerFieldKind.number,
-                'boolean' => _TaskTriggerFieldKind.toggle,
-                'array' => _TaskTriggerFieldKind.list,
-                _ when parameter.choices.isNotEmpty =>
-                  _TaskTriggerFieldKind.choice,
-                _ => _TaskTriggerFieldKind.text,
-              },
-              choices: <_TaskTriggerChoice>[
-                if (!parameter.required)
-                  const _TaskTriggerChoice('', '—'),
-                for (final choice in parameter.choices)
-                  _TaskTriggerChoice(choice, choice),
-              ],
-            ),
-          _TaskTriggerField(
-            'path',
-            appStrings.triggerValue,
-            helper: appStrings.triggerValueHelper,
-            kind: _TaskTriggerFieldKind.value,
-          ),
-          _aboveField(),
-          _belowField(),
-          _TaskTriggerField('equals', appStrings.webWatchEquals),
-          _TaskTriggerField('contains', appStrings.containsTextOptional),
-          _TaskTriggerField(
-            'checkIntervalMinutes',
-            appStrings.webWatchInterval,
-            kind: _TaskTriggerFieldKind.number,
-            defaultValue: trigger.intervalMinutes,
-          ),
-        ],
-      ),
-];

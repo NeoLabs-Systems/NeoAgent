@@ -141,8 +141,8 @@ var geofenceAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "runtime", Name: "geofence",
-		Matches: func(config *jsv.Object, event map[string]any, task taskRow) bool {
-			return jsv.Number(event["fenceId"]) == float64(task.ID) && event["transition"] == config.Val("transition")
+		Matches: func(config *jsv.Object, event map[string]any, t triggerRow) bool {
+			return jsv.Number(event["fenceId"]) == float64(t.ID) && event["transition"] == config.Val("transition")
 		},
 		ToPayload: func(event map[string]any, config *jsv.Object) Payload {
 			name := "geofence_entered"
@@ -184,7 +184,7 @@ var androidNotificationAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "runtime", Name: "android_notification",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			pkg := config.Val("appPackage")
 			return !jsv.Truthy(pkg) || pkg == event["appPackage"]
 		},
@@ -267,7 +267,7 @@ var healthMetricAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "runtime", Name: "health_sync",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			return len(matchingRecords(config, event)) > 0
 		},
 		ToPayload: func(event map[string]any, config *jsv.Object) Payload {
@@ -311,7 +311,7 @@ var wearableAdapter = Adapter{
 	Summarize: func(config *jsv.Object) string { return summaryParts("Wearable", config.Val("transition")) },
 	Event: &EventSpec{
 		Source: "wearable", Name: "connection_changed",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			return config.Val("transition") == event["transition"]
 		},
 		ToPayload: func(event map[string]any, _ *jsv.Object) Payload {
@@ -360,9 +360,9 @@ var taskRunFinishedAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "runtime", Name: "task_run_finished",
-		Matches: func(config *jsv.Object, event map[string]any, task taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, t triggerRow) bool {
 			return jsv.Number(event["taskId"]) == jsv.Number(config.Val("sourceTaskId")) &&
-				jsv.Number(event["taskId"]) != float64(task.ID) &&
+				jsv.Number(event["taskId"]) != float64(t.TaskID) &&
 				jsv.Number(event["chainDepth"]) <= maxChainDepth &&
 				(config.Val("outcome") == "any" || config.Val("outcome") == event["outcome"])
 		},

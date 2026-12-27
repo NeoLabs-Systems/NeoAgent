@@ -27,7 +27,11 @@
   },
   {
    "name": "seed tasks",
-   "sql": "INSERT INTO scheduled_tasks (id, user_id, agent_id, name, trigger_type, trigger_config, enabled) VALUES\n  (1, 1, 'a1', 'Home', 'geofence_event', '{\"label\":\"Home\",\"latitude\":52.52,\"longitude\":13.405,\"radiusMeters\":150,\"transition\":\"enter\"}', 1),\n  (2, 1, 'a2', 'Work', 'geofence_event', '{\"label\":\"Work\",\"latitude\":48.1,\"longitude\":11.5,\"radiusMeters\":200,\"transition\":\"exit\"}', 1),\n  (3, 1, 'a1', 'Off', 'geofence_event', '{\"label\":\"Off\",\"latitude\":1,\"longitude\":2,\"radiusMeters\":50,\"transition\":\"enter\"}', 0),\n  (4, 2, 'b1', 'Bob', 'geofence_event', '{\"label\":\"Bob\",\"latitude\":3,\"longitude\":4,\"radiusMeters\":60,\"transition\":\"enter\"}', 1),\n  (5, 1, 'a1', 'Other trigger', 'manual', '{}', 1),\n  (6, 1, 'a1', 'Sparse', 'geofence_event', '{\"latitude\":9}', 1),\n  (7, 1, 'a1', 'Broken', 'geofence_event', 'not json', 1)"
+   "sql": "INSERT INTO scheduled_tasks (id, user_id, agent_id, name, enabled) VALUES\n  (1, 1, 'a1', 'Home', 1),\n  (2, 1, 'a2', 'Work', 1),\n  (3, 1, 'a1', 'Off', 0),\n  (4, 2, 'b1', 'Bob', 1),\n  (5, 1, 'a1', 'Other trigger', 1),\n  (6, 1, 'a1', 'Sparse', 1),\n  (7, 1, 'a1', 'Broken', 1)"
+  },
+  {
+   "name": "seed triggers",
+   "sql": "INSERT INTO task_triggers (id, task_id, type, config) VALUES\n  (1, 1, 'geofence_event', '{\"label\":\"Home\",\"latitude\":52.52,\"longitude\":13.405,\"radiusMeters\":150,\"transition\":\"enter\"}'),\n  (2, 2, 'geofence_event', '{\"label\":\"Work\",\"latitude\":48.1,\"longitude\":11.5,\"radiusMeters\":200,\"transition\":\"exit\"}'),\n  (3, 3, 'geofence_event', '{\"label\":\"Off\",\"latitude\":1,\"longitude\":2,\"radiusMeters\":50,\"transition\":\"enter\"}'),\n  (4, 4, 'geofence_event', '{\"label\":\"Bob\",\"latitude\":3,\"longitude\":4,\"radiusMeters\":60,\"transition\":\"enter\"}'),\n  (6, 6, 'geofence_event', '{\"latitude\":9}'),\n  (7, 7, 'geofence_event', 'not json')"
   },
   {
    "name": "fences listed",

@@ -476,10 +476,6 @@ class AppL10nLv extends AppL10n {
       'Šeit tiek rādītas administratora dotācijas, uzaicinājumu saites un pārvaldības izmaiņas.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Uzlabots manuāls grafiks īpašiem gadījumiem.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Papildu: minūtes stunda diena mēnesis darba diena.';
 
@@ -649,9 +645,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android nevarēja startēt';
-
-  @override
-  String get androidNotificationReceived => 'Saņemts Android paziņojums';
 
   @override
   String get androidOnly => 'Tikai Android';
@@ -996,11 +989,6 @@ class AppL10nLv extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 un $arg3';
   }
 
   @override
@@ -1593,9 +1581,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Uzdevuma saņēmējs (neobligāti)';
-
-  @override
   String get assistant => 'Asistents';
 
   @override
@@ -1648,9 +1633,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get authenticatorCode => 'Autentifikatora kods';
-
-  @override
-  String get authorOptional => 'Autors (pēc izvēles)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1960,10 +1942,6 @@ class AppL10nLv extends AppL10n {
       'Izvēlieties, cik daudz vēlaties konfigurēt tagad. Abas opcijas var mainīt vēlāk.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Izvēlieties, kā šai rutīnai jāsākas. Manuāli tā darbojas tikai ar Palaist tūlīt. Grafiks ir balstīts uz laiku. Integrācijas aktivizētāji iedarbojas no pievienotajām oficiālajām lietotnēm.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Izvēlieties vienu, lai sāktu tūlīt. Vēlāk varat pievienot vairāk.';
 
@@ -2111,10 +2089,6 @@ class AppL10nLv extends AppL10n {
       'Atdalīts ar komatu, piemēram, #vispārīgi, #palīdzība';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Atdalīts ar komatu. Jautājumam ir jābūt visiem tiem.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Komanda neizdevās ($arg1): $arg2';
   }
@@ -2259,10 +2233,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get connectInstance => 'Savienojuma instance';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Vispirms pievienojiet šo integrāciju, lai izvēlētos kontu.';
 
   @override
   String get connectToThisServer => 'Izveidojiet savienojumu ar šo serveri';
@@ -2614,10 +2584,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get credentialUse => 'Akreditācijas datu izmantošana';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Uz Cron balstītas atkārtotas darbības un vienreizēja laika izpilde.';
 
   @override
   String get cronExpression => 'Krona izteiksme';
@@ -3212,9 +3178,6 @@ class AppL10nLv extends AppL10n {
   String get errorsProblemsFailures => 'kļūdas problēmas neveiksmes';
 
   @override
-  String get eventTypesCommaSeparated => 'Pasākumu veidi (atdalīti ar komatu)';
-
-  @override
   String get every15Minutes => 'Ik pēc 15 minūtēm';
 
   @override
@@ -3483,9 +3446,6 @@ class AppL10nLv extends AppL10n {
   String get focusedExecutionProfile => 'Koncentrēts izpildes profils';
 
   @override
-  String get folderIdOptional => 'Mapes ID (pēc izvēles)';
-
-  @override
   String get folderUnavailable => 'Mape nav pieejama';
 
   @override
@@ -3595,12 +3555,6 @@ class AppL10nLv extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot un OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Atvērta GitHub problēma';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall atmiņa izveidota';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'GitHub izlaišanas pārbaude neizdevās, izmantojot HTTP $arg1.';
   }
@@ -3608,13 +3562,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'GitHub laidiena derīgā slodze nebija laidienu saraksts.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub lietotājvārds, kas atklāja problēmu';
-
-  @override
-  String get gmailMessageReceived => 'Gmail ziņa saņemta';
 
   @override
   String get good => 'Labi';
@@ -3832,9 +3779,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Ja pakalpojumam ir nepieciešams marķieris izejošajiem pieprasījumiem.';
-
-  @override
-  String get ignoreGroups => 'Ignorēt grupas';
 
   @override
   String get ignoreThisChat => 'Ignorēt šo tērzēšanu';
@@ -4133,9 +4077,6 @@ class AppL10nLv extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etiķete (to redzat tikai jūs)';
 
   @override
-  String get labelsOptional => 'Etiķetes (pēc izvēles)';
-
-  @override
   String get last24Hours => 'Pēdējās 24 stundas';
 
   @override
@@ -4407,9 +4348,6 @@ class AppL10nLv extends AppL10n {
   String get localSetup => 'LOKĀLĀ IESTATĪŠANA';
 
   @override
-  String get locationCityOrPlace => 'Atrašanās vieta (pilsēta vai vieta)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Lai aktivizētu laikapstākļu notikumus, ir nepieciešama atrašanās vieta';
 
@@ -4509,16 +4447,10 @@ class AppL10nLv extends AppL10n {
   String get manualDestination => 'Manuālais galamērķis';
 
   @override
-  String get manualTrigger => 'Manuālais trigeris';
-
-  @override
   String get masterPassword => 'Galvenā parole';
 
   @override
   String get matchThisDevice => 'Saskaņojiet šo ierīci';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Atbilst nosaukumam un pamattekstam';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5413,9 +5345,6 @@ class AppL10nLv extends AppL10n {
       'Ieslēgts pēc noklusējuma jaunām grupām';
 
   @override
-  String get onDemand => 'Pēc pieprasījuma';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Ieslēgts $arg1 no $arg2 grupām';
   }
@@ -5441,9 +5370,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Viens izpildlaiks kontrolē personu, grupu gājienu uzņemšanu, telpas atmiņu, normas, prāta teoriju un piegādi.';
-
-  @override
-  String get oneTimeRun => 'Vienreizējs skrējiens';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5615,9 +5541,6 @@ class AppL10nLv extends AppL10n {
   String get outgoingWebhookUrl => 'Izejošais tīmekļa aizķeres URL';
 
   @override
-  String get outlookEmailReceived => 'Saņemts Outlook e-pasts';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Pārrakstīt uzvedības piezīmes no importēšanas.';
 
@@ -5782,9 +5705,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Lūdzu, izvēlieties grafiku.';
-
-  @override
   String get pleaseEnterAFilename => 'Lūdzu, ievadiet faila nosaukumu.';
 
   @override
@@ -5802,10 +5722,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Lūdzu, ievadiet rutīnas izpildes laiku.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Lūdzu, atlasiet kontu vai ievadiet derīgu savienojuma ID.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5965,9 +5881,6 @@ class AppL10nLv extends AppL10n {
       'tiek izpildīti vaicājumi; viss, kas raksta, tiek noraidīts.';
 
   @override
-  String get queryFilter => 'Vaicājums / filtrs';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Rindā kā stūrēšana pašreizējam braucienam: $arg1';
   }
@@ -5980,9 +5893,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'Palaida skriptu lapā';
@@ -6238,12 +6148,6 @@ class AppL10nLv extends AppL10n {
       'Nepieciešams aiz HTTPS vai TLS starpniekservera. Attiecas pēc servera ';
 
   @override
-  String get requiredExampleBerlinDe => 'Obligāti. Piemērs: Berlīne, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Obligāti. Formāts: īpašnieks/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Rezerves palīga karstais taustiņš';
 
   @override
@@ -6350,10 +6254,6 @@ class AppL10nLv extends AppL10n {
   String get runNow => 'Izpildīt tagad';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Darbiniet ienākošos personīgos WhatsApp ziņojumus.';
-
-  @override
   String get runQuery => 'Palaist vaicājumu';
 
   @override
@@ -6378,38 +6278,6 @@ class AppL10nLv extends AppL10n {
       'Palaidiet šo serveri: konti, atjauninājumi, pakalpojumu sniedzēji, konfigurācija ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Palaist, kad tiek saņemts atbilstošs Gmail ziņojums.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Palaist, kad tiek saņemts atbilstošs Outlook e-pasts.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Palaist, kad krātuvē tiek atvērta jauna problēma, kas atbilst jūsu filtriem.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Palaist, kad ir izveidota jauna NeoRecall atmiņa, kas atbilst jūsu filtriem.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Palaist, kad ierīcē tiek parādīts paziņojums.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Palaist, kad Slack ziņojums atbilst atlasītajam tvērumam.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Palaist, kad Teams tērzēšanas ziņojums atbilst atlasītajam tvērumam.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Palaist, kad vietai tiek prognozēti konfigurēti laikapstākļi.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'palaist. Kamēr jebkurš modelis ir izslēgts, piegādātāju pievienotie modeļi ';
 
@@ -6431,36 +6299,12 @@ class AppL10nLv extends AppL10n {
   String get runs => 'Izpildes';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Darbojas katru dienu izvēlētajā laikā.';
-
-  @override
-  String get runsFourTimesPerHour => 'Darbojas četras reizes stundā.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— darbojas, ziņojumi, atmiņas, integrācijas, faili un ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'darbības, ziņas, atmiņas, integrācijas, faili un sesijas. ';
-
-  @override
-  String get runsMondayThroughFriday =>
-      'Darbojas no pirmdienas līdz piektdienai.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Darbojas izvēlētajās darba dienās.';
-
-  @override
-  String get runsOncePerHour => 'Darbojas reizi stundā.';
-
-  @override
-  String get runsOncePerMonthOnThe => 'Darbojas reizi mēnesī izvēlētajā dienā.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Darbojas tikai tad, kad nospiežat Palaist tūlīt.';
 
   @override
   String get runsPerDay => 'Darbojas dienā';
@@ -6480,9 +6324,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Šeit ir pieejamas darbības, rīki, atmiņa, plānošana, prasmes un MCP.';
-
-  @override
-  String get runsTwicePerHour => 'Darbojas divas reizes stundā.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6783,9 +6624,6 @@ class AppL10nLv extends AppL10n {
   String get senderAddress => 'Sūtītāja adrese';
 
   @override
-  String get senderFilterOptional => 'Sūtītāja filtrs (pēc izvēles)';
-
-  @override
   String get sentSharedAttachments => 'Nosūtīti koplietotie pielikumi.';
 
   @override
@@ -7068,9 +6906,6 @@ class AppL10nLv extends AppL10n {
       'Izlaidiet šo rutīnu, pirms tā izsauc modeli.';
 
   @override
-  String get slackMessageReceived => 'Saņemta vāja ziņa';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Miega $arg1 sesijas';
   }
@@ -7343,10 +7178,6 @@ class AppL10nLv extends AppL10n {
   String get supportUrl => 'Atbalsta URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Atbalstītie: rain_start, snow_start, wind_alert, Temperatūra_augstāk, Temperatūra_zemāk';
-
-  @override
   String get switchAgent => 'Pārslēgt aģentu';
 
   @override
@@ -7391,9 +7222,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Komandas telpas, telpas, kanāli un dzīvās kopienas.';
-
-  @override
-  String get teamsMessageReceived => 'Komandas ziņojums saņemts';
 
   @override
   String get templates => 'Veidnes';
@@ -7896,10 +7724,6 @@ class AppL10nLv extends AppL10n {
       'Šai rutīnai vēl nav pabeigtas izpildes, tāpēc tā joprojām sākas plkst ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Šī rutīna darbosies tikai tad, kad nospiedīsit Palaist tūlīt.';
-
-  @override
   String get thisWeek => 'Šonedēļ';
 
   @override
@@ -8255,9 +8079,6 @@ class AppL10nLv extends AppL10n {
   String get unlink => 'Atsaistīt';
 
   @override
-  String get unreadOnly => 'Tikai nelasīts';
-
-  @override
   String get unsavedChanges => 'Nesaglabātas izmaiņas';
 
   @override
@@ -8334,10 +8155,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Izmantojiet 8+ rakstzīmes. Garākas ieejas frāzes darbojas labi.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Izmantojiet datumu un laiku, piemēram, 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8589,9 +8406,6 @@ class AppL10nLv extends AppL10n {
       'Laikapstākļi, kalendārs un prioritātes pirms dienas sākuma.';
 
   @override
-  String get weatherEvent => 'Laikapstākļi';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8662,10 +8476,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Jūsu un NeoAgent teiktais ir redzams šeit un tērzēšanā.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Saņemta WhatsApp personiskā ziņa';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9170,9 +8980,6 @@ class AppL10nLv extends AppL10n {
   String get addCoreMemoryEntry => 'Pievienojiet galvenās atmiņas ierakstu';
 
   @override
-  String get channelId => 'Kanāla ID';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.';
 
@@ -9213,9 +9020,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get inProgress => 'Notiek';
-
-  @override
-  String get taskTrigger => 'Rutīnas aktivizētājs';
 
   @override
   String get bearerToken => 'Uzrādītāja žetons';
@@ -9671,16 +9475,6 @@ class AppL10nLv extends AppL10n {
   String inArg1(Object? arg1) {
     return ' $arg1';
   }
-
-  @override
-  String get worldNews => 'Pasaules ziņas';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Palaist, kad parādās jauni pasaules virsraksti. Jūsu uzvedne izlemj, vai jums paziņot.';
-
-  @override
-  String get newsKeywordsOptional => 'Atslēgvārdi (neobligāti)';
 
   @override
   String get worldNewsSetup => 'Pasaules ziņu iestatīšana';
@@ -10385,338 +10179,7 @@ class AppL10nLv extends AppL10n {
   String get triggerSectionCalendar => 'Kalendārs';
 
   @override
-  String get triggerSectionFiles => 'Faili un dokumenti';
-
-  @override
-  String get triggerSectionHome => 'Mājas un mediji';
-
-  @override
-  String get triggerSectionDevices => 'Ierīces un vietas';
-
-  @override
-  String get triggerSectionTasks => 'Rutīnas';
-
-  @override
-  String get messagingMemberJoined => 'Biedrs pievienojās';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Palaist, kad kāds pievienojas Discord serverim, Telegram vai WhatsApp grupai, Slack kanālam vai Matrix telpai.';
-
-  @override
-  String get messagingMemberLeft => 'Biedrs aizgāja';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Palaist, kad kāds atstāj Discord serveri, Telegram vai WhatsApp grupu, Slack kanālu vai Matrix istabu.';
-
-  @override
-  String get messagingReactionAdded => 'Pievienota reakcija';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Palaist, kad atļautā persona reaģē uz ziņojumu privātā tērzēšanā.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Ziņojumapmaiņa ir atvienota';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Palaist, kad ziņojumapmaiņas savienojums tiek pārtraukts un jums ir nepieciešams, piemēram, pēc atteikšanās.';
-
-  @override
-  String get googleCalendarEventStarting => 'Sākas Google kalendāra pasākums';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Google kalendāra pasākums ir izveidots';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Palaist, kad parādās jauns notikums vai ielūgums.';
-
-  @override
-  String get outlookCalendarEventStarting => 'Sākas Outlook kalendāra notikums';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Sākas Nextcloud kalendāra pasākums';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Pirms katra pasākuma palaidiet noteiktu minūšu skaitu.';
-
-  @override
-  String get googleDriveFileAdded => 'Pievienots Google diska fails';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Palaist, kad fails tiek pievienots Diskam vai tajā esošajai mapei.';
-
-  @override
-  String get googleSheetsRowAdded => 'Pievienota Google izklājlapu rinda';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Palaist, kad lapā parādās jaunas rindas.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive fails ir pievienots';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Palaist, kad fails tiek pievienots OneDrive mapei.';
-
-  @override
-  String get nextcloudFileAdded => 'Pievienots Nextcloud fails';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Palaist, kad fails tiek pievienots mapei Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Ar jums kopīgots Nextcloud fails';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Palaist, kad kāds ar jums koplieto failu vai mapi.';
-
-  @override
-  String get notionItemAdded => 'Pievienots jēdzienu datu bāzes vienums';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Palaist, kad vienums tiek pievienots Notion datu bāzei.';
-
-  @override
-  String get notionItemUpdated => 'Jēdzienu datu bāzes vienums ir atjaunināts';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Palaist, kad tiek mainīts vienums Notion datubāzē.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello karte pievienota sarakstam';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Palaist, kad kartīte ir izveidota vai pārvietota sarakstā.';
-
-  @override
-  String get figmaCommentAdded => 'Pievienots Figma komentārs';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Palaist, kad kāds komentē Figma failu.';
-
-  @override
-  String get githubPrOpened => 'GitHub izvilkšanas pieprasījums ir atvērts';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Palaist, kad repozitorijā tiek atvērts jauns izvilkšanas pieprasījums.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'GitHub darbplūsmas palaišana neizdevās';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Palaist, kad GitHub darbību izpilde neizdodas.';
-
-  @override
-  String get githubCommitPushed => 'GitHub apņemšanās ir nospiesta';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Palaist, kad jaunas saistības sasniedz filiāli.';
-
-  @override
-  String get mcpServerFailed => 'MCP serveris neizdevās';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Palaist, kad MCP serveris, kas darbojās, neizdodas vai ir nepieciešams pierakstīties.';
-
-  @override
-  String get homeAssistantStateChanged => 'Mājas palīga statuss ir mainīts';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Palaist, kad entītija mainās, sasniedz stāvokli vai šķērso vērtību.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify celiņš mainīts';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Palaist, kad tiek atskaņots cits celiņš.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall dienas kopsavilkums ir gatavs';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Palaist, kad dienas kopsavilkums ir galīgs.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall saruna ierakstīta';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Palaist, kad beidzas ierakstītā saruna.';
-
-  @override
-  String get geofenceTrigger => 'Ģeožoga atrašanās vieta';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Skrieniet, kad tālrunis pienāk vietā vai atstāj to. Nepieciešama atrašanās vietas izsekošana tālrunī.';
-
-  @override
-  String get healthMetricRecorded => 'Reģistrēts veselības rādītājs';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Palaist, kad tiek saņemts sinhronizēts stāvokļa rādījums, pēc izvēles virs vai zem vērtības.';
-
-  @override
-  String get wearableConnectionChanged => 'Valkājams pievienots vai atvienots';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Palaist, kad jūsu valkājamais savienojums tiek izveidots vai atvienots.';
-
-  @override
-  String get taskRunFinished => 'Vēl viena rutīna pabeigta';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Palaist pēc tam, kad cita rutīna ir pabeigta, izdodas vai neizdodas.';
-
-  @override
-  String get appPackageOptional => 'Lietotņu pakotne (pēc izvēles)';
-
-  @override
-  String get appPackageHelper => 'Piemēram, com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Jebkura platforma';
-
-  @override
-  String get spaceIdOptional =>
-      'Servera, grupas, kanāla vai telpas ID (pēc izvēles)';
-
-  @override
-  String get spaceIdHelper => 'Tukši pulksteņi, kuros atrodas robots.';
-
-  @override
-  String get emojiOptional => 'Emocijzīmes (neobligāti)';
-
-  @override
-  String get chatIdOptional => 'Tērzēšanas ID (neobligāti)';
-
-  @override
-  String get platformOptional => 'Platforma (pēc izvēles)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Piemēram, whatsapp. Tukši pulksteņi visi.';
-
-  @override
-  String get minutesBefore => 'Minūtes iepriekš';
-
-  @override
-  String get calendarIdOptional => 'Kalendāra ID (neobligāti)';
-
-  @override
-  String get calendarIdHelper => 'Tukšs izmanto jūsu primāro kalendāru.';
-
-  @override
-  String get invitesOnly => 'Tikai ielūgumi no citiem';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalendārs';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Tās nosaukums Nextcloud kalendāru sarakstā, piemēram, personisks';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Tukši pulksteņi visam Diskam.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Tukšs skatās saknes mapi.';
-
-  @override
-  String get driveFolderIdOptional => 'Mapes ID (pēc izvēles)';
-
-  @override
-  String get spreadsheetId => 'Izklājlapas ID';
-
-  @override
-  String get sheetRange => 'Diapazons';
-
-  @override
-  String get sheetRangeHelper => 'Tabulas kolonnas, piemēram, Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mapes ceļš (pēc izvēles)';
-
-  @override
-  String get folderPathHelper => 'Piemēram, dokumenti';
-
-  @override
-  String get notionDatabaseId => 'Datu bāzes ID';
-
-  @override
-  String get trelloListId => 'Saraksta ID';
-
-  @override
-  String get figmaFileKey => 'Faila atslēga';
-
-  @override
-  String get figmaFileKeyHelper => 'No faila saites: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Repozitorijs';
-
-  @override
-  String get workflowOptional => 'Darbplūsma (neobligāti)';
-
-  @override
-  String get workflowHelper => 'Faila nosaukums, piemēram, ci.yml';
-
-  @override
-  String get branchOptional => 'Filiāle (pēc izvēles)';
-
-  @override
-  String get branchHelper => 'Tukšs izmanto noklusējuma filiāli.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP servera ID (pēc izvēles)';
-
-  @override
   String get entityId => 'Entītijas ID';
-
-  @override
-  String get entityIdHelper => 'Piemēram, binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Mērķa stāvoklis (neobligāti)';
-
-  @override
-  String get targetStateHelper => 'Piemēram uz';
-
-  @override
-  String get aboveOptional => 'Iepriekš (pēc izvēles)';
-
-  @override
-  String get belowOptional => 'Zemāk (pēc izvēles)';
-
-  @override
-  String get placeName => 'Vietas nosaukums';
 
   @override
   String get latitude => 'Platums';
@@ -10725,64 +10188,18 @@ class AppL10nLv extends AppL10n {
   String get longitude => 'Garums';
 
   @override
-  String get radiusMeters => 'Rādiuss metros';
-
-  @override
-  String get geofenceTransition => 'Kad';
-
-  @override
   String get arriving => 'Ierašanās';
 
   @override
   String get leaving => 'Aizbraukšana';
 
   @override
-  String get healthMetric => 'Veselības metrika';
-
-  @override
-  String get healthMetricHelper =>
-      'Piemēram, sirdsdarbības ātrums, soļi, svars';
-
-  @override
-  String get wearableTransition => 'Kad valkājamas';
-
-  @override
-  String get wearableConnects => 'Savieno';
-
-  @override
-  String get wearableDisconnects => 'Atvienojas';
-
-  @override
-  String get sourceTask => 'Pēc rutīnas';
-
-  @override
   String get taskOutcome => 'Rezultāts';
-
-  @override
-  String get anyOutcome => 'Jebkurš rezultāts';
-
-  @override
-  String get succeeded => 'Izdevās';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 trūkst vai tas nav derīgs.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Ziņapmaiņa';
-
-  @override
-  String get triggerSectionDeveloper => 'Izstrādātājs';
-
-  @override
-  String get triggerSectionMemory => 'Atmiņa';
-
-  @override
-  String get triggerSectionNews => 'Jaunumi';
-
-  @override
-  String get triggerSectionSystem => 'Sistēma';
 
   @override
   String get searchTriggersHint =>
@@ -10793,15 +10210,7 @@ class AppL10nLv extends AppL10n {
       'Neviens aktivizētājs neatbilst jūsu meklēšanas vaicājumam.';
 
   @override
-  String get triggerAccountMissing => 'Vēl nav konta';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter izvēlas pirmo rezultātu';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 trigeri';
-  }
 
   @override
   String get addFromSkillsSh => 'Pievienot no skill.sh';
@@ -11512,13 +10921,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Vārdi, e-pasta adreses un tālruņa numuri';
-
-  @override
-  String get phoneAlarmTrigger => 'Tālruņa modinātājs';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Izpilda, kad pienāk nākamā koplietotā Android modinātāja laiks (aptuveni minūtes laikā). Izmaiņas sasniedz serveri, kad tālrunis sinhronizējas.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14636,20 +14038,7 @@ class AppL10nLv extends AppL10n {
   String get callThinking => 'Domā…';
 
   @override
-  String get webWatchTrigger => 'Tīmekļa lapa, plūsma vai API mainījās';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Palaist, kad publiska lapa, RSS plūsma vai JSON vērtība mainās vai izpilda nosacījumu.';
-
-  @override
   String get webWatchUrl => 'Adrese';
-
-  @override
-  String get webWatchUrlHelper => 'Publiska http(s) lapa, plūsma vai API';
-
-  @override
-  String get webWatchMode => 'Vērot';
 
   @override
   String get webWatchModePage => 'Lapas teksts';
@@ -14659,27 +14048,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Jauni plūsmas ieraksti';
-
-  @override
-  String get webWatchPath => 'JSON ceļš (neobligāti)';
-
-  @override
-  String get webWatchPathHelper =>
-      'JSON gadījumā: kur ir vērtība, piem., data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Lapa: palaist, kad tas parādās. Plūsma: tikai ieraksti, kas to piemin.';
-
-  @override
-  String get webWatchEquals => 'Vienāds ar (neobligāti)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'JSON gadījumā: palaist, kad vērtība kļūst tieši šāda';
-
-  @override
-  String get webWatchInterval => 'Pārbaudīt ik pēc (minūtēm)';
 
   @override
   String get resultChecks => 'Rezultāta pārbaudes';
@@ -14893,13 +14261,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Novērojamā vērtība (nav obligāti)';
-
-  @override
-  String get triggerValueHelper =>
-      'Tālāk norādītie nosacījumi pārbauda šo atbildes vērtību. Uzdevums sākas, kad tā sāk tiem atbilst.';
-
-  @override
   String get triggerValueChoose => 'Izvēlēties no pašreizējām vērtībām';
 
   @override
@@ -14908,6 +14269,10 @@ class AppL10nLv extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Ikviens šajā serverī var savienot savu kontu. Neviens neredz jūsu kontu vai slepenos datus.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Šo slēdzi redz tikai administratori.';
 
   @override
   String get customIntegrationShared => 'Kopīgo šī servera administrators';
@@ -14975,4 +14340,197 @@ class AppL10nLv extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Izpildēs rāda, ko modelis domāja pirms katra soļa. To redzat tikai jūs, un pēc kāda laika tas tiek automātiski dzēsts. Attiecas uz jaunām izpildēm.';
+
+  @override
+  String get routineWhen => 'Kad notiek kaut kas no šī';
+
+  @override
+  String get routineOnlyWhile => 'Bet tikai kamēr';
+
+  @override
+  String get routineThen => 'Tad par to parūpējas jūsu aģents';
+
+  @override
+  String get routineOr => 'vai';
+
+  @override
+  String get routineAnd => 'un';
+
+  @override
+  String get routineMatchAll => 'viss atbilst';
+
+  @override
+  String get routineMatchAny => 'kaut kas no tā atbilst';
+
+  @override
+  String get routineAddTrigger => 'Pievienot aktivizētāju';
+
+  @override
+  String get routineNoTriggers =>
+      'Bez aktivizētāja rutīna darbojas tikai tad, kad to palaižat.';
+
+  @override
+  String get routineNoConditions => 'Bez nosacījuma tā darbojas katru reizi.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Izvēlieties, kas palaiž rutīnu. Varat pievienot vairākus; pietiek ar jebkuru no tiem.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Citi parādīsies, kad savienosiet vēl lietotnes.';
+
+  @override
+  String get routineSentenceOnDemand => 'Darbojas tikai tad, kad to palaižat.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Darbojas, kad: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Darbojas, kad: $arg1 – bet tikai kamēr: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'nav: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'no $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'līdz $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'satur “$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'ir “$arg1”';
+  }
+
+  @override
+  String get routineContains => 'satur';
+
+  @override
+  String get routineEquals => 'ir tieši';
+
+  @override
+  String get routineAbove => 'ir virs';
+
+  @override
+  String get routineBelow => 'ir zem';
+
+  @override
+  String get routineBetween => 'ir starp';
+
+  @override
+  String get routineFrom => 'No';
+
+  @override
+  String get routineUntil => 'Līdz';
+
+  @override
+  String get routineEveryDay => 'Diena nav izvēlēta: attiecas uz katru dienu.';
+
+  @override
+  String get routineValue => 'Vērtība';
+
+  @override
+  String get routineEventValue => 'Ko pārbaudīt';
+
+  @override
+  String get routineEventOther => 'Kaut kas cits…';
+
+  @override
+  String get routineEventPath => 'Vērtības nosaukums';
+
+  @override
+  String get routineEventPathHelp =>
+      'Kā tā saukta notikumā, piemēram, order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Skatās uz to, ko aktivizētājs atnes līdzi, piemēram, e-pastu. Grafiks neko neatnes, tāpēc tur tas tiek izlaists.';
+
+  @override
+  String get routineWords => 'Kam jābūt patiesam?';
+
+  @override
+  String get routineWordsExample => 'Piemēram: tas tiešām ir steidzami';
+
+  @override
+  String get routineInverted => 'Apvērst';
+
+  @override
+  String get routineInvertedHelp => 'Darbojas tikai kamēr tas neatbilst.';
+
+  @override
+  String get routineGroup => 'Grupa';
+
+  @override
+  String get routineGroupHelp =>
+      'Savstarpēji saistīti nosacījumi, piemēram, “A un (B vai C)”.';
+
+  @override
+  String get routineAccountMissing => 'Izvēlieties savienoto kontu.';
+
+  @override
+  String get routineBlockGone =>
+      'Tas šeit vairs nav pieejams. Tas paliek, kā saglabāts; noņemiet, ja jums to nevajag.';
+
+  @override
+  String get routineTimeMissing => 'Izvēlieties laika posmu vai nedēļas dienu.';
+
+  @override
+  String get routineValueMissing =>
+      'Izvēlieties, ko pārbaudīt, un ievadiet vērtību.';
+
+  @override
+  String get routineWordsMissing => 'Uzrakstiet, kam jābūt patiesam.';
+
+  @override
+  String get routineCheckNow => 'Pārbaudīt tagad';
+
+  @override
+  String get routineCheckMet => 'Šobrīd atbilst';
+
+  @override
+  String get routineCheckUnmet => 'Šobrīd neatbilst';
+
+  @override
+  String get routineCheckUnknown => 'Neizdevās nolasīt';
+
+  @override
+  String get routineCheckLater => 'Izšķirsies palaišanas brīdī';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Nākamā palaišana: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Aizturēta $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Pievienot nosacījumu';
+
+  @override
+  String get routineComparison => 'Salīdzinājums';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '“$arg1”';
+  }
 }

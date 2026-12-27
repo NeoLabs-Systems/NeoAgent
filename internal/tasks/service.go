@@ -8,7 +8,6 @@ import (
 	"log/slog"
 	"math"
 	"regexp"
-	"strings"
 	"sync"
 	"time"
 
@@ -32,17 +31,19 @@ type Runtime struct {
 	lastError   string
 	ctx         context.Context
 	cancel      context.CancelFunc
-	jobs        map[int64]*cron.Job
+	jobs        map[triggerKey]*cron.Job
 	pollers     []*cron.Job
-	running     map[string]bool // userID:taskID of executions that are running or queued
+	running     map[int64]chan struct{} // per task that runs, closed when it ends
 	executions  sync.WaitGroup
 	polls       map[string]chan struct{}
-	leadTimes   map[int64]string
 	queues      map[int64]*eventQueue
-	polledAt    map[int64]time.Time
+	polledAt    map[triggerKey]time.Time
 	adapters    map[string]*Adapter
 	adapterList []*Adapter
 }
+
+// triggerKey names a trigger of a task.
+type triggerKey struct{ task, trigger int64 }
 
 // New builds the runtime. Call Start to begin scheduling.
 func New(cfg Config) *Runtime {
@@ -56,8 +57,8 @@ func New(cfg Config) *Runtime {
 	}
 	return &Runtime{
 		cfg: cfg, repo: repository{db: cfg.DB}, log: log, state: "idle",
-		jobs: map[int64]*cron.Job{}, running: map[string]bool{}, polls: map[string]chan struct{}{},
-		leadTimes: map[int64]string{}, queues: map[int64]*eventQueue{}, polledAt: map[int64]time.Time{},
+		jobs: map[triggerKey]*cron.Job{}, running: map[int64]chan struct{}{}, polls: map[string]chan struct{}{},
+		queues: map[int64]*eventQueue{}, polledAt: map[triggerKey]time.Time{},
 		adapters: adapters, adapterList: triggerAdapters,
 	}
 }
@@ -224,51 +225,7 @@ func (r *Runtime) validation(ctx context.Context, userID int64, agentID string, 
 	}
 }
 
-// ---- catalog ------------------------------------------------------------------
-
-// CatalogEntry is one trigger type a user may choose, with whether their
-// agent has what it needs.
-type CatalogEntry struct {
-	Type        string  `json:"type"`
-	Label       string  `json:"label"`
-	ProviderKey *string `json:"providerKey"`
-	AppKey      *string `json:"appKey"`
-	Available   bool    `json:"available"`
-}
-
-func nilIfEmpty(s string) *string {
-	if s == "" {
-		return nil
-	}
-	return &s
-}
-
-// TriggerCatalog lists the trigger types and whether each is available to the agent.
-func (r *Runtime) TriggerCatalog(ctx context.Context, userID int64, agentID string) ([]CatalogEntry, error) {
-	agentID, err := r.resolveAgent(ctx, userID, agentID)
-	if err != nil {
-		return nil, err
-	}
-	out := make([]CatalogEntry, 0, len(r.adapterList))
-	for _, a := range r.adapterList {
-		available := true
-		switch {
-		case a.Type == "schedule", a.Type == "manual", a.Type == "webhook":
-		case a.Poll != nil && a.Poll.FetchWeb != nil:
-			available = r.cfg.Web != nil
-		case a.ProviderPrefix != "":
-			if available, err = r.hasConnectedPrefix(ctx, userID, agentID, a.ProviderPrefix); err != nil {
-				return nil, err
-			}
-		default:
-			if available, err = r.hasConnectedApp(ctx, userID, agentID, a.ProviderKey, a.AppKey); err != nil {
-				return nil, err
-			}
-		}
-		out = append(out, CatalogEntry{a.Type, a.Label, nilIfEmpty(a.ProviderKey), nilIfEmpty(a.AppKey), available})
-	}
-	return out, nil
-}
+// ---- connected accounts ---------------------------------------------------------
 
 // hasConnectedPrefix is hasConnectedApp for a trigger that serves every
 // integration of a kind.
@@ -354,13 +311,11 @@ func (r *Runtime) CreateWakingTask(ctx context.Context, userID int64, agentID st
 	if err != nil {
 		return nil, err
 	}
-	if poll := r.adapter(normalized.TriggerType).Poll; poll != nil && poll.InitialCheckpoint != nil {
-		if err := r.repo.markTriggered(ctx, taskID, userID, poll.InitialCheckpoint()); err != nil {
-			return nil, err
-		}
-	}
 	row, err := r.repo.get(ctx, taskID, userID)
 	if err != nil {
+		return nil, err
+	}
+	if err := r.startCheckpoints(ctx, row, false); err != nil {
 		return nil, err
 	}
 	if normalized.Enabled {
@@ -418,20 +373,12 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 		}
 	}
 	setFirst("name", existing.Name, "name")
-	setFirst("triggerType", existing.TriggerType.String, "triggerType", "trigger_type")
-	setFirst("triggerConfig", asObject(existing.TriggerConfig), "triggerConfig", "trigger_config")
-	if v, ok := updates.Get("prompt"); ok {
-		input.Set("prompt", v)
-	}
 	setFirst("enabled", existing.Enabled, "enabled")
-	if v, ok := updates.Get("model"); ok {
-		input.Set("model", v)
-	}
-	if v, ok := updates.Get("checks"); ok {
-		input.Set("checks", v)
-	}
-	if v, ok := updates.Get("until"); ok {
-		input.Set("until", v)
+	for _, key := range []string{"triggers", "addTriggers", "removeTriggers", "triggerType", "trigger_type", "triggerConfig", "trigger_config",
+		"cronExpression", "cron_expression", "runAt", "run_at", "conditions", "prompt", "model", "checks", "until"} {
+		if v, ok := updates.Get(key); ok {
+			input.Set(key, v)
+		}
 	}
 	setFirst("taskType", existing.TaskType.String, "taskType", "task_type")
 	setFirst("taskConfig", asObject(existing.TaskConfig), "taskConfig", "task_config")
@@ -439,18 +386,15 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 	if err != nil {
 		return nil, err
 	}
-	if err := r.repo.update(ctx, taskID, userID, normalized); err != nil {
+	if err := r.repo.update(ctx, existing, normalized); err != nil {
 		return nil, err
 	}
 	updated, err := r.repo.get(ctx, taskID, userID)
 	if err != nil {
 		return nil, err
 	}
-	if poll := r.adapter(normalized.TriggerType).Poll; poll != nil && poll.InitialCheckpoint != nil &&
-		(!updated.LastTriggerFingerprint.Valid || updated.LastTriggerFingerprint.String == "" || (!existing.Enabled && normalized.Enabled)) {
-		if err := r.repo.markTriggered(ctx, taskID, userID, poll.InitialCheckpoint()); err != nil {
-			return nil, err
-		}
+	if err := r.startCheckpoints(ctx, updated, !existing.Enabled && normalized.Enabled); err != nil {
+		return nil, err
 	}
 	r.unregisterTask(taskID)
 	row, err := r.repo.get(ctx, taskID, userID)
@@ -506,23 +450,24 @@ func (r *Runtime) ListTasks(ctx context.Context, userID int64, agentID string) (
 	return out, nil
 }
 
-// GeofenceTasks lists the user's enabled geofence tasks on every agent.
+// GeofenceTasks lists the places the user's enabled routines watch, on every agent.
 func (r *Runtime) GeofenceTasks(ctx context.Context, userID int64) ([]GeofenceTask, error) {
-	rows, err := r.repo.listEnabledEvent(ctx, userID, "", "geofence_event")
+	places, err := r.repo.listForEvent(ctx, userID, "", geofenceAdapter.Type)
 	if err != nil {
 		return nil, err
 	}
-	out := make([]GeofenceTask, len(rows))
-	for i, row := range rows {
-		out[i] = GeofenceTask{ID: row.ID, TriggerConfig: row.TriggerConfig.String}
+	out := make([]GeofenceTask, len(places))
+	for i, place := range places {
+		out[i] = GeofenceTask{ID: place.trigger.ID, TriggerConfig: place.trigger.Config}
 	}
 	return out, nil
 }
 
-// GeofenceTask is an enabled geofence task: each task watches one place.
+// GeofenceTask is one place an enabled routine watches.
 type GeofenceTask struct {
+	// ID is the trigger's: a routine may watch several places.
 	ID int64
-	// TriggerConfig is the task's stored trigger_config text.
+	// TriggerConfig is the trigger's settings as JSON text.
 	TriggerConfig string
 }
 
@@ -535,22 +480,6 @@ func (r *Runtime) normalizeTaskInput(ctx context.Context, userID int64, input *j
 	if name == "" {
 		return normalizedTask{}, errTaskName
 	}
-	triggerType := jsv.Trim(jsv.Text(pick(input, "triggerType", "trigger_type")))
-	if triggerType == "" && existing != nil {
-		triggerType = jsv.Trim(existing.TriggerType.String)
-	}
-	if triggerType == "" {
-		triggerType = "schedule"
-	}
-	adapter := r.adapter(triggerType)
-	if adapter == nil {
-		known := make([]string, len(r.adapterList))
-		for i, a := range r.adapterList {
-			known[i] = a.Type
-		}
-		return normalizedTask{}, fmt.Errorf(`Unsupported trigger type: %s. Use one of: %s. A time, once or repeating, is "schedule" with config.mode "one_time" or "recurring".`, triggerType, strings.Join(known, ", "))
-	}
-
 	taskType := jsv.Trim(jsv.Text(pick(input, "taskType", "task_type")))
 	if taskType == "" && existing != nil {
 		taskType = jsv.Trim(existing.TaskType.String)
@@ -602,66 +531,53 @@ func (r *Runtime) normalizeTaskInput(ctx context.Context, userID int64, input *j
 		taskConfig.Set("checks", checks)
 	}
 
-	var rawTrigger any
-	if v, ok := firstSet(input, "triggerConfig", "trigger_config"); ok {
-		rawTrigger = v
-	} else if triggerType == "schedule" {
-		mode := "recurring"
-		if jsv.Truthy(input.Val("oneTime")) || jsv.Truthy(input.Val("one_time")) {
-			mode = "one_time"
-		}
-		var existingCron, existingRunAt any
-		if existing != nil {
-			existingCron, existingRunAt = orNil(existing.CronExpression.String), orNil(existing.RunAt.String)
-		}
-		rawTrigger = jsv.NewObject().Set("mode", mode).
-			Set("cronExpression", orElseNil(pick(input, "cronExpression", "cron_expression"), existingCron)).
-			Set("runAt", orElseNil(pick(input, "runAt", "run_at"), existingRunAt))
-	} else if existing != nil {
-		rawTrigger = existing.TriggerConfig.String
-	}
-	taskID := int64(0)
-	if existing != nil {
-		taskID = existing.ID
-	}
-	triggerConfig, err := adapter.Validate(r.validation(ctx, userID, agentID, taskID), asObject(rawTrigger))
-	if err != nil {
-		return normalizedTask{}, err
-	}
-	if taskConfig.Val("checkInHere") == true {
-		if triggerType != "schedule" || triggerConfig.Val("mode") != "one_time" ||
-			notifyTargetOf(taskConfig.Val("notifyPlatform"), taskConfig.Val("notifyTo")) == nil {
-			return normalizedTask{}, errors.New("A private check-in needs a one-time schedule and its original chat.")
-		}
-		if raw := jsv.Trim(jsv.Text(taskConfig.Val("checkInExpiresAt"))); raw != "" {
-			expiry, err := time.Parse(time.RFC3339Nano, raw)
-			due, _ := jsv.ParseDate(triggerConfig.Val("runAt"))
-			if err != nil || !expiry.After(due) {
-				return normalizedTask{}, errors.New("Check-in expiry must be an ISO timestamp with an offset, after the due time.")
-			}
-			taskConfig.Set("checkInExpiresAt", jsv.ISO(expiry))
-		}
-	}
 	enabled := true
 	if v, ok := input.Get("enabled"); ok {
 		enabled = v != false
 	} else if existing != nil {
 		enabled = existing.Enabled
 	}
-	out := normalizedTask{
-		AgentID: agentID, Name: name, TriggerType: triggerType, TriggerConfig: triggerConfig, TaskType: taskType,
-		TaskConfig: taskConfig, Enabled: enabled,
+	triggers, err := r.normalizeTriggers(ctx, userID, agentID, input, existing)
+	if err != nil {
+		return normalizedTask{}, err
 	}
-	if triggerType == "schedule" {
-		switch triggerConfig.Val("mode") {
-		case "recurring":
-			out.LegacyCron = triggerConfig.Val("cronExpression")
-		case "one_time":
-			out.LegacyRunAt = triggerConfig.Val("runAt")
-			out.LegacyOneTime = true
+	conditions, err := r.requestedConditions(ctx, userID, agentID, input, existing)
+	if err != nil {
+		return normalizedTask{}, err
+	}
+	if taskConfig.Val("checkInHere") == true {
+		if len(triggers) != 1 || triggers[0].Type != scheduleType || triggers[0].Config.Val("mode") != "one_time" || conditions != nil ||
+			notifyTargetOf(taskConfig.Val("notifyPlatform"), taskConfig.Val("notifyTo")) == nil {
+			return normalizedTask{}, errors.New("A private check-in needs a one-time schedule and its original chat.")
+		}
+		if raw := jsv.Trim(jsv.Text(taskConfig.Val("checkInExpiresAt"))); raw != "" {
+			expiry, err := time.Parse(time.RFC3339Nano, raw)
+			due, _ := jsv.ParseDate(triggers[0].Config.Val("runAt"))
+			if err != nil || !expiry.After(due) {
+				return normalizedTask{}, errors.New("Check-in expiry must be an ISO timestamp with an offset, after the due time.")
+			}
+			taskConfig.Set("checkInExpiresAt", jsv.ISO(expiry))
 		}
 	}
-	return out, nil
+	return normalizedTask{
+		AgentID: agentID, Name: name, Triggers: triggers, Conditions: conditions, TaskType: taskType,
+		TaskConfig: taskConfig, Enabled: enabled,
+	}, nil
+}
+
+// requestedConditions checks the conditions a request sets; one that says
+// nothing about them keeps the stored ones.
+func (r *Runtime) requestedConditions(ctx context.Context, userID int64, agentID string, input *jsv.Object, existing *taskRow) (*jsv.Object, error) {
+	taskID, requested, given := int64(0), any(nil), false
+	if requested, given = input.Get("conditions"); existing != nil {
+		taskID = existing.ID
+		if !given {
+			if stored := jsv.ParseObject(existing.Conditions.String); stored != nil {
+				requested = stored
+			}
+		}
+	}
+	return r.normalizeConditions(r.validation(ctx, userID, agentID, taskID), requested)
 }
 
 // orString is `value || fallback` for text.
@@ -680,13 +596,11 @@ func orElseNil(first, second any) any {
 	return orNil(second)
 }
 
-// serialize is a task as the routes show it.
+// serialize is a task as the routes show it. triggerType and triggerConfig are
+// the first trigger, for clients that know only one.
 func (r *Runtime) serialize(ctx context.Context, row taskRow, userID int64) (*jsv.Object, error) {
-	triggerType := jsv.Trim(row.TriggerType.String)
-	if triggerType == "" {
-		triggerType = "schedule"
-	}
-	triggerConfig := asObject(row.TriggerConfig)
+	first := row.firstTrigger()
+	triggerConfig := first.config()
 	taskConfig := asObject(row.TaskConfig)
 	taskConfig.Delete("callTo")
 	taskConfig.Delete("callGreeting")
@@ -701,53 +615,42 @@ func (r *Runtime) serialize(ctx context.Context, row taskRow, userID int64) (*js
 		taskConfig.Set("notifyPlatform", target.Platform).Set("notifyTo", target.To)
 	}
 	var nextRun, average any
-	if triggerType == "schedule" {
-		nextRun = r.nextRun(ctx, triggerConfig, userID)
+	if row.hasSchedule() {
+		nextRun = isoOrNil(r.nextOccurrence(ctx, &row))
 		if seconds, ok, err := r.repo.averageRunSeconds(ctx, row.ID, userID); err != nil {
 			return nil, err
 		} else if ok {
 			average = math.Floor(seconds + 0.5)
 		}
 	}
-	lastRun := orNil(row.LatestRunStartedAt.String)
+	lastRun := orNil(row.Latest.StartedAt.String)
 	if lastRun == nil {
 		lastRun = orNil(row.LastRun.String)
 	}
 	out := jsv.NewObject().
-		Set("id", float64(row.ID)).Set("name", row.Name).Set("triggerType", triggerType).Set("triggerConfig", triggerConfig).
-		Set("triggerSummary", r.summarizeTrigger(triggerType, triggerConfig)).Set("nextRun", nextRun).
+		Set("id", float64(row.ID)).Set("name", row.Name).Set("triggerType", first.Type).Set("triggerConfig", triggerConfig).
+		Set("triggerSummary", r.summarizeTriggers(&row)).Set("nextRun", nextRun).
 		Set("averageRunSeconds", average).Set("enabled", row.Enabled).Set("lastRun", lastRun).
-		Set("lastRunId", orNil(row.LatestRunID.String)).Set("lastRunStatus", orNil(row.LatestRunStatus.String)).
-		Set("lastRunError", orNil(row.LatestRunError.String)).Set("lastTriggeredAt", orNil(row.LastTriggeredAt.String)).
+		Set("lastRunId", orNil(row.Latest.ID.String)).Set("lastRunStatus", orNil(row.Latest.Status.String)).
+		Set("lastRunError", orNil(row.Latest.Error.String)).Set("lastTriggeredAt", orNil(row.lastTriggeredAt())).
 		Set("taskType", orString(row.TaskType.String, "agent_prompt")).Set("taskConfig", taskConfig).
 		Set("loopPaused", isTaskLoopPaused(taskConfig)).Set("prompt", textOrEmpty(taskConfig.Val("prompt"))).
 		Set("model", orNil(taskConfig.Val("model"))).Set("agentId", agentID).
 		Set("connectionLabel", orNil(triggerConfig.Val("accountEmail")))
+	conditions := jsv.ParseObject(row.Conditions.String)
+	out.Set("triggers", r.serializeTriggers(ctx, row))
+	if conditions == nil {
+		out.Set("conditions", nil)
+	} else {
+		out.Set("conditions", conditions).Set("conditionSummary", r.summarizeConditions(conditions))
+	}
+	if skip := jsv.ParseObject(row.LastSkip.String); skip != nil {
+		out.Set("lastSkip", skip)
+	}
 	if row.Wakes.String != "" {
 		out.Set("wakesConversation", true)
 	}
 	return out, nil
-}
-
-func (r *Runtime) summarizeTrigger(triggerType string, config *jsv.Object) string {
-	if a := r.adapter(triggerType); a != nil && a.Summarize != nil {
-		if s := a.Summarize(config); s != "" {
-			return s
-		}
-	}
-	return triggerType
-}
-
-// nextRun is when a schedule task runs next, nil when it has no time ahead.
-func (r *Runtime) nextRun(ctx context.Context, config *jsv.Object, userID int64) any {
-	if config.Val("mode") == "one_time" {
-		return orNil(config.Val("runAt"))
-	}
-	next, ok, err := findNextRun(jsv.Text(config.Val("cronExpression")), time.Now(), r.userZone(ctx, userID))
-	if err != nil || !ok {
-		return nil
-	}
-	return jsv.ISO(next)
 }
 
 // configuredNotifyTarget is the destination saved in the task config; one the

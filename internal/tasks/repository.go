@@ -5,75 +5,72 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
-// taskRow is a stored scheduled task. The last_run_* members come from the
-// agent run the list query joins in.
+// taskRow is a stored scheduled task. Latest comes from the agent run the list
+// query joins in.
 type taskRow struct {
-	ID                     int64
-	UserID                 int64
-	AgentID                sql.NullString
-	Name                   string
-	TriggerType            sql.NullString
-	TriggerConfig          sql.NullString
-	CronExpression         sql.NullString
-	RunAt                  sql.NullString
-	OneTime                sql.NullInt64
-	TaskType               sql.NullString
-	TaskConfig             sql.NullString
-	Enabled                bool
-	LastRun                sql.NullString
-	LastTriggeredAt        sql.NullString
-	LastTriggerFingerprint sql.NullString
+	ID       int64
+	UserID   int64
+	AgentID  sql.NullString
+	Name     string
+	Triggers []triggerRow
+	// Conditions must hold for the task to run; none is NULL.
+	Conditions sql.NullString
+	TaskType   sql.NullString
+	TaskConfig sql.NullString
+	Enabled    bool
+	LastRun    sql.NullString
+	// LastSkip says why the task last held back though a trigger fired.
+	LastSkip sql.NullString
 	// Wakes is the engine's record of the work the task wakes when it fires;
 	// a task without one runs on its own.
-	Wakes              sql.NullString
-	LatestRunID        sql.NullString
-	LatestRunStatus    sql.NullString
-	LatestRunError     sql.NullString
-	LatestRunStartedAt sql.NullString
+	Wakes  sql.NullString
+	Latest latestRun
 }
 
+// latestRun is the newest agent run of a task.
+type latestRun struct{ ID, Status, Error, StartedAt sql.NullString }
+
 const taskColumns = `scheduled_tasks.id, scheduled_tasks.user_id, scheduled_tasks.agent_id, scheduled_tasks.name,
-  scheduled_tasks.trigger_type, scheduled_tasks.trigger_config, scheduled_tasks.cron_expression, scheduled_tasks.run_at,
-  scheduled_tasks.one_time, scheduled_tasks.task_type, scheduled_tasks.task_config, scheduled_tasks.enabled,
-  scheduled_tasks.last_run, scheduled_tasks.last_triggered_at, scheduled_tasks.last_trigger_fingerprint,
-  scheduled_tasks.wakes_json`
+  scheduled_tasks.conditions_json, scheduled_tasks.task_type, scheduled_tasks.task_config, scheduled_tasks.enabled,
+  scheduled_tasks.last_run, scheduled_tasks.last_skip_json, scheduled_tasks.wakes_json, ` + triggersColumn
 
 type scanner interface{ Scan(dest ...any) error }
 
-func scanTask(row scanner, withLatestRun bool) (taskRow, error) {
+// scanTask reads taskColumns and, after them, the columns a query adds.
+func scanTask(row scanner, extra ...any) (taskRow, error) {
 	var t taskRow
 	var enabled sql.NullInt64
-	dest := []any{&t.ID, &t.UserID, &t.AgentID, &t.Name, &t.TriggerType, &t.TriggerConfig, &t.CronExpression, &t.RunAt,
-		&t.OneTime, &t.TaskType, &t.TaskConfig, &enabled, &t.LastRun, &t.LastTriggeredAt, &t.LastTriggerFingerprint, &t.Wakes}
-	if withLatestRun {
-		dest = append(dest, &t.LatestRunID, &t.LatestRunStatus, &t.LatestRunError, &t.LatestRunStartedAt)
+	var triggers string
+	dest := []any{&t.ID, &t.UserID, &t.AgentID, &t.Name, &t.Conditions, &t.TaskType, &t.TaskConfig, &enabled,
+		&t.LastRun, &t.LastSkip, &t.Wakes, &triggers}
+	if err := row.Scan(append(dest, extra...)...); err != nil {
+		return t, err
 	}
-	err := row.Scan(dest...)
 	t.Enabled = enabled.Int64 != 0
+	var err error
+	t.Triggers, err = decodeTriggers(triggers)
 	return t, err
 }
 
 // normalizedTask is a task as it is stored.
 type normalizedTask struct {
-	AgentID       string
-	Name          string
-	TriggerType   string
-	TriggerConfig *jsv.Object
-	TaskType      string
-	TaskConfig    *jsv.Object
-	Enabled       bool
+	AgentID  string
+	Name     string
+	Triggers []normalizedTrigger
+	// Conditions is nil when the task has none.
+	Conditions *jsv.Object
+	TaskType   string
+	TaskConfig *jsv.Object
+	Enabled    bool
 	// Wakes is set once, when the task is created.
 	Wakes string
-	// The schedule trigger also keeps its time in the table's legacy columns.
-	LegacyCron    any
-	LegacyRunAt   any
-	LegacyOneTime bool
 }
 
 func boolInt(b bool) int {
@@ -86,35 +83,108 @@ func boolInt(b bool) int {
 // repository reads and writes scheduled tasks and the run history around them.
 type repository struct{ db *dbx.DB }
 
-func (r repository) create(ctx context.Context, userID int64, t normalizedTask) (int64, error) {
-	res, err := r.db.W.ExecContext(ctx, `INSERT INTO scheduled_tasks (
-        user_id, agent_id, name, trigger_type, trigger_config, cron_expression, run_at, one_time,
-        execution_mode, task_type, task_config, enabled, wakes_json
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		userID, t.AgentID, t.Name, t.TriggerType, jsv.Stringify(t.TriggerConfig), t.LegacyCron, t.LegacyRunAt, boolInt(t.LegacyOneTime),
-		"prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled), orNil(t.Wakes))
+// inTx runs fn in one write transaction.
+func (r repository) inTx(ctx context.Context, fn func(tx *sql.Tx) error) error {
+	tx, err := r.db.W.BeginTx(ctx, nil)
 	if err != nil {
-		return 0, err
+		return err
 	}
-	return res.LastInsertId()
+	defer func() { _ = tx.Rollback() }()
+	if err := fn(tx); err != nil {
+		return err
+	}
+	return tx.Commit()
+}
+
+// conditionsText is the stored form of conditions, NULL for none.
+func conditionsText(conditions *jsv.Object) any {
+	if conditions == nil {
+		return nil
+	}
+	return jsv.Stringify(conditions)
+}
+
+func (r repository) create(ctx context.Context, userID int64, t normalizedTask) (int64, error) {
+	var id int64
+	err := r.inTx(ctx, func(tx *sql.Tx) error {
+		res, err := tx.ExecContext(ctx, `INSERT INTO scheduled_tasks (
+        user_id, agent_id, name, conditions_json, execution_mode, task_type, task_config, enabled, wakes_json
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+			userID, t.AgentID, t.Name, conditionsText(t.Conditions), "prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled), orNil(t.Wakes))
+		if err != nil {
+			return err
+		}
+		if id, err = res.LastInsertId(); err != nil {
+			return err
+		}
+		return storeTriggers(ctx, tx, id, nil, t.Triggers)
+	})
+	return id, err
 }
 
 // update stores a changed task. One given to another agent no longer wakes the
 // work of the agent that set it up.
-func (r repository) update(ctx context.Context, taskID, userID int64, t normalizedTask) error {
-	config := jsv.Stringify(t.TriggerConfig)
-	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks
-       SET last_trigger_fingerprint = CASE
-             WHEN trigger_type = ? AND trigger_config = ? THEN last_trigger_fingerprint
-             ELSE NULL
-           END,
-           wakes_json = CASE WHEN agent_id = ? THEN wakes_json END,
-           agent_id = ?, name = ?, trigger_type = ?, trigger_config = ?, cron_expression = ?, run_at = ?,
-           one_time = ?, execution_mode = ?, task_type = ?, task_config = ?, enabled = ?
+func (r repository) update(ctx context.Context, existing *taskRow, t normalizedTask) error {
+	return r.inTx(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.ExecContext(ctx, `UPDATE scheduled_tasks
+       SET wakes_json = CASE WHEN agent_id = ? THEN wakes_json END, last_skip_json = NULL,
+           agent_id = ?, name = ?, conditions_json = ?, execution_mode = ?, task_type = ?, task_config = ?, enabled = ?
        WHERE id = ? AND user_id = ?`,
-		t.TriggerType, config, t.AgentID, t.AgentID, t.Name, t.TriggerType, config, t.LegacyCron, t.LegacyRunAt,
-		boolInt(t.LegacyOneTime), "prompt", t.TaskType, jsv.Stringify(t.TaskConfig), boolInt(t.Enabled), taskID, userID)
-	return err
+			t.AgentID, t.AgentID, t.Name, conditionsText(t.Conditions), "prompt", t.TaskType, jsv.Stringify(t.TaskConfig),
+			boolInt(t.Enabled), existing.ID, existing.UserID); err != nil {
+			return err
+		}
+		return storeTriggers(ctx, tx, existing.ID, existing.Triggers, t.Triggers)
+	})
+}
+
+// storeTriggers replaces a task's triggers. One that stays the same keeps its
+// id and checkpoint; a changed one keeps its id when the request named it, and
+// starts over.
+func storeTriggers(ctx context.Context, tx *sql.Tx, taskID int64, stored []triggerRow, next []normalizedTrigger) error {
+	left := slices.Clone(stored)
+	take := func(match func(triggerRow) bool) *triggerRow {
+		i := slices.IndexFunc(left, match)
+		if i < 0 {
+			return nil
+		}
+		t := left[i]
+		left = slices.Delete(left, i, i+1)
+		return &t
+	}
+	same := func(t normalizedTrigger) func(triggerRow) bool {
+		config := jsv.Stringify(t.Config)
+		return func(s triggerRow) bool { return s.Type == t.Type && jsv.Stringify(s.config()) == config }
+	}
+	kept := make([]*triggerRow, len(next))
+	for i, t := range next {
+		kept[i] = take(same(t))
+	}
+	for i, t := range next {
+		if kept[i] != nil {
+			if _, err := tx.ExecContext(ctx, `UPDATE task_triggers SET position = ? WHERE id = ?`, i, kept[i].ID); err != nil {
+				return err
+			}
+			continue
+		}
+		var err error
+		if changed := take(func(s triggerRow) bool { return s.ID == t.ID }); changed != nil {
+			_, err = tx.ExecContext(ctx, `UPDATE task_triggers SET position = ?, type = ?, config = ?, fingerprint = NULL WHERE id = ?`,
+				i, t.Type, jsv.Stringify(t.Config), changed.ID)
+		} else {
+			_, err = tx.ExecContext(ctx, `INSERT INTO task_triggers (task_id, position, type, config) VALUES (?, ?, ?, ?)`,
+				taskID, i, t.Type, jsv.Stringify(t.Config))
+		}
+		if err != nil {
+			return err
+		}
+	}
+	for _, t := range left {
+		if _, err := tx.ExecContext(ctx, `DELETE FROM task_triggers WHERE id = ?`, t.ID); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func (r repository) delete(ctx context.Context, taskID, userID int64) error {
@@ -122,21 +192,34 @@ func (r repository) delete(ctx context.Context, taskID, userID int64) error {
 	return err
 }
 
-// deleteFired removes a one-time task whose occurrence has run, unless it has
-// been given another time or a schedule since. It reports whether it did.
-func (r repository) deleteFired(ctx context.Context, task taskRow) (bool, error) {
-	res, err := r.db.W.ExecContext(ctx, `DELETE FROM scheduled_tasks WHERE id = ? AND user_id = ? AND one_time = 1 AND run_at IS ?`,
-		task.ID, task.UserID, task.RunAt)
-	if err != nil {
-		return false, err
-	}
-	n, err := res.RowsAffected()
-	return n > 0, err
+// consumeOneTime removes a one-time trigger whose occurrence is over, unless
+// it has been given another time since, and with the last trigger the task. It
+// reports whether the trigger and whether the task went.
+func (r repository) consumeOneTime(ctx context.Context, t triggerRow) (consumed, deleted bool, err error) {
+	err = r.inTx(ctx, func(tx *sql.Tx) error {
+		res, err := tx.ExecContext(ctx, `DELETE FROM task_triggers WHERE id = ? AND type = ? AND config = ?`, t.ID, t.Type, t.Config)
+		if err != nil {
+			return err
+		}
+		n, err := res.RowsAffected()
+		if consumed = n > 0; err != nil || !consumed {
+			return err
+		}
+		res, err = tx.ExecContext(ctx, `DELETE FROM scheduled_tasks
+			WHERE id = ? AND NOT EXISTS (SELECT 1 FROM task_triggers WHERE task_id = scheduled_tasks.id)`, t.TaskID)
+		if err != nil {
+			return err
+		}
+		n, err = res.RowsAffected()
+		deleted = n > 0
+		return err
+	})
+	return consumed, deleted, err
 }
 
 // get returns the task, or nil when the user has none with that id.
 func (r repository) get(ctx context.Context, taskID, userID int64) (*taskRow, error) {
-	t, err := scanTask(r.db.W.QueryRowContext(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks WHERE id = ? AND user_id = ?`, taskID, userID), false)
+	t, err := scanTask(r.db.W.QueryRowContext(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks WHERE id = ? AND user_id = ?`, taskID, userID))
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, nil
 	}
@@ -175,10 +258,12 @@ func (r repository) listForAgent(ctx context.Context, userID int64, agentID stri
 	defer rows.Close()
 	var out []taskRow
 	for rows.Next() {
-		t, err := scanTask(rows, true)
+		var run latestRun
+		t, err := scanTask(rows, &run.ID, &run.Status, &run.Error, &run.StartedAt)
 		if err != nil {
 			return nil, err
 		}
+		t.Latest = run
 		out = append(out, t)
 	}
 	return out, rows.Err()
@@ -192,7 +277,7 @@ func (r repository) query(ctx context.Context, query string, args ...any) ([]tas
 	defer rows.Close()
 	var out []taskRow
 	for rows.Next() {
-		t, err := scanTask(rows, false)
+		t, err := scanTask(rows)
 		if err != nil {
 			return nil, err
 		}
@@ -205,19 +290,46 @@ func (r repository) listEnabled(ctx context.Context) ([]taskRow, error) {
 	return r.query(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks WHERE enabled = 1`)
 }
 
-// listDueOneTime lists one-time tasks whose time has come. run_at is compared
-// as a time, not as text: ISO values ("...T05:00:00.000Z") sort after SQLite's
-// "... 09:00:00" on the same day as strings.
-func (r repository) listDueOneTime(ctx context.Context) ([]taskRow, error) {
-	return r.query(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks
-       WHERE trigger_type = 'schedule'
-         AND one_time = 1
-         AND enabled = 1
-         AND run_at IS NOT NULL
-         AND julianday(run_at) <= julianday('now')`)
+// firing is a trigger with the task it belongs to.
+type firing struct {
+	task    taskRow
+	trigger triggerRow
 }
 
-func (r repository) listEnabledByTriggerTypes(ctx context.Context, types []string) ([]taskRow, error) {
+// listFirings lists the triggers of enabled tasks that match a condition on
+// task_triggers and scheduled_tasks.
+func (r repository) listFirings(ctx context.Context, where string, args ...any) ([]firing, error) {
+	rows, err := r.db.W.QueryContext(ctx, `SELECT `+taskColumns+`, task_triggers.id FROM task_triggers
+       JOIN scheduled_tasks ON scheduled_tasks.id = task_triggers.task_id
+       WHERE scheduled_tasks.enabled = 1 AND `+where+` ORDER BY task_triggers.task_id, task_triggers.position`, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []firing
+	for rows.Next() {
+		var triggerID int64
+		task, err := scanTask(rows, &triggerID)
+		if err != nil {
+			return nil, err
+		}
+		if t := task.trigger(triggerID); t != nil {
+			out = append(out, firing{task, *t})
+		}
+	}
+	return out, rows.Err()
+}
+
+// listDueOneTime lists one-time triggers whose time has come. runAt is
+// compared as a time, not as text: ISO values ("...T05:00:00.000Z") sort after
+// SQLite's "... 09:00:00" on the same day as strings.
+func (r repository) listDueOneTime(ctx context.Context) ([]firing, error) {
+	return r.listFirings(ctx, `task_triggers.type = 'schedule'
+         AND json_extract(task_triggers.config, '$.mode') = 'one_time'
+         AND julianday(json_extract(task_triggers.config, '$.runAt')) <= julianday('now')`)
+}
+
+func (r repository) listByTriggerTypes(ctx context.Context, types []string) ([]firing, error) {
 	if len(types) == 0 {
 		return nil, nil
 	}
@@ -225,31 +337,30 @@ func (r repository) listEnabledByTriggerTypes(ctx context.Context, types []strin
 	for i, t := range types {
 		args[i] = t
 	}
-	return r.query(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks
-       WHERE enabled = 1
-         AND trigger_type IN (`+strings.TrimSuffix(strings.Repeat("?, ", len(types)), ", ")+`)`, args...)
+	return r.listFirings(ctx, `task_triggers.type IN (`+strings.TrimSuffix(strings.Repeat("?, ", len(types)), ", ")+`)`, args...)
 }
 
-// listEnabledEvent lists the user's enabled tasks of one trigger type; an empty
-// agentID matches every agent.
-func (r repository) listEnabledEvent(ctx context.Context, userID int64, agentID, triggerType string) ([]taskRow, error) {
-	var agent any
-	if agentID != "" {
-		agent = agentID
-	}
-	return r.query(ctx, `SELECT `+taskColumns+` FROM scheduled_tasks
-       WHERE enabled = 1 AND user_id = ? AND (? IS NULL OR agent_id = ?) AND trigger_type = ?`, userID, agent, agent, triggerType)
+// listForEvent lists the user's triggers of one type; an empty agentID matches
+// every agent.
+func (r repository) listForEvent(ctx context.Context, userID int64, agentID, triggerType string) ([]firing, error) {
+	return r.listFirings(ctx, `scheduled_tasks.user_id = ? AND (? = '' OR scheduled_tasks.agent_id = ?) AND task_triggers.type = ?`,
+		userID, agentID, agentID, triggerType)
 }
 
-func (r repository) markTriggered(ctx context.Context, taskID, userID int64, fingerprint string) error {
-	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks
-       SET last_triggered_at = datetime('now'), last_trigger_fingerprint = ?
-       WHERE id = ? AND user_id = ?`, fingerprint, taskID, userID)
+func (r repository) markTriggered(ctx context.Context, triggerID int64, fingerprint string) error {
+	_, err := r.db.W.ExecContext(ctx, `UPDATE task_triggers
+       SET last_triggered_at = datetime('now'), fingerprint = ? WHERE id = ?`, fingerprint, triggerID)
+	return err
+}
+
+// markSkipped remembers why the task held back.
+func (r repository) markSkipped(ctx context.Context, taskID int64, skip *jsv.Object) error {
+	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks SET last_skip_json = ? WHERE id = ?`, jsv.Stringify(skip), taskID)
 	return err
 }
 
 func (r repository) markRun(ctx context.Context, taskID, userID int64) error {
-	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks SET last_run = datetime('now') WHERE id = ? AND user_id = ?`, taskID, userID)
+	_, err := r.db.W.ExecContext(ctx, `UPDATE scheduled_tasks SET last_run = datetime('now'), last_skip_json = NULL WHERE id = ? AND user_id = ?`, taskID, userID)
 	return err
 }
 
@@ -288,18 +399,6 @@ func (r repository) averageRunSeconds(ctx context.Context, taskID, userID int64)
          LIMIT ?
        )`, userID, fmt.Sprint(taskID), runSampleSize).Scan(&avg)
 	return avg.Float64, err == nil && avg.Valid && avg.Float64 > 0, err
-}
-
-// ranSince reports whether the task was last started within the given seconds.
-func (r repository) ranSince(ctx context.Context, taskID, userID int64, secondsAgo float64) (bool, error) {
-	var one int
-	err := r.db.W.QueryRowContext(ctx, `SELECT 1 AS ran FROM scheduled_tasks
-       WHERE id = ? AND user_id = ? AND last_run IS NOT NULL
-         AND last_run >= datetime('now', ?)`, taskID, userID, fmt.Sprintf("-%d seconds", max(0, int64(secondsAgo+0.5)))).Scan(&one)
-	if errors.Is(err, sql.ErrNoRows) {
-		return false, nil
-	}
-	return err == nil, err
 }
 
 // lastRun is the latest run of a task with the messages it delivered.

@@ -171,7 +171,8 @@ func TestReplaysNodeConversation(t *testing.T) {
 
 	labels := taskAgentLabels(t, db.W)
 	var got []replay.SnapshotRow
-	got = append(got, replay.Snapshot(t, db.W, "scheduled_tasks", `SELECT id, user_id, agent_id, name, trigger_type, trigger_config, cron_expression, run_at, one_time, execution_mode, task_type, task_config, enabled, last_run IS NOT NULL AS ran, last_triggered_at IS NOT NULL AS triggered, last_trigger_fingerprint FROM scheduled_tasks ORDER BY id`, sc.Volatile, labels, nil)...)
+	got = append(got, replay.Snapshot(t, db.W, "scheduled_tasks", `SELECT id, user_id, agent_id, name, execution_mode, task_type, task_config, enabled, last_run IS NOT NULL AS ran FROM scheduled_tasks ORDER BY id`, sc.Volatile, labels, nil)...)
+	got = append(got, replay.Snapshot(t, db.W, "task_triggers", `SELECT task_id, position, type, config, last_triggered_at IS NOT NULL AS triggered, fingerprint FROM task_triggers ORDER BY task_id, position`, sc.Volatile, labels, nil)...)
 	got = append(got, replay.Snapshot(t, db.W, "conversations", `SELECT user_id, agent_id, platform, platform_chat_id, title FROM conversations ORDER BY platform_chat_id`, sc.Volatile, labels, nil)...)
 	if len(got) != len(sc.Snapshot) {
 		t.Errorf("%d stored rows, node stored %d", len(got), len(sc.Snapshot))

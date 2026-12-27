@@ -34,7 +34,7 @@ func membershipAdapter(typ, label, eventName, verb string) Adapter {
 		},
 		Event: &EventSpec{
 			Source: "messaging", Name: eventName,
-			Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+			Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 				space := config.Val("spaceId")
 				return config.Val("platform") == event["platform"] && (!jsv.Truthy(space) || space == event["spaceId"])
 			},
@@ -71,7 +71,7 @@ var reactionAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "messaging", Name: "reaction_added",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			unset := func(key string) bool { return !jsv.Truthy(config.Val(key)) }
 			return (unset("platform") || config.Val("platform") == event["platform"]) &&
 				(unset("emoji") || config.Val("emoji") == event["emoji"]) &&
@@ -100,7 +100,7 @@ var platformDisconnectedAdapter = Adapter{
 	Summarize: func(config *jsv.Object) string { return summaryParts("Messaging disconnected", config.Val("platform")) },
 	Event: &EventSpec{
 		Source: "messaging", Name: "platform_disconnected",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			return !jsv.Truthy(config.Val("platform")) || config.Val("platform") == event["platform"]
 		},
 		ToPayload: func(event map[string]any, _ *jsv.Object) Payload {
@@ -127,7 +127,7 @@ var mcpServerAdapter = Adapter{
 	Summarize: func(config *jsv.Object) string { return summaryParts("MCP server failed", config.Val("serverId")) },
 	Event: &EventSpec{
 		Source: "mcp", Name: "server_status",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			failed := event["status"] == "error" || event["status"] == "auth_required"
 			server := config.Val("serverId")
 			return failed && event["previousStatus"] == "running" && (!jsv.Truthy(server) || jsv.String(server) == str(event["serverId"]))
@@ -214,7 +214,7 @@ var whatsappPersonalAdapter = Adapter{
 	},
 	Event: &EventSpec{
 		Source: "whatsapp_personal", Name: "message",
-		Matches: func(config *jsv.Object, event map[string]any, _ taskRow) bool {
+		Matches: func(config *jsv.Object, event map[string]any, _ triggerRow) bool {
 			if jsv.Text(config.Val("connectionId")) != jsv.Text(event["connectionId"]) {
 				return false
 			}

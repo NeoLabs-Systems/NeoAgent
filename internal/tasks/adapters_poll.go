@@ -1,6 +1,7 @@
 package tasks
 
 import (
+	"context"
 	"errors"
 	"fmt"
 	"math"
@@ -88,7 +89,31 @@ var gmailAdapter = Adapter{
 			}
 			return sortRows(rows, byFingerprint), nil
 		},
+		Enrich: enrichGmail,
 	},
+}
+
+// enrichGmail adds what the list of messages lacks: who wrote and about what.
+func enrichGmail(tool ToolFunc, context *jsv.Object) (*jsv.Object, error) {
+	id := jsv.Text(dig(context, "triggerEvent", "messageId"))
+	answer, err := tool("google_workspace_gmail_api_request", args("method", "GET",
+		"path", "/gmail/v1/users/me/messages/"+encodeURIComponent(id), "query", args("format", "metadata")))
+	if err != nil {
+		return nil, err
+	}
+	message := dig(answer, "data")
+	if dig(message, "payload") == nil {
+		return nil, errors.New("Gmail did not return the message.")
+	}
+	event := context.Val("triggerEvent").(*jsv.Object).Clone()
+	names := map[string]string{"subject": "subject", "from": "from", "to": "to"}
+	for _, header := range objects(dig(message, "payload", "headers")) {
+		if key := names[strings.ToLower(jsv.Text(header.Val("name")))]; key != "" {
+			event.Set(key, jsv.Text(header.Val("value")))
+		}
+	}
+	event.Set("snippet", jsv.Text(dig(message, "snippet")))
+	return jsv.NewObject().Set("triggerEvent", event), nil
 }
 
 var outlookEmailAdapter = Adapter{
@@ -1068,6 +1093,17 @@ var homeAssistantAdapter = Adapter{
 				event("home_assistant", "event", "state_changed", "entityId", config.Val("entityId"), "name", name, "state", state,
 					"unit", orNil(dig(entity, "attributes", "unit_of_measurement")), "changedAt", changedAt)), nil
 		},
+		State: &StateSpec{EqualsKey: "toState", Read: func(_ context.Context, src stateSource, config *jsv.Object) (stateReading, error) {
+			entity, err := src.tool("home_assistant_get_state", args("entity_id", config.Val("entityId")))
+			if err != nil {
+				return stateReading{}, err
+			}
+			state := jsv.Text(dig(entity, "state"))
+			if state == "" || settledStates[state] {
+				return stateReading{}, fmt.Errorf("%s has no state at the moment.", jsv.String(config.Val("entityId")))
+			}
+			return stateReading{conditionOf(config, "toState").matches(state), state}, nil
+		}},
 	},
 }
 

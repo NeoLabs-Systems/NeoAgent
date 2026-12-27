@@ -38,7 +38,7 @@ var watchModes = []string{watchModePage, watchModeJSON, watchModeFeed}
 
 // watchConditions are the tests each mode offers: a page or feed is text, a
 // JSON value may also be compared or read as a number.
-var watchConditions = map[string]conditionKinds{
+var watchConditions = map[string]conditionTests{
 	watchModePage: condContains,
 	watchModeFeed: condContains,
 	watchModeJSON: condEquals | condContains | condRange,
@@ -113,6 +113,7 @@ var webWatchAdapter = Adapter{
 				return watchPage(ctx, web, config, checkpoint, now)
 			}
 		},
+		State: &StateSpec{EqualsKey: "equals", Read: watchedNow},
 	},
 }
 
@@ -148,24 +149,46 @@ func watchPage(ctx context.Context, web Web, config *jsv.Object, checkpoint stri
 }
 
 func watchJSON(ctx context.Context, web Web, config *jsv.Object, checkpoint string, now time.Time) ([]Row, error) {
-	resp, err := fetchOK(ctx, web, jsv.Text(config.Val("url")))
+	path := jsv.Text(config.Val("path"))
+	resp, value, err := readJSONValue(ctx, web, config)
 	if err != nil {
 		return nil, err
-	}
-	doc, err := jsv.Decode([]byte(resp.Body))
-	if err != nil {
-		return nil, errors.New("The address did not answer with JSON.")
-	}
-	path := jsv.Text(config.Val("path"))
-	value, ok := jsonAt(doc, path)
-	if !ok {
-		return nil, fmt.Errorf("The JSON answer has nothing at %q.", path)
 	}
 	text := valueText(value)
 	cond := conditionOf(config, "equals")
 	return edgeRows(cond.set(), cond.matches(text), "json:"+digest(text), checkpoint, jsv.ISO(now),
 		event("web", "event", cmpText(when(cond.set(), "value_matched"), "value_changed"), "url", resp.URL,
 			"path", orNil(path), "value", value)), nil
+}
+
+// readJSONValue fetches the watched value of a JSON answer.
+func readJSONValue(ctx context.Context, web Web, config *jsv.Object) (WebResponse, any, error) {
+	resp, err := fetchOK(ctx, web, jsv.Text(config.Val("url")))
+	if err != nil {
+		return resp, nil, err
+	}
+	doc, err := jsv.Decode([]byte(resp.Body))
+	if err != nil {
+		return resp, nil, errors.New("The address did not answer with JSON.")
+	}
+	path := jsv.Text(config.Val("path"))
+	value, ok := jsonAt(doc, path)
+	if !ok {
+		return resp, nil, fmt.Errorf("The JSON answer has nothing at %q.", path)
+	}
+	return resp, value, nil
+}
+
+// watchedNow tells whether a page or JSON value passes the condition now.
+func watchedNow(ctx context.Context, src stateSource, config *jsv.Object) (stateReading, error) {
+	cond := conditionOf(config, "equals")
+	if config.Val("mode") == watchModeJSON {
+		_, value, err := readJSONValue(ctx, src.web, config)
+		text := valueText(value)
+		return stateReading{cond.matches(text), text}, err
+	}
+	page, err := src.web.Read(ctx, jsv.Text(config.Val("url")))
+	return stateReading{cond.matches(page.Content), page.Title}, err
 }
 
 // watchFeed hands every item published after the checkpoint to one run, so a

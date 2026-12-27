@@ -365,6 +365,46 @@ func Steps() []dbx.Step {
 			CREATE INDEX idx_agent_run_thinking_created ON agent_run_thinking(created_at)`)
 			return err
 		},
+		// 25: a routine has any number of triggers, each with its own checkpoint,
+		// and conditions that must hold for it to run. A moved trigger keeps the
+		// routine's id: phones know their geofences by it. Schedules written
+		// before trigger_config kept their time in columns of their own.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE task_triggers (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				task_id INTEGER NOT NULL REFERENCES scheduled_tasks(id) ON DELETE CASCADE,
+				position INTEGER NOT NULL DEFAULT 0,
+				type TEXT NOT NULL,
+				config TEXT NOT NULL DEFAULT '{}',
+				fingerprint TEXT,
+				last_triggered_at TEXT
+			);
+			CREATE INDEX idx_task_triggers_task ON task_triggers(task_id, position);
+			CREATE INDEX idx_task_triggers_type ON task_triggers(type);
+			INSERT INTO task_triggers (id, task_id, type, config, fingerprint, last_triggered_at)
+				SELECT id, id, type, CASE
+						WHEN type != 'schedule' THEN config
+						WHEN one_time = 1 OR json_extract(config, '$.mode') = 'one_time' THEN json_set(config, '$.mode', 'one_time',
+							'$.runAt', COALESCE(NULLIF(json_extract(config, '$.runAt'), ''), run_at))
+						ELSE json_set(config, '$.mode', 'recurring',
+							'$.cronExpression', COALESCE(NULLIF(json_extract(config, '$.cronExpression'), ''), cron_expression))
+					END, last_trigger_fingerprint, last_triggered_at
+				FROM (SELECT id, COALESCE(NULLIF(TRIM(trigger_type), ''), 'schedule') AS type,
+						CASE WHEN json_valid(trigger_config) AND json_type(trigger_config) = 'object' THEN trigger_config ELSE '{}' END AS config,
+						cron_expression, run_at, one_time, last_trigger_fingerprint, last_triggered_at
+					FROM scheduled_tasks)
+				WHERE type != 'manual';
+			ALTER TABLE scheduled_tasks DROP COLUMN trigger_type;
+			ALTER TABLE scheduled_tasks DROP COLUMN trigger_config;
+			ALTER TABLE scheduled_tasks DROP COLUMN cron_expression;
+			ALTER TABLE scheduled_tasks DROP COLUMN run_at;
+			ALTER TABLE scheduled_tasks DROP COLUMN one_time;
+			ALTER TABLE scheduled_tasks DROP COLUMN last_triggered_at;
+			ALTER TABLE scheduled_tasks DROP COLUMN last_trigger_fingerprint;
+			ALTER TABLE scheduled_tasks ADD COLUMN conditions_json TEXT;
+			ALTER TABLE scheduled_tasks ADD COLUMN last_skip_json TEXT`)
+			return err
+		},
 	)
 }
 
@@ -410,8 +450,8 @@ func applyBaseline(ctx context.Context, db *sql.DB) error {
 	return tx.Commit()
 }
 
-// Verify checks that an existing database has every baseline table and every
-// baseline column, and that it was migrated to at least the baseline version.
+// Verify checks that an existing database was migrated to at least the baseline
+// version and has every table and column that belong to the version it is at.
 func Verify(ctx context.Context, db *sql.DB) error {
 	var version int
 	if err := db.QueryRowContext(ctx, `PRAGMA user_version`).Scan(&version); err != nil {
@@ -428,6 +468,13 @@ func Verify(ctx context.Context, db *sql.DB) error {
 	defer ref.Close()
 	ref.SetMaxOpenConns(1)
 	if _, err := ref.ExecContext(ctx, baseline); err != nil {
+		return fmt.Errorf("schema: build reference: %w", err)
+	}
+	if _, err := ref.ExecContext(ctx, fmt.Sprintf(`PRAGMA user_version = %d`, BaselineVersion())); err != nil {
+		return fmt.Errorf("schema: build reference: %w", err)
+	}
+	steps := Steps()
+	if err := dbx.Migrate(ctx, ref, steps[:min(version, len(steps))]); err != nil {
 		return fmt.Errorf("schema: build reference: %w", err)
 	}
 	want, err := columns(ctx, ref)

@@ -474,10 +474,6 @@ class AppL10nHr extends AppL10n {
       'Administratorske potpore, veze s pozivnicama i promjene upravljanja prikazuju se ovdje.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Napredni ručni raspored za posebne slučajeve.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Napredno: minuta sat dan mjesec radni dan.';
 
@@ -648,9 +644,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android se nije mogao pokrenuti';
-
-  @override
-  String get androidNotificationReceived => 'Android obavijest primljena';
 
   @override
   String get androidOnly => 'Samo Android';
@@ -995,11 +988,6 @@ class AppL10nHr extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 i $arg3';
   }
 
   @override
@@ -1593,9 +1581,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Opunomoćenik (neobavezno)';
-
-  @override
   String get assistant => 'Pomoćnik';
 
   @override
@@ -1648,9 +1633,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get authenticatorCode => 'Kod autentifikatora';
-
-  @override
-  String get authorOptional => 'Autor (nije obavezno)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1959,10 +1941,6 @@ class AppL10nHr extends AppL10n {
       'Choose how much you want to configure now. Both options can be changed later.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Odaberite kako bi ova rutina trebala započeti. Ručno se pokreće samo putem Pokreni sada. Raspored se temelji na vremenu. Okidači integracija pokreću se iz povezanih službenih aplikacija.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Choose one to get started now. Kasnije možete dodati više.';
 
@@ -2109,10 +2087,6 @@ class AppL10nHr extends AppL10n {
       'Odvojeni zarezima, na primjer #općenito, #pomoć';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Comma separated. Izdanje mora imati sve njih.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Command failed ($arg1): $arg2';
   }
@@ -2256,10 +2230,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get connectInstance => 'Connect Instance';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Prvo povežite ovu integraciju da odaberete račun.';
 
   @override
   String get connectToThisServer => 'Connect to this server';
@@ -2608,10 +2578,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get credentialUse => 'Upotreba vjerodajnica';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron-based recurring runs and one-time timed execution.';
 
   @override
   String get cronExpression => 'Cron expression';
@@ -3207,9 +3173,6 @@ class AppL10nHr extends AppL10n {
   String get errorsProblemsFailures => 'pogreške problemi kvarovi';
 
   @override
-  String get eventTypesCommaSeparated => 'Vrste događaja (odvojeno zarezima)';
-
-  @override
   String get every15Minutes => 'Svakih 15 minuta';
 
   @override
@@ -3478,9 +3441,6 @@ class AppL10nHr extends AppL10n {
   String get focusedExecutionProfile => 'Focused execution profile';
 
   @override
-  String get folderIdOptional => 'ID mape (nije obavezno)';
-
-  @override
   String get folderUnavailable => 'Mapa nije dostupna';
 
   @override
@@ -3591,12 +3551,6 @@ class AppL10nHr extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot i OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'GitHub problem je otvoren';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall memorija stvorena';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Provjera izdanja GitHuba nije uspjela s HTTP-om $arg1.';
   }
@@ -3604,13 +3558,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'Korisni teret izdanja GitHub nije bio popis izdanja.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub korisničko ime koje je otvorilo problem';
-
-  @override
-  String get gmailMessageReceived => 'Gmail poruka primljena';
 
   @override
   String get good => 'dobro';
@@ -3828,9 +3775,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Ako usluga zahtijeva token na odlaznim zahtjevima.';
-
-  @override
-  String get ignoreGroups => 'Ignoriraj grupe';
 
   @override
   String get ignoreThisChat => 'Ignore this chat';
@@ -4128,9 +4072,6 @@ class AppL10nHr extends AppL10n {
   String get labelOnlyYouSeeIt => 'Label (only you see it)';
 
   @override
-  String get labelsOptional => 'Oznake (nije obavezno)';
-
-  @override
   String get last24Hours => 'Posljednja 24 sata';
 
   @override
@@ -4400,9 +4341,6 @@ class AppL10nHr extends AppL10n {
   String get localSetup => 'LOKALNA POSTAVKA';
 
   @override
-  String get locationCityOrPlace => 'Lokacija (grad ili mjesto)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Lokacija je potrebna za okidače vremenskih događaja';
 
@@ -4502,16 +4440,10 @@ class AppL10nHr extends AppL10n {
   String get manualDestination => 'Ručno odredište';
 
   @override
-  String get manualTrigger => 'Ručni okidač';
-
-  @override
   String get masterPassword => 'Glavna lozinka';
 
   @override
   String get matchThisDevice => 'Odgovara ovom uređaju';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Usklađeno s naslovom i tijelom';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5404,9 +5336,6 @@ class AppL10nHr extends AppL10n {
       'Uključeno prema zadanim postavkama za nove grupe';
 
   @override
-  String get onDemand => 'Na zahtjev';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Uključeno za $arg1 od $arg2 grupa';
   }
@@ -5432,9 +5361,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Jedno vrijeme izvođenja kontrolira osobnost, redoslijed grupe, memoriju sobe, norme, teoriju uma i isporuku.';
-
-  @override
-  String get oneTimeRun => 'Jednokratno trčanje';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5606,9 +5532,6 @@ class AppL10nHr extends AppL10n {
   String get outgoingWebhookUrl => 'Odlazni URL web-dojavnika';
 
   @override
-  String get outlookEmailReceived => 'Outlook e-pošta primljena';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Prebriši bilješke o ponašanju iz uvoza.';
 
@@ -5773,9 +5696,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Odaberite raspored.';
-
-  @override
   String get pleaseEnterAFilename => 'Unesite naziv datoteke.';
 
   @override
@@ -5793,10 +5713,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Unesite kada se rutina treba pokrenuti.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Odaberite račun ili unesite važeći ID veze.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5956,9 +5872,6 @@ class AppL10nHr extends AppL10n {
       'pokretanje upita; sve što piše se odbija.';
 
   @override
-  String get queryFilter => 'Upit/filtar';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Na čekanju kao upravljač za trenutnu vožnju: $arg1';
   }
@@ -5971,9 +5884,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'kiša_početak, vjetar_uzbuna';
 
   @override
   String get ranAScriptInThePage => 'Pokreni skriptu na stranici';
@@ -6227,12 +6137,6 @@ class AppL10nHr extends AppL10n {
       'Potreban iza HTTPS ili TLS proxyja. Primjenjuje se nakon poslužitelja ';
 
   @override
-  String get requiredExampleBerlinDe => 'Obavezno. Primjer: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Obavezno. Format: vlasnik/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Rezervirajte pomoćnu tipku prečaca';
 
   @override
@@ -6339,10 +6243,6 @@ class AppL10nHr extends AppL10n {
   String get runNow => 'Pokreni sada';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Pokrenite dolazne osobne WhatsApp poruke.';
-
-  @override
   String get runQuery => 'Pokreni upit';
 
   @override
@@ -6367,38 +6267,6 @@ class AppL10nHr extends AppL10n {
       'Pokreni ovaj poslužitelj: računi, ažuriranja, pružatelji usluga, konfiguracija ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Pokreni kada stigne odgovarajuća Gmail poruka.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Pokreni kada stigne odgovarajuća Outlook e-pošta.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Pokreni kada se u repozitoriju otvori novi problem koji odgovara vašim filtrima.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Pokreni kada se stvori nova NeoRecall memorija koja odgovara vašim filtrima.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Pokrenite kada na vaš uređaj stigne obavijest.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Pokreni kada Slack poruka odgovara odabranom opsegu.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Pokreni kada Teams chat poruka odgovara odabranom opsegu.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Pokreni kada se za lokaciju predviđaju konfigurirani vremenski događaji.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'trčanje. Dok je bilo koji model isključen, modeli koje pružatelji dodaju ';
 
@@ -6420,35 +6288,12 @@ class AppL10nHr extends AppL10n {
   String get runs => 'Izvršavanja';
 
   @override
-  String get runsEveryDayAtTheSelected => 'Radi svaki dan u odabrano vrijeme.';
-
-  @override
-  String get runsFourTimesPerHour => 'Radi četiri puta na sat.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— izvodi, poruke, sjećanja, integracije, datoteke i ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'pokretanja, poruke, sjećanja, integracije, datoteke i sesije. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Traje od ponedjeljka do petka.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Radi odabranim radnim danima.';
-
-  @override
-  String get runsOncePerHour => 'Radi jednom na sat.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Pokreće se jednom mjesečno na odabrani dan.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Pokreće se samo kada pritisnete Run Now.';
 
   @override
   String get runsPerDay => 'Radi po danu';
@@ -6468,9 +6313,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Trčanja, alati, memorija, raspored, vještine i MCP dostupni su ovdje.';
-
-  @override
-  String get runsTwicePerHour => 'Radi dva puta po satu.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6769,9 +6611,6 @@ class AppL10nHr extends AppL10n {
   String get senderAddress => 'Adresa pošiljatelja';
 
   @override
-  String get senderFilterOptional => 'Filtar pošiljatelja (izborno)';
-
-  @override
   String get sentSharedAttachments => 'Poslani zajednički privici.';
 
   @override
@@ -7054,9 +6893,6 @@ class AppL10nHr extends AppL10n {
       'Preskočite ovu rutinu prije nego pozove model.';
 
   @override
-  String get slackMessageReceived => 'Slack poruka primljena';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Spavaj $arg1 sesije';
   }
@@ -7329,10 +7165,6 @@ class AppL10nHr extends AppL10n {
   String get supportUrl => 'URL podrške';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Podržano: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Zamjena agenta';
 
   @override
@@ -7377,9 +7209,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Timski prostori, sobe, kanali i zajednice uživo.';
-
-  @override
-  String get teamsMessageReceived => 'Poruka timova primljena';
 
   @override
   String get templates => 'Predlošci';
@@ -7884,10 +7713,6 @@ class AppL10nHr extends AppL10n {
       'Ova rutina još nema dovršeno izvođenje, tako da i dalje počinje u ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Ova će se rutina pokrenuti samo kada pritisnete Pokreni sada.';
-
-  @override
   String get thisWeek => 'Ovaj tjedan';
 
   @override
@@ -8243,9 +8068,6 @@ class AppL10nHr extends AppL10n {
   String get unlink => 'Prekini vezu';
 
   @override
-  String get unreadOnly => 'Samo nepročitano';
-
-  @override
   String get unsavedChanges => 'Nespremljene promjene';
 
   @override
@@ -8322,10 +8144,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Koristite 8+ znakova. Dulje šifre dobro funkcioniraju.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Koristite datum i vrijeme, na primjer 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8578,9 +8396,6 @@ class AppL10nHr extends AppL10n {
       'Vrijeme, kalendar i prioriteti prije početka dana.';
 
   @override
-  String get weatherEvent => 'Vremenski događaj';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8651,10 +8466,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Ono što vi i NeoAgent kažete pojavljuje se ovdje iu chatu.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Primljena osobna poruka za WhatsApp';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9155,9 +8966,6 @@ class AppL10nHr extends AppL10n {
   String get addCoreMemoryEntry => 'Dodaj Core Memory Entry';
 
   @override
-  String get channelId => 'ID kanala';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutine koje je stvorila umjetna inteligencija i neodređene rutine koriste trenutnu zadanu vrijednost.';
 
@@ -9197,9 +9005,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get inProgress => 'U tijeku';
-
-  @override
-  String get taskTrigger => 'Okidač rutine';
 
   @override
   String get bearerToken => 'Token na nositelja';
@@ -9654,16 +9459,6 @@ class AppL10nHr extends AppL10n {
   String inArg1(Object? arg1) {
     return ' u $arg1';
   }
-
-  @override
-  String get worldNews => 'Svjetske vijesti';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Pokreni se kad se pojave novi svjetski naslovi. Vaš upit odlučuje hoćete li vas obavijestiti.';
-
-  @override
-  String get newsKeywordsOptional => 'Ključne riječi (nije obavezno)';
 
   @override
   String get worldNewsSetup => 'World News Setup';
@@ -10369,340 +10164,7 @@ class AppL10nHr extends AppL10n {
   String get triggerSectionCalendar => 'Kalendar';
 
   @override
-  String get triggerSectionFiles => 'Datoteke i dokumenti';
-
-  @override
-  String get triggerSectionHome => 'Dom i mediji';
-
-  @override
-  String get triggerSectionDevices => 'Uređaji i mjesta';
-
-  @override
-  String get triggerSectionTasks => 'Rutine';
-
-  @override
-  String get messagingMemberJoined => 'Član se pridružio';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Pokrenite kada se netko pridruži Discord poslužitelju, Telegram ili WhatsApp grupi, Slack kanalu ili Matrix sobi.';
-
-  @override
-  String get messagingMemberLeft => 'Član lijevo';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Pokrenite kada netko napusti Discord poslužitelj, Telegram ili WhatsApp grupu, Slack kanal ili Matrix sobu.';
-
-  @override
-  String get messagingReactionAdded => 'Dodana reakcija';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Pokreni kada dopuštena osoba reagira na poruku u privatnom chatu.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Razmjena poruka prekinuta';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Pokreni kada se veza za razmjenu poruka zaustavi i treba vas, primjerice nakon odjave.';
-
-  @override
-  String get googleCalendarEventStarting => 'Počinje događaj Google kalendara';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Izrađen je događaj Google kalendara';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Pokrenite kada se pojavi novi događaj ili pozivnica.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Počinje događaj Outlook kalendara';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Početak događaja Nextcloud kalendara';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Trčite određeni broj minuta prije svakog događaja.';
-
-  @override
-  String get googleDriveFileAdded => 'Dodana je datoteka Google diska';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Pokreni kada se datoteka doda na Disk ili u mapu u njemu.';
-
-  @override
-  String get googleSheetsRowAdded => 'Dodan je red Google tablica';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Pokreni kada se na listu pojave novi redci.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive datoteka dodana';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Pokreni kada se datoteka doda u mapu OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Dodana datoteka Nextcloud';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Pokreni kada se datoteka doda u mapu Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud datoteka podijeljena s vama';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Pokreni kada netko s vama podijeli datoteku ili mapu.';
-
-  @override
-  String get notionItemAdded => 'Dodana stavka baze podataka pojmova';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Pokreni kada se stavka doda u bazu podataka Notion.';
-
-  @override
-  String get notionItemUpdated => 'Ažurirana je stavka baze podataka pojmova';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Pokreni kada se stavka u bazi podataka Notion promijeni.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello kartica dodana na popis';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Pokreni kada je kartica kreirana na popisu ili premještena na njega.';
-
-  @override
-  String get figmaCommentAdded => 'Dodan Figma komentar';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Pokreni kada netko komentira Figma datoteku.';
-
-  @override
-  String get githubPrOpened => 'Otvoren je GitHub zahtjev za povlačenje';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Pokreni kada se otvori novi zahtjev za povlačenjem u repozitoriju.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'Pokretanje GitHub tijeka rada nije uspjelo';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Pokreni kada pokretanje GitHub Actions ne uspije.';
-
-  @override
-  String get githubCommitPushed => 'GitHub potvrda je gurnuta';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Pokreni kada nova predaja stigne do grane.';
-
-  @override
-  String get mcpServerFailed => 'MCP poslužitelj nije uspio';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Pokreni kada MCP poslužitelj koji je radio zakaže ili se treba prijaviti.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'Stanje kućnog pomoćnika promijenjeno';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Pokreni kada se entitet promijeni, dosegne stanje ili prijeđe vrijednost.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify pjesma promijenjena';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Pokreni kada počne svirati druga pjesma.';
-
-  @override
-  String get neorecallDailySummaryReady => 'NeoRecall dnevni sažetak spreman';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Pokrenite kada je sažetak dana konačan.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall razgovor snimljen';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Pokreni kada snimljeni razgovor završi.';
-
-  @override
-  String get geofenceTrigger => 'Lokacijska geoograda';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Trčite kada vaš telefon stigne na neko mjesto ili ga napusti. Potrebno je praćenje lokacije na telefonu.';
-
-  @override
-  String get healthMetricRecorded => 'Zabilježena metrika zdravlja';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Pokreni kada stigne sinkronizirano očitanje stanja, po izboru iznad ili ispod vrijednosti.';
-
-  @override
-  String get wearableConnectionChanged => 'Nosivi spojen ili isključen';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Trčite kada se vaš nosivi spoji ili odspoji.';
-
-  @override
-  String get taskRunFinished => 'Još jedna rutina završena';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Pokrenite nakon što druga rutina završi, uspije ili ne uspije.';
-
-  @override
-  String get appPackageOptional => 'Paket aplikacija (izborno)';
-
-  @override
-  String get appPackageHelper => 'Na primjer com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Bilo koja platforma';
-
-  @override
-  String get spaceIdOptional =>
-      'ID poslužitelja, grupe, kanala ili sobe (nije obavezno)';
-
-  @override
-  String get spaceIdHelper => 'Empty gleda svaki u kojem se nalazi bot.';
-
-  @override
-  String get emojiOptional => 'Emoji (neobavezno)';
-
-  @override
-  String get chatIdOptional => 'ID chata (nije obavezno)';
-
-  @override
-  String get platformOptional => 'Platforma (izborno)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Na primjer whatsapp. Prazni satovi svi.';
-
-  @override
-  String get minutesBefore => 'Nekoliko minuta prije';
-
-  @override
-  String get calendarIdOptional => 'ID kalendara (nije obavezno)';
-
-  @override
-  String get calendarIdHelper => 'Empty koristi vaš primarni kalendar.';
-
-  @override
-  String get invitesOnly => 'Samo pozivnice od drugih';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalendar';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Njegovo ime na popisu kalendara Nextcloud, na primjer osobno';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Prazni satovi cijeli Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Empty prati korijensku mapu.';
-
-  @override
-  String get driveFolderIdOptional => 'ID mape (nije obavezno)';
-
-  @override
-  String get spreadsheetId => 'ID proračunske tablice';
-
-  @override
-  String get sheetRange => 'Raspon';
-
-  @override
-  String get sheetRangeHelper => 'Stupci tablice, na primjer Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Put do mape (neobavezno)';
-
-  @override
-  String get folderPathHelper => 'Na primjer Dokumenti';
-
-  @override
-  String get notionDatabaseId => 'ID baze podataka';
-
-  @override
-  String get trelloListId => 'ID popisa';
-
-  @override
-  String get figmaFileKey => 'Ključ datoteke';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'S poveznice datoteke: figma.com/file/<ključ>/…';
-
-  @override
-  String get githubRepository => 'Spremište';
-
-  @override
-  String get workflowOptional => 'Tijek rada (nije obavezno)';
-
-  @override
-  String get workflowHelper => 'Naziv datoteke kao što je ci.yml';
-
-  @override
-  String get branchOptional => 'Podružnica (nije obavezno)';
-
-  @override
-  String get branchHelper => 'Empty koristi zadanu granu.';
-
-  @override
-  String get mcpServerIdOptional => 'ID MCP poslužitelja (neobavezno)';
-
-  @override
   String get entityId => 'ID entiteta';
-
-  @override
-  String get entityIdHelper => 'Na primjer binarni_senzor.prednja_vrata';
-
-  @override
-  String get targetStateOptional => 'Ciljano stanje (nije obavezno)';
-
-  @override
-  String get targetStateHelper => 'Na primjer na';
-
-  @override
-  String get aboveOptional => 'Gore (nije obavezno)';
-
-  @override
-  String get belowOptional => 'Ispod (nije obavezno)';
-
-  @override
-  String get placeName => 'Ime mjesta';
 
   @override
   String get latitude => 'Zemljopisna širina';
@@ -10711,63 +10173,18 @@ class AppL10nHr extends AppL10n {
   String get longitude => 'Zemljopisna dužina';
 
   @override
-  String get radiusMeters => 'Radijus u metrima';
-
-  @override
-  String get geofenceTransition => 'kada';
-
-  @override
   String get arriving => 'Dolazak';
 
   @override
   String get leaving => 'Odlazak';
 
   @override
-  String get healthMetric => 'Mjerilo zdravlja';
-
-  @override
-  String get healthMetricHelper => 'Na primjer otkucaji srca, koraci, težina';
-
-  @override
-  String get wearableTransition => 'Kada se nosivi';
-
-  @override
-  String get wearableConnects => 'Povezuje';
-
-  @override
-  String get wearableDisconnects => 'Isključuje';
-
-  @override
-  String get sourceTask => 'Nakon rutine';
-
-  @override
   String get taskOutcome => 'Ishod';
-
-  @override
-  String get anyOutcome => 'Bilo kakav ishod';
-
-  @override
-  String get succeeded => 'Uspjelo';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 nedostaje ili nije valjan.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Slanje poruka';
-
-  @override
-  String get triggerSectionDeveloper => 'Developer';
-
-  @override
-  String get triggerSectionMemory => 'Memorija';
-
-  @override
-  String get triggerSectionNews => 'Vijesti';
-
-  @override
-  String get triggerSectionSystem => 'sustav';
 
   @override
   String get searchTriggersHint =>
@@ -10778,15 +10195,7 @@ class AppL10nHr extends AppL10n {
       'Nijedan okidač ne odgovara vašem pretraživanju.';
 
   @override
-  String get triggerAccountMissing => 'Još nema računa';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter odabire prvi rezultat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 okidači';
-  }
 
   @override
   String get addFromSkillsSh => 'Dodaj iz vještina.sh';
@@ -11497,13 +10906,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Imena, adrese e-pošte i telefonski brojevi';
-
-  @override
-  String get phoneAlarmTrigger => 'Alarm telefona';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Pokreni kad dođe sljedeći dijeljeni Android alarm, u roku od oko minute. Promjene stižu na poslužitelj kad se telefon sinkronizira.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14642,20 +14044,7 @@ class AppL10nHr extends AppL10n {
   String get callThinking => 'Razmišlja…';
 
   @override
-  String get webWatchTrigger => 'Web-stranica, feed ili API promijenjeni';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Pokreni kada se javna stranica, RSS feed ili JSON vrijednost promijeni ili ispuni uvjet.';
-
-  @override
   String get webWatchUrl => 'Adresa';
-
-  @override
-  String get webWatchUrlHelper => 'Javna http(s) stranica, feed ili API';
-
-  @override
-  String get webWatchMode => 'Prati';
 
   @override
   String get webWatchModePage => 'Tekst stranice';
@@ -14665,27 +14054,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nove stavke feeda';
-
-  @override
-  String get webWatchPath => 'JSON putanja (neobavezno)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Za JSON: gdje je vrijednost, npr. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Stranica: pokreni kada se ovo pojavi. Feed: samo stavke koje to spominju.';
-
-  @override
-  String get webWatchEquals => 'Jednako (neobavezno)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Za JSON: pokreni kada vrijednost postane točno ova';
-
-  @override
-  String get webWatchInterval => 'Provjeravaj svakih (minuta)';
 
   @override
   String get resultChecks => 'Provjere rezultata';
@@ -14897,13 +14265,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Praćena vrijednost (neobavezno)';
-
-  @override
-  String get triggerValueHelper =>
-      'Uvjeti u nastavku provjeravaju ovu vrijednost odgovora. Zadatak se pokreće kada ih ona počne ispunjavati.';
-
-  @override
   String get triggerValueChoose => 'Odaberi među trenutačnim vrijednostima';
 
   @override
@@ -14912,6 +14273,10 @@ class AppL10nHr extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Svi na ovom poslužitelju mogu povezati vlastiti račun. Nitko ne vidi vaš račun ni tajne podatke.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Ovaj prekidač vide samo administratori.';
 
   @override
   String get customIntegrationShared =>
@@ -14980,4 +14345,198 @@ class AppL10nHr extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'U izvršavanjima prikazuje što je model mislio prije svakog koraka. Samo vi to vidite i nakon nekog vremena automatski se briše. Vrijedi za nova izvršavanja.';
+
+  @override
+  String get routineWhen => 'Kad se dogodi nešto od ovoga';
+
+  @override
+  String get routineOnlyWhile => 'Ali samo dok';
+
+  @override
+  String get routineThen => 'Tada se vaš agent pobrine za to';
+
+  @override
+  String get routineOr => 'ili';
+
+  @override
+  String get routineAnd => 'i';
+
+  @override
+  String get routineMatchAll => 'vrijedi sve';
+
+  @override
+  String get routineMatchAny => 'vrijedi bilo što od toga';
+
+  @override
+  String get routineAddTrigger => 'Dodaj okidač';
+
+  @override
+  String get routineNoTriggers =>
+      'Bez okidača rutina se pokreće samo kad je vi pokrenete.';
+
+  @override
+  String get routineNoConditions => 'Bez uvjeta pokreće se svaki put.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Odaberite što pokreće rutinu. Možete dodati više okidača; dovoljan je bilo koji.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Više ih se pojavi kad povežete druge aplikacije.';
+
+  @override
+  String get routineSentenceOnDemand => 'Pokreće se samo kad je vi pokrenete.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Pokreće se na: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Pokreće se na: $arg1 – ali samo dok: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'nije: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'od $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'do $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'sadrži „$arg1“';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'je „$arg1“';
+  }
+
+  @override
+  String get routineContains => 'sadrži';
+
+  @override
+  String get routineEquals => 'je točno';
+
+  @override
+  String get routineAbove => 'je iznad';
+
+  @override
+  String get routineBelow => 'je ispod';
+
+  @override
+  String get routineBetween => 'je između';
+
+  @override
+  String get routineFrom => 'Od';
+
+  @override
+  String get routineUntil => 'Do';
+
+  @override
+  String get routineEveryDay => 'Nije odabran dan: vrijedi svaki dan.';
+
+  @override
+  String get routineValue => 'Vrijednost';
+
+  @override
+  String get routineEventValue => 'Što se provjerava';
+
+  @override
+  String get routineEventOther => 'Nešto drugo…';
+
+  @override
+  String get routineEventPath => 'Naziv vrijednosti';
+
+  @override
+  String get routineEventPathHelp =>
+      'Kako se zove u događaju, na primjer order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Provjerava ono što okidač donosi, na primjer e-poštu. Raspored ne donosi ništa pa se tamo ovo preskače.';
+
+  @override
+  String get routineWords => 'Što mora biti točno?';
+
+  @override
+  String get routineWordsExample => 'Na primjer: stvarno je hitno';
+
+  @override
+  String get routineInverted => 'Obrni';
+
+  @override
+  String get routineInvertedHelp => 'Pokreće se samo dok ovo ne vrijedi.';
+
+  @override
+  String get routineGroup => 'Grupa';
+
+  @override
+  String get routineGroupHelp =>
+      'Uvjeti povezani međusobno, na primjer „A i (B ili C)“.';
+
+  @override
+  String get routineAccountMissing => 'Odaberite povezani račun.';
+
+  @override
+  String get routineBlockGone =>
+      'Ovo ovdje više nije dostupno. Ostaje kako je spremljeno; uklonite ga ako vam ne treba.';
+
+  @override
+  String get routineTimeMissing =>
+      'Odaberite vremenski raspon ili dan u tjednu.';
+
+  @override
+  String get routineValueMissing =>
+      'Odaberite što se provjerava i unesite vrijednost.';
+
+  @override
+  String get routineWordsMissing => 'Napišite što mora biti točno.';
+
+  @override
+  String get routineCheckNow => 'Provjeri sada';
+
+  @override
+  String get routineCheckMet => 'Trenutačno vrijedi';
+
+  @override
+  String get routineCheckUnmet => 'Trenutačno ne vrijedi';
+
+  @override
+  String get routineCheckUnknown => 'Nije se moglo pročitati';
+
+  @override
+  String get routineCheckLater => 'Odlučuje se pri pokretanju';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Sljedeće pokretanje: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Zadržano $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Dodaj uvjet';
+
+  @override
+  String get routineComparison => 'Usporedba';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1“';
+  }
 }

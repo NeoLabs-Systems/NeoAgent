@@ -476,10 +476,6 @@ class AppL10nGa extends AppL10n {
       'Taispeántar deontais riaracháin, naisc cuireadh agus athruithe bainistíochta anseo.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Ardsceideal láimhe le haghaidh cásanna speisialta.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Casta: nóiméad uair an chloig lá mí i rith na seachtaine.';
 
@@ -651,9 +647,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Níorbh fhéidir tús a chur le Android';
-
-  @override
-  String get androidNotificationReceived => 'Fuarthas fógra Android';
 
   @override
   String get androidOnly => 'Android amháin';
@@ -999,11 +992,6 @@ class AppL10nGa extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 ag $arg3';
   }
 
   @override
@@ -1596,9 +1584,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Sannaí (roghnach)';
-
-  @override
   String get assistant => 'Cúntóir';
 
   @override
@@ -1652,9 +1637,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get authenticatorCode => 'Cód fíordheimhnitheora';
-
-  @override
-  String get authorOptional => 'Údar (roghnach)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1966,10 +1948,6 @@ class AppL10nGa extends AppL10n {
       'Roghnaigh cé mhéad is mian leat a chumrú anois. Is féidir an dá rogha a athrú níos déanaí.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Roghnaigh conas ba cheart tús a chur leis an ngnáthamh seo. Ní ritheann láimhe ach ar Rith Anois. Tá an sceideal bunaithe ar am. Spreagann truicir chomhtháthaithe ó aipeanna oifigiúla ceangailte.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Roghnaigh ceann le tosú anois. Is féidir leat níos mó a chur leis níos déanaí.';
 
@@ -2117,10 +2095,6 @@ class AppL10nGa extends AppL10n {
       'Camóg-scartha, mar shampla #ginearálta, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Camóg scartha. Caithfidh go bhfuil gach ceann acu ar an gceist.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Theip ar an ordú ($arg1): $arg2';
   }
@@ -2265,10 +2239,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get connectInstance => 'Ceangail Cás';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Ceangail an comhtháthú seo ar dtús chun cuntas a roghnú.';
 
   @override
   String get connectToThisServer => 'Ceangail leis an bhfreastalaí seo';
@@ -2625,10 +2595,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get credentialUse => 'Úsáid Creidiúnaithe';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Ritheann athfhillteacha bunaithe ar Cron agus cur i gcrích aonuaire uainithe.';
 
   @override
   String get cronExpression => 'Cron léiriú';
@@ -3234,9 +3200,6 @@ class AppL10nGa extends AppL10n {
   String get errorsProblemsFailures => 'earráidí fadhbanna teipeanna';
 
   @override
-  String get eventTypesCommaSeparated => 'Cineálacha Imeachtaí (camóg scartha)';
-
-  @override
   String get every15Minutes => 'Gach 15 nóiméad';
 
   @override
@@ -3508,9 +3471,6 @@ class AppL10nGa extends AppL10n {
   String get focusedExecutionProfile => 'Próifíl fhorghníomhaithe dhírithe';
 
   @override
-  String get folderIdOptional => 'Aitheantas fillteáin (roghnach)';
-
-  @override
   String get folderUnavailable => 'Níl an fillteán ar fáil';
 
   @override
@@ -3620,12 +3580,6 @@ class AppL10nGa extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot agus OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Osclaíodh Eisiúint GitHub';
-
-  @override
-  String get neorecallMemoryCreated => 'Cuimhne NeoRecall Cruthaithe';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Theip ar sheiceáil scaoileadh GitHub le HTTP $arg1.';
   }
@@ -3633,13 +3587,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'Ní raibh pálasta scaoileadh GitHub ina liosta scaoileadh.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'Ainm úsáideora GitHub a d\'oscail an cheist';
-
-  @override
-  String get gmailMessageReceived => 'Fuarthas Teachtaireacht Gmail';
 
   @override
   String get good => 'Maith';
@@ -3858,9 +3805,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Má tá comhartha ag teastáil ón tseirbhís ar iarratais amach.';
-
-  @override
-  String get ignoreGroups => 'Déan neamhaird de Ghrúpaí';
 
   @override
   String get ignoreThisChat => 'Déan neamhaird den chomhrá seo';
@@ -4158,9 +4102,6 @@ class AppL10nGa extends AppL10n {
   String get labelOnlyYouSeeIt => 'Lipéad (ní fheiceann tú é ach amháin)';
 
   @override
-  String get labelsOptional => 'Lipéid (roghnach)';
-
-  @override
   String get last24Hours => '24 uair an chloig caite';
 
   @override
@@ -4429,9 +4370,6 @@ class AppL10nGa extends AppL10n {
   String get localSetup => 'Socrú ÁITIÚIL';
 
   @override
-  String get locationCityOrPlace => 'Suíomh (cathair nó áit)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Tá suíomh ag teastáil le haghaidh truicear imeachtaí aimsire';
 
@@ -4531,17 +4469,10 @@ class AppL10nGa extends AppL10n {
   String get manualDestination => 'Ceann scríbe láimhe';
 
   @override
-  String get manualTrigger => 'Truicear Lámhleabhar';
-
-  @override
   String get masterPassword => 'Máistir phasfhocal';
 
   @override
   String get matchThisDevice => 'Meaitseáil an gléas seo';
-
-  @override
-  String get matchedAgainstTitleAndBody =>
-      'Meaitseáladh i gcoinne teidil agus coirp';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5436,9 +5367,6 @@ class AppL10nGa extends AppL10n {
       'Ar siúl de réir réamhshocraithe do ghrúpaí nua';
 
   @override
-  String get onDemand => 'Ar Éileamh';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Ar siúl le haghaidh $arg1 de ghrúpaí $arg2';
   }
@@ -5464,9 +5392,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Rialaíonn am rite amháin pearsana, sealaíocht ghrúpa, cuimhne an tseomra, noirm, Teoiric na hIntinne, agus seachadadh.';
-
-  @override
-  String get oneTimeRun => 'Rith aonuaire';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5638,9 +5563,6 @@ class AppL10nGa extends AppL10n {
   String get outgoingWebhookUrl => 'URL cuaille gréasáin amach';
 
   @override
-  String get outlookEmailReceived => 'Ríomhphost Outlook faighte';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Forscríobh nótaí iompair ón allmhairiú.';
 
@@ -5808,9 +5730,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Roghnaigh sceideal le do thoil.';
-
-  @override
   String get pleaseEnterAFilename => 'Cuir isteach ainm comhaid.';
 
   @override
@@ -5828,10 +5747,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Cuir isteach cén uair ba cheart don ghnáthamh a bheith ar siúl.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Roghnaigh cuntas nó cuir isteach aitheantas ceangail bailí.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5994,9 +5909,6 @@ class AppL10nGa extends AppL10n {
       'ritheann ceisteanna; diúltaítear d’aon rud a scríobhann.';
 
   @override
-  String get queryFilter => 'Iarratas / Scagaire';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Ciúáilte mar stiúrtha don rith reatha: $arg1';
   }
@@ -6009,9 +5921,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'báisteach_tús, gaoth_alert';
 
   @override
   String get ranAScriptInThePage => 'Rith script sa leathanach';
@@ -6267,12 +6176,6 @@ class AppL10nGa extends AppL10n {
       'Ag teastáil taobh thiar de HTTPS nó seachfhreastalaí TLS. Baineann sé tar éis freastalaí ';
 
   @override
-  String get requiredExampleBerlinDe => 'Ag teastáil. Sampla: Beirlín, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Ag teastáil. Formáid: úinéir/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Hotkey cúntóir cúltaca';
 
   @override
@@ -6380,10 +6283,6 @@ class AppL10nGa extends AppL10n {
   String get runNow => 'Rith anois';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Rith ar theachtaireachtaí pearsanta WhatsApp isteach.';
-
-  @override
   String get runQuery => 'Rith ceist';
 
   @override
@@ -6408,38 +6307,6 @@ class AppL10nGa extends AppL10n {
       'Rith an freastalaí seo: cuntais, nuashonruithe, soláthraithe, cumraíocht ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Rith nuair a thagann teachtaireacht Gmail atá ag teacht leis.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Rith nuair a thagann ríomhphost Outlook meaitseála.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Rith nuair a osclaítear ceist nua a mheaitseálann do scagairí i stór.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Rith nuair a chruthaítear cuimhne nua NeoRecall a thagann le do chuid scagairí.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Rith nuair a thagann fógra chuig do ghléas.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Rith nuair a mheaitseálann teachtaireacht Slack an raon feidhme roghnaithe.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Rith nuair a mheaitseálann teachtaireacht chomhrá Foirne an scóip roghnaithe.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Rith nuair a thuartar imeachtaí aimsire cumraithe do shuíomh.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'rith. Cé go bhfuil aon mhúnla múchta, samhlacha a chuireann soláthraithe leis ';
 
@@ -6461,38 +6328,12 @@ class AppL10nGa extends AppL10n {
   String get runs => 'Ritheanna';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Ritheann sé gach lá ag an am roghnaithe.';
-
-  @override
-  String get runsFourTimesPerHour =>
-      'Ritheann ceithre huaire in aghaidh na huaire.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— ritheann, teachtaireachtaí, cuimhní cinn, comhtháthú, comhaid agus ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'ritheann, teachtaireachtaí, cuimhní cinn, comhtháthú, comhaid agus seisiúin. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Ritheann Luan go hAoine.';
-
-  @override
-  String get runsOnSelectedWeekdays =>
-      'Ritheann sé ar laethanta seachtaine roghnaithe.';
-
-  @override
-  String get runsOncePerHour => 'Ritheann uair amháin in aghaidh na huaire.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Ritheann sé uair sa mhí ar an lá roghnaithe.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Ritheann sé ach amháin nuair a bhrúnn tú Rith Anois.';
 
   @override
   String get runsPerDay => 'Ritheann in aghaidh an lae';
@@ -6512,9 +6353,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Tá ritheanna, uirlisí, cuimhne, sceidealú, scileanna agus MCP ar fáil anseo.';
-
-  @override
-  String get runsTwicePerHour => 'Ritheann dhá uair in aghaidh na huaire.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6812,9 +6650,6 @@ class AppL10nGa extends AppL10n {
   String get senderAddress => 'Seoladh an tseoltóra';
 
   @override
-  String get senderFilterOptional => 'Scagaire Seoltóra (roghnach)';
-
-  @override
   String get sentSharedAttachments => 'Ceangaltáin roinnte seolta.';
 
   @override
@@ -7099,9 +6934,6 @@ class AppL10nGa extends AppL10n {
       'Léim an gnáthamh seo sula dtugann sé glaoch ar an tsamhail.';
 
   @override
-  String get slackMessageReceived => 'Fuarthas Teachtaireacht Dhílis';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Codladh seisiúin $arg1';
   }
@@ -7375,10 +7207,6 @@ class AppL10nGa extends AppL10n {
   String get supportUrl => 'Tacaíocht URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Tacaithe: rain_start, snow_start, wind_alert, teocht_thuas, teocht_below';
-
-  @override
   String get switchAgent => 'Athraigh gníomhaire';
 
   @override
@@ -7423,9 +7251,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Spásanna foirne, seomraí, cainéil, agus pobail bheo.';
-
-  @override
-  String get teamsMessageReceived => 'Fuarthas Teachtaireacht Foirne';
 
   @override
   String get templates => 'Teimpléid';
@@ -7934,10 +7759,6 @@ class AppL10nGa extends AppL10n {
       'Níl aon rith críochnaithe fós ag an ngnáthamh seo, mar sin tosaíonn sé fós ag an ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Ní bheidh an gnáthamh seo ar siúl ach amháin nuair a bhrúnn tú Rith Anois.';
-
-  @override
   String get thisWeek => 'an tseachtain seo';
 
   @override
@@ -8293,9 +8114,6 @@ class AppL10nGa extends AppL10n {
   String get unlink => 'Dínascadh';
 
   @override
-  String get unreadOnly => 'Neamhléite Amháin';
-
-  @override
   String get unsavedChanges => 'Athruithe gan sábháil';
 
   @override
@@ -8372,10 +8190,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Úsáid 8+ carachtar. Oibríonn frásaí níos faide go maith.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Bain úsáid as dáta agus am, mar shampla 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8628,9 +8442,6 @@ class AppL10nGa extends AppL10n {
       'Aimsir, féilire agus tosaíochtaí sula dtosaíonn do lá.';
 
   @override
-  String get weatherEvent => 'Imeacht Aimsire';
-
-  @override
   String get web => 'Gréasán';
 
   @override
@@ -8701,10 +8512,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Tá an méid a deir tú féin agus NeoAgent le feiceáil anseo agus sa chomhrá.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Fuarthas Teachtaireacht Phearsanta WhatsApp';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9210,9 +9017,6 @@ class AppL10nGa extends AppL10n {
   String get addCoreMemoryEntry => 'Cuir Iontráil Chroí-Chuimhne leis';
 
   @override
-  String get channelId => 'ID cainéal';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
 
@@ -9253,9 +9057,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get inProgress => 'Ar siúl';
-
-  @override
-  String get taskTrigger => 'Truicear gnáthaimh';
 
   @override
   String get bearerToken => 'Comhartha iompróra';
@@ -9713,16 +9514,6 @@ class AppL10nGa extends AppL10n {
   String inArg1(Object? arg1) {
     return ' i $arg1';
   }
-
-  @override
-  String get worldNews => 'Nuacht an Domhain';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Rith nuair a thagann ceannlínte domhanda nua le feiceáil. Socraíonn do leid cibé an dtabharfar fógra duit.';
-
-  @override
-  String get newsKeywordsOptional => 'Eochairfhocail (roghnach)';
 
   @override
   String get worldNewsSetup => 'Socrú Nuacht an Domhain';
@@ -10434,338 +10225,7 @@ class AppL10nGa extends AppL10n {
   String get triggerSectionCalendar => 'Féilire';
 
   @override
-  String get triggerSectionFiles => 'Comhaid agus doiciméid';
-
-  @override
-  String get triggerSectionHome => 'Baile agus na meáin';
-
-  @override
-  String get triggerSectionDevices => 'Gléasanna agus áiteanna';
-
-  @override
-  String get triggerSectionTasks => 'Gnáthaimh';
-
-  @override
-  String get messagingMemberJoined => 'Chuaigh ball isteach';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Rith nuair a théann duine éigin isteach i bhfreastalaí Discord, grúpa Telegram nó WhatsApp, cainéal Slack, nó seomra Maitrís.';
-
-  @override
-  String get messagingMemberLeft => 'D\'imigh ball';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Rith nuair a fhágann duine éigin freastalaí Discord, grúpa Telegram nó WhatsApp, cainéal Slack, nó seomra Maitrís.';
-
-  @override
-  String get messagingReactionAdded => 'Frithghníomh curtha leis';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Rith nuair a imoibríonn duine ceadaithe do theachtaireacht i gcomhrá príobháideach.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Teachtaireachtaí dícheangailte';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Rith nuair a stopann nasc teachtaireachtaí agus nuair a bhíonn tú ag teastáil uait, mar shampla tar éis logáil amach.';
-
-  @override
-  String get googleCalendarEventStarting => 'Imeacht Google Calendar ag tosú';
-
-  @override
-  String get googleCalendarEventCreated => 'Imeacht Google Calendar cruthaithe';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Rith nuair a thagann imeacht nó cuireadh nua le feiceáil.';
-
-  @override
-  String get outlookCalendarEventStarting => 'Imeacht Féilire Outlook ag tosú';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Imeacht Féilire Nextcloud ag tosú';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Rith líon socraithe nóiméad roimh gach imeacht.';
-
-  @override
-  String get googleDriveFileAdded => 'Cuireadh comhad Google Drive leis';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Rith nuair a chuirtear comhad le Drive nó fillteán ann.';
-
-  @override
-  String get googleSheetsRowAdded => 'Sraith Google Sheets curtha leis';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Rith nuair a bhíonn sraitheanna nua le feiceáil ar bhileog.';
-
-  @override
-  String get onedriveFileAdded => 'comhad OneDrive curtha leis';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Rith nuair a chuirtear comhad le fillteán OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Cuireadh comhad Nextcloud leis';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Rith nuair a chuirtear comhad le fillteán Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Comhad Nextcloud roinnte leat';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Rith nuair a roinneann duine comhad nó fillteán leat.';
-
-  @override
-  String get notionItemAdded => 'Cuireadh mír bhunachar sonraí notion leis';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Rith nuair a chuirtear mír le bunachar sonraí Notion.';
-
-  @override
-  String get notionItemUpdated => 'Nuashonraíodh mír bhunachar sonraí notion';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Rith nuair a athraíonn mír i mbunachar sonraí Notion.';
-
-  @override
-  String get trelloCardEnteredList => 'Cárta Trello curtha leis an liosta';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Rith nuair a chruthaítear cárta nó nuair a bhogtar isteach i liosta é.';
-
-  @override
-  String get figmaCommentAdded => 'Nóta tráchta Figma curtha leis';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Rith nuair a dhéanann duine trácht ar chomhad Figma.';
-
-  @override
-  String get githubPrOpened => 'Osclaíodh iarratas tarraingt GitHub';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Rith nuair a osclaítear iarratas tarraingthe nua i stór.';
-
-  @override
-  String get githubWorkflowRunFailed => 'Theip ar rith sreabhadh oibre GitHub';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Rith nuair a theipeann ar rith Gníomhartha GitHub.';
-
-  @override
-  String get githubCommitPushed => 'GitHub tiomantas bhrú';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Rith nuair a shroicheann gealltanais nua brainse.';
-
-  @override
-  String get mcpServerFailed => 'Theip ar fhreastalaí MCP';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Rith nuair a theipeann ar fhreastalaí MCP a bhí ag obair nó nuair a theastaíonn síniú isteach.';
-
-  @override
-  String get homeAssistantStateChanged => 'Athraíodh staid Cúntóir Baile';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Rith nuair a athraíonn aonán, nuair a shroicheann sé stát, nó nuair a thrasnaíonn sé luach.';
-
-  @override
-  String get spotifyTrackChanged => 'D\'athraigh rian Spotify';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Rith nuair a thosaíonn rian eile ag imirt.';
-
-  @override
-  String get neorecallDailySummaryReady => 'NeoRecall achoimre laethúil réidh';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Rith nuair a bhíonn an achoimre ar lá deiridh.';
-
-  @override
-  String get neorecallConversationRecorded => 'Taifeadadh comhrá NeoRecall';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Rith nuair a chríochnaíonn comhrá taifeadta.';
-
-  @override
-  String get geofenceTrigger => 'Geofence suíomh';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Rith nuair a shroicheann do ghuthán áit nó nuair a fhágann sé áit. Riachtanais suíomh a rianú ar an teileafón.';
-
-  @override
-  String get healthMetricRecorded => 'Taifeadadh méadrach sláinte';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Rith nuair a thagann léamh sláinte sioncronaithe, go roghnach os cionn luach nó faoi bhun luacha.';
-
-  @override
-  String get wearableConnectionChanged =>
-      'Inchaite ceangailte nó dícheangailte';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Rith nuair a nascann nó nuair a dhícheanglaíonn do ghléas inchaite.';
-
-  @override
-  String get taskRunFinished => 'Chríochnaigh gnáthamh eile';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Rith tar éis gnáthamh eile a chríochnú, a éiríonn, nó go mainneoidh sé.';
-
-  @override
-  String get appPackageOptional => 'Pacáiste aip (roghnach)';
-
-  @override
-  String get appPackageHelper => 'Mar shampla com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Aon ardán';
-
-  @override
-  String get spaceIdOptional =>
-      'Aitheantas an fhreastalaí, an ghrúpa, an chainéil nó an tseomra (roghnach)';
-
-  @override
-  String get spaceIdHelper =>
-      'Uaireadóirí folamh gach ceann ina bhfuil an bot.';
-
-  @override
-  String get emojiOptional => 'Emoji (roghnach)';
-
-  @override
-  String get chatIdOptional => 'ID Comhrá (roghnach)';
-
-  @override
-  String get platformOptional => 'Ardán (roghnach)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Mar shampla whatsapp. Uaireadóirí folamh ar fad.';
-
-  @override
-  String get minutesBefore => 'Nóiméad roimh';
-
-  @override
-  String get calendarIdOptional => 'Aitheantas Féilire (roghnach)';
-
-  @override
-  String get calendarIdHelper => 'Úsáideann Folamh do phríomhfhéilire.';
-
-  @override
-  String get invitesOnly => 'Cuirí ó dhaoine eile amháin';
-
-  @override
-  String get nextcloudCalendarPath => 'Féilire';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'A ainm i liosta féilire Nextcloud, pearsanta mar shampla';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Folamh uaireadóirí Drive ar fad.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Folamh uaireadóirí an fillteán fhréamh.';
-
-  @override
-  String get driveFolderIdOptional => 'Aitheantas fillteáin (roghnach)';
-
-  @override
-  String get spreadsheetId => 'ID Scarbhileog';
-
-  @override
-  String get sheetRange => 'Raon';
-
-  @override
-  String get sheetRangeHelper => 'Colúin an tábla, mar shampla Bileog 1!A:E';
-
-  @override
-  String get folderPathOptional => 'Conair fillteáin (roghnach)';
-
-  @override
-  String get folderPathHelper => 'Doiciméid mar shampla';
-
-  @override
-  String get notionDatabaseId => 'ID bunachar sonraí';
-
-  @override
-  String get trelloListId => 'Aitheantas an liosta';
-
-  @override
-  String get figmaFileKey => 'Eochair comhaid';
-
-  @override
-  String get figmaFileKeyHelper => 'Ón nasc comhaid: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Stór';
-
-  @override
-  String get workflowOptional => 'Sreabhadh oibre (roghnach)';
-
-  @override
-  String get workflowHelper => 'Ainm comhaid ar nós ci.yml';
-
-  @override
-  String get branchOptional => 'Brainse (roghnach)';
-
-  @override
-  String get branchHelper => 'Úsáideann Folamh an brainse réamhshocraithe.';
-
-  @override
-  String get mcpServerIdOptional => 'Aitheantas an fhreastalaí MCP (roghnach)';
-
-  @override
   String get entityId => 'Aitheantas aonáin';
-
-  @override
-  String get entityIdHelper => 'Mar shampla binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Staid sprice (roghnach)';
-
-  @override
-  String get targetStateHelper => 'Mar shampla ar';
-
-  @override
-  String get aboveOptional => 'thuas (roghnach)';
-
-  @override
-  String get belowOptional => 'Thíos (roghnach)';
-
-  @override
-  String get placeName => 'Ainm áite';
 
   @override
   String get latitude => 'Domhanleithead';
@@ -10774,63 +10234,18 @@ class AppL10nGa extends AppL10n {
   String get longitude => 'Domhanfhad';
 
   @override
-  String get radiusMeters => 'Ga i méadair';
-
-  @override
-  String get geofenceTransition => 'Cathain';
-
-  @override
   String get arriving => 'Ag teacht';
 
   @override
   String get leaving => 'Ag fágáil';
 
   @override
-  String get healthMetric => 'Méadrach sláinte';
-
-  @override
-  String get healthMetricHelper => 'Mar shampla heart_rate, céimeanna, meáchan';
-
-  @override
-  String get wearableTransition => 'Nuair a bheidh an wearable';
-
-  @override
-  String get wearableConnects => 'Nascann';
-
-  @override
-  String get wearableDisconnects => 'Dínascann';
-
-  @override
-  String get sourceTask => 'Tar éis gnáthaimh';
-
-  @override
   String get taskOutcome => 'Toradh';
-
-  @override
-  String get anyOutcome => 'Toradh ar bith';
-
-  @override
-  String get succeeded => 'D\'éirigh';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return 'Tá $arg1 in easnamh nó níl sé bailí.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'teachtaireachtaí';
-
-  @override
-  String get triggerSectionDeveloper => 'Forbróir';
-
-  @override
-  String get triggerSectionMemory => 'Cuimhne';
-
-  @override
-  String get triggerSectionNews => 'Nuacht';
-
-  @override
-  String get triggerSectionSystem => 'Córas';
 
   @override
   String get searchTriggersHint => 'Cuardach truicear, aipeanna nó imeachtaí';
@@ -10839,15 +10254,7 @@ class AppL10nGa extends AppL10n {
   String get noTriggersMatch => 'Ní mheaitseálann aon truicear do chuardach.';
 
   @override
-  String get triggerAccountMissing => 'Níl aon chuntas fós';
-
-  @override
   String get pickTriggerKeyboardHint => 'Cuir isteach picks an chéad toradh';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 triggers';
-  }
 
   @override
   String get addFromSkillsSh => 'Cuir ó scileanna.sh';
@@ -11561,13 +10968,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Ainmneacha, seoltaí ríomhphoist agus uimhreacha gutháin';
-
-  @override
-  String get phoneAlarmTrigger => 'Aláram an fhóin';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Rith nuair a bheidh an chéad aláram Android comhroinnte dlite, laistigh de thart ar nóiméad. Sroicheann athruithe an freastalaí nuair a shioncronaíonn an fón.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14708,20 +14108,7 @@ class AppL10nGa extends AppL10n {
   String get callThinking => 'Ag smaoineamh…';
 
   @override
-  String get webWatchTrigger => 'Leathanach gréasáin, fotha nó API athraithe';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Rith nuair a athraíonn leathanach poiblí, fotha RSS nó luach JSON nó nuair a chomhlíonann sé coinníoll.';
-
-  @override
   String get webWatchUrl => 'Seoladh';
-
-  @override
-  String get webWatchUrlHelper => 'Leathanach, fotha nó API http(s) poiblí';
-
-  @override
-  String get webWatchMode => 'Faire';
 
   @override
   String get webWatchModePage => 'Téacs an leathanaigh';
@@ -14731,27 +14118,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Míreanna nua san fhotha';
-
-  @override
-  String get webWatchPath => 'Conair JSON (roghnach)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Do JSON: cá bhfuil an luach, m.sh. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Leathanach: rith nuair a thagann sé seo chun solais. Fotha: míreanna a luann é amháin.';
-
-  @override
-  String get webWatchEquals => 'Cothrom le (roghnach)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Do JSON: rith nuair a bhíonn an luach díreach mar seo';
-
-  @override
-  String get webWatchInterval => 'Seiceáil gach (nóiméad)';
 
   @override
   String get resultChecks => 'Seiceálacha toraidh';
@@ -14964,13 +14330,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Luach le faire (roghnach)';
-
-  @override
-  String get triggerValueHelper =>
-      'Tástálann na coinníollacha thíos an luach seo sa fhreagra. Tosaíonn an tasc nuair a thosaíonn sé á gcomhlíonadh.';
-
-  @override
   String get triggerValueChoose => 'Roghnaigh ó na luachanna reatha';
 
   @override
@@ -14979,6 +14338,10 @@ class AppL10nGa extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Is féidir le cách ar an bhfreastalaí seo a gcuntas féin a nascadh. Ní fheiceann aon duine do chuntas ná na rúin.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Ní fheiceann ach riarthóirí an lasc seo.';
 
   @override
   String get customIntegrationShared =>
@@ -15048,4 +14411,200 @@ class AppL10nGa extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Taispeánann sé sna reathanna cad a bhí ar intinn ag an tsamhail roimh gach céim. Is tusa amháin a fheiceann é, agus scriostar go huathoibríoch é tar éis tamaill. Baineann sé le reathanna nua.';
+
+  @override
+  String get routineWhen => 'Nuair a tharlaíonn ceann acu seo';
+
+  @override
+  String get routineOnlyWhile => 'Ach amháin fad is';
+
+  @override
+  String get routineThen => 'Ansin tugann do ghníomhaire aire dó';
+
+  @override
+  String get routineOr => 'nó';
+
+  @override
+  String get routineAnd => 'agus';
+
+  @override
+  String get routineMatchAll => 'atá gach rud fíor';
+
+  @override
+  String get routineMatchAny => 'atá ceann acu fíor';
+
+  @override
+  String get routineAddTrigger => 'Cuir truicear leis';
+
+  @override
+  String get routineNoTriggers =>
+      'Gan truicear, ní ritheann an gnáthamh ach nuair a thosaíonn tú é.';
+
+  @override
+  String get routineNoConditions => 'Gan choinníoll, ritheann sé gach uair.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Roghnaigh cad a thosaíonn an gnáthamh. Is féidir leat roinnt a chur leis; is leor ceann amháin.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Taispeántar tuilleadh nuair a cheanglaíonn tú aipeanna eile.';
+
+  @override
+  String get routineSentenceOnDemand =>
+      'Ní ritheann sé ach nuair a thosaíonn tú é.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Ritheann ar: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Ritheann ar: $arg1 – ach amháin fad is: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'ní: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'ó $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'go dtí $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'tá “$arg1” ann';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'is “$arg1” é';
+  }
+
+  @override
+  String get routineContains => 'tá ann';
+
+  @override
+  String get routineEquals => 'is é go díreach';
+
+  @override
+  String get routineAbove => 'tá os cionn';
+
+  @override
+  String get routineBelow => 'tá faoi bhun';
+
+  @override
+  String get routineBetween => 'tá idir';
+
+  @override
+  String get routineFrom => 'Ó';
+
+  @override
+  String get routineUntil => 'Go dtí';
+
+  @override
+  String get routineEveryDay => 'Níor roghnaíodh lá: baineann le gach lá.';
+
+  @override
+  String get routineValue => 'Luach';
+
+  @override
+  String get routineEventValue => 'Cad ar a bhféachtar';
+
+  @override
+  String get routineEventOther => 'Rud éigin eile…';
+
+  @override
+  String get routineEventPath => 'Ainm an luacha';
+
+  @override
+  String get routineEventPathHelp =>
+      'Mar a thugtar air san imeacht, mar shampla order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Féachann sé ar an méid a thugann truicear leis, mar shampla ríomhphost. Ní thugann sceideal aon rud leis, mar sin scipeáiltear é seo ansin.';
+
+  @override
+  String get routineWords => 'Cad a chaithfidh a bheith fíor?';
+
+  @override
+  String get routineWordsExample => 'Mar shampla: tá sé fíorphráinneach';
+
+  @override
+  String get routineInverted => 'Iompaigh';
+
+  @override
+  String get routineInvertedHelp =>
+      'Ní ritheann sé ach fad is nach bhfuil sé seo fíor.';
+
+  @override
+  String get routineGroup => 'Grúpa';
+
+  @override
+  String get routineGroupHelp =>
+      'Coinníollacha atá ceangailte lena chéile, mar shampla “A agus (B nó C)”.';
+
+  @override
+  String get routineAccountMissing => 'Roghnaigh an cuntas ceangailte.';
+
+  @override
+  String get routineBlockGone =>
+      'Níl sé seo ar fáil anseo a thuilleadh. Fanann sé mar a sábháladh é; bain é mura bhfuil sé uait.';
+
+  @override
+  String get routineTimeMissing =>
+      'Roghnaigh tréimhse ama nó lá den tseachtain.';
+
+  @override
+  String get routineValueMissing =>
+      'Roghnaigh cad ar a bhféachtar agus cuir luach isteach.';
+
+  @override
+  String get routineWordsMissing => 'Scríobh cad a chaithfidh a bheith fíor.';
+
+  @override
+  String get routineCheckNow => 'Seiceáil anois';
+
+  @override
+  String get routineCheckMet => 'Fíor faoi láthair';
+
+  @override
+  String get routineCheckUnmet => 'Níl sé fíor faoi láthair';
+
+  @override
+  String get routineCheckUnknown => 'Níorbh fhéidir é a léamh';
+
+  @override
+  String get routineCheckLater => 'Socraítear é ag an tús';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'An chéad rith eile: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Coinnithe siar $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Cuir coinníoll leis';
+
+  @override
+  String get routineComparison => 'Comparáid';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '“$arg1”';
+  }
 }

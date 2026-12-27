@@ -54,7 +54,7 @@ func TestRunsSeeWhatOtherRunsDidOutside(t *testing.T) {
 func TestChatsKnowTheRoutinesThatWaitForSomething(t *testing.T) {
 	st := newStack(t, llm.Event{Content: "Welcome back."})
 	for id, config := range map[int]string{1: `{"until":"Marta is back"}`, 2: `{}`} {
-		if _, err := st.db.W.Exec(`INSERT INTO scheduled_tasks (id, user_id, agent_id, name, trigger_type, task_config, enabled) VALUES (?, 1, 'main-agent', ?, 'schedule', ?, 1)`,
+		if _, err := st.db.W.Exec(`INSERT INTO scheduled_tasks (id, user_id, agent_id, name, task_config, enabled) VALUES (?, 1, 'main-agent', ?, ?, 1)`,
 			id, fmt.Sprintf("Watch %d", id), config); err != nil {
 			t.Fatal(err)
 		}

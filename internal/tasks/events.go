@@ -3,6 +3,7 @@ package tasks
 import (
 	"context"
 	"errors"
+	"slices"
 	"sync"
 	"time"
 
@@ -17,7 +18,8 @@ type eventQueue struct {
 	tail chan struct{}
 }
 
-func (r *Runtime) enqueueEventTask(ctx context.Context, task taskRow, payload Payload) {
+func (r *Runtime) enqueueEventTask(ctx context.Context, f firing, payload Payload) {
+	task := f.task
 	r.mu.Lock()
 	q := r.queues[task.ID]
 	if q == nil {
@@ -44,8 +46,38 @@ func (r *Runtime) enqueueEventTask(ctx context.Context, task taskRow, payload Pa
 		if ctx.Err() != nil || r.isStopping() {
 			return
 		}
-		_, _ = r.fireTaskFromTrigger(ctx, task.ID, task.UserID, payload)
+		r.fireEvent(ctx, f, payload)
 	})
+}
+
+// fireEvent runs a task for an event nobody will repeat, so it waits for a run
+// in progress and, for a while, for a condition that cannot be read.
+func (r *Runtime) fireEvent(ctx context.Context, f firing, payload Payload) {
+	for {
+		if busy := r.runningUntil(f.task.ID); busy != nil {
+			select {
+			case <-busy:
+				continue
+			case <-ctx.Done():
+				return
+			}
+		}
+		result, err := r.fireTaskFromTrigger(ctx, f.trigger, f.task.UserID, payload)
+		if err != nil || consumed(result) {
+			return
+		}
+		switch asObject(result).Val("reason") {
+		case "already_running_or_queued":
+		case "condition_unreadable":
+			select {
+			case <-time.After(time.Minute):
+			case <-ctx.Done():
+				return
+			}
+		default:
+			return
+		}
+	}
 }
 
 // PublishEvent dispatches a runtime-internal event (such as task_run_finished)
@@ -60,7 +92,18 @@ func (r *Runtime) FireWebhookTask(taskID, userID int64, requestID string, at tim
 	r.executions.Add(1)
 	defer r.executions.Done()
 	// Not the request's context: a sender that hangs up must not stop the run.
-	result, err := r.fireTaskFromTrigger(r.context(), taskID, userID, Payload{
+	ctx := r.context()
+	task, err := r.repo.get(ctx, taskID, userID)
+	if err != nil {
+		return jsv.NewObject().Set("error", err.Error()), true
+	}
+	hook := triggerRow{TaskID: taskID, Type: webhookType}
+	if task != nil {
+		if i := slices.IndexFunc(task.Triggers, func(t triggerRow) bool { return t.Type == webhookType }); i >= 0 {
+			hook = task.Triggers[i]
+		}
+	}
+	result, err := r.fireTaskFromTrigger(ctx, hook, userID, Payload{
 		Fingerprint: requestID,
 		Timestamp:   jsv.ISO(at),
 		Context:     jsv.NewObject().Set("webhook", payload),
@@ -96,54 +139,58 @@ func (r *Runtime) HandleEvent(source, name string, event map[string]any) {
 		if a.Event == nil || a.Event.Source != source || a.Event.Name != name {
 			continue
 		}
-		tasks, err := r.repo.listEnabledEvent(ctx, userID, agentID, a.Type)
+		waiting, err := r.repo.listForEvent(ctx, userID, agentID, a.Type)
 		if err != nil {
 			r.log.Error("event task query failed", "triggerType", a.Type, "error", err)
 			continue
 		}
-		for _, task := range tasks {
-			config := asObject(task.TriggerConfig)
-			if a.Event.Matches != nil && !a.Event.Matches(config, event, task) {
+		for _, f := range waiting {
+			config := f.trigger.config()
+			if a.Event.Matches != nil && !a.Event.Matches(config, event, f.trigger) {
 				continue
 			}
 			payload := a.Event.ToPayload(event, config)
-			r.enqueueEventTask(ctx, task, payload)
+			r.enqueueEventTask(ctx, f, payload)
 		}
 	}
 }
 
-// fireTaskFromTrigger runs a task for a trigger event/poll row unless it was
-// already fired with the same fingerprint.
-func (r *Runtime) fireTaskFromTrigger(ctx context.Context, taskID, userID int64, payload Payload) (any, error) {
-	task, err := r.repo.get(ctx, taskID, userID)
+// fireTaskFromTrigger runs a task for a trigger event/poll row unless the
+// trigger already fired with the same fingerprint.
+func (r *Runtime) fireTaskFromTrigger(ctx context.Context, fired triggerRow, userID int64, payload Payload) (any, error) {
+	task, err := r.repo.get(ctx, fired.TaskID, userID)
 	if err != nil {
 		return nil, err
 	}
 	if task == nil || !task.Enabled {
 		return skippedResult("missing_or_disabled"), nil
 	}
+	t := task.trigger(fired.ID)
+	if t == nil {
+		return skippedResult("trigger_removed"), nil
+	}
 	fp := jsv.Trim(payload.Fingerprint)
 	if fp == "" {
 		return nil, errors.New("Trigger fingerprint is required.")
 	}
-	if jsv.Trim(task.LastTriggerFingerprint.String) == fp {
+	if jsv.Trim(t.Fingerprint) == fp {
 		return skippedResult("duplicate_trigger"), nil
 	}
 	scheduledAt := payload.Timestamp
 	if scheduledAt == "" {
 		scheduledAt = jsv.ISO(r.now())
 	}
-	triggerType := orString(task.TriggerType.String, "schedule")
-	result := r.executeTask(ctx, taskID, userID, execMeta{
+	result := r.executeTask(ctx, task.ID, userID, execMeta{
 		scheduledAt:    scheduledAt,
-		triggerType:    triggerType,
-		triggerSource:  triggerType,
+		triggerID:      t.ID,
+		triggerType:    t.Type,
+		triggerSource:  t.Type,
 		triggerPayload: payload.Context,
 	})
 	skipped, errText, _ := resultFields(result)
-	if !skipped && errText == "" {
-		if err := r.repo.markTriggered(ctx, taskID, userID, fp); err != nil {
-			r.log.Error("mark task triggered failed", "task", taskID, "error", err)
+	if !skipped && errText == "" || consumed(result) {
+		if err := r.repo.markTriggered(ctx, t.ID, fp); err != nil {
+			r.log.Error("mark task triggered failed", "task", task.ID, "error", err)
 		}
 	}
 	return result, nil

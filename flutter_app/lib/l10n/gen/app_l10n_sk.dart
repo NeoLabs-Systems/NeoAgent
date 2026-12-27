@@ -475,10 +475,6 @@ class AppL10nSk extends AppL10n {
       'Tu sa zobrazia správcovské granty, odkazy na pozvánky a zmeny v správe.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Pokročilý manuálny plán pre špeciálne prípady.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Pokročilé: minúta hodina deň mesiac pracovný deň.';
 
@@ -650,10 +646,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android sa nepodarilo spustiť';
-
-  @override
-  String get androidNotificationReceived =>
-      'Prijaté upozornenie systému Android';
 
   @override
   String get androidOnly => 'Iba Android';
@@ -998,11 +990,6 @@ class AppL10nSk extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 pri $arg3';
   }
 
   @override
@@ -1595,9 +1582,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Príjemca (voliteľné)';
-
-  @override
   String get assistant => 'asistent';
 
   @override
@@ -1650,9 +1634,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get authenticatorCode => 'Authenticator kód';
-
-  @override
-  String get authorOptional => 'Autor (voliteľné)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1961,10 +1942,6 @@ class AppL10nSk extends AppL10n {
       'Vyberte, koľko chcete teraz konfigurovať. Obe možnosti je možné neskôr zmeniť.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Vyberte, ako sa má táto rutina začať. Manuálne sa spúšťa iba cez Spustiť teraz. Plán je založený na čase. Spúšťače integrácií reagujú na pripojené oficiálne aplikácie.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Vyberte si jeden a začnite hneď teraz. Neskôr môžete pridať ďalšie.';
 
@@ -2111,10 +2088,6 @@ class AppL10nSk extends AppL10n {
       'Čiarkou oddelené, napríklad #všeobecné, #pomoc';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Čiarka oddelená. Problém ich musí mať všetky.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Príkaz zlyhal ($arg1): $arg2';
   }
@@ -2258,10 +2231,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get connectInstance => 'Pripojte inštanciu';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Najprv pripojte túto integráciu a vyberte účet.';
 
   @override
   String get connectToThisServer => 'Pripojte sa k tomuto serveru';
@@ -2613,10 +2582,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get credentialUse => 'Použitie poverenia';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Opakujúce sa behy založené na cron a jednorazové načasované spustenie.';
 
   @override
   String get cronExpression => 'Cron výraz';
@@ -3213,9 +3178,6 @@ class AppL10nSk extends AppL10n {
   String get errorsProblemsFailures => 'chyby problémy zlyhania';
 
   @override
-  String get eventTypesCommaSeparated => 'Typy udalostí (oddelené čiarkami)';
-
-  @override
   String get every15Minutes => 'Každých 15 minút';
 
   @override
@@ -3484,9 +3446,6 @@ class AppL10nSk extends AppL10n {
   String get focusedExecutionProfile => 'Zameraný profil vykonávania';
 
   @override
-  String get folderIdOptional => 'ID priečinka (voliteľné)';
-
-  @override
   String get folderUnavailable => 'Priečinok je nedostupný';
 
   @override
@@ -3597,12 +3556,6 @@ class AppL10nSk extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot a OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Problém GitHub otvorený';
-
-  @override
-  String get neorecallMemoryCreated => 'Pamäť NeoRecall bola vytvorená';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Kontrola vydania GitHub zlyhala s HTTP $arg1.';
   }
@@ -3610,13 +3563,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'Užitočné zaťaženie vydania GitHub nebolo zoznamom vydaní.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'Používateľské meno GitHub, ktoré otvorilo problém';
-
-  @override
-  String get gmailMessageReceived => 'Správa Gmail bola prijatá';
 
   @override
   String get good => 'Dobre';
@@ -3836,9 +3782,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Ak služba vyžaduje token pri odchádzajúcich požiadavkách.';
-
-  @override
-  String get ignoreGroups => 'Ignorovať skupiny';
 
   @override
   String get ignoreThisChat => 'Ignorovať tento rozhovor';
@@ -4137,9 +4080,6 @@ class AppL10nSk extends AppL10n {
   String get labelOnlyYouSeeIt => 'Štítok (vidíte ho iba vy)';
 
   @override
-  String get labelsOptional => 'Štítky (voliteľné)';
-
-  @override
   String get last24Hours => 'Posledných 24 hodín';
 
   @override
@@ -4411,9 +4351,6 @@ class AppL10nSk extends AppL10n {
   String get localSetup => 'MIESTNE NASTAVENIE';
 
   @override
-  String get locationCityOrPlace => 'Miesto (mesto alebo miesto)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Poloha je povinná pre spúšťače udalostí počasia';
 
@@ -4513,16 +4450,10 @@ class AppL10nSk extends AppL10n {
   String get manualDestination => 'Manuálny cieľ';
 
   @override
-  String get manualTrigger => 'Manuálny spúšťač';
-
-  @override
   String get masterPassword => 'Hlavné heslo';
 
   @override
   String get matchThisDevice => 'Priraďte toto zariadenie';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Zápas proti názvu a telu';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5413,9 +5344,6 @@ class AppL10nSk extends AppL10n {
   String get onByDefaultForNewGroups => 'Predvolene zapnuté pre nové skupiny';
 
   @override
-  String get onDemand => 'On Demand';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Zapnuté pre $arg1 skupín $arg2';
   }
@@ -5441,9 +5369,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Jeden runtime riadi osobu, skupinové poradie, pamäť miestnosti, normy, teóriu mysle a doručenie.';
-
-  @override
-  String get oneTimeRun => 'Jednorazový beh';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5615,9 +5540,6 @@ class AppL10nSk extends AppL10n {
   String get outgoingWebhookUrl => 'Odchádzajúca adresa URL webhooku';
 
   @override
-  String get outlookEmailReceived => 'Prijatý e-mail programu Outlook';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Prepísať poznámky k správaniu z importu.';
 
@@ -5782,9 +5704,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Vyberte si rozvrh.';
-
-  @override
   String get pleaseEnterAFilename => 'Zadajte názov súboru.';
 
   @override
@@ -5802,10 +5721,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Zadajte, kedy sa má rutina spustiť.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Vyberte účet alebo zadajte platné ID pripojenia.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5966,9 +5881,6 @@ class AppL10nSk extends AppL10n {
       'spustené dopyty; všetko, čo napíše, je odmietnuté.';
 
   @override
-  String get queryFilter => 'Dopyt / Filter';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Zaradené ako riadenie pre aktuálnu jazdu: $arg1';
   }
@@ -5981,9 +5893,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'Spustil skript na stránke';
@@ -6238,12 +6147,6 @@ class AppL10nSk extends AppL10n {
       'Vyžaduje sa za HTTPS alebo TLS proxy. Platí po serveri ';
 
   @override
-  String get requiredExampleBerlinDe => 'Povinné. Príklad: Berlín, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Povinné. Formát: vlastník/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Klávesová skratka Rezervovať asistenta';
 
   @override
@@ -6350,10 +6253,6 @@ class AppL10nSk extends AppL10n {
   String get runNow => 'Spustiť teraz';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Spustite prichádzajúce osobné správy WhatsApp.';
-
-  @override
   String get runQuery => 'Spustiť dotaz';
 
   @override
@@ -6378,38 +6277,6 @@ class AppL10nSk extends AppL10n {
       'Spustite tento server: účty, aktualizácie, poskytovatelia, konfigurácia ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Spustiť, keď príde zodpovedajúca správa Gmail.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Spustiť, keď príde zodpovedajúci e-mail programu Outlook.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Spustiť, keď sa v úložisku otvorí nový problém zodpovedajúci vašim filtrom.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Spustiť, keď sa vytvorí nová pamäť NeoRecall zodpovedajúca vašim filtrom.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Spustite, keď na vaše zariadenie príde upozornenie.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Spustiť, keď sa správa Slack zhoduje s vybratým rozsahom.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Spustiť, keď chatová správa Teams zodpovedá vybratému rozsahu.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Spustiť, keď sa pre určité miesto predpovedajú nakonfigurované udalosti počasia.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'behať. Kým je ktorýkoľvek model vypnutý, modely, ktoré poskytovatelia pridávajú ';
 
@@ -6431,34 +6298,12 @@ class AppL10nSk extends AppL10n {
   String get runs => 'Spustenia';
 
   @override
-  String get runsEveryDayAtTheSelected => 'Beží každý deň vo zvolenom čase.';
-
-  @override
-  String get runsFourTimesPerHour => 'Beží štyrikrát za hodinu.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— behy, správy, pamäte, integrácie, súbory a ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'behy, správy, spomienky, integrácie, súbory a relácie. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Beží od pondelka do piatku.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Beží vo vybrané pracovné dni.';
-
-  @override
-  String get runsOncePerHour => 'Beží raz za hodinu.';
-
-  @override
-  String get runsOncePerMonthOnThe => 'Beží raz za mesiac vo vybraný deň.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Spustí sa iba vtedy, keď stlačíte Spustiť teraz.';
 
   @override
   String get runsPerDay => 'Beží za deň';
@@ -6478,9 +6323,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Behy, nástroje, pamäť, plánovanie, zručnosti a MCP sú k dispozícii tu.';
-
-  @override
-  String get runsTwicePerHour => 'Beží dvakrát za hodinu.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6781,9 +6623,6 @@ class AppL10nSk extends AppL10n {
   String get senderAddress => 'Adresa odosielateľa';
 
   @override
-  String get senderFilterOptional => 'Filter odosielateľa (voliteľné)';
-
-  @override
   String get sentSharedAttachments => 'Odoslané zdieľané prílohy.';
 
   @override
@@ -7067,9 +6906,6 @@ class AppL10nSk extends AppL10n {
       'Preskočte túto rutinu skôr, ako zavolá model.';
 
   @override
-  String get slackMessageReceived => 'Slack správa bola prijatá';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Relácie spánku $arg1';
   }
@@ -7342,10 +7178,6 @@ class AppL10nSk extends AppL10n {
   String get supportUrl => 'URL podpory';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Podporované: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Prepnúť agenta';
 
   @override
@@ -7391,9 +7223,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Tímové priestory, miestnosti, kanály a živé komunity.';
-
-  @override
-  String get teamsMessageReceived => 'Správa tímov bola prijatá';
 
   @override
   String get templates => 'Šablóny';
@@ -7899,10 +7728,6 @@ class AppL10nSk extends AppL10n {
       'Táto rutina ešte nemá dokončený beh, takže stále začína na ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Táto rutina sa spustí iba vtedy, keď stlačíte Spustiť teraz.';
-
-  @override
   String get thisWeek => 'Tento týždeň';
 
   @override
@@ -8256,9 +8081,6 @@ class AppL10nSk extends AppL10n {
   String get unlink => 'Odpojiť';
 
   @override
-  String get unreadOnly => 'Iba neprečítané';
-
-  @override
   String get unsavedChanges => 'Neuložené zmeny';
 
   @override
@@ -8335,10 +8157,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Použite 8+ znakov. Dlhšie prístupové frázy fungujú dobre.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Použite dátum a čas, napríklad 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8588,9 +8406,6 @@ class AppL10nSk extends AppL10n {
       'Počasie, kalendár a priority pred začiatkom dňa.';
 
   @override
-  String get weatherEvent => 'Počasie';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8661,10 +8476,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'To, čo vy a NeoAgent poviete, sa zobrazí tu a v chate.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Osobná správa WhatsApp bola prijatá';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9167,9 +8978,6 @@ class AppL10nSk extends AppL10n {
   String get addCoreMemoryEntry => 'Pridať položku základnej pamäte';
 
   @override
-  String get channelId => 'ID kanála';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutiny vytvorené AI a nešpecifikované rutiny používajú aktuálne predvolené nastavenia.';
 
@@ -9209,9 +9017,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get inProgress => 'Prebieha';
-
-  @override
-  String get taskTrigger => 'Spúšťač rutiny';
 
   @override
   String get bearerToken => 'Token na doručiteľa';
@@ -9666,16 +9471,6 @@ class AppL10nSk extends AppL10n {
   String inArg1(Object? arg1) {
     return ' v $arg1';
   }
-
-  @override
-  String get worldNews => 'Svetové správy';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Spustite, keď sa objavia nové svetové titulky. Vaša výzva rozhodne, či vás upozorní.';
-
-  @override
-  String get newsKeywordsOptional => 'Kľúčové slová (voliteľné)';
 
   @override
   String get worldNewsSetup => 'Nastavenie svetových správ';
@@ -10380,341 +10175,7 @@ class AppL10nSk extends AppL10n {
   String get triggerSectionCalendar => 'Kalendár';
 
   @override
-  String get triggerSectionFiles => 'Súbory a dokumenty';
-
-  @override
-  String get triggerSectionHome => 'Domov a médiá';
-
-  @override
-  String get triggerSectionDevices => 'Zariadenia a miesta';
-
-  @override
-  String get triggerSectionTasks => 'Rutiny';
-
-  @override
-  String get messagingMemberJoined => 'Člen sa pripojil';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Spustite, keď sa niekto pripojí k serveru Discord, skupine Telegram alebo WhatsApp, kanálu Slack alebo miestnosti Matrix.';
-
-  @override
-  String get messagingMemberLeft => 'Člen odišiel';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Spustiť, keď niekto opustí server Discord, skupinu telegramov alebo WhatsApp, kanál Slack alebo miestnosť Matrix.';
-
-  @override
-  String get messagingReactionAdded => 'Reakcia pridaná';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Spustiť, keď povolená osoba zareaguje na správu v súkromnom rozhovore.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Odosielanie správ je odpojené';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Spustite, keď sa spojenie na odosielanie správ zastaví a bude vás potrebovať, napríklad po odhlásení.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      'Začína sa udalosť Kalendára Google';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Udalosť Kalendára Google bola vytvorená';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Spustiť, keď sa objaví nová udalosť alebo pozvánka.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Udalosť kalendára programu Outlook sa začína';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Začína sa udalosť kalendára Nextcloud';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Pred každou udalosťou spustite stanovený počet minút.';
-
-  @override
-  String get googleDriveFileAdded => 'Bol pridaný súbor Disku Google';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Spustí sa, keď sa súbor pridá na Disk alebo do priečinka v ňom.';
-
-  @override
-  String get googleSheetsRowAdded => 'Bol pridaný riadok Tabuliek Google';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Spustiť, keď sa v hárku objavia nové riadky.';
-
-  @override
-  String get onedriveFileAdded => 'Bol pridaný súbor OneDrive';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Spustí sa, keď sa súbor pridá do priečinka OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Bol pridaný súbor Nextcloud';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Spustiť, keď sa súbor pridá do priečinka Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud súbor zdieľaný s vami';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Spustiť, keď s vami niekto zdieľa súbor alebo priečinok.';
-
-  @override
-  String get notionItemAdded => 'Pridaná položka databázy pojmov';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Spustí sa, keď sa položka pridá do databázy Notion.';
-
-  @override
-  String get notionItemUpdated => 'Položka databázy pojmov bola aktualizovaná';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Spustiť, keď sa zmení položka v databáze Notion.';
-
-  @override
-  String get trelloCardEnteredList => 'Karta Trello bola pridaná do zoznamu';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Spustiť, keď je karta vytvorená alebo presunutá do zoznamu.';
-
-  @override
-  String get figmaCommentAdded => 'Pridaný komentár Figma';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Spustiť, keď niekto komentuje súbor Figma.';
-
-  @override
-  String get githubPrOpened => 'Žiadosť o stiahnutie GitHub bola otvorená';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Spustiť, keď sa v úložisku otvorí nová požiadavka na stiahnutie.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'Spustenie pracovného postupu GitHub zlyhalo';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Spustiť, keď spustenie akcií GitHub zlyhá.';
-
-  @override
-  String get githubCommitPushed => 'Potvrdenie GitHubu bolo odoslané';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Spustiť, keď nové odovzdania dosiahnu vetvu.';
-
-  @override
-  String get mcpServerFailed => 'Server MCP zlyhal';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Spustiť, keď fungujúci server MCP zlyhá alebo potrebuje prihlásenie.';
-
-  @override
-  String get homeAssistantStateChanged => 'Stav domáceho asistenta sa zmenil';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Spustiť, keď sa entita zmení, dosiahne stav alebo prekročí hodnotu.';
-
-  @override
-  String get spotifyTrackChanged => 'Skladba Spotify zmenená';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Spustiť, keď sa začne prehrávať iná skladba.';
-
-  @override
-  String get neorecallDailySummaryReady => 'Denný súhrn NeoRecall pripravený';
-
-  @override
-  String get runWhenADaysSummaryIsFinal => 'Spustiť, keď je súhrn dňa konečný.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'Konverzácia NeoRecall bola zaznamenaná';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Spustiť, keď sa skončí nahraná konverzácia.';
-
-  @override
-  String get geofenceTrigger => 'Poloha geoplot';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Spustite, keď váš telefón dorazí na miesto alebo ho opustí. Vyžaduje sledovanie polohy v telefóne.';
-
-  @override
-  String get healthMetricRecorded => 'Metrika zdravia bola zaznamenaná';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Spustiť, keď príde synchronizovaný údaj o stave, voliteľne nad alebo pod hodnotou.';
-
-  @override
-  String get wearableConnectionChanged => 'Nositeľné pripojené alebo odpojené';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Spustite, keď sa vaše nositeľné zariadenie pripojí alebo odpojí.';
-
-  @override
-  String get taskRunFinished => 'Ďalšia rutina dokončená';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Spustiť po dokončení, úspechu alebo zlyhaní inej rutiny.';
-
-  @override
-  String get appPackageOptional => 'Balík aplikácie (voliteľné)';
-
-  @override
-  String get appPackageHelper => 'Napríklad com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Akákoľvek platforma';
-
-  @override
-  String get spaceIdOptional =>
-      'ID servera, skupiny, kanála alebo miestnosti (voliteľné)';
-
-  @override
-  String get spaceIdHelper =>
-      'Prázdne sleduje každého, v ktorom sa robot nachádza.';
-
-  @override
-  String get emojiOptional => 'Emoji (voliteľné)';
-
-  @override
-  String get chatIdOptional => 'ID četu (voliteľné)';
-
-  @override
-  String get platformOptional => 'Platforma (voliteľné)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Napríklad whatsapp. Prázdne hodinky všetky.';
-
-  @override
-  String get minutesBefore => 'Minúty predtým';
-
-  @override
-  String get calendarIdOptional => 'ID kalendára (voliteľné)';
-
-  @override
-  String get calendarIdHelper => 'Prázdne používa váš primárny kalendár.';
-
-  @override
-  String get invitesOnly => 'Iba pozvánky od ostatných';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalendár';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Jeho názov v zozname kalendárov Nextcloud, napríklad osobný';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Prázdne sleduje celý Disk.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Prázdny sleduje koreňový priečinok.';
-
-  @override
-  String get driveFolderIdOptional => 'ID priečinka (voliteľné)';
-
-  @override
-  String get spreadsheetId => 'ID tabuľky';
-
-  @override
-  String get sheetRange => 'Rozsah';
-
-  @override
-  String get sheetRangeHelper => 'Stĺpce tabuľky, napríklad Hárok1!A:E';
-
-  @override
-  String get folderPathOptional => 'Cesta k priečinku (voliteľné)';
-
-  @override
-  String get folderPathHelper => 'Napríklad Dokumenty';
-
-  @override
-  String get notionDatabaseId => 'ID databázy';
-
-  @override
-  String get trelloListId => 'ID zoznamu';
-
-  @override
-  String get figmaFileKey => 'Kľúč súboru';
-
-  @override
-  String get figmaFileKeyHelper => 'Z odkazu na súbor: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Úložisko';
-
-  @override
-  String get workflowOptional => 'Pracovný postup (voliteľné)';
-
-  @override
-  String get workflowHelper => 'Názov súboru, napríklad ci.yml';
-
-  @override
-  String get branchOptional => 'Pobočka (voliteľné)';
-
-  @override
-  String get branchHelper => 'Prázdne používa predvolenú vetvu.';
-
-  @override
-  String get mcpServerIdOptional => 'ID servera MCP (voliteľné)';
-
-  @override
   String get entityId => 'ID entity';
-
-  @override
-  String get entityIdHelper => 'Napríklad binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Cieľový štát (voliteľné)';
-
-  @override
-  String get targetStateHelper => 'Napríklad na';
-
-  @override
-  String get aboveOptional => 'Vyššie (voliteľné)';
-
-  @override
-  String get belowOptional => 'Nižšie (voliteľné)';
-
-  @override
-  String get placeName => 'Názov miesta';
 
   @override
   String get latitude => 'Zemepisná šírka';
@@ -10723,64 +10184,18 @@ class AppL10nSk extends AppL10n {
   String get longitude => 'Zemepisná dĺžka';
 
   @override
-  String get radiusMeters => 'Polomer v metroch';
-
-  @override
-  String get geofenceTransition => 'Kedy';
-
-  @override
   String get arriving => 'Príchod';
 
   @override
   String get leaving => 'Odchádzam';
 
   @override
-  String get healthMetric => 'Metrika zdravia';
-
-  @override
-  String get healthMetricHelper =>
-      'Napríklad tepová frekvencia, kroky, hmotnosť';
-
-  @override
-  String get wearableTransition => 'Keď nositeľné';
-
-  @override
-  String get wearableConnects => 'Pripojí sa';
-
-  @override
-  String get wearableDisconnects => 'Odpojí sa';
-
-  @override
-  String get sourceTask => 'Po rutine';
-
-  @override
   String get taskOutcome => 'Výsledok';
-
-  @override
-  String get anyOutcome => 'Akýkoľvek výsledok';
-
-  @override
-  String get succeeded => 'Podarilo sa';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 chýba alebo je neplatný.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Správy';
-
-  @override
-  String get triggerSectionDeveloper => 'Vývojár';
-
-  @override
-  String get triggerSectionMemory => 'pamäť';
-
-  @override
-  String get triggerSectionNews => 'Správy';
-
-  @override
-  String get triggerSectionSystem => 'Systém';
 
   @override
   String get searchTriggersHint =>
@@ -10791,15 +10206,7 @@ class AppL10nSk extends AppL10n {
       'Vášmu vyhľadávaniu nezodpovedá žiadny spúšťač.';
 
   @override
-  String get triggerAccountMissing => 'Zatiaľ žiadny účet';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter vyberie prvý výsledok';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return 'Spúšťa $arg1';
-  }
 
   @override
   String get addFromSkillsSh => 'Pridať z skills.sh';
@@ -11511,13 +10918,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Mená, e-mailové adresy a telefónne čísla';
-
-  @override
-  String get phoneAlarmTrigger => 'Budík v telefóne';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Spustí sa, keď sa blíži ďalší zdieľaný budík Androidu, približne minútu vopred. Zmeny sa dostanú na server pri synchronizácii telefónu.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14657,20 +14057,7 @@ class AppL10nSk extends AppL10n {
   String get callThinking => 'Premýšľa…';
 
   @override
-  String get webWatchTrigger => 'Webová stránka, kanál alebo API sa zmenili';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Spustiť, keď sa verejná stránka, kanál RSS alebo hodnota JSON zmení alebo splní podmienku.';
-
-  @override
   String get webWatchUrl => 'Adresa';
-
-  @override
-  String get webWatchUrlHelper => 'Verejná stránka, kanál alebo API http(s)';
-
-  @override
-  String get webWatchMode => 'Sledovať';
 
   @override
   String get webWatchModePage => 'Text stránky';
@@ -14680,27 +14067,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nové položky kanála';
-
-  @override
-  String get webWatchPath => 'Cesta JSON (nepovinné)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Pre JSON: kde je hodnota, napr. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Stránka: spustiť, keď sa to objaví. Kanál: len položky, ktoré to spomínajú.';
-
-  @override
-  String get webWatchEquals => 'Rovná sa (nepovinné)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Pre JSON: spustiť, keď hodnota bude presne táto';
-
-  @override
-  String get webWatchInterval => 'Kontrolovať každých (minút)';
 
   @override
   String get resultChecks => 'Kontroly výsledku';
@@ -14913,13 +14279,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Sledovaná hodnota (voliteľné)';
-
-  @override
-  String get triggerValueHelper =>
-      'Podmienky nižšie testujú túto hodnotu odpovede. Úloha sa spustí, keď ich začne spĺňať.';
-
-  @override
   String get triggerValueChoose => 'Vybrať z aktuálnych hodnôt';
 
   @override
@@ -14928,6 +14287,10 @@ class AppL10nSk extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Každý na tomto serveri si môže pripojiť vlastný účet. Nikto neuvidí váš účet ani tajné údaje.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Tento prepínač vidia iba správcovia.';
 
   @override
   String get customIntegrationShared => 'Zdieľa administrátor tohto servera';
@@ -14996,4 +14359,198 @@ class AppL10nSk extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'V spusteniach ukáže, čo si model myslel pred každým krokom. Vidíte to len vy a po čase sa to automaticky vymaže. Platí pre nové spustenia.';
+
+  @override
+  String get routineWhen => 'Keď sa stane niečo z tohto';
+
+  @override
+  String get routineOnlyWhile => 'Ale len kým';
+
+  @override
+  String get routineThen => 'Potom sa o to postará váš agent';
+
+  @override
+  String get routineOr => 'alebo';
+
+  @override
+  String get routineAnd => 'a';
+
+  @override
+  String get routineMatchAll => 'platí všetko';
+
+  @override
+  String get routineMatchAny => 'platí niečo z toho';
+
+  @override
+  String get routineAddTrigger => 'Pridať spúšťač';
+
+  @override
+  String get routineNoTriggers =>
+      'Bez spúšťača sa rutina spustí, len keď ju spustíte vy.';
+
+  @override
+  String get routineNoConditions => 'Bez podmienky sa spustí zakaždým.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Vyberte, čo rutinu spúšťa. Môžete ich pridať viac; stačí ktorýkoľvek z nich.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Ďalšie sa zobrazia, keď pripojíte viac aplikácií.';
+
+  @override
+  String get routineSentenceOnDemand => 'Spustí sa, len keď ju spustíte vy.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Spúšťa sa pri: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Spúšťa sa pri: $arg1 – ale len kým: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'nie: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'od $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'do $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'obsahuje „$arg1“';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'je „$arg1“';
+  }
+
+  @override
+  String get routineContains => 'obsahuje';
+
+  @override
+  String get routineEquals => 'je presne';
+
+  @override
+  String get routineAbove => 'je nad';
+
+  @override
+  String get routineBelow => 'je pod';
+
+  @override
+  String get routineBetween => 'je medzi';
+
+  @override
+  String get routineFrom => 'Od';
+
+  @override
+  String get routineUntil => 'Do';
+
+  @override
+  String get routineEveryDay => 'Nie je vybraný deň: platí každý deň.';
+
+  @override
+  String get routineValue => 'Hodnota';
+
+  @override
+  String get routineEventValue => 'Na čo sa pozrieť';
+
+  @override
+  String get routineEventOther => 'Niečo iné…';
+
+  @override
+  String get routineEventPath => 'Názov hodnoty';
+
+  @override
+  String get routineEventPathHelp =>
+      'Ako sa volá v udalosti, napríklad order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Pozerá sa na to, čo spúšťač prinesie, napríklad e-mail. Plán nič neprináša, tam sa to preskočí.';
+
+  @override
+  String get routineWords => 'Čo musí platiť?';
+
+  @override
+  String get routineWordsExample => 'Napríklad: je to naozaj súrne';
+
+  @override
+  String get routineInverted => 'Obrátiť';
+
+  @override
+  String get routineInvertedHelp => 'Spustí sa, len kým toto neplatí.';
+
+  @override
+  String get routineGroup => 'Skupina';
+
+  @override
+  String get routineGroupHelp =>
+      'Podmienky prepojené medzi sebou, napríklad „A a (B alebo C)“.';
+
+  @override
+  String get routineAccountMissing => 'Vyberte pripojený účet.';
+
+  @override
+  String get routineBlockGone =>
+      'Toto tu už nie je k dispozícii. Zostáva tak, ako bolo uložené; ak to nepotrebujete, odstráňte to.';
+
+  @override
+  String get routineTimeMissing =>
+      'Vyberte časové rozpätie alebo deň v týždni.';
+
+  @override
+  String get routineValueMissing =>
+      'Vyberte, na čo sa pozrieť, a zadajte hodnotu.';
+
+  @override
+  String get routineWordsMissing => 'Napíšte, čo musí platiť.';
+
+  @override
+  String get routineCheckNow => 'Skontrolovať teraz';
+
+  @override
+  String get routineCheckMet => 'Práve platí';
+
+  @override
+  String get routineCheckUnmet => 'Práve neplatí';
+
+  @override
+  String get routineCheckUnknown => 'Nepodarilo sa prečítať';
+
+  @override
+  String get routineCheckLater => 'Rozhodne sa pri spustení';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Ďalšie spustenie: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Pozdržané $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Pridať podmienku';
+
+  @override
+  String get routineComparison => 'Porovnanie';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1“';
+  }
 }

@@ -924,12 +924,6 @@ abstract class AppL10n {
   /// **'Admin grants, invite links and management changes show up here.'**
   String get adminGrantsInviteLinksAndManagement;
 
-  /// No description provided for @advancedManualScheduleForSpecialCases.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced manual schedule for special cases.'**
-  String get advancedManualScheduleForSpecialCases;
-
   /// No description provided for @advancedMinuteHourDayMonthWeekday.
   ///
   /// In en, this message translates to:
@@ -1229,12 +1223,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Android could not start'**
   String get androidCouldNotStart;
-
-  /// No description provided for @androidNotificationReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Android Notification Received'**
-  String get androidNotificationReceived;
 
   /// No description provided for @androidOnly.
   ///
@@ -1713,12 +1701,6 @@ abstract class AppL10n {
     Object? arg4,
     Object? arg5,
   );
-
-  /// No description provided for @arg1Arg2AtArg3.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} {arg2} at {arg3}'**
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3);
 
   /// No description provided for @arg1Arg2Changed.
   ///
@@ -2440,12 +2422,6 @@ abstract class AppL10n {
   /// **'Assigned agent: {arg1}'**
   String assignedAgentArg1(Object? arg1);
 
-  /// No description provided for @assigneeOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Assignee (optional)'**
-  String get assigneeOptional;
-
   /// No description provided for @assistant.
   ///
   /// In en, this message translates to:
@@ -2541,12 +2517,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Authenticator code'**
   String get authenticatorCode;
-
-  /// No description provided for @authorOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Author (optional)'**
-  String get authorOptional;
 
   /// No description provided for @autoFirstProviderWithAnApi.
   ///
@@ -3100,12 +3070,6 @@ abstract class AppL10n {
   /// **'Choose how much you want to configure now. Both options can be changed later.'**
   String get chooseHowMuchYouWantTo;
 
-  /// No description provided for @chooseHowThisTaskShouldStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.'**
-  String get chooseHowThisTaskShouldStart;
-
   /// No description provided for @chooseOneToGetStartedNow.
   ///
   /// In en, this message translates to:
@@ -3346,12 +3310,6 @@ abstract class AppL10n {
   /// **'Comma-separated, for example #general, #help'**
   String get commaSeparatedForExampleGeneralHelp;
 
-  /// No description provided for @commaSeparatedTheIssueMustHave.
-  ///
-  /// In en, this message translates to:
-  /// **'Comma separated. The issue must have all of them.'**
-  String get commaSeparatedTheIssueMustHave;
-
   /// No description provided for @commandFailedArg1Arg2.
   ///
   /// In en, this message translates to:
@@ -3591,12 +3549,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Connect Instance'**
   String get connectInstance;
-
-  /// No description provided for @connectThisIntegrationFirstToPick.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect this integration first to pick an account.'**
-  String get connectThisIntegrationFirstToPick;
 
   /// No description provided for @connectToThisServer.
   ///
@@ -4221,12 +4173,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Credential Use'**
   String get credentialUse;
-
-  /// No description provided for @cronBasedRecurringRunsAndOne.
-  ///
-  /// In en, this message translates to:
-  /// **'Cron-based recurring runs and one-time timed execution.'**
-  String get cronBasedRecurringRunsAndOne;
 
   /// No description provided for @cronExpression.
   ///
@@ -5266,12 +5212,6 @@ abstract class AppL10n {
   /// **'errors problems failures'**
   String get errorsProblemsFailures;
 
-  /// No description provided for @eventTypesCommaSeparated.
-  ///
-  /// In en, this message translates to:
-  /// **'Event Types (comma separated)'**
-  String get eventTypesCommaSeparated;
-
   /// No description provided for @every15Minutes.
   ///
   /// In en, this message translates to:
@@ -5704,12 +5644,6 @@ abstract class AppL10n {
   /// **'Focused execution profile'**
   String get focusedExecutionProfile;
 
-  /// No description provided for @folderIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Folder ID (optional)'**
-  String get folderIdOptional;
-
   /// No description provided for @folderUnavailable.
   ///
   /// In en, this message translates to:
@@ -5902,18 +5836,6 @@ abstract class AppL10n {
   /// **'GitHub Copilot and OpenAI Codex'**
   String get githubCopilotAndOpenaiCodex;
 
-  /// No description provided for @githubIssueOpened.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub Issue Opened'**
-  String get githubIssueOpened;
-
-  /// No description provided for @neorecallMemoryCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'NeoRecall Memory Created'**
-  String get neorecallMemoryCreated;
-
   /// No description provided for @githubReleaseCheckFailedWithHttp.
   ///
   /// In en, this message translates to:
@@ -5925,18 +5847,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'GitHub release payload was not a release list.'**
   String get githubReleasePayloadWasNotA;
-
-  /// No description provided for @githubUsernameThatOpenedTheIssue.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub username that opened the issue'**
-  String get githubUsernameThatOpenedTheIssue;
-
-  /// No description provided for @gmailMessageReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Gmail Message Received'**
-  String get gmailMessageReceived;
 
   /// No description provided for @good.
   ///
@@ -6303,12 +6213,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'If the service requires a token on outgoing requests.'**
   String get ifTheServiceRequiresAToken;
-
-  /// No description provided for @ignoreGroups.
-  ///
-  /// In en, this message translates to:
-  /// **'Ignore Groups'**
-  String get ignoreGroups;
 
   /// No description provided for @ignoreThisChat.
   ///
@@ -6832,12 +6736,6 @@ abstract class AppL10n {
   /// **'Label (only you see it)'**
   String get labelOnlyYouSeeIt;
 
-  /// No description provided for @labelsOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Labels (optional)'**
-  String get labelsOptional;
-
   /// No description provided for @last24Hours.
   ///
   /// In en, this message translates to:
@@ -7258,12 +7156,6 @@ abstract class AppL10n {
   /// **'LOCAL SETUP'**
   String get localSetup;
 
-  /// No description provided for @locationCityOrPlace.
-  ///
-  /// In en, this message translates to:
-  /// **'Location (city or place)'**
-  String get locationCityOrPlace;
-
   /// No description provided for @locationIsRequiredForWeatherEvent.
   ///
   /// In en, this message translates to:
@@ -7438,12 +7330,6 @@ abstract class AppL10n {
   /// **'Manual destination'**
   String get manualDestination;
 
-  /// No description provided for @manualTrigger.
-  ///
-  /// In en, this message translates to:
-  /// **'Manual Trigger'**
-  String get manualTrigger;
-
   /// No description provided for @masterPassword.
   ///
   /// In en, this message translates to:
@@ -7455,12 +7341,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Match this device'**
   String get matchThisDevice;
-
-  /// No description provided for @matchedAgainstTitleAndBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Matched against title and body'**
-  String get matchedAgainstTitleAndBody;
 
   /// No description provided for @matchesTheOldNeoagentMcpFlow.
   ///
@@ -8992,12 +8872,6 @@ abstract class AppL10n {
   /// **'On by default for new groups'**
   String get onByDefaultForNewGroups;
 
-  /// No description provided for @onDemand.
-  ///
-  /// In en, this message translates to:
-  /// **'On Demand'**
-  String get onDemand;
-
   /// No description provided for @onForArg1OfArg2Groups.
   ///
   /// In en, this message translates to:
@@ -9039,12 +8913,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'One runtime controls persona, group turn-taking, room memory, norms, Theory of Mind, and delivery.'**
   String get oneRuntimeControlsPersonaGroupTurn;
-
-  /// No description provided for @oneTimeRun.
-  ///
-  /// In en, this message translates to:
-  /// **'One-time run'**
-  String get oneTimeRun;
 
   /// No description provided for @onlyApkOrApksFilesCan.
   ///
@@ -9340,12 +9208,6 @@ abstract class AppL10n {
   /// **'Outgoing webhook URL'**
   String get outgoingWebhookUrl;
 
-  /// No description provided for @outlookEmailReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Outlook Email Received'**
-  String get outlookEmailReceived;
-
   /// No description provided for @overwriteBehaviorNotesFromTheImport.
   ///
   /// In en, this message translates to:
@@ -9622,12 +9484,6 @@ abstract class AppL10n {
   /// **'Platform {arg1}{arg2}'**
   String platformArg1Arg2(Object? arg1, Object? arg2);
 
-  /// No description provided for @pleaseChooseASchedule.
-  ///
-  /// In en, this message translates to:
-  /// **'Please choose a schedule.'**
-  String get pleaseChooseASchedule;
-
   /// No description provided for @pleaseEnterAFilename.
   ///
   /// In en, this message translates to:
@@ -9664,12 +9520,6 @@ abstract class AppL10n {
   /// **'Please enter when the routine should run.'**
   String get pleaseEnterWhenTheTaskShould;
 
-  /// No description provided for @pleaseSelectAnAccountOrEnter.
-  ///
-  /// In en, this message translates to:
-  /// **'Please select an account or enter a valid connection ID.'**
-  String get pleaseSelectAnAccountOrEnter;
-
   /// No description provided for @pointNeoagentAtAnyOpenaiCompatible.
   ///
   /// In en, this message translates to:
@@ -9697,7 +9547,7 @@ abstract class AppL10n {
   /// No description provided for @premiumAutomationWithScheduleAndIntegration.
   ///
   /// In en, this message translates to:
-  /// **'Premium automation with schedule and integration triggers.'**
+  /// **'Your agent gets things done by itself, on a schedule or when something happens.'**
   String get premiumAutomationWithScheduleAndIntegration;
 
   /// No description provided for @prepareQrCode.
@@ -9934,12 +9784,6 @@ abstract class AppL10n {
   /// **'queries run; anything that writes is rejected.'**
   String get queriesRunAnythingThatWritesIs;
 
-  /// No description provided for @queryFilter.
-  ///
-  /// In en, this message translates to:
-  /// **'Query / Filter'**
-  String get queryFilter;
-
   /// No description provided for @queuedAsSteeringForTheCurrent.
   ///
   /// In en, this message translates to:
@@ -9963,12 +9807,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'       r.error, r.created_at\n'**
   String get rErrorRCreatedAt;
-
-  /// No description provided for @rainStartWindAlert.
-  ///
-  /// In en, this message translates to:
-  /// **'rain_start, wind_alert'**
-  String get rainStartWindAlert;
 
   /// No description provided for @ranAScriptInThePage.
   ///
@@ -10402,18 +10240,6 @@ abstract class AppL10n {
   /// **'Required behind HTTPS or a TLS proxy. Applies after a server '**
   String get requiredBehindHttpsOrATls;
 
-  /// No description provided for @requiredExampleBerlinDe.
-  ///
-  /// In en, this message translates to:
-  /// **'Required. Example: Berlin, DE'**
-  String get requiredExampleBerlinDe;
-
-  /// No description provided for @requiredFormatOwnerRepo.
-  ///
-  /// In en, this message translates to:
-  /// **'Required. Format: owner/repo'**
-  String get requiredFormatOwnerRepo;
-
   /// No description provided for @reserveAssistantHotkey.
   ///
   /// In en, this message translates to:
@@ -10600,12 +10426,6 @@ abstract class AppL10n {
   /// **'Run Now'**
   String get runNow;
 
-  /// No description provided for @runOnInboundPersonalWhatsappMessages.
-  ///
-  /// In en, this message translates to:
-  /// **'Run on inbound personal WhatsApp messages.'**
-  String get runOnInboundPersonalWhatsappMessages;
-
   /// No description provided for @runQuery.
   ///
   /// In en, this message translates to:
@@ -10648,54 +10468,6 @@ abstract class AppL10n {
   /// **'Run this server: accounts, updates, providers, configuration '**
   String get runThisServerAccountsUpdatesProviders;
 
-  /// No description provided for @runWhenAMatchingGmailMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a matching Gmail message arrives.'**
-  String get runWhenAMatchingGmailMessage;
-
-  /// No description provided for @runWhenAMatchingOutlookEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a matching Outlook email arrives.'**
-  String get runWhenAMatchingOutlookEmail;
-
-  /// No description provided for @runWhenANewIssueMatching.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a new issue matching your filters is opened in a repository.'**
-  String get runWhenANewIssueMatching;
-
-  /// No description provided for @runWhenANewNeorecallMemoryMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a new NeoRecall memory matching your filters is created.'**
-  String get runWhenANewNeorecallMemoryMatches;
-
-  /// No description provided for @runWhenANotificationArrivesOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a notification arrives on your device.'**
-  String get runWhenANotificationArrivesOn;
-
-  /// No description provided for @runWhenASlackMessageMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a Slack message matches the selected scope.'**
-  String get runWhenASlackMessageMatches;
-
-  /// No description provided for @runWhenATeamsChatMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a Teams chat message matches the selected scope.'**
-  String get runWhenATeamsChatMessage;
-
-  /// No description provided for @runWhenConfiguredWeatherEventsAre.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when configured weather events are forecast for a location.'**
-  String get runWhenConfiguredWeatherEventsAre;
-
   /// No description provided for @runWhileAnyModelIsSwitched.
   ///
   /// In en, this message translates to:
@@ -10732,18 +10504,6 @@ abstract class AppL10n {
   /// **'Runs'**
   String get runs;
 
-  /// No description provided for @runsEveryDayAtTheSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs every day at the selected time.'**
-  String get runsEveryDayAtTheSelected;
-
-  /// No description provided for @runsFourTimesPerHour.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs four times per hour.'**
-  String get runsFourTimesPerHour;
-
   /// No description provided for @runsMessagesMemoriesIntegrationsFilesAnd.
   ///
   /// In en, this message translates to:
@@ -10755,36 +10515,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'runs, messages, memories, integrations, files and sessions. '**
   String get runsMessagesMemoriesIntegrationsFilesAnd2;
-
-  /// No description provided for @runsMondayThroughFriday.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs Monday through Friday.'**
-  String get runsMondayThroughFriday;
-
-  /// No description provided for @runsOnSelectedWeekdays.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs on selected weekdays.'**
-  String get runsOnSelectedWeekdays;
-
-  /// No description provided for @runsOncePerHour.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs once per hour.'**
-  String get runsOncePerHour;
-
-  /// No description provided for @runsOncePerMonthOnThe.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs once per month on the selected day.'**
-  String get runsOncePerMonthOnThe;
-
-  /// No description provided for @runsOnlyWhenYouPressRun.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs only when you press Run Now.'**
-  String get runsOnlyWhenYouPressRun;
 
   /// No description provided for @runsPerDay.
   ///
@@ -10821,12 +10551,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Runs, tools, memory, scheduling, skills, and MCP are all available here.'**
   String get runsToolsMemorySchedulingSkillsAnd;
-
-  /// No description provided for @runsTwicePerHour.
-  ///
-  /// In en, this message translates to:
-  /// **'Runs twice per hour.'**
-  String get runsTwicePerHour;
 
   /// No description provided for @runsWillFallBackToThe.
   ///
@@ -11332,12 +11056,6 @@ abstract class AppL10n {
   /// **'Sender address'**
   String get senderAddress;
 
-  /// No description provided for @senderFilterOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Sender Filter (optional)'**
-  String get senderFilterOptional;
-
   /// No description provided for @sentSharedAttachments.
   ///
   /// In en, this message translates to:
@@ -11805,12 +11523,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Skip this routine before it calls the model.'**
   String get skipThisTaskBeforeItCalls;
-
-  /// No description provided for @slackMessageReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Slack Message Received'**
-  String get slackMessageReceived;
 
   /// No description provided for @sleepArg1Sessions.
   ///
@@ -12292,12 +12004,6 @@ abstract class AppL10n {
   /// **'Support URL'**
   String get supportUrl;
 
-  /// No description provided for @supportedRainStartSnowStartWind.
-  ///
-  /// In en, this message translates to:
-  /// **'Supported: rain_start, snow_start, wind_alert, temperature_above, temperature_below'**
-  String get supportedRainStartSnowStartWind;
-
   /// No description provided for @switchAgent.
   ///
   /// In en, this message translates to:
@@ -12381,12 +12087,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Team spaces, rooms, channels, and live communities.'**
   String get teamSpacesRoomsChannelsAndLive;
-
-  /// No description provided for @teamsMessageReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Teams Message Received'**
-  String get teamsMessageReceived;
 
   /// No description provided for @templates.
   ///
@@ -13162,12 +12862,6 @@ abstract class AppL10n {
   /// **'This routine has no completed run yet, so it still starts at the '**
   String get thisTaskHasNoCompletedRun;
 
-  /// No description provided for @thisTaskWillOnlyRunWhen.
-  ///
-  /// In en, this message translates to:
-  /// **'This routine will only run when you press Run Now.'**
-  String get thisTaskWillOnlyRunWhen;
-
   /// No description provided for @thisWeek.
   ///
   /// In en, this message translates to:
@@ -13756,12 +13450,6 @@ abstract class AppL10n {
   /// **'Unlink'**
   String get unlink;
 
-  /// No description provided for @unreadOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Unread Only'**
-  String get unreadOnly;
-
   /// No description provided for @unsavedChanges.
   ///
   /// In en, this message translates to:
@@ -13887,12 +13575,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Use 8+ characters. Longer passphrases work well.'**
   String get use8CharactersLongerPassphrasesWork;
-
-  /// No description provided for @useADateAndTimeFor.
-  ///
-  /// In en, this message translates to:
-  /// **'Use a date and time, for example 2026-07-03T09:00:00.'**
-  String get useADateAndTimeFor;
 
   /// No description provided for @useANamePhoneNumberOr.
   ///
@@ -14308,12 +13990,6 @@ abstract class AppL10n {
   /// **'Weather, calendar and priorities before your day starts.'**
   String get weatherCalendarAndPrioritiesBeforeYour;
 
-  /// No description provided for @weatherEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Weather Event'**
-  String get weatherEvent;
-
   /// No description provided for @web.
   ///
   /// In en, this message translates to:
@@ -14445,12 +14121,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'What you and NeoAgent say appears here and in the chat.'**
   String get whatYouAndNeoagentSayAppears;
-
-  /// No description provided for @whatsappPersonalMessageReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'WhatsApp Personal Message Received'**
-  String get whatsappPersonalMessageReceived;
 
   /// No description provided for @whenYouChooseApprovedOnlyAdd.
   ///
@@ -15304,12 +14974,6 @@ abstract class AppL10n {
   /// **'Add Core Memory Entry'**
   String get addCoreMemoryEntry;
 
-  /// No description provided for @channelId.
-  ///
-  /// In en, this message translates to:
-  /// **'Channel ID'**
-  String get channelId;
-
   /// No description provided for @aiCreatedAndUnspecifiedTasksUseThe.
   ///
   /// In en, this message translates to:
@@ -15387,12 +15051,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'In progress'**
   String get inProgress;
-
-  /// No description provided for @taskTrigger.
-  ///
-  /// In en, this message translates to:
-  /// **'Routine trigger'**
-  String get taskTrigger;
 
   /// No description provided for @bearerToken.
   ///
@@ -16071,24 +15729,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **' in {arg1}'**
   String inArg1(Object? arg1);
-
-  /// No description provided for @worldNews.
-  ///
-  /// In en, this message translates to:
-  /// **'World News'**
-  String get worldNews;
-
-  /// No description provided for @runWhenNewWorldHeadlinesAppear.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when new world headlines appear. Your prompt decides whether to notify you.'**
-  String get runWhenNewWorldHeadlinesAppear;
-
-  /// No description provided for @newsKeywordsOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Keywords (optional)'**
-  String get newsKeywordsOptional;
 
   /// No description provided for @worldNewsSetup.
   ///
@@ -17308,605 +16948,11 @@ abstract class AppL10n {
   /// **'Calendar'**
   String get triggerSectionCalendar;
 
-  /// No description provided for @triggerSectionFiles.
-  ///
-  /// In en, this message translates to:
-  /// **'Files and documents'**
-  String get triggerSectionFiles;
-
-  /// No description provided for @triggerSectionHome.
-  ///
-  /// In en, this message translates to:
-  /// **'Home and media'**
-  String get triggerSectionHome;
-
-  /// No description provided for @triggerSectionDevices.
-  ///
-  /// In en, this message translates to:
-  /// **'Devices and places'**
-  String get triggerSectionDevices;
-
-  /// No description provided for @triggerSectionTasks.
-  ///
-  /// In en, this message translates to:
-  /// **'Routines'**
-  String get triggerSectionTasks;
-
-  /// No description provided for @messagingMemberJoined.
-  ///
-  /// In en, this message translates to:
-  /// **'Member joined'**
-  String get messagingMemberJoined;
-
-  /// No description provided for @runWhenSomeoneJoinsAServerOrGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when someone joins a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.'**
-  String get runWhenSomeoneJoinsAServerOrGroup;
-
-  /// No description provided for @messagingMemberLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Member left'**
-  String get messagingMemberLeft;
-
-  /// No description provided for @runWhenSomeoneLeavesAServerOrGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when someone leaves a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.'**
-  String get runWhenSomeoneLeavesAServerOrGroup;
-
-  /// No description provided for @messagingReactionAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Reaction added'**
-  String get messagingReactionAdded;
-
-  /// No description provided for @runWhenSomeoneReactsInAPrivateChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when an allowed person reacts to a message in a private chat.'**
-  String get runWhenSomeoneReactsInAPrivateChat;
-
-  /// No description provided for @messagingPlatformDisconnected.
-  ///
-  /// In en, this message translates to:
-  /// **'Messaging disconnected'**
-  String get messagingPlatformDisconnected;
-
-  /// No description provided for @runWhenAMessagingConnectionNeedsYou.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a messaging connection stops and needs you, such as after a logout.'**
-  String get runWhenAMessagingConnectionNeedsYou;
-
-  /// No description provided for @googleCalendarEventStarting.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Calendar event starting'**
-  String get googleCalendarEventStarting;
-
-  /// No description provided for @googleCalendarEventCreated.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Calendar event created'**
-  String get googleCalendarEventCreated;
-
-  /// No description provided for @runWhenANewGoogleCalendarEventAppears.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a new event or invitation appears.'**
-  String get runWhenANewGoogleCalendarEventAppears;
-
-  /// No description provided for @outlookCalendarEventStarting.
-  ///
-  /// In en, this message translates to:
-  /// **'Outlook Calendar event starting'**
-  String get outlookCalendarEventStarting;
-
-  /// No description provided for @nextcloudCalendarEventStarting.
-  ///
-  /// In en, this message translates to:
-  /// **'Nextcloud Calendar event starting'**
-  String get nextcloudCalendarEventStarting;
-
-  /// No description provided for @runMinutesBeforeEachEvent.
-  ///
-  /// In en, this message translates to:
-  /// **'Run a set number of minutes before each event.'**
-  String get runMinutesBeforeEachEvent;
-
-  /// No description provided for @googleDriveFileAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Drive file added'**
-  String get googleDriveFileAdded;
-
-  /// No description provided for @runWhenAFileIsAddedToDrive.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a file is added to Drive or a folder in it.'**
-  String get runWhenAFileIsAddedToDrive;
-
-  /// No description provided for @googleSheetsRowAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Google Sheets row added'**
-  String get googleSheetsRowAdded;
-
-  /// No description provided for @runWhenRowsAreAddedToASheet.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when new rows appear in a sheet.'**
-  String get runWhenRowsAreAddedToASheet;
-
-  /// No description provided for @onedriveFileAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'OneDrive file added'**
-  String get onedriveFileAdded;
-
-  /// No description provided for @runWhenAFileIsAddedToOnedrive.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a file is added to a OneDrive folder.'**
-  String get runWhenAFileIsAddedToOnedrive;
-
-  /// No description provided for @nextcloudFileAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Nextcloud file added'**
-  String get nextcloudFileAdded;
-
-  /// No description provided for @runWhenAFileIsAddedToNextcloud.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a file is added to a Nextcloud folder.'**
-  String get runWhenAFileIsAddedToNextcloud;
-
-  /// No description provided for @nextcloudShareReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Nextcloud file shared with you'**
-  String get nextcloudShareReceived;
-
-  /// No description provided for @runWhenSomeoneSharesWithYouOnNextcloud.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when someone shares a file or folder with you.'**
-  String get runWhenSomeoneSharesWithYouOnNextcloud;
-
-  /// No description provided for @notionItemAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Notion database item added'**
-  String get notionItemAdded;
-
-  /// No description provided for @runWhenAnItemIsAddedToANotionDatabase.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when an item is added to a Notion database.'**
-  String get runWhenAnItemIsAddedToANotionDatabase;
-
-  /// No description provided for @notionItemUpdated.
-  ///
-  /// In en, this message translates to:
-  /// **'Notion database item updated'**
-  String get notionItemUpdated;
-
-  /// No description provided for @runWhenANotionDatabaseItemChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when an item in a Notion database changes.'**
-  String get runWhenANotionDatabaseItemChanges;
-
-  /// No description provided for @trelloCardEnteredList.
-  ///
-  /// In en, this message translates to:
-  /// **'Trello card added to list'**
-  String get trelloCardEnteredList;
-
-  /// No description provided for @runWhenACardIsCreatedInOrMovedIntoAList.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a card is created in or moved into a list.'**
-  String get runWhenACardIsCreatedInOrMovedIntoAList;
-
-  /// No description provided for @figmaCommentAdded.
-  ///
-  /// In en, this message translates to:
-  /// **'Figma comment added'**
-  String get figmaCommentAdded;
-
-  /// No description provided for @runWhenSomeoneCommentsOnAFigmaFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when someone comments on a Figma file.'**
-  String get runWhenSomeoneCommentsOnAFigmaFile;
-
-  /// No description provided for @githubPrOpened.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub pull request opened'**
-  String get githubPrOpened;
-
-  /// No description provided for @runWhenANewPullRequestIsOpened.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a new pull request is opened in a repository.'**
-  String get runWhenANewPullRequestIsOpened;
-
-  /// No description provided for @githubWorkflowRunFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub workflow run failed'**
-  String get githubWorkflowRunFailed;
-
-  /// No description provided for @runWhenAGithubActionsRunFails.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a GitHub Actions run fails.'**
-  String get runWhenAGithubActionsRunFails;
-
-  /// No description provided for @githubCommitPushed.
-  ///
-  /// In en, this message translates to:
-  /// **'GitHub commit pushed'**
-  String get githubCommitPushed;
-
-  /// No description provided for @runWhenNewCommitsReachABranch.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when new commits reach a branch.'**
-  String get runWhenNewCommitsReachABranch;
-
-  /// No description provided for @mcpServerFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'MCP server failed'**
-  String get mcpServerFailed;
-
-  /// No description provided for @runWhenAWorkingMcpServerFails.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when an MCP server that was working fails or needs sign-in.'**
-  String get runWhenAWorkingMcpServerFails;
-
-  /// No description provided for @homeAssistantStateChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'Home Assistant state changed'**
-  String get homeAssistantStateChanged;
-
-  /// No description provided for @runWhenAHomeAssistantEntityChanges.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when an entity changes, reaches a state, or crosses a value.'**
-  String get runWhenAHomeAssistantEntityChanges;
-
-  /// No description provided for @spotifyTrackChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'Spotify track changed'**
-  String get spotifyTrackChanged;
-
-  /// No description provided for @runWhenADifferentTrackStartsPlaying.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a different track starts playing.'**
-  String get runWhenADifferentTrackStartsPlaying;
-
-  /// No description provided for @neorecallDailySummaryReady.
-  ///
-  /// In en, this message translates to:
-  /// **'NeoRecall daily summary ready'**
-  String get neorecallDailySummaryReady;
-
-  /// No description provided for @runWhenADaysSummaryIsFinal.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when the summary of a day is final.'**
-  String get runWhenADaysSummaryIsFinal;
-
-  /// No description provided for @neorecallConversationRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'NeoRecall conversation recorded'**
-  String get neorecallConversationRecorded;
-
-  /// No description provided for @runWhenARecordedConversationEnds.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a recorded conversation ends.'**
-  String get runWhenARecordedConversationEnds;
-
-  /// No description provided for @geofenceTrigger.
-  ///
-  /// In en, this message translates to:
-  /// **'Location geofence'**
-  String get geofenceTrigger;
-
-  /// No description provided for @runWhenYourPhoneArrivesOrLeaves.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when your phone arrives at or leaves a place. Needs location tracking on the phone.'**
-  String get runWhenYourPhoneArrivesOrLeaves;
-
-  /// No description provided for @healthMetricRecorded.
-  ///
-  /// In en, this message translates to:
-  /// **'Health metric recorded'**
-  String get healthMetricRecorded;
-
-  /// No description provided for @runWhenAHealthReadingArrives.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a synced health reading arrives, optionally above or below a value.'**
-  String get runWhenAHealthReadingArrives;
-
-  /// No description provided for @wearableConnectionChanged.
-  ///
-  /// In en, this message translates to:
-  /// **'Wearable connected or disconnected'**
-  String get wearableConnectionChanged;
-
-  /// No description provided for @runWhenYourWearableConnectsOrDisconnects.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when your wearable connects or disconnects.'**
-  String get runWhenYourWearableConnectsOrDisconnects;
-
-  /// No description provided for @taskRunFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'Another routine finished'**
-  String get taskRunFinished;
-
-  /// No description provided for @runWhenAnotherTaskFinishes.
-  ///
-  /// In en, this message translates to:
-  /// **'Run after another routine finishes, succeeds, or fails.'**
-  String get runWhenAnotherTaskFinishes;
-
-  /// No description provided for @appPackageOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'App package (optional)'**
-  String get appPackageOptional;
-
-  /// No description provided for @appPackageHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example com.whatsapp'**
-  String get appPackageHelper;
-
-  /// No description provided for @anyPlatform.
-  ///
-  /// In en, this message translates to:
-  /// **'Any platform'**
-  String get anyPlatform;
-
-  /// No description provided for @spaceIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Server, group, channel, or room ID (optional)'**
-  String get spaceIdOptional;
-
-  /// No description provided for @spaceIdHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty watches every one the bot is in.'**
-  String get spaceIdHelper;
-
-  /// No description provided for @emojiOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Emoji (optional)'**
-  String get emojiOptional;
-
-  /// No description provided for @chatIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat ID (optional)'**
-  String get chatIdOptional;
-
-  /// No description provided for @platformOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Platform (optional)'**
-  String get platformOptional;
-
-  /// No description provided for @platformOptionalHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example whatsapp. Empty watches all.'**
-  String get platformOptionalHelper;
-
-  /// No description provided for @minutesBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'Minutes before'**
-  String get minutesBefore;
-
-  /// No description provided for @calendarIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar ID (optional)'**
-  String get calendarIdOptional;
-
-  /// No description provided for @calendarIdHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty uses your primary calendar.'**
-  String get calendarIdHelper;
-
-  /// No description provided for @invitesOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Only invitations from others'**
-  String get invitesOnly;
-
-  /// No description provided for @nextcloudCalendarPath.
-  ///
-  /// In en, this message translates to:
-  /// **'Calendar'**
-  String get nextcloudCalendarPath;
-
-  /// No description provided for @nextcloudCalendarPathHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Its name in the Nextcloud calendar list, for example personal'**
-  String get nextcloudCalendarPathHelper;
-
-  /// No description provided for @folderIdOptionalHelperDrive.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty watches all of Drive.'**
-  String get folderIdOptionalHelperDrive;
-
-  /// No description provided for @folderIdOptionalHelperOnedrive.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty watches the root folder.'**
-  String get folderIdOptionalHelperOnedrive;
-
-  /// No description provided for @driveFolderIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Folder ID (optional)'**
-  String get driveFolderIdOptional;
-
-  /// No description provided for @spreadsheetId.
-  ///
-  /// In en, this message translates to:
-  /// **'Spreadsheet ID'**
-  String get spreadsheetId;
-
-  /// No description provided for @sheetRange.
-  ///
-  /// In en, this message translates to:
-  /// **'Range'**
-  String get sheetRange;
-
-  /// No description provided for @sheetRangeHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'The table\'s columns, for example Sheet1!A:E'**
-  String get sheetRangeHelper;
-
-  /// No description provided for @folderPathOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Folder path (optional)'**
-  String get folderPathOptional;
-
-  /// No description provided for @folderPathHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example Documents'**
-  String get folderPathHelper;
-
-  /// No description provided for @notionDatabaseId.
-  ///
-  /// In en, this message translates to:
-  /// **'Database ID'**
-  String get notionDatabaseId;
-
-  /// No description provided for @trelloListId.
-  ///
-  /// In en, this message translates to:
-  /// **'List ID'**
-  String get trelloListId;
-
-  /// No description provided for @figmaFileKey.
-  ///
-  /// In en, this message translates to:
-  /// **'File key'**
-  String get figmaFileKey;
-
-  /// No description provided for @figmaFileKeyHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'From the file link: figma.com/file/<key>/…'**
-  String get figmaFileKeyHelper;
-
-  /// No description provided for @githubRepository.
-  ///
-  /// In en, this message translates to:
-  /// **'Repository'**
-  String get githubRepository;
-
-  /// No description provided for @workflowOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Workflow (optional)'**
-  String get workflowOptional;
-
-  /// No description provided for @workflowHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'File name such as ci.yml'**
-  String get workflowHelper;
-
-  /// No description provided for @branchOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Branch (optional)'**
-  String get branchOptional;
-
-  /// No description provided for @branchHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Empty uses the default branch.'**
-  String get branchHelper;
-
-  /// No description provided for @mcpServerIdOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'MCP server ID (optional)'**
-  String get mcpServerIdOptional;
-
   /// No description provided for @entityId.
   ///
   /// In en, this message translates to:
   /// **'Entity ID'**
   String get entityId;
-
-  /// No description provided for @entityIdHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example binary_sensor.front_door'**
-  String get entityIdHelper;
-
-  /// No description provided for @targetStateOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Target state (optional)'**
-  String get targetStateOptional;
-
-  /// No description provided for @targetStateHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example on'**
-  String get targetStateHelper;
-
-  /// No description provided for @aboveOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Above (optional)'**
-  String get aboveOptional;
-
-  /// No description provided for @belowOptional.
-  ///
-  /// In en, this message translates to:
-  /// **'Below (optional)'**
-  String get belowOptional;
-
-  /// No description provided for @placeName.
-  ///
-  /// In en, this message translates to:
-  /// **'Place name'**
-  String get placeName;
 
   /// No description provided for @latitude.
   ///
@@ -17920,18 +16966,6 @@ abstract class AppL10n {
   /// **'Longitude'**
   String get longitude;
 
-  /// No description provided for @radiusMeters.
-  ///
-  /// In en, this message translates to:
-  /// **'Radius in meters'**
-  String get radiusMeters;
-
-  /// No description provided for @geofenceTransition.
-  ///
-  /// In en, this message translates to:
-  /// **'When'**
-  String get geofenceTransition;
-
   /// No description provided for @arriving.
   ///
   /// In en, this message translates to:
@@ -17944,95 +16978,17 @@ abstract class AppL10n {
   /// **'Leaving'**
   String get leaving;
 
-  /// No description provided for @healthMetric.
-  ///
-  /// In en, this message translates to:
-  /// **'Health metric'**
-  String get healthMetric;
-
-  /// No description provided for @healthMetricHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For example heart_rate, steps, weight'**
-  String get healthMetricHelper;
-
-  /// No description provided for @wearableTransition.
-  ///
-  /// In en, this message translates to:
-  /// **'When the wearable'**
-  String get wearableTransition;
-
-  /// No description provided for @wearableConnects.
-  ///
-  /// In en, this message translates to:
-  /// **'Connects'**
-  String get wearableConnects;
-
-  /// No description provided for @wearableDisconnects.
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnects'**
-  String get wearableDisconnects;
-
-  /// No description provided for @sourceTask.
-  ///
-  /// In en, this message translates to:
-  /// **'After routine'**
-  String get sourceTask;
-
   /// No description provided for @taskOutcome.
   ///
   /// In en, this message translates to:
   /// **'Outcome'**
   String get taskOutcome;
 
-  /// No description provided for @anyOutcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Any outcome'**
-  String get anyOutcome;
-
-  /// No description provided for @succeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'Succeeded'**
-  String get succeeded;
-
   /// No description provided for @fieldMissingOrInvalidArg1.
   ///
   /// In en, this message translates to:
   /// **'{arg1} is missing or not valid.'**
   String fieldMissingOrInvalidArg1(Object? arg1);
-
-  /// No description provided for @triggerSectionMessaging.
-  ///
-  /// In en, this message translates to:
-  /// **'Messaging'**
-  String get triggerSectionMessaging;
-
-  /// No description provided for @triggerSectionDeveloper.
-  ///
-  /// In en, this message translates to:
-  /// **'Developer'**
-  String get triggerSectionDeveloper;
-
-  /// No description provided for @triggerSectionMemory.
-  ///
-  /// In en, this message translates to:
-  /// **'Memory'**
-  String get triggerSectionMemory;
-
-  /// No description provided for @triggerSectionNews.
-  ///
-  /// In en, this message translates to:
-  /// **'News'**
-  String get triggerSectionNews;
-
-  /// No description provided for @triggerSectionSystem.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get triggerSectionSystem;
 
   /// No description provided for @searchTriggersHint.
   ///
@@ -18046,23 +17002,11 @@ abstract class AppL10n {
   /// **'No trigger matches your search.'**
   String get noTriggersMatch;
 
-  /// No description provided for @triggerAccountMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'No account yet'**
-  String get triggerAccountMissing;
-
   /// No description provided for @pickTriggerKeyboardHint.
   ///
   /// In en, this message translates to:
   /// **'Enter picks the first result'**
   String get pickTriggerKeyboardHint;
-
-  /// No description provided for @triggerResultCountArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} triggers'**
-  String triggerResultCountArg1(Object? arg1);
 
   /// No description provided for @addFromSkillsSh.
   ///
@@ -19245,18 +18189,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Names, email addresses and phone numbers'**
   String get phoneSyncContactsHint;
-
-  /// No description provided for @phoneAlarmTrigger.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone alarm'**
-  String get phoneAlarmTrigger;
-
-  /// No description provided for @phoneAlarmTriggerHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.'**
-  String get phoneAlarmTriggerHint;
 
   /// No description provided for @phoneSyncOtherAgent.
   ///
@@ -24190,35 +23122,11 @@ abstract class AppL10n {
   /// **'Thinking…'**
   String get callThinking;
 
-  /// No description provided for @webWatchTrigger.
-  ///
-  /// In en, this message translates to:
-  /// **'Web Page, Feed or API Changed'**
-  String get webWatchTrigger;
-
-  /// No description provided for @webWatchTriggerHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Run when a public page, RSS feed or JSON value changes or meets a condition.'**
-  String get webWatchTriggerHint;
-
   /// No description provided for @webWatchUrl.
   ///
   /// In en, this message translates to:
   /// **'Address'**
   String get webWatchUrl;
-
-  /// No description provided for @webWatchUrlHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'A public http(s) page, feed or API'**
-  String get webWatchUrlHelper;
-
-  /// No description provided for @webWatchMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch'**
-  String get webWatchMode;
 
   /// No description provided for @webWatchModePage.
   ///
@@ -24237,42 +23145,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'New feed items'**
   String get webWatchModeFeed;
-
-  /// No description provided for @webWatchPath.
-  ///
-  /// In en, this message translates to:
-  /// **'JSON path (optional)'**
-  String get webWatchPath;
-
-  /// No description provided for @webWatchPathHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For JSON: where the value is, e.g. data.items.0.price'**
-  String get webWatchPathHelper;
-
-  /// No description provided for @webWatchContainsHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'Page: run when this appears. Feed: only items that mention it.'**
-  String get webWatchContainsHelper;
-
-  /// No description provided for @webWatchEquals.
-  ///
-  /// In en, this message translates to:
-  /// **'Equals (optional)'**
-  String get webWatchEquals;
-
-  /// No description provided for @webWatchEqualsHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'For JSON: run when the value becomes exactly this'**
-  String get webWatchEqualsHelper;
-
-  /// No description provided for @webWatchInterval.
-  ///
-  /// In en, this message translates to:
-  /// **'Check every (minutes)'**
-  String get webWatchInterval;
 
   /// No description provided for @resultChecks.
   ///
@@ -24634,18 +23506,6 @@ abstract class AppL10n {
   /// **'The zip brings secrets: {names}. They are stored encrypted and never shown again.'**
   String customIntegrationSecrets(String names);
 
-  /// No description provided for @triggerValue.
-  ///
-  /// In en, this message translates to:
-  /// **'Value to watch (optional)'**
-  String get triggerValue;
-
-  /// No description provided for @triggerValueHelper.
-  ///
-  /// In en, this message translates to:
-  /// **'The conditions below test this value of the answer. The task starts when it begins to meet them.'**
-  String get triggerValueHelper;
-
   /// No description provided for @triggerValueChoose.
   ///
   /// In en, this message translates to:
@@ -24663,6 +23523,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Everyone on this server can connect their own account. Nobody sees your account or the secrets.'**
   String get customIntegrationShareHint;
+
+  /// No description provided for @customIntegrationShareAdminsOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only admins see this switch.'**
+  String get customIntegrationShareAdminsOnly;
 
   /// No description provided for @customIntegrationShared.
   ///
@@ -24771,6 +23637,336 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs.'**
   String get saveRunThinkingDescription;
+
+  /// No description provided for @routineWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'When one of these happens'**
+  String get routineWhen;
+
+  /// No description provided for @routineOnlyWhile.
+  ///
+  /// In en, this message translates to:
+  /// **'But only while'**
+  String get routineOnlyWhile;
+
+  /// No description provided for @routineThen.
+  ///
+  /// In en, this message translates to:
+  /// **'Then your agent takes care of it'**
+  String get routineThen;
+
+  /// No description provided for @routineOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get routineOr;
+
+  /// No description provided for @routineAnd.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get routineAnd;
+
+  /// No description provided for @routineMatchAll.
+  ///
+  /// In en, this message translates to:
+  /// **'all of it applies'**
+  String get routineMatchAll;
+
+  /// No description provided for @routineMatchAny.
+  ///
+  /// In en, this message translates to:
+  /// **'any of it applies'**
+  String get routineMatchAny;
+
+  /// No description provided for @routineAddTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Add trigger'**
+  String get routineAddTrigger;
+
+  /// No description provided for @routineNoTriggers.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a trigger, the routine only runs when you start it.'**
+  String get routineNoTriggers;
+
+  /// No description provided for @routineNoConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a condition, it runs every time.'**
+  String get routineNoConditions;
+
+  /// No description provided for @routineTriggerPickerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what starts the routine. You can add several; any one of them is enough.'**
+  String get routineTriggerPickerHint;
+
+  /// No description provided for @routineMoreTriggers.
+  ///
+  /// In en, this message translates to:
+  /// **'More appear once you connect further apps.'**
+  String get routineMoreTriggers;
+
+  /// No description provided for @routineSentenceOnDemand.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs only when you start it.'**
+  String get routineSentenceOnDemand;
+
+  /// No description provided for @routineSentenceArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: {arg1}.'**
+  String routineSentenceArg1(Object? arg1);
+
+  /// No description provided for @routineSentenceArg1OnlyArg2.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on: {arg1} – but only while: {arg2}.'**
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2);
+
+  /// No description provided for @routineNotArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'not: {arg1}'**
+  String routineNotArg1(Object? arg1);
+
+  /// No description provided for @routineFromArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'from {arg1}'**
+  String routineFromArg1(Object? arg1);
+
+  /// No description provided for @routineUntilArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'until {arg1}'**
+  String routineUntilArg1(Object? arg1);
+
+  /// No description provided for @routineContainsArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'contains “{arg1}”'**
+  String routineContainsArg1(Object? arg1);
+
+  /// No description provided for @routineEqualsArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'is “{arg1}”'**
+  String routineEqualsArg1(Object? arg1);
+
+  /// No description provided for @routineContains.
+  ///
+  /// In en, this message translates to:
+  /// **'contains'**
+  String get routineContains;
+
+  /// No description provided for @routineEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'is exactly'**
+  String get routineEquals;
+
+  /// No description provided for @routineAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'is above'**
+  String get routineAbove;
+
+  /// No description provided for @routineBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'is below'**
+  String get routineBelow;
+
+  /// No description provided for @routineBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'is between'**
+  String get routineBetween;
+
+  /// No description provided for @routineFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get routineFrom;
+
+  /// No description provided for @routineUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until'**
+  String get routineUntil;
+
+  /// No description provided for @routineEveryDay.
+  ///
+  /// In en, this message translates to:
+  /// **'No day chosen: applies every day.'**
+  String get routineEveryDay;
+
+  /// No description provided for @routineValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get routineValue;
+
+  /// No description provided for @routineEventValue.
+  ///
+  /// In en, this message translates to:
+  /// **'What to look at'**
+  String get routineEventValue;
+
+  /// No description provided for @routineEventOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Something else…'**
+  String get routineEventOther;
+
+  /// No description provided for @routineEventPath.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the value'**
+  String get routineEventPath;
+
+  /// No description provided for @routineEventPathHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'As it is called in the event, for example order.total'**
+  String get routineEventPathHelp;
+
+  /// No description provided for @routineEventNeedsTrigger.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at what a trigger brings along, such as an email. A schedule brings nothing, so this is skipped there.'**
+  String get routineEventNeedsTrigger;
+
+  /// No description provided for @routineWords.
+  ///
+  /// In en, this message translates to:
+  /// **'What must be true?'**
+  String get routineWords;
+
+  /// No description provided for @routineWordsExample.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: it is really urgent'**
+  String get routineWordsExample;
+
+  /// No description provided for @routineInverted.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn around'**
+  String get routineInverted;
+
+  /// No description provided for @routineInvertedHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs only while this does not apply.'**
+  String get routineInvertedHelp;
+
+  /// No description provided for @routineGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get routineGroup;
+
+  /// No description provided for @routineGroupHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Conditions that are joined among themselves, such as “A and (B or C)”.'**
+  String get routineGroupHelp;
+
+  /// No description provided for @routineAccountMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the connected account to use.'**
+  String get routineAccountMissing;
+
+  /// No description provided for @routineBlockGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer available here. It stays as it was saved; remove it if you do not need it.'**
+  String get routineBlockGone;
+
+  /// No description provided for @routineTimeMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time span or a weekday.'**
+  String get routineTimeMissing;
+
+  /// No description provided for @routineValueMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what to look at and enter a value.'**
+  String get routineValueMissing;
+
+  /// No description provided for @routineWordsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Write what must be true.'**
+  String get routineWordsMissing;
+
+  /// No description provided for @routineCheckNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check now'**
+  String get routineCheckNow;
+
+  /// No description provided for @routineCheckMet.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies right now'**
+  String get routineCheckMet;
+
+  /// No description provided for @routineCheckUnmet.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not apply right now'**
+  String get routineCheckUnmet;
+
+  /// No description provided for @routineCheckUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be checked'**
+  String get routineCheckUnknown;
+
+  /// No description provided for @routineCheckLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided when it starts'**
+  String get routineCheckLater;
+
+  /// No description provided for @routineNextRunArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'Next run: {arg1}'**
+  String routineNextRunArg1(Object? arg1);
+
+  /// No description provided for @routineHeldBackArg1Arg2.
+  ///
+  /// In en, this message translates to:
+  /// **'Held back {arg1}: {arg2}'**
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2);
+
+  /// No description provided for @routineAddCondition.
+  ///
+  /// In en, this message translates to:
+  /// **'Add condition'**
+  String get routineAddCondition;
+
+  /// No description provided for @routineComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparison'**
+  String get routineComparison;
+
+  /// No description provided for @routineQuotedArg1.
+  ///
+  /// In en, this message translates to:
+  /// **'“{arg1}”'**
+  String routineQuotedArg1(Object? arg1);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

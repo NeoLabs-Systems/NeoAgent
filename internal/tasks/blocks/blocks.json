@@ -1,0 +1,1438 @@
+{
+  "triggers": [
+    {
+      "type": "schedule",
+      "section": "time",
+      "label": "schedule",
+      "description": "scheduleHint",
+      "icon": "schedule"
+    },
+    {
+      "type": "webhook",
+      "section": "triggerSectionDeveloper",
+      "label": "Webhook",
+      "description": "webhookBlockHelp",
+      "icon": "webhook",
+      "byAgent": true
+    },
+    {
+      "type": "gmail_message_received",
+      "section": "email",
+      "label": "gmailMessageReceived",
+      "description": "runWhenAMatchingGmailMessage",
+      "icon": "mail",
+      "fields": [
+        {
+          "key": "query",
+          "label": "queryFilter"
+        },
+        {
+          "key": "unreadOnly",
+          "label": "unreadOnly",
+          "kind": "toggle"
+        }
+      ],
+      "event": [
+        {
+          "path": "subject",
+          "label": "evSubject"
+        },
+        {
+          "path": "from",
+          "label": "evFrom"
+        },
+        {
+          "path": "to",
+          "label": "evTo"
+        },
+        {
+          "path": "snippet",
+          "label": "evText"
+        }
+      ]
+    },
+    {
+      "type": "outlook_email_received",
+      "section": "email",
+      "label": "outlookEmailReceived",
+      "description": "runWhenAMatchingOutlookEmail",
+      "icon": "markunread",
+      "fields": [
+        {
+          "key": "query",
+          "label": "queryFilter"
+        },
+        {
+          "key": "unreadOnly",
+          "label": "unreadOnly",
+          "kind": "toggle"
+        },
+        {
+          "key": "folderId",
+          "label": "folderIdOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "subject",
+          "label": "evSubject"
+        },
+        {
+          "path": "from",
+          "label": "evFrom"
+        }
+      ]
+    },
+    {
+      "type": "slack_message_received",
+      "section": "triggerSectionMessaging",
+      "label": "slackMessageReceived",
+      "description": "runWhenASlackMessageMatches",
+      "icon": "forum",
+      "fields": [
+        {
+          "key": "channel",
+          "label": "channelId",
+          "required": true
+        },
+        {
+          "key": "sender",
+          "label": "senderFilterOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "content",
+          "label": "evMessage"
+        },
+        {
+          "path": "sender",
+          "label": "evSender"
+        }
+      ]
+    },
+    {
+      "type": "teams_message_received",
+      "section": "triggerSectionMessaging",
+      "label": "teamsMessageReceived",
+      "description": "runWhenATeamsChatMessage",
+      "icon": "groups",
+      "fields": [
+        {
+          "key": "chatId",
+          "label": "chatId",
+          "required": true
+        },
+        {
+          "key": "sender",
+          "label": "senderFilterOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "content",
+          "label": "evMessage"
+        },
+        {
+          "path": "sender",
+          "label": "evSender"
+        }
+      ]
+    },
+    {
+      "type": "whatsapp_personal_message_received",
+      "section": "triggerSectionMessaging",
+      "label": "whatsappPersonalMessageReceived",
+      "description": "runOnInboundPersonalWhatsappMessages",
+      "icon": "chat_bubble",
+      "fields": [
+        {
+          "key": "chatId",
+          "label": "chatId",
+          "required": true
+        },
+        {
+          "key": "sender",
+          "label": "senderFilterOptional"
+        },
+        {
+          "key": "ignoreGroups",
+          "label": "ignoreGroups",
+          "kind": "toggle"
+        }
+      ],
+      "event": [
+        {
+          "path": "content",
+          "label": "evMessage"
+        },
+        {
+          "path": "sender",
+          "label": "evSender"
+        }
+      ]
+    },
+    {
+      "type": "messaging_member_joined",
+      "section": "triggerSectionMessaging",
+      "label": "messagingMemberJoined",
+      "description": "runWhenSomeoneJoinsAServerOrGroup",
+      "icon": "person_add_alt_1",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "platform",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            {
+              "value": "discord",
+              "label": "Discord"
+            },
+            {
+              "value": "telegram",
+              "label": "Telegram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "slack",
+              "label": "Slack"
+            },
+            {
+              "value": "matrix",
+              "label": "Matrix"
+            }
+          ]
+        },
+        {
+          "key": "spaceId",
+          "label": "spaceIdOptional",
+          "helper": "spaceIdHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "memberName",
+          "label": "evPerson"
+        },
+        {
+          "path": "spaceName",
+          "label": "evGroup"
+        }
+      ]
+    },
+    {
+      "type": "messaging_member_left",
+      "section": "triggerSectionMessaging",
+      "label": "messagingMemberLeft",
+      "description": "runWhenSomeoneLeavesAServerOrGroup",
+      "icon": "person_remove_alt_1",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "platform",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            {
+              "value": "discord",
+              "label": "Discord"
+            },
+            {
+              "value": "telegram",
+              "label": "Telegram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            },
+            {
+              "value": "slack",
+              "label": "Slack"
+            },
+            {
+              "value": "matrix",
+              "label": "Matrix"
+            }
+          ]
+        },
+        {
+          "key": "spaceId",
+          "label": "spaceIdOptional",
+          "helper": "spaceIdHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "memberName",
+          "label": "evPerson"
+        },
+        {
+          "path": "spaceName",
+          "label": "evGroup"
+        }
+      ]
+    },
+    {
+      "type": "messaging_reaction_added",
+      "section": "triggerSectionMessaging",
+      "label": "messagingReactionAdded",
+      "description": "runWhenSomeoneReactsInAPrivateChat",
+      "icon": "add_reaction",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "platform",
+          "kind": "choice",
+          "choices": [
+            {
+              "value": "",
+              "label": "anyPlatform"
+            },
+            {
+              "value": "discord",
+              "label": "Discord"
+            },
+            {
+              "value": "telegram",
+              "label": "Telegram"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp"
+            }
+          ]
+        },
+        {
+          "key": "emoji",
+          "label": "emojiOptional"
+        },
+        {
+          "key": "chatId",
+          "label": "chatIdOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "emoji",
+          "label": "Emoji"
+        },
+        {
+          "path": "senderName",
+          "label": "evPerson"
+        }
+      ]
+    },
+    {
+      "type": "messaging_platform_disconnected",
+      "section": "triggerSectionMessaging",
+      "label": "messagingPlatformDisconnected",
+      "description": "runWhenAMessagingConnectionNeedsYou",
+      "icon": "link_off",
+      "fields": [
+        {
+          "key": "platform",
+          "label": "platformOptional",
+          "helper": "platformOptionalHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "provider",
+          "label": "platform"
+        },
+        {
+          "path": "reason",
+          "label": "evError"
+        }
+      ]
+    },
+    {
+      "type": "google_calendar_event_starting",
+      "section": "triggerSectionCalendar",
+      "label": "googleCalendarEventStarting",
+      "description": "runMinutesBeforeEachEvent",
+      "icon": "event",
+      "fields": [
+        {
+          "key": "minutesBefore",
+          "label": "minutesBefore",
+          "kind": "number",
+          "default": 10
+        },
+        {
+          "key": "calendarId",
+          "label": "calendarIdOptional",
+          "helper": "calendarIdHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "location",
+          "label": "evPlace"
+        }
+      ]
+    },
+    {
+      "type": "google_calendar_event_created",
+      "section": "triggerSectionCalendar",
+      "label": "googleCalendarEventCreated",
+      "description": "runWhenANewGoogleCalendarEventAppears",
+      "icon": "event_available",
+      "fields": [
+        {
+          "key": "calendarId",
+          "label": "calendarIdOptional",
+          "helper": "calendarIdHelper"
+        },
+        {
+          "key": "invitesOnly",
+          "label": "invitesOnly",
+          "kind": "toggle"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "location",
+          "label": "evPlace"
+        },
+        {
+          "path": "organizer",
+          "label": "evPerson"
+        }
+      ]
+    },
+    {
+      "type": "outlook_calendar_event_starting",
+      "section": "triggerSectionCalendar",
+      "label": "outlookCalendarEventStarting",
+      "description": "runMinutesBeforeEachEvent",
+      "icon": "event_note",
+      "fields": [
+        {
+          "key": "minutesBefore",
+          "label": "minutesBefore",
+          "kind": "number",
+          "default": 10
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "location",
+          "label": "evPlace"
+        }
+      ]
+    },
+    {
+      "type": "nextcloud_calendar_event_starting",
+      "section": "triggerSectionCalendar",
+      "label": "nextcloudCalendarEventStarting",
+      "description": "runMinutesBeforeEachEvent",
+      "icon": "calendar_month",
+      "fields": [
+        {
+          "key": "calendar",
+          "label": "nextcloudCalendarPath",
+          "helper": "nextcloudCalendarPathHelper",
+          "required": true
+        },
+        {
+          "key": "minutesBefore",
+          "label": "minutesBefore",
+          "kind": "number",
+          "default": 10
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "location",
+          "label": "evPlace"
+        }
+      ]
+    },
+    {
+      "type": "google_drive_file_added",
+      "section": "triggerSectionFiles",
+      "label": "googleDriveFileAdded",
+      "description": "runWhenAFileIsAddedToDrive",
+      "icon": "upload_file",
+      "fields": [
+        {
+          "key": "folderId",
+          "label": "driveFolderIdOptional",
+          "helper": "folderIdOptionalHelperDrive"
+        }
+      ],
+      "event": [
+        {
+          "path": "name",
+          "label": "evFileName"
+        },
+        {
+          "path": "mimeType",
+          "label": "evFileType"
+        }
+      ]
+    },
+    {
+      "type": "google_sheets_row_added",
+      "section": "triggerSectionFiles",
+      "label": "googleSheetsRowAdded",
+      "description": "runWhenRowsAreAddedToASheet",
+      "icon": "table_rows",
+      "fields": [
+        {
+          "key": "spreadsheetId",
+          "label": "spreadsheetId",
+          "required": true
+        },
+        {
+          "key": "range",
+          "label": "sheetRange",
+          "helper": "sheetRangeHelper",
+          "required": true
+        }
+      ],
+      "event": [
+        {
+          "path": "rows",
+          "label": "evNewRows"
+        },
+        {
+          "path": "addedCount",
+          "label": "evCount",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "type": "onedrive_file_added",
+      "section": "triggerSectionFiles",
+      "label": "onedriveFileAdded",
+      "description": "runWhenAFileIsAddedToOnedrive",
+      "icon": "cloud_upload",
+      "fields": [
+        {
+          "key": "folderId",
+          "label": "driveFolderIdOptional",
+          "helper": "folderIdOptionalHelperOnedrive"
+        }
+      ],
+      "event": [
+        {
+          "path": "name",
+          "label": "evFileName"
+        }
+      ]
+    },
+    {
+      "type": "nextcloud_file_added",
+      "section": "triggerSectionFiles",
+      "label": "nextcloudFileAdded",
+      "description": "runWhenAFileIsAddedToNextcloud",
+      "icon": "note_add",
+      "fields": [
+        {
+          "key": "path",
+          "label": "folderPathOptional",
+          "helper": "folderPathHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "name",
+          "label": "evFileName"
+        },
+        {
+          "path": "path",
+          "label": "evFolder"
+        },
+        {
+          "path": "mimeType",
+          "label": "evFileType"
+        }
+      ]
+    },
+    {
+      "type": "nextcloud_share_received",
+      "section": "triggerSectionFiles",
+      "label": "nextcloudShareReceived",
+      "description": "runWhenSomeoneSharesWithYouOnNextcloud",
+      "icon": "folder_shared",
+      "event": [
+        {
+          "path": "path",
+          "label": "evFileName"
+        },
+        {
+          "path": "owner",
+          "label": "evPerson"
+        },
+        {
+          "path": "note",
+          "label": "evText"
+        }
+      ]
+    },
+    {
+      "type": "notion_database_item_added",
+      "section": "triggerSectionFiles",
+      "label": "notionItemAdded",
+      "description": "runWhenAnItemIsAddedToANotionDatabase",
+      "icon": "post_add",
+      "fields": [
+        {
+          "key": "databaseId",
+          "label": "notionDatabaseId",
+          "required": true
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        }
+      ]
+    },
+    {
+      "type": "notion_database_item_updated",
+      "section": "triggerSectionFiles",
+      "label": "notionItemUpdated",
+      "description": "runWhenANotionDatabaseItemChanges",
+      "icon": "edit_note",
+      "fields": [
+        {
+          "key": "databaseId",
+          "label": "notionDatabaseId",
+          "required": true
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        }
+      ]
+    },
+    {
+      "type": "trello_card_entered_list",
+      "section": "triggerSectionFiles",
+      "label": "trelloCardEnteredList",
+      "description": "runWhenACardIsCreatedInOrMovedIntoAList",
+      "icon": "view_kanban",
+      "fields": [
+        {
+          "key": "listId",
+          "label": "trelloListId",
+          "required": true
+        }
+      ],
+      "event": [
+        {
+          "path": "cardName",
+          "label": "evTitle"
+        },
+        {
+          "path": "listName",
+          "label": "evList"
+        },
+        {
+          "path": "by",
+          "label": "evPerson"
+        }
+      ]
+    },
+    {
+      "type": "figma_comment_added",
+      "section": "triggerSectionFiles",
+      "label": "figmaCommentAdded",
+      "description": "runWhenSomeoneCommentsOnAFigmaFile",
+      "icon": "mode_comment",
+      "fields": [
+        {
+          "key": "fileKey",
+          "label": "figmaFileKey",
+          "helper": "figmaFileKeyHelper",
+          "required": true
+        }
+      ],
+      "event": [
+        {
+          "path": "message",
+          "label": "evMessage"
+        },
+        {
+          "path": "author",
+          "label": "evPerson"
+        }
+      ]
+    },
+    {
+      "type": "github_issue_opened",
+      "section": "triggerSectionDeveloper",
+      "label": "githubIssueOpened",
+      "description": "runWhenANewIssueMatching",
+      "icon": "bug_report",
+      "fields": [
+        {
+          "key": "repo",
+          "label": "githubRepository",
+          "helper": "requiredFormatOwnerRepo",
+          "required": true
+        },
+        {
+          "key": "author",
+          "label": "authorOptional",
+          "helper": "githubUsernameThatOpenedTheIssue"
+        },
+        {
+          "key": "assignee",
+          "label": "assigneeOptional"
+        },
+        {
+          "key": "labels",
+          "label": "labelsOptional",
+          "helper": "commaSeparatedTheIssueMustHave"
+        },
+        {
+          "key": "query",
+          "label": "containsTextOptional",
+          "helper": "matchedAgainstTitleAndBody"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "body",
+          "label": "evText"
+        },
+        {
+          "path": "author",
+          "label": "evPerson"
+        },
+        {
+          "path": "labels",
+          "label": "evLabels"
+        }
+      ]
+    },
+    {
+      "type": "github_pr_opened",
+      "section": "triggerSectionDeveloper",
+      "label": "githubPrOpened",
+      "description": "runWhenANewPullRequestIsOpened",
+      "icon": "merge_type",
+      "fields": [
+        {
+          "key": "repo",
+          "label": "githubRepository",
+          "helper": "requiredFormatOwnerRepo",
+          "required": true
+        },
+        {
+          "key": "author",
+          "label": "authorOptional"
+        },
+        {
+          "key": "query",
+          "label": "containsTextOptional",
+          "helper": "matchedAgainstTitleAndBody"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "body",
+          "label": "evText"
+        },
+        {
+          "path": "author",
+          "label": "evPerson"
+        },
+        {
+          "path": "headBranch",
+          "label": "evBranch"
+        }
+      ]
+    },
+    {
+      "type": "github_workflow_run_failed",
+      "section": "triggerSectionDeveloper",
+      "label": "githubWorkflowRunFailed",
+      "description": "runWhenAGithubActionsRunFails",
+      "icon": "error",
+      "fields": [
+        {
+          "key": "repo",
+          "label": "githubRepository",
+          "helper": "requiredFormatOwnerRepo",
+          "required": true
+        },
+        {
+          "key": "workflow",
+          "label": "workflowOptional",
+          "helper": "workflowHelper"
+        },
+        {
+          "key": "branch",
+          "label": "branchOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "workflow",
+          "label": "evName"
+        },
+        {
+          "path": "branch",
+          "label": "evBranch"
+        },
+        {
+          "path": "commitMessage",
+          "label": "evMessage"
+        },
+        {
+          "path": "actor",
+          "label": "evPerson"
+        }
+      ]
+    },
+    {
+      "type": "github_commit_pushed",
+      "section": "triggerSectionDeveloper",
+      "label": "githubCommitPushed",
+      "description": "runWhenNewCommitsReachABranch",
+      "icon": "commit",
+      "fields": [
+        {
+          "key": "repo",
+          "label": "githubRepository",
+          "helper": "requiredFormatOwnerRepo",
+          "required": true
+        },
+        {
+          "key": "branch",
+          "label": "branchOptional",
+          "helper": "branchHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "message",
+          "label": "evMessage"
+        },
+        {
+          "path": "author",
+          "label": "evPerson"
+        },
+        {
+          "path": "branch",
+          "label": "evBranch"
+        }
+      ]
+    },
+    {
+      "type": "mcp_server_disconnected",
+      "section": "triggerSectionDeveloper",
+      "label": "mcpServerFailed",
+      "description": "runWhenAWorkingMcpServerFails",
+      "icon": "power_off",
+      "fields": [
+        {
+          "key": "serverId",
+          "label": "mcpServerIdOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "serverName",
+          "label": "evName"
+        },
+        {
+          "path": "error",
+          "label": "evError"
+        }
+      ]
+    },
+    {
+      "type": "home_assistant_state_changed",
+      "section": "triggerSectionHome",
+      "label": "homeAssistantStateChanged",
+      "description": "runWhenAHomeAssistantEntityChanges",
+      "icon": "sensors",
+      "fields": [
+        {
+          "key": "entityId",
+          "label": "entityId",
+          "helper": "entityIdHelper",
+          "required": true
+        },
+        {
+          "key": "toState",
+          "label": "targetStateOptional",
+          "helper": "targetStateHelper"
+        },
+        {
+          "key": "above",
+          "label": "aboveOptional",
+          "kind": "number"
+        },
+        {
+          "key": "below",
+          "label": "belowOptional",
+          "kind": "number"
+        }
+      ],
+      "event": [
+        {
+          "path": "state",
+          "label": "evState"
+        },
+        {
+          "path": "name",
+          "label": "evName"
+        }
+      ],
+      "state": {
+        "label": "stateHome",
+        "description": "stateHomeHelp"
+      }
+    },
+    {
+      "type": "spotify_track_changed",
+      "section": "triggerSectionHome",
+      "label": "spotifyTrackChanged",
+      "description": "runWhenADifferentTrackStartsPlaying",
+      "icon": "music_note",
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "artists",
+          "label": "evArtist"
+        },
+        {
+          "path": "device",
+          "label": "evDevice"
+        }
+      ]
+    },
+    {
+      "type": "neorecall_memory_created",
+      "section": "triggerSectionMemory",
+      "label": "neorecallMemoryCreated",
+      "description": "runWhenANewNeorecallMemoryMatches",
+      "icon": "psychology_alt",
+      "fields": [
+        {
+          "key": "query",
+          "label": "containsTextOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "content",
+          "label": "evText"
+        },
+        {
+          "path": "topics",
+          "label": "evTopics"
+        }
+      ]
+    },
+    {
+      "type": "neorecall_daily_summary_created",
+      "section": "triggerSectionMemory",
+      "label": "neorecallDailySummaryReady",
+      "description": "runWhenADaysSummaryIsFinal",
+      "icon": "summarize",
+      "event": [
+        {
+          "path": "summary",
+          "label": "evSummary"
+        }
+      ]
+    },
+    {
+      "type": "neorecall_conversation_recorded",
+      "section": "triggerSectionMemory",
+      "label": "neorecallConversationRecorded",
+      "description": "runWhenARecordedConversationEnds",
+      "icon": "record_voice_over",
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "summary",
+          "label": "evSummary"
+        },
+        {
+          "path": "topics",
+          "label": "evTopics"
+        }
+      ]
+    },
+    {
+      "type": "weather_event",
+      "section": "environment",
+      "label": "weatherEvent",
+      "description": "runWhenConfiguredWeatherEventsAre",
+      "icon": "cloudy_snowing",
+      "fields": [
+        {
+          "key": "location",
+          "label": "locationCityOrPlace",
+          "helper": "requiredExampleBerlinDe",
+          "required": true
+        },
+        {
+          "key": "eventTypes",
+          "label": "eventTypesCommaSeparated",
+          "kind": "list",
+          "helper": "supportedRainStartSnowStartWind",
+          "required": true,
+          "default": [
+            "id",
+            "appStrings.rainStartWindAlert"
+          ]
+        }
+      ],
+      "event": [
+        {
+          "path": "temperature",
+          "label": "evTemperature",
+          "kind": "number"
+        },
+        {
+          "path": "windSpeed",
+          "label": "evWind",
+          "kind": "number"
+        },
+        {
+          "path": "rain",
+          "label": "evRain",
+          "kind": "number"
+        },
+        {
+          "path": "snowfall",
+          "label": "evSnow",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "type": "world_news",
+      "section": "triggerSectionNews",
+      "label": "worldNews",
+      "description": "runWhenNewWorldHeadlinesAppear",
+      "icon": "public",
+      "fields": [
+        {
+          "key": "query",
+          "label": "newsKeywordsOptional"
+        }
+      ],
+      "event": [
+        {
+          "path": "articles.*.title",
+          "label": "evTitle"
+        }
+      ]
+    },
+    {
+      "type": "web_watch",
+      "section": "triggerSectionNews",
+      "label": "webWatchTrigger",
+      "description": "webWatchTriggerHint",
+      "icon": "travel_explore",
+      "fields": [
+        {
+          "key": "url",
+          "label": "webWatchUrl",
+          "helper": "webWatchUrlHelper",
+          "required": true
+        },
+        {
+          "key": "mode",
+          "label": "webWatchMode",
+          "kind": "choice",
+          "required": true,
+          "default": "page",
+          "choices": [
+            {
+              "value": "page",
+              "label": "webWatchModePage"
+            },
+            {
+              "value": "json",
+              "label": "webWatchModeJson"
+            },
+            {
+              "value": "feed",
+              "label": "webWatchModeFeed",
+              "triggerOnly": true
+            }
+          ]
+        },
+        {
+          "key": "path",
+          "label": "webWatchPath",
+          "helper": "webWatchPathHelper"
+        },
+        {
+          "key": "contains",
+          "label": "containsTextOptional",
+          "helper": "webWatchContainsHelper"
+        },
+        {
+          "key": "equals",
+          "label": "webWatchEquals",
+          "helper": "webWatchEqualsHelper"
+        },
+        {
+          "key": "above",
+          "label": "aboveOptional",
+          "kind": "number"
+        },
+        {
+          "key": "below",
+          "label": "belowOptional",
+          "kind": "number"
+        },
+        {
+          "key": "checkIntervalMinutes",
+          "label": "webWatchInterval",
+          "kind": "number",
+          "default": 15,
+          "triggerOnly": true
+        }
+      ],
+      "event": [
+        {
+          "path": "content",
+          "label": "evText"
+        },
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "value",
+          "label": "evValue"
+        },
+        {
+          "path": "items.*.title",
+          "label": "evEntryTitle"
+        }
+      ],
+      "state": {
+        "label": "stateWeb",
+        "description": "stateWebHelp"
+      }
+    },
+    {
+      "type": "android_notification_received",
+      "section": "triggerSectionSystem",
+      "label": "androidNotificationReceived",
+      "description": "runWhenANotificationArrivesOn",
+      "icon": "notifications_active",
+      "fields": [
+        {
+          "key": "appPackage",
+          "label": "appPackageOptional",
+          "helper": "appPackageHelper"
+        }
+      ],
+      "event": [
+        {
+          "path": "title",
+          "label": "evTitle"
+        },
+        {
+          "path": "body",
+          "label": "evText"
+        },
+        {
+          "path": "appPackage",
+          "label": "evApp"
+        }
+      ]
+    },
+    {
+      "type": "phone_alarm",
+      "section": "triggerSectionDevices",
+      "label": "phoneAlarmTrigger",
+      "description": "phoneAlarmTriggerHint",
+      "icon": "alarm"
+    },
+    {
+      "type": "geofence_event",
+      "section": "triggerSectionDevices",
+      "label": "geofenceTrigger",
+      "description": "runWhenYourPhoneArrivesOrLeaves",
+      "icon": "place",
+      "fields": [
+        {
+          "key": "label",
+          "label": "placeName"
+        },
+        {
+          "key": "latitude",
+          "label": "latitude",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "key": "longitude",
+          "label": "longitude",
+          "kind": "number",
+          "required": true
+        },
+        {
+          "key": "radiusMeters",
+          "label": "radiusMeters",
+          "kind": "number",
+          "default": 200
+        },
+        {
+          "key": "transition",
+          "label": "geofenceTransition",
+          "kind": "choice",
+          "required": true,
+          "default": "enter",
+          "choices": [
+            {
+              "value": "enter",
+              "label": "arriving"
+            },
+            {
+              "value": "exit",
+              "label": "leaving"
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "path": "label",
+          "label": "evPlace"
+        }
+      ]
+    },
+    {
+      "type": "health_metric_recorded",
+      "section": "triggerSectionDevices",
+      "label": "healthMetricRecorded",
+      "description": "runWhenAHealthReadingArrives",
+      "icon": "monitor_heart",
+      "fields": [
+        {
+          "key": "metricType",
+          "label": "healthMetric",
+          "helper": "healthMetricHelper",
+          "required": true
+        },
+        {
+          "key": "above",
+          "label": "aboveOptional",
+          "kind": "number"
+        },
+        {
+          "key": "below",
+          "label": "belowOptional",
+          "kind": "number"
+        }
+      ],
+      "event": [
+        {
+          "path": "value",
+          "label": "evValue",
+          "kind": "number"
+        }
+      ]
+    },
+    {
+      "type": "wearable_connection_changed",
+      "section": "triggerSectionDevices",
+      "label": "wearableConnectionChanged",
+      "description": "runWhenYourWearableConnectsOrDisconnects",
+      "icon": "watch",
+      "fields": [
+        {
+          "key": "transition",
+          "label": "wearableTransition",
+          "kind": "choice",
+          "required": true,
+          "default": "disconnected",
+          "choices": [
+            {
+              "value": "connected",
+              "label": "wearableConnects"
+            },
+            {
+              "value": "disconnected",
+              "label": "wearableDisconnects"
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "path": "deviceLabel",
+          "label": "evDevice"
+        }
+      ]
+    },
+    {
+      "type": "task_run_finished",
+      "section": "triggerSectionTasks",
+      "label": "taskRunFinished",
+      "description": "runWhenAnotherTaskFinishes",
+      "icon": "account_tree",
+      "fields": [
+        {
+          "key": "sourceTaskId",
+          "label": "sourceTask",
+          "kind": "task",
+          "required": true
+        },
+        {
+          "key": "outcome",
+          "label": "taskOutcome",
+          "kind": "choice",
+          "default": "any",
+          "choices": [
+            {
+              "value": "any",
+              "label": "anyOutcome"
+            },
+            {
+              "value": "succeeded",
+              "label": "succeeded"
+            },
+            {
+              "value": "failed",
+              "label": "failed"
+            }
+          ]
+        }
+      ],
+      "event": [
+        {
+          "path": "taskName",
+          "label": "evName"
+        },
+        {
+          "path": "result",
+          "label": "evResult"
+        },
+        {
+          "path": "error",
+          "label": "evError"
+        }
+      ]
+    },
+    {
+      "type": "custom_integration",
+      "section": "catalogCategoryCustom",
+      "label": "catalogCategoryCustom",
+      "description": "catalogCategoryCustom",
+      "icon": "extension",
+      "state": {
+        "label": "catalogCategoryCustom",
+        "description": "catalogCategoryCustom"
+      },
+      "fields": [
+        {
+          "key": "path",
+          "label": "triggerValue",
+          "helper": "triggerValueHelper",
+          "kind": "value"
+        },
+        {
+          "key": "above",
+          "label": "aboveOptional",
+          "kind": "number"
+        },
+        {
+          "key": "below",
+          "label": "belowOptional",
+          "kind": "number"
+        },
+        {
+          "key": "equals",
+          "label": "webWatchEquals"
+        },
+        {
+          "key": "contains",
+          "label": "containsTextOptional"
+        },
+        {
+          "key": "checkIntervalMinutes",
+          "label": "webWatchInterval",
+          "kind": "number",
+          "triggerOnly": true
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "kind": "time",
+      "label": "condTime",
+      "description": "condTimeHelp",
+      "icon": "schedule"
+    },
+    {
+      "kind": "state",
+      "label": "condState",
+      "description": "condStateHelp",
+      "icon": "sensors"
+    },
+    {
+      "kind": "event",
+      "label": "condEvent",
+      "description": "condEventHelp",
+      "icon": "rule"
+    },
+    {
+      "kind": "ai",
+      "label": "condWords",
+      "description": "condWordsHelp",
+      "icon": "auto_awesome"
+    }
+  ]
+}

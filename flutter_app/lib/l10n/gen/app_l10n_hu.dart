@@ -474,10 +474,6 @@ class AppL10nHu extends AppL10n {
       'Itt jelennek meg az adminisztrátori támogatások, a meghívólinkek és a kezelési változások.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Speciális kézi ütemezés speciális esetekhez.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Haladó: perc óra nap hó hétköznap.';
 
@@ -649,9 +645,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Az Android nem tudott elindulni';
-
-  @override
-  String get androidNotificationReceived => 'Android-értesítés érkezett';
 
   @override
   String get androidOnly => 'Csak Android';
@@ -996,11 +989,6 @@ class AppL10nHu extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 és $arg3';
   }
 
   @override
@@ -1594,9 +1582,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Megbízott (nem kötelező)';
-
-  @override
   String get assistant => 'Asszisztens';
 
   @override
@@ -1649,9 +1634,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get authenticatorCode => 'Hitelesítő kód';
-
-  @override
-  String get authorOptional => 'Szerző (nem kötelező)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1961,10 +1943,6 @@ class AppL10nHu extends AppL10n {
       'Válassza ki, mennyit szeretne most konfigurálni. Mindkét opció később módosítható.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Válassza ki, hogyan induljon el ez a rutin. A kézi indítás csak a Futtatás most gombbal működik. Az ütemezés időalapú. Az integrációs triggerek a csatlakoztatott hivatalos alkalmazásokból indulnak.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Válasszon egyet a kezdéshez. Később továbbiakat is hozzáadhat.';
 
@@ -2113,10 +2091,6 @@ class AppL10nHu extends AppL10n {
       'Vesszővel elválasztva, például #general, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Vesszővel elválasztva. A probléma mindegyiknek meg kell jelennie.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'A parancs sikertelen ($arg1): $arg2';
   }
@@ -2260,10 +2234,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get connectInstance => 'Csatlakozás példány';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Először csatlakoztassa ezt az integrációt a fiók kiválasztásához.';
 
   @override
   String get connectToThisServer => 'Csatlakozás ehhez a szerverhez';
@@ -2622,10 +2592,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get credentialUse => 'Hitelesítési adatok használata';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron alapú ismétlődő futtatások és egyszeri időzített végrehajtás.';
 
   @override
   String get cronExpression => 'Cron kifejezés';
@@ -3226,10 +3192,6 @@ class AppL10nHu extends AppL10n {
   String get errorsProblemsFailures => 'hibák problémák kudarcok';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Eseménytípusok (vesszővel elválasztva)';
-
-  @override
   String get every15Minutes => '15 percenként';
 
   @override
@@ -3503,9 +3465,6 @@ class AppL10nHu extends AppL10n {
   String get focusedExecutionProfile => 'Fókuszált végrehajtási profil';
 
   @override
-  String get folderIdOptional => 'Mappaazonosító (opcionális)';
-
-  @override
   String get folderUnavailable => 'A mappa nem érhető el';
 
   @override
@@ -3615,12 +3574,6 @@ class AppL10nHu extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot és OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Megnyílt a GitHub probléma';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall memória létrehozva';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'A GitHub kiadásának ellenőrzése sikertelen volt a HTTP $arg1 használatával.';
   }
@@ -3628,13 +3581,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'A GitHub kiadásának hasznos tartalma nem volt kiadási lista.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub felhasználónév, amely megnyitotta a problémát';
-
-  @override
-  String get gmailMessageReceived => 'Gmail üzenet érkezett';
 
   @override
   String get good => 'Jó';
@@ -3854,9 +3800,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Ha a szolgáltatás tokent kér a kimenő kérésekhez.';
-
-  @override
-  String get ignoreGroups => 'Csoportok figyelmen kívül hagyása';
 
   @override
   String get ignoreThisChat => 'Hagyja figyelmen kívül ezt a csevegést';
@@ -4154,9 +4097,6 @@ class AppL10nHu extends AppL10n {
   String get labelOnlyYouSeeIt => 'Címke (csak te látod)';
 
   @override
-  String get labelsOptional => 'Címkék (opcionális)';
-
-  @override
   String get last24Hours => 'Az elmúlt 24 óra';
 
   @override
@@ -4427,9 +4367,6 @@ class AppL10nHu extends AppL10n {
   String get localSetup => 'HELYI BEÁLLÍTÁS';
 
   @override
-  String get locationCityOrPlace => 'Helyszín (város vagy hely)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Az időjárási események indításához hely szükséges';
 
@@ -4529,16 +4466,10 @@ class AppL10nHu extends AppL10n {
   String get manualDestination => 'Kézi célállomás';
 
   @override
-  String get manualTrigger => 'Kézi trigger';
-
-  @override
   String get masterPassword => 'Mester jelszó';
 
   @override
   String get matchThisDevice => 'Párosítsa ezt az eszközt';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Megfelel a címnek és a törzsnek';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5434,9 +5365,6 @@ class AppL10nHu extends AppL10n {
       'Alapértelmezés szerint be van kapcsolva az új csoportokhoz';
 
   @override
-  String get onDemand => 'Igény szerint';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Bekapcsolva a $arg2 csoportok $arg1-éhez';
   }
@@ -5462,9 +5390,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Egy futási idő vezérli a személyt, a csoportok átvételét, a helyiség memóriáját, a normákat, az elmeelméletet és a kézbesítést.';
-
-  @override
-  String get oneTimeRun => 'Egyszeri futás';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5637,9 +5562,6 @@ class AppL10nHu extends AppL10n {
   String get outgoingWebhookUrl => 'Kimenő webhook URL';
 
   @override
-  String get outlookEmailReceived => 'Outlook e-mail érkezett';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Az importálásból származó viselkedési megjegyzések felülírása.';
 
@@ -5805,9 +5727,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Kérjük, válasszon menetrendet.';
-
-  @override
   String get pleaseEnterAFilename => 'Kérjük, adjon meg egy fájlnevet.';
 
   @override
@@ -5826,10 +5745,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Kérjük, adja meg, hogy a rutinnak mikor kell futnia.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Kérjük, válasszon fiókot, vagy adjon meg egy érvényes kapcsolatazonosítót.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5991,9 +5906,6 @@ class AppL10nHu extends AppL10n {
       'lekérdezések futnak; bármit, ami ír, elutasítják.';
 
   @override
-  String get queryFilter => 'Lekérdezés / szűrő';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Kormányzóként sorba állítva az aktuális futáshoz: $arg1';
   }
@@ -6006,9 +5918,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'eső_indítás, szél_riadó';
 
   @override
   String get ranAScriptInThePage => 'Futtat egy szkriptet az oldalon';
@@ -6263,12 +6172,6 @@ class AppL10nHu extends AppL10n {
       'HTTPS vagy TLS proxy mögött szükséges. Szerver után érvényes ';
 
   @override
-  String get requiredExampleBerlinDe => 'Kötelező. Példa: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Kötelező. Formátum: tulajdonos/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Tartalék asszisztens gyorsbillentyű';
 
   @override
@@ -6376,10 +6279,6 @@ class AppL10nHu extends AppL10n {
   String get runNow => 'Futtatás most';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Futtassa a bejövő személyes WhatsApp üzeneteket.';
-
-  @override
   String get runQuery => 'Lekérdezés futtatása';
 
   @override
@@ -6404,38 +6303,6 @@ class AppL10nHu extends AppL10n {
       'Futtassa ezt a szervert: fiókok, frissítések, szolgáltatók, konfiguráció ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Futtatás, amikor egy megfelelő Gmail-üzenet érkezik.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Futtassa, amikor egy megfelelő Outlook e-mail érkezik.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Futtatás, ha a szűrőknek megfelelő új probléma nyílik meg egy lerakatban.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Futtassa, amikor a szűrőknek megfelelő új NeoRecall memória jön létre.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Futtassa, amikor értesítés érkezik az eszközére.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Futtatás, ha egy Slack-üzenet megfelel a kiválasztott hatókörnek.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Futtatás, ha a Teams csevegési üzenete megfelel a kiválasztott hatókörnek.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Futtatás, ha egy helyre konfigurált időjárási eseményeket jeleznek előre.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'fut. Bármelyik modell ki van kapcsolva, a szolgáltatók által hozzáadott modellek ';
 
@@ -6457,36 +6324,12 @@ class AppL10nHu extends AppL10n {
   String get runs => 'Futtatások';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Minden nap a kiválasztott időpontban fut.';
-
-  @override
-  String get runsFourTimesPerHour => 'Óránként négyszer fut.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '- futások, üzenetek, memóriák, integrációk, fájlok és ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'futások, üzenetek, memóriák, integrációk, fájlok és munkamenetek. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Hétfőtől péntekig fut.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'A kiválasztott hétköznapokon fut.';
-
-  @override
-  String get runsOncePerHour => 'Óránként egyszer fut.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Havonta egyszer fut a kiválasztott napon.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'Csak akkor fut, ha megnyomja a Futtatás most gombot.';
 
   @override
   String get runsPerDay => 'Naponta fut';
@@ -6506,9 +6349,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'A futtatások, az eszközök, a memória, az ütemezés, a készségek és az MCP mind elérhetők itt.';
-
-  @override
-  String get runsTwicePerHour => 'Óránként kétszer fut.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6810,9 +6650,6 @@ class AppL10nHu extends AppL10n {
   String get senderAddress => 'Feladó címe';
 
   @override
-  String get senderFilterOptional => 'Feladószűrő (opcionális)';
-
-  @override
   String get sentSharedAttachments => 'Megosztott mellékleteket küldött.';
 
   @override
@@ -7098,9 +6935,6 @@ class AppL10nHu extends AppL10n {
       'Hagyja ki ezt a rutint, mielőtt meghívná a modellt.';
 
   @override
-  String get slackMessageReceived => 'Laza üzenet érkezett';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Aludjon $arg1 munkameneteket';
   }
@@ -7374,10 +7208,6 @@ class AppL10nHu extends AppL10n {
   String get supportUrl => 'Támogatási URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Támogatott: rain_start, snow_start, wind_alert, hőmérséklet_felül, hőmérséklet_alul';
-
-  @override
   String get switchAgent => 'Ügynök váltása';
 
   @override
@@ -7422,9 +7252,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Csapatterek, szobák, csatornák és élő közösségek.';
-
-  @override
-  String get teamsMessageReceived => 'Csapatok üzenete érkezett';
 
   @override
   String get templates => 'Sablonok';
@@ -7929,10 +7756,6 @@ class AppL10nHu extends AppL10n {
       'Ennek a rutinnak még nincs befejezett futása, így továbbra is a következőnél kezdődik ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Ez a rutin csak akkor fut le, ha megnyomja a Futtatás most gombot.';
-
-  @override
   String get thisWeek => 'Ezen a héten';
 
   @override
@@ -8289,9 +8112,6 @@ class AppL10nHu extends AppL10n {
   String get unlink => 'Leválasztás';
 
   @override
-  String get unreadOnly => 'Csak olvasatlan';
-
-  @override
   String get unsavedChanges => 'Nem mentett módosítások';
 
   @override
@@ -8368,10 +8188,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       '8+ karaktert használjon. A hosszabb jelmondatok jól működnek.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Használjon dátumot és időt, például 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8625,9 +8441,6 @@ class AppL10nHu extends AppL10n {
       'Időjárás, naptár és prioritások a nap kezdete előtt.';
 
   @override
-  String get weatherEvent => 'Időjárás esemény';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8698,10 +8511,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Amit Ön és a NeoAgent mond, az megjelenik itt és a chatben.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'WhatsApp személyes üzenet érkezett';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9204,9 +9013,6 @@ class AppL10nHu extends AppL10n {
   String get addCoreMemoryEntry => 'Adja hozzá az alapvető memóriabejegyzést';
 
   @override
-  String get channelId => 'Csatornaazonosító';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'A mesterséges intelligencia által létrehozott és nem meghatározott rutinok az aktuális alapértelmezett értékeket használják.';
 
@@ -9247,9 +9053,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get inProgress => 'Folyamatban';
-
-  @override
-  String get taskTrigger => 'Rutinindító';
 
   @override
   String get bearerToken => 'Bemutató jelző';
@@ -9706,16 +9509,6 @@ class AppL10nHu extends AppL10n {
   String inArg1(Object? arg1) {
     return ' $arg1-ben';
   }
-
-  @override
-  String get worldNews => 'Világhírek';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Futtasson, amikor új világcímek jelennek meg. A felszólítás eldönti, hogy értesítse-e Önt.';
-
-  @override
-  String get newsKeywordsOptional => 'Kulcsszavak (nem kötelező)';
 
   @override
   String get worldNewsSetup => 'Világhírek beállítása';
@@ -10422,341 +10215,7 @@ class AppL10nHu extends AppL10n {
   String get triggerSectionCalendar => 'Naptár';
 
   @override
-  String get triggerSectionFiles => 'Fájlok és dokumentumok';
-
-  @override
-  String get triggerSectionHome => 'Otthon és média';
-
-  @override
-  String get triggerSectionDevices => 'Eszközök és helyek';
-
-  @override
-  String get triggerSectionTasks => 'Rutinok';
-
-  @override
-  String get messagingMemberJoined => 'Tag csatlakozott';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Futtassa, ha valaki csatlakozik egy Discord-kiszolgálóhoz, Telegram- vagy WhatsApp-csoporthoz, Slack-csatornához vagy Mátrix-szobához.';
-
-  @override
-  String get messagingMemberLeft => 'Tag távozott';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Futtassa, ha valaki elhagyja a Discord-kiszolgálót, a Telegram- vagy WhatsApp-csoportot, a Slack-csatornát vagy a Mátrix-szobát.';
-
-  @override
-  String get messagingReactionAdded => 'Reakció hozzáadva';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Futtassa, ha egy engedélyezett személy válaszol egy üzenetre egy privát csevegésben.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Az üzenetküldés megszakadt';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Futtassa, amikor az üzenetküldő kapcsolat leáll, és szüksége van Önre, például kijelentkezés után.';
-
-  @override
-  String get googleCalendarEventStarting => 'Google Naptár esemény indul';
-
-  @override
-  String get googleCalendarEventCreated => 'Google Naptár-esemény létrehozva';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Futtatás, ha új esemény vagy meghívó jelenik meg.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Az Outlook naptári esemény elindul';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'A Nextcloud naptári esemény elindul';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Fuss meghatározott számú percet minden esemény előtt.';
-
-  @override
-  String get googleDriveFileAdded => 'Google Drive-fájl hozzáadva';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Futtassa, ha egy fájlt hozzáad a Drive-hoz vagy egy mappához.';
-
-  @override
-  String get googleSheetsRowAdded => 'Google Táblázatok sor hozzáadva';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Futtatás, amikor új sorok jelennek meg a munkalapon.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive-fájl hozzáadva';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Futtatás, amikor egy fájl hozzáadásra kerül egy OneDrive mappához.';
-
-  @override
-  String get nextcloudFileAdded => 'Nextcloud fájl hozzáadva';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Futtatás, ha egy fájl hozzáadásra kerül egy Nextcloud mappához.';
-
-  @override
-  String get nextcloudShareReceived => 'Önnel megosztott Nextcloud fájl';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Futtassa, ha valaki megoszt Önnel egy fájlt vagy mappát.';
-
-  @override
-  String get notionItemAdded => 'Fogalomadatbázis-elem hozzáadva';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Futtatás, amikor egy elemet hozzáadunk egy Notion adatbázishoz.';
-
-  @override
-  String get notionItemUpdated => 'Fogalomadatbázis-elem frissítve';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Futtatás, amikor egy elem megváltozik a Notion adatbázisban.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello kártya hozzáadva a listához';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Futtatás, amikor egy kártya létrejön egy listában vagy áthelyezi egy listába.';
-
-  @override
-  String get figmaCommentAdded => 'Figma megjegyzés hozzáadva';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Futtassa, ha valaki megjegyzést fűz egy Figma-fájlhoz.';
-
-  @override
-  String get githubPrOpened => 'GitHub lekérési kérelem megnyitva';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Futtatás, amikor új lekérési kérelem nyílik meg egy lerakatban.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'A GitHub munkafolyamat futtatása nem sikerült';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Futtassa, ha a GitHub Actions futtatása meghiúsul.';
-
-  @override
-  String get githubCommitPushed => 'A GitHub commit letoltva';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Futtatás, amikor az új commit elér egy ágat.';
-
-  @override
-  String get mcpServerFailed => 'Az MCP szerver meghibásodott';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Futtassa, ha egy működő MCP-kiszolgáló meghibásodik, vagy be kell jelentkeznie.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'Az Otthoni asszisztens állapota megváltozott';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Futtatás, amikor egy entitás megváltozik, elér egy állapotot vagy átlép egy értéket.';
-
-  @override
-  String get spotifyTrackChanged => 'A Spotify szám megváltozott';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Futtassa, ha egy másik szám lejátszása kezdődik.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'A NeoRecall napi összefoglalója készen áll';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Futtassa, amikor egy nap összefoglalója végleges.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall beszélgetés rögzítve';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Futtassa, ha egy rögzített beszélgetés véget ér.';
-
-  @override
-  String get geofenceTrigger => 'Hely geokerítés';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Futtasson, amikor telefonja megérkezik egy helyre, vagy elhagyja azt. Helymeghatározást igényel a telefonon.';
-
-  @override
-  String get healthMetricRecorded => 'Az egészségügyi mutató rögzítve';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Futtatás, amikor szinkronizált állapotleolvasás érkezik, opcionálisan egy érték felett vagy alatt.';
-
-  @override
-  String get wearableConnectionChanged =>
-      'Viselhető csatlakoztatva vagy leválasztva';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Futtassa, amikor a hordható eszköz csatlakozik vagy megszakad.';
-
-  @override
-  String get taskRunFinished => 'Egy másik rutin befejeződött';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Futtatás egy másik rutin befejezése, sikere vagy sikertelensége után.';
-
-  @override
-  String get appPackageOptional => 'Alkalmazáscsomag (opcionális)';
-
-  @override
-  String get appPackageHelper => 'Például com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Bármilyen platform';
-
-  @override
-  String get spaceIdOptional =>
-      'Szerver-, csoport-, csatorna- vagy szobaazonosító (opcionális)';
-
-  @override
-  String get spaceIdHelper => 'Üres órák, amelyekben a bot van.';
-
-  @override
-  String get emojiOptional => 'Emoji (nem kötelező)';
-
-  @override
-  String get chatIdOptional => 'Csevegőazonosító (opcionális)';
-
-  @override
-  String get platformOptional => 'Platform (opcionális)';
-
-  @override
-  String get platformOptionalHelper => 'Például whatsapp. Üres órák minden.';
-
-  @override
-  String get minutesBefore => 'Percekkel azelőtt';
-
-  @override
-  String get calendarIdOptional => 'Naptárazonosító (opcionális)';
-
-  @override
-  String get calendarIdHelper => 'Az Üres az elsődleges naptárat használja.';
-
-  @override
-  String get invitesOnly => 'Csak meghívók másoktól';
-
-  @override
-  String get nextcloudCalendarPath => 'Naptár';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'A neve a Nextcloud naptárlistájában, például személyes';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Az üres órák az egész Drive-ot.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Az Empty figyeli a gyökérmappát.';
-
-  @override
-  String get driveFolderIdOptional => 'Mappaazonosító (opcionális)';
-
-  @override
-  String get spreadsheetId => 'Táblázatazonosító';
-
-  @override
-  String get sheetRange => 'Tartomány';
-
-  @override
-  String get sheetRangeHelper => 'A táblázat oszlopai, például Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mappa elérési útja (opcionális)';
-
-  @override
-  String get folderPathHelper => 'Például Dokumentumok';
-
-  @override
-  String get notionDatabaseId => 'Adatbázis azonosító';
-
-  @override
-  String get trelloListId => 'Listaazonosító';
-
-  @override
-  String get figmaFileKey => 'Fájlkulcs';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'A fájl hivatkozásáról: figma.com/file/<kulcs>/…';
-
-  @override
-  String get githubRepository => 'Adattár';
-
-  @override
-  String get workflowOptional => 'Munkafolyamat (opcionális)';
-
-  @override
-  String get workflowHelper => 'Fájlnév, például ci.yml';
-
-  @override
-  String get branchOptional => 'Ága (nem kötelező)';
-
-  @override
-  String get branchHelper => 'Az üres az alapértelmezett ágat használja.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP szerver azonosító (opcionális)';
-
-  @override
   String get entityId => 'Entitásazonosító';
-
-  @override
-  String get entityIdHelper => 'Például binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Célállapot (nem kötelező)';
-
-  @override
-  String get targetStateHelper => 'Például on';
-
-  @override
-  String get aboveOptional => 'Fent (nem kötelező)';
-
-  @override
-  String get belowOptional => 'lent (nem kötelező)';
-
-  @override
-  String get placeName => 'Helynév';
 
   @override
   String get latitude => 'Szélesség';
@@ -10765,63 +10224,18 @@ class AppL10nHu extends AppL10n {
   String get longitude => 'Hosszúság';
 
   @override
-  String get radiusMeters => 'Sugár méterben';
-
-  @override
-  String get geofenceTransition => 'Mikor';
-
-  @override
   String get arriving => 'Megérkezés';
 
   @override
   String get leaving => 'Távozás';
 
   @override
-  String get healthMetric => 'Egészségügyi mérőszám';
-
-  @override
-  String get healthMetricHelper => 'Például pulzusszám, lépések, súly';
-
-  @override
-  String get wearableTransition => 'Amikor a hordható';
-
-  @override
-  String get wearableConnects => 'Csatlakozik';
-
-  @override
-  String get wearableDisconnects => 'Lekapcsol';
-
-  @override
-  String get sourceTask => 'Rutin után';
-
-  @override
   String get taskOutcome => 'Eredmény';
-
-  @override
-  String get anyOutcome => 'Bármilyen eredmény';
-
-  @override
-  String get succeeded => 'Sikerült';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return 'A $arg1 hiányzik vagy érvénytelen.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Üzenetküldés';
-
-  @override
-  String get triggerSectionDeveloper => 'Fejlesztő';
-
-  @override
-  String get triggerSectionMemory => 'Memória';
-
-  @override
-  String get triggerSectionNews => 'Hírek';
-
-  @override
-  String get triggerSectionSystem => 'Rendszer';
 
   @override
   String get searchTriggersHint =>
@@ -10831,16 +10245,8 @@ class AppL10nHu extends AppL10n {
   String get noTriggersMatch => 'Egyetlen trigger sem felel meg a keresésnek.';
 
   @override
-  String get triggerAccountMissing => 'Még nincs fiók';
-
-  @override
   String get pickTriggerKeyboardHint =>
       'Az Enter kiválasztja az első eredményt';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 triggerek';
-  }
 
   @override
   String get addFromSkillsSh => 'Add hozzá a skill.sh-ből';
@@ -11552,13 +10958,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get phoneSyncContactsHint => 'Nevek, e-mail-címek és telefonszámok';
-
-  @override
-  String get phoneAlarmTrigger => 'Telefonriasztás';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Futtatás a következő megosztott Android-riasztáskor, nagyjából egy percen belül. A módosítások a telefon szinkronizálásakor érkeznek meg a szerverre.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14681,20 +14080,7 @@ class AppL10nHu extends AppL10n {
   String get callThinking => 'Gondolkodik…';
 
   @override
-  String get webWatchTrigger => 'Weboldal, hírcsatorna vagy API megváltozott';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Futtatás, amikor egy nyilvános oldal, RSS-csatorna vagy JSON-érték megváltozik vagy teljesít egy feltételt.';
-
-  @override
   String get webWatchUrl => 'Cím';
-
-  @override
-  String get webWatchUrlHelper => 'Nyilvános http(s) oldal, csatorna vagy API';
-
-  @override
-  String get webWatchMode => 'Figyelés';
 
   @override
   String get webWatchModePage => 'Oldal szövege';
@@ -14704,27 +14090,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Új csatornaelemek';
-
-  @override
-  String get webWatchPath => 'JSON-útvonal (nem kötelező)';
-
-  @override
-  String get webWatchPathHelper =>
-      'JSON esetén: hol van az érték, pl. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Oldal: futtatás, amikor ez megjelenik. Csatorna: csak az ezt említő elemek.';
-
-  @override
-  String get webWatchEquals => 'Egyenlő (nem kötelező)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'JSON esetén: futtatás, amikor az érték pontosan ez lesz';
-
-  @override
-  String get webWatchInterval => 'Ellenőrzés gyakorisága (perc)';
 
   @override
   String get resultChecks => 'Eredmény-ellenőrzések';
@@ -14937,13 +14302,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Figyelt érték (nem kötelező)';
-
-  @override
-  String get triggerValueHelper =>
-      'Az alábbi feltételek a válasz ezen értékét vizsgálják. A feladat akkor indul, amikor az érték teljesíteni kezdi őket.';
-
-  @override
   String get triggerValueChoose => 'Választás a jelenlegi értékek közül';
 
   @override
@@ -14952,6 +14310,10 @@ class AppL10nHu extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Ezen a kiszolgálón mindenki csatlakoztathatja a saját fiókját. Senki sem látja az Ön fiókját vagy a titkos adatokat.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Ezt a kapcsolót csak a rendszergazdák látják.';
 
   @override
   String get customIntegrationShared =>
@@ -15021,4 +14383,197 @@ class AppL10nHu extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'A futtatásoknál megmutatja, mit gondolt a modell az egyes lépések előtt. Csak te láthatod, és egy idő után automatikusan törlődik. Az új futtatásokra vonatkozik.';
+
+  @override
+  String get routineWhen => 'Ha ezek közül valamelyik megtörténik';
+
+  @override
+  String get routineOnlyWhile => 'De csak addig, amíg';
+
+  @override
+  String get routineThen => 'Akkor az ágense elintézi';
+
+  @override
+  String get routineOr => 'vagy';
+
+  @override
+  String get routineAnd => 'és';
+
+  @override
+  String get routineMatchAll => 'minden teljesül';
+
+  @override
+  String get routineMatchAny => 'valamelyik teljesül';
+
+  @override
+  String get routineAddTrigger => 'Indító hozzáadása';
+
+  @override
+  String get routineNoTriggers =>
+      'Indító nélkül a rutin csak akkor fut, ha Ön elindítja.';
+
+  @override
+  String get routineNoConditions => 'Feltétel nélkül minden alkalommal lefut.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Válassza ki, mi indítja a rutint. Többet is hozzáadhat; bármelyik elég.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Több is megjelenik, ha további alkalmazásokat csatlakoztat.';
+
+  @override
+  String get routineSentenceOnDemand => 'Csak akkor fut, ha Ön elindítja.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Ekkor fut: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Ekkor fut: $arg1 – de csak addig, amíg: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'nem: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'ettől: $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'eddig: $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'tartalmazza: „$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'értéke „$arg1”';
+  }
+
+  @override
+  String get routineContains => 'tartalmazza';
+
+  @override
+  String get routineEquals => 'pontosan';
+
+  @override
+  String get routineAbove => 'nagyobb, mint';
+
+  @override
+  String get routineBelow => 'kisebb, mint';
+
+  @override
+  String get routineBetween => 'a kettő között van';
+
+  @override
+  String get routineFrom => 'Ettől';
+
+  @override
+  String get routineUntil => 'Eddig';
+
+  @override
+  String get routineEveryDay => 'Nincs nap kiválasztva: minden nap érvényes.';
+
+  @override
+  String get routineValue => 'Érték';
+
+  @override
+  String get routineEventValue => 'Mit vizsgáljon';
+
+  @override
+  String get routineEventOther => 'Valami más…';
+
+  @override
+  String get routineEventPath => 'Az érték neve';
+
+  @override
+  String get routineEventPathHelp =>
+      'Ahogy az eseményben szerepel, például order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Azt vizsgálja, amit az indító magával hoz, például egy e-mailt. Az ütemezés nem hoz semmit, ott ez kimarad.';
+
+  @override
+  String get routineWords => 'Minek kell igaznak lennie?';
+
+  @override
+  String get routineWordsExample => 'Például: tényleg sürgős';
+
+  @override
+  String get routineInverted => 'Megfordítás';
+
+  @override
+  String get routineInvertedHelp => 'Csak addig fut, amíg ez nem teljesül.';
+
+  @override
+  String get routineGroup => 'Csoport';
+
+  @override
+  String get routineGroupHelp =>
+      'Egymással összekapcsolt feltételek, például „A és (B vagy C)”.';
+
+  @override
+  String get routineAccountMissing => 'Válassza ki a csatlakoztatott fiókot.';
+
+  @override
+  String get routineBlockGone =>
+      'Ez itt már nem érhető el. Úgy marad, ahogy mentették; távolítsa el, ha nincs rá szüksége.';
+
+  @override
+  String get routineTimeMissing => 'Válasszon időszakot vagy hétköznapot.';
+
+  @override
+  String get routineValueMissing =>
+      'Válassza ki, mit vizsgáljon, és adjon meg egy értéket.';
+
+  @override
+  String get routineWordsMissing => 'Írja le, minek kell igaznak lennie.';
+
+  @override
+  String get routineCheckNow => 'Ellenőrzés most';
+
+  @override
+  String get routineCheckMet => 'Most teljesül';
+
+  @override
+  String get routineCheckUnmet => 'Most nem teljesül';
+
+  @override
+  String get routineCheckUnknown => 'Nem sikerült beolvasni';
+
+  @override
+  String get routineCheckLater => 'Indításkor dől el';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Következő futás: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Visszatartva $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Feltétel hozzáadása';
+
+  @override
+  String get routineComparison => 'Összehasonlítás';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1”';
+  }
 }

@@ -219,9 +219,14 @@ type Tasks interface {
 	List(ctx context.Context, userID int64, agentID string) ([]any, error)
 	Delete(ctx context.Context, userID int64, taskID any) error
 	Update(ctx context.Context, userID int64, taskID any, updates dyn.Map) (any, error)
-	// ConfigHint is the expected config shape of a trigger type, "" when none
-	// or when err, a refused save, is not about the trigger.
-	ConfigHint(triggerType string, err error) string
+	// Blocks lists the triggers and conditions on offer; query narrows them.
+	Blocks(ctx context.Context, userID int64, agentID, query string) (any, error)
+	// Preview tries a routine out without storing it: the stored one named by
+	// taskID (nil for a new one) with the changes of task.
+	Preview(ctx context.Context, userID int64, agentID string, taskID any, task dyn.Map) (any, error)
+	// ConfigHint is how the settings a refused save was about are written, ""
+	// when err is about something else.
+	ConfigHint(err error) string
 }
 
 // Skills is the skill runner.

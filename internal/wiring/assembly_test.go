@@ -173,7 +173,7 @@ var restState = []string{
 	"integrations.AccountHooks.Summarize", "integrations.AccountHooks.Test", "integrations.OAuthHooks.Disconnect",
 	"integrations.OAuthHooks.FilterTools", "integrations.OAuthHooks.Sweep", "integrations/companion.Product.FilterTools",
 	"tasks.Adapter.Event", "tasks.Adapter.Poll", "tasks.Adapter.ReplyTarget", "tasks.Poll.FetchRows", "tasks.Poll.FetchWeb", "tasks.Poll.InitialCheckpoint",
-	"tasks.Poll.IntervalMinutes", "tasks.Poll.Sample",
+	"tasks.Poll.IntervalMinutes", "tasks.Poll.Sample", "tasks.Poll.State", "tasks.Poll.Enrich",
 	// TERMINAL_ENV=host, which the test uses, has no cloud computers; cmd
 	// sets OpenSignup.
 	"runtime.LocalBackend.Host", "runtime.Manager.backend", "runtime.ManagerOptions.Backend", "accounts.Repo.OpenSignup",

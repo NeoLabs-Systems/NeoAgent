@@ -1,7 +1,6 @@
 package tasks
 
 import (
-	"context"
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
@@ -38,11 +37,7 @@ func TestForwardedEventsFireTheirTriggers(t *testing.T) {
 		t.Run(c.trigger, func(t *testing.T) {
 			eng := &stubEngine{resp: RunResult{RunID: "run", Result: jsv.NewObject().Set("content", "ok")}}
 			rt, db, _ := newTestRuntime(t, eng)
-			if _, err := db.W.ExecContext(context.Background(), `INSERT INTO scheduled_tasks
-				(id, user_id, agent_id, name, trigger_type, trigger_config, task_type, task_config, enabled)
-				VALUES (1, 1, 'main', 'On event', ?, ?, 'agent_prompt', '{"prompt":"go"}', 1)`, c.trigger, c.config); err != nil {
-				t.Fatal(err)
-			}
+			storedTask(t, db, "On event", `{"prompt":"go"}`, c.trigger, c.config)
 			c.event["userId"] = int64(1)
 			rt.HandleEvent(c.source, c.name, c.event)
 			rt.Wait()

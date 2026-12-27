@@ -15,7 +15,7 @@ func (r *Runtime) wake(ctx context.Context, task taskRow, agentID string, meta e
 	err := r.cfg.Waker.WakeForTask(ctx, WakeRequest{
 		UserID: task.UserID, Wakes: task.Wakes.String, TaskID: task.ID, Name: name,
 		Prompt:      jsv.Trim(jsv.Text(asObject(task.TaskConfig).Val("prompt"))),
-		TriggerType: meta.triggerType, Trigger: r.summarizeTrigger(meta.triggerType, asObject(task.TriggerConfig)),
+		TriggerType: meta.triggerType, Trigger: r.firedSummary(&task, meta),
 		Event: triggerEventText(meta.triggerPayload), FiredAt: meta.scheduledAt,
 	})
 	if err != nil {

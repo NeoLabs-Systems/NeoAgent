@@ -201,7 +201,6 @@
     }
   },
   "adminGrantsInviteLinksAndManagement": "Admin grants, invite links and management changes show up here.",
-  "advancedManualScheduleForSpecialCases": "Advanced manual schedule for special cases.",
   "advancedMinuteHourDayMonthWeekday": "Advanced: minute hour day month weekday.",
   "againRightAway": "again right away.",
   "agent": "Agent",
@@ -280,7 +279,6 @@
   "androidApp": "Android app",
   "androidControl": "Android Control",
   "androidCouldNotStart": "Android could not start",
-  "androidNotificationReceived": "Android Notification Received",
   "androidOnly": "Android only",
   "androidPackageInstallerCouldNotBe": "Android package installer could not be opened.",
   "androidScreenTapToTouchDrag": "Android screen — tap to touch, drag to swipe",
@@ -778,20 +776,6 @@
         "type": "Object?"
       },
       "arg5": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Arg2AtArg3": "{arg1} {arg2} at {arg3}",
-  "@arg1Arg2AtArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
         "type": "Object?"
       }
     }
@@ -1849,7 +1833,6 @@
       }
     }
   },
-  "assigneeOptional": "Assignee (optional)",
   "assistant": "Assistant",
   "assistantKey131": "Assistant key 131",
   "atLeast1": "At least 1.",
@@ -1873,7 +1856,6 @@
   "authenticationWasCanceledBeforeCompletion": "Authentication was canceled before completion.",
   "authenticatorApp": "Authenticator app",
   "authenticatorCode": "Authenticator code",
-  "authorOptional": "Author (optional)",
   "autoFirstProviderWithAnApi": "Auto (first provider with an API key)",
   "autoRoutesToTheBestAvailable": "Auto-routes to the best available model",
   "automaticFast": "Automatic (fast)",
@@ -2001,7 +1983,6 @@
   "chooseDefaultsForChatAgentsFallback": "Choose defaults for chat, agents, fallback behavior, and smart routing.",
   "chooseGroups": "Choose groups",
   "chooseHowMuchYouWantTo": "Choose how much you want to configure now. Both options can be changed later.",
-  "chooseHowThisTaskShouldStart": "Choose how this routine should start. Manual runs only on Run Now. Schedule is time-based. Integration triggers fire from connected official apps.",
   "chooseOneToGetStartedNow": "Choose one to get started now. You can add more later.",
   "chooseTheLiveModelAndVoice": "Choose the live model and voice in Settings.",
   "chooseTheirGroup": "Choose their group",
@@ -2094,7 +2075,6 @@
   "codeHosting": "Code Hosting",
   "commaSeparatedChannelNamesWithoutThe": "Comma-separated channel names, without the #.",
   "commaSeparatedForExampleGeneralHelp": "Comma-separated, for example #general, #help",
-  "commaSeparatedTheIssueMustHave": "Comma separated. The issue must have all of them.",
   "commandFailedArg1Arg2": "Command failed ({arg1}): {arg2}",
   "@commandFailedArg1Arg2": {
     "placeholders": {
@@ -2176,7 +2156,6 @@
     }
   },
   "connectInstance": "Connect Instance",
-  "connectThisIntegrationFirstToPick": "Connect this integration first to pick an account.",
   "connectToThisServer": "Connect to this server",
   "connectWhatsapp": "Connect WhatsApp",
   "connectYourNextcloudInstanceIncludingSelf": "Connect your Nextcloud instance, including self-hosted servers. NeoAgent opens Nextcloud''s own login page so you can sign in with password, SSO, or 2FA.",
@@ -2316,7 +2295,6 @@
   "creatingYourSkill": "Creating your skill…",
   "credentialBindings": "Credential bindings",
   "credentialUse": "Credential Use",
-  "cronBasedRecurringRunsAndOne": "Cron-based recurring runs and one-time timed execution.",
   "cronExpression": "Cron expression",
   "ctrlEnterRunsTheQuery": "Ctrl/⌘ + Enter runs the query.",
   "ctrlShiftSpace": "Ctrl + Shift + Space",
@@ -2625,7 +2603,6 @@
   },
   "errorsFromTheRecentLogGrouped": "Errors from the recent log, grouped by message.",
   "errorsProblemsFailures": "errors problems failures",
-  "eventTypesCommaSeparated": "Event Types (comma separated)",
   "every15Minutes": "Every 15 minutes",
   "every30Minutes": "Every 30 minutes",
   "everyAccountOnThisServerLoses": "Every account on this server loses this shared key. Accounts ",
@@ -2833,7 +2810,6 @@
   "flowGraph": "Flow graph",
   "flutterApp": "Flutter app",
   "focusedExecutionProfile": "Focused execution profile",
-  "folderIdOptional": "Folder ID (optional)",
   "folderUnavailable": "Folder unavailable",
   "forExampleHttpsMatrixOrg": "For example https://matrix.org",
   "forHostedOrAdvancedNetworkSetups": "For hosted or advanced network setups",
@@ -2887,8 +2863,6 @@
   "getInspired": "Get inspired",
   "githubCopilot": "GitHub Copilot",
   "githubCopilotAndOpenaiCodex": "GitHub Copilot and OpenAI Codex",
-  "githubIssueOpened": "GitHub Issue Opened",
-  "neorecallMemoryCreated": "NeoRecall Memory Created",
   "githubReleaseCheckFailedWithHttp": "GitHub release check failed with HTTP {arg1}.",
   "@githubReleaseCheckFailedWithHttp": {
     "placeholders": {
@@ -2898,8 +2872,6 @@
     }
   },
   "githubReleasePayloadWasNotA": "GitHub release payload was not a release list.",
-  "githubUsernameThatOpenedTheIssue": "GitHub username that opened the issue",
-  "gmailMessageReceived": "Gmail Message Received",
   "good": "Good",
   "goodAfternoon": "Good afternoon",
   "goodEvening": "Good evening",
@@ -3006,7 +2978,6 @@
   },
   "ifThatAccountHasAConfirmed": "If that account has a confirmed email, NeoAgent will send a password reset link.",
   "ifTheServiceRequiresAToken": "If the service requires a token on outgoing requests.",
-  "ignoreGroups": "Ignore Groups",
   "ignoreThisChat": "Ignore this chat",
   "ignoredChannels": "Ignored Channels",
   "ignoredMalformedDesktopCompanionMessageArg1": "Ignored malformed desktop companion message: {arg1}",
@@ -3146,7 +3117,6 @@
   "knowledgeGraph": "Knowledge Graph",
   "knowledgeView": "Knowledge view",
   "labelOnlyYouSeeIt": "Label (only you see it)",
-  "labelsOptional": "Labels (optional)",
   "last24Hours": "Last 24 hours",
   "last7Days": "Last 7 days",
   "last7DaysArg1TokensIn": "Last 7 days: {arg1} tokens in {arg2} runs",
@@ -3366,7 +3336,6 @@
   "localNeoagentDiscoveryIsTemporarilyUnavailable": "Local NeoAgent discovery is temporarily unavailable.",
   "localPreferencesForTheNeoagentApplication": "Local preferences for the NeoAgent application. Computer control always runs through the unified cloud computer.",
   "localSetup": "LOCAL SETUP",
-  "locationCityOrPlace": "Location (city or place)",
   "locationIsRequiredForWeatherEvent": "Location is required for weather event triggers",
   "locationserviceInitializationFailedArg1": "LocationService initialization failed: {arg1}",
   "@locationserviceInitializationFailedArg1": {
@@ -3403,10 +3372,8 @@
   "managersCanHaveManagersOfTheir": "Managers can have managers of their own (up to four levels). A ",
   "managing": "Managing",
   "manualDestination": "Manual destination",
-  "manualTrigger": "Manual Trigger",
   "masterPassword": "Master password",
   "matchThisDevice": "Match this device",
-  "matchedAgainstTitleAndBody": "Matched against title and body",
   "matchesTheOldNeoagentMcpFlow": "Matches the old NeoAgent MCP flow: URL plus auth method.",
   "mcp": "MCP",
   "mcpServer": "MCP server",
@@ -3873,7 +3840,6 @@
   "on": "On",
   "onASignedInAndroidDevice": "On a signed-in phone, open Settings › Sign-in & security, tap Scan login QR and approve the login.",
   "onByDefaultForNewGroups": "On by default for new groups",
-  "onDemand": "On Demand",
   "onForArg1OfArg2Groups": "On for {arg1} of {arg2} groups",
   "@onForArg1OfArg2Groups": {
     "placeholders": {
@@ -3891,7 +3857,6 @@
   "oneIsSavedOtherChangesIn": "one is saved. Other changes in this form are saved too.",
   "oneOrMoreAccountsExpiredReconnect": "One or more accounts expired. Reconnect the affected account to restore tool access.",
   "oneRuntimeControlsPersonaGroupTurn": "One runtime controls persona, group turn-taking, room memory, norms, Theory of Mind, and delivery.",
-  "oneTimeRun": "One-time run",
   "onlyApkOrApksFilesCan": "Only .apk or .apks files can be installed.",
   "onlyInThisGroup": "Only in this group",
   "onlyNeededIfTheServiceAsks": "Only needed if the service asks for extra HTTP headers.",
@@ -3955,7 +3920,6 @@
   "originNotAllowed": "origin not allowed",
   "outgoingMessage": "Outgoing message",
   "outgoingWebhookUrl": "Outgoing webhook URL",
-  "outlookEmailReceived": "Outlook Email Received",
   "overwriteBehaviorNotesFromTheImport": "Overwrite behavior notes from the import.",
   "ownModel": "own model",
   "packageName": "Package name",
@@ -4061,19 +4025,17 @@
       }
     }
   },
-  "pleaseChooseASchedule": "Please choose a schedule.",
   "pleaseEnterAFilename": "Please enter a filename.",
   "pleaseEnterAKey": "Please enter a key.",
   "pleaseEnterAPrompt": "Please enter a prompt.",
   "pleaseEnterATaskName": "Please enter a routine name.",
   "pleaseEnterTheMemoryContent": "Please enter the memory content.",
   "pleaseEnterWhenTheTaskShould": "Please enter when the routine should run.",
-  "pleaseSelectAnAccountOrEnter": "Please select an account or enter a valid connection ID.",
   "pointNeoagentAtAnyOpenaiCompatible": "Point NeoAgent at any OpenAI-compatible Chat Completions ",
   "pointTheCameraAtTheCode": "Point the camera at the code shown on the signed-out device. Approval stays on this phone.",
   "port": "Port",
   "portNodeEnvPublicUrlTrust": "port node_env public url trust proxy secure cookies deployment",
-  "premiumAutomationWithScheduleAndIntegration": "Premium automation with schedule and integration triggers.",
+  "premiumAutomationWithScheduleAndIntegration": "Your agent gets things done by itself, on a schedule or when something happens.",
   "prepareQrCode": "Prepare QR code",
   "preparingNeoagent": "Preparing NeoAgent…",
   "preparingNeoagent2": "Preparing NeoAgent",
@@ -4144,7 +4106,6 @@
   "qrLoginRequestWasNotFound": "qr login request was not found",
   "qrPairing": "QR Pairing",
   "queriesRunAnythingThatWritesIs": "queries run; anything that writes is rejected.",
-  "queryFilter": "Query / Filter",
   "queuedAsSteeringForTheCurrent": "Queued as steering for the current run: {arg1}",
   "@queuedAsSteeringForTheCurrent": {
     "placeholders": {
@@ -4156,7 +4117,6 @@
   "quickstart": "Quickstart",
   "quit": "Quit",
   "rErrorRCreatedAt": "       r.error, r.created_at\n",
-  "rainStartWindAlert": "rain_start, wind_alert",
   "ranAScriptInThePage": "Ran a script in the page",
   "ranArg1": "Ran {arg1}",
   "@ranArg1": {
@@ -4313,8 +4273,6 @@
   },
   "requireStarttls": "Require STARTTLS",
   "requiredBehindHttpsOrATls": "Required behind HTTPS or a TLS proxy. Applies after a server ",
-  "requiredExampleBerlinDe": "Required. Example: Berlin, DE",
-  "requiredFormatOwnerRepo": "Required. Format: owner/repo",
   "reserveAssistantHotkey": "Reserve assistant hotkey",
   "reset": "Reset",
   "resetPassword": "Reset password",
@@ -4367,7 +4325,6 @@
   "runGitDiffReviewTheUncommitted": "Run git diff, review the uncommitted changes for bugs and style issues, and summarize what you find.",
   "runNotFound": "Run not found",
   "runNow": "Run Now",
-  "runOnInboundPersonalWhatsappMessages": "Run on inbound personal WhatsApp messages.",
   "runQuery": "Run query",
   "runShellCommandsOrInstallApps": "Run shell commands or install apps on your Android device.",
   "runStarted": "Run started",
@@ -4375,14 +4332,6 @@
   "runStopped": "Run stopped",
   "runTerminalCommandsAndOpenApps": "Run terminal commands and open apps or web pages.",
   "runThisServerAccountsUpdatesProviders": "Run this server: accounts, updates, providers, configuration ",
-  "runWhenAMatchingGmailMessage": "Run when a matching Gmail message arrives.",
-  "runWhenAMatchingOutlookEmail": "Run when a matching Outlook email arrives.",
-  "runWhenANewIssueMatching": "Run when a new issue matching your filters is opened in a repository.",
-  "runWhenANewNeorecallMemoryMatches": "Run when a new NeoRecall memory matching your filters is created.",
-  "runWhenANotificationArrivesOn": "Run when a notification arrives on your device.",
-  "runWhenASlackMessageMatches": "Run when a Slack message matches the selected scope.",
-  "runWhenATeamsChatMessage": "Run when a Teams chat message matches the selected scope.",
-  "runWhenConfiguredWeatherEventsAre": "Run when configured weather events are forecast for a location.",
   "runWhileAnyModelIsSwitched": "run. While any model is switched off, models that providers add ",
   "running": "Running",
   "runningArg1": "Running {arg1}",
@@ -4396,22 +4345,14 @@
   "runningTask": "Running task",
   "runningTool": "Running tool",
   "runs": "Runs",
-  "runsEveryDayAtTheSelected": "Runs every day at the selected time.",
-  "runsFourTimesPerHour": "Runs four times per hour.",
   "runsMessagesMemoriesIntegrationsFilesAnd": "— runs, messages, memories, integrations, files and ",
   "runsMessagesMemoriesIntegrationsFilesAnd2": "runs, messages, memories, integrations, files and sessions. ",
-  "runsMondayThroughFriday": "Runs Monday through Friday.",
-  "runsOnSelectedWeekdays": "Runs on selected weekdays.",
-  "runsOncePerHour": "Runs once per hour.",
-  "runsOncePerMonthOnThe": "Runs once per month on the selected day.",
-  "runsOnlyWhenYouPressRun": "Runs only when you press Run Now.",
   "runsPerDay": "Runs per day",
   "runsPerDay30Days": "Runs per day (30 days)",
   "runsThatCompleted": "Runs that completed",
   "runsThisWeek": "Runs this week",
   "runsToday": "Runs today",
   "runsToolsMemorySchedulingSkillsAnd": "Runs, tools, memory, scheduling, skills, and MCP are all available here.",
-  "runsTwicePerHour": "Runs twice per hour.",
   "runsWillFallBackToThe": "Runs will fall back to the shared server key for {arg1}, if one is configured. This can''t be undone.",
   "@runsWillFallBackToThe": {
     "placeholders": {
@@ -4545,7 +4486,6 @@
   "chatModerationCategoryHint": "Delete messages, channels and roles, change members’ roles, and time out, kick or ban people in your Discord servers.",
   "sendThisLinkOnlyToThe": "Send this link only to the person it’s meant for. It is shown once; ",
   "senderAddress": "Sender address",
-  "senderFilterOptional": "Sender Filter (optional)",
   "sentSharedAttachments": "Sent shared attachments.",
   "separateAccount": "Separate account",
   "server": "Server",
@@ -4722,7 +4662,6 @@
   "skip": "Skip",
   "skipForNow": "Skip for now",
   "skipThisTaskBeforeItCalls": "Skip this routine before it calls the model.",
-  "slackMessageReceived": "Slack Message Received",
   "sleepArg1Sessions": "Sleep {arg1} sessions",
   "@sleepArg1Sessions": {
     "placeholders": {
@@ -4862,7 +4801,6 @@
   "sumAByteSizeAsBytes": "       SUM(a.byte_size) AS bytes,\n",
   "summariseMyLastRun": "Summarise my last run",
   "supportUrl": "Support URL",
-  "supportedRainStartSnowStartWind": "Supported: rain_start, snow_start, wind_alert, temperature_above, temperature_below",
   "switchAgent": "Switch agent",
   "symbolicLinksAreNotAllowedIn": "Symbolic links are not allowed in NeoAgent Workspace paths.",
   "syncNow": "Sync now",
@@ -4877,7 +4815,6 @@
   "team": "Team",
   "teamLinksNeverMakeAnyoneA": "Team links never make anyone a server admin. Admins run the ",
   "teamSpacesRoomsChannelsAndLive": "Team spaces, rooms, channels, and live communities.",
-  "teamsMessageReceived": "Teams Message Received",
   "templates": "Templates",
   "temporarySetupFilesWillBeCleaned": "Temporary setup files will be cleaned up later.",
   "tenantId": "Tenant ID",
@@ -5098,7 +5035,6 @@
   "thisServerReportsNoProviderSettings": "This server reports no provider settings.",
   "thisSkillIsNoLongerInstalled": "This skill is no longer installed.",
   "thisTaskHasNoCompletedRun": "This routine has no completed run yet, so it still starts at the ",
-  "thisTaskWillOnlyRunWhen": "This routine will only run when you press Run Now.",
   "thisWeek": "This week",
   "thisWillImportTheResponseInto": "This will import the response into {arg1}.",
   "@thisWillImportTheResponseInto": {
@@ -5319,7 +5255,6 @@
   "unknownLocation": "Unknown location",
   "unknownSize": "Unknown size",
   "unlink": "Unlink",
-  "unreadOnly": "Unread Only",
   "unsavedChanges": "Unsaved changes",
   "unsupportedDesktopCompanionCommandArg1": "Unsupported desktop companion command: {arg1}",
   "@unsupportedDesktopCompanionCommandArg1": {
@@ -5369,7 +5304,6 @@
   "usageLimits": "Usage & Limits",
   "usageLimits2": "Usage & limits",
   "use8CharactersLongerPassphrasesWork": "Use 8+ characters. Longer passphrases work well.",
-  "useADateAndTimeFor": "Use a date and time, for example 2026-07-03T09:00:00.",
   "useANamePhoneNumberOr": "Use a name, phone number, or chat ID.",
   "useANeorecallUrlTheNeoagent": "Use a NeoRecall URL the NeoAgent server can reach. NeoAgent''s PUBLIC_URL must also be reachable from this browser for the OAuth callback.",
   "useANewPasswordWithAt": "Use a new password with at least 8 characters.",
@@ -5505,7 +5439,6 @@
   },
   "weak": "Weak",
   "weatherCalendarAndPrioritiesBeforeYour": "Weather, calendar and priorities before your day starts.",
-  "weatherEvent": "Weather Event",
   "web": "Web",
   "webBrowser": "Web browser",
   "webSearchApiKey": "web search api key",
@@ -5542,7 +5475,6 @@
   "whatShouldNeoagentLearn": "What should NeoAgent learn?",
   "whatShouldWeBuild": "What should we build?",
   "whatYouAndNeoagentSayAppears": "What you and NeoAgent say appears here and in the chat.",
-  "whatsappPersonalMessageReceived": "WhatsApp Personal Message Received",
   "whenYouChooseApprovedOnlyAdd": "When you choose approved only, add people or groups below.",
   "whereCreatedAtDatetimeNow30": "WHERE created_at >= datetime(''now'', ''-30 days'')\n",
   "whereRStatusFailed": "WHERE r.status = ''failed''\n",
@@ -5751,7 +5683,6 @@
   "theAgentCanUseThisSkill": "The agent can use this skill.",
   "allSelected": "All Selected",
   "addCoreMemoryEntry": "Add Core Memory Entry",
-  "channelId": "Channel ID",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified routines use the current default.",
   "waitingForRunEvents": "Waiting for run events...",
   "hideSteps": "Hide steps",
@@ -5765,7 +5696,6 @@
   "joinsGroupConversations": "Joins group conversations",
   "label1PersonOrGroupAdded": "1 person or group added",
   "inProgress": "In progress",
-  "taskTrigger": "Routine trigger",
   "bearerToken": "Bearer token",
   "bearerToken2": "Bearer Token",
   "notRecorded": "Not recorded",
@@ -6241,9 +6171,6 @@
       }
     }
   },
-  "worldNews": "World News",
-  "runWhenNewWorldHeadlinesAppear": "Run when new world headlines appear. Your prompt decides whether to notify you.",
-  "newsKeywordsOptional": "Keywords (optional)",
   "worldNewsSetup": "World News Setup",
   "connectWorldNewsWithGnews": "Add a GNews API key (free plan available at gnews.io). It is stored encrypted and used to poll top headlines for World News triggers.",
   "gnewsApiKey": "GNews API key",
@@ -6516,121 +6443,12 @@
   "unrestrictedBatteryDetail": "Keeps NeoAgent connected so calls arrive.",
   "permissionAllowed": "Allowed",
   "triggerSectionCalendar": "Calendar",
-  "triggerSectionFiles": "Files and documents",
-  "triggerSectionHome": "Home and media",
-  "triggerSectionDevices": "Devices and places",
-  "triggerSectionTasks": "Routines",
-  "messagingMemberJoined": "Member joined",
-  "runWhenSomeoneJoinsAServerOrGroup": "Run when someone joins a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.",
-  "messagingMemberLeft": "Member left",
-  "runWhenSomeoneLeavesAServerOrGroup": "Run when someone leaves a Discord server, Telegram or WhatsApp group, Slack channel, or Matrix room.",
-  "messagingReactionAdded": "Reaction added",
-  "runWhenSomeoneReactsInAPrivateChat": "Run when an allowed person reacts to a message in a private chat.",
-  "messagingPlatformDisconnected": "Messaging disconnected",
-  "runWhenAMessagingConnectionNeedsYou": "Run when a messaging connection stops and needs you, such as after a logout.",
-  "googleCalendarEventStarting": "Google Calendar event starting",
-  "googleCalendarEventCreated": "Google Calendar event created",
-  "runWhenANewGoogleCalendarEventAppears": "Run when a new event or invitation appears.",
-  "outlookCalendarEventStarting": "Outlook Calendar event starting",
-  "nextcloudCalendarEventStarting": "Nextcloud Calendar event starting",
-  "runMinutesBeforeEachEvent": "Run a set number of minutes before each event.",
-  "googleDriveFileAdded": "Google Drive file added",
-  "runWhenAFileIsAddedToDrive": "Run when a file is added to Drive or a folder in it.",
-  "googleSheetsRowAdded": "Google Sheets row added",
-  "runWhenRowsAreAddedToASheet": "Run when new rows appear in a sheet.",
-  "onedriveFileAdded": "OneDrive file added",
-  "runWhenAFileIsAddedToOnedrive": "Run when a file is added to a OneDrive folder.",
-  "nextcloudFileAdded": "Nextcloud file added",
-  "runWhenAFileIsAddedToNextcloud": "Run when a file is added to a Nextcloud folder.",
-  "nextcloudShareReceived": "Nextcloud file shared with you",
-  "runWhenSomeoneSharesWithYouOnNextcloud": "Run when someone shares a file or folder with you.",
-  "notionItemAdded": "Notion database item added",
-  "runWhenAnItemIsAddedToANotionDatabase": "Run when an item is added to a Notion database.",
-  "notionItemUpdated": "Notion database item updated",
-  "runWhenANotionDatabaseItemChanges": "Run when an item in a Notion database changes.",
-  "trelloCardEnteredList": "Trello card added to list",
-  "runWhenACardIsCreatedInOrMovedIntoAList": "Run when a card is created in or moved into a list.",
-  "figmaCommentAdded": "Figma comment added",
-  "runWhenSomeoneCommentsOnAFigmaFile": "Run when someone comments on a Figma file.",
-  "githubPrOpened": "GitHub pull request opened",
-  "runWhenANewPullRequestIsOpened": "Run when a new pull request is opened in a repository.",
-  "githubWorkflowRunFailed": "GitHub workflow run failed",
-  "runWhenAGithubActionsRunFails": "Run when a GitHub Actions run fails.",
-  "githubCommitPushed": "GitHub commit pushed",
-  "runWhenNewCommitsReachABranch": "Run when new commits reach a branch.",
-  "mcpServerFailed": "MCP server failed",
-  "runWhenAWorkingMcpServerFails": "Run when an MCP server that was working fails or needs sign-in.",
-  "homeAssistantStateChanged": "Home Assistant state changed",
-  "runWhenAHomeAssistantEntityChanges": "Run when an entity changes, reaches a state, or crosses a value.",
-  "spotifyTrackChanged": "Spotify track changed",
-  "runWhenADifferentTrackStartsPlaying": "Run when a different track starts playing.",
-  "neorecallDailySummaryReady": "NeoRecall daily summary ready",
-  "runWhenADaysSummaryIsFinal": "Run when the summary of a day is final.",
-  "neorecallConversationRecorded": "NeoRecall conversation recorded",
-  "runWhenARecordedConversationEnds": "Run when a recorded conversation ends.",
-  "geofenceTrigger": "Location geofence",
-  "runWhenYourPhoneArrivesOrLeaves": "Run when your phone arrives at or leaves a place. Needs location tracking on the phone.",
-  "healthMetricRecorded": "Health metric recorded",
-  "runWhenAHealthReadingArrives": "Run when a synced health reading arrives, optionally above or below a value.",
-  "wearableConnectionChanged": "Wearable connected or disconnected",
-  "runWhenYourWearableConnectsOrDisconnects": "Run when your wearable connects or disconnects.",
-  "taskRunFinished": "Another routine finished",
-  "runWhenAnotherTaskFinishes": "Run after another routine finishes, succeeds, or fails.",
-  "appPackageOptional": "App package (optional)",
-  "appPackageHelper": "For example com.whatsapp",
-  "anyPlatform": "Any platform",
-  "spaceIdOptional": "Server, group, channel, or room ID (optional)",
-  "spaceIdHelper": "Empty watches every one the bot is in.",
-  "emojiOptional": "Emoji (optional)",
-  "chatIdOptional": "Chat ID (optional)",
-  "platformOptional": "Platform (optional)",
-  "platformOptionalHelper": "For example whatsapp. Empty watches all.",
-  "minutesBefore": "Minutes before",
-  "calendarIdOptional": "Calendar ID (optional)",
-  "calendarIdHelper": "Empty uses your primary calendar.",
-  "invitesOnly": "Only invitations from others",
-  "nextcloudCalendarPath": "Calendar",
-  "nextcloudCalendarPathHelper": "Its name in the Nextcloud calendar list, for example personal",
-  "folderIdOptionalHelperDrive": "Empty watches all of Drive.",
-  "folderIdOptionalHelperOnedrive": "Empty watches the root folder.",
-  "driveFolderIdOptional": "Folder ID (optional)",
-  "spreadsheetId": "Spreadsheet ID",
-  "sheetRange": "Range",
-  "sheetRangeHelper": "The table's columns, for example Sheet1!A:E",
-  "folderPathOptional": "Folder path (optional)",
-  "folderPathHelper": "For example Documents",
-  "notionDatabaseId": "Database ID",
-  "trelloListId": "List ID",
-  "figmaFileKey": "File key",
-  "figmaFileKeyHelper": "From the file link: figma.com/file/<key>/…",
-  "githubRepository": "Repository",
-  "workflowOptional": "Workflow (optional)",
-  "workflowHelper": "File name such as ci.yml",
-  "branchOptional": "Branch (optional)",
-  "branchHelper": "Empty uses the default branch.",
-  "mcpServerIdOptional": "MCP server ID (optional)",
   "entityId": "Entity ID",
-  "entityIdHelper": "For example binary_sensor.front_door",
-  "targetStateOptional": "Target state (optional)",
-  "targetStateHelper": "For example on",
-  "aboveOptional": "Above (optional)",
-  "belowOptional": "Below (optional)",
-  "placeName": "Place name",
   "latitude": "Latitude",
   "longitude": "Longitude",
-  "radiusMeters": "Radius in meters",
-  "geofenceTransition": "When",
   "arriving": "Arriving",
   "leaving": "Leaving",
-  "healthMetric": "Health metric",
-  "healthMetricHelper": "For example heart_rate, steps, weight",
-  "wearableTransition": "When the wearable",
-  "wearableConnects": "Connects",
-  "wearableDisconnects": "Disconnects",
-  "sourceTask": "After routine",
   "taskOutcome": "Outcome",
-  "anyOutcome": "Any outcome",
-  "succeeded": "Succeeded",
   "fieldMissingOrInvalidArg1": "{arg1} is missing or not valid.",
   "@fieldMissingOrInvalidArg1": {
     "placeholders": {
@@ -6639,23 +6457,9 @@
       }
     }
   },
-  "triggerSectionMessaging": "Messaging",
-  "triggerSectionDeveloper": "Developer",
-  "triggerSectionMemory": "Memory",
-  "triggerSectionNews": "News",
-  "triggerSectionSystem": "System",
   "searchTriggersHint": "Search triggers, apps, or events",
   "noTriggersMatch": "No trigger matches your search.",
-  "triggerAccountMissing": "No account yet",
   "pickTriggerKeyboardHint": "Enter picks the first result",
-  "triggerResultCountArg1": "{arg1} triggers",
-  "@triggerResultCountArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "addFromSkillsSh": "Add from skills.sh",
   "skillsShHint": "Search above to find skills on skills.sh, or paste a skills.sh link or an `npx skills add` command.",
   "noSkillsShMatches": "No skills.sh skills match this search.",
@@ -7102,8 +6906,6 @@
   "phoneSyncCalendarHint": "Events from 30 days ago to 90 days ahead",
   "phoneSyncContacts": "Contacts",
   "phoneSyncContactsHint": "Names, email addresses and phone numbers",
-  "phoneAlarmTrigger": "Phone alarm",
-  "phoneAlarmTriggerHint": "Run when the next shared Android alarm is due, within about a minute. Changes reach the server when the phone syncs.",
   "phoneSyncOtherAgent": "This phone shares with another agent. Sharing here moves it to this agent.",
   "phoneSyncDenied": "NeoAgent doesn't have access yet. Allow it in Settings, then come back.",
   "openPhoneSettings": "Open Settings",
@@ -8956,20 +8758,10 @@
   "voiceSpeechGroupDescription": "Used for voice notes, dictation and voice messages, and for calls in STT + TTS mode. Auto speech-to-text uses OpenAI, Gemini or Deepgram, whichever has an API key. The voice reply model is the chat model that answers.",
   "callViaSpeechPipeline": "Via speech-to-text and text-to-speech",
   "callThinking": "Thinking…",
-  "webWatchTrigger": "Web Page, Feed or API Changed",
-  "webWatchTriggerHint": "Run when a public page, RSS feed or JSON value changes or meets a condition.",
   "webWatchUrl": "Address",
-  "webWatchUrlHelper": "A public http(s) page, feed or API",
-  "webWatchMode": "Watch",
   "webWatchModePage": "Page text",
   "webWatchModeJson": "JSON value",
   "webWatchModeFeed": "New feed items",
-  "webWatchPath": "JSON path (optional)",
-  "webWatchPathHelper": "For JSON: where the value is, e.g. data.items.0.price",
-  "webWatchContainsHelper": "Page: run when this appears. Feed: only items that mention it.",
-  "webWatchEquals": "Equals (optional)",
-  "webWatchEqualsHelper": "For JSON: run when the value becomes exactly this",
-  "webWatchInterval": "Check every (minutes)",
   "resultChecks": "Result checks",
   "resultChecksHint": "Every run must pass these before its result is sent. A run that fails one is retried, then reported.",
   "addCheck": "Add check",
@@ -9044,11 +8836,10 @@
       }
     }
   },
-  "triggerValue": "Value to watch (optional)",
-  "triggerValueHelper": "The conditions below test this value of the answer. The task starts when it begins to meet them.",
   "triggerValueChoose": "Choose from current values",
   "customIntegrationShare": "Share with everyone",
   "customIntegrationShareHint": "Everyone on this server can connect their own account. Nobody sees your account or the secrets.",
+  "customIntegrationShareAdminsOnly": "Only admins see this switch.",
   "customIntegrationShared": "Shared by an admin of this server",
   "customIntegrationUnshareTitle": "Stop sharing {name}?",
   "@customIntegrationUnshareTitle": {
@@ -9080,5 +8871,130 @@
   "runThinkingInterrupted": "The model was interrupted here.",
   "runThinkingTruncated": "Shortened, because the text was too long to save in full.",
   "saveRunThinking": "Save the model's thinking",
-  "saveRunThinkingDescription": "Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs."
+  "saveRunThinkingDescription": "Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs.",
+  "routineWhen": "When one of these happens",
+  "routineOnlyWhile": "But only while",
+  "routineThen": "Then your agent takes care of it",
+  "routineOr": "or",
+  "routineAnd": "and",
+  "routineMatchAll": "all of it applies",
+  "routineMatchAny": "any of it applies",
+  "routineAddTrigger": "Add trigger",
+  "routineNoTriggers": "Without a trigger, the routine only runs when you start it.",
+  "routineNoConditions": "Without a condition, it runs every time.",
+  "routineTriggerPickerHint": "Choose what starts the routine. You can add several; any one of them is enough.",
+  "routineMoreTriggers": "More appear once you connect further apps.",
+  "routineSentenceOnDemand": "Runs only when you start it.",
+  "routineSentenceArg1": "Runs on: {arg1}.",
+  "@routineSentenceArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineSentenceArg1OnlyArg2": "Runs on: {arg1} – but only while: {arg2}.",
+  "@routineSentenceArg1OnlyArg2": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineNotArg1": "not: {arg1}",
+  "@routineNotArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineFromArg1": "from {arg1}",
+  "@routineFromArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineUntilArg1": "until {arg1}",
+  "@routineUntilArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineContainsArg1": "contains “{arg1}”",
+  "@routineContainsArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineEqualsArg1": "is “{arg1}”",
+  "@routineEqualsArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineContains": "contains",
+  "routineEquals": "is exactly",
+  "routineAbove": "is above",
+  "routineBelow": "is below",
+  "routineBetween": "is between",
+  "routineFrom": "From",
+  "routineUntil": "Until",
+  "routineEveryDay": "No day chosen: applies every day.",
+  "routineValue": "Value",
+  "routineEventValue": "What to look at",
+  "routineEventOther": "Something else…",
+  "routineEventPath": "Name of the value",
+  "routineEventPathHelp": "As it is called in the event, for example order.total",
+  "routineEventNeedsTrigger": "Looks at what a trigger brings along, such as an email. A schedule brings nothing, so this is skipped there.",
+  "routineWords": "What must be true?",
+  "routineWordsExample": "For example: it is really urgent",
+  "routineInverted": "Turn around",
+  "routineInvertedHelp": "Runs only while this does not apply.",
+  "routineGroup": "Group",
+  "routineGroupHelp": "Conditions that are joined among themselves, such as “A and (B or C)”.",
+  "routineAccountMissing": "Choose the connected account to use.",
+  "routineBlockGone": "This is no longer available here. It stays as it was saved; remove it if you do not need it.",
+  "routineTimeMissing": "Choose a time span or a weekday.",
+  "routineValueMissing": "Choose what to look at and enter a value.",
+  "routineWordsMissing": "Write what must be true.",
+  "routineCheckNow": "Check now",
+  "routineCheckMet": "Applies right now",
+  "routineCheckUnmet": "Does not apply right now",
+  "routineCheckUnknown": "Could not be checked",
+  "routineCheckLater": "Decided when it starts",
+  "routineNextRunArg1": "Next run: {arg1}",
+  "@routineNextRunArg1": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineHeldBackArg1Arg2": "Held back {arg1}: {arg2}",
+  "@routineHeldBackArg1Arg2": {
+    "placeholders": {
+      "arg1": {
+        "type": "Object?"
+      },
+      "arg2": {
+        "type": "Object?"
+      }
+    }
+  },
+  "routineAddCondition": "Add condition",
+  "routineComparison": "Comparison",
+  "routineQuotedArg1": "“{arg1}”",
+  "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}}
 }

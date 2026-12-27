@@ -471,10 +471,6 @@ class AppL10nRo extends AppL10n {
       'Subvențiile de administrator, linkurile de invitație și modificările de management apar aici.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Program manual avansat pentru cazuri speciale.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Avansat: minut oră zi lună ziua săptămânii.';
 
@@ -646,9 +642,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android nu a putut porni';
-
-  @override
-  String get androidNotificationReceived => 'Notificare Android primită';
 
   @override
   String get androidOnly => 'Numai Android';
@@ -993,11 +986,6 @@ class AppL10nRo extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 la $arg3';
   }
 
   @override
@@ -1591,9 +1579,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Cesionar (opțional)';
-
-  @override
   String get assistant => 'Asistent';
 
   @override
@@ -1646,9 +1631,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get authenticatorCode => 'Cod de autentificare';
-
-  @override
-  String get authorOptional => 'Autor (opțional)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1957,10 +1939,6 @@ class AppL10nRo extends AppL10n {
       'Alegeți cât de mult doriți să configurați acum. Ambele opțiuni pot fi modificate ulterior.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Alegeți cum ar trebui să înceapă această rutină. Modul manual rulează doar prin Run Now. Programul este bazat pe timp. Declanșatoarele de integrare pornesc din aplicațiile oficiale conectate.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Alegeți unul pentru a începe acum. Puteți adăuga mai multe mai târziu.';
 
@@ -2108,10 +2086,6 @@ class AppL10nRo extends AppL10n {
       'Separate prin virgulă, de exemplu #general, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Despărțite prin virgulă. Problema trebuie să le aibă pe toate.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Comanda a eșuat ($arg1): $arg2';
   }
@@ -2254,10 +2228,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get connectInstance => 'Conectați instanța';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Conectați mai întâi această integrare pentru a alege un cont.';
 
   @override
   String get connectToThisServer => 'Conectați-vă la acest server';
@@ -2612,10 +2582,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get credentialUse => 'Utilizarea acreditărilor';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Execuții recurente bazate pe Cron și execuție cronometrată unică.';
 
   @override
   String get cronExpression => 'Expresia cron';
@@ -3215,10 +3181,6 @@ class AppL10nRo extends AppL10n {
   String get errorsProblemsFailures => 'erori probleme eșecuri';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Tipuri de evenimente (separate prin virgulă)';
-
-  @override
   String get every15Minutes => 'La fiecare 15 minute';
 
   @override
@@ -3488,9 +3450,6 @@ class AppL10nRo extends AppL10n {
   String get focusedExecutionProfile => 'Profil de execuție concentrat';
 
   @override
-  String get folderIdOptional => 'ID dosar (opțional)';
-
-  @override
   String get folderUnavailable => 'Folder indisponibil';
 
   @override
@@ -3601,12 +3560,6 @@ class AppL10nRo extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot și OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Problema GitHub a fost deschisă';
-
-  @override
-  String get neorecallMemoryCreated => 'Memorie NeoRecall creată';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Verificarea lansării GitHub a eșuat cu HTTP $arg1.';
   }
@@ -3614,13 +3567,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'Sarcina utilă de lansare GitHub nu a fost o listă de lansări.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'Numele de utilizator GitHub care a deschis problema';
-
-  @override
-  String get gmailMessageReceived => 'Mesaj Gmail primit';
 
   @override
   String get good => 'Bun';
@@ -3841,9 +3787,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Dacă serviciul necesită un token pentru cererile trimise.';
-
-  @override
-  String get ignoreGroups => 'Ignorați grupurile';
 
   @override
   String get ignoreThisChat => 'Ignorați acest chat';
@@ -4142,9 +4085,6 @@ class AppL10nRo extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etichetă (doar tu o vezi)';
 
   @override
-  String get labelsOptional => 'Etichete (opțional)';
-
-  @override
   String get last24Hours => 'Ultimele 24 de ore';
 
   @override
@@ -4416,9 +4356,6 @@ class AppL10nRo extends AppL10n {
   String get localSetup => 'CONFIGURARE LOCALĂ';
 
   @override
-  String get locationCityOrPlace => 'Locație (oraș sau loc)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Locația este necesară pentru declanșarea evenimentelor meteorologice';
 
@@ -4518,16 +4455,10 @@ class AppL10nRo extends AppL10n {
   String get manualDestination => 'Destinație manuală';
 
   @override
-  String get manualTrigger => 'Declanșare manuală';
-
-  @override
   String get masterPassword => 'Parola principală';
 
   @override
   String get matchThisDevice => 'Potriviți acest dispozitiv';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Se potrivește cu titlul și corpul';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5425,9 +5356,6 @@ class AppL10nRo extends AppL10n {
       'Activat în mod implicit pentru grupuri noi';
 
   @override
-  String get onDemand => 'La cerere';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Activat pentru grupurile $arg1 sau $arg2';
   }
@@ -5453,9 +5381,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Un timp de rulare controlează persoana, turnarea în grup, memoria camerei, normele, teoria minții și livrarea.';
-
-  @override
-  String get oneTimeRun => 'Aleargă o singură dată';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5627,9 +5552,6 @@ class AppL10nRo extends AppL10n {
   String get outgoingWebhookUrl => 'Adresa URL webhook de ieșire';
 
   @override
-  String get outlookEmailReceived => 'E-mail Outlook primit';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Suprascrie notele de comportament din import.';
 
@@ -5794,9 +5716,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Vă rugăm să alegeți un program.';
-
-  @override
   String get pleaseEnterAFilename =>
       'Vă rugăm să introduceți un nume de fișier.';
 
@@ -5817,10 +5736,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Vă rugăm să introduceți când trebuie să ruleze rutina.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Selectați un cont sau introduceți un ID de conexiune valid.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5982,9 +5897,6 @@ class AppL10nRo extends AppL10n {
       'interogările rulează; orice scrie este respins.';
 
   @override
-  String get queryFilter => 'Interogare / Filtru';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Așezat în coadă ca direcție pentru rularea curentă: $arg1';
   }
@@ -5997,9 +5909,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, wind_alert';
 
   @override
   String get ranAScriptInThePage => 'A rulat un script în pagină';
@@ -6254,12 +6163,6 @@ class AppL10nRo extends AppL10n {
       'Necesar în spatele HTTPS sau a unui proxy TLS. Se aplică după un server ';
 
   @override
-  String get requiredExampleBerlinDe => 'Necesar. Exemplu: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Necesar. Format: proprietar/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Tasta rapidă a asistentului de rezervă';
 
   @override
@@ -6366,10 +6269,6 @@ class AppL10nRo extends AppL10n {
   String get runNow => 'Execută acum';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Rulați pe mesajele WhatsApp personale de intrare.';
-
-  @override
   String get runQuery => 'Rulați interogarea';
 
   @override
@@ -6394,38 +6293,6 @@ class AppL10nRo extends AppL10n {
       'Rulați acest server: conturi, actualizări, furnizori, configurare ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Rulați când sosește un mesaj Gmail potrivit.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Rulați când sosește un e-mail Outlook corespunzător.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Rulați atunci când o nouă problemă care se potrivește cu filtrele dvs. este deschisă într-un depozit.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Rulați când este creată o nouă memorie NeoRecall care se potrivește cu filtrele dvs.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Rulați când sosește o notificare pe dispozitiv.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Rulați când un mesaj Slack se potrivește cu domeniul selectat.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Rulați când un mesaj de chat Teams se potrivește cu domeniul selectat.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Rulați când sunt prognozate evenimente meteo configurate pentru o locație.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'alerga. În timp ce orice model este dezactivat, modelele pe care furnizorii le adaugă ';
 
@@ -6447,36 +6314,12 @@ class AppL10nRo extends AppL10n {
   String get runs => 'Execuții';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Se rulează în fiecare zi la ora selectată.';
-
-  @override
-  String get runsFourTimesPerHour => 'Aleargă de patru ori pe oră.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— rulări, mesaje, amintiri, integrări, fișiere și ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'rulări, mesaje, amintiri, integrări, fișiere și sesiuni. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Funcționează de luni până vineri.';
-
-  @override
-  String get runsOnSelectedWeekdays =>
-      'Se rulează în anumite zile ale săptămânii.';
-
-  @override
-  String get runsOncePerHour => 'Se execută o dată pe oră.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Se rulează o dată pe lună în ziua selectată.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Rulează numai când apăsați Run Now.';
 
   @override
   String get runsPerDay => 'Aleargă pe zi';
@@ -6496,9 +6339,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Rulele, instrumentele, memoria, programarea, abilitățile și MCP sunt toate disponibile aici.';
-
-  @override
-  String get runsTwicePerHour => 'Se execută de două ori pe oră.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6797,9 +6637,6 @@ class AppL10nRo extends AppL10n {
   String get senderAddress => 'Adresa expeditorului';
 
   @override
-  String get senderFilterOptional => 'Filtru expeditor (opțional)';
-
-  @override
   String get sentSharedAttachments => 'A trimis atașamente partajate.';
 
   @override
@@ -7083,9 +6920,6 @@ class AppL10nRo extends AppL10n {
       'Omiteți această rutină înainte de a apela modelul.';
 
   @override
-  String get slackMessageReceived => 'Mesaj Slack primit';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Sesiuni de somn $arg1';
   }
@@ -7359,10 +7193,6 @@ class AppL10nRo extends AppL10n {
   String get supportUrl => 'URL de suport';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Acceptat: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Schimbați agent';
 
   @override
@@ -7408,9 +7238,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Spații de echipă, camere, canale și comunități live.';
-
-  @override
-  String get teamsMessageReceived => 'Mesaj echipe primit';
 
   @override
   String get templates => 'Șabloane';
@@ -7918,10 +7745,6 @@ class AppL10nRo extends AppL10n {
       'Această rutină nu are încă o rulare finalizată, așa că începe încă la ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Această rutină va rula numai când apăsați Run Now.';
-
-  @override
   String get thisWeek => 'Săptămâna aceasta';
 
   @override
@@ -8276,9 +8099,6 @@ class AppL10nRo extends AppL10n {
   String get unlink => 'Deconectați';
 
   @override
-  String get unreadOnly => 'Numai necitit';
-
-  @override
   String get unsavedChanges => 'Modificări nesalvate';
 
   @override
@@ -8355,10 +8175,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Folosiți peste 8 caractere. Frazele de acces mai lungi funcționează bine.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Utilizați o dată și o oră, de exemplu 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8612,9 +8428,6 @@ class AppL10nRo extends AppL10n {
       'Vremea, calendarul și prioritățile înainte de începerea zilei.';
 
   @override
-  String get weatherEvent => 'Eveniment meteo';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8684,10 +8497,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Ceea ce spuneți dvs. și NeoAgent apare aici și în chat.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Mesaj personal WhatsApp primit';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9191,9 +9000,6 @@ class AppL10nRo extends AppL10n {
   String get addCoreMemoryEntry => 'Adăugați o intrare de memorie de bază';
 
   @override
-  String get channelId => 'ID canal';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutinele create de AI și cele nespecificate folosesc valoarea implicită curentă.';
 
@@ -9234,9 +9040,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get inProgress => 'În curs';
-
-  @override
-  String get taskTrigger => 'Declanșator de rutină';
 
   @override
   String get bearerToken => 'Jeton de purtător';
@@ -9692,16 +9495,6 @@ class AppL10nRo extends AppL10n {
   String inArg1(Object? arg1) {
     return ' în $arg1';
   }
-
-  @override
-  String get worldNews => 'Știri Mondiale';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Rulați când apar titluri despre lume. Solicitarea dvs. decide dacă vă anunță.';
-
-  @override
-  String get newsKeywordsOptional => 'Cuvinte cheie (opțional)';
 
   @override
   String get worldNewsSetup => 'Configurare World News';
@@ -10408,347 +10201,7 @@ class AppL10nRo extends AppL10n {
   String get triggerSectionCalendar => 'Calendar';
 
   @override
-  String get triggerSectionFiles => 'Dosare și documente';
-
-  @override
-  String get triggerSectionHome => 'Acasă și mass-media';
-
-  @override
-  String get triggerSectionDevices => 'Dispozitive și locuri';
-
-  @override
-  String get triggerSectionTasks => 'Rutine';
-
-  @override
-  String get messagingMemberJoined => 'Membru s-a alăturat';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Rulați când cineva se alătură unui server Discord, grup Telegram sau WhatsApp, canal Slack sau cameră Matrix.';
-
-  @override
-  String get messagingMemberLeft => 'Membru a plecat';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Rulați când cineva părăsește un server Discord, un grup Telegram sau WhatsApp, un canal Slack sau o cameră Matrix.';
-
-  @override
-  String get messagingReactionAdded => 'Reacția adăugată';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Rulați când o persoană autorizată reacționează la un mesaj într-un chat privat.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Mesaje deconectate';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Rulați când o conexiune de mesagerie se oprește și are nevoie de dvs., cum ar fi după o deconectare.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      'Începe evenimentul Google Calendar';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'S-a creat evenimentul Google Calendar';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Rulați când apare un eveniment sau o invitație nouă.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Începe evenimentul Outlook Calendar';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Începe evenimentul Nextcloud Calendar';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Rulați un anumit număr de minute înainte de fiecare eveniment.';
-
-  @override
-  String get googleDriveFileAdded => 'Fișierul Google Drive a fost adăugat';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Rulați când un fișier este adăugat în Drive sau într-un dosar din acesta.';
-
-  @override
-  String get googleSheetsRowAdded => 'S-a adăugat un rând Foi de calcul Google';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Rulați când apar rânduri noi într-o foaie.';
-
-  @override
-  String get onedriveFileAdded => 'Fișierul OneDrive a fost adăugat';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Rulați când un fișier este adăugat într-un folder OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Fișierul Nextcloud a fost adăugat';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Rulați când un fișier este adăugat într-un folder Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Fișier Nextcloud partajat cu dvs';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Rulați când cineva vă partajează un fișier sau un dosar.';
-
-  @override
-  String get notionItemAdded =>
-      'A fost adăugat elementul bazei de date de noțiuni';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Rulați atunci când un articol este adăugat la o bază de date Notion.';
-
-  @override
-  String get notionItemUpdated =>
-      'Element din baza de date de noțiuni actualizat';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Rulați când se modifică un element dintr-o bază de date Notion.';
-
-  @override
-  String get trelloCardEnteredList => 'Card Trello adăugat la listă';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Rulați când un card este creat sau mutat într-o listă.';
-
-  @override
-  String get figmaCommentAdded => 'Comentariul Figma a fost adăugat';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Rulați când cineva comentează un fișier Figma.';
-
-  @override
-  String get githubPrOpened =>
-      'Solicitarea de extragere GitHub a fost deschisă';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Rulați când o nouă cerere de extragere este deschisă într-un depozit.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'Executarea fluxului de lucru GitHub a eșuat';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Rulați când o rulare GitHub Actions eșuează.';
-
-  @override
-  String get githubCommitPushed => 'Comitarea GitHub a fost împinsă';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Rulați când noi comiteri ajung la o ramură.';
-
-  @override
-  String get mcpServerFailed => 'Serverul MCP a eșuat';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Rulați când un server MCP care funcționa eșuează sau necesită conectare.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'Starea Asistentului de acasă s-a schimbat';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Rulați atunci când o entitate se schimbă, ajunge la o stare sau depășește o valoare.';
-
-  @override
-  String get spotifyTrackChanged => 'S-a schimbat melodia Spotify';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Rulați când începe redarea unei piese diferite.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'Rezumatul zilnic NeoRecall este gata';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Rulați când rezumatul unei zile este final.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'Conversația NeoRecall a fost înregistrată';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Rulați când se termină o conversație înregistrată.';
-
-  @override
-  String get geofenceTrigger => 'Geogard de locație';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Rulați când telefonul ajunge sau părăsește un loc. Necesita urmărirea locației pe telefon.';
-
-  @override
-  String get healthMetricRecorded => 'Valoarea sănătății a fost înregistrată';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Rulați când sosește o citire de sănătate sincronizată, opțional deasupra sau sub o valoare.';
-
-  @override
-  String get wearableConnectionChanged => 'purtabil conectat sau deconectat';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Alergați atunci când purtatorul dvs. se conectează sau se deconectează.';
-
-  @override
-  String get taskRunFinished => 'O altă rutină terminată';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Rulați după ce o altă rutină se termină, reușește sau eșuează.';
-
-  @override
-  String get appPackageOptional => 'Pachetul aplicației (opțional)';
-
-  @override
-  String get appPackageHelper => 'De exemplu com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Orice platformă';
-
-  @override
-  String get spaceIdOptional => 'ID server, grup, canal sau cameră (opțional)';
-
-  @override
-  String get spaceIdHelper =>
-      'Ceasuri goale pentru fiecare în care se află botul.';
-
-  @override
-  String get emojiOptional => 'Emoji (opțional)';
-
-  @override
-  String get chatIdOptional => 'ID de chat (opțional)';
-
-  @override
-  String get platformOptional => 'Platformă (opțional)';
-
-  @override
-  String get platformOptionalHelper =>
-      'De exemplu whatsapp. Ceasuri goale toate.';
-
-  @override
-  String get minutesBefore => 'Cu minute înainte';
-
-  @override
-  String get calendarIdOptional => 'ID calendar (opțional)';
-
-  @override
-  String get calendarIdHelper => 'Empty folosește calendarul dvs. principal.';
-
-  @override
-  String get invitesOnly => 'Doar invitații de la alții';
-
-  @override
-  String get nextcloudCalendarPath => 'Calendar';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Numele său în lista de calendare Nextcloud, de exemplu personal';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Ceasuri goale tot Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Empty urmărește folderul rădăcină.';
-
-  @override
-  String get driveFolderIdOptional => 'ID dosar (opțional)';
-
-  @override
-  String get spreadsheetId => 'ID-ul foii de calcul';
-
-  @override
-  String get sheetRange => 'Gama';
-
-  @override
-  String get sheetRangeHelper => 'Coloanele tabelului, de exemplu Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Calea dosarului (opțional)';
-
-  @override
-  String get folderPathHelper => 'De exemplu Documente';
-
-  @override
-  String get notionDatabaseId => 'ID-ul bazei de date';
-
-  @override
-  String get trelloListId => 'ID-ul listei';
-
-  @override
-  String get figmaFileKey => 'Tasta de fișier';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'Din linkul fișierului: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Depozitul';
-
-  @override
-  String get workflowOptional => 'Flux de lucru (opțional)';
-
-  @override
-  String get workflowHelper => 'Numele fișierului, cum ar fi ci.yml';
-
-  @override
-  String get branchOptional => 'Filiala (optional)';
-
-  @override
-  String get branchHelper => 'Empty folosește ramura implicită.';
-
-  @override
-  String get mcpServerIdOptional => 'ID server MCP (opțional)';
-
-  @override
   String get entityId => 'ID entitate';
-
-  @override
-  String get entityIdHelper => 'De exemplu binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Stare țintă (opțional)';
-
-  @override
-  String get targetStateHelper => 'De exemplu pe';
-
-  @override
-  String get aboveOptional => 'Mai sus (opțional)';
-
-  @override
-  String get belowOptional => 'Mai jos (opțional)';
-
-  @override
-  String get placeName => 'Numele locului';
 
   @override
   String get latitude => 'Latitudine';
@@ -10757,64 +10210,18 @@ class AppL10nRo extends AppL10n {
   String get longitude => 'Longitudine';
 
   @override
-  String get radiusMeters => 'Raza în metri';
-
-  @override
-  String get geofenceTransition => 'Când';
-
-  @override
   String get arriving => 'Sosind';
 
   @override
   String get leaving => 'Plecând';
 
   @override
-  String get healthMetric => 'Valoarea sănătății';
-
-  @override
-  String get healthMetricHelper =>
-      'De exemplu, ritmul cardiac, pașii, greutatea';
-
-  @override
-  String get wearableTransition => 'Când purtabilul';
-
-  @override
-  String get wearableConnects => 'Se conectează';
-
-  @override
-  String get wearableDisconnects => 'Se deconectează';
-
-  @override
-  String get sourceTask => 'După rutină';
-
-  @override
   String get taskOutcome => 'Rezultatul';
-
-  @override
-  String get anyOutcome => 'Orice rezultat';
-
-  @override
-  String get succeeded => 'Reușit';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 lipsește sau nu este valid.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Mesaje';
-
-  @override
-  String get triggerSectionDeveloper => 'Dezvoltator';
-
-  @override
-  String get triggerSectionMemory => 'Memorie';
-
-  @override
-  String get triggerSectionNews => 'Știri';
-
-  @override
-  String get triggerSectionSystem => 'Sistem';
 
   @override
   String get searchTriggersHint =>
@@ -10825,15 +10232,7 @@ class AppL10nRo extends AppL10n {
       'Niciun declanșator nu corespunde căutării dvs.';
 
   @override
-  String get triggerAccountMissing => 'Niciun cont încă';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter alege primul rezultat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 declanșează';
-  }
 
   @override
   String get addFromSkillsSh => 'Adăugați de la skills.sh';
@@ -11547,13 +10946,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Nume, adrese de e-mail și numere de telefon';
-
-  @override
-  String get phoneAlarmTrigger => 'Alarma telefonului';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Rulează când se apropie următoarea alarmă Android partajată, cu o marjă de aproximativ un minut. Modificările ajung la server când telefonul se sincronizează.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14699,20 +14091,7 @@ class AppL10nRo extends AppL10n {
   String get callThinking => 'Se gândește…';
 
   @override
-  String get webWatchTrigger => 'Pagină web, flux sau API modificat';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Rulează când o pagină publică, un flux RSS sau o valoare JSON se schimbă sau îndeplinește o condiție.';
-
-  @override
   String get webWatchUrl => 'Adresă';
-
-  @override
-  String get webWatchUrlHelper => 'O pagină, un flux sau un API http(s) public';
-
-  @override
-  String get webWatchMode => 'Urmărește';
 
   @override
   String get webWatchModePage => 'Textul paginii';
@@ -14722,27 +14101,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Elemente noi în flux';
-
-  @override
-  String get webWatchPath => 'Cale JSON (opțional)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Pentru JSON: unde se află valoarea, de ex. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Pagină: rulează când apare. Flux: doar elementele care îl menționează.';
-
-  @override
-  String get webWatchEquals => 'Egal cu (opțional)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Pentru JSON: rulează când valoarea devine exact aceasta';
-
-  @override
-  String get webWatchInterval => 'Verifică la fiecare (minute)';
 
   @override
   String get resultChecks => 'Verificări ale rezultatului';
@@ -14955,13 +14313,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Valoare urmărită (opțional)';
-
-  @override
-  String get triggerValueHelper =>
-      'Condițiile de mai jos testează această valoare din răspuns. Sarcina pornește când valoarea începe să le îndeplinească.';
-
-  @override
   String get triggerValueChoose => 'Alege dintre valorile actuale';
 
   @override
@@ -14970,6 +14321,10 @@ class AppL10nRo extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Oricine de pe acest server își poate conecta propriul cont. Nimeni nu vede contul dvs. sau secretele.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Doar administratorii văd acest comutator.';
 
   @override
   String get customIntegrationShared =>
@@ -15038,4 +14393,199 @@ class AppL10nRo extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Arată în execuții ce a gândit modelul înainte de fiecare pas. Doar dvs. îl puteți vedea și se șterge automat după un timp. Se aplică execuțiilor noi.';
+
+  @override
+  String get routineWhen => 'Când se întâmplă unul dintre aceste lucruri';
+
+  @override
+  String get routineOnlyWhile => 'Dar numai cât timp';
+
+  @override
+  String get routineThen => 'Atunci agentul dvs. se ocupă';
+
+  @override
+  String get routineOr => 'sau';
+
+  @override
+  String get routineAnd => 'și';
+
+  @override
+  String get routineMatchAll => 'totul se aplică';
+
+  @override
+  String get routineMatchAny => 'ceva dintre acestea se aplică';
+
+  @override
+  String get routineAddTrigger => 'Adaugă declanșator';
+
+  @override
+  String get routineNoTriggers =>
+      'Fără declanșator, rutina rulează doar când o porniți.';
+
+  @override
+  String get routineNoConditions => 'Fără condiție, rulează de fiecare dată.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Alegeți ce pornește rutina. Puteți adăuga mai multe; oricare dintre ele este suficient.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Apar mai multe când conectați și alte aplicații.';
+
+  @override
+  String get routineSentenceOnDemand => 'Rulează doar când o porniți.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Rulează la: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Rulează la: $arg1 – dar numai cât timp: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'nu: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'de la $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'până la $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'conține „$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'este „$arg1”';
+  }
+
+  @override
+  String get routineContains => 'conține';
+
+  @override
+  String get routineEquals => 'este exact';
+
+  @override
+  String get routineAbove => 'este peste';
+
+  @override
+  String get routineBelow => 'este sub';
+
+  @override
+  String get routineBetween => 'este între';
+
+  @override
+  String get routineFrom => 'De la';
+
+  @override
+  String get routineUntil => 'Până la';
+
+  @override
+  String get routineEveryDay => 'Nicio zi aleasă: se aplică în fiecare zi.';
+
+  @override
+  String get routineValue => 'Valoare';
+
+  @override
+  String get routineEventValue => 'Ce se verifică';
+
+  @override
+  String get routineEventOther => 'Altceva…';
+
+  @override
+  String get routineEventPath => 'Numele valorii';
+
+  @override
+  String get routineEventPathHelp =>
+      'Așa cum se numește în eveniment, de exemplu order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Verifică ce aduce un declanșator, de exemplu un e-mail. Un program nu aduce nimic, așa că acolo se omite.';
+
+  @override
+  String get routineWords => 'Ce trebuie să fie adevărat?';
+
+  @override
+  String get routineWordsExample => 'De exemplu: este cu adevărat urgent';
+
+  @override
+  String get routineInverted => 'Inversează';
+
+  @override
+  String get routineInvertedHelp =>
+      'Rulează numai cât timp acest lucru nu se aplică.';
+
+  @override
+  String get routineGroup => 'Grup';
+
+  @override
+  String get routineGroupHelp =>
+      'Condiții legate între ele, de exemplu „A și (B sau C)”.';
+
+  @override
+  String get routineAccountMissing => 'Alegeți contul conectat.';
+
+  @override
+  String get routineBlockGone =>
+      'Acest lucru nu mai este disponibil aici. Rămâne așa cum a fost salvat; eliminați-l dacă nu aveți nevoie de el.';
+
+  @override
+  String get routineTimeMissing =>
+      'Alegeți un interval orar sau o zi a săptămânii.';
+
+  @override
+  String get routineValueMissing =>
+      'Alegeți ce se verifică și introduceți o valoare.';
+
+  @override
+  String get routineWordsMissing => 'Scrieți ce trebuie să fie adevărat.';
+
+  @override
+  String get routineCheckNow => 'Verifică acum';
+
+  @override
+  String get routineCheckMet => 'Se aplică acum';
+
+  @override
+  String get routineCheckUnmet => 'Nu se aplică acum';
+
+  @override
+  String get routineCheckUnknown => 'Nu a putut fi citit';
+
+  @override
+  String get routineCheckLater => 'Se decide la pornire';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Următoarea rulare: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Reținută $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Adaugă o condiție';
+
+  @override
+  String get routineComparison => 'Comparație';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '„$arg1”';
+  }
 }

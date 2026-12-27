@@ -472,10 +472,6 @@ class AppL10nFi extends AppL10n {
       'Järjestelmänvalvojan apurahat, kutsulinkit ja hallintamuutokset näkyvät täällä.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Edistynyt manuaalinen aikataulu erikoistapauksia varten.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Lisäasetukset: minuutti tunti päivä kuukausi arkipäivä.';
 
@@ -646,9 +642,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android ei voinut käynnistyä';
-
-  @override
-  String get androidNotificationReceived => 'Android-ilmoitus vastaanotettu';
 
   @override
   String get androidOnly => 'vain Android';
@@ -993,11 +986,6 @@ class AppL10nFi extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 osoitteessa $arg3';
   }
 
   @override
@@ -1590,9 +1578,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Valtuutettu (valinnainen)';
-
-  @override
   String get assistant => 'Assistant';
 
   @override
@@ -1645,9 +1630,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get authenticatorCode => 'Authenticator-koodi';
-
-  @override
-  String get authorOptional => 'Tekijä (valinnainen)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1958,10 +1940,6 @@ class AppL10nFi extends AppL10n {
       'Valitse, kuinka paljon haluat määrittää nyt. Molempia vaihtoehtoja voidaan muuttaa myöhemmin.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Valitse, miten tämän rutiinin pitäisi alkaa. Manuaalinen käynnistyy vain Suorita nyt -painikkeella. Aikataulu on aikaperusteinen. Integraatiolaukaisimet aktivoituvat yhdistetyistä virallisista sovelluksista.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Aloita valitsemalla yksi. Voit lisätä myöhemmin lisää.';
 
@@ -2109,10 +2087,6 @@ class AppL10nFi extends AppL10n {
       'Pilkuilla erotettuna, esimerkiksi #yleinen, #apu';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Pilkulla erotettuna. Ongelman täytyy sisältää ne kaikki.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Komento epäonnistui ($arg1): $arg2';
   }
@@ -2254,10 +2228,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get connectInstance => 'Yhdistä ilmentymä';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Yhdistä tämä integrointi ensin tilin valitsemiseksi.';
 
   @override
   String get connectToThisServer => 'Yhdistä tähän palvelimeen';
@@ -2609,10 +2579,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get credentialUse => 'Tunnistetietojen käyttö';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron-pohjaiset toistuvat ajot ja kerta-ajastettu suoritus.';
 
   @override
   String get cronExpression => 'Cronin ilme';
@@ -3210,10 +3176,6 @@ class AppL10nFi extends AppL10n {
   String get errorsProblemsFailures => 'virheet ongelmat epäonnistumiset';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Tapahtumatyypit (pilkuilla erotettuna)';
-
-  @override
   String get every15Minutes => '15 minuutin välein';
 
   @override
@@ -3486,9 +3448,6 @@ class AppL10nFi extends AppL10n {
   String get focusedExecutionProfile => 'Keskittynyt toteutusprofiili';
 
   @override
-  String get folderIdOptional => 'Kansion tunnus (valinnainen)';
-
-  @override
   String get folderUnavailable => 'Kansio ei ole käytettävissä';
 
   @override
@@ -3598,12 +3557,6 @@ class AppL10nFi extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot ja OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'GitHub-ongelma avattu';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall-muisti luotu';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'GitHubin julkaisun tarkistus epäonnistui HTTP $arg1:n kanssa.';
   }
@@ -3611,13 +3564,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'GitHubin julkaisun hyötykuorma ei ollut julkaisuluettelo.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub-käyttäjänimi, joka avasi ongelman';
-
-  @override
-  String get gmailMessageReceived => 'Gmail-viesti vastaanotettu';
 
   @override
   String get good => 'Hyvä';
@@ -3837,9 +3783,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Jos palvelu vaatii tunnuksen lähteville pyynnöille.';
-
-  @override
-  String get ignoreGroups => 'Ohita ryhmät';
 
   @override
   String get ignoreThisChat => 'Ohita tämä keskustelu';
@@ -4137,9 +4080,6 @@ class AppL10nFi extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etiketti (vain sinä näet sen)';
 
   @override
-  String get labelsOptional => 'Tunnisteet (valinnainen)';
-
-  @override
   String get last24Hours => 'Viimeiset 24 tuntia';
 
   @override
@@ -4410,9 +4350,6 @@ class AppL10nFi extends AppL10n {
   String get localSetup => 'PAIKALLINEN ASETUS';
 
   @override
-  String get locationCityOrPlace => 'Sijainti (kaupunki tai paikka)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Sijainti vaaditaan säätapahtuman laukaisemiseksi';
 
@@ -4512,16 +4449,10 @@ class AppL10nFi extends AppL10n {
   String get manualDestination => 'Manuaalinen kohde';
 
   @override
-  String get manualTrigger => 'Manuaalinen laukaisu';
-
-  @override
   String get masterPassword => 'Pääsalasana';
 
   @override
   String get matchThisDevice => 'Yhdistä tämä laite';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Vastaa otsikkoa ja runkoa';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5410,9 +5341,6 @@ class AppL10nFi extends AppL10n {
       'Oletusarvoisesti käytössä uusille ryhmille';
 
   @override
-  String get onDemand => 'On Demand';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Käytössä $arg2-ryhmille $arg1';
   }
@@ -5438,9 +5366,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Yksi suoritusaika ohjaa persoonaa, ryhmävuoroja, huoneen muistia, normeja, mielen teoriaa ja toimitusta.';
-
-  @override
-  String get oneTimeRun => 'Kerran lenkki';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5612,9 +5537,6 @@ class AppL10nFi extends AppL10n {
   String get outgoingWebhookUrl => 'Lähtevän webhookin URL-osoite';
 
   @override
-  String get outlookEmailReceived => 'Outlook-sähköposti vastaanotettu';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Korvaa tuonnin käyttäytymishuomautukset.';
 
@@ -5781,9 +5703,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Valitse aikataulu.';
-
-  @override
   String get pleaseEnterAFilename => 'Anna tiedostonimi.';
 
   @override
@@ -5801,10 +5720,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Anna, milloin rutiini suoritetaan.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Valitse tili tai anna kelvollinen yhteystunnus.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5965,9 +5880,6 @@ class AppL10nFi extends AppL10n {
       'kyselyt suoritetaan; kaikki kirjoittava hylätään.';
 
   @override
-  String get queryFilter => 'Kysely / suodatin';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'Jonossa ohjaajana nykyiselle ajolle: $arg1';
   }
@@ -5980,9 +5892,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, tuulihälytys';
 
   @override
   String get ranAScriptInThePage => 'Ajoi skriptin sivulla';
@@ -6237,12 +6146,6 @@ class AppL10nFi extends AppL10n {
       'Vaaditaan HTTPS:n tai TLS-välityspalvelimen takana. Koskee palvelimen jälkeen ';
 
   @override
-  String get requiredExampleBerlinDe => 'Pakollinen. Esimerkki: Berliini, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Pakollinen. Muoto: omistaja/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Varausavustajan pikanäppäin';
 
   @override
@@ -6349,10 +6252,6 @@ class AppL10nFi extends AppL10n {
   String get runNow => 'Suorita nyt';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Käytä saapuvia henkilökohtaisia WhatsApp-viestejä.';
-
-  @override
   String get runQuery => 'Suorita kysely';
 
   @override
@@ -6377,38 +6276,6 @@ class AppL10nFi extends AppL10n {
       'Suorita tämä palvelin: tilit, päivitykset, palveluntarjoajat, määritykset ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Suorita, kun vastaava Gmail-viesti saapuu.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Suorita, kun vastaava Outlook-sähköposti saapuu.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Suorita, kun uusi suodattimiasi vastaava ongelma avataan arkistossa.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Suorita, kun suodattimiasi vastaava uusi NeoRecall-muisti luodaan.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Suorita, kun ilmoitus saapuu laitteellesi.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Suorita, kun Slack-viesti vastaa valittua laajuutta.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Suorita, kun Teamsin chat-viesti vastaa valittua laajuutta.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Suorita, kun määritetyt säätapahtumat on ennustettu sijainnille.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'juosta. Kun mikä tahansa malli on pois päältä, toimittajat lisäävät mallit ';
 
@@ -6430,34 +6297,12 @@ class AppL10nFi extends AppL10n {
   String get runs => 'Suoritukset';
 
   @override
-  String get runsEveryDayAtTheSelected => 'Toimii joka päivä valittuna aikana.';
-
-  @override
-  String get runsFourTimesPerHour => 'Käynnistyy neljä kertaa tunnissa.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— suoritukset, viestit, muistit, integraatiot, tiedostot ja ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'ajot, viestit, muistit, integraatiot, tiedostot ja istunnot. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Kulkee maanantaista perjantaihin.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Toimii valittuina arkipäivinä.';
-
-  @override
-  String get runsOncePerHour => 'Käynnistyy kerran tunnissa.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Toimii kerran kuukaudessa valittuna päivänä.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Toimii vain, kun painat Suorita nyt.';
 
   @override
   String get runsPerDay => 'Juokse päivässä';
@@ -6477,9 +6322,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Ajot, työkalut, muisti, aikataulut, taidot ja MCP ovat kaikki saatavilla täältä.';
-
-  @override
-  String get runsTwicePerHour => 'Käynnistyy kahdesti tunnissa.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6776,9 +6618,6 @@ class AppL10nFi extends AppL10n {
   String get senderAddress => 'Lähettäjän osoite';
 
   @override
-  String get senderFilterOptional => 'Lähettäjäsuodatin (valinnainen)';
-
-  @override
   String get sentSharedAttachments => 'Lähetetyt jaetut liitteet.';
 
   @override
@@ -7062,9 +6901,6 @@ class AppL10nFi extends AppL10n {
       'Ohita tämä rutiini ennen kuin se kutsuu mallia.';
 
   @override
-  String get slackMessageReceived => 'Hidas viesti vastaanotettu';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Nuku $arg1-istunnot';
   }
@@ -7337,10 +7173,6 @@ class AppL10nFi extends AppL10n {
   String get supportUrl => 'Tuen URL-osoite';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Tuetut: rain_start, snow_start, wind_alert, temperature_bove, temperature_below';
-
-  @override
   String get switchAgent => 'Vaihda agenttia';
 
   @override
@@ -7385,9 +7217,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Tiimitilat, huoneet, kanavat ja live-yhteisöt.';
-
-  @override
-  String get teamsMessageReceived => 'Joukkueen viesti vastaanotettu';
 
   @override
   String get templates => 'Mallit';
@@ -7893,10 +7722,6 @@ class AppL10nFi extends AppL10n {
       'Tätä rutiinia ei ole vielä suoritettu loppuun, joten se alkaa edelleen klo ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Tämä rutiini suoritetaan vain, kun painat Suorita nyt.';
-
-  @override
   String get thisWeek => 'Tällä viikolla';
 
   @override
@@ -8250,9 +8075,6 @@ class AppL10nFi extends AppL10n {
   String get unlink => 'Poista linkitys';
 
   @override
-  String get unreadOnly => 'Vain lukematon';
-
-  @override
   String get unsavedChanges => 'Tallentamattomat muutokset';
 
   @override
@@ -8329,10 +8151,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Käytä yli 8 merkkiä. Pidemmät tunnuslauseet toimivat hyvin.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Käytä päivämäärää ja aikaa, esimerkiksi 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8583,9 +8401,6 @@ class AppL10nFi extends AppL10n {
       'Sää, kalenteri ja prioriteetit ennen päivän alkamista.';
 
   @override
-  String get weatherEvent => 'Säätapahtuma';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8656,10 +8471,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Se, mitä sinä ja NeoAgent sanotte, näkyy täällä ja chatissa.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'WhatsApp henkilökohtainen viesti vastaanotettu';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9163,9 +8974,6 @@ class AppL10nFi extends AppL10n {
   String get addCoreMemoryEntry => 'Lisää ydinmuistin syöttö';
 
   @override
-  String get channelId => 'Kanavan tunnus';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Tekoälyn luomat ja määrittelemättömät rutiinit käyttävät nykyistä oletusarvoa.';
 
@@ -9205,9 +9013,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get inProgress => 'Käynnissä';
-
-  @override
-  String get taskTrigger => 'Rutiinin laukaisin';
 
   @override
   String get bearerToken => 'Kantajatunnus';
@@ -9660,16 +9465,6 @@ class AppL10nFi extends AppL10n {
   String inArg1(Object? arg1) {
     return ' mallissa $arg1';
   }
-
-  @override
-  String get worldNews => 'Maailman uutisia';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Suorita, kun uudet maailmanotsikot ilmestyvät. Kehottesi päättää, ilmoittaako siitä sinulle.';
-
-  @override
-  String get newsKeywordsOptional => 'Avainsanat (valinnainen)';
 
   @override
   String get worldNewsSetup => 'World News -asetukset';
@@ -10375,340 +10170,7 @@ class AppL10nFi extends AppL10n {
   String get triggerSectionCalendar => 'Kalenteri';
 
   @override
-  String get triggerSectionFiles => 'Tiedostot ja asiakirjat';
-
-  @override
-  String get triggerSectionHome => 'Koti ja media';
-
-  @override
-  String get triggerSectionDevices => 'Laitteet ja paikat';
-
-  @override
-  String get triggerSectionTasks => 'Rutiinit';
-
-  @override
-  String get messagingMemberJoined => 'Jäsen liittyi';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Suorita, kun joku liittyy Discord-palvelimeen, Telegram- tai WhatsApp-ryhmään, Slack-kanavaan tai Matrix-huoneeseen.';
-
-  @override
-  String get messagingMemberLeft => 'Jäsen lähti';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Suorita, kun joku poistuu Discord-palvelimesta, Telegram- tai WhatsApp-ryhmästä, Slack-kanavasta tai Matrix-huoneesta.';
-
-  @override
-  String get messagingReactionAdded => 'Reaktio lisätty';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Juokse, kun sallittu henkilö reagoi viestiin yksityisessä chatissa.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Viestit katkaistu';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Suorita, kun viestiyhteys katkeaa ja tarvitsee sinua, esimerkiksi uloskirjautumisen jälkeen.';
-
-  @override
-  String get googleCalendarEventStarting => 'Google-kalenterin tapahtuma alkaa';
-
-  @override
-  String get googleCalendarEventCreated => 'Google-kalenterin tapahtuma luotu';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Suorita, kun uusi tapahtuma tai kutsu tulee näkyviin.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Outlook-kalenterin tapahtuma alkaa';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Nextcloud-kalenteritapahtuma alkaa';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Juokse tietty määrä minuutteja ennen jokaista tapahtumaa.';
-
-  @override
-  String get googleDriveFileAdded => 'Google Drive -tiedosto lisätty';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Suorita, kun tiedosto lisätään Driveen tai sen kansioon.';
-
-  @override
-  String get googleSheetsRowAdded => 'Google Sheets -rivi lisätty';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Suorita, kun taulukkoon tulee uusia rivejä.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive-tiedosto lisätty';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Suorita, kun tiedosto lisätään OneDrive-kansioon.';
-
-  @override
-  String get nextcloudFileAdded => 'Nextcloud-tiedosto lisätty';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Suorita, kun tiedosto lisätään Nextcloud-kansioon.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud-tiedosto jaettu kanssasi';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Suorita, kun joku jakaa tiedoston tai kansion kanssasi.';
-
-  @override
-  String get notionItemAdded => 'Käsitetietokantakohde lisätty';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Suorita, kun kohde lisätään Notion-tietokantaan.';
-
-  @override
-  String get notionItemUpdated => 'Käsitetietokannan kohde päivitetty';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Suorita, kun Notion-tietokannan alkio muuttuu.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello-kortti lisätty luetteloon';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Suorita, kun kortti luodaan tai siirretään luetteloon.';
-
-  @override
-  String get figmaCommentAdded => 'Figman kommentti lisätty';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Suorita, kun joku kommentoi Figma-tiedostoa.';
-
-  @override
-  String get githubPrOpened => 'GitHubin vetopyyntö avattiin';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Suorita, kun uusi vetopyyntö avataan arkistossa.';
-
-  @override
-  String get githubWorkflowRunFailed => 'GitHub-työnkulku epäonnistui';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Suorita, kun GitHub Actions -ajo epäonnistuu.';
-
-  @override
-  String get githubCommitPushed => 'GitHub-sitoumus työnnetty';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Suorita, kun uudet sitoumukset saavuttavat haaran.';
-
-  @override
-  String get mcpServerFailed => 'MCP-palvelin epäonnistui';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Suorita, kun toimiva MCP-palvelin epäonnistuu tai vaatii sisäänkirjautumisen.';
-
-  @override
-  String get homeAssistantStateChanged => 'Home Assistantin tila muuttunut';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Suorita, kun entiteetti muuttuu, saavuttaa tilan tai ylittää arvon.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify-raita muutettu';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Suorita, kun eri raita alkaa toistaa.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall päivittäinen yhteenveto valmis';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Suorita, kun päivän yhteenveto on lopullinen.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'NeoRecall-keskustelu tallennettu';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Suorita, kun tallennettu keskustelu päättyy.';
-
-  @override
-  String get geofenceTrigger => 'Sijainti geoaita';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Juokse, kun puhelimesi saapuu paikalle tai lähtee sieltä. Tarvitsee sijainnin seurannan puhelimessa.';
-
-  @override
-  String get healthMetricRecorded => 'Terveysmittari kirjattu';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Suorita, kun synkronoitu kuntolukema saapuu, valinnaisesti arvon ylä- tai alapuolella.';
-
-  @override
-  String get wearableConnectionChanged =>
-      'Käytettävä kytkettynä tai irrotettuna';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Suorita, kun puettava laite kytkeytyy tai katkeaa.';
-
-  @override
-  String get taskRunFinished => 'Toinen rutiini valmis';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Suorita toisen rutiinin valmistumisen, onnistumisen tai epäonnistumisen jälkeen.';
-
-  @override
-  String get appPackageOptional => 'Sovelluspaketti (valinnainen)';
-
-  @override
-  String get appPackageHelper => 'Esimerkiksi com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Mikä tahansa alusta';
-
-  @override
-  String get spaceIdOptional =>
-      'Palvelimen, ryhmän, kanavan tai huoneen tunnus (valinnainen)';
-
-  @override
-  String get spaceIdHelper => 'Tyhjät kellot, joissa botti on.';
-
-  @override
-  String get emojiOptional => 'Emoji (valinnainen)';
-
-  @override
-  String get chatIdOptional => 'Chat-tunnus (valinnainen)';
-
-  @override
-  String get platformOptional => 'Alusta (valinnainen)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Esimerkiksi whatsapp. Tyhjiä kellot kaikki.';
-
-  @override
-  String get minutesBefore => 'Minuuttia ennen';
-
-  @override
-  String get calendarIdOptional => 'Kalenteritunnus (valinnainen)';
-
-  @override
-  String get calendarIdHelper => 'Tyhjä käyttää ensisijaista kalenteriasi.';
-
-  @override
-  String get invitesOnly => 'Vain kutsut muilta';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalenteri';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Sen nimi Nextcloud-kalenteriluettelossa, esimerkiksi henkilökohtainen';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Tyhjät kellot koko Drivesta.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Empty tarkkailee juurikansiota.';
-
-  @override
-  String get driveFolderIdOptional => 'Kansion tunnus (valinnainen)';
-
-  @override
-  String get spreadsheetId => 'Laskentataulukon tunnus';
-
-  @override
-  String get sheetRange => 'Alue';
-
-  @override
-  String get sheetRangeHelper => 'Taulukon sarakkeet, esimerkiksi Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Kansion polku (valinnainen)';
-
-  @override
-  String get folderPathHelper => 'Esimerkiksi asiakirjat';
-
-  @override
-  String get notionDatabaseId => 'Tietokannan tunnus';
-
-  @override
-  String get trelloListId => 'Luettelon tunnus';
-
-  @override
-  String get figmaFileKey => 'Tiedostoavain';
-
-  @override
-  String get figmaFileKeyHelper => 'Tiedostolinkistä: figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Arkisto';
-
-  @override
-  String get workflowOptional => 'Työnkulku (valinnainen)';
-
-  @override
-  String get workflowHelper => 'Tiedostonimi, kuten ci.yml';
-
-  @override
-  String get branchOptional => 'Haara (valinnainen)';
-
-  @override
-  String get branchHelper => 'Tyhjä käyttää oletushaaraa.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP-palvelimen tunnus (valinnainen)';
-
-  @override
   String get entityId => 'Entiteetin tunnus';
-
-  @override
-  String get entityIdHelper => 'Esimerkiksi binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Kohdetila (valinnainen)';
-
-  @override
-  String get targetStateHelper => 'Esimerkiksi päällä';
-
-  @override
-  String get aboveOptional => 'Yllä (valinnainen)';
-
-  @override
-  String get belowOptional => 'Alla (valinnainen)';
-
-  @override
-  String get placeName => 'Paikan nimi';
 
   @override
   String get latitude => 'Leveysaste';
@@ -10717,63 +10179,18 @@ class AppL10nFi extends AppL10n {
   String get longitude => 'Pituusaste';
 
   @override
-  String get radiusMeters => 'Säde metreinä';
-
-  @override
-  String get geofenceTransition => 'Milloin';
-
-  @override
   String get arriving => 'Saapumassa';
 
   @override
   String get leaving => 'Lähtemässä';
 
   @override
-  String get healthMetric => 'Terveysmittari';
-
-  @override
-  String get healthMetricHelper => 'Esimerkiksi syke, askeleet, paino';
-
-  @override
-  String get wearableTransition => 'Kun puettavat';
-
-  @override
-  String get wearableConnects => 'Yhdistää';
-
-  @override
-  String get wearableDisconnects => 'Katkaisee yhteyden';
-
-  @override
-  String get sourceTask => 'Rutiinin jälkeen';
-
-  @override
   String get taskOutcome => 'Tulos';
-
-  @override
-  String get anyOutcome => 'Mikä tahansa tulos';
-
-  @override
-  String get succeeded => 'Onnistui';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 puuttuu tai ei kelpaa.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Viestit';
-
-  @override
-  String get triggerSectionDeveloper => 'Kehittäjä';
-
-  @override
-  String get triggerSectionMemory => 'Muisti';
-
-  @override
-  String get triggerSectionNews => 'Uutiset';
-
-  @override
-  String get triggerSectionSystem => 'Järjestelmä';
 
   @override
   String get searchTriggersHint =>
@@ -10783,15 +10200,7 @@ class AppL10nFi extends AppL10n {
   String get noTriggersMatch => 'Mikään laukaisin ei vastaa hakuasi.';
 
   @override
-  String get triggerAccountMissing => 'Ei vielä tiliä';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter valitsee ensimmäisen tuloksen';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 liipaisimet';
-  }
 
   @override
   String get addFromSkillsSh => 'Lisää osoitteesta skill.sh';
@@ -11502,13 +10911,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Nimet, sähköpostiosoitteet ja puhelinnumerot';
-
-  @override
-  String get phoneAlarmTrigger => 'Puhelimen herätys';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Suorita, kun seuraava jaettu Android-herätys erääntyy, noin minuutin tarkkuudella. Muutokset tulevat palvelimelle, kun puhelin synkronoi.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14634,20 +14036,7 @@ class AppL10nFi extends AppL10n {
   String get callThinking => 'Miettii…';
 
   @override
-  String get webWatchTrigger => 'Verkkosivu, syöte tai API muuttui';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Suorita, kun julkinen sivu, RSS-syöte tai JSON-arvo muuttuu tai täyttää ehdon.';
-
-  @override
   String get webWatchUrl => 'Osoite';
-
-  @override
-  String get webWatchUrlHelper => 'Julkinen http(s)-sivu, syöte tai API';
-
-  @override
-  String get webWatchMode => 'Seuraa';
 
   @override
   String get webWatchModePage => 'Sivun teksti';
@@ -14657,27 +14046,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Uudet syötteen kohteet';
-
-  @override
-  String get webWatchPath => 'JSON-polku (valinnainen)';
-
-  @override
-  String get webWatchPathHelper =>
-      'JSONille: missä arvo on, esim. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Sivu: suorita, kun tämä ilmestyy. Syöte: vain sen mainitsevat kohteet.';
-
-  @override
-  String get webWatchEquals => 'Yhtä kuin (valinnainen)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'JSONille: suorita, kun arvosta tulee täsmälleen tämä';
-
-  @override
-  String get webWatchInterval => 'Tarkista joka (minuutti)';
 
   @override
   String get resultChecks => 'Tuloksen tarkistukset';
@@ -14889,13 +14257,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Seurattava arvo (valinnainen)';
-
-  @override
-  String get triggerValueHelper =>
-      'Alla olevat ehdot testaavat tätä vastauksen arvoa. Tehtävä käynnistyy, kun arvo alkaa täyttää ne.';
-
-  @override
   String get triggerValueChoose => 'Valitse nykyisistä arvoista';
 
   @override
@@ -14904,6 +14265,10 @@ class AppL10nFi extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Kaikki tällä palvelimella voivat yhdistää oman tilinsä. Kukaan ei näe tiliäsi eikä salaisuuksia.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Vain ylläpitäjät näkevät tämän kytkimen.';
 
   @override
   String get customIntegrationShared => 'Tämän palvelimen ylläpitäjän jakama';
@@ -14972,4 +14337,197 @@ class AppL10nFi extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Näyttää suorituksissa, mitä malli ajatteli ennen kutakin vaihetta. Vain sinä näet sen, ja se poistetaan automaattisesti jonkin ajan kuluttua. Koskee uusia suorituksia.';
+
+  @override
+  String get routineWhen => 'Kun jokin näistä tapahtuu';
+
+  @override
+  String get routineOnlyWhile => 'Mutta vain, kun';
+
+  @override
+  String get routineThen => 'Silloin agenttisi hoitaa asian';
+
+  @override
+  String get routineOr => 'tai';
+
+  @override
+  String get routineAnd => 'ja';
+
+  @override
+  String get routineMatchAll => 'kaikki pätee';
+
+  @override
+  String get routineMatchAny => 'jokin näistä pätee';
+
+  @override
+  String get routineAddTrigger => 'Lisää laukaisin';
+
+  @override
+  String get routineNoTriggers =>
+      'Ilman laukaisinta rutiini suoritetaan vain, kun käynnistät sen.';
+
+  @override
+  String get routineNoConditions => 'Ilman ehtoa se suoritetaan joka kerta.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Valitse, mikä käynnistää rutiinin. Voit lisätä useita; mikä tahansa niistä riittää.';
+
+  @override
+  String get routineMoreTriggers =>
+      'Lisää tulee näkyviin, kun yhdistät muita sovelluksia.';
+
+  @override
+  String get routineSentenceOnDemand => 'Suoritetaan vain, kun käynnistät sen.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Käynnistää: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Käynnistää: $arg1 – mutta vain, kun: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'ei: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'alkaen $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return '$arg1 asti';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'sisältää ”$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'on ”$arg1”';
+  }
+
+  @override
+  String get routineContains => 'sisältää';
+
+  @override
+  String get routineEquals => 'on täsmälleen';
+
+  @override
+  String get routineAbove => 'on yli';
+
+  @override
+  String get routineBelow => 'on alle';
+
+  @override
+  String get routineBetween => 'on välillä';
+
+  @override
+  String get routineFrom => 'Alkaen';
+
+  @override
+  String get routineUntil => 'Asti';
+
+  @override
+  String get routineEveryDay => 'Päivää ei ole valittu: pätee joka päivä.';
+
+  @override
+  String get routineValue => 'Arvo';
+
+  @override
+  String get routineEventValue => 'Mitä tarkastellaan';
+
+  @override
+  String get routineEventOther => 'Jotain muuta…';
+
+  @override
+  String get routineEventPath => 'Arvon nimi';
+
+  @override
+  String get routineEventPathHelp =>
+      'Kuten sitä kutsutaan tapahtumassa, esimerkiksi order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Tarkastelee sitä, mitä laukaisin tuo mukanaan, kuten sähköpostia. Aikataulu ei tuo mitään, joten siinä tämä ohitetaan.';
+
+  @override
+  String get routineWords => 'Minkä pitää olla totta?';
+
+  @override
+  String get routineWordsExample => 'Esimerkiksi: asia on todella kiireellinen';
+
+  @override
+  String get routineInverted => 'Käännä';
+
+  @override
+  String get routineInvertedHelp => 'Suoritetaan vain, kun tämä ei päde.';
+
+  @override
+  String get routineGroup => 'Ryhmä';
+
+  @override
+  String get routineGroupHelp =>
+      'Keskenään yhdistetyt ehdot, kuten ”A ja (B tai C)”.';
+
+  @override
+  String get routineAccountMissing => 'Valitse yhdistetty tili.';
+
+  @override
+  String get routineBlockGone =>
+      'Tämä ei ole enää täällä saatavilla. Se pysyy sellaisena kuin se tallennettiin; poista se, jos et tarvitse sitä.';
+
+  @override
+  String get routineTimeMissing => 'Valitse aikaväli tai viikonpäivä.';
+
+  @override
+  String get routineValueMissing =>
+      'Valitse, mitä tarkastellaan, ja anna arvo.';
+
+  @override
+  String get routineWordsMissing => 'Kirjoita, minkä pitää olla totta.';
+
+  @override
+  String get routineCheckNow => 'Tarkista nyt';
+
+  @override
+  String get routineCheckMet => 'Pätee juuri nyt';
+
+  @override
+  String get routineCheckUnmet => 'Ei päde juuri nyt';
+
+  @override
+  String get routineCheckUnknown => 'Ei voitu lukea';
+
+  @override
+  String get routineCheckLater => 'Ratkeaa käynnistyessä';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Seuraava suoritus: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Pidätetty $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Lisää ehto';
+
+  @override
+  String get routineComparison => 'Vertailu';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '”$arg1”';
+  }
 }

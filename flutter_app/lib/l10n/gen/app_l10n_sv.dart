@@ -470,10 +470,6 @@ class AppL10nSv extends AppL10n {
       'Administratörsbidrag, inbjudningslänkar och hanteringsändringar visas här.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Avancerat manuellt schema för specialfall.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Avancerat: minut timme dag månad veckodag.';
 
@@ -645,9 +641,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android kunde inte starta';
-
-  @override
-  String get androidNotificationReceived => 'Android-avisering mottagen';
 
   @override
   String get androidOnly => 'Endast Android';
@@ -992,11 +985,6 @@ class AppL10nSv extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 vid $arg3';
   }
 
   @override
@@ -1590,9 +1578,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Tilldelad (valfritt)';
-
-  @override
   String get assistant => 'Assistent';
 
   @override
@@ -1645,9 +1630,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get authenticatorCode => 'Autentiseringskod';
-
-  @override
-  String get authorOptional => 'Författare (valfritt)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1956,10 +1938,6 @@ class AppL10nSv extends AppL10n {
       'Välj hur mycket du vill konfigurera nu. Båda alternativen kan ändras senare.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Välj hur denna rutin ska starta. Manuell körs endast via Kör nu. Schema är tidsbaserat. Integrationsutlösare aktiveras från anslutna officiella appar.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Välj en för att komma igång nu. Du kan lägga till mer senare.';
 
@@ -2106,10 +2084,6 @@ class AppL10nSv extends AppL10n {
       'Kommaseparerade, till exempel #allmänt, #hjälp';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Komma separerad. Frågan måste ha dem alla.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Kommandot misslyckades ($arg1): $arg2';
   }
@@ -2251,10 +2225,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get connectInstance => 'Anslut instans';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Anslut denna integration först för att välja ett konto.';
 
   @override
   String get connectToThisServer => 'Anslut till denna server';
@@ -2608,10 +2578,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get credentialUse => 'Användning av legitimation';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron-baserade återkommande körningar och engångsutförande.';
 
   @override
   String get cronExpression => 'Cron uttryck';
@@ -3206,9 +3172,6 @@ class AppL10nSv extends AppL10n {
   String get errorsProblemsFailures => 'fel problem misslyckanden';
 
   @override
-  String get eventTypesCommaSeparated => 'Händelsetyper (kommaseparerade)';
-
-  @override
   String get every15Minutes => 'Var 15:e minut';
 
   @override
@@ -3479,9 +3442,6 @@ class AppL10nSv extends AppL10n {
   String get focusedExecutionProfile => 'Fokuserad utförandeprofil';
 
   @override
-  String get folderIdOptional => 'Mapp-ID (valfritt)';
-
-  @override
   String get folderUnavailable => 'Mappen är inte tillgänglig';
 
   @override
@@ -3592,12 +3552,6 @@ class AppL10nSv extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot och OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'GitHub ärendet öppnat';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall-minne skapat';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'Utgivningskontrollen av GitHub misslyckades med HTTP $arg1.';
   }
@@ -3605,13 +3559,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'GitHub release nyttolast var inte en release lista.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub användarnamn som öppnade problemet';
-
-  @override
-  String get gmailMessageReceived => 'Gmail-meddelande mottaget';
 
   @override
   String get good => 'Bra';
@@ -3830,9 +3777,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Om tjänsten kräver en token vid utgående förfrågningar.';
-
-  @override
-  String get ignoreGroups => 'Ignorera grupper';
 
   @override
   String get ignoreThisChat => 'Ignorera den här chatten';
@@ -4130,9 +4074,6 @@ class AppL10nSv extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etikett (bara du ser den)';
 
   @override
-  String get labelsOptional => 'Etiketter (valfritt)';
-
-  @override
   String get last24Hours => 'Senaste 24 timmarna';
 
   @override
@@ -4402,9 +4343,6 @@ class AppL10nSv extends AppL10n {
   String get localSetup => 'LOKAL INSTÄLLNING';
 
   @override
-  String get locationCityOrPlace => 'Plats (stad eller plats)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Plats krävs för utlösare av väderhändelser';
 
@@ -4504,16 +4442,10 @@ class AppL10nSv extends AppL10n {
   String get manualDestination => 'Manuell destination';
 
   @override
-  String get manualTrigger => 'Manuell avtryckare';
-
-  @override
   String get masterPassword => 'Huvudlösenord';
 
   @override
   String get matchThisDevice => 'Matcha den här enheten';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Matchade mot titel och kropp';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5401,9 +5333,6 @@ class AppL10nSv extends AppL10n {
   String get onByDefaultForNewGroups => 'På som standard för nya grupper';
 
   @override
-  String get onDemand => 'På begäran';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'På för $arg1 av $arg2-grupper';
   }
@@ -5429,9 +5358,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'En körning styr persona, gruppturtagning, rumsminne, normer, Theory of Mind och leverans.';
-
-  @override
-  String get oneTimeRun => 'Engångskörning';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5603,9 +5529,6 @@ class AppL10nSv extends AppL10n {
   String get outgoingWebhookUrl => 'Utgående webhook-URL';
 
   @override
-  String get outlookEmailReceived => 'Outlook-e-post mottagen';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Skriv över beteendeanteckningar från importen.';
 
@@ -5771,9 +5694,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Välj ett schema.';
-
-  @override
   String get pleaseEnterAFilename => 'Vänligen ange ett filnamn.';
 
   @override
@@ -5790,10 +5710,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get pleaseEnterWhenTheTaskShould => 'Ange när rutinen ska köras.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Välj ett konto eller ange ett giltigt anslutnings-ID.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5955,9 +5871,6 @@ class AppL10nSv extends AppL10n {
       'frågor körs; allt som skriver avvisas.';
 
   @override
-  String get queryFilter => 'Fråga / Filter';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'I kö som styrning för den aktuella körningen: $arg1';
   }
@@ -5970,9 +5883,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'regn_start, vind_varning';
 
   @override
   String get ranAScriptInThePage => 'Körde ett skript på sidan';
@@ -6226,12 +6136,6 @@ class AppL10nSv extends AppL10n {
       'Krävs bakom HTTPS eller en TLS-proxy. Gäller efter en server ';
 
   @override
-  String get requiredExampleBerlinDe => 'Obligatoriskt. Exempel: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Obligatoriskt. Format: ägare/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Snabbknapp för reservassistent';
 
   @override
@@ -6338,10 +6242,6 @@ class AppL10nSv extends AppL10n {
   String get runNow => 'Kör nu';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Kör på inkommande personliga WhatsApp-meddelanden.';
-
-  @override
   String get runQuery => 'Kör fråga';
 
   @override
@@ -6366,38 +6266,6 @@ class AppL10nSv extends AppL10n {
       'Kör den här servern: konton, uppdateringar, leverantörer, konfiguration ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Kör när ett matchande Gmail-meddelande kommer.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Kör när ett matchande Outlook-e-postmeddelande kommer.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Kör när ett nytt problem som matchar dina filter öppnas i ett arkiv.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Kör när ett nytt NeoRecall-minne som matchar dina filter skapas.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Kör när en avisering kommer till din enhet.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Kör när ett Slack-meddelande matchar det valda omfånget.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Kör när ett Teams chattmeddelande matchar det valda omfånget.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Kör när konfigurerade väderhändelser prognostiseras för en plats.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'sikt. Medan alla modeller är avstängda, lägger modeller som leverantörer till ';
 
@@ -6419,33 +6287,12 @@ class AppL10nSv extends AppL10n {
   String get runs => 'Körningar';
 
   @override
-  String get runsEveryDayAtTheSelected => 'Körs varje dag vid vald tid.';
-
-  @override
-  String get runsFourTimesPerHour => 'Går fyra gånger i timmen.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— körningar, meddelanden, minnen, integrationer, filer och ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'körningar, meddelanden, minnen, integrationer, filer och sessioner. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Pågår måndag till fredag.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Körs på utvalda vardagar.';
-
-  @override
-  String get runsOncePerHour => 'Går en gång i timmen.';
-
-  @override
-  String get runsOncePerMonthOnThe => 'Körs en gång i månaden den valda dagen.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Körs endast när du trycker på Kör nu.';
 
   @override
   String get runsPerDay => 'Kör per dag';
@@ -6465,9 +6312,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Löpningar, verktyg, minne, schemaläggning, färdigheter och MCP är alla tillgängliga här.';
-
-  @override
-  String get runsTwicePerHour => 'Går två gånger i timmen.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6766,9 +6610,6 @@ class AppL10nSv extends AppL10n {
   String get senderAddress => 'Avsändarens adress';
 
   @override
-  String get senderFilterOptional => 'Avsändarfilter (valfritt)';
-
-  @override
   String get sentSharedAttachments => 'Skickade delade bilagor.';
 
   @override
@@ -7052,9 +6893,6 @@ class AppL10nSv extends AppL10n {
       'Hoppa över den här rutinen innan den anropar modellen.';
 
   @override
-  String get slackMessageReceived => 'Slack meddelande mottaget';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Sömn $arg1 sessioner';
   }
@@ -7327,10 +7165,6 @@ class AppL10nSv extends AppL10n {
   String get supportUrl => 'Support URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Stöds: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Byt agent';
 
   @override
@@ -7375,9 +7209,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Teamutrymmen, rum, kanaler och live-gemenskaper.';
-
-  @override
-  String get teamsMessageReceived => 'Teams meddelande mottaget';
 
   @override
   String get templates => 'Mallar';
@@ -7883,10 +7714,6 @@ class AppL10nSv extends AppL10n {
       'Den här rutinen har ingen slutförd körning ännu, så den börjar fortfarande vid ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Den här rutinen körs bara när du trycker på Kör nu.';
-
-  @override
   String get thisWeek => 'Denna vecka';
 
   @override
@@ -8240,9 +8067,6 @@ class AppL10nSv extends AppL10n {
   String get unlink => 'Ta bort länken';
 
   @override
-  String get unreadOnly => 'Endast oläst';
-
-  @override
   String get unsavedChanges => 'Osparade ändringar';
 
   @override
@@ -8319,10 +8143,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Använd 8+ tecken. Längre lösenfraser fungerar bra.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Använd ett datum och en tid, till exempel 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8573,9 +8393,6 @@ class AppL10nSv extends AppL10n {
       'Väder, kalender och prioriteringar innan din dag börjar.';
 
   @override
-  String get weatherEvent => 'Väderhändelse';
-
-  @override
   String get web => 'Webb';
 
   @override
@@ -8645,10 +8462,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Det du och NeoAgent säger visas här och i chatten.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'WhatsApp personligt meddelande mottaget';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9150,9 +8963,6 @@ class AppL10nSv extends AppL10n {
   String get addCoreMemoryEntry => 'Lägg till kärnminne';
 
   @override
-  String get channelId => 'Kanal-ID';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI-skapade och ospecificerade rutiner använder den nuvarande standarden.';
 
@@ -9192,9 +9002,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get inProgress => 'Pågår';
-
-  @override
-  String get taskTrigger => 'Rutinutlösare';
 
   @override
   String get bearerToken => 'Bärartoken';
@@ -9649,16 +9456,6 @@ class AppL10nSv extends AppL10n {
   String inArg1(Object? arg1) {
     return ' i $arg1';
   }
-
-  @override
-  String get worldNews => 'Världsnyheter';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Kör när nya världsrubriker dyker upp. Din uppmaning avgör om du vill meddela dig.';
-
-  @override
-  String get newsKeywordsOptional => 'Sökord (valfritt)';
 
   @override
   String get worldNewsSetup => 'World News Setup';
@@ -10363,340 +10160,7 @@ class AppL10nSv extends AppL10n {
   String get triggerSectionCalendar => 'Kalender';
 
   @override
-  String get triggerSectionFiles => 'Filer och dokument';
-
-  @override
-  String get triggerSectionHome => 'Hem och media';
-
-  @override
-  String get triggerSectionDevices => 'Enheter och platser';
-
-  @override
-  String get triggerSectionTasks => 'Rutiner';
-
-  @override
-  String get messagingMemberJoined => 'Medlem gick med';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Kör när någon går med i en Discord-server, Telegram- eller WhatsApp-grupp, Slack-kanal eller Matrix-rum.';
-
-  @override
-  String get messagingMemberLeft => 'Medlem lämnade';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Kör när någon lämnar en Discord-server, Telegram- eller WhatsApp-grupp, Slack-kanal eller Matrix-rum.';
-
-  @override
-  String get messagingReactionAdded => 'Reaktion tillagd';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Kör när en tillåten person reagerar på ett meddelande i en privat chatt.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Meddelanden har kopplats bort';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Kör när en meddelandeanslutning stoppas och behöver dig, till exempel efter en utloggning.';
-
-  @override
-  String get googleCalendarEventStarting => 'Google Kalender-händelse startar';
-
-  @override
-  String get googleCalendarEventCreated => 'Google Kalender-händelse skapad';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Kör när en ny händelse eller inbjudan dyker upp.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Outlook-kalenderhändelsen startar';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Nextcloud Kalender-händelse startar';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Kör ett visst antal minuter före varje evenemang.';
-
-  @override
-  String get googleDriveFileAdded => 'Google Drive-fil har lagts till';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Kör när en fil läggs till på Drive eller en mapp i den.';
-
-  @override
-  String get googleSheetsRowAdded => 'Google Kalkylark-raden har lagts till';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Kör när nya rader dyker upp i ett ark.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive-fil har lagts till';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Kör när en fil läggs till i en OneDrive-mapp.';
-
-  @override
-  String get nextcloudFileAdded => 'Nextcloud-filen har lagts till';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Kör när en fil läggs till i en Nextcloud-mapp.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud-fil delad med dig';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Kör när någon delar en fil eller mapp med dig.';
-
-  @override
-  String get notionItemAdded => 'Begreppsdatabasobjekt har lagts till';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Kör när ett objekt läggs till i en Notion-databas.';
-
-  @override
-  String get notionItemUpdated => 'Begreppsdatabasobjekt uppdaterat';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Kör när ett objekt i en Notion-databas ändras.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello-kort har lagts till i listan';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Kör när ett kort skapas i eller flyttas till en lista.';
-
-  @override
-  String get figmaCommentAdded => 'Figma kommentar tillagd';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Kör när någon kommenterar en Figma-fil.';
-
-  @override
-  String get githubPrOpened => 'GitHub pull-begäran har öppnats';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Kör när en ny pull-begäran öppnas i ett arkiv.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'Körningen av GitHub-arbetsflödet misslyckades';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Kör när en GitHub Actions-körning misslyckas.';
-
-  @override
-  String get githubCommitPushed => 'GitHub commit pushad';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Kör när nya commits når en filial.';
-
-  @override
-  String get mcpServerFailed => 'MCP-servern misslyckades';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Kör när en MCP-server som fungerade misslyckas eller behöver logga in.';
-
-  @override
-  String get homeAssistantStateChanged =>
-      'Hemassistentens tillstånd har ändrats';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Kör när en enhet ändras, når ett tillstånd eller korsar ett värde.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify-spåret har ändrats';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Kör när ett annat spår börjar spelas.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'NeoRecall daglig sammanfattning klar';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Kör när sammanfattningen av en dag är slutgiltig.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall-konversation inspelad';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Kör när en inspelad konversation avslutas.';
-
-  @override
-  String get geofenceTrigger => 'Plats geofence';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Kör när din telefon kommer till eller lämnar en plats. Behöver platsspårning på telefonen.';
-
-  @override
-  String get healthMetricRecorded => 'Hälsomått registrerat';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Kör när en synkroniserad hälsoavläsning kommer, eventuellt över eller under ett värde.';
-
-  @override
-  String get wearableConnectionChanged => 'Bärbar ansluten eller frånkopplad';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Kör när din bärbara ansluts eller kopplas bort.';
-
-  @override
-  String get taskRunFinished => 'En annan rutin avslutad';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Kör efter att en annan rutin har slutförts, lyckats eller misslyckats.';
-
-  @override
-  String get appPackageOptional => 'Apppaket (valfritt)';
-
-  @override
-  String get appPackageHelper => 'Till exempel com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Vilken plattform som helst';
-
-  @override
-  String get spaceIdOptional =>
-      'Server-, grupp-, kanal- eller rums-ID (valfritt)';
-
-  @override
-  String get spaceIdHelper => 'Empty bevakar alla som boten är i.';
-
-  @override
-  String get emojiOptional => 'Emoji (valfritt)';
-
-  @override
-  String get chatIdOptional => 'Chatt-ID (valfritt)';
-
-  @override
-  String get platformOptional => 'Plattform (valfritt)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Till exempel whatsapp. Tom klockor alla.';
-
-  @override
-  String get minutesBefore => 'Minuter innan';
-
-  @override
-  String get calendarIdOptional => 'Kalender-ID (valfritt)';
-
-  @override
-  String get calendarIdHelper => 'Empty använder din primära kalender.';
-
-  @override
-  String get invitesOnly => 'Endast inbjudningar från andra';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalender';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Dess namn i Nextcloud-kalenderlistan, till exempel personligt';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Empty bevakar hela Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Empty bevakar rotmappen.';
-
-  @override
-  String get driveFolderIdOptional => 'Mapp-ID (valfritt)';
-
-  @override
-  String get spreadsheetId => 'Kalkylarks-ID';
-
-  @override
-  String get sheetRange => 'Räckvidd';
-
-  @override
-  String get sheetRangeHelper => 'Tabellens kolumner, till exempel Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mappsökväg (valfritt)';
-
-  @override
-  String get folderPathHelper => 'Till exempel dokument';
-
-  @override
-  String get notionDatabaseId => 'Databas-ID';
-
-  @override
-  String get trelloListId => 'List-ID';
-
-  @override
-  String get figmaFileKey => 'Filnyckel';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'Från fillänken: figma.com/file/<nyckel>/...';
-
-  @override
-  String get githubRepository => 'Förvar';
-
-  @override
-  String get workflowOptional => 'Arbetsflöde (valfritt)';
-
-  @override
-  String get workflowHelper => 'Filnamn som ci.yml';
-
-  @override
-  String get branchOptional => 'Filial (valfritt)';
-
-  @override
-  String get branchHelper => 'Empty använder standardgrenen.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP-server-ID (valfritt)';
-
-  @override
   String get entityId => 'Enhets-ID';
-
-  @override
-  String get entityIdHelper => 'Till exempel binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Målstatus (valfritt)';
-
-  @override
-  String get targetStateHelper => 'Till exempel på';
-
-  @override
-  String get aboveOptional => 'Ovan (valfritt)';
-
-  @override
-  String get belowOptional => 'Nedan (valfritt)';
-
-  @override
-  String get placeName => 'Ortsnamn';
 
   @override
   String get latitude => 'Latitud';
@@ -10705,63 +10169,18 @@ class AppL10nSv extends AppL10n {
   String get longitude => 'Longitud';
 
   @override
-  String get radiusMeters => 'Radie i meter';
-
-  @override
-  String get geofenceTransition => 'När';
-
-  @override
   String get arriving => 'Anländer';
 
   @override
   String get leaving => 'Lämnar';
 
   @override
-  String get healthMetric => 'Hälsomått';
-
-  @override
-  String get healthMetricHelper => 'Till exempel hjärtfrekvens, steg, vikt';
-
-  @override
-  String get wearableTransition => 'När den bärbara';
-
-  @override
-  String get wearableConnects => 'Ansluter';
-
-  @override
-  String get wearableDisconnects => 'Kopplar bort';
-
-  @override
-  String get sourceTask => 'Efter rutin';
-
-  @override
   String get taskOutcome => 'Resultat';
-
-  @override
-  String get anyOutcome => 'Vilket resultat som helst';
-
-  @override
-  String get succeeded => 'Lyckades';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 saknas eller är ogiltig.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Meddelanden';
-
-  @override
-  String get triggerSectionDeveloper => 'Utvecklare';
-
-  @override
-  String get triggerSectionMemory => 'Minne';
-
-  @override
-  String get triggerSectionNews => 'Nyheter';
-
-  @override
-  String get triggerSectionSystem => 'System';
 
   @override
   String get searchTriggersHint => 'Sök utlösare, appar eller händelser';
@@ -10770,15 +10189,7 @@ class AppL10nSv extends AppL10n {
   String get noTriggersMatch => 'Ingen trigger matchar din sökning.';
 
   @override
-  String get triggerAccountMissing => 'Inget konto ännu';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter väljer det första resultatet';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 triggers';
-  }
 
   @override
   String get addFromSkillsSh => 'Lägg till från skills.sh';
@@ -11487,13 +10898,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get phoneSyncContactsHint => 'Namn, e-postadresser och telefonnummer';
-
-  @override
-  String get phoneAlarmTrigger => 'Telefonlarm';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Körs när nästa delade Android-larm närmar sig, ungefär en minut innan. Ändringar når servern när telefonen synkar.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14623,21 +14027,7 @@ class AppL10nSv extends AppL10n {
   String get callThinking => 'Tänker…';
 
   @override
-  String get webWatchTrigger => 'Webbsida, flöde eller API ändrat';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Kör när en offentlig sida, ett RSS-flöde eller ett JSON-värde ändras eller uppfyller ett villkor.';
-
-  @override
   String get webWatchUrl => 'Adress';
-
-  @override
-  String get webWatchUrlHelper =>
-      'En offentlig http(s)-sida, ett flöde eller ett API';
-
-  @override
-  String get webWatchMode => 'Bevaka';
 
   @override
   String get webWatchModePage => 'Sidtext';
@@ -14647,27 +14037,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nya flödesposter';
-
-  @override
-  String get webWatchPath => 'JSON-sökväg (valfritt)';
-
-  @override
-  String get webWatchPathHelper =>
-      'För JSON: var värdet finns, t.ex. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Sida: kör när detta dyker upp. Flöde: bara poster som nämner det.';
-
-  @override
-  String get webWatchEquals => 'Lika med (valfritt)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'För JSON: kör när värdet blir exakt detta';
-
-  @override
-  String get webWatchInterval => 'Kontrollera var (minut)';
 
   @override
   String get resultChecks => 'Resultatkontroller';
@@ -14879,13 +14248,6 @@ class AppL10nSv extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Värde att bevaka (valfritt)';
-
-  @override
-  String get triggerValueHelper =>
-      'Villkoren nedan testar det här värdet i svaret. Uppgiften startar när det börjar uppfylla dem.';
-
-  @override
   String get triggerValueChoose => 'Välj bland aktuella värden';
 
   @override
@@ -14894,6 +14256,10 @@ class AppL10nSv extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Alla på den här servern kan ansluta sitt eget konto. Ingen ser ditt konto eller hemligheterna.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Bara administratörer ser det här reglaget.';
 
   @override
   String get customIntegrationShared =>
@@ -14963,4 +14329,195 @@ class AppL10nSv extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Visar under körningar vad modellen tänkte före varje steg. Bara du kan se det, och det raderas automatiskt efter ett tag. Gäller nya körningar.';
+
+  @override
+  String get routineWhen => 'När något av detta händer';
+
+  @override
+  String get routineOnlyWhile => 'Men bara medan';
+
+  @override
+  String get routineThen => 'Då tar din agent hand om det';
+
+  @override
+  String get routineOr => 'eller';
+
+  @override
+  String get routineAnd => 'och';
+
+  @override
+  String get routineMatchAll => 'allt stämmer';
+
+  @override
+  String get routineMatchAny => 'något av det stämmer';
+
+  @override
+  String get routineAddTrigger => 'Lägg till utlösare';
+
+  @override
+  String get routineNoTriggers =>
+      'Utan utlösare körs rutinen bara när du startar den.';
+
+  @override
+  String get routineNoConditions => 'Utan villkor körs den varje gång.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Välj vad som startar rutinen. Du kan lägga till flera; en av dem räcker.';
+
+  @override
+  String get routineMoreTriggers => 'Fler visas när du ansluter andra appar.';
+
+  @override
+  String get routineSentenceOnDemand => 'Körs bara när du startar den.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Körs vid: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Körs vid: $arg1 – men bara medan: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'inte: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'från $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'till $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'innehåller ”$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'är ”$arg1”';
+  }
+
+  @override
+  String get routineContains => 'innehåller';
+
+  @override
+  String get routineEquals => 'är exakt';
+
+  @override
+  String get routineAbove => 'är över';
+
+  @override
+  String get routineBelow => 'är under';
+
+  @override
+  String get routineBetween => 'är mellan';
+
+  @override
+  String get routineFrom => 'Från';
+
+  @override
+  String get routineUntil => 'Till';
+
+  @override
+  String get routineEveryDay => 'Ingen dag vald: gäller varje dag.';
+
+  @override
+  String get routineValue => 'Värde';
+
+  @override
+  String get routineEventValue => 'Vad som granskas';
+
+  @override
+  String get routineEventOther => 'Något annat…';
+
+  @override
+  String get routineEventPath => 'Värdets namn';
+
+  @override
+  String get routineEventPathHelp =>
+      'Som det heter i händelsen, till exempel order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Granskar det som en utlösare har med sig, till exempel ett mejl. Ett schema har inget med sig, så där hoppas detta över.';
+
+  @override
+  String get routineWords => 'Vad måste vara sant?';
+
+  @override
+  String get routineWordsExample => 'Till exempel: det är verkligen brådskande';
+
+  @override
+  String get routineInverted => 'Vänd';
+
+  @override
+  String get routineInvertedHelp => 'Körs bara medan detta inte stämmer.';
+
+  @override
+  String get routineGroup => 'Grupp';
+
+  @override
+  String get routineGroupHelp =>
+      'Villkor som hör ihop inbördes, till exempel ”A och (B eller C)”.';
+
+  @override
+  String get routineAccountMissing => 'Välj det anslutna kontot.';
+
+  @override
+  String get routineBlockGone =>
+      'Detta är inte längre tillgängligt här. Det förblir som det sparades; ta bort det om du inte behöver det.';
+
+  @override
+  String get routineTimeMissing => 'Välj ett tidsintervall eller en veckodag.';
+
+  @override
+  String get routineValueMissing => 'Välj vad som granskas och ange ett värde.';
+
+  @override
+  String get routineWordsMissing => 'Skriv vad som måste vara sant.';
+
+  @override
+  String get routineCheckNow => 'Kontrollera nu';
+
+  @override
+  String get routineCheckMet => 'Stämmer just nu';
+
+  @override
+  String get routineCheckUnmet => 'Stämmer inte just nu';
+
+  @override
+  String get routineCheckUnknown => 'Kunde inte läsas';
+
+  @override
+  String get routineCheckLater => 'Avgörs vid start';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Nästa körning: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Hölls tillbaka $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Lägg till villkor';
+
+  @override
+  String get routineComparison => 'Jämförelse';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '”$arg1”';
+  }
 }

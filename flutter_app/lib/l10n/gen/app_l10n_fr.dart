@@ -482,10 +482,6 @@ class AppL10nFr extends AppL10n {
       'Les subventions d\'administrateur, les liens d\'invitation et les changements de gestion s\'affichent ici.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Planification manuelle avancée pour les cas particuliers.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Avancé : minute heure jour mois jour de la semaine.';
 
@@ -657,9 +653,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android n\'a pas pu démarrer';
-
-  @override
-  String get androidNotificationReceived => 'Notification Android reçue';
 
   @override
   String get androidOnly => 'Android uniquement';
@@ -1004,11 +997,6 @@ class AppL10nFr extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 et $arg3';
   }
 
   @override
@@ -1602,9 +1590,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Destinataire (facultatif)';
-
-  @override
   String get assistant => 'Assistante';
 
   @override
@@ -1657,9 +1642,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get authenticatorCode => 'Code d\'authentification';
-
-  @override
-  String get authorOptional => 'Auteur (facultatif)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1970,10 +1952,6 @@ class AppL10nFr extends AppL10n {
       'Choisissez combien vous souhaitez configurer maintenant. Les deux options peuvent être modifiées ultérieurement.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Choisissez comment cette routine doit démarrer. Le mode manuel s\'exécute uniquement via Exécuter maintenant. La planification est basée sur l\'heure. Les déclencheurs d\'intégration proviennent des applications officielles connectées.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Choisissez-en un pour commencer maintenant. Vous pourrez en ajouter d’autres plus tard.';
 
@@ -2121,10 +2099,6 @@ class AppL10nFr extends AppL10n {
       'Séparés par des virgules, par exemple #general, #help';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Virgule séparée. Le problème doit les avoir tous.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Échec de la commande ($arg1) : $arg2';
   }
@@ -2270,10 +2244,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get connectInstance => 'Connecter l\'instance';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Connectez d\'abord cette intégration pour choisir un compte.';
 
   @override
   String get connectToThisServer => 'Connectez-vous à ce serveur';
@@ -2632,10 +2602,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get credentialUse => 'Utilisation des informations d\'identification';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Exécutions récurrentes basées sur Cron et exécution ponctuelle.';
 
   @override
   String get cronExpression => 'Expression Cron';
@@ -3239,10 +3205,6 @@ class AppL10nFr extends AppL10n {
   String get errorsProblemsFailures => 'erreurs problèmes échecs';
 
   @override
-  String get eventTypesCommaSeparated =>
-      'Types d\'événements (séparés par des virgules)';
-
-  @override
   String get every15Minutes => 'Toutes les 15 minutes';
 
   @override
@@ -3514,9 +3476,6 @@ class AppL10nFr extends AppL10n {
   String get focusedExecutionProfile => 'Profil d\'exécution ciblé';
 
   @override
-  String get folderIdOptional => 'ID du dossier (facultatif)';
-
-  @override
   String get folderUnavailable => 'Dossier indisponible';
 
   @override
@@ -3628,12 +3587,6 @@ class AppL10nFr extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'Copilote GitHub et OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'Problème GitHub ouvert';
-
-  @override
-  String get neorecallMemoryCreated => 'Mémoire NeoRecall créée';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'La vérification de la version GitHub a échoué avec HTTP $arg1.';
   }
@@ -3641,13 +3594,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'La charge utile de la version GitHub n’était pas une liste de versions.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'Nom d\'utilisateur GitHub qui a ouvert le problème';
-
-  @override
-  String get gmailMessageReceived => 'Message Gmail reçu';
 
   @override
   String get good => 'Bien';
@@ -3869,9 +3815,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Si le service nécessite un jeton sur les requêtes sortantes.';
-
-  @override
-  String get ignoreGroups => 'Ignorer les groupes';
 
   @override
   String get ignoreThisChat => 'Ignorer cette discussion';
@@ -4170,9 +4113,6 @@ class AppL10nFr extends AppL10n {
   String get labelOnlyYouSeeIt => 'Étiquette (vous seul la voyez)';
 
   @override
-  String get labelsOptional => 'Étiquettes (facultatif)';
-
-  @override
   String get last24Hours => 'Dernières 24 heures';
 
   @override
@@ -4446,9 +4386,6 @@ class AppL10nFr extends AppL10n {
   String get localSetup => 'CONFIGURATION LOCALE';
 
   @override
-  String get locationCityOrPlace => 'Localisation (ville ou lieu)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'L\'emplacement est requis pour les déclencheurs d\'événements météorologiques';
 
@@ -4548,16 +4485,10 @@ class AppL10nFr extends AppL10n {
   String get manualDestination => 'Destination manuelle';
 
   @override
-  String get manualTrigger => 'Déclenchement manuel';
-
-  @override
   String get masterPassword => 'Mot de passe principal';
 
   @override
   String get matchThisDevice => 'Correspond à cet appareil';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Comparé au titre et au corps';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5458,9 +5389,6 @@ class AppL10nFr extends AppL10n {
       'Activé par défaut pour les nouveaux groupes';
 
   @override
-  String get onDemand => 'Sur demande';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Allumé pour les groupes $arg1 des $arg2';
   }
@@ -5486,9 +5414,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Un environnement d\'exécution contrôle le personnage, le tour de rôle du groupe, la mémoire de la salle, les normes, la théorie de l\'esprit et la livraison.';
-
-  @override
-  String get oneTimeRun => 'Exécution unique';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5660,9 +5585,6 @@ class AppL10nFr extends AppL10n {
   String get outgoingWebhookUrl => 'URL du webhook sortant';
 
   @override
-  String get outlookEmailReceived => 'E-mail Outlook reçu';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Remplacez les notes de comportement de l’importation.';
 
@@ -5828,9 +5750,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Veuillez choisir un horaire.';
-
-  @override
   String get pleaseEnterAFilename => 'Veuillez entrer un nom de fichier.';
 
   @override
@@ -5849,10 +5768,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Veuillez indiquer quand la routine doit être exécutée.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Veuillez sélectionner un compte ou saisir un identifiant de connexion valide.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -6014,9 +5929,6 @@ class AppL10nFr extends AppL10n {
       'les requêtes sont exécutées ; tout ce qui écrit est rejeté.';
 
   @override
-  String get queryFilter => 'Requête/Filtre';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'En file d\'attente comme direction pour l\'exécution en cours : $arg1';
   }
@@ -6029,9 +5941,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'rain_start, vent_alerte';
 
   @override
   String get ranAScriptInThePage => 'Exécuté un script dans la page';
@@ -6288,13 +6197,6 @@ class AppL10nFr extends AppL10n {
       'Requis derrière HTTPS ou un proxy TLS. S\'applique après un serveur ';
 
   @override
-  String get requiredExampleBerlinDe => 'Obligatoire. Exemple : Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo =>
-      'Obligatoire. Format : propriétaire/dépôt';
-
-  @override
   String get reserveAssistantHotkey =>
       'Touche de raccourci pour l\'assistant de réservation';
 
@@ -6403,10 +6305,6 @@ class AppL10nFr extends AppL10n {
   String get runNow => 'Exécuter maintenant';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Exécutez les messages WhatsApp personnels entrants.';
-
-  @override
   String get runQuery => 'Exécuter une requête';
 
   @override
@@ -6431,38 +6329,6 @@ class AppL10nFr extends AppL10n {
       'Exécuter ce serveur : comptes, mises à jour, fournisseurs, configuration ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Exécuté lorsqu\'un message Gmail correspondant arrive.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Exécuté lorsqu\'un e-mail Outlook correspondant arrive.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Exécuté lorsqu\'un nouveau numéro correspondant à vos filtres est ouvert dans un référentiel.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Exécuté lorsqu\'une nouvelle mémoire NeoRecall correspondant à vos filtres est créée.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Exécuté lorsqu\'une notification arrive sur votre appareil.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Exécuté lorsqu\'un message Slack correspond à la portée sélectionnée.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Exécuté lorsqu’un message de discussion Teams correspond à la portée sélectionnée.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Exécuté lorsque des événements météorologiques configurés sont prévus pour un emplacement.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'courir. Lorsqu\'un modèle est désactivé, les modèles ajoutés par les fournisseurs ';
 
@@ -6484,37 +6350,12 @@ class AppL10nFr extends AppL10n {
   String get runs => 'Exécutions';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'S\'exécute tous les jours à l\'heure sélectionnée.';
-
-  @override
-  String get runsFourTimesPerHour => 'Fonctionne quatre fois par heure.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '- exécutions, messages, mémoires, intégrations, fichiers et ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'exécutions, messages, mémoires, intégrations, fichiers et sessions. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Fonctionne du lundi au vendredi.';
-
-  @override
-  String get runsOnSelectedWeekdays =>
-      'Fonctionne certains jours de la semaine.';
-
-  @override
-  String get runsOncePerHour => 'Fonctionne une fois par heure.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'S\'exécute une fois par mois le jour sélectionné.';
-
-  @override
-  String get runsOnlyWhenYouPressRun =>
-      'S\'exécute uniquement lorsque vous appuyez sur Exécuter maintenant.';
 
   @override
   String get runsPerDay => 'Courses par jour';
@@ -6534,9 +6375,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Les exécutions, les outils, la mémoire, la planification, les compétences et le MCP sont tous disponibles ici.';
-
-  @override
-  String get runsTwicePerHour => 'Fonctionne deux fois par heure.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6838,9 +6676,6 @@ class AppL10nFr extends AppL10n {
   String get senderAddress => 'Adresse de l\'expéditeur';
 
   @override
-  String get senderFilterOptional => 'Filtre d\'expéditeur (facultatif)';
-
-  @override
   String get sentSharedAttachments => 'Envoyé des pièces jointes partagées.';
 
   @override
@@ -7125,9 +6960,6 @@ class AppL10nFr extends AppL10n {
       'Ignorez cette routine avant qu\'elle appelle le modèle.';
 
   @override
-  String get slackMessageReceived => 'Message Slack reçu';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Séances de sommeil $arg1';
   }
@@ -7402,10 +7234,6 @@ class AppL10nFr extends AppL10n {
   String get supportUrl => 'URL d\'assistance';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Pris en charge : rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Agent de commutation';
 
   @override
@@ -7451,9 +7279,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Espaces d\'équipe, salles, chaînes et communautés en direct.';
-
-  @override
-  String get teamsMessageReceived => 'Message des équipes reçu';
 
   @override
   String get templates => 'Modèles';
@@ -7961,10 +7786,6 @@ class AppL10nFr extends AppL10n {
       'Cette routine n\'a pas encore été exécutée, elle démarre donc toujours au ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Cette routine ne s\'exécutera que lorsque vous appuierez sur Exécuter maintenant.';
-
-  @override
   String get thisWeek => 'Cette semaine';
 
   @override
@@ -8321,9 +8142,6 @@ class AppL10nFr extends AppL10n {
   String get unlink => 'Dissocier';
 
   @override
-  String get unreadOnly => 'Non lu uniquement';
-
-  @override
   String get unsavedChanges => 'Modifications non enregistrées';
 
   @override
@@ -8400,10 +8218,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Utilisez plus de 8 caractères. Les phrases secrètes plus longues fonctionnent bien.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Utilisez une date et une heure, par exemple 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8658,9 +8472,6 @@ class AppL10nFr extends AppL10n {
       'Météo, calendrier et priorités avant le début de votre journée.';
 
   @override
-  String get weatherEvent => 'Événement météorologique';
-
-  @override
   String get web => 'Internet';
 
   @override
@@ -8731,10 +8542,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Ce que vous et NeoAgent dites apparaît ici et dans le chat.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'Message personnel WhatsApp reçu';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9243,9 +9050,6 @@ class AppL10nFr extends AppL10n {
   String get addCoreMemoryEntry => 'Ajouter une entrée de mémoire principale';
 
   @override
-  String get channelId => 'ID de chaîne';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Les routines créées par l\'IA et non spécifiées utilisent la valeur par défaut actuelle.';
 
@@ -9287,9 +9091,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get inProgress => 'En cours';
-
-  @override
-  String get taskTrigger => 'Déclencheur de routine';
 
   @override
   String get bearerToken => 'Jeton du porteur';
@@ -9746,16 +9547,6 @@ class AppL10nFr extends AppL10n {
   String inArg1(Object? arg1) {
     return ' dans $arg1';
   }
-
-  @override
-  String get worldNews => 'Nouvelles du monde';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Courez lorsque de nouveaux titres mondiaux apparaissent. Votre invite décide s\'il convient de vous avertir.';
-
-  @override
-  String get newsKeywordsOptional => 'Mots-clés (facultatif)';
 
   @override
   String get worldNewsSetup => 'Configuration des actualités mondiales';
@@ -10462,345 +10253,7 @@ class AppL10nFr extends AppL10n {
   String get triggerSectionCalendar => 'Calendrier';
 
   @override
-  String get triggerSectionFiles => 'Fichiers et documents';
-
-  @override
-  String get triggerSectionHome => 'Maison et médias';
-
-  @override
-  String get triggerSectionDevices => 'Appareils et lieux';
-
-  @override
-  String get triggerSectionTasks => 'Routines';
-
-  @override
-  String get messagingMemberJoined => 'Membre rejoint';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'S\'exécute lorsque quelqu\'un rejoint un serveur Discord, un groupe Telegram ou WhatsApp, une chaîne Slack ou une salle Matrix.';
-
-  @override
-  String get messagingMemberLeft => 'Membre parti';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Exécuté lorsque quelqu\'un quitte un serveur Discord, un groupe Telegram ou WhatsApp, une chaîne Slack ou une salle Matrix.';
-
-  @override
-  String get messagingReactionAdded => 'Réaction ajoutée';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Exécuté lorsqu\'une personne autorisée réagit à un message dans une discussion privée.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Messagerie déconnectée';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'S\'exécute lorsqu\'une connexion de messagerie s\'arrête et a besoin de vous, par exemple après une déconnexion.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      'Début de l\'événement Google Agenda';
-
-  @override
-  String get googleCalendarEventCreated => 'Événement Google Agenda créé';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Exécuté lorsqu\'un nouvel événement ou une nouvelle invitation apparaît.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Démarrage de l\'événement du calendrier Outlook';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Début de l\'événement du calendrier Nextcloud';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Exécutez un nombre défini de minutes avant chaque événement.';
-
-  @override
-  String get googleDriveFileAdded => 'Fichier Google Drive ajouté';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Exécuté lorsqu\'un fichier est ajouté à Drive ou à un dossier qu\'il contient.';
-
-  @override
-  String get googleSheetsRowAdded => 'Ligne Google Sheets ajoutée';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Exécuté lorsque de nouvelles lignes apparaissent dans une feuille.';
-
-  @override
-  String get onedriveFileAdded => 'Fichier OneDrive ajouté';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Exécuté lorsqu\'un fichier est ajouté à un dossier OneDrive.';
-
-  @override
-  String get nextcloudFileAdded => 'Fichier Nextcloud ajouté';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Exécuté lorsqu\'un fichier est ajouté à un dossier Nextcloud.';
-
-  @override
-  String get nextcloudShareReceived => 'Fichier Nextcloud partagé avec vous';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Exécuté lorsque quelqu\'un partage un fichier ou un dossier avec vous.';
-
-  @override
-  String get notionItemAdded => 'Élément de base de données Notion ajouté';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Exécuté lorsqu\'un élément est ajouté à une base de données Notion.';
-
-  @override
-  String get notionItemUpdated =>
-      'Élément de base de données Notion mis à jour';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Exécuté lorsqu\'un élément d\'une base de données Notion change.';
-
-  @override
-  String get trelloCardEnteredList => 'Carte Trello ajoutée à la liste';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Exécuté lorsqu\'une carte est créée ou déplacée dans une liste.';
-
-  @override
-  String get figmaCommentAdded => 'Commentaire Figma ajouté';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Exécuté lorsque quelqu\'un commente un fichier Figma.';
-
-  @override
-  String get githubPrOpened => 'Demande d\'extraction GitHub ouverte';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Exécuté lorsqu\'une nouvelle pull request est ouverte dans un référentiel.';
-
-  @override
-  String get githubWorkflowRunFailed =>
-      'L\'exécution du workflow GitHub a échoué';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Exécuté lorsqu\'une exécution d\'actions GitHub échoue.';
-
-  @override
-  String get githubCommitPushed => 'Validation GitHub poussée';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Exécuté lorsque de nouveaux commits atteignent une branche.';
-
-  @override
-  String get mcpServerFailed => 'Le serveur MCP a échoué';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Exécuté lorsqu\'un serveur MCP qui fonctionnait échoue ou nécessite une connexion.';
-
-  @override
-  String get homeAssistantStateChanged => 'L’état de Home Assistant a changé';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Exécuté lorsqu\'une entité change, atteint un état ou dépasse une valeur.';
-
-  @override
-  String get spotifyTrackChanged => 'La piste Spotify a changé';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Exécuté lorsqu\'une autre piste commence à jouer.';
-
-  @override
-  String get neorecallDailySummaryReady =>
-      'Le résumé quotidien NeoRecall est prêt';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Exécuté lorsque le résumé d\'une journée est définitif.';
-
-  @override
-  String get neorecallConversationRecorded =>
-      'Conversation NeoRecall enregistrée';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Exécuté à la fin d\'une conversation enregistrée.';
-
-  @override
-  String get geofenceTrigger => 'Clôture géographique de localisation';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Courez lorsque votre téléphone arrive ou quitte un endroit. Nécessite un suivi de localisation sur le téléphone.';
-
-  @override
-  String get healthMetricRecorded => 'Mesure de santé enregistrée';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Exécuté lorsqu\'une lecture de santé synchronisée arrive, éventuellement au-dessus ou en dessous d\'une valeur.';
-
-  @override
-  String get wearableConnectionChanged => 'Wearable connecté ou déconnecté';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Exécutez lorsque votre portable se connecte ou se déconnecte.';
-
-  @override
-  String get taskRunFinished => 'Une autre routine terminée';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Exécuté après la fin, la réussite ou l\'échec d\'une autre routine.';
-
-  @override
-  String get appPackageOptional => 'Package d\'application (facultatif)';
-
-  @override
-  String get appPackageHelper => 'Par exemple com.whatsapp';
-
-  @override
-  String get anyPlatform => 'N\'importe quelle plateforme';
-
-  @override
-  String get spaceIdOptional =>
-      'ID de serveur, de groupe, de canal ou de salle (facultatif)';
-
-  @override
-  String get spaceIdHelper =>
-      'Vide surveille tous ceux dans lesquels se trouve le bot.';
-
-  @override
-  String get emojiOptional => 'Émoji (facultatif)';
-
-  @override
-  String get chatIdOptional => 'Identifiant de discussion (facultatif)';
-
-  @override
-  String get platformOptional => 'Plateforme (facultatif)';
-
-  @override
-  String get platformOptionalHelper =>
-      'Par exemple WhatsApp. Les montres sont toutes vides.';
-
-  @override
-  String get minutesBefore => 'Quelques minutes avant';
-
-  @override
-  String get calendarIdOptional => 'ID d\'agenda (facultatif)';
-
-  @override
-  String get calendarIdHelper => 'Vide utilise votre calendrier principal.';
-
-  @override
-  String get invitesOnly => 'Uniquement les invitations des autres';
-
-  @override
-  String get nextcloudCalendarPath => 'Calendrier';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Son nom dans la liste du calendrier Nextcloud, par exemple personnel';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Vide surveille tout Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive =>
-      'Vide surveille le dossier racine.';
-
-  @override
-  String get driveFolderIdOptional => 'ID du dossier (facultatif)';
-
-  @override
-  String get spreadsheetId => 'ID de feuille de calcul';
-
-  @override
-  String get sheetRange => 'Gamme';
-
-  @override
-  String get sheetRangeHelper =>
-      'Les colonnes du tableau, par exemple Sheet1!A:E';
-
-  @override
-  String get folderPathOptional => 'Chemin du dossier (facultatif)';
-
-  @override
-  String get folderPathHelper => 'Par exemple Documents';
-
-  @override
-  String get notionDatabaseId => 'ID de base de données';
-
-  @override
-  String get trelloListId => 'Identifiant de la liste';
-
-  @override
-  String get figmaFileKey => 'Clé de fichier';
-
-  @override
-  String get figmaFileKeyHelper =>
-      'À partir du lien du fichier : figma.com/file/<key>/…';
-
-  @override
-  String get githubRepository => 'Référentiel';
-
-  @override
-  String get workflowOptional => 'Flux de travail (facultatif)';
-
-  @override
-  String get workflowHelper => 'Nom de fichier tel que ci.yml';
-
-  @override
-  String get branchOptional => 'Branche (facultatif)';
-
-  @override
-  String get branchHelper => 'Empty utilise la branche par défaut.';
-
-  @override
-  String get mcpServerIdOptional => 'ID du serveur MCP (facultatif)';
-
-  @override
   String get entityId => 'ID d\'entité';
-
-  @override
-  String get entityIdHelper => 'Par exemple binaire_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'État cible (facultatif)';
-
-  @override
-  String get targetStateHelper => 'Par exemple sur';
-
-  @override
-  String get aboveOptional => 'Ci-dessus (facultatif)';
-
-  @override
-  String get belowOptional => 'Ci-dessous (facultatif)';
-
-  @override
-  String get placeName => 'Nom du lieu';
 
   @override
   String get latitude => 'Latitude';
@@ -10809,64 +10262,18 @@ class AppL10nFr extends AppL10n {
   String get longitude => 'Longitude';
 
   @override
-  String get radiusMeters => 'Rayon en mètres';
-
-  @override
-  String get geofenceTransition => 'Quand';
-
-  @override
   String get arriving => 'Arrivée';
 
   @override
   String get leaving => 'Partir';
 
   @override
-  String get healthMetric => 'Mesure de santé';
-
-  @override
-  String get healthMetricHelper =>
-      'Par exemple fréquence cardiaque, pas, poids';
-
-  @override
-  String get wearableTransition => 'Quand le portable';
-
-  @override
-  String get wearableConnects => 'Se connecte';
-
-  @override
-  String get wearableDisconnects => 'Déconnexions';
-
-  @override
-  String get sourceTask => 'Après la routine';
-
-  @override
   String get taskOutcome => 'Résultat';
-
-  @override
-  String get anyOutcome => 'N\'importe quel résultat';
-
-  @override
-  String get succeeded => 'Réussi';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 est manquant ou non valide.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Messagerie';
-
-  @override
-  String get triggerSectionDeveloper => 'Développeur';
-
-  @override
-  String get triggerSectionMemory => 'Mémoire';
-
-  @override
-  String get triggerSectionNews => 'Actualités';
-
-  @override
-  String get triggerSectionSystem => 'Système';
 
   @override
   String get searchTriggersHint =>
@@ -10877,15 +10284,7 @@ class AppL10nFr extends AppL10n {
       'Aucun déclencheur ne correspond à votre recherche.';
 
   @override
-  String get triggerAccountMissing => 'Pas encore de compte';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter sélectionne le premier résultat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return 'Déclencheurs $arg1';
-  }
 
   @override
   String get addFromSkillsSh => 'Ajouter à partir de skills.sh';
@@ -11601,13 +11000,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get phoneSyncContactsHint =>
       'Noms, adresses e-mail et numéros de téléphone';
-
-  @override
-  String get phoneAlarmTrigger => 'Alarme du téléphone';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'S\'exécute à l\'échéance de la prochaine alarme Android partagée, à environ une minute près. Les modifications arrivent sur le serveur à la synchronisation du téléphone.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14754,21 +14146,7 @@ class AppL10nFr extends AppL10n {
   String get callThinking => 'Réflexion…';
 
   @override
-  String get webWatchTrigger => 'Page web, flux ou API modifié';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Exécuter quand une page publique, un flux RSS ou une valeur JSON change ou remplit une condition.';
-
-  @override
   String get webWatchUrl => 'Adresse';
-
-  @override
-  String get webWatchUrlHelper =>
-      'Une page, un flux ou une API http(s) publics';
-
-  @override
-  String get webWatchMode => 'Surveiller';
 
   @override
   String get webWatchModePage => 'Texte de la page';
@@ -14778,27 +14156,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nouveaux éléments du flux';
-
-  @override
-  String get webWatchPath => 'Chemin JSON (facultatif)';
-
-  @override
-  String get webWatchPathHelper =>
-      'Pour JSON : où se trouve la valeur, ex. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Page : exécuter quand ce texte apparaît. Flux : seulement les éléments qui le mentionnent.';
-
-  @override
-  String get webWatchEquals => 'Égal à (facultatif)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'Pour JSON : exécuter quand la valeur devient exactement celle-ci';
-
-  @override
-  String get webWatchInterval => 'Vérifier toutes les (minutes)';
 
   @override
   String get resultChecks => 'Vérifications du résultat';
@@ -15011,13 +14368,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Valeur à surveiller (facultatif)';
-
-  @override
-  String get triggerValueHelper =>
-      'Les conditions ci-dessous testent cette valeur de la réponse. La tâche démarre dès qu’elle commence à les remplir.';
-
-  @override
   String get triggerValueChoose => 'Choisir parmi les valeurs actuelles';
 
   @override
@@ -15026,6 +14376,10 @@ class AppL10nFr extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Chacun sur ce serveur peut connecter son propre compte. Personne ne voit votre compte ni les secrets.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Seuls les administrateurs voient cet interrupteur.';
 
   @override
   String get customIntegrationShared =>
@@ -15095,4 +14449,202 @@ class AppL10nFr extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Montre dans les exécutions ce que le modèle a pensé avant chaque étape. Vous seul pouvez le voir, et c\'est supprimé automatiquement après un certain temps. S\'applique aux nouvelles exécutions.';
+
+  @override
+  String get routineWhen => 'Quand l’une de ces choses se produit';
+
+  @override
+  String get routineOnlyWhile => 'Mais seulement tant que';
+
+  @override
+  String get routineThen => 'Alors votre agent s’en occupe';
+
+  @override
+  String get routineOr => 'ou';
+
+  @override
+  String get routineAnd => 'et';
+
+  @override
+  String get routineMatchAll => 'tout est vrai';
+
+  @override
+  String get routineMatchAny => 'l’un des points est vrai';
+
+  @override
+  String get routineAddTrigger => 'Ajouter un déclencheur';
+
+  @override
+  String get routineNoTriggers =>
+      'Sans déclencheur, la routine ne s’exécute que lorsque vous la lancez.';
+
+  @override
+  String get routineNoConditions =>
+      'Sans condition, elle s’exécute à chaque fois.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Choisissez ce qui lance la routine. Vous pouvez en ajouter plusieurs ; un seul suffit.';
+
+  @override
+  String get routineMoreTriggers =>
+      'D’autres apparaissent dès que vous connectez plus d’applications.';
+
+  @override
+  String get routineSentenceOnDemand =>
+      'S’exécute seulement lorsque vous la lancez.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'S’exécute sur : $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'S’exécute sur : $arg1 – mais seulement tant que : $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'pas : $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'à partir de $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'jusqu’à $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'contient « $arg1 »';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'est « $arg1 »';
+  }
+
+  @override
+  String get routineContains => 'contient';
+
+  @override
+  String get routineEquals => 'est exactement';
+
+  @override
+  String get routineAbove => 'est au-dessus de';
+
+  @override
+  String get routineBelow => 'est au-dessous de';
+
+  @override
+  String get routineBetween => 'est entre';
+
+  @override
+  String get routineFrom => 'De';
+
+  @override
+  String get routineUntil => 'À';
+
+  @override
+  String get routineEveryDay => 'Aucun jour choisi : valable tous les jours.';
+
+  @override
+  String get routineValue => 'Valeur';
+
+  @override
+  String get routineEventValue => 'Ce qui est examiné';
+
+  @override
+  String get routineEventOther => 'Autre chose…';
+
+  @override
+  String get routineEventPath => 'Nom de la valeur';
+
+  @override
+  String get routineEventPathHelp =>
+      'Comme elle s’appelle dans l’événement, par exemple order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Examine ce qu’un déclencheur apporte, comme un e-mail. Un horaire n’apporte rien, ce point y est donc ignoré.';
+
+  @override
+  String get routineWords => 'Qu’est-ce qui doit être vrai ?';
+
+  @override
+  String get routineWordsExample => 'Par exemple : c’est vraiment urgent';
+
+  @override
+  String get routineInverted => 'Inverser';
+
+  @override
+  String get routineInvertedHelp =>
+      'S’exécute seulement tant que ce n’est pas le cas.';
+
+  @override
+  String get routineGroup => 'Groupe';
+
+  @override
+  String get routineGroupHelp =>
+      'Conditions reliées entre elles, comme « A et (B ou C) ».';
+
+  @override
+  String get routineAccountMissing =>
+      'Choisissez le compte connecté à utiliser.';
+
+  @override
+  String get routineBlockGone =>
+      'Ceci n’est plus disponible ici. Il reste tel qu’enregistré ; retirez-le si vous n’en avez pas besoin.';
+
+  @override
+  String get routineTimeMissing =>
+      'Choisissez une plage horaire ou un jour de la semaine.';
+
+  @override
+  String get routineValueMissing =>
+      'Choisissez ce qui est examiné et saisissez une valeur.';
+
+  @override
+  String get routineWordsMissing => 'Écrivez ce qui doit être vrai.';
+
+  @override
+  String get routineCheckNow => 'Vérifier maintenant';
+
+  @override
+  String get routineCheckMet => 'Vrai en ce moment';
+
+  @override
+  String get routineCheckUnmet => 'Faux en ce moment';
+
+  @override
+  String get routineCheckUnknown => 'Lecture impossible';
+
+  @override
+  String get routineCheckLater => 'Décidé au démarrage';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Prochaine exécution : $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Retenue $arg1 : $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Ajouter une condition';
+
+  @override
+  String get routineComparison => 'Comparaison';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '« $arg1 »';
+  }
 }

@@ -23,9 +23,8 @@ func (r *Runtime) outage(err error) bool {
 }
 
 // holdable says whether a run is a scheduled occurrence that can run later.
-func holdable(task *taskRow, meta execMeta) bool {
-	return meta.triggerPayload == nil && !meta.manual && !meta.oneTime && meta.triggerType == "schedule" &&
-		meta.scheduledAt != "" && task.OneTime.Int64 == 0
+func holdable(meta execMeta) bool {
+	return meta.triggerPayload == nil && !meta.manual && !meta.oneTime && meta.triggerType == scheduleType && meta.scheduledAt != ""
 }
 
 // hold keeps the occurrence for a catch-up and, when it is the first routine
@@ -95,7 +94,7 @@ func (r *Runtime) runDueCatchUps(ctx context.Context) error {
 	}
 	rows.Close()
 	for _, d := range list {
-		if r.isRunning(d.userID, d.taskID) {
+		if r.isRunning(d.taskID) {
 			continue
 		}
 		res, err := r.repo.db.W.ExecContext(ctx, `UPDATE scheduled_tasks SET held_retry_at = NULL
@@ -112,14 +111,4 @@ func (r *Runtime) runDueCatchUps(ctx context.Context) error {
 		})
 	}
 	return nil
-}
-
-// nextOccurrence is when the routine's schedule next comes due.
-func (r *Runtime) nextOccurrence(ctx context.Context, task *taskRow) (time.Time, bool) {
-	expression := jsv.Trim(jsv.Text(pick(asObject(task.TriggerConfig), "cronExpression")))
-	if expression == "" {
-		expression = jsv.Trim(task.CronExpression.String)
-	}
-	next, ok, err := findNextRun(expression, r.now(), r.userZone(ctx, task.UserID))
-	return next, ok && err == nil
 }

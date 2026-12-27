@@ -12,7 +12,7 @@ import (
 )
 
 // A portable routine is a routine without what ties it to one account: its
-// name, trigger and task settings, in the shape CreateTask takes. Plugins
+// name, triggers, conditions and task settings, in the shape CreateTask takes. Plugins
 // carry them, and exporting a setup writes them. The account a trigger needs
 // is found again where the routine is installed, and every routine arrives
 // switched off, for the person to look at before it runs.
@@ -74,13 +74,24 @@ func (r *Runtime) ExportRoutines(ctx context.Context, userID int64, agentID stri
 				portable.Set(k, v)
 			}
 		}
-		triggerConfig := asObject(row.TriggerConfig)
-		for _, k := range accountKeys {
-			triggerConfig.Delete(k)
+		routine := jsv.NewObject().Set("name", row.Name)
+		conditions := jsv.ParseObject(row.Conditions.String)
+		eachStateConfig(conditions, func(_ string, config *jsv.Object) { withoutAccount(config) })
+		if len(row.Triggers) <= 1 && conditions == nil {
+			// The short form, which older installations read too.
+			first := row.firstTrigger()
+			routine.Set("triggerType", first.Type).Set("triggerConfig", withoutAccount(first.config()))
+		} else {
+			triggers := []any{}
+			for _, t := range row.Triggers {
+				triggers = append(triggers, jsv.NewObject().Set("type", t.Type).Set("config", withoutAccount(t.config())))
+			}
+			routine.Set("triggers", triggers)
+			if conditions != nil {
+				routine.Set("conditions", conditions)
+			}
 		}
-		out = append(out, json.RawMessage(jsv.Stringify(jsv.NewObject().Set("name", row.Name).
-			Set("triggerType", orString(row.TriggerType.String, "schedule")).Set("triggerConfig", triggerConfig).
-			Set("taskConfig", portable))))
+		out = append(out, json.RawMessage(jsv.Stringify(routine.Set("taskConfig", portable))))
 	}
 	return out, nil
 }
@@ -201,42 +212,97 @@ func (r *Runtime) planRoutine(ctx context.Context, userID int64, agentID string,
 	if err != nil || !ok {
 		return RoutinePlan{Status: PlanInvalid, Reason: "Not a routine object."}, nil
 	}
-	plan := RoutinePlan{Name: jsv.Trim(jsv.Text(routine.Val("name"))), TriggerType: jsv.Trim(jsv.Text(routine.Val("triggerType")))}
-	triggerConfig := asObject(routine.Val("triggerConfig"))
-	for _, k := range accountKeys {
-		triggerConfig.Delete(k)
+	plan := RoutinePlan{Name: jsv.Trim(jsv.Text(routine.Val("name")))}
+	requested, err := requestedTriggers(routine, nil)
+	if err != nil {
+		plan.Status, plan.Reason = PlanInvalid, err.Error()
+		return plan, nil
 	}
-	input := jsv.NewObject().Set("name", plan.Name).Set("triggerType", plan.TriggerType).
-		Set("triggerConfig", triggerConfig).Set("taskConfig", portableConfig(routine.Val("taskConfig"))).Set("enabled", false)
+	conditions := routine.Val("conditions")
+	input := jsv.NewObject().Set("name", plan.Name).Set("triggers", requested).Set("conditions", conditions).
+		Set("taskConfig", portableConfig(routine.Val("taskConfig"))).Set("enabled", false)
 
-	if a := r.adapter(plan.TriggerType); a != nil && a.ProviderKey+a.ProviderPrefix != "" {
-		plan.ProviderKey, plan.AppKey = a.ProviderKey, a.AppKey
-		if a.ProviderPrefix != "" {
-			plan.ProviderKey = jsv.Trim(jsv.Text(triggerConfig.Val("provider")))
+	account := func(triggerType string, config *jsv.Object) {
+		if plan.Status == "" {
+			r.findAccount(ctx, userID, agentID, triggerType, config, &plan)
 		}
-		id, err := r.connectionFor(ctx, userID, agentID, plan.ProviderKey, plan.AppKey)
-		if err != nil {
-			plan.Status, plan.Reason = PlanInvalid, err.Error()
-			return plan, nil
+	}
+	plan.TriggerType = manualType
+	for i, t := range objects(requested) {
+		typ := jsv.Trim(jsv.Text(t.Val("type")))
+		if i == 0 {
+			plan.TriggerType = typ
 		}
-		if id == 0 {
-			plan.Status = PlanNeedsAccount
-			return plan, nil
-		}
-		triggerConfig.Set("connectionId", float64(id))
+		config := asObject(t.Val("config"))
+		t.Set("config", config)
+		account(typ, config)
+	}
+	eachStateConfig(conditions, account)
+	if plan.Status != "" {
+		return plan, nil
 	}
 	normalized, err := r.normalizeTaskInput(ctx, userID, input, agentID, nil)
 	if err != nil {
 		plan.Status, plan.Reason = PlanInvalid, err.Error()
 		return plan, nil
 	}
-	plan.Summary = r.summarizeTrigger(normalized.TriggerType, normalized.TriggerConfig)
+	plan.Summary = r.describe(normalized)
 	if names[plan.Name] {
 		plan.Status = PlanExists
 		return plan, nil
 	}
 	plan.Status = PlanReady
 	return plan, input
+}
+
+// findAccount gives a trigger's settings the agent's account it needs, or says
+// in the plan which one is missing.
+func (r *Runtime) findAccount(ctx context.Context, userID int64, agentID, triggerType string, config *jsv.Object, plan *RoutinePlan) {
+	withoutAccount(config)
+	a := r.adapter(triggerType)
+	if a == nil || a.ProviderKey+a.ProviderPrefix == "" {
+		return
+	}
+	provider := a.ProviderKey
+	if a.ProviderPrefix != "" {
+		provider = jsv.Trim(jsv.Text(config.Val("provider")))
+	}
+	id, err := r.connectionFor(ctx, userID, agentID, provider, a.AppKey)
+	switch {
+	case err != nil:
+		plan.Status, plan.Reason = PlanInvalid, err.Error()
+	case id == 0:
+		plan.Status, plan.ProviderKey, plan.AppKey = PlanNeedsAccount, provider, a.AppKey
+	default:
+		config.Set("connectionId", float64(id))
+		if plan.ProviderKey == "" {
+			plan.ProviderKey, plan.AppKey = provider, a.AppKey
+		}
+	}
+}
+
+// withoutAccount removes what names one account from a trigger's settings.
+func withoutAccount(config *jsv.Object) *jsv.Object {
+	for _, k := range accountKeys {
+		config.Delete(k)
+	}
+	return config
+}
+
+// eachStateConfig visits the settings of every state condition in a tree.
+func eachStateConfig(node any, visit func(triggerType string, config *jsv.Object)) {
+	switch v := node.(type) {
+	case []any:
+		for _, item := range v {
+			eachStateConfig(item, visit)
+		}
+	case *jsv.Object:
+		if items, ok := v.Get("items"); ok {
+			eachStateConfig(items, visit)
+		} else if config, ok := v.Val("config").(*jsv.Object); ok && v.Val("kind") == stateCondition.Kind {
+			visit(jsv.Text(v.Val("type")), config)
+		}
+	}
 }
 
 // portableConfig keeps the task settings a routine may carry.

@@ -82,19 +82,23 @@ func parseTaskID(raw string) (int64, bool) {
 	return id, err == nil && id > 0
 }
 
-func (a *API) ownedTrigger(ctx context.Context, userID, taskID int64) (string, error) {
-	var trigger sql.NullString
-	err := a.cfg.DB.R.QueryRowContext(ctx, `SELECT trigger_type FROM scheduled_tasks WHERE id = ? AND user_id = ?`, taskID, userID).Scan(&trigger)
+// hasWebhook is whether one of a task's triggers is a webhook.
+const hasWebhook = `EXISTS (SELECT 1 FROM task_triggers WHERE task_id = scheduled_tasks.id AND type = 'webhook')`
+
+// ownedTask fails for a task that is not the user's; webhook says whether one
+// of its triggers is a webhook.
+func (a *API) ownedTask(ctx context.Context, userID, taskID int64) (webhook bool, err error) {
+	err = a.cfg.DB.R.QueryRowContext(ctx, `SELECT `+hasWebhook+` FROM scheduled_tasks WHERE id = ? AND user_id = ?`, taskID, userID).Scan(&webhook)
 	if errors.Is(err, sql.ErrNoRows) {
-		return "", errors.New("Task not found.")
+		return false, errors.New("Task not found.")
 	}
-	return trigger.String, err
+	return webhook, err
 }
 
 // configuration describes a task's webhook. The secret is only ever returned
 // by rotateSecret.
 func (a *API) configuration(ctx context.Context, userID, taskID int64) (*jsonobj.Object, error) {
-	if _, err := a.ownedTrigger(ctx, userID, taskID); err != nil {
+	if _, err := a.ownedTask(ctx, userID, taskID); err != nil {
 		return nil, err
 	}
 	var fingerprint, rotatedAt, createdAt *string
@@ -107,11 +111,11 @@ func (a *API) configuration(ctx context.Context, userID, taskID int64) (*jsonobj
 }
 
 func (a *API) rotateSecret(ctx context.Context, userID, taskID int64) (*jsonobj.Object, error) {
-	trigger, err := a.ownedTrigger(ctx, userID, taskID)
+	webhook, err := a.ownedTask(ctx, userID, taskID)
 	if err != nil {
 		return nil, err
 	}
-	if trigger != "webhook" {
+	if !webhook {
 		return nil, errors.New("Task does not use the webhook trigger.")
 	}
 	if a.cfg.Box == nil {
@@ -239,15 +243,15 @@ func (a *API) handleDeliver(w http.ResponseWriter, r *http.Request) {
 	var userID int64
 	var sealed string
 	var enabled sql.NullBool
-	var trigger sql.NullString
-	err = a.cfg.DB.R.QueryRowContext(r.Context(), `SELECT secrets.user_id, secrets.secret_encrypted, tasks.enabled, tasks.trigger_type
-		FROM task_webhook_secrets AS secrets JOIN scheduled_tasks AS tasks ON tasks.id = secrets.task_id
-		WHERE secrets.task_id = ?`, taskID).Scan(&userID, &sealed, &enabled, &trigger)
+	var webhook bool
+	err = a.cfg.DB.R.QueryRowContext(r.Context(), `SELECT secrets.user_id, secrets.secret_encrypted, scheduled_tasks.enabled, `+hasWebhook+`
+		FROM task_webhook_secrets AS secrets JOIN scheduled_tasks ON scheduled_tasks.id = secrets.task_id
+		WHERE secrets.task_id = ?`, taskID).Scan(&userID, &sealed, &enabled, &webhook)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		reqx.Fail(w, http.StatusBadRequest, err)
 		return
 	}
-	if err != nil || !enabled.Bool || trigger.String != "webhook" || a.cfg.Dispatcher == nil {
+	if err != nil || !enabled.Bool || !webhook || a.cfg.Dispatcher == nil {
 		httpx.Error(w, http.StatusNotFound, "Webhook task is unavailable.")
 		return
 	}

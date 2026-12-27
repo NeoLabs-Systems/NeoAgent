@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -73,7 +74,6 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	}
 
 	taskConfig := asObject(task.TaskConfig)
-	triggerConfig := asObject(task.TriggerConfig)
 	checkInHere := taskConfig.Val("checkInHere") == true
 	// Expiry is an optional RFC3339 timestamp, not a coerced JavaScript date.
 	expiry, _ := time.Parse(time.RFC3339Nano, jsv.Text(taskConfig.Val("checkInExpiresAt")))
@@ -109,6 +109,11 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		return skippedResult("loop_paused")
 	}
 
+	held, conditionNotes := r.checkConditions(ctx, task, agentID, meta)
+	if held != nil {
+		return held
+	}
+
 	if err := r.repo.markRun(ctx, taskID, userID); err != nil {
 		r.log.Error("mark task run failed", "task", taskID, "error", err)
 	}
@@ -127,9 +132,9 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		_ = r.repo.updateConfig(ctx, taskID, userID, taskConfig)
 	}
 
-	notifyTarget := r.resolveNotifyTarget(ctx, userID, agentID, *task, taskConfig, meta.triggerPayload)
+	notifyTarget := r.resolveNotifyTarget(ctx, userID, agentID, taskConfig, meta)
 
-	triggerSummary := r.summarizeTrigger(orString(task.TriggerType.String, "schedule"), triggerConfig)
+	triggerSummary := r.firedSummary(task, meta)
 	var notifyHint string
 	if notifyTarget != nil {
 		notifyHint = "\n\n" + prompts.ReplyDelivery(notifyTarget.Platform, notifyTarget.To,
@@ -149,7 +154,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		deliveryScope = fmt.Sprintf("task-check-in:%d:%d:%s", userID, taskID, executionInstant)
 	}
 	var temporalAccuracyHint string
-	if orString(task.TriggerType.String, "schedule") == "schedule" {
+	if meta.triggerType == scheduleType {
 		temporalAccuracyHint = fmt.Sprintf("Execution instant: %s. For any requested lead time before a calendar event, derive the target event-start time from this instant plus that lead time and use an explicit, bounded start window around that target. An event is eligible only from its actual start timestamp; never notify for an event that has already started, merely overlaps the window, or is all-day unless the task explicitly asks for those cases.",
 			executionInstant)
 	}
@@ -182,6 +187,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	if note := checksNote(checks); note != "" {
 		parts = append(parts, note)
 	}
+	parts = append(parts, conditionNotes...)
 	if meta.resumeNote != "" {
 		parts = append(parts, meta.resumeNote)
 	}
@@ -201,7 +207,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		}
 	}
 
-	triggerSource := orString(meta.triggerSource, orString(task.TriggerType.String, "schedule"))
+	triggerSource := orString(meta.triggerSource, meta.triggerType)
 	model := jsv.Trim(jsv.Text(taskConfig.Val("model")))
 	allowMultiple := taskConfig.Val("allowMultipleMessages") == true || taskConfig.Val("allow_multiple_messages") == true
 
@@ -223,7 +229,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 			Prompt:                         basePrompt + recoveryNote,
 			Model:                          model,
 			Title:                          taskName,
-			TriggerType:                    orString(task.TriggerType.String, "schedule"),
+			TriggerType:                    meta.triggerType,
 			TriggerSource:                  triggerSource,
 			ConversationID:                 convID,
 			TaskID:                         taskID,
@@ -258,7 +264,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 					lastErr = err
 					break
 				}
-				if current == nil || !current.Enabled || current.RunAt != task.RunAt || current.TaskConfig != task.TaskConfig {
+				if current == nil || !current.Enabled || !slices.Equal(current.Triggers, task.Triggers) || current.TaskConfig != task.TaskConfig {
 					return skippedResult("check_in_changed").Set("runId", completedRunID)
 				}
 			}
@@ -283,7 +289,7 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 		// Retrying at once cannot help a run no model could carry: it waits for
 		// one instead.
 		if r.outage(err) {
-			if holdable(task, meta) {
+			if holdable(meta) {
 				r.hold(ctx, task, agentID, meta, notifyTarget)
 			}
 			r.record(ctx, lifecycle{userID: userID, taskID: taskID, name: taskName, agentID: agentID,
@@ -323,9 +329,18 @@ func (r *Runtime) executeSerial(ctx context.Context, taskID, userID int64, meta 
 	return jsv.NewObject().Set("error", lastErr.Error()).Set("runId", orNil(completedRunID))
 }
 
+// firedSummary is the trigger that fired in a few words, or all of them when
+// none did.
+func (r *Runtime) firedSummary(task *taskRow, meta execMeta) string {
+	if t := task.trigger(meta.triggerID); t != nil {
+		return r.summarizeTrigger(t.Type, t.config())
+	}
+	return r.summarizeTriggers(task)
+}
+
 var errDeliveryFailed = errors.New("task delivery failed")
 
-func (r *Runtime) resolveNotifyTarget(ctx context.Context, userID int64, agentID string, task taskRow, taskConfig, triggerPayload *jsv.Object) *Target {
+func (r *Runtime) resolveNotifyTarget(ctx context.Context, userID int64, agentID string, taskConfig *jsv.Object, meta execMeta) *Target {
 	if taskConfig.Val("checkInHere") == true {
 		target := notifyTargetOf(taskConfig.Val("notifyPlatform"), taskConfig.Val("notifyTo"))
 		if target == nil || r.cfg.Messaging == nil || r.cfg.Messaging.IsRefusedSharedRecipient(userID, agentID, *target) {
@@ -336,8 +351,8 @@ func (r *Runtime) resolveNotifyTarget(ctx context.Context, userID int64, agentID
 	if target := r.configuredNotifyTarget(userID, agentID, taskConfig); target != nil {
 		return target
 	}
-	if triggerPayload != nil {
-		if a := r.adapter(task.TriggerType.String); a != nil && a.ReplyTarget != nil {
+	if triggerPayload := meta.triggerPayload; triggerPayload != nil {
+		if a := r.adapter(meta.triggerType); a != nil && a.ReplyTarget != nil {
 			if raw, ok := triggerPayload.Val("triggerEvent").(map[string]any); ok {
 				if p, to, ok := a.ReplyTarget(raw); ok && p != "" && to != "" {
 					return &Target{Platform: p, To: to}

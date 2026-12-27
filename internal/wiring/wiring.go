@@ -333,6 +333,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Integrations: taskIntegrationsAdapter{mgr: intMgr, custom: customIntegrations},
 		Web:          newTaskWeb(d.Version, os.Getenv),
 		Failures:     taskFailures{health: failures},
+		Judge:        taskJudge{link: link},
 		Notices:      fixedMessages{baseSettings.Store},
 	})
 	app.tasks = taskRt

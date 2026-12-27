@@ -632,13 +632,26 @@ func (t toolTasks) Update(ctx context.Context, userID int64, id any, updates dyn
 	return t.r.UpdateTask(ctx, taskID(id), userID, jsvObject(updates))
 }
 
-func (t toolTasks) ConfigHint(triggerType string, err error) string {
-	if tasks.IsChecksError(err) {
-		return ""
+func (t toolTasks) Blocks(ctx context.Context, userID int64, agentID, query string) (any, error) {
+	return t.r.BlocksForAgent(ctx, userID, agentID, query)
+}
+
+func (t toolTasks) Preview(ctx context.Context, userID int64, agentID string, id any, task dyn.Map) (any, error) {
+	stored := int64(0)
+	if id != nil {
+		stored = taskID(id)
 	}
+	return t.r.PreviewTask(ctx, stored, userID, agentID, jsvObject(task), true)
+}
+
+func (t toolTasks) ConfigHint(err error) string {
+	if tasks.IsConditionsError(err) {
+		return tasks.ConditionHints()
+	}
+	refused := tasks.TriggerErrorType(err)
 	for _, a := range t.r.Adapters() {
-		if a.Type == triggerType {
-			return a.ConfigHint
+		if a.Type == refused {
+			return a.Type + ": " + a.ConfigHint
 		}
 	}
 	return ""

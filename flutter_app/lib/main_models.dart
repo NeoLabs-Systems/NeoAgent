@@ -3956,14 +3956,85 @@ class ConversationItem {
   final String preview;
 }
 
+/// One of the things that start a routine.
+class TaskTrigger {
+  const TaskTrigger({
+    required this.type,
+    required this.config,
+    this.id,
+    this.summary = '',
+  });
+
+  /// A server from before a routine could have several triggers names its only
+  /// one in fields of the routine itself.
+  static List<TaskTrigger> listFrom(Map<dynamic, dynamic> task) {
+    final rows = task['triggers'];
+    if (rows is List) {
+      return <TaskTrigger>[
+        for (final row in rows.whereType<Map<dynamic, dynamic>>())
+          TaskTrigger(
+            id: _asInt(row['id']),
+            type: row['type']?.toString() ?? '',
+            config: _jsonMap(row['config']),
+            summary: row['summary']?.toString() ?? '',
+          ),
+      ];
+    }
+    final type = task['triggerType']?.toString() ?? 'manual';
+    return <TaskTrigger>[
+      if (type != 'manual')
+        TaskTrigger(
+          type: type,
+          config: _jsonMap(task['triggerConfig']),
+          summary: task['triggerSummary']?.toString() ?? '',
+        ),
+    ];
+  }
+
+  final int? id;
+  final String type;
+  final Map<String, dynamic> config;
+
+  /// The server's words for it, for a type this app has no block for.
+  final String summary;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'id': ?id,
+    'type': type,
+    'config': config,
+    if (summary.isNotEmpty) 'summary': summary,
+  };
+}
+
+/// Why a routine did not run the last time one of its triggers fired.
+class TaskSkip {
+  const TaskSkip({required this.at, required this.conditions});
+
+  static TaskSkip? fromJson(Object? json) => json is! Map
+      ? null
+      : TaskSkip(
+          at: _parseOptionalTimestamp(json['at']?.toString()),
+          conditions: <Map<String, dynamic>>[
+            if (json['conditions'] case final List<dynamic> leaves)
+              for (final leaf in leaves.whereType<Map<dynamic, dynamic>>())
+                _jsonMap(leaf['condition']),
+          ],
+        );
+
+  final DateTime? at;
+
+  /// The conditions that did not hold or could not be read.
+  final List<Map<String, dynamic>> conditions;
+}
+
 class TaskItem {
   const TaskItem({
     required this.id,
     required this.agentId,
     required this.name,
-    required this.triggerType,
-    required this.triggerSummary,
-    required this.triggerConfig,
+    required this.triggers,
+    required this.conditions,
+    required this.lastSkip,
     required this.taskConfig,
     required this.loopPaused,
     required this.nextRun,
@@ -3987,15 +4058,6 @@ class TaskItem {
           ? Map<String, dynamic>.from(json['taskConfig'] as Map)
           : const <String, dynamic>{}),
     };
-    final triggerConfig = {
-      ...(legacyConfig['triggerConfig'] is Map
-          ? Map<String, dynamic>.from(legacyConfig['triggerConfig'] as Map)
-          : const <String, dynamic>{}),
-      ...(json['triggerConfig'] is Map
-          ? Map<String, dynamic>.from(json['triggerConfig'] as Map)
-          : const <String, dynamic>{}),
-    };
-    final triggerSummary = json['triggerSummary']?.toString() ?? '';
     final legacyLoopBudget = taskConfig['loopBudget'] is Map
         ? Map<String, dynamic>.from(taskConfig['loopBudget'] as Map)
         : const <String, dynamic>{};
@@ -4003,11 +4065,11 @@ class TaskItem {
       id: _asInt(json['id']),
       agentId: json['agentId']?.toString() ?? json['agent_id']?.toString(),
       name: json['name']?.toString() ?? 'Task',
-      triggerType: json['triggerType']?.toString() ?? 'schedule',
-      triggerSummary: triggerSummary.trim().isEmpty
-          ? appStrings.taskTrigger
-          : triggerSummary,
-      triggerConfig: triggerConfig,
+      triggers: TaskTrigger.listFrom(json),
+      conditions: json['conditions'] is Map
+          ? _jsonMap(json['conditions'])
+          : null,
+      lastSkip: TaskSkip.fromJson(json['lastSkip']),
       taskConfig: taskConfig,
       loopPaused:
           json['loopPaused'] == true ||
@@ -4040,9 +4102,12 @@ class TaskItem {
   final int id;
   final String? agentId;
   final String name;
-  final String triggerType;
-  final String triggerSummary;
-  final Map<String, dynamic> triggerConfig;
+  /// Any one of these starts it; none means it only runs on demand.
+  final List<TaskTrigger> triggers;
+
+  /// The group of conditions that must hold then, or null for none.
+  final Map<String, dynamic>? conditions;
+  final TaskSkip? lastSkip;
   final Map<String, dynamic> taskConfig;
   final bool loopPaused;
   final DateTime? nextRun;
@@ -4058,10 +4123,6 @@ class TaskItem {
   /// never completed one.
   final int? averageRunSeconds;
 
-  /// The saved destination can't be reached any more, so results won't arrive.
-
-  String get scheduleLabel =>
-      triggerSummary.trim().isEmpty ? appStrings.taskTrigger : triggerSummary;
   String get lastRunLabel => lastRun == null ? '' : _formatTimestamp(lastRun!);
   String get lastRunStatusLabel =>
       _titleCase(lastRunStatus.replaceAll('_', ' '));

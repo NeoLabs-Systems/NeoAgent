@@ -26,8 +26,8 @@ type fakeTasks struct {
 }
 
 func (f *fakeTasks) GeofenceTasks(ctx context.Context, userID int64) ([]triggers.GeofenceTask, error) {
-	rows, err := f.db.W.QueryContext(ctx, `SELECT id, trigger_config FROM scheduled_tasks
-       WHERE enabled = 1 AND user_id = ? AND trigger_type = 'geofence_event'`, userID)
+	rows, err := f.db.W.QueryContext(ctx, `SELECT t.id, t.config FROM task_triggers t JOIN scheduled_tasks s ON s.id = t.task_id
+       WHERE s.enabled = 1 AND s.user_id = ? AND t.type = 'geofence_event'`, userID)
 	if err != nil {
 		return nil, err
 	}

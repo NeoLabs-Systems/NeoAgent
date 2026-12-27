@@ -16,7 +16,8 @@ import (
 // Routes registers the /api/tasks endpoints on mux.
 func (r *Runtime) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/tasks", r.requireAuth(r.handleList))
-	mux.HandleFunc("GET /api/tasks/catalog", r.requireAuth(r.handleCatalog))
+	mux.HandleFunc("GET /api/tasks/blocks", r.requireAuth(r.handleBlocks))
+	mux.HandleFunc("POST /api/tasks/preview", r.requireAuth(r.handlePreview))
 	mux.HandleFunc("GET /api/tasks/delivery-targets", r.requireAuth(r.handleDeliveryTargets))
 	mux.HandleFunc("POST /api/tasks", r.requireAuth(r.handleCreate))
 	mux.HandleFunc("PUT /api/tasks/{id}", r.requireAuth(r.handleUpdate))
@@ -98,16 +99,6 @@ func (r *Runtime) handleList(w http.ResponseWriter, req *http.Request, userID in
 		list = []*jsv.Object{}
 	}
 	httpx.WriteJSON(w, http.StatusOK, list)
-}
-
-func (r *Runtime) handleCatalog(w http.ResponseWriter, req *http.Request, userID int64) {
-	agentID := r.agentFromRequest(req, userID)
-	cat, err := r.TriggerCatalog(req.Context(), userID, agentID)
-	if err != nil {
-		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Internal server error"})
-		return
-	}
-	httpx.WriteJSON(w, http.StatusOK, cat)
 }
 
 func (r *Runtime) handleDeliveryTargets(w http.ResponseWriter, req *http.Request, userID int64) {

@@ -270,7 +270,7 @@ func TestRawToolCallNeverReachesTheUser(t *testing.T) {
 
 func TestFailedActionIsRaisedBeforeFinishing(t *testing.T) {
 	r := newRig(t, []turn{
-		call("create_task", dyn.Map{"name": "x", "prompt": "y"}),
+		call("create_task", dyn.Map{"name": "x", "prompt": "y", "triggers": []any{}}),
 		say("Done, the reminder is set."),
 		say("I could not set the reminder."),
 	}, map[string]func(dyn.Map) any{"create_task": fixedResult(dyn.Map{"error": "scheduler offline"})})
@@ -289,7 +289,7 @@ func TestFailedActionIsRaisedBeforeFinishing(t *testing.T) {
 }
 
 func TestHealthyRunGetsNoExtraTurn(t *testing.T) {
-	r := newRig(t, []turn{call("create_task", dyn.Map{"name": "x", "prompt": "y"}), say("The reminder is set.")},
+	r := newRig(t, []turn{call("create_task", dyn.Map{"name": "x", "prompt": "y", "triggers": []any{}}), say("The reminder is set.")},
 		map[string]func(dyn.Map) any{"create_task": fixedResult(dyn.Map{"success": true, "id": 1})})
 	got := r.run(t)
 	if got.Content != "The reminder is set." || len(r.provider.requests) != 2 {
@@ -420,7 +420,7 @@ func TestAReplyGivenWithSuccessfulActionsEndsTheRun(t *testing.T) {
 		tools: []scriptedCall{
 			{"memory_save", dyn.Map{"content": "Neo likes tea"}},
 			{"reply_on_success", dyn.Map{"reply": "Hab ich mir gemerkt."}},
-			{"create_task", dyn.Map{"name": "tea", "prompt": "make tea"}},
+			{"create_task", dyn.Map{"name": "tea", "prompt": "make tea", "triggers": []any{}}},
 		},
 	}}, nil)
 	got := r.run(t)
@@ -444,7 +444,7 @@ func TestAReplyGivenWithActionsIsHeldBack(t *testing.T) {
 		setup   func(*rig)
 	}{
 		{"an action failed", withReply("Gespeichert.", save), failing, nil},
-		{"one of several actions failed", withReply("Erledigt.", save, scriptedCall{"create_task", dyn.Map{"name": "t", "prompt": "p"}}), failing, nil},
+		{"one of several actions failed", withReply("Erledigt.", save, scriptedCall{"create_task", dyn.Map{"name": "t", "prompt": "p", "triggers": []any{}}}), failing, nil},
 		{"something was read", withReply("Alles gut.", save, scriptedCall{"read_file", dyn.Map{"path": "a"}}), nil, nil},
 		{"only tools were activated", withReply("Licht ist an.", scriptedCall{"activate_tools", dyn.Map{"names": []any{"x"}}}), nil, nil},
 		{"a command ran", withReply("Installiert.", scriptedCall{"execute_command", dyn.Map{"command": "make install"}}), map[string]func(dyn.Map) any{"execute_command": fixedResult(dyn.Map{"exitCode": 0})}, nil},
@@ -632,8 +632,8 @@ func TestParallelReadsRunTogetherAndOutcomesKeepModelOrder(t *testing.T) {
 
 func TestRecoveryNoteAfterRepeatedFailures(t *testing.T) {
 	r := newRig(t, []turn{
-		call("create_task", dyn.Map{"name": "a", "prompt": "y"}), call("create_task", dyn.Map{"name": "b", "prompt": "y"}),
-		call("create_task", dyn.Map{"name": "c", "prompt": "y"}), say("Giving up: the scheduler is offline."), say("Giving up: the scheduler is offline."),
+		call("create_task", dyn.Map{"name": "a", "prompt": "y", "triggers": []any{}}), call("create_task", dyn.Map{"name": "b", "prompt": "y", "triggers": []any{}}),
+		call("create_task", dyn.Map{"name": "c", "prompt": "y", "triggers": []any{}}), say("Giving up: the scheduler is offline."), say("Giving up: the scheduler is offline."),
 	}, map[string]func(dyn.Map) any{"create_task": fixedResult(dyn.Map{"error": "scheduler offline"})})
 	r.session.Goal = func() string { return "set a reminder" }
 	r.run(t)

@@ -471,10 +471,6 @@ class AppL10nDa extends AppL10n {
       'Administratorbevillinger, invitationslinks og ledelsesændringer vises her.';
 
   @override
-  String get advancedManualScheduleForSpecialCases =>
-      'Avanceret manuel tidsplan for særlige tilfælde.';
-
-  @override
   String get advancedMinuteHourDayMonthWeekday =>
       'Avanceret: minut time dag måned ugedag.';
 
@@ -646,9 +642,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get androidCouldNotStart => 'Android kunne ikke starte';
-
-  @override
-  String get androidNotificationReceived => 'Android-meddelelse modtaget';
 
   @override
   String get androidOnly => 'Kun Android';
@@ -993,11 +986,6 @@ class AppL10nDa extends AppL10n {
     Object? arg5,
   ) {
     return '$arg1-$arg2-$arg3 $arg4:$arg5';
-  }
-
-  @override
-  String arg1Arg2AtArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '$arg1 $arg2 ved $arg3';
   }
 
   @override
@@ -1591,9 +1579,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get assigneeOptional => 'Modtager (valgfrit)';
-
-  @override
   String get assistant => 'Assistent';
 
   @override
@@ -1646,9 +1631,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get authenticatorCode => 'Autentificeringskode';
-
-  @override
-  String get authorOptional => 'Forfatter (valgfrit)';
 
   @override
   String get autoFirstProviderWithAnApi =>
@@ -1955,10 +1937,6 @@ class AppL10nDa extends AppL10n {
       'Vælg, hvor meget du vil konfigurere nu. Begge muligheder kan ændres senere.';
 
   @override
-  String get chooseHowThisTaskShouldStart =>
-      'Vælg, hvordan denne rutine skal starte. Manuel kører kun via Kør nu. Tidsplan er tidsbaseret. Integrationsudløsere aktiveres fra tilsluttede officielle apps.';
-
-  @override
   String get chooseOneToGetStartedNow =>
       'Vælg en for at komme i gang nu. Du kan tilføje flere senere.';
 
@@ -2106,10 +2084,6 @@ class AppL10nDa extends AppL10n {
       'Kommasepareret, for eksempel #generelt, #hjælp';
 
   @override
-  String get commaSeparatedTheIssueMustHave =>
-      'Komma adskilt. Spørgsmålet skal have dem alle.';
-
-  @override
   String commandFailedArg1Arg2(Object? arg1, Object? arg2) {
     return 'Kommando mislykkedes ($arg1): $arg2';
   }
@@ -2250,10 +2224,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get connectInstance => 'Tilslut instans';
-
-  @override
-  String get connectThisIntegrationFirstToPick =>
-      'Tilslut først denne integration for at vælge en konto.';
 
   @override
   String get connectToThisServer => 'Opret forbindelse til denne server';
@@ -2602,10 +2572,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get credentialUse => 'Brug af legitimationsoplysninger';
-
-  @override
-  String get cronBasedRecurringRunsAndOne =>
-      'Cron-baserede tilbagevendende kørsler og engangstidsudførelse.';
 
   @override
   String get cronExpression => 'Cron udtryk';
@@ -3200,9 +3166,6 @@ class AppL10nDa extends AppL10n {
   String get errorsProblemsFailures => 'fejl problemer fejl';
 
   @override
-  String get eventTypesCommaSeparated => 'Hændelsestyper (kommasepareret)';
-
-  @override
   String get every15Minutes => 'Hvert 15. minut';
 
   @override
@@ -3471,9 +3434,6 @@ class AppL10nDa extends AppL10n {
   String get focusedExecutionProfile => 'Fokuseret eksekveringsprofil';
 
   @override
-  String get folderIdOptional => 'Mappe-id (valgfrit)';
-
-  @override
   String get folderUnavailable => 'Mappe er ikke tilgængelig';
 
   @override
@@ -3584,12 +3544,6 @@ class AppL10nDa extends AppL10n {
   String get githubCopilotAndOpenaiCodex => 'GitHub Copilot og OpenAI Codex';
 
   @override
-  String get githubIssueOpened => 'GitHub-udgave åbnet';
-
-  @override
-  String get neorecallMemoryCreated => 'NeoRecall Hukommelse oprettet';
-
-  @override
   String githubReleaseCheckFailedWithHttp(Object? arg1) {
     return 'GitHub-udgivelsestjek mislykkedes med HTTP $arg1.';
   }
@@ -3597,13 +3551,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get githubReleasePayloadWasNotA =>
       'GitHub-udgivelsens nyttelast var ikke en udgivelsesliste.';
-
-  @override
-  String get githubUsernameThatOpenedTheIssue =>
-      'GitHub brugernavn, der åbnede problemet';
-
-  @override
-  String get gmailMessageReceived => 'Gmail-meddelelse modtaget';
 
   @override
   String get good => 'Godt';
@@ -3822,9 +3769,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get ifTheServiceRequiresAToken =>
       'Hvis tjenesten kræver et token på udgående anmodninger.';
-
-  @override
-  String get ignoreGroups => 'Ignorer grupper';
 
   @override
   String get ignoreThisChat => 'Ignorer denne chat';
@@ -4122,9 +4066,6 @@ class AppL10nDa extends AppL10n {
   String get labelOnlyYouSeeIt => 'Etiket (kun du kan se det)';
 
   @override
-  String get labelsOptional => 'Etiketter (valgfrit)';
-
-  @override
   String get last24Hours => 'Sidste 24 timer';
 
   @override
@@ -4395,9 +4336,6 @@ class AppL10nDa extends AppL10n {
   String get localSetup => 'LOKAL OPSÆTNING';
 
   @override
-  String get locationCityOrPlace => 'Beliggenhed (by eller sted)';
-
-  @override
   String get locationIsRequiredForWeatherEvent =>
       'Placering er påkrævet for at udløse vejrhændelser';
 
@@ -4497,16 +4435,10 @@ class AppL10nDa extends AppL10n {
   String get manualDestination => 'Manuel destination';
 
   @override
-  String get manualTrigger => 'Manuel udløser';
-
-  @override
   String get masterPassword => 'Hovedadgangskode';
 
   @override
   String get matchThisDevice => 'Match denne enhed';
-
-  @override
-  String get matchedAgainstTitleAndBody => 'Matchet mod titel og krop';
 
   @override
   String get matchesTheOldNeoagentMcpFlow =>
@@ -5395,9 +5327,6 @@ class AppL10nDa extends AppL10n {
   String get onByDefaultForNewGroups => 'Til som standard for nye grupper';
 
   @override
-  String get onDemand => 'On Demand';
-
-  @override
   String onForArg1OfArg2Groups(Object? arg1, Object? arg2) {
     return 'Til for $arg1 af $arg2-grupper';
   }
@@ -5423,9 +5352,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get oneRuntimeControlsPersonaGroupTurn =>
       'Én runtime styrer persona, gruppeturtagning, rumhukommelse, normer, Theory of Mind og levering.';
-
-  @override
-  String get oneTimeRun => 'Engangsløb';
 
   @override
   String get onlyApkOrApksFilesCan =>
@@ -5597,9 +5523,6 @@ class AppL10nDa extends AppL10n {
   String get outgoingWebhookUrl => 'Udgående webhook-URL';
 
   @override
-  String get outlookEmailReceived => 'Outlook-e-mail modtaget';
-
-  @override
   String get overwriteBehaviorNotesFromTheImport =>
       'Overskriv adfærdsnotater fra importen.';
 
@@ -5765,9 +5688,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get pleaseChooseASchedule => 'Vælg venligst en tidsplan.';
-
-  @override
   String get pleaseEnterAFilename => 'Indtast venligst et filnavn.';
 
   @override
@@ -5785,10 +5705,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get pleaseEnterWhenTheTaskShould =>
       'Indtast venligst hvornår rutinen skal køre.';
-
-  @override
-  String get pleaseSelectAnAccountOrEnter =>
-      'Vælg venligst en konto, eller indtast et gyldigt forbindelses-id.';
 
   @override
   String get pointNeoagentAtAnyOpenaiCompatible =>
@@ -5945,9 +5861,6 @@ class AppL10nDa extends AppL10n {
       'forespørgsler kører; alt hvad der skriver bliver afvist.';
 
   @override
-  String get queryFilter => 'Forespørgsel / Filter';
-
-  @override
   String queuedAsSteeringForTheCurrent(Object? arg1) {
     return 'I kø som styring for den aktuelle kørsel: $arg1';
   }
@@ -5960,9 +5873,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get rErrorRCreatedAt => '       r.error, r.created_at\n';
-
-  @override
-  String get rainStartWindAlert => 'regn_start, vind_alert';
 
   @override
   String get ranAScriptInThePage => 'Kørte et script på siden';
@@ -6215,12 +6125,6 @@ class AppL10nDa extends AppL10n {
       'Påkrævet bag HTTPS eller en TLS-proxy. Gælder efter en server ';
 
   @override
-  String get requiredExampleBerlinDe => 'Påkrævet. Eksempel: Berlin, DE';
-
-  @override
-  String get requiredFormatOwnerRepo => 'Påkrævet. Format: ejer/repo';
-
-  @override
   String get reserveAssistantHotkey => 'Reserve assistent genvejstast';
 
   @override
@@ -6327,10 +6231,6 @@ class AppL10nDa extends AppL10n {
   String get runNow => 'Kør nu';
 
   @override
-  String get runOnInboundPersonalWhatsappMessages =>
-      'Kør på indgående personlige WhatsApp-beskeder.';
-
-  @override
   String get runQuery => 'Kør forespørgsel';
 
   @override
@@ -6355,38 +6255,6 @@ class AppL10nDa extends AppL10n {
       'Kør denne server: konti, opdateringer, udbydere, konfiguration ';
 
   @override
-  String get runWhenAMatchingGmailMessage =>
-      'Kør, når der kommer en matchende Gmail-besked.';
-
-  @override
-  String get runWhenAMatchingOutlookEmail =>
-      'Kør, når en matchende Outlook-e-mail ankommer.';
-
-  @override
-  String get runWhenANewIssueMatching =>
-      'Kør, når et nyt problem, der matcher dine filtre, åbnes i et lager.';
-
-  @override
-  String get runWhenANewNeorecallMemoryMatches =>
-      'Kør, når der oprettes en ny NeoRecall-hukommelse, der matcher dine filtre.';
-
-  @override
-  String get runWhenANotificationArrivesOn =>
-      'Kør, når der kommer en notifikation på din enhed.';
-
-  @override
-  String get runWhenASlackMessageMatches =>
-      'Kør, når en Slack-meddelelse matcher det valgte omfang.';
-
-  @override
-  String get runWhenATeamsChatMessage =>
-      'Kør, når en Teams-chatbesked matcher det valgte omfang.';
-
-  @override
-  String get runWhenConfiguredWeatherEventsAre =>
-      'Kør, når konfigurerede vejrbegivenheder varsles for en placering.';
-
-  @override
   String get runWhileAnyModelIsSwitched =>
       'løbe. Mens enhver model er slukket, tilføjer modeller, som udbydere ';
 
@@ -6408,35 +6276,12 @@ class AppL10nDa extends AppL10n {
   String get runs => 'Kørsler';
 
   @override
-  String get runsEveryDayAtTheSelected =>
-      'Kører hver dag på det valgte tidspunkt.';
-
-  @override
-  String get runsFourTimesPerHour => 'Kører fire gange i timen.';
-
-  @override
   String get runsMessagesMemoriesIntegrationsFilesAnd =>
       '— kørsler, beskeder, hukommelser, integrationer, filer og ';
 
   @override
   String get runsMessagesMemoriesIntegrationsFilesAnd2 =>
       'kørsler, beskeder, minder, integrationer, filer og sessioner. ';
-
-  @override
-  String get runsMondayThroughFriday => 'Kører mandag til fredag.';
-
-  @override
-  String get runsOnSelectedWeekdays => 'Kører på udvalgte hverdage.';
-
-  @override
-  String get runsOncePerHour => 'Kører en gang i timen.';
-
-  @override
-  String get runsOncePerMonthOnThe =>
-      'Kører en gang om måneden på den valgte dag.';
-
-  @override
-  String get runsOnlyWhenYouPressRun => 'Kører kun, når du trykker på Kør nu.';
 
   @override
   String get runsPerDay => 'Løber om dagen';
@@ -6456,9 +6301,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get runsToolsMemorySchedulingSkillsAnd =>
       'Løb, værktøjer, hukommelse, planlægning, færdigheder og MCP er alle tilgængelige her.';
-
-  @override
-  String get runsTwicePerHour => 'Kører to gange i timen.';
 
   @override
   String runsWillFallBackToThe(Object? arg1) {
@@ -6755,9 +6597,6 @@ class AppL10nDa extends AppL10n {
   String get senderAddress => 'Afsenderadresse';
 
   @override
-  String get senderFilterOptional => 'Afsenderfilter (valgfrit)';
-
-  @override
   String get sentSharedAttachments => 'Sendte delte vedhæftede filer.';
 
   @override
@@ -7041,9 +6880,6 @@ class AppL10nDa extends AppL10n {
       'Spring denne rutine over, før den kalder modellen.';
 
   @override
-  String get slackMessageReceived => 'Slack besked modtaget';
-
-  @override
   String sleepArg1Sessions(Object? arg1) {
     return 'Søvn $arg1 sessioner';
   }
@@ -7316,10 +7152,6 @@ class AppL10nDa extends AppL10n {
   String get supportUrl => 'Support URL';
 
   @override
-  String get supportedRainStartSnowStartWind =>
-      'Understøttet: rain_start, snow_start, wind_alert, temperature_above, temperature_below';
-
-  @override
   String get switchAgent => 'Skift agent';
 
   @override
@@ -7364,9 +7196,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get teamSpacesRoomsChannelsAndLive =>
       'Teamspaces, værelser, kanaler og live-fællesskaber.';
-
-  @override
-  String get teamsMessageReceived => 'Teams besked modtaget';
 
   @override
   String get templates => 'Skabeloner';
@@ -7875,10 +7704,6 @@ class AppL10nDa extends AppL10n {
       'Denne rutine har endnu ingen afsluttet kørsel, så den starter stadig ved ';
 
   @override
-  String get thisTaskWillOnlyRunWhen =>
-      'Denne rutine kører kun, når du trykker på Kør nu.';
-
-  @override
   String get thisWeek => 'Denne uge';
 
   @override
@@ -8232,9 +8057,6 @@ class AppL10nDa extends AppL10n {
   String get unlink => 'Fjern linket';
 
   @override
-  String get unreadOnly => 'Kun ulæst';
-
-  @override
   String get unsavedChanges => 'Ikke-gemte ændringer';
 
   @override
@@ -8311,10 +8133,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get use8CharactersLongerPassphrasesWork =>
       'Brug 8+ tegn. Længere adgangssætninger fungerer godt.';
-
-  @override
-  String get useADateAndTimeFor =>
-      'Brug en dato og et klokkeslæt, for eksempel 2026-07-03T09:00:00.';
 
   @override
   String get useANamePhoneNumberOr =>
@@ -8566,9 +8384,6 @@ class AppL10nDa extends AppL10n {
       'Vejr, kalender og prioriteter inden din dag starter.';
 
   @override
-  String get weatherEvent => 'Vejrbegivenhed';
-
-  @override
   String get web => 'Web';
 
   @override
@@ -8638,10 +8453,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get whatYouAndNeoagentSayAppears =>
       'Det du og NeoAgent siger, fremgår her og i chatten.';
-
-  @override
-  String get whatsappPersonalMessageReceived =>
-      'WhatsApp personlig besked modtaget';
 
   @override
   String get whenYouChooseApprovedOnlyAdd =>
@@ -9142,9 +8953,6 @@ class AppL10nDa extends AppL10n {
   String get addCoreMemoryEntry => 'Tilføj Core Memory Entry';
 
   @override
-  String get channelId => 'Kanal-id';
-
-  @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI-oprettede og uspecificerede rutiner bruger den nuværende standard.';
 
@@ -9184,9 +8992,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get inProgress => 'I gang';
-
-  @override
-  String get taskTrigger => 'Rutineudløser';
 
   @override
   String get bearerToken => 'Bærertegn';
@@ -9641,16 +9446,6 @@ class AppL10nDa extends AppL10n {
   String inArg1(Object? arg1) {
     return ' i $arg1';
   }
-
-  @override
-  String get worldNews => 'Verdensnyheder';
-
-  @override
-  String get runWhenNewWorldHeadlinesAppear =>
-      'Løb, når nye verdensoverskrifter dukker op. Din prompt afgør, om du vil underrette dig.';
-
-  @override
-  String get newsKeywordsOptional => 'Søgeord (valgfrit)';
 
   @override
   String get worldNewsSetup => 'Verdensnyhedsopsætning';
@@ -10354,338 +10149,7 @@ class AppL10nDa extends AppL10n {
   String get triggerSectionCalendar => 'Kalender';
 
   @override
-  String get triggerSectionFiles => 'Filer og dokumenter';
-
-  @override
-  String get triggerSectionHome => 'Hjem og medier';
-
-  @override
-  String get triggerSectionDevices => 'Enheder og steder';
-
-  @override
-  String get triggerSectionTasks => 'Rutiner';
-
-  @override
-  String get messagingMemberJoined => 'Medlem tiltrådte';
-
-  @override
-  String get runWhenSomeoneJoinsAServerOrGroup =>
-      'Kør, når nogen tilmelder sig en Discord-server, Telegram- eller WhatsApp-gruppe, Slack-kanal eller Matrix-rum.';
-
-  @override
-  String get messagingMemberLeft => 'Medlem tilbage';
-
-  @override
-  String get runWhenSomeoneLeavesAServerOrGroup =>
-      'Kør, når nogen forlader en Discord-server, Telegram- eller WhatsApp-gruppe, Slack-kanal eller Matrix-rum.';
-
-  @override
-  String get messagingReactionAdded => 'Reaktion tilføjet';
-
-  @override
-  String get runWhenSomeoneReactsInAPrivateChat =>
-      'Kør, når en tilladt person reagerer på en besked i en privat chat.';
-
-  @override
-  String get messagingPlatformDisconnected => 'Beskeder afbrudt';
-
-  @override
-  String get runWhenAMessagingConnectionNeedsYou =>
-      'Kør, når en beskedforbindelse stopper og har brug for dig, f.eks. efter et logout.';
-
-  @override
-  String get googleCalendarEventStarting =>
-      'Google Kalender-begivenhed starter';
-
-  @override
-  String get googleCalendarEventCreated =>
-      'Google Kalender-begivenhed oprettet';
-
-  @override
-  String get runWhenANewGoogleCalendarEventAppears =>
-      'Kør, når en ny begivenhed eller invitation vises.';
-
-  @override
-  String get outlookCalendarEventStarting =>
-      'Outlook-kalenderbegivenhed starter';
-
-  @override
-  String get nextcloudCalendarEventStarting =>
-      'Nextcloud Kalender-begivenhed starter';
-
-  @override
-  String get runMinutesBeforeEachEvent =>
-      'Kør et bestemt antal minutter før hver begivenhed.';
-
-  @override
-  String get googleDriveFileAdded => 'Google Drev-fil tilføjet';
-
-  @override
-  String get runWhenAFileIsAddedToDrive =>
-      'Kør, når en fil føjes til Drev eller en mappe i den.';
-
-  @override
-  String get googleSheetsRowAdded => 'Google Sheets række tilføjet';
-
-  @override
-  String get runWhenRowsAreAddedToASheet =>
-      'Kør, når nye rækker vises i et ark.';
-
-  @override
-  String get onedriveFileAdded => 'OneDrive-fil tilføjet';
-
-  @override
-  String get runWhenAFileIsAddedToOnedrive =>
-      'Kør, når en fil føjes til en OneDrive-mappe.';
-
-  @override
-  String get nextcloudFileAdded => 'Nextcloud-fil tilføjet';
-
-  @override
-  String get runWhenAFileIsAddedToNextcloud =>
-      'Kør, når en fil føjes til en Nextcloud-mappe.';
-
-  @override
-  String get nextcloudShareReceived => 'Nextcloud-fil delt med dig';
-
-  @override
-  String get runWhenSomeoneSharesWithYouOnNextcloud =>
-      'Kør, når nogen deler en fil eller mappe med dig.';
-
-  @override
-  String get notionItemAdded => 'Begrebsdatabaseelement tilføjet';
-
-  @override
-  String get runWhenAnItemIsAddedToANotionDatabase =>
-      'Kør, når et element føjes til en Notion-database.';
-
-  @override
-  String get notionItemUpdated => 'Begrebsdatabaseelement opdateret';
-
-  @override
-  String get runWhenANotionDatabaseItemChanges =>
-      'Kør, når et element i en Notion-database ændres.';
-
-  @override
-  String get trelloCardEnteredList => 'Trello-kort tilføjet til listen';
-
-  @override
-  String get runWhenACardIsCreatedInOrMovedIntoAList =>
-      'Kør, når et kort oprettes i eller flyttes ind på en liste.';
-
-  @override
-  String get figmaCommentAdded => 'Figma kommentar tilføjet';
-
-  @override
-  String get runWhenSomeoneCommentsOnAFigmaFile =>
-      'Kør, når nogen kommenterer en Figma-fil.';
-
-  @override
-  String get githubPrOpened => 'GitHub pull-anmodning åbnet';
-
-  @override
-  String get runWhenANewPullRequestIsOpened =>
-      'Kør, når en ny pull-anmodning åbnes i et lager.';
-
-  @override
-  String get githubWorkflowRunFailed => 'Kørsel af GitHub-workflow mislykkedes';
-
-  @override
-  String get runWhenAGithubActionsRunFails =>
-      'Kør, når en GitHub Actions-kørsel mislykkes.';
-
-  @override
-  String get githubCommitPushed => 'GitHub commit skubbet';
-
-  @override
-  String get runWhenNewCommitsReachABranch =>
-      'Kør, når nye commits når en filial.';
-
-  @override
-  String get mcpServerFailed => 'MCP-server mislykkedes';
-
-  @override
-  String get runWhenAWorkingMcpServerFails =>
-      'Kør, når en MCP-server, der fungerede, fejler eller skal logges på.';
-
-  @override
-  String get homeAssistantStateChanged => 'Home Assistant-tilstand ændret';
-
-  @override
-  String get runWhenAHomeAssistantEntityChanges =>
-      'Kør, når en enhed ændrer sig, når en tilstand eller krydser en værdi.';
-
-  @override
-  String get spotifyTrackChanged => 'Spotify-nummeret er ændret';
-
-  @override
-  String get runWhenADifferentTrackStartsPlaying =>
-      'Kør, når et andet nummer begynder at spille.';
-
-  @override
-  String get neorecallDailySummaryReady => 'NeoRecall dagsoversigt klar';
-
-  @override
-  String get runWhenADaysSummaryIsFinal =>
-      'Kør, når opsummeringen af en dag er endelig.';
-
-  @override
-  String get neorecallConversationRecorded => 'NeoRecall samtale optaget';
-
-  @override
-  String get runWhenARecordedConversationEnds =>
-      'Kør, når en optaget samtale slutter.';
-
-  @override
-  String get geofenceTrigger => 'Placering geofence';
-
-  @override
-  String get runWhenYourPhoneArrivesOrLeaves =>
-      'Kør, når din telefon ankommer til eller forlader et sted. Har brug for lokationssporing på telefonen.';
-
-  @override
-  String get healthMetricRecorded => 'Sundhedsmåling registreret';
-
-  @override
-  String get runWhenAHealthReadingArrives =>
-      'Kør, når en synkroniseret sundhedsaflæsning ankommer, eventuelt over eller under en værdi.';
-
-  @override
-  String get wearableConnectionChanged => 'Bærbar tilsluttet eller afbrudt';
-
-  @override
-  String get runWhenYourWearableConnectsOrDisconnects =>
-      'Løb, når din wearable tilsluttes eller afbrydes.';
-
-  @override
-  String get taskRunFinished => 'En anden rutine er færdig';
-
-  @override
-  String get runWhenAnotherTaskFinishes =>
-      'Kør efter en anden rutine er færdig, lykkes eller mislykkes.';
-
-  @override
-  String get appPackageOptional => 'App-pakke (valgfrit)';
-
-  @override
-  String get appPackageHelper => 'For eksempel com.whatsapp';
-
-  @override
-  String get anyPlatform => 'Enhver platform';
-
-  @override
-  String get spaceIdOptional =>
-      'Server-, gruppe-, kanal- eller rum-id (valgfrit)';
-
-  @override
-  String get spaceIdHelper => 'Empty overvåger hver botten er i.';
-
-  @override
-  String get emojiOptional => 'Emoji (valgfrit)';
-
-  @override
-  String get chatIdOptional => 'Chat-id (valgfrit)';
-
-  @override
-  String get platformOptional => 'Platform (valgfrit)';
-
-  @override
-  String get platformOptionalHelper =>
-      'For eksempel whatsapp. Tomme ure alle sammen.';
-
-  @override
-  String get minutesBefore => 'Minutter før';
-
-  @override
-  String get calendarIdOptional => 'Kalender-id (valgfrit)';
-
-  @override
-  String get calendarIdHelper => 'Empty bruger din primære kalender.';
-
-  @override
-  String get invitesOnly => 'Kun invitationer fra andre';
-
-  @override
-  String get nextcloudCalendarPath => 'Kalender';
-
-  @override
-  String get nextcloudCalendarPathHelper =>
-      'Dens navn på Nextcloud-kalenderlisten, for eksempel personlig';
-
-  @override
-  String get folderIdOptionalHelperDrive => 'Tom overvåger hele Drive.';
-
-  @override
-  String get folderIdOptionalHelperOnedrive => 'Empty overvåger rodmappen.';
-
-  @override
-  String get driveFolderIdOptional => 'Mappe-id (valgfrit)';
-
-  @override
-  String get spreadsheetId => 'Regneark-id';
-
-  @override
-  String get sheetRange => 'Rækkevidde';
-
-  @override
-  String get sheetRangeHelper => 'Tabellens kolonner, for eksempel Ark1!A:E';
-
-  @override
-  String get folderPathOptional => 'Mappesti (valgfrit)';
-
-  @override
-  String get folderPathHelper => 'For eksempel dokumenter';
-
-  @override
-  String get notionDatabaseId => 'Database-id';
-
-  @override
-  String get trelloListId => 'Liste-id';
-
-  @override
-  String get figmaFileKey => 'Fil nøgle';
-
-  @override
-  String get figmaFileKeyHelper => 'Fra fillinket: figma.com/file/<key>/...';
-
-  @override
-  String get githubRepository => 'Depot';
-
-  @override
-  String get workflowOptional => 'Workflow (valgfrit)';
-
-  @override
-  String get workflowHelper => 'Filnavn såsom ci.yml';
-
-  @override
-  String get branchOptional => 'Filial (valgfrit)';
-
-  @override
-  String get branchHelper => 'Tom bruger standardgrenen.';
-
-  @override
-  String get mcpServerIdOptional => 'MCP-server-id (valgfrit)';
-
-  @override
   String get entityId => 'Enheds-id';
-
-  @override
-  String get entityIdHelper => 'For eksempel binary_sensor.front_door';
-
-  @override
-  String get targetStateOptional => 'Måltilstand (valgfrit)';
-
-  @override
-  String get targetStateHelper => 'For eksempel på';
-
-  @override
-  String get aboveOptional => 'Ovenfor (valgfrit)';
-
-  @override
-  String get belowOptional => 'Nedenfor (valgfrit)';
-
-  @override
-  String get placeName => 'Stednavn';
 
   @override
   String get latitude => 'Breddegrad';
@@ -10694,63 +10158,18 @@ class AppL10nDa extends AppL10n {
   String get longitude => 'Længdegrad';
 
   @override
-  String get radiusMeters => 'Radius i meter';
-
-  @override
-  String get geofenceTransition => 'Hvornår';
-
-  @override
   String get arriving => 'Ankommer';
 
   @override
   String get leaving => 'Forlader';
 
   @override
-  String get healthMetric => 'Sundhedsmetrik';
-
-  @override
-  String get healthMetricHelper => 'For eksempel hjertefrekvens, skridt, vægt';
-
-  @override
-  String get wearableTransition => 'Når den bærbare';
-
-  @override
-  String get wearableConnects => 'Forbinder';
-
-  @override
-  String get wearableDisconnects => 'Afbryder forbindelsen';
-
-  @override
-  String get sourceTask => 'Efter rutine';
-
-  @override
   String get taskOutcome => 'Udfald';
-
-  @override
-  String get anyOutcome => 'Ethvert resultat';
-
-  @override
-  String get succeeded => 'Det lykkedes';
 
   @override
   String fieldMissingOrInvalidArg1(Object? arg1) {
     return '$arg1 mangler eller er ikke gyldig.';
   }
-
-  @override
-  String get triggerSectionMessaging => 'Beskeder';
-
-  @override
-  String get triggerSectionDeveloper => 'Udvikler';
-
-  @override
-  String get triggerSectionMemory => 'Hukommelse';
-
-  @override
-  String get triggerSectionNews => 'Nyheder';
-
-  @override
-  String get triggerSectionSystem => 'System';
 
   @override
   String get searchTriggersHint => 'Søg i triggere, apps eller hændelser';
@@ -10759,15 +10178,7 @@ class AppL10nDa extends AppL10n {
   String get noTriggersMatch => 'Ingen trigger matcher din søgning.';
 
   @override
-  String get triggerAccountMissing => 'Ingen konto endnu';
-
-  @override
   String get pickTriggerKeyboardHint => 'Enter vælger det første resultat';
-
-  @override
-  String triggerResultCountArg1(Object? arg1) {
-    return '$arg1 udløsere';
-  }
 
   @override
   String get addFromSkillsSh => 'Tilføj fra skills.sh';
@@ -11477,13 +10888,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get phoneSyncContactsHint => 'Navne, e-mailadresser og telefonnumre';
-
-  @override
-  String get phoneAlarmTrigger => 'Telefonalarm';
-
-  @override
-  String get phoneAlarmTriggerHint =>
-      'Kør, når den næste delte Android-alarm er ved at lyde, inden for omkring et minut. Ændringer når serveren, når telefonen synkroniserer.';
 
   @override
   String get phoneSyncOtherAgent =>
@@ -14605,21 +14009,7 @@ class AppL10nDa extends AppL10n {
   String get callThinking => 'Tænker…';
 
   @override
-  String get webWatchTrigger => 'Webside, feed eller API ændret';
-
-  @override
-  String get webWatchTriggerHint =>
-      'Kør, når en offentlig side, et RSS-feed eller en JSON-værdi ændres eller opfylder en betingelse.';
-
-  @override
   String get webWatchUrl => 'Adresse';
-
-  @override
-  String get webWatchUrlHelper =>
-      'En offentlig http(s)-side, et feed eller et API';
-
-  @override
-  String get webWatchMode => 'Overvåg';
 
   @override
   String get webWatchModePage => 'Sidetekst';
@@ -14629,27 +14019,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get webWatchModeFeed => 'Nye feed-elementer';
-
-  @override
-  String get webWatchPath => 'JSON-sti (valgfri)';
-
-  @override
-  String get webWatchPathHelper =>
-      'For JSON: hvor værdien står, f.eks. data.items.0.price';
-
-  @override
-  String get webWatchContainsHelper =>
-      'Side: kør, når dette dukker op. Feed: kun elementer, der nævner det.';
-
-  @override
-  String get webWatchEquals => 'Lig med (valgfri)';
-
-  @override
-  String get webWatchEqualsHelper =>
-      'For JSON: kør, når værdien bliver præcis dette';
-
-  @override
-  String get webWatchInterval => 'Tjek hvert (minutter)';
 
   @override
   String get resultChecks => 'Resultattjek';
@@ -14861,13 +14230,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get triggerValue => 'Overvåget værdi (valgfrit)';
-
-  @override
-  String get triggerValueHelper =>
-      'Betingelserne nedenfor tester denne værdi i svaret. Opgaven starter, når den begynder at opfylde dem.';
-
-  @override
   String get triggerValueChoose => 'Vælg blandt aktuelle værdier';
 
   @override
@@ -14876,6 +14238,10 @@ class AppL10nDa extends AppL10n {
   @override
   String get customIntegrationShareHint =>
       'Alle på denne server kan forbinde deres egen konto. Ingen ser din konto eller hemmelighederne.';
+
+  @override
+  String get customIntegrationShareAdminsOnly =>
+      'Kun administratorer kan se denne kontakt.';
 
   @override
   String get customIntegrationShared =>
@@ -14944,4 +14310,195 @@ class AppL10nDa extends AppL10n {
   @override
   String get saveRunThinkingDescription =>
       'Viser under kørsler, hvad modellen tænkte før hvert trin. Kun du kan se det, og det slettes automatisk efter et stykke tid. Gælder nye kørsler.';
+
+  @override
+  String get routineWhen => 'Når en af disse ting sker';
+
+  @override
+  String get routineOnlyWhile => 'Men kun mens';
+
+  @override
+  String get routineThen => 'Så tager din agent sig af det';
+
+  @override
+  String get routineOr => 'eller';
+
+  @override
+  String get routineAnd => 'og';
+
+  @override
+  String get routineMatchAll => 'alt gælder';
+
+  @override
+  String get routineMatchAny => 'noget af det gælder';
+
+  @override
+  String get routineAddTrigger => 'Tilføj udløser';
+
+  @override
+  String get routineNoTriggers =>
+      'Uden en udløser kører rutinen kun, når du starter den.';
+
+  @override
+  String get routineNoConditions => 'Uden en betingelse kører den hver gang.';
+
+  @override
+  String get routineTriggerPickerHint =>
+      'Vælg, hvad der starter rutinen. Du kan tilføje flere; én af dem er nok.';
+
+  @override
+  String get routineMoreTriggers => 'Flere vises, når du forbinder andre apps.';
+
+  @override
+  String get routineSentenceOnDemand => 'Kører kun, når du starter den.';
+
+  @override
+  String routineSentenceArg1(Object? arg1) {
+    return 'Kører ved: $arg1.';
+  }
+
+  @override
+  String routineSentenceArg1OnlyArg2(Object? arg1, Object? arg2) {
+    return 'Kører ved: $arg1 – men kun mens: $arg2.';
+  }
+
+  @override
+  String routineNotArg1(Object? arg1) {
+    return 'ikke: $arg1';
+  }
+
+  @override
+  String routineFromArg1(Object? arg1) {
+    return 'fra $arg1';
+  }
+
+  @override
+  String routineUntilArg1(Object? arg1) {
+    return 'til $arg1';
+  }
+
+  @override
+  String routineContainsArg1(Object? arg1) {
+    return 'indeholder “$arg1”';
+  }
+
+  @override
+  String routineEqualsArg1(Object? arg1) {
+    return 'er “$arg1”';
+  }
+
+  @override
+  String get routineContains => 'indeholder';
+
+  @override
+  String get routineEquals => 'er præcis';
+
+  @override
+  String get routineAbove => 'er over';
+
+  @override
+  String get routineBelow => 'er under';
+
+  @override
+  String get routineBetween => 'er mellem';
+
+  @override
+  String get routineFrom => 'Fra';
+
+  @override
+  String get routineUntil => 'Til';
+
+  @override
+  String get routineEveryDay => 'Ingen dag valgt: gælder hver dag.';
+
+  @override
+  String get routineValue => 'Værdi';
+
+  @override
+  String get routineEventValue => 'Hvad der ses på';
+
+  @override
+  String get routineEventOther => 'Noget andet…';
+
+  @override
+  String get routineEventPath => 'Navn på værdien';
+
+  @override
+  String get routineEventPathHelp =>
+      'Som den hedder i hændelsen, for eksempel order.total';
+
+  @override
+  String get routineEventNeedsTrigger =>
+      'Ser på det, en udløser bringer med sig, for eksempel en e-mail. En tidsplan bringer intet med, så der springes dette over.';
+
+  @override
+  String get routineWords => 'Hvad skal være sandt?';
+
+  @override
+  String get routineWordsExample => 'For eksempel: det haster virkelig';
+
+  @override
+  String get routineInverted => 'Vend om';
+
+  @override
+  String get routineInvertedHelp => 'Kører kun, mens dette ikke gælder.';
+
+  @override
+  String get routineGroup => 'Gruppe';
+
+  @override
+  String get routineGroupHelp =>
+      'Betingelser, der er forbundet indbyrdes, for eksempel “A og (B eller C)”.';
+
+  @override
+  String get routineAccountMissing => 'Vælg den forbundne konto.';
+
+  @override
+  String get routineBlockGone =>
+      'Dette er ikke længere tilgængeligt her. Det forbliver, som det blev gemt; fjern det, hvis du ikke har brug for det.';
+
+  @override
+  String get routineTimeMissing => 'Vælg et tidsrum eller en ugedag.';
+
+  @override
+  String get routineValueMissing => 'Vælg, hvad der ses på, og angiv en værdi.';
+
+  @override
+  String get routineWordsMissing => 'Skriv, hvad der skal være sandt.';
+
+  @override
+  String get routineCheckNow => 'Tjek nu';
+
+  @override
+  String get routineCheckMet => 'Gælder lige nu';
+
+  @override
+  String get routineCheckUnmet => 'Gælder ikke lige nu';
+
+  @override
+  String get routineCheckUnknown => 'Kunne ikke læses';
+
+  @override
+  String get routineCheckLater => 'Afgøres ved start';
+
+  @override
+  String routineNextRunArg1(Object? arg1) {
+    return 'Næste kørsel: $arg1';
+  }
+
+  @override
+  String routineHeldBackArg1Arg2(Object? arg1, Object? arg2) {
+    return 'Holdt tilbage $arg1: $arg2';
+  }
+
+  @override
+  String get routineAddCondition => 'Tilføj betingelse';
+
+  @override
+  String get routineComparison => 'Sammenligning';
+
+  @override
+  String routineQuotedArg1(Object? arg1) {
+    return '“$arg1”';
+  }
 }

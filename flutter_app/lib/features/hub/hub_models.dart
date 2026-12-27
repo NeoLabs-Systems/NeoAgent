@@ -252,7 +252,6 @@ class HubPluginServer {
 class HubRoutinePlan {
   const HubRoutinePlan({
     required this.name,
-    required this.triggerType,
     required this.summary,
     required this.status,
     required this.reason,
@@ -261,7 +260,6 @@ class HubRoutinePlan {
 
   factory HubRoutinePlan.fromJson(Map<String, dynamic> json) => HubRoutinePlan(
     name: _string(json['name']),
-    triggerType: _string(json['triggerType']),
     summary: _string(json['summary']),
     status: _string(json['status']),
     reason: _string(json['reason']),
@@ -269,7 +267,6 @@ class HubRoutinePlan {
   );
 
   final String name;
-  final String triggerType;
   final String summary;
 
   /// ready, needs_account, exists or invalid.

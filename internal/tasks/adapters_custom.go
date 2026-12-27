@@ -1,6 +1,7 @@
 package tasks
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/base64"
 	"errors"
@@ -88,6 +89,7 @@ var customIntegrationAdapter = Adapter{
 		Cursor:    "list",
 		FetchRows: fetchCustomRows,
 		Sample:    sampleCustom,
+		State:     &StateSpec{EqualsKey: "equals", AnyValue: true, Read: customNow},
 	},
 }
 
@@ -127,6 +129,35 @@ func sampleCustom(tool ToolFunc, config *jsv.Object) (any, error) {
 		return nil, errNothingToSample
 	}
 	return items[0].Val("data"), nil
+}
+
+// customNow tells whether the integration has an item now that meets the
+// condition; without one, whether it has any.
+func customNow(_ context.Context, src stateSource, config *jsv.Object) (stateReading, error) {
+	items, single, err := readCustom(src.tool, config)
+	if err != nil {
+		return stateReading{}, err
+	}
+	path, cond := jsv.Text(config.Val("path")), conditionOf(config, "equals")
+	if path == "" && !cond.set() {
+		return stateReading{len(items) > 0, fmt.Sprint(len(items))}, nil
+	}
+	reading := stateReading{}
+	for _, item := range items {
+		value, ok := jsonAt(item.Val("data"), path)
+		if !ok {
+			if single {
+				return reading, fmt.Errorf("The integration's answer has nothing at %q.", path)
+			}
+			continue
+		}
+		text := valueText(value)
+		if value != nil && cond.matches(text) {
+			return stateReading{true, text}, nil
+		}
+		reading.value = cmpText(reading.value, text)
+	}
+	return reading, nil
 }
 
 // fetchCustomRows returns at most one row: everything new since the last

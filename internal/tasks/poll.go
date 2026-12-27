@@ -31,14 +31,14 @@ func (r *Runtime) pollInterval(p *Poll, config *jsv.Object) time.Duration {
 	return time.Duration(mins * float64(time.Minute))
 }
 
-func (r *Runtime) claimPoll(taskID int64, p *Poll, config *jsv.Object, now time.Time) bool {
+func (r *Runtime) claimPoll(key triggerKey, p *Poll, config *jsv.Object, now time.Time) bool {
 	interval := r.pollInterval(p, config)
 	r.mu.Lock()
 	defer r.mu.Unlock()
-	if last, ok := r.polledAt[taskID]; ok && now.Sub(last) < interval-pollTickSlack {
+	if last, ok := r.polledAt[key]; ok && now.Sub(last) < interval-pollTickSlack {
 		return false
 	}
-	r.polledAt[taskID] = now
+	r.polledAt[key] = now
 	return true
 }
 
@@ -88,11 +88,11 @@ func (r *Runtime) accountTools(ctx context.Context, userID int64, agentID string
 	}
 }
 
-func (r *Runtime) pendingRows(ctx context.Context, task taskRow, p *Poll, rows []Row, now time.Time) []Row {
-	checkpoint := task.LastTriggerFingerprint.String
+func (r *Runtime) pendingRows(ctx context.Context, t triggerRow, p *Poll, rows []Row, now time.Time) []Row {
+	checkpoint := t.Fingerprint
 	mark := func(fp string) {
-		if err := r.repo.markTriggered(ctx, task.ID, task.UserID, fp); err != nil {
-			r.log.Error("mark trigger checkpoint failed", "task", task.ID, "error", err)
+		if err := r.repo.markTriggered(ctx, t.ID, fp); err != nil {
+			r.log.Error("mark trigger checkpoint failed", "task", t.TaskID, "trigger", t.ID, "error", err)
 		}
 	}
 
@@ -139,32 +139,33 @@ func (r *Runtime) pendingRows(ctx context.Context, task taskRow, p *Poll, rows [
 	return rows[len(rows)-1:]
 }
 
-func (r *Runtime) pollTriggerTask(ctx context.Context, task taskRow, now time.Time) {
-	a := r.adapter(task.TriggerType.String)
+func (r *Runtime) pollTrigger(ctx context.Context, f firing, now time.Time) {
+	task, t := f.task, f.trigger
+	a := r.adapter(t.Type)
 	if a == nil || a.Poll == nil {
 		return
 	}
-	config := asObject(task.TriggerConfig)
-	if !r.claimPoll(task.ID, a.Poll, config, now) {
+	config := t.config()
+	if !r.claimPoll(triggerKey{task.ID, t.ID}, a.Poll, config, now) {
 		return
 	}
-	rows, err := r.FetchTriggerRows(ctx, task.UserID, task.AgentID.String, task.TriggerType.String, config, task.LastTriggerFingerprint.String, now)
+	rows, err := r.FetchTriggerRows(ctx, task.UserID, task.AgentID.String, t.Type, config, t.Fingerprint, now)
 	if err != nil {
-		r.log.Error("trigger poll failed", "task", task.ID, "triggerType", task.TriggerType.String, "error", err)
+		r.log.Error("trigger poll failed", "task", task.ID, "triggerType", t.Type, "error", err)
 		return
 	}
-	for _, row := range r.pendingRows(ctx, task, a.Poll, rows, now) {
+	for _, row := range r.pendingRows(ctx, t, a.Poll, rows, now) {
 		if ctx.Err() != nil || r.isStopping() {
 			break
 		}
 		if row.Silent {
-			_ = r.repo.markTriggered(ctx, task.ID, task.UserID, row.Fingerprint)
+			_ = r.repo.markTriggered(ctx, t.ID, row.Fingerprint)
 			continue
 		}
-		res, err := r.fireTaskFromTrigger(ctx, task.ID, task.UserID, Payload{
+		res, err := r.fireTaskFromTrigger(ctx, t, task.UserID, Payload{
 			Fingerprint: row.Fingerprint,
 			Timestamp:   row.Timestamp,
-			Context:     row.Context,
+			Context:     r.enriched(ctx, task.UserID, task.AgentID.String, a.Poll, config, row),
 		})
 		if err != nil {
 			break
@@ -173,7 +174,7 @@ func (r *Runtime) pollTriggerTask(ctx context.Context, task taskRow, now time.Ti
 		if errText != "" {
 			break
 		}
-		if skipped {
+		if skipped && !consumed(res) {
 			if o, ok := res.(*jsv.Object); ok && o.Val("reason") != "duplicate_trigger" {
 				break
 			}
@@ -181,21 +182,30 @@ func (r *Runtime) pollTriggerTask(ctx context.Context, task taskRow, now time.Ti
 	}
 }
 
-func (r *Runtime) pollTriggers(ctx context.Context) error {
-	types := r.polledTriggerTypes()
-	if len(types) == 0 {
-		return nil
+// enriched is what a row tells the run, with what the list it came from left out.
+func (r *Runtime) enriched(ctx context.Context, userID int64, agentID string, p *Poll, config *jsv.Object, row Row) *jsv.Object {
+	if p.Enrich == nil || row.Context == nil {
+		return row.Context
 	}
-	tasks, err := r.repo.listEnabledByTriggerTypes(ctx, types)
+	more, err := p.Enrich(r.accountTools(ctx, userID, agentID, config), row.Context)
+	if err != nil {
+		r.log.Warn("trigger event could not be read in full", "error", err)
+		return row.Context
+	}
+	return more
+}
+
+func (r *Runtime) pollTriggers(ctx context.Context) error {
+	triggers, err := r.repo.listByTriggerTypes(ctx, r.polledTriggerTypes())
 	if err != nil {
 		return err
 	}
 	now := r.now()
-	for _, task := range tasks {
+	for _, f := range triggers {
 		if ctx.Err() != nil || r.isStopping() {
 			break
 		}
-		r.pollTriggerTask(ctx, task, now)
+		r.pollTrigger(ctx, f, now)
 	}
 	return nil
 }

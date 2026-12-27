@@ -161,7 +161,10 @@ import 'features/shared_messaging/shared_link_flow.dart';
 import 'features/shared_messaging/shared_messaging_models.dart';
 import 'features/shared_messaging/shared_messaging_widgets.dart'
     show InlineNotice, NoticeTone;
+import 'features/tasks/task_blocks.dart';
 import 'features/tasks/task_recommendations.dart';
+import 'features/tasks/task_schedule.dart';
+import 'features/tasks/task_sentence.dart';
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:neoagent_flutter/src/l10n/widget_localizations.dart';
 
@@ -224,7 +227,12 @@ part 'main_security.dart';
 part 'main_approvals.dart';
 part 'main_model_picker.dart';
 part 'main_operations.dart';
-part 'main_task_triggers.dart';
+part 'main_select.dart';
+part 'main_task_block_fields.dart';
+part 'main_task_blocks.dart';
+part 'main_task_card.dart';
+part 'main_task_editor.dart';
+part 'main_task_rules.dart';
 part 'main_task_checks.dart';
 part 'main_memory_graph.dart';
 part 'main_memory_graph_layout.dart';

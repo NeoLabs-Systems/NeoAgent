@@ -17,10 +17,12 @@ import (
 )
 
 var taskHandlers = map[string]handler{
-	"create_task": createTask,
-	"list_tasks":  listTasks,
-	"delete_task": deleteTask,
-	"update_task": updateTask,
+	"create_task":      createTask,
+	"list_tasks":       listTasks,
+	"delete_task":      deleteTask,
+	"update_task":      updateTask,
+	"list_task_blocks": listTaskBlocks,
+	"test_task":        testTask,
 }
 
 var (
@@ -263,11 +265,80 @@ func firstNonNil(m dyn.Map, keys ...string) any {
 	return nil
 }
 
-func (c *call) taskError(err error, triggerType string) any {
-	if c.b.d.Tasks != nil {
-		if hint := c.b.d.Tasks.ConfigHint(strings.TrimSpace(triggerType), err); hint != "" {
-			return dyn.Ordered{{Key: "error", Value: err.Error()}, {Key: "expectedConfig", Value: strings.TrimSpace(triggerType) + ": " + hint}}
+// triggerList reads a list of triggers { type, config, id? }; schedules may be
+// spelled as loosely as in the single trigger.
+func triggerList(v any) []any {
+	list, ok := v.([]any)
+	if !ok {
+		list = []any{v} // models leave out the list around a single trigger
+	}
+	out := []any{}
+	for _, item := range list {
+		trigger, ok := item.(dyn.Map)
+		if !ok {
+			out = append(out, item) // refused with its reason when it is checked
+			continue
 		}
+		r := resolveTriggerArgs(dyn.Map{"trigger": trigger}, "schedule")
+		config := r.config
+		if !r.configDefined {
+			// The settings may stand beside the type.
+			beside := dyn.Map{}
+			for k, x := range trigger {
+				if k != "type" && k != "triggerType" && k != "trigger_type" && k != "id" {
+					beside[k] = x
+				}
+			}
+			config = normalizeTriggerInput(r.triggerType, beside)
+		}
+		next := dyn.Map{"type": r.triggerType, "config": config}
+		if id := trigger["id"]; id != nil {
+			next["id"] = id
+		}
+		out = append(out, next)
+	}
+	return out
+}
+
+// taskTriggers copies what the arguments say about triggers and conditions to
+// a routine's input. given is false when they say nothing about triggers.
+func taskTriggers(args, input dyn.Map) (given bool) {
+	for arg, key := range map[string]string{"triggers": "triggers", "add_triggers": "addTriggers"} {
+		if v := args[arg]; v != nil {
+			input[key], given = triggerList(v), true
+		}
+	}
+	if v := args["remove_triggers"]; v != nil {
+		if list, ok := v.([]any); ok {
+			input["removeTriggers"] = list
+		} else {
+			input["removeTriggers"] = []any{v}
+		}
+		given = true
+	}
+	if v, ok := args["conditions"]; ok {
+		input["conditions"] = v
+	}
+	return given
+}
+
+// oneTimeConfigs are the schedule settings an input brings.
+func oneTimeConfigs(input dyn.Map) []any {
+	var out []any
+	for _, key := range []string{"triggers", "addTriggers"} {
+		list, _ := input[key].([]any)
+		for _, t := range list {
+			if t, ok := t.(dyn.Map); ok && t["type"] == "schedule" {
+				out = append(out, t["config"])
+			}
+		}
+	}
+	return out
+}
+
+func (c *call) taskError(err error) any {
+	if hint := c.b.d.Tasks.ConfigHint(err); hint != "" {
+		return dyn.Ordered{{Key: "error", Value: err.Error()}, {Key: "expectedConfig", Value: hint}}
 	}
 	return errResult(err.Error())
 }
@@ -277,26 +348,15 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	if tasks == nil {
 		return errResult("Task runtime not available"), nil
 	}
-	r := resolveTriggerArgs(c.args, "schedule")
-	if !r.hasType || r.triggerType == "" {
-		return errResult("Task trigger type is required (use trigger.type or trigger_type)."), nil
-	}
-	config := r.config
-	if !r.hasConfig || !r.configDefined {
-		if r.triggerType == "manual" {
-			config = dyn.Map{}
-		} else {
-			return errResult("Task trigger config is required (use trigger.config or trigger_config)."), nil
-		}
-	}
 	input := dyn.Map{
-		"name":          c.args["name"],
-		"triggerType":   r.triggerType,
-		"triggerConfig": config,
-		"prompt":        c.args["prompt"],
-		"enabled":       c.args["enabled"] != false,
-		"model":         truthyOrNil(c.args["model"]),
-		"agentId":       c.run.AgentID,
+		"name":    c.args["name"],
+		"prompt":  c.args["prompt"],
+		"enabled": c.args["enabled"] != false,
+		"model":   truthyOrNil(c.args["model"]),
+		"agentId": c.run.AgentID,
+	}
+	if !taskTriggers(c.args, input) {
+		return errResult("What starts the routine is missing: set triggers, or triggers: [] for one that runs only on demand."), nil
 	}
 	if checks, ok := c.args["checks"]; ok {
 		input["checks"] = checks
@@ -309,7 +369,11 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		if c.run.Public != nil || c.run.Tainted || !c.run.PrivateOwnerChat || inbound == nil || inbound.Platform == "" || inbound.ChatID == "" {
 			return errResult("check_in_here is only available inside the owner's private messaging chat (not in this session). Omit check_in_here and call create_task again without it."), nil
 		}
-		if normalized, _ := orderedObject(config); r.triggerType != "schedule" || normalized.Get("mode") != "one_time" {
+		configs := oneTimeConfigs(input)
+		if len(configs) != 1 || input["conditions"] != nil {
+			return errResult("A check-in here needs a one-time schedule and the agreed time."), nil
+		}
+		if normalized, _ := orderedObject(configs[0]); normalized.Get("mode") != "one_time" {
 			return errResult("A check-in here needs a one-time schedule and the agreed time."), nil
 		}
 		input["taskConfig"] = dyn.Map{"notifyPlatform": inbound.Platform, "notifyTo": inbound.ChatID, "checkInHere": true}
@@ -336,11 +400,13 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	now := tasksNow()
 	loc, tzName := userTimeLocation(ctx, c.b.d.DB, c.run.UserID)
 	var scheduledFor string
-	if r.triggerType == "schedule" {
-		var errMsg string
-		scheduledFor, errMsg = checkOneTimeSchedule(now, loc, tzName, config)
+	for _, config := range oneTimeConfigs(input) {
+		at, errMsg := checkOneTimeSchedule(now, loc, tzName, config)
 		if errMsg != "" {
 			return errResult(errMsg), nil
+		}
+		if scheduledFor == "" {
+			scheduledFor = at
 		}
 	}
 	task, err := tasks.Create(ctx, c.run.UserID, c.run.AgentID, input, wakes)
@@ -348,7 +414,7 @@ func createTask(ctx context.Context, c *call) (any, error) {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		return c.taskError(err, r.triggerType), nil
+		return c.taskError(err), nil
 	}
 	out := dyn.Ordered{{Key: "success", Value: true}, {Key: "task", Value: task}, {Key: "message", Value: `Task "` + str(c.args["name"]) + `" created.`}}
 	if scheduledFor != "" {
@@ -375,20 +441,17 @@ func listTasks(ctx context.Context, c *call) (any, error) {
 	return dyn.Ordered{{Key: "tasks", Value: filtered}, {Key: "count", Value: len(filtered)}}, nil
 }
 
-// taskOwner is the agent and trigger type of a task of the user.
-func (c *call) taskOwner(ctx context.Context, taskID any) (agentID, triggerType string, ok bool, err error) {
+// ownsTask reports whether a task is the user's and this agent's.
+func (c *call) ownsTask(ctx context.Context, taskID any) (bool, error) {
 	if c.b.d.DB == nil {
-		return "", "", false, errors.New("Database is unavailable.")
+		return false, errors.New("Database is unavailable.")
 	}
-	var agent, trigger sql.NullString
-	err = c.b.d.DB.R.QueryRowContext(ctx, `SELECT agent_id, trigger_type FROM scheduled_tasks WHERE id = ? AND user_id = ?`, sqlArg(taskID), c.run.UserID).Scan(&agent, &trigger)
+	var agent sql.NullString
+	err := c.b.d.DB.R.QueryRowContext(ctx, `SELECT agent_id FROM scheduled_tasks WHERE id = ? AND user_id = ?`, sqlArg(taskID), c.run.UserID).Scan(&agent)
 	if errors.Is(err, sql.ErrNoRows) {
-		return "", "", false, nil
+		return false, nil
 	}
-	if err != nil {
-		return "", "", false, err
-	}
-	return agent.String, trigger.String, true, nil
+	return err == nil && agent.String == c.run.AgentID, err
 }
 
 // sqlArg binds a JSON value the way better-sqlite3 did: whole numbers as
@@ -405,11 +468,11 @@ func deleteTask(ctx context.Context, c *call) (any, error) {
 	if tasks == nil {
 		return errResult("Task runtime not available"), nil
 	}
-	agentID, _, ok, err := c.taskOwner(ctx, c.args["task_id"])
+	owned, err := c.ownsTask(ctx, c.args["task_id"])
 	if err != nil {
 		return failure(ctx, err)
 	}
-	if !ok || agentID != c.run.AgentID {
+	if !owned {
 		return errResult("Task not found for this agent."), nil
 	}
 	if err := tasks.Delete(ctx, c.run.UserID, c.args["task_id"]); err != nil {
@@ -423,27 +486,18 @@ func updateTask(ctx context.Context, c *call) (any, error) {
 	if tasks == nil {
 		return errResult("Task runtime not available"), nil
 	}
-	agentID, triggerType, ok, err := c.taskOwner(ctx, c.args["task_id"])
+	owned, err := c.ownsTask(ctx, c.args["task_id"])
 	if err != nil {
 		return failure(ctx, err)
 	}
-	if !ok || agentID != c.run.AgentID {
+	if !owned {
 		return errResult("Task not found for this agent."), nil
 	}
-	if triggerType == "" {
-		triggerType = "schedule"
-	}
-	r := resolveTriggerArgs(c.args, triggerType)
 	updates := dyn.Map{}
 	if v, ok := c.args["name"]; ok {
 		updates["name"] = v
 	}
-	if r.hasType && r.triggerType != "" {
-		updates["triggerType"] = r.triggerType
-	}
-	if r.hasConfig && r.configDefined {
-		updates["triggerConfig"] = r.config
-	}
+	taskTriggers(c.args, updates)
 	if v, ok := c.args["prompt"]; ok {
 		updates["prompt"] = v
 	}
@@ -464,7 +518,47 @@ func updateTask(ctx context.Context, c *call) (any, error) {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		return c.taskError(err, r.triggerType), nil
+		return c.taskError(err), nil
 	}
 	return dyn.Ordered{{Key: "success", Value: true}, {Key: "task", Value: updated}}, nil
+}
+
+// listTaskBlocks shows what a routine can be put together from.
+func listTaskBlocks(ctx context.Context, c *call) (any, error) {
+	if c.b.d.Tasks == nil {
+		return errResult("Task runtime not available"), nil
+	}
+	blocks, err := c.b.d.Tasks.Blocks(ctx, c.run.UserID, c.run.AgentID, strings.TrimSpace(dyn.Str(c.args["query"])))
+	if err != nil {
+		return failure(ctx, err)
+	}
+	return blocks, nil
+}
+
+// testTask tries a routine out without storing or running it.
+func testTask(ctx context.Context, c *call) (any, error) {
+	if c.b.d.Tasks == nil {
+		return errResult("Task runtime not available"), nil
+	}
+	input := dyn.Map{}
+	if id := c.args["task_id"]; id != nil {
+		owned, err := c.ownsTask(ctx, id)
+		if err != nil {
+			return failure(ctx, err)
+		}
+		if !owned {
+			return errResult("Task not found for this agent."), nil
+		}
+	}
+	if !taskTriggers(c.args, input) && c.args["task_id"] == nil {
+		return errResult("Give task_id, triggers, or both."), nil
+	}
+	preview, err := c.b.d.Tasks.Preview(ctx, c.run.UserID, c.run.AgentID, c.args["task_id"], input)
+	if err != nil {
+		if ctx.Err() != nil {
+			return nil, ctx.Err()
+		}
+		return c.taskError(err), nil
+	}
+	return preview, nil
 }

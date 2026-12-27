@@ -1,6 +1,7 @@
 package wiring
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -312,6 +313,23 @@ func (a taskIntegrationsAdapter) CheckCustomTrigger(ctx context.Context, userID 
 		_ = json.Unmarshal(raw, &m)
 	}
 	return a.custom.CheckTrigger(ctx, userID, providerKey, trigger, m)
+}
+
+func (a taskIntegrationsAdapter) CustomTriggers(ctx context.Context, userID int64) ([]tasks.CustomTrigger, error) {
+	offers, err := a.custom.Triggers(ctx, userID)
+	var out []tasks.CustomTrigger
+	for _, o := range offers {
+		for _, t := range o.Triggers {
+			c := tasks.CustomTrigger{ProviderKey: o.Key, Integration: o.Label, ID: t.ID, Label: t.Label,
+				Description: cmp.Or(t.Description, o.Description), IntervalMinutes: t.IntervalMinutes}
+			for _, p := range t.Parameters {
+				c.Parameters = append(c.Parameters, tasks.CustomParameter{ID: p.ID, Label: p.Label, Type: p.Type,
+					Description: p.Description, Required: p.Required, Choices: p.Choices})
+			}
+			out = append(out, c)
+		}
+	}
+	return out, err
 }
 
 type taskMessagingAdapter struct {

@@ -6,65 +6,61 @@ part of 'main.dart';
 // check from the same list: a new kind is one entry here and one Check on the
 // server.
 
-List<_TaskTriggerOption> get _taskCheckOptions => <_TaskTriggerOption>[
-  _TaskTriggerOption(
+List<TaskBlock> get _taskCheckOptions => <TaskBlock>[
+  TaskBlock(
     type: 'delivers',
-    section: appStrings.resultChecks,
     label: appStrings.checkDelivers,
     description: appStrings.checkDeliversHint,
     icon: Icons.mark_chat_read_outlined,
   ),
-  _TaskTriggerOption(
+  TaskBlock(
     type: 'result_text',
-    section: appStrings.resultChecks,
     label: appStrings.checkResultText,
     description: appStrings.checkResultTextHint,
     icon: Icons.text_snippet_outlined,
-    fields: <_TaskTriggerField>[
-      _TaskTriggerField('contains', appStrings.containsTextOptional),
-      _TaskTriggerField('pattern', appStrings.checkPattern),
-      _TaskTriggerField(
+    fields: <TaskField>[
+      TaskField('contains', appStrings.containsTextOptional),
+      TaskField('pattern', appStrings.checkPattern),
+      TaskField(
         'absent',
         appStrings.checkAbsent,
-        kind: _TaskTriggerFieldKind.toggle,
+        kind: TaskFieldKind.toggle,
       ),
     ],
   ),
-  _TaskTriggerOption(
+  TaskBlock(
     type: 'tool_succeeded',
-    section: appStrings.resultChecks,
     label: appStrings.checkToolSucceeded,
     description: appStrings.checkToolSucceededHint,
     icon: Icons.build_circle_outlined,
-    fields: <_TaskTriggerField>[
-      _TaskTriggerField(
+    fields: <TaskField>[
+      TaskField(
         'tool',
         appStrings.checkTool,
         helper: appStrings.checkToolHelper,
         required: true,
       ),
-      _TaskTriggerField(
+      TaskField(
         'minCount',
         appStrings.checkMinCount,
-        kind: _TaskTriggerFieldKind.number,
+        kind: TaskFieldKind.number,
         defaultValue: 1,
       ),
     ],
   ),
-  _TaskTriggerOption(
+  TaskBlock(
     type: 'url_ok',
-    section: appStrings.resultChecks,
     label: appStrings.checkUrlOk,
     description: appStrings.checkUrlOkHint,
     icon: Icons.public_rounded,
-    fields: <_TaskTriggerField>[
-      _TaskTriggerField('url', appStrings.webWatchUrl, required: true),
-      _TaskTriggerField(
+    fields: <TaskField>[
+      TaskField('url', appStrings.webWatchUrl, required: true),
+      TaskField(
         'status',
         appStrings.checkStatus,
-        kind: _TaskTriggerFieldKind.number,
+        kind: TaskFieldKind.number,
       ),
-      _TaskTriggerField('contains', appStrings.containsTextOptional),
+      TaskField('contains', appStrings.containsTextOptional),
     ],
   ),
 ];
@@ -72,10 +68,10 @@ List<_TaskTriggerOption> get _taskCheckOptions => <_TaskTriggerOption>[
 /// One check being edited: its kind and the values typed into its fields.
 class _TaskCheckDraft {
   _TaskCheckDraft(this.option, Map<String, dynamic> saved)
-    : values = _TaskTriggerDraft(saved);
+    : values = _BlockValues(saved);
 
-  final _TaskTriggerOption option;
-  final _TaskTriggerDraft values;
+  final TaskBlock option;
+  final _BlockValues values;
 
   /// The drafts of saved checks, in their order; a kind this app does not
   /// know is left out.
@@ -162,10 +158,9 @@ Widget _buildTaskChecksEditor({
               if (draft.option.fields.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 8, right: 8),
-                  child: _buildTaskTriggerFields(
+                  child: _buildBlockFields(
                     option: draft.option,
                     draft: draft.values,
-                    otherTasks: const <TaskItem>[],
                     setLocalState: setLocalState,
                   ),
                 ),

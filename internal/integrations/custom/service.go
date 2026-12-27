@@ -270,6 +270,24 @@ func (s *Service) Remove(ctx context.Context, userID int64, name string) error {
 	return s.store.remove(ctx, r)
 }
 
+// OfferedTriggers are the triggers of one integration.
+type OfferedTriggers struct {
+	Key, Label, Description string
+	Triggers                []TriggerView
+}
+
+// Triggers lists the triggers of the integrations an account is offered.
+func (s *Service) Triggers(ctx context.Context, userID int64) ([]OfferedTriggers, error) {
+	providers, err := s.Providers(ctx, userID)
+	var out []OfferedTriggers
+	for _, p := range providers {
+		if p, ok := p.(*Provider); ok && len(p.m.Triggers) > 0 {
+			out = append(out, OfferedTriggers{p.m.Key(), p.m.Label, p.m.Description, p.m.triggerViews()})
+		}
+	}
+	return out, err
+}
+
 // CheckTrigger says what is wrong with a task's choice of trigger.
 func (s *Service) CheckTrigger(ctx context.Context, userID int64, providerKey, trigger string, params map[string]any) error {
 	if !s.Enabled() {

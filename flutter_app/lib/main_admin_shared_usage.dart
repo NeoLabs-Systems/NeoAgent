@@ -445,13 +445,13 @@ class _AdminActivityHeatmap extends StatelessWidget {
               children: <Widget>[
                 SizedBox(
                   width: 36,
-                  child: Text(_taskWeekdayLabels[day], style: axisStyle),
+                  child: Text(taskDay(day + 1), style: axisStyle),
                 ),
                 for (var hour = 0; hour < 24; hour++)
                   Expanded(
                     child: Tooltip(
                       message:
-                          '${_taskWeekdayLabels[day]} '
+                          '${taskDay(day + 1)} '
                           '${hour.toString().padLeft(2, '0')}:00 · '
                           '${appStrings.arg1Runs(_formatNumber(activity[day][hour]))}',
                       child: Padding(

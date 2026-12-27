@@ -6,20 +6,23 @@ description: Run the agent unattended on schedules, account events, phone signal
 
 # Automation and triggers
 
-**A routine runs the same agent, tools and permissions as chat, started by a trigger instead of a message.**
+**A routine runs the same agent, tools and permissions as chat, started by a trigger instead of a message.** It reads as one sentence: *when* one of these things happens, *but only while* these conditions hold, *then* the agent does what you wrote.
 
 ## 📝 Create a routine
 
 1. Open **Routines** and press **Add Routine**.
-2. Enter a name and describe **What should the agent do?** Use **Get inspired** to fill in a starter routine.
-3. Choose the **Trigger type** and its schedule or event conditions.
-4. Choose **Result Delivery** and the **Assigned Agent**; the routine uses that agent's memory and accounts. Model overrides and loop controls are under **Advanced settings**.
-5. Check **Enabled** before saving. Turn it off to keep the routine without running it automatically. Required-field and save errors appear inside the dialog so you can correct them without losing your input.
+2. Enter a name, or use **Get inspired** to fill in a starter routine.
+3. Under **When one of these happens**, add the triggers. Any one of them starts the routine; without a trigger it only runs when you start it.
+4. Under **But only while**, add [conditions](#conditions) if it should not run every time.
+5. Under **Then your agent takes care of it**, describe **What should the agent do?** There are no fixed actions: the agent decides how.
+6. Read the sentence below to see what you built. **Check now** shows the next run and how each condition stands, without running anything.
+7. Choose **Result Delivery** and the **Assigned Agent**; the routine uses that agent's memory and accounts. Model overrides and loop controls are under **Advanced settings**.
+8. Check **Enabled** before saving. Turn it off to keep the routine without running it automatically. Required-field and save errors appear inside the dialog so you can correct them without losing your input.
 
-- **From chat.** Ask the agent for a reminder or a recurring check; it creates the routine with its `create_task` tool.
+- **From chat.** Ask the agent for a reminder or a recurring check; it creates the routine with its `create_task` tool, from the same triggers and conditions as the editor, and can test, change and delete it later.
 - **Starter ideas.** **Get inspired** fills in ready-made routines such as Morning briefing, Hourly inbox check and Weekly review, and web watches (page change, price drop, new feed posts, status page) that need only an address.
 - **Wake me here.** Ask the agent to stay on something ("answer new posts in this forum") and it can create a routine that wakes it in this chat. A new event reaches the run still at work, or starts one here that knows the conversation. **Run Now** gives such a routine an ordinary run.
-- **Run Now.** Any routine can be started by hand from its card.
+- **Run Now.** Any routine can be started by hand from its card, whatever its conditions say.
 
 ## ⚙️ How triggers fire
 
@@ -30,10 +33,28 @@ description: Run the agent unattended on schedules, account events, phone signal
 - **Baseline first.** Items that existed when the routine was created never fire.
 - **No duplicates.** Every event carries a fingerprint, so the same email, row or reading fires once.
 - **One run at a time.** A routine that is still running makes new events wait their turn.
+- **Several triggers.** A routine has up to 20. Each remembers on its own what it has seen, so changing one does not affect the others.
+
+## 🚦 Conditions {#conditions}
+
+Conditions are checked when a trigger fires. If they do not hold, the routine does not run, the event is over, and the card says what held it back.
+
+| Kind | Holds while | Costs a model call |
+| --- | --- | --- |
+| **Time and day** | It is a chosen time or weekday, in your timezone; a span may pass midnight | No |
+| **State of something** | A Home Assistant entity, a web page or value, or a custom integration is as described at that moment | No |
+| **What happened** | A value the trigger brought, such as an email's subject, contains, equals, or lies above or below something | No |
+| **In your own words** | A model finds that what you wrote is true | Yes, a small one, only when the other conditions leave the answer open |
+
+- **All or any.** Choose whether all conditions must hold or any one of them. A **group** joins some of them the other way, as in "A and (B or C)"; groups nest three deep, with up to 20 conditions in all.
+- **Turn around** makes a condition hold while it does not apply.
+- **Only its own trigger.** A condition on a value that only one trigger brings does not hold back the others. A schedule brings nothing, so such conditions are skipped there.
+- **Not readable.** If a state cannot be read, the routine does not run. An event or a one-time run waits up to 15 minutes for it.
+- **No model available.** A condition in your own words is then left to the run itself.
 
 ## 🗂️ Trigger types {#trigger-types}
 
-The Go task runtime registers the supported triggers. The adapter contract lives in `internal/tasks/adapters.go`, with core, event and polling implementations beside it.
+The picker shows the triggers whose app is connected. The server lists them, so new ones, also those of custom integrations, appear by themselves.
 
 | Group | Type ID | Fires when | Needs |
 | --- | --- | --- | --- |
