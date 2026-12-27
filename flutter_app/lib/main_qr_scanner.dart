@@ -84,17 +84,18 @@ class _QrScanPageState<T extends Object> extends State<_QrScanPage<T>> {
   /// happens after the user read why it is needed.
   Future<void> _start() async {
     setState(() => _state = _ScanState.scanning);
+    MobileScannerException? error;
     try {
       await _camera.start();
-    } on MobileScannerException catch (error) {
-      if (!mounted) return;
-      setState(
-        () => _state =
-            error.errorCode == MobileScannerErrorCode.permissionDenied
-            ? _ScanState.denied
-            : _ScanState.failed,
-      );
+      // The controller records a failed start instead of throwing it.
+      error = _camera.value.error;
+    } on MobileScannerException catch (thrown) {
+      error = thrown;
     }
+    if (!mounted || error == null) return;
+    final denied =
+        error.errorCode == MobileScannerErrorCode.permissionDenied;
+    setState(() => _state = denied ? _ScanState.denied : _ScanState.failed);
   }
 
   void _onDetect(BarcodeCapture capture) {
