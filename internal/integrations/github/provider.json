@@ -1,7 +1,7 @@
 {
   "key": "github",
   "label": "GitHub",
-  "description": "Official GitHub integration for repositories, issues, pull requests, code, branches, and CI/CD workflows.",
+  "description": "GitHub integration for repositories, issues, pull requests, code, branches, and CI/CD workflows.",
   "icon": "github",
   "requiresRefreshToken": false,
   "apps": [

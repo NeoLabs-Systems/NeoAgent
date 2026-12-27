@@ -2239,10 +2239,6 @@ class AppL10nFi extends AppL10n {
   String get connectAccount => 'Yhdistä tili';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Yhdistä sovellustilit yksitellen, jotta tekoäly voi käyttää oikeaa tiliä jokaisessa virallisessa integraatiossa.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Yhdistä $arg1';
   }
@@ -3267,10 +3263,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Kaikki on saatavilla työpöydältä.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Kaikki mitä agentti voi käyttää: viralliset integraatiot, MCP-palvelimet ja taidot.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5405,13 +5397,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get off => 'Pois päältä';
-
-  @override
-  String get officialIntegration => 'Virallinen integraatio';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Virallinen integraatio ei palauttanut yhteyden URL-osoitetta.';
 
   @override
   String get on => 'Päällä';
@@ -9078,10 +9063,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Luetteloi työtilan juuren';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Virallisia integraatioita ei ole vielä saatavilla.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14846,4 +14827,67 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Käytä tätä tietokonetta';
+
+  @override
+  String get catalogCategoryCustom => 'Omat';
+
+  @override
+  String get customIntegration => 'Oma integraatio';
+
+  @override
+  String get customIntegrationUpload => 'Lataa integraatio';
+
+  @override
+  String get customIntegrationUpdate => 'Lataa uusi versio';
+
+  @override
+  String get customIntegrationStarter => 'Lataa esimerkki';
+
+  @override
+  String get customIntegrationChoose => 'Valitse zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Yhdistä sovellus tai API, jota NeoAgent ei vielä tunne. Zip kuvaa, miten kirjaudutaan, mitä agenttisi voi pyytää ja mitä tehtäväsi voivat seurata. Se ei voi suorittaa koodia.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Kirjautumistietosi ja kaikki agenttisi lähettämä menevät vain näihin osoitteisiin. Asenna integraatioita vain luotettavilta ihmisiltä.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Tämä versio ottaa yhteyttä uusiin osoitteisiin tai tarvitsee lisää kirjautumistietoja. Yhdistettyjen tilien on kirjauduttava uudelleen.';
+
+  @override
+  String get customIntegrationTriggers => 'Tehtävien käynnistimet';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Tallennetaan salattuina. Agenttisi ei koskaan näe niitä.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Tämä integraatio ei tarvitse kirjautumistietoja.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Poistetaanko $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Sen tilit katkaistaan kaikilta agenteiltasi, ja sitä käyttävät tehtävät lakkaavat toimimasta.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Integraatioita ei ole vielä saatavilla.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integraatio ei palauttanut yhteyden URL-osoitetta.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip sisältää salaisuuksia: $names. Ne tallennetaan salattuina eikä niitä näytetä enää.';
+  }
 }

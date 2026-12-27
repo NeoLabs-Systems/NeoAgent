@@ -192,7 +192,7 @@ func (p *Provider) summarize(s integrations.Snapshot) string {
 		return label + ": available but not configured on the server yet."
 	}
 	if !s.Connection.Connected {
-		return label + ": personal integration is available, but no account is connected. The separate messaging-platform WhatsApp bridge does not count as this official integration."
+		return label + ": personal integration is available, but no account is connected. The separate messaging-platform WhatsApp bridge does not count as this integration."
 	}
 	var parts []string
 	for _, app := range s.Apps {
@@ -211,7 +211,7 @@ func (p *Provider) summarize(s integrations.Snapshot) string {
 			parts = append(parts, name+" ("+mode+")")
 		}
 	}
-	return fmt.Sprintf("%s: personal official integration connected for %s. Keep it separate from messaging-platform WhatsApp usage.", label, strings.Join(parts, ", "))
+	return fmt.Sprintf("%s: personal integration connected for %s. Keep it separate from messaging-platform WhatsApp usage.", label, strings.Join(parts, ", "))
 }
 
 func randomHex(n int) string {

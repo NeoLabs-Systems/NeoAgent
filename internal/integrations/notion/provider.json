@@ -1,7 +1,7 @@
 {
   "key": "notion",
   "label": "Notion",
-  "description": "Official Notion OAuth account connections for workspace docs, pages, and knowledge workflows.",
+  "description": "Notion OAuth account connections for workspace docs, pages, and knowledge workflows.",
   "icon": "notion",
   "requiresRefreshToken": false,
   "apps": [

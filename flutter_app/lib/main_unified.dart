@@ -32,6 +32,8 @@ class _ToolsPanelState extends State<ToolsPanel> {
     // The tab shows a failure when opened; until then it is not an error.
     _loadRemoteAgents();
     _loadSavedLogins();
+    // Where the server cannot say, the upload is not offered.
+    widget.controller.refreshCustomIntegrationStatus().ignore();
     _lastSection = widget.controller.selectedSection;
     _segment = _segmentForSection(_lastSection);
     _searchController.addListener(() {
@@ -363,7 +365,7 @@ class _ToolsPanelState extends State<ToolsPanel> {
         _EmptyCard(
           title: appStrings.nothingFound,
           subtitle: _query.isEmpty
-              ? appStrings.noOfficialIntegrationsAreAvailableYet
+              ? appStrings.noIntegrationsAreAvailableYet
               : appStrings.noIntegrationsMatchThisSearch,
         ),
       if (connected.isNotEmpty) ...<Widget>[
@@ -411,6 +413,12 @@ class _ToolsAddMenu extends StatelessWidget {
         label: Text(appStrings.add),
       ),
       menuChildren: <Widget>[
+        if (controller.customIntegrationsEnabled)
+          MenuItemButton(
+            leadingIcon: Icon(Icons.extension_outlined, size: 18),
+            onPressed: () => _openCustomIntegrationUpload(context, controller),
+            child: Text(appStrings.customIntegrationUpload),
+          ),
         MenuItemButton(
           leadingIcon: Icon(Icons.dns_outlined, size: 18),
           onPressed: () => _openMcpPaste(context, controller),
@@ -1061,7 +1069,9 @@ void _openIntegrationDetail(
     context,
     icon: _OfficialIntegrationIcon(item: item),
     title: item.label,
-    subtitle: appStrings.officialIntegration,
+    subtitle: item.custom
+        ? appStrings.customIntegration
+        : appStrings.integration,
     child: IntegrationDetailView(controller: controller, providerId: item.id),
   );
 }

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_l10n_bg.dart';
@@ -99,8 +99,7 @@ abstract class AppL10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -108,9 +107,7 @@ abstract class AppL10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -3571,12 +3568,6 @@ abstract class AppL10n {
   /// **'Connect Account'**
   String get connectAccount;
 
-  /// No description provided for @connectAppAccountsIndividuallySoThe.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect app accounts individually so the AI can use the right account for each official integration.'**
-  String get connectAppAccountsIndividuallySoThe;
-
   /// No description provided for @connectArg1.
   ///
   /// In en, this message translates to:
@@ -5364,12 +5355,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Everything is available from the desktop.'**
   String get everythingIsAvailableFromTheDesktop;
-
-  /// No description provided for @everythingTheAgentCanUseOfficial.
-  ///
-  /// In en, this message translates to:
-  /// **'Everything the agent can use: official integrations, MCP servers, and skills.'**
-  String get everythingTheAgentCanUseOfficial;
 
   /// No description provided for @everythingYouTurnedOffForArg1.
   ///
@@ -8988,18 +8973,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Off'**
   String get off;
-
-  /// No description provided for @officialIntegration.
-  ///
-  /// In en, this message translates to:
-  /// **'Official integration'**
-  String get officialIntegration;
-
-  /// No description provided for @officialIntegrationDidNotReturnA.
-  ///
-  /// In en, this message translates to:
-  /// **'Official integration did not return a connection URL.'**
-  String get officialIntegrationDidNotReturnA;
 
   /// No description provided for @on.
   ///
@@ -15156,12 +15129,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Listed the workspace root'**
   String get listedTheWorkspaceRoot;
-
-  /// No description provided for @noOfficialIntegrationsAreAvailableYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No official integrations are available yet.'**
-  String get noOfficialIntegrationsAreAvailableYet;
 
   /// No description provided for @addAnMcpServerOrInstallA.
   ///
@@ -24570,6 +24537,108 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Use this computer'**
   String get devicesUseThisComputer;
+
+  /// No description provided for @catalogCategoryCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get catalogCategoryCustom;
+
+  /// No description provided for @customIntegration.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom integration'**
+  String get customIntegration;
+
+  /// No description provided for @customIntegrationUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload integration'**
+  String get customIntegrationUpload;
+
+  /// No description provided for @customIntegrationUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload new version'**
+  String get customIntegrationUpdate;
+
+  /// No description provided for @customIntegrationStarter.
+  ///
+  /// In en, this message translates to:
+  /// **'Download example'**
+  String get customIntegrationStarter;
+
+  /// No description provided for @customIntegrationChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose zip'**
+  String get customIntegrationChoose;
+
+  /// No description provided for @customIntegrationIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an app or API that NeoAgent does not know yet. The zip describes how to sign in, what your agent can request and what your tasks can watch. It cannot run any code.'**
+  String get customIntegrationIntro;
+
+  /// No description provided for @customIntegrationTrust.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in details and everything your agent sends go only to these addresses. Install integrations only from people you trust.'**
+  String get customIntegrationTrust;
+
+  /// No description provided for @customIntegrationReconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'This version contacts new addresses or needs more sign-in details. Connected accounts have to sign in again.'**
+  String get customIntegrationReconnect;
+
+  /// No description provided for @customIntegrationTriggers.
+  ///
+  /// In en, this message translates to:
+  /// **'Task triggers'**
+  String get customIntegrationTriggers;
+
+  /// No description provided for @customIntegrationEncrypted.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored encrypted. Your agent never sees them.'**
+  String get customIntegrationEncrypted;
+
+  /// No description provided for @customIntegrationNoFields.
+  ///
+  /// In en, this message translates to:
+  /// **'This integration needs no sign-in details.'**
+  String get customIntegrationNoFields;
+
+  /// No description provided for @customIntegrationRemoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}?'**
+  String customIntegrationRemoveTitle(String name);
+
+  /// No description provided for @customIntegrationRemoveBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its accounts are disconnected for all your agents, and tasks that use it stop working.'**
+  String get customIntegrationRemoveBody;
+
+  /// No description provided for @noIntegrationsAreAvailableYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No integrations are available yet.'**
+  String get noIntegrationsAreAvailableYet;
+
+  /// No description provided for @integrationDidNotReturnA.
+  ///
+  /// In en, this message translates to:
+  /// **'The integration did not return a connection URL.'**
+  String get integrationDidNotReturnA;
+
+  /// No description provided for @customIntegrationSecrets.
+  ///
+  /// In en, this message translates to:
+  /// **'The zip brings secrets: {names}. They are stored encrypted and never shown again.'**
+  String customIntegrationSecrets(String names);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

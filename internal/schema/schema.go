@@ -320,6 +320,21 @@ func Steps() []dbx.Step {
 				WHERE key = 'daytona_connection' OR (key = 'computer_provider' AND value = 'daytona')`)
 			return err
 		},
+		// 22: integrations people added themselves, their manifest and the
+		// secrets that came with it sealed.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE custom_integrations (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				name TEXT NOT NULL,
+				manifest TEXT NOT NULL,
+				secrets TEXT NOT NULL,
+				created_at TEXT NOT NULL DEFAULT (datetime('now')),
+				updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+				UNIQUE(user_id, name)
+			)`)
+			return err
+		},
 	)
 }
 

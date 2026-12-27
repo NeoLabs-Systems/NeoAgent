@@ -250,7 +250,7 @@ type MCP interface {
 	Status(userID int64, agentID string) map[int64]dyn.Map
 }
 
-// Integrations is the official integrations manager.
+// Integrations is the integrations manager.
 type Integrations interface {
 	// Execute runs a tool an integration owns; owned=false hands it on.
 	Execute(ctx context.Context, run *Run, name string, args dyn.Map) (result any, owned bool, err error)

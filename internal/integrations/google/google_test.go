@@ -683,7 +683,7 @@ func TestSnapshotAndModelSummary(t *testing.T) {
 		r, _ := s.Svc.ListConnections(context.Background(), 1, "google_workspace", scope.AgentID)
 		return r
 	}
-	want := "Google Workspace: workspace setup is ready, but no app accounts are connected yet. If the user wants to use it, tell them to connect an account in Official Integrations first.\n" +
+	want := "Google Workspace: workspace setup is ready, but no app accounts are connected yet. If the user wants to use it, tell them to connect an account in Integrations first.\n" +
 		"- Gmail: not connected yet.\n- Calendar: not connected yet.\n- Drive: not connected yet.\n- Docs: not connected yet.\n- Sheets: not connected yet."
 	if got := p.SummarizeForModel(p.Snapshot(rows(), scope)); got != want {
 		t.Fatalf("got\n%s", got)

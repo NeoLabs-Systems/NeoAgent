@@ -1,7 +1,7 @@
 {
   "key": "microsoft_365",
   "label": "Microsoft 365",
-  "description": "Official Microsoft 365 OAuth account connections for Outlook, Calendar, OneDrive, and Teams.",
+  "description": "Microsoft 365 OAuth account connections for Outlook, Calendar, OneDrive, and Teams.",
   "icon": "microsoft",
   "requiresRefreshToken": true,
   "apps": [

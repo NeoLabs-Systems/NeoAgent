@@ -38,7 +38,7 @@ type AppSection struct{ Name, Summary string }
 // AppSections lists the app's top-level places.
 var AppSections = []AppSection{
 	{"settings", "Settings, by page."},
-	{"integrations", "Official integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts."},
+	{"integrations", "Integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts."},
 	{"skills", "Installed skills."},
 	{"mcp", "MCP servers."},
 	{"tasks", "Scheduled and triggered tasks."},

@@ -329,7 +329,7 @@ func TestMissingRefreshTokenMarksTheConnectionExpired(t *testing.T) {
 	s, _ := setup(t, integrations.Hooks{})
 	id := s.Connect(t, 1, "slack", "slack", "zed@example.com", `{"access_token":"stale","expires_at":"2020-01-01T00:00:00.000Z"}`)
 	got := asJSON(t, runTool(t, s, "slack_list_conversations", nil))
-	want := `{"error":"Your Slack account connection has expired and needs to be reconnected. Open Official Integrations to reconnect your account.","expired":true,"connectionId":` + itoa(id) + `}`
+	want := `{"error":"Your Slack account connection has expired and needs to be reconnected. Open Integrations to reconnect your account.","expired":true,"connectionId":` + itoa(id) + `}`
 	if got != want {
 		t.Fatalf("got  %s\nwant %s", got, want)
 	}

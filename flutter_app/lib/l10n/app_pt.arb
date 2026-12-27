@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Conecte uma plataforma\nde mensagens.",
   "connectAPublicHttpsHomeAssistant": "Conecte um endpoint HTTPS Home Assistant público com um token de acesso de longa duração. Endereços de rede locais, de loopback e privados são bloqueados pelo servidor.",
   "connectAccount": "Conectar conta",
-  "connectAppAccountsIndividuallySoThe": "Conecte contas de aplicativos individualmente para que a IA possa usar a conta certa para cada integração oficial.",
   "connectArg1": "Conecte {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Todo o resto está desligado.",
   "everythingIsAvailableFromTheDesktop": "Tudo está disponível na área de trabalho.",
-  "everythingTheAgentCanUseOfficial": "Tudo o que o agente pode usar: integrações oficiais, servidores MCP e habilidades.",
   "everythingYouTurnedOffForArg1": "Tudo o que você desligou para {arg1} volta ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "próprio. Nunca mais é mostrado depois de salvar.",
   "off": "Desligado",
-  "officialIntegration": "Integração oficial",
-  "officialIntegrationDidNotReturnA": "A integração oficial não retornou uma URL de conexão.",
   "on": "Ligado",
   "onASignedInAndroidDevice": "Em um telefone com login feito, abra Configurações › Login e segurança, toque em Digitalize o QR de login e aprove o login.",
   "onByDefaultForNewGroups": "Ativado por padrão para novos grupos",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Mostrar trabalhos como resumos",
   "tokensUsedByTheLatestRun": "Tokens usados pela última execução",
   "listedTheWorkspaceRoot": "Listou a raiz do espaço de trabalho",
-  "noOfficialIntegrationsAreAvailableYet": "Nenhuma integração oficial está disponível ainda.",
   "addAnMcpServerOrInstallA": "Adicione um servidor MCP ou instale uma habilidade para começar.",
   "setUp": "Configurar",
   "leaveBlankToKeepTheStoredValue": "Deixe em branco para manter o valor armazenado",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Manter disponível em segundo plano",
   "devicesUseThisComputerTitle": "Deixe o seu agente usar este computador",
   "devicesUseThisComputerDetail": "O NeoAgent está a correr neste computador, por isso o seu agente pode trabalhar nas suas próprias apps e ficheiros em vez de num computador na nuvem – apenas com o acesso que permitir.",
-  "devicesUseThisComputer": "Usar este computador"
+  "devicesUseThisComputer": "Usar este computador",
+  "catalogCategoryCustom": "Próprias",
+  "customIntegration": "Integração própria",
+  "customIntegrationUpload": "Carregar integração",
+  "customIntegrationUpdate": "Carregar nova versão",
+  "customIntegrationStarter": "Baixar exemplo",
+  "customIntegrationChoose": "Escolher zip",
+  "customIntegrationIntro": "Conecte um aplicativo ou API que o NeoAgent ainda não conhece. O zip descreve como entrar, o que seu agente pode solicitar e o que suas tarefas podem acompanhar. Ele não pode executar código.",
+  "customIntegrationTrust": "Seus dados de acesso e tudo o que seu agente envia vão somente para estes endereços. Instale integrações apenas de pessoas em quem confia.",
+  "customIntegrationReconnect": "Esta versão contata novos endereços ou precisa de mais dados de acesso. As contas conectadas precisam entrar novamente.",
+  "customIntegrationTriggers": "Gatilhos de tarefas",
+  "customIntegrationEncrypted": "Armazenados com criptografia. Seu agente nunca os vê.",
+  "customIntegrationNoFields": "Esta integração não precisa de dados de acesso.",
+  "customIntegrationRemoveTitle": "Remover {name}?",
+  "customIntegrationRemoveBody": "As contas são desconectadas para todos os seus agentes, e as tarefas que a usam deixam de funcionar.",
+  "noIntegrationsAreAvailableYet": "Nenhuma integração está disponível ainda.",
+  "integrationDidNotReturnA": "A integração não retornou uma URL de conexão.",
+  "customIntegrationSecrets": "O zip contém segredos: {names}. Eles são armazenados com criptografia e nunca mais são exibidos."
 }

@@ -337,6 +337,9 @@ class NeoAgentController extends ChangeNotifier {
 
   /// Skill packs and plugins installed through the hub.
   List<HubPackage> hubPackages = const <HubPackage>[];
+
+  /// Whether this server lets people add integrations of their own.
+  bool customIntegrationsEnabled = false;
   List<OfficialIntegrationItem> officialIntegrations =
       const <OfficialIntegrationItem>[];
   MemoryOverview memoryOverview = const MemoryOverview();
@@ -2230,6 +2233,7 @@ class NeoAgentController extends ChangeNotifier {
     approvalSheetDismissedId = null;
     _blockedSenderQueue.clear();
     skills = const <SkillItem>[];
+    customIntegrationsEnabled = false;
     hubPackages = const <HubPackage>[];
     officialIntegrations = const <OfficialIntegrationItem>[];
     setupProfile = 'quick';
@@ -6970,6 +6974,59 @@ class NeoAgentController extends ChangeNotifier {
     return rows.map(SkillsShItem.fromJson).toList();
   }
 
+  // ── Custom integrations ───────────────────────────────────────────────
+
+  Future<void> refreshCustomIntegrationStatus() async {
+    final authCycle = _authCycle;
+    final status = await _backendClient.fetchCustomIntegrationStatus(
+      backendUrl,
+    );
+    if (authCycle != _authCycle) return;
+    customIntegrationsEnabled = status['enabled'] == true;
+    notifyListeners();
+  }
+
+  /// What a zip would add; nothing is installed.
+  Future<CustomIntegrationReview> inspectCustomIntegration({
+    required String filename,
+    required Uint8List bytes,
+  }) async => CustomIntegrationReview.fromJson(
+    await _backendClient.uploadCustomIntegration(
+      backendUrl,
+      filename: filename,
+      bytes: bytes,
+      install: false,
+    ),
+  );
+
+  /// Installs a zip, or updates the integration of the same name.
+  Future<CustomIntegrationReview> installCustomIntegration({
+    required String filename,
+    required Uint8List bytes,
+  }) async {
+    final installed = CustomIntegrationReview.fromJson(
+      await _backendClient.uploadCustomIntegration(
+        backendUrl,
+        filename: filename,
+        bytes: bytes,
+        install: true,
+      ),
+    );
+    await refreshSkills();
+    return installed;
+  }
+
+  Future<void> removeCustomIntegration(String providerId) async {
+    await _backendClient.removeCustomIntegration(
+      backendUrl,
+      providerId.replaceFirst('custom_', ''),
+    );
+    await refreshSkills();
+  }
+
+  Future<NeoDownload> downloadCustomIntegrationStarter() =>
+      _backendClient.downloadCustomIntegrationStarter(backendUrl);
+
   // ── Skills & plugins hub ──────────────────────────────────────────────
 
   Future<void> refreshHub() async {
@@ -7132,7 +7189,7 @@ class NeoAgentController extends ChangeNotifier {
         final sessionId = response['sessionId']?.toString() ?? '';
         final loginUrl = response['loginUrl']?.toString() ?? '';
         if (sessionId.isEmpty || loginUrl.isEmpty) {
-          throw StateError(appStrings.officialIntegrationDidNotReturnA);
+          throw StateError(appStrings.integrationDidNotReturnA);
         }
         final signIn = (sessionId, connectingAgentId);
         _tailscaleSignIn = signIn;
@@ -7169,7 +7226,7 @@ class NeoAgentController extends ChangeNotifier {
       if ((status != 'oauth_redirect' && status != 'interactive_connect') ||
           url == null ||
           url.isEmpty) {
-        throw Exception(appStrings.officialIntegrationDidNotReturnA);
+        throw Exception(appStrings.integrationDidNotReturnA);
       }
 
       final launchResult = await _oauthLauncher.launch(

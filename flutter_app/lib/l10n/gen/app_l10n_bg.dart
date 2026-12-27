@@ -2242,10 +2242,6 @@ class AppL10nBg extends AppL10n {
   String get connectAccount => 'Свързване на акаунт';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Свържете акаунтите на приложения поотделно, така че AI да може да използва правилния акаунт за всяка официална интеграция.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Свържете $arg1';
   }
@@ -3270,10 +3266,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Всичко е достъпно от работния плот.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Всичко, което агентът може да използва: официални интеграции, MCP сървъри и умения.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5418,13 +5410,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get off => 'Изключено';
-
-  @override
-  String get officialIntegration => 'Официална интеграция';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Официалната интеграция не върна URL адрес за връзка.';
 
   @override
   String get on => 'Включено';
@@ -9106,10 +9091,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get listedTheWorkspaceRoot =>
       'Изброи корена на работното пространство';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Все още няма налични официални интеграции.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14890,4 +14871,67 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Използвай този компютър';
+
+  @override
+  String get catalogCategoryCustom => 'Собствени';
+
+  @override
+  String get customIntegration => 'Собствена интеграция';
+
+  @override
+  String get customIntegrationUpload => 'Качване на интеграция';
+
+  @override
+  String get customIntegrationUpdate => 'Качване на нова версия';
+
+  @override
+  String get customIntegrationStarter => 'Изтегляне на пример';
+
+  @override
+  String get customIntegrationChoose => 'Избор на zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Свържете приложение или API, което NeoAgent още не познава. Zip файлът описва как се влиза, какво може да заявява агентът ви и какво могат да следят задачите ви. Той не може да изпълнява код.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Данните ви за вход и всичко, което агентът ви изпраща, отиват само на тези адреси. Инсталирайте интеграции само от хора, на които имате доверие.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Тази версия се свързва с нови адреси или изисква още данни за вход. Свързаните акаунти трябва да влязат отново.';
+
+  @override
+  String get customIntegrationTriggers => 'Тригери за задачи';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Съхраняват се шифровани. Агентът ви никога не ги вижда.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Тази интеграция не изисква данни за вход.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Премахване на $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Акаунтите ѝ се прекъсват за всички ваши агенти, а задачите, които я използват, спират да работят.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Все още няма налични интеграции.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Интеграцията не върна URL адрес за връзка.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip файлът съдържа тайни: $names. Те се съхраняват шифровани и никога не се показват отново.';
+  }
 }

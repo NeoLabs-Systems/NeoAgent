@@ -1986,14 +1986,17 @@ class _TaskScheduleDraft {
 /// schedule, and its result checks.
 void _applyTaskInspiration(
   TaskRecommendation recommendation, {
-  required ValueNotifier<String> triggerType,
+  required ValueNotifier<String> triggerKey,
   required _TaskTriggerDraft triggerDraft,
   required List<_TaskCheckDraft> checkDrafts,
   required _TaskScheduleDraft scheduleDraft,
   required TextEditingController customCronController,
   required TextEditingController runAtController,
 }) {
-  triggerType.value = recommendation.triggerType;
+  triggerKey.value = _taskTriggerKey(
+    recommendation.triggerType,
+    recommendation.triggerConfig,
+  );
   checkDrafts
     ..clear()
     ..addAll(_TaskCheckDraft.listFrom(recommendation.checks));
@@ -2898,10 +2901,9 @@ class _TasksPanelState extends State<TasksPanel> {
   );
 
   List<OfficialIntegrationAccountItem> _connectedAccountsForTrigger(
-    String triggerType,
+    _TaskTriggerOption option,
     List<OfficialIntegrationItem> integrations,
   ) {
-    final option = _taskTriggerOptionForType(triggerType);
     final providerKey = option.providerKey;
     if (providerKey == null) return const <OfficialIntegrationAccountItem>[];
     final appKey = option.appKey;
@@ -2922,13 +2924,13 @@ class _TasksPanelState extends State<TasksPanel> {
   }
 
   Widget _buildConnectionIdSelector({
-    required String triggerType,
+    required _TaskTriggerOption option,
     required List<OfficialIntegrationItem> integrations,
     required ValueNotifier<int?> selectedConnectionId,
     required TextEditingController fallbackController,
     required StateSetter setLocalState,
   }) {
-    final accounts = _connectedAccountsForTrigger(triggerType, integrations);
+    final accounts = _connectedAccountsForTrigger(option, integrations);
     if (accounts.isEmpty) {
       return TextField(
         controller: fallbackController,
@@ -2998,7 +3000,12 @@ class _TasksPanelState extends State<TasksPanel> {
     String? defaultAgentId,
   }) async {
     final nameController = TextEditingController(text: task?.name ?? '');
-    final triggerType = ValueNotifier<String>(task?.triggerType ?? 'schedule');
+    // The key of the chosen trigger option.
+    final triggerKey = ValueNotifier<String>(
+      task == null
+          ? 'schedule'
+          : _taskTriggerKey(task.triggerType, task.triggerConfig),
+    );
     final scheduleDraft = _TaskScheduleDraft.fromTask(task);
     final customCronController = TextEditingController(
       text: scheduleDraft.customCronExpression,
@@ -3071,6 +3078,15 @@ class _TasksPanelState extends State<TasksPanel> {
     }
 
     unawaited(loadAgentIntegrations(selectedAgentId));
+    _TaskTriggerOption selectedTrigger() => _taskTriggerOptionForKey(
+      triggerKey.value,
+      integrations: agentIntegrations.value,
+      saved: triggerDraft.saved,
+    );
+    final triggerChanges = Listenable.merge(<Listenable>[
+      triggerKey,
+      agentIntegrations,
+    ]);
 
     await showDialog<void>(
       context: context,
@@ -3082,7 +3098,7 @@ class _TasksPanelState extends State<TasksPanel> {
             runAtController,
             connectionIdController,
             promptController,
-            triggerType,
+            triggerKey,
             selectedConnectionId,
             selectedDeliveryTarget,
             agentIntegrations,
@@ -3110,7 +3126,7 @@ class _TasksPanelState extends State<TasksPanel> {
                               onPicked: (recommendation) => setLocalState(() {
                                 _applyTaskInspiration(
                                   recommendation,
-                                  triggerType: triggerType,
+                                  triggerKey: triggerKey,
                                   triggerDraft: triggerDraft,
                                   checkDrafts: checkDrafts,
                                   scheduleDraft: scheduleDraft,
@@ -3156,26 +3172,25 @@ class _TasksPanelState extends State<TasksPanel> {
                           ),
                         ),
                         _TaskEditorSectionLabel(appStrings.triggerType),
-                        ValueListenableBuilder<String>(
-                          valueListenable: triggerType,
-                          builder: (context, selectedTriggerType, _) {
-                            final option = _taskTriggerOptionForType(
-                              selectedTriggerType,
-                            );
+                        ListenableBuilder(
+                          listenable: triggerChanges,
+                          builder: (context, _) {
+                            final option = selectedTrigger();
                             return InkWell(
                               borderRadius: BorderRadius.circular(18),
                               onTap: () async {
-                                final nextType = await _pickTaskTriggerType(
+                                final nextKey = await _pickTaskTrigger(
                                   context,
-                                  selectedTriggerType,
+                                  triggerKey.value,
+                                  integrations: agentIntegrations.value,
                                   isConnected: (option) =>
                                       _connectedAccountsForTrigger(
-                                        option.type,
+                                        option,
                                         agentIntegrations.value,
                                       ).isNotEmpty,
                                 );
-                                if (nextType != null) {
-                                  triggerType.value = nextType;
+                                if (nextKey != null) {
+                                  triggerKey.value = nextKey;
                                   selectedConnectionId.value = null;
                                   connectionIdController.clear();
                                 }
@@ -3229,9 +3244,10 @@ class _TasksPanelState extends State<TasksPanel> {
                           },
                         ),
                         const SizedBox(height: 12),
-                        ValueListenableBuilder<String>(
-                          valueListenable: triggerType,
-                          builder: (context, selectedTriggerType, _) {
+                        ListenableBuilder(
+                          listenable: triggerChanges,
+                          builder: (context, _) {
+                            final selectedTriggerType = triggerKey.value;
                             if (selectedTriggerType == 'manual') {
                               return Align(
                                 alignment: Alignment.centerLeft,
@@ -3472,26 +3488,16 @@ class _TasksPanelState extends State<TasksPanel> {
                               );
                             }
 
-                            final option = _taskTriggerOptionForType(
-                              selectedTriggerType,
-                            );
+                            final option = selectedTrigger();
                             return Column(
                               children: <Widget>[
                                 if (option.providerKey != null) ...<Widget>[
-                                  ValueListenableBuilder<
-                                    List<OfficialIntegrationItem>
-                                  >(
-                                    valueListenable: agentIntegrations,
-                                    builder: (context, integrations, _) =>
-                                        _buildConnectionIdSelector(
-                                          triggerType: selectedTriggerType,
-                                          integrations: integrations,
-                                          selectedConnectionId:
-                                              selectedConnectionId,
-                                          fallbackController:
-                                              connectionIdController,
-                                          setLocalState: setLocalState,
-                                        ),
+                                  _buildConnectionIdSelector(
+                                    option: option,
+                                    integrations: agentIntegrations.value,
+                                    selectedConnectionId: selectedConnectionId,
+                                    fallbackController: connectionIdController,
+                                    setLocalState: setLocalState,
                                   ),
                                   const SizedBox(height: 12),
                                 ],
@@ -3747,7 +3753,8 @@ class _TasksPanelState extends State<TasksPanel> {
                       final prompt = promptController.text.trim();
                       void showError(String message) =>
                           setLocalState(() => saveError = message);
-                      final selectedTriggerType = triggerType.value;
+                      final option = selectedTrigger();
+                      final selectedTriggerType = option.type;
                       final triggerConfig = <String, dynamic>{};
                       if (selectedTriggerType == 'manual') {
                         // Manual trigger uses no trigger-specific config.
@@ -3779,9 +3786,7 @@ class _TasksPanelState extends State<TasksPanel> {
                           triggerConfig['runAt'] = runAt;
                         }
                       } else {
-                        final option = _taskTriggerOptionForType(
-                          selectedTriggerType,
-                        );
+                        triggerConfig.addAll(option.fixedConfig);
                         if (option.providerKey != null) {
                           final parsedConnectionId =
                               selectedConnectionId.value ??

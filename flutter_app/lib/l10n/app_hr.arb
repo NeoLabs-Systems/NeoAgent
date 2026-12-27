@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Povežite platformu\nza razmjenu poruka.",
   "connectAPublicHttpsHomeAssistant": "Povežite javnu krajnju točku HTTPS Home Assistant s Long-Lived Access Tokenom. Lokalne, povratne i privatne mrežne adrese blokira poslužitelj.",
   "connectAccount": "Connect Account",
-  "connectAppAccountsIndividuallySoThe": "Pojedinačno povežite račune aplikacija kako bi AI mogao koristiti pravi račun za svaku službenu integraciju.",
   "connectArg1": "Connect {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Everything else is turned off.",
   "everythingIsAvailableFromTheDesktop": "Everything is available from the desktop.",
-  "everythingTheAgentCanUseOfficial": "Sve što agent može koristiti: službene integracije, MCP poslužitelje i vještine.",
   "everythingYouTurnedOffForArg1": "Everything you turned off for {arg1} comes back ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "vlastitog. Nikad se više ne prikazuje nakon spremanja.",
   "off": "Isključeno",
-  "officialIntegration": "Službena integracija",
-  "officialIntegrationDidNotReturnA": "Službena integracija nije vratila URL veze.",
   "on": "Uključeno",
   "onASignedInAndroidDevice": "Na prijavljenom telefonu otvorite Postavke › Prijava i sigurnost, dodirnite Skeniraj QR za prijavu i odobrite prijavu.",
   "onByDefaultForNewGroups": "Uključeno prema zadanim postavkama za nove grupe",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Prikaži rad kao sažetak",
   "tokensUsedByTheLatestRun": "Tokeni korišteni u posljednjem izvođenju",
   "listedTheWorkspaceRoot": "Naveden je korijen radnog prostora",
-  "noOfficialIntegrationsAreAvailableYet": "Još uvijek nisu dostupne službene integracije.",
   "addAnMcpServerOrInstallA": "Dodajte MCP poslužitelj ili instalirajte skill za početak.",
   "setUp": "Postaviti",
   "leaveBlankToKeepTheStoredValue": "Ostavite prazno kako biste zadržali pohranjenu vrijednost",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Zadrži dostupnim u pozadini",
   "devicesUseThisComputerTitle": "Dopustite agentu da koristi ovo računalo",
   "devicesUseThisComputerDetail": "NeoAgent radi na ovom računalu pa vaš agent može raditi u vašim vlastitim aplikacijama i datotekama umjesto na računalu u oblaku – samo s pristupom koji dopustite.",
-  "devicesUseThisComputer": "Koristi ovo računalo"
+  "devicesUseThisComputer": "Koristi ovo računalo",
+  "catalogCategoryCustom": "Vlastite",
+  "customIntegration": "Vlastita integracija",
+  "customIntegrationUpload": "Prenesi integraciju",
+  "customIntegrationUpdate": "Prenesi novu verziju",
+  "customIntegrationStarter": "Preuzmi primjer",
+  "customIntegrationChoose": "Odaberi zip",
+  "customIntegrationIntro": "Povežite aplikaciju ili API koji NeoAgent još ne poznaje. Zip opisuje kako se prijaviti, što vaš agent može zatražiti i što vaši zadaci mogu pratiti. Ne može pokretati kod.",
+  "customIntegrationTrust": "Vaši podaci za prijavu i sve što agent šalje idu samo na ove adrese. Instalirajte integracije samo od ljudi kojima vjerujete.",
+  "customIntegrationReconnect": "Ova verzija kontaktira nove adrese ili treba dodatne podatke za prijavu. Povezani računi moraju se ponovno prijaviti.",
+  "customIntegrationTriggers": "Okidači zadataka",
+  "customIntegrationEncrypted": "Pohranjeno šifrirano. Vaš ih agent nikada ne vidi.",
+  "customIntegrationNoFields": "Ova integracija ne treba podatke za prijavu.",
+  "customIntegrationRemoveTitle": "Ukloniti {name}?",
+  "customIntegrationRemoveBody": "Njezini se računi odspajaju za sve vaše agente, a zadaci koji je koriste prestaju raditi.",
+  "noIntegrationsAreAvailableYet": "Još uvijek nisu dostupne integracije.",
+  "integrationDidNotReturnA": "Integracija nije vratila URL veze.",
+  "customIntegrationSecrets": "Zip sadrži tajne podatke: {names}. Pohranjuju se šifrirano i više se nikada ne prikazuju."
 }

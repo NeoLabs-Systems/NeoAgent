@@ -2235,10 +2235,6 @@ class AppL10nDa extends AppL10n {
   String get connectAccount => 'Tilslut konto';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Forbind appkonti individuelt, så AI kan bruge den rigtige konto til hver officiel integration.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Tilslut $arg1';
   }
@@ -3256,10 +3252,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Alt er tilgængeligt fra skrivebordet.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Alt, hvad agenten kan bruge: officielle integrationer, MCP-servere og færdigheder.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5391,13 +5383,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get off => 'Fra';
-
-  @override
-  String get officialIntegration => 'Officiel integration';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Officiel integration returnerede ikke en forbindelses-URL.';
 
   @override
   String get on => 'Til';
@@ -9057,10 +9042,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Opført arbejdsområdets rod';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Ingen officielle integrationer er tilgængelige endnu.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14818,4 +14799,67 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Brug denne computer';
+
+  @override
+  String get catalogCategoryCustom => 'Egne';
+
+  @override
+  String get customIntegration => 'Egen integration';
+
+  @override
+  String get customIntegrationUpload => 'Upload integration';
+
+  @override
+  String get customIntegrationUpdate => 'Upload ny version';
+
+  @override
+  String get customIntegrationStarter => 'Hent eksempel';
+
+  @override
+  String get customIntegrationChoose => 'Vælg zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Forbind en app eller API, som NeoAgent ikke kender endnu. Zip-filen beskriver, hvordan man logger ind, hvad din agent kan hente, og hvad dine opgaver kan holde øje med. Den kan ikke køre kode.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Dine loginoplysninger og alt, hvad din agent sender, går kun til disse adresser. Installer kun integrationer fra folk, du stoler på.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Denne version kontakter nye adresser eller kræver flere loginoplysninger. Forbundne konti skal logge ind igen.';
+
+  @override
+  String get customIntegrationTriggers => 'Opgaveudløsere';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Gemmes krypteret. Din agent ser dem aldrig.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Denne integration kræver ingen loginoplysninger.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Fjern $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Dens konti afbrydes for alle dine agenter, og opgaver, der bruger den, holder op med at virke.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Ingen integrationer er tilgængelige endnu.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integrationen returnerede ikke en forbindelses-URL.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip-filen indeholder hemmeligheder: $names. De gemmes krypteret og vises aldrig igen.';
+  }
 }

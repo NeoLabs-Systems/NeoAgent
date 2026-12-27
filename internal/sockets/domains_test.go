@@ -229,7 +229,7 @@ func TestIntegrationsStatus(t *testing.T) {
 	st.fake.admins[1] = true
 	c = st.connect(1)
 	c.emit("integrations:status", map[string]any{})
-	if got := obj(c.expect("error")[0])["message"]; got != "Official integration manager is not available." {
+	if got := obj(c.expect("error")[0])["message"]; got != "Integration manager is not available." {
 		t.Fatal(got)
 	}
 }

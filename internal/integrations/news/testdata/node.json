@@ -100,7 +100,7 @@
   {
    "name": "missing key",
    "answers": [],
-   "error": "GNews API key is missing. Save it again in Official Integrations.",
+   "error": "GNews API key is missing. Save it again in Integrations.",
    "requests": [],
    "tool": "news_get_headlines",
    "args": {},

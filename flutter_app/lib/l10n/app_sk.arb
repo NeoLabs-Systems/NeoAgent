@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Pripojte platformu na\nodosielanie správ.",
   "connectAPublicHttpsHomeAssistant": "Pripojte verejný koncový bod HTTPS Home Assistant s dlhotrvajúcim prístupovým tokenom. Lokálne, spätné a súkromné ​​sieťové adresy sú blokované serverom.",
   "connectAccount": "Pripojiť účet",
-  "connectAppAccountsIndividuallySoThe": "Pripojte účty aplikácií jednotlivo, aby AI mohla použiť správny účet pre každú oficiálnu integráciu.",
   "connectArg1": "Pripojte {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Všetko ostatné je vypnuté.",
   "everythingIsAvailableFromTheDesktop": "Všetko je dostupné z pracovnej plochy.",
-  "everythingTheAgentCanUseOfficial": "Všetko, čo môže agent použiť: oficiálne integrácie, servery MCP a zručnosti.",
   "everythingYouTurnedOffForArg1": "Všetko, čo ste vypli pre {arg1}, sa vráti ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "svojich vlastných. Po uložení sa už nikdy nezobrazí.",
   "off": "Vypnuté",
-  "officialIntegration": "Oficiálna integrácia",
-  "officialIntegrationDidNotReturnA": "Oficiálna integrácia nevrátila webovú adresu pripojenia.",
   "on": "Zapnuté",
   "onASignedInAndroidDevice": "Na prihlásenom telefóne otvorte Nastavenia › Prihlásenie a zabezpečenie, ťuknite na Naskenujte prihlasovací QR kód a schváľte prihlásenie.",
   "onByDefaultForNewGroups": "Predvolene zapnuté pre nové skupiny",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Zobraziť prácu ako súhrny",
   "tokensUsedByTheLatestRun": "Tokeny použité pri poslednom spustení",
   "listedTheWorkspaceRoot": "Uvedený koreň pracovného priestoru",
-  "noOfficialIntegrationsAreAvailableYet": "Zatiaľ nie sú k dispozícii žiadne oficiálne integrácie.",
   "addAnMcpServerOrInstallA": "Ak chcete začať, pridajte server MCP alebo nainštalujte zručnosť.",
   "setUp": "Nastaviť",
   "leaveBlankToKeepTheStoredValue": "Ak chcete zachovať uloženú hodnotu, nechajte prázdne",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Ponechať dostupné na pozadí",
   "devicesUseThisComputerTitle": "Nechajte agenta používať tento počítač",
   "devicesUseThisComputerDetail": "NeoAgent beží na tomto počítači, takže váš agent môže pracovať vo vašich vlastných aplikáciách a súboroch namiesto cloudového počítača – len s prístupom, ktorý povolíte.",
-  "devicesUseThisComputer": "Použiť tento počítač"
+  "devicesUseThisComputer": "Použiť tento počítač",
+  "catalogCategoryCustom": "Vlastné",
+  "customIntegration": "Vlastná integrácia",
+  "customIntegrationUpload": "Nahrať integráciu",
+  "customIntegrationUpdate": "Nahrať novú verziu",
+  "customIntegrationStarter": "Stiahnuť príklad",
+  "customIntegrationChoose": "Vybrať zip",
+  "customIntegrationIntro": "Pripojte aplikáciu alebo API, ktoré NeoAgent ešte nepozná. Zip opisuje, ako sa prihlásiť, čo môže agent vyžiadať a čo môžu úlohy sledovať. Nemôže spúšťať žiadny kód.",
+  "customIntegrationTrust": "Vaše prihlasovacie údaje a všetko, čo agent odosiela, idú iba na tieto adresy. Inštalujte integrácie len od ľudí, ktorým dôverujete.",
+  "customIntegrationReconnect": "Táto verzia kontaktuje nové adresy alebo potrebuje ďalšie prihlasovacie údaje. Pripojené účty sa musia prihlásiť znova.",
+  "customIntegrationTriggers": "Spúšťače úloh",
+  "customIntegrationEncrypted": "Uložené šifrovane. Váš agent ich nikdy neuvidí.",
+  "customIntegrationNoFields": "Táto integrácia nepotrebuje prihlasovacie údaje.",
+  "customIntegrationRemoveTitle": "Odstrániť {name}?",
+  "customIntegrationRemoveBody": "Jej účty sa odpoja pre všetkých vašich agentov a úlohy, ktoré ju používajú, prestanú fungovať.",
+  "noIntegrationsAreAvailableYet": "Zatiaľ nie sú k dispozícii žiadne integrácie.",
+  "integrationDidNotReturnA": "Integrácia nevrátila webovú adresu pripojenia.",
+  "customIntegrationSecrets": "Zip obsahuje tajné údaje: {names}. Ukladajú sa šifrovane a už sa nikdy nezobrazia."
 }

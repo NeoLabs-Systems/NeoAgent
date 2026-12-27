@@ -42,10 +42,10 @@ func New(svc *integrations.Services) *Provider {
 		Execute: p.execute,
 		Summarize: func(s integrations.Snapshot) string {
 			if !s.Env.Configured {
-				return "World News: setup is not complete. Tell the user to add a GNews API key in Official Integrations."
+				return "World News: setup is not complete. Tell the user to add a GNews API key in Integrations."
 			}
 			if !s.Connection.Connected {
-				return "World News: API key saved but not connected. Ask the user to reconnect it in Official Integrations."
+				return "World News: API key saved but not connected. Ask the user to reconnect it in Integrations."
 			}
 			return "World News: connected with a top-headlines tool (news_get_headlines)."
 		},
@@ -61,7 +61,7 @@ func (p *Provider) env(scope integrations.Scope) integrations.Env {
 	if scope.UserID > 0 && p.storedKey(context.Background(), scope) != "" {
 		return integrations.Env{Configured: true, Missing: []string{}, Summary: "World News is ready for account connections.", SetupMode: "user"}
 	}
-	return integrations.Env{Configured: false, Missing: []string{"apiKey"}, Summary: "Add a GNews API key in Official Integrations.", SetupMode: "user"}
+	return integrations.Env{Configured: false, Missing: []string{"apiKey"}, Summary: "Add a GNews API key in Integrations.", SetupMode: "user"}
 }
 
 func contains(list []string, s string) bool {
@@ -133,7 +133,7 @@ func (p *Provider) execute(ctx context.Context, name string, args map[string]any
 	}
 	apiKey := text(tc.Credentials["apiKey"])
 	if apiKey == "" {
-		return nil, errors.New("GNews API key is missing. Save it again in Official Integrations.")
+		return nil, errors.New("GNews API key is missing. Save it again in Integrations.")
 	}
 	articles, err := p.Headlines(ctx, apiKey, args)
 	if err != nil {

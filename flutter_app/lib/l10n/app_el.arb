@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Συνδέστε μια πλατφόρμα\nανταλλαγής μηνυμάτων.",
   "connectAPublicHttpsHomeAssistant": "Συνδέστε ένα δημόσιο τελικό σημείο του HTTPS Home Assistant με ένα διακριτικό πρόσβασης μακράς διαρκείας. Οι τοπικές διευθύνσεις, οι διευθύνσεις loopback και οι ιδιωτικές διευθύνσεις δικτύου αποκλείονται από τον διακομιστή.",
   "connectAccount": "Σύνδεση λογαριασμού",
-  "connectAppAccountsIndividuallySoThe": "Συνδέστε τους λογαριασμούς εφαρμογών μεμονωμένα, ώστε το AI να μπορεί να χρησιμοποιεί τον σωστό λογαριασμό για κάθε επίσημη ενσωμάτωση.",
   "connectArg1": "Συνδέστε το {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Όλα τα άλλα είναι απενεργοποιημένα.",
   "everythingIsAvailableFromTheDesktop": "Όλα είναι διαθέσιμα από την επιφάνεια εργασίας.",
-  "everythingTheAgentCanUseOfficial": "Όλα όσα μπορεί να χρησιμοποιήσει ο πράκτορας: επίσημες ενσωματώσεις, διακομιστές MCP και δεξιότητες.",
   "everythingYouTurnedOffForArg1": "Όλα όσα απενεργοποιήσατε για το {arg1} επιστρέφουν ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "δικό της. Δεν εμφανίζεται ποτέ ξανά μετά την αποθήκευση.",
   "off": "Ανενεργό",
-  "officialIntegration": "Επίσημη ένταξη",
-  "officialIntegrationDidNotReturnA": "Η επίσημη ενσωμάτωση δεν επέστρεψε διεύθυνση URL σύνδεσης.",
   "on": "Ενεργό",
   "onASignedInAndroidDevice": "Σε ένα συνδεδεμένο τηλέφωνο, ανοίξτε Ρυθμίσεις › Είσοδος και ασφάλεια, πατήστε Σάρωση QR σύνδεσης και εγκρίνετε τη σύνδεση.",
   "onByDefaultForNewGroups": "Ενεργό από προεπιλογή για νέες ομάδες",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Εμφάνιση εργασίας ως περιλήψεις",
   "tokensUsedByTheLatestRun": "Tokens που χρησιμοποιούνται από την τελευταία εκτέλεση",
   "listedTheWorkspaceRoot": "Αναφέρθηκε η ρίζα του χώρου εργασίας",
-  "noOfficialIntegrationsAreAvailableYet": "Δεν υπάρχουν ακόμη διαθέσιμες επίσημες ενσωματώσεις.",
   "addAnMcpServerOrInstallA": "Προσθέστε έναν διακομιστή MCP ή εγκαταστήστε μια δεξιότητα για να ξεκινήσετε.",
   "setUp": "Ρύθμιση",
   "leaveBlankToKeepTheStoredValue": "Αφήστε το κενό για να διατηρήσετε την αποθηκευμένη τιμή",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Διατήρηση διαθεσιμότητας στο παρασκήνιο",
   "devicesUseThisComputerTitle": "Αφήστε τον πράκτορά σας να χρησιμοποιεί αυτόν τον υπολογιστή",
   "devicesUseThisComputerDetail": "Το NeoAgent εκτελείται σε αυτόν τον υπολογιστή, οπότε ο πράκτοράς σας μπορεί να εργάζεται στις δικές σας εφαρμογές και αρχεία αντί για έναν υπολογιστή στο cloud – μόνο με την πρόσβαση που επιτρέπετε.",
-  "devicesUseThisComputer": "Χρήση αυτού του υπολογιστή"
+  "devicesUseThisComputer": "Χρήση αυτού του υπολογιστή",
+  "catalogCategoryCustom": "Δικές μου",
+  "customIntegration": "Προσαρμοσμένη ενσωμάτωση",
+  "customIntegrationUpload": "Μεταφόρτωση ενσωμάτωσης",
+  "customIntegrationUpdate": "Μεταφόρτωση νέας έκδοσης",
+  "customIntegrationStarter": "Λήψη παραδείγματος",
+  "customIntegrationChoose": "Επιλογή zip",
+  "customIntegrationIntro": "Συνδέστε μια εφαρμογή ή API που το NeoAgent δεν γνωρίζει ακόμη. Το zip περιγράφει τη σύνδεση, τι μπορεί να ζητά ο πράκτοράς σας και τι μπορούν να παρακολουθούν οι εργασίες σας. Δεν μπορεί να εκτελέσει κώδικα.",
+  "customIntegrationTrust": "Τα στοιχεία σύνδεσής σας και ό,τι στέλνει ο πράκτοράς σας πηγαίνουν μόνο σε αυτές τις διευθύνσεις. Εγκαταστήστε ενσωματώσεις μόνο από άτομα που εμπιστεύεστε.",
+  "customIntegrationReconnect": "Αυτή η έκδοση επικοινωνεί με νέες διευθύνσεις ή χρειάζεται περισσότερα στοιχεία σύνδεσης. Οι συνδεδεμένοι λογαριασμοί πρέπει να συνδεθούν ξανά.",
+  "customIntegrationTriggers": "Εναύσματα εργασιών",
+  "customIntegrationEncrypted": "Αποθηκεύονται κρυπτογραφημένα. Ο πράκτοράς σας δεν τα βλέπει ποτέ.",
+  "customIntegrationNoFields": "Αυτή η ενσωμάτωση δεν χρειάζεται στοιχεία σύνδεσης.",
+  "customIntegrationRemoveTitle": "Κατάργηση του {name};",
+  "customIntegrationRemoveBody": "Οι λογαριασμοί της αποσυνδέονται για όλους τους πράκτορές σας και οι εργασίες που τη χρησιμοποιούν σταματούν να λειτουργούν.",
+  "noIntegrationsAreAvailableYet": "Δεν υπάρχουν ακόμη διαθέσιμες ενσωματώσεις.",
+  "integrationDidNotReturnA": "Η ενσωμάτωση δεν επέστρεψε διεύθυνση URL σύνδεσης.",
+  "customIntegrationSecrets": "Το zip περιέχει μυστικά: {names}. Αποθηκεύονται κρυπτογραφημένα και δεν εμφανίζονται ποτέ ξανά."
 }

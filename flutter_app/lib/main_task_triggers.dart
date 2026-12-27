@@ -43,6 +43,7 @@ class _TaskTriggerOption {
     this.providerKey,
     this.appKey,
     this.fields = const <_TaskTriggerField>[],
+    this.fixedConfig = const <String, dynamic>{},
   });
 
   final String type;
@@ -51,7 +52,7 @@ class _TaskTriggerOption {
   final String description;
   final IconData icon;
 
-  /// The official integration provider key this trigger binds to, if any.
+  /// The integration provider key this trigger binds to, if any.
   /// When set, the task editor shows a connected-account dropdown instead of
   /// a raw connection ID text field.
   final String? providerKey;
@@ -63,7 +64,29 @@ class _TaskTriggerOption {
   final String? appKey;
 
   final List<_TaskTriggerField> fields;
+
+  /// Saved with the fields, for options that share a [type].
+  final Map<String, dynamic> fixedConfig;
+
+  /// Tells the options apart.
+  String get key => _taskTriggerKey(type, <String, dynamic>{
+    ...fixedConfig,
+    'provider': providerKey,
+  });
 }
+
+/// The type every trigger of a custom integration is saved as.
+const String _customTriggerType = 'custom_integration';
+
+/// Starts the keys of fields saved in the config's `params` object.
+const String _paramsPrefix = 'params.';
+
+/// The key of the option a saved trigger belongs to: its type, which for a
+/// custom integration also needs the integration and its trigger.
+String _taskTriggerKey(String type, Map<String, dynamic> config) =>
+    type == _customTriggerType && config['provider'] != null
+    ? '$type:${config['provider']}:${config['trigger']}'
+    : type;
 
 _TaskTriggerField _repoField() => _TaskTriggerField(
   'repo',
@@ -833,11 +856,32 @@ List<_TaskTriggerOption> get _taskTriggerOptions => <_TaskTriggerOption>[
   ),
 ];
 
-_TaskTriggerOption _taskTriggerOptionForType(String type) {
-  final options = _taskTriggerOptions;
+/// The option with [key]. [integrations] bring the triggers of custom ones; a
+/// trigger whose integration is not among them (removed, or not loaded yet)
+/// keeps its place, with [saved] as its settings.
+_TaskTriggerOption _taskTriggerOptionForKey(
+  String key, {
+  List<OfficialIntegrationItem> integrations =
+      const <OfficialIntegrationItem>[],
+  Map<String, dynamic> saved = const <String, dynamic>{},
+}) {
+  final options = <_TaskTriggerOption>[
+    ..._taskTriggerOptions,
+    ..._customTriggerOptions(integrations),
+  ];
   return options.firstWhere(
-    (option) => option.type == type,
-    orElse: () => options.first,
+    (option) => option.key == key,
+    orElse: () => key.startsWith(_customTriggerType)
+        ? _TaskTriggerOption(
+            type: _customTriggerType,
+            section: appStrings.catalogCategoryCustom,
+            label: appStrings.customIntegration,
+            description: saved['trigger']?.toString() ?? '',
+            icon: Icons.extension_rounded,
+            providerKey: saved['provider']?.toString(),
+            fixedConfig: saved,
+          )
+        : options.first,
   );
 }
 
@@ -852,9 +896,31 @@ class _TaskTriggerDraft {
       <String, TextEditingController>{};
   final Map<String, Object?> _picked = <String, Object?>{};
 
+  Map<String, dynamic> get saved => _saved;
+
+  static Object? _read(Map<String, dynamic> config, String key) {
+    if (!key.startsWith(_paramsPrefix)) return config[key];
+    final params = config['params'];
+    return params is Map ? params[key.substring(_paramsPrefix.length)] : null;
+  }
+
+  /// Params that were left empty are left out, so the API applies its own
+  /// default.
+  static void _write(Map<String, dynamic> config, String key, Object value) {
+    if (!key.startsWith(_paramsPrefix)) {
+      config[key] = value;
+      return;
+    }
+    if (value == '' || value == false || value is List && value.isEmpty) return;
+    final params =
+        config.putIfAbsent('params', () => <String, dynamic>{})
+            as Map<String, dynamic>;
+    params[key.substring(_paramsPrefix.length)] = value;
+  }
+
   TextEditingController textFor(_TaskTriggerField field) {
     return _controllers.putIfAbsent(field.key, () {
-      final saved = _saved[field.key] ?? field.defaultValue;
+      final saved = _read(_saved, field.key) ?? field.defaultValue;
       final text = saved is List ? saved.join(', ') : (saved?.toString() ?? '');
       return TextEditingController(text: text);
     });
@@ -862,7 +928,7 @@ class _TaskTriggerDraft {
 
   Object? valueFor(_TaskTriggerField field) {
     if (_picked.containsKey(field.key)) return _picked[field.key];
-    return _saved[field.key] ?? field.defaultValue;
+    return _read(_saved, field.key) ?? field.defaultValue;
   }
 
   void pick(_TaskTriggerField field, Object? value) {
@@ -878,7 +944,7 @@ class _TaskTriggerDraft {
       ..addAll(config);
     _picked.clear();
     for (final entry in _controllers.entries) {
-      final saved = config[entry.key];
+      final saved = _read(config, entry.key);
       entry.value.text = saved is List
           ? saved.join(', ')
           : (saved?.toString() ?? '');
@@ -891,11 +957,11 @@ class _TaskTriggerDraft {
     for (final field in fields) {
       switch (field.kind) {
         case _TaskTriggerFieldKind.toggle:
-          config[field.key] = valueFor(field) == true;
+          _write(config, field.key, valueFor(field) == true);
         case _TaskTriggerFieldKind.choice:
           final value = valueFor(field)?.toString() ?? '';
           if (value.isEmpty && field.required) return field.label;
-          config[field.key] = value;
+          _write(config, field.key, value);
         case _TaskTriggerFieldKind.task:
           final value = valueFor(field);
           final taskId = value is int ? value : int.tryParse('$value');
@@ -911,7 +977,7 @@ class _TaskTriggerDraft {
               .where((entry) => entry.isNotEmpty)
               .toList();
           if (items.isEmpty && field.required) return field.label;
-          config[field.key] = items;
+          _write(config, field.key, items);
         case _TaskTriggerFieldKind.number:
           final text = textFor(field).text.trim();
           if (text.isEmpty) {
@@ -920,14 +986,14 @@ class _TaskTriggerDraft {
           }
           final number = num.tryParse(text.replaceAll(',', '.'));
           if (number == null) return field.label;
-          config[field.key] = number;
+          _write(config, field.key, number);
         case _TaskTriggerFieldKind.text:
           final text = textFor(field).text.trim();
           if (text.isEmpty) {
             if (field.required) return field.label;
             continue;
           }
-          config[field.key] = text;
+          _write(config, field.key, text);
       }
     }
     return null;
@@ -1031,14 +1097,16 @@ Widget _buildTaskTriggerField({
   }
 }
 
-Future<String?> _pickTaskTriggerType(
+Future<String?> _pickTaskTrigger(
   BuildContext context,
-  String selectedType, {
+  String selectedKey, {
+  required List<OfficialIntegrationItem> integrations,
   required bool Function(_TaskTriggerOption option) isConnected,
 }) {
   final compact = MediaQuery.sizeOf(context).width < 640;
   final picker = _TaskTriggerPicker(
-    selectedType: selectedType,
+    selectedKey: selectedKey,
+    integrations: integrations,
     isConnected: isConnected,
     compact: compact,
   );
@@ -1061,12 +1129,14 @@ enum _TriggerAvailability { ready, connected, accountMissing }
 
 class _TaskTriggerPicker extends StatefulWidget {
   const _TaskTriggerPicker({
-    required this.selectedType,
+    required this.selectedKey,
+    required this.integrations,
     required this.isConnected,
     required this.compact,
   });
 
-  final String selectedType;
+  final String selectedKey;
+  final List<OfficialIntegrationItem> integrations;
   final bool Function(_TaskTriggerOption option) isConnected;
   final bool compact;
 
@@ -1078,14 +1148,18 @@ class _TaskTriggerPickerState extends State<_TaskTriggerPicker> {
   final TextEditingController _search = TextEditingController();
   // Integration triggers show only once their app has a connected account;
   // the task's current trigger stays visible so editing never hides it.
-  late final List<_TaskTriggerOption> _options = _taskTriggerOptions
-      .where(
-        (option) =>
-            option.providerKey == null ||
-            option.type == widget.selectedType ||
-            widget.isConnected(option),
-      )
-      .toList();
+  late final List<_TaskTriggerOption> _options =
+      <_TaskTriggerOption>[
+            ..._taskTriggerOptions,
+            ..._customTriggerOptions(widget.integrations),
+          ]
+          .where(
+            (option) =>
+                option.providerKey == null ||
+                option.key == widget.selectedKey ||
+                widget.isConnected(option),
+          )
+          .toList();
   late final List<String> _sections = _options
       .map((option) => option.section)
       .toSet()
@@ -1130,7 +1204,7 @@ class _TaskTriggerPickerState extends State<_TaskTriggerPicker> {
   }
 
   void _pick(_TaskTriggerOption option) {
-    Navigator.of(context).pop(option.type);
+    Navigator.of(context).pop(option.key);
   }
 
   void _pickFirst(List<_TaskTriggerOption> visible) {
@@ -1280,7 +1354,7 @@ class _TaskTriggerPickerState extends State<_TaskTriggerPicker> {
       items.add(
         _TaskTriggerTile(
           option: option,
-          selected: option.type == widget.selectedType,
+          selected: option.key == widget.selectedKey,
           availability: _availability(option),
           showSection: !grouped,
           onTap: () => _pick(option),

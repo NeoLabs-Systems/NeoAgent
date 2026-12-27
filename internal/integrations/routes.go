@@ -277,12 +277,11 @@ func (a *API) toolStatus(w http.ResponseWriter, r *http.Request, req request) {
 // route needs (reading, saving or clearing), since a provider may offer only
 // some of them; it answers the request itself and returns false when the
 // provider has no such part.
-func setupPart[T any](a *API, w http.ResponseWriter, r *http.Request) (Provider, T, bool) {
+func setupPart[T any](a *API, w http.ResponseWriter, r *http.Request, userID int64) (Provider, T, bool) {
 	var none T
-	key := r.PathValue("provider")
-	p := a.m.Provider(key)
-	if p == nil {
-		a.fail(w, http.StatusBadRequest, a.m.unknownProvider(key))
+	p, err := a.m.providerFor(r.Context(), userID, r.PathValue("provider"))
+	if err != nil {
+		a.fail(w, http.StatusBadRequest, err)
 		return nil, none, false
 	}
 	if part, ok := p.(T); ok {
@@ -313,7 +312,7 @@ func (o oauthAppConfig) ClearSetup(ctx context.Context, scope Scope) error {
 }
 
 func (a *API) getConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c, ok := setupPart[SetupReader](a, w, r)
+	p, c, ok := setupPart[SetupReader](a, w, r, req.userID)
 	if !ok {
 		return
 	}
@@ -326,7 +325,7 @@ func (a *API) getConfig(w http.ResponseWriter, r *http.Request, req request) {
 }
 
 func (a *API) putConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c, ok := setupPart[SetupSaver](a, w, r)
+	p, c, ok := setupPart[SetupSaver](a, w, r, req.userID)
 	if !ok {
 		return
 	}
@@ -348,7 +347,7 @@ func (a *API) putConfig(w http.ResponseWriter, r *http.Request, req request) {
 }
 
 func (a *API) deleteConfig(w http.ResponseWriter, r *http.Request, req request) {
-	p, c, ok := setupPart[SetupClearer](a, w, r)
+	p, c, ok := setupPart[SetupClearer](a, w, r, req.userID)
 	if !ok {
 		return
 	}

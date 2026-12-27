@@ -39,10 +39,10 @@ func New(svc *integrations.Services) *Provider {
 		Execute: p.execute,
 		Summarize: func(s integrations.Snapshot) string {
 			if !s.Env.Configured {
-				return "Trello: setup is not complete for this user yet. Tell them to finish Trello setup in Official Integrations first."
+				return "Trello: setup is not complete for this user yet. Tell them to finish Trello setup in Integrations first."
 			}
 			if !s.Connection.Connected {
-				return "Trello: setup is ready, but no Trello account is connected yet. Tell the user to open Official Integrations and connect a Trello account."
+				return "Trello: setup is ready, but no Trello account is connected yet. Tell the user to open Integrations and connect a Trello account."
 			}
 			return "Trello: native Trello access is connected in this run with one Trello account for board, list, card, comment, and search tools."
 		},
@@ -75,7 +75,7 @@ func (p *Provider) env(scope integrations.Scope) integrations.Env {
 	if p.resolved(context.Background(), scope).apiKey != "" {
 		return integrations.Env{Configured: true, Missing: []string{}, Summary: "Trello is ready for account connections.", SetupMode: "user"}
 	}
-	return integrations.Env{Configured: false, Missing: []string{"apiKey"}, Summary: "Add your Trello API key in Official Integrations to enable Trello account connections.", SetupMode: "user"}
+	return integrations.Env{Configured: false, Missing: []string{"apiKey"}, Summary: "Add your Trello API key in Integrations to enable Trello account connections.", SetupMode: "user"}
 }
 
 // apiURL is buildPinnedApiUrl('api.trello.com', ...) with the key and token
@@ -185,10 +185,10 @@ func (p *Provider) credentials(ctx context.Context, tc *integrations.ToolContext
 	cfg := p.resolved(ctx, integrations.Scope{UserID: tc.Connection.UserID, AgentID: tc.Connection.AgentID})
 	s := setup{apiKey: or(text(tc.Credentials["apiKey"]), cfg.apiKey), token: or(text(tc.Credentials["token"]), cfg.token)}
 	if s.apiKey == "" {
-		return s, errors.New("Trello API key is required. Reopen Official Integrations and save the Trello setup again.")
+		return s, errors.New("Trello API key is required. Reopen Integrations and save the Trello setup again.")
 	}
 	if s.token == "" {
-		return s, errors.New("Trello token is missing for this account. Reconnect the Trello account from Official Integrations.")
+		return s, errors.New("Trello token is missing for this account. Reconnect the Trello account from Integrations.")
 	}
 	return s, nil
 }

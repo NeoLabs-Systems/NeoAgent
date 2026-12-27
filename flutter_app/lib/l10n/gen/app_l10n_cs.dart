@@ -2241,10 +2241,6 @@ class AppL10nCs extends AppL10n {
   String get connectAccount => 'Připojit účet';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Propojte účty aplikací jednotlivě, aby umělá inteligence mohla používat správný účet pro každou oficiální integraci.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Připojte $arg1';
   }
@@ -3261,10 +3257,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get everythingIsAvailableFromTheDesktop => 'Vše je dostupné z plochy.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Vše, co může agent použít: oficiální integrace, servery MCP a dovednosti.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5402,13 +5394,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get off => 'Vypnuto';
-
-  @override
-  String get officialIntegration => 'Oficiální integrace';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Oficiální integrace nevrátila adresu URL připojení.';
 
   @override
   String get on => 'Zapnuto';
@@ -9072,10 +9057,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Vypsal kořen pracovního prostoru';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Zatím nejsou k dispozici žádné oficiální integrace.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14852,4 +14833,67 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Použít tento počítač';
+
+  @override
+  String get catalogCategoryCustom => 'Vlastní';
+
+  @override
+  String get customIntegration => 'Vlastní integrace';
+
+  @override
+  String get customIntegrationUpload => 'Nahrát integraci';
+
+  @override
+  String get customIntegrationUpdate => 'Nahrát novou verzi';
+
+  @override
+  String get customIntegrationStarter => 'Stáhnout příklad';
+
+  @override
+  String get customIntegrationChoose => 'Vybrat zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Propojte aplikaci nebo API, které NeoAgent ještě nezná. Zip popisuje, jak se přihlásit, co může agent vyžádat a co mohou úkoly sledovat. Nemůže spouštět žádný kód.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Vaše přihlašovací údaje a vše, co agent odesílá, jde pouze na tyto adresy. Instalujte integrace jen od lidí, kterým důvěřujete.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Tato verze kontaktuje nové adresy nebo vyžaduje další přihlašovací údaje. Připojené účty se musí přihlásit znovu.';
+
+  @override
+  String get customIntegrationTriggers => 'Spouštěče úkolů';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Uloženo šifrovaně. Váš agent je nikdy neuvidí.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Tato integrace nevyžaduje přihlašovací údaje.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Odebrat $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Její účty se odpojí u všech vašich agentů a úkoly, které ji používají, přestanou fungovat.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Zatím nejsou k dispozici žádné integrace.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integrace nevrátila adresu URL připojení.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip obsahuje tajné údaje: $names. Ukládají se šifrovaně a už se nikdy nezobrazí.';
+  }
 }

@@ -39,6 +39,7 @@ Connect accounts under **Tools › Integrations**; each agent keeps its own conn
 | Personal WhatsApp | Your own chats: history, profile, sending | Scan a QR code |
 | Bitwarden | [Credential broker](security-boundaries.md); no tools of its own | Email, then master password once (never stored) |
 
+- **Anything else.** Describe an API in a small zip and upload it as a [custom integration](custom-integrations.md).
 - **Several accounts.** Most providers accept many accounts per agent. Home Assistant, World News, Trello and Bitwarden take one.
 - **Approval.** Integration tools fall under **External & MCP Tools**, which asks first by default. [Reading a connected account](security-boundaries.md) does not ask unless you choose **Ask me** yourself.
 
@@ -56,7 +57,7 @@ Connect accounts under **Tools › Integrations**; each agent keeps its own conn
 
 - **One app per account.** It is shared by all your agents; the client secret is stored encrypted and never shown again.
 - **Or skip it.** For mail, calendar and contacts, [Email & Calendar](#email-and-calendar) and the [phone app](#phone-calendar-and-contacts) need no developer console; the Google and Microsoft dialogs offer them.
-- **Global app.** When an admin sets a global app under **Admin › Integrations**, every account uses it and per-user setup is hidden. See [Configuration](configuration.md#official-integrations).
+- **Global app.** When an admin sets a global app under **Admin › Integrations**, every account uses it and per-user setup is hidden. See [Configuration](configuration.md#integrations).
 
 ### Email & Calendar {#email-and-calendar}
 

@@ -2236,10 +2236,6 @@ class AppL10nMt extends AppL10n {
   String get connectAccount => 'Qabbad il-Kont';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Qabbad il-kontijiet tal-app individwalment sabiex l-AI tkun tista\' tuża l-kont it-tajjeb għal kull integrazzjoni uffiċjali.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Qabbad $arg1';
   }
@@ -3269,10 +3265,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Kollox huwa disponibbli mid-desktop.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Dak kollu li l-aġent jista \'juża: integrazzjonijiet uffiċjali, servers MCP, u ħiliet.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5418,13 +5410,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get off => 'Mitfi';
-
-  @override
-  String get officialIntegration => 'Integrazzjoni uffiċjali';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'L-integrazzjoni uffiċjali ma rritornatx URL tal-konnessjoni.';
 
   @override
   String get on => 'Mixgħul';
@@ -9086,10 +9071,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Elenkat l-għerq tal-ispazju tax-xogħol';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'L-ebda integrazzjoni uffiċjali għadha disponibbli.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14907,4 +14888,67 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Uża dan il-kompjuter';
+
+  @override
+  String get catalogCategoryCustom => 'Tiegħek';
+
+  @override
+  String get customIntegration => 'Integrazzjoni tiegħek';
+
+  @override
+  String get customIntegrationUpload => 'Tella’ integrazzjoni';
+
+  @override
+  String get customIntegrationUpdate => 'Tella’ verżjoni ġdida';
+
+  @override
+  String get customIntegrationStarter => 'Niżżel eżempju';
+
+  @override
+  String get customIntegrationChoose => 'Agħżel zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Qabbad app jew API li NeoAgent għadu ma jafx. Iz-zip jiddeskrivi kif tidħol, x’jista’ jitlob l-aġent tiegħek u x’jistgħu josservaw il-kompiti tiegħek. Ma jistax iħaddem kodiċi.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Id-dettalji tad-dħul tiegħek u dak kollu li jibgħat l-aġent tiegħek imorru biss f’dawn l-indirizzi. Installa integrazzjonijiet biss minn nies li tafda.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Din il-verżjoni tikkuntattja indirizzi ġodda jew teħtieġ aktar dettalji tad-dħul. Il-kontijiet konnessi jridu jerġgħu jidħlu.';
+
+  @override
+  String get customIntegrationTriggers => 'Attivaturi tal-kompiti';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Maħżuna kriptati. L-aġent tiegħek qatt ma jarahom.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Din l-integrazzjoni ma teħtieġx dettalji tad-dħul.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Tneħħi $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Il-kontijiet tagħha jiġu skonnettjati għall-aġenti kollha tiegħek, u l-kompiti li jużawha jieqfu jaħdmu.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'L-ebda integrazzjoni għadha disponibbli.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'L-integrazzjoni ma rritornatx URL tal-konnessjoni.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Iz-zip fih sigrieti: $names. Jinħażnu kriptati u ma jerġgħux jintwerew.';
+  }
 }

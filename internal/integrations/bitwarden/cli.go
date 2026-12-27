@@ -470,7 +470,7 @@ func (c *CLI) requireSession(userID int64, agentID string) (string, error) {
 	defer c.mu.Unlock()
 	s := c.sessionLocked(userID, agentID)
 	if s == nil || s.key == "" {
-		return "", coded("BITWARDEN_LOCKED", "Bitwarden is locked. Unlock it in Official Integrations.")
+		return "", coded("BITWARDEN_LOCKED", "Bitwarden is locked. Unlock it in Integrations.")
 	}
 	s.lastUsed = c.now()
 	return s.key, nil

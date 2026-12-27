@@ -47,7 +47,7 @@ Exposing the server: see [Reach it from other devices](getting-started.md#networ
 | --- | --- | --- |
 | `SESSION_SECRET` | generated on first start | Signs sessions; fallback key for both encryption keys below |
 | `NEOAGENT_DATA_ENCRYPTION_KEY` | `SESSION_SECRET` | Encrypts local secrets at rest |
-| `NEOAGENT_ENCRYPTION_KEY` | `SESSION_SECRET` | Encrypts official integration tokens |
+| `NEOAGENT_ENCRYPTION_KEY` | `SESSION_SECRET` | Encrypts integration tokens |
 | `NEOAGENT_VM_GUEST_TOKEN` | generated on first start | Authenticates the server to each cloud computer |
 
 :::danger Keep secrets stable
@@ -117,11 +117,12 @@ Exposing the server: see [Reach it from other devices](getting-started.md#networ
 - **In the app.** Admins set the live voice defaults under **Admin › Integrations › Live voice**.
 - **Per account.** Each account can pick its own live voice provider, model and voice under **Settings › Voice**.
 
-## 🔌 Official integrations {#official-integrations}
+## 🔌 Integrations {#integrations}
 
 - **Per user by default.** Each user registers their own OAuth app in the app; no server setup is needed.
 - **Optional global app.** `<PREFIX>_OAUTH_CLIENT_ID` and `<PREFIX>_OAUTH_CLIENT_SECRET` (prefixes `GOOGLE`, `MICROSOFT`, `GITHUB`, `NOTION`, `SLACK`, `FIGMA`, `SPOTIFY`), or `TRELLO_API_KEY`, apply one app to every account, so users only connect their accounts. Set them under **Admin › Integrations**.
 - **OpenRouter account sign-in.** The same category has an enable switch backed by `NEOAGENT_OPENROUTER_SIGN_IN_ENABLED` (default `true`). Disabling it blocks registration, login, and account linking immediately; existing sessions and model keys keep working.
+- **Custom integrations.** People may upload [integrations of their own](custom-integrations.md). The switch in the same category is saved as `NEOAGENT_CUSTOM_INTEGRATIONS_ENABLED` (default `true`); turning it off stops installed ones at once and keeps their data.
 - **No server setup.** Home Assistant and Nextcloud are connected per account in the app.
 - **Messaging channels.** Configured per agent under **Settings › Messaging**, not here.
 

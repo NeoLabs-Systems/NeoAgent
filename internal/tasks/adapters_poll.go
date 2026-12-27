@@ -1515,6 +1515,8 @@ var triggerAdapters = []*Adapter{
 	&homeAssistantAdapter, &spotifyAdapter, &neorecallMemoryAdapter, &neorecallSummaryAdapter, &neorecallConversationAdapter,
 	// World
 	&weatherAdapter, &worldNewsAdapter, &webWatchAdapter,
+	// Integrations people added themselves
+	&customIntegrationAdapter,
 	// Devices and tasks
 	&androidNotificationAdapter, &geofenceAdapter, &healthMetricAdapter, &phoneAlarmAdapter, &wearableAdapter, &taskRunFinishedAdapter,
 }

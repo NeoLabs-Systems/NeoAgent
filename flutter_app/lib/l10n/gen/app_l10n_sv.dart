@@ -2236,10 +2236,6 @@ class AppL10nSv extends AppL10n {
   String get connectAccount => 'Anslut konto';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Anslut appkonton individuellt så att AI kan använda rätt konto för varje officiell integration.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Anslut $arg1';
   }
@@ -3262,10 +3258,6 @@ class AppL10nSv extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Allt är tillgängligt från skrivbordet.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Allt som agenten kan använda: officiella integrationer, MCP-servrar och färdigheter.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5397,13 +5389,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get off => 'Av';
-
-  @override
-  String get officialIntegration => 'Officiell integration';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Officiell integration returnerade ingen anslutnings-URL.';
 
   @override
   String get on => 'På';
@@ -9065,10 +9050,6 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Listade arbetsytans rot';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Inga officiella integrationer är tillgängliga ännu.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14836,4 +14817,67 @@ class AppL10nSv extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Använd den här datorn';
+
+  @override
+  String get catalogCategoryCustom => 'Egna';
+
+  @override
+  String get customIntegration => 'Egen integration';
+
+  @override
+  String get customIntegrationUpload => 'Ladda upp integration';
+
+  @override
+  String get customIntegrationUpdate => 'Ladda upp ny version';
+
+  @override
+  String get customIntegrationStarter => 'Ladda ner exempel';
+
+  @override
+  String get customIntegrationChoose => 'Välj zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Anslut en app eller ett API som NeoAgent inte känner till än. Zip-filen beskriver hur man loggar in, vad din agent kan hämta och vad dina uppgifter kan bevaka. Den kan inte köra någon kod.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Dina inloggningsuppgifter och allt din agent skickar går bara till dessa adresser. Installera bara integrationer från personer du litar på.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Den här versionen kontaktar nya adresser eller behöver fler inloggningsuppgifter. Anslutna konton måste logga in igen.';
+
+  @override
+  String get customIntegrationTriggers => 'Uppgiftsutlösare';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Lagras krypterat. Din agent ser dem aldrig.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Den här integrationen behöver inga inloggningsuppgifter.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Ta bort $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Dess konton kopplas från för alla dina agenter, och uppgifter som använder den slutar fungera.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Inga integrationer är tillgängliga ännu.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integrationen returnerade ingen anslutnings-URL.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip-filen innehåller hemligheter: $names. De lagras krypterat och visas aldrig igen.';
+  }
 }

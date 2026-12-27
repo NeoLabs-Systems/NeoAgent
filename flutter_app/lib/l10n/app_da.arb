@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Tilslut en\nmeddelelsesplatform.",
   "connectAPublicHttpsHomeAssistant": "Forbind et offentligt HTTPS Home Assistant-endepunkt med et Long-Lived Access Token. Lokale, loopback- og private netværksadresser blokeres af serveren.",
   "connectAccount": "Tilslut konto",
-  "connectAppAccountsIndividuallySoThe": "Forbind appkonti individuelt, så AI kan bruge den rigtige konto til hver officiel integration.",
   "connectArg1": "Tilslut {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Alt andet er slået fra.",
   "everythingIsAvailableFromTheDesktop": "Alt er tilgængeligt fra skrivebordet.",
-  "everythingTheAgentCanUseOfficial": "Alt, hvad agenten kan bruge: officielle integrationer, MCP-servere og færdigheder.",
   "everythingYouTurnedOffForArg1": "Alt, hvad du har slået fra for {arg1}, kommer tilbage ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "sin egen. Den vises aldrig igen efter lagring.",
   "off": "Fra",
-  "officialIntegration": "Officiel integration",
-  "officialIntegrationDidNotReturnA": "Officiel integration returnerede ikke en forbindelses-URL.",
   "on": "Til",
   "onASignedInAndroidDevice": "Åbn Indstillinger › Log ind og sikkerhed på en telefon, der er logget ind, tryk på Scan login QR, og godkend login.",
   "onByDefaultForNewGroups": "Til som standard for nye grupper",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Vis arbejde som opsummeringer",
   "tokensUsedByTheLatestRun": "Tokens brugt af den seneste kørsel",
   "listedTheWorkspaceRoot": "Opført arbejdsområdets rod",
-  "noOfficialIntegrationsAreAvailableYet": "Ingen officielle integrationer er tilgængelige endnu.",
   "addAnMcpServerOrInstallA": "Tilføj en MCP-server eller installer en færdighed for at komme i gang.",
   "setUp": "Indstil",
   "leaveBlankToKeepTheStoredValue": "Lad stå tomt for at beholde den gemte værdi",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Hold tilgængelig i baggrunden",
   "devicesUseThisComputerTitle": "Lad din agent bruge denne computer",
   "devicesUseThisComputerDetail": "NeoAgent kører på denne computer, så din agent kan arbejde i dine egne apps og filer i stedet for på en cloudcomputer – kun med den adgang, du tillader.",
-  "devicesUseThisComputer": "Brug denne computer"
+  "devicesUseThisComputer": "Brug denne computer",
+  "catalogCategoryCustom": "Egne",
+  "customIntegration": "Egen integration",
+  "customIntegrationUpload": "Upload integration",
+  "customIntegrationUpdate": "Upload ny version",
+  "customIntegrationStarter": "Hent eksempel",
+  "customIntegrationChoose": "Vælg zip",
+  "customIntegrationIntro": "Forbind en app eller API, som NeoAgent ikke kender endnu. Zip-filen beskriver, hvordan man logger ind, hvad din agent kan hente, og hvad dine opgaver kan holde øje med. Den kan ikke køre kode.",
+  "customIntegrationTrust": "Dine loginoplysninger og alt, hvad din agent sender, går kun til disse adresser. Installer kun integrationer fra folk, du stoler på.",
+  "customIntegrationReconnect": "Denne version kontakter nye adresser eller kræver flere loginoplysninger. Forbundne konti skal logge ind igen.",
+  "customIntegrationTriggers": "Opgaveudløsere",
+  "customIntegrationEncrypted": "Gemmes krypteret. Din agent ser dem aldrig.",
+  "customIntegrationNoFields": "Denne integration kræver ingen loginoplysninger.",
+  "customIntegrationRemoveTitle": "Fjern {name}?",
+  "customIntegrationRemoveBody": "Dens konti afbrydes for alle dine agenter, og opgaver, der bruger den, holder op med at virke.",
+  "noIntegrationsAreAvailableYet": "Ingen integrationer er tilgængelige endnu.",
+  "integrationDidNotReturnA": "Integrationen returnerede ikke en forbindelses-URL.",
+  "customIntegrationSecrets": "Zip-filen indeholder hemmeligheder: {names}. De gemmes krypteret og vises aldrig igen."
 }

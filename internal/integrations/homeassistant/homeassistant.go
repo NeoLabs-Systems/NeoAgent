@@ -90,7 +90,7 @@ func (p *provider) env(scope integrations.Scope) integrations.Env {
 		missing = append(missing, "token")
 	}
 	env := integrations.Env{Configured: len(missing) == 0, Missing: missing, SetupMode: "user",
-		Summary: "Add your Home Assistant HTTPS URL and a Long-Lived Access Token in Official Integrations."}
+		Summary: "Add your Home Assistant HTTPS URL and a Long-Lived Access Token in Integrations."}
 	if env.Configured {
 		env.Summary = "Home Assistant is ready for account connections."
 	}
@@ -100,9 +100,9 @@ func (p *provider) env(scope integrations.Scope) integrations.Env {
 func summarize(s integrations.Snapshot) string {
 	switch {
 	case !s.Env.Configured:
-		return "Home Assistant: setup is not complete for this user yet. Tell them to finish Home Assistant setup in Official Integrations first."
+		return "Home Assistant: setup is not complete for this user yet. Tell them to finish Home Assistant setup in Integrations first."
 	case !s.Connection.Connected:
-		return "Home Assistant: setup is ready, but no Home Assistant instance is connected yet. Tell the user to open Official Integrations and connect it."
+		return "Home Assistant: setup is ready, but no Home Assistant instance is connected yet. Tell the user to open Integrations and connect it."
 	}
 	return "Home Assistant: native Home Assistant access is connected in this run with tools for config, states, entity state, control by device name, service calls, and /api requests."
 }

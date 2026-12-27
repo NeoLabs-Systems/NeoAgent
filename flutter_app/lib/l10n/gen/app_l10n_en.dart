@@ -2233,10 +2233,6 @@ class AppL10nEn extends AppL10n {
   String get connectAccount => 'Connect Account';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Connect app accounts individually so the AI can use the right account for each official integration.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Connect $arg1';
   }
@@ -3245,10 +3241,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Everything is available from the desktop.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Everything the agent can use: official integrations, MCP servers, and skills.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5371,13 +5363,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get off => 'Off';
-
-  @override
-  String get officialIntegration => 'Official integration';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Official integration did not return a connection URL.';
 
   @override
   String get on => 'On';
@@ -9020,10 +9005,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Listed the workspace root';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'No official integrations are available yet.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14779,4 +14760,67 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Use this computer';
+
+  @override
+  String get catalogCategoryCustom => 'Custom';
+
+  @override
+  String get customIntegration => 'Custom integration';
+
+  @override
+  String get customIntegrationUpload => 'Upload integration';
+
+  @override
+  String get customIntegrationUpdate => 'Upload new version';
+
+  @override
+  String get customIntegrationStarter => 'Download example';
+
+  @override
+  String get customIntegrationChoose => 'Choose zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Connect an app or API that NeoAgent does not know yet. The zip describes how to sign in, what your agent can request and what your tasks can watch. It cannot run any code.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Your sign-in details and everything your agent sends go only to these addresses. Install integrations only from people you trust.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'This version contacts new addresses or needs more sign-in details. Connected accounts have to sign in again.';
+
+  @override
+  String get customIntegrationTriggers => 'Task triggers';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Stored encrypted. Your agent never sees them.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'This integration needs no sign-in details.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Remove $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Its accounts are disconnected for all your agents, and tasks that use it stop working.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'No integrations are available yet.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'The integration did not return a connection URL.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'The zip brings secrets: $names. They are stored encrypted and never shown again.';
+  }
 }

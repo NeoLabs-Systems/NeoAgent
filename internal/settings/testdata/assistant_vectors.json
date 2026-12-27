@@ -296,7 +296,7 @@
     "places": {
      "sections": {
       "integrations": {
-       "summary": "Official integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
+       "summary": "Integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
        "link": "https://agent.example/app/open/integrations"
       },
       "skills": {
@@ -505,7 +505,7 @@
     "places": {
      "sections": {
       "integrations": {
-       "summary": "Official integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
+       "summary": "Integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
        "link": "https://agent.example/app/open/integrations"
       },
       "skills": {
@@ -955,7 +955,7 @@
     "places": {
      "sections": {
       "integrations": {
-       "summary": "Official integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
+       "summary": "Integrations (Google, Microsoft, GitHub, Notion, Slack, ...): connect and manage accounts.",
        "link": "https://agent.example/app/open/integrations"
       },
       "skills": {

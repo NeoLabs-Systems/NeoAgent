@@ -332,7 +332,7 @@ func FormatAccountSummary(app AppSnapshot) string {
 // integration that is not set up.
 func DescribeIncompleteSetup(label string, env Env) string {
 	if env.SetupMode == "user" {
-		return label + ": setup is user-managed and is not complete yet. If the user wants to use it, tell them to open Official Integrations and finish setup in their account first."
+		return label + ": setup is user-managed and is not complete yet. If the user wants to use it, tell them to open Integrations and finish setup in their account first."
 	}
-	return label + ": workspace setup is not complete yet. If the user wants to use it, tell them to open Official Integrations and ask an administrator to finish setup first."
+	return label + ": workspace setup is not complete yet. If the user wants to use it, tell them to open Integrations and ask an administrator to finish setup first."
 }

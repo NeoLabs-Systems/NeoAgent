@@ -1,7 +1,7 @@
 {
   "key": "trello",
   "label": "Trello",
-  "description": "Official Trello integration for user-managed API key setup with per-account tokens for board, list, card, and comment tools.",
+  "description": "Trello integration for user-managed API key setup with per-account tokens for board, list, card, and comment tools.",
   "icon": "trello",
   "requiresRefreshToken": false,
   "apps": [

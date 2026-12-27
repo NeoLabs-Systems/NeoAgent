@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Yhdistä\nviestintäalusta.",
   "connectAPublicHttpsHomeAssistant": "Yhdistä julkinen HTTPS Home Assistant -päätepiste Long-Lived Access Tokenilla. Palvelin estää paikallis-, takaisinkytkentä- ja yksityisverkko-osoitteet.",
   "connectAccount": "Yhdistä tili",
-  "connectAppAccountsIndividuallySoThe": "Yhdistä sovellustilit yksitellen, jotta tekoäly voi käyttää oikeaa tiliä jokaisessa virallisessa integraatiossa.",
   "connectArg1": "Yhdistä {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Kaikki muu on kytketty pois päältä.",
   "everythingIsAvailableFromTheDesktop": "Kaikki on saatavilla työpöydältä.",
-  "everythingTheAgentCanUseOfficial": "Kaikki mitä agentti voi käyttää: viralliset integraatiot, MCP-palvelimet ja taidot.",
   "everythingYouTurnedOffForArg1": "Kaikki, mitä poistit käytöstä {arg1}:lle, tulee takaisin ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "omasta. Sitä ei näytetä enää koskaan tallennuksen jälkeen.",
   "off": "Pois päältä",
-  "officialIntegration": "Virallinen integraatio",
-  "officialIntegrationDidNotReturnA": "Virallinen integraatio ei palauttanut yhteyden URL-osoitetta.",
   "on": "Päällä",
   "onASignedInAndroidDevice": "Avaa sisäänkirjautuneella puhelimella Asetukset › Sisäänkirjautuminen ja suojaus, napauta Skannaa sisäänkirjautumis QR ja hyväksy kirjautuminen.",
   "onByDefaultForNewGroups": "Oletusarvoisesti käytössä uusille ryhmille",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Näytä työt yhteenvetoina",
   "tokensUsedByTheLatestRun": "Viimeisimmän ajon käyttämät tunnukset",
   "listedTheWorkspaceRoot": "Luetteloi työtilan juuren",
-  "noOfficialIntegrationsAreAvailableYet": "Virallisia integraatioita ei ole vielä saatavilla.",
   "addAnMcpServerOrInstallA": "Aloita lisäämällä MCP-palvelin tai asentamalla taito.",
   "setUp": "Määritä",
   "leaveBlankToKeepTheStoredValue": "Jätä tyhjäksi tallennetun arvon säilyttämiseksi",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Pidä käytettävissä taustalla",
   "devicesUseThisComputerTitle": "Anna agentin käyttää tätä tietokonetta",
   "devicesUseThisComputerDetail": "NeoAgent toimii tällä tietokoneella, joten agenttisi voi työskennellä omissa sovelluksissasi ja tiedostoissasi pilvitietokoneen sijaan – vain sallimillasi oikeuksilla.",
-  "devicesUseThisComputer": "Käytä tätä tietokonetta"
+  "devicesUseThisComputer": "Käytä tätä tietokonetta",
+  "catalogCategoryCustom": "Omat",
+  "customIntegration": "Oma integraatio",
+  "customIntegrationUpload": "Lataa integraatio",
+  "customIntegrationUpdate": "Lataa uusi versio",
+  "customIntegrationStarter": "Lataa esimerkki",
+  "customIntegrationChoose": "Valitse zip",
+  "customIntegrationIntro": "Yhdistä sovellus tai API, jota NeoAgent ei vielä tunne. Zip kuvaa, miten kirjaudutaan, mitä agenttisi voi pyytää ja mitä tehtäväsi voivat seurata. Se ei voi suorittaa koodia.",
+  "customIntegrationTrust": "Kirjautumistietosi ja kaikki agenttisi lähettämä menevät vain näihin osoitteisiin. Asenna integraatioita vain luotettavilta ihmisiltä.",
+  "customIntegrationReconnect": "Tämä versio ottaa yhteyttä uusiin osoitteisiin tai tarvitsee lisää kirjautumistietoja. Yhdistettyjen tilien on kirjauduttava uudelleen.",
+  "customIntegrationTriggers": "Tehtävien käynnistimet",
+  "customIntegrationEncrypted": "Tallennetaan salattuina. Agenttisi ei koskaan näe niitä.",
+  "customIntegrationNoFields": "Tämä integraatio ei tarvitse kirjautumistietoja.",
+  "customIntegrationRemoveTitle": "Poistetaanko {name}?",
+  "customIntegrationRemoveBody": "Sen tilit katkaistaan kaikilta agenteiltasi, ja sitä käyttävät tehtävät lakkaavat toimimasta.",
+  "noIntegrationsAreAvailableYet": "Integraatioita ei ole vielä saatavilla.",
+  "integrationDidNotReturnA": "Integraatio ei palauttanut yhteyden URL-osoitetta.",
+  "customIntegrationSecrets": "Zip sisältää salaisuuksia: {names}. Ne tallennetaan salattuina eikä niitä näytetä enää."
 }

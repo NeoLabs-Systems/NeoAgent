@@ -171,7 +171,7 @@ func (p *provider) SummarizeForModel(s integrations.Snapshot) string {
 	}
 	var head []string
 	if !s.Connection.Connected {
-		head = []string{label + ": workspace setup is ready, but no app accounts are connected yet. If the user wants to use it, tell them to connect an account in Official Integrations first."}
+		head = []string{label + ": workspace setup is ready, but no app accounts are connected yet. If the user wants to use it, tell them to connect an account in Integrations first."}
 	} else {
 		head = []string{
 			label + ": some app-specific native access is connected on this server in this run. Only the listed connected apps are available through built-in tools.",

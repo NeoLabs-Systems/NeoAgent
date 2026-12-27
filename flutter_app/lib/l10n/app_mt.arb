@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Qabbad pjattaforma\ntal-messaġġi.",
   "connectAPublicHttpsHomeAssistant": "Qabbad endpoint pubbliku ta' HTTPS Home Assistant b'Token ta' Aċċess ta' Ħajja twila. L-indirizzi tan-netwerk lokali, loopback u privati ​​huma mblukkati mis-server.",
   "connectAccount": "Qabbad il-Kont",
-  "connectAppAccountsIndividuallySoThe": "Qabbad il-kontijiet tal-app individwalment sabiex l-AI tkun tista' tuża l-kont it-tajjeb għal kull integrazzjoni uffiċjali.",
   "connectArg1": "Qabbad {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Kollox ieħor huwa mitfi.",
   "everythingIsAvailableFromTheDesktop": "Kollox huwa disponibbli mid-desktop.",
-  "everythingTheAgentCanUseOfficial": "Dak kollu li l-aġent jista 'juża: integrazzjonijiet uffiċjali, servers MCP, u ħiliet.",
   "everythingYouTurnedOffForArg1": "Dak kollu li tfiet għal {arg1} jiġi lura ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "tagħha stess. Qatt ma jerġa' jintwera wara li jiġi salvat.",
   "off": "Mitfi",
-  "officialIntegration": "Integrazzjoni uffiċjali",
-  "officialIntegrationDidNotReturnA": "L-integrazzjoni uffiċjali ma rritornatx URL tal-konnessjoni.",
   "on": "Mixgħul",
   "onASignedInAndroidDevice": "Fuq telefon fejn dħalt, iftaħ Settings › Id-dħul u s-sigurtà, agħfas Skennja login QR u approva d-dħul.",
   "onByDefaultForNewGroups": "Ixgħel awtomatikament għal gruppi ġodda",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Uri x-xogħol bħala sommarji",
   "tokensUsedByTheLatestRun": "Tokens użati mill-aħħar run",
   "listedTheWorkspaceRoot": "Elenkat l-għerq tal-ispazju tax-xogħol",
-  "noOfficialIntegrationsAreAvailableYet": "L-ebda integrazzjoni uffiċjali għadha disponibbli.",
   "addAnMcpServerOrInstallA": "Żid server MCP jew installa ħila biex tibda.",
   "setUp": "Imwaqqaf",
   "leaveBlankToKeepTheStoredValue": "Ħalli vojt biex iżżomm il-valur maħżun",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Żomm disponibbli fl-isfond",
   "devicesUseThisComputerTitle": "Ħalli lill-aġent tiegħek juża dan il-kompjuter",
   "devicesUseThisComputerDetail": "NeoAgent jaħdem fuq dan il-kompjuter, allura l-aġent tiegħek jista' jaħdem fl-apps u l-fajls tiegħek minflok fuq kompjuter fil-cloud – bl-aċċess li tippermetti biss.",
-  "devicesUseThisComputer": "Uża dan il-kompjuter"
+  "devicesUseThisComputer": "Uża dan il-kompjuter",
+  "catalogCategoryCustom": "Tiegħek",
+  "customIntegration": "Integrazzjoni tiegħek",
+  "customIntegrationUpload": "Tella’ integrazzjoni",
+  "customIntegrationUpdate": "Tella’ verżjoni ġdida",
+  "customIntegrationStarter": "Niżżel eżempju",
+  "customIntegrationChoose": "Agħżel zip",
+  "customIntegrationIntro": "Qabbad app jew API li NeoAgent għadu ma jafx. Iz-zip jiddeskrivi kif tidħol, x’jista’ jitlob l-aġent tiegħek u x’jistgħu josservaw il-kompiti tiegħek. Ma jistax iħaddem kodiċi.",
+  "customIntegrationTrust": "Id-dettalji tad-dħul tiegħek u dak kollu li jibgħat l-aġent tiegħek imorru biss f’dawn l-indirizzi. Installa integrazzjonijiet biss minn nies li tafda.",
+  "customIntegrationReconnect": "Din il-verżjoni tikkuntattja indirizzi ġodda jew teħtieġ aktar dettalji tad-dħul. Il-kontijiet konnessi jridu jerġgħu jidħlu.",
+  "customIntegrationTriggers": "Attivaturi tal-kompiti",
+  "customIntegrationEncrypted": "Maħżuna kriptati. L-aġent tiegħek qatt ma jarahom.",
+  "customIntegrationNoFields": "Din l-integrazzjoni ma teħtieġx dettalji tad-dħul.",
+  "customIntegrationRemoveTitle": "Tneħħi {name}?",
+  "customIntegrationRemoveBody": "Il-kontijiet tagħha jiġu skonnettjati għall-aġenti kollha tiegħek, u l-kompiti li jużawha jieqfu jaħdmu.",
+  "noIntegrationsAreAvailableYet": "L-ebda integrazzjoni għadha disponibbli.",
+  "integrationDidNotReturnA": "L-integrazzjoni ma rritornatx URL tal-konnessjoni.",
+  "customIntegrationSecrets": "Iz-zip fih sigrieti: {names}. Jinħażnu kriptati u ma jerġgħux jintwerew."
 }

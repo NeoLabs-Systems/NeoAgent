@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Ceangail ardán\nteachtaireachtaí.",
   "connectAPublicHttpsHomeAssistant": "Ceangail críochphointe poiblí Cúntóir Baile HTTPS le Comhartha Rochtana Fadsaoil. Cuireann an freastalaí bac ar sheoltaí líonra áitiúla, loopback agus príobháideacha.",
   "connectAccount": "Ceangail Cuntas",
-  "connectAppAccountsIndividuallySoThe": "Ceangail cuntais app ina n-aonar ionas gur féidir leis an AI an cuntas ceart a úsáid le haghaidh gach comhtháthú oifigiúil.",
   "connectArg1": "Ceangail {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Tá gach rud eile múchta.",
   "everythingIsAvailableFromTheDesktop": "Tá gach rud ar fáil ón deasc.",
-  "everythingTheAgentCanUseOfficial": "Gach rud is féidir leis an ngníomhaire a úsáid: comhtháthú oifigiúil, freastalaithe MCP, agus scileanna.",
   "everythingYouTurnedOffForArg1": "Tagann gach rud a chas tú as le haghaidh {arg1} ar ais ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "dá chuid féin. Ní thaispeántar arís é tar éis coigilt.",
   "off": "Múchta",
-  "officialIntegration": "Comhtháthú oifigiúil",
-  "officialIntegrationDidNotReturnA": "Níor chuir comhtháthú oifigiúil URL ceangail ar ais.",
   "on": "Ar siúl",
   "onASignedInAndroidDevice": "Ar fhón atá sínithe isteach, oscail Socruithe › Síniú isteach & slándáil, tapáil Scan logáil isteach QR agus ceadaigh an logáil isteach.",
   "onByDefaultForNewGroups": "Ar siúl de réir réamhshocraithe do ghrúpaí nua",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Taispeáin an obair mar achoimrí",
   "tokensUsedByTheLatestRun": "Comharthaí a úsáideann an rith is déanaí",
   "listedTheWorkspaceRoot": "Liostaítear an fhréamh spás oibre",
-  "noOfficialIntegrationsAreAvailableYet": "Níl aon chomhtháthú oifigiúil ar fáil go fóill.",
   "addAnMcpServerOrInstallA": "Cuir freastalaí MCP leis nó suiteáil scil le tosú.",
   "setUp": "Socraigh suas",
   "leaveBlankToKeepTheStoredValue": "Fág bán chun an luach stóráilte a choinneáil",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Coinnigh ar fáil sa chúlra",
   "devicesUseThisComputerTitle": "Lig do do ghníomhaire an ríomhaire seo a úsáid",
   "devicesUseThisComputerDetail": "Ritheann NeoAgent ar an ríomhaire seo, mar sin is féidir le do ghníomhaire oibriú i d'aipeanna agus i do chomhaid féin in ionad ríomhaire néil – gan ach an rochtain a cheadaíonn tú.",
-  "devicesUseThisComputer": "Úsáid an ríomhaire seo"
+  "devicesUseThisComputer": "Úsáid an ríomhaire seo",
+  "catalogCategoryCustom": "Saincheaptha",
+  "customIntegration": "Comhtháthú saincheaptha",
+  "customIntegrationUpload": "Uaslódáil comhtháthú",
+  "customIntegrationUpdate": "Uaslódáil leagan nua",
+  "customIntegrationStarter": "Íoslódáil sampla",
+  "customIntegrationChoose": "Roghnaigh zip",
+  "customIntegrationIntro": "Ceangail aip nó API nach bhfuil aithne ag NeoAgent air fós. Déanann an zip cur síos ar conas síniú isteach, cad is féidir le do ghníomhaire a iarraidh agus cad is féidir le do thascanna faire air. Ní féidir leis cód a rith.",
+  "customIntegrationTrust": "Ní théann do shonraí sínithe isteach ná aon rud a sheolann do ghníomhaire ach chuig na seoltaí seo. Ná suiteáil ach comhtháthuithe ó dhaoine a bhfuil muinín agat astu.",
+  "customIntegrationReconnect": "Déanann an leagan seo teagmháil le seoltaí nua nó teastaíonn tuilleadh sonraí sínithe isteach uaidh. Caithfidh cuntais cheangailte síniú isteach arís.",
+  "customIntegrationTriggers": "Truicir tascanna",
+  "customIntegrationEncrypted": "Stóráilte criptithe. Ní fheiceann do ghníomhaire iad riamh.",
+  "customIntegrationNoFields": "Ní theastaíonn sonraí sínithe isteach ón gcomhtháthú seo.",
+  "customIntegrationRemoveTitle": "Bain {name}?",
+  "customIntegrationRemoveBody": "Dícheanglaítear a chuntais do do ghníomhairí uile, agus stopann tascanna a úsáideann é ag obair.",
+  "noIntegrationsAreAvailableYet": "Níl aon chomhtháthú ar fáil go fóill.",
+  "integrationDidNotReturnA": "Níor chuir an comhtháthú URL ceangail ar ais.",
+  "customIntegrationSecrets": "Tá rúin sa zip: {names}. Stóráiltear criptithe iad agus ní thaispeántar arís iad."
 }

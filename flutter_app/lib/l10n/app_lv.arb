@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Pievienojiet\nziņojumapmaiņas platformu.",
   "connectAPublicHttpsHomeAssistant": "Pievienojiet publisku HTTPS mājas palīga galapunktu, izmantojot ilgstošas ​​​​piekļuves pilnvaras. Serveris bloķē lokālā, atpakaļcilpas un privātā tīkla adreses.",
   "connectAccount": "Pievienojiet kontu",
-  "connectAppAccountsIndividuallySoThe": "Savienojiet lietotņu kontus atsevišķi, lai AI varētu izmantot pareizo kontu katrai oficiālajai integrācijai.",
   "connectArg1": "Pievienojiet {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Viss pārējais ir izslēgts.",
   "everythingIsAvailableFromTheDesktop": "Viss ir pieejams no darbvirsmas.",
-  "everythingTheAgentCanUseOfficial": "Viss, ko aģents var izmantot: oficiālās integrācijas, MCP serveri un prasmes.",
   "everythingYouTurnedOffForArg1": "Viss, ko izslēdzāt {arg1}, atgriežas ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "savējo. Pēc saglabāšanas tas vairs netiek rādīts.",
   "off": "Izslēgts",
-  "officialIntegration": "Oficiālā integrācija",
-  "officialIntegrationDidNotReturnA": "Oficiālā integrācija neatgrieza savienojuma URL.",
   "on": "Ieslēgts",
   "onASignedInAndroidDevice": "Tālrunī, kurā esat pierakstījies, atveriet Iestatījumi › Pierakstīšanās un drošība, pieskarieties Skenēt pieteikšanās QR un apstipriniet pierakstīšanos.",
   "onByDefaultForNewGroups": "Ieslēgts pēc noklusējuma jaunām grupām",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Rādīt darbu kā kopsavilkumus",
   "tokensUsedByTheLatestRun": "Tokeni, kas izmantoti pēdējā palaišanā",
   "listedTheWorkspaceRoot": "Norādīja darbvietas sakni",
-  "noOfficialIntegrationsAreAvailableYet": "Oficiāla integrācija vēl nav pieejama.",
   "addAnMcpServerOrInstallA": "Lai sāktu, pievienojiet MCP serveri vai instalējiet prasmi.",
   "setUp": "Iestatīt",
   "leaveBlankToKeepTheStoredValue": "Atstājiet tukšu, lai saglabātu saglabāto vērtību",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Paturēt pieejamu fonā",
   "devicesUseThisComputerTitle": "Ļaujiet aģentam izmantot šo datoru",
   "devicesUseThisComputerDetail": "NeoAgent darbojas šajā datorā, tāpēc jūsu aģents var strādāt jūsu lietotnēs un failos mākoņdatora vietā – tikai ar jūsu atļauto piekļuvi.",
-  "devicesUseThisComputer": "Izmantot šo datoru"
+  "devicesUseThisComputer": "Izmantot šo datoru",
+  "catalogCategoryCustom": "Savas",
+  "customIntegration": "Sava integrācija",
+  "customIntegrationUpload": "Augšupielādēt integrāciju",
+  "customIntegrationUpdate": "Augšupielādēt jaunu versiju",
+  "customIntegrationStarter": "Lejupielādēt piemēru",
+  "customIntegrationChoose": "Izvēlēties zip",
+  "customIntegrationIntro": "Savienojiet lietotni vai API, ko NeoAgent vēl nepazīst. Zip apraksta, kā pierakstīties, ko aģents var pieprasīt un ko uzdevumi var uzraudzīt. Tas nevar izpildīt kodu.",
+  "customIntegrationTrust": "Jūsu pierakstīšanās dati un viss, ko sūta aģents, nonāk tikai šajās adresēs. Instalējiet integrācijas tikai no cilvēkiem, kuriem uzticaties.",
+  "customIntegrationReconnect": "Šī versija sazinās ar jaunām adresēm vai pieprasa vairāk pierakstīšanās datu. Savienotajiem kontiem jāpierakstās vēlreiz.",
+  "customIntegrationTriggers": "Uzdevumu trigeri",
+  "customIntegrationEncrypted": "Glabājas šifrēti. Jūsu aģents tos nekad neredz.",
+  "customIntegrationNoFields": "Šai integrācijai nav vajadzīgi pierakstīšanās dati.",
+  "customIntegrationRemoveTitle": "Vai noņemt {name}?",
+  "customIntegrationRemoveBody": "Tās konti tiek atvienoti visiem jūsu aģentiem, un uzdevumi, kas to izmanto, pārstāj darboties.",
+  "noIntegrationsAreAvailableYet": "Neviena integrācija vēl nav pieejama.",
+  "integrationDidNotReturnA": "Integrācija neatgrieza savienojuma URL.",
+  "customIntegrationSecrets": "Zip satur slepenus datus: {names}. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti."
 }

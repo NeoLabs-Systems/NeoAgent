@@ -9,7 +9,7 @@ import (
 // The app-settings tools (integrated_tools/app_settings.js): settings_read,
 // settings_update and settings_link.
 
-// Integration is one official integration as settings_read lists it.
+// Integration is one integration as settings_read lists it.
 type Integration struct {
 	Key, Label           string
 	Connected, Available bool

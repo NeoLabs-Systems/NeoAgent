@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Prisijunkite prie\npranešimų platformos.",
   "connectAPublicHttpsHomeAssistant": "Prijunkite viešąjį HTTPS namų asistento galinį tašką naudodami ilgalaikį prieigos raktą. Serveris blokuoja vietinio, grįžtamojo ryšio ir privataus tinklo adresus.",
   "connectAccount": "Prijunkite paskyrą",
-  "connectAppAccountsIndividuallySoThe": "Prijunkite programų paskyras atskirai, kad AI galėtų naudoti tinkamą paskyrą kiekvienai oficialiai integracijai.",
   "connectArg1": "Prijunkite {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Visa kita išjungta.",
   "everythingIsAvailableFromTheDesktop": "Viskas pasiekiama iš darbalaukio.",
-  "everythingTheAgentCanUseOfficial": "Viskas, ką gali naudoti agentas: oficialios integracijos, MCP serveriai ir įgūdžiai.",
   "everythingYouTurnedOffForArg1": "Viskas, ką išjungėte {arg1}, grįžta ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "savo. Išsaugojus jis daugiau niekada nerodomas.",
   "off": "Išjungta",
-  "officialIntegration": "Oficiali integracija",
-  "officialIntegrationDidNotReturnA": "Oficiali integracija nepateikė ryšio URL.",
   "on": "Įjungta",
   "onASignedInAndroidDevice": "Prisijungusiame telefone atidarykite Nustatymai › Prisijungimas ir sauga, palieskite Nuskaitykite prisijungimo QR kodą ir patvirtinkite prisijungimą.",
   "onByDefaultForNewGroups": "Įjungta pagal numatytuosius nustatymus naujoms grupėms",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Rodyti darbus kaip santraukas",
   "tokensUsedByTheLatestRun": "Paskutiniame paleidime naudojami žetonai",
   "listedTheWorkspaceRoot": "Nurodyta darbo srities šaknis",
-  "noOfficialIntegrationsAreAvailableYet": "Dar nėra oficialių integracijų.",
   "addAnMcpServerOrInstallA": "Norėdami pradėti, pridėkite MCP serverį arba įdiekite įgūdžius.",
   "setUp": "Nustatyti",
   "leaveBlankToKeepTheStoredValue": "Palikite tuščią, kad išsaugotumėte išsaugotą vertę",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Palikti pasiekiamą fone",
   "devicesUseThisComputerTitle": "Leiskite agentui naudoti šį kompiuterį",
   "devicesUseThisComputerDetail": "NeoAgent veikia šiame kompiuteryje, todėl jūsų agentas gali dirbti jūsų programose ir failuose vietoj debesų kompiuterio – tik su jūsų leidžiama prieiga.",
-  "devicesUseThisComputer": "Naudoti šį kompiuterį"
+  "devicesUseThisComputer": "Naudoti šį kompiuterį",
+  "catalogCategoryCustom": "Savos",
+  "customIntegration": "Sava integracija",
+  "customIntegrationUpload": "Įkelti integraciją",
+  "customIntegrationUpdate": "Įkelti naują versiją",
+  "customIntegrationStarter": "Atsisiųsti pavyzdį",
+  "customIntegrationChoose": "Pasirinkti zip",
+  "customIntegrationIntro": "Prijunkite programą ar API, kurios NeoAgent dar nepažįsta. Zip faile aprašoma, kaip prisijungti, ko gali prašyti agentas ir ką gali stebėti užduotys. Jis negali vykdyti kodo.",
+  "customIntegrationTrust": "Jūsų prisijungimo duomenys ir viskas, ką siunčia agentas, keliauja tik šiais adresais. Diekite integracijas tik iš žmonių, kuriais pasitikite.",
+  "customIntegrationReconnect": "Ši versija jungiasi prie naujų adresų arba reikalauja daugiau prisijungimo duomenų. Prijungtos paskyros turi prisijungti iš naujo.",
+  "customIntegrationTriggers": "Užduočių paleidikliai",
+  "customIntegrationEncrypted": "Saugoma užšifruota. Jūsų agentas jų niekada nemato.",
+  "customIntegrationNoFields": "Šiai integracijai nereikia prisijungimo duomenų.",
+  "customIntegrationRemoveTitle": "Pašalinti {name}?",
+  "customIntegrationRemoveBody": "Jos paskyros atjungiamos visiems jūsų agentams, o ją naudojančios užduotys nustoja veikti.",
+  "noIntegrationsAreAvailableYet": "Dar nėra integracijų.",
+  "integrationDidNotReturnA": "Integracija nepateikė ryšio URL.",
+  "customIntegrationSecrets": "Zip faile yra slaptų duomenų: {names}. Jie saugomi užšifruoti ir daugiau niekada nerodomi."
 }

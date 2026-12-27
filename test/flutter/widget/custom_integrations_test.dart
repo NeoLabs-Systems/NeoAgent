@@ -1,0 +1,400 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:neoagent_flutter/main.dart';
+import 'package:neoagent_flutter/src/backend_client.dart';
+import 'package:neoagent_flutter/src/health_bridge.dart';
+
+import '../support/scripted_http_client.dart';
+
+const _triggers = <Map<String, dynamic>>[
+  <String, dynamic>{
+    'id': 'new_order',
+    'label': 'New order',
+    'description': 'Runs when orders appear.',
+    'intervalMinutes': 30,
+    'parameters': <Map<String, dynamic>>[
+      <String, dynamic>{
+        'id': 'status',
+        'label': 'Order status',
+        'type': 'string',
+        'required': false,
+      },
+    ],
+  },
+];
+
+Map<String, dynamic> _shop({required bool connected}) => <String, dynamic>{
+  'id': 'custom_shop',
+  'label': 'Shop',
+  'icon': 'custom',
+  'description': 'Orders of the shop.',
+  'connectionMethod': 'user_config',
+  'custom': true,
+  'triggers': _triggers,
+  'env': <String, dynamic>{'configured': true, 'setupMode': 'user'},
+  'connection': <String, dynamic>{
+    'status': connected ? 'connected' : 'not_connected',
+    'connected': connected,
+    'accountCount': connected ? 1 : 0,
+  },
+  'apps': <Map<String, dynamic>>[
+    <String, dynamic>{
+      'id': 'api',
+      'label': 'Shop',
+      'accounts': <Map<String, dynamic>>[
+        if (connected)
+          <String, dynamic>{
+            'id': 5,
+            'status': 'connected',
+            'connected': true,
+            'accountEmail': 'ann',
+          },
+      ],
+      'connection': <String, dynamic>{'connected': connected},
+    },
+  ],
+};
+
+const _review = <String, dynamic>{
+  'id': 'custom_shop',
+  'name': 'shop',
+  'label': 'Shop',
+  'description': 'Orders of the shop.',
+  'version': '1.0.0',
+  'hosts': <String>['api.shop.example'],
+  'secrets': <String>['client_secret'],
+  'tools': <Map<String, dynamic>>[
+    <String, dynamic>{
+      'name': 'list_orders',
+      'description': 'List orders.',
+      'access': 'read',
+    },
+    <String, dynamic>{
+      'name': 'cancel_order',
+      'description': 'Cancel an order.',
+      'access': 'write',
+    },
+  ],
+  'triggers': _triggers,
+  'reconnect': false,
+};
+
+class _PicksZip extends FilePicker {
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    bool allowCompression = false,
+    int compressionQuality = 0,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+  }) async => FilePickerResult(<PlatformFile>[
+    PlatformFile(name: 'shop.zip', size: 3, bytes: Uint8List(3)),
+  ]);
+}
+
+class _TaskController extends NeoAgentController {
+  _TaskController()
+    : super(backendClient: BackendClient(), healthBridge: HealthBridge());
+
+  String? savedType;
+  Map<String, dynamic>? savedConfig;
+
+  /// Null makes the integration missing, as after it was removed.
+  List<OfficialIntegrationItem> integrations = <OfficialIntegrationItem>[
+    OfficialIntegrationItem.fromJson(_shop(connected: true)),
+  ];
+
+  @override
+  Future<List<OfficialIntegrationItem>> fetchOfficialIntegrationsForAgent(
+    String? agentId,
+  ) async => integrations;
+
+  @override
+  Future<void> saveTask({
+    int? id,
+    required String name,
+    required String triggerType,
+    required Map<String, dynamic> triggerConfig,
+    required String prompt,
+    Map<String, dynamic>? taskConfig,
+    String? model,
+    bool enabled = true,
+    String? agentId,
+  }) async {
+    savedType = triggerType;
+    savedConfig = triggerConfig;
+  }
+}
+
+void _useWindow(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1280, 1800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+    const MethodChannel('com.llfbandit.record/messages'),
+    (call) async => null,
+  );
+}
+
+void main() {
+  late ScriptedHttpClient http;
+  late bool installed;
+  late bool connected;
+
+  Future<void> pumpTools(
+    WidgetTester tester, {
+    bool enabled = true,
+    bool alreadyInstalled = false,
+  }) async {
+    _useWindow(tester);
+    installed = alreadyInstalled;
+    connected = alreadyInstalled;
+    http = ScriptedHttpClient((method, uri, body) {
+      switch ((method, uri.path)) {
+        case ('GET', '/api/custom-integrations'):
+          return jsonResponse(200, <String, dynamic>{'enabled': enabled});
+        case ('POST', '/api/custom-integrations/inspect'):
+          return jsonResponse(200, _review);
+        case ('POST', '/api/custom-integrations'):
+          installed = true;
+          return jsonResponse(200, _review);
+        case ('DELETE', '/api/custom-integrations/shop'):
+          installed = false;
+          return jsonResponse(200, <String, dynamic>{'removed': true});
+        case ('GET', '/api/integrations/custom_shop/config'):
+          return jsonResponse(200, <String, dynamic>{
+            'config': <String, dynamic>{
+              'fields': <Map<String, dynamic>>[
+                <String, dynamic>{'id': 'user', 'label': 'User', 'type': 'text'},
+                <String, dynamic>{
+                  'id': 'password',
+                  'label': 'Password',
+                  'type': 'secret',
+                },
+              ],
+            },
+          });
+        case ('PUT', '/api/integrations/custom_shop/config'):
+          connected = true;
+          return jsonResponse(200, <String, dynamic>{});
+        case ('GET', '/api/skills'):
+          return jsonResponse(200, <Object>[]);
+        case ('GET', '/api/integrations'):
+          return jsonResponse(200, <Object>[
+            if (installed) _shop(connected: connected),
+          ]);
+      }
+      return jsonResponse(200, <String, dynamic>{});
+    });
+    final controller = NeoAgentController(
+      backendClient: BackendClient(httpClient: http),
+      healthBridge: HealthBridge(),
+    );
+    controller.backendUrl = 'http://localhost:3333';
+    if (alreadyInstalled) {
+      controller.officialIntegrations = <OfficialIntegrationItem>[
+        OfficialIntegrationItem.fromJson(_shop(connected: true)),
+      ];
+    }
+    addTearDown(controller.dispose);
+    await tester.pumpWidget(
+      ListenableBuilder(
+        listenable: controller,
+        builder: (context, _) => MaterialApp(
+          home: Scaffold(body: ToolsPanel(controller: controller)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  List<String> sent(String method) => <String>[
+    for (final (m, uri, _) in http.requests)
+      if (m == method) uri.path,
+  ];
+
+  testWidgets('a zip is reviewed, installed and connected', (tester) async {
+    FilePicker.platform = _PicksZip();
+    await pumpTools(tester);
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Upload integration'));
+    await tester.pumpAndSettle();
+    expect(find.text('Download example'), findsOneWidget);
+
+    await tester.tap(find.text('Choose zip'));
+    await tester.pumpAndSettle();
+    for (final text in <String>[
+      'api.shop.example',
+      'list_orders',
+      'cancel_order',
+      'New order',
+    ]) {
+      expect(find.text(text), findsOneWidget);
+    }
+    expect(find.textContaining('client_secret'), findsOneWidget);
+    expect(sent('POST'), <String>['/api/custom-integrations/inspect']);
+
+    await tester.tap(find.text('Install'));
+    await tester.pumpAndSettle();
+    final fields = find.descendant(
+      of: find.byType(Dialog),
+      matching: find.byType(TextField),
+    );
+    expect(tester.widget<TextField>(fields.at(0)).obscureText, isFalse);
+    expect(tester.widget<TextField>(fields.at(1)).obscureText, isTrue);
+
+    // Nothing is sent while something is missing.
+    await tester.enterText(fields.at(0), 'ann');
+    await tester.tap(find.text('Save & Connect'));
+    await tester.pumpAndSettle();
+    expect(sent('PUT'), isEmpty);
+
+    await tester.enterText(fields.at(1), 'pw');
+    await tester.tap(find.text('Save & Connect'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsNothing);
+    final (_, _, body) = http.requests.lastWhere((r) => r.$1 == 'PUT');
+    expect(
+      (jsonDecode(body! as String) as Map<String, dynamic>)['config'],
+      <String, dynamic>{'user': 'ann', 'password': 'pw'},
+    );
+    expect(find.text('ann'), findsOneWidget);
+  });
+
+  testWidgets('the upload is not offered while it is switched off', (
+    tester,
+  ) async {
+    await pumpTools(tester, enabled: false);
+    await tester.tap(find.text('Add'));
+    await tester.pumpAndSettle();
+    expect(find.text('Upload integration'), findsNothing);
+  });
+
+  testWidgets('an integration is removed from its page', (tester) async {
+    await pumpTools(tester, alreadyInstalled: true);
+    await tester.tap(find.text('Shop'));
+    await tester.pumpAndSettle();
+    expect(find.text('Custom integration'), findsOneWidget);
+    expect(find.text('New order'), findsOneWidget);
+
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+    await tester.pumpAndSettle();
+    expect(sent('DELETE'), <String>['/api/custom-integrations/shop']);
+    expect(find.text('Shop'), findsNothing);
+  });
+
+  Future<_TaskController> openTask(
+    WidgetTester tester,
+    Map<String, dynamic> task, {
+    bool removed = false,
+  }) async {
+    _useWindow(tester);
+    final controller = _TaskController();
+    addTearDown(controller.dispose);
+    if (removed) controller.integrations = const <OfficialIntegrationItem>[];
+    controller.taskItems = <TaskItem>[
+      TaskItem.fromJson(<String, dynamic>{
+        'id': 7,
+        'name': 'Orders',
+        'prompt': 'Tell me.',
+        'enabled': true,
+        ...task,
+      }),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: TasksPanel(controller: controller))),
+    );
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Edit'));
+    await tester.pumpAndSettle();
+    return controller;
+  }
+
+  Future<void> save(WidgetTester tester) async {
+    final button = find.widgetWithText(FilledButton, 'Save');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+  }
+
+  const saved = <String, dynamic>{
+    'connectionId': 5,
+    'provider': 'custom_shop',
+    'trigger': 'new_order',
+    'params': <String, dynamic>{'status': 'open'},
+    'checkIntervalMinutes': 15,
+  };
+
+  testWidgets('a task picks a trigger of the integration', (tester) async {
+    final controller = await openTask(tester, <String, dynamic>{
+      'triggerType': 'manual',
+      'triggerConfig': <String, dynamic>{},
+    });
+    await tester.tap(find.text('Manual Trigger'));
+    await tester.pumpAndSettle();
+    // The list is lazy; searching brings the trigger into view.
+    await tester.enterText(find.byType(TextField).last, 'shop');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Shop: New order'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButtonFormField<int>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ann').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextField, 'Order status'),
+      'open',
+    );
+    await save(tester);
+    expect(controller.savedType, 'custom_integration');
+    expect(controller.savedConfig, <String, dynamic>{
+      'connectionId': 5,
+      'trigger': 'new_order',
+      'params': <String, dynamic>{'status': 'open'},
+      'checkIntervalMinutes': 30,
+    });
+  });
+
+  testWidgets('a saved trigger opens with its settings', (tester) async {
+    final controller = await openTask(tester, <String, dynamic>{
+      'triggerType': 'custom_integration',
+      'triggerConfig': saved,
+    });
+    expect(find.text('Shop: New order'), findsOneWidget);
+    expect(find.widgetWithText(TextField, 'open'), findsOneWidget);
+    await save(tester);
+    expect(controller.savedConfig, <String, dynamic>{...saved}..remove('provider'));
+  });
+
+  testWidgets('a trigger keeps its settings without its integration', (
+    tester,
+  ) async {
+    final controller = await openTask(
+      tester,
+      <String, dynamic>{
+        'triggerType': 'custom_integration',
+        'triggerConfig': saved,
+      },
+      removed: true,
+    );
+    await save(tester);
+    expect(controller.savedType, 'custom_integration');
+    expect(controller.savedConfig, saved);
+  });
+}

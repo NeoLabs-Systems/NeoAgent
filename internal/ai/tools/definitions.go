@@ -87,7 +87,7 @@ type Definition struct {
 	FullDescription bool           `json:"fullDescription"`
 	Parameters      map[string]any `json:"parameters"`
 	Family          string         `json:"family"`
-	// Integration is set on tools an official integration provides.
+	// Integration is set on tools an integration provides.
 	Integration any    `json:"integration"`
 	ServerID    string `json:"serverId"`
 	// AvailableWhen marks built-ins that are only offered in some situations;

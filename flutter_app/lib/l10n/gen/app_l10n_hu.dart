@@ -2245,10 +2245,6 @@ class AppL10nHu extends AppL10n {
   String get connectAccount => 'Fiók csatlakoztatása';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Csatlakoztassa az alkalmazásfiókokat egyenként, hogy az AI minden hivatalos integrációhoz a megfelelő fiókot tudja használni.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Csatlakoztassa a $arg1-t';
   }
@@ -3283,10 +3279,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Minden elérhető az asztalról.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Minden, amit az ügynök használhat: hivatalos integrációk, MCP-kiszolgálók és készségek.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5429,13 +5421,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get off => 'Ki';
-
-  @override
-  String get officialIntegration => 'Hivatalos integráció';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'A hivatalos integráció nem adott vissza kapcsolati URL-t.';
 
   @override
   String get on => 'Be';
@@ -9119,10 +9104,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Felsorolta a munkaterület gyökerét';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Hivatalos integrációk még nem állnak rendelkezésre.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14894,4 +14875,67 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Ezt a számítógépet használom';
+
+  @override
+  String get catalogCategoryCustom => 'Saját';
+
+  @override
+  String get customIntegration => 'Saját integráció';
+
+  @override
+  String get customIntegrationUpload => 'Integráció feltöltése';
+
+  @override
+  String get customIntegrationUpdate => 'Új verzió feltöltése';
+
+  @override
+  String get customIntegrationStarter => 'Példa letöltése';
+
+  @override
+  String get customIntegrationChoose => 'Zip kiválasztása';
+
+  @override
+  String get customIntegrationIntro =>
+      'Csatlakoztasson olyan alkalmazást vagy API-t, amelyet a NeoAgent még nem ismer. A zip leírja a bejelentkezést, azt, hogy az ügynök mit kérhet le, és mit figyelhetnek a feladatok. Kódot nem tud futtatni.';
+
+  @override
+  String get customIntegrationTrust =>
+      'A bejelentkezési adatai és minden, amit az ügynök küld, csak ezekre a címekre jut el. Csak megbízható emberektől telepítsen integrációt.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Ez a verzió új címekkel kommunikál, vagy további bejelentkezési adatokat igényel. A csatlakoztatott fiókoknak újra be kell jelentkezniük.';
+
+  @override
+  String get customIntegrationTriggers => 'Feladatindítók';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Titkosítva tárolva. Az ügynök soha nem látja őket.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Ehhez az integrációhoz nem kellenek bejelentkezési adatok.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Eltávolítja: $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'A fiókjai minden ügynöknél lecsatlakoznak, és az ezt használó feladatok nem működnek tovább.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Integrációk még nem állnak rendelkezésre.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Az integráció nem adott vissza kapcsolati URL-t.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'A zip titkos adatokat tartalmaz: $names. Titkosítva tároljuk őket, és soha többé nem jelennek meg.';
+  }
 }

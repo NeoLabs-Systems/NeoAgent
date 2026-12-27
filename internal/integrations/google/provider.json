@@ -1,7 +1,7 @@
 {
   "key": "google_workspace",
   "label": "Google Workspace",
-  "description": "Official Gmail, Calendar, Drive, Docs, and Sheets integrations with app-specific accounts.",
+  "description": "Gmail, Calendar, Drive, Docs, and Sheets integrations with app-specific accounts.",
   "icon": "google",
   "requiresRefreshToken": true,
   "apps": [

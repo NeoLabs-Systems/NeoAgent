@@ -2158,7 +2158,6 @@
   "connectAMessagingPlatform": "Connect a\nmessaging platform.",
   "connectAPublicHttpsHomeAssistant": "Connect a public HTTPS Home Assistant endpoint with a Long-Lived Access Token. Local, loopback, and private network addresses are blocked by the server.",
   "connectAccount": "Connect Account",
-  "connectAppAccountsIndividuallySoThe": "Connect app accounts individually so the AI can use the right account for each official integration.",
   "connectArg1": "Connect {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2655,7 +2654,6 @@
   },
   "everythingElseIsTurnedOff": "Everything else is turned off.",
   "everythingIsAvailableFromTheDesktop": "Everything is available from the desktop.",
-  "everythingTheAgentCanUseOfficial": "Everything the agent can use: official integrations, MCP servers, and skills.",
   "everythingYouTurnedOffForArg1": "Everything you turned off for {arg1} comes back ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3872,8 +3870,6 @@
   },
   "ofItsOwnItIsNever": "of its own. It is never shown again after saving.",
   "off": "Off",
-  "officialIntegration": "Official integration",
-  "officialIntegrationDidNotReturnA": "Official integration did not return a connection URL.",
   "on": "On",
   "onASignedInAndroidDevice": "On a signed-in phone, open Settings › Sign-in & security, tap Scan login QR and approve the login.",
   "onByDefaultForNewGroups": "On by default for new groups",
@@ -5726,7 +5722,6 @@
   "showWorkAsSummaries": "Show work as summaries",
   "tokensUsedByTheLatestRun": "Tokens used by the latest run",
   "listedTheWorkspaceRoot": "Listed the workspace root",
-  "noOfficialIntegrationsAreAvailableYet": "No official integrations are available yet.",
   "addAnMcpServerOrInstallA": "Add an MCP server or install a skill to get started.",
   "setUp": "Set up",
   "leaveBlankToKeepTheStoredValue": "Leave blank to keep the stored value",
@@ -9018,5 +9013,36 @@
   "desktopKeepAvailable": "Keep available in the background",
   "devicesUseThisComputerTitle": "Let your agent use this computer",
   "devicesUseThisComputerDetail": "NeoAgent runs on this computer, so your agent can work in your own apps and files instead of a cloud computer, with only the access you allow.",
-  "devicesUseThisComputer": "Use this computer"
+  "devicesUseThisComputer": "Use this computer",
+  "catalogCategoryCustom": "Custom",
+  "customIntegration": "Custom integration",
+  "customIntegrationUpload": "Upload integration",
+  "customIntegrationUpdate": "Upload new version",
+  "customIntegrationStarter": "Download example",
+  "customIntegrationChoose": "Choose zip",
+  "customIntegrationIntro": "Connect an app or API that NeoAgent does not know yet. The zip describes how to sign in, what your agent can request and what your tasks can watch. It cannot run any code.",
+  "customIntegrationTrust": "Your sign-in details and everything your agent sends go only to these addresses. Install integrations only from people you trust.",
+  "customIntegrationReconnect": "This version contacts new addresses or needs more sign-in details. Connected accounts have to sign in again.",
+  "customIntegrationTriggers": "Task triggers",
+  "customIntegrationEncrypted": "Stored encrypted. Your agent never sees them.",
+  "customIntegrationNoFields": "This integration needs no sign-in details.",
+  "customIntegrationRemoveTitle": "Remove {name}?",
+  "@customIntegrationRemoveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "customIntegrationRemoveBody": "Its accounts are disconnected for all your agents, and tasks that use it stop working.",
+  "noIntegrationsAreAvailableYet": "No integrations are available yet.",
+  "integrationDidNotReturnA": "The integration did not return a connection URL.",
+  "customIntegrationSecrets": "The zip brings secrets: {names}. They are stored encrypted and never shown again.",
+  "@customIntegrationSecrets": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
 }

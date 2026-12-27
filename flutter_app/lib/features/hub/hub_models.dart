@@ -421,7 +421,7 @@ class McpCatalogApp {
   final String authHint;
   final String docs;
 
-  /// The official integration that covers the same app, if any.
+  /// The integration that covers the same app, if any.
   final String integration;
 
   /// The agent's server connected to this app.

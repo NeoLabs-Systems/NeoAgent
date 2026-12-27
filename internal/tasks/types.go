@@ -191,6 +191,9 @@ type Messaging interface {
 type Integrations interface {
 	// ExecuteTool runs one integration tool as the agent and returns its answer.
 	ExecuteTool(ctx context.Context, userID int64, agentID, name string, args *jsv.Object) (any, error)
+	// CheckCustomTrigger says what is wrong with a trigger of an integration
+	// the account added itself, or nil.
+	CheckCustomTrigger(ctx context.Context, userID int64, providerKey, trigger string, params *jsv.Object) error
 }
 
 // Web reads public web addresses with http_request's safeguards: public

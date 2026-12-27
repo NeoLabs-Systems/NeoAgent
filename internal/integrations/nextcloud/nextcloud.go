@@ -73,10 +73,10 @@ func New(svc *integrations.Services) *Provider {
 
 func modelSummary(s integrations.Snapshot) string {
 	if !s.Env.Configured {
-		return "Nextcloud: setup is not complete yet. Tell the user to add their Nextcloud URL in Official Integrations."
+		return "Nextcloud: setup is not complete yet. Tell the user to add their Nextcloud URL in Integrations."
 	}
 	if !s.Connection.Connected {
-		return "Nextcloud: setup is ready, but no Nextcloud account is connected yet. Tell the user to open Official Integrations and sign in."
+		return "Nextcloud: setup is ready, but no Nextcloud account is connected yet. Tell the user to open Integrations and sign in."
 	}
 	return strings.Join([]string{
 		"Nextcloud: connected. Use Nextcloud tools for the user's files, shares, calendars, and contacts on their instance.",

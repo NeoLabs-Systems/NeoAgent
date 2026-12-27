@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -27,6 +28,9 @@ type Hooks struct {
 	// DecorateSnapshot adds what other domains know about a provider (memory
 	// ingestion coverage) to a snapshot.
 	DecorateSnapshot func(ctx context.Context, snap *Snapshot, userID int64, agentID string)
+	// UserProviders are the integrations an account added itself; nobody else
+	// sees them.
+	UserProviders func(ctx context.Context, userID int64) ([]Provider, error)
 }
 
 // Manager owns the connections of every provider.
@@ -49,18 +53,48 @@ func NewManager(svc *Services, providers []Provider, hooks Hooks, log *slog.Logg
 	for _, p := range providers {
 		key := p.Info().Key
 		if _, dup := m.byKey[key]; dup {
-			return nil, fmt.Errorf("duplicate official integration provider key: %s", key)
+			return nil, fmt.Errorf("duplicate integration provider key: %s", key)
 		}
 		m.byKey[key] = p
 	}
 	return m, nil
 }
 
-// Provider finds a provider by key.
+// Provider finds a built-in provider by key.
 func (m *Manager) Provider(key string) Provider { return m.byKey[strings.TrimSpace(key)] }
 
-// Providers lists the registered providers in order.
+// Providers lists the built-in providers in order.
 func (m *Manager) Providers() []Provider { return m.providers }
+
+// providersFor are the built-in providers and those the account added.
+func (m *Manager) providersFor(ctx context.Context, userID int64) ([]Provider, error) {
+	if m.hooks.UserProviders == nil {
+		return m.providers, nil
+	}
+	own, err := m.hooks.UserProviders(ctx, userID)
+	if err != nil || len(own) == 0 {
+		return m.providers, err
+	}
+	return append(slices.Clip(m.providers), own...), nil
+}
+
+// providerFor finds a provider the account can use by key.
+func (m *Manager) providerFor(ctx context.Context, userID int64, key string) (Provider, error) {
+	key = strings.TrimSpace(key)
+	if p := m.byKey[key]; p != nil {
+		return p, nil
+	}
+	providers, err := m.providersFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
+	for _, p := range providers {
+		if p.Info().Key == key {
+			return p, nil
+		}
+	}
+	return nil, m.unknownProvider(key)
+}
 
 // Services are the shared dependencies.
 func (m *Manager) Services() *Services { return m.svc }
@@ -146,9 +180,13 @@ func (m *Manager) ListProviders(ctx context.Context, userID int64, agentID strin
 	if err != nil {
 		return nil, err
 	}
+	providers, err := m.providersFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
 	byProvider := rowsByProvider(rows)
-	out := make([]Snapshot, 0, len(m.providers))
-	for _, p := range m.providers {
+	out := make([]Snapshot, 0, len(providers))
+	for _, p := range providers {
 		conns := byProvider[p.Info().Key]
 		snap := m.decorateTestSupport(p.Snapshot(conns, Scope{UserID: userID, AgentID: agentID}), p, conns)
 		if m.hooks.DecorateSnapshot != nil {
@@ -186,9 +224,9 @@ func (m *Manager) BeginOAuth(ctx context.Context, userID int64, providerKey stri
 	if err != nil {
 		return nil, err
 	}
-	p := m.Provider(providerKey)
-	if p == nil {
-		return nil, m.unknownProvider(providerKey)
+	p, err := m.providerFor(ctx, userID, providerKey)
+	if err != nil {
+		return nil, err
 	}
 	info := p.Info()
 	appKey := strings.TrimSpace(opts.AppKey)
@@ -461,9 +499,9 @@ func (m *Manager) Disconnect(ctx context.Context, userID int64, providerKey, age
 	if err != nil {
 		return nil, err
 	}
-	p := m.Provider(providerKey)
-	if p == nil {
-		return nil, m.unknownProvider(providerKey)
+	p, err := m.providerFor(ctx, userID, providerKey)
+	if err != nil {
+		return nil, err
 	}
 	id, ok := parseConnectionID(connectionID)
 	if !ok {
@@ -520,8 +558,13 @@ var expiredHints = []string{
 	"account is no longer authorized", "reauthorize", "re-authorize",
 }
 
-func isLikelyExpiredConnectionError(err error) bool {
-	msg := strings.ToLower(err.Error())
+func isLikelyExpiredConnectionError(err error) bool { return ImpliesExpiredConnection(err.Error()) }
+
+// ImpliesExpiredConnection reports whether an error text makes the Manager mark
+// the connection expired. A provider that quotes a service checks the quote
+// with it first.
+func ImpliesExpiredConnection(text string) bool {
+	msg := strings.ToLower(text)
 	if msg == "" {
 		return false
 	}
@@ -557,9 +600,9 @@ func (m *Manager) TestConnection(ctx context.Context, userID int64, providerKey,
 	if err != nil {
 		return nil, err
 	}
-	p := m.Provider(providerKey)
-	if p == nil {
-		return nil, m.unknownProvider(providerKey)
+	p, err := m.providerFor(ctx, userID, providerKey)
+	if err != nil {
+		return nil, err
 	}
 	info := p.Info()
 	id, ok := parseConnectionID(connectionID)
@@ -639,9 +682,9 @@ func (m *Manager) UpdateAccessMode(ctx context.Context, userID int64, providerKe
 	if err != nil {
 		return nil, err
 	}
-	p := m.Provider(providerKey)
-	if p == nil {
-		return nil, m.unknownProvider(providerKey)
+	p, err := m.providerFor(ctx, userID, providerKey)
+	if err != nil {
+		return nil, err
 	}
 	info := p.Info()
 	id, ok := parseConnectionID(connectionID)
@@ -695,8 +738,12 @@ func (m *Manager) ToolDefinitions(ctx context.Context, userID int64, agentID str
 	if err != nil {
 		return nil, err
 	}
+	providers, err := m.providersFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
 	var out []json.RawMessage
-	for _, p := range m.providers {
+	for _, p := range providers {
 		info := p.Info()
 		if !p.EnvStatus(Scope{UserID: userID, AgentID: agentID}).Configured {
 			continue
@@ -756,9 +803,9 @@ func (m *Manager) ToolStatus(ctx context.Context, userID int64, providerKey, age
 	if err != nil {
 		return nil, err
 	}
-	p := m.Provider(providerKey)
-	if p == nil {
-		return nil, m.unknownProvider(providerKey)
+	p, err := m.providerFor(ctx, userID, providerKey)
+	if err != nil {
+		return nil, err
 	}
 	scope := Scope{UserID: userID, AgentID: agentID}
 	env := p.EnvStatus(scope)
@@ -965,8 +1012,12 @@ func (m *Manager) ExecuteTool(ctx context.Context, userID int64, name string, ar
 		args = map[string]any{}
 	}
 	ctx = WithRun(ctx, opts.Run)
+	providers, err := m.providersFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
 	found := false
-	for _, p := range m.providers {
+	for _, p := range providers {
 		if !p.SupportsTool(name) {
 			continue
 		}
@@ -1048,7 +1099,7 @@ func (m *Manager) failure(ctx context.Context, p Provider, conn Connection, agen
 			return nil, uerr
 		}
 		return &ToolFailure{
-			Error:        fmt.Sprintf("Your %s account connection has expired and needs to be reconnected. Open Official Integrations to reconnect your account.", info.Label),
+			Error:        fmt.Sprintf("Your %s account connection has expired and needs to be reconnected. Open Integrations to reconnect your account.", info.Label),
 			Expired:      true,
 			ConnectionID: conn.ID,
 		}, nil
@@ -1083,8 +1134,12 @@ func (m *Manager) connectedSnapshots(ctx context.Context, userID int64, agentID 
 	if err != nil {
 		return nil, err
 	}
+	providers, err := m.providersFor(ctx, userID)
+	if err != nil {
+		return nil, err
+	}
 	var out []providerSnapshot
-	for _, p := range m.providers {
+	for _, p := range providers {
 		if keys != nil && !contains(keys, p.Info().Key) {
 			continue
 		}

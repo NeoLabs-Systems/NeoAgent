@@ -1,7 +1,7 @@
 {
   "key": "figma",
   "label": "Figma",
-  "description": "Official Figma OAuth integration for design files, rendered nodes, and comments.",
+  "description": "Figma OAuth integration for design files, rendered nodes, and comments.",
   "icon": "figma",
   "requiresRefreshToken": true,
   "apps": [

@@ -6,11 +6,11 @@ description: The integration registry, tool execution path, memory ingestion, an
 
 # Integrations and messaging architecture
 
-**Official integrations give agents tools over a user's accounts, while messaging platforms carry conversations in and out; the two families keep separate credentials and code paths.**
+**Integrations give agents tools over a user's accounts, while messaging platforms carry conversations in and out; the two families keep separate credentials and code paths.**
 
 | Family | Manager | Credentials in | Gives the agent |
 |---|---|---|---|
-| Official integrations | `IntegrationManager` (`services/integrations/manager.js`) | `integration_connections` | Tools, triggers, memory ingestion |
+| Integrations | `IntegrationManager` (`services/integrations/manager.js`) | `integration_connections` | Tools, triggers, memory ingestion |
 | Messaging platforms | `MessagingManager` (`services/messaging/manager.js`) | `platform_connections` | Inbound chats, `send_message` delivery |
 
 ## Integration registry
@@ -37,6 +37,14 @@ description: The integration registry, tool execution path, memory ingestion, an
 | `news`, `weather` | `headlines`, `forecast` |
 | `tailscale` | `tailnet` |
 
+### Custom integrations
+
+`internal/integrations/custom` turns an uploaded manifest into an ordinary provider, so connections, Read Only accounts, approvals and tests work as for the built-in ones. The format is described in [Custom integrations](custom-integrations.md).
+
+- **Per account.** The manifest and `secrets.json` are sealed separately in `custom_integrations`. The Manager asks `Hooks.UserProviders` for the providers of the account a request belongs to; built-in providers stay in one shared list.
+- **Names.** The provider key is `custom_<name>`, a tool is `custom_<name>_<tool>`.
+- **Triggers.** All use the task trigger `custom_integration`. It calls the provider's internal `custom_<name>__poll` tool, which is never offered to an agent, and keeps the ids it has seen as its checkpoint.
+
 ## Connecting an account
 
 1. **Start.** The app requests an authorization URL; the server stores a short-lived state and an encrypted PKCE verifier in `integration_oauth_states`.
@@ -51,7 +59,7 @@ The shared callback also serves two other flows, told apart by the `state` prefi
 |---|---|---|
 | `auth_…` | Sign in to NeoAgent with an external account | `services/account/auth_provider_manager.js` |
 | `model_…` | "Sign in with OpenRouter" for a model API key | `services/ai/provider_sign_in/` (route `/api/provider-sign-in`) |
-| No prefix (48 hex characters) | Official integration connection | `services/integrations/manager.js` |
+| No prefix (48 hex characters) | Integration connection | `services/integrations/manager.js` |
 
 - **Model sign-in.** `provider_sign_in/index.js` keeps PKCE flows in memory for 10 minutes; `openrouter.js` is the only method today.
 - **Scope.** Connections belong to a user, agent, provider and account (`account_email`).

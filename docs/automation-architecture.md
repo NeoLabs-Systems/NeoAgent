@@ -55,6 +55,7 @@ Tasks live in `scheduled_tasks` and are managed by `tasks.Runtime` (`internal/ta
 | Home, media, memory | `home_assistant_state_changed`, `spotify_track_changed`, `neorecall_memory_created`, `neorecall_daily_summary_created`, `neorecall_conversation_recorded` | Poll |
 | World | `weather_event`, `world_news` | Poll |
 | Web | `web_watch` | Poll through `tasks.Web` (the `http_request` requester), no account |
+| Custom | `custom_integration` | Poll through the account's own integration; the checkpoint is the ids already seen |
 | Devices and tasks | `android_notification_received`, `geofence_event`, `health_metric_recorded`, `wearable_connection_changed`, `task_run_finished` | Event |
 
 ## Firing paths

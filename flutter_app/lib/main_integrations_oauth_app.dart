@@ -1,6 +1,6 @@
 part of 'main.dart';
 
-/// Setup for an official integration that signs in through an OAuth app the
+/// Setup for an integration that signs in through an OAuth app the
 /// user registers themselves, because the server has no global app for it.
 Future<void> _showOAuthAppSetupDialog(
   BuildContext context,

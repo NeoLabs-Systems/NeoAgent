@@ -9,9 +9,14 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
 	"time"
 
+	"github.com/NeoLabs-Systems/neolabs-go/apperr"
+	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/providers"
 	"github.com/NeoLabs-Systems/neolabs-go/llm/transport"
+	"github.com/NeoLabs-Systems/neolabs-go/oauthclient"
+	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
+	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
 	"net"
 	"net/http"
 	"net/netip"
@@ -26,6 +31,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/custom"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonobj"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -41,10 +47,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/timeline"
 	"github.com/NeoLabs-Systems/neoagent/internal/triggers"
-	"github.com/NeoLabs-Systems/neolabs-go/apperr"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
-	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
 )
 
 type agentScopeAdapter struct {
@@ -277,7 +279,8 @@ func (c settingsCatalogAdapter) BYOKTest(ctx context.Context, userID int64, agen
 }
 
 type taskIntegrationsAdapter struct {
-	mgr *integrations.Manager
+	mgr    *integrations.Manager
+	custom *custom.Service
 }
 
 func (a taskIntegrationsAdapter) ExecuteTool(ctx context.Context, userID int64, agentID, name string, args *jsv.Object) (any, error) {
@@ -289,7 +292,26 @@ func (a taskIntegrationsAdapter) ExecuteTool(ctx context.Context, userID int64, 
 		raw, _ := json.Marshal(args)
 		_ = json.Unmarshal(raw, &m)
 	}
-	return a.mgr.ExecuteTool(ctx, userID, name, m, agentID, integrations.ExecOptions{})
+	result, err := a.mgr.ExecuteTool(ctx, userID, name, m, agentID, integrations.ExecOptions{})
+	if err != nil {
+		return nil, err
+	}
+	// Triggers read the answer as the JSON a client would get, whatever Go
+	// type the provider returned.
+	raw, err := oauthclient.MarshalJS(result)
+	if err != nil {
+		return nil, err
+	}
+	return jsv.Decode(raw)
+}
+
+func (a taskIntegrationsAdapter) CheckCustomTrigger(ctx context.Context, userID int64, providerKey, trigger string, params *jsv.Object) error {
+	var m map[string]any
+	if params != nil {
+		raw, _ := json.Marshal(params)
+		_ = json.Unmarshal(raw, &m)
+	}
+	return a.custom.CheckTrigger(ctx, userID, providerKey, trigger, m)
 }
 
 type taskMessagingAdapter struct {

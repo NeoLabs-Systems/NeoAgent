@@ -71,7 +71,7 @@ func New(svc *integrations.Services) *Provider {
 		Execute: p.execute,
 		Summarize: func(s integrations.Snapshot) string {
 			if !s.Connection.Connected {
-				return "Weather: available but not connected yet. Ask the user to connect Weather in Official Integrations."
+				return "Weather: available but not connected yet. Ask the user to connect Weather in Integrations."
 			}
 			return "Weather: connected with keyless Open-Meteo tools for geocoding, current conditions, and hourly forecast."
 		},

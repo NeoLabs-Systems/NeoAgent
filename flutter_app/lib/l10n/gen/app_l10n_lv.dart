@@ -2244,10 +2244,6 @@ class AppL10nLv extends AppL10n {
   String get connectAccount => 'Pievienojiet kontu';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Savienojiet lietotņu kontus atsevišķi, lai AI varētu izmantot pareizo kontu katrai oficiālajai integrācijai.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Pievienojiet $arg1';
   }
@@ -3267,10 +3263,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Viss ir pieejams no darbvirsmas.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Viss, ko aģents var izmantot: oficiālās integrācijas, MCP serveri un prasmes.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5408,13 +5400,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get off => 'Izslēgts';
-
-  @override
-  String get officialIntegration => 'Oficiālā integrācija';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Oficiālā integrācija neatgrieza savienojuma URL.';
 
   @override
   String get on => 'Ieslēgts';
@@ -9085,10 +9070,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Norādīja darbvietas sakni';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Oficiāla integrācija vēl nav pieejama.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14850,4 +14831,67 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Izmantot šo datoru';
+
+  @override
+  String get catalogCategoryCustom => 'Savas';
+
+  @override
+  String get customIntegration => 'Sava integrācija';
+
+  @override
+  String get customIntegrationUpload => 'Augšupielādēt integrāciju';
+
+  @override
+  String get customIntegrationUpdate => 'Augšupielādēt jaunu versiju';
+
+  @override
+  String get customIntegrationStarter => 'Lejupielādēt piemēru';
+
+  @override
+  String get customIntegrationChoose => 'Izvēlēties zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Savienojiet lietotni vai API, ko NeoAgent vēl nepazīst. Zip apraksta, kā pierakstīties, ko aģents var pieprasīt un ko uzdevumi var uzraudzīt. Tas nevar izpildīt kodu.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Jūsu pierakstīšanās dati un viss, ko sūta aģents, nonāk tikai šajās adresēs. Instalējiet integrācijas tikai no cilvēkiem, kuriem uzticaties.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Šī versija sazinās ar jaunām adresēm vai pieprasa vairāk pierakstīšanās datu. Savienotajiem kontiem jāpierakstās vēlreiz.';
+
+  @override
+  String get customIntegrationTriggers => 'Uzdevumu trigeri';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Glabājas šifrēti. Jūsu aģents tos nekad neredz.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Šai integrācijai nav vajadzīgi pierakstīšanās dati.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Vai noņemt $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Tās konti tiek atvienoti visiem jūsu aģentiem, un uzdevumi, kas to izmanto, pārstāj darboties.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Neviena integrācija vēl nav pieejama.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integrācija neatgrieza savienojuma URL.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip satur slepenus datus: $names. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti.';
+  }
 }

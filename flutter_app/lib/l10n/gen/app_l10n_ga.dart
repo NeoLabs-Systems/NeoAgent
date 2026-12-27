@@ -2250,10 +2250,6 @@ class AppL10nGa extends AppL10n {
   String get connectAccount => 'Ceangail Cuntas';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Ceangail cuntais app ina n-aonar ionas gur féidir leis an AI an cuntas ceart a úsáid le haghaidh gach comhtháthú oifigiúil.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Ceangail $arg1';
   }
@@ -3290,10 +3286,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Tá gach rud ar fáil ón deasc.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Gach rud is féidir leis an ngníomhaire a úsáid: comhtháthú oifigiúil, freastalaithe MCP, agus scileanna.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5431,13 +5423,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get off => 'Múchta';
-
-  @override
-  String get officialIntegration => 'Comhtháthú oifigiúil';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Níor chuir comhtháthú oifigiúil URL ceangail ar ais.';
 
   @override
   String get on => 'Ar siúl';
@@ -9124,10 +9109,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Liostaítear an fhréamh spás oibre';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Níl aon chomhtháthú oifigiúil ar fáil go fóill.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14921,4 +14902,67 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Úsáid an ríomhaire seo';
+
+  @override
+  String get catalogCategoryCustom => 'Saincheaptha';
+
+  @override
+  String get customIntegration => 'Comhtháthú saincheaptha';
+
+  @override
+  String get customIntegrationUpload => 'Uaslódáil comhtháthú';
+
+  @override
+  String get customIntegrationUpdate => 'Uaslódáil leagan nua';
+
+  @override
+  String get customIntegrationStarter => 'Íoslódáil sampla';
+
+  @override
+  String get customIntegrationChoose => 'Roghnaigh zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Ceangail aip nó API nach bhfuil aithne ag NeoAgent air fós. Déanann an zip cur síos ar conas síniú isteach, cad is féidir le do ghníomhaire a iarraidh agus cad is féidir le do thascanna faire air. Ní féidir leis cód a rith.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Ní théann do shonraí sínithe isteach ná aon rud a sheolann do ghníomhaire ach chuig na seoltaí seo. Ná suiteáil ach comhtháthuithe ó dhaoine a bhfuil muinín agat astu.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Déanann an leagan seo teagmháil le seoltaí nua nó teastaíonn tuilleadh sonraí sínithe isteach uaidh. Caithfidh cuntais cheangailte síniú isteach arís.';
+
+  @override
+  String get customIntegrationTriggers => 'Truicir tascanna';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Stóráilte criptithe. Ní fheiceann do ghníomhaire iad riamh.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Ní theastaíonn sonraí sínithe isteach ón gcomhtháthú seo.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Bain $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Dícheanglaítear a chuntais do do ghníomhairí uile, agus stopann tascanna a úsáideann é ag obair.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Níl aon chomhtháthú ar fáil go fóill.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Níor chuir an comhtháthú URL ceangail ar ais.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Tá rúin sa zip: $names. Stóráiltear criptithe iad agus ní thaispeántar arís iad.';
+  }
 }

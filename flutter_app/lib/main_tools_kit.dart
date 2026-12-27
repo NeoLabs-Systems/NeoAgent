@@ -442,6 +442,7 @@ String _catalogCategoryLabel(String id) => switch (id) {
   'tools' => appStrings.catalogCategoryTools,
   'web' => appStrings.catalogCategoryWeb,
   'models' => appStrings.catalogCategoryModels,
+  'custom' => appStrings.catalogCategoryCustom,
   '' => appStrings.all,
   _ => id[0].toUpperCase() + id.substring(1),
 };

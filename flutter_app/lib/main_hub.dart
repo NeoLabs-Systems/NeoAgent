@@ -1416,7 +1416,7 @@ class _HubRoutineRow extends StatelessWidget {
     final detail = <String>[
       routine.reason,
       routine.summary,
-      _taskTriggerOptionForType(routine.triggerType).label,
+      _taskTriggerOptionForKey(routine.triggerType).label,
     ].firstWhere((text) => text.isNotEmpty);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

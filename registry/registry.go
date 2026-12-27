@@ -42,7 +42,7 @@ type MCP struct {
 	Auth        string `json:"auth"`
 	AuthHint    string `json:"authHint,omitempty"`
 	Docs        string `json:"docs,omitempty"`
-	// Integration names the official integration that already covers this
+	// Integration names the integration that already covers this
 	// service; the app offers that instead.
 	Integration string `json:"integration,omitempty"`
 }

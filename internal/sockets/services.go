@@ -190,7 +190,7 @@ type MCP interface {
 	AllTools(userID int64, agentID string) (any, error)
 }
 
-// Integrations is the official integration manager; it may be nil.
+// Integrations is the integration manager; it may be nil.
 type Integrations interface {
 	ListProviders(userID int64, agentID string) (any, error)
 }

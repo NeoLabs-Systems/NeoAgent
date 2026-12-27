@@ -2240,10 +2240,6 @@ class AppL10nEt extends AppL10n {
   String get connectAccount => 'Ühendage konto';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Ühendage rakenduste kontod eraldi, et tehisintellekt saaks kasutada iga ametliku integratsiooni jaoks õiget kontot.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Ühendage $arg1';
   }
@@ -3272,10 +3268,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Kõik on saadaval töölaualt.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Kõik, mida agent saab kasutada: ametlikud integratsioonid, MCP-serverid ja oskused.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5406,13 +5398,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get off => 'Väljas';
-
-  @override
-  String get officialIntegration => 'Ametlik integratsioon';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Ametlik integratsioon ei tagastanud ühenduse URL-i.';
 
   @override
   String get on => 'Sees';
@@ -9069,10 +9054,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Loetletud tööruumi juur';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Ametlikke integratsioone pole veel saadaval.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14819,4 +14800,67 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Kasuta seda arvutit';
+
+  @override
+  String get catalogCategoryCustom => 'Enda';
+
+  @override
+  String get customIntegration => 'Enda integratsioon';
+
+  @override
+  String get customIntegrationUpload => 'Laadi integratsioon üles';
+
+  @override
+  String get customIntegrationUpdate => 'Laadi uus versioon üles';
+
+  @override
+  String get customIntegrationStarter => 'Laadi näidis alla';
+
+  @override
+  String get customIntegrationChoose => 'Vali zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Ühendage rakendus või API, mida NeoAgent veel ei tunne. Zip kirjeldab, kuidas sisse logida, mida agent saab pärida ja mida ülesanded saavad jälgida. See ei saa käivitada koodi.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Teie sisselogimisandmed ja kõik, mida agent saadab, lähevad ainult nendele aadressidele. Paigaldage integratsioone ainult inimestelt, keda usaldate.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'See versioon võtab ühendust uute aadressidega või vajab rohkem sisselogimisandmeid. Ühendatud kontod peavad uuesti sisse logima.';
+
+  @override
+  String get customIntegrationTriggers => 'Ülesannete päästikud';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Salvestatakse krüpteeritult. Teie agent ei näe neid kunagi.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'See integratsioon ei vaja sisselogimisandmeid.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Kas eemaldada $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Selle kontod ühendatakse lahti kõigi teie agentide jaoks ja seda kasutavad ülesanded lakkavad töötamast.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Integratsioone pole veel saadaval.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integratsioon ei tagastanud ühenduse URL-i.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip sisaldab saladusi: $names. Need salvestatakse krüpteeritult ja neid ei näidata enam kunagi.';
+  }
 }

@@ -381,7 +381,7 @@ Future<bool> _confirmIntegrationAction(
   return confirmed ?? false;
 }
 
-/// Icon key of an official integration, for dialogs that only know its id.
+/// Icon key of an integration, for dialogs that only know its id.
 String? _integrationIconFor(NeoAgentController controller, String providerId) =>
     controller.officialIntegrations
         .where((item) => item.id == providerId)

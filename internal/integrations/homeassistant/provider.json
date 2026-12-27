@@ -1,7 +1,7 @@
 {
   "key": "home_assistant",
   "label": "Home Assistant",
-  "description": "Official Home Assistant integration for one user-managed HTTPS instance with state reads and service calls.",
+  "description": "Home Assistant integration for one user-managed HTTPS instance with state reads and service calls.",
   "icon": "home_assistant",
   "requiresRefreshToken": false,
   "apps": [

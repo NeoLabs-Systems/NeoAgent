@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Свържете платформа\nза съобщения.",
   "connectAPublicHttpsHomeAssistant": "Свържете публична крайна точка на HTTPS Home Assistant с Long-Lived Access Token. Локалните, loopback и частните мрежови адреси се блокират от сървъра.",
   "connectAccount": "Свързване на акаунт",
-  "connectAppAccountsIndividuallySoThe": "Свържете акаунтите на приложения поотделно, така че AI да може да използва правилния акаунт за всяка официална интеграция.",
   "connectArg1": "Свържете {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Everything else is turned off.",
   "everythingIsAvailableFromTheDesktop": "Всичко е достъпно от работния плот.",
-  "everythingTheAgentCanUseOfficial": "Всичко, което агентът може да използва: официални интеграции, MCP сървъри и умения.",
   "everythingYouTurnedOffForArg1": "Everything you turned off for {arg1} comes back ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "собствено. Никога не се показва отново след запазване.",
   "off": "Изключено",
-  "officialIntegration": "Официална интеграция",
-  "officialIntegrationDidNotReturnA": "Официалната интеграция не върна URL адрес за връзка.",
   "on": "Включено",
   "onASignedInAndroidDevice": "На телефон, на който сте влезли, отворете Настройки › Вход и сигурност, докоснете Сканирайте QR за влизане и одобрете влизането.",
   "onByDefaultForNewGroups": "Включено по подразбиране за нови групи",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Показване на работата като резюмета",
   "tokensUsedByTheLatestRun": "Токени, използвани от последното изпълнение",
   "listedTheWorkspaceRoot": "Изброи корена на работното пространство",
-  "noOfficialIntegrationsAreAvailableYet": "Все още няма налични официални интеграции.",
   "addAnMcpServerOrInstallA": "Добавете MCP сървър или инсталирайте умение, за да започнете.",
   "setUp": "Настройка",
   "leaveBlankToKeepTheStoredValue": "Оставете празно, за да запазите съхранената стойност",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Остави достъпен във фонов режим",
   "devicesUseThisComputerTitle": "Позволете на агента да използва този компютър",
   "devicesUseThisComputerDetail": "NeoAgent работи на този компютър, така че агентът ви може да работи в собствените ви приложения и файлове вместо в облачен компютър – само с достъпа, който разрешите.",
-  "devicesUseThisComputer": "Използвай този компютър"
+  "devicesUseThisComputer": "Използвай този компютър",
+  "catalogCategoryCustom": "Собствени",
+  "customIntegration": "Собствена интеграция",
+  "customIntegrationUpload": "Качване на интеграция",
+  "customIntegrationUpdate": "Качване на нова версия",
+  "customIntegrationStarter": "Изтегляне на пример",
+  "customIntegrationChoose": "Избор на zip",
+  "customIntegrationIntro": "Свържете приложение или API, което NeoAgent още не познава. Zip файлът описва как се влиза, какво може да заявява агентът ви и какво могат да следят задачите ви. Той не може да изпълнява код.",
+  "customIntegrationTrust": "Данните ви за вход и всичко, което агентът ви изпраща, отиват само на тези адреси. Инсталирайте интеграции само от хора, на които имате доверие.",
+  "customIntegrationReconnect": "Тази версия се свързва с нови адреси или изисква още данни за вход. Свързаните акаунти трябва да влязат отново.",
+  "customIntegrationTriggers": "Тригери за задачи",
+  "customIntegrationEncrypted": "Съхраняват се шифровани. Агентът ви никога не ги вижда.",
+  "customIntegrationNoFields": "Тази интеграция не изисква данни за вход.",
+  "customIntegrationRemoveTitle": "Премахване на {name}?",
+  "customIntegrationRemoveBody": "Акаунтите ѝ се прекъсват за всички ваши агенти, а задачите, които я използват, спират да работят.",
+  "noIntegrationsAreAvailableYet": "Все още няма налични интеграции.",
+  "integrationDidNotReturnA": "Интеграцията не върна URL адрес за връзка.",
+  "customIntegrationSecrets": "Zip файлът съдържа тайни: {names}. Те се съхраняват шифровани и никога не се показват отново."
 }

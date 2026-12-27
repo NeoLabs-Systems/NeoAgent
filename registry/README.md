@@ -18,7 +18,7 @@ Remote servers only: NeoAgent does not run local MCP processes.
 | `auth` | `oauth` (one-click sign-in), `bearer` (the user pastes a token) or `none` |
 | `authHint` | what token to create, for `bearer` |
 | `docs` | the provider's MCP page |
-| `integration` | id of an official integration that already covers the service; the app shows that instead |
+| `integration` | id of an integration that already covers the service; the app shows that instead |
 
 ## Packages (`packages`)
 

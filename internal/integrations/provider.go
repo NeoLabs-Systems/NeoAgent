@@ -1,8 +1,11 @@
-// Package integrations serves the official integrations: accounts connected to
+// Package integrations serves the integrations: accounts connected to
 // Google, Microsoft, Slack, GitHub and friends, the tools the agent gets from
 // them, and the /api/integrations routes the apps use to connect and manage
 // those accounts. It reads and writes the tables of the Node server's
 // services/integrations and routes/integrations.js.
+//
+// Integrations people add themselves (package custom) take the same path and
+// are visible only to the account that added them.
 //
 // A provider is a small value implementing Provider; the Manager owns
 // everything they share (stored connections, OAuth states, read-only mode,

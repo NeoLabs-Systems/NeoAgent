@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Connectez une plateforme\nde messagerie.",
   "connectAPublicHttpsHomeAssistant": "Connectez un point de terminaison HTTPS Home Assistant public avec un jeton d’accès longue durée. Les adresses de réseau local, de bouclage et privé sont bloquées par le serveur.",
   "connectAccount": "Connecter le compte",
-  "connectAppAccountsIndividuallySoThe": "Connectez les comptes d'application individuellement afin que l'IA puisse utiliser le bon compte pour chaque intégration officielle.",
   "connectArg1": "Connectez {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Tout le reste est éteint.",
   "everythingIsAvailableFromTheDesktop": "Tout est disponible depuis le bureau.",
-  "everythingTheAgentCanUseOfficial": "Tout ce que l'agent peut utiliser : intégrations officielles, serveurs MCP et compétences.",
   "everythingYouTurnedOffForArg1": "Tout ce que vous avez désactivé pour {arg1} revient ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "de sa propre. Il n'est plus jamais affiché après l'enregistrement.",
   "off": "Désactivé",
-  "officialIntegration": "Intégration officielle",
-  "officialIntegrationDidNotReturnA": "L'intégration officielle n'a pas renvoyé d'URL de connexion.",
   "on": "Activé",
   "onASignedInAndroidDevice": "Sur un téléphone connecté, ouvrez Paramètres › Connexion et sécurité, touchez Scanner le QR de connexion et approuvez la connexion.",
   "onByDefaultForNewGroups": "Activé par défaut pour les nouveaux groupes",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Afficher le travail sous forme de résumés",
   "tokensUsedByTheLatestRun": "Jetons utilisés par la dernière exécution",
   "listedTheWorkspaceRoot": "Répertorié la racine de l'espace de travail",
-  "noOfficialIntegrationsAreAvailableYet": "Aucune intégration officielle n'est encore disponible.",
   "addAnMcpServerOrInstallA": "Ajoutez un serveur MCP ou installez une compétence pour commencer.",
   "setUp": "Configurer",
   "leaveBlankToKeepTheStoredValue": "Laisser vide pour conserver la valeur stockée",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Garder disponible en arrière-plan",
   "devicesUseThisComputerTitle": "Laissez votre agent utiliser cet ordinateur",
   "devicesUseThisComputerDetail": "NeoAgent tourne sur cet ordinateur : votre agent peut donc travailler dans vos propres apps et fichiers plutôt que sur un ordinateur cloud, avec uniquement les accès que vous autorisez.",
-  "devicesUseThisComputer": "Utiliser cet ordinateur"
+  "devicesUseThisComputer": "Utiliser cet ordinateur",
+  "catalogCategoryCustom": "Personnelles",
+  "customIntegration": "Intégration personnelle",
+  "customIntegrationUpload": "Importer une intégration",
+  "customIntegrationUpdate": "Importer une nouvelle version",
+  "customIntegrationStarter": "Télécharger un exemple",
+  "customIntegrationChoose": "Choisir un zip",
+  "customIntegrationIntro": "Connectez une application ou une API que NeoAgent ne connaît pas encore. Le zip décrit comment se connecter, ce que votre agent peut demander et ce que vos tâches peuvent surveiller. Il ne peut exécuter aucun code.",
+  "customIntegrationTrust": "Vos identifiants et tout ce que votre agent envoie ne vont qu’à ces adresses. N’installez que des intégrations de personnes de confiance.",
+  "customIntegrationReconnect": "Cette version contacte de nouvelles adresses ou demande d’autres identifiants. Les comptes connectés doivent se reconnecter.",
+  "customIntegrationTriggers": "Déclencheurs de tâches",
+  "customIntegrationEncrypted": "Stockés chiffrés. Votre agent ne les voit jamais.",
+  "customIntegrationNoFields": "Cette intégration ne demande aucun identifiant.",
+  "customIntegrationRemoveTitle": "Supprimer {name} ?",
+  "customIntegrationRemoveBody": "Ses comptes sont déconnectés pour tous vos agents et les tâches qui l’utilisent cessent de fonctionner.",
+  "noIntegrationsAreAvailableYet": "Aucune intégration n’est encore disponible.",
+  "integrationDidNotReturnA": "L’intégration n’a pas renvoyé d’URL de connexion.",
+  "customIntegrationSecrets": "Le zip contient des secrets : {names}. Ils sont stockés chiffrés et ne sont plus jamais affichés."
 }

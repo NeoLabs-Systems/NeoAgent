@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Conectați o platformă\nde mesagerie.",
   "connectAPublicHttpsHomeAssistant": "Conectați un punct final public HTTPS Home Assistant cu un token de acces cu durată lungă de viață. Adresele rețelei locale, loopback și private sunt blocate de server.",
   "connectAccount": "Conectați contul",
-  "connectAppAccountsIndividuallySoThe": "Conectați conturile de aplicație individual, astfel încât AI să poată folosi contul potrivit pentru fiecare integrare oficială.",
   "connectArg1": "Conectați {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Orice altceva este oprit.",
   "everythingIsAvailableFromTheDesktop": "Totul este disponibil de pe desktop.",
-  "everythingTheAgentCanUseOfficial": "Tot ce poate folosi agentul: integrări oficiale, servere MCP și abilități.",
   "everythingYouTurnedOffForArg1": "Tot ce ai dezactivat pentru {arg1} revine ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "propriilor sale. Nu se mai afișează niciodată după salvare.",
   "off": "Oprit",
-  "officialIntegration": "Integrare oficială",
-  "officialIntegrationDidNotReturnA": "Integrarea oficială nu a returnat o adresă URL de conectare.",
   "on": "Pornit",
   "onASignedInAndroidDevice": "Pe un telefon conectat, deschideți Setări › Conectare și securitate, atingeți Scanați QR de conectare și aprobați conectarea.",
   "onByDefaultForNewGroups": "Activat în mod implicit pentru grupuri noi",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Afișați munca ca rezumate",
   "tokensUsedByTheLatestRun": "Jetoane utilizate de ultima rulare",
   "listedTheWorkspaceRoot": "A enumerat rădăcina spațiului de lucru",
-  "noOfficialIntegrationsAreAvailableYet": "Nu sunt încă disponibile integrări oficiale.",
   "addAnMcpServerOrInstallA": "Adăugați un server MCP sau instalați o abilitate pentru a începe.",
   "setUp": "Configurați",
   "leaveBlankToKeepTheStoredValue": "Lăsați necompletat pentru a păstra valoarea stocată",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Păstrează disponibil în fundal",
   "devicesUseThisComputerTitle": "Lasă agentul să folosească acest computer",
   "devicesUseThisComputerDetail": "NeoAgent rulează pe acest computer, așa că agentul tău poate lucra în propriile tale aplicații și fișiere în loc de un computer în cloud – doar cu accesul pe care îl permiți.",
-  "devicesUseThisComputer": "Folosește acest computer"
+  "devicesUseThisComputer": "Folosește acest computer",
+  "catalogCategoryCustom": "Proprii",
+  "customIntegration": "Integrare proprie",
+  "customIntegrationUpload": "Încarcă integrare",
+  "customIntegrationUpdate": "Încarcă o versiune nouă",
+  "customIntegrationStarter": "Descarcă un exemplu",
+  "customIntegrationChoose": "Alege zip",
+  "customIntegrationIntro": "Conectați o aplicație sau un API pe care NeoAgent nu îl cunoaște încă. Fișierul zip descrie cum se face conectarea, ce poate solicita agentul și ce pot urmări sarcinile. Nu poate rula cod.",
+  "customIntegrationTrust": "Datele de conectare și tot ce trimite agentul ajung doar la aceste adrese. Instalați integrări doar de la persoane în care aveți încredere.",
+  "customIntegrationReconnect": "Această versiune contactează adrese noi sau are nevoie de mai multe date de conectare. Conturile conectate trebuie să se conecteze din nou.",
+  "customIntegrationTriggers": "Declanșatoare de sarcini",
+  "customIntegrationEncrypted": "Stocate criptat. Agentul nu le vede niciodată.",
+  "customIntegrationNoFields": "Această integrare nu are nevoie de date de conectare.",
+  "customIntegrationRemoveTitle": "Eliminați {name}?",
+  "customIntegrationRemoveBody": "Conturile ei sunt deconectate pentru toți agenții, iar sarcinile care o folosesc nu mai funcționează.",
+  "noIntegrationsAreAvailableYet": "Nu sunt încă disponibile integrări.",
+  "integrationDidNotReturnA": "Integrarea nu a returnat o adresă URL de conectare.",
+  "customIntegrationSecrets": "Fișierul zip conține secrete: {names}. Sunt stocate criptat și nu mai sunt afișate niciodată."
 }

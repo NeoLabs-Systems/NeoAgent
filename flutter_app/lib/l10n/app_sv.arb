@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Anslut en\nmeddelandeplattform.",
   "connectAPublicHttpsHomeAssistant": "Anslut en offentlig HTTPS Home Assistant-slutpunkt med en Long-Lived Access Token. Lokala, loopback- och privata nätverksadresser blockeras av servern.",
   "connectAccount": "Anslut konto",
-  "connectAppAccountsIndividuallySoThe": "Anslut appkonton individuellt så att AI kan använda rätt konto för varje officiell integration.",
   "connectArg1": "Anslut {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Allt annat är avstängt.",
   "everythingIsAvailableFromTheDesktop": "Allt är tillgängligt från skrivbordet.",
-  "everythingTheAgentCanUseOfficial": "Allt som agenten kan använda: officiella integrationer, MCP-servrar och färdigheter.",
   "everythingYouTurnedOffForArg1": "Allt du stängde av för {arg1} kommer tillbaka ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "sin egen. Den visas aldrig igen efter att ha sparats.",
   "off": "Av",
-  "officialIntegration": "Officiell integration",
-  "officialIntegrationDidNotReturnA": "Officiell integration returnerade ingen anslutnings-URL.",
   "on": "På",
   "onASignedInAndroidDevice": "Öppna Inställningar › Inloggning och säkerhet på en inloggad telefon, tryck på Skanna inloggning QR och godkänn inloggningen.",
   "onByDefaultForNewGroups": "På som standard för nya grupper",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Visa arbete som sammanfattningar",
   "tokensUsedByTheLatestRun": "Tokens som används av den senaste körningen",
   "listedTheWorkspaceRoot": "Listade arbetsytans rot",
-  "noOfficialIntegrationsAreAvailableYet": "Inga officiella integrationer är tillgängliga ännu.",
   "addAnMcpServerOrInstallA": "Lägg till en MCP-server eller installera en färdighet för att komma igång.",
   "setUp": "Ställ in",
   "leaveBlankToKeepTheStoredValue": "Lämna tomt för att behålla det lagrade värdet",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Håll tillgänglig i bakgrunden",
   "devicesUseThisComputerTitle": "Låt din agent använda den här datorn",
   "devicesUseThisComputerDetail": "NeoAgent körs på den här datorn, så din agent kan arbeta i dina egna appar och filer i stället för på en molndator – bara med den åtkomst du tillåter.",
-  "devicesUseThisComputer": "Använd den här datorn"
+  "devicesUseThisComputer": "Använd den här datorn",
+  "catalogCategoryCustom": "Egna",
+  "customIntegration": "Egen integration",
+  "customIntegrationUpload": "Ladda upp integration",
+  "customIntegrationUpdate": "Ladda upp ny version",
+  "customIntegrationStarter": "Ladda ner exempel",
+  "customIntegrationChoose": "Välj zip",
+  "customIntegrationIntro": "Anslut en app eller ett API som NeoAgent inte känner till än. Zip-filen beskriver hur man loggar in, vad din agent kan hämta och vad dina uppgifter kan bevaka. Den kan inte köra någon kod.",
+  "customIntegrationTrust": "Dina inloggningsuppgifter och allt din agent skickar går bara till dessa adresser. Installera bara integrationer från personer du litar på.",
+  "customIntegrationReconnect": "Den här versionen kontaktar nya adresser eller behöver fler inloggningsuppgifter. Anslutna konton måste logga in igen.",
+  "customIntegrationTriggers": "Uppgiftsutlösare",
+  "customIntegrationEncrypted": "Lagras krypterat. Din agent ser dem aldrig.",
+  "customIntegrationNoFields": "Den här integrationen behöver inga inloggningsuppgifter.",
+  "customIntegrationRemoveTitle": "Ta bort {name}?",
+  "customIntegrationRemoveBody": "Dess konton kopplas från för alla dina agenter, och uppgifter som använder den slutar fungera.",
+  "noIntegrationsAreAvailableYet": "Inga integrationer är tillgängliga ännu.",
+  "integrationDidNotReturnA": "Integrationen returnerade ingen anslutnings-URL.",
+  "customIntegrationSecrets": "Zip-filen innehåller hemligheter: {names}. De lagras krypterat och visas aldrig igen."
 }

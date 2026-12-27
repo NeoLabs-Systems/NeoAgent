@@ -757,7 +757,7 @@ func (t toolMCP) Status(userID int64, agentID string) map[int64]dyn.Map {
 	return out
 }
 
-// toolIntegrations is the official integrations manager.
+// toolIntegrations is the integrations manager.
 type toolIntegrations struct {
 	m          *integrations.Manager
 	artifacts  *artifacts.Store

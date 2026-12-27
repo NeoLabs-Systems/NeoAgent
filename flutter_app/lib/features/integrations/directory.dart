@@ -1,5 +1,6 @@
 /// The native directory and remote catalogs use the same translated category IDs.
 String integrationCategoryOf(String id) => switch (id) {
+  _ when id.startsWith('custom_') => 'custom',
   'github' || 'gitlab' || 'tailscale' => 'engineering',
   'airtable' || 'neocloud' || 'neorecall' || 'nextcloud' => 'data',
   'figma' => 'design',

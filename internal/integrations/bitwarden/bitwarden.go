@@ -176,7 +176,7 @@ func (p *Provider) EnvStatus(scope integrations.Scope) integrations.Env {
 	if email != "" {
 		return integrations.Env{Configured: true, Missing: []string{}, Summary: "Bitwarden is ready. Sign in once with the master password to connect the vault.", SetupMode: "user"}
 	}
-	return integrations.Env{Configured: false, Missing: []string{"email"}, Summary: "Add the Bitwarden account email in Official Integrations.", SetupMode: "user"}
+	return integrations.Env{Configured: false, Missing: []string{"email"}, Summary: "Add the Bitwarden account email in Integrations.", SetupMode: "user"}
 }
 
 func (p *Provider) Tools([]string, []integrations.Connection) []integrations.Tool { return nil }

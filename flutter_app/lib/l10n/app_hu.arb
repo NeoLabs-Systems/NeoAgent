@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Csatlakoztasson egy\nüzenetküldő platformot.",
   "connectAPublicHttpsHomeAssistant": "Csatlakoztasson egy nyilvános HTTPS Home Assistant végpontot egy hosszú élettartamú hozzáférési tokennel. A helyi, visszahurkolt és magánhálózati címeket a szerver blokkolja.",
   "connectAccount": "Fiók csatlakoztatása",
-  "connectAppAccountsIndividuallySoThe": "Csatlakoztassa az alkalmazásfiókokat egyenként, hogy az AI minden hivatalos integrációhoz a megfelelő fiókot tudja használni.",
   "connectArg1": "Csatlakoztassa a {arg1}-t",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Minden más ki van kapcsolva.",
   "everythingIsAvailableFromTheDesktop": "Minden elérhető az asztalról.",
-  "everythingTheAgentCanUseOfficial": "Minden, amit az ügynök használhat: hivatalos integrációk, MCP-kiszolgálók és készségek.",
   "everythingYouTurnedOffForArg1": "Minden, amit kikapcsolt a {arg1} esetében, visszatér ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "saját. Mentés után soha többé nem jelenik meg.",
   "off": "Ki",
-  "officialIntegration": "Hivatalos integráció",
-  "officialIntegrationDidNotReturnA": "A hivatalos integráció nem adott vissza kapcsolati URL-t.",
   "on": "Be",
   "onASignedInAndroidDevice": "Egy bejelentkezett telefonon nyissa meg ezt: Beállítások › Bejelentkezés és biztonság, koppintson a Bejelentkezési QR beolvasása gombra, és hagyja jóvá a bejelentkezést.",
   "onByDefaultForNewGroups": "Alapértelmezés szerint be van kapcsolva az új csoportokhoz",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Munka megjelenítése összefoglalóként",
   "tokensUsedByTheLatestRun": "A legutóbbi futtatás során használt tokenek",
   "listedTheWorkspaceRoot": "Felsorolta a munkaterület gyökerét",
-  "noOfficialIntegrationsAreAvailableYet": "Hivatalos integrációk még nem állnak rendelkezésre.",
   "addAnMcpServerOrInstallA": "A kezdéshez adjon hozzá egy MCP-kiszolgálót, vagy telepítsen egy készséget.",
   "setUp": "Állítsa be",
   "leaveBlankToKeepTheStoredValue": "Hagyja üresen a tárolt érték megtartásához",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Elérhető marad a háttérben",
   "devicesUseThisComputerTitle": "Engedd, hogy az ügynököd ezt a számítógépet használja",
   "devicesUseThisComputerDetail": "A NeoAgent ezen a számítógépen fut, így az ügynököd felhőalapú számítógép helyett a saját alkalmazásaidban és fájljaidban dolgozhat – csak az általad engedélyezett hozzáféréssel.",
-  "devicesUseThisComputer": "Ezt a számítógépet használom"
+  "devicesUseThisComputer": "Ezt a számítógépet használom",
+  "catalogCategoryCustom": "Saját",
+  "customIntegration": "Saját integráció",
+  "customIntegrationUpload": "Integráció feltöltése",
+  "customIntegrationUpdate": "Új verzió feltöltése",
+  "customIntegrationStarter": "Példa letöltése",
+  "customIntegrationChoose": "Zip kiválasztása",
+  "customIntegrationIntro": "Csatlakoztasson olyan alkalmazást vagy API-t, amelyet a NeoAgent még nem ismer. A zip leírja a bejelentkezést, azt, hogy az ügynök mit kérhet le, és mit figyelhetnek a feladatok. Kódot nem tud futtatni.",
+  "customIntegrationTrust": "A bejelentkezési adatai és minden, amit az ügynök küld, csak ezekre a címekre jut el. Csak megbízható emberektől telepítsen integrációt.",
+  "customIntegrationReconnect": "Ez a verzió új címekkel kommunikál, vagy további bejelentkezési adatokat igényel. A csatlakoztatott fiókoknak újra be kell jelentkezniük.",
+  "customIntegrationTriggers": "Feladatindítók",
+  "customIntegrationEncrypted": "Titkosítva tárolva. Az ügynök soha nem látja őket.",
+  "customIntegrationNoFields": "Ehhez az integrációhoz nem kellenek bejelentkezési adatok.",
+  "customIntegrationRemoveTitle": "Eltávolítja: {name}?",
+  "customIntegrationRemoveBody": "A fiókjai minden ügynöknél lecsatlakoznak, és az ezt használó feladatok nem működnek tovább.",
+  "noIntegrationsAreAvailableYet": "Integrációk még nem állnak rendelkezésre.",
+  "integrationDidNotReturnA": "Az integráció nem adott vissza kapcsolati URL-t.",
+  "customIntegrationSecrets": "A zip titkos adatokat tartalmaz: {names}. Titkosítva tároljuk őket, és soha többé nem jelennek meg."
 }

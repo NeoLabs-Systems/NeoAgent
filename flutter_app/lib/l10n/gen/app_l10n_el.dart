@@ -2251,10 +2251,6 @@ class AppL10nEl extends AppL10n {
   String get connectAccount => 'Σύνδεση λογαριασμού';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Συνδέστε τους λογαριασμούς εφαρμογών μεμονωμένα, ώστε το AI να μπορεί να χρησιμοποιεί τον σωστό λογαριασμό για κάθε επίσημη ενσωμάτωση.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Συνδέστε το $arg1';
   }
@@ -3295,10 +3291,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Όλα είναι διαθέσιμα από την επιφάνεια εργασίας.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Όλα όσα μπορεί να χρησιμοποιήσει ο πράκτορας: επίσημες ενσωματώσεις, διακομιστές MCP και δεξιότητες.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5449,13 +5441,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get off => 'Ανενεργό';
-
-  @override
-  String get officialIntegration => 'Επίσημη ένταξη';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Η επίσημη ενσωμάτωση δεν επέστρεψε διεύθυνση URL σύνδεσης.';
 
   @override
   String get on => 'Ενεργό';
@@ -9142,10 +9127,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Αναφέρθηκε η ρίζα του χώρου εργασίας';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Δεν υπάρχουν ακόμη διαθέσιμες επίσημες ενσωματώσεις.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14955,4 +14936,67 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Χρήση αυτού του υπολογιστή';
+
+  @override
+  String get catalogCategoryCustom => 'Δικές μου';
+
+  @override
+  String get customIntegration => 'Προσαρμοσμένη ενσωμάτωση';
+
+  @override
+  String get customIntegrationUpload => 'Μεταφόρτωση ενσωμάτωσης';
+
+  @override
+  String get customIntegrationUpdate => 'Μεταφόρτωση νέας έκδοσης';
+
+  @override
+  String get customIntegrationStarter => 'Λήψη παραδείγματος';
+
+  @override
+  String get customIntegrationChoose => 'Επιλογή zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Συνδέστε μια εφαρμογή ή API που το NeoAgent δεν γνωρίζει ακόμη. Το zip περιγράφει τη σύνδεση, τι μπορεί να ζητά ο πράκτοράς σας και τι μπορούν να παρακολουθούν οι εργασίες σας. Δεν μπορεί να εκτελέσει κώδικα.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Τα στοιχεία σύνδεσής σας και ό,τι στέλνει ο πράκτοράς σας πηγαίνουν μόνο σε αυτές τις διευθύνσεις. Εγκαταστήστε ενσωματώσεις μόνο από άτομα που εμπιστεύεστε.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Αυτή η έκδοση επικοινωνεί με νέες διευθύνσεις ή χρειάζεται περισσότερα στοιχεία σύνδεσης. Οι συνδεδεμένοι λογαριασμοί πρέπει να συνδεθούν ξανά.';
+
+  @override
+  String get customIntegrationTriggers => 'Εναύσματα εργασιών';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Αποθηκεύονται κρυπτογραφημένα. Ο πράκτοράς σας δεν τα βλέπει ποτέ.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Αυτή η ενσωμάτωση δεν χρειάζεται στοιχεία σύνδεσης.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Κατάργηση του $name;';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Οι λογαριασμοί της αποσυνδέονται για όλους τους πράκτορές σας και οι εργασίες που τη χρησιμοποιούν σταματούν να λειτουργούν.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Δεν υπάρχουν ακόμη διαθέσιμες ενσωματώσεις.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Η ενσωμάτωση δεν επέστρεψε διεύθυνση URL σύνδεσης.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Το zip περιέχει μυστικά: $names. Αποθηκεύονται κρυπτογραφημένα και δεν εμφανίζονται ποτέ ξανά.';
+  }
 }

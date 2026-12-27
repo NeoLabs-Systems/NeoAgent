@@ -61,7 +61,7 @@ Shared building blocks (sessions, sign-in, sealed secrets, rate limits, SSRF-saf
 | Android | `android` | Android emulators and devices over ADB |
 | Task runtime | `tasks`, `triggers` | Schedules, triggers, task runs and result delivery |
 | Messaging manager | `messaging`, `sharedmessaging` | Messaging platform adapters and the inbound queue |
-| Integration manager | `integrations` | Official integrations, OAuth, integration tools |
+| Integration manager | `integrations` | Integrations, OAuth, integration tools |
 | Memory | `memory` | Memories, facts, recall, core memory, ingestion from connected accounts |
 | MCP client | `mcpserver` | Remote MCP server connections and their tools |
 | Skills | `skills`, `skilllearning` | Skills from `agent-data/skills`, skills learned from runs |

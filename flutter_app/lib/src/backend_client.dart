@@ -2030,6 +2030,63 @@ class BackendClient {
     );
   }
 
+  // ── Custom integrations ───────────────────────────────────────────────
+
+  /// Whether people may add integrations of their own on this server.
+  Future<Map<String, dynamic>> fetchCustomIntegrationStatus(String baseUrl) {
+    return getMap(baseUrl, '/api/custom-integrations');
+  }
+
+  /// Checks an uploaded integration zip and, with [install], installs it.
+  /// Both answer what the integration contacts and can do.
+  Future<Map<String, dynamic>> uploadCustomIntegration(
+    String baseUrl, {
+    required String filename,
+    required Uint8List bytes,
+    required bool install,
+  }) async {
+    final response = await _httpClient.postMultipart(
+      _resolveUri(
+        baseUrl,
+        install
+            ? '/api/custom-integrations'
+            : '/api/custom-integrations/inspect',
+      ),
+      fieldName: 'archive',
+      filename: filename,
+      bytes: bytes,
+    );
+    _throwIfError(response);
+    return _asMap(_decodeJson(response.body));
+  }
+
+  Future<Map<String, dynamic>> removeCustomIntegration(
+    String baseUrl,
+    String name,
+  ) {
+    return deleteMap(
+      baseUrl,
+      '/api/custom-integrations/${Uri.encodeComponent(name)}',
+    );
+  }
+
+  /// An example integration to edit and upload.
+  Future<NeoDownload> downloadCustomIntegrationStarter(String baseUrl) async {
+    final response = await _request(
+      'GET',
+      _resolveUri(baseUrl, '/api/custom-integrations/starter'),
+    );
+    _throwIfError(response);
+    return NeoDownload(
+      bytes: response.bodyBytes,
+      filename: NeoDownload.filenameFrom(
+        response.headers['content-disposition'],
+        'neoagent-integration.zip',
+      ),
+      mimeType: response.headers['content-type'] ?? 'application/zip',
+    );
+  }
+
   // ── Skills & plugins hub ──────────────────────────────────────────────
 
   Future<Map<String, dynamic>> fetchHubCatalog(String baseUrl) {

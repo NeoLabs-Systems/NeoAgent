@@ -15,7 +15,7 @@ void _showControllerError(
   );
 }
 
-/// Everything about one official integration, shown from the Tools page:
+/// Everything about one integration, shown from the Tools page:
 /// what needs doing (if anything), the connected accounts once each, and for
 /// multi-app integrations which apps are on.
 class IntegrationDetailView extends StatelessWidget {
@@ -136,6 +136,8 @@ class IntegrationDetailView extends StatelessWidget {
                 label: Text(appStrings.yourOAuthApp),
               ),
             ],
+            if (item.custom)
+              _CustomIntegrationSection(controller: controller, item: item),
           ],
         );
       },
@@ -179,6 +181,22 @@ Widget? _integrationPrimaryAction(
   NeoAgentController controller,
   OfficialIntegrationItem item,
 ) {
+  if (item.custom) {
+    void open() => _openCustomIntegrationConnect(context, controller, item);
+    return item.isConnected
+        ? OutlinedButton.icon(
+            onPressed: open,
+            icon: const Icon(Icons.add_rounded),
+            label: Text(appStrings.addAccount),
+          )
+        : FilledButton.icon(
+            onPressed: open,
+            icon: const Icon(Icons.link_rounded),
+            label: Text(
+              item.hasExpiredAccounts ? appStrings.reconnect : appStrings.connect,
+            ),
+          );
+  }
   switch (item.connectionMethod) {
     case 'device':
       if (!PhoneSync.supported) return null;
@@ -2334,6 +2352,7 @@ class _OfficialIntegrationIcon extends StatelessWidget {
       'email' || 'mail' => Icons.alternate_email_rounded,
       'calendar' => Icons.event_rounded,
       'phone' => Icons.smartphone_rounded,
+      'custom' => Icons.extension_rounded,
       _ => null,
     };
     final letter = switch (icon) {

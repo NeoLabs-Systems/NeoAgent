@@ -218,6 +218,9 @@ func (r *Runtime) validation(ctx context.Context, userID int64, agentID string, 
 	return &validation{
 		ctx: ctx, db: r.cfg.DB, userID: userID, agentID: agentID, taskID: taskID,
 		hasIntegrations: r.cfg.Integrations != nil, timeZone: r.userZone(ctx, userID),
+		checkCustomTrigger: func(providerKey, trigger string, params *jsv.Object) error {
+			return r.cfg.Integrations.CheckCustomTrigger(ctx, userID, providerKey, trigger, params)
+		},
 	}
 }
 
@@ -253,6 +256,10 @@ func (r *Runtime) TriggerCatalog(ctx context.Context, userID int64, agentID stri
 		case a.Type == "schedule", a.Type == "manual", a.Type == "webhook":
 		case a.Poll != nil && a.Poll.FetchWeb != nil:
 			available = r.cfg.Web != nil
+		case a.ProviderPrefix != "":
+			if available, err = r.hasConnectedPrefix(ctx, userID, agentID, a.ProviderPrefix); err != nil {
+				return nil, err
+			}
 		default:
 			if available, err = r.hasConnectedApp(ctx, userID, agentID, a.ProviderKey, a.AppKey); err != nil {
 				return nil, err
@@ -261,6 +268,19 @@ func (r *Runtime) TriggerCatalog(ctx context.Context, userID int64, agentID stri
 		out = append(out, CatalogEntry{a.Type, a.Label, nilIfEmpty(a.ProviderKey), nilIfEmpty(a.AppKey), available})
 	}
 	return out, nil
+}
+
+// hasConnectedPrefix is hasConnectedApp for a trigger that serves every
+// integration of a kind.
+func (r *Runtime) hasConnectedPrefix(ctx context.Context, userID int64, agentID, prefix string) (bool, error) {
+	if r.cfg.Integrations == nil {
+		return false, nil
+	}
+	var found bool
+	err := r.cfg.DB.R.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM integration_connections
+		WHERE user_id = ? AND agent_id = ? AND status = 'connected' AND substr(provider_key, 1, ?) = ?)`,
+		userID, agentID, len(prefix), prefix).Scan(&found)
+	return found, err
 }
 
 func (r *Runtime) hasConnectedApp(ctx context.Context, userID int64, agentID, providerKey, appKey string) (bool, error) {

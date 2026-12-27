@@ -22,6 +22,10 @@ type Adapter struct {
 	Label       string
 	ProviderKey string // the integration it needs, if any
 	AppKey      string
+	// ProviderPrefix, instead of ProviderKey, lets the trigger use any
+	// integration whose key starts with it; its settings name the one in
+	// "provider".
+	ProviderPrefix string
 	// ConfigHint tells the model how to write the trigger's settings.
 	ConfigHint string
 	// Validate checks and normalizes a trigger's settings.
@@ -44,7 +48,9 @@ type validation struct {
 	agentID         string
 	taskID          int64
 	hasIntegrations bool
-	timeZone        *time.Location
+	// checkCustomTrigger is Integrations.CheckCustomTrigger for this account.
+	checkCustomTrigger func(providerKey, trigger string, params *jsv.Object) error
+	timeZone           *time.Location
 }
 
 // Row is something a poll found: a fingerprint that identifies it, when it
@@ -375,12 +381,16 @@ type connection struct {
 // ownedConnection finds the connection a trigger names, which must be the
 // agent's own, connected, and of the provider (and app) the trigger needs.
 func (vc *validation) ownedConnection(config *jsv.Object, providerKey, appKey string) (*connection, error) {
+	return vc.findConnection(config, appKey, func(key string) bool { return key == jsv.Trim(providerKey) })
+}
+
+func (vc *validation) findConnection(config *jsv.Object, appKey string, isProvider func(key string) bool) (*connection, error) {
 	id := jsv.Number(pick(config, "connectionId", "connection_id"))
 	if !jsv.IsInteger(id) || id <= 0 {
 		return nil, errors.New("A valid integration connection is required.")
 	}
 	if !vc.hasIntegrations {
-		return nil, errors.New("Official integration manager is not available.")
+		return nil, errors.New("Integration manager is not available.")
 	}
 	var c connection
 	err := vc.db.W.QueryRowContext(vc.ctx, `SELECT id, provider_key, app_key, status, account_email FROM integration_connections WHERE user_id = ? AND agent_id = ? AND id = ?`,
@@ -392,7 +402,7 @@ func (vc *validation) ownedConnection(config *jsv.Object, providerKey, appKey st
 		return nil, err
 	}
 	switch {
-	case jsv.Trim(c.Provider) != jsv.Trim(providerKey):
+	case !isProvider(jsv.Trim(c.Provider)):
 		return nil, errors.New("Integration connection does not match the selected provider.")
 	case appKey != "" && jsv.Trim(c.App) != jsv.Trim(appKey):
 		return nil, errors.New("Integration connection does not match the selected app.")

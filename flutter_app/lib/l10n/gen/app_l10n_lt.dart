@@ -2246,10 +2246,6 @@ class AppL10nLt extends AppL10n {
   String get connectAccount => 'Prijunkite paskyrą';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Prijunkite programų paskyras atskirai, kad AI galėtų naudoti tinkamą paskyrą kiekvienai oficialiai integracijai.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Prijunkite $arg1';
   }
@@ -3268,10 +3264,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Viskas pasiekiama iš darbalaukio.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Viskas, ką gali naudoti agentas: oficialios integracijos, MCP serveriai ir įgūdžiai.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5410,13 +5402,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get off => 'Išjungta';
-
-  @override
-  String get officialIntegration => 'Oficiali integracija';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Oficiali integracija nepateikė ryšio URL.';
 
   @override
   String get on => 'Įjungta';
@@ -9092,10 +9077,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Nurodyta darbo srities šaknis';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Dar nėra oficialių integracijų.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14889,4 +14870,65 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Naudoti šį kompiuterį';
+
+  @override
+  String get catalogCategoryCustom => 'Savos';
+
+  @override
+  String get customIntegration => 'Sava integracija';
+
+  @override
+  String get customIntegrationUpload => 'Įkelti integraciją';
+
+  @override
+  String get customIntegrationUpdate => 'Įkelti naują versiją';
+
+  @override
+  String get customIntegrationStarter => 'Atsisiųsti pavyzdį';
+
+  @override
+  String get customIntegrationChoose => 'Pasirinkti zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Prijunkite programą ar API, kurios NeoAgent dar nepažįsta. Zip faile aprašoma, kaip prisijungti, ko gali prašyti agentas ir ką gali stebėti užduotys. Jis negali vykdyti kodo.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Jūsų prisijungimo duomenys ir viskas, ką siunčia agentas, keliauja tik šiais adresais. Diekite integracijas tik iš žmonių, kuriais pasitikite.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Ši versija jungiasi prie naujų adresų arba reikalauja daugiau prisijungimo duomenų. Prijungtos paskyros turi prisijungti iš naujo.';
+
+  @override
+  String get customIntegrationTriggers => 'Užduočių paleidikliai';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Saugoma užšifruota. Jūsų agentas jų niekada nemato.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Šiai integracijai nereikia prisijungimo duomenų.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Pašalinti $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Jos paskyros atjungiamos visiems jūsų agentams, o ją naudojančios užduotys nustoja veikti.';
+
+  @override
+  String get noIntegrationsAreAvailableYet => 'Dar nėra integracijų.';
+
+  @override
+  String get integrationDidNotReturnA => 'Integracija nepateikė ryšio URL.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip faile yra slaptų duomenų: $names. Jie saugomi užšifruoti ir daugiau niekada nerodomi.';
+  }
 }

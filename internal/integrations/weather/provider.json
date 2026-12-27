@@ -1,7 +1,7 @@
 {
   "key": "weather",
   "label": "Weather",
-  "description": "Official weather integration powered by Open-Meteo public APIs (no API key required).",
+  "description": "Weather integration powered by Open-Meteo public APIs (no API key required).",
   "icon": "weather",
   "requiresRefreshToken": false,
   "apps": [

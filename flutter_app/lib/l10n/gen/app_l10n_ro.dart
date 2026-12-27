@@ -2239,10 +2239,6 @@ class AppL10nRo extends AppL10n {
   String get connectAccount => 'Conectați contul';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Conectați conturile de aplicație individual, astfel încât AI să poată folosi contul potrivit pentru fiecare integrare oficială.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Conectați $arg1';
   }
@@ -3272,10 +3268,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Totul este disponibil de pe desktop.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Tot ce poate folosi agentul: integrări oficiale, servere MCP și abilități.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5420,13 +5412,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get off => 'Oprit';
-
-  @override
-  String get officialIntegration => 'Integrare oficială';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Integrarea oficială nu a returnat o adresă URL de conectare.';
 
   @override
   String get on => 'Pornit';
@@ -9106,10 +9091,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'A enumerat rădăcina spațiului de lucru';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Nu sunt încă disponibile integrări oficiale.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14912,4 +14893,67 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Folosește acest computer';
+
+  @override
+  String get catalogCategoryCustom => 'Proprii';
+
+  @override
+  String get customIntegration => 'Integrare proprie';
+
+  @override
+  String get customIntegrationUpload => 'Încarcă integrare';
+
+  @override
+  String get customIntegrationUpdate => 'Încarcă o versiune nouă';
+
+  @override
+  String get customIntegrationStarter => 'Descarcă un exemplu';
+
+  @override
+  String get customIntegrationChoose => 'Alege zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Conectați o aplicație sau un API pe care NeoAgent nu îl cunoaște încă. Fișierul zip descrie cum se face conectarea, ce poate solicita agentul și ce pot urmări sarcinile. Nu poate rula cod.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Datele de conectare și tot ce trimite agentul ajung doar la aceste adrese. Instalați integrări doar de la persoane în care aveți încredere.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Această versiune contactează adrese noi sau are nevoie de mai multe date de conectare. Conturile conectate trebuie să se conecteze din nou.';
+
+  @override
+  String get customIntegrationTriggers => 'Declanșatoare de sarcini';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Stocate criptat. Agentul nu le vede niciodată.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Această integrare nu are nevoie de date de conectare.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Eliminați $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Conturile ei sunt deconectate pentru toți agenții, iar sarcinile care o folosesc nu mai funcționează.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Nu sunt încă disponibile integrări.';
+
+  @override
+  String get integrationDidNotReturnA =>
+      'Integrarea nu a returnat o adresă URL de conectare.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Fișierul zip conține secrete: $names. Sunt stocate criptat și nu mai sunt afișate niciodată.';
+  }
 }

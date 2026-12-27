@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Podłącz platformę do\nprzesyłania wiadomości.",
   "connectAPublicHttpsHomeAssistant": "Połącz publiczny punkt końcowy HTTPS Home Assistant z długotrwałym tokenem dostępu. Adresy sieci lokalnej, sprzężenia zwrotnego i prywatnego są blokowane przez serwer.",
   "connectAccount": "Połącz konto",
-  "connectAppAccountsIndividuallySoThe": "Połącz konta aplikacji indywidualnie, aby sztuczna inteligencja mogła używać odpowiedniego konta do każdej oficjalnej integracji.",
   "connectArg1": "Podłącz {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Wszystko inne jest wyłączone.",
   "everythingIsAvailableFromTheDesktop": "Wszystko jest dostępne z poziomu pulpitu.",
-  "everythingTheAgentCanUseOfficial": "Wszystko, z czego może korzystać agent: oficjalne integracje, serwery MCP i umiejętności.",
   "everythingYouTurnedOffForArg1": "Wszystko, co wyłączyłeś dla {arg1}, powraca ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "własnego. Po zapisaniu nie jest już nigdy więcej pokazywany.",
   "off": "Wyłączone",
-  "officialIntegration": "Oficjalna integracja",
-  "officialIntegrationDidNotReturnA": "Oficjalna integracja nie zwróciła adresu URL połączenia.",
   "on": "Włączone",
   "onASignedInAndroidDevice": "Na zalogowanym telefonie otwórz Ustawienia › Logowanie i bezpieczeństwo, dotknij Zeskanuj kod QR logowania i zatwierdź logowanie.",
   "onByDefaultForNewGroups": "Domyślnie włączone dla nowych grup",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Pokaż pracę jako podsumowanie",
   "tokensUsedByTheLatestRun": "Tokeny używane w ostatnim uruchomieniu",
   "listedTheWorkspaceRoot": "Wyświetlono katalog główny obszaru roboczego",
-  "noOfficialIntegrationsAreAvailableYet": "Nie są jeszcze dostępne żadne oficjalne integracje.",
   "addAnMcpServerOrInstallA": "Aby rozpocząć, dodaj serwer MCP lub zainstaluj umiejętność.",
   "setUp": "Skonfiguruj",
   "leaveBlankToKeepTheStoredValue": "Pozostaw puste, aby zachować zapisaną wartość",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Zachowaj dostępność w tle",
   "devicesUseThisComputerTitle": "Pozwól agentowi używać tego komputera",
   "devicesUseThisComputerDetail": "NeoAgent działa na tym komputerze, więc Twój agent może pracować w Twoich aplikacjach i plikach zamiast na komputerze w chmurze – tylko z dostępem, na który pozwolisz.",
-  "devicesUseThisComputer": "Użyj tego komputera"
+  "devicesUseThisComputer": "Użyj tego komputera",
+  "catalogCategoryCustom": "Własne",
+  "customIntegration": "Własna integracja",
+  "customIntegrationUpload": "Prześlij integrację",
+  "customIntegrationUpdate": "Prześlij nową wersję",
+  "customIntegrationStarter": "Pobierz przykład",
+  "customIntegrationChoose": "Wybierz zip",
+  "customIntegrationIntro": "Połącz aplikację lub API, których NeoAgent jeszcze nie zna. Plik zip opisuje logowanie, to, o co może pytać agent, i co mogą śledzić zadania. Nie może uruchamiać kodu.",
+  "customIntegrationTrust": "Twoje dane logowania i wszystko, co wysyła agent, trafiają tylko pod te adresy. Instaluj integracje tylko od osób, którym ufasz.",
+  "customIntegrationReconnect": "Ta wersja łączy się z nowymi adresami lub wymaga dodatkowych danych logowania. Połączone konta muszą zalogować się ponownie.",
+  "customIntegrationTriggers": "Wyzwalacze zadań",
+  "customIntegrationEncrypted": "Przechowywane w postaci zaszyfrowanej. Agent nigdy ich nie widzi.",
+  "customIntegrationNoFields": "Ta integracja nie wymaga danych logowania.",
+  "customIntegrationRemoveTitle": "Usunąć {name}?",
+  "customIntegrationRemoveBody": "Jej konta zostaną odłączone u wszystkich agentów, a zadania, które z niej korzystają, przestaną działać.",
+  "noIntegrationsAreAvailableYet": "Nie są jeszcze dostępne żadne integracje.",
+  "integrationDidNotReturnA": "Integracja nie zwróciła adresu URL połączenia.",
+  "customIntegrationSecrets": "Plik zip zawiera sekrety: {names}. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane."
 }

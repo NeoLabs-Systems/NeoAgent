@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Connetti una piattaforma\ndi messaggistica.",
   "connectAPublicHttpsHomeAssistant": "Connetti un endpoint HTTPS Home Assistant pubblico con un token di accesso di lunga durata. Gli indirizzi di rete locale, di loopback e privata sono bloccati dal server.",
   "connectAccount": "Connetti conto",
-  "connectAppAccountsIndividuallySoThe": "Collega gli account delle app individualmente in modo che l'IA possa utilizzare l'account giusto per ogni integrazione ufficiale.",
   "connectArg1": "Collega {arg1}",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Tutto il resto è spento.",
   "everythingIsAvailableFromTheDesktop": "Tutto è disponibile dal desktop.",
-  "everythingTheAgentCanUseOfficial": "Tutto ciò che l'agente può utilizzare: integrazioni ufficiali, server MCP e competenze.",
   "everythingYouTurnedOffForArg1": "Tutto ciò che hai disattivato per {arg1} ritorna ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "di suo. Non verrà mai più visualizzato dopo il salvataggio.",
   "off": "Disattivo",
-  "officialIntegration": "Integrazione ufficiale",
-  "officialIntegrationDidNotReturnA": "L'integrazione ufficiale non ha restituito un URL di connessione.",
   "on": "Attivo",
   "onASignedInAndroidDevice": "Su un telefono con accesso effettuato, apri Impostazioni › Accesso e sicurezza, tocca Scansiona il QR di accesso e approva l'accesso.",
   "onByDefaultForNewGroups": "Attivo per impostazione predefinita per i nuovi gruppi",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Mostra il lavoro come riepilogo",
   "tokensUsedByTheLatestRun": "Token utilizzati dall'ultima esecuzione",
   "listedTheWorkspaceRoot": "Elencata la radice dell'area di lavoro",
-  "noOfficialIntegrationsAreAvailableYet": "Non sono ancora disponibili integrazioni ufficiali.",
   "addAnMcpServerOrInstallA": "Aggiungi un server MCP o installa una competenza per iniziare.",
   "setUp": "Configura",
   "leaveBlankToKeepTheStoredValue": "Lasciare vuoto per mantenere il valore memorizzato",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Mantieni disponibile in background",
   "devicesUseThisComputerTitle": "Lascia che il tuo agente usi questo computer",
   "devicesUseThisComputerDetail": "NeoAgent è in esecuzione su questo computer, quindi il tuo agente può lavorare nelle tue app e nei tuoi file invece che su un computer cloud, solo con gli accessi che consenti.",
-  "devicesUseThisComputer": "Usa questo computer"
+  "devicesUseThisComputer": "Usa questo computer",
+  "catalogCategoryCustom": "Personali",
+  "customIntegration": "Integrazione personale",
+  "customIntegrationUpload": "Carica integrazione",
+  "customIntegrationUpdate": "Carica nuova versione",
+  "customIntegrationStarter": "Scarica esempio",
+  "customIntegrationChoose": "Scegli zip",
+  "customIntegrationIntro": "Collega un’app o un’API che NeoAgent non conosce ancora. Lo zip descrive come accedere, cosa può richiedere il tuo agente e cosa possono monitorare le tue attività. Non può eseguire codice.",
+  "customIntegrationTrust": "I tuoi dati di accesso e tutto ciò che invia il tuo agente vanno solo a questi indirizzi. Installa integrazioni solo da persone di cui ti fidi.",
+  "customIntegrationReconnect": "Questa versione contatta nuovi indirizzi o richiede altri dati di accesso. Gli account collegati devono accedere di nuovo.",
+  "customIntegrationTriggers": "Attivatori di attività",
+  "customIntegrationEncrypted": "Salvati in forma cifrata. Il tuo agente non li vede mai.",
+  "customIntegrationNoFields": "Questa integrazione non richiede dati di accesso.",
+  "customIntegrationRemoveTitle": "Rimuovere {name}?",
+  "customIntegrationRemoveBody": "I suoi account vengono scollegati per tutti i tuoi agenti e le attività che la usano smettono di funzionare.",
+  "noIntegrationsAreAvailableYet": "Non sono ancora disponibili integrazioni.",
+  "integrationDidNotReturnA": "L’integrazione non ha restituito un URL di connessione.",
+  "customIntegrationSecrets": "Lo zip contiene segreti: {names}. Vengono salvati cifrati e non vengono più mostrati."
 }

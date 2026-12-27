@@ -31,6 +31,9 @@ type Stack struct {
 	Box *secretbox.Box
 	Svc *integrations.Services
 	Mgr *integrations.Manager
+	API *integrations.API
+	// Mux is what Srv serves; a provider's own routes are added to it.
+	Mux *http.ServeMux
 
 	mu    sync.Mutex
 	env   map[string]string
@@ -65,7 +68,7 @@ func New(t *testing.T, makeProviders func(*integrations.Services) []integrations
 	if err != nil {
 		t.Fatal(err)
 	}
-	api := integrations.New(integrations.Config{
+	s.API = integrations.New(integrations.Config{
 		Manager: s.Mgr,
 		UserID: func(r *http.Request) (int64, bool) {
 			id, err := strconv.ParseInt(r.Header.Get("X-Test-User"), 10, 64)
@@ -77,9 +80,9 @@ func New(t *testing.T, makeProviders func(*integrations.Services) []integrations
 			s.mu.Unlock()
 		},
 	})
-	mux := http.NewServeMux()
-	api.Routes(mux)
-	s.Srv = httptest.NewServer(mux)
+	s.Mux = http.NewServeMux()
+	s.API.Routes(s.Mux)
+	s.Srv = httptest.NewServer(s.Mux)
 	t.Cleanup(s.Srv.Close)
 	s.Exec(t, `INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x'), (2, 'bob', 'x')`)
 	return s

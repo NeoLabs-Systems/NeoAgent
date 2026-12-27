@@ -1,7 +1,7 @@
 {
   "key": "slack",
   "label": "Slack",
-  "description": "Official Slack OAuth integration for workspace, channel, and messaging workflows.",
+  "description": "Slack OAuth integration for workspace, channel, and messaging workflows.",
   "icon": "slack",
   "requiresRefreshToken": false,
   "apps": [

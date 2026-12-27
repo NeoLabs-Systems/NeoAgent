@@ -2154,7 +2154,6 @@
   "connectAMessagingPlatform": "Verbind een\nberichtenplatform.",
   "connectAPublicHttpsHomeAssistant": "Verbind een openbaar HTTPS Home Assistant-eindpunt met een langlevend toegangstoken. Lokale, loopback- en particuliere netwerkadressen worden door de server geblokkeerd.",
   "connectAccount": "Account verbinden",
-  "connectAppAccountsIndividuallySoThe": "Verbind app-accounts afzonderlijk, zodat de AI voor elke officiële integratie het juiste account kan gebruiken.",
   "connectArg1": "Sluit {arg1} aan",
   "@connectArg1": {
     "placeholders": {
@@ -2651,7 +2650,6 @@
   },
   "everythingElseIsTurnedOff": "Al het andere is uitgeschakeld.",
   "everythingIsAvailableFromTheDesktop": "Alles is beschikbaar vanaf de desktop.",
-  "everythingTheAgentCanUseOfficial": "Alles wat de agent kan gebruiken: officiële integraties, MCP-servers en vaardigheden.",
   "everythingYouTurnedOffForArg1": "Alles wat u voor {arg1} hebt uitgeschakeld, komt terug ",
   "@everythingYouTurnedOffForArg1": {
     "placeholders": {
@@ -3868,8 +3866,6 @@
   },
   "ofItsOwnItIsNever": "van zichzelf. Na het opslaan wordt deze nooit meer weergegeven.",
   "off": "Uit",
-  "officialIntegration": "Officiële integratie",
-  "officialIntegrationDidNotReturnA": "Officiële integratie heeft geen verbindings-URL geretourneerd.",
   "on": "Aan",
   "onASignedInAndroidDevice": "Open op een ingelogde telefoon Instellingen › Inloggen en beveiliging, tik op QR-aanmelding scannen en keur de aanmelding goed.",
   "onByDefaultForNewGroups": "Standaard ingeschakeld voor nieuwe groepen",
@@ -5722,7 +5718,6 @@
   "showWorkAsSummaries": "Toon werk als samenvattingen",
   "tokensUsedByTheLatestRun": "Tokens gebruikt door de laatste run",
   "listedTheWorkspaceRoot": "Vermeld de hoofdmap van de werkruimte",
-  "noOfficialIntegrationsAreAvailableYet": "Er zijn nog geen officiële integraties beschikbaar.",
   "addAnMcpServerOrInstallA": "Voeg een MCP-server toe of installeer een vaardigheid om aan de slag te gaan.",
   "setUp": "Instellen",
   "leaveBlankToKeepTheStoredValue": "Laat dit leeg om de opgeslagen waarde te behouden",
@@ -8191,5 +8186,22 @@
   "desktopKeepAvailable": "Beschikbaar houden op de achtergrond",
   "devicesUseThisComputerTitle": "Laat je agent deze computer gebruiken",
   "devicesUseThisComputerDetail": "NeoAgent draait op deze computer, dus je agent kan in je eigen apps en bestanden werken in plaats van op een cloudcomputer – alleen met de toegang die jij toestaat.",
-  "devicesUseThisComputer": "Deze computer gebruiken"
+  "devicesUseThisComputer": "Deze computer gebruiken",
+  "catalogCategoryCustom": "Eigen",
+  "customIntegration": "Eigen integratie",
+  "customIntegrationUpload": "Integratie uploaden",
+  "customIntegrationUpdate": "Nieuwe versie uploaden",
+  "customIntegrationStarter": "Voorbeeld downloaden",
+  "customIntegrationChoose": "Zip kiezen",
+  "customIntegrationIntro": "Verbind een app of API die NeoAgent nog niet kent. De zip beschrijft hoe je inlogt, wat je agent kan opvragen en wat je taken kunnen volgen. Hij kan geen code uitvoeren.",
+  "customIntegrationTrust": "Je inloggegevens en alles wat je agent verstuurt, gaan alleen naar deze adressen. Installeer alleen integraties van mensen die je vertrouwt.",
+  "customIntegrationReconnect": "Deze versie maakt contact met nieuwe adressen of heeft meer inloggegevens nodig. Verbonden accounts moeten opnieuw inloggen.",
+  "customIntegrationTriggers": "Taaktriggers",
+  "customIntegrationEncrypted": "Versleuteld opgeslagen. Je agent ziet ze nooit.",
+  "customIntegrationNoFields": "Deze integratie heeft geen inloggegevens nodig.",
+  "customIntegrationRemoveTitle": "{name} verwijderen?",
+  "customIntegrationRemoveBody": "De accounts worden voor al je agents losgekoppeld en taken die de integratie gebruiken, werken niet meer.",
+  "noIntegrationsAreAvailableYet": "Er zijn nog geen integraties beschikbaar.",
+  "integrationDidNotReturnA": "De integratie heeft geen verbindings-URL geretourneerd.",
+  "customIntegrationSecrets": "De zip bevat geheimen: {names}. Ze worden versleuteld opgeslagen en nooit meer getoond."
 }

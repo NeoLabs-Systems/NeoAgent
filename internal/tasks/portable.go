@@ -209,9 +209,12 @@ func (r *Runtime) planRoutine(ctx context.Context, userID int64, agentID string,
 	input := jsv.NewObject().Set("name", plan.Name).Set("triggerType", plan.TriggerType).
 		Set("triggerConfig", triggerConfig).Set("taskConfig", portableConfig(routine.Val("taskConfig"))).Set("enabled", false)
 
-	if a := r.adapter(plan.TriggerType); a != nil && a.ProviderKey != "" {
+	if a := r.adapter(plan.TriggerType); a != nil && a.ProviderKey+a.ProviderPrefix != "" {
 		plan.ProviderKey, plan.AppKey = a.ProviderKey, a.AppKey
-		id, err := r.connectionFor(ctx, userID, agentID, a.ProviderKey, a.AppKey)
+		if a.ProviderPrefix != "" {
+			plan.ProviderKey = jsv.Trim(jsv.Text(triggerConfig.Val("provider")))
+		}
+		id, err := r.connectionFor(ctx, userID, agentID, plan.ProviderKey, plan.AppKey)
 		if err != nil {
 			plan.Status, plan.Reason = PlanInvalid, err.Error()
 			return plan, nil

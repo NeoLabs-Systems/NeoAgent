@@ -2241,10 +2241,6 @@ class AppL10nHr extends AppL10n {
   String get connectAccount => 'Connect Account';
 
   @override
-  String get connectAppAccountsIndividuallySoThe =>
-      'Pojedinačno povežite račune aplikacija kako bi AI mogao koristiti pravi račun za svaku službenu integraciju.';
-
-  @override
   String connectArg1(Object? arg1) {
     return 'Connect $arg1';
   }
@@ -3263,10 +3259,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get everythingIsAvailableFromTheDesktop =>
       'Everything is available from the desktop.';
-
-  @override
-  String get everythingTheAgentCanUseOfficial =>
-      'Sve što agent može koristiti: službene integracije, MCP poslužitelje i vještine.';
 
   @override
   String everythingYouTurnedOffForArg1(Object? arg1) {
@@ -5399,13 +5391,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get off => 'Isključeno';
-
-  @override
-  String get officialIntegration => 'Službena integracija';
-
-  @override
-  String get officialIntegrationDidNotReturnA =>
-      'Službena integracija nije vratila URL veze.';
 
   @override
   String get on => 'Uključeno';
@@ -9071,10 +9056,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get listedTheWorkspaceRoot => 'Naveden je korijen radnog prostora';
-
-  @override
-  String get noOfficialIntegrationsAreAvailableYet =>
-      'Još uvijek nisu dostupne službene integracije.';
 
   @override
   String get addAnMcpServerOrInstallA =>
@@ -14855,4 +14836,66 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get devicesUseThisComputer => 'Koristi ovo računalo';
+
+  @override
+  String get catalogCategoryCustom => 'Vlastite';
+
+  @override
+  String get customIntegration => 'Vlastita integracija';
+
+  @override
+  String get customIntegrationUpload => 'Prenesi integraciju';
+
+  @override
+  String get customIntegrationUpdate => 'Prenesi novu verziju';
+
+  @override
+  String get customIntegrationStarter => 'Preuzmi primjer';
+
+  @override
+  String get customIntegrationChoose => 'Odaberi zip';
+
+  @override
+  String get customIntegrationIntro =>
+      'Povežite aplikaciju ili API koji NeoAgent još ne poznaje. Zip opisuje kako se prijaviti, što vaš agent može zatražiti i što vaši zadaci mogu pratiti. Ne može pokretati kod.';
+
+  @override
+  String get customIntegrationTrust =>
+      'Vaši podaci za prijavu i sve što agent šalje idu samo na ove adrese. Instalirajte integracije samo od ljudi kojima vjerujete.';
+
+  @override
+  String get customIntegrationReconnect =>
+      'Ova verzija kontaktira nove adrese ili treba dodatne podatke za prijavu. Povezani računi moraju se ponovno prijaviti.';
+
+  @override
+  String get customIntegrationTriggers => 'Okidači zadataka';
+
+  @override
+  String get customIntegrationEncrypted =>
+      'Pohranjeno šifrirano. Vaš ih agent nikada ne vidi.';
+
+  @override
+  String get customIntegrationNoFields =>
+      'Ova integracija ne treba podatke za prijavu.';
+
+  @override
+  String customIntegrationRemoveTitle(String name) {
+    return 'Ukloniti $name?';
+  }
+
+  @override
+  String get customIntegrationRemoveBody =>
+      'Njezini se računi odspajaju za sve vaše agente, a zadaci koji je koriste prestaju raditi.';
+
+  @override
+  String get noIntegrationsAreAvailableYet =>
+      'Još uvijek nisu dostupne integracije.';
+
+  @override
+  String get integrationDidNotReturnA => 'Integracija nije vratila URL veze.';
+
+  @override
+  String customIntegrationSecrets(String names) {
+    return 'Zip sadrži tajne podatke: $names. Pohranjuju se šifrirano i više se nikada ne prikazuju.';
+  }
 }

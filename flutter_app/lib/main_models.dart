@@ -532,7 +532,7 @@ List<MessagingConfigField> genericWebhookConfigFields =
       ),
     ];
 
-/// `integration` platforms sign in through an official integration's OAuth
+/// `integration` platforms sign in through an integration's OAuth
 /// flow instead of asking for tokens in a form; `mailbox` platforms use the
 /// mail provider sign-in shared with the Email & Calendar integration.
 enum MessagingConnectMethod { qr, config, integration, mailbox }
@@ -590,7 +590,7 @@ class MessagingPlatformDescriptor {
   final List<MessagingConfigField> configFields;
   final MessagingAccessCapabilities? accessCapabilities;
 
-  /// Official integration provider and app whose connection this platform uses
+  /// Integration provider and app whose connection this platform uses
   /// when [connectMethod] is [MessagingConnectMethod.integration].
   final String? integrationProvider;
   final String? integrationApp;
@@ -3603,6 +3603,8 @@ class OfficialIntegrationItem {
     this.connectionMethod = 'oauth',
     this.memoryCoverage = const OfficialIntegrationMemoryCoverage(),
     this.signInCoversAllApps = false,
+    this.custom = false,
+    this.triggers = const <CustomIntegrationTrigger>[],
   });
 
   factory OfficialIntegrationItem.fromJson(Map<dynamic, dynamic> json) {
@@ -3630,6 +3632,8 @@ class OfficialIntegrationItem {
         _jsonMap(json['memoryCoverage']),
       ),
       signInCoversAllApps: json['signInCoversAllApps'] == true,
+      custom: json['custom'] == true,
+      triggers: CustomIntegrationTrigger.list(json['triggers']),
     );
   }
 
@@ -3649,6 +3653,10 @@ class OfficialIntegrationItem {
   /// One sign-in connects every app it was granted (Google Workspace), so
   /// apps need no connect buttons of their own.
   final bool signInCoversAllApps;
+
+  /// Added by this person from a zip, with the task triggers it brings.
+  final bool custom;
+  final List<CustomIntegrationTrigger> triggers;
 
   bool get isConnected => connection.connected;
 

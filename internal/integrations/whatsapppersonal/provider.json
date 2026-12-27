@@ -1,7 +1,7 @@
 {
   "key": "whatsapp_personal",
   "label": "WhatsApp",
-  "description": "Official personal WhatsApp integration with explicit per-account read-only or read/write access.",
+  "description": "Personal WhatsApp integration with explicit per-account read-only or read/write access.",
   "icon": "whatsapp",
   "requiresRefreshToken": false,
   "apps": [

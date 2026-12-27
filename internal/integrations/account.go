@@ -155,7 +155,7 @@ func specSummary(spec Spec, tools Toolset, s Snapshot) string {
 		return DescribeIncompleteSetup(spec.Label, s.Env)
 	}
 	if !s.Connection.Connected {
-		return spec.Label + ": setup is ready, but no accounts are connected yet. If the user wants to use it, tell them to connect an account in Official Integrations first."
+		return spec.Label + ": setup is ready, but no accounts are connected yet. If the user wants to use it, tell them to connect an account in Integrations first."
 	}
 	lines := []string{
 		spec.Label + ": native account access is connected in this run.",

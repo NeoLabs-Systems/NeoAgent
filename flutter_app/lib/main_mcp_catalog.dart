@@ -1,7 +1,7 @@
 part of 'main.dart';
 
 /// The MCP tab: the agent's servers, then the registry's remote apps to
-/// connect in one tap. Apps an official integration already covers stay
+/// connect in one tap. Apps an integration already covers stay
 /// hidden while that integration is on offer, so there is one way to add each.
 class _McpTab extends StatefulWidget {
   const _McpTab({

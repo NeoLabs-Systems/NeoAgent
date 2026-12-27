@@ -37,6 +37,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
 	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/custom"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/figma"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/github"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/google"
@@ -242,6 +243,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	batch1 := addIntegrationsBatch1(&providers, intSvc, d.DB, localBox, d.Cfg.Paths.DataDir)
 	batch2 := addIntegrationsBatch2(&providers, intSvc, d.DB, localBox, emitter, agentDataDir)
 	sortProvidersLikeNode(providers)
+	customIntegrations := custom.NewService(intSvc, d.Log)
 	var ingestion *memory.IngestionService
 	intMgr, err := integrations.NewManager(intSvc, providers, integrations.Hooks{
 		OnConnected: func(conn integrations.Connection, memorySweep bool) {
@@ -251,6 +253,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		DecorateSnapshot: func(ctx context.Context, snap *integrations.Snapshot, userID int64, agentID string) {
 			decorateWithCoverage(ingestion)(ctx, snap, userID, agentID)
 		},
+		UserProviders: customIntegrations.Providers,
 	}, d.Log)
 	if err != nil {
 		return nil, err
@@ -327,7 +330,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		Waker:        link,
 		Timeline:     tlSvc,
 		Messaging:    taskMessaging,
-		Integrations: taskIntegrationsAdapter{mgr: intMgr},
+		Integrations: taskIntegrationsAdapter{mgr: intMgr, custom: customIntegrations},
 		Web:          newTaskWeb(d.Version, os.Getenv),
 		Failures:     taskFailures{health: failures},
 		Notices:      fixedMessages{baseSettings.Store},
@@ -565,6 +568,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		memory.NewAPI(memory.APIConfig{Memory: memMgr, Ingestion: ingestion, Log: d.Log, TrustProxy: d.Cfg.TrustProxy}),
 		intAPI,
 		batch1Routes{api: intAPI, b: batch1},
+		custom.API{Service: customIntegrations, Integrations: intAPI},
 		mcpserver.New(mcpserver.Config{Manager: mcpMgr, Agents: agents, Log: d.Log, PublicBaseURL: d.Cfg.PublicURL, Catalog: catalogClient}),
 		msgMgr,
 		taskRt,

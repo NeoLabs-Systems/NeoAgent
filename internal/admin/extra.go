@@ -155,13 +155,42 @@ func (a *API) getIntegrationConfig(r *http.Request) (any, error) {
 		"microsoftClientIdSet": os.Getenv("MICROSOFT_CLIENT_ID") != "",
 		"githubClientIdSet":    os.Getenv("GITHUB_CLIENT_ID") != "",
 		"slackClientIdSet":     os.Getenv("SLACK_CLIENT_ID") != "",
+		"integrations": []map[string]any{{
+			"key":         customIntegrationsKey,
+			"label":       "Custom integrations",
+			"description": "Let people upload integrations of their own. They only describe web requests, which the server makes to public addresses. Turning this off keeps what is installed but stops it from working.",
+			"configured":  customIntegrationsOn(),
+			"fields": []map[string]any{{
+				"name": "enabled", "type": "boolean", "value": customIntegrationsOn(),
+			}},
+		}},
 	}, nil
 }
+
+// customIntegrationsKey and customIntegrationsEnv name the switch package
+// integrations/custom reads.
+const (
+	customIntegrationsKey = "custom_integrations"
+	customIntegrationsEnv = "NEOAGENT_CUSTOM_INTEGRATIONS_ENABLED"
+)
+
+func customIntegrationsOn() bool { return envBool(customIntegrationsEnv, true) }
 
 func (a *API) putIntegrationConfig(r *http.Request) (any, error) {
 	b, err := readBody(r)
 	if err != nil {
 		return nil, err
+	}
+	if changes, ok := b["integrations"].(map[string]any); ok {
+		if fields, ok := changes[customIntegrationsKey].(map[string]any); ok {
+			on, err := requireBoolean(fields["enabled"], "enabled must be a boolean.")
+			if err != nil {
+				return nil, err
+			}
+			if err := a.Settings.Env.Persist(customIntegrationsEnv, strconv.FormatBool(on)); err != nil {
+				return nil, err
+			}
+		}
 	}
 	for k, v := range b {
 		if strings.HasSuffix(k, "_CLIENT_ID") || strings.HasSuffix(k, "_CLIENT_SECRET") {

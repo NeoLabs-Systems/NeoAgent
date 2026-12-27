@@ -47,7 +47,7 @@ func (c *client) integrationsStatus(ev *realtime.Event) {
 	var providers any
 	if err == nil {
 		if integrations == nil {
-			err = errors.New("Official integration manager is not available.")
+			err = errors.New("Integration manager is not available.")
 		} else {
 			providers, err = integrations.ListProviders(c.userID, agentID)
 		}

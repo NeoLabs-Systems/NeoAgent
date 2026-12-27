@@ -1,7 +1,7 @@
 {
   "key": "news",
   "label": "World News",
-  "description": "Official news integration powered by GNews. Needs a GNews API key (free tier available).",
+  "description": "News integration powered by GNews. Needs a GNews API key (free tier available).",
   "icon": "news",
   "requiresRefreshToken": false,
   "apps": [
