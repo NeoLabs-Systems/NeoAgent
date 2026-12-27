@@ -58,3 +58,33 @@ func TestUnspecifiedOutputBudgetLeavesRoomForAnOrdinarySmallModelChat(t *testing
 		}
 	}
 }
+
+func TestProactiveCompactionTriggersBeforeInputBudgetFull(t *testing.T) {
+	const window = 32_000
+	budget := ContextBudgetFor(window, 1600)
+	if budget.CompactThreshold() >= budget.InputBudget {
+		t.Fatalf("expected proactive threshold below InputBudget: %+v", budget)
+	}
+	// Build a transcript between CompactThreshold (88%) and InputBudget (100%).
+	var messages []llm.Message
+	for i := range 20 {
+		messages = append(messages,
+			llm.Message{Role: "user", Content: fmt.Sprintf("turn %d %s", i, strings.Repeat("a", 2600))},
+			llm.Message{Role: "assistant", Content: fmt.Sprintf("reply %d %s", i, strings.Repeat("b", 2600))})
+	}
+	est := EstimateTokenCount(messages, nil)
+	if est <= budget.CompactThreshold() || est >= budget.InputBudget {
+		t.Fatalf("test setup tokens=%d must sit between CompactThreshold=%d and InputBudget=%d", est, budget.CompactThreshold(), budget.InputBudget)
+	}
+	summarized := false
+	p := &ContextPressure{
+		Summarize: func(context.Context, []llm.Message) (string, error) {
+			summarized = true
+			return "compact summary", nil
+		},
+	}
+	res, err := p.Prepare(context.Background(), PrepareRequest{ContextWindow: window, MaxOutputTokens: 1600, Messages: messages})
+	if err != nil || !res.Changed || !summarized {
+		t.Fatalf("expected proactive compaction: changed=%v summarized=%v err=%v", res.Changed, summarized, err)
+	}
+}

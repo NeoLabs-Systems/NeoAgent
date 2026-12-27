@@ -28,6 +28,15 @@ type ContextBudget struct {
 	TargetTokens  int
 }
 
+// CompactThreshold is the proactive compaction trigger below InputBudget so
+// length-based token estimates compact before hitting a provider overflow.
+func (b ContextBudget) CompactThreshold() int {
+	if b.InputBudget >= 4096 {
+		return max(1, int(math.Floor(float64(b.InputBudget)*0.88)))
+	}
+	return b.InputBudget
+}
+
 // ContextBudgetFor splits a model's context window into the room for the
 // answer, a safety margin, and what the prompt may use.
 func ContextBudgetFor(contextWindow, maxOutputTokens int) ContextBudget {
@@ -134,7 +143,7 @@ func (p *ContextPressure) Prepare(ctx context.Context, req PrepareRequest) (Prep
 	}
 	budget := ContextBudgetFor(req.ContextWindow, req.MaxOutputTokens)
 	before := EstimateTokenCount(append(append([]llm.Message{}, req.Messages...), req.FixedMessages...), req.Tools)
-	if !req.Force && before <= budget.InputBudget {
+	if !req.Force && before <= budget.CompactThreshold() {
 		return PrepareResult{Messages: req.Messages, BeforeTokens: before, AfterTokens: before, Budget: budget}, nil
 	}
 	pressure := budgetFields(budget)

@@ -2,6 +2,7 @@ package ai
 
 import (
 	"context"
+	"fmt"
 	"sync"
 )
 
@@ -71,12 +72,22 @@ func ScheduleToolCalls[T, R any](ctx context.Context, calls []T, parallelSafe fu
 }
 
 func runParallel[T, R any](ctx context.Context, calls []T, execute func(context.Context, T) (R, error), results []R, limit int) error {
+	groupCtx, cancel := context.WithCancel(ctx)
+	defer cancel()
 	var (
 		mu      sync.Mutex
 		next    int
 		failure error
 		wg      sync.WaitGroup
 	)
+	runOne := func(call T) (res R, err error) {
+		defer func() {
+			if rec := recover(); rec != nil {
+				err = fmt.Errorf("parallel tool execution panic: %v", rec)
+			}
+		}()
+		return execute(groupCtx, call)
+	}
 	worker := func() {
 		defer wg.Done()
 		for {
@@ -88,10 +99,11 @@ func runParallel[T, R any](ctx context.Context, calls []T, execute func(context.
 			index := next
 			next++
 			mu.Unlock()
-			result, err := execute(ctx, calls[index])
+			result, err := runOne(calls[index])
 			mu.Lock()
 			if err != nil && failure == nil {
 				failure = err
+				cancel()
 			}
 			results[index] = result
 			mu.Unlock()

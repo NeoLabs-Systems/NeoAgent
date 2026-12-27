@@ -608,14 +608,14 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 			notes = append(notes, llm.Message{Role: "system", Content: note})
 		}
 	}
-	if sections.Current != "" {
-		notes = append(notes, llm.Message{Role: "system", Content: sections.Current})
-	}
 	messages = append(messages, notes...)
 	if carrier := ai.SummaryCarrier(summary); carrier != nil {
 		messages = append(messages, *carrier)
 	}
 	messages = append(messages, history...)
+	if sections.Current != "" {
+		messages = append(messages, llm.Message{Role: "system", Content: sections.Current})
+	}
 	if recalled != "" {
 		messages = append(messages, llm.Message{Role: "system", Content: recalled})
 	}

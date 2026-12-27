@@ -415,7 +415,13 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 	providerMs := time.Since(startedAt).Milliseconds()
 	s.Options = ai.RunOptions{MaxTokens: o.MaxTokens, ReasoningEffort: e.reasoningEffort(o), ModelCallTimeout: o.ModelCallTimeout, Tools: o.toolOptions(), Platform: o.Source}
 	summarizeWith := func(ctx context.Context, model ai.ModelHandle, messages []llm.Message) (string, error) {
-		res, err := model.Provider.Chat(ctx, messages, nil, llm.Options{Model: model.Model, MaxTokens: 1600, ReasoningEffort: s.Options.ReasoningEffort,
+		// Compaction is a bounded summarization side-call: keep reasoning effort
+		// low so thinking tokens neither stall the turn nor starve the summary.
+		effort := ""
+		if s.Options.ReasoningEffort != "" {
+			effort = "low"
+		}
+		res, err := model.Provider.Chat(ctx, messages, nil, llm.Options{Model: model.Model, MaxTokens: 2048, ReasoningEffort: effort,
 			Extra: map[string]any{"phase": "context_compaction"}})
 		if err != nil {
 			return "", err
