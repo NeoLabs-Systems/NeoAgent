@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Tās konti tiek atvienoti visiem jūsu aģentiem, un uzdevumi, kas to izmanto, pārstāj darboties.",
   "noIntegrationsAreAvailableYet": "Neviena integrācija vēl nav pieejama.",
   "integrationDidNotReturnA": "Integrācija neatgrieza savienojuma URL.",
-  "customIntegrationSecrets": "Zip satur slepenus datus: {names}. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti."
+  "customIntegrationSecrets": "Zip satur slepenus datus: {names}. Tie tiek glabāti šifrēti un vairs nekad netiek rādīti.",
+  "runThinking": "Domu gaita",
+  "runThinkingHint": "Daži pakalpojumu sniedzēji kopīgo tikai kopsavilkumu.",
+  "runThinkingShow": "Rādīt domu gaitu",
+  "runThinkingHide": "Slēpt domu gaitu",
+  "runThinkingNone": "Modelis šai izpildei neatgrieza domu gaitu.",
+  "runThinkingHidden": "Modelis domāja (marķieri: {tokens}), bet tā nodrošinātājs tekstu nekopīgo.",
+  "runThinkingExpired": "Šīs izpildes domu gaita ir dzēsta, jo beidzies glabāšanas laiks.",
+  "runThinkingNotRecorded": "Šai izpildei domu gaita nav saglabāta. Tā ir vecāka par šo funkciju.",
+  "runThinkingOff": "Domu gaitas saglabāšana šai izpildei bija izslēgta.",
+  "runThinkingInterrupted": "Šeit modelis tika pārtraukts.",
+  "runThinkingTruncated": "Saīsināts, jo teksts bija pārāk garš, lai to saglabātu pilnībā.",
+  "saveRunThinking": "Saglabāt modeļa domu gaitu",
+  "saveRunThinkingDescription": "Izpildēs rāda, ko modelis domāja pirms katra soļa. To redzat tikai jūs, un pēc kāda laika tas tiek automātiski dzēsts. Attiecas uz jaunām izpildēm."
 }

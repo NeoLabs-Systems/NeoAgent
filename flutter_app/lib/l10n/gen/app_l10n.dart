@@ -24639,6 +24639,84 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'The zip brings secrets: {names}. They are stored encrypted and never shown again.'**
   String customIntegrationSecrets(String names);
+
+  /// No description provided for @runThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking'**
+  String get runThinking;
+
+  /// No description provided for @runThinkingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Some providers share only a summary.'**
+  String get runThinkingHint;
+
+  /// No description provided for @runThinkingShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show thinking'**
+  String get runThinkingShow;
+
+  /// No description provided for @runThinkingHide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide thinking'**
+  String get runThinkingHide;
+
+  /// No description provided for @runThinkingNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The model returned no thinking for this run.'**
+  String get runThinkingNone;
+
+  /// No description provided for @runThinkingHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'The model did think ({tokens} tokens), but its provider does not share the text.'**
+  String runThinkingHidden(String tokens);
+
+  /// No description provided for @runThinkingExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The thinking for this run has been deleted because its storage period is over.'**
+  String get runThinkingExpired;
+
+  /// No description provided for @runThinkingNotRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'No thinking was saved for this run. It is older than this feature.'**
+  String get runThinkingNotRecorded;
+
+  /// No description provided for @runThinkingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving the thinking was turned off for this run.'**
+  String get runThinkingOff;
+
+  /// No description provided for @runThinkingInterrupted.
+  ///
+  /// In en, this message translates to:
+  /// **'The model was interrupted here.'**
+  String get runThinkingInterrupted;
+
+  /// No description provided for @runThinkingTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortened, because the text was too long to save in full.'**
+  String get runThinkingTruncated;
+
+  /// No description provided for @saveRunThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the model\'s thinking'**
+  String get saveRunThinking;
+
+  /// No description provided for @saveRunThinkingDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows in Runs what the model thought before each step. Only you can see it, and it is deleted automatically after a while. Applies to new runs.'**
+  String get saveRunThinkingDescription;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Sen tilit katkaistaan kaikilta agenteiltasi, ja sitä käyttävät tehtävät lakkaavat toimimasta.",
   "noIntegrationsAreAvailableYet": "Integraatioita ei ole vielä saatavilla.",
   "integrationDidNotReturnA": "Integraatio ei palauttanut yhteyden URL-osoitetta.",
-  "customIntegrationSecrets": "Zip sisältää salaisuuksia: {names}. Ne tallennetaan salattuina eikä niitä näytetä enää."
+  "customIntegrationSecrets": "Zip sisältää salaisuuksia: {names}. Ne tallennetaan salattuina eikä niitä näytetä enää.",
+  "runThinking": "Ajattelu",
+  "runThinkingHint": "Jotkin palveluntarjoajat jakavat vain tiivistelmän.",
+  "runThinkingShow": "Näytä ajattelu",
+  "runThinkingHide": "Piilota ajattelu",
+  "runThinkingNone": "Malli ei palauttanut ajattelua tästä suorituksesta.",
+  "runThinkingHidden": "Malli ajatteli ({tokens} tokenia), mutta sen tarjoaja ei jaa tekstiä.",
+  "runThinkingExpired": "Tämän suorituksen ajattelu on poistettu, koska säilytysaika on päättynyt.",
+  "runThinkingNotRecorded": "Tästä suorituksesta ei tallennettu ajattelua. Se on vanhempi kuin tämä ominaisuus.",
+  "runThinkingOff": "Ajattelun tallennus oli pois päältä tässä suorituksessa.",
+  "runThinkingInterrupted": "Malli keskeytettiin tässä.",
+  "runThinkingTruncated": "Lyhennetty, koska teksti oli liian pitkä tallennettavaksi kokonaan.",
+  "saveRunThinking": "Tallenna mallin ajattelu",
+  "saveRunThinkingDescription": "Näyttää suorituksissa, mitä malli ajatteli ennen kutakin vaihetta. Vain sinä näet sen, ja se poistetaan automaattisesti jonkin ajan kuluttua. Koskee uusia suorituksia."
 }

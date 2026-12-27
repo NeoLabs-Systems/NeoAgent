@@ -14994,4 +14994,52 @@ class AppL10nEs extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'El zip incluye secretos: $names. Se guardan cifrados y no se vuelven a mostrar.';
   }
+
+  @override
+  String get runThinking => 'Razonamiento';
+
+  @override
+  String get runThinkingHint =>
+      'Algunos proveedores solo comparten un resumen.';
+
+  @override
+  String get runThinkingShow => 'Mostrar razonamiento';
+
+  @override
+  String get runThinkingHide => 'Ocultar razonamiento';
+
+  @override
+  String get runThinkingNone =>
+      'El modelo no devolvió ningún razonamiento para esta ejecución.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'El modelo razonó ($tokens tokens), pero su proveedor no comparte el texto.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'El razonamiento de esta ejecución se eliminó porque terminó su plazo de conservación.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'No se guardó ningún razonamiento para esta ejecución. Es anterior a esta función.';
+
+  @override
+  String get runThinkingOff =>
+      'Guardar el razonamiento estaba desactivado para esta ejecución.';
+
+  @override
+  String get runThinkingInterrupted => 'El modelo se interrumpió aquí.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Recortado, porque el texto era demasiado largo para guardarlo entero.';
+
+  @override
+  String get saveRunThinking => 'Guardar el razonamiento del modelo';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Muestra en las ejecuciones qué pensó el modelo antes de cada paso. Solo tú puedes verlo y se elimina automáticamente pasado un tiempo. Se aplica a las ejecuciones nuevas.';
 }

@@ -14931,4 +14931,50 @@ class AppL10nLt extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip faile yra slaptų duomenų: $names. Jie saugomi užšifruoti ir daugiau niekada nerodomi.';
   }
+
+  @override
+  String get runThinking => 'Mąstymas';
+
+  @override
+  String get runThinkingHint => 'Kai kurie teikėjai pateikia tik santrauką.';
+
+  @override
+  String get runThinkingShow => 'Rodyti mąstymą';
+
+  @override
+  String get runThinkingHide => 'Slėpti mąstymą';
+
+  @override
+  String get runThinkingNone => 'Modelis nepateikė šio vykdymo mąstymo.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Modelis mąstė (žetonų: $tokens), bet jo teikėjas teksto nepateikia.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Šio vykdymo mąstymas ištrintas, nes baigėsi saugojimo laikas.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Šio vykdymo mąstymas neišsaugotas. Jis senesnis už šią funkciją.';
+
+  @override
+  String get runThinkingOff =>
+      'Mąstymo išsaugojimas šiam vykdymui buvo išjungtas.';
+
+  @override
+  String get runThinkingInterrupted => 'Čia modelis buvo pertrauktas.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Sutrumpinta, nes tekstas buvo per ilgas išsaugoti visą.';
+
+  @override
+  String get saveRunThinking => 'Išsaugoti modelio mąstymą';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Vykdymuose rodo, ką modelis galvojo prieš kiekvieną žingsnį. Matote tik jūs, o po kurio laiko tai automatiškai ištrinama. Taikoma naujiems vykdymams.';
 }

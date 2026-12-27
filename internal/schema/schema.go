@@ -335,6 +335,27 @@ func Steps() []dbx.Step {
 			)`)
 			return err
 		},
+		// 23: what the model thought during a run, one row per model call.
+		// after_step is the agent_steps.step_index the call came after.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE agent_run_thinking (
+				id TEXT PRIMARY KEY,
+				run_id TEXT NOT NULL REFERENCES agent_runs(id) ON DELETE CASCADE,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				iteration INTEGER NOT NULL DEFAULT 0,
+				after_step INTEGER NOT NULL DEFAULT 0,
+				model TEXT,
+				content TEXT NOT NULL,
+				status TEXT NOT NULL CHECK(status IN ('complete', 'interrupted')),
+				truncated INTEGER NOT NULL DEFAULT 0,
+				duration_ms INTEGER NOT NULL DEFAULT 0,
+				started_at TEXT NOT NULL,
+				created_at TEXT NOT NULL DEFAULT (datetime('now'))
+			);
+			CREATE INDEX idx_agent_run_thinking_run ON agent_run_thinking(run_id);
+			CREATE INDEX idx_agent_run_thinking_created ON agent_run_thinking(created_at)`)
+			return err
+		},
 	)
 }
 

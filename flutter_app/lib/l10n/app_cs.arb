@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Její účty se odpojí u všech vašich agentů a úkoly, které ji používají, přestanou fungovat.",
   "noIntegrationsAreAvailableYet": "Zatím nejsou k dispozici žádné integrace.",
   "integrationDidNotReturnA": "Integrace nevrátila adresu URL připojení.",
-  "customIntegrationSecrets": "Zip obsahuje tajné údaje: {names}. Ukládají se šifrovaně a už se nikdy nezobrazí."
+  "customIntegrationSecrets": "Zip obsahuje tajné údaje: {names}. Ukládají se šifrovaně a už se nikdy nezobrazí.",
+  "runThinking": "Uvažování",
+  "runThinkingHint": "Někteří poskytovatelé sdílejí jen shrnutí.",
+  "runThinkingShow": "Zobrazit uvažování",
+  "runThinkingHide": "Skrýt uvažování",
+  "runThinkingNone": "Model pro toto spuštění nevrátil žádné uvažování.",
+  "runThinkingHidden": "Model uvažoval ({tokens} tokenů), ale jeho poskytovatel text nesdílí.",
+  "runThinkingExpired": "Uvažování tohoto spuštění bylo smazáno, protože uplynula doba uchování.",
+  "runThinkingNotRecorded": "Pro toto spuštění nebylo uloženo žádné uvažování. Je starší než tato funkce.",
+  "runThinkingOff": "Ukládání uvažování bylo pro toto spuštění vypnuté.",
+  "runThinkingInterrupted": "Zde byl model přerušen.",
+  "runThinkingTruncated": "Zkráceno, protože text byl příliš dlouhý na uložení celý.",
+  "saveRunThinking": "Ukládat uvažování modelu",
+  "saveRunThinkingDescription": "Ve spuštěních ukáže, co si model myslel před každým krokem. Vidíte to jen vy a po čase se to automaticky smaže. Platí pro nová spuštění."
 }

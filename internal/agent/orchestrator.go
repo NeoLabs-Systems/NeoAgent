@@ -137,7 +137,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	}
 	defer release()
 
-	metadata := map[string]any{"runtimeKernel": "v2"}
+	metadata := map[string]any{"runtimeKernel": "v2", thinkingMetaKey: thinkingMeta(savesThinking(settings))}
 	if o.TaskID != 0 {
 		metadata["taskId"] = o.TaskID
 	}
@@ -225,6 +225,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 		r.MessagingChatID = o.ChatID
 	}
 	r.journal = newJournal(e, r)
+	r.thinking = newThinkingLog(e, r, savesThinking(settings))
 	e.mu.Lock()
 	e.runs[runID] = r
 	e.mu.Unlock()

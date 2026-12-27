@@ -32,6 +32,8 @@ func TestRetentionKeepsWhatItPromises(t *testing.T) {
 		('mail-2', 1, 'mail', 'gmail', 'completed', ` + old + `, ` + old + `, ` + old + `),
 		('notes-1', 1, 'notes', '', 'completed', ` + old + `, ` + old + `, ` + old + `),
 		('mail-run', 1, 'mail', 'gmail', 'running', datetime('now', '-402 days'), NULL, ` + old + `)`)
+	exec(`INSERT INTO agent_run_thinking (id, run_id, user_id, content, status, started_at, created_at) VALUES
+		('old', 'r', 1, 'x', 'complete', '', datetime('now', '-31 days')), ('recent', 'r', 1, 'x', 'complete', '', datetime('now', '-29 days'))`)
 
 	report := storekeep.Plan{DB: d.W, Path: d.Path, Tables: Retention()}.Run(ctx)
 	if report.Deleted["agent_steps"] != 1 || report.Deleted["memory_ingestion_jobs"] != 1 {
@@ -45,5 +47,9 @@ func TestRetentionKeepsWhatItPromises(t *testing.T) {
 	d.W.QueryRowContext(ctx, `SELECT group_concat(id) FROM (SELECT id FROM agent_steps ORDER BY id)`).Scan(&left)
 	if left != "new,shot" {
 		t.Fatalf("steps left %s", left)
+	}
+	d.W.QueryRowContext(ctx, `SELECT group_concat(id) FROM agent_run_thinking`).Scan(&left)
+	if left != "recent" {
+		t.Fatalf("thinking left %s, want only what is younger than 30 days", left)
 	}
 }

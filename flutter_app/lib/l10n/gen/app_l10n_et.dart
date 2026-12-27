@@ -14863,4 +14863,51 @@ class AppL10nEt extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip sisaldab saladusi: $names. Need salvestatakse krüpteeritult ja neid ei näidata enam kunagi.';
   }
+
+  @override
+  String get runThinking => 'Mõttekäik';
+
+  @override
+  String get runThinkingHint => 'Mõni teenusepakkuja jagab ainult kokkuvõtet.';
+
+  @override
+  String get runThinkingShow => 'Kuva mõttekäik';
+
+  @override
+  String get runThinkingHide => 'Peida mõttekäik';
+
+  @override
+  String get runThinkingNone =>
+      'Mudel ei tagastanud selle käivituse kohta mõttekäiku.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Mudel mõtles ($tokens tokenit), kuid selle pakkuja ei jaga teksti.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Selle käivituse mõttekäik on kustutatud, sest säilitusaeg on läbi.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Selle käivituse kohta ei salvestatud mõttekäiku. See on vanem kui see funktsioon.';
+
+  @override
+  String get runThinkingOff =>
+      'Mõttekäigu salvestamine oli selle käivituse ajal välja lülitatud.';
+
+  @override
+  String get runThinkingInterrupted => 'Siin mudel katkestati.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Lühendatud, sest tekst oli täies mahus salvestamiseks liiga pikk.';
+
+  @override
+  String get saveRunThinking => 'Salvesta mudeli mõttekäik';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Näitab käivituste all, mida mudel enne iga sammu mõtles. Seda näete ainult teie ja see kustutatakse mõne aja pärast automaatselt. Kehtib uutele käivitustele.';
 }

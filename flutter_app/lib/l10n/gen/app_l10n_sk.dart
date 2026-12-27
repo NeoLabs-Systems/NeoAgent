@@ -14914,4 +14914,52 @@ class AppL10nSk extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip obsahuje tajné údaje: $names. Ukladajú sa šifrovane a už sa nikdy nezobrazia.';
   }
+
+  @override
+  String get runThinking => 'Uvažovanie';
+
+  @override
+  String get runThinkingHint =>
+      'Niektorí poskytovatelia zdieľajú len zhrnutie.';
+
+  @override
+  String get runThinkingShow => 'Zobraziť uvažovanie';
+
+  @override
+  String get runThinkingHide => 'Skryť uvažovanie';
+
+  @override
+  String get runThinkingNone =>
+      'Model pre toto spustenie nevrátil žiadne uvažovanie.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Model uvažoval ($tokens tokenov), ale jeho poskytovateľ text nezdieľa.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Uvažovanie tohto spustenia bolo vymazané, pretože uplynul čas uchovávania.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Pre toto spustenie nebolo uložené žiadne uvažovanie. Je staršie ako táto funkcia.';
+
+  @override
+  String get runThinkingOff =>
+      'Ukladanie uvažovania bolo pre toto spustenie vypnuté.';
+
+  @override
+  String get runThinkingInterrupted => 'Tu bol model prerušený.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Skrátené, pretože text bol príliš dlhý na uloženie celý.';
+
+  @override
+  String get saveRunThinking => 'Ukladať uvažovanie modelu';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'V spusteniach ukáže, čo si model myslel pred každým krokom. Vidíte to len vy a po čase sa to automaticky vymaže. Platí pre nové spustenia.';
 }

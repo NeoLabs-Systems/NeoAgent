@@ -1395,6 +1395,15 @@ class _RunDetailViewState extends State<_RunDetailView>
   Set<String> _seenStepIds = const <String>{};
   Set<String> _freshStepIds = const <String>{};
   final Set<String> _expandedStepIds = <String>{};
+
+  late final RunThinkingLog _thinking = RunThinkingLog(
+    runId: widget.runId,
+    events: _controller.runThinkingEvents,
+    load: _loadThinking,
+  );
+  final Set<String> _expandedThoughtIds = <String>{};
+  int _thoughtCount = 0;
+  bool _showThinking = true;
   String? _graphNodeId;
 
   NeoAgentController get _controller => widget.controller;
@@ -1410,9 +1419,13 @@ class _RunDetailViewState extends State<_RunDetailView>
     _tabs.addListener(_onTabChanged);
     _controller.addListener(_onControllerChanged);
     _controller.runActivity.addListener(_onRunActivity);
+    _thinking.addListener(_onThinking);
     _safetyPoll = Timer.periodic(_runsSafetyPoll, (_) {
       if (_run?.isActive ?? false) {
         _scheduleFetch();
+        if (!_controller.socketConnected) {
+          unawaited(_thinking.refresh());
+        }
       }
     });
     unawaited(_fetch(force: false));
@@ -1430,6 +1443,7 @@ class _RunDetailViewState extends State<_RunDetailView>
   void dispose() {
     _controller.removeListener(_onControllerChanged);
     _controller.runActivity.removeListener(_onRunActivity);
+    _thinking.dispose();
     _fetchTimer?.cancel();
     _safetyPoll.cancel();
     _tabs
@@ -1459,8 +1473,42 @@ class _RunDetailViewState extends State<_RunDetailView>
 
   void _onRunActivity() {
     final runId = _controller.runActivity.value.runId;
-    if (runId == widget.runId || (runId.isEmpty && (_run?.isActive ?? false))) {
+    // No run id means the connection is back; thinking sent meanwhile is lost.
+    if (runId.isEmpty && (_run?.isActive ?? false)) {
       _scheduleFetch();
+      unawaited(_thinking.refresh());
+    } else if (runId == widget.runId) {
+      _scheduleFetch();
+    }
+  }
+
+  Future<RunThinkingSnapshot?> _loadThinking() async {
+    try {
+      return await _controller.fetchRunThinking(widget.runId);
+    } catch (error, stackTrace) {
+      // The run stays readable without it, for example on an older server.
+      AppDiagnostics.log(
+        'runs.ui',
+        'thinking.fetch_failed',
+        data: <String, Object?>{'runId': widget.runId},
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
+  }
+
+  /// Follows a new thought down when the reader is at the end already.
+  void _onThinking() {
+    final count = _thinking.thoughts.length;
+    final added = count > _thoughtCount && _thoughtCount > 0;
+    _thoughtCount = count;
+    if (added &&
+        _showThinking &&
+        _isNearBottom &&
+        _tabs.index == 0 &&
+        (_run?.isActive ?? false)) {
+      _scrollToEnd();
     }
   }
 
@@ -1495,6 +1543,10 @@ class _RunDetailViewState extends State<_RunDetailView>
       }
       final followTail = _isNearBottom;
       final stepIds = detail.steps.map((step) => step.id).toSet();
+      // Only the end of the run says why there was no thinking.
+      if ((_detail?.run.isActive ?? false) && !detail.run.isActive) {
+        unawaited(_thinking.refresh());
+      }
       setState(() {
         _freshStepIds = _detail == null
             ? const <String>{}
@@ -1560,6 +1612,30 @@ class _RunDetailViewState extends State<_RunDetailView>
     });
   }
 
+  void _toggleThought(String id) {
+    setState(() {
+      if (!_expandedThoughtIds.remove(id)) {
+        _expandedThoughtIds.add(id);
+      }
+    });
+  }
+
+  bool get _allThoughtsExpanded => _thinking.thoughts.every(
+    (thought) => _expandedThoughtIds.contains(thought.id),
+  );
+
+  void _toggleAllThoughts() {
+    setState(() {
+      if (_allThoughtsExpanded) {
+        _expandedThoughtIds.clear();
+      } else {
+        _expandedThoughtIds.addAll(
+          _thinking.thoughts.map((thought) => thought.id),
+        );
+      }
+    });
+  }
+
   Future<void> _copy(String text, String message) async {
     await Clipboard.setData(ClipboardData(text: text));
     if (!mounted) {
@@ -1576,6 +1652,12 @@ class _RunDetailViewState extends State<_RunDetailView>
       builder: (dialogContext) =>
           _RunPromptDialog(controller: _controller, runId: widget.runId),
     );
+  }
+
+  void _openThinkingSettings() {
+    // On a phone the run is a page of its own, on top of the settings.
+    Navigator.of(context).popUntil((route) => route.isFirst);
+    _controller.openSettings(SettingsPage.behavior, 'runThinking');
   }
 
   Future<void> _resume() async {
@@ -1741,13 +1823,37 @@ class _RunDetailViewState extends State<_RunDetailView>
           ],
         );
       default:
-        return _RunWaterfall(
-          run: run,
-          steps: detail.steps,
-          clock: widget.clock,
-          expandedStepIds: _expandedStepIds,
-          freshStepIds: _freshStepIds,
-          onToggle: _toggleStep,
+        return ListenableBuilder(
+          listenable: _thinking,
+          builder: (context, _) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: <Widget>[
+              _RunThinkingBar(
+                log: _thinking,
+                runActive: run.isActive,
+                visible: _showThinking,
+                allExpanded: _allThoughtsExpanded,
+                onToggleVisible: () =>
+                    setState(() => _showThinking = !_showThinking),
+                onToggleExpanded: _toggleAllThoughts,
+                onOpenSettings: _openThinkingSettings,
+              ),
+              _RunWaterfall(
+                run: run,
+                steps: detail.steps,
+                thoughts: _showThinking
+                    ? _thinking.thoughts
+                    : const <RunThought>[],
+                clock: widget.clock,
+                expandedStepIds: _expandedStepIds,
+                expandedThoughtIds: _expandedThoughtIds,
+                freshStepIds: _freshStepIds,
+                isFreshThought: _thinking.arrivedLive,
+                onToggle: _toggleStep,
+                onToggleThought: _toggleThought,
+              ),
+            ],
+          ),
         );
     }
   }
@@ -2197,26 +2303,36 @@ String _runStepKindLabel(String kind) => switch (kind) {
 
 typedef _RunStepSpan = ({RunStepItem step, Duration start, Duration end});
 
+/// The run in order: each step, and in front of it what the model thought
+/// before it took that step.
 class _RunWaterfall extends StatelessWidget {
   const _RunWaterfall({
     required this.run,
     required this.steps,
+    required this.thoughts,
     required this.clock,
     required this.expandedStepIds,
+    required this.expandedThoughtIds,
     required this.freshStepIds,
+    required this.isFreshThought,
     required this.onToggle,
+    required this.onToggleThought,
   });
 
   final RunSummary run;
   final List<RunStepItem> steps;
+  final List<RunThought> thoughts;
   final ValueListenable<DateTime> clock;
   final Set<String> expandedStepIds;
+  final Set<String> expandedThoughtIds;
   final Set<String> freshStepIds;
+  final bool Function(String id) isFreshThought;
   final ValueChanged<String> onToggle;
+  final ValueChanged<String> onToggleThought;
 
   @override
   Widget build(BuildContext context) {
-    if (steps.isEmpty) {
+    if (steps.isEmpty && thoughts.isEmpty) {
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 24),
         child: Row(
@@ -2267,6 +2383,24 @@ class _RunWaterfall extends StatelessWidget {
         cursor = end;
       }
     }
+    // Thinking the server could not time stands where it began.
+    (Duration, Duration) thoughtSpan(RunThought thought) {
+      var start = thought.startedAt?.difference(origin) ?? Duration.zero;
+      if (start.isNegative) {
+        start = Duration.zero;
+      }
+      final end = thought.live
+          ? runEnd.difference(origin)
+          : start + thought.duration;
+      return (start, end < start ? start : end);
+    }
+
+    for (final thought in thoughts) {
+      final (_, end) = thoughtSpan(thought);
+      if (end > cursor) {
+        cursor = end;
+      }
+    }
     final runLength = runEnd.difference(origin);
     final total = <Duration>[
       runLength,
@@ -2278,11 +2412,37 @@ class _RunWaterfall extends StatelessWidget {
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 560;
         final nameWidth = (constraints.maxWidth * 0.26).clamp(140.0, 260.0);
+        final trailing = thoughts.where(
+          (thought) =>
+              steps.isEmpty || thought.afterStep >= steps.last.index,
+        );
+
+        Widget thoughtRow(RunThought thought) {
+          final (start, end) = thoughtSpan(thought);
+          return _RunThoughtRow(
+            key: ValueKey<String>('thought-${thought.id}'),
+            thought: thought,
+            start: start,
+            end: end,
+            total: total,
+            compact: compact,
+            nameWidth: nameWidth,
+            isLast: trailing.isNotEmpty && identical(thought, trailing.last),
+            expanded: expandedThoughtIds.contains(thought.id),
+            animateIn: isFreshThought(thought.id),
+            onTap: () => onToggleThought(thought.id),
+          );
+        }
+
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             if (!compact) _buildAxis(total, nameWidth),
-            for (final (index, span) in spans.indexed)
+            for (final (index, span) in spans.indexed) ...<Widget>[
+              for (final thought in thoughts)
+                if (thought.afterStep < span.step.index &&
+                    (index == 0 || thought.afterStep >= steps[index - 1].index))
+                  thoughtRow(thought),
               _RunWaterfallRow(
                 key: ValueKey<String>(span.step.id),
                 index: index,
@@ -2291,11 +2451,13 @@ class _RunWaterfall extends StatelessWidget {
                 runEnd: runEnd,
                 compact: compact,
                 nameWidth: nameWidth,
-                isLast: index == spans.length - 1,
+                isLast: index == spans.length - 1 && trailing.isEmpty,
                 expanded: expandedStepIds.contains(span.step.id),
                 animateIn: freshStepIds.contains(span.step.id),
                 onTap: () => onToggle(span.step.id),
               ),
+            ],
+            for (final thought in trailing) thoughtRow(thought),
             const SizedBox(height: 16),
             Wrap(
               spacing: 14,
@@ -2396,36 +2558,11 @@ class _RunWaterfallRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final body = AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-      margin: const EdgeInsets.only(bottom: 2),
-      decoration: BoxDecoration(
-        color: expanded ? _bgSecondary : Colors.transparent,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: expanded ? _border : Colors.transparent),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: <Widget>[
-          Material(
-            color: Colors.transparent,
-            child: InkWell(
-              borderRadius: BorderRadius.circular(12),
-              onTap: onTap,
-              child: compact ? _buildCompactHeader() : _buildWideHeader(),
-            ),
-          ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 240),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: expanded
-                ? _RunStepDetails(step: _step, compact: compact)
-                : const SizedBox(width: double.infinity),
-          ),
-        ],
-      ),
+    final body = _RunTimelineCard(
+      expanded: expanded,
+      onTap: onTap,
+      header: compact ? _buildCompactHeader() : _buildWideHeader(),
+      details: _RunStepDetails(step: _step, compact: compact),
     );
     return animateIn ? _RunAppear(child: body) : body;
   }
@@ -2490,6 +2627,115 @@ class _RunWaterfallRow extends StatelessWidget {
   }
 
   Widget _buildCompactHeader() {
+    return _RunCompactHeader(
+      marker: _running
+          ? _RunPulseDot(color: _info, pulsing: true)
+          : Container(
+              width: 9,
+              height: 9,
+              decoration: BoxDecoration(color: _color, shape: BoxShape.circle),
+            ),
+      isLast: isLast,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Row(
+            children: <Widget>[
+              Expanded(
+                child: Text(
+                  _step.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _runMonoStyle(size: 13.5, color: _textPrimary),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                _durationLabel,
+                style: _runMonoStyle(color: _running ? _info : _textSecondary),
+              ),
+            ],
+          ),
+          const SizedBox(height: 7),
+          _buildBar(height: 4),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildBar({required double height}) => _RunSpanBar(
+    start: span.start,
+    end: span.end,
+    total: total,
+    color: _color,
+    running: _running,
+    height: height,
+  );
+}
+
+/// A timeline row that opens to its details.
+class _RunTimelineCard extends StatelessWidget {
+  const _RunTimelineCard({
+    required this.expanded,
+    required this.onTap,
+    required this.header,
+    required this.details,
+  });
+
+  final bool expanded;
+  final VoidCallback onTap;
+  final Widget header;
+  final Widget details;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      margin: const EdgeInsets.only(bottom: 2),
+      decoration: BoxDecoration(
+        color: expanded ? _bgSecondary : Colors.transparent,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: expanded ? _border : Colors.transparent),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Material(
+            color: Colors.transparent,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(12),
+              onTap: onTap,
+              child: Semantics(expanded: expanded, child: header),
+            ),
+          ),
+          AnimatedSize(
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+            alignment: Alignment.topCenter,
+            child: expanded ? details : const SizedBox(width: double.infinity),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A timeline row on a phone: a marker on the line that joins the rows, and
+/// the content beside it.
+class _RunCompactHeader extends StatelessWidget {
+  const _RunCompactHeader({
+    required this.marker,
+    required this.isLast,
+    required this.child,
+  });
+
+  final Widget marker;
+  final bool isLast;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
     return IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2499,16 +2745,7 @@ class _RunWaterfallRow extends StatelessWidget {
             child: Column(
               children: <Widget>[
                 const SizedBox(height: 14),
-                _running
-                    ? _RunPulseDot(color: _info, pulsing: true)
-                    : Container(
-                        width: 9,
-                        height: 9,
-                        decoration: BoxDecoration(
-                          color: _color,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
+                marker,
                 Expanded(
                   child: Container(
                     width: 2,
@@ -2522,43 +2759,38 @@ class _RunWaterfallRow extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(4, 9, 10, 11),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Text(
-                          _step.label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: _runMonoStyle(size: 13.5, color: _textPrimary),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        _durationLabel,
-                        style: _runMonoStyle(
-                          color: _running ? _info : _textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 7),
-                  _buildBar(height: 4),
-                ],
-              ),
+              child: child,
             ),
           ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildBar({required double height}) {
+/// When something happened within the run, as a bar on its time axis.
+class _RunSpanBar extends StatelessWidget {
+  const _RunSpanBar({
+    required this.start,
+    required this.end,
+    required this.total,
+    required this.color,
+    required this.running,
+    required this.height,
+  });
+
+  final Duration start;
+  final Duration end;
+  final Duration total;
+  final Color color;
+  final bool running;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
     final totalMs = total.inMilliseconds;
-    final startFraction = span.start.inMilliseconds / totalMs;
-    final widthFraction = (span.end - span.start).inMilliseconds / totalMs;
+    final startFraction = start.inMilliseconds / totalMs;
+    final widthFraction = (end - start).inMilliseconds / totalMs;
     return SizedBox(
       height: height,
       child: LayoutBuilder(
@@ -2566,12 +2798,12 @@ class _RunWaterfallRow extends StatelessWidget {
           final width = constraints.maxWidth;
           final bar = DecoratedBox(
             decoration: BoxDecoration(
-              color: _color,
+              color: color,
               borderRadius: BorderRadius.circular(height / 2.5),
-              boxShadow: _running
+              boxShadow: running
                   ? <BoxShadow>[
                       BoxShadow(
-                        color: _color.withValues(alpha: 0.45),
+                        color: color.withValues(alpha: 0.45),
                         blurRadius: 8,
                       ),
                     ]
@@ -2596,7 +2828,7 @@ class _RunWaterfallRow extends StatelessWidget {
                 bottom: 0,
                 left: width * startFraction,
                 width: math.max(3, width * widthFraction),
-                child: _running ? _RunBreathing(child: bar) : bar,
+                child: running ? _RunBreathing(child: bar) : bar,
               ),
             ],
           );

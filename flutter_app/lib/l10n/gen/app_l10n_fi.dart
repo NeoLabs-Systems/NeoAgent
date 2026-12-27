@@ -14890,4 +14890,52 @@ class AppL10nFi extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip sisältää salaisuuksia: $names. Ne tallennetaan salattuina eikä niitä näytetä enää.';
   }
+
+  @override
+  String get runThinking => 'Ajattelu';
+
+  @override
+  String get runThinkingHint =>
+      'Jotkin palveluntarjoajat jakavat vain tiivistelmän.';
+
+  @override
+  String get runThinkingShow => 'Näytä ajattelu';
+
+  @override
+  String get runThinkingHide => 'Piilota ajattelu';
+
+  @override
+  String get runThinkingNone =>
+      'Malli ei palauttanut ajattelua tästä suorituksesta.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Malli ajatteli ($tokens tokenia), mutta sen tarjoaja ei jaa tekstiä.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Tämän suorituksen ajattelu on poistettu, koska säilytysaika on päättynyt.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Tästä suorituksesta ei tallennettu ajattelua. Se on vanhempi kuin tämä ominaisuus.';
+
+  @override
+  String get runThinkingOff =>
+      'Ajattelun tallennus oli pois päältä tässä suorituksessa.';
+
+  @override
+  String get runThinkingInterrupted => 'Malli keskeytettiin tässä.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Lyhennetty, koska teksti oli liian pitkä tallennettavaksi kokonaan.';
+
+  @override
+  String get saveRunThinking => 'Tallenna mallin ajattelu';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Näyttää suorituksissa, mitä malli ajatteli ennen kutakin vaihetta. Vain sinä näet sen, ja se poistetaan automaattisesti jonkin ajan kuluttua. Koskee uusia suorituksia.';
 }

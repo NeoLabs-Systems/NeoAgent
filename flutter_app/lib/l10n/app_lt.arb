@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Jos paskyros atjungiamos visiems jūsų agentams, o ją naudojančios užduotys nustoja veikti.",
   "noIntegrationsAreAvailableYet": "Dar nėra integracijų.",
   "integrationDidNotReturnA": "Integracija nepateikė ryšio URL.",
-  "customIntegrationSecrets": "Zip faile yra slaptų duomenų: {names}. Jie saugomi užšifruoti ir daugiau niekada nerodomi."
+  "customIntegrationSecrets": "Zip faile yra slaptų duomenų: {names}. Jie saugomi užšifruoti ir daugiau niekada nerodomi.",
+  "runThinking": "Mąstymas",
+  "runThinkingHint": "Kai kurie teikėjai pateikia tik santrauką.",
+  "runThinkingShow": "Rodyti mąstymą",
+  "runThinkingHide": "Slėpti mąstymą",
+  "runThinkingNone": "Modelis nepateikė šio vykdymo mąstymo.",
+  "runThinkingHidden": "Modelis mąstė (žetonų: {tokens}), bet jo teikėjas teksto nepateikia.",
+  "runThinkingExpired": "Šio vykdymo mąstymas ištrintas, nes baigėsi saugojimo laikas.",
+  "runThinkingNotRecorded": "Šio vykdymo mąstymas neišsaugotas. Jis senesnis už šią funkciją.",
+  "runThinkingOff": "Mąstymo išsaugojimas šiam vykdymui buvo išjungtas.",
+  "runThinkingInterrupted": "Čia modelis buvo pertrauktas.",
+  "runThinkingTruncated": "Sutrumpinta, nes tekstas buvo per ilgas išsaugoti visą.",
+  "saveRunThinking": "Išsaugoti modelio mąstymą",
+  "saveRunThinkingDescription": "Vykdymuose rodo, ką modelis galvojo prieš kiekvieną žingsnį. Matote tik jūs, o po kurio laiko tai automatiškai ištrinama. Taikoma naujiems vykdymams."
 }

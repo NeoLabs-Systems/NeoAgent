@@ -15,6 +15,8 @@ func Retention() []storekeep.Table {
 	return []storekeep.Table{
 		// The ledger of each run: what a run detail page and a resume read.
 		{Table: "agent_run_events", Column: "created_at", Keep: 90 * day},
+		// What the model thought is only of interest while a run is recent.
+		{Table: "agent_run_thinking", Column: "created_at", Keep: 30 * day},
 		{Table: "agent_runtime_checkpoints", Column: "created_at", Keep: 30 * day},
 		// Tool steps of finished runs. A step with a screenshot stays, so no
 		// file on disk loses its row.

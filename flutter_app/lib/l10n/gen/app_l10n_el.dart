@@ -14999,4 +14999,51 @@ class AppL10nEl extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Το zip περιέχει μυστικά: $names. Αποθηκεύονται κρυπτογραφημένα και δεν εμφανίζονται ποτέ ξανά.';
   }
+
+  @override
+  String get runThinking => 'Σκέψη';
+
+  @override
+  String get runThinkingHint => 'Ορισμένοι πάροχοι δίνουν μόνο μια περίληψη.';
+
+  @override
+  String get runThinkingShow => 'Εμφάνιση σκέψης';
+
+  @override
+  String get runThinkingHide => 'Απόκρυψη σκέψης';
+
+  @override
+  String get runThinkingNone =>
+      'Το μοντέλο δεν επέστρεψε σκέψη για αυτήν την εκτέλεση.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Το μοντέλο σκέφτηκε ($tokens token), αλλά ο πάροχός του δεν δίνει το κείμενο.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Η σκέψη αυτής της εκτέλεσης διαγράφηκε, επειδή έληξε ο χρόνος διατήρησης.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Δεν αποθηκεύτηκε σκέψη για αυτήν την εκτέλεση. Είναι παλαιότερη από αυτήν τη λειτουργία.';
+
+  @override
+  String get runThinkingOff =>
+      'Η αποθήκευση της σκέψης ήταν απενεργοποιημένη για αυτήν την εκτέλεση.';
+
+  @override
+  String get runThinkingInterrupted => 'Εδώ το μοντέλο διακόπηκε.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Συντομεύτηκε, επειδή το κείμενο ήταν πολύ μεγάλο για να αποθηκευτεί ολόκληρο.';
+
+  @override
+  String get saveRunThinking => 'Αποθήκευση της σκέψης του μοντέλου';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Δείχνει στις εκτελέσεις τι σκέφτηκε το μοντέλο πριν από κάθε βήμα. Μόνο εσείς το βλέπετε και διαγράφεται αυτόματα μετά από λίγο καιρό. Ισχύει για νέες εκτελέσεις.';
 }

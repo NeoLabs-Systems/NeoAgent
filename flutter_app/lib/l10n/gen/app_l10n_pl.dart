@@ -14974,4 +14974,52 @@ class AppL10nPl extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Plik zip zawiera sekrety: $names. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane.';
   }
+
+  @override
+  String get runThinking => 'Tok myślenia';
+
+  @override
+  String get runThinkingHint =>
+      'Niektórzy dostawcy udostępniają tylko podsumowanie.';
+
+  @override
+  String get runThinkingShow => 'Pokaż tok myślenia';
+
+  @override
+  String get runThinkingHide => 'Ukryj tok myślenia';
+
+  @override
+  String get runThinkingNone =>
+      'Model nie zwrócił toku myślenia dla tego wykonania.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Model myślał (tokeny: $tokens), ale jego dostawca nie udostępnia tekstu.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Tok myślenia tego wykonania usunięto, ponieważ minął okres przechowywania.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Dla tego wykonania nie zapisano toku myślenia. Jest starsze niż ta funkcja.';
+
+  @override
+  String get runThinkingOff =>
+      'Zapisywanie toku myślenia było wyłączone dla tego wykonania.';
+
+  @override
+  String get runThinkingInterrupted => 'Tutaj model został przerwany.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Skrócono, ponieważ tekst był zbyt długi, by zapisać go w całości.';
+
+  @override
+  String get saveRunThinking => 'Zapisuj tok myślenia modelu';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Pokazuje w wykonaniach, co model myślał przed każdym krokiem. Widzisz to tylko Ty, a po pewnym czasie jest to automatycznie usuwane. Dotyczy nowych wykonań.';
 }

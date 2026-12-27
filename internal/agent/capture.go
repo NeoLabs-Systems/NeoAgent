@@ -12,8 +12,8 @@ import (
 
 // Raw prompts stay out of the permanent ledger. A run keeps its model requests
 // only when someone asked for that run or, written when it ends, when it
-// failed. Captures expire much sooner than the metrics, and private reasoning
-// is never written at all.
+// failed. Captures expire much sooner than the metrics and hold no reasoning:
+// what a model thinks is kept apart, see thinking.go.
 
 const (
 	captureNextKey  = "run_capture_next"

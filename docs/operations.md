@@ -101,6 +101,7 @@ Once a day the server removes old rows from the tables that only record what hap
 | Table | Kept for |
 | --- | --- |
 | `agent_run_events` | 90 days |
+| `agent_run_thinking` | 30 days |
 | `agent_runtime_checkpoints` | 30 days |
 | `agent_steps` (finished, no screenshot) | 180 days |
 | `health_sync_runs` | 90 days |

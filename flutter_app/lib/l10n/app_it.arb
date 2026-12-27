@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "I suoi account vengono scollegati per tutti i tuoi agenti e le attività che la usano smettono di funzionare.",
   "noIntegrationsAreAvailableYet": "Non sono ancora disponibili integrazioni.",
   "integrationDidNotReturnA": "L’integrazione non ha restituito un URL di connessione.",
-  "customIntegrationSecrets": "Lo zip contiene segreti: {names}. Vengono salvati cifrati e non vengono più mostrati."
+  "customIntegrationSecrets": "Lo zip contiene segreti: {names}. Vengono salvati cifrati e non vengono più mostrati.",
+  "runThinking": "Ragionamento",
+  "runThinkingHint": "Alcuni fornitori condividono solo un riassunto.",
+  "runThinkingShow": "Mostra ragionamento",
+  "runThinkingHide": "Nascondi ragionamento",
+  "runThinkingNone": "Il modello non ha restituito alcun ragionamento per questa esecuzione.",
+  "runThinkingHidden": "Il modello ha ragionato ({tokens} token), ma il suo fornitore non condivide il testo.",
+  "runThinkingExpired": "Il ragionamento di questa esecuzione è stato eliminato perché il periodo di conservazione è terminato.",
+  "runThinkingNotRecorded": "Nessun ragionamento è stato salvato per questa esecuzione. È precedente a questa funzione.",
+  "runThinkingOff": "Il salvataggio del ragionamento era disattivato per questa esecuzione.",
+  "runThinkingInterrupted": "Il modello è stato interrotto qui.",
+  "runThinkingTruncated": "Accorciato, perché il testo era troppo lungo per essere salvato per intero.",
+  "saveRunThinking": "Salva il ragionamento del modello",
+  "saveRunThinkingDescription": "Mostra nelle esecuzioni cosa ha pensato il modello prima di ogni passaggio. Solo tu puoi vederlo e viene eliminato automaticamente dopo un po'. Vale per le nuove esecuzioni."
 }

@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Conturile ei sunt deconectate pentru toți agenții, iar sarcinile care o folosesc nu mai funcționează.",
   "noIntegrationsAreAvailableYet": "Nu sunt încă disponibile integrări.",
   "integrationDidNotReturnA": "Integrarea nu a returnat o adresă URL de conectare.",
-  "customIntegrationSecrets": "Fișierul zip conține secrete: {names}. Sunt stocate criptat și nu mai sunt afișate niciodată."
+  "customIntegrationSecrets": "Fișierul zip conține secrete: {names}. Sunt stocate criptat și nu mai sunt afișate niciodată.",
+  "runThinking": "Raționament",
+  "runThinkingHint": "Unii furnizori oferă doar un rezumat.",
+  "runThinkingShow": "Afișează raționamentul",
+  "runThinkingHide": "Ascunde raționamentul",
+  "runThinkingNone": "Modelul nu a returnat niciun raționament pentru această execuție.",
+  "runThinkingHidden": "Modelul a raționat ({tokens} tokenuri), dar furnizorul lui nu oferă textul.",
+  "runThinkingExpired": "Raționamentul acestei execuții a fost șters, deoarece perioada de păstrare s-a încheiat.",
+  "runThinkingNotRecorded": "Nu a fost salvat niciun raționament pentru această execuție. Este mai veche decât această funcție.",
+  "runThinkingOff": "Salvarea raționamentului era dezactivată pentru această execuție.",
+  "runThinkingInterrupted": "Modelul a fost întrerupt aici.",
+  "runThinkingTruncated": "Scurtat, deoarece textul era prea lung pentru a fi salvat integral.",
+  "saveRunThinking": "Salvează raționamentul modelului",
+  "saveRunThinkingDescription": "Arată în execuții ce a gândit modelul înainte de fiecare pas. Doar dvs. îl puteți vedea și se șterge automat după un timp. Se aplică execuțiilor noi."
 }

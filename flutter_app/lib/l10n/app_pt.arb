@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "As contas são desconectadas para todos os seus agentes, e as tarefas que a usam deixam de funcionar.",
   "noIntegrationsAreAvailableYet": "Nenhuma integração está disponível ainda.",
   "integrationDidNotReturnA": "A integração não retornou uma URL de conexão.",
-  "customIntegrationSecrets": "O zip contém segredos: {names}. Eles são armazenados com criptografia e nunca mais são exibidos."
+  "customIntegrationSecrets": "O zip contém segredos: {names}. Eles são armazenados com criptografia e nunca mais são exibidos.",
+  "runThinking": "Raciocínio",
+  "runThinkingHint": "Alguns fornecedores partilham apenas um resumo.",
+  "runThinkingShow": "Mostrar raciocínio",
+  "runThinkingHide": "Ocultar raciocínio",
+  "runThinkingNone": "O modelo não devolveu nenhum raciocínio para esta execução.",
+  "runThinkingHidden": "O modelo raciocinou ({tokens} tokens), mas o fornecedor não partilha o texto.",
+  "runThinkingExpired": "O raciocínio desta execução foi eliminado porque o prazo de conservação terminou.",
+  "runThinkingNotRecorded": "Não foi guardado nenhum raciocínio para esta execução. É anterior a esta funcionalidade.",
+  "runThinkingOff": "Guardar o raciocínio estava desativado para esta execução.",
+  "runThinkingInterrupted": "O modelo foi interrompido aqui.",
+  "runThinkingTruncated": "Encurtado, porque o texto era demasiado longo para ser guardado por inteiro.",
+  "saveRunThinking": "Guardar o raciocínio do modelo",
+  "saveRunThinkingDescription": "Mostra nas execuções o que o modelo pensou antes de cada passo. Só você pode vê-lo e é eliminado automaticamente ao fim de algum tempo. Aplica-se a novas execuções."
 }

@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Njezini se računi odspajaju za sve vaše agente, a zadaci koji je koriste prestaju raditi.",
   "noIntegrationsAreAvailableYet": "Još uvijek nisu dostupne integracije.",
   "integrationDidNotReturnA": "Integracija nije vratila URL veze.",
-  "customIntegrationSecrets": "Zip sadrži tajne podatke: {names}. Pohranjuju se šifrirano i više se nikada ne prikazuju."
+  "customIntegrationSecrets": "Zip sadrži tajne podatke: {names}. Pohranjuju se šifrirano i više se nikada ne prikazuju.",
+  "runThinking": "Razmišljanje",
+  "runThinkingHint": "Neki pružatelji dijele samo sažetak.",
+  "runThinkingShow": "Prikaži razmišljanje",
+  "runThinkingHide": "Sakrij razmišljanje",
+  "runThinkingNone": "Model nije vratio razmišljanje za ovo izvršavanje.",
+  "runThinkingHidden": "Model je razmišljao ({tokens} tokena), ali njegov pružatelj ne dijeli tekst.",
+  "runThinkingExpired": "Razmišljanje ovog izvršavanja izbrisano je jer je isteklo razdoblje čuvanja.",
+  "runThinkingNotRecorded": "Za ovo izvršavanje nije spremljeno razmišljanje. Starije je od ove značajke.",
+  "runThinkingOff": "Spremanje razmišljanja bilo je isključeno za ovo izvršavanje.",
+  "runThinkingInterrupted": "Model je ovdje prekinut.",
+  "runThinkingTruncated": "Skraćeno jer je tekst bio predug za spremanje u cijelosti.",
+  "saveRunThinking": "Spremaj razmišljanje modela",
+  "saveRunThinkingDescription": "U izvršavanjima prikazuje što je model mislio prije svakog koraka. Samo vi to vidite i nakon nekog vremena automatski se briše. Vrijedi za nova izvršavanja."
 }

@@ -15012,4 +15012,52 @@ class AppL10nFr extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Le zip contient des secrets : $names. Ils sont stockés chiffrés et ne sont plus jamais affichés.';
   }
+
+  @override
+  String get runThinking => 'Réflexion';
+
+  @override
+  String get runThinkingHint =>
+      'Certains fournisseurs ne partagent qu\'un résumé.';
+
+  @override
+  String get runThinkingShow => 'Afficher la réflexion';
+
+  @override
+  String get runThinkingHide => 'Masquer la réflexion';
+
+  @override
+  String get runThinkingNone =>
+      'Le modèle n\'a renvoyé aucune réflexion pour cette exécution.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Le modèle a réfléchi ($tokens tokens), mais son fournisseur ne partage pas le texte.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'La réflexion de cette exécution a été supprimée, car sa durée de conservation est écoulée.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Aucune réflexion n\'a été enregistrée pour cette exécution. Elle est antérieure à cette fonction.';
+
+  @override
+  String get runThinkingOff =>
+      'L\'enregistrement de la réflexion était désactivé pour cette exécution.';
+
+  @override
+  String get runThinkingInterrupted => 'Le modèle a été interrompu ici.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Raccourci, car le texte était trop long pour être enregistré en entier.';
+
+  @override
+  String get saveRunThinking => 'Enregistrer la réflexion du modèle';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Montre dans les exécutions ce que le modèle a pensé avant chaque étape. Vous seul pouvez le voir, et c\'est supprimé automatiquement après un certain temps. S\'applique aux nouvelles exécutions.';
 }

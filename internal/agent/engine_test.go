@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"iter"
+	"maps"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -117,10 +118,13 @@ func (p *scriptedProvider) Stream(ctx context.Context, msgs []llm.Message, offer
 	}
 }
 
-type fakeSettings struct{}
+// fakeSettings are the AI settings of every agent; extra overrides them.
+type fakeSettings struct{ extra dyn.Map }
 
-func (fakeSettings) AISettings(context.Context, int64, string) (dyn.Map, error) {
-	return dyn.Map{"chat_history_window": float64(20), "default_chat_model": "auto", "default_subagent_model": "auto", "cost_mode": "balanced_auto", "enabled_models": []any{}}, nil
+func (f fakeSettings) AISettings(context.Context, int64, string) (dyn.Map, error) {
+	settings := dyn.Map{"chat_history_window": float64(20), "default_chat_model": "auto", "default_subagent_model": "auto", "cost_mode": "balanced_auto", "enabled_models": []any{}}
+	maps.Copy(settings, f.extra)
+	return settings, nil
 }
 
 type fakeModels struct{ provider llm.Provider }

@@ -242,6 +242,17 @@ func (m *meteredProvider) iteration() int {
 	return 0
 }
 
+// position is where in the run the next model call happens.
+func (m *meteredProvider) position(model string) thoughtAt {
+	m.r.mu.Lock()
+	defer m.r.mu.Unlock()
+	at := thoughtAt{model: model}
+	if m.r.session != nil {
+		at.iteration, at.afterStep = m.r.session.Iterations, m.r.session.StepIndex
+	}
+	return at
+}
+
 // Stream is a loop turn.
 func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options) iter.Seq2[llm.Event, error] {
 	return func(yield func(llm.Event, error) bool) {
@@ -255,7 +266,13 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 		idle := min(m.callTimeout(), streamIdleTimeout)
 		retries := 0
 		for attempt := 1; ; attempt++ {
-			final, emitted, window, err := m.streamOnce(ctx, msgs, list, opt, firstIdle, idle, iteration, yield)
+			thinking := m.r.thinking.begin(m.position(opt.Model))
+			final, emitted, window, err := m.streamOnce(ctx, msgs, list, opt, firstIdle, idle, iteration, thinking, yield)
+			if final != nil {
+				thinking.end(final.Thinking, true)
+			} else {
+				thinking.end("", false)
+			}
 			if err == nil {
 				if final == nil {
 					return // the consumer stopped
@@ -299,9 +316,9 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 
 // streamOnce runs one streamed request, passing content deltas on and returning
 // the final event and how long output streamed: from the first generated delta
-// (text or thinking) to the end.
+// (text or thinking) to the end. Reasoning goes to thinking and no further.
 func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options, firstIdle, idle time.Duration, iteration int,
-	yield func(llm.Event, error) bool) (*llm.Event, bool, time.Duration, error) {
+	thinking *thought, yield func(llm.Event, error) bool) (*llm.Event, bool, time.Duration, error) {
 	callCtx, cancel := context.WithCancelCause(ctx)
 	defer cancel(nil)
 	var currentWait atomic.Int64
@@ -340,7 +357,10 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 			firstDelta = time.Now()
 		}
 		switch event.Type {
+		case llm.EventThinking:
+			thinking.add(event.Content)
 		case llm.EventContent:
+			thinking.flush()
 			content.WriteString(event.Content)
 			emitted = true
 			if !yield(event, nil) {
@@ -397,6 +417,10 @@ func (m *meteredProvider) Chat(ctx context.Context, msgs []llm.Message, list []l
 		return out, err
 	})
 	m.recordResponse(phase, iteration, opt.Model, started, 0, res, retries, err)
+	// Of the side calls only the wrap-up speaks for the run itself.
+	if err == nil && phase == m.chatPhase {
+		m.r.thinking.begin(m.position(opt.Model)).end(res.Thinking, true)
+	}
 	return res, err
 }
 

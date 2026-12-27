@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Jej konta zostaną odłączone u wszystkich agentów, a zadania, które z niej korzystają, przestaną działać.",
   "noIntegrationsAreAvailableYet": "Nie są jeszcze dostępne żadne integracje.",
   "integrationDidNotReturnA": "Integracja nie zwróciła adresu URL połączenia.",
-  "customIntegrationSecrets": "Plik zip zawiera sekrety: {names}. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane."
+  "customIntegrationSecrets": "Plik zip zawiera sekrety: {names}. Są przechowywane w postaci zaszyfrowanej i nie będą już wyświetlane.",
+  "runThinking": "Tok myślenia",
+  "runThinkingHint": "Niektórzy dostawcy udostępniają tylko podsumowanie.",
+  "runThinkingShow": "Pokaż tok myślenia",
+  "runThinkingHide": "Ukryj tok myślenia",
+  "runThinkingNone": "Model nie zwrócił toku myślenia dla tego wykonania.",
+  "runThinkingHidden": "Model myślał (tokeny: {tokens}), ale jego dostawca nie udostępnia tekstu.",
+  "runThinkingExpired": "Tok myślenia tego wykonania usunięto, ponieważ minął okres przechowywania.",
+  "runThinkingNotRecorded": "Dla tego wykonania nie zapisano toku myślenia. Jest starsze niż ta funkcja.",
+  "runThinkingOff": "Zapisywanie toku myślenia było wyłączone dla tego wykonania.",
+  "runThinkingInterrupted": "Tutaj model został przerwany.",
+  "runThinkingTruncated": "Skrócono, ponieważ tekst był zbyt długi, by zapisać go w całości.",
+  "saveRunThinking": "Zapisuj tok myślenia modelu",
+  "saveRunThinkingDescription": "Pokazuje w wykonaniach, co model myślał przed każdym krokiem. Widzisz to tylko Ty, a po pewnym czasie jest to automatycznie usuwane. Dotyczy nowych wykonań."
 }

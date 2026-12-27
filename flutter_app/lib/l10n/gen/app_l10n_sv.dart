@@ -14880,4 +14880,52 @@ class AppL10nSv extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Zip-filen innehåller hemligheter: $names. De lagras krypterat och visas aldrig igen.';
   }
+
+  @override
+  String get runThinking => 'Tankegång';
+
+  @override
+  String get runThinkingHint =>
+      'Vissa leverantörer delar bara en sammanfattning.';
+
+  @override
+  String get runThinkingShow => 'Visa tankegång';
+
+  @override
+  String get runThinkingHide => 'Dölj tankegång';
+
+  @override
+  String get runThinkingNone =>
+      'Modellen returnerade ingen tankegång för den här körningen.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Modellen tänkte ($tokens tokens), men dess leverantör delar inte texten.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Tankegången för den här körningen har raderats eftersom lagringstiden har gått ut.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Ingen tankegång sparades för den här körningen. Den är äldre än den här funktionen.';
+
+  @override
+  String get runThinkingOff =>
+      'Sparandet av tankegången var avstängt för den här körningen.';
+
+  @override
+  String get runThinkingInterrupted => 'Modellen avbröts här.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Förkortad, eftersom texten var för lång för att sparas i sin helhet.';
+
+  @override
+  String get saveRunThinking => 'Spara modellens tankegång';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Visar under körningar vad modellen tänkte före varje steg. Bara du kan se det, och det raderas automatiskt efter ett tag. Gäller nya körningar.';
 }

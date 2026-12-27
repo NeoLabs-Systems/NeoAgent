@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Dícheanglaítear a chuntais do do ghníomhairí uile, agus stopann tascanna a úsáideann é ag obair.",
   "noIntegrationsAreAvailableYet": "Níl aon chomhtháthú ar fáil go fóill.",
   "integrationDidNotReturnA": "Níor chuir an comhtháthú URL ceangail ar ais.",
-  "customIntegrationSecrets": "Tá rúin sa zip: {names}. Stóráiltear criptithe iad agus ní thaispeántar arís iad."
+  "customIntegrationSecrets": "Tá rúin sa zip: {names}. Stóráiltear criptithe iad agus ní thaispeántar arís iad.",
+  "runThinking": "Smaointeoireacht",
+  "runThinkingHint": "Ní roinneann roinnt soláthraithe ach achoimre.",
+  "runThinkingShow": "Taispeáin an smaointeoireacht",
+  "runThinkingHide": "Folaigh an smaointeoireacht",
+  "runThinkingNone": "Níor thug an tsamhail aon smaointeoireacht ar ais don rith seo.",
+  "runThinkingHidden": "Rinne an tsamhail smaointeoireacht ({tokens} token), ach ní roinneann a soláthraí an téacs.",
+  "runThinkingExpired": "Scriosadh smaointeoireacht an reatha seo mar tá an tréimhse stórála thart.",
+  "runThinkingNotRecorded": "Níor sábháladh aon smaointeoireacht don rith seo. Tá sé níos sine ná an ghné seo.",
+  "runThinkingOff": "Bhí sábháil na smaointeoireachta múchta don rith seo.",
+  "runThinkingInterrupted": "Cuireadh isteach ar an tsamhail anseo.",
+  "runThinkingTruncated": "Giorraithe, mar bhí an téacs rófhada le sábháil ina iomláine.",
+  "saveRunThinking": "Sábháil smaointeoireacht na samhla",
+  "saveRunThinkingDescription": "Taispeánann sé sna reathanna cad a bhí ar intinn ag an tsamhail roimh gach céim. Is tusa amháin a fheiceann é, agus scriostar go huathoibríoch é tar éis tamaill. Baineann sé le reathanna nua."
 }

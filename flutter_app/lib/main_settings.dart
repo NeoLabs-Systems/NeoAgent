@@ -453,6 +453,12 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
   ),
   _SettingsEntry(
     SettingsPage.behavior,
+    'runThinking',
+    () => appStrings.saveRunThinking,
+    keywords: const <String>['thinking', 'reasoning', 'runs', 'privacy'],
+  ),
+  _SettingsEntry(
+    SettingsPage.behavior,
     'socialBehavior',
     () => appStrings.enableBehaviorModules,
     keywords: const <String>['social', 'groups'],

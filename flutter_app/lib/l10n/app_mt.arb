@@ -8203,5 +8203,18 @@
   "customIntegrationRemoveBody": "Il-kontijiet tagħha jiġu skonnettjati għall-aġenti kollha tiegħek, u l-kompiti li jużawha jieqfu jaħdmu.",
   "noIntegrationsAreAvailableYet": "L-ebda integrazzjoni għadha disponibbli.",
   "integrationDidNotReturnA": "L-integrazzjoni ma rritornatx URL tal-konnessjoni.",
-  "customIntegrationSecrets": "Iz-zip fih sigrieti: {names}. Jinħażnu kriptati u ma jerġgħux jintwerew."
+  "customIntegrationSecrets": "Iz-zip fih sigrieti: {names}. Jinħażnu kriptati u ma jerġgħux jintwerew.",
+  "runThinking": "Ħsieb",
+  "runThinkingHint": "Xi fornituri jaqsmu biss sommarju.",
+  "runThinkingShow": "Uri l-ħsieb",
+  "runThinkingHide": "Aħbi l-ħsieb",
+  "runThinkingNone": "Il-mudell ma rritorna l-ebda ħsieb għal din l-eżekuzzjoni.",
+  "runThinkingHidden": "Il-mudell ħaseb ({tokens} tokens), iżda l-fornitur tiegħu ma jaqsamx it-test.",
+  "runThinkingExpired": "Il-ħsieb ta' din l-eżekuzzjoni tħassar għax għalaq iż-żmien tal-ħażna.",
+  "runThinkingNotRecorded": "Ma ġie salvat l-ebda ħsieb għal din l-eżekuzzjoni. Hija eqdem minn din il-funzjoni.",
+  "runThinkingOff": "Is-salvataġġ tal-ħsieb kien mitfi għal din l-eżekuzzjoni.",
+  "runThinkingInterrupted": "Il-mudell ġie interrott hawn.",
+  "runThinkingTruncated": "Imqassar, għax it-test kien twil wisq biex jiġi salvat kollu.",
+  "saveRunThinking": "Issejvja l-ħsieb tal-mudell",
+  "saveRunThinkingDescription": "Juri fl-eżekuzzjonijiet x'ħaseb il-mudell qabel kull pass. Int biss tista' tarah, u jitħassar awtomatikament wara ftit żmien. Japplika għal eżekuzzjonijiet ġodda."
 }

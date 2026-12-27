@@ -14985,4 +14985,52 @@ class AppL10nDe extends AppL10n {
   String customIntegrationSecrets(String names) {
     return 'Die Zip bringt Geheimnisse mit: $names. Sie werden verschlüsselt gespeichert und nie wieder angezeigt.';
   }
+
+  @override
+  String get runThinking => 'Denkverlauf';
+
+  @override
+  String get runThinkingHint =>
+      'Manche Anbieter geben nur eine Zusammenfassung weiter.';
+
+  @override
+  String get runThinkingShow => 'Denkverlauf anzeigen';
+
+  @override
+  String get runThinkingHide => 'Denkverlauf ausblenden';
+
+  @override
+  String get runThinkingNone =>
+      'Das Modell hat für diesen Lauf keinen Denkverlauf geliefert.';
+
+  @override
+  String runThinkingHidden(String tokens) {
+    return 'Das Modell hat nachgedacht ($tokens Tokens), aber der Anbieter gibt den Text nicht weiter.';
+  }
+
+  @override
+  String get runThinkingExpired =>
+      'Der Denkverlauf dieses Laufs wurde gelöscht, weil die Aufbewahrungszeit abgelaufen ist.';
+
+  @override
+  String get runThinkingNotRecorded =>
+      'Für diesen Lauf wurde kein Denkverlauf gespeichert. Er ist älter als diese Funktion.';
+
+  @override
+  String get runThinkingOff =>
+      'Das Speichern des Denkverlaufs war für diesen Lauf ausgeschaltet.';
+
+  @override
+  String get runThinkingInterrupted => 'Hier wurde das Modell unterbrochen.';
+
+  @override
+  String get runThinkingTruncated =>
+      'Gekürzt, weil der Text zu lang war, um ihn ganz zu speichern.';
+
+  @override
+  String get saveRunThinking => 'Denkverlauf des Modells speichern';
+
+  @override
+  String get saveRunThinkingDescription =>
+      'Zeigt unter Läufe, was das Modell vor jedem Schritt gedacht hat. Nur Sie können es sehen, und es wird nach einer Weile automatisch gelöscht. Gilt für neue Läufe.';
 }

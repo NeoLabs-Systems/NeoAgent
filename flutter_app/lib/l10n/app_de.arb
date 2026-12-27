@@ -8235,5 +8235,18 @@
   "customIntegrationRemoveBody": "Die Konten werden für alle Ihre Agenten getrennt, und Aufgaben, die sie nutzen, funktionieren nicht mehr.",
   "noIntegrationsAreAvailableYet": "Noch keine Integrationen verfügbar.",
   "integrationDidNotReturnA": "Die Integration hat keine Verbindungs-URL zurückgegeben.",
-  "customIntegrationSecrets": "Die Zip bringt Geheimnisse mit: {names}. Sie werden verschlüsselt gespeichert und nie wieder angezeigt."
+  "customIntegrationSecrets": "Die Zip bringt Geheimnisse mit: {names}. Sie werden verschlüsselt gespeichert und nie wieder angezeigt.",
+  "runThinking": "Denkverlauf",
+  "runThinkingHint": "Manche Anbieter geben nur eine Zusammenfassung weiter.",
+  "runThinkingShow": "Denkverlauf anzeigen",
+  "runThinkingHide": "Denkverlauf ausblenden",
+  "runThinkingNone": "Das Modell hat für diesen Lauf keinen Denkverlauf geliefert.",
+  "runThinkingHidden": "Das Modell hat nachgedacht ({tokens} Tokens), aber der Anbieter gibt den Text nicht weiter.",
+  "runThinkingExpired": "Der Denkverlauf dieses Laufs wurde gelöscht, weil die Aufbewahrungszeit abgelaufen ist.",
+  "runThinkingNotRecorded": "Für diesen Lauf wurde kein Denkverlauf gespeichert. Er ist älter als diese Funktion.",
+  "runThinkingOff": "Das Speichern des Denkverlaufs war für diesen Lauf ausgeschaltet.",
+  "runThinkingInterrupted": "Hier wurde das Modell unterbrochen.",
+  "runThinkingTruncated": "Gekürzt, weil der Text zu lang war, um ihn ganz zu speichern.",
+  "saveRunThinking": "Denkverlauf des Modells speichern",
+  "saveRunThinkingDescription": "Zeigt unter Läufe, was das Modell vor jedem Schritt gedacht hat. Nur Sie können es sehen, und es wird nach einer Weile automatisch gelöscht. Gilt für neue Läufe."
 }
