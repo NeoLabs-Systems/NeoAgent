@@ -126,8 +126,14 @@ class _StreamRendererState extends State<StreamRenderer> {
     }
     final frame = switch (bytes) {
       Uint8List value => value,
-      List<int> value => Uint8List.fromList(value),
+      TypedData value => value.buffer.asUint8List(
+        value.offsetInBytes,
+        value.lengthInBytes,
+      ),
       ByteBuffer value => Uint8List.view(value),
+      List<int> value => Uint8List.fromList(value),
+      List<dynamic> value when value.every((e) => e is int) =>
+        Uint8List.fromList(value.cast<int>()),
       _ => null,
     };
     if (frame == null || frame.isEmpty || !mounted) return;
