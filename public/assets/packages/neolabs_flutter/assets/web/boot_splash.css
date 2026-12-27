@@ -1,0 +1,66 @@
+/*
+  NeoLabs boot splash: the web half. boot_splash.js draws it; the Flutter
+  NeoBootSplash widget (lib/src/boot_splash.dart) carries on from the same
+  moment, with the same font, sizes and colours. Change them together.
+*/
+
+@font-face {
+  font-family: "NeoLabs Geist";
+  src: url("../fonts/geist/Geist-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: block;
+}
+@font-face {
+  font-family: "NeoLabs Geist Mono";
+  src: url("../fonts/geist/GeistMono-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: block;
+}
+
+:root { color-scheme: dark light; }
+html, body { height: 100%; margin: 0; background: #0E1511; }
+
+#neolabs-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: #0E1511;
+  color: #ECEFE5;
+  transition: opacity 0.35s cubic-bezier(0, 0, 0.58, 1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+@media (prefers-color-scheme: light) {
+  html, body, #neolabs-splash { background: #F4F1E8; }
+}
+
+#neolabs-splash.nl-hidden { opacity: 0; pointer-events: none; }
+
+.nl-word {
+  display: flex;
+  font-family: "NeoLabs Geist", ui-sans-serif, system-ui, sans-serif;
+  /* 46px on a 390px phone, 64px from ~560px up. */
+  font-size: clamp(44px, 11.8vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.nl-word span { display: inline-block; }
+
+.nl-product {
+  font-family: "NeoLabs Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8A9483;
+}
+@media (prefers-color-scheme: light) {
+  .nl-product { color: #5E6452; }
+}
