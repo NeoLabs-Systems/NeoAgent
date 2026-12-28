@@ -175,7 +175,8 @@ jobs:
 
       - name: Install Windows QEMU via Chocolatey
         id: choco_qemu
-        timeout-minutes: 10
+        continue-on-error: true
+        timeout-minutes: 5
         shell: pwsh
         working-directory: ${{ github.workspace }}
         run: |
@@ -186,7 +187,7 @@ jobs:
           $qemuImg = Join-Path $qemuBin "qemu-img.exe"
           $installed = $false
           for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
-            choco install qemu --version=2026.8.11 --yes --no-progress
+            choco install qemu --version=2026.8.11 --yes --no-progress --execution-timeout=120
             $installExitCode = $LASTEXITCODE
             if ((Test-Path $qemuSystem) -and (Test-Path $qemuImg)) {
               $installed = $true

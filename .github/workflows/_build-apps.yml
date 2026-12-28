@@ -751,16 +751,28 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p ../dist/android-build
-          flutter build apk --release --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
+          build_apk() {
+            for attempt in 1 2 3; do
+              if "$@"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                echo "Android APK build failed (attempt ${attempt}/3); retrying in $((attempt * 20))s..."
+                sleep $((attempt * 20))
+              fi
+            done
+            return 1
+          }
+          build_apk flutter build apk --release --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-standard.apk
           # Lite: no phone control and no accessibility service, so Play
           # Protect lets it install from outside a store.
           NEOAGENT_ANDROID_PHONE_CONTROL=false \
-            flutter build apk --release --dart-define=NEOAGENT_PHONE_CONTROL=false \
+            build_apk flutter build apk --release --dart-define=NEOAGENT_PHONE_CONTROL=false \
             --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-lite.apk
           NEOAGENT_ANDROID_LAUNCHER_MODE=true \
-            flutter build apk --release -t lib/main_launcher_entry.dart \
+            build_apk flutter build apk --release -t lib/main_launcher_entry.dart \
             --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/android-build/app-release-launcher.apk
 
