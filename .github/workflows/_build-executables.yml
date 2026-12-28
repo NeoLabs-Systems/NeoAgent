@@ -219,7 +219,7 @@ jobs:
           release: true
           update: false
           location: ${{ runner.temp }}\msys64-qemu
-          install: ${{ matrix.architecture == 'arm64' && 'mingw-w64-clang-aarch64-qemu' || 'mingw-w64-ucrt-x86_64-qemu' }}
+          install: ${{ matrix.architecture == 'arm64' && 'mingw-w64-clang-aarch64-qemu mingw-w64-clang-aarch64-ncurses' || 'mingw-w64-ucrt-x86_64-qemu mingw-w64-ucrt-x86_64-ncurses' }}
 
       - name: Prepare portable Windows QEMU runtime
         timeout-minutes: 15
