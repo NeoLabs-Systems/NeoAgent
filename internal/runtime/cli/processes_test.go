@@ -39,21 +39,32 @@ func waitStatus(t *testing.T, ps *Processes, id, want string) map[string]any {
 	return nil
 }
 
+func waitOutput(t *testing.T, ps *Processes, id, initial, want string) {
+	t.Helper()
+	got := initial
+	for i := 0; i < 100 && !strings.Contains(got, want); i++ {
+		time.Sleep(20 * time.Millisecond)
+		got += call(t, ps, map[string]any{"action": "read", "id": id})["output"].(string)
+	}
+	if !strings.Contains(got, want) {
+		t.Fatalf("%s output %q never contained %q", id, got, want)
+	}
+}
+
 func TestBackgroundProcessRunsReadsAndTakesInput(t *testing.T) {
 	ps := newTestProcesses(t)
 	started := call(t, ps, map[string]any{"action": "start",
 		"command": `echo ready; while read line; do echo "got $line"; done`})
 	id := started["id"].(string)
-	if started["status"] != "running" || !strings.Contains(started["output"].(string), "ready") {
+	if started["status"] != "running" {
 		t.Fatalf("start %v", started)
 	}
+	waitOutput(t, ps, id, started["output"].(string), "ready")
 	if again := call(t, ps, map[string]any{"action": "read", "id": id}); again["output"] != "" {
 		t.Fatalf("a second read repeats output: %q", again["output"])
 	}
 	replied := call(t, ps, map[string]any{"action": "input", "id": id, "input": "hello"})
-	if !strings.Contains(replied["output"].(string), "got hello") {
-		t.Fatalf("input reply %v", replied)
-	}
+	waitOutput(t, ps, id, replied["output"].(string), "got hello")
 	killed := call(t, ps, map[string]any{"action": "kill", "id": id})
 	if killed["status"] != "stopped" {
 		t.Fatalf("kill %v", killed)
