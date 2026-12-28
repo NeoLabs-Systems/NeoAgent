@@ -225,42 +225,6 @@ func (r *Runtime) validation(ctx context.Context, userID int64, agentID string, 
 	}
 }
 
-// ---- connected accounts ---------------------------------------------------------
-
-// hasConnectedPrefix is hasConnectedApp for a trigger that serves every
-// integration of a kind.
-func (r *Runtime) hasConnectedPrefix(ctx context.Context, userID int64, agentID, prefix string) (bool, error) {
-	if r.cfg.Integrations == nil {
-		return false, nil
-	}
-	var found bool
-	err := r.cfg.DB.R.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM integration_connections
-		WHERE user_id = ? AND agent_id = ? AND status = 'connected' AND substr(provider_key, 1, ?) = ?)`,
-		userID, agentID, len(prefix), prefix).Scan(&found)
-	return found, err
-}
-
-func (r *Runtime) hasConnectedApp(ctx context.Context, userID int64, agentID, providerKey, appKey string) (bool, error) {
-	if providerKey == "" || r.cfg.Integrations == nil {
-		return true, nil
-	}
-	rows, err := r.cfg.DB.W.QueryContext(ctx, `SELECT status, app_key FROM integration_connections WHERE user_id = ? AND agent_id = ? AND provider_key = ?`, userID, agentID, providerKey)
-	if err != nil {
-		return false, err
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var status, app sql.NullString
-		if err := rows.Scan(&status, &app); err != nil {
-			return false, err
-		}
-		if status.String == "connected" && (appKey == "" || jsv.Trim(app.String) == jsv.Trim(appKey)) {
-			return true, nil
-		}
-	}
-	return false, rows.Err()
-}
-
 // ---- saving tasks ------------------------------------------------------------------
 
 // assertDeliveryAllowed is checked when a destination is set, not on every
@@ -586,14 +550,6 @@ func orString(value, fallback string) string {
 		return fallback
 	}
 	return value
-}
-
-// orElseNil is `first || second || null`.
-func orElseNil(first, second any) any {
-	if jsv.Truthy(first) {
-		return first
-	}
-	return orNil(second)
 }
 
 // serialize is a task as the routes show it. triggerType and triggerConfig are
