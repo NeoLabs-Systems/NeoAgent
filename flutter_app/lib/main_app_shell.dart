@@ -1888,45 +1888,48 @@ class _Sidebar extends StatelessWidget {
         children: <Widget>[
           Padding(
             padding: const EdgeInsets.fromLTRB(18, 18, 16, 14),
-            child: Container(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(18),
-                border: Border.all(color: _border),
-                color: _bgTertiary,
-              ),
-              child: Row(
-                children: <Widget>[
-                  _LiveMascot(controller: controller, size: 38),
-                  const SizedBox(width: 11),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: <Widget>[
-                        Text(
-                          'NeoAgent',
-                          style: GoogleFonts.geist(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
-                            color: _textPrimary,
-                            letterSpacing: -0.35,
+            child: NeoFestiveSurface(
+              cornerInset: 18,
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: _border),
+                  color: _bgTertiary,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    _LiveMascot(controller: controller, size: 38),
+                    const SizedBox(width: 11),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: <Widget>[
+                          Text(
+                            'NeoAgent',
+                            style: GoogleFonts.geist(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color: _textPrimary,
+                              letterSpacing: -0.35,
+                            ),
                           ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          appStrings.controlSurface,
-                          style: GoogleFonts.geistMono(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w600,
-                            color: _textMuted,
-                            letterSpacing: 1.8,
+                          const SizedBox(height: 3),
+                          Text(
+                            appStrings.controlSurface,
+                            style: GoogleFonts.geistMono(
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w600,
+                              color: _textMuted,
+                              letterSpacing: 1.8,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

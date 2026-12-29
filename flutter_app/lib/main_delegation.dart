@@ -443,7 +443,11 @@ class _TeamPanelState extends State<TeamPanel> {
   @override
   void initState() {
     super.initState();
-    unawaited(_controller.refreshAccess());
+    // After the frame: loading notifies the controller, which must not happen
+    // while the page is still being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_controller.refreshAccess());
+    });
   }
 
   @override

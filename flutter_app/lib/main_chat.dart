@@ -1264,38 +1264,41 @@ class _RateLimitStatusCard extends StatelessWidget {
         fullResetAt: usage.weeklyFullResetAt,
       ),
     ];
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: usage.isReached ? _danger.withValues(alpha: 0.08) : _bgSecondary,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: usage.isReached
-              ? _danger.withValues(alpha: 0.55)
-              : _borderLight,
+    return NeoFestiveSurface(
+      cornerInset: 16,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: usage.isReached ? _danger.withValues(alpha: 0.08) : _bgSecondary,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: usage.isReached
+                ? _danger.withValues(alpha: 0.55)
+                : _borderLight,
+          ),
         ),
-      ),
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          if (constraints.maxWidth < 620) {
-            return Column(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 620) {
+              return Column(
+                children: <Widget>[
+                  windows.first,
+                  const SizedBox(height: 14),
+                  windows.last,
+                ],
+              );
+            }
+            return Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                windows.first,
-                const SizedBox(height: 14),
-                windows.last,
+                Expanded(child: windows.first),
+                const SizedBox(width: 24),
+                Expanded(child: windows.last),
               ],
             );
-          }
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Expanded(child: windows.first),
-              const SizedBox(width: 24),
-              Expanded(child: windows.last),
-            ],
-          );
-        },
+          },
+        ),
       ),
     );
   }
@@ -1653,69 +1656,72 @@ class _ModelSetupCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final admin = controller.isAdmin;
-    return Container(
-      padding: const EdgeInsets.all(18),
-      decoration: BoxDecoration(
-        color: _warning.withValues(alpha: 0.08),
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(color: _warning.withValues(alpha: 0.3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Icon(Icons.key_rounded, color: _warning, size: 20),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  appStrings.noAiModelTitle,
-                  style: TextStyle(
-                    color: _textPrimary,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+    return NeoFestiveSurface(
+      cornerInset: AppRadius.card,
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        decoration: BoxDecoration(
+          color: _warning.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(color: _warning.withValues(alpha: 0.3)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Row(
+              children: <Widget>[
+                Icon(Icons.key_rounded, color: _warning, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    appStrings.noAiModelTitle,
+                    style: TextStyle(
+                      color: _textPrimary,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            admin
-                ? appStrings.noAiModelChatBodyAdmin
-                : appStrings.noAiModelChatBody,
-            style: TextStyle(color: _textSecondary, height: 1.45),
-          ),
-          const SizedBox(height: 14),
-          // An admin can fix it for everyone, which is usually the point;
-          // their own key stays a step away.
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: <Widget>[
-              if (admin)
-                FilledButton.icon(
-                  onPressed: () => controller.openAdmin(
-                    tab: 'providers',
-                    returnToChat: true,
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              admin
+                  ? appStrings.noAiModelChatBodyAdmin
+                  : appStrings.noAiModelChatBody,
+              style: TextStyle(color: _textSecondary, height: 1.45),
+            ),
+            const SizedBox(height: 14),
+            // An admin can fix it for everyone, which is usually the point;
+            // their own key stays a step away.
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: <Widget>[
+                if (admin)
+                  FilledButton.icon(
+                    onPressed: () => controller.openAdmin(
+                      tab: 'providers',
+                      returnToChat: true,
+                    ),
+                    icon: const Icon(Icons.dns_outlined, size: 18),
+                    label: Text(appStrings.noAiModelSetUpForEveryone),
                   ),
-                  icon: const Icon(Icons.dns_outlined, size: 18),
-                  label: Text(appStrings.noAiModelSetUpForEveryone),
-                ),
-              if (admin)
-                OutlinedButton(
-                  onPressed: () => controller.openSettings(SettingsPage.models),
-                  child: Text(appStrings.noAiModelJustForMe),
-                )
-              else
-                FilledButton.icon(
-                  onPressed: () => controller.openSettings(SettingsPage.models),
-                  icon: const Icon(Icons.add_rounded, size: 18),
-                  label: Text(appStrings.addApiKey),
-                ),
-            ],
-          ),
-        ],
+                if (admin)
+                  OutlinedButton(
+                    onPressed: () => controller.openSettings(SettingsPage.models),
+                    child: Text(appStrings.noAiModelJustForMe),
+                  )
+                else
+                  FilledButton.icon(
+                    onPressed: () => controller.openSettings(SettingsPage.models),
+                    icon: const Icon(Icons.add_rounded, size: 18),
+                    label: Text(appStrings.addApiKey),
+                  ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

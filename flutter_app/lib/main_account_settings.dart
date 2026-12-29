@@ -179,7 +179,11 @@ class _AccountSettingsPanelState extends State<AccountSettingsPanel> {
     _newPasswordController = TextEditingController();
     _confirmNewPasswordController = TextEditingController();
     _securityKeyLabelController = TextEditingController();
-    unawaited(widget.controller.refreshAccountSettings());
+    // After the frame: loading notifies the controller, which must not happen
+    // while the page is still being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(widget.controller.refreshAccountSettings());
+    });
   }
 
   @override

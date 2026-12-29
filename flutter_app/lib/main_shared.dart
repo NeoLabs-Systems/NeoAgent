@@ -164,17 +164,20 @@ class _PanelSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: width,
-      padding: padding,
-      decoration: BoxDecoration(
-        color: fillColor ?? _bgCard,
-        borderRadius: borderRadius,
-        border: Border.all(color: borderColor ?? _border),
-        boxShadow: boxShadow,
+    return NeoFestiveSurface(
+      cornerInset: borderRadius.topLeft.x,
+      child: Container(
+        width: width,
+        padding: padding,
+        decoration: BoxDecoration(
+          color: fillColor ?? _bgCard,
+          borderRadius: borderRadius,
+          border: Border.all(color: borderColor ?? _border),
+          boxShadow: boxShadow,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: child,
       ),
-      clipBehavior: Clip.antiAlias,
-      child: child,
     );
   }
 }
@@ -2775,30 +2778,33 @@ class _SectionCard extends StatelessWidget {
       child: SizedBox(
         width: double.infinity,
         child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                Row(
-                  children: <Widget>[
-                    Expanded(child: _SectionTitle(title)),
-                    if (trailing != null) ...<Widget>[
-                      const SizedBox(width: 10),
-                      trailing,
+          child: NeoFestiveSurface(
+            cornerInset: AppRadius.card,
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Row(
+                    children: <Widget>[
+                      Expanded(child: _SectionTitle(title)),
+                      if (trailing != null) ...<Widget>[
+                        const SizedBox(width: 10),
+                        trailing,
+                      ],
                     ],
-                  ],
-                ),
-                if (description != null) ...<Widget>[
-                  const SizedBox(height: 10),
-                  Text(
-                    description,
-                    style: TextStyle(color: _textSecondary, height: 1.45),
                   ),
+                  if (description != null) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(
+                      description,
+                      style: TextStyle(color: _textSecondary, height: 1.45),
+                    ),
+                  ],
+                  const SizedBox(height: 16),
+                  child,
                 ],
-                const SizedBox(height: 16),
-                child,
-              ],
+              ),
             ),
           ),
         ),

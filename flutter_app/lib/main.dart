@@ -31,6 +31,7 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoFestiveController,
         NeoFestiveOverlay,
         NeoFestiveSettingsRow,
+        NeoFestiveSurface,
         parseNeoFestiveEnabled,
         NeoSystemGrant,
         NeoSystemGrantNotice,
