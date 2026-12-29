@@ -141,7 +141,7 @@ Every routine also has the built-in check that a run answered at all. A routine 
 A run's final answer is what it delivers. When there is nothing worth sending, the agent answers exactly `[NO RESPONSE]` and nothing goes out.
 
 - **One path.** The agent does not send the result itself; a `send_message` it does send counts as the delivery, and nothing is sent twice.
-- **Destination.** **Result Delivery** sets the channel; **Use default channel** picks the chat you last used with this agent.
+- **Destination.** **Result Delivery** sets the channel; **Use default channel** picks the chat you last used with this agent. The agent can set it too (`deliver_to` on `create_task` and `update_task`): this chat, a chat it can reach, or back to the default.
 - **Quiet by default.** Built-in rules report only what changed and skip empty results. Your instructions override them.
 - **Failures reach you.** After one automatic retry, a failed run sends a short notice in your app language; the run history has the reason.
 - **Outages wait for a model.** When no AI model can run a routine (providers down, rate limited or out of quota), the run is held instead of failed. You get one notice for all routines that are waiting. A held run catches up 20 minutes, 1 hour and 3 hours later, until one attempt works, and stops once the next scheduled run would come first.

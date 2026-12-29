@@ -322,6 +322,32 @@ func taskTriggers(args, input dyn.Map) (given bool) {
 	return given
 }
 
+// taskDestination copies the deliver_to argument to a routine's input. given
+// is false when there is none; the reason is why this run cannot set it.
+func (c *call) taskDestination(input dyn.Map) (given bool, reason string) {
+	requested := c.args["deliver_to"]
+	if chat, ok := requested.(dyn.Map); ok { // models take the chat apart
+		requested = dyn.Str(chat["platform"]) + ":" + dyn.Str(chat["to"])
+	}
+	to := strings.TrimSpace(dyn.Str(requested))
+	if to == "" {
+		return false, ""
+	}
+	if !strings.EqualFold(to, "here") {
+		input["deliverTo"] = to
+		return true, ""
+	}
+	inbound := c.run.Inbound
+	if c.run.Public != nil || inbound == nil || inbound.Platform == "" || inbound.ChatID == "" {
+		return false, `deliver_to "here" works only in a messaging chat, which this is not. Use a destination from list_task_blocks, or omit deliver_to.`
+	}
+	input["deliverTo"] = dyn.Map{"platform": inbound.Platform, "to": inbound.ChatID}
+	return true, ""
+}
+
+// noDestinationNote answers a routine created without a destination.
+const noDestinationNote = "No deliver_to was set, so results go to the default channel: the chat last used with the user, which can change. If you are sure where they belong, set deliver_to with update_task now; if not, leave it."
+
 // oneTimeConfigs are the schedule settings an input brings.
 func oneTimeConfigs(input dyn.Map) []any {
 	var out []any
@@ -357,6 +383,10 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	}
 	if !taskTriggers(c.args, input) {
 		return errResult("What starts the routine is missing: set triggers, or triggers: [] for one that runs only on demand."), nil
+	}
+	hasDestination, reason := c.taskDestination(input)
+	if reason != "" {
+		return errResult(reason), nil
 	}
 	if checks, ok := c.args["checks"]; ok {
 		input["checks"] = checks
@@ -419,6 +449,9 @@ func createTask(ctx context.Context, c *call) (any, error) {
 	out := dyn.Ordered{{Key: "success", Value: true}, {Key: "task", Value: task}, {Key: "message", Value: `Task "` + str(c.args["name"]) + `" created.`}}
 	if scheduledFor != "" {
 		out = append(out, dyn.KV{Key: "scheduledFor", Value: scheduledFor}, dyn.KV{Key: "currentTime", Value: formatClockTime(now, loc, tzName)})
+	}
+	if !hasDestination && input["taskConfig"] == nil && wakes == "" {
+		out = append(out, dyn.KV{Key: "delivery", Value: noDestinationNote})
 	}
 	return out, nil
 }
@@ -498,6 +531,9 @@ func updateTask(ctx context.Context, c *call) (any, error) {
 		updates["name"] = v
 	}
 	taskTriggers(c.args, updates)
+	if _, reason := c.taskDestination(updates); reason != "" {
+		return errResult(reason), nil
+	}
 	if v, ok := c.args["prompt"]; ok {
 		updates["prompt"] = v
 	}

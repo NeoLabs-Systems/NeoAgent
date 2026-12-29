@@ -4151,7 +4151,7 @@
    "whenNotToUse": [
     "work you can do right now"
    ],
-   "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Give it the triggers that start it (times, app events, or none for run-on-demand) and, when it should run only under certain circumstances, conditions. The prompt says what you then do. A successful result is required before claiming the routine exists. When the owner in a private messaging chat asks you to check back at an agreed time, create a one-time schedule with check_in_here. This binds it to the same chat. Write a self-contained check-in about the thing they care about. Schedule contact only when the user asks for it.",
+   "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Always set deliver_to when you are sure where the results belong; if unsure, omit it. Write a self-contained prompt: exact targets, action, when to notify (every run, change, error or match), any expiry. Give it the triggers that start it (times, app events, or none for run-on-demand) and, when it should run only under certain circumstances, conditions. The prompt says what you then do. A successful result is required before claiming the routine exists. When the owner in a private messaging chat asks you to check back at an agreed time, create a one-time schedule with check_in_here. This binds it to the same chat. Write a self-contained check-in about the thing they care about. Schedule contact only when the user asks for it.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -4173,6 +4173,10 @@
      "prompt": {
       "type": "string",
       "description": "The instructions the agent will run when the trigger fires."
+     },
+     "deliver_to": {
+      "type": "string",
+      "description": "Chat that gets the results: \"here\", a deliver_to from list_task_blocks, or \"default\". Set it whenever you are sure; never guess, omit it if unsure."
      },
      "enabled": {
       "type": "boolean",
@@ -4281,7 +4285,7 @@
    "policy": {
     "safe": true
    },
-   "description": "Update a saved routine: its triggers, conditions, prompt, or enabled state. Only what you give changes.",
+   "description": "Update a saved routine: its triggers, conditions, prompt, delivery chat, or enabled state. Only what you give changes.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -4321,6 +4325,10 @@
      "prompt": {
       "type": "string",
       "description": "Updated task prompt."
+     },
+     "deliver_to": {
+      "type": "string",
+      "description": "New chat for the results: \"here\", a deliver_to from list_task_blocks, or \"default\" for the chat last used. Only when sure."
      },
      "enabled": {
       "type": "boolean",
@@ -4365,13 +4373,13 @@
    "policy": {
     "safe": true
    },
-   "description": "List the triggers and conditions routines can be put together from, how each is written, and the connected accounts they can use. Use before setting up a trigger you do not know.",
+   "description": "List the triggers and conditions routines can be put together from, how each is written, the connected accounts they can use, and the chats that can get the results (deliver_to). Use before setting up a trigger or destination you do not know.",
    "parameters": {
     "type": "object",
     "properties": {
      "query": {
       "type": "string",
-      "description": "Only triggers matching this word, such as mail, calendar or a type name."
+      "description": "Only triggers and chats matching this word, such as mail, calendar, telegram or a chat name."
      }
     }
    }

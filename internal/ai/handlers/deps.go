@@ -219,7 +219,8 @@ type Tasks interface {
 	List(ctx context.Context, userID int64, agentID string) ([]any, error)
 	Delete(ctx context.Context, userID int64, taskID any) error
 	Update(ctx context.Context, userID int64, taskID any, updates dyn.Map) (any, error)
-	// Blocks lists the triggers and conditions on offer; query narrows them.
+	// Blocks lists the triggers, conditions and destinations on offer; query
+	// narrows them.
 	Blocks(ctx context.Context, userID int64, agentID, query string) (any, error)
 	// Preview tries a routine out without storing it: the stored one named by
 	// taskID (nil for a new one) with the changes of task.

@@ -12,7 +12,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 )
 
-const maxDeliveryTargets = 80
+// maxRecentChats bounds the recent conversations looked at.
+const maxRecentChats = 80
 
 // discoverableChats are the platforms that can name chats nobody wrote from.
 var discoverableChats = []string{"whatsapp", "discord", "telegram", "slack"}
@@ -74,7 +75,7 @@ func (a *taskMessagingAdapter) AccessTargets(ctx context.Context, userID int64, 
 		return cmp.Or(cmp.Compare(sourceRank[x.Source], sourceRank[y.Source]),
 			cmp.Compare(x.PlatformLabel, y.PlatformLabel), cmp.Compare(strings.ToLower(x.Label), strings.ToLower(y.Label)))
 	})
-	return found[:min(len(found), maxDeliveryTargets)], nil
+	return found, nil
 }
 
 func (a *taskMessagingAdapter) discoveredTargets(ctx context.Context, userID int64, agentID, platform string) []tasks.AccessTarget {
@@ -164,7 +165,7 @@ func (a *taskMessagingAdapter) recentChatTargets(ctx context.Context, userID int
 			GROUP BY platform, platform_chat_id
 			ORDER BY last_id DESC LIMIT ?
 		) AS recent JOIN messages AS m ON m.id = recent.last_id
-		ORDER BY recent.last_id DESC`, userID, agentID, platform, platform, maxDeliveryTargets)
+		ORDER BY recent.last_id DESC`, userID, agentID, platform, platform, maxRecentChats)
 	if err != nil {
 		return nil, err
 	}

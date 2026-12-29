@@ -290,7 +290,8 @@ func (r *Runtime) connectedAccounts(ctx context.Context, userID int64, agentID s
 }
 
 // BlocksForAgent lists the blocks as the model reads them: how each is
-// written, and which accounts it can use. query narrows the triggers.
+// written, which accounts it can use, and the chats that can get the results.
+// query narrows the triggers and the chats.
 func (r *Runtime) BlocksForAgent(ctx context.Context, userID int64, agentID, query string) (*jsv.Object, error) {
 	blocks, err := r.Blocks(ctx, userID, agentID, "en")
 	if err != nil {
@@ -337,8 +338,10 @@ func (r *Runtime) BlocksForAgent(ctx context.Context, userID int64, agentID, que
 	for _, k := range conditionKinds {
 		conditions = append(conditions, k.ConfigHint)
 	}
-	return jsv.NewObject().Set("triggers", triggers).Set("needAccountFirst", unavailable).Set("conditions", conditions).
-		Set("conditionGroups", `{ match: "all"|"any", items: [conditions or groups] }; any condition takes not: true`), nil
+	out := jsv.NewObject().Set("triggers", triggers).Set("needAccountFirst", unavailable).Set("conditions", conditions).
+		Set("conditionGroups", `{ match: "all"|"any", items: [conditions or groups] }; any condition takes not: true`)
+	r.addDestinations(ctx, out, userID, agentID, query)
+	return out, nil
 }
 
 func (r *Runtime) handleBlocks(w http.ResponseWriter, req *http.Request, userID int64) {

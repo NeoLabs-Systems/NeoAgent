@@ -263,10 +263,14 @@ func (r *Runtime) CreateWakingTask(ctx context.Context, userID int64, agentID st
 		return nil, err
 	}
 	requested, _ := firstSet(input, "taskConfig", "task_config")
-	if err := r.assertDeliveryAllowed(userID, agent, asObject(requested), nil); err != nil {
+	taskConfig := asObject(requested)
+	if err := r.setDestination(ctx, userID, agent, taskConfig, input, wakes != ""); err != nil {
 		return nil, err
 	}
-	normalized, err := r.normalizeTaskInput(ctx, userID, input, agent, nil)
+	if err := r.assertDeliveryAllowed(userID, agent, taskConfig, nil); err != nil {
+		return nil, err
+	}
+	normalized, err := r.normalizeTaskInput(ctx, userID, input.Clone().Set("taskConfig", taskConfig), agent, nil)
 	if err != nil {
 		return nil, err
 	}
@@ -318,9 +322,12 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 	if err != nil {
 		return nil, err
 	}
-	nextConfig := existingConfig
+	nextConfig := existingConfig.Clone()
 	if v, ok := firstSet(updates, "taskConfig", "task_config"); ok {
 		nextConfig = asObject(v)
+	}
+	if err := r.setDestination(ctx, userID, newAgent, nextConfig, updates, existing.Wakes.String != ""); err != nil {
+		return nil, err
 	}
 	if err := r.assertDeliveryAllowed(userID, newAgent, nextConfig, &previousTarget{
 		agentID: previousAgent, target: notifyTargetOf(existingConfig.Val("notifyPlatform"), existingConfig.Val("notifyTo")),
@@ -345,7 +352,7 @@ func (r *Runtime) UpdateTask(ctx context.Context, taskID, userID int64, updates 
 		}
 	}
 	setFirst("taskType", existing.TaskType.String, "taskType", "task_type")
-	setFirst("taskConfig", asObject(existing.TaskConfig), "taskConfig", "task_config")
+	input.Set("taskConfig", nextConfig)
 	normalized, err := r.normalizeTaskInput(ctx, userID, input, newAgent, existing)
 	if err != nil {
 		return nil, err

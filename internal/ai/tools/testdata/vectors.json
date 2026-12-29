@@ -5178,7 +5178,7 @@
    "name": "create_task",
    "withDescriptions": {
     "access": "write",
-    "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Resolve references into a self-contained prompt with exact targets, action, notification condition (every run, change, error, or matched condition), destination when known, and any supplied expiry. Use for: work that must happen later or repeat; being woken here by something new on a page, in a feed or in an app (wake_here). Not for: work you can do right now.",
+    "description": "Create a routine: a future, recurring, monitored, or background automation. Do not use for immediate work. Always set deliver_to when you are sure where the results belong; if unsure, omit it. Write a self-contained prompt: exact targets, action, when to notify (every run, change, error or match), any expiry. Use for: work that must happen later or repeat; being woken here by something new on a page, in a feed or in an app (wake_here). Not for: work you can do right now.",
     "name": "create_task",
     "parameters": {
      "properties": {
@@ -5200,6 +5200,10 @@
       "conditions": {
        "description": "What must also hold when a trigger fires, otherwise the routine does not run: { match: \"all\" | \"any\", items: [...] }. Items are { kind: \"time\",",
        "type": "object"
+      },
+      "deliver_to": {
+       "description": "Chat that gets the results: \"here\", a deliver_to from list_task_blocks, or \"default\". Set it whenever you are sure; never guess, omit it if unsure.",
+       "type": "string"
       },
       "enabled": {
        "description": "Whether to activate immediately.",
@@ -5260,6 +5264,9 @@
       },
       "conditions": {
        "type": "object"
+      },
+      "deliver_to": {
+       "type": "string"
       },
       "enabled": {
        "type": "boolean"
@@ -5354,7 +5361,7 @@
    "name": "update_task",
    "withDescriptions": {
     "access": "write",
-    "description": "Update a saved routine: its triggers, conditions, prompt, or enabled state. Only what you give changes.",
+    "description": "Update a saved routine: its triggers, conditions, prompt, delivery chat, or enabled state. Only what you give changes.",
     "name": "update_task",
     "parameters": {
      "properties": {
@@ -5375,6 +5382,10 @@
       "conditions": {
        "description": "The whole new conditions, as in create_task; { items: [] } removes them.",
        "type": "object"
+      },
+      "deliver_to": {
+       "description": "New chat for the results: \"here\", a deliver_to from list_task_blocks, or \"default\" for the chat last used. Only when sure.",
+       "type": "string"
       },
       "enabled": {
        "description": "Enable or disable the task.",
@@ -5441,6 +5452,9 @@
       "conditions": {
        "type": "object"
       },
+      "deliver_to": {
+       "type": "string"
+      },
       "enabled": {
        "type": "boolean"
       },
@@ -5483,12 +5497,12 @@
    "name": "list_task_blocks",
    "withDescriptions": {
     "access": "read",
-    "description": "List the triggers and conditions routines can be put together from, how each is written, and the connected accounts they can use. Use before setting up a trigger you do not know.",
+    "description": "List the triggers and conditions routines can be put together from, how each is written, the connected accounts they can use, and the chats that can get the results (deliver_to). Use before setting up a trigger or destination you do not know.",
     "name": "list_task_blocks",
     "parameters": {
      "properties": {
       "query": {
-       "description": "Only triggers matching this word, such as mail, calendar or a type name.",
+       "description": "Only triggers and chats matching this word, such as mail, calendar, telegram or a chat name.",
        "type": "string"
       }
      },

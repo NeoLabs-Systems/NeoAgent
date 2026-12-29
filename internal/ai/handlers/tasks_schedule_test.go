@@ -3,16 +3,20 @@ package handlers
 import (
 	"context"
 	"encoding/json"
+	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 type stubTasks struct {
 	created []dyn.Map
+	updated dyn.Map
 	wakes   string
 }
 
@@ -20,10 +24,13 @@ func (s *stubTasks) Create(_ context.Context, _ int64, _ string, input dyn.Map, 
 	s.created, s.wakes = append(s.created, input), wakes
 	return dyn.Map{"id": 1, "name": input["name"]}, nil
 }
-func (s *stubTasks) List(context.Context, int64, string) ([]any, error)       { return nil, nil }
-func (s *stubTasks) Update(context.Context, int64, any, dyn.Map) (any, error) { return nil, nil }
-func (s *stubTasks) Delete(context.Context, int64, any) error                 { return nil }
-func (s *stubTasks) ConfigHint(error) string                                  { return "" }
+func (s *stubTasks) List(context.Context, int64, string) ([]any, error) { return nil, nil }
+func (s *stubTasks) Update(_ context.Context, _ int64, _ any, updates dyn.Map) (any, error) {
+	s.updated = updates
+	return nil, nil
+}
+func (s *stubTasks) Delete(context.Context, int64, any) error { return nil }
+func (s *stubTasks) ConfigHint(error) string                  { return "" }
 func (s *stubTasks) Blocks(context.Context, int64, string, string) (any, error) {
 	return dyn.Map{}, nil
 }
@@ -130,6 +137,82 @@ func TestCreateTaskWakeHere(t *testing.T) {
 	}
 	if st, res := create("origin", dyn.Map{"model": "gpt"}); len(st.created) != 0 || !strings.Contains(dyn.Str(res["error"]), "no run of its own") {
 		t.Fatalf("a waking routine takes a model: %v", res)
+	}
+}
+
+func TestTaskDestinationArgument(t *testing.T) {
+	reg, err := tools.NewRegistry(noEnv{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	chat := &Inbound{Platform: "telegram", ChatID: "42"}
+	here := dyn.Map{"platform": "telegram", "to": "42"}
+	for _, tc := range []struct {
+		name      string
+		inbound   *Inbound
+		deliverTo any
+		want      any
+		note      bool
+		refused   bool
+	}{
+		{name: "none", note: true},
+		{name: "blank", deliverTo: " ", note: true},
+		{name: "listed", deliverTo: "matrix:!a:b", want: "matrix:!a:b"},
+		{name: "taken apart", deliverTo: dyn.Map{"platform": "slack", "to": "C1"}, want: "slack:C1"},
+		{name: "default", deliverTo: "default", want: "default"},
+		{name: "here", inbound: chat, deliverTo: "here", want: here},
+		{name: "here in the app", deliverTo: "here", refused: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			st := &stubTasks{}
+			args := dyn.Map{"name": "Recap", "prompt": "go", "triggers": []any{}}
+			if tc.deliverTo != nil {
+				args["deliver_to"] = tc.deliverTo
+			}
+			res, err := New(Deps{Tools: reg, Tasks: st}).ExecuteFor(context.Background(),
+				&Run{UserID: 1, AgentID: "main", Inbound: tc.inbound}, "create_task", args, "s1")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if refused := dyn.Str(asMap(res)["error"]) != ""; refused != tc.refused || refused == (len(st.created) == 1) {
+				t.Fatalf("refused %v: %v", refused, res)
+			}
+			if tc.refused {
+				return
+			}
+			if got := st.created[0]["deliverTo"]; !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("deliverTo %v, want %v", got, tc.want)
+			}
+			if note := asMap(res)["delivery"] != nil; note != tc.note {
+				t.Errorf("note %v: %v", note, res)
+			}
+		})
+	}
+}
+
+func TestUpdateTaskPassesTheDestinationOn(t *testing.T) {
+	ctx := context.Background()
+	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "tasks.db"), dbx.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.W.Exec(`CREATE TABLE scheduled_tasks (id INTEGER PRIMARY KEY, user_id INTEGER, agent_id TEXT);
+		INSERT INTO scheduled_tasks VALUES (7, 1, 'main')`); err != nil {
+		t.Fatal(err)
+	}
+	reg, err := tools.NewRegistry(noEnv{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	st := &stubTasks{}
+	res, err := New(Deps{Tools: reg, Tasks: st, DB: db}).ExecuteFor(ctx, &Run{UserID: 1, AgentID: "main"},
+		"update_task", dyn.Map{"task_id": 7.0, "deliver_to": "telegram:42"}, "s1")
+	if err != nil || asMap(res)["success"] != true {
+		t.Fatalf("%v, %v", res, err)
+	}
+	if want := (dyn.Map{"deliverTo": "telegram:42"}); !reflect.DeepEqual(st.updated, want) {
+		t.Fatalf("updates %v, want %v", st.updated, want)
 	}
 }
 

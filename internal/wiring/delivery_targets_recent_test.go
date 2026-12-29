@@ -26,7 +26,7 @@ func TestRecentTargetsCountChatsRatherThanMessages(t *testing.T) {
 	}
 	add(1, "main", "chat", "quiet", `{"groupName":"Quiet"}`)
 	add(1, "main", "other", "busy", `{"groupName":"Other platform"}`)
-	for range maxDeliveryTargets + 1 {
+	for range maxRecentChats + 1 {
 		add(1, "main", "chat", "busy", `{"groupName":"Old label"}`)
 	}
 	add(1, "main", "chat", "busy", `{"groupName":"Newest label"}`)
