@@ -1,9 +1,12 @@
 package wiring
 
 import (
-	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os"
+	"path"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -23,8 +26,7 @@ func (anyEnv) WebSharingEnabled(int64) bool     { return true }
 func (anyEnv) RemoteAgentsConnected(int64) bool { return true }
 
 // TestAgentLearnsEveryKindOfCanvas checks for each module that the tools name
-// it and its formats, that its guide reaches the agent whole, and that the page
-// finds its viewer.
+// it and its formats, and that its guide reaches the agent whole.
 func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 	db, err := dbx.Open(t.Context(), filepath.Join(t.TempDir(), "canvas.db"), dbx.Options{})
 	if err != nil {
@@ -45,7 +47,7 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 	for _, def := range registry.Definitions() {
 		described[def.Name] = def.Description + dyn.Stringify(def.Parameters)
 	}
-	modules := canvasModules(canvasImages{}, nil)
+	modules := canvasModules(canvasFiles{}, nil)
 	service := newCanvases(db, nil, modules)
 	agent := &canvas.AgentTools{Service: service}
 	shaper, policy := &ai.Shaper{Tools: registry}, ai.BuildLoopPolicy(dyn.Map{}, dyn.Map{})
@@ -70,15 +72,42 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 		if got := dyn.Str(dyn.Get(seen, "guide")); got != info.Guide || len(info.Guide) < 500 {
 			t.Errorf("the guide of %s arrives with %d of %d characters", info.Kind, len(got), len(info.Guide))
 		}
-		if _, err := fs.Stat(module.Viewer(), "viewer.js"); err != nil {
-			t.Errorf("%s: %v", info.Kind, err)
+	}
+}
+
+var loads = regexp.MustCompile(`(?:from|import) "([^"]+)"|new URL\("([^"]+)"`)
+
+// TestEveryFileOfTheCanvasPageIsServed follows the scripts of the page and of all
+// viewers. They import each other's files, which nothing notices before a browser does.
+func TestEveryFileOfTheCanvasPageIsServed(t *testing.T) {
+	todo := []string{"/canvas-app/page/app.js", "/canvas-app/page/style.css"}
+	modules := canvasModules(canvasFiles{}, nil)
+	for _, module := range modules {
+		todo = append(todo, "/canvas-app/"+module.Info().Kind+"/viewer.js")
+	}
+	mux := http.NewServeMux()
+	(&canvas.API{Service: newCanvases(nil, nil, modules)}).Routes(mux)
+	for seen := map[string]bool{}; len(todo) > 0; {
+		file := todo[0]
+		if todo = todo[1:]; seen[file] {
+			continue
+		}
+		seen[file] = true
+		answer := httptest.NewRecorder()
+		mux.ServeHTTP(answer, httptest.NewRequest(http.MethodGet, file, nil))
+		if answer.Code != http.StatusOK {
+			t.Errorf("%s: %d", file, answer.Code)
+			continue
+		}
+		for _, found := range loads.FindAllStringSubmatch(answer.Body.String(), -1) {
+			todo = append(todo, path.Join(path.Dir(file), found[1]+found[2]))
 		}
 	}
 }
 
 func TestDesignsShowOnlyPicturesOfTheirOwner(t *testing.T) {
 	f := newMediaFixture(t)
-	images := canvasImages{f.files}
+	images := canvasFiles{f.files}
 	kept, err := images.Keep(t.Context(), 1, f.workspaceFileUnderRoot)
 	if err != nil {
 		t.Fatal(err)

@@ -2237,7 +2237,7 @@
    "name": "canvas_open",
    "withDescriptions": {
     "access": "write",
-    "description": "Open a canvas: a workspace beside the chat where you design something and the user watches, sets sliders and saves files. Pass kind and title for a new one, id to go on with one, or nothing to list both. The answer has the guide for that kind: read it before canvas_edit. Use for: the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, or a real object such as a bracket, case or adapter; going on with a canvas from earlier. Not for: plain text, a photo-like picture (generate_image) or an app that has to run for others.",
+    "description": "Open a canvas: a workspace beside the chat where you design something and the user watches, sets sliders and saves files. Pass kind and title for a new one, id to go on with one, or nothing to list both. The answer has the guide for that kind: read it before canvas_edit. Use for: the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, a real object such as a bracket, case or adapter, or a circuit board; going on with a canvas from earlier. Not for: plain text, a photo-like picture (generate_image) or an app that has to run for others.",
     "name": "canvas_open",
     "parameters": {
      "properties": {
@@ -2246,7 +2246,7 @@
        "type": "string"
       },
       "kind": {
-       "description": "What the new canvas is for: cad for real objects with exact measurements, such as parts to 3D print; design for anything flat, such as posters, screens,",
+       "description": "cad for real objects with exact measurements, such as 3D prints; pcb for circuit boards; design for anything flat, such as posters, screens and prototypes.",
        "type": "string"
       },
       "title": {
@@ -2477,7 +2477,7 @@
    "name": "canvas_export",
    "withDescriptions": {
     "access": "write",
-    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
+    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png. design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
     "name": "canvas_export",
     "parameters": {
      "properties": {

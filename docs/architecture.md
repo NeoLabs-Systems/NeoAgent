@@ -67,7 +67,7 @@ Shared building blocks (sessions, sign-in, sealed secrets, rate limits, SSRF-saf
 | Skills | `skills`, `skilllearning` | Skills from `agent-data/skills`, skills learned from runs |
 | Security | `security`, `securityapi` | Tool permissions and approval prompts |
 | Credential broker | `credentials` | Password-manager sources × usages (browser, HTTP, command env, Android) and saved website logins |
-| Canvas | `canvas` | Designs and 3D parts beside the chat, their versions and exports |
+| Canvas | `canvas` | Designs, 3D parts and circuit boards beside the chat, their versions and exports |
 | Voice | `voice` | Live voice sessions |
 | Wearable | `wearable` | Wearable sessions and firmware updates |
 | Teach Mode | `teach` | Teach Mode recordings |

@@ -2,6 +2,7 @@ part of 'main.dart';
 
 IconData _canvasIcon(String kind) => switch (kind) {
   'cad' => Icons.view_in_ar_outlined,
+  'pcb' => Icons.developer_board_outlined,
   'design' => Icons.palette_outlined,
   _ => Icons.dashboard_customize_outlined,
 };

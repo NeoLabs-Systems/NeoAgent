@@ -1859,13 +1859,16 @@
     "poster",
     "mockup",
     "prototype",
-    "layout"
+    "layout",
+    "pcb",
+    "circuit",
+    "electronics"
    ],
    "policy": {
     "safe": true
    },
    "whenToUse": [
-    "the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, or a real object such as a bracket, case or adapter",
+    "the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, a real object such as a bracket, case or adapter, or a circuit board",
     "going on with a canvas from earlier"
    ],
    "whenNotToUse": [
@@ -1877,7 +1880,7 @@
     "properties": {
      "kind": {
       "type": "string",
-      "description": "What the new canvas is for: cad for real objects with exact measurements, such as parts to 3D print; design for anything flat, such as posters, screens, cards and prototypes."
+      "description": "cad for real objects with exact measurements, such as 3D prints; pcb for circuit boards; design for anything flat, such as posters, screens and prototypes."
      },
      "title": {
       "type": "string",
@@ -1992,7 +1995,7 @@
    "access": "read",
    "stateScope": "canvas",
    "latencyClass": "local",
-   "untrusted": false,
+   "untrusted": true,
    "repeatable": true,
    "capabilities": [
     "canvas",
@@ -2056,6 +2059,7 @@
     "export",
     "file",
     "stl",
+    "gerber",
     "pdf",
     "png"
    ],
@@ -2065,7 +2069,7 @@
    "whenToUse": [
     "the user wants a file of a canvas, or reads along in a chat that shows no canvas"
    ],
-   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). design: png, pdf, html.",
+   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png. design: png, pdf, html.",
    "parameters": {
     "type": "object",
     "properties": {

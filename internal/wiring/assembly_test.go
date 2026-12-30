@@ -157,7 +157,7 @@ var restState = []string{
 	"taskwebhooks.Config.UserID", "timeline.Service.Now", "voice.Defaults.Getenv",
 	"wearable.FirmwareResolver.Now", "webshares.Config.UserID",
 	// Built on first use or by Start.
-	"admin.API.upd", "behavior.Pipeline.Store", "behavior.Pipeline.cancel", "behavior.Pipeline.ctx",
+	"admin.API.upd", "canvas/pcb/datasheet.engine.pool", "behavior.Pipeline.Store", "behavior.Pipeline.cancel", "behavior.Pipeline.ctx",
 	"behavior.Pipeline.states", "memory.Manager.stop", "messaging.SharedConnections.cancel",
 	"socialvideo.Service.health", "tasks.Runtime.cancel", "tasks.Runtime.ctx", "wiring.App.hubCancel", "wiring.App.mcpCancel",
 	// Not every entry of the table has the capability.

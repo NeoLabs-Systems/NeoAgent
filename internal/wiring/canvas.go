@@ -11,6 +11,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/cad"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/design"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 	"github.com/NeoLabs-Systems/neoagent/internal/files"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
@@ -19,8 +20,9 @@ import (
 )
 
 // canvasModules are the kinds of canvas there are.
-func canvasModules(images design.Images, computers *runtime.Manager) []canvas.Module {
-	return []canvas.Module{cad.New(kernel.New()), design.New(images, drawPage(computers))}
+func canvasModules(owned canvasFiles, computers *runtime.Manager) []canvas.Module {
+	scripts := kernel.New() // one for all, it takes a while to start
+	return []canvas.Module{cad.New(scripts), pcb.New(scripts, owned), design.New(owned, drawPage(computers))}
 }
 
 func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), modules []canvas.Module) *canvas.Service {
@@ -37,11 +39,11 @@ func drawPage(computers *runtime.Manager) design.Draw {
 	}
 }
 
-// canvasImages are the pictures a design can show: artifacts, and files of the
-// workspace, which become artifacts.
-type canvasImages struct{ messageMedia }
+// canvasFiles are the files a canvas can name, such as the pictures of a design or the
+// datasheets of a board: artifacts, and files of the workspace, which become artifacts.
+type canvasFiles struct{ messageMedia }
 
-func (c canvasImages) Read(ctx context.Context, userID int64, reference string) ([]byte, error) {
+func (c canvasFiles) Read(ctx context.Context, userID int64, reference string) ([]byte, error) {
 	file, err := c.Resolve(ctx, userID, reference)
 	if err != nil {
 		return nil, err
@@ -49,7 +51,7 @@ func (c canvasImages) Read(ctx context.Context, userID int64, reference string) 
 	return os.ReadFile(file)
 }
 
-func (c canvasImages) Keep(ctx context.Context, userID int64, reference string) (string, error) {
+func (c canvasFiles) Keep(ctx context.Context, userID int64, reference string) (string, error) {
 	if id, err := files.ArtifactIDFromReference(reference); id != "" || err != nil {
 		return reference, err
 	}

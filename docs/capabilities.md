@@ -12,7 +12,7 @@ description: An index of what NeoAgent can do, kept for existing links and group
 
 - **[Models and providers](models.md).** Hosted providers, local models, BYOK and Auto routing.
 - **[Agents and users](agents-and-users.md).** Specialist agents, admins and teams.
-- **[Canvas](canvas.md).** Designs and 3D parts the agent builds beside the chat.
+- **[Canvas](canvas.md).** Designs, 3D parts and circuit boards the agent builds beside the chat.
 - **[Memory](memory.md).** What the agent remembers and how to manage it.
 - **[Skills and MCP](skills.md).** Reusable instructions, auto-learned skills, Teach Mode and external tool servers.
 

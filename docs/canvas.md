@@ -1,7 +1,7 @@
 ---
 title: Canvas
 sidebar_label: Canvas
-description: How agents build designs and 3D parts beside the chat, and how to add another kind of canvas.
+description: How agents build designs, 3D parts and circuit boards beside the chat, and how to add another kind of canvas.
 ---
 
 # Canvas
@@ -13,9 +13,10 @@ description: How agents build designs and 3D parts beside the chat, and how to a
 | Kind | For | Sources | Saves as |
 |---|---|---|---|
 | `cad` | Real objects with exact measurements, from a bracket to a machine that moves | `model.js` | STL, 3MF, GLB, PNG, parts list as CSV |
+| `pcb` | Circuit boards with two layers of copper, ready for a manufacturer | `board.js`, `<part>.part.json` | Gerber and drill files as ZIP, parts list and placement as CSV, GLB, PNG |
 | `design` | Anything flat: posters, screens, slides, click-through prototypes | HTML artboards, CSS, SVG, `controls.json` | PNG, PDF, one HTML file |
 
-3D parts are computed in the server itself, with the [Manifold](https://github.com/elalish/manifold) geometry kernel; nothing has to be installed, and there is no STEP export. Pictures of a design, and its PNG and PDF, are drawn by the browser of the user's [cloud computer](runtime-and-tools.md). Without one the design still shows live in the app.
+3D parts are computed in the server itself, with the [Manifold](https://github.com/elalish/manifold) geometry kernel; nothing has to be installed, and there is no STEP export. Circuit boards are placed, routed, checked and drawn there too, without KiCad or any other program. Pictures of a design, and its PNG and PDF, are drawn by the browser of the user's [cloud computer](runtime-and-tools.md). Without one the design still shows live in the app.
 
 ## Using it
 
@@ -32,29 +33,63 @@ description: How agents build designs and 3D parts beside the chat, and how to a
 3. **`canvas_read`** looks again: files, measurements, or another view.
 4. **`canvas_export`** saves a file as an artifact, to send with `send_message`.
 
-Facts are measured, never claimed by the model. Findings inform and never block: the agent decides whether a thin wall or an overlapping text is meant to be so.
+Facts are measured, never claimed by the model. Findings inform: the agent decides whether a thin wall or an overlapping text is meant to be so. Only a circuit board with something open gets no files for the manufacturer.
 
 ## Printing
 
 The checks for 3D printing follow Prusa's [Modeling with 3D printing in mind](https://help.prusa3d.com/article/modeling-with-3d-printing-in-mind_164135): walls of whole lines, overhangs, contact with the bed, size, loose pieces. What counts as too thin or too steep depends on the printer, so the model says `printer({ nozzle, overhang, bed })` where the agent knows it; otherwise a 0.4 mm nozzle, 45 degrees and a 256 mm cube apply.
+
+## Circuit boards
+
+The agent writes which parts there are, what connects them and what matters about where they stand. The server finds the smallest layout that keeps to it, and runs five stages of checks at every build:
+
+| Stage | Looks at |
+|---|---|
+| `datasheet` | Every number, pin and pad of a part has a page and a quote, and both are found in the PDF of the manufacturer. |
+| `circuit` | Limits, logic levels, supplies, currents, heat, open pins, and what the datasheets ask for around a part. |
+| `situations` | Voltages over time when a cable is plugged in, at start-up, when the load jumps, and in a short circuit. |
+| `layout` | Every connection, distance, width and hole, measured on the finished copper by code that did not make it. |
+| `files` | The Gerber and drill files, read back and compared with the design. |
+
+- **A stage that looked at nothing has not passed.** What a datasheet leaves open is a gap, and a gap keeps a board from being made just like a fault.
+- **Reasons, not switches.** The agent can accept a finding with a reason, which stays visible. Proof from datasheets and the finished files have no exceptions.
+- **Parts.** The library in `internal/canvas/pcb/parts/library` holds proven records. For any other part the agent saves the PDF in the workspace and writes a record; the canvas keeps a copy of the PDF.
+
+**Limits.** Two layers, parts on the front, no BGA, radio only as a certified module, no fast signals beyond USB at full speed. No mains, nothing above 60 V, nothing medical, nothing safety-relevant in vehicles. Diodes, transistors and switching regulators in a supply are checked for limits, but not followed over time. The checks replace no measurement: order a few boards first, and power them up with a limited current.
 
 ## Code
 
 | Package | Does |
 |---|---|
 | `internal/canvas` | Storage, versions, builds, access, the page around every canvas, and the agent's tools. It knows no kind. |
-| `internal/canvas/cad` | 3D parts. `lib/` is the language of the models, `kernel/` the geometry kernel as WebAssembly, `viewer/` the 3D view. |
+| `internal/canvas/script`, `render`, `gltf`, `wasm`, `parallel` | What kinds share: scripts in a sandbox with the geometry kernel, pictures of solid bodies without a browser, 3D files, and work on all processors whose crash fails one build and not the server. |
+| `internal/canvas/cad` | 3D parts. `lib/` is the language of the models, `viewer/` the 3D view. |
+| `internal/canvas/pcb` | Circuit boards, see below. |
 | `internal/canvas/design` | Designs. `page/` runs inside the artboards, `viewer/` around them. |
 | `internal/wiring/canvas.go` | Lists the kinds and connects them to artifacts, workspaces and the cloud computer. |
 | `flutter_app/lib/main_canvas*.dart`, `lib/src/canvas/` | The panel, its tabs, the buttons in messages, and the web view. |
 
 A new kind is a package that implements `canvas.Module` (what it is for, its guide, build, picture, export, viewer) and one entry in `canvasModules`. Tools, storage, versions, page and app stay as they are. Two optional interfaces add changes by hand (`HandEditor`) and keep files of the user that a source names (`Adopter`).
 
-`internal/canvas/cad/kernel/build/build.sh` rebuilds the kernel from pinned versions of Manifold and QuickJS.
+`internal/canvas/script/kernel/build/build.sh` rebuilds the kernel from pinned versions of Manifold and QuickJS.
+
+Inside `internal/canvas/pcb` each package does one thing, and those that check import none of those that make:
+
+| Package | Does |
+|---|---|
+| `source`, `parts`, `units` | Read `board.js` and the records of parts. |
+| `board`, `geom`, `verdict` | The design, the layout, the geometry of copper, and what a check says. |
+| `datasheet` | Reads PDFs and proves records with them. |
+| `circuit`, `situations` | Analyse the circuit, and simulate it over time. |
+| `layout`, `ink`, `fab` | Make the layout, the print on the board, and the files. |
+| `drc`, `readback` | Check the layout and the files. |
+| `look`, `viewer/` | Pictures, 3D models and the view beside the chat. |
+
+After a change to the layout engine or to an example, `go test ./internal/canvas/pcb/pcbtest -update` stores the layouts again that the tests of the other packages use.
 
 ## Isolation
 
-- **Models** run in a WebAssembly sandbox with limits on time and memory, without files or network.
+- **Models and boards** run in a WebAssembly sandbox with limits on time and memory, without files or network. Datasheets are read in one of their own.
 - **Designs** run in sandboxed frames under a content policy of their own, without network and without access to the page around them or the session.
 - **The page** needs no session: the app trades its own for a ticket that works once, and the page gets a cookie for this one canvas.
 
