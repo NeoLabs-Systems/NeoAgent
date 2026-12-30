@@ -19,6 +19,8 @@ A release goes out in two stages, so a server can update before the apps are bui
 
 If a platform's runtime cannot be built, the executables stage publishes nothing. To ship the rest anyway, start `_publish-release-assets.yml` by hand with the release tag and `skip_platforms` (for example `macos`); computers on a skipped platform cannot update until the next complete release.
 
+To publish runtimes that were built somewhere else, attach the archives and metadata files to the release and start the same workflow with stage `executables`. It signs what is attached, so the signing key never leaves GitHub.
+
 | Artifact | File name | Produced by |
 |---|---|---|
 | Server runtime | `neoagent-runtime-<platform>-<arch>-<version>.zip` | `neoagent-release stage-runtime` and `runtime-archive` |
