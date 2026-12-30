@@ -13094,9 +13094,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get rooms => 'Seomraí';
-
-  @override
   String get newRoom => 'Seomra nua';
 
   @override
@@ -13117,14 +13114,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Labhair le roinnt gníomhairí le chéile. Luaigh ceann le @ chun go bhfreagróidh sé; tugann na gníomhairí an seal dá chéile ar an mbealach céanna.';
-
-  @override
-  String get roomsEmpty =>
-      'Cuir roinnt gníomhairí in aon chomhrá amháin agus luaigh cé ba chóir a fhreagairt.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Teastaíonn dhá ghníomhaire ar a laghad ó sheomraí. Cuir gníomhaire eile leis ar dtús.';
 
   @override
   String get roomComposerHint =>
@@ -14606,5 +14595,65 @@ class AppL10nGa extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Príomhchomhrá';
+
+  @override
+  String get chats => 'Comhráite';
+
+  @override
+  String get chatsWaitingForYou => 'Ag fanacht leat';
+
+  @override
+  String get chatRunning => 'Ag obair';
+
+  @override
+  String get chatHasQuestion => 'Tá ceist aige ort';
+
+  @override
+  String get chatNeedsApproval => 'Teastaíonn do cheadú';
+
+  @override
+  String get chatHasNews => 'Freagra nua';
+
+  @override
+  String get renameChat => 'Athainmnigh an comhrá';
+
+  @override
+  String get chatName => 'Ainm';
+
+  @override
+  String get chatOptions => 'Roghanna comhrá';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Scrios $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Scriostar an comhrá agus a theachtaireachtaí, agus stopann an obair atá ar siúl. Fanann a bhfuil i gcuimhne an ghníomhaire, agus loga na rití freisin.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: tá ceist ann duit';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tá $count comhrá ag fanacht leat',
+      one: 'Tá $count chomhrá ag fanacht leat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Ón gcomhrá “$title”';
   }
 }

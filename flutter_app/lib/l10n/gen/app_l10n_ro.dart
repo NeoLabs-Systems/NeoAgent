@@ -13072,9 +13072,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get rooms => 'Camere';
-
-  @override
   String get newRoom => 'Cameră nouă';
 
   @override
@@ -13095,14 +13092,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Vorbește cu mai mulți agenți deodată. Menționează unul cu @ ca să răspundă; agenții își dau cuvântul la fel.';
-
-  @override
-  String get roomsEmpty =>
-      'Pune mai mulți agenți într-un chat și menționează cine să răspundă.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Camerele au nevoie de cel puțin doi agenți. Adaugă mai întâi încă unul.';
 
   @override
   String get roomComposerHint =>
@@ -14587,5 +14576,66 @@ class AppL10nRo extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Chat principal';
+
+  @override
+  String get chats => 'Chaturi';
+
+  @override
+  String get chatsWaitingForYou => 'Vă așteaptă';
+
+  @override
+  String get chatRunning => 'Lucrează';
+
+  @override
+  String get chatHasQuestion => 'Are o întrebare pentru dvs.';
+
+  @override
+  String get chatNeedsApproval => 'Necesită aprobarea dvs.';
+
+  @override
+  String get chatHasNews => 'Răspuns nou';
+
+  @override
+  String get renameChat => 'Redenumește chatul';
+
+  @override
+  String get chatName => 'Nume';
+
+  @override
+  String get chatOptions => 'Opțiuni chat';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Ștergeți $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Chatul și mesajele lui se șterg, iar lucrul în desfășurare se oprește. Ce a reținut agentul rămâne, la fel și jurnalul rulărilor.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title are o întrebare pentru dvs.';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de chaturi vă așteaptă',
+      few: '$count chaturi vă așteaptă',
+      one: '1 chat vă așteaptă',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Din chatul „$title”';
   }
 }

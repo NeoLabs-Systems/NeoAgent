@@ -13113,9 +13113,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String get rooms => 'Αίθουσες';
-
-  @override
   String get newRoom => 'Νέα αίθουσα';
 
   @override
@@ -13136,14 +13133,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Μιλήστε με πολλούς πράκτορες μαζί. Αναφέρετε έναν με @ για να απαντήσει· οι πράκτορες δίνουν τον λόγο ο ένας στον άλλο με τον ίδιο τρόπο.';
-
-  @override
-  String get roomsEmpty =>
-      'Βάλτε πολλούς πράκτορες σε μία συνομιλία και αναφέρετε ποιος θα απαντήσει.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Οι αίθουσες χρειάζονται τουλάχιστον δύο πράκτορες. Προσθέστε πρώτα άλλον έναν.';
 
   @override
   String get roomComposerHint =>
@@ -14624,5 +14613,65 @@ class AppL10nEl extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '«$arg1»';
+  }
+
+  @override
+  String get mainChat => 'Κύρια συνομιλία';
+
+  @override
+  String get chats => 'Συνομιλίες';
+
+  @override
+  String get chatsWaitingForYou => 'Σας περιμένει';
+
+  @override
+  String get chatRunning => 'Εργάζεται';
+
+  @override
+  String get chatHasQuestion => 'Έχει μια ερώτηση για εσάς';
+
+  @override
+  String get chatNeedsApproval => 'Χρειάζεται την έγκρισή σας';
+
+  @override
+  String get chatHasNews => 'Νέα απάντηση';
+
+  @override
+  String get renameChat => 'Μετονομασία συνομιλίας';
+
+  @override
+  String get chatName => 'Όνομα';
+
+  @override
+  String get chatOptions => 'Επιλογές συνομιλίας';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Διαγραφή: $title;';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Η συνομιλία και τα μηνύματά της διαγράφονται και η εργασία σε εξέλιξη σταματά. Όσα θυμάται ο πράκτορας παραμένουν, όπως και το αρχείο εκτελέσεων.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: υπάρχει μια ερώτηση για εσάς';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count συνομιλίες σας περιμένουν',
+      one: '1 συνομιλία σας περιμένει',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Από τη συνομιλία «$title»';
   }
 }

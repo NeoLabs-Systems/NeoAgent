@@ -1016,12 +1016,15 @@ class BackendClient {
     String baseUrl, {
     String? agentId,
     int limit = 40,
+    String? conversationId,
     String? beforeCreatedAt,
     String? beforeSource,
     String? beforeId,
   }) async {
     final params = <String>[
       'limit=$limit',
+      if (conversationId != null && conversationId.isNotEmpty)
+        'conversationId=${Uri.encodeQueryComponent(conversationId)}',
       if (beforeCreatedAt != null && beforeCreatedAt.trim().isNotEmpty)
         'beforeCreatedAt=${Uri.encodeQueryComponent(beforeCreatedAt.trim())}',
       if (beforeSource != null && beforeSource.trim().isNotEmpty)
@@ -1039,6 +1042,7 @@ class BackendClient {
     String baseUrl,
     String task, {
     String? agentId,
+    String? conversationId,
     String? originDeviceId,
   }) async {
     return postMap(baseUrl, '/api/agents', <String, dynamic>{
@@ -1046,6 +1050,8 @@ class BackendClient {
       'options': <String, dynamic>{
         if (agentId != null && agentId.trim().isNotEmpty)
           'agentId': agentId.trim(),
+        if (conversationId != null && conversationId.isNotEmpty)
+          'conversationId': conversationId,
         if (originDeviceId != null && originDeviceId.trim().isNotEmpty)
           'originDeviceId': originDeviceId.trim(),
       },

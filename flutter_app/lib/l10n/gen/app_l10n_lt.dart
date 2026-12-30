@@ -13052,9 +13052,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get rooms => 'Kambariai';
-
-  @override
   String get newRoom => 'Naujas kambarys';
 
   @override
@@ -13075,14 +13072,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Kalbėkite su keliais agentais vienu metu. Paminėkite agentą su @, kad atsakytų; agentai taip pat perduoda žodį vienas kitam.';
-
-  @override
-  String get roomsEmpty =>
-      'Sudėkite kelis agentus į vieną pokalbį ir paminėkite, kas turi atsakyti.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Kambariams reikia bent dviejų agentų. Pirmiausia pridėkite dar vieną.';
 
   @override
   String get roomComposerHint =>
@@ -14566,5 +14555,66 @@ class AppL10nLt extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
+  }
+
+  @override
+  String get mainChat => 'Pagrindinis pokalbis';
+
+  @override
+  String get chats => 'Pokalbiai';
+
+  @override
+  String get chatsWaitingForYou => 'Laukia jūsų';
+
+  @override
+  String get chatRunning => 'Dirba';
+
+  @override
+  String get chatHasQuestion => 'Turi jums klausimą';
+
+  @override
+  String get chatNeedsApproval => 'Reikia jūsų patvirtinimo';
+
+  @override
+  String get chatHasNews => 'Naujas atsakymas';
+
+  @override
+  String get renameChat => 'Pervadinti pokalbį';
+
+  @override
+  String get chatName => 'Pavadinimas';
+
+  @override
+  String get chatOptions => 'Pokalbio parinktys';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Ištrinti $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Pokalbis ir jo žinutės ištrinami, o vykdomas darbas sustoja. Tai, ką agentas įsiminė, lieka, kaip ir vykdymo žurnalas.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: yra klausimas jums';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pokalbių laukia jūsų',
+      few: '$count pokalbiai laukia jūsų',
+      one: '$count pokalbis laukia jūsų',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Iš pokalbio „$title“';
   }
 }

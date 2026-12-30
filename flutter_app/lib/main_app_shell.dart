@@ -1451,11 +1451,8 @@ class _HomeViewState extends State<HomeView> {
         if (mounted) unawaited(promptForCallPermissionsIfNeeded(context));
       });
     }
-    final pendingApproval = controller.pendingApproval;
-    if (!_approvalSheetOpen &&
-        pendingApproval != null &&
-        pendingApproval.approvalId != controller.approvalSheetDismissedId &&
-        pendingApproval.expiresAt.isAfter(DateTime.now())) {
+    final pendingApproval = controller.approvalToShow;
+    if (!_approvalSheetOpen && pendingApproval != null) {
       _approvalSheetOpen = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -1478,7 +1475,7 @@ class _HomeViewState extends State<HomeView> {
       });
     }
 
-    final wide = MediaQuery.sizeOf(context).width >= 1080;
+    final wide = _hasSidebar(context);
 
     if (wide) {
       return _withIncomingCall(
@@ -1561,6 +1558,7 @@ class _HomeViewState extends State<HomeView> {
       _ControlSurfaceBackdrop(
         child: Scaffold(
           backgroundColor: Colors.transparent,
+          drawer: _ChatDrawer(controller: controller),
           body: SafeArea(
             bottom: false,
             child: Column(
@@ -1865,6 +1863,10 @@ class _BlockedAccessChoice extends StatelessWidget {
   }
 }
 
+/// Whether the window is wide enough for the sidebar.
+bool _hasSidebar(BuildContext context) =>
+    MediaQuery.sizeOf(context).width >= 1080;
+
 class _Sidebar extends StatelessWidget {
   const _Sidebar({
     required this.controller,
@@ -1938,14 +1940,37 @@ class _Sidebar extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(14, 2, 14, 14),
               child: _AgentSwitcher(controller: controller),
             ),
+          // The menu keeps its place at the bottom; the chats get the rest.
           Expanded(
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
-              children: _buildSidebarItems(
-                controller,
-                onSelect: controller.setSelectedSection,
-                expandedGroup: expandedGroup,
-                onToggleGroup: onToggleGroup,
+            child: LayoutBuilder(
+              builder: (context, space) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.fromLTRB(12, 2, 12, 10),
+                      children: <Widget>[_ChatListView(controller: controller)],
+                    ),
+                  ),
+                  Divider(height: 1, color: _border),
+                  ConstrainedBox(
+                    // An open group must not push the chats out of a low
+                    // window.
+                    constraints: BoxConstraints(
+                      maxHeight: space.maxHeight * 0.6,
+                    ),
+                    child: ListView(
+                      shrinkWrap: true,
+                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                      children: _buildSidebarItems(
+                        controller,
+                        onSelect: controller.setSelectedSection,
+                        expandedGroup: expandedGroup,
+                        onToggleGroup: onToggleGroup,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -1991,19 +2016,6 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
     await widget.controller.switchAgent(agentId);
   }
 
-  Future<void> _openRoom(String roomId) async {
-    _menuController.close();
-    setState(() {});
-    await widget.controller.openRoom(roomId);
-  }
-
-  Future<void> _newRoom() async {
-    _menuController.close();
-    setState(() {});
-    final room = await _openRoomEditor(context, widget.controller);
-    if (room != null) await widget.controller.openRoom(room.id);
-  }
-
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
@@ -2025,10 +2037,7 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
         ),
       ),
       crossAxisUnconstrained: false,
-      onOpen: () {
-        setState(() {});
-        unawaited(controller.refreshRooms().catchError((Object _) {}));
-      },
+      onOpen: () => setState(() {}),
       onClose: () => setState(() {}),
       menuChildren: <Widget>[
         SizedBox(
@@ -2059,12 +2068,6 @@ class _AgentSwitcherState extends State<_AgentSwitcher> {
                           onTap: () => _selectAgent(agent.id),
                         ),
                       ),
-                    Divider(height: 14, color: _border),
-                    _RoomMenuSection(
-                      controller: controller,
-                      onOpen: _openRoom,
-                      onNew: _newRoom,
-                    ),
                   ],
                 ),
               ),
@@ -2521,7 +2524,7 @@ class _SidebarSettingsButton extends StatelessWidget {
   }
 }
 
-/// Phone header: the agent switcher. Settings, sign-out included, is a tab of
+/// Phone header: the chats' drawer and the agent switcher. Settings, sign-out included, is a tab of
 /// its own in the bottom bar.
 class _MobileTopBar extends StatelessWidget {
   const _MobileTopBar({required this.controller});
@@ -2531,9 +2534,11 @@ class _MobileTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 10, 12, 4),
+      padding: const EdgeInsets.fromLTRB(8, 6, 8, 2),
       child: Row(
         children: <Widget>[
+          _ChatDrawerButton(controller: controller),
+          const SizedBox(width: 2),
           _LiveMascot(controller: controller, size: 30),
           const SizedBox(width: 10),
           Expanded(
@@ -2554,6 +2559,15 @@ class _MobileTopBar extends StatelessWidget {
                       letterSpacing: -0.4,
                     ),
                   ),
+          ),
+          IconButton(
+            tooltip: appStrings.newChat,
+            onPressed: () => unawaited(controller.openNewChat()),
+            icon: Icon(
+              Icons.add_comment_outlined,
+              size: 21,
+              color: _textSecondary,
+            ),
           ),
         ],
       ),
@@ -2815,7 +2829,10 @@ class _SectionBody extends StatelessWidget {
   Widget _buildPage() {
     switch (controller.selectedSection) {
       case AppSection.chat:
-        return ChatPanel(controller: controller);
+        return ChatPanel(
+          key: ValueKey<String>(controller.chatPageKey),
+          controller: controller,
+        );
       case AppSection.voiceAssistant:
         return AgentCallScreen(controller: controller, embedded: true);
       case AppSection.devices:

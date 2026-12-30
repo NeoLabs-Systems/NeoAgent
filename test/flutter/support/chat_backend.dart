@@ -1,0 +1,195 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:neoagent_flutter/main.dart';
+import 'package:neoagent_flutter/src/backend_client.dart';
+import 'package:neoagent_flutter/src/health_bridge.dart';
+import 'package:socket_io_client/socket_io_client.dart' as io;
+
+/// A task a chat sent, waiting for its answer.
+class SentTask {
+  SentTask(this.task, this.agentId, this.conversationId);
+  final String task;
+  final String? agentId;
+  final String? conversationId;
+  final Completer<Map<String, dynamic>> _reply =
+      Completer<Map<String, dynamic>>();
+
+  void answer(String content) =>
+      _reply.complete(<String, dynamic>{'content': content});
+  void fail(Object error) => _reply.completeError(error);
+}
+
+/// A server with chats, as far as the app sees one.
+class ChatBackend extends BackendClient {
+  final List<Map<String, dynamic>> chats = <Map<String, dynamic>>[];
+
+  /// Messages by conversation; the main chat is asked for without one.
+  final Map<String, List<Map<String, dynamic>>> history =
+      <String, List<Map<String, dynamic>>>{};
+  final List<SentTask> sent = <SentTask>[];
+  final List<String> requests = <String>[];
+  int _created = 0;
+
+  @override
+  Future<Map<String, dynamic>> getMap(
+    String baseUrl,
+    String path, {
+    bool allowUnauthorized = false,
+  }) async {
+    if (path == '/api/chats') return <String, dynamic>{'chats': chats};
+    if (path == '/api/rooms') return <String, dynamic>{'rooms': <dynamic>[]};
+    throw BackendException('Not found: $path', statusCode: 404);
+  }
+
+  @override
+  Future<Map<String, dynamic>> postMap(
+    String baseUrl,
+    String path,
+    Map<String, dynamic> payload, {
+    bool allowUnauthorized = false,
+  }) async {
+    requests.add('POST $path');
+    if (path == '/api/chats') {
+      final chat = chatJson(
+        'new-${++_created}',
+        agentId: '${payload['agentId']}',
+      );
+      chats.add(chat);
+      return chat;
+    }
+    return <String, dynamic>{};
+  }
+
+  @override
+  Future<Map<String, dynamic>> patchMap(
+    String baseUrl,
+    String path,
+    Map<String, dynamic> payload,
+  ) async {
+    requests.add('PATCH $path');
+    final chat = chats.firstWhere((chat) => path.endsWith('${chat['id']}'));
+    return chat..['title'] = payload['title'];
+  }
+
+  @override
+  Future<Map<String, dynamic>> deleteMap(String baseUrl, String path) async {
+    requests.add('DELETE $path');
+    return <String, dynamic>{'success': true};
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchChatHistory(
+    String baseUrl, {
+    String? agentId,
+    int limit = 40,
+    String? conversationId,
+    String? beforeCreatedAt,
+    String? beforeSource,
+    String? beforeId,
+  }) async => <String, dynamic>{
+    'messages': history[conversationId ?? ''] ?? const <dynamic>[],
+    'hasMore': false,
+  };
+
+  @override
+  Future<Map<String, dynamic>> runTask(
+    String baseUrl,
+    String task, {
+    String? agentId,
+    String? conversationId,
+    String? originDeviceId,
+  }) {
+    final call = SentTask(task, agentId, conversationId);
+    sent.add(call);
+    return call._reply.future;
+  }
+}
+
+Map<String, dynamic> chatJson(
+  String id, {
+  String agentId = 'neo',
+  String title = '',
+  bool main = false,
+  String state = 'idle',
+  bool unread = false,
+  String updatedAt = '2026-12-30 10:00:00',
+}) => <String, dynamic>{
+  'id': id,
+  'agentId': agentId,
+  'title': title,
+  'main': main,
+  'state': state,
+  'unread': unread,
+  'updatedAt': updatedAt,
+};
+
+Map<String, dynamic> messageJson(String role, String content, {int id = 1}) =>
+    <String, dynamic>{
+      'id': '$id',
+      'role': role,
+      'content': content,
+      'platform': 'web',
+      'created_at': '2026-12-30T10:00:${id.toString().padLeft(2, '0')}Z',
+    };
+
+/// Stands in for the channels the app talks to on start.
+void mockChatPlugins() {
+  for (final name in const <String>[
+    'com.llfbandit.record/messages',
+    'neoagent/health',
+    'neoagent/device_sync',
+  ]) {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(MethodChannel(name), (_) async => null);
+  }
+}
+
+/// A signed-in app with the agents Neo and Ada, showing Neo's main chat.
+Future<NeoAgentController> chatController(ChatBackend backend) async {
+  final controller = NeoAgentController(
+    backendClient: backend,
+    healthBridge: HealthBridge(),
+  );
+  addTearDown(controller.dispose);
+  controller
+    ..isBooting = false
+    ..hasLoadedInitialData = true
+    ..isAuthenticated = true
+    ..agentProfiles = <AgentProfile>[
+      for (final (id, name) in const <(String, String)>[
+        ('neo', 'Neo'),
+        ('ada', 'Ada'),
+      ])
+        AgentProfile.fromJson(<String, dynamic>{
+          'id': id,
+          'slug': id,
+          'displayName': name,
+          'status': 'active',
+          'isDefault': id == 'neo',
+        }),
+    ]
+    ..selectedAgentId = 'neo';
+  await controller.refreshChats();
+  return controller;
+}
+
+/// The server's end of the event connection.
+class ServerEvents {
+  ServerEvents(NeoAgentController controller) {
+    controller.listenToChats(_socket);
+  }
+
+  final io.Socket _socket = io.io(
+    'http://localhost:1',
+    io.OptionBuilder()
+        .setTransports(<String>['websocket'])
+        .disableAutoConnect()
+        .enableForceNew()
+        .build(),
+  );
+
+  void send(String event, Map<String, dynamic> payload) =>
+      _socket.emitReserved(event, payload);
+}

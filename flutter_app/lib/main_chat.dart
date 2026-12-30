@@ -47,14 +47,18 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   static const double _olderHistoryLoadThreshold = 180;
   static const int _initialSettleFrameBudget = 120;
 
+  late final ChatView _view = widget.controller.openChatView;
   late final TextEditingController _composerController;
   late final Future<List<_ChatCommand>> _chatCommands = _fetchChatCommands(
     widget.controller,
   ).catchError((Object _) => const <_ChatCommand>[]);
-  final ScrollController _scrollController = ScrollController();
-  List<SharedChatAttachment> _pendingSharedAttachments =
-      const <SharedChatAttachment>[];
-  String? _appliedSharedPayloadSignature;
+  late final ScrollController _scrollController = ScrollController(
+    initialScrollOffset: _view.scrollOffset ?? 0,
+  );
+  List<SharedChatAttachment> get _pendingSharedAttachments =>
+      _view.attachments;
+  set _pendingSharedAttachments(List<SharedChatAttachment> value) =>
+      _view.attachments = value;
   String _lastScrollContentSignature = '';
   bool _stickToBottom = true;
   bool _ignoreScrollUpdates = false;
@@ -80,13 +84,23 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _composerController = TextEditingController();
+    _composerController = TextEditingController.fromValue(_view.composer);
     _composerController.addListener(_handleComposerLayoutChanged);
     _scrollController.addListener(_handleScrollPositionChanged);
     widget.controller.addListener(_consumeQueuedDraft);
     widget.controller.addListener(_updateConnectionBanner);
     _consumeQueuedDraft();
-    _scheduleScrollToBottom(force: true);
+    if (_view.scrollOffset == null) {
+      _scheduleScrollToBottom(force: true);
+    } else {
+      // Back in a chat that was scrolled up: stay where the user was.
+      _stickToBottom = false;
+      _lastScrollContentSignature = _scrollContentSignature(
+        widget.controller.visibleChatMessages,
+        widget.controller,
+      );
+      _visibleMessageCountAtLastSettle = 1;
+    }
   }
 
   @override
@@ -97,7 +111,6 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       oldWidget.controller.removeListener(_updateConnectionBanner);
       widget.controller.addListener(_consumeQueuedDraft);
       widget.controller.addListener(_updateConnectionBanner);
-      _appliedSharedPayloadSignature = null;
       _lastScrollContentSignature = '';
       _stickToBottom = true;
       _awaitingInitialScrollSettle = false;
@@ -221,40 +234,23 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   void _consumeQueuedDraft() {
     final draft = widget.controller.peekPendingChatDraft();
     final attachments = widget.controller.peekPendingSharedChatAttachments();
-    final signature = _sharedPayloadSignature(draft, attachments);
-    if (draft == null && attachments.isEmpty) {
-      return;
-    }
-    if (_appliedSharedPayloadSignature == signature) {
-      return;
-    }
-    _appliedSharedPayloadSignature = signature;
-    if (!mounted) {
-      return;
-    }
+    if (!mounted || (draft == null && attachments.isEmpty)) return;
+    // From here on it is what is typed into this chat.
+    widget.controller.clearPendingSharedChatPayload();
     setState(() {
-      if ((draft ?? '').isNotEmpty && _composerController.text.trim().isEmpty) {
-        _composerController
-          ..text = draft!
-          ..selection = TextSelection.collapsed(offset: draft.length);
+      if (draft != null) {
+        final typed = _composerController.text.trimRight();
+        final text = typed.isEmpty ? draft : '$typed\n$draft';
+        _composerController.value = TextEditingValue(
+          text: text,
+          selection: TextSelection.collapsed(offset: text.length),
+        );
       }
-      _pendingSharedAttachments = attachments;
+      if (attachments.isNotEmpty) _pendingSharedAttachments = attachments;
     });
   }
 
-  String _sharedPayloadSignature(
-    String? draft,
-    List<SharedChatAttachment> attachments,
-  ) {
-    final attachmentSignature = attachments
-        .map((item) => '${item.uri}|${item.name}|${item.mimeType}')
-        .join('::');
-    return '${draft ?? ''}::$attachmentSignature';
-  }
-
   void _clearSharedPayload() {
-    widget.controller.clearPendingSharedChatPayload();
-    _appliedSharedPayloadSignature = null;
     if (!mounted) {
       return;
     }
@@ -410,6 +406,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     if (_stickToBottom != atBottom) {
       setState(() => _stickToBottom = atBottom);
     }
+    _rememberScroll();
   }
 
   void _pinToBottom() {
@@ -451,13 +448,22 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     if (_isNearTop) {
       unawaited(_maybeLoadOlderHistory());
     }
-    if (_userScrollActive) return;
+    if (_userScrollActive) {
+      _rememberScroll();
+      return;
+    }
     // Only release the pin here — never re-stick from a still-near-bottom
     // offset. That two-way sync fought the user's first 120px of travel.
     if (_stickToBottom && !_isNearBottom) {
       _scrollGeneration++;
       setState(() => _stickToBottom = false);
     }
+    _rememberScroll();
+  }
+
+  void _rememberScroll() {
+    if (!_scrollController.hasClients) return;
+    _view.scrollOffset = _stickToBottom ? null : _scrollController.offset;
   }
 
   Future<void> _maybeLoadOlderHistory() async {
@@ -558,6 +564,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   }
 
   void _handleComposerLayoutChanged() {
+    _view.composer = _composerController.value;
     if (_stickToBottom) {
       _scheduleScrollToBottom();
     }
@@ -631,6 +638,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     // Content is already visible: a single jump is enough here, because any
     // later growth re-pins through the scroll metrics listener.
     _stickToBottom = true;
+    _view.scrollOffset = null;
     _pinToBottom();
   }
 
@@ -689,8 +697,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           ),
         ),
       ],
+      // An empty chat starts without it.
       if (controller.usageAndLimits case final usage?
-          when usage.hasLimits) ...<Widget>[
+          when usage.hasLimits && messages.isNotEmpty) ...<Widget>[
         _RateLimitStatusCard(usage: usage),
         const SizedBox(height: 16),
       ],
@@ -740,6 +749,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                     subtitle: appStrings.roomEditorSubtitle,
                   ),
           ),
+        )
+      else if (messages.isEmpty && controller.isLoadingChat)
+        const Padding(
+          padding: EdgeInsets.only(top: 48),
+          child: Center(child: CircularProgressIndicator()),
         )
       else if (messages.isEmpty)
         Padding(
@@ -917,9 +931,14 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                       padding: const EdgeInsets.only(bottom: 8),
                       child: _PendingApprovalBanner(
                         approval: controller.pendingApproval!,
+                        chatTitle: controller.approvalChatTitle(
+                          controller.pendingApproval!,
+                        ),
                         onReview: controller.reviewPendingApproval,
                       ),
                     ),
+                  if (!_hasSidebar(context))
+                    _WaitingChatStrip(controller: controller),
                   _ComposerSuggestions(
                     composer: _composerController,
                     commands: _chatCommands,
@@ -987,6 +1006,12 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                                 : sendComposerMessage,
                             child: TextField(
                               controller: _composerController,
+                              // A new chat is there to be typed into; on a
+                              // phone the keyboard waits for a tap.
+                              autofocus:
+                                  room == null &&
+                                  controller.openChat.isNew &&
+                                  _hasSidebar(context),
                               minLines: 1,
                               maxLines: 6,
                               keyboardType: TextInputType.multiline,
@@ -1029,7 +1054,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                                       mainAxisSize: MainAxisSize.min,
                                       children: <Widget>[
                                         _buildDictationButton(context),
-                                        if (room == null) ...<Widget>[
+                                        // Calls are part of the main chat.
+                                        if (room == null &&
+                                            controller
+                                                .openChat
+                                                .main) ...<Widget>[
                                           const SizedBox(width: 6),
                                           _ChatComposerIconButton(
                                             tooltip: appStrings.callAgent,
@@ -1327,30 +1356,40 @@ class _ChatTopBar extends StatelessWidget {
       ),
       child: Row(
         children: <Widget>[
-          Text(
-            'Chat',
-            style: GoogleFonts.geist(
-              fontSize: 15,
-              fontWeight: FontWeight.w600,
-              color: _textPrimary,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: switch (controller.activeRoom) {
-              final room? => _RoomTopBarDetails(
-                controller: controller,
-                room: room,
-              ),
-              null => Text(
-                '/ ${controller.activeAgentLabel} / ${controller.modelIndicator}',
+          if (controller.activeRoom case final room?)
+            Expanded(
+              child: _RoomTopBarDetails(controller: controller, room: room),
+            )
+          else ...<Widget>[
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  text: controller.chatTitle(controller.openChatSummary),
+                  children: <InlineSpan>[
+                    // Without the sidebar the agent is right above.
+                    if (_hasSidebar(context))
+                      TextSpan(
+                        text:
+                            '   / ${controller.activeAgentLabel} / ${controller.modelIndicator}',
+                        style: GoogleFonts.geistMono(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          color: _textMuted,
+                        ),
+                      ),
+                  ],
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: GoogleFonts.geistMono(fontSize: 11, color: _textMuted),
+                style: GoogleFonts.geist(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: _textPrimary,
+                ),
               ),
-            },
-          ),
-          if (controller.activeRoom == null) ...<Widget>[
+            ),
+            if (controller.openChatSummary case final chat?)
+              _ChatMenuButton(controller: controller, chat: chat, size: 40),
             const SizedBox(width: 8),
             _ApprovalModeChip(controller: controller),
           ],
@@ -2167,9 +2206,16 @@ class _ConnectionReconnectingBanner extends StatelessWidget {
 // ─── Pending approval banner (#62) ────────────────────────────────────────
 
 class _PendingApprovalBanner extends StatefulWidget {
-  const _PendingApprovalBanner({required this.approval, required this.onReview});
+  const _PendingApprovalBanner({
+    required this.approval,
+    this.chatTitle,
+    required this.onReview,
+  });
 
   final ToolApprovalRequest approval;
+
+  /// The chat it is from, when that is another one.
+  final String? chatTitle;
 
   /// Brings back the approval sheet after "Not now".
   final VoidCallback onReview;
@@ -2262,6 +2308,10 @@ class _PendingApprovalBannerState extends State<_PendingApprovalBanner> {
                         text: action,
                         style: TextStyle(color: _accent),
                       ),
+                      if (widget.chatTitle case final title?)
+                        TextSpan(
+                          text: ' · ${appStrings.approvalFromChat(title)}',
+                        ),
                     ],
                   ),
                 ),

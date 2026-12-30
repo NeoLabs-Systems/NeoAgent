@@ -317,6 +317,7 @@ Future<bool> _confirmIntegrationAction(
   required String title,
   required String body,
   required String confirmLabel,
+  IconData icon = Icons.link_off_rounded,
 }) async {
   final confirmed = await showDialog<bool>(
     context: context,
@@ -337,7 +338,7 @@ Future<bool> _confirmIntegrationAction(
                   color: _danger.withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(Icons.link_off_rounded, color: _danger),
+                child: Icon(icon, color: _danger),
               ),
               const SizedBox(height: 16),
               Text(

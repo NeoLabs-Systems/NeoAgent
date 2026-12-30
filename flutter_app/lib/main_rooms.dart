@@ -30,6 +30,7 @@ class RoomItem {
     required this.id,
     required this.title,
     required this.members,
+    required this.updatedAt,
   });
 
   factory RoomItem.fromJson(Map<dynamic, dynamic> json) => RoomItem(
@@ -39,11 +40,21 @@ class RoomItem {
       for (final member in (json['members'] as List? ?? const <dynamic>[]))
         if (member is Map) RoomMember.fromJson(member),
     ],
+    updatedAt: _parseTimestamp(json['updatedAt']?.toString()).toUtc(),
   );
 
   final String id;
   final String title;
   final List<RoomMember> members;
+  final DateTime updatedAt;
+
+  /// The room with a message that just came in.
+  RoomItem spokenIn() => RoomItem(
+    id: id,
+    title: title,
+    members: members,
+    updatedAt: DateTime.now().toUtc(),
+  );
 
   RoomMember? member(String agentId) =>
       members.where((member) => member.agentId == agentId).firstOrNull;
@@ -119,134 +130,6 @@ class _BadgeNotch extends CustomClipper<Path> {
   @override
   bool shouldReclip(_BadgeNotch old) =>
       old.offset != offset || old.radius != radius || old.gap != gap;
-}
-
-/// The rooms part of the agent switcher's menu.
-class _RoomMenuSection extends StatelessWidget {
-  const _RoomMenuSection({
-    required this.controller,
-    required this.onOpen,
-    required this.onNew,
-  });
-
-  final NeoAgentController controller;
-  final ValueChanged<String> onOpen;
-  final VoidCallback onNew;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.fromLTRB(10, 12, 6, 4),
-          child: Row(
-            children: <Widget>[
-              Expanded(
-                child: Text(
-                  appStrings.rooms,
-                  style: TextStyle(
-                    color: _textMuted,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.4,
-                  ),
-                ),
-              ),
-              if (controller.agentProfiles.length >= 2)
-                TextButton.icon(
-                  style: TextButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  onPressed: onNew,
-                  icon: const Icon(Icons.add_rounded, size: 16),
-                  label: Text(appStrings.newRoom),
-                ),
-            ],
-          ),
-        ),
-        if (controller.rooms.isEmpty)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 2, 10, 8),
-            child: Text(
-              controller.agentProfiles.length >= 2
-                  ? appStrings.roomsEmpty
-                  : appStrings.roomsNeedTwoAgents,
-              style: TextStyle(
-                color: _textSecondary,
-                fontSize: 12.5,
-                height: 1.4,
-              ),
-            ),
-          ),
-        for (final room in controller.rooms)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 3),
-            child: _RoomMenuItem(
-              room: room,
-              selected: room.id == controller.activeRoomId,
-              onTap: () => onOpen(room.id),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
-class _RoomMenuItem extends StatelessWidget {
-  const _RoomMenuItem({
-    required this.room,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final RoomItem room;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: selected ? _accent.withValues(alpha: 0.10) : Colors.transparent,
-      borderRadius: BorderRadius.circular(14),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(14),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
-          child: Row(
-            children: <Widget>[
-              _RoomBadges(members: room.members),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      room.title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    Text(
-                      room.members.map((member) => member.name).join(', '),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: _textSecondary, fontSize: 11.5),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
 }
 
 /// Makes a room, or changes [room]; returns the saved room.

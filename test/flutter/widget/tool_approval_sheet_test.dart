@@ -85,10 +85,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ToolApprovalSheet), findsNothing);
     expect(controller.pendingApproval, isNotNull);
-    expect(controller.approvalSheetDismissedId, 'a1');
+    expect(controller.approvalToShow, isNull);
 
     controller.reviewPendingApproval();
-    expect(controller.approvalSheetDismissedId, isNull);
+    expect(controller.approvalToShow?.approvalId, 'a1');
   });
 
   testWidgets('answering in a chat closes the sheet', (tester) async {

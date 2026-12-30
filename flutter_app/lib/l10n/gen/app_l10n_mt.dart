@@ -13073,9 +13073,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get rooms => 'Kmamar';
-
-  @override
   String get newRoom => 'Kamra ġdida';
 
   @override
@@ -13096,14 +13093,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Kellem diversi aġenti f’daqqa. Semmi wieħed b’@ biex iwieġeb; l-aġenti jgħaddu d-dawra lil xulxin bl-istess mod.';
-
-  @override
-  String get roomsEmpty =>
-      'Poġġi diversi aġenti f’chat waħda u semmi min għandu jwieġeb.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Il-kmamar għandhom bżonn mill-inqas żewġ aġenti. Żid aġent ieħor l-ewwel.';
 
   @override
   String get roomComposerHint =>
@@ -14583,5 +14572,65 @@ class AppL10nMt extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Chat ewlenija';
+
+  @override
+  String get chats => 'Chats';
+
+  @override
+  String get chatsWaitingForYou => 'Qed tistenniek';
+
+  @override
+  String get chatRunning => 'Qed taħdem';
+
+  @override
+  String get chatHasQuestion => 'Għandha mistoqsija għalik';
+
+  @override
+  String get chatNeedsApproval => 'Teħtieġ l-approvazzjoni tiegħek';
+
+  @override
+  String get chatHasNews => 'Risposta ġdida';
+
+  @override
+  String get renameChat => 'Semmi ċ-chat mill-ġdid';
+
+  @override
+  String get chatName => 'Isem';
+
+  @override
+  String get chatOptions => 'Għażliet taċ-chat';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Tħassar $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Iċ-chat u l-messaġġi tagħha jitħassru, u x-xogħol li għaddej jieqaf. Dak li jiftakar l-aġent jibqa’, u anke r-reġistru tal-eżekuzzjonijiet.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: hemm mistoqsija għalik';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats qed jistennewk',
+      one: 'Chat waħda qed tistenniek',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Miċ-chat “$title”';
   }
 }

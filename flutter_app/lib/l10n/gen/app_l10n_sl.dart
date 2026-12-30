@@ -13051,9 +13051,6 @@ class AppL10nSl extends AppL10n {
   }
 
   @override
-  String get rooms => 'Sobe';
-
-  @override
   String get newRoom => 'Nova soba';
 
   @override
@@ -13074,14 +13071,6 @@ class AppL10nSl extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Pogovarjajte se z več agenti hkrati. Omenite enega z @, da odgovori; agenti si besedo predajajo na enak način.';
-
-  @override
-  String get roomsEmpty =>
-      'Postavite več agentov v en klepet in omenite, kdo naj odgovori.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Sobe potrebujejo vsaj dva agenta. Najprej dodajte še enega.';
 
   @override
   String get roomComposerHint =>
@@ -14563,5 +14552,67 @@ class AppL10nSl extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '»$arg1«';
+  }
+
+  @override
+  String get mainChat => 'Glavni klepet';
+
+  @override
+  String get chats => 'Klepeti';
+
+  @override
+  String get chatsWaitingForYou => 'Čaka na vas';
+
+  @override
+  String get chatRunning => 'Dela';
+
+  @override
+  String get chatHasQuestion => 'Ima vprašanje za vas';
+
+  @override
+  String get chatNeedsApproval => 'Potrebuje vašo odobritev';
+
+  @override
+  String get chatHasNews => 'Nov odgovor';
+
+  @override
+  String get renameChat => 'Preimenuj klepet';
+
+  @override
+  String get chatName => 'Ime';
+
+  @override
+  String get chatOptions => 'Možnosti klepeta';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Izbrisati $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Klepet in njegova sporočila se izbrišejo, delo v njem pa se ustavi. Kar si je agent zapomnil, ostane, prav tako dnevnik zagonov.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title ima vprašanje za vas';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count klepetov čaka na vas',
+      few: '$count klepeti čakajo na vas',
+      two: '$count klepeta čakata na vas',
+      one: '$count klepet čaka na vas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Iz klepeta »$title«';
   }
 }

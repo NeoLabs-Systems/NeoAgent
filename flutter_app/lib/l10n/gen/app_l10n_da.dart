@@ -12998,9 +12998,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get rooms => 'Rum';
-
-  @override
   String get newRoom => 'Nyt rum';
 
   @override
@@ -13021,14 +13018,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Tal med flere agenter på én gang. Nævn en med @, så svarer den; agenterne giver ordet videre på samme måde.';
-
-  @override
-  String get roomsEmpty =>
-      'Saml flere agenter i én chat, og nævn hvem der skal svare.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Rum kræver mindst to agenter. Tilføj først en agent mere.';
 
   @override
   String get roomComposerHint =>
@@ -14500,5 +14489,65 @@ class AppL10nDa extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Hovedchat';
+
+  @override
+  String get chats => 'Chats';
+
+  @override
+  String get chatsWaitingForYou => 'Venter på dig';
+
+  @override
+  String get chatRunning => 'Arbejder';
+
+  @override
+  String get chatHasQuestion => 'Har et spørgsmål til dig';
+
+  @override
+  String get chatNeedsApproval => 'Kræver din godkendelse';
+
+  @override
+  String get chatHasNews => 'Nyt svar';
+
+  @override
+  String get renameChat => 'Omdøb chat';
+
+  @override
+  String get chatName => 'Navn';
+
+  @override
+  String get chatOptions => 'Chatindstillinger';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Slet $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Chatten og dens beskeder slettes, og igangværende arbejde stopper. Det, agenten husker fra den, bevares, og det samme gør kørselsloggen.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title har et spørgsmål til dig';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats venter på dig',
+      one: '1 chat venter på dig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Fra chatten “$title”';
   }
 }

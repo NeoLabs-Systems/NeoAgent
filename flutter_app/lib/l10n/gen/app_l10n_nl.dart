@@ -13049,9 +13049,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String get rooms => 'Ruimtes';
-
-  @override
   String get newRoom => 'Nieuwe ruimte';
 
   @override
@@ -13072,14 +13069,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Praat met meerdere agents tegelijk. Noem er een met @ en die antwoordt; agents geven het woord op dezelfde manier aan elkaar door.';
-
-  @override
-  String get roomsEmpty =>
-      'Zet meerdere agents in één chat en noem wie moet antwoorden.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Ruimtes hebben minstens twee agents nodig. Voeg eerst nog een agent toe.';
 
   @override
   String get roomComposerHint =>
@@ -14559,5 +14548,65 @@ class AppL10nNl extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Hoofdchat';
+
+  @override
+  String get chats => 'Chats';
+
+  @override
+  String get chatsWaitingForYou => 'Wacht op u';
+
+  @override
+  String get chatRunning => 'Bezig';
+
+  @override
+  String get chatHasQuestion => 'Heeft een vraag voor u';
+
+  @override
+  String get chatNeedsApproval => 'Heeft uw goedkeuring nodig';
+
+  @override
+  String get chatHasNews => 'Nieuw antwoord';
+
+  @override
+  String get renameChat => 'Chat hernoemen';
+
+  @override
+  String get chatName => 'Naam';
+
+  @override
+  String get chatOptions => 'Chatopties';
+
+  @override
+  String deleteChatTitle(String title) {
+    return '$title verwijderen?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'De chat en de berichten worden verwijderd en lopend werk stopt. Wat de agent ervan heeft onthouden blijft bewaard, net als het uitvoeringslogboek.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title heeft een vraag voor u';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats wachten op u',
+      one: '1 chat wacht op u',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Uit de chat “$title”';
   }
 }

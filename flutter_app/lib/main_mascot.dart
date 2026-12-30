@@ -28,7 +28,7 @@ extension _MascotReading on NeoAgentController {
       return (MascotMood.thinking, null);
     }
 
-    final failedRunId = _failedForegroundRunId;
+    final failedRunId = openChat.failedRunId;
     if (failedRunId != null) return (MascotMood.blocked, failedRunId);
     if (run != null && run.phase == 'Completed') {
       return (MascotMood.done, run.runId);
@@ -43,7 +43,7 @@ extension _MascotReading on NeoAgentController {
   bool get _hasUnwatchedLiveRun {
     final watched = <String?>{
       activeRun?.runId,
-      _failedForegroundRunId,
+      openChat.failedRunId,
       ..._voiceRunIds,
     };
     return recentRuns.any(

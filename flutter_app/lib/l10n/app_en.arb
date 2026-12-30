@@ -8162,7 +8162,6 @@
       }
     }
   },
-  "rooms": "Rooms",
   "newRoom": "New room",
   "editRoom": "Edit room",
   "createRoom": "Create room",
@@ -8170,8 +8169,6 @@
   "roomNameHint": "Optional: named after its agents",
   "roomAgents": "Agents in the room (at least two)",
   "roomEditorSubtitle": "Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.",
-  "roomsEmpty": "Put several agents in one chat and mention who should answer.",
-  "roomsNeedTwoAgents": "Rooms need at least two agents. Add another agent first.",
   "roomComposerHint": "Message the room. Type @ to choose who answers",
   "roomReplying": "{name} is replying",
   "@roomReplying": {
@@ -8996,5 +8993,24 @@
   "routineAddCondition": "Add condition",
   "routineComparison": "Comparison",
   "routineQuotedArg1": "“{arg1}”",
-  "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}}
+  "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}},
+  "mainChat": "Main chat",
+  "chats": "Chats",
+  "chatsWaitingForYou": "Waiting for you",
+  "chatRunning": "Working",
+  "chatHasQuestion": "Has a question for you",
+  "chatNeedsApproval": "Needs your approval",
+  "chatHasNews": "New reply",
+  "renameChat": "Rename chat",
+  "chatName": "Name",
+  "chatOptions": "Chat options",
+  "deleteChatTitle": "Delete {title}?",
+  "@deleteChatTitle": {"placeholders": {"title": {"type": "String"}}},
+  "deleteChatBody": "The chat and its messages are deleted, and work in it stops. What the agent remembers from it stays, and so does its run log.",
+  "chatAsksYou": "{title} has a question for you",
+  "@chatAsksYou": {"placeholders": {"title": {"type": "String"}}},
+  "chatsWaiting": "{count, plural, one{1 chat is waiting for you} other{{count} chats are waiting for you}}",
+  "@chatsWaiting": {"placeholders": {"count": {"type": "int"}}},
+  "approvalFromChat": "From the chat “{title}”",
+  "@approvalFromChat": {"placeholders": {"title": {"type": "String"}}}
 }

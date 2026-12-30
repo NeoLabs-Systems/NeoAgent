@@ -13109,9 +13109,6 @@ class AppL10nEs extends AppL10n {
   }
 
   @override
-  String get rooms => 'Salas';
-
-  @override
   String get newRoom => 'Nueva sala';
 
   @override
@@ -13132,14 +13129,6 @@ class AppL10nEs extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Habla con varios agentes a la vez. Menciona a uno con @ para que responda; los agentes se pasan el turno de la misma forma.';
-
-  @override
-  String get roomsEmpty =>
-      'Reúne a varios agentes en un chat y menciona quién debe responder.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Las salas necesitan al menos dos agentes. Añade otro agente primero.';
 
   @override
   String get roomComposerHint =>
@@ -14623,5 +14612,65 @@ class AppL10nEs extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '«$arg1»';
+  }
+
+  @override
+  String get mainChat => 'Chat principal';
+
+  @override
+  String get chats => 'Chats';
+
+  @override
+  String get chatsWaitingForYou => 'Esperando su respuesta';
+
+  @override
+  String get chatRunning => 'Trabajando';
+
+  @override
+  String get chatHasQuestion => 'Tiene una pregunta para usted';
+
+  @override
+  String get chatNeedsApproval => 'Necesita su aprobación';
+
+  @override
+  String get chatHasNews => 'Nueva respuesta';
+
+  @override
+  String get renameChat => 'Cambiar nombre del chat';
+
+  @override
+  String get chatName => 'Nombre';
+
+  @override
+  String get chatOptions => 'Opciones del chat';
+
+  @override
+  String deleteChatTitle(String title) {
+    return '¿Eliminar $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Se eliminan el chat y sus mensajes, y el trabajo en curso se detiene. Lo que el agente recuerda de él se conserva, igual que el registro de ejecuciones.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title tiene una pregunta para usted';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chats le esperan',
+      one: '1 chat le espera',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Del chat «$title»';
   }
 }

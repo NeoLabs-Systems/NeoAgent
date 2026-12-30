@@ -13111,9 +13111,6 @@ class AppL10nIt extends AppL10n {
   }
 
   @override
-  String get rooms => 'Stanze';
-
-  @override
   String get newRoom => 'Nuova stanza';
 
   @override
@@ -13135,14 +13132,6 @@ class AppL10nIt extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Parla con più agenti insieme. Menziona un agente con @ perché risponda; gli agenti si passano il turno allo stesso modo.';
-
-  @override
-  String get roomsEmpty =>
-      'Riunisci più agenti in una chat e menziona chi deve rispondere.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Le stanze richiedono almeno due agenti. Aggiungi prima un altro agente.';
 
   @override
   String get roomComposerHint =>
@@ -14628,5 +14617,65 @@ class AppL10nIt extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Chat principale';
+
+  @override
+  String get chats => 'Chat';
+
+  @override
+  String get chatsWaitingForYou => 'In attesa di una risposta';
+
+  @override
+  String get chatRunning => 'Al lavoro';
+
+  @override
+  String get chatHasQuestion => 'Ha una domanda per lei';
+
+  @override
+  String get chatNeedsApproval => 'Richiede la sua approvazione';
+
+  @override
+  String get chatHasNews => 'Nuova risposta';
+
+  @override
+  String get renameChat => 'Rinomina chat';
+
+  @override
+  String get chatName => 'Nome';
+
+  @override
+  String get chatOptions => 'Opzioni chat';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Eliminare $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'La chat e i suoi messaggi vengono eliminati e il lavoro in corso si ferma. Ciò che l’agente ricorda resta, così come il registro delle esecuzioni.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title ha una domanda per lei';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chat la attendono',
+      one: '1 chat la attende',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Dalla chat “$title”';
   }
 }

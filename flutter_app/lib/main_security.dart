@@ -6,6 +6,7 @@ class ToolApprovalRequest {
   const ToolApprovalRequest({
     required this.approvalId,
     required this.runId,
+    this.conversationId,
     required this.toolName,
     required this.toolArgs,
     required this.category,
@@ -23,6 +24,7 @@ class ToolApprovalRequest {
     return ToolApprovalRequest(
       approvalId: json['approvalId']?.toString() ?? '',
       runId: json['runId']?.toString() ?? '',
+      conversationId: json['conversationId']?.toString(),
       toolName: json['toolName']?.toString() ?? '',
       toolArgs: json['toolArgs'] is Map
           ? Map<String, dynamic>.from(json['toolArgs'] as Map)
@@ -44,6 +46,9 @@ class ToolApprovalRequest {
 
   final String approvalId;
   final String runId;
+
+  /// The conversation it came up in; null where the server named none.
+  final String? conversationId;
   final String toolName;
   final Map<String, dynamic> toolArgs;
   final String category;
@@ -932,10 +937,7 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
   /// Answered from the notification, a chat or another device.
   void _closeWhenAnsweredElsewhere() {
     if (_submitting || !mounted) return;
-    if (widget.controller.pendingApproval?.approvalId ==
-        widget.request.approvalId) {
-      return;
-    }
+    if (widget.controller.isApprovalPending(widget.request.approvalId)) return;
     widget.controller.removeListener(_closeWhenAnsweredElsewhere);
     Navigator.of(context).pop();
   }
@@ -965,10 +967,10 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
         rulePattern: always ? _rulePattern.text.trim() : null,
         ruleForAllAgents: always && _ruleForAllAgents,
       );
-      widget.controller.clearPendingApproval();
+      widget.controller.clearPendingApproval(widget.request.approvalId);
     } on BackendException catch (error) {
       if (error.statusCode == 410) {
-        widget.controller.clearPendingApproval();
+        widget.controller.clearPendingApproval(widget.request.approvalId);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -1056,6 +1058,17 @@ class _ToolApprovalSheetState extends State<ToolApprovalSheet> {
                     letterSpacing: -0.2,
                   ),
                 ),
+                if (widget.controller.approvalChatTitle(req)
+                    case final chat?) ...<Widget>[
+                  const SizedBox(height: 4),
+                  Text(
+                    appStrings.approvalFromChat(chat),
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

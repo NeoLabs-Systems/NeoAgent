@@ -13040,9 +13040,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String get rooms => 'Miestnosti';
-
-  @override
   String get newRoom => 'Nová miestnosť';
 
   @override
@@ -13063,14 +13060,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Hovorte s viacerými agentmi naraz. Spomeňte agenta pomocou @ a odpovie; agenti si rovnako odovzdávajú slovo.';
-
-  @override
-  String get roomsEmpty =>
-      'Dajte viacerých agentov do jedného chatu a spomeňte, kto má odpovedať.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Miestnosti potrebujú aspoň dvoch agentov. Najprv pridajte ďalšieho.';
 
   @override
   String get roomComposerHint =>
@@ -14552,5 +14541,66 @@ class AppL10nSk extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
+  }
+
+  @override
+  String get mainChat => 'Hlavný chat';
+
+  @override
+  String get chats => 'Chaty';
+
+  @override
+  String get chatsWaitingForYou => 'Čaká na vás';
+
+  @override
+  String get chatRunning => 'Pracuje';
+
+  @override
+  String get chatHasQuestion => 'Má na vás otázku';
+
+  @override
+  String get chatNeedsApproval => 'Potrebuje váš súhlas';
+
+  @override
+  String get chatHasNews => 'Nová odpoveď';
+
+  @override
+  String get renameChat => 'Premenovať chat';
+
+  @override
+  String get chatName => 'Názov';
+
+  @override
+  String get chatOptions => 'Možnosti chatu';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Odstrániť $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Chat a jeho správy sa odstránia a prebiehajúca práca sa zastaví. Čo si z neho agent zapamätal, zostane, rovnako ako záznam behov.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title má na vás otázku';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count chatov na vás čaká',
+      few: '$count chaty na vás čakajú',
+      one: '1 chat na vás čaká',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Z chatu „$title“';
   }
 }

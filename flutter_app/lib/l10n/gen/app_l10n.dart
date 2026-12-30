@@ -21484,12 +21484,6 @@ abstract class AppL10n {
   /// **'{name} connected'**
   String a2aAgentConnected(Object? name);
 
-  /// No description provided for @rooms.
-  ///
-  /// In en, this message translates to:
-  /// **'Rooms'**
-  String get rooms;
-
   /// No description provided for @newRoom.
   ///
   /// In en, this message translates to:
@@ -21531,18 +21525,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Talk to several agents at once. Mention one with @ to have it answer; agents can hand the turn to each other the same way.'**
   String get roomEditorSubtitle;
-
-  /// No description provided for @roomsEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'Put several agents in one chat and mention who should answer.'**
-  String get roomsEmpty;
-
-  /// No description provided for @roomsNeedTwoAgents.
-  ///
-  /// In en, this message translates to:
-  /// **'Rooms need at least two agents. Add another agent first.'**
-  String get roomsNeedTwoAgents;
 
   /// No description provided for @roomComposerHint.
   ///
@@ -23967,6 +23949,96 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'“{arg1}”'**
   String routineQuotedArg1(Object? arg1);
+
+  /// No description provided for @mainChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Main chat'**
+  String get mainChat;
+
+  /// No description provided for @chats.
+  ///
+  /// In en, this message translates to:
+  /// **'Chats'**
+  String get chats;
+
+  /// No description provided for @chatsWaitingForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you'**
+  String get chatsWaitingForYou;
+
+  /// No description provided for @chatRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Working'**
+  String get chatRunning;
+
+  /// No description provided for @chatHasQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Has a question for you'**
+  String get chatHasQuestion;
+
+  /// No description provided for @chatNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your approval'**
+  String get chatNeedsApproval;
+
+  /// No description provided for @chatHasNews.
+  ///
+  /// In en, this message translates to:
+  /// **'New reply'**
+  String get chatHasNews;
+
+  /// No description provided for @renameChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename chat'**
+  String get renameChat;
+
+  /// No description provided for @chatName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chatName;
+
+  /// No description provided for @chatOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat options'**
+  String get chatOptions;
+
+  /// No description provided for @deleteChatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String deleteChatTitle(String title);
+
+  /// No description provided for @deleteChatBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The chat and its messages are deleted, and work in it stops. What the agent remembers from it stays, and so does its run log.'**
+  String get deleteChatBody;
+
+  /// No description provided for @chatAsksYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} has a question for you'**
+  String chatAsksYou(String title);
+
+  /// No description provided for @chatsWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 chat is waiting for you} other{{count} chats are waiting for you}}'**
+  String chatsWaiting(int count);
+
+  /// No description provided for @approvalFromChat.
+  ///
+  /// In en, this message translates to:
+  /// **'From the chat “{title}”'**
+  String approvalFromChat(String title);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

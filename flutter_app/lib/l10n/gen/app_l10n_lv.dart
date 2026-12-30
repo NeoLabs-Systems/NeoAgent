@@ -13032,9 +13032,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get rooms => 'Telpas';
-
-  @override
   String get newRoom => 'Jauna telpa';
 
   @override
@@ -13055,14 +13052,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Runājiet ar vairākiem aģentiem vienlaikus. Pieminiet aģentu ar @, lai tas atbildētu; aģenti tāpat nodod vārdu cits citam.';
-
-  @override
-  String get roomsEmpty =>
-      'Apvienojiet vairākus aģentus vienā tērzēšanā un pieminiet, kuram jāatbild.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Telpām vajag vismaz divus aģentus. Vispirms pievienojiet vēl vienu.';
 
   @override
   String get roomComposerHint =>
@@ -14532,5 +14521,66 @@ class AppL10nLv extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Galvenā tērzēšana';
+
+  @override
+  String get chats => 'Tērzēšanas';
+
+  @override
+  String get chatsWaitingForYou => 'Gaida jūs';
+
+  @override
+  String get chatRunning => 'Strādā';
+
+  @override
+  String get chatHasQuestion => 'Ir jautājums jums';
+
+  @override
+  String get chatNeedsApproval => 'Nepieciešams jūsu apstiprinājums';
+
+  @override
+  String get chatHasNews => 'Jauna atbilde';
+
+  @override
+  String get renameChat => 'Pārdēvēt tērzēšanu';
+
+  @override
+  String get chatName => 'Nosaukums';
+
+  @override
+  String get chatOptions => 'Tērzēšanas opcijas';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Vai dzēst $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Tērzēšana un tās ziņojumi tiek dzēsti, un iesāktais darbs apstājas. Tas, ko aģents atceras, paliek, tāpat kā izpildes žurnāls.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: ir jautājums jums';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tērzēšanas gaida jūs',
+      one: '$count tērzēšana gaida jūs',
+      zero: '$count tērzēšanu gaida jūs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'No tērzēšanas “$title”';
   }
 }

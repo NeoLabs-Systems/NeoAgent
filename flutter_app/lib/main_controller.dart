@@ -84,8 +84,6 @@ class NeoAgentController extends ChangeNotifier {
   StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
   bool _connectivityPluginAvailable = true;
   static const int _maxVisibleLogs = 400;
-  static const int _maxToolEvents =
-      500; // separate list from _maxVisibleLogs (chat diagnostics)
 
   static const String _configuredBackendUrl = String.fromEnvironment(
     'NEOAGENT_BACKEND_URL',
@@ -125,7 +123,6 @@ class NeoAgentController extends ChangeNotifier {
   final Set<int> _pendingManualTaskRuns = <int>{};
   final Set<String> _addingTaskRecommendations = <String>{};
   static const Duration _manualRunCooldownDuration = Duration(seconds: 10);
-  static const int _chatHistoryPageSize = 20;
   int _authCycle = 0;
 
   /// The challenge whose status check is in flight; a held check for an old
@@ -177,7 +174,6 @@ class NeoAgentController extends ChangeNotifier {
   bool hasLoadedInitialData = false;
   int _refreshSeq = 0;
   bool isRefreshingDevices = false;
-  bool isSendingMessage = false;
   bool isSavingSettings = false;
   String? settingsSaveError;
   int _activeSettingsSaves = 0;
@@ -260,9 +256,27 @@ class NeoAgentController extends ChangeNotifier {
   Map<String, dynamic>? backendHealthStatus;
   HealthBridgeStatus? deviceHealthStatus;
 
-  List<ChatEntry> chatMessages = const <ChatEntry>[];
-  bool chatHistoryHasMore = false;
-  bool isLoadingOlderChatHistory = false;
+
+  /// The chats of all agents, with what each is doing.
+  final ChatList chats = ChatList();
+  final List<ChatSession> _sessions = <ChatSession>[];
+  ChatSession? _openChat;
+  bool _openChatRestored = false;
+  final Map<String, ChatView> _roomViews = <String, ChatView>{};
+  final Set<String> _unreadRoomIds = <String>{};
+  final Set<String> _workingRoomIds = <String>{};
+
+  // The open chat's state, as the page and the mascot read it.
+  List<ChatEntry> get chatMessages => openChat.messages;
+  set chatMessages(List<ChatEntry> value) => openChat.messages = value;
+  ActiveRunState? get activeRun => openChat.run;
+  bool get isSendingMessage => openChat.sending;
+  List<ToolEventItem> get toolEvents => openChat.toolEvents;
+  String get streamingAssistant => openChat.streaming;
+  GenerationStats? get chatGeneration => openChat.generation;
+  bool get hasLiveRun => openChat.hasLiveRun;
+  bool get isLoadingOlderChatHistory =>
+      activeRoomId != null ? _roomLoadingOlder : openChat.isLoadingOlder;
   List<AgentProfile> agentProfiles = const <AgentProfile>[];
 
   /// Work agents handed to each other, open first.
@@ -330,7 +344,8 @@ class NeoAgentController extends ChangeNotifier {
 
   /// Why the code just sent could not link, for the dialog waiting on it.
   String? sharedMessagingLinkFailure;
-  ToolApprovalRequest? pendingApproval;
+  final List<ToolApprovalRequest> _approvals = <ToolApprovalRequest>[];
+  final Set<String> _setAsideApprovalIds = <String>{};
   final List<BlockedSenderNotice> _blockedSenderQueue = <BlockedSenderNotice>[];
   final Set<String> _ignoredChats = <String>{};
   List<SkillItem> skills = const <SkillItem>[];
@@ -360,6 +375,7 @@ class NeoAgentController extends ChangeNotifier {
   int _roomEpoch = 0;
   List<ChatEntry> _roomMessages = const <ChatEntry>[];
   bool _roomHasMore = false;
+  bool _roomLoadingOlder = false;
 
   /// The member replying in the open room ('' when nobody).
   String roomSpeakerId = '';
@@ -400,21 +416,9 @@ class NeoAgentController extends ChangeNotifier {
   String? _pendingChatDraft;
   List<SharedChatAttachment> _pendingSharedChatAttachments =
       const <SharedChatAttachment>[];
-  String? _chatHistoryBeforeCreatedAt;
-  String? _chatHistoryBeforeSource;
-  String? _chatHistoryBeforeId;
   String? _requestedRunFocusId;
   String? _requestedIntegrationId;
 
-  ActiveRunState? activeRun;
-  // The foreground run that last ended in an error, cleared when the next one
-  // starts. The mascot plays its blocked face once for it.
-  String? _failedForegroundRunId;
-  List<ToolEventItem> toolEvents = const <ToolEventItem>[];
-  String streamingAssistant = '';
-  // Which model turn the live bubble belongs to, so a new turn replaces it
-  // rather than appearing to edit the previous one.
-  int _streamingIteration = 0;
   bool _isStartingLiveVoice = false;
   bool _liveVoiceCaptureActive = false;
   // Hands-free mute only stops sending microphone audio; the recorder and the
@@ -459,19 +463,6 @@ class NeoAgentController extends ChangeNotifier {
   bool _desktopAssistantHotkeyEnabled = true;
   ComposerSendKey _composerSendKey = ComposerSendKey.enter;
 
-  /// Speed and cache use of the chat's latest run, live while it works and
-  /// kept once it is done.
-  GenerationStats? chatGeneration;
-
-  /// Takes the stats of a run event when the run is the chat's own.
-  void _noteChatGeneration(Map<String, dynamic> payload, String runId) {
-    if (activeRun?.runId != runId) {
-      return;
-    }
-    if (GenerationStats.fromRunEvent(payload) case final stats?) {
-      chatGeneration = stats;
-    }
-  }
   bool _desktopFirstRunCardDismissed = false;
   bool _thisComputerOfferDismissed = false;
   bool _locationTriggersEnabled = true;
@@ -558,8 +549,6 @@ class NeoAgentController extends ChangeNotifier {
   /// The integration a link asked to open. The Tools page opens its sheet once
   /// the integration list has it.
   String? get requestedIntegrationId => _requestedIntegrationId;
-
-  bool get hasLiveRun => isSendingMessage && activeRun != null;
 
   bool isOfficialIntegrationBusy(String key) =>
       _busyOfficialIntegrationKeys.contains(key);
@@ -754,34 +743,15 @@ class NeoAgentController extends ChangeNotifier {
 
   BackendClient get backendClient => _backendClient;
 
-  /// The approval the user set aside with "Not now". It keeps waiting; only the
-  /// sheet stays closed until they come back to it.
-  String? approvalSheetDismissedId;
-
-  void dismissApprovalSheet(String approvalId) {
-    approvalSheetDismissedId = approvalId;
-    notifyListeners();
-  }
-
-  void reviewPendingApproval() {
-    approvalSheetDismissedId = null;
-    notifyListeners();
-  }
-
-  void clearPendingApproval() {
-    pendingApproval = null;
-    notifyListeners();
-  }
-
   /// Allow or Deny tapped on the approval's notification. Allowing there is
   /// always for this once; wider scopes are chosen in the app.
   Future<void> _resolveApprovalFromNotification(
     String approvalId,
     String decision,
   ) async {
-    final request = pendingApproval?.approvalId == approvalId
-        ? pendingApproval
-        : null;
+    final request = _approvals
+        .where((item) => item.approvalId == approvalId)
+        .firstOrNull;
     unawaited(_AppNotificationService.cancelApprovalNotification(approvalId));
     try {
       await _backendClient.resolveToolApproval(
@@ -810,19 +780,7 @@ class NeoAgentController extends ChangeNotifier {
         return;
       }
     }
-    if (pendingApproval?.approvalId == approvalId) {
-      pendingApproval = null;
-      notifyListeners();
-    }
-  }
-
-  void clearPendingApprovalForRun(String runId) {
-    if (pendingApproval?.runId != runId) return;
-    _AppNotificationService.cancelApprovalNotification(
-      pendingApproval?.approvalId ?? '',
-    );
-    pendingApproval = null;
-    notifyListeners();
+    clearPendingApproval(approvalId);
   }
 
   bool get isLiveVoiceCaptureEngaged =>
@@ -836,143 +794,12 @@ class NeoAgentController extends ChangeNotifier {
       ? appStrings.noNetworkConnectionNeoagentWillReconnectWhen
       : appStrings.noNetworkConnectionConnectToKeep;
 
-  void _appendChatMessage(
-    String content, {
-    required String role,
-    required String platform,
-    bool transient = false,
-    Map<String, dynamic> metadata = const <String, dynamic>{},
-  }) {
-    final trimmed = content.trim();
-    if (trimmed.isEmpty) {
-      return;
-    }
-
-    final previous = chatMessages.isNotEmpty ? chatMessages.last : null;
-    if (previous != null &&
-        previous.role == role &&
-        previous.platform == platform &&
-        previous.content.trim() == trimmed &&
-        metadata.isEmpty) {
-      return;
-    }
-
-    chatMessages = <ChatEntry>[
-      ...chatMessages,
-      ChatEntry(
-        id: '',
-        role: role,
-        content: trimmed,
-        platform: platform,
-        createdAt: DateTime.now(),
-        transient: transient,
-        metadata: metadata,
-      ),
-    ];
-  }
-
-  void _resetChatHistoryPagination() {
-    chatHistoryHasMore = false;
-    isLoadingOlderChatHistory = false;
-    _chatHistoryBeforeCreatedAt = null;
-    _chatHistoryBeforeSource = null;
-    _chatHistoryBeforeId = null;
-  }
-
-  void _applyChatHistoryCursor(Map<String, dynamic> history) {
-    chatHistoryHasMore = history['hasMore'] == true;
-    _chatHistoryBeforeCreatedAt = _optionalIdFrom(
-      history['nextBeforeCreatedAt'],
-    );
-    _chatHistoryBeforeSource = _optionalIdFrom(history['nextBeforeSource']);
-    _chatHistoryBeforeId = _optionalIdFrom(history['nextBeforeId']);
-  }
-
-  String _chatEntryKey(ChatEntry entry) {
-    final stableId = entry.id.trim();
-    if (stableId.isNotEmpty) {
-      return [
-        stableId,
-        entry.platform,
-        entry.role,
-        entry.createdAt.toIso8601String(),
-      ].join('|');
-    }
-    return [
-      entry.role,
-      entry.platform,
-      entry.createdAt.toIso8601String(),
-      entry.content,
-    ].join('|');
-  }
-
-  List<ChatEntry> _chatHistoryEntriesFromResponse(
-    Map<String, dynamic> history,
-  ) {
-    return _decodeModelList(
-      'chat_history',
-      history['messages'],
-      ChatEntry.fromJson,
-      fallbackToMapValues: true,
-    );
-  }
-
   bool get chatHasOlderMessages =>
-      activeRoomId != null ? _roomHasMore : chatHistoryHasMore;
+      activeRoomId != null ? _roomHasMore : openChat.hasMore;
 
-  Future<bool> loadOlderChatHistory() async {
-    if (activeRoomId != null) {
-      return _loadRoomMessages(older: true);
-    }
-    if (!isAuthenticated ||
-        isLoadingOlderChatHistory ||
-        !chatHistoryHasMore ||
-        _chatHistoryBeforeCreatedAt == null ||
-        _chatHistoryBeforeSource == null ||
-        _chatHistoryBeforeId == null) {
-      return false;
-    }
-
-    final agentId = _scopedAgentId;
-    final beforeCreatedAt = _chatHistoryBeforeCreatedAt;
-    final beforeSource = _chatHistoryBeforeSource;
-    final beforeId = _chatHistoryBeforeId;
-    isLoadingOlderChatHistory = true;
-    notifyListeners();
-    try {
-      final history = await _backendClient.fetchChatHistory(
-        backendUrl,
-        agentId: agentId,
-        limit: _chatHistoryPageSize,
-        beforeCreatedAt: beforeCreatedAt,
-        beforeSource: beforeSource,
-        beforeId: beforeId,
-      );
-      if (agentId != _scopedAgentId) {
-        return false;
-      }
-      final olderMessages = _chatHistoryEntriesFromResponse(history);
-      _applyChatHistoryCursor(history);
-      if (olderMessages.isEmpty) {
-        return false;
-      }
-      final existingKeys = chatMessages.map(_chatEntryKey).toSet();
-      final prepended = olderMessages
-          .where((entry) => existingKeys.add(_chatEntryKey(entry)))
-          .toList(growable: false);
-      if (prepended.isEmpty) {
-        return false;
-      }
-      chatMessages = <ChatEntry>[...prepended, ...chatMessages];
-      return true;
-    } catch (error) {
-      errorMessage = _friendlyErrorMessage(error);
-      return false;
-    } finally {
-      isLoadingOlderChatHistory = false;
-      notifyListeners();
-    }
-  }
+  Future<bool> loadOlderChatHistory() => activeRoomId != null
+      ? _loadRoomMessages(older: true)
+      : _loadOlderMessages(openChat);
 
   String _settingString(String key, String fallback, {bool lowercase = false}) {
     final value = settings[key]?.toString().trim() ?? '';
@@ -2201,8 +2028,6 @@ class NeoAgentController extends ChangeNotifier {
     usageDataSharingSince = null;
     settings = const <String, dynamic>{};
     behaviorConfig = const <String, dynamic>{};
-    chatMessages = const <ChatEntry>[];
-    _resetChatHistoryPagination();
     agentProfiles = const <AgentProfile>[];
     agentTasks = const <AgentTask>[];
     agentCreationPolicy = 'require_approval';
@@ -2226,14 +2051,12 @@ class NeoAgentController extends ChangeNotifier {
     _messagingQrRevision += 1;
     sharedMessagingOptions = const <String, SharedMessagingOption>{};
     sharedMessagingLinkFailure = null;
-    final approval = pendingApproval;
-    if (approval != null) {
+    for (final approval in _approvals) {
       unawaited(
         _AppNotificationService.cancelApprovalNotification(approval.approvalId),
       );
     }
-    pendingApproval = null;
-    approvalSheetDismissedId = null;
+    _clearChats();
     _blockedSenderQueue.clear();
     skills = const <SkillItem>[];
     customIntegrationsEnabled = false;
@@ -2274,8 +2097,6 @@ class NeoAgentController extends ChangeNotifier {
     androidUiDumpPath = null;
     versionInfo = null;
     backendHealthStatus = null;
-    activeRun = null;
-    isSendingMessage = false;
     _pendingManualTaskRuns.clear();
     _manualRunCooldowns.clear();
     _ensureManualRunCooldownTicker();
@@ -2287,11 +2108,8 @@ class NeoAgentController extends ChangeNotifier {
     _backgroundRunIds.clear();
     _detachedChatRunIds.clear();
     _voiceRunIds.clear();
-    _failedForegroundRunId = null;
     runsRefreshedAt = null;
     settingsSaveError = null;
-    toolEvents = const <ToolEventItem>[];
-    streamingAssistant = '';
     selectedSection = AppSection.chat;
     unawaited(
       _prefs?.setString(_selectedSectionPrefsKey, AppSection.chat.name),
@@ -2447,6 +2265,7 @@ class NeoAgentController extends ChangeNotifier {
     _ensureSocketConnected();
     unawaited(refreshComputerRuntime(silent: true));
     unawaited(phoneSync.resume());
+    markOpenChatRead();
   }
 
   void _restoreSelectedSectionFromPrefs() {
@@ -2487,6 +2306,7 @@ class NeoAgentController extends ChangeNotifier {
     if (section == AppSection.settings) {
       unawaited(refreshAiCatalog());
     }
+    markOpenChatRead();
     notifyListeners();
   }
 
@@ -2645,7 +2465,8 @@ class NeoAgentController extends ChangeNotifier {
     await _prefs?.setString(_selectedAgentPrefsKey, normalized);
   }
 
-  Future<void> switchAgent(String id) async {
+  /// Shows an agent: its main chat, or the one of its [chat]s that is given.
+  Future<void> switchAgent(String id, {ChatSession? chat}) async {
     final leavingRoom = activeRoomId != null;
     _leaveRoom();
     if (selectedAgentId == id) {
@@ -2653,10 +2474,12 @@ class NeoAgentController extends ChangeNotifier {
       return;
     }
     selectedAgentId = id;
+    _openChat = chat ?? mainChatOf(id);
+    errorMessage = openChat.error;
+    openChat.error = null;
+    _persistOpenChat();
     unawaited(_persistSelectedAgentId(id));
     isSwitchingAgent = true;
-    chatMessages = const <ChatEntry>[];
-    _resetChatHistoryPagination();
     recentRuns = const <RunSummary>[];
     _runTree.clear();
     messagingStatuses = const <String, MessagingPlatformStatus>{};
@@ -3284,6 +3107,10 @@ class NeoAgentController extends ChangeNotifier {
       sharesUsageData = user?['sharesUsageData'] == true;
       unawaited(_reportDataSharingClient(authCycle));
 
+      final chatsFuture = Future.wait(<Future<void>>[
+        refreshChats().catchError(_noteRefreshError('chats')),
+        refreshRooms().catchError(_noteRefreshError('rooms')),
+      ]);
       final profilesResponse = await _backendClient.fetchAgentProfiles(
         backendUrl,
       );
@@ -3298,16 +3125,16 @@ class NeoAgentController extends ChangeNotifier {
       ).where((agent) => agent.id.isNotEmpty).toList();
       _ensureSelectedAgent();
       final agentId = _scopedAgentId;
-
-      final historyFuture = _softRefreshLoad<Map<String, dynamic>>(
-        'chat_history',
-        _backendClient.fetchChatHistory(
-          backendUrl,
-          agentId: agentId,
-          limit: _chatHistoryPageSize,
-        ),
-        const <String, dynamic>{'messages': <dynamic>[], 'hasMore': false},
-      );
+      await chatsFuture;
+      if (!_isCurrentRefreshScope(authCycle, agentId)) {
+        return;
+      }
+      _restoreOpenChat();
+      // Whatever happened in the other chats meanwhile is read when they open.
+      for (final chat in _sessions) {
+        chat.loaded = chat.isNew;
+      }
+      final chatFuture = _loadChat(openChat);
       final modelsFuture = _softRefreshLoad<Map<String, dynamic>>(
         'supported_models',
         _backendClient.fetchSupportedModels(backendUrl, agentId: agentId),
@@ -3460,7 +3287,7 @@ class NeoAgentController extends ChangeNotifier {
         OfficialIntegrationItem.fromJson,
       );
 
-      final history = await historyFuture;
+      await chatFuture;
       final modelsResponse = await modelsFuture;
       final providersResponse = await providersFuture;
       final systemOneModelsResponse = await systemOneModelsFuture;
@@ -3488,9 +3315,6 @@ class NeoAgentController extends ChangeNotifier {
       if (!_isCurrentRefreshScope(authCycle, agentId)) {
         return;
       }
-
-      chatMessages = _chatHistoryEntriesFromResponse(history);
-      _applyChatHistoryCursor(history);
 
       supportedModels = _decodeModelList(
         'supported_models',
@@ -3654,10 +3478,8 @@ class NeoAgentController extends ChangeNotifier {
     return parsed;
   }
 
-  String? _optionalIdFrom(dynamic value) {
-    final normalized = value?.toString().trim() ?? '';
-    return normalized.isEmpty || normalized == 'null' ? null : normalized;
-  }
+  void Function(Object) _noteRefreshError(String area) =>
+      (error) => AppDiagnostics.log(area, 'refresh.failed', error: error);
 
   Future<void> refreshRunsOnly() async {
     final agentId = _scopedAgentId;
@@ -3927,8 +3749,9 @@ class NeoAgentController extends ChangeNotifier {
     if (activeRoomId == id) return;
     _roomEpoch++;
     activeRoomId = id;
+    _unreadRoomIds.remove(id);
     _roomHasMore = false;
-    isLoadingOlderChatHistory = false;
+    _roomLoadingOlder = false;
     _roomMessages = const <ChatEntry>[];
     roomSpeakerId = '';
     notifyListeners();
@@ -3938,7 +3761,7 @@ class NeoAgentController extends ChangeNotifier {
   void _leaveRoom() {
     _roomEpoch++;
     isLoadingRoom = false;
-    isLoadingOlderChatHistory = false;
+    _roomLoadingOlder = false;
     activeRoomId = null;
     _roomMessages = const <ChatEntry>[];
     _roomHasMore = false;
@@ -3949,11 +3772,11 @@ class NeoAgentController extends ChangeNotifier {
     final roomId = activeRoomId;
     final epoch = _roomEpoch;
     if (roomId == null ||
-        (older && (!_roomHasMore || isLoadingOlderChatHistory))) {
+        (older && (!_roomHasMore || _roomLoadingOlder))) {
       return false;
     }
     final before = older ? _roomMessages.firstOrNull?.id ?? '' : '';
-    isLoadingOlderChatHistory = older;
+    _roomLoadingOlder = older;
     isLoadingRoom = !older;
     notifyListeners();
     try {
@@ -3980,7 +3803,7 @@ class NeoAgentController extends ChangeNotifier {
       return false;
     } finally {
       if (epoch == _roomEpoch) {
-        isLoadingOlderChatHistory = false;
+        _roomLoadingOlder = false;
         isLoadingRoom = false;
         notifyListeners();
       }
@@ -4026,6 +3849,8 @@ class NeoAgentController extends ChangeNotifier {
         if (!isAuthenticated && _draftHeldForUserId != null) {
           holdChatDraftAfterSessionExpiry(text);
           notifyListeners();
+        } else if (isAuthenticated) {
+          _roomView(roomId).composer = TextEditingValue(text: text);
         }
         return;
       }
@@ -5899,49 +5724,10 @@ class NeoAgentController extends ChangeNotifier {
           : timeline,
     );
     if (isFinal) {
-      _appendChatMessage(content, role: role, platform: 'voice_live');
+      mainChatOf(
+        selectedAgentId ?? '',
+      ).append(content, role: role, platform: 'voice_live');
     }
-  }
-
-  void _appendAssistantChatMessage(
-    String content, {
-    required String platform,
-    bool transient = false,
-    Map<String, dynamic> metadata = const <String, dynamic>{},
-  }) {
-    _appendChatMessage(
-      content,
-      role: 'assistant',
-      platform: platform,
-      transient: transient,
-      metadata: metadata,
-    );
-  }
-
-  void _appendUserChatMessage(String content, {required String platform}) {
-    _appendChatMessage(content, role: 'user', platform: platform);
-  }
-
-  List<ToolEventItem> _capToolEvents(List<ToolEventItem> events) {
-    if (events.length <= _maxToolEvents) return events;
-    return events.sublist(events.length - _maxToolEvents);
-  }
-
-  void _appendToolNote(String summary, {String toolName = 'note'}) {
-    final trimmed = summary.trim();
-    if (trimmed.isEmpty) {
-      return;
-    }
-    toolEvents = _capToolEvents(<ToolEventItem>[
-      ...toolEvents,
-      ToolEventItem(
-        id: 'note-${DateTime.now().microsecondsSinceEpoch}',
-        toolName: toolName,
-        type: 'note',
-        status: 'completed',
-        summary: trimmed,
-      ),
-    ]);
   }
 
   Future<RunDetailSnapshot> fetchRunDetail(
@@ -6028,158 +5814,6 @@ class NeoAgentController extends ChangeNotifier {
       mimeType: mimeType,
     );
     return result['transcript']?.toString() ?? '';
-  }
-
-  Future<void> sendMessage(
-    String task, {
-    List<SharedChatAttachment> sharedAttachments =
-        const <SharedChatAttachment>[],
-  }) async {
-    if (activeRoomId case final roomId?) {
-      return _postRoomMessage(roomId, task.trim());
-    }
-    final trimmed = task.trim();
-    final normalizedAttachments = sharedAttachments
-        .where((item) => item.isValid)
-        .toList(growable: false);
-    final outgoingTask = _taskWithSharedAttachments(
-      trimmed,
-      normalizedAttachments,
-    );
-    final canSteerLiveRun = hasLiveRun && _socket != null && socketConnected;
-    if (outgoingTask.isEmpty || (isSendingMessage && !canSteerLiveRun)) {
-      return;
-    }
-    final optimistic = ChatEntry(
-      id: '',
-      role: 'user',
-      content: trimmed.isNotEmpty
-          ? trimmed
-          : (normalizedAttachments.isNotEmpty
-                ? 'Sent shared attachments from mobile app.'
-                : outgoingTask),
-      platform: 'flutter',
-      createdAt: DateTime.now(),
-      metadata: normalizedAttachments.isEmpty
-          ? const <String, dynamic>{}
-          : <String, dynamic>{
-              'sharedAttachments': normalizedAttachments
-                  .map((item) => item.toJson())
-                  .toList(growable: false),
-            },
-    );
-    chatMessages = <ChatEntry>[...chatMessages, optimistic];
-    errorMessage = null;
-    aiModelsUnavailable = false;
-    if (!canSteerLiveRun) {
-      isSendingMessage = true;
-      toolEvents = const <ToolEventItem>[];
-      streamingAssistant = '';
-      activeRun = ActiveRunState.pending(outgoingTask);
-    }
-    notifyListeners();
-
-    var sentOverSocket = false;
-    try {
-      final originDeviceId =
-          localComputerSupported &&
-              localComputerEnabled &&
-              localComputerDeviceId.trim().isNotEmpty
-              ? localComputerDeviceId.trim()
-              : null;
-      if (_socket != null && socketConnected) {
-        _socket!.emit('agent:run', <String, dynamic>{
-          'task': outgoingTask,
-          'agentId': _scopedAgentId,
-          'options': <String, dynamic>{
-            'agentId': _scopedAgentId,
-            if (originDeviceId != null) 'originDeviceId': originDeviceId,
-          },
-        });
-        sentOverSocket = true;
-        return;
-      }
-
-      final response = await _backendClient.runTask(
-        backendUrl,
-        outgoingTask,
-        agentId: _scopedAgentId,
-        originDeviceId: originDeviceId,
-      );
-      final content = response['content']?.toString().trim();
-      if (content != null && content.isNotEmpty) {
-        _appendAssistantChatMessage(content, platform: 'web');
-      }
-      activeRun = null;
-      await refreshRunsOnly();
-      await refreshRateLimitUsage();
-    } catch (error) {
-      if (error is BackendException && error.code == _aiModelsUnavailableCode) {
-        activeRun = null;
-        _showModelSetupNotice(fromChat: true);
-        return;
-      }
-      final friendlyError = _friendlyErrorMessage(error);
-      chatMessages = <ChatEntry>[
-        ...chatMessages,
-        ChatEntry(
-          id: '',
-          role: 'assistant',
-          content: friendlyError,
-          platform: 'flutter',
-          createdAt: DateTime.now(),
-        ),
-      ];
-      activeRun = null;
-      errorMessage = friendlyError;
-      if (error is BackendException && error.statusCode == 429) {
-        await refreshRateLimitUsage();
-      }
-    } finally {
-      // Run events end a send over the socket. Nothing else ends one over HTTP,
-      // even when the socket came back meanwhile.
-      if (!sentOverSocket) {
-        isSendingMessage = false;
-        notifyListeners();
-      }
-    }
-  }
-
-  /// Answers a question the agent asked as an A2UI surface. The server words
-  /// the answer from the surface and starts the next run with it.
-  void answerSurface(
-    Map<String, dynamic> message,
-    Map<String, dynamic>? dataModel,
-  ) {
-    final socket = _socket;
-    if (socket == null || !socketConnected) return;
-    final canSteerLiveRun = hasLiveRun;
-    if (isSendingMessage && !canSteerLiveRun) return;
-    final action = _jsonMap(message['action']);
-    final task = (action['userMessage'] ?? action['name'])?.toString() ?? '';
-    errorMessage = null;
-    if (!canSteerLiveRun) {
-      isSendingMessage = true;
-      toolEvents = const <ToolEventItem>[];
-      streamingAssistant = '';
-      activeRun = ActiveRunState.pending(task);
-    }
-    final originDeviceId =
-        localComputerSupported &&
-            localComputerEnabled &&
-            localComputerDeviceId.trim().isNotEmpty
-            ? localComputerDeviceId.trim()
-            : null;
-    socket.emit('agent:run', <String, dynamic>{
-      'task': task,
-      'agentId': _scopedAgentId,
-      'options': <String, dynamic>{
-        'agentId': _scopedAgentId,
-        if (originDeviceId != null) 'originDeviceId': originDeviceId,
-        'a2ui': <String, dynamic>{'message': message, 'dataModel': dataModel},
-      },
-    });
-    notifyListeners();
   }
 
   /// Merges [patch] into this agent's behavior config and saves it. The change
@@ -9432,6 +9066,9 @@ class NeoAgentController extends ChangeNotifier {
     return entries;
   }
 
+  /// For the extensions that hold parts of this class.
+  void _notify() => notifyListeners();
+
   ModelMeta? _modelById(String id) {
     return _modelForValue(id, supportedModels);
   }
@@ -9527,12 +9164,13 @@ class NeoAgentController extends ChangeNotifier {
     });
     socket.onDisconnect((_) {
       socketConnected = false;
-      if (isSendingMessage && activeRun != null) {
-        isSendingMessage = false;
-        activeRun = activeRun!.copyWith(
-          phase: 'Disconnected',
-          pendingSteeringCount: 0,
-        );
+      for (final chat in _sessions.where((chat) => chat.hasLiveRun)) {
+        chat
+          ..sending = false
+          ..run = chat.run!.copyWith(
+            phase: 'Disconnected',
+            pendingSteeringCount: 0,
+          );
       }
       if (voiceAssistantLiveState.hasActiveSession) {
         voiceAssistantLiveState = voiceAssistantLiveState.copyWith(
@@ -9697,8 +9335,9 @@ class NeoAgentController extends ChangeNotifier {
         MessagingMessage.fromSocket(payload, outgoing: true),
         ...messagingMessages,
       ];
-      _appendAssistantChatMessage(
+      mainChatOf(selectedAgentId ?? '').append(
         payload['content']?.toString() ?? '',
+        role: 'assistant',
         platform:
             payload['platform']?.toString().ifEmpty('webchat') ?? 'webchat',
       );
@@ -9715,8 +9354,9 @@ class NeoAgentController extends ChangeNotifier {
         MessagingMessage.fromSocket(payload, outgoing: false),
         ...messagingMessages,
       ];
-      _appendUserChatMessage(
+      mainChatOf(selectedAgentId ?? '').append(
         payload['content']?.toString() ?? '',
+        role: 'user',
         platform:
             payload['platform']?.toString().ifEmpty('webchat') ?? 'webchat',
       );
@@ -9933,6 +9573,7 @@ class NeoAgentController extends ChangeNotifier {
       _syncVoiceWorkClicks();
       notifyListeners();
     });
+    _listenToRoomList(socket);
     socket.on('room:message', (dynamic data) {
       final message = _jsonMap(data);
       if (message['roomId'] == activeRoomId) {
@@ -9959,630 +9600,7 @@ class NeoAgentController extends ChangeNotifier {
       roomSpeakerId = '';
       notifyListeners();
     });
-    socket.on('run:start', (dynamic data) {
-      final payload = _jsonMap(data);
-      final triggerSource = payload['triggerSource']?.toString() ?? '';
-      final runId = payload['runId']?.toString() ?? '';
-      final agentId =
-          payload['agentId']?.toString() ?? payload['agent_id']?.toString();
-      if (triggerSource == 'voice_live') {
-        _voiceRunIds.add(runId);
-        return;
-      }
-      final pendingSteeringCount = activeRun?.pendingSteeringCount ?? 0;
-      // A run another run started lives in its parent's run tree.
-      if (_isBackgroundRun(triggerSource) ||
-          (payload['parentRunId']?.toString() ?? '').isNotEmpty) {
-        _backgroundRunIds.add(runId);
-        unawaited(refreshRunsOnly());
-        return;
-      }
-      if (!_matchesSelectedAgent(agentId)) {
-        _backgroundRunIds.add(runId);
-        return;
-      }
-      _failedForegroundRunId = null;
-      activeRun = ActiveRunState(
-        runId: runId,
-        title:
-            payload['title']?.toString().ifEmpty(appStrings.runningTask) ??
-            appStrings.runningTask,
-        model: payload['model']?.toString() ?? '',
-        triggerSource: triggerSource,
-        phase: 'Starting',
-        iteration: 0,
-        pendingSteeringCount: pendingSteeringCount,
-      );
-      toolEvents = const <ToolEventItem>[];
-      streamingAssistant = '';
-      _streamingIteration = 0;
-      isSendingMessage = true;
-      notifyListeners();
-    });
-    socket.on('run:background', (dynamic data) {
-      final runId = _jsonMap(data)['runId']?.toString() ?? '';
-      // Any run moving to the background (chat or messaging) joins the
-      // background task list, which comes from the run list.
-      unawaited(refreshRunsOnly());
-      if (runId.isEmpty || activeRun?.runId != runId) {
-        return;
-      }
-      _backgroundRunIds.add(runId);
-      _detachedChatRunIds.add(runId);
-      activeRun = null;
-      streamingAssistant = '';
-      toolEvents = const <ToolEventItem>[];
-      isSendingMessage = false;
-      notifyListeners();
-    });
-    socket.on('run:thinking', (dynamic data) {
-      final payload = _jsonMap(data);
-      _runThinkingEvents.add(RunThinkingEvent.fromJson(payload));
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      // Comes with every bit of thinking; only a change is worth a rebuild.
-      final run = activeRun;
-      final iteration = _asInt(payload['iteration']);
-      if (run?.runId == runId &&
-          payload['status'] == 'live' &&
-          (run!.phase != 'Thinking' || run.iteration != iteration)) {
-        activeRun = run.copyWith(phase: 'Thinking', iteration: iteration);
-        notifyListeners();
-      }
-    });
-    socket.on('run:analysis', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final summary = [
-        appStrings.modeArg1(payload['mode']?.toString() ?? 'execute'),
-        appStrings.verificationArg12(
-          payload['verification_need']?.toString() ?? 'none',
-        ),
-        appStrings.freshnessArg1(
-          payload['freshness_risk']?.toString() ?? 'none',
-        ),
-      ].join(' | ');
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents,
-        ToolEventItem(
-          id: 'analysis-${DateTime.now().microsecondsSinceEpoch}',
-          toolName: 'analysis',
-          type: 'analysis',
-          status: 'completed',
-          summary: summary,
-        ),
-      ]);
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Analyzing');
-      }
-      notifyListeners();
-    });
-    socket.on('run:plan', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final steps = _jsonList(payload['steps'], fallbackToMapValues: true)
-          .map((item) {
-            if (item is Map) {
-              return item['title']?.toString() ?? '';
-            }
-            return item.toString();
-          })
-          .where((item) => item.trim().isNotEmpty)
-          .take(4)
-          .join(' | ');
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents,
-        ToolEventItem(
-          id: 'plan-${DateTime.now().microsecondsSinceEpoch}',
-          toolName: 'plan',
-          type: 'planning',
-          status: 'completed',
-          summary: steps.ifEmpty(appStrings.executionPlanCreated),
-        ),
-      ]);
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Planning');
-      }
-      notifyListeners();
-    });
-    socket.on('run:stopping', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Stopping');
-        notifyListeners();
-      }
-    });
-    socket.on('run:pausing', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Pausing');
-        notifyListeners();
-      }
-    });
-    socket.on('run:tool_start', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final item = ToolEventItem(
-        id:
-            payload['stepId']?.toString().ifEmpty(
-              DateTime.now().microsecondsSinceEpoch.toString(),
-            ) ??
-            DateTime.now().microsecondsSinceEpoch.toString(),
-        toolName: payload['toolName']?.toString() ?? 'tool',
-        type: payload['type']?.toString() ?? '',
-        status: 'running',
-        summary: _summarizeToolArgs(payload['toolArgs']),
-        device: ToolDeviceInfo.fromJson(payload['device']),
-      );
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents.where((event) => event.id != item.id),
-        item,
-      ]);
-      // Text streamed before a tool call was the agent thinking out loud, not
-      // its answer. Keep it in the activity timeline and take it out of the live
-      // bubble so it cannot be mistaken for a reply that later changed.
-      final preamble = streamingAssistant.trim();
-      if (preamble.isNotEmpty) {
-        _appendToolNote(preamble, toolName: 'reasoning');
-        streamingAssistant = '';
-      }
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: appStrings.runningTool);
-      }
-      notifyListeners();
-    });
-    socket.on('run:verification', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents,
-        ToolEventItem(
-          id: 'verification-${DateTime.now().microsecondsSinceEpoch}',
-          toolName: 'verification',
-          type: 'verification',
-          status: payload['status']?.toString() == 'verified'
-              ? 'completed'
-              : 'failed',
-          summary:
-              payload['notes']?.toString().ifEmpty(
-                appStrings.verificationStatusArg1(
-                  payload['status']?.toString() ?? 'unknown',
-                ),
-              ) ??
-              appStrings.verificationCompleted,
-        ),
-      ]);
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Verifying');
-      }
-      notifyListeners();
-    });
-    socket.on('run:tool_end', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      final stepId = payload['stepId']?.toString() ?? '';
-      ToolDeviceInfo? eventDevice = ToolDeviceInfo.fromJson(payload['device']);
-      if (eventDevice == null) {
-        for (final existing in toolEvents) {
-          if (existing.id == stepId && existing.device != null) {
-            eventDevice = existing.device;
-            break;
-          }
-        }
-      }
-      final updated = ToolEventItem(
-        id: stepId,
-        toolName: payload['toolName']?.toString() ?? 'tool',
-        type: payload['type']?.toString() ?? '',
-        status: payload['status']?.toString() ?? 'completed',
-        summary:
-            _eventErrorText(payload['error']) ??
-            _summarizeToolResult(payload['result']),
-        device: eventDevice,
-      );
-      var replaced = false;
-      final next = toolEvents.map((event) {
-        if (event.id == stepId) {
-          replaced = true;
-          return updated;
-        }
-        return event;
-      }).toList();
-      if (!replaced) {
-        next.add(updated);
-      }
-      toolEvents = _capToolEvents(next);
-      final toolName = payload['toolName']?.toString() ?? '';
-      final screenshotPath =
-          payload['screenshotPath']?.toString() ??
-          (payload['result'] is Map
-              ? (payload['result'] as Map)['screenshotPath']?.toString()
-              : null);
-      if (screenshotPath != null && screenshotPath.isNotEmpty) {
-        if (toolName.startsWith('android_')) {
-          androidScreenshotPath = screenshotPath;
-        }
-      }
-      if (toolName.startsWith('android_')) {
-        unawaited(refreshDevices());
-      }
-      notifyListeners();
-    });
-    socket.on('tool:approval_required', (dynamic data) {
-      final payload = _jsonMap(data);
-      final req = ToolApprovalRequest.fromJson(payload);
-      // An already-expired request must not be presented as actionable.
-      if (!req.expiresAt.isAfter(DateTime.now())) return;
-      pendingApproval = req;
-      notifyListeners();
-      // Show interactive push notification when app is backgrounded
-      if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
-        _AppNotificationService.showApprovalNotification(req);
-      }
-    });
-    socket.on('tool:approval_resolved', (dynamic data) {
-      final payload = _jsonMap(data);
-      final resolvedId = payload['approvalId']?.toString() ?? '';
-      if (pendingApproval?.approvalId == resolvedId) {
-        _AppNotificationService.cancelApprovalNotification(resolvedId);
-        pendingApproval = null;
-        notifyListeners();
-      }
-    });
-    socket.on('a2ui:resolved', (dynamic data) {
-      final payload = _jsonMap(data);
-      final surfaceId = payload['surfaceId']?.toString() ?? '';
-      final index = surfaceId.isEmpty
-          ? -1
-          : chatMessages.indexWhere((e) => e.a2uiSurfaceId == surfaceId);
-      if (index < 0) return;
-      final entry = chatMessages[index];
-      final state = _jsonMap(payload['state']);
-      chatMessages = <ChatEntry>[...chatMessages]
-        ..[index] = entry.withMetadata(<String, dynamic>{'a2uiState': state});
-      // An answer given in the app is the person's next message here; one
-      // given in a chat arrives with that chat's messages.
-      final answer = state['answer']?.toString() ?? '';
-      if (state['status'] == 'answered' && entry.platformTag == null) {
-        _appendUserChatMessage(answer, platform: 'flutter');
-      }
-      notifyListeners();
-    });
-    socket.on('run:steer_queued', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents,
-        ToolEventItem(
-          id: 'steer-queued-${DateTime.now().microsecondsSinceEpoch}',
-          toolName: 'steering',
-          type: 'note',
-          status: 'completed',
-          summary: appStrings.queuedAsSteeringForTheCurrent(
-            payload['content']?.toString() ?? '',
-          ),
-        ),
-      ]);
-      if (activeRun?.runId == runId || activeRun?.runId == 'pending') {
-        activeRun = activeRun!.copyWith(
-          pendingSteeringCount: _asInt(payload['pendingCount']),
-        );
-      }
-      notifyListeners();
-    });
-    socket.on('run:steer_applied', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      toolEvents = _capToolEvents(<ToolEventItem>[
-        ...toolEvents,
-        ToolEventItem(
-          id: 'steer-applied-${DateTime.now().microsecondsSinceEpoch}',
-          toolName: 'steering',
-          type: 'note',
-          status: 'completed',
-          summary: payload['count'] == 1
-              ? appStrings.appliedTheLatestSteeringUpdateToThe
-              : appStrings.appliedArg1QueuedSteeringUpdatesTo(
-                  _asInt(payload['count']),
-                ),
-        ),
-      ]);
-      if (activeRun?.runId == runId || activeRun?.runId == 'pending') {
-        activeRun = activeRun!.copyWith(
-          pendingSteeringCount: _asInt(payload['pendingCount']),
-          phase: appStrings.incorporatingSteering,
-        );
-      }
-      notifyListeners();
-    });
-    socket.on('run:interim', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      _appendToolNote(payload['message']?.toString() ?? '');
-      if (runId.isNotEmpty && activeRun?.runId == runId) {
-        final phase = payload['phase']?.toString().trim() ?? '';
-        if (phase.isNotEmpty) {
-          activeRun = activeRun!.copyWith(phase: phase);
-        }
-      }
-      notifyListeners();
-    });
-    socket.on('run:assistant_interim', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      final content = payload['content']?.toString() ?? '';
-      final kind =
-          payload['kind']?.toString().ifEmpty('progress') ?? 'progress';
-      final platform = payload['platform']?.toString().ifEmpty('web') ?? 'web';
-      _appendAssistantChatMessage(content, platform: platform);
-      _appendToolNote(content, toolName: 'interim_$kind');
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(phase: 'Responding');
-      }
-      notifyListeners();
-    });
-    socket.on('run:stream', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (_voiceRunIds.contains(runId)) {
-        return;
-      }
-      if (_backgroundRunIds.contains(runId)) {
-        return;
-      }
-      // Each model turn restarts its stream from empty, so the payload is the
-      // text of that turn alone. Without tracking the turn, a later turn's text
-      // overwrote the live bubble in place and the answer appeared to rewrite
-      // itself; a new turn now starts a new bubble instead.
-      final iteration = _asInt(payload['iteration']);
-      if (iteration != _streamingIteration) {
-        _streamingIteration = iteration;
-        streamingAssistant = '';
-      }
-      streamingAssistant = payload['content']?.toString() ?? '';
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(
-          phase: toolEvents.any((event) => event.status == 'running')
-              ? appStrings.runningTool
-              : 'Streaming',
-        );
-      }
-      notifyListeners();
-    });
-    socket.on('run:usage', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      if (activeRun?.runId != runId) {
-        return;
-      }
-      _noteChatGeneration(payload, runId);
-      notifyListeners();
-    });
-    socket.on('chat:cleared', (dynamic _) {
-      chatMessages = const <ChatEntry>[];
-      _resetChatHistoryPagination();
-      notifyListeners();
-    });
-    socket.on('run:complete', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      _noteChatGeneration(payload, runId);
-      if (_voiceRunIds.remove(runId)) {
-        // A hand-off that finished after the call ended arrives as a chat
-        // delivery instead of speech.
-        final content = payload['content']?.toString().trim() ?? '';
-        if (!voiceAssistantLiveState.hasActiveSession &&
-            payload['outboxId'] != null &&
-            content.isNotEmpty) {
-          _appendAssistantChatMessage(content, platform: 'voice_live');
-        }
-        unawaited(refreshRateLimitUsage());
-        notifyListeners();
-        return;
-      }
-      if (_detachedChatRunIds.remove(runId)) {
-        final content = payload['content']?.toString().trim() ?? '';
-        if (content.isNotEmpty) {
-          _appendAssistantChatMessage(content, platform: 'web');
-        }
-      }
-      if (_backgroundRunIds.remove(runId)) {
-        unawaited(refreshRunsOnly());
-        unawaited(refreshMemory());
-        unawaited(refreshRateLimitUsage());
-        notifyListeners();
-        return;
-      }
-      final content = payload['content']?.toString().trim() ?? '';
-      if (content.isNotEmpty) {
-        final surface = payload['a2ui'];
-        _appendAssistantChatMessage(
-          content,
-          platform: 'web',
-          metadata: surface is Map
-              ? <String, dynamic>{'a2ui': _jsonMap(surface)}
-              : const <String, dynamic>{},
-        );
-      }
-      if (!_isNewerRunActive(runId)) {
-        streamingAssistant = '';
-        isSendingMessage = false;
-      }
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(
-          phase: 'Completed',
-          pendingSteeringCount: 0,
-        );
-      }
-      unawaited(refreshRunsOnly());
-      unawaited(refreshRateLimitUsage());
-      notifyListeners();
-    });
-    socket.on('run:stopped', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      clearPendingApprovalForRun(runId);
-      if (_voiceRunIds.remove(runId)) {
-        return;
-      }
-      _detachedChatRunIds.remove(runId);
-      if (_backgroundRunIds.remove(runId)) {
-        unawaited(refreshRunsOnly());
-        unawaited(refreshMemory());
-        notifyListeners();
-        return;
-      }
-      streamingAssistant = '';
-      isSendingMessage = false;
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(
-          phase: 'Stopped',
-          pendingSteeringCount: 0,
-        );
-      }
-      unawaited(refreshRunsOnly());
-      notifyListeners();
-    });
-    socket.on('run:interrupted', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString() ?? '';
-      clearPendingApprovalForRun(runId);
-      if (_voiceRunIds.remove(runId)) {
-        return;
-      }
-      _detachedChatRunIds.remove(runId);
-      if (_backgroundRunIds.remove(runId)) {
-        unawaited(refreshRunsOnly());
-        unawaited(refreshMemory());
-        notifyListeners();
-        return;
-      }
-      streamingAssistant = '';
-      isSendingMessage = false;
-      if (activeRun?.runId == runId) {
-        activeRun = activeRun!.copyWith(
-          phase: 'Interrupted',
-          pendingSteeringCount: 0,
-        );
-      }
-      unawaited(refreshRunsOnly());
-      notifyListeners();
-    });
-    socket.on('run:error', (dynamic data) {
-      final payload = _jsonMap(data);
-      final runId = payload['runId']?.toString();
-      if (runId != null && _voiceRunIds.remove(runId)) {
-        return;
-      }
-      if (runId != null) {
-        if (_detachedChatRunIds.remove(runId)) {
-          if (payload['code'] == _aiModelsUnavailableCode) {
-            _showModelSetupNotice(fromChat: true);
-          } else {
-            errorMessage = _friendlyErrorMessage(
-              BackendException(
-                payload['error']?.toString().trim() ??
-                    appStrings.iCouldNotCompleteThatRequest,
-              ),
-            );
-          }
-        }
-        if (_backgroundRunIds.remove(runId)) {
-          unawaited(refreshRunsOnly());
-          notifyListeners();
-          return;
-        }
-      }
-      if (_isNewerRunActive(runId ?? '')) {
-        unawaited(refreshRunsOnly());
-        return;
-      }
-      streamingAssistant = '';
-      _failedForegroundRunId =
-          runId ?? DateTime.now().microsecondsSinceEpoch.toString();
-      activeRun = null;
-      isSendingMessage = false;
-      unawaited(refreshRunsOnly());
-      if (payload['code'] == _aiModelsUnavailableCode) {
-        _showModelSetupNotice(fromChat: true);
-        notifyListeners();
-        return;
-      }
-      final message =
-          payload['error']?.toString().trim() ??
-          appStrings.iCouldNotCompleteThatRequest;
-      errorMessage = _friendlyErrorMessage(
-        BackendException(
-          message,
-          statusCode: payload['code'] == 'RATE_LIMIT_EXCEEDED' ? 429 : null,
-        ),
-      );
-      if (payload['code'] == 'RATE_LIMIT_EXCEEDED') {
-        unawaited(refreshRateLimitUsage());
-      }
-      notifyListeners();
-    });
+    listenToChats(socket);
     socket.on('tasks:task_complete', (dynamic _) {
       unawaited(refreshTasks());
     });
@@ -10609,27 +9627,6 @@ class NeoAgentController extends ChangeNotifier {
     });
     socket.connect();
     _socket = socket;
-  }
-
-  // A follow-up sent while a run was finishing starts its own run; the older
-  // run's completion or error must not end the newer run's live state.
-  bool _isNewerRunActive(String runId) {
-    final current = activeRun;
-    return runId.isNotEmpty &&
-        current != null &&
-        current.runId != runId &&
-        current.runId != 'pending';
-  }
-
-  /// Runs that do not answer the open chat: routines, messaging, group
-  /// rooms, and work other agents (A2A) or an editor (ACP) sent.
-  bool _isBackgroundRun(String triggerSource) {
-    return triggerSource == 'schedule' ||
-        triggerSource == 'tasks' ||
-        triggerSource == 'messaging' ||
-        triggerSource == 'a2a' ||
-        triggerSource == 'acp' ||
-        triggerSource.startsWith('room');
   }
 
   String _socketOrigin() {

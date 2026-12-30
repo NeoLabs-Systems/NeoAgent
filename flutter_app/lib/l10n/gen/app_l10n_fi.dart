@@ -13021,9 +13021,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get rooms => 'Huoneet';
-
-  @override
   String get newRoom => 'Uusi huone';
 
   @override
@@ -13044,14 +13041,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Puhu usealle agentille kerralla. Mainitse agentti @-merkillä, niin se vastaa; agentit antavat vuoron toisilleen samalla tavalla.';
-
-  @override
-  String get roomsEmpty =>
-      'Kokoa useita agentteja yhteen keskusteluun ja mainitse, kenen pitää vastata.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Huoneisiin tarvitaan vähintään kaksi agenttia. Lisää ensin toinen agentti.';
 
   @override
   String get roomComposerHint =>
@@ -14529,5 +14518,65 @@ class AppL10nFi extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '”$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Pääkeskustelu';
+
+  @override
+  String get chats => 'Keskustelut';
+
+  @override
+  String get chatsWaitingForYou => 'Odottaa sinua';
+
+  @override
+  String get chatRunning => 'Työskentelee';
+
+  @override
+  String get chatHasQuestion => 'Sillä on sinulle kysymys';
+
+  @override
+  String get chatNeedsApproval => 'Tarvitsee hyväksyntäsi';
+
+  @override
+  String get chatHasNews => 'Uusi vastaus';
+
+  @override
+  String get renameChat => 'Nimeä keskustelu uudelleen';
+
+  @override
+  String get chatName => 'Nimi';
+
+  @override
+  String get chatOptions => 'Keskustelun asetukset';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Poistetaanko $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Keskustelu ja sen viestit poistetaan, ja käynnissä oleva työ pysähtyy. Se, mitä agentti siitä muistaa, säilyy, samoin suoritusloki.';
+
+  @override
+  String chatAsksYou(String title) {
+    return 'Keskustelussa $title on sinulle kysymys';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keskustelua odottaa sinua',
+      one: '1 keskustelu odottaa sinua',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Keskustelusta ”$title”';
   }
 }

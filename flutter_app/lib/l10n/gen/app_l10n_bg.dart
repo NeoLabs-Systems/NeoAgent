@@ -13050,9 +13050,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get rooms => 'Стаи';
-
-  @override
   String get newRoom => 'Нова стая';
 
   @override
@@ -13073,14 +13070,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Говорете с няколко агента наведнъж. Споменете някой с @, за да отговори; агентите си предават думата по същия начин.';
-
-  @override
-  String get roomsEmpty =>
-      'Съберете няколко агента в един чат и споменете кой да отговори.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Стаите изискват поне два агента. Първо добавете още един.';
 
   @override
   String get roomComposerHint =>
@@ -14565,5 +14554,65 @@ class AppL10nBg extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
+  }
+
+  @override
+  String get mainChat => 'Основен чат';
+
+  @override
+  String get chats => 'Чатове';
+
+  @override
+  String get chatsWaitingForYou => 'Чака ви';
+
+  @override
+  String get chatRunning => 'Работи';
+
+  @override
+  String get chatHasQuestion => 'Има въпрос към вас';
+
+  @override
+  String get chatNeedsApproval => 'Нуждае се от вашето одобрение';
+
+  @override
+  String get chatHasNews => 'Нов отговор';
+
+  @override
+  String get renameChat => 'Преименуване на чата';
+
+  @override
+  String get chatName => 'Име';
+
+  @override
+  String get chatOptions => 'Опции на чата';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Изтриване на $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Чатът и съобщенията му се изтриват, а текущата работа спира. Запомненото от агента остава, както и дневникът на изпълненията.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title има въпрос към вас';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count чата ви чакат',
+      one: '1 чат ви чака',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'От чата „$title“';
   }
 }

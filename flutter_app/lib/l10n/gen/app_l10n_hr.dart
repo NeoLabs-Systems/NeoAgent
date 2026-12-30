@@ -13027,9 +13027,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String get rooms => 'Sobe';
-
-  @override
   String get newRoom => 'Nova soba';
 
   @override
@@ -13050,14 +13047,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Razgovarajte s više agenata odjednom. Spomenite jednoga s @ da odgovori; agenti si na isti način predaju riječ.';
-
-  @override
-  String get roomsEmpty =>
-      'Stavite više agenata u jedan razgovor i spomenite tko treba odgovoriti.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'Sobe trebaju najmanje dva agenta. Najprije dodajte još jednog.';
 
   @override
   String get roomComposerHint =>
@@ -14538,5 +14527,66 @@ class AppL10nHr extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
+  }
+
+  @override
+  String get mainChat => 'Glavni razgovor';
+
+  @override
+  String get chats => 'Razgovori';
+
+  @override
+  String get chatsWaitingForYou => 'Čeka vas';
+
+  @override
+  String get chatRunning => 'Radi';
+
+  @override
+  String get chatHasQuestion => 'Ima pitanje za vas';
+
+  @override
+  String get chatNeedsApproval => 'Treba vaše odobrenje';
+
+  @override
+  String get chatHasNews => 'Novi odgovor';
+
+  @override
+  String get renameChat => 'Preimenuj razgovor';
+
+  @override
+  String get chatName => 'Naziv';
+
+  @override
+  String get chatOptions => 'Mogućnosti razgovora';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Izbrisati $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'Razgovor i njegove poruke se brišu, a rad u tijeku se zaustavlja. Ono što je agent zapamtio ostaje, kao i zapisnik pokretanja.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title ima pitanje za vas';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count razgovora vas čeka',
+      few: '$count razgovora vas čekaju',
+      one: '$count razgovor vas čeka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Iz razgovora „$title”';
   }
 }

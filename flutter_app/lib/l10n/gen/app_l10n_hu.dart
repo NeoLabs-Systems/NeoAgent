@@ -13066,9 +13066,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get rooms => 'Szobák';
-
-  @override
   String get newRoom => 'Új szoba';
 
   @override
@@ -13090,14 +13087,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get roomEditorSubtitle =>
       'Beszéljen egyszerre több ügynökkel. Említse meg valamelyiket @-cal, és válaszol; az ügynökök ugyanígy adják át egymásnak a szót.';
-
-  @override
-  String get roomsEmpty =>
-      'Tegyen több ügynököt egy csevegésbe, és említse meg, ki válaszoljon.';
-
-  @override
-  String get roomsNeedTwoAgents =>
-      'A szobákhoz legalább két ügynök kell. Előbb adjon hozzá még egyet.';
 
   @override
   String get roomComposerHint =>
@@ -14575,5 +14564,65 @@ class AppL10nHu extends AppL10n {
   @override
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1”';
+  }
+
+  @override
+  String get mainChat => 'Fő csevegés';
+
+  @override
+  String get chats => 'Csevegések';
+
+  @override
+  String get chatsWaitingForYou => 'Önre vár';
+
+  @override
+  String get chatRunning => 'Dolgozik';
+
+  @override
+  String get chatHasQuestion => 'Kérdése van Önhöz';
+
+  @override
+  String get chatNeedsApproval => 'Jóváhagyásra vár';
+
+  @override
+  String get chatHasNews => 'Új válasz';
+
+  @override
+  String get renameChat => 'Csevegés átnevezése';
+
+  @override
+  String get chatName => 'Név';
+
+  @override
+  String get chatOptions => 'Csevegés beállításai';
+
+  @override
+  String deleteChatTitle(String title) {
+    return 'Törli ezt: $title?';
+  }
+
+  @override
+  String get deleteChatBody =>
+      'A csevegés és üzenetei törlődnek, a folyamatban lévő munka leáll. Amit az ügynök megjegyzett belőle, megmarad, ahogy a futási napló is.';
+
+  @override
+  String chatAsksYou(String title) {
+    return '$title: kérdése van Önhöz';
+  }
+
+  @override
+  String chatsWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count csevegés vár Önre',
+      one: '1 csevegés vár Önre',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String approvalFromChat(String title) {
+    return 'Ebből a csevegésből: „$title”';
   }
 }

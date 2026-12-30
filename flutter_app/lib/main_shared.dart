@@ -246,7 +246,8 @@ List<Widget> _buildSidebarItems(
       _SidebarButton(
         label: group.label,
         icon: group.icon,
-        active: active,
+        // The open chat's row above the menu is the marked one.
+        active: active && parentSection != AppSection.chat,
         trailing: hasChildren
             ? Icon(
                 expanded ? Icons.expand_less : Icons.expand_more,
