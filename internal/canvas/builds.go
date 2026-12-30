@@ -58,7 +58,7 @@ func (b *builds) get(ctx context.Context, key string, run func(context.Context) 
 	made := entry.Value.(*build)
 	if !ok {
 		go func() {
-			made.result, made.err = run(context.WithoutCancel(ctx))
+			made.result, made.err = guarded(func() (*Result, error) { return run(context.WithoutCancel(ctx)) })
 			close(made.done)
 			if _, mistake := made.err.(*SourceError); made.err != nil && !mistake {
 				b.mu.Lock()

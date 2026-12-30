@@ -14,6 +14,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/parallel"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
 )
@@ -32,6 +33,11 @@ func (n *notes) Build(_ context.Context, src Source) (*Result, error) {
 	text := src.Files["main.txt"]
 	if strings.Contains(text, "broken") {
 		return nil, &SourceError{Message: "it is broken", Where: "main.txt:1"}
+	}
+	if strings.Contains(text, "crash") {
+		var g parallel.Group
+		g.Go(func() { panic("out of range") })
+		g.Wait()
 	}
 	size := src.Values["size"]
 	if size == nil {
@@ -281,6 +287,19 @@ func TestBuildsAreShared(t *testing.T) {
 	}
 	if state, _ := f.service.Open(t.Context(), 1, id, 0); len(state.Versions) != 1 {
 		t.Error("a preview made a version")
+	}
+}
+
+// A mistake in a module must not take the server along.
+func TestCrashOfAModuleFailsOnlyTheBuild(t *testing.T) {
+	t.Parallel()
+	f := setup(t)
+	id := f.create(t)
+	if _, err := f.service.Change(t.Context(), 1, id, ByAgent, write("crash")); err == nil || !strings.Contains(err.Error(), "out of range") {
+		t.Errorf("got %v", err)
+	}
+	if state := f.change(t, id, ByAgent, write("text")); state.Result == nil {
+		t.Error("the canvas is lost")
 	}
 }
 

@@ -6,12 +6,14 @@ import (
 	"errors"
 	"fmt"
 	"hash/maphash"
+	"log/slog"
 	"net/http"
 	"regexp"
 	"slices"
 	"strings"
 	"sync"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/parallel"
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 )
 
@@ -55,6 +57,18 @@ func (s *Service) Kinds() []Info {
 		out[i] = m.Info()
 	}
 	return out
+}
+
+// guarded turns a panic of a module into an error: a source it cannot cope with fails
+// this one request, not the server.
+func guarded[T any](work func() (T, error)) (out T, err error) {
+	defer func() {
+		if broke := parallel.Caught(recover()); broke != nil {
+			slog.Error("a canvas module broke off", "panic", broke.Value, "stack", string(broke.Stack))
+			err = fmt.Errorf("the canvas broke off, which is a mistake in the program and not in the source: %v", broke.Value)
+		}
+	}()
+	return work()
 }
 
 func (s *Service) module(kind string) (Module, error) {
@@ -215,7 +229,9 @@ func (s *Service) Picture(ctx context.Context, state *State, view json.RawMessag
 	if err != nil {
 		return nil, err
 	}
-	return m.Picture(ctx, s.source(state.Canvas, state.Version.Files, state.Version.Values), state.Result, view)
+	return guarded(func() (*Picture, error) {
+		return m.Picture(ctx, s.source(state.Canvas, state.Version.Files, state.Version.Values), state.Result, view)
+	})
 }
 
 // File is an exported canvas.
@@ -242,7 +258,9 @@ func (s *Service) Export(ctx context.Context, state *State, req ExportRequest) (
 	if state.Result == nil {
 		return nil, apperr.New(http.StatusConflict, "There is nothing to save yet: the canvas has no version that builds.", "CANVAS_EMPTY")
 	}
-	content, err := m.Export(ctx, s.source(state.Canvas, state.Version.Files, state.Version.Values), state.Result, req)
+	content, err := guarded(func() ([]byte, error) {
+		return m.Export(ctx, s.source(state.Canvas, state.Version.Files, state.Version.Values), state.Result, req)
+	})
 	if err != nil {
 		return nil, err
 	}
