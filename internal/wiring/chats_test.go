@@ -20,7 +20,7 @@ import (
 )
 
 // gatedModel answers a message once its gate opens. seen gets the request that
-// waits at a gate.
+// waits at a gate. Naming a chat passes: it is no work the user waits for.
 func gatedModel(t *testing.T, gates map[string]chan struct{}, seen chan<- string) *httptest.Server {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if strings.HasSuffix(r.URL.Path, "/models") {
@@ -30,7 +30,7 @@ func gatedModel(t *testing.T, gates map[string]chan struct{}, seen chan<- string
 		raw, _ := io.ReadAll(r.Body)
 		answer := "ok"
 		for name, gate := range gates {
-			if !strings.Contains(string(raw), "Work on "+name) {
+			if !strings.Contains(string(raw), "Work on "+name) || strings.Contains(string(raw), "Name a chat for the list") {
 				continue
 			}
 			answer = "Finished " + name

@@ -63,6 +63,7 @@ func (s *Service) AddUserMessage(ctx context.Context, e Entry) error {
 		return err
 	})
 	s.Refresh(e.UserID)
+	s.label(e)
 	return err
 }
 
@@ -80,6 +81,7 @@ func (s *Service) HasUserMessage(ctx context.Context, userID int64, chatID, mess
 func (s *Service) AddReply(ctx context.Context, e Entry) error {
 	_, err := s.add(ctx, s.DB.W, "assistant", e)
 	s.Refresh(e.UserID)
+	s.label(e)
 	return err
 }
 
@@ -101,8 +103,11 @@ func (s *Service) Recent(ctx context.Context, userID int64, id string, limit int
 	return recent, rows.Err()
 }
 
-// Clear empties a chat's transcript. A name taken from a message goes with it;
-// one the user gave stays.
+// unlabel takes back what a chat was called for its messages: the tags, and
+// the name unless the user gave it.
+const unlabel = `UPDATE conversations SET title = CASE title_set WHEN 1 THEN title ELSE '' END, tags_json = NULL WHERE id = ?`
+
+// Clear empties a chat's transcript, and its labels go with it.
 func (s *Service) Clear(ctx context.Context, userID int64, id string) error {
 	if _, err := s.own(ctx, userID, id); err != nil {
 		return err
@@ -111,7 +116,7 @@ func (s *Service) Clear(ctx context.Context, userID int64, id string) error {
 		if _, err := tx.ExecContext(ctx, `DELETE FROM conversation_history AS h WHERE `+ofChat, sql.Named("userId", userID), sql.Named("chatId", id)); err != nil {
 			return err
 		}
-		_, err := tx.ExecContext(ctx, `UPDATE conversations SET title = '' WHERE id = ? AND title_set = 0`, id)
+		_, err := tx.ExecContext(ctx, unlabel, id)
 		return err
 	})
 	s.Refresh(userID)

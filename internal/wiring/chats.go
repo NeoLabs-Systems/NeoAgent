@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
@@ -14,7 +15,8 @@ import (
 
 // newChats builds the app's chats.
 func newChats(db *dbx.DB, mem *memory.Manager, msg *messaging.Manager, link *engineLink, emitter *deferredEmitter, log *slog.Logger) *chats.Service {
-	service := &chats.Service{DB: db, Runs: link, Context: mem, Addresses: msg.ConversationChatIDs, Emit: emitter.EmitToUser, Log: log}
+	service := &chats.Service{DB: db, Runs: link, Context: mem, Addresses: msg.ConversationChatIDs, Infer: link.inferForChats, Behind: link.behind,
+		Emit: emitter.EmitToUser, Log: log}
 	emitter.onChatEvent = service.Refresh
 	return service
 }
@@ -41,6 +43,20 @@ func (c callChats) Add(ctx context.Context, m voice.ChatMessage) error {
 		return c.chats.AddUserMessage(ctx, entry)
 	}
 	return c.chats.AddReply(ctx, entry)
+}
+
+func (l *engineLink) inferForChats(ctx context.Context, q chats.Question) (map[string]any, error) {
+	return l.inferStructured(ctx, agent.StructuredRequest{UserID: q.UserID, AgentID: q.AgentID, RunID: q.RunID, Purpose: "fast", Phase: "chat_labels",
+		System: q.System, Prompt: q.Prompt, MaxTokens: 800, Background: true})
+}
+
+// behind runs a task as background work of the engine, which a shutdown ends.
+func (l *engineLink) behind(key string, task func(context.Context) error) error {
+	e := l.get()
+	if e == nil {
+		return errEngineNotReady
+	}
+	return e.Background(key, true, task)
 }
 
 func (l *engineLink) Working(userID int64) map[string]bool {

@@ -533,6 +533,12 @@ func Steps() []dbx.Step {
 			CREATE INDEX idx_workspace_files_changed ON workspace_files(user_id, changed_at DESC)`)
 			return err
 		},
+		// 31: the topics of a chat in the app, as a JSON list. Without one the chat
+		// was not named by the model yet.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE conversations ADD COLUMN tags_json TEXT`)
+			return err
+		},
 	)
 }
 

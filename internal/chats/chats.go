@@ -33,7 +33,7 @@ const (
 )
 
 // Chat is one entry of the list. Title is empty until the first message names
-// it. Platform is appPlatform for the app's own chats, else the messenger.
+// it, which is a stand-in for the name in labels.go. Platform is appPlatform for the app's own chats, else the messenger.
 type Chat struct {
 	ID        string `json:"id"`
 	AgentID   string `json:"agentId"`
@@ -73,6 +73,10 @@ type Service struct {
 	Context Context
 	// Addresses are all ids a messenger knows a chat by.
 	Addresses func(ctx context.Context, userID int64, agentID, platform, chatID string) []string
+	// Infer asks the small model for a JSON object, and Behind runs a task in the
+	// background, once at a time for a key. Without them no chat is labelled.
+	Infer  func(ctx context.Context, q Question) (map[string]any, error)
+	Behind func(key string, task func(ctx context.Context) error) error
 	// Emit sends an event to the user's connected apps.
 	Emit func(userID int64, event string, payload any)
 	Log  *slog.Logger
@@ -189,8 +193,8 @@ func (s *Service) own(ctx context.Context, userID int64, id string) (Chat, error
 // Create opens a chat with an agent. Without a title its first message names
 // it.
 func (s *Service) Create(ctx context.Context, userID int64, agentID, title string) (Chat, error) {
-	id := uuid.NewString()
-	if err := s.open(ctx, userID, agentID, id, cleanTitle(title)); err != nil {
+	id, title := uuid.NewString(), cleanTitle(title)
+	if err := s.open(ctx, userID, agentID, id, title, title != ""); err != nil {
 		return Chat{}, err
 	}
 	return s.Chat(ctx, userID, id)
@@ -216,12 +220,13 @@ func (s *Service) Current(ctx context.Context, userID int64, agentID string) (Ch
 // OpenForWork makes sure there is a chat with this id, for work that has no
 // other to report to. The chat is named after the work.
 func (s *Service) OpenForWork(ctx context.Context, userID int64, agentID, id, work string) error {
-	return s.open(ctx, userID, agentID, id, titleFrom(work))
+	return s.open(ctx, userID, agentID, id, titleFrom(work), false)
 }
 
-func (s *Service) open(ctx context.Context, userID int64, agentID, id, title string) error {
+// open makes a chat. chosen says that the user picked the title.
+func (s *Service) open(ctx context.Context, userID int64, agentID, id, title string, chosen bool) error {
 	made, err := s.DB.W.ExecContext(ctx, `INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, title_set, read_history_id)
-		VALUES (?, ?, ?, '`+appPlatform+`', ?, ?, ?, 0) ON CONFLICT (id) DO NOTHING`, id, userID, agentID, id, title, title != "")
+		VALUES (?, ?, ?, '`+appPlatform+`', ?, ?, ?, 0) ON CONFLICT (id) DO NOTHING`, id, userID, agentID, id, title, chosen)
 	if err != nil {
 		return err
 	}

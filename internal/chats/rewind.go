@@ -47,9 +47,8 @@ func (s *Service) Rewind(ctx context.Context, userID int64, id string, historyID
 			sql.Named("userId", userID), sql.Named("chatId", id), sql.Named("from", from)); err != nil {
 			return err
 		}
-		// A chat named after its first message is named again after the new one.
-		_, err := tx.ExecContext(ctx, `UPDATE conversations SET title = '' WHERE id = ? AND title_set = 0
-			AND NOT EXISTS (SELECT 1 FROM conversation_history h WHERE h.conversation_id = conversations.id AND h.role = 'user')`, id)
+		// A chat that starts over is labelled again after the new message.
+		_, err := tx.ExecContext(ctx, unlabel+` AND NOT EXISTS (SELECT 1 FROM conversation_history h WHERE h.conversation_id = conversations.id AND h.role = 'user')`, id)
 		return err
 	})
 	if err != nil {
