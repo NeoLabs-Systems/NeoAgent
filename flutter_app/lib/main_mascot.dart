@@ -16,22 +16,18 @@ extension _MascotReading on NeoAgentController {
       return (MascotMood.listening, null);
     }
 
-    final run = activeRun;
-    final foregroundLive = isSendingMessage && run != null;
-    if ((foregroundLive &&
-            toolEvents.any((event) => event.status == 'running')) ||
+    if (toolEvents.any((event) => event.status == 'running') ||
         voiceAssistantLiveState.hasActiveTask ||
         _hasUnwatchedLiveRun) {
       return (MascotMood.working, null);
     }
-    if (foregroundLive) {
-      return (MascotMood.thinking, null);
-    }
+    if (hasLiveRun) return (MascotMood.thinking, null);
 
     final failedRunId = openChat.failedRunId;
     if (failedRunId != null) return (MascotMood.blocked, failedRunId);
-    if (run != null && run.phase == 'Completed') {
-      return (MascotMood.done, run.runId);
+    if (openChat.lastRun case final last?
+        when last.phase == RunActivity.completed) {
+      return (MascotMood.done, last.runId);
     }
     return (MascotMood.idle, null);
   }

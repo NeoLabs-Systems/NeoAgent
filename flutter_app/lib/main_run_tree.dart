@@ -16,6 +16,7 @@ class RunTreeNode {
     required this.startedAt,
     this.completedAt,
     this.totalTokens = 0,
+    this.step = '',
   });
 
   factory RunTreeNode.fromSummary(RunSummary run) => RunTreeNode(
@@ -36,12 +37,16 @@ class RunTreeNode {
   final DateTime? completedAt;
   final int totalTokens;
 
+  /// What it is doing, as far as the app has seen.
+  final String step;
+
   bool get isActive => status == 'running' || status == 'paused';
 
   RunTreeNode copyWith({
     String? status,
     int? totalTokens,
     DateTime? completedAt,
+    String? step,
   }) => RunTreeNode(
     runId: runId,
     parentRunId: parentRunId,
@@ -50,6 +55,7 @@ class RunTreeNode {
     startedAt: startedAt,
     completedAt: completedAt ?? this.completedAt,
     totalTokens: totalTokens ?? this.totalTokens,
+    step: step ?? this.step,
   );
 }
 
@@ -76,6 +82,13 @@ class _RunTreeStore {
         );
         _trim();
         return true;
+      case 'run:tool_start':
+        return _update(
+          runId,
+          (node) => node.copyWith(
+            step: toolTitle(payload['toolName']?.toString() ?? ''),
+          ),
+        );
       case 'run:usage':
         return _update(
           runId,
@@ -296,11 +309,26 @@ class _RunTreeRow extends StatelessWidget {
                 _RunStatusGlyph(status: node.status, size: 15),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 13),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontSize: 13),
+                      ),
+                      if (node.isActive && node.step.isNotEmpty)
+                        Text(
+                          node.step,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: _textSecondary,
+                            fontSize: 12,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
                 const SizedBox(width: 10),

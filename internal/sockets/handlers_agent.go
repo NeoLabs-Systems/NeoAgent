@@ -208,12 +208,19 @@ func (c *client) agentRun(ev *realtime.Event) {
 			}
 		}
 
-		if active, ok := svc.Engine.FindSteerableRun(c.userID, webSource, conversationID); ok {
-			queued := svc.Engine.EnqueueSteering(active.RunID, task, SteerOptions{
+		// A message names the background work it is for; any other goes to the
+		// run the chat waits for. A run that just ended leaves it to a new one.
+		steered := optionalString(options["steerRunId"], 128)
+		if steered == "" || !svc.Engine.TakesFollowUps(c.userID, conversationID, steered) {
+			active, _ := svc.Engine.FindSteerableRun(c.userID, webSource, conversationID)
+			steered = active.RunID
+		}
+		if steered != "" {
+			queued := svc.Engine.EnqueueSteering(steered, task, SteerOptions{
 				Platform: webSource, ConversationID: conversationID, SocketID: c.sock.ID(),
 			})
 			if queued {
-				if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, RunID: active.RunID, ConversationID: conversationID, Content: task,
+				if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, RunID: steered, ConversationID: conversationID, Content: task,
 					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), A2UI: surfaceMeta}}); err != nil {
 					fail(err)
 				}

@@ -211,6 +211,21 @@ func TestAgentRunSteersAnActiveRun(t *testing.T) {
 	st.fake.waitFor(t, "run user=1 task=second")
 }
 
+// A message for certain background work goes there, not to the run the chat
+// waits for. Once that work ended, it is a message like any other.
+func TestAgentRunSteersTheBackgroundWorkItNames(t *testing.T) {
+	st := newStack(t)
+	st.fake.steerable = &SteerableRun{RunID: "run-active", AgentID: "agent-main", ConversationID: "conv-x"}
+	st.fake.background = "run-bg"
+	st.fake.steerQueued = true
+	st.fake.own("conv-x")
+	c := st.connect(1)
+	c.emit("agent:run", map[string]any{"task": "in blue", "options": map[string]any{"conversationId": "conv-x", "steerRunId": "run-bg"}})
+	st.fake.waitFor(t, "steer run=run-bg task=in blue platform=web conv=conv-x socket=true")
+	c.emit("agent:run", map[string]any{"task": "too late", "options": map[string]any{"conversationId": "conv-x", "steerRunId": "run-gone"}})
+	st.fake.waitFor(t, "steer run=run-active task=too late")
+}
+
 // A chat belongs to one agent, whichever agent the client has selected.
 func TestAgentRunKeepsTheAgentOfTheChat(t *testing.T) {
 	st := newStack(t)

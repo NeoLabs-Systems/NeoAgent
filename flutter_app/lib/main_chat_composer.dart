@@ -290,31 +290,45 @@ class _ComposerFooter extends StatelessWidget {
       // effort; the chat can be much narrower than the window.
       final roomy = constraints.maxWidth >= 720;
       final hint = roomy ? _composerSendHint(controller.composerSendKey) : null;
+      final narrow = constraints.maxWidth < 480;
+      final background =
+          room == null && controller.backgroundTasks.isNotEmpty;
+      final status = !background || (controller.hasLiveRun && !narrow);
       return Row(
         children: <Widget>[
           Expanded(
             child: Row(
               children: <Widget>[
-                Container(
-                  width: 6,
-                  height: 6,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: controller.isAgentWorking ? _success : _textMuted,
-                  ),
-                ),
-                const SizedBox(width: 7),
-                Expanded(
-                  child: Text(
-                    controller.chatStatusLabel,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: GoogleFonts.geistMono(
-                      fontSize: 11.5,
-                      color: _textMuted,
+                if (background)
+                  Flexible(
+                    child: _BackgroundTasksButton(
+                      controller: controller,
+                      compact: narrow,
                     ),
                   ),
-                ),
+                if (background && status) const SizedBox(width: 10),
+                if (status) ...<Widget>[
+                  Container(
+                    width: 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: controller.isAgentWorking ? _success : _textMuted,
+                    ),
+                  ),
+                  const SizedBox(width: 7),
+                  Expanded(
+                    child: Text(
+                      controller.chatStatusLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: GoogleFonts.geistMono(
+                        fontSize: 11.5,
+                        color: _textMuted,
+                      ),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
@@ -342,7 +356,9 @@ class _ComposerFooter extends StatelessWidget {
               onTap: controller.hasLiveRun ? null : onPickModel,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                constraints: const BoxConstraints(maxWidth: 200),
+                constraints: BoxConstraints(
+                  maxWidth: math.min(200, constraints.maxWidth * 0.42),
+                ),
                 decoration: BoxDecoration(
                   color: _bgCard,
                   borderRadius: BorderRadius.circular(8),

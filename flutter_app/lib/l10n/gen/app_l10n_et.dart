@@ -14499,6 +14499,27 @@ class AppL10nEt extends AppL10n {
       'Lõuendit ei saanud avada. Kontrolli ühendust oma serveriga.';
 
   @override
+  String get backgroundWorking => 'Töötab taustal';
+
+  @override
+  String get backgroundStopping => 'Peatamine…';
+
+  @override
+  String get backgroundAdd => 'Lisa juhised';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Ülesandele: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Hiljuti lõpetatud';
+
+  @override
+  String get backgroundTasksHint =>
+      'Saate vestlust jätkata, kuni need töötavad.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Kas kustutada $title?';
   }

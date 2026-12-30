@@ -14525,6 +14525,26 @@ class AppL10nCs extends AppL10n {
       'Plátno se nepodařilo otevřít. Zkontroluj připojení k serveru.';
 
   @override
+  String get backgroundWorking => 'Pracuje na pozadí';
+
+  @override
+  String get backgroundStopping => 'Zastavuje se…';
+
+  @override
+  String get backgroundAdd => 'Přidat pokyny';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Pro: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nedávno dokončené';
+
+  @override
+  String get backgroundTasksHint => 'Zatímco pracují, můžete dál chatovat.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Smazat $title?';
   }

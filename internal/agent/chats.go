@@ -8,17 +8,16 @@ import "context"
 // chat is the conversation whose chat shows the run.
 func (r *Run) chat() string { return orText(r.ConversationID, r.Options.ShownIn) }
 
-// Working are a user's conversations with a run the user waits for. Background
-// work, sub-agents and tasks from other agents leave a chat free.
+// Working are a user's conversations with a run going in them, each with
+// whether the user waits for it: background work leaves a chat free. Sub-agents
+// and tasks from other agents do not count.
 func (e *Engine) Working(userID int64) map[string]bool {
 	working := map[string]bool{}
 	for _, r := range e.activeRuns() {
-		r.mu.Lock()
-		waited := r.UserID == userID && r.background == "" && r.SubagentDepth == 0 && r.TriggerType != "agent_delegation"
-		r.mu.Unlock()
-		if waited && r.chat() != "" {
-			working[r.chat()] = true
+		if r.UserID != userID || r.chat() == "" || r.SubagentDepth > 0 || r.TriggerType == "agent_delegation" {
+			continue
 		}
+		working[r.chat()] = working[r.chat()] || !r.InBackground()
 	}
 	return working
 }

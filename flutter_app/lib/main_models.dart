@@ -2924,6 +2924,7 @@ class RunSummary {
     this.completedAt,
     this.error = '',
     this.parentRunId = '',
+    this.conversationId = '',
     this.metadata = const <String, dynamic>{},
   });
 
@@ -2946,6 +2947,7 @@ class RunSummary {
       completedAt: _parseOptionalTimestamp(json['completed_at']?.toString()),
       error: json['error']?.toString() ?? '',
       parentRunId: json['parent_run_id']?.toString() ?? '',
+      conversationId: json['conversation_id']?.toString() ?? '',
       metadata: metadata,
     );
   }
@@ -2963,6 +2965,9 @@ class RunSummary {
 
   /// The run that started this one (a sub-agent's or delegation's parent).
   final String parentRunId;
+
+  /// Where it answers; empty for a run outside any conversation.
+  final String conversationId;
   final Map<String, dynamic> metadata;
 
   Map<String, dynamic> get deliverable => metadata['deliverable'] is Map
@@ -4642,58 +4647,6 @@ class PairingStatus {
   final String? deviceName;
 }
 
-class ActiveRunState {
-  const ActiveRunState({
-    required this.runId,
-    required this.title,
-    required this.model,
-    required this.triggerSource,
-    required this.phase,
-    required this.iteration,
-    this.pendingSteeringCount = 0,
-  });
-
-  factory ActiveRunState.pending(String task) {
-    return ActiveRunState(
-      runId: 'pending',
-      title: task,
-      model: '',
-      triggerSource: 'web',
-      phase: 'Queued',
-      iteration: 0,
-      pendingSteeringCount: 0,
-    );
-  }
-
-  final String runId;
-  final String title;
-  final String model;
-  final String triggerSource;
-  final String phase;
-  final int iteration;
-  final int pendingSteeringCount;
-
-  ActiveRunState copyWith({
-    String? runId,
-    String? title,
-    String? model,
-    String? triggerSource,
-    String? phase,
-    int? iteration,
-    int? pendingSteeringCount,
-  }) {
-    return ActiveRunState(
-      runId: runId ?? this.runId,
-      title: title ?? this.title,
-      model: model ?? this.model,
-      triggerSource: triggerSource ?? this.triggerSource,
-      phase: phase ?? this.phase,
-      iteration: iteration ?? this.iteration,
-      pendingSteeringCount: pendingSteeringCount ?? this.pendingSteeringCount,
-    );
-  }
-}
-
 class ToolDeviceInfo {
   const ToolDeviceInfo({
     this.id = '',
@@ -4784,6 +4737,12 @@ class ComputerDeviceEntry {
       isAgentControlling ? control!['ownerId']?.toString() : null;
 }
 
+/// A tool's name as words.
+String toolTitle(String name) {
+  final words = name.replaceAll(RegExp(r'[_\s]+'), ' ').trim();
+  return words.isEmpty ? '' : words[0].toUpperCase() + words.substring(1);
+}
+
 class ToolEventItem {
   const ToolEventItem({
     required this.id,
@@ -4815,11 +4774,7 @@ class ToolEventItem {
     'verification',
   }.contains(type);
 
-  /// The tool's name as words.
-  String get title {
-    final words = toolName.replaceAll(RegExp(r'[_\s]+'), ' ').trim();
-    return words.isEmpty ? '' : words[0].toUpperCase() + words.substring(1);
-  }
+  String get title => toolTitle(toolName);
 
   /// How long it took, where that is worth a word.
   String? get took {

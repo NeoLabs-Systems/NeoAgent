@@ -365,11 +365,12 @@ void main() {
     final app = await _App.start(tester, _desktop);
     final hint = find.textContaining('↵');
     expect(hint, findsOneWidget);
-    app.controller.openChat.generation = const GenerationStats(
-      runId: 'run',
-      tokensPerSecond: 42,
-      cacheHitRate: 0.8,
-    );
+    app.controller.openChat.run = RunActivity(runId: 'run')
+      ..generation = const GenerationStats(
+        runId: 'run',
+        tokensPerSecond: 42,
+        cacheHitRate: 0.8,
+      );
     await app.changed(canvasJson('tray', title: 'Desk tray'));
     // Too wide a row would throw here.
     expect(hint, findsNothing);

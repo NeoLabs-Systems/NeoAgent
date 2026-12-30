@@ -185,6 +185,7 @@ String? _chatStateLabel(ChatState state, bool unread) => switch (state) {
   ChatState.approval => appStrings.chatNeedsApproval,
   ChatState.question => appStrings.chatHasQuestion,
   ChatState.running => appStrings.chatRunning,
+  ChatState.background => appStrings.backgroundWorking,
   ChatState.idle => unread ? appStrings.chatHasNews : null,
 };
 
@@ -211,6 +212,7 @@ class _ChatStateIcon extends StatelessWidget {
       ChatState.approval => (Icons.lock_outline_rounded, _warning),
       ChatState.question => (Icons.help_outline_rounded, _warning),
       ChatState.running => (null, _accent),
+      ChatState.background => (Icons.autorenew_rounded, _accent),
       ChatState.idle when unread => (Icons.mark_chat_unread_rounded, _accent),
       ChatState.idle => (
         room

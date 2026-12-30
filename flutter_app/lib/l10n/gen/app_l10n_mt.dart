@@ -14574,6 +14574,26 @@ class AppL10nMt extends AppL10n {
       'Il-kanvas ma setax jinfetaħ. Iċċekkja l-konnessjoni mas-server tiegħek.';
 
   @override
+  String get backgroundWorking => 'Qed jaħdem fl-isfond';
+
+  @override
+  String get backgroundStopping => 'Qed jieqaf…';
+
+  @override
+  String get backgroundAdd => 'Żid struzzjonijiet';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Għal: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Lesti dan l-aħħar';
+
+  @override
+  String get backgroundTasksHint => 'Tista\' tkompli tiċċettja waqt li jaħdmu.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Tħassar $title?';
   }

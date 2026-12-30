@@ -14512,6 +14512,26 @@ class AppL10nSv extends AppL10n {
       'Arbetsytan kunde inte öppnas. Kontrollera anslutningen till din server.';
 
   @override
+  String get backgroundWorking => 'Arbetar i bakgrunden';
+
+  @override
+  String get backgroundStopping => 'Stoppar…';
+
+  @override
+  String get backgroundAdd => 'Lägg till instruktioner';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Till: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nyligen klart';
+
+  @override
+  String get backgroundTasksHint => 'Du kan fortsätta chatta medan de arbetar.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Ta bort $title?';
   }

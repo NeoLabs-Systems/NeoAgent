@@ -135,6 +135,7 @@ extension NeoAgentChats on NeoAgentController {
     chats.replaceAll(
       _decodeModelList('chats', response['chats'], ChatSummary.fromJson),
     );
+    _followRuns();
   }
 
   void _applyChatChanges(Map<String, dynamic> payload) {
@@ -144,14 +145,7 @@ extension NeoAgentChats on NeoAgentController {
     for (final id in _jsonList(payload['deleted'])) {
       _forgetChat(id.toString());
     }
-    for (final chat in _sessions) {
-      // The end of a run may have gone missing on the way.
-      if (chat.sending &&
-          chat.run?.runId != 'pending' &&
-          summaryOf(chat)?.state == ChatState.idle) {
-        chat.endLive();
-      }
-    }
+    _followRuns();
     markOpenChatRead();
     _notify();
   }
@@ -388,8 +382,9 @@ extension NeoAgentChats on NeoAgentController {
         .where((item) => item.isValid)
         .toList(growable: false);
     final outgoingTask = _taskWithSharedAttachments(trimmed, attachments);
-    final canSteerLiveRun =
-        chat.hasLiveRun && _socket != null && socketConnected;
+    final connected = _socket != null && socketConnected;
+    final addressed = connected ? addressedRun : null;
+    final canSteerLiveRun = chat.sending && connected;
     if (outgoingTask.isEmpty || (chat.sending && !canSteerLiveRun)) return;
     chat.messages = <ChatEntry>[
       ...chat.messages,
@@ -403,6 +398,7 @@ extension NeoAgentChats on NeoAgentController {
                   : outgoingTask),
         platform: 'flutter',
         createdAt: DateTime.now(),
+        runId: addressed?.runId,
         metadata: attachments.isEmpty
             ? const <String, dynamic>{}
             : <String, dynamic>{
@@ -414,14 +410,19 @@ extension NeoAgentChats on NeoAgentController {
     ];
     errorMessage = null;
     aiModelsUnavailable = false;
-    if (!canSteerLiveRun) chat.startSending(outgoingTask);
+    chat.view.addressedRunId = null;
+    if (!canSteerLiveRun && addressed == null) chat.startSending(outgoingTask);
     _notify();
 
     var sentOverSocket = false;
     try {
       if (chat.isNew) await (chat.creation ??= _createChat(chat));
       if (_socket != null && socketConnected) {
-        _emitRun(chat, outgoingTask);
+        _emitRun(
+          chat,
+          outgoingTask,
+          options: <String, dynamic>{'steerRunId': ?addressed?.runId},
+        );
         sentOverSocket = true;
         return;
       }
@@ -458,7 +459,7 @@ extension NeoAgentChats on NeoAgentController {
       // Run events end a send over the socket. Nothing else ends one over HTTP,
       // even when the socket came back meanwhile.
       if (!sentOverSocket) {
-        chat.sending = false;
+        chat.run = null;
         _notify();
       }
     }
@@ -514,8 +515,7 @@ extension NeoAgentChats on NeoAgentController {
   ) {
     if (_socket == null || !socketConnected) return;
     final chat = openChat;
-    final steers = chat.hasLiveRun;
-    if (chat.sending && !steers) return;
+    final steers = chat.sending;
     final action = _jsonMap(message['action']);
     final task = (action['userMessage'] ?? action['name'])?.toString() ?? '';
     errorMessage = null;

@@ -14638,6 +14638,27 @@ class AppL10nFr extends AppL10n {
       'Impossible d’ouvrir le canevas. Vérifie la connexion à ton serveur.';
 
   @override
+  String get backgroundWorking => 'Travaille en arrière-plan';
+
+  @override
+  String get backgroundStopping => 'Arrêt en cours…';
+
+  @override
+  String get backgroundAdd => 'Ajouter des instructions';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Pour : $title';
+  }
+
+  @override
+  String get backgroundDone => 'Terminées récemment';
+
+  @override
+  String get backgroundTasksHint =>
+      'Vous pouvez continuer à discuter pendant ce temps.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Supprimer $title ?';
   }

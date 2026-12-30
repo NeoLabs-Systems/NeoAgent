@@ -14524,6 +14524,26 @@ class AppL10nLv extends AppL10n {
       'Audeklu neizdevās atvērt. Pārbaudi savienojumu ar savu serveri.';
 
   @override
+  String get backgroundWorking => 'Strādā fonā';
+
+  @override
+  String get backgroundStopping => 'Aptur…';
+
+  @override
+  String get backgroundAdd => 'Pievienot norādes';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Uzdevumam: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nesen pabeigts';
+
+  @override
+  String get backgroundTasksHint => 'Kamēr tie strādā, varat turpināt sarunu.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Vai dzēst $title?';
   }

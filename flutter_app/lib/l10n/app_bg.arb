@@ -1842,7 +1842,7 @@
   "avoidRepeatedCharactersAndObviousSequences": "Avoid repeated characters and obvious sequences.",
   "awaitingScan": "Awaiting scan",
   "back": "Назад",
-  "backgroundTaskCount": "{count} in the background",
+  "backgroundTaskCount": "{count} във фонов режим",
   "@backgroundTaskCount": {
     "placeholders": {
       "count": {
@@ -1850,7 +1850,7 @@
       }
     }
   },
-  "backgroundTasks": "Background tasks",
+  "backgroundTasks": "Фонови задачи",
   "backOn": "обратно на.",
   "backToChat": "Back to chat",
   "backToFolder": "Назад към папката",
@@ -8020,6 +8020,12 @@
   "canvasDeleteBody": "Всички версии се изтриват. Запазените файлове остават.",
   "canvasResize": "Промяна на ширината",
   "canvasUnreachable": "Платното не можа да се отвори. Провери връзката със сървъра си.",
+  "backgroundWorking": "Работи във фонов режим",
+  "backgroundStopping": "Спиране…",
+  "backgroundAdd": "Добавяне на указания",
+  "backgroundFor": "За: {title}",
+  "backgroundDone": "Наскоро завършени",
+  "backgroundTasksHint": "Можете да продължите разговора, докато те работят.",
   "deleteChatTitle": "Изтриване на {title}?",
   "deleteChatBody": "Чатът и съобщенията му се изтриват, а текущата работа спира. Запомненото от агента остава, както и дневникът на изпълненията.",
   "chatAsksYou": "{title} има въпрос към вас",

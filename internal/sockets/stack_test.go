@@ -38,6 +38,7 @@ type fakeBackend struct {
 	runResult      RunResult
 	steerable      *SteerableRun
 	steerQueued    bool
+	background     string
 	command        *CommandResult
 	chatWindow     int
 	chatRecent     []map[string]any
@@ -117,6 +118,10 @@ func (f *fakeBackend) FindSteerableRun(userID int64, source, conversationID stri
 		return *f.steerable, true
 	}
 	return SteerableRun{}, false
+}
+
+func (f *fakeBackend) TakesFollowUps(_ int64, conversationID, runID string) bool {
+	return f.background == runID && conversationID == "conv-x"
 }
 
 func (f *fakeBackend) EnqueueSteering(runID, task string, o SteerOptions) bool {

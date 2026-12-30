@@ -122,7 +122,8 @@ func NonAdminError(text string) string {
 }
 
 // Emit sends a run event to the user's clients. Events naming a run carry its
-// conversation; failures reach non-admins redacted.
+// conversation, the run that started it and whether it works in the
+// background; failures reach non-admins redacted.
 func (e *Engine) Emit(userID int64, event string, payload map[string]any) {
 	if e.deps.Emitter == nil {
 		return
@@ -131,10 +132,20 @@ func (e *Engine) Emit(userID int64, event string, payload map[string]any) {
 	for k, v := range payload {
 		out[k] = v
 	}
-	if runID, _ := out["runId"].(string); runID != "" && out["conversationId"] == nil {
+	runID, _ := out["runId"].(string)
+	run, live := e.RunInfo(runID)
+	if live {
+		if run.InBackground() {
+			out["background"] = true
+		}
+		if run.Options.ParentRunID != "" {
+			out["parentRunId"] = run.Options.ParentRunID
+		}
+	}
+	if runID != "" && out["conversationId"] == nil {
 		conversation, device := "", ""
-		if r, ok := e.RunInfo(runID); ok {
-			conversation, device = r.chat(), r.DeviceTarget
+		if live {
+			conversation, device = run.chat(), run.DeviceTarget
 		} else if e.deps.DB != nil {
 			var c, d sql.NullString
 			_ = e.deps.DB.R.QueryRow(`SELECT conversation_id, device_target FROM agent_runs WHERE id = ?`, runID).Scan(&c, &d)

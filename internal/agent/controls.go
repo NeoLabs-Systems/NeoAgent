@@ -397,6 +397,18 @@ func (e *Engine) FindSteerableRun(userID int64, triggerSource, conversationID st
 	return found
 }
 
+// TakesFollowUps tells whether a message in a conversation may go to one
+// certain run of it, which can be work in the background.
+func (e *Engine) TakesFollowUps(userID int64, conversationID, runID string) bool {
+	r, ok := e.RunInfo(runID)
+	if !ok || r.UserID != userID || r.chat() != conversationID {
+		return false
+	}
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return !r.aborted && !r.steeringClosed
+}
+
 // EnqueueSteering adds a follow-up message for a run to read at its next turn;
 // it returns the pending count, or 0 when the run no longer takes follow-ups.
 func (e *Engine) EnqueueSteering(runID, content string, metadata map[string]any) int {

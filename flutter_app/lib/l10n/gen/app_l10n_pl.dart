@@ -14601,6 +14601,26 @@ class AppL10nPl extends AppL10n {
       'Nie udało się otworzyć obszaru roboczego. Sprawdź połączenie z serwerem.';
 
   @override
+  String get backgroundWorking => 'Pracuje w tle';
+
+  @override
+  String get backgroundStopping => 'Zatrzymywanie…';
+
+  @override
+  String get backgroundAdd => 'Dodaj instrukcje';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Do: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Niedawno ukończone';
+
+  @override
+  String get backgroundTasksHint => 'Możesz dalej rozmawiać, gdy one pracują.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Usunąć $title?';
   }

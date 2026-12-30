@@ -14567,6 +14567,26 @@ class AppL10nHu extends AppL10n {
       'A vásznat nem sikerült megnyitni. Ellenőrizd a kapcsolatot a szervereddel.';
 
   @override
+  String get backgroundWorking => 'A háttérben dolgozik';
+
+  @override
+  String get backgroundStopping => 'Leállítás…';
+
+  @override
+  String get backgroundAdd => 'Utasítás hozzáadása';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Ehhez: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nemrég befejezve';
+
+  @override
+  String get backgroundTasksHint => 'Közben folytathatja a beszélgetést.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Törli ezt: $title?';
   }

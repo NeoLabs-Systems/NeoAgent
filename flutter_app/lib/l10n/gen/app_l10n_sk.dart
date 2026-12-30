@@ -14544,6 +14544,26 @@ class AppL10nSk extends AppL10n {
       'Plátno sa nepodarilo otvoriť. Skontroluj pripojenie k serveru.';
 
   @override
+  String get backgroundWorking => 'Pracuje na pozadí';
+
+  @override
+  String get backgroundStopping => 'Zastavuje sa…';
+
+  @override
+  String get backgroundAdd => 'Pridať pokyny';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Pre: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nedávno dokončené';
+
+  @override
+  String get backgroundTasksHint => 'Kým pracujú, môžete ďalej chatovať.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Odstrániť $title?';
   }

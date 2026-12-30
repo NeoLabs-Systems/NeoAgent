@@ -603,6 +603,10 @@ func (s *socketServices) Resolve(ctx context.Context, userID int64, candidate st
 func (s *socketServices) FindSteerableRun(userID int64, triggerSource, conversationID string) (sockets.SteerableRun, bool) {
 	return s.link.findSteerable(userID, triggerSource, conversationID)
 }
+func (s *socketServices) TakesFollowUps(userID int64, conversationID, runID string) bool {
+	e := s.link.get()
+	return e != nil && e.TakesFollowUps(userID, conversationID, runID)
+}
 func (s *socketServices) EnqueueSteering(runID, task string, o sockets.SteerOptions) bool {
 	return s.link.enqueueSteering(runID, task, o)
 }

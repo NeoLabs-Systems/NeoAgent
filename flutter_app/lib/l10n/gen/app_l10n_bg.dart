@@ -1680,11 +1680,11 @@ class AppL10nBg extends AppL10n {
 
   @override
   String backgroundTaskCount(Object? count) {
-    return '$count in the background';
+    return '$count във фонов режим';
   }
 
   @override
-  String get backgroundTasks => 'Background tasks';
+  String get backgroundTasks => 'Фонови задачи';
 
   @override
   String get backOn => 'обратно на.';
@@ -14555,6 +14555,27 @@ class AppL10nBg extends AppL10n {
   @override
   String get canvasUnreachable =>
       'Платното не можа да се отвори. Провери връзката със сървъра си.';
+
+  @override
+  String get backgroundWorking => 'Работи във фонов режим';
+
+  @override
+  String get backgroundStopping => 'Спиране…';
+
+  @override
+  String get backgroundAdd => 'Добавяне на указания';
+
+  @override
+  String backgroundFor(String title) {
+    return 'За: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Наскоро завършени';
+
+  @override
+  String get backgroundTasksHint =>
+      'Можете да продължите разговора, докато те работят.';
 
   @override
   String deleteChatTitle(String title) {

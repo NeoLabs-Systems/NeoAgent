@@ -14579,6 +14579,27 @@ class AppL10nRo extends AppL10n {
       'Planșa nu a putut fi deschisă. Verifică legătura cu serverul tău.';
 
   @override
+  String get backgroundWorking => 'Lucrează în fundal';
+
+  @override
+  String get backgroundStopping => 'Se oprește…';
+
+  @override
+  String get backgroundAdd => 'Adaugă instrucțiuni';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Pentru: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Finalizate recent';
+
+  @override
+  String get backgroundTasksHint =>
+      'Puteți continua conversația cât timp lucrează.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Ștergeți $title?';
   }

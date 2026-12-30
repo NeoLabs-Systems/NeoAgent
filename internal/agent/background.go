@@ -41,6 +41,7 @@ func (e *Engine) moveToBackground(r *Run) bool {
 	e.PersistMetadata(r.ID, map[string]any{"background": map[string]any{"since": since}})
 	e.RecordEvent(r.UserID, r.ID, r.AgentID, runledger.EventRunState, map[string]any{"to_state": "background"})
 	e.Emit(r.UserID, "run:background", map[string]any{"runId": r.ID, "conversationId": nullString(r.ConversationID)})
+	e.chatsChanged(r.UserID)
 	if onBackground != nil {
 		onBackground()
 	}

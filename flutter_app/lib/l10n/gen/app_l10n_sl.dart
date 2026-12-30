@@ -14556,6 +14556,26 @@ class AppL10nSl extends AppL10n {
       'Platna ni bilo mogoče odpreti. Preveri povezavo s strežnikom.';
 
   @override
+  String get backgroundWorking => 'Deluje v ozadju';
+
+  @override
+  String get backgroundStopping => 'Ustavljanje…';
+
+  @override
+  String get backgroundAdd => 'Dodaj navodila';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Za: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nedavno končano';
+
+  @override
+  String get backgroundTasksHint => 'Med tem lahko nadaljujete klepet.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Izbrisati $title?';
   }

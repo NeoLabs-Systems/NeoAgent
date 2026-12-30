@@ -14599,6 +14599,27 @@ class AppL10nGa extends AppL10n {
       'Níorbh fhéidir an canbhás a oscailt. Seiceáil an nasc le do fhreastalaí.';
 
   @override
+  String get backgroundWorking => 'Ag obair sa chúlra';
+
+  @override
+  String get backgroundStopping => 'Á stopadh…';
+
+  @override
+  String get backgroundAdd => 'Cuir treoracha leis';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Do: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Críochnaithe le déanaí';
+
+  @override
+  String get backgroundTasksHint =>
+      'Is féidir leat leanúint den chomhrá fad is atá siad ag obair.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Scrios $title?';
   }

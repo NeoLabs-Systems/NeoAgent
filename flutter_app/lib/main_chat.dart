@@ -595,8 +595,22 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       last?.typing,
       activeRun?.runId,
       controller.streamingAssistant.length,
-      controller.isSendingMessage,
+      controller.hasLiveRun,
     ].join('|');
+  }
+
+  Widget? _backgroundBar(String? runId) {
+    final controller = widget.controller;
+    final run = controller.openChat.background[runId];
+    if (run == null || controller.activeRoomId != null) return null;
+    return _BackgroundRunBar(
+      run: run,
+      onAdd: () {
+        controller.addressRun(run.runId);
+        _composerFocus.requestFocus();
+      },
+      onStop: () => unawaited(controller.stopRun(run.runId)),
+    );
   }
 
   void _scheduleScrollToBottom({bool force = false}) {
@@ -728,11 +742,6 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
         _ModelSetupCard(controller: controller),
         const SizedBox(height: 16),
       ],
-      if (room == null && controller.backgroundTasks.isNotEmpty)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: _BackgroundTasksPanel(controller: controller),
-        ),
       if (room != null && messages.isEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 48),
@@ -834,6 +843,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                       }),
                     )
                   : null,
+              footer: entry.transient ? _backgroundBar(entry.runId) : null,
             ),
           ),
         ),
@@ -978,6 +988,12 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         },
                         onClear: _clearSharedPayload,
                       ),
+                    ),
+                  if (controller.addressedRun case final run?
+                      when room == null)
+                    _AddressedRunStrip(
+                      run: run,
+                      onClear: () => controller.addressRun(null),
                     ),
                   Container(
                     padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
@@ -1508,6 +1524,7 @@ class _TypingIndicatorBubble extends StatefulWidget {
     this.speaker,
     this.canvases = const <CanvasSummary>[],
     this.steps,
+    this.footer,
   });
 
   /// The room member replying; the agent's own face when null.
@@ -1518,6 +1535,8 @@ class _TypingIndicatorBubble extends StatefulWidget {
 
   /// What it did so far.
   final _RunSteps? steps;
+
+  final Widget? footer;
 
   @override
   State<_TypingIndicatorBubble> createState() => _TypingIndicatorBubbleState();
@@ -1608,6 +1627,7 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
                   const SizedBox(height: 6),
                   widget.steps!,
                 ],
+                ?widget.footer,
               ],
             ),
           ),
@@ -4746,91 +4766,4 @@ Future<void> _openGenericMessagingConfigHelper(
       );
     },
   );
-}
-
-/// Tasks the server moved to the background keep working while the chat stays
-/// free. Each one can be opened in the Runs page or stopped from here.
-class _BackgroundTasksPanel extends StatefulWidget {
-  const _BackgroundTasksPanel({required this.controller});
-
-  final NeoAgentController controller;
-
-  @override
-  State<_BackgroundTasksPanel> createState() => _BackgroundTasksPanelState();
-}
-
-class _BackgroundTasksPanelState extends State<_BackgroundTasksPanel> {
-  final _RunClock _clock = _RunClock();
-
-  @override
-  void dispose() {
-    _clock.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = widget.controller;
-    final tasks = controller.backgroundTasks;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, 14, 8, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: <Widget>[
-            Text(
-              '${appStrings.backgroundTasks} · ${tasks.length}',
-              style: GoogleFonts.geistMono(fontSize: 11.5, color: _textMuted),
-            ),
-            const SizedBox(height: 4),
-            for (final run in tasks)
-              InkWell(
-                borderRadius: BorderRadius.circular(8),
-                onTap: () => unawaited(controller.openRunDetails(run.id)),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 2),
-                  child: Row(
-                    children: <Widget>[
-                      _RunStatusGlyph(status: run.status),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          run.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            fontWeight: FontWeight.w600,
-                            color: _textPrimary,
-                          ),
-                        ),
-                      ),
-                      if (run.triggerLabel != 'web') ...<Widget>[
-                        const SizedBox(width: 8),
-                        Text(
-                          run.triggerLabel,
-                          style: TextStyle(fontSize: 12, color: _textMuted),
-                        ),
-                      ],
-                      const SizedBox(width: 8),
-                      _RunTimeLabel(run: run, clock: _clock),
-                      IconButton(
-                        tooltip: appStrings.stopRun,
-                        visualDensity: VisualDensity.compact,
-                        icon: Icon(
-                          Icons.stop_circle_outlined,
-                          size: 18,
-                          color: _textMuted,
-                        ),
-                        onPressed: () => unawaited(controller.stopRun(run.id)),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 }

@@ -14558,6 +14558,26 @@ class AppL10nLt extends AppL10n {
       'Drobės atidaryti nepavyko. Patikrink ryšį su savo serveriu.';
 
   @override
+  String get backgroundWorking => 'Dirba fone';
+
+  @override
+  String get backgroundStopping => 'Stabdoma…';
+
+  @override
+  String get backgroundAdd => 'Pridėti nurodymų';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Užduočiai: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Neseniai baigta';
+
+  @override
+  String get backgroundTasksHint => 'Kol jos vykdomos, galite toliau rašyti.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Ištrinti $title?';
   }

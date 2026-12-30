@@ -107,13 +107,29 @@ class _SelectField<T extends Object> extends StatelessWidget {
   }
 }
 
-/// Opens the options below the widget of [context], or from the bottom on a
-/// phone. Null when nothing was picked.
+/// Opens the options at the widget of [context]. Null when nothing was picked.
 Future<T?> _showSelect<T extends Object>(
   BuildContext context, {
   required String title,
   required T? value,
   required List<_SelectOption<T>> options,
+}) => _showByField<T>(
+  context,
+  // Explanations need more room than most fields have.
+  minWidth: options.any((option) => option.description.isNotEmpty) ? 380 : 260,
+  builder: (sheet) => _SelectList<T>(
+    title: sheet ? title : '',
+    value: value,
+    options: options,
+  ),
+);
+
+/// Opens something at the widget of [context], or from the bottom of a phone,
+/// which [builder] is told.
+Future<T?> _showByField<T>(
+  BuildContext context, {
+  required double minWidth,
+  required Widget Function(bool sheet) builder,
 }) {
   if (MediaQuery.sizeOf(context).width < 640) {
     return showModalBottomSheet<T>(
@@ -129,7 +145,7 @@ Future<T?> _showSelect<T extends Object>(
           constraints: BoxConstraints(
             maxHeight: MediaQuery.sizeOf(context).height * 0.7,
           ),
-          child: _SelectList<T>(title: title, value: value, options: options),
+          child: builder(true),
         ),
       ),
     );
@@ -142,11 +158,8 @@ Future<T?> _showSelect<T extends Object>(
       anchor: field.localToGlobal(Offset.zero, ancestor: page) & field.size,
       themes: InheritedTheme.capture(from: context, to: navigator.context),
       barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-      // Explanations need more room than most fields have.
-      minWidth: options.any((option) => option.description.isNotEmpty)
-          ? 380
-          : 260,
-      list: _SelectList<T>(value: value, options: options),
+      minWidth: minWidth,
+      child: OverCanvas(child: builder(false)),
     ),
   );
 }
@@ -157,13 +170,13 @@ class _SelectRoute<T> extends PopupRoute<T> {
     required this.themes,
     required this.minWidth,
     required this.barrierLabel,
-    required this.list,
+    required this.child,
   });
 
   final Rect anchor;
   final CapturedThemes themes;
   final double minWidth;
-  final Widget list;
+  final Widget child;
 
   @override
   final String barrierLabel;
@@ -199,7 +212,7 @@ class _SelectRoute<T> extends PopupRoute<T> {
             borderRadius: BorderRadius.circular(16),
             side: BorderSide(color: _borderLight),
           ),
-          child: list,
+          child: child,
         ),
       ),
     ),

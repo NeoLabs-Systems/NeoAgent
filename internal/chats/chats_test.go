@@ -305,6 +305,10 @@ func TestStateAndUnread(t *testing.T) {
 	if f.chat(t, chat.ID).State != StateRunning || f.chat(t, other.ID).State != StateIdle || f.chat(t, main.ID).State != StateIdle {
 		t.Fatalf("%+v", f.list(t, 1))
 	}
+	f.runs.working = map[string]bool{chat.ID: false}
+	if got := f.chat(t, chat.ID).State; got != StateBackground {
+		t.Fatalf("chat with background work: %s", got)
+	}
 	f.runs.working = nil
 
 	f.say(t, chat, "ask me")

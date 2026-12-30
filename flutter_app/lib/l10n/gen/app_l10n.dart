@@ -23968,6 +23968,42 @@ abstract class AppL10n {
   /// **'The canvas could not be opened. Check the connection to your server.'**
   String get canvasUnreachable;
 
+  /// No description provided for @backgroundWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Working in the background'**
+  String get backgroundWorking;
+
+  /// No description provided for @backgroundStopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping…'**
+  String get backgroundStopping;
+
+  /// No description provided for @backgroundAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add instructions'**
+  String get backgroundAdd;
+
+  /// No description provided for @backgroundFor.
+  ///
+  /// In en, this message translates to:
+  /// **'For: {title}'**
+  String backgroundFor(String title);
+
+  /// No description provided for @backgroundDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently finished'**
+  String get backgroundDone;
+
+  /// No description provided for @backgroundTasksHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep chatting while they work.'**
+  String get backgroundTasksHint;
+
   /// No description provided for @deleteChatTitle.
   ///
   /// In en, this message translates to:

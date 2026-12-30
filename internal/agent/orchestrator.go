@@ -468,11 +468,7 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		broker.noteActivity("model_completed")
 		// Spend and generation stats live: the run tree shows a child run's
 		// tokens, the chat the run's speed and cache use.
-		usage := map[string]any{"runId": r.ID, "totalTokens": s.TotalTokens, "generation": r.Generation().Payload()}
-		if r.Options.ParentRunID != "" {
-			usage["parentRunId"] = r.Options.ParentRunID
-		}
-		e.Emit(r.UserID, "run:usage", usage)
+		e.Emit(r.UserID, "run:usage", map[string]any{"runId": r.ID, "totalTokens": s.TotalTokens, "generation": r.Generation().Payload()})
 	}
 	s.Env.AfterToolTurn = func(ctx context.Context, s *ai.Session, decision ai.Decision, turn ai.ToolTurnOutcome) {
 		// Newly activated schemas only reach the model if the active set is re-read.

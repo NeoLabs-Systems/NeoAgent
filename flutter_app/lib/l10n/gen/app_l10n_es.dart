@@ -14616,6 +14616,26 @@ class AppL10nEs extends AppL10n {
       'No se pudo abrir el lienzo. Comprueba la conexión con tu servidor.';
 
   @override
+  String get backgroundWorking => 'Trabajando en segundo plano';
+
+  @override
+  String get backgroundStopping => 'Deteniendo…';
+
+  @override
+  String get backgroundAdd => 'Añadir instrucciones';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Para: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Terminadas recientemente';
+
+  @override
+  String get backgroundTasksHint => 'Puede seguir chateando mientras trabajan.';
+
+  @override
   String deleteChatTitle(String title) {
     return '¿Eliminar $title?';
   }

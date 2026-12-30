@@ -69,14 +69,14 @@ void main() {
     run('run:start', 'r2', 'trip');
     run('run:stream', 'r1', 'main', <String, dynamic>{'content': 'one'});
     run('run:stream', 'r2', 'trip', <String, dynamic>{'content': 'two'});
-    expect((main.streaming, trip.streaming), ('one', 'two'));
+    expect((main.run?.streaming, trip.run?.streaming), ('one', 'two'));
     expect(controller.streamingAssistant, 'one');
 
     run('run:complete', 'r2', 'trip', <String, dynamic>{'content': 'two done'});
     expect(_texts(trip), <String>['two done']);
     expect(trip.sending, isFalse);
     expect(main.sending, isTrue);
-    expect(main.streaming, 'one');
+    expect(main.run?.streaming, 'one');
 
     run('run:stopped', 'r1', 'main');
     expect(main.sending, isFalse);

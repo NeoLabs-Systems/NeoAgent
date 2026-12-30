@@ -1064,6 +1064,7 @@ class _ChatBubble extends StatelessWidget {
     this.linkController,
     this.canvases = const <CanvasSummary>[],
     this.steps,
+    this.footer,
   });
 
   final ChatEntry entry;
@@ -1074,6 +1075,9 @@ class _ChatBubble extends StatelessWidget {
 
   /// What it did for it.
   final _RunSteps? steps;
+
+  /// Closes the bubble.
+  final Widget? footer;
 
   /// Opens the links in the message and names the app places they point at.
   final NeoAgentController? linkController;
@@ -1130,6 +1134,7 @@ class _ChatBubble extends StatelessWidget {
         speaker: entry.roomSpeaker,
         canvases: canvases,
         steps: steps,
+        footer: footer,
       );
     }
     final roomSpeaker = isUser ? null : entry.roomSpeaker;
@@ -1241,6 +1246,7 @@ class _ChatBubble extends StatelessWidget {
                       const SizedBox(height: 6),
                       steps!,
                     ],
+                    ?footer,
                     const SizedBox(height: 10),
                     Text(
                       entry.createdAtLabel,

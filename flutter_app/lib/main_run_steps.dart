@@ -97,6 +97,12 @@ class _RunStepsState extends State<_RunSteps> {
               ? calls.last.title
               : appStrings.runStatSteps,
           count: calls.length,
+          helpers: widget.live
+              ? widget.controller
+                    .runChildren(widget.runId)
+                    .where((child) => child.isActive)
+                    .length
+              : 0,
           open: widget.open,
           onTap: widget.onToggle,
         ),
@@ -129,12 +135,16 @@ class _RunStepsLine extends StatelessWidget {
   const _RunStepsLine({
     required this.label,
     required this.count,
+    required this.helpers,
     required this.open,
     required this.onTap,
   });
 
   final String label;
   final int count;
+
+  /// Sub-agents at work.
+  final int helpers;
   final bool open;
   final VoidCallback onTap;
 
@@ -175,6 +185,17 @@ class _RunStepsLine extends StatelessWidget {
             if (count > 0) ...<Widget>[
               const SizedBox(width: 7),
               Text('$count', style: _runMonoStyle(size: 11.5)),
+            ],
+            if (helpers > 0) ...<Widget>[
+              const SizedBox(width: 10),
+              Icon(
+                Icons.account_tree_outlined,
+                size: 14,
+                color: _info,
+                semanticLabel: appStrings.subAgents,
+              ),
+              const SizedBox(width: 4),
+              Text('$helpers', style: _runMonoStyle(size: 11.5, color: _info)),
             ],
           ],
         ),

@@ -1,6 +1,9 @@
 /// What a chat is doing, as the server reports it.
 enum ChatState {
   idle,
+
+  /// Work goes on that the user need not wait for.
+  background,
   running,
 
   /// The agent asked something and waits for the answer.

@@ -106,10 +106,8 @@ class NeoAgentController extends ChangeNotifier {
   String? _authErrorCode;
   String? _authErrorMessage;
   Timer? _manualRunCooldownTimer;
-  final Set<String> _backgroundRunIds = <String>{};
-  // Chat runs the server moved to the background: the composer is free again,
-  // but their final answer still belongs in this chat.
-  final Set<String> _detachedChatRunIds = <String>{};
+  /// Runs that answer in no chat, by their start event.
+  final Set<String> _runsElsewhere = <String>{};
   final Set<String> _voiceRunIds = <String>{};
   final Set<String> _busyOfficialIntegrationKeys = <String>{};
   (String, String?)? _tailscaleSignIn;
@@ -272,12 +270,12 @@ class NeoAgentController extends ChangeNotifier {
   // The open chat's state, as the page and the mascot read it.
   List<ChatEntry> get chatMessages => openChat.messages;
   set chatMessages(List<ChatEntry> value) => openChat.messages = value;
-  ActiveRunState? get activeRun => openChat.run;
-  bool get isSendingMessage => openChat.sending;
-  List<ToolEventItem> get toolEvents => openChat.toolEvents;
-  String get streamingAssistant => openChat.streaming;
+  RunActivity? get activeRun => openChat.run;
+  List<ToolEventItem> get toolEvents =>
+      activeRun?.steps ?? const <ToolEventItem>[];
+  String get streamingAssistant => activeRun?.streaming ?? '';
   GenerationStats? get chatGeneration => openChat.generation;
-  bool get hasLiveRun => openChat.hasLiveRun;
+  bool get hasLiveRun => openChat.sending;
   bool get isLoadingOlderChatHistory =>
       activeRoomId != null ? _roomLoadingOlder : openChat.isLoadingOlder;
   List<AgentProfile> agentProfiles = const <AgentProfile>[];
@@ -552,6 +550,8 @@ class NeoAgentController extends ChangeNotifier {
 
   String get chatComposerHint => activeRoom != null
       ? appStrings.roomComposerHint
+      : addressedRun != null
+      ? appStrings.backgroundAdd
       : hasLiveRun
       ? appStrings.sendASteeringUpdateOrNextUp
       : appStrings.askAQuestionOrStartA;
@@ -596,12 +596,6 @@ class NeoAgentController extends ChangeNotifier {
     return appStrings.unknownAgent;
   }
 
-  /// Tasks still running after the server moved them off the chat; the chat
-  /// stays free while they work.
-  List<RunSummary> get backgroundTasks => recentRuns
-      .where((run) => run.isActive && run.ranInBackground)
-      .toList(growable: false);
-
   bool get isAgentWorking =>
       hasLiveRun || backgroundTasks.isNotEmpty || roomSpeakerId.isNotEmpty;
 
@@ -612,27 +606,15 @@ class NeoAgentController extends ChangeNotifier {
           ? room.members.map((member) => '@${member.handle}').join('  ')
           : appStrings.roomReplying(speaker.name);
     }
-    final backgroundCount = backgroundTasks.length;
-    final background = backgroundCount > 0
-        ? appStrings.backgroundTaskCount(backgroundCount)
-        : '';
-    if (activeRun == null) {
-      return background.ifEmpty(appStrings.idle);
-    }
-
-    var label = appStrings.arg1Arg2ActiveTools(
-      activeRun!.phase,
+    final run = activeRun;
+    if (run == null) return appStrings.idle;
+    final label = appStrings.arg1Arg2ActiveTools(
+      run.phase,
       toolEvents.where((event) => event.status == 'running').length,
     );
-    if (activeRun!.pendingSteeringCount > 0) {
-      label = appStrings.arg1Arg2SteeringQueued(
-        label,
-        activeRun!.pendingSteeringCount,
-      );
-    } else if (hasLiveRun) {
-      label = appStrings.arg1NewMessagesSteerThisRun(label);
-    }
-    return background.isEmpty ? label : '$label · $background';
+    return run.pendingSteeringCount > 0
+        ? appStrings.arg1Arg2SteeringQueued(label, run.pendingSteeringCount)
+        : appStrings.arg1NewMessagesSteerThisRun(label);
   }
 
   static String get _defaultBackendUrl {
@@ -2098,8 +2080,7 @@ class NeoAgentController extends ChangeNotifier {
     _liveMemorySweeps.clear();
     _pendingSharedChatAttachments = const <SharedChatAttachment>[];
     byokProviders = const <Map<String, dynamic>>[];
-    _backgroundRunIds.clear();
-    _detachedChatRunIds.clear();
+    _runsElsewhere.clear();
     _voiceRunIds.clear();
     runsRefreshedAt = null;
     settingsSaveError = null;
@@ -3495,6 +3476,7 @@ class NeoAgentController extends ChangeNotifier {
         fallbackToMapValues: true,
       );
       _runDetailsCache.clear();
+      _followRuns();
       runsRefreshedAt = DateTime.now();
       final usage = await _backendClient.fetchTokenUsageSummary(
         backendUrl,
@@ -9036,35 +9018,14 @@ class NeoAgentController extends ChangeNotifier {
           ),
       ];
     }
-    final entries = <ChatEntry>[...chatMessages];
-    if (isSendingMessage &&
-        activeRun != null &&
-        streamingAssistant.trim().isEmpty) {
-      entries.add(
-        ChatEntry(
-          id: '',
-          role: 'assistant',
-          content: '',
-          platform: 'live',
-          runId: activeRun?.runId,
-          createdAt: DateTime.now(),
-          transient: true,
-          typing: true,
-        ),
-      );
-    } else if (streamingAssistant.trim().isNotEmpty) {
-      entries.add(
-        ChatEntry(
-          id: '',
-          role: 'assistant',
-          content: streamingAssistant,
-          platform: 'live',
-          runId: activeRun?.runId,
-          createdAt: DateTime.now(),
-          transient: true,
-        ),
-      );
+    final chat = openChat;
+    final entries = <ChatEntry>[...chat.messages];
+    for (final work in chat.background.values) {
+      // It stays where it was last heard of, also when the chat went on.
+      final last = entries.lastIndexWhere((entry) => entry.runId == work.runId);
+      entries.insert(last < 0 ? entries.length : last + 1, work.entry);
     }
+    if (chat.run case final run?) entries.add(run.entry);
     return entries;
   }
 
@@ -9166,13 +9127,8 @@ class NeoAgentController extends ChangeNotifier {
     });
     socket.onDisconnect((_) {
       socketConnected = false;
-      for (final chat in _sessions.where((chat) => chat.hasLiveRun)) {
-        chat
-          ..sending = false
-          ..run = chat.run!.copyWith(
-            phase: 'Disconnected',
-            pendingSteeringCount: 0,
-          );
+      for (final chat in _sessions) {
+        chat.loseSight();
       }
       if (voiceAssistantLiveState.hasActiveSession) {
         voiceAssistantLiveState = voiceAssistantLiveState.copyWith(

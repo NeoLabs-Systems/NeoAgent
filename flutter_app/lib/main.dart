@@ -224,6 +224,8 @@ part 'main_chat_composer.dart';
 part 'main_messaging_hub.dart';
 part 'main_group_decisions.dart';
 part 'main_runs.dart';
+part 'main_background_work.dart';
+part 'main_run_activity.dart';
 part 'main_run_steps.dart';
 part 'main_run_thinking.dart';
 part 'main_run_tree.dart';

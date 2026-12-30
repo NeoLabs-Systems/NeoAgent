@@ -89,6 +89,9 @@ type RunResult struct {
 type Engine interface {
 	// FindSteerableRun is the run going in a conversation that takes follow-ups.
 	FindSteerableRun(userID int64, triggerSource, conversationID string) (SteerableRun, bool)
+	// TakesFollowUps tells whether one certain run of a conversation does,
+	// background work included.
+	TakesFollowUps(userID int64, conversationID, runID string) bool
 	EnqueueSteering(runID, task string, opts SteerOptions) bool
 	Run(ctx context.Context, userID int64, task string, opts RunOptions) (RunResult, error)
 	Abort(runID string, userID int64) error // empty runID aborts the user's current run

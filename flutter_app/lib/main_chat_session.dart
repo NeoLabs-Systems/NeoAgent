@@ -8,9 +8,12 @@ class ChatView {
 
   /// Null while the chat follows its newest message.
   double? scrollOffset;
+
+  /// The background work the next message is for.
+  String? addressedRunId;
 }
 
-/// One chat as the app holds it: its transcript and the run going in it. A
+/// One chat as the app holds it: its transcript and the runs going in it. A
 /// chat keeps receiving while another one is open.
 class ChatSession {
   ChatSession({required this.agentId, this.id = '', required this.main})
@@ -53,8 +56,15 @@ class ChatSession {
   String? beforeSource;
   String? beforeId;
 
-  ActiveRunState? run;
-  bool sending = false;
+  /// The run the chat waits for; null while it is free.
+  RunActivity? run;
+
+  /// Work that goes on while the chat is free, oldest first.
+  final Map<String, RunActivity> background = <String, RunActivity>{};
+
+  /// Runs that ended here or were lost sight of, newest last.
+  final List<RunActivity> _past = <RunActivity>[];
+  static const int _maxPast = 10;
 
   /// The run that last ended in an error, until the next one starts. The
   /// mascot plays its blocked face once for it.
@@ -62,23 +72,47 @@ class ChatSession {
 
   /// What went wrong here while another chat was open.
   String? error;
-  List<ToolEventItem> toolEvents = const <ToolEventItem>[];
-  String streaming = '';
 
-  /// Which model turn [streaming] belongs to, so a new turn replaces it rather
-  /// than appearing to edit the previous one.
-  int streamingIteration = 0;
+  bool get sending => run != null;
 
-  /// Speed and cache use of the latest run, live while it works.
-  GenerationStats? generation;
+  /// The run that ended here last.
+  RunActivity? get lastRun => _past.lastOrNull;
 
-  bool get hasLiveRun => sending && run != null;
+  /// Speed and cache use of the latest run.
+  GenerationStats? get generation => run?.generation ?? lastRun?.generation;
 
-  /// What was seen of a run here. The next run starts anew.
+  RunActivity? activityOf(String runId) =>
+      background[runId] ?? (run?.runId == runId ? run : null);
+
+  RunActivity? _pastOf(String runId) =>
+      _past.where((past) => past.runId == runId).firstOrNull;
+
+  /// What was seen of a run here.
   List<ToolEventItem> stepsOf(String runId) =>
-      (run?.runId ?? endedRunId) == runId
-      ? toolEvents
-      : const <ToolEventItem>[];
+      (activityOf(runId) ?? _pastOf(runId))?.steps ?? const <ToolEventItem>[];
+
+  /// A run met midway: after a reload, a dropped connection, or when a message
+  /// joined one the app had lost sight of. Null when it has ended here.
+  RunActivity? _takeUp(String runId) {
+    final past = _pastOf(runId);
+    if (runId.isEmpty || (past?.over ?? false)) return null;
+    _past.remove(past);
+    return past ?? RunActivity(runId: runId, title: appStrings.runningTask);
+  }
+
+  RunActivity? takeUpRun(String runId) {
+    final found = _takeUp(runId);
+    return found == null ? null : run = found;
+  }
+
+  /// Leaves the chat free while the run works on.
+  RunActivity? moveToBackground(String runId) {
+    if (background[runId] case final known?) return known;
+    final current = run;
+    if (current?.runId == runId) run = null;
+    final work = current?.runId == runId ? current : _takeUp(runId);
+    return work == null ? null : background[runId] = work;
+  }
 
   /// Leaves a message where a run ended without one, for its steps.
   void appendEnd(String runId, String text) {
@@ -86,43 +120,51 @@ class ChatSession {
     append(text, role: 'assistant', platform: 'web', runId: runId);
   }
 
-  void startSending(String task) {
-    sending = true;
-    toolEvents = const <ToolEventItem>[];
-    streaming = '';
-    run = ActiveRunState.pending(task);
-  }
-
-  /// Changes the run if it is the one going here.
-  void updateRun(
-    String runId,
-    ActiveRunState Function(ActiveRunState run) change, {
-    bool orPending = false,
-  }) {
-    final current = run;
-    if (current == null) return;
-    if (current.runId == runId || (orPending && current.runId == 'pending')) {
-      run = change(current);
-    }
-  }
+  void startSending(String task) => run = RunActivity.pending(task);
 
   /// A follow-up sent while a run was finishing starts its own run; the older
-  /// run's completion or error must not end the newer run's live state.
+  /// run's completion or error must not end the newer one.
   bool isNewerRunActive(String runId) {
     final current = run;
     return runId.isNotEmpty &&
         current != null &&
         current.runId != runId &&
-        current.runId != 'pending';
+        !current.isPending;
   }
 
-  /// The run that ended here last; whatever still arrives of it is late.
-  String? endedRunId;
+  /// Ends a run, or without a [runId] the one the chat waits for.
+  void end(String runId, String phase) {
+    final work = background.remove(runId);
+    final current = run;
+    if (work == null && !isNewerRunActive(runId)) run = null;
+    final id = runId.isEmpty ? current?.runId ?? '' : runId;
+    if (id.isEmpty || id == RunActivity._pendingId) return;
+    final ended =
+        work ??
+        (current?.runId == id ? current : _pastOf(id)) ??
+        RunActivity(runId: id);
+    _remember(
+      ended
+        ..phase = phase
+        ..streaming = ''
+        ..pendingSteeringCount = 0
+        ..over = true,
+    );
+  }
 
-  void endLive([String runId = '']) {
-    streaming = '';
-    sending = false;
-    if (runId.isNotEmpty) endedRunId = runId;
+  /// The connection dropped: the chat is free, and the run is taken up again
+  /// when more of it arrives.
+  void loseSight() {
+    final current = run;
+    run = null;
+    if (current != null && !current.isPending) _remember(current);
+  }
+
+  void _remember(RunActivity past) {
+    _past
+      ..remove(past)
+      ..add(past);
+    if (_past.length > _maxPast) _past.removeAt(0);
   }
 
   void append(
@@ -154,37 +196,6 @@ class ChatSession {
         metadata: metadata,
       ),
     ];
-  }
-
-  static const int _maxToolEvents = 500;
-
-  void addToolEvent(ToolEventItem item) {
-    final events = <ToolEventItem>[
-      ...toolEvents.where((event) => event.id != item.id),
-      item,
-    ];
-    toolEvents = events.length <= _maxToolEvents
-        ? events
-        : events.sublist(events.length - _maxToolEvents);
-  }
-
-  void addNote(
-    String summary, {
-    String toolName = 'note',
-    String type = 'note',
-    String status = 'completed',
-  }) {
-    final trimmed = summary.trim();
-    if (trimmed.isEmpty) return;
-    addToolEvent(
-      ToolEventItem(
-        id: '$toolName-${DateTime.now().microsecondsSinceEpoch}',
-        toolName: toolName,
-        type: type,
-        status: status,
-        summary: trimmed,
-      ),
-    );
   }
 
   void clear() {

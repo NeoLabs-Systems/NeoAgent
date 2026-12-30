@@ -83,6 +83,6 @@ void main() {
     await controller.sendMessage('First message');
 
     expect(controller.errorMessage, isNotNull);
-    expect(controller.isSendingMessage, isFalse);
+    expect(controller.hasLiveRun, isFalse);
   });
 }

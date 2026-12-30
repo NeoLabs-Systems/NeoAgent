@@ -14620,6 +14620,27 @@ class AppL10nIt extends AppL10n {
       'Impossibile aprire l’area di lavoro. Controlla la connessione al tuo server.';
 
   @override
+  String get backgroundWorking => 'Al lavoro in background';
+
+  @override
+  String get backgroundStopping => 'Arresto in corso…';
+
+  @override
+  String get backgroundAdd => 'Aggiungi istruzioni';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Per: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Terminate di recente';
+
+  @override
+  String get backgroundTasksHint =>
+      'Puoi continuare a chattare mentre lavorano.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Eliminare $title?';
   }

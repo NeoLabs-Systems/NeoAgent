@@ -14522,6 +14522,27 @@ class AppL10nFi extends AppL10n {
       'Työpohjaa ei voitu avata. Tarkista yhteys palvelimeesi.';
 
   @override
+  String get backgroundWorking => 'Työskentelee taustalla';
+
+  @override
+  String get backgroundStopping => 'Pysäytetään…';
+
+  @override
+  String get backgroundAdd => 'Lisää ohjeita';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Tehtävälle: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Äskettäin valmistuneet';
+
+  @override
+  String get backgroundTasksHint =>
+      'Voit jatkaa keskustelua niiden työskennellessä.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Poistetaanko $title?';
   }

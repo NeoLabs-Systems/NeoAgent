@@ -14620,6 +14620,26 @@ class AppL10nDe extends AppL10n {
       'Die Arbeitsfläche ließ sich nicht öffnen. Prüfe die Verbindung zu deinem Server.';
 
   @override
+  String get backgroundWorking => 'Arbeitet im Hintergrund';
+
+  @override
+  String get backgroundStopping => 'Wird gestoppt…';
+
+  @override
+  String get backgroundAdd => 'Anweisung ergänzen';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Für: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Kürzlich fertig';
+
+  @override
+  String get backgroundTasksHint => 'Der Chat bleibt frei, während sie laufen.';
+
+  @override
   String deleteChatTitle(String title) {
     return '$title löschen?';
   }

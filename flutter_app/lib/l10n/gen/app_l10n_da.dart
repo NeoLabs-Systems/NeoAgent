@@ -14493,6 +14493,27 @@ class AppL10nDa extends AppL10n {
       'Lærredet kunne ikke åbnes. Tjek forbindelsen til din server.';
 
   @override
+  String get backgroundWorking => 'Arbejder i baggrunden';
+
+  @override
+  String get backgroundStopping => 'Stopper…';
+
+  @override
+  String get backgroundAdd => 'Tilføj instruktioner';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Til: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Færdige for nylig';
+
+  @override
+  String get backgroundTasksHint =>
+      'Du kan fortsætte samtalen, mens de arbejder.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Slet $title?';
   }

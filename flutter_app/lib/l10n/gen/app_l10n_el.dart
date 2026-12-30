@@ -14617,6 +14617,27 @@ class AppL10nEl extends AppL10n {
       'Ο καμβάς δεν άνοιξε. Έλεγξε τη σύνδεση με τον διακομιστή σου.';
 
   @override
+  String get backgroundWorking => 'Εργάζεται στο παρασκήνιο';
+
+  @override
+  String get backgroundStopping => 'Διακοπή…';
+
+  @override
+  String get backgroundAdd => 'Προσθήκη οδηγιών';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Για: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Ολοκληρώθηκαν πρόσφατα';
+
+  @override
+  String get backgroundTasksHint =>
+      'Μπορείτε να συνεχίσετε τη συνομιλία όσο εκτελούνται.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Διαγραφή: $title;';
   }

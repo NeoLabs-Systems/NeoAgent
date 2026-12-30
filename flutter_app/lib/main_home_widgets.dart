@@ -81,7 +81,9 @@ class _HomeWidgetSync {
     final voiceTask = _controller.voiceAssistantLiveState.activeTaskRequest
         .trim();
     if (voiceTask.isNotEmpty || mood == MascotMood.listening) return voiceTask;
-    final run = _controller.activeRun;
+    final ended = mood == MascotMood.done || mood == MascotMood.blocked;
+    final run =
+        _controller.activeRun ?? (ended ? _controller.openChat.lastRun : null);
     if (run != null) return run.title.trim();
     for (final summary in _controller.recentRuns) {
       if (summary.isActive) return summary.title.trim();

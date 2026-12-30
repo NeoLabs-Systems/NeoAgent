@@ -115,7 +115,15 @@ After delivery, these run in the background and never change the run's outcome:
 
 ## Run tree
 
-A sub-agent's run and a delegation to another agent store the run that started them in `agent_runs.parent_run_id`, and their `run:start` carries `parentRunId`. Such a run sends `run:usage` (`runId`, `parentRunId`, `totalTokens`) after each model turn, so the app shows it under its parent with its status, elapsed time and tokens, in the chat's live run card and in the parent's Runs page. Child runs never take over the chat. Stopping a sub-agent there (`POST /api/agents/{runId}/abort` on the child) marks it cancelled, and its parent carries on without it.
+A sub-agent's run and a delegation to another agent store the run that started them in `agent_runs.parent_run_id`, and all their events carry `parentRunId`. The app shows such a run under its parent, with its status, current step, elapsed time and tokens (`run:usage`, sent after each model turn), in the chat's steps and in the parent's Runs page. Child runs never take over the chat. Stopping a sub-agent there (`POST /api/agents/{runId}/abort` on the child) marks it cancelled, and its parent carries on without it.
+
+## Background work
+
+A chat run that sent the user a progress update moves to the background (`internal/agent/background.go`): the chat is free, and the next message starts a run of its own beside it.
+
+- **Events.** `run:background` tells the move; from then on every event of the run carries `background: true`, so an app that connects later knows it, too. A chat with nothing but background work has the state `background`.
+- **In the app.** The run keeps its bubble in the chat, with its steps, elapsed time and **Stop**. A button under the message field lists the background work of all chats, and what finished lately.
+- **Adding to it.** A message sent with `steerRunId` (`agent:run`) goes to that run. If it has finished meanwhile, the message is handled like any other.
 
 ## Run states
 

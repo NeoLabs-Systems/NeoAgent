@@ -26,7 +26,9 @@ const (
 	StateApproval = "approval" // a tool call waits for the user's approval
 	StateQuestion = "question" // the agent asked something and waits
 	StateRunning  = "running"
-	StateIdle     = "idle"
+	// StateBackground is work the user need not wait for.
+	StateBackground = "background"
+	StateIdle       = "idle"
 )
 
 // Chat is one entry of the list. Title is empty until the first message names
@@ -43,7 +45,8 @@ type Chat struct {
 
 // Runs is the agent engine as chats need it.
 type Runs interface {
-	// Working are the user's conversations with a run going in them.
+	// Working are the user's conversations with a run going in them, each with
+	// whether the user waits for it.
 	Working(userID int64) map[string]bool
 	// StopConversation stops every run of a conversation.
 	StopConversation(userID int64, conversationID string)
@@ -132,8 +135,11 @@ func (s *Service) query(ctx context.Context, userID int64, id string) ([]Chat, e
 		if err := rows.Scan(&c.ID, &c.AgentID, &c.Title, &c.Main, &c.State, &c.Unread, &c.UpdatedAt); err != nil {
 			return nil, err
 		}
-		if c.State == StateIdle && working[c.ID] {
-			c.State = StateRunning
+		if waited, works := working[c.ID]; works && c.State == StateIdle {
+			c.State = StateBackground
+			if waited {
+				c.State = StateRunning
+			}
 		}
 		chats = append(chats, c)
 	}

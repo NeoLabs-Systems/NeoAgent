@@ -14457,6 +14457,26 @@ class AppL10nEn extends AppL10n {
       'The canvas could not be opened. Check the connection to your server.';
 
   @override
+  String get backgroundWorking => 'Working in the background';
+
+  @override
+  String get backgroundStopping => 'Stopping…';
+
+  @override
+  String get backgroundAdd => 'Add instructions';
+
+  @override
+  String backgroundFor(String title) {
+    return 'For: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Recently finished';
+
+  @override
+  String get backgroundTasksHint => 'You can keep chatting while they work.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Delete $title?';
   }

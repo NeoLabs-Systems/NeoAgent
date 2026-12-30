@@ -14531,6 +14531,26 @@ class AppL10nHr extends AppL10n {
       'Platno se nije moglo otvoriti. Provjeri vezu s poslužiteljem.';
 
   @override
+  String get backgroundWorking => 'Radi u pozadini';
+
+  @override
+  String get backgroundStopping => 'Zaustavljanje…';
+
+  @override
+  String get backgroundAdd => 'Dodaj upute';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Za: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Nedavno završeno';
+
+  @override
+  String get backgroundTasksHint => 'Možete nastaviti razgovor dok rade.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Izbrisati $title?';
   }

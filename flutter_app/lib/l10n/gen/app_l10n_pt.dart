@@ -14574,6 +14574,27 @@ class AppL10nPt extends AppL10n {
       'Não foi possível abrir a tela. Verifica a ligação ao teu servidor.';
 
   @override
+  String get backgroundWorking => 'A trabalhar em segundo plano';
+
+  @override
+  String get backgroundStopping => 'A parar…';
+
+  @override
+  String get backgroundAdd => 'Adicionar instruções';
+
+  @override
+  String backgroundFor(String title) {
+    return 'Para: $title';
+  }
+
+  @override
+  String get backgroundDone => 'Concluídas recentemente';
+
+  @override
+  String get backgroundTasksHint =>
+      'Pode continuar a conversar enquanto trabalham.';
+
+  @override
   String deleteChatTitle(String title) {
     return 'Eliminar $title?';
   }
