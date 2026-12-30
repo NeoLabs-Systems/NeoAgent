@@ -276,7 +276,6 @@ class _RunThoughtDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = TextStyle(fontSize: 13.5, height: 1.6, color: _textPrimary);
     final notes = <String>[
       if (thought.interrupted) appStrings.runThinkingInterrupted,
       if (thought.truncated) appStrings.runThinkingTruncated,
@@ -297,30 +296,11 @@ class _RunThoughtDetails extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               if (thought.text.trim().isNotEmpty)
-                MarkdownBody(
-                  data: thought.text,
+                AppMarkdown(
+                  thought.text,
+                  style: const TextStyle(fontSize: 13.5),
                   selectable: true,
                   softLineBreak: true,
-                  imageBuilder: _markdownImageLink,
-                  styleSheet: MarkdownStyleSheet(
-                    p: style,
-                    listBullet: style,
-                    h1: style.copyWith(fontWeight: FontWeight.w700),
-                    h2: style.copyWith(fontWeight: FontWeight.w700),
-                    h3: style.copyWith(fontWeight: FontWeight.w700),
-                    code: _runMonoStyle(
-                      size: 12.5,
-                      color: _textPrimary,
-                    ).copyWith(backgroundColor: _bgTertiary),
-                    codeblockDecoration: BoxDecoration(
-                      color: _bgTertiary,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    blockquoteDecoration: BoxDecoration(
-                      color: _bgTertiary,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
                 ),
               for (final note in notes)
                 Padding(

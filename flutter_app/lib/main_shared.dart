@@ -2,25 +2,6 @@ part of 'main.dart';
 
 String _formatCaughtError(Object error) => formatCaughtError(error);
 
-// Markdown from the model never loads an image by itself: an image URL built
-// from private data leaks it to that host the moment it renders. The image
-// shows as a chip naming its host, and opens only when tapped.
-Widget _markdownImageLink(Uri uri, String? title, String? alt) {
-  final altText = alt?.trim() ?? '';
-  final host = uri.host.isNotEmpty ? uri.host : uri.toString();
-  final canOpen = uri.scheme == 'https' || uri.scheme == 'http';
-  return ActionChip(
-    avatar: const Icon(Icons.image_outlined, size: 16),
-    label: Text(altText.isEmpty ? host : '$altText · $host'),
-    onPressed: canOpen
-        ? () => url_launcher.launchUrl(
-            uri,
-            mode: url_launcher.LaunchMode.externalApplication,
-          )
-        : null,
-  );
-}
-
 String _formatTokenCount(int amount) {
   if (amount >= 1000000) {
     final value = amount / 1000000;
@@ -1089,39 +1070,15 @@ class _ChatBubble extends StatelessWidget {
   /// Sends the answer to a question the agent asked as an A2UI surface.
   final A2uiAnswer? onAnswerSurface;
 
-  Widget _messageMarkdown(BuildContext context, bool isUser) {
-    final theme = Theme.of(context);
-    final code = theme.textTheme.bodyMedium?.copyWith(
-      fontFamily: GoogleFonts.geistMono().fontFamily,
-      backgroundColor: _bgPrimary,
-      color: isUser ? Colors.white : _textPrimary,
-    );
-    return MarkdownBody(
-      data: entry.content,
-      selectable: false,
-      imageBuilder: _markdownImageLink,
-      builders: <String, MarkdownElementBuilder>{
-        'pre': _CodeBlockBuilder(code),
-      },
-      onTapLink: linkController == null
-          ? null
-          : (_, href, _) {
-              if (href != null) {
-                linkController!.openMessageLink(href);
-              }
-            },
-      styleSheet: MarkdownStyleSheet().copyWith(
-        p: theme.textTheme.bodyMedium?.copyWith(
-          color: isUser ? Colors.white : _textPrimary,
-          fontSize: 14.5,
-          height: 1.62,
-        ),
-        code: code,
-        blockquoteDecoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(14),
-          color: const Color(0x22000000),
-        ),
+  Widget _messageMarkdown(bool isUser) {
+    return AppMarkdown(
+      entry.content,
+      style: TextStyle(
+        color: isUser ? _onAccent : null,
+        fontSize: 14.5,
+        height: 1.62,
       ),
+      onOpenLink: linkController?.openMessageLink,
     );
   }
 
@@ -1228,10 +1185,10 @@ class _ChatBubble extends StatelessWidget {
                         onAnswer: entry.platformTag == null
                             ? onAnswerSurface
                             : null,
-                        fallback: _messageMarkdown(context, isUser),
+                        fallback: _messageMarkdown(isUser),
                       )
                     else
-                      _messageMarkdown(context, isUser),
+                      _messageMarkdown(isUser),
                     if (appLinks.isNotEmpty) ...<Widget>[
                       const SizedBox(height: 12),
                       _AppLinkCards(
@@ -1295,10 +1252,14 @@ class _SharedAttachmentChipWrap extends StatelessWidget {
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
               decoration: BoxDecoration(
-                color: isUser ? const Color(0x1FFFFFFF) : _bgSecondary,
+                color: isUser
+                    ? _onAccent.withValues(alpha: 0.12)
+                    : _bgSecondary,
                 borderRadius: BorderRadius.circular(999),
                 border: Border.all(
-                  color: isUser ? const Color(0x40FFFFFF) : _border,
+                  color: isUser
+                      ? _onAccent.withValues(alpha: 0.25)
+                      : _border,
                 ),
               ),
               child: Row(
@@ -1307,7 +1268,7 @@ class _SharedAttachmentChipWrap extends StatelessWidget {
                   Icon(
                     icon,
                     size: 14,
-                    color: isUser ? Colors.white : _textSecondary,
+                    color: isUser ? _onAccent : _textSecondary,
                   ),
                   const SizedBox(width: 6),
                   ConstrainedBox(
@@ -1317,7 +1278,7 @@ class _SharedAttachmentChipWrap extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
-                        color: isUser ? Colors.white : _textPrimary,
+                        color: isUser ? _onAccent : _textPrimary,
                         fontSize: 12,
                       ),
                     ),

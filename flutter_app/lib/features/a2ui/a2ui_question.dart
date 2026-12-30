@@ -5,8 +5,9 @@ import 'package:a2ui_flutter/basic_catalog.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as sdk;
 import 'package:flutter_localizations/flutter_localizations.dart' as sdk;
-import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../src/markdown/app_markdown.dart';
 
 /// Called with a renderer-to-agent `action` message and the surface's data
 /// model when the person answers a question.
@@ -108,10 +109,8 @@ class _A2uiQuestionState extends State<A2uiQuestion> {
         duration: const Duration(milliseconds: 200),
         opacity: widget.answered ? 0.6 : 1,
         child: A2uiMarkdown(
-          builder: (context, markdown, style) => MarkdownBody(
-            data: markdown,
-            styleSheet: MarkdownStyleSheet(p: style),
-          ),
+          builder: (context, markdown, style) =>
+              AppMarkdown(markdown, style: style),
           child: _SdkMaterial(
             child: A2uiSurface(key: ObjectKey(surface), surface: surface),
           ),

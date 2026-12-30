@@ -333,7 +333,7 @@ class _AgentTaskTileState extends State<_AgentTaskTile> {
                 color: _bgTertiary,
                 borderRadius: BorderRadius.circular(10),
               ),
-              child: MarkdownBody(data: outcome, selectable: true),
+              child: AppMarkdown(outcome, selectable: true),
             ),
           ],
           if (outcome.trim().isNotEmpty || task.isOpen) ...<Widget>[

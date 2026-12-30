@@ -3233,28 +3233,7 @@ class _RunResponseCard extends StatelessWidget {
                 style: TextStyle(color: _textSecondary),
               )
             else
-              MarkdownBody(
-                data: response,
-                selectable: true,
-                imageBuilder: _markdownImageLink,
-                styleSheet: MarkdownStyleSheet()
-                    .copyWith(
-                      p: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: _textPrimary,
-                        height: 1.6,
-                      ),
-                      code: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontFamily: GoogleFonts.geistMono().fontFamily,
-                        backgroundColor: _bgSecondary,
-                        color: _textPrimary,
-                      ),
-                      blockquoteDecoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        color: _bgSecondary,
-                        border: Border.all(color: _border),
-                      ),
-                    ),
-              ),
+              AppMarkdown(response, selectable: true),
           ],
         ),
       ),

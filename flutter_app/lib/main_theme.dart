@@ -37,6 +37,7 @@ Color get _accent => _palette.accent;
 Color get _accentHover => _palette.accentHover;
 Color get _accentAlt => _palette.accentAlt;
 Color get _accentMuted => _palette.accentMuted;
+Color get _onAccent => _palette.onAccent;
 Color get _border => _palette.border;
 Color get _borderLight => _palette.borderLight;
 Color get _success => _palette.success;
