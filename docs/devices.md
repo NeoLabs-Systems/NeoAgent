@@ -42,9 +42,11 @@ The agent can publish a web app it runs on its computer at `https://<your server
 
 ### Browser on protected sites
 
-- **Referrer modes.** `browser_navigate` accepts `referrerMode` `direct` (default), `google` or `current`.
-- **One retry.** When a bot challenge is detected on a direct visit, it retries once with a Google referrer.
-- **Reported, not hidden.** Results include `botDetection`, so a blocked page is reported as blocked.
+- **An ordinary browser.** Sites see the computer's Chromium as it is, with no made-up device, and its cookies and sign-ins last between runs. The clock follows the server's time zone (`TZ`).
+- **Checks that end by themselves.** The agent waits up to 15 seconds for a browser check, such as Cloudflare's, instead of loading the page again.
+- **CAPTCHAs are yours.** NeoAgent doesn't solve them. The agent asks you to **Take control**, complete the check, and let it go on in the same tab.
+- **Reported, not hidden.** Results include `botDetection`, so a page that shows a challenge is reported as such.
+- **Referrer modes.** `browser_navigate` accepts `referrerMode` `direct` (default) or `current`, which follows on from the open page.
 - **Your responsibility.** Automation must follow each site's terms and applicable law.
 
 ### Teach Mode {#teach-mode}

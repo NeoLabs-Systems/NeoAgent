@@ -51,7 +51,7 @@ func Mount(handle func(pattern string, h http.Handler), c *Controller) {
 	route("POST /browser/navigate", func(ctx context.Context, b map[string]any) (any, error) {
 		return c.Navigate(ctx, str(b["url"]), NavigateOptions{
 			WaitFor: str(b["waitFor"]), WaitUntil: str(b["waitUntil"]), ReferrerMode: str(b["referrerMode"]),
-			ChallengeRetry: b["challengeRetry"] != false, Screenshot: b["screenshot"] != false, FullPage: truthy(b["fullPage"]),
+			Screenshot: b["screenshot"] != false, FullPage: truthy(b["fullPage"]),
 		})
 	})
 	route("POST /browser/screenshot", func(ctx context.Context, b map[string]any) (any, error) {

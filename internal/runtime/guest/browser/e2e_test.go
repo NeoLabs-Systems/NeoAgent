@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net"
 	"net/http"
@@ -12,6 +13,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -110,7 +112,7 @@ func TestBrowserAgainstChrome(t *testing.T) {
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 
-	res, err := c.Navigate(ctx, site.URL+"/", NavigateOptions{ChallengeRetry: true, Screenshot: true})
+	res, err := c.Navigate(ctx, site.URL+"/", NavigateOptions{Screenshot: true})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -124,7 +126,7 @@ func TestBrowserAgainstChrome(t *testing.T) {
 		t.Fatalf("screenshot %v", err)
 	}
 	raw, _ := json.Marshal(res)
-	if !strings.HasPrefix(string(raw), `{"title":"Tide Pools","url":`) || !strings.Contains(string(raw), `"challengeRetried":false,"screenshotPath":"/screenshots/`) {
+	if !strings.HasPrefix(string(raw), `{"title":"Tide Pools","url":`) || !strings.Contains(string(raw), `"referrerMode":"direct","screenshotPath":"/screenshots/`) {
 		t.Fatalf("key order %s", raw)
 	}
 
@@ -239,6 +241,175 @@ func TestProtectedCredentialFillThroughRoutes(t *testing.T) {
 	}
 	if code, body := post("/browser/credential-cancel", map[string]any{"protectedFillId": "x"}); code != 500 || body["error"] != "Protected credential fill is missing or expired." {
 		t.Fatalf("%d %v", code, body)
+	}
+}
+
+// site serves pages by path and counts how often each is loaded.
+type site struct {
+	*httptest.Server
+	mu    sync.Mutex
+	loads map[string]int
+}
+
+func newSite(t *testing.T, c *Controller, pages map[string]http.HandlerFunc) *site {
+	t.Helper()
+	s := &site{loads: map[string]int{}}
+	s.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		s.loads[r.URL.Path]++
+		s.mu.Unlock()
+		page, ok := pages[r.URL.Path]
+		if !ok {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", "text/html")
+		page(w, r)
+	}))
+	t.Cleanup(s.Close)
+	c.cfg.Validate = func(context.Context, string) (cloudsec.Result, error) { return cloudsec.Result{Allowed: true}, nil }
+	// The vendors' frames are only addresses here; nothing leaves the machine.
+	c.cfg.ExtraArgs = append(c.cfg.ExtraArgs, "--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE 127.0.0.1")
+	return s
+}
+
+func (s *site) loaded(path string) int {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.loads[path]
+}
+
+func html(body string) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) { _, _ = io.WriteString(w, body) }
+}
+
+// A page compares what the window, a worker and the client hints say about the
+// machine, and looks for replaced browser functions.
+func TestPagesSeeAnUnmodifiedBrowser(t *testing.T) {
+	skipChromiumUnderRaceDetector(t)
+	c, _ := newBrowser(t)
+	s := newSite(t, c, map[string]http.HandlerFunc{"/": html(`<title>Probe</title>`)})
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	if res, err := c.Navigate(ctx, s.URL+"/", NavigateOptions{}); err != nil || asJSON(t, res)["title"] != "Probe" {
+		t.Fatalf("navigate %v %v", res, err)
+	}
+	res, err := c.Evaluate(ctx, `(async () => {
+  const describe = () => [navigator.userAgent, navigator.platform, navigator.hardwareConcurrency, navigator.deviceMemory, navigator.languages.join()].join('|');
+  const url = URL.createObjectURL(new Blob(['postMessage((' + describe + ')())']));
+  const worker = await new Promise((done) => { new Worker(url).onmessage = (e) => done(e.data); });
+  const native = (f) => Function.prototype.toString.call(f).includes('[native code]');
+  return {
+    agrees: worker === describe(),
+    overrides: Object.getOwnPropertyNames(navigator),
+    plugins: navigator.plugins instanceof PluginArray,
+    native: [CanvasRenderingContext2D.prototype.fillText, WebGLRenderingContext.prototype.getParameter, navigator.permissions.query].every(native),
+  };
+})()`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := asJSON(t, res)["result"]; got != `{"agrees":true,"overrides":[],"plugins":true,"native":true}` {
+		t.Fatalf("the page sees %v", got)
+	}
+}
+
+func TestNavigateLetsACheckFinish(t *testing.T) {
+	skipChromiumUnderRaceDetector(t)
+	c, _ := newBrowser(t)
+	c.cfg.Sleep = sleepCtx
+	s := newSite(t, c, map[string]http.HandlerFunc{
+		"/": func(w http.ResponseWriter, r *http.Request) {
+			if _, err := r.Cookie("cleared"); err == nil {
+				_, _ = io.WriteString(w, `<title>Shop</title><p id="price">12 euros</p>`)
+				return
+			}
+			w.WriteHeader(http.StatusForbidden)
+			_, _ = io.WriteString(w, `<title>Just a moment...</title><p>Checking your browser</p>
+<script>setTimeout(() => { document.cookie = 'cleared=1'; location.reload(); }, 3000);</script>`)
+		},
+	})
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	res, err := c.Navigate(ctx, s.URL+"/", NavigateOptions{WaitFor: "#price"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	nav := asJSON(t, res)
+	if nav["title"] != "Shop" || nav["status"] != float64(200) || !strings.Contains(nav["pageContent"].(string), "12 euros") || nav["botDetection"].(map[string]any)["detected"] != false {
+		t.Fatalf("navigate %v", nav)
+	}
+	if n := s.loaded("/"); n != 2 {
+		t.Fatalf("%d loads; the check and the page behind it make 2", n)
+	}
+}
+
+func TestChallengesAreReportedWhenShown(t *testing.T) {
+	skipChromiumUnderRaceDetector(t)
+	c, _ := newBrowser(t)
+	const puzzle = `<div id="puzzle" style="position:absolute;top:80px;visibility:%s"><iframe width="400" height="580" src="https://www.google.com/recaptcha/api2/bframe?k=x"></iframe></div>`
+	s := newSite(t, c, map[string]http.HandlerFunc{
+		"/signup": html(`<title>Sign up</title><button onclick="document.getElementById('puzzle').style.visibility='visible'">Create account</button>` + fmt.Sprintf(puzzle, "hidden")),
+		"/sorry":  html(`<title>Search</title>` + fmt.Sprintf(puzzle, "visible")),
+		"/shop":   html(`<title>Shop</title><p>Welcome</p><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script><input type="hidden" name="cf-turnstile-response">`),
+	})
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	open := func(path string) map[string]any {
+		t.Helper()
+		res, err := c.Navigate(ctx, s.URL+path, NavigateOptions{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		nav := asJSON(t, res)
+		if nav["error"] != nil {
+			t.Fatalf("%s: %v", path, nav["error"])
+		}
+		if n := s.loaded(path); n != 1 {
+			t.Fatalf("%s loaded %d times", path, n)
+		}
+		found, _ := nav["botDetection"].(map[string]any)
+		return found
+	}
+	if found := open("/shop"); found["detected"] != false {
+		t.Fatalf("an ordinary page behind Cloudflare reported %v", found)
+	}
+	if found := open("/sorry"); found["provider"] != "recaptcha" {
+		t.Fatalf("a shown puzzle reported %v", found)
+	}
+	if found := open("/signup"); found["detected"] != false {
+		t.Fatalf("a puzzle kept hidden reported %v", found)
+	}
+	clicked, err := c.Click(ctx, "", "create account", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if found, _ := asJSON(t, clicked)["botDetection"].(map[string]any); found["provider"] != "recaptcha" {
+		t.Fatalf("the puzzle a click raised is missing from %v", asJSON(t, clicked))
+	}
+}
+
+func TestTypingUsesTheKeysAPersonWould(t *testing.T) {
+	skipChromiumUnderRaceDetector(t)
+	c, _ := newBrowser(t)
+	s := newSite(t, c, map[string]http.HandlerFunc{"/": html(`<title>Form</title><input id="q">
+<script>window.shift = []; document.getElementById('q').addEventListener('keydown', (e) => { if (e.key.length === 1) shift.push(e.shiftKey); });</script>`)})
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	if _, err := c.Navigate(ctx, s.URL+"/", NavigateOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	const text = "aB+1! ü?"
+	if res, err := c.Fill(ctx, "#q", text, FillOptions{Clear: true}); err != nil || asJSON(t, res)["success"] != true {
+		t.Fatalf("fill %v %v", res, err)
+	}
+	res, err := c.Evaluate(ctx, `[document.getElementById('q').value, shift.join()].join(' / ')`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// ü is not on the US layout and arrives without a key.
+	if got := asJSON(t, res)["result"]; got != text+" / false,true,true,false,true,false,true" {
+		t.Fatalf("typed %v", got)
 	}
 }
 

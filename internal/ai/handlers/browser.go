@@ -90,11 +90,10 @@ func browserNavigate(ctx context.Context, c *call) (any, error) {
 	}
 	return browserCall(ctx, c, func(p Browser) (dyn.Map, error) {
 		return p.Navigate(ctx, str(c.args["url"]), dyn.Map{
-			"screenshot":     c.args["screenshot"] != false,
-			"waitFor":        c.args["waitFor"],
-			"fullPage":       c.args["fullPage"],
-			"referrerMode":   c.args["referrerMode"],
-			"challengeRetry": c.args["challengeRetry"],
+			"screenshot":   c.args["screenshot"] != false,
+			"waitFor":      c.args["waitFor"],
+			"fullPage":     c.args["fullPage"],
+			"referrerMode": c.args["referrerMode"],
 		})
 	})
 }
