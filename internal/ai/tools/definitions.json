@@ -2065,7 +2065,7 @@
    "whenToUse": [
     "the user wants a file of a canvas, or reads along in a chat that shows no canvas"
    ],
-   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png. design: png, pdf, html.",
+   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). design: png, pdf, html.",
    "parameters": {
     "type": "object",
     "properties": {

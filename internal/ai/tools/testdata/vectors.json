@@ -2477,7 +2477,7 @@
    "name": "canvas_export",
    "withDescriptions": {
     "access": "write",
-    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png. design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
+    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
     "name": "canvas_export",
     "parameters": {
      "properties": {
