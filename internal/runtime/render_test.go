@@ -1,13 +1,16 @@
 package runtime
 
 import (
+	"bytes"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 	"github.com/NeoLabs-Systems/neolabs-go/proc"
 )
@@ -56,5 +59,19 @@ func TestRenderAsksTheCloudComputer(t *testing.T) {
 	}
 	if _, err := NewManager(ManagerOptions{}).Render(t.Context(), "1", guestproto.RenderRequest{}); !errors.Is(err, ErrNoRenderer) {
 		t.Errorf("without a computer: %v", err)
+	}
+}
+
+func TestRenderDrawsOnTheServerWhenThatIsTheComputer(t *testing.T) {
+	if chromium.Find(os.Getenv) == "" {
+		t.Skip("no Chrome or Chromium installed")
+	}
+	m := NewManager(ManagerOptions{Host: &LocalBackend{}})
+	drawn, err := m.Render(t.Context(), "1", guestproto.RenderRequest{Files: map[string]string{"a.html": "<p>here"}, Open: "a.html", Width: 90, Height: 60})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.HasPrefix(drawn.Content, []byte("\x89PNG")) || !bytes.Contains([]byte(drawn.Page), []byte("here")) {
+		t.Errorf("got %d bytes of a picture and the page %q", len(drawn.Content), drawn.Page)
 	}
 }

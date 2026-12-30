@@ -231,7 +231,7 @@ func (t *AgentTools) describe(ctx context.Context, state *State, view json.RawMe
 	picture, err := t.Service.Picture(ctx, state, view)
 	var mistake *SourceError
 	if errors.As(err, &mistake) {
-		answer.Note = "No picture: " + mistake.Error()
+		answer.Note = "The user sees the canvas, but there is no picture of it for you: " + mistake.Error()
 		return answer, nil
 	}
 	if err != nil {

@@ -6,8 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"os"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 )
 
@@ -16,16 +18,19 @@ import (
 var ErrNoRenderer = errors.New("there is no cloud computer to draw it on")
 
 // Render draws a page off screen in the user's cloud computer, whichever
-// computer the agent works on.
+// computer the agent works on. With TERMINAL_ENV=host that is this server.
 func (m *Manager) Render(ctx context.Context, key string, req guestproto.RenderRequest) (*guestproto.Rendering, error) {
-	if m.cloud == nil {
+	switch {
+	case m.o.Host != nil:
+		return chromium.Render(ctx, chromium.Find(os.Getenv), req)
+	case m.backend == nil:
 		return nil, ErrNoRenderer
 	}
-	answer, err := m.cloud.RequestGuest(ctx, key, http.MethodPost, guestproto.RenderPath, req, RequestOptions{Timeout: time.Minute, MaxResponseBytes: 96 << 20})
+	answer, err := m.backend.RequestGuest(ctx, key, http.MethodPost, guestproto.RenderPath, req, RequestOptions{Timeout: time.Minute, MaxResponseBytes: 96 << 20})
 	if err != nil {
 		var refused *GuestError
 		if errors.As(err, &refused) && refused.Status == http.StatusNotFound {
-			return nil, fmt.Errorf("%w: it runs an older version, restart it", ErrNoRenderer)
+			return nil, fmt.Errorf("%w: the one there still runs an older version of NeoAgent and can draw after a restart", ErrNoRenderer)
 		}
 		return nil, err
 	}

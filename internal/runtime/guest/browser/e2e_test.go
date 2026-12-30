@@ -16,6 +16,8 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
 )
 
 const testPage = `<!doctype html><html><head><title>Tide Pools</title></head><body>
@@ -38,8 +40,7 @@ func freePort(t *testing.T) int {
 // newBrowser starts a controller against a headless local Chrome, or skips.
 func newBrowser(t *testing.T) (*Controller, *httptest.Server) {
 	t.Helper()
-	probe := &Controller{cfg: Config{Getenv: os.Getenv}}
-	if probe.executable() == "" {
+	if chromium.Find(os.Getenv) == "" {
 		t.Skip("no Chrome or Chromium installed")
 	}
 	site := http.NewServeMux()

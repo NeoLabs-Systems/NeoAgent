@@ -24,6 +24,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/webextract"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 )
 
@@ -128,32 +129,6 @@ func (c *Controller) pause(ctx context.Context, lo, hi int) error {
 	return c.cfg.Sleep(ctx, time.Duration(randInt(lo, hi))*time.Millisecond)
 }
 
-// executable finds Chromium: the environment first, then the usual places.
-func (c *Controller) executable() string {
-	for _, name := range []string{"PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "PUPPETEER_EXECUTABLE_PATH", "CHROME_BIN", "CHROMIUM_BIN"} {
-		if p := c.cfg.Getenv(name); p != "" {
-			if _, err := os.Stat(p); err == nil {
-				return p
-			}
-		}
-	}
-	var candidates []string
-	switch goruntime.GOOS {
-	case "darwin":
-		candidates = []string{"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Chromium.app/Contents/MacOS/Chromium", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"}
-	case "windows":
-		candidates = []string{`C:\Program Files\Google\Chrome\Application\chrome.exe`, `C:\Program Files (x86)\Google\Chrome\Application\chrome.exe`, `C:\Program Files\Microsoft\Edge\Application\msedge.exe`, `C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe`}
-	default:
-		candidates = []string{"/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/snap/bin/chromium", "/usr/bin/microsoft-edge"}
-	}
-	for _, p := range candidates {
-		if _, err := os.Stat(p); err == nil {
-			return p
-		}
-	}
-	return ""
-}
-
 func (c *Controller) contextOpen() bool {
 	c.mu.Lock()
 	defer c.mu.Unlock()
@@ -197,7 +172,7 @@ func (c *Controller) ensureBrowser(ctx context.Context) error {
 		}
 		return errors.New("Chromium is already running. Tabs and cookies were left intact.")
 	}
-	executable := c.executable()
+	executable := chromium.Find(c.cfg.Getenv)
 	if executable == "" {
 		return errors.New("No chromium executable found for the VM browser runtime.")
 	}

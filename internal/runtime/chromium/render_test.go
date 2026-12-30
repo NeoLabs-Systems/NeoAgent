@@ -1,8 +1,7 @@
-package browser
+package chromium
 
 import (
 	"bytes"
-	"context"
 	"image/png"
 	"net/http"
 	"net/http/httptest"
@@ -13,18 +12,18 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 )
 
-func renderer(t *testing.T) *Controller {
+func installed(t *testing.T) string {
 	t.Helper()
-	c := &Controller{cfg: Config{Getenv: os.Getenv}}
-	if c.executable() == "" {
+	executable := Find(os.Getenv)
+	if executable == "" {
 		t.Skip("no Chrome or Chromium installed")
 	}
-	return c
+	return executable
 }
 
 func TestRenderDrawsAPageWithoutTheUsersBrowserOrTheNetwork(t *testing.T) {
 	t.Parallel()
-	c := renderer(t)
+	executable := installed(t)
 	asked := make(chan string, 1)
 	outside := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) { asked <- r.URL.Path }))
 	defer outside.Close()
@@ -32,7 +31,7 @@ func TestRenderDrawsAPageWithoutTheUsersBrowserOrTheNetwork(t *testing.T) {
 <img src="` + strings.Replace(outside.URL, "127.0.0.1", "localhost", 1) + `/pixel">
 <script>setTimeout(() => { document.title = 'later' }, 3000)</script>`
 
-	drawn, err := c.Render(context.Background(), guestproto.RenderRequest{Files: map[string]string{"a.html": page}, Open: "a.html", Width: 320, Height: 200, Scale: 2})
+	drawn, err := Render(t.Context(), executable, guestproto.RenderRequest{Files: map[string]string{"a.html": page}, Open: "a.html", Width: 320, Height: 200, Scale: 2})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -52,7 +51,7 @@ func TestRenderDrawsAPageWithoutTheUsersBrowserOrTheNetwork(t *testing.T) {
 	default:
 	}
 
-	pdf, err := c.Render(context.Background(), guestproto.RenderRequest{Files: map[string]string{"a.html": page}, Open: "a.html", Width: 320, Height: 200, PDF: true})
+	pdf, err := Render(t.Context(), executable, guestproto.RenderRequest{Files: map[string]string{"a.html": page}, Open: "a.html", Width: 320, Height: 200, PDF: true})
 	if err != nil || !bytes.HasPrefix(pdf.Content, []byte("%PDF")) {
 		t.Errorf("PDF: %v", err)
 	}
@@ -60,13 +59,13 @@ func TestRenderDrawsAPageWithoutTheUsersBrowserOrTheNetwork(t *testing.T) {
 
 func TestRenderRefusesWhatIsNotAPage(t *testing.T) {
 	t.Parallel()
-	c := renderer(t)
+	executable := installed(t)
 	for name, req := range map[string]guestproto.RenderRequest{
 		"a path":  {Files: map[string]string{"../a.html": "x"}, Open: "a.html", Width: 10, Height: 10},
 		"no size": {Files: map[string]string{"a.html": "x"}, Open: "a.html"},
 		"a wall":  {Files: map[string]string{"a.html": "x"}, Open: "a.html", Width: maxRenderSide + 1, Height: 10},
 	} {
-		if _, err := c.Render(context.Background(), req); err == nil {
+		if _, err := Render(t.Context(), executable, req); err == nil {
 			t.Errorf("%s was drawn", name)
 		}
 	}

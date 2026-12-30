@@ -8,27 +8,25 @@ import (
 	"image"
 	"image/color"
 	"image/png"
+	"os"
 	"slices"
 	"strings"
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
-	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guest/browser"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 )
 
 // drawn is a module that draws with the browser of this machine.
 func drawn(t *testing.T) *Module {
 	t.Helper()
-	c, err := browser.New(browser.Config{DataDir: t.TempDir()})
-	if err != nil {
-		t.Fatal(err)
-	}
-	if _, err := c.Render(t.Context(), guestproto.RenderRequest{}); errors.Is(err, browser.ErrNoChromium) {
+	executable := chromium.Find(os.Getenv)
+	if executable == "" {
 		t.Skip("no Chrome or Chromium installed")
 	}
 	return New(shelf{}, func(ctx context.Context, _ int64, req guestproto.RenderRequest) (*guestproto.Rendering, error) {
-		return c.Render(ctx, req)
+		return chromium.Render(ctx, executable, req)
 	})
 }
 

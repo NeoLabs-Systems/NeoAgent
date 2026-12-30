@@ -1,13 +1,12 @@
-package browser
+// Package chromium finds the Chromium of a machine and draws pages with it off
+// screen: in a cloud computer, or on the server when that is the computer.
+package chromium
 
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
-	"net/http"
 	"net/url"
 	"os"
 	"os/exec"
@@ -16,27 +15,25 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
-	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 )
 
 const (
-	renderBodyLimit = 64 << 20
-	renderTimeout   = 40 * time.Second
-	maxRenderSide   = 16_000
+	renderTimeout = 40 * time.Second
+	maxRenderSide = 16_000
 	// renderClock is how much time passes for the page before it is drawn. It
 	// runs as fast as the page allows, so animations end and nothing is waited for.
 	renderClock = 6 * time.Second
 )
 
-// ErrNoChromium means that there is nothing to draw pages with.
-var ErrNoChromium = errors.New("Chromium is not installed on this computer.")
+// ErrMissing means that there is nothing to draw pages with.
+var ErrMissing = errors.New("Chromium is not installed on this computer.")
 
 // Render draws a page off screen, in a Chromium of its own: an empty profile,
 // no network, and gone when it is done. The user's browser is not involved.
-func (c *Controller) Render(ctx context.Context, req guestproto.RenderRequest) (*guestproto.Rendering, error) {
-	chromium := c.executable()
-	if chromium == "" {
-		return nil, ErrNoChromium
+// executable is what Find found.
+func Render(ctx context.Context, executable string, req guestproto.RenderRequest) (*guestproto.Rendering, error) {
+	if executable == "" {
+		return nil, ErrMissing
 	}
 	if req.Width < 1 || req.Height < 1 || req.Width > maxRenderSide || req.Height > maxRenderSide || req.Scale < 0 || req.Scale > 4 {
 		return nil, fmt.Errorf("a page of %d x %d at scale %g cannot be drawn.", req.Width, req.Height, req.Scale)
@@ -71,7 +68,7 @@ func (c *Controller) Render(ctx context.Context, req guestproto.RenderRequest) (
 		out = filepath.Join(dir, "out.pdf")
 	}
 	args := append(renderArgs(filepath.Join(dir, "profile"), req, out), target.String())
-	cmd := exec.CommandContext(ctx, chromium, args...)
+	cmd := exec.CommandContext(ctx, executable, args...)
 	cmd.WaitDelay = 2 * time.Second
 	var page, said bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &page, &said
@@ -112,24 +109,3 @@ func renderArgs(profile string, req guestproto.RenderRequest, out string) []stri
 }
 
 func lastBytes(s string, n int) string { return s[max(0, len(s)-n):] }
-
-// serveRender answers guestproto.RenderPath. It works while a credential fill
-// holds the browser, because it is not that browser.
-func (c *Controller) serveRender(w http.ResponseWriter, r *http.Request) {
-	fail := func(status int, err error) { httpx.WriteJSON(w, status, map[string]any{"error": err.Error()}) }
-	if c == nil {
-		fail(http.StatusInternalServerError, errors.New("browser runtime is unavailable in this guest profile."))
-		return
-	}
-	var req guestproto.RenderRequest
-	if err := json.NewDecoder(io.LimitReader(r.Body, renderBodyLimit)).Decode(&req); err != nil {
-		fail(http.StatusBadRequest, err)
-		return
-	}
-	drawn, err := c.Render(r.Context(), req)
-	if err != nil {
-		fail(http.StatusInternalServerError, err)
-		return
-	}
-	httpx.WriteJSON(w, http.StatusOK, drawn)
-}
