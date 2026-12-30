@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 )
 
@@ -44,6 +45,7 @@ func Mount(handle func(pattern string, h http.Handler), c *Controller) {
 			httpx.WriteJSON(w, http.StatusOK, result)
 		}))
 	}
+	handle("POST "+guestproto.RenderPath, http.HandlerFunc(c.serveRender))
 	route("GET /browser/status", func(ctx context.Context, _ map[string]any) (any, error) { return c.Status(ctx) })
 	route("POST /browser/launch", func(ctx context.Context, _ map[string]any) (any, error) { return c.Launch(ctx) })
 	route("POST /browser/navigate", func(ctx context.Context, b map[string]any) (any, error) {

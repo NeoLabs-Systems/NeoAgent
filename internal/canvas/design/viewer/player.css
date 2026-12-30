@@ -1,0 +1,6 @@
+.playing { position: absolute; inset: 0; overflow: hidden; background: var(--well, #14160f); }
+.playing iframe { position: absolute; border: 0; transform-origin: 0 0; background: #fff; }
+.player { position: absolute; bottom: 10px; right: 10px; display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 999px; background: #14160fcc; color: #fff; font: 600 13px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.player[hidden] { display: none; }
+.player button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: none; color: inherit; font: 400 22px/1 system-ui, sans-serif; cursor: pointer; }
+.player button:hover { background: #fff2; }

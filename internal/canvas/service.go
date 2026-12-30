@@ -369,11 +369,14 @@ func (s *Service) apply(ctx context.Context, c Canvas, head Version, change Chan
 		}
 		next.Files[name] = edited.Content
 	}
+	m, err := s.module(c.Kind)
+	if err != nil {
+		return next, err
+	}
+	if adopter, ok := m.(Adopter); ok && len(change.Files)+len(change.Edits) > 0 {
+		next.Files = adopter.Adopt(ctx, c.UserID, next.Files)
+	}
 	if len(change.Hand) > 0 {
-		m, err := s.module(c.Kind)
-		if err != nil {
-			return next, err
-		}
 		editor, ok := m.(HandEditor)
 		if !ok {
 			return next, apperr.New(http.StatusBadRequest, "This canvas cannot be edited by hand.", "CANVAS_HAND_EDIT")

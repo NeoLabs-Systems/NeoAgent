@@ -2,6 +2,7 @@ package wiring
 
 import (
 	"io/fs"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -44,10 +45,11 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 	for _, def := range registry.Definitions() {
 		described[def.Name] = def.Description + dyn.Stringify(def.Parameters)
 	}
-	service := newCanvases(db, nil)
+	modules := canvasModules(canvasImages{}, nil)
+	service := newCanvases(db, nil, modules)
 	agent := &canvas.AgentTools{Service: service}
 	shaper, policy := &ai.Shaper{Tools: registry}, ai.BuildLoopPolicy(dyn.Map{}, dyn.Map{})
-	for _, module := range canvasModules() {
+	for _, module := range modules {
 		info := module.Info()
 		if !strings.Contains(described["canvas_open"], info.Kind+" for ") {
 			t.Errorf("canvas_open does not say what %s is for", info.Kind)
@@ -70,6 +72,29 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 		}
 		if _, err := fs.Stat(module.Viewer(), "viewer.js"); err != nil {
 			t.Errorf("%s: %v", info.Kind, err)
+		}
+	}
+}
+
+func TestDesignsShowOnlyPicturesOfTheirOwner(t *testing.T) {
+	f := newMediaFixture(t)
+	images := canvasImages{f.files}
+	kept, err := images.Keep(t.Context(), 1, f.workspaceFileUnderRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(f.workspaceFile); err != nil {
+		t.Fatal(err)
+	}
+	if content, err := images.Read(t.Context(), 1, kept); err != nil || string(content) != "report" {
+		t.Errorf("the copy holds %q: %v", content, err)
+	}
+	if again, err := images.Keep(t.Context(), 1, kept); err != nil || again != kept {
+		t.Errorf("a copy was copied: %q, %v", again, err)
+	}
+	for name, reference := range f.refused() {
+		if _, err := images.Read(t.Context(), 1, reference); err == nil {
+			t.Errorf("%s was read", name)
 		}
 	}
 }

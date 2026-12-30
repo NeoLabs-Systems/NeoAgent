@@ -2,20 +2,61 @@ package wiring
 
 import (
 	"context"
+	"net/http"
+	"os"
 	"path"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/cad"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/design"
+	"github.com/NeoLabs-Systems/neoagent/internal/files"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
+	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 // canvasModules are the kinds of canvas there are.
-func canvasModules() []canvas.Module { return []canvas.Module{cad.New()} }
+func canvasModules(images design.Images, computers *runtime.Manager) []canvas.Module {
+	return []canvas.Module{cad.New(), design.New(images, drawPage(computers))}
+}
 
-func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any)) *canvas.Service {
-	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Emit: emit, Modules: canvasModules()})
+func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), modules []canvas.Module) *canvas.Service {
+	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Emit: emit, Modules: modules})
+}
+
+// drawPage draws designs in the browser of the user's computer.
+func drawPage(computers *runtime.Manager) design.Draw {
+	return func(ctx context.Context, userID int64, req guestproto.RenderRequest) (*guestproto.Rendering, error) {
+		if computers == nil {
+			return nil, runtime.ErrNoRenderer
+		}
+		return computers.Render(ctx, userKey(userID), req)
+	}
+}
+
+// canvasImages are the pictures a design can show: artifacts, and files of the
+// workspace, which become artifacts.
+type canvasImages struct{ messageMedia }
+
+func (c canvasImages) Read(ctx context.Context, userID int64, reference string) ([]byte, error) {
+	file, err := c.Resolve(ctx, userID, reference)
+	if err != nil {
+		return nil, err
+	}
+	return os.ReadFile(file)
+}
+
+func (c canvasImages) Keep(ctx context.Context, userID int64, reference string) (string, error) {
+	if id, err := files.ArtifactIDFromReference(reference); id != "" || err != nil {
+		return reference, err
+	}
+	content, err := c.Read(ctx, userID, reference)
+	if err != nil {
+		return "", err
+	}
+	return keepCanvasFile(c.artifacts)(ctx, userID, canvas.File{Name: path.Base(reference), ContentType: http.DetectContentType(content), Content: content})
 }
 
 // keepCanvasFile stores pictures and exports of canvases as artifacts.

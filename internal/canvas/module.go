@@ -48,6 +48,13 @@ type HandEditor interface {
 	HandEdit(files Files, edit json.RawMessage) (Files, error)
 }
 
+// Adopter is a module whose sources can name files of the user that may change
+// or go away. Adopt copies those into keeping and returns the sources with the
+// names of the copies.
+type Adopter interface {
+	Adopt(ctx context.Context, userID int64, files Files) Files
+}
+
 // Info describes a module.
 type Info struct {
 	Kind, Title string

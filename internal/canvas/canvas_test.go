@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io/fs"
 	"path/filepath"
 	"strings"
@@ -62,6 +63,15 @@ func (n *notes) HandEdit(files Files, edit json.RawMessage) (Files, error) {
 	}
 	files["main.txt"] = text
 	return files, nil
+}
+
+// Adopt stands for copying a picture that a source names.
+func (n *notes) Adopt(_ context.Context, userID int64, files Files) Files {
+	out := Files{}
+	for name, text := range files {
+		out[name] = strings.ReplaceAll(text, "mine.png", fmt.Sprintf("kept-by-%d.png", userID))
+	}
+	return out
 }
 
 type fixture struct {
@@ -262,5 +272,18 @@ func TestBuildsAreShared(t *testing.T) {
 	}
 	if state, _ := f.service.Open(t.Context(), 1, id, 0); len(state.Versions) != 1 {
 		t.Error("a preview made a version")
+	}
+}
+
+func TestFilesOfTheUserAreAdoptedWhenTheyAreWritten(t *testing.T) {
+	t.Parallel()
+	f := setup(t)
+	id := f.create(t)
+	if got := f.change(t, id, ByAgent, write("see mine.png")).Version.Files["main.txt"]; got != "see kept-by-1.png" {
+		t.Errorf("the source says %q", got)
+	}
+	edit := Change{Edits: map[string][]workspace.Edit{"": {{OldText: "see", NewText: "mine.png and"}}}}
+	if got := f.change(t, id, ByAgent, edit).Version.Files["main.txt"]; got != "kept-by-1.png and kept-by-1.png" {
+		t.Errorf("after an edit it says %q", got)
 	}
 }

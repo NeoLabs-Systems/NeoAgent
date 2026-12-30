@@ -41,6 +41,7 @@ func (c *mediaChat) SendFile(_ context.Context, _, _, file string, _ messaging.S
 
 type mediaFixture struct {
 	mgr                    *messaging.Manager
+	files                  messageMedia
 	chat                   *mediaChat
 	ownArtifact            string // artifact id of user 1
 	ownArtifactFile        string // its real host path
@@ -83,7 +84,7 @@ func newMediaFixture(t *testing.T) *mediaFixture {
 	if err := os.WriteFile(wsFile, []byte("report"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	f := &mediaFixture{chat: &mediaChat{}, ownArtifact: own.ID, otherArtifact: other.ID, workspaceFileUnderRoot: wsFile}
+	f := &mediaFixture{chat: &mediaChat{}, files: messageMedia{artifacts: store, workspaces: ws}, ownArtifact: own.ID, otherArtifact: other.ID, workspaceFileUnderRoot: wsFile}
 	if f.ownArtifactFile, err = filepath.EvalSymlinks(own.StoragePath); err != nil {
 		t.Fatal(err)
 	}
@@ -92,7 +93,7 @@ func newMediaFixture(t *testing.T) *mediaFixture {
 	}
 	f.mgr = messaging.NewManager(messaging.ManagerConfig{DB: db, Box: box, Agents: agentScopeAdapter{r: agentscope.Resolver{DB: db}}, DataDir: filepath.Join(dir, "data"),
 		Factories:    map[string]messaging.Factory{"discord": func(messaging.Config, messaging.Events) (messaging.Platform, error) { return f.chat, nil }},
-		ResolveMedia: messageMedia{artifacts: store, workspaces: ws}.Resolve,
+		ResolveMedia: f.files.Resolve,
 		UserID:       func(*http.Request) (int64, bool) { return 1, true },
 	})
 	t.Cleanup(f.mgr.Stop)

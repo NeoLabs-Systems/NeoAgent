@@ -110,6 +110,8 @@ input[type="color"] { width: 40px; height: 28px; padding: 2px; border: 1px solid
   main { flex-direction: column; }
   #controls { width: auto; max-height: 38%; border-left: 0; border-top: 1px solid var(--line); padding: var(--space-1) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom)); }
   #bar .label { display: none; }
+  .tools { flex-direction: row; }
+  .banner { top: 70px; }
 }
 @media (pointer: coarse) {
   .icon { min-width: 44px; height: 44px; }
