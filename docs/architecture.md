@@ -67,6 +67,7 @@ Shared building blocks (sessions, sign-in, sealed secrets, rate limits, SSRF-saf
 | Skills | `skills`, `skilllearning` | Skills from `agent-data/skills`, skills learned from runs |
 | Security | `security`, `securityapi` | Tool permissions and approval prompts |
 | Credential broker | `credentials` | Password-manager sources × usages (browser, HTTP, command env, Android) and saved website logins |
+| Canvas | `canvas` | Designs and 3D parts beside the chat, their versions and exports |
 | Voice | `voice` | Live voice sessions |
 | Wearable | `wearable` | Wearable sessions and firmware updates |
 | Teach Mode | `teach` | Teach Mode recordings |
@@ -75,7 +76,7 @@ Shared building blocks (sessions, sign-in, sealed secrets, rate limits, SSRF-saf
 
 | Channel | Path | Carries |
 |---|---|---|
-| Socket.IO | `/socket.io` | `run:*`, `tool:approval_*`, `tasks:*`, `messaging:*`, `voice:*`, `computer:status` |
+| Socket.IO | `/socket.io` | `run:*`, `tool:approval_*`, `tasks:*`, `messaging:*`, `voice:*`, `canvas:*`, `computer:status` |
 | Display gateway | `/api/computer/display-ws` | noVNC stream of the cloud computer |
 | Desktop companion | `/api/computer/local/ws` | Commands to a desktop app acting as the computer |
 | Wearable gateway | `/api/wearable/ws` | Push-to-talk voice for the ESP32-S3 wearable |
