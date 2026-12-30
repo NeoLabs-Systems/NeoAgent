@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Pidätetty {arg1}: {arg2}",
   "routineAddCondition": "Lisää ehto",
   "routineComparison": "Vertailu",
-  "routineQuotedArg1": "”{arg1}”"
+  "routineQuotedArg1": "”{arg1}”",
+  "settingsScopeTeamHint": "Jaettu tiimisi kanssa",
+  "settingsPageTeams": "Tiimit",
+  "settingsTeamNoInviteLinks": "Ei kutsulinkkejä vielä.",
+  "settingsTeamHowItWorksDescription": "Miten delegoitu käyttöoikeus, ketjut ja tiimistä poistuminen toimivat."
 }

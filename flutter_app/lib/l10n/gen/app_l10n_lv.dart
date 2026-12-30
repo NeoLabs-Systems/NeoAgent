@@ -14533,4 +14533,17 @@ class AppL10nLv extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Kopīgots ar jūsu komandu';
+
+  @override
+  String get settingsPageTeams => 'Komandas';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Vēl nav ielūguma saišu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kā darbojas deleģētā piekļuve, ķēdes un izstāšanās no komandas.';
 }

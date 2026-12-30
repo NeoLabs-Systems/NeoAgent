@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Задържана {arg1}: {arg2}",
   "routineAddCondition": "Добавяне на условие",
   "routineComparison": "Сравнение",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Споделено с вашия екип",
+  "settingsPageTeams": "Екипи",
+  "settingsTeamNoInviteLinks": "Все още няма връзки за покана.",
+  "settingsTeamHowItWorksDescription": "Как работят делегираният достъп, веригите и напускането на екип."
 }

@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Aizturēta {arg1}: {arg2}",
   "routineAddCondition": "Pievienot nosacījumu",
   "routineComparison": "Salīdzinājums",
-  "routineQuotedArg1": "“{arg1}”"
+  "routineQuotedArg1": "“{arg1}”",
+  "settingsScopeTeamHint": "Kopīgots ar jūsu komandu",
+  "settingsPageTeams": "Komandas",
+  "settingsTeamNoInviteLinks": "Vēl nav ielūguma saišu.",
+  "settingsTeamHowItWorksDescription": "Kā darbojas deleģētā piekļuve, ķēdes un izstāšanās no komandas."
 }

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_l10n_bg.dart';
@@ -99,7 +99,8 @@ abstract class AppL10n {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegates.
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -107,7 +108,9 @@ abstract class AppL10n {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        ...GlobalMaterialLocalizations.delegates,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -23967,6 +23970,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'“{arg1}”'**
   String routineQuotedArg1(Object? arg1);
+
+  /// No description provided for @settingsScopeTeamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with your team'**
+  String get settingsScopeTeamHint;
+
+  /// No description provided for @settingsPageTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get settingsPageTeams;
+
+  /// No description provided for @settingsTeamNoInviteLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite links yet.'**
+  String get settingsTeamNoInviteLinks;
+
+  /// No description provided for @settingsTeamHowItWorksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How delegated access, chains, and leaving a team work.'**
+  String get settingsTeamHowItWorksDescription;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

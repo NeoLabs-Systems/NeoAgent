@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Reținută {arg1}: {arg2}",
   "routineAddCondition": "Adaugă o condiție",
   "routineComparison": "Comparație",
-  "routineQuotedArg1": "„{arg1}”"
+  "routineQuotedArg1": "„{arg1}”",
+  "settingsScopeTeamHint": "Partajat cu echipa ta",
+  "settingsPageTeams": "Echipe",
+  "settingsTeamNoInviteLinks": "Niciun link de invitație încă.",
+  "settingsTeamHowItWorksDescription": "Cum funcționează accesul delegat, lanțurile și părăsirea unei echipe."
 }

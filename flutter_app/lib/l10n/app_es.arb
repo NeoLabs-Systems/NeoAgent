@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Retenida {arg1}: {arg2}",
   "routineAddCondition": "Añadir condición",
   "routineComparison": "Comparación",
-  "routineQuotedArg1": "«{arg1}»"
+  "routineQuotedArg1": "«{arg1}»",
+  "settingsScopeTeamHint": "Compartido con tu equipo",
+  "settingsPageTeams": "Equipos",
+  "settingsTeamNoInviteLinks": "Aún no hay enlaces de invitación.",
+  "settingsTeamHowItWorksDescription": "Cómo funcionan el acceso delegado, las cadenas y salir de un equipo."
 }

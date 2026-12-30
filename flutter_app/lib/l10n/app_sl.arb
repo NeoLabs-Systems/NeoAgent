@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Zadržano {arg1}: {arg2}",
   "routineAddCondition": "Dodaj pogoj",
   "routineComparison": "Primerjava",
-  "routineQuotedArg1": "»{arg1}«"
+  "routineQuotedArg1": "»{arg1}«",
+  "settingsScopeTeamHint": "V skupni rabi z vašo ekipo",
+  "settingsPageTeams": "Ekipe",
+  "settingsTeamNoInviteLinks": "Še ni povezav za povabilo.",
+  "settingsTeamHowItWorksDescription": "Kako delujejo pooblaščeni dostop, verige in zapuščanje ekipe."
 }

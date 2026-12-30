@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Wstrzymano {arg1}: {arg2}",
   "routineAddCondition": "Dodaj warunek",
   "routineComparison": "Porównanie",
-  "routineQuotedArg1": "„{arg1}”"
+  "routineQuotedArg1": "„{arg1}”",
+  "settingsScopeTeamHint": "Udostępniane Twojemu zespołowi",
+  "settingsPageTeams": "Zespoły",
+  "settingsTeamNoInviteLinks": "Nie ma jeszcze linków zaproszeń.",
+  "settingsTeamHowItWorksDescription": "Jak działają delegowany dostęp, łańcuchy i opuszczanie zespołu."
 }

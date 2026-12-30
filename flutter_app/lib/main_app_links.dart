@@ -52,6 +52,10 @@ List<AppLink> _appLinksIn(String text) {
       icon: page.icon,
     );
   }
+  if (link.section == 'team') {
+    const page = SettingsPage.team;
+    return (title: page.label, subtitle: appStrings.settings, icon: page.icon);
+  }
   final section = AppSection.values
       .where((candidate) => candidate.name == link.section)
       .firstOrNull;

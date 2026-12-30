@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Hölls tillbaka {arg1}: {arg2}",
   "routineAddCondition": "Lägg till villkor",
   "routineComparison": "Jämförelse",
-  "routineQuotedArg1": "”{arg1}”"
+  "routineQuotedArg1": "”{arg1}”",
+  "settingsScopeTeamHint": "Delas med ditt team",
+  "settingsPageTeams": "Team",
+  "settingsTeamNoInviteLinks": "Inga inbjudningslänkar ännu.",
+  "settingsTeamHowItWorksDescription": "Hur delegerad åtkomst, kedjor och att lämna ett team fungerar."
 }

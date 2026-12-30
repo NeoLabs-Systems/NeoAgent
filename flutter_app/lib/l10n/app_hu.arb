@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Visszatartva {arg1}: {arg2}",
   "routineAddCondition": "Feltétel hozzáadása",
   "routineComparison": "Összehasonlítás",
-  "routineQuotedArg1": "„{arg1}”"
+  "routineQuotedArg1": "„{arg1}”",
+  "settingsScopeTeamHint": "Megosztva a csapatoddal",
+  "settingsPageTeams": "Csapatok",
+  "settingsTeamNoInviteLinks": "Még nincsenek meghívóhivatkozások.",
+  "settingsTeamHowItWorksDescription": "Hogyan működik a delegált hozzáférés, a láncok és a csapat elhagyása."
 }

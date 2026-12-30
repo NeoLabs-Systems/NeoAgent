@@ -14566,4 +14566,17 @@ class AppL10nBg extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Споделено с вашия екип';
+
+  @override
+  String get settingsPageTeams => 'Екипи';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Все още няма връзки за покана.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Как работят делегираният достъп, веригите и напускането на екип.';
 }

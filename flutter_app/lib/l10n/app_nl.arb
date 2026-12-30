@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Tegengehouden {arg1}: {arg2}",
   "routineAddCondition": "Voorwaarde toevoegen",
   "routineComparison": "Vergelijking",
-  "routineQuotedArg1": "“{arg1}”"
+  "routineQuotedArg1": "“{arg1}”",
+  "settingsScopeTeamHint": "Gedeeld met je team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Nog geen uitnodigingslinks.",
+  "settingsTeamHowItWorksDescription": "Hoe gedelegeerde toegang, ketens en het verlaten van een team werken."
 }

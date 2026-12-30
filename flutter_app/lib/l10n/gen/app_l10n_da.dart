@@ -14501,4 +14501,17 @@ class AppL10nDa extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Delt med dit team';
+
+  @override
+  String get settingsPageTeams => 'Teams';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Ingen invitationslinks endnu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Hvordan delegeret adgang, kæder og det at forlade et team fungerer.';
 }

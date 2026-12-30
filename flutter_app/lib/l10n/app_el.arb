@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Συγκρατήθηκε {arg1}: {arg2}",
   "routineAddCondition": "Προσθήκη συνθήκης",
   "routineComparison": "Σύγκριση",
-  "routineQuotedArg1": "«{arg1}»"
+  "routineQuotedArg1": "«{arg1}»",
+  "settingsScopeTeamHint": "Κοινοποιείται στην ομάδα σας",
+  "settingsPageTeams": "Ομάδες",
+  "settingsTeamNoInviteLinks": "Δεν υπάρχουν ακόμη σύνδεσμοι πρόσκλησης.",
+  "settingsTeamHowItWorksDescription": "Πώς λειτουργούν η εξουσιοδοτημένη πρόσβαση, οι αλυσίδες και η αποχώρηση από μια ομάδα."
 }

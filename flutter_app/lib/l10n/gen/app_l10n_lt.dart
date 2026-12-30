@@ -14567,4 +14567,17 @@ class AppL10nLt extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Bendrinama su jūsų komanda';
+
+  @override
+  String get settingsPageTeams => 'Komandos';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Pakvietimo nuorodų dar nėra.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kaip veikia deleguota prieiga, grandinės ir išėjimas iš komandos.';
 }

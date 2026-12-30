@@ -2838,8 +2838,6 @@ class _SectionBody extends StatelessWidget {
         return controller.showHealthSection
             ? HealthPanel(controller: controller)
             : ChatPanel(controller: controller);
-      case AppSection.team:
-        return TeamPanel(controller: controller);
       case AppSection.admin:
         return controller.isAdmin
             ? AdminPanel(controller: controller)

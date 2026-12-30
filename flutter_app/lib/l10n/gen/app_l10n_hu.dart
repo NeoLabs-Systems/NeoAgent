@@ -14576,4 +14576,17 @@ class AppL10nHu extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Megosztva a csapatoddal';
+
+  @override
+  String get settingsPageTeams => 'Csapatok';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Még nincsenek meghívóhivatkozások.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Hogyan működik a delegált hozzáférés, a láncok és a csapat elhagyása.';
 }

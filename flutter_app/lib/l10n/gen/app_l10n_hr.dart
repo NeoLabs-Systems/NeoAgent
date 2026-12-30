@@ -14539,4 +14539,17 @@ class AppL10nHr extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Dijeljeno s vašim timom';
+
+  @override
+  String get settingsPageTeams => 'Timovi';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Još nema poveznica za pozivnicu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kako funkcioniraju delegirani pristup, lanci i napuštanje tima.';
 }

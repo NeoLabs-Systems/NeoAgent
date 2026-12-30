@@ -14607,4 +14607,17 @@ class AppL10nGa extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '“$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Roinnte le d\'fhoireann';
+
+  @override
+  String get settingsPageTeams => 'Foirne';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Níl aon naisc chuiridh ann fós.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Conas a oibríonn rochtain tarmligthe, slabhraí agus fágáil foirne.';
 }

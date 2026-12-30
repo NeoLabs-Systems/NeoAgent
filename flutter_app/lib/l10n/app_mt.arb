@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Miżmuma {arg1}: {arg2}",
   "routineAddCondition": "Żid kundizzjoni",
   "routineComparison": "Tqabbil",
-  "routineQuotedArg1": "“{arg1}”"
+  "routineQuotedArg1": "“{arg1}”",
+  "settingsScopeTeamHint": "Maqsum mat-tim tiegħek",
+  "settingsPageTeams": "Timijiet",
+  "settingsTeamNoInviteLinks": "Għad m'hemmx links ta' stedina.",
+  "settingsTeamHowItWorksDescription": "Kif jaħdmu l-aċċess delegat, il-ktajjen u t-tluq minn tim."
 }

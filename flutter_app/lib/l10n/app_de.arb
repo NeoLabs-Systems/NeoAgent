@@ -8110,5 +8110,9 @@
   "routineHeldBackArg1Arg2": "{arg1} nicht gestartet: {arg2}",
   "routineAddCondition": "Bedingung hinzufügen",
   "routineComparison": "Vergleich",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Mit Ihrem Team geteilt",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Noch keine Einladungslinks.",
+  "settingsTeamHowItWorksDescription": "Wie delegierter Zugriff, Ketten und das Verlassen eines Teams funktionieren."
 }

@@ -14507,4 +14507,17 @@ class AppL10nEt extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Jagatud sinu meeskonnaga';
+
+  @override
+  String get settingsPageTeams => 'Meeskonnad';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Kutselinke pole veel.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kuidas delegeeritud juurdepääs, ahelad ja meeskonnast lahkumine töötavad.';
 }

@@ -14588,4 +14588,17 @@ class AppL10nRo extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Partajat cu echipa ta';
+
+  @override
+  String get settingsPageTeams => 'Echipe';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Niciun link de invitație încă.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Cum funcționează accesul delegat, lanțurile și părăsirea unei echipe.';
 }

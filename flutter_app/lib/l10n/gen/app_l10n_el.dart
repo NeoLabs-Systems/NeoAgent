@@ -14625,4 +14625,18 @@ class AppL10nEl extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '«$arg1»';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Κοινοποιείται στην ομάδα σας';
+
+  @override
+  String get settingsPageTeams => 'Ομάδες';
+
+  @override
+  String get settingsTeamNoInviteLinks =>
+      'Δεν υπάρχουν ακόμη σύνδεσμοι πρόσκλησης.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Πώς λειτουργούν η εξουσιοδοτημένη πρόσβαση, οι αλυσίδες και η αποχώρηση από μια ομάδα.';
 }

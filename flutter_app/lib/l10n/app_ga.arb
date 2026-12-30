@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Coinnithe siar {arg1}: {arg2}",
   "routineAddCondition": "Cuir coinníoll leis",
   "routineComparison": "Comparáid",
-  "routineQuotedArg1": "“{arg1}”"
+  "routineQuotedArg1": "“{arg1}”",
+  "settingsScopeTeamHint": "Roinnte le d'fhoireann",
+  "settingsPageTeams": "Foirne",
+  "settingsTeamNoInviteLinks": "Níl aon naisc chuiridh ann fós.",
+  "settingsTeamHowItWorksDescription": "Conas a oibríonn rochtain tarmligthe, slabhraí agus fágáil foirne."
 }

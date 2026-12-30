@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Sulaikyta {arg1}: {arg2}",
   "routineAddCondition": "Pridėti sąlygą",
   "routineComparison": "Palyginimas",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Bendrinama su jūsų komanda",
+  "settingsPageTeams": "Komandos",
+  "settingsTeamNoInviteLinks": "Pakvietimo nuorodų dar nėra.",
+  "settingsTeamHowItWorksDescription": "Kaip veikia deleguota prieiga, grandinės ir išėjimas iš komandos."
 }

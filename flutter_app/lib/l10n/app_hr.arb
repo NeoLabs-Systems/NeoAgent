@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Zadržano {arg1}: {arg2}",
   "routineAddCondition": "Dodaj uvjet",
   "routineComparison": "Usporedba",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Dijeljeno s vašim timom",
+  "settingsPageTeams": "Timovi",
+  "settingsTeamNoInviteLinks": "Još nema poveznica za pozivnicu.",
+  "settingsTeamHowItWorksDescription": "Kako funkcioniraju delegirani pristup, lanci i napuštanje tima."
 }

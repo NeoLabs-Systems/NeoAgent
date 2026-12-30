@@ -14624,4 +14624,17 @@ class AppL10nEs extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '«$arg1»';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Compartido con tu equipo';
+
+  @override
+  String get settingsPageTeams => 'Equipos';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Aún no hay enlaces de invitación.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Cómo funcionan el acceso delegado, las cadenas y salir de un equipo.';
 }

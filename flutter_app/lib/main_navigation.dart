@@ -24,11 +24,10 @@ enum AppSection {
   tasks,
   mcp,
   health,
-  team,
   admin,
 }
 
-enum SidebarGroup { chat, automation, team, settings, admin }
+enum SidebarGroup { chat, automation, settings, admin }
 
 extension SidebarGroupX on SidebarGroup {
   String get label {
@@ -39,8 +38,6 @@ extension SidebarGroupX on SidebarGroup {
         return appStrings.automation;
       case SidebarGroup.settings:
         return appStrings.settings;
-      case SidebarGroup.team:
-        return appStrings.team;
       case SidebarGroup.admin:
         return appStrings.admin;
     }
@@ -54,8 +51,6 @@ extension SidebarGroupX on SidebarGroup {
         return Icons.auto_awesome_outlined;
       case SidebarGroup.settings:
         return Icons.tune;
-      case SidebarGroup.team:
-        return Icons.groups_2_outlined;
       case SidebarGroup.admin:
         return Icons.admin_panel_settings_outlined;
     }
@@ -87,8 +82,6 @@ extension AppSectionX on AppSection {
         return appStrings.mcp;
       case AppSection.health:
         return appStrings.health;
-      case AppSection.team:
-        return appStrings.team;
       case AppSection.admin:
         return appStrings.admin;
     }
@@ -118,8 +111,6 @@ extension AppSectionX on AppSection {
         return Icons.hub_outlined;
       case AppSection.health:
         return Icons.favorite_border;
-      case AppSection.team:
-        return Icons.groups_2_outlined;
       case AppSection.admin:
         return Icons.admin_panel_settings_outlined;
     }
@@ -141,8 +132,6 @@ extension AppSectionX on AppSection {
         return SidebarGroup.automation;
       case AppSection.settings:
         return SidebarGroup.settings;
-      case AppSection.team:
-        return SidebarGroup.team;
       case AppSection.admin:
         return SidebarGroup.admin;
     }
@@ -193,15 +182,17 @@ extension AppSectionX on AppSection {
 }
 
 /// Who a settings page applies to. Every page names its scope above the title,
-/// so a change is never ambiguous about following the account, every agent,
-/// only the selected agent, or this app.
-enum SettingsScope { account, allAgents, agent, app }
+/// so a change is never ambiguous about following the account, the team,
+/// every agent, only the selected agent, or this app.
+enum SettingsScope { account, team, allAgents, agent, app }
 
 extension SettingsScopeX on SettingsScope {
   String get label {
     switch (this) {
       case SettingsScope.account:
         return appStrings.account;
+      case SettingsScope.team:
+        return appStrings.team;
       case SettingsScope.allAgents:
         return appStrings.settingsScopeAllAgents;
       case SettingsScope.agent:
@@ -217,6 +208,7 @@ enum SettingsPage {
   profile,
   security,
   usage,
+  team,
   agents,
   permissions,
   computer,
@@ -235,6 +227,8 @@ extension SettingsPageX on SettingsPage {
       case SettingsPage.security:
       case SettingsPage.usage:
         return SettingsScope.account;
+      case SettingsPage.team:
+        return SettingsScope.team;
       case SettingsPage.agents:
       case SettingsPage.permissions:
       case SettingsPage.computer:
@@ -258,6 +252,8 @@ extension SettingsPageX on SettingsPage {
         return appStrings.settingsPageSecurity;
       case SettingsPage.usage:
         return appStrings.settingsPageUsage;
+      case SettingsPage.team:
+        return appStrings.settingsPageTeams;
       case SettingsPage.agents:
         return appStrings.agents;
       case SettingsPage.permissions:
@@ -287,6 +283,9 @@ extension SettingsPageX on SettingsPage {
         return appStrings.settingsPageSecurityDescription;
       case SettingsPage.usage:
         return appStrings.settingsPageUsageDescription;
+      case SettingsPage.team:
+        return appStrings.letSomeoneYouWorkWithDecide +
+            appStrings.useOrDoTheSameFor;
       case SettingsPage.agents:
         return appStrings.settingsPageAgentsDescription;
       case SettingsPage.permissions:
@@ -316,6 +315,8 @@ extension SettingsPageX on SettingsPage {
         return Icons.shield_outlined;
       case SettingsPage.usage:
         return Icons.data_usage_outlined;
+      case SettingsPage.team:
+        return Icons.groups_2_outlined;
       case SettingsPage.agents:
         return Icons.smart_toy_outlined;
       case SettingsPage.permissions:

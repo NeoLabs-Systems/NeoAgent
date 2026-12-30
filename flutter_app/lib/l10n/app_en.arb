@@ -8996,5 +8996,9 @@
   "routineAddCondition": "Add condition",
   "routineComparison": "Comparison",
   "routineQuotedArg1": "“{arg1}”",
-  "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}}
+  "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}},
+  "settingsScopeTeamHint": "Shared with your team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "No invite links yet.",
+  "settingsTeamHowItWorksDescription": "How delegated access, chains, and leaving a team work."
 }

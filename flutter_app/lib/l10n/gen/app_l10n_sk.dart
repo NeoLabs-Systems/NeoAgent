@@ -14553,4 +14553,17 @@ class AppL10nSk extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '„$arg1“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Zdieľané s vaším tímom';
+
+  @override
+  String get settingsPageTeams => 'Tímy';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Zatiaľ žiadne pozývacie odkazy.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Ako funguje delegovaný prístup, reťazce a opustenie tímu.';
 }

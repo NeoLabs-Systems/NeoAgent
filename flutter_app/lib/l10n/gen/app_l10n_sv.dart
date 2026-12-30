@@ -14520,4 +14520,17 @@ class AppL10nSv extends AppL10n {
   String routineQuotedArg1(Object? arg1) {
     return '”$arg1”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Delas med ditt team';
+
+  @override
+  String get settingsPageTeams => 'Team';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Inga inbjudningslänkar ännu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Hur delegerad åtkomst, kedjor och att lämna ett team fungerar.';
 }

@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Holdt tilbage {arg1}: {arg2}",
   "routineAddCondition": "Tilføj betingelse",
   "routineComparison": "Sammenligning",
-  "routineQuotedArg1": "“{arg1}”"
+  "routineQuotedArg1": "“{arg1}”",
+  "settingsScopeTeamHint": "Delt med dit team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Ingen invitationslinks endnu.",
+  "settingsTeamHowItWorksDescription": "Hvordan delegeret adgang, kæder og det at forlade et team fungerer."
 }

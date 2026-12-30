@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Peatatud {arg1}: {arg2}",
   "routineAddCondition": "Lisa tingimus",
   "routineComparison": "Võrdlus",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Jagatud sinu meeskonnaga",
+  "settingsPageTeams": "Meeskonnad",
+  "settingsTeamNoInviteLinks": "Kutselinke pole veel.",
+  "settingsTeamHowItWorksDescription": "Kuidas delegeeritud juurdepääs, ahelad ja meeskonnast lahkumine töötavad."
 }

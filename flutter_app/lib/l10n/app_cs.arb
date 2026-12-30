@@ -8071,5 +8071,9 @@
   "routineHeldBackArg1Arg2": "Pozdrženo {arg1}: {arg2}",
   "routineAddCondition": "Přidat podmínku",
   "routineComparison": "Porovnání",
-  "routineQuotedArg1": "„{arg1}“"
+  "routineQuotedArg1": "„{arg1}“",
+  "settingsScopeTeamHint": "Sdíleno s vaším týmem",
+  "settingsPageTeams": "Týmy",
+  "settingsTeamNoInviteLinks": "Zatím žádné zvací odkazy.",
+  "settingsTeamHowItWorksDescription": "Jak funguje delegovaný přístup, řetězce a opuštění týmu."
 }
