@@ -56,8 +56,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   late final ScrollController _scrollController = ScrollController(
     initialScrollOffset: _view.scrollOffset ?? 0,
   );
-  List<SharedChatAttachment> get _pendingSharedAttachments =>
-      _view.attachments;
+  List<SharedChatAttachment> get _pendingSharedAttachments => _view.attachments;
   set _pendingSharedAttachments(List<SharedChatAttachment> value) =>
       _view.attachments = value;
   String _lastScrollContentSignature = '';
@@ -184,9 +183,13 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       _dictationCapture = null;
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(appStrings.microphoneErrorArg1(
+          SnackBar(
+            content: Text(
+              appStrings.microphoneErrorArg1(
                 widget.controller.friendlyErrorMessage(e),
-              ))),
+              ),
+            ),
+          ),
         );
       }
     }
@@ -224,9 +227,13 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(appStrings.transcriptionFailedArg1(
+          SnackBar(
+            content: Text(
+              appStrings.transcriptionFailedArg1(
                 widget.controller.friendlyErrorMessage(e),
-              ))),
+              ),
+            ),
+          ),
         );
       }
     } finally {
@@ -885,7 +892,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
             children: <Widget>[
               Opacity(
                 opacity: _awaitingInitialScrollSettle ? 0.0 : 1.0,
-                child: SelectionArea(
+                child: MarkableText(
+                  copyLabel: appStrings.copy,
                   child: NotificationListener<ScrollNotification>(
                     onNotification: _handleUserScroll,
                     child: NotificationListener<ScrollMetricsNotification>(
@@ -989,8 +997,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         onClear: _clearSharedPayload,
                       ),
                     ),
-                  if (controller.addressedRun case final run?
-                      when room == null)
+                  if (controller.addressedRun case final run? when room == null)
                     _AddressedRunStrip(
                       run: run,
                       onClear: () => controller.addressRun(null),
@@ -1226,7 +1233,9 @@ class _RateLimitStatusCard extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
-          color: usage.isReached ? _danger.withValues(alpha: 0.08) : _bgSecondary,
+          color: usage.isReached
+              ? _danger.withValues(alpha: 0.08)
+              : _bgSecondary,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: usage.isReached
@@ -1705,12 +1714,14 @@ class _ModelSetupCard extends StatelessWidget {
                   ),
                 if (admin)
                   OutlinedButton(
-                    onPressed: () => controller.openSettings(SettingsPage.models),
+                    onPressed: () =>
+                        controller.openSettings(SettingsPage.models),
                     child: Text(appStrings.noAiModelJustForMe),
                   )
                 else
                   FilledButton.icon(
-                    onPressed: () => controller.openSettings(SettingsPage.models),
+                    onPressed: () =>
+                        controller.openSettings(SettingsPage.models),
                     icon: const Icon(Icons.add_rounded, size: 18),
                     label: Text(appStrings.addApiKey),
                   ),

@@ -202,9 +202,9 @@ List<AppSection> _groupSections(
   NeoAgentController controller,
   SidebarGroup group,
 ) {
-  return _mainSections(
-    controller,
-  ).where((section) => section.group == group).toList();
+  return _mainSections(controller)
+      .where((section) => section.group == group)
+      .toList();
 }
 
 /// The section a group opens on when it is selected as a whole.
@@ -1247,15 +1247,8 @@ class _ChatBubble extends StatelessWidget {
                       steps!,
                     ],
                     ?footer,
-                    const SizedBox(height: 10),
-                    Text(
-                      entry.createdAtLabel,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: isUser
-                            ? const Color(0xCCFFFFFF)
-                            : _textSecondary,
-                      ),
-                    ),
+                    const SizedBox(height: 4),
+                    _MessageFoot(entry: entry),
                   ],
                 ),
               ),

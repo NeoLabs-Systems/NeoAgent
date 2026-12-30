@@ -129,6 +129,7 @@ import 'src/voice_work_clicks.dart';
 import 'src/local_backend_installer.dart';
 import 'src/local_runtime_manager.dart';
 import 'src/loading/page_skeletons.dart';
+import 'src/markable_text.dart';
 import 'src/mascot/mascot_mood.dart';
 import 'src/mascot/neo_mascot.dart';
 import 'src/messaging_access_summary.dart';
@@ -171,6 +172,7 @@ import 'features/tasks/task_blocks.dart';
 import 'features/tasks/task_recommendations.dart';
 import 'features/tasks/task_schedule.dart';
 import 'features/tasks/task_sentence.dart';
+
 import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:neoagent_flutter/src/l10n/widget_localizations.dart';
 
@@ -225,6 +227,7 @@ part 'main_messaging_hub.dart';
 part 'main_group_decisions.dart';
 part 'main_runs.dart';
 part 'main_background_work.dart';
+part 'main_message_foot.dart';
 part 'main_run_activity.dart';
 part 'main_run_steps.dart';
 part 'main_run_thinking.dart';
