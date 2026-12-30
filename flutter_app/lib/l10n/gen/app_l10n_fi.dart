@@ -14579,4 +14579,17 @@ class AppL10nFi extends AppL10n {
   String approvalFromChat(String title) {
     return 'Keskustelusta ”$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Jaettu tiimisi kanssa';
+
+  @override
+  String get settingsPageTeams => 'Tiimit';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Ei kutsulinkkejä vielä.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Miten delegoitu käyttöoikeus, ketjut ja tiimistä poistuminen toimivat.';
 }

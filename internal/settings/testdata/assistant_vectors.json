@@ -127,11 +127,11 @@
        },
        {
         "value": "neorouter_openai",
-        "label": "NeoRouter · GPT-Live"
+        "label": "NeoRouter \u00b7 GPT-Live"
        },
        {
         "value": "neorouter_google",
-        "label": "NeoRouter · Gemini Live"
+        "label": "NeoRouter \u00b7 Gemini Live"
        },
        {
         "value": "speech",
@@ -361,6 +361,15 @@
        ],
        "link": "https://agent.example/app/open/settings/usage"
       },
+      "team": {
+       "summary": "Team access: who manages this account, teammates you manage, and invite links.",
+       "anchors": [
+        "managedBy",
+        "managing",
+        "inviteLinks"
+       ],
+       "link": "https://agent.example/app/open/settings/team"
+      },
       "agents": {
        "summary": "The user's agents (bots): create, rename, delegate, default agent.",
        "anchors": [
@@ -569,6 +578,15 @@
         "tokenUsage"
        ],
        "link": "https://agent.example/app/open/settings/usage"
+      },
+      "team": {
+       "summary": "Team access: who manages this account, teammates you manage, and invite links.",
+       "anchors": [
+        "managedBy",
+        "managing",
+        "inviteLinks"
+       ],
+       "link": "https://agent.example/app/open/settings/team"
       },
       "agents": {
        "summary": "The user's agents (bots): create, rename, delegate, default agent.",
@@ -917,11 +935,11 @@
        },
        {
         "value": "neorouter_openai",
-        "label": "NeoRouter · GPT-Live"
+        "label": "NeoRouter \u00b7 GPT-Live"
        },
        {
         "value": "neorouter_google",
-        "label": "NeoRouter · Gemini Live"
+        "label": "NeoRouter \u00b7 Gemini Live"
        },
        {
         "value": "speech",
@@ -1019,6 +1037,15 @@
         "tokenUsage"
        ],
        "link": "https://agent.example/app/open/settings/usage"
+      },
+      "team": {
+       "summary": "Team access: who manages this account, teammates you manage, and invite links.",
+       "anchors": [
+        "managedBy",
+        "managing",
+        "inviteLinks"
+       ],
+       "link": "https://agent.example/app/open/settings/team"
       },
       "agents": {
        "summary": "The user's agents (bots): create, rename, delegate, default agent.",
@@ -1222,7 +1249,7 @@
     "error": "Unknown integration \"slack\". Use one of: google, notion.",
     "expected": {
      "section": "settings | integrations | skills | mcp | tasks | memory | devices | health | runs",
-     "page": "settings page when section is settings: profile | security | usage | agents | permissions | computer | models | behavior | voice | messaging | general | system",
+     "page": "settings page when section is settings: profile | security | usage | team | agents | permissions | computer | models | behavior | voice | messaging | general | system",
      "focus": "optional: an anchor of that settings page, or an integration key"
     }
    },
@@ -1236,10 +1263,10 @@
    },
    "result": {
     "success": false,
-    "error": "Unknown settings page \"nope\". Use one of: profile, security, usage, agents, permissions, computer, models, behavior, voice, messaging, general, system.",
+    "error": "Unknown settings page \"nope\". Use one of: profile, security, usage, team, agents, permissions, computer, models, behavior, voice, messaging, general, system.",
     "expected": {
      "section": "settings | integrations | skills | mcp | tasks | memory | devices | health | runs",
-     "page": "settings page when section is settings: profile | security | usage | agents | permissions | computer | models | behavior | voice | messaging | general | system",
+     "page": "settings page when section is settings: profile | security | usage | team | agents | permissions | computer | models | behavior | voice | messaging | general | system",
      "focus": "optional: an anchor of that settings page, or an integration key"
     }
    },
@@ -1257,7 +1284,7 @@
     "error": "The voice page has no \"x\". Use one of: callMode, inputMode, liveProvider, liveModel, liveVoice, speechToText, textToSpeech, voiceReplyModel.",
     "expected": {
      "section": "settings | integrations | skills | mcp | tasks | memory | devices | health | runs",
-     "page": "settings page when section is settings: profile | security | usage | agents | permissions | computer | models | behavior | voice | messaging | general | system",
+     "page": "settings page when section is settings: profile | security | usage | team | agents | permissions | computer | models | behavior | voice | messaging | general | system",
      "focus": "optional: an anchor of that settings page, or an integration key"
     }
    },
@@ -1283,7 +1310,7 @@
     "error": "Unknown app section \"bogus\". Use one of: settings, integrations, skills, mcp, tasks, memory, devices, health, runs.",
     "expected": {
      "section": "settings | integrations | skills | mcp | tasks | memory | devices | health | runs",
-     "page": "settings page when section is settings: profile | security | usage | agents | permissions | computer | models | behavior | voice | messaging | general | system",
+     "page": "settings page when section is settings: profile | security | usage | team | agents | permissions | computer | models | behavior | voice | messaging | general | system",
      "focus": "optional: an anchor of that settings page, or an integration key"
     }
    },

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Tērzēšana un tās ziņojumi tiek dzēsti, un iesāktais darbs apstājas. Tas, ko aģents atceras, paliek, tāpat kā izpildes žurnāls.",
   "chatAsksYou": "{title}: ir jautājums jums",
   "chatsWaiting": "{count, plural, zero{{count} tērzēšanu gaida jūs} one{{count} tērzēšana gaida jūs} other{{count} tērzēšanas gaida jūs}}",
-  "approvalFromChat": "No tērzēšanas “{title}”"
+  "approvalFromChat": "No tērzēšanas “{title}”",
+  "settingsScopeTeamHint": "Kopīgots ar jūsu komandu",
+  "settingsPageTeams": "Komandas",
+  "settingsTeamNoInviteLinks": "Vēl nav ielūguma saišu.",
+  "settingsTeamHowItWorksDescription": "Kā darbojas deleģētā piekļuve, ķēdes un izstāšanās no komandas."
 }

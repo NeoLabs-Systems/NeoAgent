@@ -14583,4 +14583,17 @@ class AppL10nLv extends AppL10n {
   String approvalFromChat(String title) {
     return 'No tērzēšanas “$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Kopīgots ar jūsu komandu';
+
+  @override
+  String get settingsPageTeams => 'Komandas';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Vēl nav ielūguma saišu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kā darbojas deleģētā piekļuve, ķēdes un izstāšanās no komandas.';
 }

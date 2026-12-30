@@ -72,7 +72,7 @@ func (p *Platform) SendInteraction(ctx context.Context, chatID string, in messag
 		return messaging.SendAsText(ctx, p, chatID, in)
 	}
 	text := slackapi.NewSectionBlock(slackapi.NewTextBlockObject(slackapi.MarkdownType, mrkdwn(in), false, false), nil, nil)
-	_, ts, err := p.api.PostMessageContext(ctx, chatID, slackapi.MsgOptionText(in.Text(), false),
+	ts, err := p.post(ctx, chatID, slackapi.MsgOptionText(in.Text(), false),
 		slackapi.MsgOptionBlocks(text, slackapi.NewActionBlock("", elements...)))
 	return messaging.InteractionRef{MessageID: ts}, err
 }
@@ -82,7 +82,8 @@ func (p *Platform) DeleteInteraction(ctx context.Context, chatID string, ref mes
 	if p.botToken == "" || ref.MessageID == "" {
 		return nil
 	}
-	_, _, err := p.api.DeleteMessageContext(ctx, chatID, ref.MessageID)
+	channel, _ := messaging.SplitThread(chatID)
+	_, _, err := p.api.DeleteMessageContext(ctx, channel, ref.MessageID)
 	return err
 }
 
@@ -109,8 +110,8 @@ func (p *Platform) handleInteractivity(payload map[string]any) messaging.Webhook
 	channel, _ := payload["channel"].(map[string]any)
 	container, _ := payload["container"].(map[string]any)
 	actions, _ := payload["actions"].([]any)
-	sender, chatID, ts := field(user, "id"), field(channel, "id"), field(container, "message_ts")
-	if sender == "" || chatID == "" || ts == "" || len(actions) == 0 || sender == p.botID() {
+	sender, channelID, ts := field(user, "id"), field(channel, "id"), field(container, "message_ts")
+	if sender == "" || channelID == "" || ts == "" || len(actions) == 0 || sender == p.botID() {
 		return ok
 	}
 	action, _ := actions[0].(map[string]any)
@@ -129,11 +130,12 @@ func (p *Platform) handleInteractivity(payload map[string]any) messaging.Webhook
 		return ok
 	}
 	// Direct-message channel ids start with D.
-	isGroup := !strings.HasPrefix(chatID, "D")
+	isGroup := !strings.HasPrefix(channelID, "D")
 	actor := messaging.Actor{Sender: sender, SenderName: field(user, "name"), SenderUsername: field(user, "username"), IsGroup: isGroup}
 	if isGroup {
-		actor.GroupID, actor.ChannelID = chatID, chatID
+		actor.GroupID, actor.ChannelID = channelID, channelID
 	}
-	p.ev.InteractionResponse(messaging.InteractionResponse{Platform: "slack", ChatID: chatID, MessageID: ts, Choices: choices, Actor: actor})
+	p.ev.InteractionResponse(messaging.InteractionResponse{Platform: "slack", ChatID: conversationID(channelID, field(container, "thread_ts"), ts),
+		MessageID: ts, Choices: choices, Actor: actor})
 	return ok
 }

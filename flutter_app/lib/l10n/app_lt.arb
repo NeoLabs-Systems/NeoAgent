@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Pokalbis ir jo žinutės ištrinami, o vykdomas darbas sustoja. Tai, ką agentas įsiminė, lieka, kaip ir vykdymo žurnalas.",
   "chatAsksYou": "{title}: yra klausimas jums",
   "chatsWaiting": "{count, plural, one{{count} pokalbis laukia jūsų} few{{count} pokalbiai laukia jūsų} other{{count} pokalbių laukia jūsų}}",
-  "approvalFromChat": "Iš pokalbio „{title}“"
+  "approvalFromChat": "Iš pokalbio „{title}“",
+  "settingsScopeTeamHint": "Bendrinama su jūsų komanda",
+  "settingsPageTeams": "Komandos",
+  "settingsTeamNoInviteLinks": "Pakvietimo nuorodų dar nėra.",
+  "settingsTeamHowItWorksDescription": "Kaip veikia deleguota prieiga, grandinės ir išėjimas iš komandos."
 }

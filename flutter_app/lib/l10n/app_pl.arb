@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Czat i jego wiadomości zostaną usunięte, a trwająca praca się zatrzyma. To, co agent z niego zapamiętał, zostaje, podobnie jak dziennik uruchomień.",
   "chatAsksYou": "{title} ma do Ciebie pytanie",
   "chatsWaiting": "{count, plural, one{1 czat czeka na Ciebie} few{{count} czaty czekają na Ciebie} many{{count} czatów czeka na Ciebie} other{{count} czatu czeka na Ciebie}}",
-  "approvalFromChat": "Z czatu „{title}”"
+  "approvalFromChat": "Z czatu „{title}”",
+  "settingsScopeTeamHint": "Udostępniane Twojemu zespołowi",
+  "settingsPageTeams": "Zespoły",
+  "settingsTeamNoInviteLinks": "Nie ma jeszcze linków zaproszeń.",
+  "settingsTeamHowItWorksDescription": "Jak działają delegowany dostęp, łańcuchy i opuszczanie zespołu."
 }

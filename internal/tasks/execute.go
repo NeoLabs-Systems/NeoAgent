@@ -395,6 +395,14 @@ func (r *Runtime) deliverTaskResultIfNeeded(ctx context.Context, userID int64, a
 	if text == "" {
 		return nil
 	}
+	// The result matters more than its attachment: one that can no longer go
+	// out (the file is gone, the platform changed) does not take the text along.
+	if media != "" {
+		if err := r.cfg.Messaging.CheckAttachment(ctx, userID, agentID, *delivery.NotifyTarget, media); err != nil {
+			r.log.Warn("Task attachment left out of the result", "task", taskID, "platform", delivery.NotifyTarget.Platform, "err", err)
+			media = ""
+		}
+	}
 	formatted := r.cfg.Messaging.FormatOutgoing(delivery.NotifyTarget.Platform, text)
 	if strings.TrimSpace(formatted) == "[NO RESPONSE]" {
 		delivery.NoResponse = true

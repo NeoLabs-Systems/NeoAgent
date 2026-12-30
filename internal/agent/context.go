@@ -3,7 +3,6 @@ package agent
 import (
 	"context"
 	"database/sql"
-	"encoding/base64"
 	"encoding/json"
 	"math"
 	"os"
@@ -395,16 +394,7 @@ func userTurn(message string, attachments []Attachment) llm.Message {
 		if err != nil {
 			continue
 		}
-		mime := "image/jpeg"
-		switch {
-		case strings.HasSuffix(a.Path, ".png"):
-			mime = "image/png"
-		case strings.HasSuffix(a.Path, ".gif"):
-			mime = "image/gif"
-		case strings.HasSuffix(a.Path, ".webp"):
-			mime = "image/webp"
-		}
-		parts = append(parts, map[string]any{"type": "image_url", "image_url": map[string]any{"url": "data:" + mime + ";base64," + base64.StdEncoding.EncodeToString(data)}})
+		parts = append(parts, ai.ImagePart(ImageMIMEType(a.Path, ""), data))
 	}
 	if len(parts) == 1 {
 		return llm.Message{Role: "user", Content: message}

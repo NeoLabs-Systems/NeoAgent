@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Keskustelu ja sen viestit poistetaan, ja käynnissä oleva työ pysähtyy. Se, mitä agentti siitä muistaa, säilyy, samoin suoritusloki.",
   "chatAsksYou": "Keskustelussa {title} on sinulle kysymys",
   "chatsWaiting": "{count, plural, one{1 keskustelu odottaa sinua} other{{count} keskustelua odottaa sinua}}",
-  "approvalFromChat": "Keskustelusta ”{title}”"
+  "approvalFromChat": "Keskustelusta ”{title}”",
+  "settingsScopeTeamHint": "Jaettu tiimisi kanssa",
+  "settingsPageTeams": "Tiimit",
+  "settingsTeamNoInviteLinks": "Ei kutsulinkkejä vielä.",
+  "settingsTeamHowItWorksDescription": "Miten delegoitu käyttöoikeus, ketjut ja tiimistä poistuminen toimivat."
 }

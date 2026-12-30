@@ -24,156 +24,79 @@ class _ManagedBySection extends StatelessWidget {
   Widget build(BuildContext context) {
     final summary = controller.accessSummary;
     final managedBy = summary?.managedBy;
-    final Widget body;
+    final List<Widget> children;
     if (summary == null) {
-      body = const _LoadingPlaceholder();
+      children = const <Widget>[_SettingsBlock(child: _LoadingPlaceholder())];
     } else if (managedBy == null) {
-      body = _NotManaged(controller: controller);
+      children = <Widget>[
+        _SettingsRow(
+          label: appStrings.onYourOwnTheDefault,
+          description:
+              appStrings.youReOnYourOwnYou + appStrings.aTeammateSentYouAnInvite,
+          control: OutlinedButton.icon(
+            onPressed: () => _showRedeemInviteDialog(context, controller),
+            icon: const Icon(Icons.link_rounded, size: 16),
+            label: Text(appStrings.enterInviteLink),
+          ),
+        ),
+      ];
     } else {
-      body = _ManagedByDetails(
-        controller: controller,
-        managedBy: managedBy,
-        permissions: summary.permissions,
-      );
+      final manager = managedBy.manager;
+      final since = managedBy.since;
+      final details = <String>[
+        if (since != null) appStrings.sinceArg1(_formatDate(since)),
+        if (managedBy.chain.length > 1)
+          appStrings.chainArg1(
+                managedBy.chain.map((person) => person.label).join(' › '),
+              ) +
+              appStrings.aDecisionHigherUpTheChain,
+      ];
+      children = <Widget>[
+        _SettingsRow(
+          label: appStrings.arg1ManagesThisAccount(manager.label),
+          description: details.isEmpty ? null : details.join('\n'),
+          control: OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: _danger,
+              side: BorderSide(color: _danger.withValues(alpha: 0.45)),
+            ),
+            onPressed: () => _confirmDelete(
+              context,
+              title: appStrings.leaveArg1STeam(manager.label),
+              message: [
+                appStrings.everythingArg1TurnedOffForYour(manager.label) +
+                    appStrings.backOn,
+                if (controller.accessSummary?.managing.isNotEmpty ?? false)
+                  appStrings.thePeopleYouManageStayWith,
+              ].join(' '),
+              confirmLabel: 'Leave',
+              onConfirm: () async {
+                await controller.leaveManager();
+              },
+            ),
+            icon: const Icon(Icons.logout_rounded, size: 16),
+            label: Text(appStrings.leave),
+          ),
+        ),
+        for (final permission in summary.permissions)
+          _AccessPermissionRow(
+            permission: permission,
+            source: _managedBySourceLabel(permission),
+            trailing: _StatusPill(
+              label: permission.allowed ? 'Allowed' : 'Off',
+              color: permission.allowed ? _success : _textMuted,
+            ),
+          ),
+      ];
     }
-    return _SectionCard(title: appStrings.managedBy, child: body);
-  }
-}
-
-class _NotManaged extends StatelessWidget {
-  const _NotManaged({required this.controller});
-
-  final NeoAgentController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(
-          appStrings.youReOnYourOwnYou + appStrings.aTeammateSentYouAnInvite,
-          style: TextStyle(color: _textSecondary, height: 1.45),
-        ),
-        const SizedBox(height: 14),
-        OutlinedButton.icon(
-          onPressed: () => _showRedeemInviteDialog(context, controller),
-          icon: Icon(Icons.link),
-          label: Text(appStrings.enterInviteLink),
-        ),
-      ],
-    );
-  }
-}
-
-class _ManagedByDetails extends StatelessWidget {
-  const _ManagedByDetails({
-    required this.controller,
-    required this.managedBy,
-    required this.permissions,
-  });
-
-  final NeoAgentController controller;
-  final ManagedBy managedBy;
-  final List<AccessPermission> permissions;
-
-  @override
-  Widget build(BuildContext context) {
-    final manager = managedBy.manager;
-    final since = managedBy.since;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Icon(Icons.supervisor_account_outlined, color: _accent),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Text(
-                    appStrings.arg1ManagesThisAccount(manager.label),
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  if (since != null)
-                    Text(
-                      appStrings.sinceArg1(_formatDate(since)),
-                      style: TextStyle(color: _textMuted, fontSize: 12.5),
-                    ),
-                ],
-              ),
-            ),
-          ],
-        ),
-        if (managedBy.chain.length > 1) ...<Widget>[
-          const SizedBox(height: 10),
-          Text(
-            appStrings.chainArg1(
-                  managedBy.chain.map((person) => person.label).join(' › '),
-                ) +
-                appStrings.aDecisionHigherUpTheChain,
-            style: TextStyle(color: _textSecondary, fontSize: 13),
-          ),
-        ],
-        const SizedBox(height: 14),
-        _AccessPermissionList(controller: controller, permissions: permissions),
-        const SizedBox(height: 14),
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: _danger,
-            side: BorderSide(color: _danger.withValues(alpha: 0.6)),
-          ),
-          onPressed: () => _confirmDelete(
-            context,
-            title: appStrings.leaveArg1STeam(manager.label),
-            message: [
-              appStrings.everythingArg1TurnedOffForYour(manager.label) +
-                  appStrings.backOn,
-              if (controller.accessSummary?.managing.isNotEmpty ?? false)
-                appStrings.thePeopleYouManageStayWith,
-            ].join(' '),
-            confirmLabel: 'Leave',
-            onConfirm: () async {
-              await controller.leaveManager();
-            },
-          ),
-          icon: Icon(Icons.logout),
-          label: Text(appStrings.leave),
-        ),
-      ],
-    );
-  }
-}
-
-/// Read-only list of an account's own permissions and who decided each one.
-class _AccessPermissionList extends StatelessWidget {
-  const _AccessPermissionList({
-    required this.controller,
-    required this.permissions,
-  });
-
-  final NeoAgentController controller;
-  final List<AccessPermission> permissions;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: permissions
-          .map(
-            (permission) => _AccessPermissionRow(
-              permission: permission,
-              source: _sourceLabel(permission),
-              trailing: _StatusPill(
-                label: permission.allowed ? 'Allowed' : 'Off',
-                color: permission.allowed ? _success : _textMuted,
-              ),
-            ),
-          )
-          .toList(growable: false),
+    return _SettingsGroup(
+      anchor: 'managedBy',
+      title: appStrings.managedBy,
+      children: children,
     );
   }
 
-  String _sourceLabel(AccessPermission permission) {
+  static String _managedBySourceLabel(AccessPermission permission) {
     final setBy = permission.setBy;
     if (setBy == null) return '';
     return permission.allowed
@@ -199,17 +122,33 @@ class _AccessPermissionRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final info = _categoryInfo(permission.key);
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       child: Row(
         children: <Widget>[
-          Icon(info.icon, size: 18, color: _textSecondary),
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: _bgTertiary,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(info.icon, size: 16, color: _textSecondary),
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
-                Text(info.label),
-                if (source.isNotEmpty)
+                Text(
+                  info.label,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: _textPrimary,
+                  ),
+                ),
+                if (source.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 2),
                   Row(
                     children: <Widget>[
                       if (locked) ...<Widget>[
@@ -219,15 +158,16 @@ class _AccessPermissionRow extends StatelessWidget {
                       Flexible(
                         child: Text(
                           source,
-                          style: TextStyle(color: _textMuted, fontSize: 12),
+                          style: TextStyle(color: _textMuted, fontSize: 12.5),
                         ),
                       ),
                     ],
                   ),
+                ],
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 12),
           trailing,
         ],
       ),
@@ -424,10 +364,11 @@ class _InvitePreviewDetails extends StatelessWidget {
   }
 }
 
-// ── Team page (every account) ───────────────────────────────────────────────
+// ── Team settings page (every account) ──────────────────────────────────────
 
-/// Who manages this account, whom it manages, and the invite links that set
-/// that up. Open to every account; it has nothing to do with server admin.
+/// Settings › Teams: who manages this account, whom it manages, and the invite
+/// links that set that up. Open to every account; it has nothing to do with
+/// server admin.
 class TeamPanel extends StatefulWidget {
   const TeamPanel({super.key, required this.controller});
 
@@ -456,34 +397,16 @@ class _TeamPanelState extends State<TeamPanel> {
     final inTeam =
         summary != null &&
         (summary.managedBy != null || summary.managing.isNotEmpty);
-    return ListView(
-      padding: _pagePadding(context),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
-        _PageTitle(
-          title: appStrings.team,
-          subtitle:
-              appStrings.letSomeoneYouWorkWithDecide +
-              appStrings.useOrDoTheSameFor,
-        ),
-        if (_controller.errorMessage != null) ...<Widget>[
-          _InlineError(
-            message: _controller.errorMessage!,
-            onDismiss: _controller.clearInlineError,
-          ),
-          const SizedBox(height: 16),
-        ],
-        _SectionStack(
-          children: <Widget>[
-            // Shown open until the account is part of a team, then folded
-            // away.
-            _TeamExplainer(
-              key: ValueKey<bool>(inTeam),
-              initiallyExpanded: !inTeam,
-            ),
-            _ManagedBySection(controller: _controller),
-            _ManagingSection(controller: _controller, summary: summary),
-            _InviteLinksSection(controller: _controller, summary: summary),
-          ],
+        _ManagedBySection(controller: _controller),
+        _ManagingSection(controller: _controller, summary: summary),
+        _InviteLinksSection(controller: _controller, summary: summary),
+        // Shown open until the account is part of a team, then folded away.
+        _TeamExplainer(
+          key: ValueKey<bool>(inTeam),
+          initiallyExpanded: !inTeam,
         ),
       ],
     );
@@ -492,12 +415,19 @@ class _TeamPanelState extends State<TeamPanel> {
 
 /// Plain-language difference between an account on its own and one that has
 /// joined a team through an invite link.
-class _TeamExplainer extends StatelessWidget {
+class _TeamExplainer extends StatefulWidget {
   const _TeamExplainer({super.key, required this.initiallyExpanded});
 
   final bool initiallyExpanded;
 
-  static final List<(IconData, String, String)> _points =
+  @override
+  State<_TeamExplainer> createState() => _TeamExplainerState();
+}
+
+class _TeamExplainerState extends State<_TeamExplainer> {
+  late bool _expanded = widget.initiallyExpanded;
+
+  static List<(IconData, String, String)> get _points =>
       <(IconData, String, String)>[
         (
           Icons.person_outline,
@@ -506,7 +436,7 @@ class _TeamExplainer extends StatelessWidget {
               appStrings.permissionsToolPermissionsNobodyElseCan,
         ),
         (
-          Icons.link,
+          Icons.link_rounded,
           appStrings.joiningATeam,
           appStrings.aTeammateSendsYouAnInvite +
               appStrings.decideWhichToolsYourAgentMay +
@@ -519,7 +449,7 @@ class _TeamExplainer extends StatelessWidget {
               appStrings.decisionHigherUpTheChainWins +
               appStrings.nameOfWhoeverMadeIt,
         ),
-        (Icons.logout, 'Leaving', appStrings.youCanLeaveATeamAt),
+        (Icons.logout_rounded, 'Leaving', appStrings.youCanLeaveATeamAt),
         (
           Icons.admin_panel_settings_outlined,
           appStrings.notTheSameAsAdmin,
@@ -530,27 +460,34 @@ class _TeamExplainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: Theme(
-        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
-        child: ExpansionTile(
-          initiallyExpanded: initiallyExpanded,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 20),
-          childrenPadding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-          leading: Icon(Icons.help_outline, color: _accent),
-          title: Text(
-            appStrings.howTeamsWork,
-            style: TextStyle(fontWeight: FontWeight.w700),
-          ),
-          children: _points
-              .map(
-                (point) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
+    return _SettingsGroup(
+      title: appStrings.howTeamsWork,
+      description: appStrings.settingsTeamHowItWorksDescription,
+      trailing: TextButton(
+        onPressed: () => setState(() => _expanded = !_expanded),
+        child: Text(_expanded ? appStrings.settingsHide : appStrings.settingsShow),
+      ),
+      children: !_expanded
+          ? const <Widget>[]
+          : <Widget>[
+              for (final point in _points)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 14,
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Icon(point.$1, size: 18, color: _textSecondary),
+                      Container(
+                        width: 32,
+                        height: 32,
+                        decoration: BoxDecoration(
+                          color: _bgTertiary,
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: Icon(point.$1, size: 16, color: _textSecondary),
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
@@ -558,16 +495,19 @@ class _TeamExplainer extends StatelessWidget {
                           children: <Widget>[
                             Text(
                               point.$2,
-                              style: const TextStyle(
+                              style: TextStyle(
+                                fontSize: 14,
                                 fontWeight: FontWeight.w600,
+                                color: _textPrimary,
                               ),
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: 3),
                             Text(
                               point.$3,
                               style: TextStyle(
+                                fontSize: 13,
                                 color: _textSecondary,
-                                height: 1.4,
+                                height: 1.45,
                               ),
                             ),
                           ],
@@ -576,10 +516,7 @@ class _TeamExplainer extends StatelessWidget {
                     ],
                   ),
                 ),
-              )
-              .toList(growable: false),
-        ),
-      ),
+            ],
     );
   }
 }
@@ -647,30 +584,37 @@ class _ManagingSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final managing = summary?.managing ?? const <ManagedAccount>[];
-    return _SectionCard(
+    return _SettingsGroup(
+      anchor: 'managing',
       title: appStrings.managing,
-      child: managing.isEmpty
-          ? Text(
-              appStrings.youDonTManageAnyoneYet +
-                  appStrings.sendItToATeammateWith,
-              style: TextStyle(color: _textSecondary, height: 1.45),
-            )
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: <Widget>[
-                for (var i = 0; i < managing.length; i++) ...<Widget>[
-                  if (i > 0) const SizedBox(height: 10),
-                  _ManagedAccountCard(
-                    key: ValueKey<int>(managing[i].person.id),
-                    controller: controller,
-                    account: managing[i],
-                    // One teammate: show their switches. Several: a compact
-                    // list.
-                    initiallyExpanded: managing.length == 1,
+      trailing: managing.isEmpty
+          ? null
+          : NeoSettingsTag(palette: _palette, label: '${managing.length}'),
+      children: managing.isEmpty
+          ? <Widget>[
+              _SettingsBlock(
+                child: Text(
+                  appStrings.youDonTManageAnyoneYet +
+                      appStrings.sendItToATeammateWith,
+                  style: TextStyle(
+                    color: _textSecondary,
+                    fontSize: 13.5,
+                    height: 1.45,
                   ),
-                ],
-              ],
-            ),
+                ),
+              ),
+            ]
+          : <Widget>[
+              for (final account in managing)
+                _ManagedAccountCard(
+                  key: ValueKey<int>(account.person.id),
+                  controller: controller,
+                  account: account,
+                  // One teammate: show their switches. Several: a compact
+                  // list.
+                  initiallyExpanded: managing.length == 1,
+                ),
+            ],
     );
   }
 }
@@ -702,78 +646,118 @@ class _ManagedAccountCardState extends State<_ManagedAccountCard> {
     final since = account.since;
     final myId = _asInt(controller.user?['id']);
     final allowed = account.permissions.where((p) => p.allowed).length;
-    return _RowSurface(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Row(
-            children: <Widget>[
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      person.label,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 15,
-                      ),
-                    ),
-                    Text(
-                      [
-                        '@${person.username}',
-                        if (since != null)
-                          appStrings.sinceArg12(_formatDate(since)),
-                        appStrings.arg1OfArg2ToolsAllowed(
-                          allowed,
-                          account.permissions.length,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        InkWell(
+          onTap: () => setState(() => _expanded = !_expanded),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 32,
+                  height: 32,
+                  decoration: BoxDecoration(
+                    color: _bgTertiary,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: Icon(
+                    Icons.person_outline_rounded,
+                    size: 16,
+                    color: _textSecondary,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        person.label,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14.5,
+                          color: _textPrimary,
                         ),
-                      ].join(' · '),
-                      style: TextStyle(color: _textMuted, fontSize: 12.5),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        [
+                          '@${person.username}',
+                          if (since != null)
+                            appStrings.sinceArg12(_formatDate(since)),
+                          appStrings.arg1OfArg2ToolsAllowed(
+                            allowed,
+                            account.permissions.length,
+                          ),
+                        ].join(' · '),
+                        style: TextStyle(color: _textSecondary, fontSize: 13),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                IconButton(
+                  tooltip: _expanded ? 'Hide tools' : appStrings.showTools,
+                  onPressed: () => setState(() => _expanded = !_expanded),
+                  icon: AnimatedRotation(
+                    turns: _expanded ? 0.5 : 0,
+                    duration: const Duration(milliseconds: 180),
+                    child: Icon(
+                      Icons.expand_more_rounded,
+                      size: 20,
+                      color: _textSecondary,
                     ),
-                  ],
+                  ),
                 ),
-              ),
-              IconButton(
-                tooltip: _expanded ? 'Hide tools' : appStrings.showTools,
-                onPressed: () => setState(() => _expanded = !_expanded),
-                icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
-              ),
-              TextButton(
-                onPressed: () => _confirmDelete(
-                  context,
-                  title: appStrings.stopManagingArg1(person.label),
-                  message:
-                      appStrings.everythingYouTurnedOffForArg1(person.label) +
-                      appStrings.onTheyCanJoinAgainOnly,
-                  confirmLabel: appStrings.stopManaging,
-                  onConfirm: () => controller.releaseManagedAccount(person.id),
+                TextButton(
+                  style: TextButton.styleFrom(foregroundColor: _danger),
+                  onPressed: () => _confirmDelete(
+                    context,
+                    title: appStrings.stopManagingArg1(person.label),
+                    message:
+                        appStrings.everythingYouTurnedOffForArg1(person.label) +
+                        appStrings.onTheyCanJoinAgainOnly,
+                    confirmLabel: appStrings.stopManaging,
+                    onConfirm: () => controller.releaseManagedAccount(person.id),
+                  ),
+                  child: Text(appStrings.stopManaging),
                 ),
-                child: Text(appStrings.stopManaging),
-              ),
-            ],
-          ),
-          if (_expanded) const SizedBox(height: 8),
-          if (_expanded)
-            ...account.permissions.map(
-              (permission) => _AccessPermissionRow(
-                permission: permission,
-                locked: !permission.editable,
-                source: _managedSource(permission, myId),
-                trailing: Switch(
-                  value: permission.allowed,
-                  onChanged: permission.editable
-                      ? (allowed) => controller.setManagedPermission(
-                          person.id,
-                          permission.key,
-                          allowed,
-                        )
-                      : null,
-                ),
-              ),
+              ],
             ),
+          ),
+        ),
+        if (_expanded) ...<Widget>[
+          Divider(height: 1, thickness: 1, color: _border),
+          ColoredBox(
+            color: _bgSecondary.withValues(alpha: 0.45),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                for (var i = 0; i < account.permissions.length; i++) ...<Widget>[
+                  if (i > 0) Divider(height: 1, thickness: 1, color: _border),
+                  _AccessPermissionRow(
+                    permission: account.permissions[i],
+                    locked: !account.permissions[i].editable,
+                    source: _managedSource(account.permissions[i], myId),
+                    trailing: Switch(
+                      value: account.permissions[i].allowed,
+                      onChanged: account.permissions[i].editable
+                          ? (allowed) => controller.setManagedPermission(
+                              person.id,
+                              account.permissions[i].key,
+                              allowed,
+                            )
+                          : null,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
         ],
-      ),
+      ],
     );
   }
 
@@ -798,39 +782,47 @@ class _InviteLinksSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final summary = this.summary;
     final invites = summary?.invites ?? const <DelegationInvite>[];
-    return _SectionCard(
+    return _SettingsGroup(
+      anchor: 'inviteLinks',
       title: appStrings.inviteLinks,
+      description:
+          '${appStrings.whoeverAcceptsALinkJoinsYour}${appStrings.allowsYouCanChangeThatPer}admin.',
       trailing: FilledButton.icon(
         onPressed: summary == null
             ? null
             : () => _showCreateInviteDialog(context, controller, summary),
-        icon: Icon(Icons.add_link),
+        icon: const Icon(Icons.add_link_rounded, size: 18),
         label: Text(appStrings.newLink),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          Text(
-            '${appStrings.whoeverAcceptsALinkJoinsYour}${appStrings.allowsYouCanChangeThatPer}admin.',
-            style: TextStyle(color: _textSecondary, height: 1.45),
-          ),
-          if (invites.isNotEmpty) const SizedBox(height: 8),
-          ...invites.map(
-            (invite) => _InviteRow(
-              invite: invite,
-              onRevoke: () => _confirmDelete(
-                context,
-                title: appStrings.revokeThisLink,
-                message:
-                    appStrings.nobodyCanUseItAnyMore +
-                    appStrings.stayManagedByYou,
-                confirmLabel: 'Revoke',
-                onConfirm: () => controller.revokeDelegationInvite(invite.id),
+      children: invites.isEmpty
+          ? <Widget>[
+              _SettingsBlock(
+                child: Text(
+                  appStrings.settingsTeamNoInviteLinks,
+                  style: TextStyle(
+                    color: _textSecondary,
+                    fontSize: 13.5,
+                    height: 1.45,
+                  ),
+                ),
               ),
-            ),
-          ),
-        ],
-      ),
+            ]
+          : <Widget>[
+              for (final invite in invites)
+                _InviteRow(
+                  invite: invite,
+                  onRevoke: () => _confirmDelete(
+                    context,
+                    title: appStrings.revokeThisLink,
+                    message:
+                        appStrings.nobodyCanUseItAnyMore +
+                        appStrings.stayManagedByYou,
+                    confirmLabel: 'Revoke',
+                    onConfirm: () =>
+                        controller.revokeDelegationInvite(invite.id),
+                  ),
+                ),
+            ],
     );
   }
 }
@@ -856,35 +848,52 @@ class _InviteRow extends StatelessWidget {
           : appStrings.expiresArg1(_formatDate(expiresAt)),
     ];
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
       child: Row(
         children: <Widget>[
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              color: _bgTertiary,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Icon(Icons.link_rounded, size: 16, color: _textSecondary),
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
                   invite.label.isEmpty ? appStrings.untitledLink : invite.label,
-                  style: const TextStyle(fontWeight: FontWeight.w600),
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                    color: _textPrimary,
+                  ),
                 ),
+                const SizedBox(height: 2),
                 Text(
                   details.join(' · '),
-                  style: TextStyle(color: _textMuted, fontSize: 12.5),
+                  style: TextStyle(color: _textSecondary, fontSize: 12.5),
                 ),
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 12),
           _StatusPill(
             label: _titleCase(invite.status),
             color: _inviteStatusColor(),
           ),
-          if (invite.isActive)
+          if (invite.isActive) ...<Widget>[
+            const SizedBox(width: 4),
             IconButton(
               tooltip: appStrings.revoke,
               onPressed: onRevoke,
-              icon: Icon(Icons.link_off),
+              icon: Icon(Icons.link_off_rounded, size: 18, color: _textSecondary),
             ),
+          ],
         ],
       ),
     );

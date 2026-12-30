@@ -349,6 +349,24 @@ final List<_SettingsEntry> _settingsEntries = <_SettingsEntry>[
     keywords: const <String>['tokens', 'cost', 'cache', 'diagnostics'],
   ),
   _SettingsEntry(
+    SettingsPage.team,
+    'managedBy',
+    () => appStrings.managedBy,
+    keywords: const <String>['team', 'teams', 'manager', 'delegation', 'leave'],
+  ),
+  _SettingsEntry(
+    SettingsPage.team,
+    'managing',
+    () => appStrings.managing,
+    keywords: const <String>['team', 'teams', 'teammates', 'delegation'],
+  ),
+  _SettingsEntry(
+    SettingsPage.team,
+    'inviteLinks',
+    () => appStrings.inviteLinks,
+    keywords: const <String>['team', 'teams', 'invite', 'link', 'join'],
+  ),
+  _SettingsEntry(
     SettingsPage.agents,
     'agentList',
     () => appStrings.settingsYourAgents,
@@ -741,6 +759,8 @@ Widget _settingsPageBody(NeoAgentController controller, SettingsPage page) {
     case SettingsPage.security:
     case SettingsPage.usage:
       return AccountSettingsPanel(controller: controller, page: page);
+    case SettingsPage.team:
+      return TeamPanel(controller: controller);
     case SettingsPage.agents:
       return AgentsPanel(controller: controller);
     case SettingsPage.permissions:
@@ -799,6 +819,11 @@ class _SettingsPageHeader extends StatelessWidget {
         return _SettingsScopePill(
           icon: Icons.cloud_outlined,
           label: appStrings.settingsScopeAccountHint,
+        );
+      case SettingsScope.team:
+        return _SettingsScopePill(
+          icon: Icons.groups_2_outlined,
+          label: appStrings.settingsScopeTeamHint,
         );
       case SettingsScope.allAgents:
         return _SettingsScopePill(

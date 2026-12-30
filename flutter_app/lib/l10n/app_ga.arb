@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Scriostar an comhrá agus a theachtaireachtaí, agus stopann an obair atá ar siúl. Fanann a bhfuil i gcuimhne an ghníomhaire, agus loga na rití freisin.",
   "chatAsksYou": "{title}: tá ceist ann duit",
   "chatsWaiting": "{count, plural, one{Tá {count} chomhrá ag fanacht leat} other{Tá {count} comhrá ag fanacht leat}}",
-  "approvalFromChat": "Ón gcomhrá “{title}”"
+  "approvalFromChat": "Ón gcomhrá “{title}”",
+  "settingsScopeTeamHint": "Roinnte le d'fhoireann",
+  "settingsPageTeams": "Foirne",
+  "settingsTeamNoInviteLinks": "Níl aon naisc chuiridh ann fós.",
+  "settingsTeamHowItWorksDescription": "Conas a oibríonn rochtain tarmligthe, slabhraí agus fágáil foirne."
 }

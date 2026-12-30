@@ -84,8 +84,9 @@ func (p *Platform) SendInteraction(ctx context.Context, chatID string, in messag
 	for i, o := range in.Options {
 		rows[i] = []models.InlineKeyboardButton{{Text: o.Label, CallbackData: optionData + o.ID}}
 	}
+	chat, topic := address(chatID)
 	sent, err := b.SendMessage(ctx, &bot.SendMessageParams{
-		ChatID: apiChatID(chatID), Text: interactionHTML(in), ParseMode: models.ParseModeHTML,
+		ChatID: chat, MessageThreadID: topic, Text: interactionHTML(in), ParseMode: models.ParseModeHTML,
 		ReplyMarkup: &models.InlineKeyboardMarkup{InlineKeyboard: rows},
 	})
 	if err != nil {
@@ -95,10 +96,11 @@ func (p *Platform) SendInteraction(ctx context.Context, chatID string, in messag
 }
 
 func (p *Platform) sendPoll(ctx context.Context, b *bot.Bot, chatID string, in messaging.Interaction) (messaging.InteractionRef, error) {
+	chat, topic := address(chatID)
 	question := in.Prompt()
 	var ids []string
 	if utf8.RuneCountInString(question) > pollQuestionLimit {
-		sent, err := b.SendMessage(ctx, &bot.SendMessageParams{ChatID: apiChatID(chatID), Text: interactionHTML(in), ParseMode: models.ParseModeHTML})
+		sent, err := b.SendMessage(ctx, &bot.SendMessageParams{ChatID: chat, MessageThreadID: topic, Text: interactionHTML(in), ParseMode: models.ParseModeHTML})
 		if err != nil {
 			return messaging.InteractionRef{}, err
 		}
@@ -115,7 +117,7 @@ func (p *Platform) sendPoll(ctx context.Context, b *bot.Bot, chatID string, in m
 		optionIDs[i] = o.ID
 	}
 	anonymous := false
-	sent, err := b.SendPoll(ctx, &bot.SendPollParams{ChatID: apiChatID(chatID), Question: question, Options: options,
+	sent, err := b.SendPoll(ctx, &bot.SendPollParams{ChatID: chat, MessageThreadID: topic, Question: question, Options: options,
 		IsAnonymous: &anonymous, AllowsMultipleAnswers: true})
 	if err != nil {
 		return messaging.InteractionRef{}, err
@@ -143,12 +145,13 @@ func (p *Platform) DeleteInteraction(ctx context.Context, chatID string, ref mes
 		}
 	}
 	p.mu.Unlock()
+	chat, _ := address(chatID)
 	for _, part := range strings.Split(ref.MessageID, ",") {
 		id, err := strconv.Atoi(part)
 		if err != nil {
 			return fmt.Errorf("invalid Telegram message id %q", part)
 		}
-		if _, err := b.DeleteMessage(ctx, &bot.DeleteMessageParams{ChatID: apiChatID(chatID), MessageID: id}); err != nil {
+		if _, err := b.DeleteMessage(ctx, &bot.DeleteMessageParams{ChatID: chat, MessageID: id}); err != nil {
 			return err
 		}
 	}
@@ -158,7 +161,7 @@ func (p *Platform) DeleteInteraction(ctx context.Context, chatID string, ref mes
 func actorOf(u *models.User, private bool, chatID string) messaging.Actor {
 	actor := messaging.Actor{Sender: strconv.FormatInt(u.ID, 10), SenderName: joinName(u), SenderUsername: u.Username, IsGroup: !private}
 	if !private {
-		actor.GroupID = chatID
+		actor.GroupID, _ = messaging.SplitThread(chatID)
 	}
 	return actor
 }
@@ -172,7 +175,7 @@ func (p *Platform) handleButton(ctx context.Context, b *bot.Bot, q *models.Callb
 	}
 	message := q.Message.Message
 	private := message.Chat.Type == models.ChatTypePrivate
-	chatID := strconv.FormatInt(message.Chat.ID, 10)
+	chatID := conversationID(message)
 	if private {
 		chatID = dmPrefix + strconv.FormatInt(q.From.ID, 10)
 	}

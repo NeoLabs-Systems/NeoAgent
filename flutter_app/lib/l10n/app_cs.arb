@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Chat a jeho zprávy se smažou a probíhající práce se zastaví. Co si z něj agent zapamatoval, zůstane, stejně jako protokol běhů.",
   "chatAsksYou": "{title} má na vás otázku",
   "chatsWaiting": "{count, plural, one{1 chat na vás čeká} few{{count} chaty na vás čekají} other{{count} chatů na vás čeká}}",
-  "approvalFromChat": "Z chatu „{title}“"
+  "approvalFromChat": "Z chatu „{title}“",
+  "settingsScopeTeamHint": "Sdíleno s vaším týmem",
+  "settingsPageTeams": "Týmy",
+  "settingsTeamNoInviteLinks": "Zatím žádné zvací odkazy.",
+  "settingsTeamHowItWorksDescription": "Jak funguje delegovaný přístup, řetězce a opuštění týmu."
 }

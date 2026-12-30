@@ -180,6 +180,8 @@ type Messaging interface {
 	// FormatOutgoing prepares text for a platform (formatting rules, no raw
 	// HTML where the platform shows none), keeping a [NO RESPONSE] marker.
 	FormatOutgoing(platform, content string) string
+	// CheckAttachment reports why a file could not go out to the target.
+	CheckAttachment(ctx context.Context, userID int64, agentID string, t Target, mediaPath string) error
 	// Send delivers the message and returns the platform's answer.
 	Send(ctx context.Context, req SendRequest) (any, error)
 	// AccessTargets lists the chats of a platform the agent could report to.

@@ -14633,4 +14633,17 @@ class AppL10nMt extends AppL10n {
   String approvalFromChat(String title) {
     return 'Miċ-chat “$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Maqsum mat-tim tiegħek';
+
+  @override
+  String get settingsPageTeams => 'Timijiet';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Għad m\'hemmx links ta\' stedina.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kif jaħdmu l-aċċess delegat, il-ktajjen u t-tluq minn tim.';
 }

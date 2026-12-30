@@ -62,6 +62,9 @@ type Traits struct {
 	RecipientArgs []string `json:"recipientArgs"`
 	// ResultShape says how the result is cut down; without one it gets a plain summary.
 	ResultShape string `json:"resultShape"`
+	// ImageResult names the field of the result that points at an image the
+	// caller asked to see. A model that reads images is shown it.
+	ImageResult string `json:"imageResult"`
 	// FileArgs name a file in the agent's workspace for the tool to read.
 	FileArgs []string `json:"fileArgs"`
 }

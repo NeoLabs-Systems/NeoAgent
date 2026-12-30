@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Chatten og dens beskeder slettes, og igangværende arbejde stopper. Det, agenten husker fra den, bevares, og det samme gør kørselsloggen.",
   "chatAsksYou": "{title} har et spørgsmål til dig",
   "chatsWaiting": "{count, plural, one{1 chat venter på dig} other{{count} chats venter på dig}}",
-  "approvalFromChat": "Fra chatten “{title}”"
+  "approvalFromChat": "Fra chatten “{title}”",
+  "settingsScopeTeamHint": "Delt med dit team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Ingen invitationslinks endnu.",
+  "settingsTeamHowItWorksDescription": "Hvordan delegeret adgang, kæder og det at forlade et team fungerer."
 }

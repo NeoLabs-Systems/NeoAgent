@@ -67,6 +67,7 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         NeoSettingsScopePill,
         NeoSettingsSearchField,
         NeoSettingsSignOutRow,
+        NeoSettingsTag,
         NeoSensitiveBlur,
         neoSectionEyebrowStyle,
         NeoAccountApi,

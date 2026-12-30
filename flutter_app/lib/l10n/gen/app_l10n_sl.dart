@@ -14615,4 +14615,17 @@ class AppL10nSl extends AppL10n {
   String approvalFromChat(String title) {
     return 'Iz klepeta »$title«';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'V skupni rabi z vašo ekipo';
+
+  @override
+  String get settingsPageTeams => 'Ekipe';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Še ni povezav za povabilo.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kako delujejo pooblaščeni dostop, verige in zapuščanje ekipe.';
 }

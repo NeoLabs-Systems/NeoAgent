@@ -76,8 +76,7 @@ func BuildPlatformFormattingGuide(platform string, intro bool) string {
 // description.
 func SendMessageFormattingReference() string {
 	return "Use one plain chat-style reply unless intentional bubble breaks improve it. " +
-		"The runtime adapts final formatting for the destination platform. " +
-		"For WhatsApp, media attachments still use media_path."
+		"The runtime adapts final formatting for the destination platform."
 }
 
 // JavaScript's \s: the Unicode space separators, line terminators, BOM and

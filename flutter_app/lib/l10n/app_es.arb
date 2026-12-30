@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Se eliminan el chat y sus mensajes, y el trabajo en curso se detiene. Lo que el agente recuerda de él se conserva, igual que el registro de ejecuciones.",
   "chatAsksYou": "{title} tiene una pregunta para usted",
   "chatsWaiting": "{count, plural, one{1 chat le espera} other{{count} chats le esperan}}",
-  "approvalFromChat": "Del chat «{title}»"
+  "approvalFromChat": "Del chat «{title}»",
+  "settingsScopeTeamHint": "Compartido con tu equipo",
+  "settingsPageTeams": "Equipos",
+  "settingsTeamNoInviteLinks": "Aún no hay enlaces de invitación.",
+  "settingsTeamHowItWorksDescription": "Cómo funcionan el acceso delegado, las cadenas y salir de un equipo."
 }

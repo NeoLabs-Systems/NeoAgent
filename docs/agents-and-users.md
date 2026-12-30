@@ -67,8 +67,8 @@ Further chats exist only in the app. In a messenger every chat is already a conv
 | Channel | One conversation per |
 |---|---|
 | Discord | Channel, thread or direct message |
-| Slack | Channel or direct message; its threads share it |
-| Telegram | Direct message or group; the topics of a forum group share it |
+| Slack | Channel, thread or direct message |
+| Telegram | Direct message, group or forum topic |
 | WhatsApp and other messengers | Direct chat or group |
 | Email | Sender address |
 | GitHub | Issue or pull request; review threads are separate |

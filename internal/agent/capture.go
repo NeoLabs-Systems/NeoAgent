@@ -8,6 +8,8 @@ import (
 	"github.com/google/uuid"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 )
 
 // Raw prompts stay out of the permanent ledger. A run keeps its model requests
@@ -38,11 +40,14 @@ func (e *Engine) decideCapture(ctx context.Context, userID int64, agentID string
 	return captureDecision{}
 }
 
-func withoutReasoning(messages []llm.Message) []llm.Message {
+// storable is a request as a capture keeps it: without reasoning, and without
+// the bytes of its images.
+func storable(messages []llm.Message) []llm.Message {
 	out := make([]llm.Message, len(messages))
 	for i, m := range messages {
 		m.ReasoningState = nil
 		m.ProviderContentBlocks = nil
+		m.Content, _ = ai.ReplaceImageParts(m.Content, "[image]")
 		out[i] = m
 	}
 	return out
@@ -60,7 +65,7 @@ func (e *Engine) writeCapture(runID string, userID int64, reason, phase string, 
 	if list == nil {
 		list = []llm.Tool{}
 	}
-	payload, err := json.Marshal(map[string]any{"header": header, "messages": withoutReasoning(messages), "tools": list})
+	payload, err := json.Marshal(map[string]any{"header": header, "messages": storable(messages), "tools": list})
 	if err != nil {
 		return "", err
 	}

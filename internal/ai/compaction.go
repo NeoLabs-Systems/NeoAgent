@@ -25,6 +25,10 @@ func contentText(value any) string {
 				parts[i] = s
 				continue
 			}
+			if isImagePart(part) {
+				parts[i] = "[image]"
+				continue
+			}
 			parts[i] = dyn.Str(or(dyn.Get(part, "text"), dyn.Get(part, "content"), dyn.Stringify(or(part, dyn.Map{}))))
 		}
 		return strings.Join(parts, "\n")
@@ -51,7 +55,8 @@ func EstimateMessageTokens(m llm.Message) int {
 	if m.Name != "" {
 		total += estimateValueTokens(m.Name)
 	}
-	total += estimateValueTokens(m.Content)
+	content, images := ReplaceImageParts(m.Content, "")
+	total += estimateValueTokens(content) + images*imageTokens
 	if len(m.ToolCalls) > 0 {
 		total += estimateValueTokens(m.ToolCalls)
 	}
@@ -136,7 +141,7 @@ func SelectTurnSafeCut(req CutRequest) Cut {
 	leading, body, previousSummary := splitLeadingSystemMessages(req.Messages)
 	var turnStarts []int
 	for i, m := range body {
-		if m.Role == "user" {
+		if m.Role == "user" && !isToolImages(m) {
 			turnStarts = append(turnStarts, i)
 		}
 	}
@@ -190,6 +195,8 @@ func SerializeForSummary(messages []llm.Message) string {
 			role = "unknown"
 		}
 		switch {
+		case isToolImages(m):
+			parts[i] = "tool images\n" + contentText(m.Content)
 		case role == "assistant" && len(m.ToolCalls) > 0:
 			names := make([]string, len(m.ToolCalls))
 			for j, call := range m.ToolCalls {

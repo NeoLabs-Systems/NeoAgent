@@ -14550,4 +14550,17 @@ class AppL10nDa extends AppL10n {
   String approvalFromChat(String title) {
     return 'Fra chatten “$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Delt med dit team';
+
+  @override
+  String get settingsPageTeams => 'Teams';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Ingen invitationslinks endnu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Hvordan delegeret adgang, kæder og det at forlade et team fungerer.';
 }

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "De chat en de berichten worden verwijderd en lopend werk stopt. Wat de agent ervan heeft onthouden blijft bewaard, net als het uitvoeringslogboek.",
   "chatAsksYou": "{title} heeft een vraag voor u",
   "chatsWaiting": "{count, plural, one{1 chat wacht op u} other{{count} chats wachten op u}}",
-  "approvalFromChat": "Uit de chat “{title}”"
+  "approvalFromChat": "Uit de chat “{title}”",
+  "settingsScopeTeamHint": "Gedeeld met je team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Nog geen uitnodigingslinks.",
+  "settingsTeamHowItWorksDescription": "Hoe gedelegeerde toegang, ketens en het verlaten van een team werken."
 }

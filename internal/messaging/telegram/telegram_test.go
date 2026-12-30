@@ -68,6 +68,8 @@ type fakeAPI struct {
 	updates []map[string]any
 	calls   []call
 	meCode  int
+	// refuseText rejects every text message.
+	refuseText bool
 }
 
 type call struct {
@@ -89,6 +91,9 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 		for k, v := range r.MultipartForm.Value {
 			body[k] = v[0]
 		}
+		for field, files := range r.MultipartForm.File {
+			body[field] = files[0].Filename
+		}
 		if markup, ok := body["reply_markup"].(string); ok {
 			var decoded any
 			_ = json.Unmarshal([]byte(markup), &decoded)
@@ -98,6 +103,11 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 	reply := func(result any) {
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true, "result": result})
+	}
+	if method == "sendMessage" && f.refuseText {
+		w.WriteHeader(http.StatusBadRequest)
+		_, _ = w.Write([]byte(`{"ok":false,"error_code":400,"description":"Bad Request"}`))
+		return
 	}
 	switch method {
 	case "getMe":
@@ -117,7 +127,7 @@ func (f *fakeAPI) serve(w http.ResponseWriter, r *http.Request) {
 			updates = []map[string]any{}
 		}
 		reply(updates)
-	case "sendMessage":
+	case "sendMessage", "sendPhoto", "sendDocument":
 		f.record(method, body)
 		reply(map[string]any{"message_id": 4242, "date": 1, "chat": map[string]any{"id": 1, "type": "private"}})
 	case "sendPoll":

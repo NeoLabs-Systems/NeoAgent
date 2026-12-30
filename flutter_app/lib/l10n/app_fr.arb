@@ -8083,5 +8083,9 @@
   "deleteChatBody": "La discussion et ses messages sont supprimés, et le travail en cours s’arrête. Ce que l’agent en a retenu est conservé, tout comme le journal d’exécution.",
   "chatAsksYou": "{title} a une question pour vous",
   "chatsWaiting": "{count, plural, one{1 discussion vous attend} other{{count} discussions vous attendent}}",
-  "approvalFromChat": "De la discussion « {title} »"
+  "approvalFromChat": "De la discussion « {title} »",
+  "settingsScopeTeamHint": "Partagé avec votre équipe",
+  "settingsPageTeams": "Équipes",
+  "settingsTeamNoInviteLinks": "Aucun lien d'invitation pour l'instant.",
+  "settingsTeamHowItWorksDescription": "Comment fonctionnent l'accès délégué, les chaînes et le départ d'une équipe."
 }

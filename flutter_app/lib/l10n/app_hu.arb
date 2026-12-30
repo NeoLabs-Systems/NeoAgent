@@ -8083,5 +8083,9 @@
   "deleteChatBody": "A csevegés és üzenetei törlődnek, a folyamatban lévő munka leáll. Amit az ügynök megjegyzett belőle, megmarad, ahogy a futási napló is.",
   "chatAsksYou": "{title}: kérdése van Önhöz",
   "chatsWaiting": "{count, plural, one{1 csevegés vár Önre} other{{count} csevegés vár Önre}}",
-  "approvalFromChat": "Ebből a csevegésből: „{title}”"
+  "approvalFromChat": "Ebből a csevegésből: „{title}”",
+  "settingsScopeTeamHint": "Megosztva a csapatoddal",
+  "settingsPageTeams": "Csapatok",
+  "settingsTeamNoInviteLinks": "Még nincsenek meghívóhivatkozások.",
+  "settingsTeamHowItWorksDescription": "Hogyan működik a delegált hozzáférés, a láncok és a csapat elhagyása."
 }

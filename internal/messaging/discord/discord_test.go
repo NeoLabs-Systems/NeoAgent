@@ -8,6 +8,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
 	"sync"
 	"testing"
@@ -111,9 +113,18 @@ func (f *fakeDiscord) serve(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path := strings.TrimPrefix(r.URL.Path, "/api/v9")
-	raw, _ := io.ReadAll(r.Body)
 	var body map[string]any
-	_ = json.Unmarshal(raw, &body)
+	if err := r.ParseMultipartForm(1 << 20); err == nil {
+		_ = json.Unmarshal([]byte(r.FormValue("payload_json")), &body)
+		for _, files := range r.MultipartForm.File {
+			file, _ := files[0].Open()
+			content, _ := io.ReadAll(file)
+			body["file"] = files[0].Filename + " " + files[0].Header.Get("Content-Type") + " " + string(content)
+		}
+	} else {
+		raw, _ := io.ReadAll(r.Body)
+		_ = json.Unmarshal(raw, &body)
+	}
 	f.mu.Lock()
 	f.calls = append(f.calls, call{r.Method, path, body})
 	f.mu.Unlock()
@@ -492,6 +503,23 @@ func TestOutbound(t *testing.T) {
 	}
 	if got := f.called("PUT", "/channels/C1/messages/M5/reactions/"); len(got) != 1 {
 		t.Fatalf("reaction %v", got)
+	}
+}
+
+func TestSendFileUploadsItWithTheText(t *testing.T) {
+	f := newFakeDiscord(t)
+	p, _ := connect(t, f, openPolicy(), Deps{})
+	path := filepath.Join(t.TempDir(), "chart.png")
+	if err := os.WriteFile(path, []byte("PNGDATA"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	res, err := p.SendFile(context.Background(), "C1", "look", path, messaging.SendOptions{})
+	if err != nil || res.MessageID != "M100" {
+		t.Fatalf("send %+v %v", res, err)
+	}
+	posts := f.called("POST", "/channels/C1/messages")
+	if len(posts) != 1 || posts[0].body["content"] != "look" || posts[0].body["file"] != "chart.png image/png PNGDATA" {
+		t.Fatalf("posted %+v", posts)
 	}
 }
 

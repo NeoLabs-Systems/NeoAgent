@@ -24039,6 +24039,30 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'From the chat “{title}”'**
   String approvalFromChat(String title);
+
+  /// No description provided for @settingsScopeTeamHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with your team'**
+  String get settingsScopeTeamHint;
+
+  /// No description provided for @settingsPageTeams.
+  ///
+  /// In en, this message translates to:
+  /// **'Teams'**
+  String get settingsPageTeams;
+
+  /// No description provided for @settingsTeamNoInviteLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'No invite links yet.'**
+  String get settingsTeamNoInviteLinks;
+
+  /// No description provided for @settingsTeamHowItWorksDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How delegated access, chains, and leaving a team work.'**
+  String get settingsTeamHowItWorksDescription;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

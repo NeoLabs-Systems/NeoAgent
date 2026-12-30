@@ -543,9 +543,10 @@ func (p *Pipeline) composeContext(ctx context.Context, rc *runCtx) ([]string, er
 	return out, nil
 }
 
-// ChannelScopeID names a chat's memory scope.
+// ChannelScopeID names a chat's memory scope, which its threads share.
 func ChannelScopeID(platform, chatID string) string {
-	return strings.TrimSpace(platform) + ":" + strings.TrimSpace(chatID)
+	room, _ := messaging.SplitThread(strings.TrimSpace(chatID))
+	return strings.TrimSpace(platform) + ":" + room
 }
 
 func (p *Pipeline) socialMemoryBlock(ctx context.Context, rc *runCtx) string {

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "La chat e i suoi messaggi vengono eliminati e il lavoro in corso si ferma. Ciò che l’agente ricorda resta, così come il registro delle esecuzioni.",
   "chatAsksYou": "{title} ha una domanda per lei",
   "chatsWaiting": "{count, plural, one{1 chat la attende} other{{count} chat la attendono}}",
-  "approvalFromChat": "Dalla chat “{title}”"
+  "approvalFromChat": "Dalla chat “{title}”",
+  "settingsScopeTeamHint": "Condiviso con il tuo team",
+  "settingsPageTeams": "Team",
+  "settingsTeamNoInviteLinks": "Nessun link di invito ancora.",
+  "settingsTeamHowItWorksDescription": "Come funzionano l'accesso delegato, le catene e l'uscita da un team."
 }

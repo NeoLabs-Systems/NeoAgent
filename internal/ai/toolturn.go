@@ -113,6 +113,8 @@ type callOutcome struct {
 	toolMessage    llm.Message
 	// result is what the tool answered, before it was cut for the model.
 	result any
+	// image points at what the tool's definition says the model should see.
+	image string
 }
 
 // terminalSendPurposes are the purposes of a send_message that the model declares
@@ -455,6 +457,9 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	outcome.answeredOrigin = success && dyn.Get(result, "originDelivery") == true && s.TriggerSource == "messaging" &&
 		!dyn.Truthy(args["media_path"]) && !dyn.Truthy(args["media_url"])
 	outcome.toolMessage = llm.Message{Role: "tool", Name: call.Name, ToolCallID: call.ID, Content: ScrubInvisible(compacted)}
+	if success && meta.ImageResult != "" {
+		outcome.image = dyn.Str(dyn.Get(result, meta.ImageResult))
+	}
 	return outcome
 }
 
@@ -518,6 +523,14 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 	if err != nil {
 		return ToolTurnOutcome{}, err
 	}
+
+	var images []toolImage
+	for _, o := range outcomes {
+		if o.image != "" {
+			images = append(images, toolImage{tool: o.call.Name, callID: o.call.ID, reference: o.image})
+		}
+	}
+	s.showToolImages(ctx, images)
 
 	// Coding guidance costs nothing until a run actually touches the workspace.
 	if !s.codingGuidanceSent {

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Iċ-chat u l-messaġġi tagħha jitħassru, u x-xogħol li għaddej jieqaf. Dak li jiftakar l-aġent jibqa’, u anke r-reġistru tal-eżekuzzjonijiet.",
   "chatAsksYou": "{title}: hemm mistoqsija għalik",
   "chatsWaiting": "{count, plural, one{Chat waħda qed tistenniek} other{{count} chats qed jistennewk}}",
-  "approvalFromChat": "Miċ-chat “{title}”"
+  "approvalFromChat": "Miċ-chat “{title}”",
+  "settingsScopeTeamHint": "Maqsum mat-tim tiegħek",
+  "settingsPageTeams": "Timijiet",
+  "settingsTeamNoInviteLinks": "Għad m'hemmx links ta' stedina.",
+  "settingsTeamHowItWorksDescription": "Kif jaħdmu l-aċċess delegat, il-ktajjen u t-tluq minn tim."
 }

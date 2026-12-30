@@ -14603,4 +14603,17 @@ class AppL10nSk extends AppL10n {
   String approvalFromChat(String title) {
     return 'Z chatu „$title“';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Zdieľané s vaším tímom';
+
+  @override
+  String get settingsPageTeams => 'Tímy';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Zatiaľ žiadne pozývacie odkazy.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Ako funguje delegovaný prístup, reťazce a opustenie tímu.';
 }

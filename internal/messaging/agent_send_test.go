@@ -27,11 +27,14 @@ func (p *toolPlatform) SetAccessPolicy(AccessPolicy)     {}
 func (p *toolPlatform) AccessPolicy() AccessPolicy       { return AccessPolicy{} }
 func (p *toolPlatform) IsSharedRoute() bool              { return p.shared }
 func (p *toolPlatform) OwnerChatID() string              { return "own-chat" }
-func (p *toolPlatform) SendMessage(_ context.Context, to, content string, opts SendOptions) (SendResult, error) {
+func (p *toolPlatform) SendMessage(ctx context.Context, to, content string, opts SendOptions) (SendResult, error) {
+	return p.SendFile(ctx, to, content, "", opts)
+}
+func (p *toolPlatform) SendFile(_ context.Context, to, content, file string, _ SendOptions) (SendResult, error) {
 	if p.fail > 0 && len(p.sent) == p.fail {
 		return SendResult{Success: false, Error: "too long"}, nil
 	}
-	p.sent = append(p.sent, to+"|"+content+"|"+opts.MediaPath)
+	p.sent = append(p.sent, to+"|"+content+"|"+file)
 	return SendResult{Success: true, MessageID: "m" + string(rune('0'+len(p.sent)))}, nil
 }
 func (p *toolPlatform) ConversationChatIDs(context.Context, string) ([]string, error) {

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Razgovor i njegove poruke se brišu, a rad u tijeku se zaustavlja. Ono što je agent zapamtio ostaje, kao i zapisnik pokretanja.",
   "chatAsksYou": "{title} ima pitanje za vas",
   "chatsWaiting": "{count, plural, one{{count} razgovor vas čeka} few{{count} razgovora vas čekaju} other{{count} razgovora vas čeka}}",
-  "approvalFromChat": "Iz razgovora „{title}”"
+  "approvalFromChat": "Iz razgovora „{title}”",
+  "settingsScopeTeamHint": "Dijeljeno s vašim timom",
+  "settingsPageTeams": "Timovi",
+  "settingsTeamNoInviteLinks": "Još nema poveznica za pozivnicu.",
+  "settingsTeamHowItWorksDescription": "Kako funkcioniraju delegirani pristup, lanci i napuštanje tima."
 }

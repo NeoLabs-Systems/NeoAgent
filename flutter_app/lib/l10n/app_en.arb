@@ -9012,5 +9012,9 @@
   "chatsWaiting": "{count, plural, one{1 chat is waiting for you} other{{count} chats are waiting for you}}",
   "@chatsWaiting": {"placeholders": {"count": {"type": "int"}}},
   "approvalFromChat": "From the chat “{title}”",
-  "@approvalFromChat": {"placeholders": {"title": {"type": "String"}}}
+  "@approvalFromChat": {"placeholders": {"title": {"type": "String"}}},
+  "settingsScopeTeamHint": "Shared with your team",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "No invite links yet.",
+  "settingsTeamHowItWorksDescription": "How delegated access, chains, and leaving a team work."
 }

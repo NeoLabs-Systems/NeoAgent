@@ -2360,6 +2360,10 @@ class NeoAgentController extends ChangeNotifier {
       openSettings(page, page == null ? null : link.focus);
       return true;
     }
+    if (link.section == 'team') {
+      openSettings(SettingsPage.team, link.focus);
+      return true;
+    }
     final section = AppSection.values
         .where((candidate) => candidate.name == link.section)
         .firstOrNull;

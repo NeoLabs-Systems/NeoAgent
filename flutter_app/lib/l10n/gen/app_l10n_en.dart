@@ -14514,4 +14514,17 @@ class AppL10nEn extends AppL10n {
   String approvalFromChat(String title) {
     return 'From the chat “$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Shared with your team';
+
+  @override
+  String get settingsPageTeams => 'Teams';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'No invite links yet.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'How delegated access, chains, and leaving a team work.';
 }

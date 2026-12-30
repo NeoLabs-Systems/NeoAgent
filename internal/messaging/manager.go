@@ -372,13 +372,16 @@ func (m *Manager) SendMessage(ctx context.Context, userID int64, agentID, platfo
 	if mc == nil || mc.platform == nil {
 		return SendResult{}, fmt.Errorf("%s is not connected", platform)
 	}
-	mediaPath, err := m.resolveMedia(ctx, userID, mediaReference)
+	file, err := m.attach(ctx, mc.platform, platform, userID, mediaReference)
 	if err != nil {
 		return SendResult{}, err
 	}
 	formatted := NormalizeOutgoingMessage(platform, content, false)
 	formatted, _ = FormatForChannel(platform, formatted, m.log)
-	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{MediaPath: mediaPath})
+	if file != nil {
+		return file.sender.SendFile(ctx, to, formatted, file.file, SendOptions{})
+	}
+	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{})
 }
 
 // GetAllStatuses returns the agent's configured platforms and its shared
@@ -632,6 +635,7 @@ func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
 		}
 	}
 	k := connKey{userID: userID, agentID: agentID, platform: platform}
+	_, thread := SplitThread(in.ChatID)
 	msg := Message{
 		AgentID:           k.agentID,
 		Platform:          k.platform,
@@ -668,7 +672,7 @@ func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
 		ChannelContext:    in.ChannelContext,
 		ReplyToMessageID:  nstr(in.ReplyToMessageID),
 		ReplyTo:           in.ReplyTo,
-		ThreadID:          nstr(in.ThreadID),
+		ThreadID:          nstr(thread),
 		EventType:         in.EventType,
 		Metadata:          in.Metadata,
 	}

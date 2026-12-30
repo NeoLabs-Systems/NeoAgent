@@ -50,7 +50,7 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 	if mc == nil || mc.platform == nil {
 		return nil, fmt.Errorf("Platform %s not connected", s.Platform)
 	}
-	mediaPath, err := m.resolveMedia(ctx, s.UserID, s.MediaReference)
+	file, err := m.attach(ctx, mc.platform, s.Platform, s.UserID, s.MediaReference)
 	if err != nil {
 		// Nothing reached the chat, so the send can be fixed and retried.
 		return nil, &SendError{Msg: err.Error()}
@@ -67,13 +67,13 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 		}
 		return map[string]any{"success": true, "result": map[string]any{"success": true, "messageId": ref.MessageID, "numbered": ref.Numbered}}, nil
 	}
-	if mediaPath == "" && strings.ToUpper(normalized) == "[NO RESPONSE]" {
+	if file == nil && strings.ToUpper(normalized) == "[NO RESPONSE]" {
 		return map[string]any{"success": true, "suppressed": true}, nil
 	}
 	// The same run repeating itself is suppressed; another request asking for
 	// the same text again is not.
 	release := func(bool) {}
-	if mediaPath == "" && m.deduper != nil {
+	if file == nil && m.deduper != nil {
 		dedupeKey := fmt.Sprintf("%d:%s:%s:%s:%s", s.UserID, agentID, strings.ToLower(strings.TrimSpace(s.Platform)), strings.TrimSpace(s.To), s.RunID)
 		claimed, reason, done := m.deduper.Claim(dedupeKey, normalized)
 		if !claimed {
@@ -89,16 +89,19 @@ func (m *Manager) SendAgentMessage(ctx context.Context, s AgentSend) (map[string
 	deliveredText, _ := FormatForChannel(s.Platform, normalized, m.log)
 	var first *SendResult
 	for i, part := range SplitToMessageLimit(s.Platform, deliveredText) {
-		opts := SendOptions{}
-		if i == 0 {
-			opts.MediaPath = mediaPath
+		var res SendResult
+		var err error
+		if i == 0 && file != nil {
+			res, err = file.sender.SendFile(ctx, s.To, part, file.file, SendOptions{})
+		} else {
+			res, err = mc.platform.SendMessage(ctx, s.To, part, SendOptions{})
 		}
-		res, err := mc.platform.SendMessage(ctx, s.To, part, opts)
 		// A part that may have arrived keeps the claim: resending it blindly
 		// could put it in the chat twice.
 		sent = sent || i > 0
 		if err != nil {
-			return nil, &SendError{Msg: err.Error(), Ambiguous: i > 0}
+			var partial *SendError
+			return nil, &SendError{Msg: err.Error(), Ambiguous: i > 0 || errors.As(err, &partial) && partial.Ambiguous}
 		}
 		if refusal := res.rejection(); refusal != nil {
 			return nil, &SendError{Msg: fmt.Sprintf("Platform %s delivery failed: %s", s.Platform, refusal), Ambiguous: i > 0}

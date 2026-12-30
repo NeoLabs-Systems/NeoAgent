@@ -548,6 +548,13 @@ func sendMessage(ctx context.Context, c *call) (any, error) {
 					stagedTo = t
 				}
 			}
+			// Refused now, the model can still say it another way; at delivery
+			// time nobody could.
+			if mediaPath != "" {
+				if err := m.CheckAttachment(ctx, run.UserID, run.AgentID, strings.TrimSpace(str(platform)), mediaPath); err != nil {
+					return errResult(err.Error()), nil
+				}
+			}
 			run.Delivery.Stage(StagedMessage{
 				Platform:  strings.TrimSpace(str(platform)),
 				To:        strings.TrimSpace(str(stagedTo)),

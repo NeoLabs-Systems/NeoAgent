@@ -8122,5 +8122,9 @@
   "deleteChatBody": "Der Chat und seine Nachrichten werden gelöscht, laufende Arbeit darin endet. Was der Agent sich daraus gemerkt hat, bleibt, ebenso das Laufprotokoll.",
   "chatAsksYou": "{title} hat eine Frage an Sie",
   "chatsWaiting": "{count, plural, one{1 Chat wartet auf Sie} other{{count} Chats warten auf Sie}}",
-  "approvalFromChat": "Aus dem Chat „{title}“"
+  "approvalFromChat": "Aus dem Chat „{title}“",
+  "settingsScopeTeamHint": "Mit Ihrem Team geteilt",
+  "settingsPageTeams": "Teams",
+  "settingsTeamNoInviteLinks": "Noch keine Einladungslinks.",
+  "settingsTeamHowItWorksDescription": "Wie delegierter Zugriff, Ketten und das Verlassen eines Teams funktionieren."
 }

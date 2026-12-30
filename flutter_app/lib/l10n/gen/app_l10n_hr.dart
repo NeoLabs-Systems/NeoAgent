@@ -14589,4 +14589,17 @@ class AppL10nHr extends AppL10n {
   String approvalFromChat(String title) {
     return 'Iz razgovora „$title”';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Dijeljeno s vašim timom';
+
+  @override
+  String get settingsPageTeams => 'Timovi';
+
+  @override
+  String get settingsTeamNoInviteLinks => 'Još nema poveznica za pozivnicu.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Kako funkcioniraju delegirani pristup, lanci i napuštanje tima.';
 }

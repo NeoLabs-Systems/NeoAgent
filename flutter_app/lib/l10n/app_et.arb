@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Vestlus ja selle sõnumid kustutatakse ning pooleliolev töö peatub. See, mida agent mäletab, jääb alles, samuti käivituste logi.",
   "chatAsksYou": "{title}: teile on küsimus",
   "chatsWaiting": "{count, plural, one{1 vestlus ootab teid} other{{count} vestlust ootab teid}}",
-  "approvalFromChat": "Vestlusest „{title}“"
+  "approvalFromChat": "Vestlusest „{title}“",
+  "settingsScopeTeamHint": "Jagatud sinu meeskonnaga",
+  "settingsPageTeams": "Meeskonnad",
+  "settingsTeamNoInviteLinks": "Kutselinke pole veel.",
+  "settingsTeamHowItWorksDescription": "Kuidas delegeeritud juurdepääs, ahelad ja meeskonnast lahkumine töötavad."
 }

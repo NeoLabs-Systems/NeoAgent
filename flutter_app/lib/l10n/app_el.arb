@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Η συνομιλία και τα μηνύματά της διαγράφονται και η εργασία σε εξέλιξη σταματά. Όσα θυμάται ο πράκτορας παραμένουν, όπως και το αρχείο εκτελέσεων.",
   "chatAsksYou": "{title}: υπάρχει μια ερώτηση για εσάς",
   "chatsWaiting": "{count, plural, one{1 συνομιλία σας περιμένει} other{{count} συνομιλίες σας περιμένουν}}",
-  "approvalFromChat": "Από τη συνομιλία «{title}»"
+  "approvalFromChat": "Από τη συνομιλία «{title}»",
+  "settingsScopeTeamHint": "Κοινοποιείται στην ομάδα σας",
+  "settingsPageTeams": "Ομάδες",
+  "settingsTeamNoInviteLinks": "Δεν υπάρχουν ακόμη σύνδεσμοι πρόσκλησης.",
+  "settingsTeamHowItWorksDescription": "Πώς λειτουργούν η εξουσιοδοτημένη πρόσβαση, οι αλυσίδες και η αποχώρηση από μια ομάδα."
 }

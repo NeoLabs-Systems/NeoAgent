@@ -14674,4 +14674,18 @@ class AppL10nEl extends AppL10n {
   String approvalFromChat(String title) {
     return 'Από τη συνομιλία «$title»';
   }
+
+  @override
+  String get settingsScopeTeamHint => 'Κοινοποιείται στην ομάδα σας';
+
+  @override
+  String get settingsPageTeams => 'Ομάδες';
+
+  @override
+  String get settingsTeamNoInviteLinks =>
+      'Δεν υπάρχουν ακόμη σύνδεσμοι πρόσκλησης.';
+
+  @override
+  String get settingsTeamHowItWorksDescription =>
+      'Πώς λειτουργούν η εξουσιοδοτημένη πρόσβαση, οι αλυσίδες και η αποχώρηση από μια ομάδα.';
 }

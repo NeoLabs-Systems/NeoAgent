@@ -25,22 +25,24 @@ import (
 // --- fakes ------------------------------------------------------------------------
 
 type fakeClient struct {
-	mu       sync.Mutex
-	paired   bool
-	handler  func(any)
-	codes    chan qrItem
-	jid, lid types.JID
-	sent     []sentMessage
-	reads    []string
-	typing   []bool
-	votes    [][]byte
-	voteErr  error
-	pnForLID map[string]types.JID
-	lidForPN map[string]types.JID
-	download []byte
-	dlErr    error
-	closed   bool
-	connects int
+	// sendLimit, when set, fails every send past that many.
+	sendLimit int
+	mu        sync.Mutex
+	paired    bool
+	handler   func(any)
+	codes     chan qrItem
+	jid, lid  types.JID
+	sent      []sentMessage
+	reads     []string
+	typing    []bool
+	votes     [][]byte
+	voteErr   error
+	pnForLID  map[string]types.JID
+	lidForPN  map[string]types.JID
+	download  []byte
+	dlErr     error
+	closed    bool
+	connects  int
 }
 
 type sentMessage struct {
@@ -78,6 +80,9 @@ func (f *fakeClient) BuildRevoke(chat, sender types.JID, id string) *waE2E.Messa
 func (f *fakeClient) Send(_ context.Context, to types.JID, msg *waE2E.Message) (string, error) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
+	if f.sendLimit > 0 && len(f.sent) >= f.sendLimit {
+		return "", errors.New("connection lost")
+	}
 	f.sent = append(f.sent, sentMessage{to, msg})
 	return "SENT" + string(rune('A'+len(f.sent))), nil
 }
@@ -766,7 +771,7 @@ func TestAttachmentKinds(t *testing.T) {
 		if err := os.WriteFile(path, []byte("data"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := r.p.SendMessage(context.Background(), "4912", caption, messaging.SendOptions{MediaPath: path}); err != nil {
+		if _, err := r.p.SendFile(context.Background(), "4912", caption, path, messaging.SendOptions{}); err != nil {
 			t.Fatal(err)
 		}
 		return r.cl.sent[len(r.cl.sent)-1].msg
@@ -777,20 +782,20 @@ func TestAttachmentKinds(t *testing.T) {
 	if m := send("a.mov", ""); m.GetVideoMessage() == nil || m.GetVideoMessage().Caption != nil {
 		t.Fatalf("%v", m)
 	}
-	if m := send("a.mp3", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/mpeg" {
+	if m := send("a.mp3", ""); m.GetAudioMessage().GetMimetype() != "audio/mpeg" {
 		t.Fatalf("%v", m)
 	}
-	if m := send("a.ogg", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/ogg; codecs=opus" {
+	if m := send("a.ogg", ""); m.GetAudioMessage().GetMimetype() != "audio/ogg; codecs=opus" {
 		t.Fatalf("%v", m)
 	}
-	if m := send("a.m4a", "ignored"); m.GetAudioMessage().GetMimetype() != "audio/mp4" {
+	if m := send("a.m4a", ""); m.GetAudioMessage().GetMimetype() != "audio/mp4" {
 		t.Fatalf("%v", m)
 	}
 	wavAsMP3 := filepath.Join(dir, "misnamed.mp3")
 	if err := os.WriteFile(wavAsMP3, []byte("RIFF\x24\x00\x00\x00WAVEfmt "), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := r.p.SendMessage(context.Background(), "4912", "", messaging.SendOptions{MediaPath: wavAsMP3}); err != nil {
+	if _, err := r.p.SendFile(context.Background(), "4912", "", wavAsMP3, messaging.SendOptions{}); err != nil {
 		t.Fatal(err)
 	}
 	if m := r.cl.sent[len(r.cl.sent)-1].msg; m.GetDocumentMessage().GetMimetype() != "audio/wav" {
@@ -989,5 +994,31 @@ func TestConnectErrorsAreReturned(t *testing.T) {
 	p := newPlatform(messaging.Config{AuthDir: t.TempDir()}, &recorder{}, Deps{open: func(context.Context, string) (waClient, error) { return nil, boom }})
 	if err := p.Connect(context.Background()); !errors.Is(err, boom) {
 		t.Fatalf("%v", err)
+	}
+}
+
+// An audio message has no caption, so its text has to travel on its own.
+func TestTextOfAnAudioFileFollowsIt(t *testing.T) {
+	r := newRig(t, rigOptions{})
+	file := filepath.Join(t.TempDir(), "a.mp3")
+	if err := os.WriteFile(file, []byte("ID3 sound"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sent, err := r.p.SendFile(context.Background(), "4912", "listen to this", file, messaging.SendOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(r.cl.sent) != 2 || r.cl.sent[0].msg.GetAudioMessage() == nil || r.cl.sent[1].msg.GetExtendedTextMessage().GetText() != "listen to this" {
+		t.Fatalf("sent: %v", r.cl.sent)
+	}
+	if sent.MessageID != "SENTB" {
+		t.Fatalf("result should name the file's message: %q", sent.MessageID)
+	}
+
+	r.cl.sendLimit = 3
+	_, err = r.p.SendFile(context.Background(), "4912", "and this", file, messaging.SendOptions{})
+	var failed *messaging.SendError
+	if !errors.As(err, &failed) || !failed.Ambiguous {
+		t.Fatalf("a lost text behind a delivered file is ambiguous: %v", err)
 	}
 }

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Чатът и съобщенията му се изтриват, а текущата работа спира. Запомненото от агента остава, както и дневникът на изпълненията.",
   "chatAsksYou": "{title} има въпрос към вас",
   "chatsWaiting": "{count, plural, one{1 чат ви чака} other{{count} чата ви чакат}}",
-  "approvalFromChat": "От чата „{title}“"
+  "approvalFromChat": "От чата „{title}“",
+  "settingsScopeTeamHint": "Споделено с вашия екип",
+  "settingsPageTeams": "Екипи",
+  "settingsTeamNoInviteLinks": "Все още няма връзки за покана.",
+  "settingsTeamHowItWorksDescription": "Как работят делегираният достъп, веригите и напускането на екип."
 }

@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Klepet in njegova sporočila se izbrišejo, delo v njem pa se ustavi. Kar si je agent zapomnil, ostane, prav tako dnevnik zagonov.",
   "chatAsksYou": "{title} ima vprašanje za vas",
   "chatsWaiting": "{count, plural, one{{count} klepet čaka na vas} two{{count} klepeta čakata na vas} few{{count} klepeti čakajo na vas} other{{count} klepetov čaka na vas}}",
-  "approvalFromChat": "Iz klepeta »{title}«"
+  "approvalFromChat": "Iz klepeta »{title}«",
+  "settingsScopeTeamHint": "V skupni rabi z vašo ekipo",
+  "settingsPageTeams": "Ekipe",
+  "settingsTeamNoInviteLinks": "Še ni povezav za povabilo.",
+  "settingsTeamHowItWorksDescription": "Kako delujejo pooblaščeni dostop, verige in zapuščanje ekipe."
 }

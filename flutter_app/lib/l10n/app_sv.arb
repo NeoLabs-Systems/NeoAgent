@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Chatten och dess meddelanden tas bort och pågående arbete stoppas. Det agenten minns från den finns kvar, liksom körningsloggen.",
   "chatAsksYou": "{title} har en fråga till dig",
   "chatsWaiting": "{count, plural, one{1 chatt väntar på dig} other{{count} chattar väntar på dig}}",
-  "approvalFromChat": "Från chatten ”{title}”"
+  "approvalFromChat": "Från chatten ”{title}”",
+  "settingsScopeTeamHint": "Delas med ditt team",
+  "settingsPageTeams": "Team",
+  "settingsTeamNoInviteLinks": "Inga inbjudningslänkar ännu.",
+  "settingsTeamHowItWorksDescription": "Hur delegerad åtkomst, kedjor och att lämna ett team fungerar."
 }

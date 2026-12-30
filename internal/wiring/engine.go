@@ -126,6 +126,9 @@ func modelFromRow(row map[string]any) aimodels.Model {
 	if b, ok := row["supportsTools"].(bool); ok {
 		m.SupportsTools = &b
 	}
+	if b, ok := row["vision"].(bool); ok {
+		m.Vision = &b
+	}
 	if f, ok := row["createdAt"].(float64); ok {
 		m.CreatedAt = &f
 	}
@@ -577,6 +580,8 @@ type engineSources struct {
 	computers            agent.Computers
 	android              *android.Host
 	computer             *runtime.Manager
+	// imageFiles opens the images tools return, for the model to see.
+	imageFiles ai.ImageFiles
 }
 
 // tools is the agent's tool catalog.
@@ -608,6 +613,7 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 			}
 		},
 		ValidateOriginDevice: s.validateOriginDevice,
+		ImageFiles:           s.imageFiles,
 	}
 	if s.guard != nil {
 		deps.Gates = s.guard
@@ -1282,7 +1288,8 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	sources := engineSources{db: w.d.DB, chats: w.chats, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
 		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
-		surfaces: questions, android: w.android}
+		surfaces: questions, android: w.android,
+		imageFiles: messageMedia{artifacts: w.artifacts, workspaces: w.workspaces}.Resolve}
 	if a.computer != nil && a.computer.Manager != nil {
 		sources.computer = a.computer.Manager
 		sources.workspace = toolRuntime{m: a.computer.Manager, android: w.android}

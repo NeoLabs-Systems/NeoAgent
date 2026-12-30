@@ -21,6 +21,7 @@ var SettingsPages = []SettingsPage{
 	{"profile", "Display name, email, data export, data sharing, sign out, delete account.", []string{"displayName", "email", "exportData", "dataSharing", "signOut", "deleteAccount"}},
 	{"security", "Password, two-factor, security keys and passkeys, linked sign-in providers, active sessions, QR login.", []string{"password", "twoFactor", "securityKeys", "linkedProviders", "sessions", "qrLogin"}},
 	{"usage", "Usage limits and token usage.", []string{"limits", "tokenUsage"}},
+	{"team", "Team access: who manages this account, teammates you manage, and invite links.", []string{"managedBy", "managing", "inviteLinks"}},
 	{"agents", "The user's agents (bots): create, rename, delegate, default agent.", []string{"agentList"}},
 	{"permissions", "Tool permissions: which tool categories ask for approval, run, or are blocked.", []string{"toolPermissions"}},
 	{"computer", "Computer workspace (VM, browser, desktop), shell, Social Reach cookies.", []string{"computerRuntime", "shell", "socialReach"}},

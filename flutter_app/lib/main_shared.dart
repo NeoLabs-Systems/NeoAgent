@@ -192,7 +192,6 @@ List<AppSection> _mainSections(NeoAgentController controller) {
     if (controller.showHealthSection) AppSection.health,
     AppSection.runs,
     AppSection.settings,
-    AppSection.team,
     // Shown for admin accounts only; the server enforces it on every request.
     if (controller.isAdmin) AppSection.admin,
   ];

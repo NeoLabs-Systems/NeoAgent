@@ -8083,5 +8083,9 @@
   "deleteChatBody": "Chatul și mesajele lui se șterg, iar lucrul în desfășurare se oprește. Ce a reținut agentul rămâne, la fel și jurnalul rulărilor.",
   "chatAsksYou": "{title} are o întrebare pentru dvs.",
   "chatsWaiting": "{count, plural, one{1 chat vă așteaptă} few{{count} chaturi vă așteaptă} other{{count} de chaturi vă așteaptă}}",
-  "approvalFromChat": "Din chatul „{title}”"
+  "approvalFromChat": "Din chatul „{title}”",
+  "settingsScopeTeamHint": "Partajat cu echipa ta",
+  "settingsPageTeams": "Echipe",
+  "settingsTeamNoInviteLinks": "Niciun link de invitație încă.",
+  "settingsTeamHowItWorksDescription": "Cum funcționează accesul delegat, lanțurile și părăsirea unei echipe."
 }
