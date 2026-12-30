@@ -22,10 +22,7 @@ List<_ChatStarter> _promptStarters({required bool hasRuns}) => <_ChatStarter>[
 ];
 
 /// The send shortcut hint under the composer, on platforms with a keyboard.
-///
-/// A narrow window has no room for it next to the model and the effort.
-String? _composerSendHint(BuildContext context, ComposerSendKey key) {
-  if (MediaQuery.sizeOf(context).width < 700) return null;
+String? _composerSendHint(ComposerSendKey key) {
   final platform = defaultTargetPlatform;
   if (!ComposerSendKey.appliesTo(platform)) return null;
   final send = appStrings.chatSendHintArg1(key.label(platform));
@@ -52,6 +49,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
 
   late final ChatView _view = widget.controller.openChatView;
   late final TextEditingController _composerController;
+  final FocusNode _composerFocus = FocusNode();
   late final Future<List<_ChatCommand>> _chatCommands = _fetchChatCommands(
     widget.controller,
   ).catchError((Object _) => const <_ChatCommand>[]);
@@ -76,6 +74,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   bool _awaitingInitialScrollSettle = false;
   int _visibleMessageCountAtLastSettle = 0;
   bool _isSendingChatMessage = false;
+
+  /// The runs whose steps are open.
+  final Set<String> _openSteps = <String>{};
   bool _isDictating = false;
   bool _isTranscribing = false;
   LiveVoiceCapture? _dictationCapture;
@@ -151,6 +152,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     _scrollController.removeListener(_handleScrollPositionChanged);
     widget.controller.holdChatDraftAfterSessionExpiry(_composerController.text);
     _composerController.dispose();
+    _composerFocus.dispose();
     _scrollController.dispose();
     _dictationCapture?.dispose();
     _connectionBannerTimer?.cancel();
@@ -243,13 +245,19 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     setState(() {
       if (draft != null) {
         final typed = _composerController.text.trimRight();
-        final text = typed.isEmpty ? draft : '$typed\n$draft';
+        // The space is for what the user types next.
+        final text = typed.isEmpty ? '$draft ' : '$typed\n$draft ';
         _composerController.value = TextEditingValue(
           text: text,
           selection: TextSelection.collapsed(offset: text.length),
         );
       }
       if (attachments.isNotEmpty) _pendingSharedAttachments = attachments;
+    });
+    if (draft == null) return;
+    // On a phone the keyboard waits for a tap.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _hasSidebar(context)) _composerFocus.requestFocus();
     });
   }
 
@@ -687,6 +695,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       }
     }
 
+    final closing = _closingMessages(messages);
     final threadChildren = <Widget>[
       if (controller.isLoadingOlderChatHistory) ...<Widget>[
         const Padding(
@@ -717,25 +726,6 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
         _ModelSetupCard(controller: controller),
         const SizedBox(height: 16),
       ],
-      if (room == null &&
-          (controller.activeRun != null || controller.toolEvents.isNotEmpty))
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: _RunStatusPanel(
-            run: controller.activeRun,
-            tools: controller.toolEvents,
-            activeDeviceLabel: controller.activeAgentDeviceLabel,
-            onOpenDevices: () =>
-                controller.setSelectedSection(AppSection.devices),
-            runTree: controller.activeRun == null
-                ? null
-                : _RunTreeView(
-                    controller: controller,
-                    rootRunId: controller.activeRun!.runId,
-                    padding: const EdgeInsets.only(top: 14),
-                  ),
-          ),
-        ),
       if (room == null && controller.backgroundTasks.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(bottom: 16),
@@ -821,12 +811,27 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
             padding: const EdgeInsets.only(bottom: 18),
             child: _ChatBubble(
               entry: entry,
-              onLoadRunDetail: controller.fetchRunDetail,
               onAnswerSurface: controller.answerSurface,
               liveController: identical(entry, liveAvatarEntry)
                   ? controller
                   : null,
               linkController: controller,
+              canvases: closing.contains(entry)
+                  ? controller.canvases.ofRun(entry.runId!)
+                  : const <CanvasSummary>[],
+              steps: closing.contains(entry)
+                  ? _RunSteps(
+                      controller: controller,
+                      runId: entry.runId!,
+                      live: entry.transient,
+                      open: _openSteps.contains(entry.runId),
+                      onToggle: () => setState(() {
+                        if (!_openSteps.remove(entry.runId)) {
+                          _openSteps.add(entry.runId!);
+                        }
+                      }),
+                    )
+                  : null,
             ),
           ),
         ),
@@ -1009,6 +1014,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                                 : sendComposerMessage,
                             child: TextField(
                               controller: _composerController,
+                              focusNode: _composerFocus,
                               // A new chat is there to be typed into; on a
                               // phone the keyboard waits for a tap.
                               autofocus:
@@ -1096,112 +1102,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Row(
-                    children: <Widget>[
-                      Expanded(
-                        child: Row(
-                          children: <Widget>[
-                            Container(
-                              width: 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: controller.isAgentWorking
-                                    ? _success
-                                    : _textMuted,
-                              ),
-                            ),
-                            const SizedBox(width: 7),
-                            Expanded(
-                              child: Text(
-                                controller.chatStatusLabel,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.geistMono(
-                                  fontSize: 11.5,
-                                  color: _textMuted,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      if (controller.chatGeneration case final stats?
-                          when room == null &&
-                              MediaQuery.sizeOf(context).width >=
-                                  700) ...<Widget>[
-                        const SizedBox(width: 12),
-                        Tooltip(
-                          message: appStrings.chatGenerationStatsTooltip,
-                          child: Text(
-                            '${appStrings.chatTokensPerSecondArg1(stats.tokensPerSecondText)} · ${appStrings.chatCacheHitArg1(stats.cacheHitPercentText)}',
-                            style: GoogleFonts.geistMono(
-                              fontSize: 12,
-                              color: _textMuted,
-                            ),
-                          ),
-                        ),
-                      ],
-                      if (_composerSendHint(context, controller.composerSendKey)
-                          case final hint?) ...<Widget>[
-                        const SizedBox(width: 12),
-                        Text(
-                          hint,
-                          style: GoogleFonts.geistMono(
-                            fontSize: 12,
-                            color: _textMuted,
-                          ),
-                        ),
-                      ],
-                      if (room == null) ...<Widget>[
-                        const SizedBox(width: 12),
-                        GestureDetector(
-                          onTap: controller.hasLiveRun
-                              ? null
-                              : _openModelPicker,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 9,
-                              vertical: 4,
-                            ),
-                            constraints: const BoxConstraints(maxWidth: 200),
-                            decoration: BoxDecoration(
-                              color: _bgCard,
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: _border),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: <Widget>[
-                                Flexible(
-                                  child: Text(
-                                    controller.hasLiveRun
-                                        ? appStrings.steeringMode
-                                        : controller.modelIndicator,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: GoogleFonts.geistMono(
-                                      fontSize: 11.5,
-                                      color: _textSecondary,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 5),
-                                Icon(
-                                  Icons.keyboard_arrow_down_rounded,
-                                  size: 13,
-                                  color: controller.hasLiveRun
-                                      ? _textMuted
-                                      : _textSecondary,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 6),
-                        _ReasoningEffortChip(controller: controller),
-                      ],
-                    ],
+                  _ComposerFooter(
+                    controller: controller,
+                    onPickModel: _openModelPicker,
                   ),
                 ],
               ),
@@ -1394,6 +1297,7 @@ class _ChatTopBar extends StatelessWidget {
                 ),
               ),
             ),
+            _CanvasMenuButton(controller: controller),
             if (controller.openChatSummary case final chat?)
               _ChatMenuButton(controller: controller, chat: chat, size: 40),
             const SizedBox(width: 8),
@@ -1598,10 +1502,20 @@ class _SharedAttachmentTray extends StatelessWidget {
 }
 
 class _TypingIndicatorBubble extends StatefulWidget {
-  const _TypingIndicatorBubble({this.speaker});
+  const _TypingIndicatorBubble({
+    this.speaker,
+    this.canvases = const <CanvasSummary>[],
+    this.steps,
+  });
 
   /// The room member replying; the agent's own face when null.
   final String? speaker;
+
+  /// What the agent is building meanwhile.
+  final List<CanvasSummary> canvases;
+
+  /// What it did so far.
+  final _RunSteps? steps;
 
   @override
   State<_TypingIndicatorBubble> createState() => _TypingIndicatorBubbleState();
@@ -1640,44 +1554,59 @@ class _TypingIndicatorBubbleState extends State<_TypingIndicatorBubble>
         const SizedBox(width: 12),
         Flexible(
           child: Container(
+            constraints: const BoxConstraints(maxWidth: 672),
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
               color: _bgCard,
               borderRadius: BorderRadius.circular(14),
               border: Border.all(color: _border),
             ),
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) {
-                return Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: List<Widget>.generate(3, (index) {
-                    final phase = ((_controller.value * 3) - index).clamp(
-                      0.0,
-                      1.0,
-                    );
-                    final offset = Curves.easeOut.transform(
-                      phase > 0.5 ? 1 - phase : phase,
-                    );
-                    return Padding(
-                      padding: EdgeInsets.only(
-                        right: index == 2 ? 0 : 6,
-                        top: (1 - offset) * 6,
-                      ),
-                      child: Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: _textSecondary.withValues(
-                            alpha: 0.45 + (offset * 0.5),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                AnimatedBuilder(
+                  animation: _controller,
+                  builder: (context, _) {
+                    return Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: List<Widget>.generate(3, (index) {
+                        final phase = ((_controller.value * 3) - index).clamp(
+                          0.0,
+                          1.0,
+                        );
+                        final offset = Curves.easeOut.transform(
+                          phase > 0.5 ? 1 - phase : phase,
+                        );
+                        return Padding(
+                          padding: EdgeInsets.only(
+                            right: index == 2 ? 0 : 6,
+                            top: (1 - offset) * 6,
                           ),
-                          shape: BoxShape.circle,
-                        ),
-                      ),
+                          child: Container(
+                            width: 8,
+                            height: 8,
+                            decoration: BoxDecoration(
+                              color: _textSecondary.withValues(
+                                alpha: 0.45 + (offset * 0.5),
+                              ),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                        );
+                      }),
                     );
-                  }),
-                );
-              },
+                  },
+                ),
+                if (widget.canvases.isNotEmpty) ...<Widget>[
+                  const SizedBox(height: 12),
+                  _CanvasCards(canvases: widget.canvases, atWork: true),
+                ],
+                if (widget.steps != null) ...<Widget>[
+                  const SizedBox(height: 6),
+                  widget.steps!,
+                ],
+              ],
             ),
           ),
         ),

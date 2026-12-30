@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} segítők",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} találati arány)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} több",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} további lépések a futástörténetben",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} tervezés",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} szolgáltatók",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} kormányzás {arg2} sorban áll",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} lépés{arg2} · érintsen meg egy csomópontot az ellenőrzéshez",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "A {arg1} beszélni szeretne veled.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Elutasítás",
-  "deepRunStepArg1": "mélyfutás · {arg1} lépés",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram kulcs",
   "default2": "Alapértelmezett",
   "default3": "ALAPÉRTELMEZETT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Pontos webes források engedélyezik a keresztirányú kéréseket, ",
   "executeJavascriptInsideYourBrowserSession": "Futtassa a JavaScriptet a böngésző munkamenetén belül.",
-  "execution": "Végrehajtás",
   "executionDetailsAreUnavailableForThis": "A végrehajtás részletei ehhez a futtatáshoz nem állnak rendelkezésre.",
   "executionPlanCreated": "Kiviteli terv készült.",
   "exerciseArg1Sessions": "{arg1} gyakorlatok",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Visszatartott",
-  "helper": "Segítő",
   "helperArg1": "Segítő: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Élő végrehajtási előzmények, eszközlépések és válaszok.",
   "liveModel": "Élő modell",
   "liveModelProvider": "Élő modell szolgáltató",
-  "liveRun": "Élő futás",
   "liveVoice": "Élő hang",
   "liveVoiceConnectionIsNotAvailable": "Élő hangkapcsolat nem érhető el.",
   "liveVoiceConnectionWasClosed": "Az élő hangkapcsolat megszakadt.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Az élő hang nem sikerült.",
   "llmMemoryExportResponse": "LLM memória export válasz",
   "loadFailed": "a betöltés nem sikerült",
-  "loadingExecutionDetails": "A végrehajtás részleteinek betöltése...",
   "loadingNeoagent": "NeoAgent betöltése",
   "loadingRunFlow": "Futási folyamat betöltése…",
   "localAndPrivateNetworkUrlsAre": "A helyi és magánhálózati URL-címek akkor támogatottak, ha a NeoAgent szerver el tudja őket érni. A hangot soha nem teszi ki a NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Válasszon egyet a rutin kitöltéséhez. Utána mindent módosíthat.",
   "picksUpWhereYouLeftOff": "Ott folytatja, ahol abbahagyta",
   "plan": "Terv",
-  "planning": "Tervezés",
   "platform": "Platform",
   "platformArg1Arg2": "Platform {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Kódra várva",
   "waitingForInput": "Bemenetre vár",
   "waitingForServerOrFlutterLog": "Várakozás a szerver vagy a Flutter napló kimenetére…",
-  "waitingForTaskEvents": "Várakozás a feladat eseményeire...",
   "waitingForYou": "vár rád",
   "wantedAReplyFromArg1": "Választ akartam kapni a következőtől: {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Gyenge",
   "weatherCalendarAndPrioritiesBeforeYour": "Időjárás, naptár és prioritások a nap kezdete előtt.",
-  "web": "Web",
   "webBrowser": "Webböngésző",
   "webSearchApiKey": "webes kereső API kulcs",
   "webhookOrRestChannelPosting": "Webhook vagy REST csatorna közzététele",
@@ -5680,8 +5622,6 @@
   "allSelected": "Minden kiválasztva",
   "addCoreMemoryEntry": "Adja hozzá az alapvető memóriabejegyzést",
   "aiCreatedAndUnspecifiedTasksUseThe": "A mesterséges intelligencia által létrehozott és nem meghatározott rutinok az aktuális alapértelmezett értékeket használják.",
-  "waitingForRunEvents": "Várjuk a futó eseményeket...",
-  "hideSteps": "Lépések elrejtése",
   "commitTheActiveLiveCapture": "Végezze el az aktív élő rögzítést",
   "stopCaptureAndSubmit": "Állítsa le a rögzítést és küldje el",
   "clickTheMicToStartSpeaking": "A beszéd megkezdéséhez kattintson a mikrofonra",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Időtartam",
   "runStatTokens": "Tokenek",
   "runStatSteps": "Lépések",
+  "runStepsOpenRun": "Futtatás megnyitása",
   "runStatTrigger": "Indító",
   "runStatStarted": "Indítva",
   "runStatFirstAction": "Első művelet",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Tömörítések futtatásonként",
   "adminAllPassing": "Minden rendben",
   "noExpiry": "Nem jár le",
-  "workingOnArg1": "Dolgozik ezen: {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Beszéd",
   "healthSyncFoundNoNewRecords": "A legutóbbi szinkronizálás sikeres volt, de nem talált új Health Connect-bejegyzést. Az alábbi tárolt mérőszámok korábbi szinkronizálásokból származnak.",
   "trayAgentUsingComputerStop": "Az ügynök használja ezt a számítógépet – Leállítás",
@@ -8079,6 +8012,14 @@
   "renameChat": "Csevegés átnevezése",
   "chatName": "Név",
   "chatOptions": "Csevegés beállításai",
+  "canvases": "Vásznak",
+  "canvasesHere": "Ebben a csevegésben",
+  "canvasesElsewhere": "Más csevegésekből",
+  "canvasShow": "{title} megtekintése",
+  "canvasDeleteTitle": "Törli ezt: {title}?",
+  "canvasDeleteBody": "Minden verziója törlődik. A mentett fájlok megmaradnak.",
+  "canvasResize": "Szélesség módosítása",
+  "canvasUnreachable": "A vásznat nem sikerült megnyitni. Ellenőrizd a kapcsolatot a szervereddel.",
   "deleteChatTitle": "Törli ezt: {title}?",
   "deleteChatBody": "A csevegés és üzenetei törlődnek, a folyamatban lévő munka leáll. Amit az ügynök megjegyzett belőle, megmarad, ahogy a futási napló is.",
   "chatAsksYou": "{title}: kérdése van Önhöz",

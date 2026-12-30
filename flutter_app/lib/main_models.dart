@@ -2058,21 +2058,8 @@ class RunDetailSnapshot {
   final RunHarnessMetrics? metrics;
   final RunTaskLedger? ledger;
 
-  int get completedTools => steps
-      .where((step) => step.toolName.isNotEmpty && step.status == 'completed')
-      .length;
-
   int get failedTools => steps.where((step) => step.status == 'failed').length;
 
-  int get helperCount => steps.where((step) {
-    final label = appStrings.arg1Arg23(step.type, step.toolName).toLowerCase();
-    return label.contains('subagent') || label.contains('helper');
-  }).length;
-
-  int get webStepCount => steps.where((step) => step.isWebRelated).length;
-
-  int get planningStepCount =>
-      steps.where((step) => step.isPlanningRelated).length;
 }
 
 class RunPromptTurn {
@@ -2394,71 +2381,17 @@ class RunStepItem {
     return description.ifEmpty(appStrings.noDetailsCaptured);
   }
 
-  String get compactSummary => _condenseRunText(summary, maxLength: 140);
-
-  String get laneLabel {
-    if (isPlanningRelated) {
-      return appStrings.planning;
-    }
-    if (isHelperRelated) {
-      return appStrings.helper;
-    }
-    if (isWebRelated) {
-      return appStrings.web;
-    }
-    if (type == 'verification') {
-      return appStrings.verification;
-    }
-    return appStrings.execution;
-  }
-
-  bool get isPlanningRelated =>
-      type == 'analysis' || type == 'planning' || toolName == 'analysis';
-
-  bool get isHelperRelated {
-    final label = appStrings.arg1Arg23(type.toLowerCase(), toolName.toLowerCase());
-    return label.contains('subagent') || label.contains('helper');
-  }
-
-  bool get isBrowserRelated {
-    final label = appStrings.arg1Arg23(type.toLowerCase(), toolName.toLowerCase());
-    return label.contains('browser') ||
-        label.contains('page') ||
-        label.contains('screenshot');
-  }
-
-  bool get isMessagingRelated {
-    final label = appStrings.arg1Arg23(type.toLowerCase(), toolName.toLowerCase());
-    return label.contains('message') ||
-        label.contains('telegram') ||
-        label.contains('discord') ||
-        label.contains('whatsapp') ||
-        label.contains('slack');
-  }
-
-  bool get isWebRelated => isBrowserRelated || isMessagingRelated;
-
-  IconData get laneIcon {
-    if (isPlanningRelated) {
-      return Icons.route_outlined;
-    }
-    if (isHelperRelated) {
-      return Icons.account_tree_outlined;
-    }
-    if (isBrowserRelated) {
-      return Icons.language_outlined;
-    }
-    if (isMessagingRelated) {
-      return Icons.chat_bubble_outline;
-    }
-    if (type == 'verification') {
-      return Icons.verified_outlined;
-    }
-    if (status == 'failed') {
-      return Icons.error_outline;
-    }
-    return Icons.build_outlined;
-  }
+  /// The step as a message shows it.
+  ToolEventItem get event => ToolEventItem(
+    id: id,
+    toolName: toolName,
+    type: type,
+    status: status,
+    summary: error.trim().ifEmpty(toolName.isEmpty ? description : inputSummary),
+    device: deviceInfo,
+    startedAt: startedAt,
+    completedAt: completedAt,
+  );
 
   Color get statusColor {
     switch (status) {
@@ -4859,16 +4792,41 @@ class ToolEventItem {
     required this.status,
     required this.summary,
     this.device,
+    this.startedAt,
+    this.completedAt,
   });
 
   final String id;
   final String toolName;
   final String type;
   final String status;
+
+  /// What it is about, or the error it ended with.
   final String summary;
   final ToolDeviceInfo? device;
+  final DateTime? startedAt;
+  final DateTime? completedAt;
 
-  String get statusLabel => _titleCase(status.replaceAll('_', ' '));
+  /// Said along the way, not a call.
+  bool get isNote => const <String>{
+    'note',
+    'analysis',
+    'planning',
+    'verification',
+  }.contains(type);
+
+  /// The tool's name as words.
+  String get title {
+    final words = toolName.replaceAll(RegExp(r'[_\s]+'), ' ').trim();
+    return words.isEmpty ? '' : words[0].toUpperCase() + words.substring(1);
+  }
+
+  /// How long it took, where that is worth a word.
+  String? get took {
+    if (startedAt == null || completedAt == null) return null;
+    final time = completedAt!.difference(startedAt!);
+    return time.inSeconds < 1 ? null : _formatElapsed(time);
+  }
 
   bool get isPlanningRelated =>
       type == 'analysis' || type == 'planning' || toolName == 'plan';
@@ -4894,24 +4852,6 @@ class ToolEventItem {
         label.contains('slack');
   }
 
-  bool get isWebRelated => isBrowserRelated || isMessagingRelated;
-
-  String get laneLabel {
-    if (isPlanningRelated) {
-      return appStrings.planning;
-    }
-    if (isHelperRelated) {
-      return appStrings.helper;
-    }
-    if (isWebRelated) {
-      return appStrings.web;
-    }
-    if (type == 'verification') {
-      return appStrings.verification;
-    }
-    return appStrings.execution;
-  }
-
   IconData get laneIcon {
     if (isPlanningRelated) {
       return Icons.route_outlined;
@@ -4934,7 +4874,7 @@ class ToolEventItem {
     return Icons.build_outlined;
   }
 
-  String get compactSummary => _condenseRunText(summary, maxLength: 120);
+  String get compactSummary => _condenseRunText(summary, maxLength: 240);
 }
 
 class AccountUsageAndLimits {

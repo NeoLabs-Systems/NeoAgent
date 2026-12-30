@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} palīgi",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} trāpījuma koeficients)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} vairāk",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} vairāk soļu skrējiena vēsturē",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} plānošana",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} pakalpojumu sniedzēji",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} stūre {arg2} rindā",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} solis{arg2} · pieskarieties mezglam, lai pārbaudītu",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} vēlas ar jums runāt.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} tīmeklis",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Noraidīt",
-  "deepRunStepArg1": "dziļais skrējiens · solis {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram atslēga",
   "default2": "Noklusējums",
   "default3": "NOKLUSĒJUMS",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Precīza tīmekļa izcelsme ļauj veikt vairāku izcelsmju pieprasījumus, ",
   "executeJavascriptInsideYourBrowserSession": "Izpildiet JavaScript pārlūkprogrammas sesijā.",
-  "execution": "Izpilde",
   "executionDetailsAreUnavailableForThis": "Izpildes informācija šim palaišanai nav pieejama.",
   "executionPlanCreated": "Izpildes plāns izveidots.",
   "exerciseArg1Sessions": "Vingrinājumu {arg1} sesijas",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Atturējās",
-  "helper": "Palīgs",
   "helperArg1": "Palīgs: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Tiešsaistes izpildes vēsture, rīku darbības un atbildes.",
   "liveModel": "Dzīvais modelis",
   "liveModelProvider": "Tiešraides modeļu nodrošinātājs",
-  "liveRun": "Tiešraides skrējiens",
   "liveVoice": "Dzīvā balss",
   "liveVoiceConnectionIsNotAvailable": "Tiešraides balss savienojums nav pieejams.",
   "liveVoiceConnectionWasClosed": "Tiešraides balss savienojums tika aizvērts.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Tiešraides balss neizdevās.",
   "llmMemoryExportResponse": "LLM atmiņas eksporta atbilde",
   "loadFailed": "ielāde neizdevās",
-  "loadingExecutionDetails": "Notiek izpildes informācijas ielāde...",
   "loadingNeoagent": "Notiek NeoAgent ielāde",
   "loadingRunFlow": "Notiek darbības plūsmas ielāde…",
   "localAndPrivateNetworkUrlsAre": "Vietējie un privātā tīkla URL tiek atbalstīti, ja NeoAgent serveris var tos sasniegt. Audio nekad netiek pakļauts NeoAgent iedarbībai.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Izvēlieties vienu, lai aizpildītu rutīnu. Pēc tam visu var pielāgot.",
   "picksUpWhereYouLeftOff": "Atsāk no vietas, kur pārtraucāt",
   "plan": "Plāns",
-  "planning": "Plānošana",
   "platform": "Platforma",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Gaida kodu",
   "waitingForInput": "Gaida ievadi",
   "waitingForServerOrFlutterLog": "Gaida servera vai Flutter žurnāla izvadi…",
-  "waitingForTaskEvents": "Gaida uzdevumu notikumus...",
   "waitingForYou": "gaida tevi",
   "wantedAReplyFromArg1": "Vēlējos saņemt atbildi no {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Vāja",
   "weatherCalendarAndPrioritiesBeforeYour": "Laikapstākļi, kalendārs un prioritātes pirms dienas sākuma.",
-  "web": "Web",
   "webBrowser": "Web pārlūkprogramma",
   "webSearchApiKey": "tīmekļa meklēšanas API atslēga",
   "webhookOrRestChannelPosting": "Webhook vai REST kanāla publicēšana",
@@ -5680,8 +5622,6 @@
   "allSelected": "Visi atlasīti",
   "addCoreMemoryEntry": "Pievienojiet galvenās atmiņas ierakstu",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.",
-  "waitingForRunEvents": "Gaidām skriešanas pasākumus...",
-  "hideSteps": "Slēpt soļus",
   "commitTheActiveLiveCapture": "Veiciet aktīvo tiešraides uzņemšanu",
   "stopCaptureAndSubmit": "Pārtrauciet uztveršanu un iesniedziet",
   "clickTheMicToStartSpeaking": "Noklikšķiniet uz mikrofona, lai sāktu runāt",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Ilgums",
   "runStatTokens": "Žetoni",
   "runStatSteps": "Soļi",
+  "runStepsOpenRun": "Atvērt izpildi",
   "runStatTrigger": "Trigeris",
   "runStatStarted": "Sākts",
   "runStatFirstAction": "Pirmā darbība",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Saspiešanas uz izpildi",
   "adminAllPassing": "Visi veiksmīgi",
   "noExpiry": "Bez termiņa",
-  "workingOnArg1": "Strādā ierīcē {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Runāt",
   "healthSyncFoundNoNewRecords": "Pēdējā sinhronizācija izdevās, taču jauni Health Connect ieraksti netika atrasti. Tālāk redzamie saglabātie rādītāji ir no iepriekšējām sinhronizācijām.",
   "trayAgentUsingComputerStop": "Aģents izmanto šo datoru — Apturēt",
@@ -8079,6 +8012,14 @@
   "renameChat": "Pārdēvēt tērzēšanu",
   "chatName": "Nosaukums",
   "chatOptions": "Tērzēšanas opcijas",
+  "canvases": "Audekli",
+  "canvasesHere": "Šajā tērzēšanā",
+  "canvasesElsewhere": "No citām tērzēšanām",
+  "canvasShow": "Skatīt: {title}",
+  "canvasDeleteTitle": "Vai dzēst {title}?",
+  "canvasDeleteBody": "Visas versijas tiek dzēstas. Saglabātie faili paliek.",
+  "canvasResize": "Mainīt platumu",
+  "canvasUnreachable": "Audeklu neizdevās atvērt. Pārbaudi savienojumu ar savu serveri.",
   "deleteChatTitle": "Vai dzēst {title}?",
   "deleteChatBody": "Tērzēšana un tās ziņojumi tiek dzēsti, un iesāktais darbs apstājas. Tas, ko aģents atceras, paliek, tāpat kā izpildes žurnāls.",
   "chatAsksYou": "{title}: ir jautājums jums",

@@ -74,6 +74,18 @@ class ChatSession {
 
   bool get hasLiveRun => sending && run != null;
 
+  /// What was seen of a run here. The next run starts anew.
+  List<ToolEventItem> stepsOf(String runId) =>
+      (run?.runId ?? endedRunId) == runId
+      ? toolEvents
+      : const <ToolEventItem>[];
+
+  /// Leaves a message where a run ended without one, for its steps.
+  void appendEnd(String runId, String text) {
+    if (stepsOf(runId).isEmpty) return;
+    append(text, role: 'assistant', platform: 'web', runId: runId);
+  }
+
   void startSending(String task) {
     sending = true;
     toolEvents = const <ToolEventItem>[];
@@ -117,6 +129,7 @@ class ChatSession {
     String content, {
     required String role,
     required String platform,
+    String? runId,
     Map<String, dynamic> metadata = const <String, dynamic>{},
   }) {
     final trimmed = content.trim();
@@ -137,6 +150,7 @@ class ChatSession {
         content: trimmed,
         platform: platform,
         createdAt: DateTime.now(),
+        runId: runId,
         metadata: metadata,
       ),
     ];

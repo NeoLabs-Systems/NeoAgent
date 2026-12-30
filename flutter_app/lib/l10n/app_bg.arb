@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} помощници",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} коефициент на попадение)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+ още {arg1}",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} още стъпки в хронологията на изпълнението",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} планиране",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} доставчици",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} управление {arg2} на опашка",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · докоснете възел за проверка",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} wants to talk with you.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} уеб",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Откажи",
-  "deepRunStepArg1": "deep run · step {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Ключ за Deepgram",
   "default2": "По подразбиране",
   "default3": "DEFAULT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Точните уеб източници, разрешени за отправяне на заявки от различни източници, ",
   "executeJavascriptInsideYourBrowserSession": "Execute JavaScript inside your browser session.",
-  "execution": "Изпълнение",
   "executionDetailsAreUnavailableForThis": "Execution details are unavailable for this run.",
   "executionPlanCreated": "Execution plan created.",
   "exerciseArg1Sessions": "Exercise {arg1} sessions",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Задържано",
-  "helper": "Помощник",
   "helperArg1": "Помощник: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "История на изпълнението на живо, стъпки на инструмента и отговори.",
   "liveModel": "Жив модел",
   "liveModelProvider": "Доставчик на модели на живо",
-  "liveRun": "Бягане на живо",
   "liveVoice": "Жив глас",
   "liveVoiceConnectionIsNotAvailable": "Гласовата връзка на живо не е налична.",
   "liveVoiceConnectionWasClosed": "Гласовата връзка на живо беше затворена.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Гласът на живо не успя.",
   "llmMemoryExportResponse": "LLM отговор за експортиране на памет",
   "loadFailed": "зареждането е неуспешно",
-  "loadingExecutionDetails": "Подробностите за изпълнението се зареждат...",
   "loadingNeoagent": "Зарежда се NeoAgent",
   "loadingRunFlow": "Зареждане на цикъла на изпълнение...",
   "localAndPrivateNetworkUrlsAre": "Локални и частни мрежови URL адреси се поддържат, когато сървърът на NeoAgent може да ги достигне. Аудиото никога не се излага на NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Изберете една, за да попълните рутината. Можете да промените всичко след това.",
   "picksUpWhereYouLeftOff": "Продължава откъдето сте спрели",
   "plan": "Планирайте",
-  "planning": "Планиране",
   "platform": "Платформа",
   "platformArg1Arg2": "Платформа {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Изчакване на код",
   "waitingForInput": "Изчакване на въвеждане",
   "waitingForServerOrFlutterLog": "Изчакване на изходен файл от сървъра или Flutter...",
-  "waitingForTaskEvents": "Изчакване на събития със задачи...",
   "waitingForYou": "чакам те",
   "wantedAReplyFromArg1": "Исках отговор от {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "слаб",
   "weatherCalendarAndPrioritiesBeforeYour": "Време, календар и приоритети преди началото на деня ви.",
-  "web": "Мрежа",
   "webBrowser": "Уеб браузър",
   "webSearchApiKey": "api ключ за уеб търсене",
   "webhookOrRestChannelPosting": "Публикуване на Webhook или REST канал",
@@ -5680,8 +5622,6 @@
   "allSelected": "Всички избрани",
   "addCoreMemoryEntry": "Добавяне на запис за основна памет",
   "aiCreatedAndUnspecifiedTasksUseThe": "Създадените от AI и неопределените рутини използват текущата настройка по подразбиране.",
-  "waitingForRunEvents": "Изчакване на събития за изпълнение...",
-  "hideSteps": "Скриване на стъпки",
   "commitTheActiveLiveCapture": "Ангажирайте активното заснемане на живо",
   "stopCaptureAndSubmit": "Спрете заснемането и изпратете",
   "clickTheMicToStartSpeaking": "Кликнете върху микрофона, за да започнете да говорите",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Продължителност",
   "runStatTokens": "Токени",
   "runStatSteps": "Стъпки",
+  "runStepsOpenRun": "Отваряне на изпълнението",
   "runStatTrigger": "Тригер",
   "runStatStarted": "Стартирано",
   "runStatFirstAction": "Първо действие",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Сбивания на изпълнение",
   "adminAllPassing": "Всички минават",
   "noExpiry": "Без изтичане",
-  "workingOnArg1": "Работи на {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Говорете",
   "healthSyncFoundNoNewRecords": "Последната синхронизация завърши успешно, но не откри нови записи в Health Connect. Запазените показатели по-долу са от по-ранни синхронизации.",
   "trayAgentUsingComputerStop": "Агентът използва този компютър — Спиране",
@@ -8079,6 +8012,14 @@
   "renameChat": "Преименуване на чата",
   "chatName": "Име",
   "chatOptions": "Опции на чата",
+  "canvases": "Платна",
+  "canvasesHere": "В този чат",
+  "canvasesElsewhere": "От други чатове",
+  "canvasShow": "Виж {title}",
+  "canvasDeleteTitle": "Изтриване на {title}?",
+  "canvasDeleteBody": "Всички версии се изтриват. Запазените файлове остават.",
+  "canvasResize": "Промяна на ширината",
+  "canvasUnreachable": "Платното не можа да се отвори. Провери връзката със сървъра си.",
   "deleteChatTitle": "Изтриване на {title}?",
   "deleteChatBody": "Чатът и съобщенията му се изтриват, а текущата работа спира. Запомненото от агента остава, както и дневникът на изпълненията.",
   "chatAsksYou": "{title} има въпрос към вас",

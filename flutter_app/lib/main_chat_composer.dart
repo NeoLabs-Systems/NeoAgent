@@ -274,3 +274,113 @@ class _ReasoningEffortChip extends StatelessWidget {
     );
   }
 }
+
+/// Under the message field: what the agent does, and the model it uses.
+class _ComposerFooter extends StatelessWidget {
+  const _ComposerFooter({required this.controller, required this.onPickModel});
+
+  final NeoAgentController controller;
+  final VoidCallback onPickModel;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final room = controller.activeRoom;
+      // Speed and shortcut only where they fit beside the model and the
+      // effort; the chat can be much narrower than the window.
+      final roomy = constraints.maxWidth >= 720;
+      final hint = roomy ? _composerSendHint(controller.composerSendKey) : null;
+      return Row(
+        children: <Widget>[
+          Expanded(
+            child: Row(
+              children: <Widget>[
+                Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: controller.isAgentWorking ? _success : _textMuted,
+                  ),
+                ),
+                const SizedBox(width: 7),
+                Expanded(
+                  child: Text(
+                    controller.chatStatusLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.geistMono(
+                      fontSize: 11.5,
+                      color: _textMuted,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (controller.chatGeneration case final stats?
+              when room == null && roomy) ...<Widget>[
+            const SizedBox(width: 12),
+            Tooltip(
+              message: appStrings.chatGenerationStatsTooltip,
+              child: Text(
+                '${appStrings.chatTokensPerSecondArg1(stats.tokensPerSecondText)} · ${appStrings.chatCacheHitArg1(stats.cacheHitPercentText)}',
+                style: GoogleFonts.geistMono(fontSize: 12, color: _textMuted),
+              ),
+            ),
+          ],
+          if (hint != null) ...<Widget>[
+            const SizedBox(width: 12),
+            Text(
+              hint,
+              style: GoogleFonts.geistMono(fontSize: 12, color: _textMuted),
+            ),
+          ],
+          if (room == null) ...<Widget>[
+            const SizedBox(width: 12),
+            GestureDetector(
+              onTap: controller.hasLiveRun ? null : onPickModel,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                constraints: const BoxConstraints(maxWidth: 200),
+                decoration: BoxDecoration(
+                  color: _bgCard,
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: _border),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Flexible(
+                      child: Text(
+                        controller.hasLiveRun
+                            ? appStrings.steeringMode
+                            : controller.modelIndicator,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.geistMono(
+                          fontSize: 11.5,
+                          color: _textSecondary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 13,
+                      color: controller.hasLiveRun
+                          ? _textMuted
+                          : _textSecondary,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 6),
+            _ReasoningEffortChip(controller: controller),
+          ],
+        ],
+      );
+    },
+  );
+}

@@ -1161,11 +1161,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 pagalbininkai';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 pataikymo koeficientas)';
   }
@@ -1278,11 +1273,6 @@ class AppL10nLt extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 daugiau';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 daugiau žingsnių bėgimo istorijoje';
   }
 
   @override
@@ -1401,11 +1391,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 planavimas';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 tiekėjai';
   }
@@ -1481,11 +1466,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 vairo mechanizmas $arg2 stovi eilėje';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 žingsnis$arg2 · palieskite mazgą, kad patikrintumėte';
   }
@@ -1528,11 +1508,6 @@ class AppL10nLt extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 nori su jumis pasikalbėti.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 žiniatinklis';
   }
 
   @override
@@ -2683,11 +2658,6 @@ class AppL10nLt extends AppL10n {
   String get decline => 'Atmesti';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'gilus bėgimas · žingsnis $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram raktas';
 
   @override
@@ -3242,9 +3212,6 @@ class AppL10nLt extends AppL10n {
       'Vykdykite „JavaScript“ naršyklės seanso metu.';
 
   @override
-  String get execution => 'Vykdymas';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Išsami šio paleidimo vykdymo informacija nepasiekiama.';
 
@@ -3667,9 +3634,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get heldBack => 'Susilaikė';
-
-  @override
-  String get helper => 'Pagalbininkas';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4281,9 +4245,6 @@ class AppL10nLt extends AppL10n {
   String get liveModelProvider => 'Tiesioginio modelio teikėjas';
 
   @override
-  String get liveRun => 'Tiesioginis bėgimas';
-
-  @override
   String get liveVoice => 'Gyvas balsas';
 
   @override
@@ -4305,10 +4266,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get loadFailed => 'įkelti nepavyko';
-
-  @override
-  String get loadingExecutionDetails =>
-      'Įkeliama išsami vykdymo informacija...';
 
   @override
   String get loadingNeoagent => 'Įkeliamas NeoAgent';
@@ -5696,9 +5653,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get plan => 'Planuoti';
-
-  @override
-  String get planning => 'Planavimas';
 
   @override
   String get platform => 'Platforma';
@@ -8391,9 +8345,6 @@ class AppL10nLt extends AppL10n {
       'Laukiama serverio arba „Flutter“ žurnalo išvesties…';
 
   @override
-  String get waitingForTaskEvents => 'Laukiama užduočių įvykių...';
-
-  @override
   String get waitingForYou => 'laukia tavęs';
 
   @override
@@ -8412,9 +8363,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Orai, kalendorius ir prioritetai prieš prasidedant dienai.';
-
-  @override
-  String get web => 'Žiniatinklis';
 
   @override
   String get webBrowser => 'Interneto naršyklė';
@@ -8987,12 +8935,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Dirbtinio intelekto sukurtos ir nenurodytos rutinos naudoja dabartinę numatytąją reikšmę.';
-
-  @override
-  String get waitingForRunEvents => 'Laukiam bėgimo renginių...';
-
-  @override
-  String get hideSteps => 'Slėpti žingsnius';
 
   @override
   String get commitTheActiveLiveCapture =>
@@ -13243,6 +13185,9 @@ class AppL10nLt extends AppL10n {
   String get runStatSteps => 'Žingsniai';
 
   @override
+  String get runStepsOpenRun => 'Atidaryti vykdymą';
+
+  @override
   String get runStatTrigger => 'Paleidiklis';
 
   @override
@@ -13613,11 +13558,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get noExpiry => 'Be galiojimo pabaigos';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Dirba su $arg1';
-  }
 
   @override
   String get assistantTalk => 'Kalbėti';
@@ -14586,6 +14526,36 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get chatOptions => 'Pokalbio parinktys';
+
+  @override
+  String get canvases => 'Drobės';
+
+  @override
+  String get canvasesHere => 'Šiame pokalbyje';
+
+  @override
+  String get canvasesElsewhere => 'Iš kitų pokalbių';
+
+  @override
+  String canvasShow(String title) {
+    return 'Žiūrėti: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Ištrinti $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Ištrinamos visos versijos. Išsaugoti failai lieka.';
+
+  @override
+  String get canvasResize => 'Keisti plotį';
+
+  @override
+  String get canvasUnreachable =>
+      'Drobės atidaryti nepavyko. Patikrink ryšį su savo serveriu.';
 
   @override
   String deleteChatTitle(String title) {

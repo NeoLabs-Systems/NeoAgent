@@ -1165,11 +1165,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return 'Cúntóirí $arg1';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '(cóimheas buailte $arg1)';
   }
@@ -1282,11 +1277,6 @@ class AppL10nGa extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 níos mó';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 tuilleadh céimeanna sa stair rith';
   }
 
   @override
@@ -1405,11 +1395,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 pleanála';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return 'Soláthraithe $arg1';
   }
@@ -1485,11 +1470,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 stiúrtha $arg2 scuaine';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 step$arg2 · Beartaíonn nód chun iniúchadh a dhéanamh';
   }
@@ -1532,11 +1512,6 @@ class AppL10nGa extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return 'Ba mhaith le $arg1 labhairt leat.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 gréasáin';
   }
 
   @override
@@ -2693,11 +2668,6 @@ class AppL10nGa extends AppL10n {
   String get decline => 'Meath';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'rith domhain · céim $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Eochracha do deepgram';
 
   @override
@@ -3264,9 +3234,6 @@ class AppL10nGa extends AppL10n {
       'Rith JavaScript taobh istigh de sheisiún do bhrabhsálaí.';
 
   @override
-  String get execution => 'Forghníomhú';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Níl sonraí feidhmiúcháin ar fáil don rith seo.';
 
@@ -3688,9 +3655,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get heldBack => 'Ar siúl ar ais';
-
-  @override
-  String get helper => 'Cúntóir';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4301,9 +4265,6 @@ class AppL10nGa extends AppL10n {
   String get liveModelProvider => 'Soláthraí múnla beo';
 
   @override
-  String get liveRun => 'Rith beo';
-
-  @override
   String get liveVoice => 'Guth beo';
 
   @override
@@ -4323,9 +4284,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get loadFailed => 'theip ar an ualach';
-
-  @override
-  String get loadingExecutionDetails => 'Sonraí feidhmiúcháin á lódáil...';
 
   @override
   String get loadingNeoagent => 'NeoAgent á luchtú';
@@ -5717,9 +5675,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get plan => 'Plean';
-
-  @override
-  String get planning => 'Pleanáil';
 
   @override
   String get platform => 'Ardán';
@@ -8419,9 +8374,6 @@ class AppL10nGa extends AppL10n {
       'Ag fanacht le haschur loga freastalaí nó Flutter…';
 
   @override
-  String get waitingForTaskEvents => 'Ag fanacht le taisc-imeachtaí...';
-
-  @override
   String get waitingForYou => 'ag fanacht leat';
 
   @override
@@ -8440,9 +8392,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Aimsir, féilire agus tosaíochtaí sula dtosaíonn do lá.';
-
-  @override
-  String get web => 'Gréasán';
 
   @override
   String get webBrowser => 'Brabhsálaí gréasáin';
@@ -9019,12 +8968,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.';
-
-  @override
-  String get waitingForRunEvents => 'Ag fanacht le himeachtaí a rith...';
-
-  @override
-  String get hideSteps => 'Folaigh céimeanna';
 
   @override
   String get commitTheActiveLiveCapture =>
@@ -13284,6 +13227,9 @@ class AppL10nGa extends AppL10n {
   String get runStatSteps => 'Céimeanna';
 
   @override
+  String get runStepsOpenRun => 'Oscail an rith';
+
+  @override
   String get runStatTrigger => 'Truicear';
 
   @override
@@ -13648,11 +13594,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get noExpiry => 'Gan dul in éag';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Ag obair ar $arg1';
-  }
 
   @override
   String get assistantTalk => 'Labhair';
@@ -14626,6 +14567,36 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get chatOptions => 'Roghanna comhrá';
+
+  @override
+  String get canvases => 'Canbháis';
+
+  @override
+  String get canvasesHere => 'Sa chomhrá seo';
+
+  @override
+  String get canvasesElsewhere => 'Ó chomhráite eile';
+
+  @override
+  String canvasShow(String title) {
+    return 'Féach ar $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Scrios $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Scriostar gach leagan de. Fanann na comhaid a shábháil tú.';
+
+  @override
+  String get canvasResize => 'Athraigh an leithead';
+
+  @override
+  String get canvasUnreachable =>
+      'Níorbh fhéidir an canbhás a oscailt. Seiceáil an nasc le do fhreastalaí.';
 
   @override
   String deleteChatTitle(String title) {

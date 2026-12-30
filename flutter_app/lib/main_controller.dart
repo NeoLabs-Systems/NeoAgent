@@ -266,6 +266,9 @@ class NeoAgentController extends ChangeNotifier {
   final Set<String> _unreadRoomIds = <String>{};
   final Set<String> _workingRoomIds = <String>{};
 
+  /// What the agents built beside the chats.
+  final CanvasList canvases = CanvasList();
+
   // The open chat's state, as the page and the mascot read it.
   List<ChatEntry> get chatMessages => openChat.messages;
   set chatMessages(List<ChatEntry> value) => openChat.messages = value;
@@ -379,6 +382,9 @@ class NeoAgentController extends ChangeNotifier {
 
   /// The member replying in the open room ('' when nobody).
   String roomSpeakerId = '';
+
+  /// The run of the last turn in the open room.
+  String? _roomRunId;
 
   /// True while a room's first page loads.
   bool isLoadingRoom = false;
@@ -530,20 +536,6 @@ class NeoAgentController extends ChangeNotifier {
   bool get isAgentControllingThisDevice =>
       thisComputerDevice?.isAgentControlling == true;
 
-  String? get activeAgentDeviceLabel {
-    for (final d in computerDevices) {
-      if (d.isAgentControlling) {
-        return d.label;
-      }
-    }
-    for (var i = toolEvents.length - 1; i >= 0; i--) {
-      final ev = toolEvents[i];
-      if (ev.status == 'running' && ev.device != null && !ev.device!.isCloud) {
-        return ev.device!.label;
-      }
-    }
-    return null;
-  }
   String? get requestedRunFocusId => _requestedRunFocusId;
 
   /// The integration a link asked to open. The Tools page opens its sheet once
@@ -2057,6 +2049,7 @@ class NeoAgentController extends ChangeNotifier {
       );
     }
     _clearChats();
+    canvases.clear();
     _blockedSenderQueue.clear();
     skills = const <SkillItem>[];
     customIntegrationsEnabled = false;
@@ -3114,6 +3107,7 @@ class NeoAgentController extends ChangeNotifier {
       final chatsFuture = Future.wait(<Future<void>>[
         refreshChats().catchError(_noteRefreshError('chats')),
         refreshRooms().catchError(_noteRefreshError('rooms')),
+        refreshCanvases().catchError(_noteRefreshError('canvases')),
       ]);
       final profilesResponse = await _backendClient.fetchAgentProfiles(
         backendUrl,
@@ -3798,8 +3792,9 @@ class NeoAgentController extends ChangeNotifier {
       _roomHasMore = page.length >= _roomPageSize;
       _roomMessages = older ? <ChatEntry>[...page, ..._roomMessages] : page;
       if (!older) {
-        roomSpeakerId =
-            _jsonMap(response['activity'])['agentId']?.toString() ?? '';
+        final activity = _jsonMap(response['activity']);
+        roomSpeakerId = activity['agentId']?.toString() ?? '';
+        _roomRunId = activity['runId']?.toString();
       }
       return page.isNotEmpty;
     } catch (error) {
@@ -9034,6 +9029,7 @@ class NeoAgentController extends ChangeNotifier {
             content: '',
             platform: 'room',
             createdAt: DateTime.now(),
+            runId: _roomRunId,
             senderName: speaker.name,
             transient: true,
             typing: true,
@@ -9050,6 +9046,7 @@ class NeoAgentController extends ChangeNotifier {
           role: 'assistant',
           content: '',
           platform: 'live',
+          runId: activeRun?.runId,
           createdAt: DateTime.now(),
           transient: true,
           typing: true,
@@ -9062,6 +9059,7 @@ class NeoAgentController extends ChangeNotifier {
           role: 'assistant',
           content: streamingAssistant,
           platform: 'live',
+          runId: activeRun?.runId,
           createdAt: DateTime.now(),
           transient: true,
         ),
@@ -9590,6 +9588,7 @@ class NeoAgentController extends ChangeNotifier {
       final payload = _jsonMap(data);
       if (payload['roomId'] != activeRoomId) return;
       roomSpeakerId = payload['agentId']?.toString() ?? '';
+      _roomRunId = payload['runId']?.toString();
       notifyListeners();
     });
     socket.on('room:turn_failed', (dynamic data) {
@@ -9605,6 +9604,7 @@ class NeoAgentController extends ChangeNotifier {
       notifyListeners();
     });
     listenToChats(socket);
+    listenToCanvases(socket);
     socket.on('tasks:task_complete', (dynamic _) {
       unawaited(refreshTasks());
     });

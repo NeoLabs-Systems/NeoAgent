@@ -1159,11 +1159,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 helpers';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '(proporzjon tal-hit $arg1)';
   }
@@ -1276,11 +1271,6 @@ class AppL10nMt extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 aktar';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 aktar passi fl-istorja tal-ġirja';
   }
 
   @override
@@ -1399,11 +1389,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return 'Ippjanar $arg1';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return 'fornituri $arg1';
   }
@@ -1479,11 +1464,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 istering $arg2 fil-kju';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 step$arg2 · tektek node biex tispezzjona';
   }
@@ -1526,11 +1506,6 @@ class AppL10nMt extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 trid titkellem miegħek.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 web';
   }
 
   @override
@@ -2677,11 +2652,6 @@ class AppL10nMt extends AppL10n {
   String get decline => 'Tnaqqis';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'ġirja fil-fond · pass $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram ċavetta';
 
   @override
@@ -3242,9 +3212,6 @@ class AppL10nMt extends AppL10n {
       'Eżegwixxi JavaScript ġewwa s-sessjoni tal-browser tiegħek.';
 
   @override
-  String get execution => 'Eżekuzzjoni';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Id-dettalji tal-eżekuzzjoni mhumiex disponibbli għal din il-ġirja.';
 
@@ -3667,9 +3634,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get heldBack => 'Miżmum lura';
-
-  @override
-  String get helper => 'Helper';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4283,9 +4247,6 @@ class AppL10nMt extends AppL10n {
   String get liveModelProvider => 'Fornitur tal-mudell ħaj';
 
   @override
-  String get liveRun => 'Live run';
-
-  @override
   String get liveVoice => 'Vuċi ħaj';
 
   @override
@@ -4308,10 +4269,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get loadFailed => 'tagħbija falliet';
-
-  @override
-  String get loadingExecutionDetails =>
-      'Tagħbija d-dettalji tal-eżekuzzjoni...';
 
   @override
   String get loadingNeoagent => 'Tagħbija NeoAgent';
@@ -5702,9 +5659,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get plan => 'Pjan';
-
-  @override
-  String get planning => 'Ippjanar';
 
   @override
   String get platform => 'Pjattaforma';
@@ -8388,10 +8342,6 @@ class AppL10nMt extends AppL10n {
       'Stennija għal server jew output log Flutter...';
 
   @override
-  String get waitingForTaskEvents =>
-      'Stennija għall-avvenimenti tal-kompiti...';
-
-  @override
   String get waitingForYou => 'għalikom';
 
   @override
@@ -8410,9 +8360,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'It-temp, il-kalendarju u l-prijoritajiet qabel tibda l-ġurnata tiegħek.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Web browser';
@@ -8985,12 +8932,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutini maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.';
-
-  @override
-  String get waitingForRunEvents => 'Nistennew l-avvenimenti tal-ġiri...';
-
-  @override
-  String get hideSteps => 'Aħbi l-passi';
 
   @override
   String get commitTheActiveLiveCapture => 'Kommetti l-qbid attiv attiv';
@@ -13263,6 +13204,9 @@ class AppL10nMt extends AppL10n {
   String get runStatSteps => 'Passi';
 
   @override
+  String get runStepsOpenRun => 'Iftaħ l-eżekuzzjoni';
+
+  @override
   String get runStatTrigger => 'Trigger';
 
   @override
@@ -13630,11 +13574,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get noExpiry => 'Ma jiskadix';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Qed jaħdem fuq $arg1';
-  }
 
   @override
   String get assistantTalk => 'Itkellem';
@@ -14603,6 +14542,36 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get chatOptions => 'Għażliet taċ-chat';
+
+  @override
+  String get canvases => 'Kanvases';
+
+  @override
+  String get canvasesHere => 'F’din iċ-chat';
+
+  @override
+  String get canvasesElsewhere => 'Minn chats oħra';
+
+  @override
+  String canvasShow(String title) {
+    return 'Ara $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Tħassar $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Il-verżjonijiet kollha jitħassru. Il-fajls li ssejvjajt jibqgħu.';
+
+  @override
+  String get canvasResize => 'Ibdel il-wisa’';
+
+  @override
+  String get canvasUnreachable =>
+      'Il-kanvas ma setax jinfetaħ. Iċċekkja l-konnessjoni mas-server tiegħek.';
 
   @override
   String deleteChatTitle(String title) {

@@ -1161,11 +1161,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 pomagači';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 omjer pogodaka)';
   }
@@ -1278,11 +1273,6 @@ class AppL10nHr extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 više';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 više koraka u povijesti trčanja';
   }
 
   @override
@@ -1401,11 +1391,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 planiranje';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 pružatelji usluga';
   }
@@ -1481,11 +1466,6 @@ class AppL10nHr extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 upravljanje $arg2 u redu';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 step$arg2 · dodirnite čvor za pregled';
   }
@@ -1528,11 +1508,6 @@ class AppL10nHr extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 želi razgovarati s vama.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 web';
   }
 
   @override
@@ -2675,11 +2650,6 @@ class AppL10nHr extends AppL10n {
   String get decline => 'Odbij';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'deep run · step $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram ključ';
 
   @override
@@ -3237,9 +3207,6 @@ class AppL10nHr extends AppL10n {
       'Execute JavaScript inside your browser session.';
 
   @override
-  String get execution => 'Execution';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Execution details are unavailable for this run.';
 
@@ -3659,9 +3626,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get heldBack => 'Suzdržan';
-
-  @override
-  String get helper => 'pomagač';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4271,9 +4235,6 @@ class AppL10nHr extends AppL10n {
   String get liveModelProvider => 'Dobavljač modela uživo';
 
   @override
-  String get liveRun => 'Trčanje uživo';
-
-  @override
   String get liveVoice => 'Glas uživo';
 
   @override
@@ -4294,9 +4255,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get loadFailed => 'učitavanje nije uspjelo';
-
-  @override
-  String get loadingExecutionDetails => 'Učitavanje detalja o izvršenju...';
 
   @override
   String get loadingNeoagent => 'Učitavanje NeoAgenta';
@@ -5683,9 +5641,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get plan => 'Planirajte';
-
-  @override
-  String get planning => 'Planiranje';
 
   @override
   String get platform => 'Platforma';
@@ -8373,9 +8328,6 @@ class AppL10nHr extends AppL10n {
       'Čeka se izlaz zapisnika poslužitelja ili Fluttera…';
 
   @override
-  String get waitingForTaskEvents => 'Čekanje događaja zadataka...';
-
-  @override
   String get waitingForYou => 'čeka te';
 
   @override
@@ -8394,9 +8346,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Vrijeme, kalendar i prioriteti prije početka dana.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Web preglednik';
@@ -8968,12 +8917,6 @@ class AppL10nHr extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutine koje je stvorila umjetna inteligencija i neodređene rutine koriste trenutnu zadanu vrijednost.';
-
-  @override
-  String get waitingForRunEvents => 'Čekanje na događaje pokretanja...';
-
-  @override
-  String get hideSteps => 'Sakrij korake';
 
   @override
   String get commitTheActiveLiveCapture => 'Pokrenite aktivno snimanje uživo';
@@ -13217,6 +13160,9 @@ class AppL10nHr extends AppL10n {
   String get runStatSteps => 'Koraci';
 
   @override
+  String get runStepsOpenRun => 'Otvori pokretanje';
+
+  @override
   String get runStatTrigger => 'Okidač';
 
   @override
@@ -13585,11 +13531,6 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get noExpiry => 'Bez isteka';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Radi na $arg1';
-  }
 
   @override
   String get assistantTalk => 'Govori';
@@ -14558,6 +14499,36 @@ class AppL10nHr extends AppL10n {
 
   @override
   String get chatOptions => 'Mogućnosti razgovora';
+
+  @override
+  String get canvases => 'Platna';
+
+  @override
+  String get canvasesHere => 'U ovom razgovoru';
+
+  @override
+  String get canvasesElsewhere => 'Iz drugih razgovora';
+
+  @override
+  String canvasShow(String title) {
+    return 'Pogledaj: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Izbrisati $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Brišu se sve verzije. Spremljene datoteke ostaju.';
+
+  @override
+  String get canvasResize => 'Promijeni širinu';
+
+  @override
+  String get canvasUnreachable =>
+      'Platno se nije moglo otvoriti. Provjeri vezu s poslužiteljem.';
 
   @override
   String deleteChatTitle(String title) {

@@ -172,14 +172,13 @@ extension NeoAgentChatEvents on NeoAgentController {
       final chat = chatOfConversation(payload['conversationId']?.toString());
       if (chat == null) return;
       final content = payload['content']?.toString() ?? '';
-      final kind = payload['kind']?.toString().ifEmpty('progress');
       chat
         ..append(
           content,
           role: 'assistant',
           platform: payload['platform']?.toString().ifEmpty('web') ?? 'web',
+          runId: runId,
         )
-        ..addNote(content, toolName: 'interim_${kind ?? 'progress'}')
         ..updateRun(runId, (run) => run.copyWith(phase: 'Responding'));
       _notify();
     });
@@ -321,6 +320,7 @@ extension NeoAgentChatEvents on NeoAgentController {
         status: 'running',
         summary: _summarizeToolArgs(payload['toolArgs']),
         device: ToolDeviceInfo.fromJson(payload['device']),
+        startedAt: DateTime.now(),
       ),
     );
     chat.updateRun(
@@ -337,18 +337,17 @@ extension NeoAgentChatEvents on NeoAgentController {
   ) {
     final stepId = payload['stepId']?.toString() ?? '';
     final index = chat.toolEvents.indexWhere((event) => event.id == stepId);
+    final started = index < 0 ? null : chat.toolEvents[index];
     final toolName = payload['toolName']?.toString() ?? '';
     final ended = ToolEventItem(
       id: stepId,
       toolName: toolName.ifEmpty('tool'),
-      type: payload['type']?.toString() ?? '',
+      type: started?.type ?? '',
       status: payload['status']?.toString() ?? 'completed',
-      summary:
-          _eventErrorText(payload['error']) ??
-          _summarizeToolResult(payload['result']),
-      device:
-          ToolDeviceInfo.fromJson(payload['device']) ??
-          (index < 0 ? null : chat.toolEvents[index].device),
+      summary: _eventErrorText(payload['error']) ?? started?.summary ?? '',
+      device: ToolDeviceInfo.fromJson(payload['device']) ?? started?.device,
+      startedAt: started?.startedAt,
+      completedAt: DateTime.now(),
     );
     if (index < 0) {
       chat.addToolEvent(ended);
@@ -404,6 +403,7 @@ extension NeoAgentChatEvents on NeoAgentController {
         content,
         role: 'assistant',
         platform: 'web',
+        runId: runId,
         metadata: surface is Map
             ? <String, dynamic>{'a2ui': _jsonMap(surface)}
             : const <String, dynamic>{},
@@ -437,10 +437,12 @@ extension NeoAgentChatEvents on NeoAgentController {
     } else if (chatOfConversation(payload['conversationId']?.toString())
         case final chat?) {
       if (!chat.isNewerRunActive(runId)) chat.endLive(runId);
-      chat.updateRun(
-        runId,
-        (run) => run.copyWith(phase: phase, pendingSteeringCount: 0),
-      );
+      chat
+        ..appendEnd(runId, appStrings.runStopped)
+        ..updateRun(
+          runId,
+          (run) => run.copyWith(phase: phase, pendingSteeringCount: 0),
+        );
     }
     _notify();
   }
@@ -460,6 +462,7 @@ extension NeoAgentChatEvents on NeoAgentController {
       if (chat.isNewerRunActive(runId)) return;
       chat
         ..endLive(runId)
+        ..appendEnd(runId, appStrings.failed)
         ..failedRunId = runId.ifEmpty(
           DateTime.now().microsecondsSinceEpoch.toString(),
         )

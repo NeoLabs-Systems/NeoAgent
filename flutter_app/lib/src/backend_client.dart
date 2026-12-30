@@ -2094,21 +2094,12 @@ class BackendClient {
   }
 
   /// An example integration to edit and upload.
-  Future<NeoDownload> downloadCustomIntegrationStarter(String baseUrl) async {
-    final response = await _request(
-      'GET',
-      _resolveUri(baseUrl, '/api/custom-integrations/starter'),
-    );
-    _throwIfError(response);
-    return NeoDownload(
-      bytes: response.bodyBytes,
-      filename: NeoDownload.filenameFrom(
-        response.headers['content-disposition'],
-        'neoagent-integration.zip',
-      ),
-      mimeType: response.headers['content-type'] ?? 'application/zip',
-    );
-  }
+  Future<NeoDownload> downloadCustomIntegrationStarter(String baseUrl) =>
+      fetchFile(
+        baseUrl,
+        '/api/custom-integrations/starter',
+        fallbackName: 'neoagent-integration.zip',
+      );
 
   // ── Skills & plugins hub ──────────────────────────────────────────────
 
@@ -2158,21 +2149,12 @@ class BackendClient {
 
   /// The agent's routines and the person's own skills as a plugin archive
   /// that [inspectHubArchive] installs on any server.
-  Future<NeoDownload> exportHubSetup(String baseUrl, {String? agentId}) async {
-    final response = await _request(
-      'GET',
-      _resolveUri(baseUrl, _withAgentQuery('/api/hub/export', agentId)),
-    );
-    _throwIfError(response);
-    return NeoDownload(
-      bytes: response.bodyBytes,
-      filename: NeoDownload.filenameFrom(
-        response.headers['content-disposition'],
-        'neoagent-setup.zip',
-      ),
-      mimeType: response.headers['content-type'] ?? 'application/zip',
-    );
-  }
+  Future<NeoDownload> exportHubSetup(String baseUrl, {String? agentId}) =>
+      fetchFile(
+        baseUrl,
+        _withAgentQuery('/api/hub/export', agentId),
+        fallbackName: 'neoagent-setup.zip',
+      );
 
   /// Installs what an inspection staged. [accept] confirms a high-risk scan.
   Future<Map<String, dynamic>> installHubPackage(
@@ -3102,6 +3084,27 @@ class BackendClient {
         .timeout(_requestTimeout);
     _throwIfError(response);
     return response.bodyBytes;
+  }
+
+  /// A file for the user to save. [fallbackName] is for one without a name.
+  Future<NeoDownload> fetchFile(
+    String baseUrl,
+    String path, {
+    required String fallbackName,
+  }) async {
+    final response = await _request('GET', _resolveUri(baseUrl, path));
+    _throwIfError(response);
+    // A name beyond ASCII comes percent-encoded.
+    final disposition = response.headers['content-disposition']
+        ?.replaceFirstMapped(
+          RegExp(r"filename\*=utf-8''([^;]+)", caseSensitive: false),
+          (name) => 'filename="${Uri.decodeComponent(name[1]!)}"',
+        );
+    return NeoDownload(
+      bytes: response.bodyBytes,
+      filename: NeoDownload.filenameFrom(disposition, fallbackName),
+      mimeType: response.headers['content-type'] ?? 'application/octet-stream',
+    );
   }
 
   Future<HttpResponseData> _request(

@@ -1109,14 +1109,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} helpers",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} hit ratio)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1319,14 +1311,6 @@
   },
   "arg1More": "+{arg1} more",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} more steps in run history",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1547,14 +1531,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planning",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} providers",
   "@arg1Providers": {
     "placeholders": {
@@ -1681,17 +1657,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} steering {arg2} queued",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · tap a node to inspect",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1770,14 +1735,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} wants to talk with you.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2347,14 +2304,6 @@
     }
   },
   "decline": "Decline",
-  "deepRunStepArg1": "deep run · step {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram key",
   "default2": "Default",
   "default3": "DEFAULT",
@@ -2641,7 +2590,6 @@
   },
   "exactWebOriginsAllowedToMake": "Exact web origins allowed to make cross-origin requests, ",
   "executeJavascriptInsideYourBrowserSession": "Execute JavaScript inside your browser session.",
-  "execution": "Execution",
   "executionDetailsAreUnavailableForThis": "Execution details are unavailable for this run.",
   "executionPlanCreated": "Execution plan created.",
   "exerciseArg1Sessions": "Exercise {arg1} sessions",
@@ -2922,7 +2870,6 @@
     }
   },
   "heldBack": "Held back",
-  "helper": "Helper",
   "helperArg1": "Helper: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3315,7 +3262,6 @@
   "liveExecutionHistoryToolStepsAnd": "Live execution history, tool steps, and responses.",
   "liveModel": "Live model",
   "liveModelProvider": "Live model provider",
-  "liveRun": "Live run",
   "liveVoice": "Live voice",
   "liveVoiceConnectionIsNotAvailable": "Live voice connection is not available.",
   "liveVoiceConnectionWasClosed": "Live voice connection was closed.",
@@ -3323,7 +3269,6 @@
   "liveVoiceFailed": "Live voice failed.",
   "llmMemoryExportResponse": "LLM memory export response",
   "loadFailed": "load failed",
-  "loadingExecutionDetails": "Loading execution details...",
   "loadingNeoagent": "Loading NeoAgent",
   "loadingRunFlow": "Loading run flow…",
   "localAndPrivateNetworkUrlsAre": "Local and private-network URLs are supported when the NeoAgent server can reach them. Audio is never exposed to NeoAgent.",
@@ -4012,7 +3957,6 @@
   "pickOneToFillInThe": "Pick one to fill in the routine. You can tweak everything afterwards.",
   "picksUpWhereYouLeftOff": "Picks up where you left off",
   "plan": "Plan",
-  "planning": "Planning",
   "platform": "Platform",
   "platformArg1Arg2": "Platform {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5419,7 +5363,6 @@
   "waitingForCode": "Waiting for code",
   "waitingForInput": "Waiting for input",
   "waitingForServerOrFlutterLog": "Waiting for server or Flutter log output…",
-  "waitingForTaskEvents": "Waiting for task events...",
   "waitingForYou": "waiting for you",
   "wantedAReplyFromArg1": "Wanted a reply from {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5439,7 +5382,6 @@
   },
   "weak": "Weak",
   "weatherCalendarAndPrioritiesBeforeYour": "Weather, calendar and priorities before your day starts.",
-  "web": "Web",
   "webBrowser": "Web browser",
   "webSearchApiKey": "web search api key",
   "webhookOrRestChannelPosting": "Webhook or REST channel posting",
@@ -5684,8 +5626,6 @@
   "allSelected": "All Selected",
   "addCoreMemoryEntry": "Add Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified routines use the current default.",
-  "waitingForRunEvents": "Waiting for run events...",
-  "hideSteps": "Hide steps",
   "commitTheActiveLiveCapture": "Commit the active live capture",
   "stopCaptureAndSubmit": "Stop capture and submit",
   "clickTheMicToStartSpeaking": "Click the mic to start speaking",
@@ -8240,6 +8180,7 @@
   "runStatDuration": "Duration",
   "runStatTokens": "Tokens",
   "runStatSteps": "Steps",
+  "runStepsOpenRun": "Open run",
   "runStatTrigger": "Trigger",
   "runStatStarted": "Started",
   "runStatFirstAction": "First action",
@@ -8521,14 +8462,6 @@
   "runHealthCompactions": "Compactions per run",
   "adminAllPassing": "All passing",
   "noExpiry": "No expiry",
-  "workingOnArg1": "Working on {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Talk",
   "healthSyncFoundNoNewRecords": "The latest sync completed successfully but did not find any new Health Connect records. Stored metrics below came from earlier syncs.",
   "trayAgentUsingComputerStop": "Agent is using this computer — Stop",
@@ -9004,6 +8937,16 @@
   "renameChat": "Rename chat",
   "chatName": "Name",
   "chatOptions": "Chat options",
+  "canvases": "Canvases",
+  "canvasesHere": "In this chat",
+  "canvasesElsewhere": "From other chats",
+  "canvasShow": "Look at {title}",
+  "@canvasShow": {"placeholders": {"title": {"type": "String"}}},
+  "canvasDeleteTitle": "Delete {title}?",
+  "@canvasDeleteTitle": {"placeholders": {"title": {"type": "String"}}},
+  "canvasDeleteBody": "All its versions are deleted. Files you saved stay.",
+  "canvasResize": "Change the width",
+  "canvasUnreachable": "The canvas could not be opened. Check the connection to your server.",
   "deleteChatTitle": "Delete {title}?",
   "@deleteChatTitle": {"placeholders": {"title": {"type": "String"}}},
   "deleteChatBody": "The chat and its messages are deleted, and work in it stops. What the agent remembers from it stays, and so does its run log.",

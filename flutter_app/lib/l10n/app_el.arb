@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "Βοηθοί {arg1}",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} αναλογία επιτυχίας)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} περισσότερα",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} περισσότερα βήματα στο ιστορικό εκτέλεσης",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} προγραμματισμός",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "Πάροχοι {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} τιμόνι {arg2} σε ουρά",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} βήμα{arg2} · πατήστε έναν κόμβο για επιθεώρηση",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "Ο {arg1} θέλει να μιλήσει μαζί σας.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "Ιστός {arg1}",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Απόρριψη",
-  "deepRunStepArg1": "βαθύ τρέξιμο · βήμα {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Κλειδί Deepgram",
   "default2": "Προεπιλογή",
   "default3": "ΠΡΟΕΠΙΛΟΓΗ",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Οι ακριβείς προελεύσεις ιστού επιτρέπεται να υποβάλλουν αιτήματα διασταυρούμενης προέλευσης, ",
   "executeJavascriptInsideYourBrowserSession": "Εκτελέστε JavaScript μέσα στην περίοδο λειτουργίας του προγράμματος περιήγησής σας.",
-  "execution": "Εκτέλεση",
   "executionDetailsAreUnavailableForThis": "Οι λεπτομέρειες εκτέλεσης δεν είναι διαθέσιμες για αυτήν την εκτέλεση.",
   "executionPlanCreated": "Δημιουργήθηκε σχέδιο εκτέλεσης.",
   "exerciseArg1Sessions": "Άσκηση συνεδρίες {arg1}",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Συγκρατήθηκε",
-  "helper": "Βοηθός",
   "helperArg1": "Βοηθός: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Ζωντανό ιστορικό εκτέλεσης, βήματα εργαλείου και απαντήσεις.",
   "liveModel": "Ζωντανό μοντέλο",
   "liveModelProvider": "Πάροχος ζωντανών μοντέλων",
-  "liveRun": "Ζωντανό τρέξιμο",
   "liveVoice": "Ζωντανή φωνή",
   "liveVoiceConnectionIsNotAvailable": "Η ζωντανή φωνητική σύνδεση δεν είναι διαθέσιμη.",
   "liveVoiceConnectionWasClosed": "Η ζωντανή φωνητική σύνδεση έκλεισε.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Η ζωντανή φωνή απέτυχε.",
   "llmMemoryExportResponse": "Απόκριση εξαγωγής μνήμης LLM",
   "loadFailed": "το φορτίο απέτυχε",
-  "loadingExecutionDetails": "Φόρτωση λεπτομερειών εκτέλεσης...",
   "loadingNeoagent": "Φόρτωση NeoAgent",
   "loadingRunFlow": "Φόρτωση ροής εκτέλεσης…",
   "localAndPrivateNetworkUrlsAre": "Οι διευθύνσεις URL τοπικού και ιδιωτικού δικτύου υποστηρίζονται όταν ο διακομιστής NeoAgent μπορεί να τις προσεγγίσει. Ο ήχος δεν εκτίθεται ποτέ στο NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Επιλέξτε ένα για να συμπληρώσετε τη ρουτίνα. Μπορείτε να τροποποιήσετε τα πάντα μετά.",
   "picksUpWhereYouLeftOff": "Συνεχίζει από εκεί που σταματήσατε",
   "plan": "Σχέδιο",
-  "planning": "Προγραμματισμός",
   "platform": "Πλατφόρμα",
   "platformArg1Arg2": "Πλατφόρμα {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Αναμονή για κωδικό",
   "waitingForInput": "Αναμονή για εισαγωγή",
   "waitingForServerOrFlutterLog": "Αναμονή για έξοδο καταγραφής διακομιστή ή Flutter…",
-  "waitingForTaskEvents": "Αναμονή για συμβάντα εργασιών...",
   "waitingForYou": "σε περιμένει",
   "wantedAReplyFromArg1": "Ήθελα μια απάντηση από τον {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Αδύναμος",
   "weatherCalendarAndPrioritiesBeforeYour": "Καιρός, ημερολόγιο και προτεραιότητες πριν ξεκινήσει η μέρα σας.",
-  "web": "Web",
   "webBrowser": "πρόγραμμα περιήγησης στο Web",
   "webSearchApiKey": "κλειδί api αναζήτησης ιστού",
   "webhookOrRestChannelPosting": "Ανάρτηση καναλιού Webhook ή REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Όλα Επιλεγμένα",
   "addCoreMemoryEntry": "Προσθήκη καταχώρησης βασικής μνήμης",
   "aiCreatedAndUnspecifiedTasksUseThe": "Οι ρουτίνες που δημιουργήθηκαν με AI και οι απροσδιόριστες ρουτίνες χρησιμοποιούν την τρέχουσα προεπιλογή.",
-  "waitingForRunEvents": "Αναμονή για τρέχοντα συμβάντα...",
-  "hideSteps": "Απόκρυψη βημάτων",
   "commitTheActiveLiveCapture": "Κάντε την ενεργή ζωντανή λήψη",
   "stopCaptureAndSubmit": "Διακοπή λήψης και υποβολή",
   "clickTheMicToStartSpeaking": "Κάντε κλικ στο μικρόφωνο για να αρχίσετε να μιλάτε",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Διάρκεια",
   "runStatTokens": "Tokens",
   "runStatSteps": "Βήματα",
+  "runStepsOpenRun": "Άνοιγμα εκτέλεσης",
   "runStatTrigger": "Έναυσμα",
   "runStatStarted": "Έναρξη",
   "runStatFirstAction": "Πρώτη ενέργεια",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Συμπτύξεις ανά εκτέλεση",
   "adminAllPassing": "Όλα επιτυχή",
   "noExpiry": "Χωρίς λήξη",
-  "workingOnArg1": "Εργάζεται στο {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Μιλήστε",
   "healthSyncFoundNoNewRecords": "Ο τελευταίος συγχρονισμός ολοκληρώθηκε επιτυχώς, αλλά δεν βρήκε νέες εγγραφές Health Connect. Οι αποθηκευμένες μετρήσεις παρακάτω προέρχονται από προηγούμενους συγχρονισμούς.",
   "trayAgentUsingComputerStop": "Ο πράκτορας χρησιμοποιεί αυτόν τον υπολογιστή — Διακοπή",
@@ -8079,6 +8012,14 @@
   "renameChat": "Μετονομασία συνομιλίας",
   "chatName": "Όνομα",
   "chatOptions": "Επιλογές συνομιλίας",
+  "canvases": "Καμβάδες",
+  "canvasesHere": "Σε αυτή τη συνομιλία",
+  "canvasesElsewhere": "Από άλλες συνομιλίες",
+  "canvasShow": "Δες: {title}",
+  "canvasDeleteTitle": "Διαγραφή: {title};",
+  "canvasDeleteBody": "Όλες οι εκδόσεις διαγράφονται. Τα αρχεία που αποθήκευσες παραμένουν.",
+  "canvasResize": "Αλλαγή πλάτους",
+  "canvasUnreachable": "Ο καμβάς δεν άνοιξε. Έλεγξε τη σύνδεση με τον διακομιστή σου.",
   "deleteChatTitle": "Διαγραφή: {title};",
   "deleteChatBody": "Η συνομιλία και τα μηνύματά της διαγράφονται και η εργασία σε εξέλιξη σταματά. Όσα θυμάται ο πράκτορας παραμένουν, όπως και το αρχείο εκτελέσεων.",
   "chatAsksYou": "{title}: υπάρχει μια ερώτηση για εσάς",

@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} hjælpere",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} hit ratio)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} mere",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} flere trin i kørselshistorikken",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planlægning",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} udbydere",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} styretøj {arg2} i kø",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · tryk på en node for at inspicere",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} vil gerne tale med dig.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Afslå",
-  "deepRunStepArg1": "dybt løb · trin {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram nøgle",
   "default2": "Standard",
   "default3": "STANDARD",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Præcise web-oprindelse tilladt at fremsætte anmodninger om krydsoprindelse, ",
   "executeJavascriptInsideYourBrowserSession": "Udfør JavaScript i din browsersession.",
-  "execution": "Udførelse",
   "executionDetailsAreUnavailableForThis": "Udførelsesdetaljer er ikke tilgængelige for denne kørsel.",
   "executionPlanCreated": "Udførelsesplan oprettet.",
   "exerciseArg1Sessions": "Træn {arg1} sessioner",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Holdt tilbage",
-  "helper": "Hjælper",
   "helperArg1": "Hjælper: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Live eksekveringshistorik, værktøjstrin og svar.",
   "liveModel": "Levende model",
   "liveModelProvider": "Live model udbyder",
-  "liveRun": "Live løb",
   "liveVoice": "Levende stemme",
   "liveVoiceConnectionIsNotAvailable": "Live stemmeforbindelse er ikke tilgængelig.",
   "liveVoiceConnectionWasClosed": "Live stemmeforbindelse blev lukket.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Live stemme mislykkedes.",
   "llmMemoryExportResponse": "LLM hukommelse eksport svar",
   "loadFailed": "indlæsning mislykkedes",
-  "loadingExecutionDetails": "Indlæser udførelsesdetaljer...",
   "loadingNeoagent": "Indlæser NeoAgent",
   "loadingRunFlow": "Indlæser køreflow...",
   "localAndPrivateNetworkUrlsAre": "Lokale og private netværks-URL'er understøttes, når NeoAgent-serveren kan nå dem. Lyden udsættes aldrig for NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Vælg en til at udfylde rutinen. Du kan justere alt bagefter.",
   "picksUpWhereYouLeftOff": "Fortsætter, hvor du slap",
   "plan": "Planlæg",
-  "planning": "Planlægning",
   "platform": "Platform",
   "platformArg1Arg2": "Platform {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Venter på kode",
   "waitingForInput": "Venter på input",
   "waitingForServerOrFlutterLog": "Venter på server- eller Flutter-logoutput...",
-  "waitingForTaskEvents": "Venter på opgavebegivenheder...",
   "waitingForYou": "venter på dig",
   "wantedAReplyFromArg1": "Ønskede et svar fra {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Svag",
   "weatherCalendarAndPrioritiesBeforeYour": "Vejr, kalender og prioriteter inden din dag starter.",
-  "web": "Web",
   "webBrowser": "Webbrowser",
   "webSearchApiKey": "websøgning API-nøgle",
   "webhookOrRestChannelPosting": "Webhook eller REST kanalopslag",
@@ -5680,8 +5622,6 @@
   "allSelected": "Alle udvalgte",
   "addCoreMemoryEntry": "Tilføj Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-oprettede og uspecificerede rutiner bruger den nuværende standard.",
-  "waitingForRunEvents": "Venter på løbsbegivenheder...",
-  "hideSteps": "Skjul trin",
   "commitTheActiveLiveCapture": "Begå den aktive live-optagelse",
   "stopCaptureAndSubmit": "Stop optagelsen og indsend",
   "clickTheMicToStartSpeaking": "Klik på mikrofonen for at begynde at tale",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Varighed",
   "runStatTokens": "Tokens",
   "runStatSteps": "Trin",
+  "runStepsOpenRun": "Åbn kørsel",
   "runStatTrigger": "Udløser",
   "runStatStarted": "Startet",
   "runStatFirstAction": "Første handling",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Komprimeringer pr. kørsel",
   "adminAllPassing": "Alle bestået",
   "noExpiry": "Udløber ikke",
-  "workingOnArg1": "Arbejder på {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Tal",
   "healthSyncFoundNoNewRecords": "Den seneste synkronisering lykkedes, men fandt ingen nye Health Connect-poster. De gemte målinger nedenfor stammer fra tidligere synkroniseringer.",
   "trayAgentUsingComputerStop": "Agenten bruger denne computer – Stop",
@@ -8079,6 +8012,14 @@
   "renameChat": "Omdøb chat",
   "chatName": "Navn",
   "chatOptions": "Chatindstillinger",
+  "canvases": "Lærreder",
+  "canvasesHere": "I denne chat",
+  "canvasesElsewhere": "Fra andre chats",
+  "canvasShow": "Se {title}",
+  "canvasDeleteTitle": "Slet {title}?",
+  "canvasDeleteBody": "Alle versioner slettes. Filer, du har gemt, bliver.",
+  "canvasResize": "Skift bredde",
+  "canvasUnreachable": "Lærredet kunne ikke åbnes. Tjek forbindelsen til din server.",
   "deleteChatTitle": "Slet {title}?",
   "deleteChatBody": "Chatten og dens beskeder slettes, og igangværende arbejde stopper. Det, agenten husker fra den, bevares, og det samme gør kørselsloggen.",
   "chatAsksYou": "{title} har et spørgsmål til dig",

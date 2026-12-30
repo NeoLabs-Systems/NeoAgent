@@ -52,6 +52,7 @@ dependencies:
   material_ui: ^1.14.0
   cupertino_ui: ^1.1.8
   web: ^1.1.1
+  webview_flutter: ^4.14.1
   flutter_markdown_plus: ^1.1.0
 
 dependency_overrides:
@@ -63,6 +64,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^5.0.0
+  webview_flutter_platform_interface: ^2.15.1
 
 flutter:
   uses-material-design: true

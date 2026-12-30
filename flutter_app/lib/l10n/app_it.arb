@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "Aiutanti {arg1}",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "(Rapporto di successo {arg1})",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} altro",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} ulteriori passaggi nella cronologia di esecuzione",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "Pianificazione {arg1}",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "Fornitori {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} sterzo {arg2} in coda",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} passo{arg2} · toccare un nodo da ispezionare",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} vuole parlare con te.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Rifiutare",
-  "deepRunStepArg1": "corsa profonda · passo {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Chiave di Deepgram",
   "default2": "Predefinito",
   "default3": "PREDEFINITO",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Le origini web esatte consentono di effettuare richieste multiorigine, ",
   "executeJavascriptInsideYourBrowserSession": "Esegui JavaScript all'interno della sessione del browser.",
-  "execution": "Esecuzione",
   "executionDetailsAreUnavailableForThis": "I dettagli dell'esecuzione non sono disponibili per questa esecuzione.",
   "executionPlanCreated": "Piano di esecuzione creato.",
   "exerciseArg1Sessions": "Sessioni di esercizi {arg1}",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Trattenuto",
-  "helper": "Aiutante",
   "helperArg1": "Aiutante: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Cronologia delle esecuzioni in tempo reale, passaggi dello strumento e risposte.",
   "liveModel": "Modello dal vivo",
   "liveModelProvider": "Fornitore di modelli dal vivo",
-  "liveRun": "Corsa dal vivo",
   "liveVoice": "Voce dal vivo",
   "liveVoiceConnectionIsNotAvailable": "La connessione vocale dal vivo non è disponibile.",
   "liveVoiceConnectionWasClosed": "La connessione vocale dal vivo è stata chiusa.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "La voce dal vivo non è riuscita.",
   "llmMemoryExportResponse": "Risposta di esportazione della memoria LLM",
   "loadFailed": "caricamento non riuscito",
-  "loadingExecutionDetails": "Caricamento dei dettagli di esecuzione...",
   "loadingNeoagent": "Caricamento di NeoAgent",
   "loadingRunFlow": "Caricamento flusso di esecuzione…",
   "localAndPrivateNetworkUrlsAre": "Gli URL di rete locale e privata sono supportati quando il server NeoAgent può raggiungerli. L'audio non viene mai esposto a NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Scegline uno per compilare la routine. Puoi modificare tutto in seguito.",
   "picksUpWhereYouLeftOff": "Riprende da dove eri rimasto",
   "plan": "Piano",
-  "planning": "Pianificazione",
   "platform": "Piattaforma",
   "platformArg1Arg2": "Piattaforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "In attesa del codice",
   "waitingForInput": "In attesa di input",
   "waitingForServerOrFlutterLog": "In attesa dell'output del log del server o di Flutter…",
-  "waitingForTaskEvents": "In attesa degli eventi dell'attività...",
   "waitingForYou": "aspettandoti",
   "wantedAReplyFromArg1": "Volevo una risposta da {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Debole",
   "weatherCalendarAndPrioritiesBeforeYour": "Meteo, calendario e priorità prima dell'inizio della giornata.",
-  "web": "Rete",
   "webBrowser": "Browser Web",
   "webSearchApiKey": "chiave API di ricerca web",
   "webhookOrRestChannelPosting": "Pubblicazione di webhook o canali REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Tutti selezionati",
   "addCoreMemoryEntry": "Aggiungi voce memoria principale",
   "aiCreatedAndUnspecifiedTasksUseThe": "Le routine create dall'intelligenza artificiale e non specificate utilizzano l'impostazione predefinita corrente.",
-  "waitingForRunEvents": "In attesa degli eventi di corsa...",
-  "hideSteps": "Nascondi passaggi",
   "commitTheActiveLiveCapture": "Impegna l'acquisizione live attiva",
   "stopCaptureAndSubmit": "Interrompi l'acquisizione e invia",
   "clickTheMicToStartSpeaking": "Fai clic sul microfono per iniziare a parlare",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Durata",
   "runStatTokens": "Token",
   "runStatSteps": "Passaggi",
+  "runStepsOpenRun": "Apri esecuzione",
   "runStatTrigger": "Trigger",
   "runStatStarted": "Avviata",
   "runStatFirstAction": "Prima azione",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Compattazioni per esecuzione",
   "adminAllPassing": "Tutto superato",
   "noExpiry": "Nessuna scadenza",
-  "workingOnArg1": "Al lavoro su {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Parla",
   "healthSyncFoundNoNewRecords": "L’ultima sincronizzazione è riuscita ma non ha trovato nuovi record di Health Connect. Le metriche salvate qui sotto provengono da sincronizzazioni precedenti.",
   "trayAgentUsingComputerStop": "L’agente sta usando questo computer — Interrompi",
@@ -8079,6 +8012,14 @@
   "renameChat": "Rinomina chat",
   "chatName": "Nome",
   "chatOptions": "Opzioni chat",
+  "canvases": "Aree di lavoro",
+  "canvasesHere": "In questa chat",
+  "canvasesElsewhere": "Da altre chat",
+  "canvasShow": "Guarda {title}",
+  "canvasDeleteTitle": "Eliminare {title}?",
+  "canvasDeleteBody": "Tutte le sue versioni vengono eliminate. I file salvati restano.",
+  "canvasResize": "Cambia la larghezza",
+  "canvasUnreachable": "Impossibile aprire l’area di lavoro. Controlla la connessione al tuo server.",
   "deleteChatTitle": "Eliminare {title}?",
   "deleteChatBody": "La chat e i suoi messaggi vengono eliminati e il lavoro in corso si ferma. Ciò che l’agente ricorda resta, così come il registro delle esecuzioni.",
   "chatAsksYou": "{title} ha una domanda per lei",

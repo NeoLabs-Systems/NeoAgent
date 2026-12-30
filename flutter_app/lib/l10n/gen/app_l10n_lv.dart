@@ -1162,11 +1162,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 palīgi';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 trāpījuma koeficients)';
   }
@@ -1279,11 +1274,6 @@ class AppL10nLv extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 vairāk';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 vairāk soļu skrējiena vēsturē';
   }
 
   @override
@@ -1402,11 +1392,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 plānošana';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 pakalpojumu sniedzēji';
   }
@@ -1482,11 +1467,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 stūre $arg2 rindā';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 solis$arg2 · pieskarieties mezglam, lai pārbaudītu';
   }
@@ -1529,11 +1509,6 @@ class AppL10nLv extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 vēlas ar jums runāt.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 tīmeklis';
   }
 
   @override
@@ -2682,11 +2657,6 @@ class AppL10nLv extends AppL10n {
   String get decline => 'Noraidīt';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'dziļais skrējiens · solis $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram atslēga';
 
   @override
@@ -3241,9 +3211,6 @@ class AppL10nLv extends AppL10n {
       'Izpildiet JavaScript pārlūkprogrammas sesijā.';
 
   @override
-  String get execution => 'Izpilde';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Izpildes informācija šim palaišanai nav pieejama.';
 
@@ -3663,9 +3630,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get heldBack => 'Atturējās';
-
-  @override
-  String get helper => 'Palīgs';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4276,9 +4240,6 @@ class AppL10nLv extends AppL10n {
   String get liveModelProvider => 'Tiešraides modeļu nodrošinātājs';
 
   @override
-  String get liveRun => 'Tiešraides skrējiens';
-
-  @override
   String get liveVoice => 'Dzīvā balss';
 
   @override
@@ -4300,10 +4261,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get loadFailed => 'ielāde neizdevās';
-
-  @override
-  String get loadingExecutionDetails =>
-      'Notiek izpildes informācijas ielāde...';
 
   @override
   String get loadingNeoagent => 'Notiek NeoAgent ielāde';
@@ -5692,9 +5649,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get plan => 'Plāns';
-
-  @override
-  String get planning => 'Plānošana';
 
   @override
   String get platform => 'Platforma';
@@ -8383,9 +8337,6 @@ class AppL10nLv extends AppL10n {
       'Gaida servera vai Flutter žurnāla izvadi…';
 
   @override
-  String get waitingForTaskEvents => 'Gaida uzdevumu notikumus...';
-
-  @override
   String get waitingForYou => 'gaida tevi';
 
   @override
@@ -8404,9 +8355,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Laikapstākļi, kalendārs un prioritātes pirms dienas sākuma.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Web pārlūkprogramma';
@@ -8982,12 +8930,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.';
-
-  @override
-  String get waitingForRunEvents => 'Gaidām skriešanas pasākumus...';
-
-  @override
-  String get hideSteps => 'Slēpt soļus';
 
   @override
   String get commitTheActiveLiveCapture =>
@@ -13222,6 +13164,9 @@ class AppL10nLv extends AppL10n {
   String get runStatSteps => 'Soļi';
 
   @override
+  String get runStepsOpenRun => 'Atvērt izpildi';
+
+  @override
   String get runStatTrigger => 'Trigeris';
 
   @override
@@ -13584,11 +13529,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get noExpiry => 'Bez termiņa';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Strādā ierīcē $arg1';
-  }
 
   @override
   String get assistantTalk => 'Runāt';
@@ -14552,6 +14492,36 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get chatOptions => 'Tērzēšanas opcijas';
+
+  @override
+  String get canvases => 'Audekli';
+
+  @override
+  String get canvasesHere => 'Šajā tērzēšanā';
+
+  @override
+  String get canvasesElsewhere => 'No citām tērzēšanām';
+
+  @override
+  String canvasShow(String title) {
+    return 'Skatīt: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Vai dzēst $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Visas versijas tiek dzēstas. Saglabātie faili paliek.';
+
+  @override
+  String get canvasResize => 'Mainīt platumu';
+
+  @override
+  String get canvasUnreachable =>
+      'Audeklu neizdevās atvērt. Pārbaudi savienojumu ar savu serveri.';
 
   @override
   String deleteChatTitle(String title) {

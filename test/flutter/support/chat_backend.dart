@@ -29,6 +29,8 @@ class ChatBackend extends BackendClient {
   final Map<String, List<Map<String, dynamic>>> history =
       <String, List<Map<String, dynamic>>>{};
   final List<SentTask> sent = <SentTask>[];
+  final List<Map<String, dynamic>> canvases = <Map<String, dynamic>>[];
+  int _tickets = 0;
   final List<String> requests = <String>[];
   int _created = 0;
 
@@ -39,6 +41,9 @@ class ChatBackend extends BackendClient {
     bool allowUnauthorized = false,
   }) async {
     if (path == '/api/chats') return <String, dynamic>{'chats': chats};
+    if (path == '/api/canvases') {
+      return <String, dynamic>{'canvases': canvases};
+    }
     if (path == '/api/rooms') return <String, dynamic>{'rooms': <dynamic>[]};
     throw BackendException('Not found: $path', statusCode: 404);
   }
@@ -58,6 +63,10 @@ class ChatBackend extends BackendClient {
       );
       chats.add(chat);
       return chat;
+    }
+    if (path.endsWith('/ticket')) {
+      final id = path.split('/')[3];
+      return <String, dynamic>{'path': '/canvas/$id/?ticket=${++_tickets}'};
     }
     return <String, dynamic>{};
   }
@@ -125,6 +134,24 @@ Map<String, dynamic> chatJson(
   'updatedAt': updatedAt,
 };
 
+Map<String, dynamic> canvasJson(
+  String id, {
+  String kind = 'cad',
+  required String title,
+  int version = 1,
+  String agentId = 'neo',
+  String conversationId = 'main',
+  List<String> runs = const <String>[],
+}) => <String, dynamic>{
+  'id': id,
+  'kind': kind,
+  'title': title,
+  'version': version,
+  'agentId': agentId,
+  'conversationId': conversationId,
+  'runs': runs,
+};
+
 Map<String, dynamic> messageJson(String role, String content, {int id = 1}) =>
     <String, dynamic>{
       'id': '$id',
@@ -178,7 +205,9 @@ Future<NeoAgentController> chatController(ChatBackend backend) async {
 /// The server's end of the event connection.
 class ServerEvents {
   ServerEvents(NeoAgentController controller) {
-    controller.listenToChats(_socket);
+    controller
+      ..listenToChats(_socket)
+      ..listenToCanvases(_socket);
   }
 
   final io.Socket _socket = io.io(

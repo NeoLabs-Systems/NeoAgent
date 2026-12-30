@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} hjälpare",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} träffförhållande)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} mer",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} fler steg i körhistorik",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planering",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1}-leverantörer",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} styrning {arg2} i kö",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · tryck på en nod för att inspektera",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} vill prata med dig.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} webb",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Avböja",
-  "deepRunStepArg1": "djuplöpning · steg {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram-nyckel",
   "default2": "Standard",
   "default3": "STANDARD",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Exakta webbursprung som tillåts göra förfrågningar över gränserna, ",
   "executeJavascriptInsideYourBrowserSession": "Kör JavaScript i din webbläsarsession.",
-  "execution": "Utförande",
   "executionDetailsAreUnavailableForThis": "Exekveringsdetaljer är inte tillgängliga för denna körning.",
   "executionPlanCreated": "Utförandeplan skapad.",
   "exerciseArg1Sessions": "Träna {arg1}-pass",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Höll tillbaka",
-  "helper": "Hjälpare",
   "helperArg1": "Hjälpare: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Live exekveringshistorik, verktygssteg och svar.",
   "liveModel": "Levande modell",
   "liveModelProvider": "Leverantör av livemodeller",
-  "liveRun": "Live kör",
   "liveVoice": "Levande röst",
   "liveVoiceConnectionIsNotAvailable": "Live röstanslutning är inte tillgänglig.",
   "liveVoiceConnectionWasClosed": "Live röstanslutning stängdes.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Live röst misslyckades.",
   "llmMemoryExportResponse": "LLM-minnesexportsvar",
   "loadFailed": "laddningen misslyckades",
-  "loadingExecutionDetails": "Laddar exekveringsdetaljer...",
   "loadingNeoagent": "Laddar NeoAgent",
   "loadingRunFlow": "Laddar körflöde...",
   "localAndPrivateNetworkUrlsAre": "Lokala och privata nätverksadresser stöds när NeoAgent-servern kan nå dem. Ljud utsätts aldrig för NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Välj en för att fylla i rutinen. Du kan justera allt efteråt.",
   "picksUpWhereYouLeftOff": "Fortsätter där du slutade",
   "plan": "Planera",
-  "planning": "Planering",
   "platform": "Plattform",
   "platformArg1Arg2": "Plattform {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Väntar på kod",
   "waitingForInput": "Väntar på input",
   "waitingForServerOrFlutterLog": "Väntar på server- eller Flutter-loggutdata...",
-  "waitingForTaskEvents": "Väntar på uppgiftshändelser...",
   "waitingForYou": "väntar på dig",
   "wantedAReplyFromArg1": "Ville ha svar från {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Svag",
   "weatherCalendarAndPrioritiesBeforeYour": "Väder, kalender och prioriteringar innan din dag börjar.",
-  "web": "Webb",
   "webBrowser": "Webbläsare",
   "webSearchApiKey": "webbsökning API-nyckel",
   "webhookOrRestChannelPosting": "Webhook eller REST-kanalinlägg",
@@ -5680,8 +5622,6 @@
   "allSelected": "Alla valda",
   "addCoreMemoryEntry": "Lägg till kärnminne",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-skapade och ospecificerade rutiner använder den nuvarande standarden.",
-  "waitingForRunEvents": "Väntar på körevenemang...",
-  "hideSteps": "Dölj steg",
   "commitTheActiveLiveCapture": "Begå den aktiva liveinspelningen",
   "stopCaptureAndSubmit": "Sluta fånga och skicka in",
   "clickTheMicToStartSpeaking": "Klicka på mikrofonen för att börja tala",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Varaktighet",
   "runStatTokens": "Tokens",
   "runStatSteps": "Steg",
+  "runStepsOpenRun": "Öppna körning",
   "runStatTrigger": "Utlösare",
   "runStatStarted": "Startad",
   "runStatFirstAction": "Första åtgärd",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Komprimeringar per körning",
   "adminAllPassing": "Alla godkända",
   "noExpiry": "Utgår inte",
-  "workingOnArg1": "Arbetar på {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Prata",
   "healthSyncFoundNoNewRecords": "Den senaste synkroniseringen lyckades men hittade inga nya Health Connect-poster. De sparade mätvärdena nedan kommer från tidigare synkroniseringar.",
   "trayAgentUsingComputerStop": "Agenten använder den här datorn – Stoppa",
@@ -8079,6 +8012,14 @@
   "renameChat": "Byt namn på chatten",
   "chatName": "Namn",
   "chatOptions": "Chattalternativ",
+  "canvases": "Arbetsytor",
+  "canvasesHere": "I den här chatten",
+  "canvasesElsewhere": "Från andra chattar",
+  "canvasShow": "Titta på {title}",
+  "canvasDeleteTitle": "Ta bort {title}?",
+  "canvasDeleteBody": "Alla versioner raderas. Filer du har sparat finns kvar.",
+  "canvasResize": "Ändra bredden",
+  "canvasUnreachable": "Arbetsytan kunde inte öppnas. Kontrollera anslutningen till din server.",
   "deleteChatTitle": "Ta bort {title}?",
   "deleteChatBody": "Chatten och dess meddelanden tas bort och pågående arbete stoppas. Det agenten minns från den finns kvar, liksom körningsloggen.",
   "chatAsksYou": "{title} har en fråga till dig",

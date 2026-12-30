@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1}-helpers",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1}-hitratio)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} meer",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} meer stappen in de loopgeschiedenis",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1}-planning",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1}-aanbieders",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} stuur {arg2} in de wachtrij",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} stap{arg2} · tik op een knooppunt om te inspecteren",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} wil met je praten.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1}-web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Weigeren",
-  "deepRunStepArg1": "diepe run · stap {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram-sleutel",
   "default2": "Standaard",
   "default3": "STANDAARD",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Exacte weboorsprong toegestaan om cross-origineverzoeken te doen, ",
   "executeJavascriptInsideYourBrowserSession": "Voer JavaScript uit in uw browsersessie.",
-  "execution": "Uitvoering",
   "executionDetailsAreUnavailableForThis": "Uitvoeringsdetails zijn niet beschikbaar voor deze run.",
   "executionPlanCreated": "Uitvoeringsplan gemaakt.",
   "exerciseArg1Sessions": "Oefen {arg1}-sessies",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Teruggehouden",
-  "helper": "Helper",
   "helperArg1": "Helper: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Live uitvoeringsgeschiedenis, toolstappen en reacties.",
   "liveModel": "Levend model",
   "liveModelProvider": "Aanbieder van live modellen",
-  "liveRun": "Live rennen",
   "liveVoice": "Live-stem",
   "liveVoiceConnectionIsNotAvailable": "Live spraakverbinding is niet beschikbaar.",
   "liveVoiceConnectionWasClosed": "De live spraakverbinding is gesloten.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Live stem mislukt.",
   "llmMemoryExportResponse": "LLM-geheugenexportreactie",
   "loadFailed": "laden mislukt",
-  "loadingExecutionDetails": "Uitvoeringsdetails laden...",
   "loadingNeoagent": "NeoAgent laden",
   "loadingRunFlow": "Runstroom laden…",
   "localAndPrivateNetworkUrlsAre": "Lokale en particuliere netwerk-URL's worden ondersteund wanneer de NeoAgent-server deze kan bereiken. Audio wordt nooit blootgesteld aan NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Kies er één om de routine in te vullen. Je kunt achteraf alles aanpassen.",
   "picksUpWhereYouLeftOff": "Ga verder waar je was gebleven",
   "plan": "Plannen",
-  "planning": "Plannen",
   "platform": "Platform",
   "platformArg1Arg2": "Platform {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Wachten op code",
   "waitingForInput": "Wachten op invoer",
   "waitingForServerOrFlutterLog": "Wachten op server- of Flutter-logboekuitvoer...",
-  "waitingForTaskEvents": "Wachten op taakgebeurtenissen...",
   "waitingForYou": "op je wachten",
   "wantedAReplyFromArg1": "Ik wilde een antwoord van {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Zwak",
   "weatherCalendarAndPrioritiesBeforeYour": "Weer, kalender en prioriteiten voordat uw dag begint.",
-  "web": "Web",
   "webBrowser": "Webbrowser",
   "webSearchApiKey": "API-sleutel voor zoeken op internet",
   "webhookOrRestChannelPosting": "Webhook- of REST-kanaalposting",
@@ -5680,8 +5622,6 @@
   "allSelected": "Allemaal geselecteerd",
   "addCoreMemoryEntry": "Kerngeheugeninvoer toevoegen",
   "aiCreatedAndUnspecifiedTasksUseThe": "Door AI gemaakte en niet-gespecificeerde routines gebruiken de huidige standaard.",
-  "waitingForRunEvents": "Wachten op run-evenementen...",
-  "hideSteps": "Stappen verbergen",
   "commitTheActiveLiveCapture": "Voer de actieve live-opname uit",
   "stopCaptureAndSubmit": "Stop met vastleggen en verzend",
   "clickTheMicToStartSpeaking": "Klik op de microfoon om te beginnen met spreken",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Duur",
   "runStatTokens": "Tokens",
   "runStatSteps": "Stappen",
+  "runStepsOpenRun": "Uitvoering openen",
   "runStatTrigger": "Trigger",
   "runStatStarted": "Gestart",
   "runStatFirstAction": "Eerste actie",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Compressies per uitvoering",
   "adminAllPassing": "Alles geslaagd",
   "noExpiry": "Verloopt niet",
-  "workingOnArg1": "Bezig op {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Spreken",
   "healthSyncFoundNoNewRecords": "De laatste synchronisatie is gelukt, maar heeft geen nieuwe Health Connect-gegevens gevonden. De opgeslagen statistieken hieronder komen uit eerdere synchronisaties.",
   "trayAgentUsingComputerStop": "Agent gebruikt deze computer — Stoppen",
@@ -8079,6 +8012,14 @@
   "renameChat": "Chat hernoemen",
   "chatName": "Naam",
   "chatOptions": "Chatopties",
+  "canvases": "Canvassen",
+  "canvasesHere": "In deze chat",
+  "canvasesElsewhere": "Uit andere chats",
+  "canvasShow": "{title} bekijken",
+  "canvasDeleteTitle": "{title} verwijderen?",
+  "canvasDeleteBody": "Alle versies worden verwijderd. Opgeslagen bestanden blijven.",
+  "canvasResize": "Breedte wijzigen",
+  "canvasUnreachable": "Het canvas kon niet worden geopend. Controleer de verbinding met je server.",
   "deleteChatTitle": "{title} verwijderen?",
   "deleteChatBody": "De chat en de berichten worden verwijderd en lopend werk stopt. Wat de agent ervan heeft onthouden blijft bewaard, net als het uitvoeringslogboek.",
   "chatAsksYou": "{title} heeft een vraag voor u",

@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "Pomocníci {arg1}",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "(Pomer zásahov {arg1})",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+ ďalšie {arg1}",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} ďalšie kroky v histórii behu",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "Plánovanie {arg1}",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "Poskytovatelia {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "Riadenie {arg1} {arg2} v rade",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} krok{arg2} · klepnite na uzol, ktorý chcete skontrolovať",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} chce s vami hovoriť.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "Web {arg1}",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Odmietnuť",
-  "deepRunStepArg1": "hlboký chod · krok {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram kľúč",
   "default2": "Predvolené",
   "default3": "DEFAULT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Presný webový pôvod má povolené vytvárať požiadavky na rôzne zdroje, ",
   "executeJavascriptInsideYourBrowserSession": "Spustite JavaScript v rámci relácie vášho prehliadača.",
-  "execution": "Poprava",
   "executionDetailsAreUnavailableForThis": "Podrobnosti o vykonaní nie sú pre toto spustenie k dispozícii.",
   "executionPlanCreated": "Realizačný plán vytvorený.",
   "exerciseArg1Sessions": "Cvičenie {arg1}",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Zadržané",
-  "helper": "Pomocník",
   "helperArg1": "Pomocník: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Živá história vykonávania, kroky nástroja a reakcie.",
   "liveModel": "Živý model",
   "liveModelProvider": "Poskytovateľ živého modelu",
-  "liveRun": "Živý beh",
   "liveVoice": "Živý hlas",
   "liveVoiceConnectionIsNotAvailable": "Živé hlasové pripojenie nie je k dispozícii.",
   "liveVoiceConnectionWasClosed": "Živé hlasové pripojenie bolo uzavreté.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Živý hlas zlyhal.",
   "llmMemoryExportResponse": "Odpoveď na export pamäte LLM",
   "loadFailed": "načítanie zlyhalo",
-  "loadingExecutionDetails": "Načítavajú sa podrobnosti o vykonaní...",
   "loadingNeoagent": "Načítava sa NeoAgent",
   "loadingRunFlow": "Načítava sa priebeh...",
   "localAndPrivateNetworkUrlsAre": "Lokálne a súkromné adresy URL sú podporované, keď ich server NeoAgent dosiahne. Zvuk nie je nikdy vystavený pôsobeniu NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Vyberte jednu na vyplnenie rutiny. Všetko si potom môžete doladiť.",
   "picksUpWhereYouLeftOff": "Pokračujte tam, kde ste skončili",
   "plan": "Plán",
-  "planning": "Plánovanie",
   "platform": "Platforma",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Čaká sa na kód",
   "waitingForInput": "Čaká sa na vstup",
   "waitingForServerOrFlutterLog": "Čaká sa na výstup protokolu servera alebo Flutter...",
-  "waitingForTaskEvents": "Čaká sa na udalosti úloh...",
   "waitingForYou": "čaká na teba",
   "wantedAReplyFromArg1": "Chcel som odpoveď od {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "slabý",
   "weatherCalendarAndPrioritiesBeforeYour": "Počasie, kalendár a priority pred začiatkom dňa.",
-  "web": "Web",
   "webBrowser": "webový prehliadač",
   "webSearchApiKey": "kľúč API na vyhľadávanie na webe",
   "webhookOrRestChannelPosting": "Uverejnenie na webhooku alebo kanáli REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Všetky vybrané",
   "addCoreMemoryEntry": "Pridať položku základnej pamäte",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutiny vytvorené AI a nešpecifikované rutiny používajú aktuálne predvolené nastavenia.",
-  "waitingForRunEvents": "Čaká sa na spustené udalosti...",
-  "hideSteps": "Skryť kroky",
   "commitTheActiveLiveCapture": "Odovzdať aktívne živé snímanie",
   "stopCaptureAndSubmit": "Zastavte zachytávanie a odošlite",
   "clickTheMicToStartSpeaking": "Kliknutím na mikrofón začnite hovoriť",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Trvanie",
   "runStatTokens": "Tokeny",
   "runStatSteps": "Kroky",
+  "runStepsOpenRun": "Otvoriť beh",
   "runStatTrigger": "Spúšťač",
   "runStatStarted": "Spustené",
   "runStatFirstAction": "Prvá akcia",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Zhustenia na spustenie",
   "adminAllPassing": "Všetko v poriadku",
   "noExpiry": "Bez vypršania",
-  "workingOnArg1": "Pracuje na {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Hovoriť",
   "healthSyncFoundNoNewRecords": "Posledná synchronizácia prebehla úspešne, ale nenašla žiadne nové záznamy Health Connect. Uložené metriky nižšie pochádzajú z predchádzajúcich synchronizácií.",
   "trayAgentUsingComputerStop": "Agent používa tento počítač – Zastaviť",
@@ -8079,6 +8012,14 @@
   "renameChat": "Premenovať chat",
   "chatName": "Názov",
   "chatOptions": "Možnosti chatu",
+  "canvases": "Plátna",
+  "canvasesHere": "V tomto chate",
+  "canvasesElsewhere": "Z iných chatov",
+  "canvasShow": "Zobraziť {title}",
+  "canvasDeleteTitle": "Odstrániť {title}?",
+  "canvasDeleteBody": "Všetky verzie sa vymažú. Uložené súbory zostanú.",
+  "canvasResize": "Zmeniť šírku",
+  "canvasUnreachable": "Plátno sa nepodarilo otvoriť. Skontroluj pripojenie k serveru.",
   "deleteChatTitle": "Odstrániť {title}?",
   "deleteChatBody": "Chat a jeho správy sa odstránia a prebiehajúca práca sa zastaví. Čo si z neho agent zapamätal, zostane, rovnako ako záznam behov.",
   "chatAsksYou": "{title} má na vás otázku",

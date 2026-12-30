@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} abilised",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} tabamussuhe)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} rohkem",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} rohkem samme jooksuajaloos",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planeerimine",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} pakkujad",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} rool {arg2} on järjekorras",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} samm{arg2} · puudutage kontrollimiseks sõlme",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} soovib teiega rääkida.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} veeb",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Keeldumine",
-  "deepRunStepArg1": "sügavjooks · samm {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgrami võti",
   "default2": "Vaikimisi",
   "default3": "VAIKESÄTE",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Täpne veebi päritolu lubab teha ristpäritolu taotlusi, ",
   "executeJavascriptInsideYourBrowserSession": "Käivitage JavaScript oma brauseri seansi sees.",
-  "execution": "Täitmine",
   "executionDetailsAreUnavailableForThis": "Täitmise üksikasjad pole selle jooksu jaoks saadaval.",
   "executionPlanCreated": "Teostusplaan loodud.",
   "exerciseArg1Sessions": "Harjutuse {arg1} seansid",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Hoidis tagasi",
-  "helper": "Abimees",
   "helperArg1": "Abimees: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Reaalajas täitmisajalugu, tööriista sammud ja vastused.",
   "liveModel": "Elav mudel",
   "liveModelProvider": "Reaalajas mudeli pakkuja",
-  "liveRun": "Live jooks",
   "liveVoice": "Elav hääl",
   "liveVoiceConnectionIsNotAvailable": "Reaalajas häälühendus pole saadaval.",
   "liveVoiceConnectionWasClosed": "Reaalajas kõneühendus suleti.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Reaalajas hääl ebaõnnestus.",
   "llmMemoryExportResponse": "LLM-mälu ekspordi vastus",
   "loadFailed": "laadimine ebaõnnestus",
-  "loadingExecutionDetails": "Täitmise üksikasjade laadimine...",
   "loadingNeoagent": "NeoAgenti laadimine",
   "loadingRunFlow": "Käitusvoo laadimine…",
   "localAndPrivateNetworkUrlsAre": "Kohaliku ja privaatvõrgu URL-e toetatakse, kui NeoAgenti server suudab nendega ühendust võtta. Heli ei puutu kunagi NeoAgentiga kokku.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Valige üks rutiini täitmiseks. Pärast saate kõike muuta.",
   "picksUpWhereYouLeftOff": "Jätkab sealt, kus pooleli jäite",
   "plan": "Plaan",
-  "planning": "Planeerimine",
   "platform": "Platvorm",
   "platformArg1Arg2": "Platvorm {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Ootan koodi",
   "waitingForInput": "Ootan sisendit",
   "waitingForServerOrFlutterLog": "Serveri või Flutteri logi väljundi ootamine…",
-  "waitingForTaskEvents": "Ülesande sündmuste ootamine...",
   "waitingForYou": "ootab sind",
   "wantedAReplyFromArg1": "Soovisin vastust kasutajalt {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Nõrk",
   "weatherCalendarAndPrioritiesBeforeYour": "Ilm, kalender ja prioriteedid enne teie päeva algust.",
-  "web": "Veeb",
   "webBrowser": "Veebibrauser",
   "webSearchApiKey": "veebiotsingu API võti",
   "webhookOrRestChannelPosting": "Veebihaagi või REST kanali postitamine",
@@ -5680,8 +5622,6 @@
   "allSelected": "Kõik valitud",
   "addCoreMemoryEntry": "Lisage põhimälu sisestus",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-loodud ja täpsustamata rutiinid kasutavad praegust vaikeseadet.",
-  "waitingForRunEvents": "Jooksuürituste ootel...",
-  "hideSteps": "Peida sammud",
   "commitTheActiveLiveCapture": "Tehke aktiivne reaalajas jäädvustamine",
   "stopCaptureAndSubmit": "Lõpetage püüdmine ja esitage",
   "clickTheMicToStartSpeaking": "Rääkimise alustamiseks klõpsake mikrofonil",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Kestus",
   "runStatTokens": "Tokenid",
   "runStatSteps": "Sammud",
+  "runStepsOpenRun": "Ava käivitus",
   "runStatTrigger": "Päästik",
   "runStatStarted": "Alustatud",
   "runStatFirstAction": "Esimene toiming",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Tihendusi käivituse kohta",
   "adminAllPassing": "Kõik korras",
   "noExpiry": "Ei aegu",
-  "workingOnArg1": "Töötab seadmes {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Räägi",
   "healthSyncFoundNoNewRecords": "Viimane sünkroonimine õnnestus, kuid uusi Health Connecti kirjeid ei leitud. Allpool olevad salvestatud mõõdikud pärinevad varasematest sünkroonimistest.",
   "trayAgentUsingComputerStop": "Agent kasutab seda arvutit – Peata",
@@ -8079,6 +8012,14 @@
   "renameChat": "Nimeta vestlus ümber",
   "chatName": "Nimi",
   "chatOptions": "Vestluse valikud",
+  "canvases": "Lõuendid",
+  "canvasesHere": "Selles vestluses",
+  "canvasesElsewhere": "Teistest vestlustest",
+  "canvasShow": "Vaata: {title}",
+  "canvasDeleteTitle": "Kas kustutada {title}?",
+  "canvasDeleteBody": "Kõik versioonid kustutatakse. Salvestatud failid jäävad alles.",
+  "canvasResize": "Muuda laiust",
+  "canvasUnreachable": "Lõuendit ei saanud avada. Kontrolli ühendust oma serveriga.",
   "deleteChatTitle": "Kas kustutada {title}?",
   "deleteChatBody": "Vestlus ja selle sõnumid kustutatakse ning pooleliolev töö peatub. See, mida agent mäletab, jääb alles, samuti käivituste logi.",
   "chatAsksYou": "{title}: teile on küsimus",

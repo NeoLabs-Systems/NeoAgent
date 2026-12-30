@@ -1162,11 +1162,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 segítők';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 találati arány)';
   }
@@ -1279,11 +1274,6 @@ class AppL10nHu extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 több';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 további lépések a futástörténetben';
   }
 
   @override
@@ -1402,11 +1392,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 tervezés';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 szolgáltatók';
   }
@@ -1482,11 +1467,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 kormányzás $arg2 sorban áll';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 lépés$arg2 · érintsen meg egy csomópontot az ellenőrzéshez';
   }
@@ -1529,11 +1509,6 @@ class AppL10nHu extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return 'A $arg1 beszélni szeretne veled.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 web';
   }
 
   @override
@@ -2691,11 +2666,6 @@ class AppL10nHu extends AppL10n {
   String get decline => 'Elutasítás';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'mélyfutás · $arg1 lépés';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram kulcs';
 
   @override
@@ -3256,9 +3226,6 @@ class AppL10nHu extends AppL10n {
       'Futtassa a JavaScriptet a böngésző munkamenetén belül.';
 
   @override
-  String get execution => 'Végrehajtás';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'A végrehajtás részletei ehhez a futtatáshoz nem állnak rendelkezésre.';
 
@@ -3682,9 +3649,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get heldBack => 'Visszatartott';
-
-  @override
-  String get helper => 'Segítő';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4296,9 +4260,6 @@ class AppL10nHu extends AppL10n {
   String get liveModelProvider => 'Élő modell szolgáltató';
 
   @override
-  String get liveRun => 'Élő futás';
-
-  @override
   String get liveVoice => 'Élő hang';
 
   @override
@@ -4319,10 +4280,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get loadFailed => 'a betöltés nem sikerült';
-
-  @override
-  String get loadingExecutionDetails =>
-      'A végrehajtás részleteinek betöltése...';
 
   @override
   String get loadingNeoagent => 'NeoAgent betöltése';
@@ -5714,9 +5671,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get plan => 'Terv';
-
-  @override
-  String get planning => 'Tervezés';
 
   @override
   String get platform => 'Platform';
@@ -8418,9 +8372,6 @@ class AppL10nHu extends AppL10n {
       'Várakozás a szerver vagy a Flutter napló kimenetére…';
 
   @override
-  String get waitingForTaskEvents => 'Várakozás a feladat eseményeire...';
-
-  @override
   String get waitingForYou => 'vár rád';
 
   @override
@@ -8439,9 +8390,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Időjárás, naptár és prioritások a nap kezdete előtt.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Webböngésző';
@@ -9015,12 +8963,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'A mesterséges intelligencia által létrehozott és nem meghatározott rutinok az aktuális alapértelmezett értékeket használják.';
-
-  @override
-  String get waitingForRunEvents => 'Várjuk a futó eseményeket...';
-
-  @override
-  String get hideSteps => 'Lépések elrejtése';
 
   @override
   String get commitTheActiveLiveCapture => 'Végezze el az aktív élő rögzítést';
@@ -13258,6 +13200,9 @@ class AppL10nHu extends AppL10n {
   String get runStatSteps => 'Lépések';
 
   @override
+  String get runStepsOpenRun => 'Futtatás megnyitása';
+
+  @override
   String get runStatTrigger => 'Indító';
 
   @override
@@ -13623,11 +13568,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get noExpiry => 'Nem jár le';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Dolgozik ezen: $arg1';
-  }
 
   @override
   String get assistantTalk => 'Beszéd';
@@ -14595,6 +14535,36 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get chatOptions => 'Csevegés beállításai';
+
+  @override
+  String get canvases => 'Vásznak';
+
+  @override
+  String get canvasesHere => 'Ebben a csevegésben';
+
+  @override
+  String get canvasesElsewhere => 'Más csevegésekből';
+
+  @override
+  String canvasShow(String title) {
+    return '$title megtekintése';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Törli ezt: $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Minden verziója törlődik. A mentett fájlok megmaradnak.';
+
+  @override
+  String get canvasResize => 'Szélesség módosítása';
+
+  @override
+  String get canvasUnreachable =>
+      'A vásznat nem sikerült megnyitni. Ellenőrizd a kapcsolatot a szervereddel.';
 
   @override
   String deleteChatTitle(String title) {

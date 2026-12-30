@@ -1170,11 +1170,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 Helfer';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 Trefferquote)';
   }
@@ -1287,11 +1282,6 @@ class AppL10nDe extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 weitere';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 weitere Schritte im Laufverlauf';
   }
 
   @override
@@ -1410,11 +1400,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 plant';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 Anbieter';
   }
@@ -1490,11 +1475,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 Steuerung $arg2 in Warteschlange';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 Schritt$arg2 · tippen Sie auf einen Knoten zur Prüfung';
   }
@@ -1537,11 +1517,6 @@ class AppL10nDe extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 möchte mit Ihnen sprechen.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 Web';
   }
 
   @override
@@ -2700,11 +2675,6 @@ class AppL10nDe extends AppL10n {
   String get decline => 'Ablehnen';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'Deep-Lauf · Schritt $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram-Schlüssel';
 
   @override
@@ -3266,9 +3236,6 @@ class AppL10nDe extends AppL10n {
       'JavaScript in Ihrer Browser-Sitzung ausführen.';
 
   @override
-  String get execution => 'Ausführung';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Ausführungsdetails sind für diesen Lauf nicht verfügbar.';
 
@@ -3692,9 +3659,6 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get heldBack => 'Zurückgehalten';
-
-  @override
-  String get helper => 'Helfer';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4309,9 +4273,6 @@ class AppL10nDe extends AppL10n {
   String get liveModelProvider => 'Live-Modell-Anbieter';
 
   @override
-  String get liveRun => 'Live-Lauf';
-
-  @override
   String get liveVoice => 'Live-Stimme';
 
   @override
@@ -4333,9 +4294,6 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get loadFailed => 'Laden fehlgeschlagen';
-
-  @override
-  String get loadingExecutionDetails => 'Ausführungsdetails werden geladen...';
 
   @override
   String get loadingNeoagent => 'NeoAgent wird geladen';
@@ -5728,9 +5686,6 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get plan => 'Plan';
-
-  @override
-  String get planning => 'Planung';
 
   @override
   String get platform => 'Plattform';
@@ -8432,9 +8387,6 @@ class AppL10nDe extends AppL10n {
       'Warte auf Server- oder Flutter-Logausgabe…';
 
   @override
-  String get waitingForTaskEvents => 'Warte auf Aufgabenereignisse...';
-
-  @override
   String get waitingForYou => 'wartet auf Sie';
 
   @override
@@ -8453,9 +8405,6 @@ class AppL10nDe extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Wetter, Kalender und Prioritäten, bevor Ihr Tag beginnt.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Webbrowser';
@@ -9031,12 +8980,6 @@ class AppL10nDe extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Ohne eigene Auswahl gilt das aktuelle Standardmodell.';
-
-  @override
-  String get waitingForRunEvents => 'Warten auf Laufereignisse…';
-
-  @override
-  String get hideSteps => 'Schritte ausblenden';
 
   @override
   String get commitTheActiveLiveCapture => 'Aktive Live-Aufnahme übernehmen';
@@ -13303,6 +13246,9 @@ class AppL10nDe extends AppL10n {
   String get runStatSteps => 'Schritte';
 
   @override
+  String get runStepsOpenRun => 'Lauf öffnen';
+
+  @override
   String get runStatTrigger => 'Auslöser';
 
   @override
@@ -13670,11 +13616,6 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get noExpiry => 'Kein Ablauf';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Arbeitet auf $arg1';
-  }
 
   @override
   String get assistantTalk => 'Sprechen';
@@ -14647,6 +14588,36 @@ class AppL10nDe extends AppL10n {
 
   @override
   String get chatOptions => 'Chat-Optionen';
+
+  @override
+  String get canvases => 'Arbeitsflächen';
+
+  @override
+  String get canvasesHere => 'In diesem Chat';
+
+  @override
+  String get canvasesElsewhere => 'Aus anderen Chats';
+
+  @override
+  String canvasShow(String title) {
+    return '$title ansehen';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return '$title löschen?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Alle Versionen werden gelöscht. Gespeicherte Dateien bleiben.';
+
+  @override
+  String get canvasResize => 'Breite ändern';
+
+  @override
+  String get canvasUnreachable =>
+      'Die Arbeitsfläche ließ sich nicht öffnen. Prüfe die Verbindung zu deinem Server.';
 
   @override
   String deleteChatTitle(String title) {

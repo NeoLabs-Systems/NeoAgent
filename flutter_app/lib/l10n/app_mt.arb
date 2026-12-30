@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} helpers",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "(proporzjon tal-hit {arg1})",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} aktar",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} aktar passi fl-istorja tal-ġirja",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "Ippjanar {arg1}",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "fornituri {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} istering {arg2} fil-kju",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · tektek node biex tispezzjona",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} trid titkellem miegħek.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Tnaqqis",
-  "deepRunStepArg1": "ġirja fil-fond · pass {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram ċavetta",
   "default2": "Default",
   "default3": "DEFAULT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Oriġini eżatti tal-web permessi li jagħmlu talbiet trans-oriġini, ",
   "executeJavascriptInsideYourBrowserSession": "Eżegwixxi JavaScript ġewwa s-sessjoni tal-browser tiegħek.",
-  "execution": "Eżekuzzjoni",
   "executionDetailsAreUnavailableForThis": "Id-dettalji tal-eżekuzzjoni mhumiex disponibbli għal din il-ġirja.",
   "executionPlanCreated": "Pjan ta' eżekuzzjoni maħluq.",
   "exerciseArg1Sessions": "Eżerċizzju {arg1} sessjonijiet",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Miżmum lura",
-  "helper": "Helper",
   "helperArg1": "Helper: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Storja ta 'eżekuzzjoni diretta, passi tal-għodda, u tweġibiet.",
   "liveModel": "Mudell ħaj",
   "liveModelProvider": "Fornitur tal-mudell ħaj",
-  "liveRun": "Live run",
   "liveVoice": "Vuċi ħaj",
   "liveVoiceConnectionIsNotAvailable": "Il-konnessjoni tal-vuċi diretta mhix disponibbli.",
   "liveVoiceConnectionWasClosed": "Il-konnessjoni tal-vuċi live ġiet magħluqa.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Il-vuċi live falliet.",
   "llmMemoryExportResponse": "Rispons għall-esportazzjoni tal-memorja LLM",
   "loadFailed": "tagħbija falliet",
-  "loadingExecutionDetails": "Tagħbija d-dettalji tal-eżekuzzjoni...",
   "loadingNeoagent": "Tagħbija NeoAgent",
   "loadingRunFlow": "Tagħbija tal-fluss tal-ġirja...",
   "localAndPrivateNetworkUrlsAre": "L-URLs tan-netwerk lokali u privati huma appoġġjati meta s-server NeoAgent jista' jilħaqhom. L-awdjo qatt ma huwa espost għal NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Agħżel waħda biex timla r-rutina. Tista' ttejjeb kollox wara.",
   "picksUpWhereYouLeftOff": "Jiġbor fejn ħallejt",
   "plan": "Pjan",
-  "planning": "Ippjanar",
   "platform": "Pjattaforma",
   "platformArg1Arg2": "Pjattaforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Stennija għall-kodiċi",
   "waitingForInput": "Stennija għall-input",
   "waitingForServerOrFlutterLog": "Stennija għal server jew output log Flutter...",
-  "waitingForTaskEvents": "Stennija għall-avvenimenti tal-kompiti...",
   "waitingForYou": "għalikom",
   "wantedAReplyFromArg1": "Xtaqt tweġiba minn {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Dgħajjef",
   "weatherCalendarAndPrioritiesBeforeYour": "It-temp, il-kalendarju u l-prijoritajiet qabel tibda l-ġurnata tiegħek.",
-  "web": "Web",
   "webBrowser": "Web browser",
   "webSearchApiKey": "web search api key",
   "webhookOrRestChannelPosting": "Webhook jew istazzjonar tal-kanal REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Kollha Magħżula",
   "addCoreMemoryEntry": "Żid Dħul tal-Memorja Core",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutini maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.",
-  "waitingForRunEvents": "Nistennew l-avvenimenti tal-ġiri...",
-  "hideSteps": "Aħbi l-passi",
   "commitTheActiveLiveCapture": "Kommetti l-qbid attiv attiv",
   "stopCaptureAndSubmit": "Waqqaf il-qbid u ssottometti",
   "clickTheMicToStartSpeaking": "Ikklikkja l-mikrofon biex tibda titkellem",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Tul",
   "runStatTokens": "Tokens",
   "runStatSteps": "Passi",
+  "runStepsOpenRun": "Iftaħ l-eżekuzzjoni",
   "runStatTrigger": "Trigger",
   "runStatStarted": "Bdiet",
   "runStatFirstAction": "L-ewwel azzjoni",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Kumpattazzjonijiet għal kull eżekuzzjoni",
   "adminAllPassing": "Kollox jgħaddi",
   "noExpiry": "Ma jiskadix",
-  "workingOnArg1": "Qed jaħdem fuq {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Itkellem",
   "healthSyncFoundNoNewRecords": "L-aħħar sinkronizzazzjoni rnexxiet iżda ma sabet l-ebda rekord ġdid ta’ Health Connect. Il-metriċi maħżuna hawn taħt ġew minn sinkronizzazzjonijiet preċedenti.",
   "trayAgentUsingComputerStop": "L-aġent qed juża dan il-kompjuter — Waqqaf",
@@ -8079,6 +8012,14 @@
   "renameChat": "Semmi ċ-chat mill-ġdid",
   "chatName": "Isem",
   "chatOptions": "Għażliet taċ-chat",
+  "canvases": "Kanvases",
+  "canvasesHere": "F’din iċ-chat",
+  "canvasesElsewhere": "Minn chats oħra",
+  "canvasShow": "Ara {title}",
+  "canvasDeleteTitle": "Tħassar {title}?",
+  "canvasDeleteBody": "Il-verżjonijiet kollha jitħassru. Il-fajls li ssejvjajt jibqgħu.",
+  "canvasResize": "Ibdel il-wisa’",
+  "canvasUnreachable": "Il-kanvas ma setax jinfetaħ. Iċċekkja l-konnessjoni mas-server tiegħek.",
   "deleteChatTitle": "Tħassar {title}?",
   "deleteChatBody": "Iċ-chat u l-messaġġi tagħha jitħassru, u x-xogħol li għaddej jieqaf. Dak li jiftakar l-aġent jibqa’, u anke r-reġistru tal-eżekuzzjonijiet.",
   "chatAsksYou": "{title}: hemm mistoqsija għalik",

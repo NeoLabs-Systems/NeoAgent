@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} ajutoare",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "(Rata de accesare {arg1})",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} mai mult",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} mai mulți pași în istoricul rulării",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planificare",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "furnizorii {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} direcție {arg2} în coadă",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} pas{arg2} · atingeți un nod pentru a inspecta",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} vrea să vorbească cu tine.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Declin",
-  "deepRunStepArg1": "alergare adâncă · pas {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Tasta Deepgram",
   "default2": "Implicit",
   "default3": "IMPLICIT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Originile web exacte au permisiunea de a face solicitări cu origini încrucișate, ",
   "executeJavascriptInsideYourBrowserSession": "Executați JavaScript în interiorul sesiunii de browser.",
-  "execution": "Executarea",
   "executionDetailsAreUnavailableForThis": "Detaliile de execuție nu sunt disponibile pentru această rulare.",
   "executionPlanCreated": "Planul de execuție creat.",
   "exerciseArg1Sessions": "Sesiuni de exerciții {arg1}",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Reţinut",
-  "helper": "Ajutor",
   "helperArg1": "Ajutor: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Istoricul execuției în direct, pașii instrumentului și răspunsurile.",
   "liveModel": "Model live",
   "liveModelProvider": "Furnizor de modele live",
-  "liveRun": "Alerga live",
   "liveVoice": "Voce live",
   "liveVoiceConnectionIsNotAvailable": "Conexiunea vocală live nu este disponibilă.",
   "liveVoiceConnectionWasClosed": "Conexiunea vocală live a fost închisă.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Vocea live a eșuat.",
   "llmMemoryExportResponse": "Răspuns la exportul memoriei LLM",
   "loadFailed": "încărcarea a eșuat",
-  "loadingExecutionDetails": "Se încarcă detaliile de execuție...",
   "loadingNeoagent": "Se încarcă NeoAgent",
   "loadingRunFlow": "Se încarcă fluxul de rulare...",
   "localAndPrivateNetworkUrlsAre": "Adresele URL locale și private sunt acceptate atunci când serverul NeoAgent le poate ajunge. Audio nu este niciodată expus la NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Alegeți unul pentru a completa rutina. Puteți modifica totul după aceea.",
   "picksUpWhereYouLeftOff": "Reia de unde ai rămas",
   "plan": "Planifică",
-  "planning": "Planificarea",
   "platform": "Platformă",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Se așteaptă codul",
   "waitingForInput": "Se așteaptă intrarea",
   "waitingForServerOrFlutterLog": "Se așteaptă rezultatul serverului sau al jurnalului Flutter...",
-  "waitingForTaskEvents": "Se așteaptă evenimente de sarcină...",
   "waitingForYou": "te asteapta",
   "wantedAReplyFromArg1": "Am vrut un răspuns de la {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Slab",
   "weatherCalendarAndPrioritiesBeforeYour": "Vremea, calendarul și prioritățile înainte de începerea zilei.",
-  "web": "Web",
   "webBrowser": "browser web",
   "webSearchApiKey": "cheia API de căutare web",
   "webhookOrRestChannelPosting": "Postare webhook sau canal REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Toate Selectate",
   "addCoreMemoryEntry": "Adăugați o intrare de memorie de bază",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutinele create de AI și cele nespecificate folosesc valoarea implicită curentă.",
-  "waitingForRunEvents": "În așteptarea evenimentelor de alergare...",
-  "hideSteps": "Ascundeți pașii",
   "commitTheActiveLiveCapture": "Efectuați captura live activă",
   "stopCaptureAndSubmit": "Opriți captarea și trimiteți",
   "clickTheMicToStartSpeaking": "Faceți clic pe microfon pentru a începe să vorbiți",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Durată",
   "runStatTokens": "Tokenuri",
   "runStatSteps": "Pași",
+  "runStepsOpenRun": "Deschide execuția",
   "runStatTrigger": "Declanșator",
   "runStatStarted": "Pornită",
   "runStatFirstAction": "Prima acțiune",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Compactări per execuție",
   "adminAllPassing": "Toate trec",
   "noExpiry": "Fără expirare",
-  "workingOnArg1": "Lucrează pe {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Vorbiți",
   "healthSyncFoundNoNewRecords": "Ultima sincronizare s-a încheiat cu succes, dar nu a găsit înregistrări noi Health Connect. Valorile salvate de mai jos provin din sincronizări anterioare.",
   "trayAgentUsingComputerStop": "Agentul folosește acest computer — Oprire",
@@ -8079,6 +8012,14 @@
   "renameChat": "Redenumește chatul",
   "chatName": "Nume",
   "chatOptions": "Opțiuni chat",
+  "canvases": "Planșe",
+  "canvasesHere": "În acest chat",
+  "canvasesElsewhere": "Din alte chaturi",
+  "canvasShow": "Vezi {title}",
+  "canvasDeleteTitle": "Ștergeți {title}?",
+  "canvasDeleteBody": "Toate versiunile se șterg. Fișierele salvate rămân.",
+  "canvasResize": "Schimbă lățimea",
+  "canvasUnreachable": "Planșa nu a putut fi deschisă. Verifică legătura cu serverul tău.",
   "deleteChatTitle": "Ștergeți {title}?",
   "deleteChatBody": "Chatul și mesajele lui se șterg, iar lucrul în desfășurare se oprește. Ce a reținut agentul rămâne, la fel și jurnalul rulărilor.",
   "chatAsksYou": "{title} are o întrebare pentru dvs.",

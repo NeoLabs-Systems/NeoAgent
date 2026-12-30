@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} apulaiset",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} osumasuhde)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} lisää",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} lisää vaiheita ajohistoriassa",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} suunnittelu",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1}-palveluntarjoajat",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} ohjaus {arg2} jonossa",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} vaihe{arg2} · napauta solmua tarkastaaksesi",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} haluaa puhua kanssasi.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} verkko",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Hylkää",
-  "deepRunStepArg1": "syväajo · vaihe {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram-avain",
   "default2": "Oletus",
   "default3": "OLETUS",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Tarkat Web-alkuperät sallivat lähteiden välisten pyyntöjen tekemisen, ",
   "executeJavascriptInsideYourBrowserSession": "Suorita JavaScript selainistunnon sisällä.",
-  "execution": "Toteutus",
   "executionDetailsAreUnavailableForThis": "Tämän ajon suoritustiedot eivät ole saatavilla.",
   "executionPlanCreated": "Toteutussuunnitelma luotu.",
   "exerciseArg1Sessions": "Harjoitus {arg1} istunnot",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Pidätettynä",
-  "helper": "Auttaja",
   "helperArg1": "Apulainen: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Live-suoritushistoria, työkalun vaiheet ja vastaukset.",
   "liveModel": "Live malli",
   "liveModelProvider": "Live-mallin tarjoaja",
-  "liveRun": "Live-juoksu",
   "liveVoice": "Elävä ääni",
   "liveVoiceConnectionIsNotAvailable": "Live-ääniyhteys ei ole käytettävissä.",
   "liveVoiceConnectionWasClosed": "Live-ääniyhteys suljettiin.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Live-ääni epäonnistui.",
   "llmMemoryExportResponse": "LLM-muistin vientivastaus",
   "loadFailed": "lataus epäonnistui",
-  "loadingExecutionDetails": "Ladataan suoritustietoja...",
   "loadingNeoagent": "Ladataan NeoAgentia",
   "loadingRunFlow": "Ladataan ajokulkua…",
   "localAndPrivateNetworkUrlsAre": "Paikallisia ja yksityisen verkon URL-osoitteita tuetaan, kun NeoAgent-palvelin voi tavoittaa ne. Ääni ei koskaan altistu NeoAgentille.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Valitse yksi rutiinin täyttämiseksi. Kaikkea voi muokata jälkikäteen.",
   "picksUpWhereYouLeftOff": "Jatkaa siitä mihin jäit",
   "plan": "Suunnittele",
-  "planning": "Suunnittelu",
   "platform": "Alusta",
   "platformArg1Arg2": "Alusta {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Koodia odotellessa",
   "waitingForInput": "Odotetaan syöttöä",
   "waitingForServerOrFlutterLog": "Odotetaan palvelimen tai Flutter-lokin tulosta…",
-  "waitingForTaskEvents": "Tehtävätapahtumia odotellessa...",
   "waitingForYou": "odottaa sinua",
   "wantedAReplyFromArg1": "Halusi vastauksen käyttäjältä {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Heikko",
   "weatherCalendarAndPrioritiesBeforeYour": "Sää, kalenteri ja prioriteetit ennen päivän alkamista.",
-  "web": "Web",
   "webBrowser": "Web-selain",
   "webSearchApiKey": "verkkohaun sovellusliittymäavain",
   "webhookOrRestChannelPosting": "Webhook- tai REST-kanavan lähettäminen",
@@ -5680,8 +5622,6 @@
   "allSelected": "Kaikki valitut",
   "addCoreMemoryEntry": "Lisää ydinmuistin syöttö",
   "aiCreatedAndUnspecifiedTasksUseThe": "Tekoälyn luomat ja määrittelemättömät rutiinit käyttävät nykyistä oletusarvoa.",
-  "waitingForRunEvents": "Juoksutapahtumia odotellessa...",
-  "hideSteps": "Piilota vaiheet",
   "commitTheActiveLiveCapture": "Tee aktiivinen livekaappaus",
   "stopCaptureAndSubmit": "Lopeta sieppaus ja lähetä",
   "clickTheMicToStartSpeaking": "Aloita puhuminen napsauttamalla mikrofonia",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Kesto",
   "runStatTokens": "Tokenit",
   "runStatSteps": "Vaiheet",
+  "runStepsOpenRun": "Avaa ajo",
   "runStatTrigger": "Laukaisin",
   "runStatStarted": "Aloitettu",
   "runStatFirstAction": "Ensimmäinen toiminto",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Tiivistyksiä suoritusta kohden",
   "adminAllPassing": "Kaikki läpäisty",
   "noExpiry": "Ei vanhene",
-  "workingOnArg1": "Työskentelee laitteella {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Puhu",
   "healthSyncFoundNoNewRecords": "Viimeisin synkronointi onnistui, mutta uusia Health Connect -tietueita ei löytynyt. Alla olevat tallennetut mittarit ovat aiemmista synkronoinneista.",
   "trayAgentUsingComputerStop": "Agentti käyttää tätä tietokonetta – Pysäytä",
@@ -8079,6 +8012,14 @@
   "renameChat": "Nimeä keskustelu uudelleen",
   "chatName": "Nimi",
   "chatOptions": "Keskustelun asetukset",
+  "canvases": "Työpohjat",
+  "canvasesHere": "Tässä keskustelussa",
+  "canvasesElsewhere": "Muista keskusteluista",
+  "canvasShow": "Katso: {title}",
+  "canvasDeleteTitle": "Poistetaanko {title}?",
+  "canvasDeleteBody": "Kaikki versiot poistetaan. Tallentamasi tiedostot säilyvät.",
+  "canvasResize": "Muuta leveyttä",
+  "canvasUnreachable": "Työpohjaa ei voitu avata. Tarkista yhteys palvelimeesi.",
   "deleteChatTitle": "Poistetaanko {title}?",
   "deleteChatBody": "Keskustelu ja sen viestit poistetaan, ja käynnissä oleva työ pysähtyy. Se, mitä agentti siitä muistaa, säilyy, samoin suoritusloki.",
   "chatAsksYou": "Keskustelussa {title} on sinulle kysymys",

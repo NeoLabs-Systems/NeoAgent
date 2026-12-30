@@ -8,6 +8,9 @@ import 'package:neoagent_flutter/src/network/app_http_client.dart';
 class FakeHttpClient implements AppHttpClient {
   Uri? lastUri;
   Object? lastBody;
+
+  /// Answers the next GETs in place of the usual reply.
+  HttpResponseData? file;
   String? _sessionCookie;
 
   @override
@@ -34,7 +37,7 @@ class FakeHttpClient implements AppHttpClient {
   @override
   Future<HttpResponseData> get(Uri uri, {Map<String, String>? headers}) async {
     lastUri = uri;
-    return _json(<String, dynamic>{'ok': true});
+    return file ?? _json(<String, dynamic>{'ok': true});
   }
 
   @override
@@ -99,6 +102,33 @@ class FakeHttpClient implements AppHttpClient {
 }
 
 void main() {
+  test('a downloaded file keeps its name', () async {
+    final fake = FakeHttpClient();
+    final client = BackendClient(httpClient: fake);
+    Future<String> named(String? disposition) async {
+      fake.file = HttpResponseData(
+        statusCode: 200,
+        body: '',
+        bodyBytes: Uint8List.fromList(<int>[1, 2]),
+        headers: <String, String>{'content-disposition': ?disposition},
+      );
+      final file = await client.fetchFile(
+        'https://neo.test',
+        '/canvas/c/export/stl',
+        fallbackName: 'canvas.stl',
+      );
+      expect(file.bytes, <int>[1, 2]);
+      return file.filename;
+    }
+
+    expect(await named('attachment; filename="Desk tray.stl"'), 'Desk tray.stl');
+    expect(
+      await named("attachment; filename*=utf-8''Brief%C3%B6ffner.stl"),
+      'Brieföffner.stl',
+    );
+    expect(await named(null), 'canvas.stl');
+  });
+
   test('BackendClient appends encoded agentId query values', () async {
     final fake = FakeHttpClient();
     final client = BackendClient(httpClient: fake);

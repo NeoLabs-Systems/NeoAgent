@@ -1159,11 +1159,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 abilised';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 tabamussuhe)';
   }
@@ -1276,11 +1271,6 @@ class AppL10nEt extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 rohkem';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 rohkem samme jooksuajaloos';
   }
 
   @override
@@ -1399,11 +1389,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 planeerimine';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 pakkujad';
   }
@@ -1479,11 +1464,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 rool $arg2 on järjekorras';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 samm$arg2 · puudutage kontrollimiseks sõlme';
   }
@@ -1526,11 +1506,6 @@ class AppL10nEt extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 soovib teiega rääkida.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 veeb';
   }
 
   @override
@@ -2684,11 +2659,6 @@ class AppL10nEt extends AppL10n {
   String get decline => 'Keeldumine';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'sügavjooks · samm $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgrami võti';
 
   @override
@@ -3245,9 +3215,6 @@ class AppL10nEt extends AppL10n {
       'Käivitage JavaScript oma brauseri seansi sees.';
 
   @override
-  String get execution => 'Täitmine';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Täitmise üksikasjad pole selle jooksu jaoks saadaval.';
 
@@ -3668,9 +3635,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get heldBack => 'Hoidis tagasi';
-
-  @override
-  String get helper => 'Abimees';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4281,9 +4245,6 @@ class AppL10nEt extends AppL10n {
   String get liveModelProvider => 'Reaalajas mudeli pakkuja';
 
   @override
-  String get liveRun => 'Live jooks';
-
-  @override
   String get liveVoice => 'Elav hääl';
 
   @override
@@ -4304,9 +4265,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get loadFailed => 'laadimine ebaõnnestus';
-
-  @override
-  String get loadingExecutionDetails => 'Täitmise üksikasjade laadimine...';
 
   @override
   String get loadingNeoagent => 'NeoAgenti laadimine';
@@ -5689,9 +5647,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get plan => 'Plaan';
-
-  @override
-  String get planning => 'Planeerimine';
 
   @override
   String get platform => 'Platvorm';
@@ -8370,9 +8325,6 @@ class AppL10nEt extends AppL10n {
       'Serveri või Flutteri logi väljundi ootamine…';
 
   @override
-  String get waitingForTaskEvents => 'Ülesande sündmuste ootamine...';
-
-  @override
   String get waitingForYou => 'ootab sind';
 
   @override
@@ -8391,9 +8343,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Ilm, kalender ja prioriteedid enne teie päeva algust.';
-
-  @override
-  String get web => 'Veeb';
 
   @override
   String get webBrowser => 'Veebibrauser';
@@ -8967,12 +8916,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI-loodud ja täpsustamata rutiinid kasutavad praegust vaikeseadet.';
-
-  @override
-  String get waitingForRunEvents => 'Jooksuürituste ootel...';
-
-  @override
-  String get hideSteps => 'Peida sammud';
 
   @override
   String get commitTheActiveLiveCapture =>
@@ -13194,6 +13137,9 @@ class AppL10nEt extends AppL10n {
   String get runStatSteps => 'Sammud';
 
   @override
+  String get runStepsOpenRun => 'Ava käivitus';
+
+  @override
   String get runStatTrigger => 'Päästik';
 
   @override
@@ -13558,11 +13504,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get noExpiry => 'Ei aegu';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Töötab seadmes $arg1';
-  }
 
   @override
   String get assistantTalk => 'Räägi';
@@ -14526,6 +14467,36 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get chatOptions => 'Vestluse valikud';
+
+  @override
+  String get canvases => 'Lõuendid';
+
+  @override
+  String get canvasesHere => 'Selles vestluses';
+
+  @override
+  String get canvasesElsewhere => 'Teistest vestlustest';
+
+  @override
+  String canvasShow(String title) {
+    return 'Vaata: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Kas kustutada $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Kõik versioonid kustutatakse. Salvestatud failid jäävad alles.';
+
+  @override
+  String get canvasResize => 'Muuda laiust';
+
+  @override
+  String get canvasUnreachable =>
+      'Lõuendit ei saanud avada. Kontrolli ühendust oma serveriga.';
 
   @override
   String deleteChatTitle(String title) {

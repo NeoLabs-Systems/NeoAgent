@@ -1906,12 +1906,6 @@ abstract class AppL10n {
   /// **'{arg1} h {arg2} min'**
   String arg1HArg2Min(Object? arg1, Object? arg2);
 
-  /// No description provided for @arg1Helpers.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} helpers'**
-  String arg1Helpers(Object? arg1);
-
   /// No description provided for @arg1HitRatio.
   ///
   /// In en, this message translates to:
@@ -2049,12 +2043,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'+{arg1} more'**
   String arg1More(Object? arg1);
-
-  /// No description provided for @arg1MoreStepsInRunHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} more steps in run history'**
-  String arg1MoreStepsInRunHistory(Object? arg1);
 
   /// No description provided for @arg1MovedFromArg2.
   ///
@@ -2194,12 +2182,6 @@ abstract class AppL10n {
   /// **'{arg1} people or groups added'**
   String arg1PeopleOrGroupsAdded(Object? arg1);
 
-  /// No description provided for @arg1Planning.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} planning'**
-  String arg1Planning(Object? arg1);
-
   /// No description provided for @arg1Providers.
   ///
   /// In en, this message translates to:
@@ -2290,12 +2272,6 @@ abstract class AppL10n {
   /// **'{arg1} stayed quiet'**
   String arg1StayedQuiet(Object? arg1);
 
-  /// No description provided for @arg1SteeringArg2Queued.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} steering {arg2} queued'**
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2);
-
   /// No description provided for @arg1StepArg2TapANode.
   ///
   /// In en, this message translates to:
@@ -2349,12 +2325,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{arg1} wants to talk with you.'**
   String arg1WantsToTalkWithYou(Object? arg1);
-
-  /// No description provided for @arg1Web.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} web'**
-  String arg1Web(Object? arg1);
 
   /// No description provided for @arg1WillBeRemovedPermanently.
   ///
@@ -4342,12 +4312,6 @@ abstract class AppL10n {
   /// **'Decline'**
   String get decline;
 
-  /// No description provided for @deepRunStepArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'deep run · step {arg1}'**
-  String deepRunStepArg1(Object? arg1);
-
   /// No description provided for @deepgramKey.
   ///
   /// In en, this message translates to:
@@ -5314,12 +5278,6 @@ abstract class AppL10n {
   /// **'Execute JavaScript inside your browser session.'**
   String get executeJavascriptInsideYourBrowserSession;
 
-  /// No description provided for @execution.
-  ///
-  /// In en, this message translates to:
-  /// **'Execution'**
-  String get execution;
-
   /// No description provided for @executionDetailsAreUnavailableForThis.
   ///
   /// In en, this message translates to:
@@ -6021,12 +5979,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Held back'**
   String get heldBack;
-
-  /// No description provided for @helper.
-  ///
-  /// In en, this message translates to:
-  /// **'Helper'**
-  String get helper;
 
   /// No description provided for @helperArg1.
   ///
@@ -7030,12 +6982,6 @@ abstract class AppL10n {
   /// **'Live model provider'**
   String get liveModelProvider;
 
-  /// No description provided for @liveRun.
-  ///
-  /// In en, this message translates to:
-  /// **'Live run'**
-  String get liveRun;
-
   /// No description provided for @liveVoice.
   ///
   /// In en, this message translates to:
@@ -7077,12 +7023,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'load failed'**
   String get loadFailed;
-
-  /// No description provided for @loadingExecutionDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading execution details...'**
-  String get loadingExecutionDetails;
 
   /// No description provided for @loadingNeoagent.
   ///
@@ -9465,12 +9405,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Plan'**
   String get plan;
-
-  /// No description provided for @planning.
-  ///
-  /// In en, this message translates to:
-  /// **'Planning'**
-  String get planning;
 
   /// No description provided for @platform.
   ///
@@ -13954,12 +13888,6 @@ abstract class AppL10n {
   /// **'Waiting for server or Flutter log output…'**
   String get waitingForServerOrFlutterLog;
 
-  /// No description provided for @waitingForTaskEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for task events...'**
-  String get waitingForTaskEvents;
-
   /// No description provided for @waitingForYou.
   ///
   /// In en, this message translates to:
@@ -13989,12 +13917,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Weather, calendar and priorities before your day starts.'**
   String get weatherCalendarAndPrioritiesBeforeYour;
-
-  /// No description provided for @web.
-  ///
-  /// In en, this message translates to:
-  /// **'Web'**
-  String get web;
 
   /// No description provided for @webBrowser.
   ///
@@ -14979,18 +14901,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'AI-created and unspecified routines use the current default.'**
   String get aiCreatedAndUnspecifiedTasksUseThe;
-
-  /// No description provided for @waitingForRunEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for run events...'**
-  String get waitingForRunEvents;
-
-  /// No description provided for @hideSteps.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide steps'**
-  String get hideSteps;
 
   /// No description provided for @commitTheActiveLiveCapture.
   ///
@@ -21826,6 +21736,12 @@ abstract class AppL10n {
   /// **'Steps'**
   String get runStatSteps;
 
+  /// No description provided for @runStepsOpenRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Open run'**
+  String get runStepsOpenRun;
+
   /// No description provided for @runStatTrigger.
   ///
   /// In en, this message translates to:
@@ -22371,12 +22287,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No expiry'**
   String get noExpiry;
-
-  /// No description provided for @workingOnArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Working on {arg1}'**
-  String workingOnArg1(String arg1);
 
   /// No description provided for @assistantTalk.
   ///
@@ -24009,6 +23919,54 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Chat options'**
   String get chatOptions;
+
+  /// No description provided for @canvases.
+  ///
+  /// In en, this message translates to:
+  /// **'Canvases'**
+  String get canvases;
+
+  /// No description provided for @canvasesHere.
+  ///
+  /// In en, this message translates to:
+  /// **'In this chat'**
+  String get canvasesHere;
+
+  /// No description provided for @canvasesElsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'From other chats'**
+  String get canvasesElsewhere;
+
+  /// No description provided for @canvasShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at {title}'**
+  String canvasShow(String title);
+
+  /// No description provided for @canvasDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete {title}?'**
+  String canvasDeleteTitle(String title);
+
+  /// No description provided for @canvasDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'All its versions are deleted. Files you saved stay.'**
+  String get canvasDeleteBody;
+
+  /// No description provided for @canvasResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the width'**
+  String get canvasResize;
+
+  /// No description provided for @canvasUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The canvas could not be opened. Check the connection to your server.'**
+  String get canvasUnreachable;
 
   /// No description provided for @deleteChatTitle.
   ///

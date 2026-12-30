@@ -322,6 +322,7 @@ class _RoomTopBarDetails extends StatelessWidget {
             icon: const Icon(Icons.stop_circle_outlined, size: 18),
             label: Text(appStrings.stop),
           ),
+        _CanvasMenuButton(controller: controller),
         IconButton(
           tooltip: appStrings.editRoom,
           iconSize: 18,

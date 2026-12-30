@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} pomagači",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} omjer pogodaka)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} više",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} više koraka u povijesti trčanja",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planiranje",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} pružatelji usluga",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} upravljanje {arg2} u redu",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · dodirnite čvor za pregled",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} želi razgovarati s vama.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} web",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Odbij",
-  "deepRunStepArg1": "deep run · step {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram ključ",
   "default2": "Zadano",
   "default3": "ZADANO",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Točno web podrijetlo dopušteno je za slanje zahtjeva između podrijetla, ",
   "executeJavascriptInsideYourBrowserSession": "Execute JavaScript inside your browser session.",
-  "execution": "Execution",
   "executionDetailsAreUnavailableForThis": "Execution details are unavailable for this run.",
   "executionPlanCreated": "Execution plan created.",
   "exerciseArg1Sessions": "Exercise {arg1} sessions",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Suzdržan",
-  "helper": "pomagač",
   "helperArg1": "Helper: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Povijest izvršenja uživo, koraci alata i odgovori.",
   "liveModel": "Model uživo",
   "liveModelProvider": "Dobavljač modela uživo",
-  "liveRun": "Trčanje uživo",
   "liveVoice": "Glas uživo",
   "liveVoiceConnectionIsNotAvailable": "Govorna veza uživo nije dostupna.",
   "liveVoiceConnectionWasClosed": "Govorna veza uživo je prekinuta.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Glas uživo nije uspio.",
   "llmMemoryExportResponse": "Odgovor na izvoz LLM memorije",
   "loadFailed": "učitavanje nije uspjelo",
-  "loadingExecutionDetails": "Učitavanje detalja o izvršenju...",
   "loadingNeoagent": "Učitavanje NeoAgenta",
   "loadingRunFlow": "Učitavanje toka pokretanja...",
   "localAndPrivateNetworkUrlsAre": "URL-ovi lokalne i privatne mreže podržani su kada ih NeoAgent poslužitelj može dosegnuti. Audio nikada nije izložen NeoAgentu.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Odaberite jedan za ispunjavanje rutine. Poslije možete sve podesiti.",
   "picksUpWhereYouLeftOff": "Nastavlja tamo gdje ste stali",
   "plan": "Planirajte",
-  "planning": "Planiranje",
   "platform": "Platforma",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Čekanje koda",
   "waitingForInput": "Čeka se unos",
   "waitingForServerOrFlutterLog": "Čeka se izlaz zapisnika poslužitelja ili Fluttera…",
-  "waitingForTaskEvents": "Čekanje događaja zadataka...",
   "waitingForYou": "čeka te",
   "wantedAReplyFromArg1": "Tražio sam odgovor od {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Slabo",
   "weatherCalendarAndPrioritiesBeforeYour": "Vrijeme, kalendar i prioriteti prije početka dana.",
-  "web": "Web",
   "webBrowser": "Web preglednik",
   "webSearchApiKey": "API ključ web pretraživanja",
   "webhookOrRestChannelPosting": "Webhook ili objavljivanje REST kanala",
@@ -5680,8 +5622,6 @@
   "allSelected": "Sve odabrano",
   "addCoreMemoryEntry": "Dodaj Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutine koje je stvorila umjetna inteligencija i neodređene rutine koriste trenutnu zadanu vrijednost.",
-  "waitingForRunEvents": "Čekanje na događaje pokretanja...",
-  "hideSteps": "Sakrij korake",
   "commitTheActiveLiveCapture": "Pokrenite aktivno snimanje uživo",
   "stopCaptureAndSubmit": "Zaustavite snimanje i pošaljite",
   "clickTheMicToStartSpeaking": "Pritisnite mikrofon da biste počeli govoriti",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Trajanje",
   "runStatTokens": "Tokeni",
   "runStatSteps": "Koraci",
+  "runStepsOpenRun": "Otvori pokretanje",
   "runStatTrigger": "Okidač",
   "runStatStarted": "Pokrenuto",
   "runStatFirstAction": "Prva radnja",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Sažimanja po izvršavanju",
   "adminAllPassing": "Sve prolazi",
   "noExpiry": "Bez isteka",
-  "workingOnArg1": "Radi na {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Govori",
   "healthSyncFoundNoNewRecords": "Posljednja sinkronizacija uspješno je dovršena, ali nije pronašla nove zapise Health Connecta. Spremljeni podaci u nastavku potječu iz ranijih sinkronizacija.",
   "trayAgentUsingComputerStop": "Agent koristi ovo računalo – Zaustavi",
@@ -8079,6 +8012,14 @@
   "renameChat": "Preimenuj razgovor",
   "chatName": "Naziv",
   "chatOptions": "Mogućnosti razgovora",
+  "canvases": "Platna",
+  "canvasesHere": "U ovom razgovoru",
+  "canvasesElsewhere": "Iz drugih razgovora",
+  "canvasShow": "Pogledaj: {title}",
+  "canvasDeleteTitle": "Izbrisati {title}?",
+  "canvasDeleteBody": "Brišu se sve verzije. Spremljene datoteke ostaju.",
+  "canvasResize": "Promijeni širinu",
+  "canvasUnreachable": "Platno se nije moglo otvoriti. Provjeri vezu s poslužiteljem.",
   "deleteChatTitle": "Izbrisati {title}?",
   "deleteChatBody": "Razgovor i njegove poruke se brišu, a rad u tijeku se zaustavlja. Ono što je agent zapamtio ostaje, kao i zapisnik pokretanja.",
   "chatAsksYou": "{title} ima pitanje za vas",

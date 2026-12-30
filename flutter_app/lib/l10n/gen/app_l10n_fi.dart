@@ -1159,11 +1159,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 apulaiset';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 osumasuhde)';
   }
@@ -1276,11 +1271,6 @@ class AppL10nFi extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 lisää';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 lisää vaiheita ajohistoriassa';
   }
 
   @override
@@ -1399,11 +1389,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 suunnittelu';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1-palveluntarjoajat';
   }
@@ -1479,11 +1464,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 ohjaus $arg2 jonossa';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 vaihe$arg2 · napauta solmua tarkastaaksesi';
   }
@@ -1526,11 +1506,6 @@ class AppL10nFi extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 haluaa puhua kanssasi.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 verkko';
   }
 
   @override
@@ -2678,11 +2653,6 @@ class AppL10nFi extends AppL10n {
   String get decline => 'Hylkää';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'syväajo · vaihe $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram-avain';
 
   @override
@@ -3240,9 +3210,6 @@ class AppL10nFi extends AppL10n {
       'Suorita JavaScript selainistunnon sisällä.';
 
   @override
-  String get execution => 'Toteutus';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Tämän ajon suoritustiedot eivät ole saatavilla.';
 
@@ -3665,9 +3632,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get heldBack => 'Pidätettynä';
-
-  @override
-  String get helper => 'Auttaja';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4280,9 +4244,6 @@ class AppL10nFi extends AppL10n {
   String get liveModelProvider => 'Live-mallin tarjoaja';
 
   @override
-  String get liveRun => 'Live-juoksu';
-
-  @override
   String get liveVoice => 'Elävä ääni';
 
   @override
@@ -4303,9 +4264,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get loadFailed => 'lataus epäonnistui';
-
-  @override
-  String get loadingExecutionDetails => 'Ladataan suoritustietoja...';
 
   @override
   String get loadingNeoagent => 'Ladataan NeoAgentia';
@@ -5690,9 +5648,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get plan => 'Suunnittele';
-
-  @override
-  String get planning => 'Suunnittelu';
 
   @override
   String get platform => 'Alusta';
@@ -8378,9 +8333,6 @@ class AppL10nFi extends AppL10n {
       'Odotetaan palvelimen tai Flutter-lokin tulosta…';
 
   @override
-  String get waitingForTaskEvents => 'Tehtävätapahtumia odotellessa...';
-
-  @override
   String get waitingForYou => 'odottaa sinua';
 
   @override
@@ -8399,9 +8351,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Sää, kalenteri ja prioriteetit ennen päivän alkamista.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Web-selain';
@@ -8976,12 +8925,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Tekoälyn luomat ja määrittelemättömät rutiinit käyttävät nykyistä oletusarvoa.';
-
-  @override
-  String get waitingForRunEvents => 'Juoksutapahtumia odotellessa...';
-
-  @override
-  String get hideSteps => 'Piilota vaiheet';
 
   @override
   String get commitTheActiveLiveCapture => 'Tee aktiivinen livekaappaus';
@@ -13212,6 +13155,9 @@ class AppL10nFi extends AppL10n {
   String get runStatSteps => 'Vaiheet';
 
   @override
+  String get runStepsOpenRun => 'Avaa ajo';
+
+  @override
   String get runStatTrigger => 'Laukaisin';
 
   @override
@@ -13579,11 +13525,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get noExpiry => 'Ei vanhene';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Työskentelee laitteella $arg1';
-  }
 
   @override
   String get assistantTalk => 'Puhu';
@@ -14549,6 +14490,36 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get chatOptions => 'Keskustelun asetukset';
+
+  @override
+  String get canvases => 'Työpohjat';
+
+  @override
+  String get canvasesHere => 'Tässä keskustelussa';
+
+  @override
+  String get canvasesElsewhere => 'Muista keskusteluista';
+
+  @override
+  String canvasShow(String title) {
+    return 'Katso: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Poistetaanko $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Kaikki versiot poistetaan. Tallentamasi tiedostot säilyvät.';
+
+  @override
+  String get canvasResize => 'Muuta leveyttä';
+
+  @override
+  String get canvasUnreachable =>
+      'Työpohjaa ei voitu avata. Tarkista yhteys palvelimeesi.';
 
   @override
   String deleteChatTitle(String title) {

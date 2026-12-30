@@ -1163,11 +1163,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 помощници';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 коефициент на попадение)';
   }
@@ -1280,11 +1275,6 @@ class AppL10nBg extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+ още $arg1';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 още стъпки в хронологията на изпълнението';
   }
 
   @override
@@ -1403,11 +1393,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 планиране';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 доставчици';
   }
@@ -1483,11 +1468,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 управление $arg2 на опашка';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 step$arg2 · докоснете възел за проверка';
   }
@@ -1530,11 +1510,6 @@ class AppL10nBg extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 wants to talk with you.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 уеб';
   }
 
   @override
@@ -2681,11 +2656,6 @@ class AppL10nBg extends AppL10n {
   String get decline => 'Откажи';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'deep run · step $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Ключ за Deepgram';
 
   @override
@@ -3243,9 +3213,6 @@ class AppL10nBg extends AppL10n {
       'Execute JavaScript inside your browser session.';
 
   @override
-  String get execution => 'Изпълнение';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Execution details are unavailable for this run.';
 
@@ -3666,9 +3633,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get heldBack => 'Задържано';
-
-  @override
-  String get helper => 'Помощник';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4283,9 +4247,6 @@ class AppL10nBg extends AppL10n {
   String get liveModelProvider => 'Доставчик на модели на живо';
 
   @override
-  String get liveRun => 'Бягане на живо';
-
-  @override
   String get liveVoice => 'Жив глас';
 
   @override
@@ -4307,10 +4268,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get loadFailed => 'зареждането е неуспешно';
-
-  @override
-  String get loadingExecutionDetails =>
-      'Подробностите за изпълнението се зареждат...';
 
   @override
   String get loadingNeoagent => 'Зарежда се NeoAgent';
@@ -5701,9 +5658,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get plan => 'Планирайте';
-
-  @override
-  String get planning => 'Планиране';
 
   @override
   String get platform => 'Платформа';
@@ -8400,9 +8354,6 @@ class AppL10nBg extends AppL10n {
       'Изчакване на изходен файл от сървъра или Flutter...';
 
   @override
-  String get waitingForTaskEvents => 'Изчакване на събития със задачи...';
-
-  @override
   String get waitingForYou => 'чакам те';
 
   @override
@@ -8421,9 +8372,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Време, календар и приоритети преди началото на деня ви.';
-
-  @override
-  String get web => 'Мрежа';
 
   @override
   String get webBrowser => 'Уеб браузър';
@@ -9000,12 +8948,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Създадените от AI и неопределените рутини използват текущата настройка по подразбиране.';
-
-  @override
-  String get waitingForRunEvents => 'Изчакване на събития за изпълнение...';
-
-  @override
-  String get hideSteps => 'Скриване на стъпки';
 
   @override
   String get commitTheActiveLiveCapture =>
@@ -13241,6 +13183,9 @@ class AppL10nBg extends AppL10n {
   String get runStatSteps => 'Стъпки';
 
   @override
+  String get runStepsOpenRun => 'Отваряне на изпълнението';
+
+  @override
   String get runStatTrigger => 'Тригер';
 
   @override
@@ -13612,11 +13557,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get noExpiry => 'Без изтичане';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Работи на $arg1';
-  }
 
   @override
   String get assistantTalk => 'Говорете';
@@ -14585,6 +14525,36 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get chatOptions => 'Опции на чата';
+
+  @override
+  String get canvases => 'Платна';
+
+  @override
+  String get canvasesHere => 'В този чат';
+
+  @override
+  String get canvasesElsewhere => 'От други чатове';
+
+  @override
+  String canvasShow(String title) {
+    return 'Виж $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Изтриване на $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Всички версии се изтриват. Запазените файлове остават.';
+
+  @override
+  String get canvasResize => 'Промяна на ширината';
+
+  @override
+  String get canvasUnreachable =>
+      'Платното не можа да се отвори. Провери връзката със сървъра си.';
 
   @override
   String deleteChatTitle(String title) {

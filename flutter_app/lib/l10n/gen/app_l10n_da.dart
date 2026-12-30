@@ -1159,11 +1159,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 hjælpere';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 hit ratio)';
   }
@@ -1276,11 +1271,6 @@ class AppL10nDa extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 mere';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 flere trin i kørselshistorikken';
   }
 
   @override
@@ -1399,11 +1389,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 planlægning';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return '$arg1 udbydere';
   }
@@ -1479,11 +1464,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 styretøj $arg2 i kø';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 step$arg2 · tryk på en node for at inspicere';
   }
@@ -1526,11 +1506,6 @@ class AppL10nDa extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 vil gerne tale med dig.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 web';
   }
 
   @override
@@ -2669,11 +2644,6 @@ class AppL10nDa extends AppL10n {
   String get decline => 'Afslå';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'dybt løb · trin $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram nøgle';
 
   @override
@@ -3230,9 +3200,6 @@ class AppL10nDa extends AppL10n {
       'Udfør JavaScript i din browsersession.';
 
   @override
-  String get execution => 'Udførelse';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Udførelsesdetaljer er ikke tilgængelige for denne kørsel.';
 
@@ -3652,9 +3619,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get heldBack => 'Holdt tilbage';
-
-  @override
-  String get helper => 'Hjælper';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4265,9 +4229,6 @@ class AppL10nDa extends AppL10n {
   String get liveModelProvider => 'Live model udbyder';
 
   @override
-  String get liveRun => 'Live løb';
-
-  @override
   String get liveVoice => 'Levende stemme';
 
   @override
@@ -4289,9 +4250,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get loadFailed => 'indlæsning mislykkedes';
-
-  @override
-  String get loadingExecutionDetails => 'Indlæser udførelsesdetaljer...';
 
   @override
   String get loadingNeoagent => 'Indlæser NeoAgent';
@@ -5675,9 +5633,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get plan => 'Planlæg';
-
-  @override
-  String get planning => 'Planlægning';
 
   @override
   String get platform => 'Platform';
@@ -8361,9 +8316,6 @@ class AppL10nDa extends AppL10n {
       'Venter på server- eller Flutter-logoutput...';
 
   @override
-  String get waitingForTaskEvents => 'Venter på opgavebegivenheder...';
-
-  @override
   String get waitingForYou => 'venter på dig';
 
   @override
@@ -8382,9 +8334,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Vejr, kalender og prioriteter inden din dag starter.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'Webbrowser';
@@ -8955,12 +8904,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'AI-oprettede og uspecificerede rutiner bruger den nuværende standard.';
-
-  @override
-  String get waitingForRunEvents => 'Venter på løbsbegivenheder...';
-
-  @override
-  String get hideSteps => 'Skjul trin';
 
   @override
   String get commitTheActiveLiveCapture => 'Begå den aktive live-optagelse';
@@ -13188,6 +13131,9 @@ class AppL10nDa extends AppL10n {
   String get runStatSteps => 'Trin';
 
   @override
+  String get runStepsOpenRun => 'Åbn kørsel';
+
+  @override
   String get runStatTrigger => 'Udløser';
 
   @override
@@ -13553,11 +13499,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get noExpiry => 'Udløber ikke';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Arbejder på $arg1';
-  }
 
   @override
   String get assistantTalk => 'Tal';
@@ -14520,6 +14461,36 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get chatOptions => 'Chatindstillinger';
+
+  @override
+  String get canvases => 'Lærreder';
+
+  @override
+  String get canvasesHere => 'I denne chat';
+
+  @override
+  String get canvasesElsewhere => 'Fra andre chats';
+
+  @override
+  String canvasShow(String title) {
+    return 'Se $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Slet $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Alle versioner slettes. Filer, du har gemt, bliver.';
+
+  @override
+  String get canvasResize => 'Skift bredde';
+
+  @override
+  String get canvasUnreachable =>
+      'Lærredet kunne ikke åbnes. Tjek forbindelsen til din server.';
 
   @override
   String deleteChatTitle(String title) {

@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} pomočniki",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} razmerje zadetkov)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} več",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} več korakov v zgodovini teka",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} načrtovanje",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "Ponudniki {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} krmiljenje {arg2} v čakalni vrsti",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · tapnite vozlišče za pregled",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} želi govoriti s teboj.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "splet {arg1}",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Zavrni",
-  "deepRunStepArg1": "globok zalet · korak {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram ključ",
   "default2": "Privzeto",
   "default3": "PRIVZETO",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Natančen spletni izvor je dovoljen za navzkrižne zahteve, ",
   "executeJavascriptInsideYourBrowserSession": "Izvedite JavaScript znotraj seje brskalnika.",
-  "execution": "Izvedba",
   "executionDetailsAreUnavailableForThis": "Podrobnosti o izvedbi za ta zagon niso na voljo.",
   "executionPlanCreated": "Izvedbeni načrt izdelan.",
   "exerciseArg1Sessions": "Seje vadbe {arg1}",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Zadržano",
-  "helper": "Pomočnik",
   "helperArg1": "Pomočnik: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Zgodovina izvajanja v živo, koraki orodja in odzivi.",
   "liveModel": "Model v živo",
   "liveModelProvider": "Ponudnik modelov v živo",
-  "liveRun": "Tek v živo",
   "liveVoice": "Glas v živo",
   "liveVoiceConnectionIsNotAvailable": "Glasovna povezava v živo ni na voljo.",
   "liveVoiceConnectionWasClosed": "Glasovna povezava v živo je bila prekinjena.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Glas v živo ni uspel.",
   "llmMemoryExportResponse": "Odgovor na izvoz pomnilnika LLM",
   "loadFailed": "nalaganje ni uspelo",
-  "loadingExecutionDetails": "Nalaganje podrobnosti o izvedbi ...",
   "loadingNeoagent": "Nalaganje NeoAgenta",
   "loadingRunFlow": "Nalaganje poteka ...",
   "localAndPrivateNetworkUrlsAre": "Lokalni in zasebni omrežni URL-ji so podprti, ko jih lahko doseže strežnik NeoAgent. Avdio ni nikoli izpostavljen NeoAgentu.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Izberite eno za izpolnitev rutine. Kasneje lahko vse prilagodite.",
   "picksUpWhereYouLeftOff": "Nadaljuje tam, kjer ste končali",
   "plan": "Načrtujte",
-  "planning": "Načrtovanje",
   "platform": "Platforma",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Čakam na kodo",
   "waitingForInput": "Čakanje na vnos",
   "waitingForServerOrFlutterLog": "Čakanje na izpis strežnika ali dnevnika Flutter ...",
-  "waitingForTaskEvents": "Čakanje na dogodke opravil ...",
   "waitingForYou": "čaka nate",
   "wantedAReplyFromArg1": "Želel sem odgovor od {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Šibko",
   "weatherCalendarAndPrioritiesBeforeYour": "Vreme, koledar in prednostne naloge pred začetkom dneva.",
-  "web": "Splet",
   "webBrowser": "Spletni brskalnik",
   "webSearchApiKey": "ključ API za spletno iskanje",
   "webhookOrRestChannelPosting": "Webhook ali objava kanala REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Vse izbrano",
   "addCoreMemoryEntry": "Dodaj vnos Core Memory",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutine, ustvarjene z umetno inteligenco, in nedoločene rutine uporabljajo trenutno privzeto vrednost.",
-  "waitingForRunEvents": "Čakanje na tekaške dogodke ...",
-  "hideSteps": "Skrij korake",
   "commitTheActiveLiveCapture": "Izvedite aktivni zajem v živo",
   "stopCaptureAndSubmit": "Ustavi zajemanje in predloži",
   "clickTheMicToStartSpeaking": "Kliknite mikrofon, da začnete govoriti",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Trajanje",
   "runStatTokens": "Žetoni",
   "runStatSteps": "Koraki",
+  "runStepsOpenRun": "Odpri zagon",
   "runStatTrigger": "Sprožilec",
   "runStatStarted": "Začeto",
   "runStatFirstAction": "Prvo dejanje",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Strnitve na izvajanje",
   "adminAllPassing": "Vse uspešno",
   "noExpiry": "Brez poteka",
-  "workingOnArg1": "Dela na {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Govori",
   "healthSyncFoundNoNewRecords": "Zadnja sinhronizacija je uspela, vendar ni našla novih zapisov Health Connect. Shranjene meritve spodaj izvirajo iz prejšnjih sinhronizacij.",
   "trayAgentUsingComputerStop": "Agent uporablja ta računalnik – Ustavi",
@@ -8079,6 +8012,14 @@
   "renameChat": "Preimenuj klepet",
   "chatName": "Ime",
   "chatOptions": "Možnosti klepeta",
+  "canvases": "Platna",
+  "canvasesHere": "V tem klepetu",
+  "canvasesElsewhere": "Iz drugih klepetov",
+  "canvasShow": "Oglej si: {title}",
+  "canvasDeleteTitle": "Izbrisati {title}?",
+  "canvasDeleteBody": "Izbrišejo se vse različice. Shranjene datoteke ostanejo.",
+  "canvasResize": "Spremeni širino",
+  "canvasUnreachable": "Platna ni bilo mogoče odpreti. Preveri povezavo s strežnikom.",
   "deleteChatTitle": "Izbrisati {title}?",
   "deleteChatBody": "Klepet in njegova sporočila se izbrišejo, delo v njem pa se ustavi. Kar si je agent zapomnil, ostane, prav tako dnevnik zagonov.",
   "chatAsksYou": "{title} ima vprašanje za vas",

@@ -1159,11 +1159,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return '$arg1 ajutoare';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '(Rata de accesare $arg1)';
   }
@@ -1276,11 +1271,6 @@ class AppL10nRo extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 mai mult';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 mai mulți pași în istoricul rulării';
   }
 
   @override
@@ -1399,11 +1389,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 planificare';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return 'furnizorii $arg1';
   }
@@ -1479,11 +1464,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 direcție $arg2 în coadă';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 pas$arg2 · atingeți un nod pentru a inspecta';
   }
@@ -1526,11 +1506,6 @@ class AppL10nRo extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 vrea să vorbească cu tine.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return '$arg1 web';
   }
 
   @override
@@ -2680,11 +2655,6 @@ class AppL10nRo extends AppL10n {
   String get decline => 'Declin';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'alergare adâncă · pas $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Tasta Deepgram';
 
   @override
@@ -3245,9 +3215,6 @@ class AppL10nRo extends AppL10n {
       'Executați JavaScript în interiorul sesiunii de browser.';
 
   @override
-  String get execution => 'Executarea';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Detaliile de execuție nu sunt disponibile pentru această rulare.';
 
@@ -3669,9 +3636,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get heldBack => 'Reţinut';
-
-  @override
-  String get helper => 'Ajutor';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4285,9 +4249,6 @@ class AppL10nRo extends AppL10n {
   String get liveModelProvider => 'Furnizor de modele live';
 
   @override
-  String get liveRun => 'Alerga live';
-
-  @override
   String get liveVoice => 'Voce live';
 
   @override
@@ -4309,9 +4270,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get loadFailed => 'încărcarea a eșuat';
-
-  @override
-  String get loadingExecutionDetails => 'Se încarcă detaliile de execuție...';
 
   @override
   String get loadingNeoagent => 'Se încarcă NeoAgent';
@@ -5703,9 +5661,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get plan => 'Planifică';
-
-  @override
-  String get planning => 'Planificarea';
 
   @override
   String get platform => 'Platformă';
@@ -8405,9 +8360,6 @@ class AppL10nRo extends AppL10n {
       'Se așteaptă rezultatul serverului sau al jurnalului Flutter...';
 
   @override
-  String get waitingForTaskEvents => 'Se așteaptă evenimente de sarcină...';
-
-  @override
   String get waitingForYou => 'te asteapta';
 
   @override
@@ -8426,9 +8378,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Vremea, calendarul și prioritățile înainte de începerea zilei.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'browser web';
@@ -9002,13 +8951,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutinele create de AI și cele nespecificate folosesc valoarea implicită curentă.';
-
-  @override
-  String get waitingForRunEvents =>
-      'În așteptarea evenimentelor de alergare...';
-
-  @override
-  String get hideSteps => 'Ascundeți pașii';
 
   @override
   String get commitTheActiveLiveCapture => 'Efectuați captura live activă';
@@ -13262,6 +13204,9 @@ class AppL10nRo extends AppL10n {
   String get runStatSteps => 'Pași';
 
   @override
+  String get runStepsOpenRun => 'Deschide execuția';
+
+  @override
   String get runStatTrigger => 'Declanșator';
 
   @override
@@ -13633,11 +13578,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get noExpiry => 'Fără expirare';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Lucrează pe $arg1';
-  }
 
   @override
   String get assistantTalk => 'Vorbiți';
@@ -14607,6 +14547,36 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get chatOptions => 'Opțiuni chat';
+
+  @override
+  String get canvases => 'Planșe';
+
+  @override
+  String get canvasesHere => 'În acest chat';
+
+  @override
+  String get canvasesElsewhere => 'Din alte chaturi';
+
+  @override
+  String canvasShow(String title) {
+    return 'Vezi $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Ștergeți $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Toate versiunile se șterg. Fișierele salvate rămân.';
+
+  @override
+  String get canvasResize => 'Schimbă lățimea';
+
+  @override
+  String get canvasUnreachable =>
+      'Planșa nu a putut fi deschisă. Verifică legătura cu serverul tău.';
 
   @override
   String deleteChatTitle(String title) {

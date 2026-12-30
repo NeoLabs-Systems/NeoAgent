@@ -1162,11 +1162,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return 'Pomocníci $arg1';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '(Poměr zásahů $arg1)';
   }
@@ -1279,11 +1274,6 @@ class AppL10nCs extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 další';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 další kroky v historii běhu';
   }
 
   @override
@@ -1402,11 +1392,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return 'Plánování $arg1';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return 'Poskytovatelé $arg1';
   }
@@ -1482,11 +1467,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return 'Řízení $arg1 $arg2 ve frontě';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 krok$arg2 · klepněte na uzel, který chcete zkontrolovat';
   }
@@ -1529,11 +1509,6 @@ class AppL10nCs extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return '$arg1 s vámi chce mluvit.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return 'Web $arg1';
   }
 
   @override
@@ -2676,11 +2651,6 @@ class AppL10nCs extends AppL10n {
   String get decline => 'Odmítnout';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'hluboký běh · krok $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Deepgram klíč';
 
   @override
@@ -3235,9 +3205,6 @@ class AppL10nCs extends AppL10n {
       'Spusťte JavaScript v relaci prohlížeče.';
 
   @override
-  String get execution => 'Provedení';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Podrobnosti o provedení nejsou pro tento běh k dispozici.';
 
@@ -3659,9 +3626,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get heldBack => 'Zadrženo';
-
-  @override
-  String get helper => 'Pomocník';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4273,9 +4237,6 @@ class AppL10nCs extends AppL10n {
   String get liveModelProvider => 'Poskytovatel živých modelů';
 
   @override
-  String get liveRun => 'Živý běh';
-
-  @override
   String get liveVoice => 'Živý hlas';
 
   @override
@@ -4297,9 +4258,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get loadFailed => 'načtení se nezdařilo';
-
-  @override
-  String get loadingExecutionDetails => 'Načítání podrobností o provedení...';
 
   @override
   String get loadingNeoagent => 'Načítání NeoAgent';
@@ -5686,9 +5644,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get plan => 'Plán';
-
-  @override
-  String get planning => 'Plánování';
 
   @override
   String get platform => 'Platforma';
@@ -8372,9 +8327,6 @@ class AppL10nCs extends AppL10n {
       'Čekání na výstup protokolu serveru nebo Flutter…';
 
   @override
-  String get waitingForTaskEvents => 'Čekání na události úkolu...';
-
-  @override
   String get waitingForYou => 'čeká na tebe';
 
   @override
@@ -8393,9 +8345,6 @@ class AppL10nCs extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Počasí, kalendář a priority před začátkem vašeho dne.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'webový prohlížeč';
@@ -8968,12 +8917,6 @@ class AppL10nCs extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Rutiny vytvořené AI a nespecifikované rutiny používají aktuální výchozí nastavení.';
-
-  @override
-  String get waitingForRunEvents => 'Čekání na spuštěné události...';
-
-  @override
-  String get hideSteps => 'Skrýt kroky';
 
   @override
   String get commitTheActiveLiveCapture => 'Potvrdit aktivní živé zachycení';
@@ -13213,6 +13156,9 @@ class AppL10nCs extends AppL10n {
   String get runStatSteps => 'Kroky';
 
   @override
+  String get runStepsOpenRun => 'Otevřít běh';
+
+  @override
   String get runStatTrigger => 'Spouštěč';
 
   @override
@@ -13579,11 +13525,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get noExpiry => 'Bez vypršení';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Pracuje na $arg1';
-  }
 
   @override
   String get assistantTalk => 'Mluvit';
@@ -14552,6 +14493,36 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get chatOptions => 'Možnosti chatu';
+
+  @override
+  String get canvases => 'Plátna';
+
+  @override
+  String get canvasesHere => 'V tomto chatu';
+
+  @override
+  String get canvasesElsewhere => 'Z jiných chatů';
+
+  @override
+  String canvasShow(String title) {
+    return 'Zobrazit $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Smazat $title?';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Všechny verze se smažou. Uložené soubory zůstanou.';
+
+  @override
+  String get canvasResize => 'Změnit šířku';
+
+  @override
+  String get canvasUnreachable =>
+      'Plátno se nepodařilo otevřít. Zkontroluj připojení k serveru.';
 
   @override
   String deleteChatTitle(String title) {

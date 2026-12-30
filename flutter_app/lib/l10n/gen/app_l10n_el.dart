@@ -1168,11 +1168,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1Helpers(Object? arg1) {
-    return 'Βοηθοί $arg1';
-  }
-
-  @override
   String arg1HitRatio(Object? arg1) {
     return '($arg1 αναλογία επιτυχίας)';
   }
@@ -1285,11 +1280,6 @@ class AppL10nEl extends AppL10n {
   @override
   String arg1More(Object? arg1) {
     return '+$arg1 περισσότερα';
-  }
-
-  @override
-  String arg1MoreStepsInRunHistory(Object? arg1) {
-    return '$arg1 περισσότερα βήματα στο ιστορικό εκτέλεσης';
   }
 
   @override
@@ -1408,11 +1398,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1Planning(Object? arg1) {
-    return '$arg1 προγραμματισμός';
-  }
-
-  @override
   String arg1Providers(Object? arg1) {
     return 'Πάροχοι $arg1';
   }
@@ -1488,11 +1473,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1SteeringArg2Queued(Object? arg1, Object? arg2) {
-    return '$arg1 τιμόνι $arg2 σε ουρά';
-  }
-
-  @override
   String arg1StepArg2TapANode(Object? arg1, Object? arg2) {
     return '$arg1 βήμα$arg2 · πατήστε έναν κόμβο για επιθεώρηση';
   }
@@ -1535,11 +1515,6 @@ class AppL10nEl extends AppL10n {
   @override
   String arg1WantsToTalkWithYou(Object? arg1) {
     return 'Ο $arg1 θέλει να μιλήσει μαζί σας.';
-  }
-
-  @override
-  String arg1Web(Object? arg1) {
-    return 'Ιστός $arg1';
   }
 
   @override
@@ -2697,11 +2672,6 @@ class AppL10nEl extends AppL10n {
   String get decline => 'Απόρριψη';
 
   @override
-  String deepRunStepArg1(Object? arg1) {
-    return 'βαθύ τρέξιμο · βήμα $arg1';
-  }
-
-  @override
   String get deepgramKey => 'Κλειδί Deepgram';
 
   @override
@@ -3268,9 +3238,6 @@ class AppL10nEl extends AppL10n {
       'Εκτελέστε JavaScript μέσα στην περίοδο λειτουργίας του προγράμματος περιήγησής σας.';
 
   @override
-  String get execution => 'Εκτέλεση';
-
-  @override
   String get executionDetailsAreUnavailableForThis =>
       'Οι λεπτομέρειες εκτέλεσης δεν είναι διαθέσιμες για αυτήν την εκτέλεση.';
 
@@ -3695,9 +3662,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get heldBack => 'Συγκρατήθηκε';
-
-  @override
-  String get helper => 'Βοηθός';
 
   @override
   String helperArg1(Object? arg1) {
@@ -4313,9 +4277,6 @@ class AppL10nEl extends AppL10n {
   String get liveModelProvider => 'Πάροχος ζωντανών μοντέλων';
 
   @override
-  String get liveRun => 'Ζωντανό τρέξιμο';
-
-  @override
   String get liveVoice => 'Ζωντανή φωνή';
 
   @override
@@ -4337,9 +4298,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get loadFailed => 'το φορτίο απέτυχε';
-
-  @override
-  String get loadingExecutionDetails => 'Φόρτωση λεπτομερειών εκτέλεσης...';
 
   @override
   String get loadingNeoagent => 'Φόρτωση NeoAgent';
@@ -5734,9 +5692,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get plan => 'Σχέδιο';
-
-  @override
-  String get planning => 'Προγραμματισμός';
 
   @override
   String get platform => 'Πλατφόρμα';
@@ -8437,9 +8392,6 @@ class AppL10nEl extends AppL10n {
       'Αναμονή για έξοδο καταγραφής διακομιστή ή Flutter…';
 
   @override
-  String get waitingForTaskEvents => 'Αναμονή για συμβάντα εργασιών...';
-
-  @override
   String get waitingForYou => 'σε περιμένει';
 
   @override
@@ -8458,9 +8410,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get weatherCalendarAndPrioritiesBeforeYour =>
       'Καιρός, ημερολόγιο και προτεραιότητες πριν ξεκινήσει η μέρα σας.';
-
-  @override
-  String get web => 'Web';
 
   @override
   String get webBrowser => 'πρόγραμμα περιήγησης στο Web';
@@ -9039,12 +8988,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get aiCreatedAndUnspecifiedTasksUseThe =>
       'Οι ρουτίνες που δημιουργήθηκαν με AI και οι απροσδιόριστες ρουτίνες χρησιμοποιούν την τρέχουσα προεπιλογή.';
-
-  @override
-  String get waitingForRunEvents => 'Αναμονή για τρέχοντα συμβάντα...';
-
-  @override
-  String get hideSteps => 'Απόκρυψη βημάτων';
 
   @override
   String get commitTheActiveLiveCapture => 'Κάντε την ενεργή ζωντανή λήψη';
@@ -13303,6 +13246,9 @@ class AppL10nEl extends AppL10n {
   String get runStatSteps => 'Βήματα';
 
   @override
+  String get runStepsOpenRun => 'Άνοιγμα εκτέλεσης';
+
+  @override
   String get runStatTrigger => 'Έναυσμα';
 
   @override
@@ -13670,11 +13616,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get noExpiry => 'Χωρίς λήξη';
-
-  @override
-  String workingOnArg1(String arg1) {
-    return 'Εργάζεται στο $arg1';
-  }
 
   @override
   String get assistantTalk => 'Μιλήστε';
@@ -14644,6 +14585,36 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get chatOptions => 'Επιλογές συνομιλίας';
+
+  @override
+  String get canvases => 'Καμβάδες';
+
+  @override
+  String get canvasesHere => 'Σε αυτή τη συνομιλία';
+
+  @override
+  String get canvasesElsewhere => 'Από άλλες συνομιλίες';
+
+  @override
+  String canvasShow(String title) {
+    return 'Δες: $title';
+  }
+
+  @override
+  String canvasDeleteTitle(String title) {
+    return 'Διαγραφή: $title;';
+  }
+
+  @override
+  String get canvasDeleteBody =>
+      'Όλες οι εκδόσεις διαγράφονται. Τα αρχεία που αποθήκευσες παραμένουν.';
+
+  @override
+  String get canvasResize => 'Αλλαγή πλάτους';
+
+  @override
+  String get canvasUnreachable =>
+      'Ο καμβάς δεν άνοιξε. Έλεγξε τη σύνδεση με τον διακομιστή σου.';
 
   @override
   String deleteChatTitle(String title) {

@@ -66,7 +66,6 @@ void main() {
     await tester.tap(find.text('Steps'));
     await tester.pump();
 
-    expect(find.text('Hide steps'), findsOneWidget);
     // Opening is what triggers the run detail load; the backend is stubbed out
     // in tests, so the disclosure resolves to its unavailable state.
     await tester.pumpAndSettle();

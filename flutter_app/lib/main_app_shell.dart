@@ -2829,9 +2829,12 @@ class _SectionBody extends StatelessWidget {
   Widget _buildPage() {
     switch (controller.selectedSection) {
       case AppSection.chat:
-        return ChatPanel(
-          key: ValueKey<String>(controller.chatPageKey),
+        return _CanvasSplit(
           controller: controller,
+          child: ChatPanel(
+            key: ValueKey<String>(controller.chatPageKey),
+            controller: controller,
+          ),
         );
       case AppSection.voiceAssistant:
         return AgentCallScreen(controller: controller, embedded: true);

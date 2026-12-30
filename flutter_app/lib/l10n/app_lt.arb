@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "{arg1} pagalbininkai",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "({arg1} pataikymo koeficientas)",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} daugiau",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} daugiau žingsnių bėgimo istorijoje",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} planavimas",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "{arg1} tiekėjai",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} vairo mechanizmas {arg2} stovi eilėje",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} žingsnis{arg2} · palieskite mazgą, kad patikrintumėte",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "{arg1} nori su jumis pasikalbėti.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} žiniatinklis",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Atmesti",
-  "deepRunStepArg1": "gilus bėgimas · žingsnis {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Deepgram raktas",
   "default2": "Numatytoji",
   "default3": "NUMATYTOJI",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Tikslios žiniatinklio kilmės vietos leidžia teikti kryžminės kilmės užklausas, ",
   "executeJavascriptInsideYourBrowserSession": "Vykdykite „JavaScript“ naršyklės seanso metu.",
-  "execution": "Vykdymas",
   "executionDetailsAreUnavailableForThis": "Išsami šio paleidimo vykdymo informacija nepasiekiama.",
   "executionPlanCreated": "Sukurtas vykdymo planas.",
   "exerciseArg1Sessions": "Pratimų {arg1} sesijos",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Susilaikė",
-  "helper": "Pagalbininkas",
   "helperArg1": "Pagalbininkas: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Tiesioginė vykdymo istorija, įrankių veiksmai ir atsakymai.",
   "liveModel": "Gyvas modelis",
   "liveModelProvider": "Tiesioginio modelio teikėjas",
-  "liveRun": "Tiesioginis bėgimas",
   "liveVoice": "Gyvas balsas",
   "liveVoiceConnectionIsNotAvailable": "Tiesioginis balso ryšys nepasiekiamas.",
   "liveVoiceConnectionWasClosed": "Tiesioginis balso ryšys buvo nutrauktas.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Tiesioginis balsas nepavyko.",
   "llmMemoryExportResponse": "LLM atminties eksporto atsakymas",
   "loadFailed": "įkelti nepavyko",
-  "loadingExecutionDetails": "Įkeliama išsami vykdymo informacija...",
   "loadingNeoagent": "Įkeliamas NeoAgent",
   "loadingRunFlow": "Įkeliamas eigos srautas…",
   "localAndPrivateNetworkUrlsAre": "Vietiniai ir privataus tinklo URL palaikomi, kai NeoAgent serveris gali juos pasiekti. Garsas niekada nėra veikiamas NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Pasirinkite vieną, kad užpildytumėte rutiną. Vėliau galėsite viską pakoreguoti.",
   "picksUpWhereYouLeftOff": "Tęsia ten, kur baigėte",
   "plan": "Planuoti",
-  "planning": "Planavimas",
   "platform": "Platforma",
   "platformArg1Arg2": "Platforma {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Laukiama kodo",
   "waitingForInput": "Laukiama įvesties",
   "waitingForServerOrFlutterLog": "Laukiama serverio arba „Flutter“ žurnalo išvesties…",
-  "waitingForTaskEvents": "Laukiama užduočių įvykių...",
   "waitingForYou": "laukia tavęs",
   "wantedAReplyFromArg1": "Norėjau gauti atsakymą iš {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Silpnas",
   "weatherCalendarAndPrioritiesBeforeYour": "Orai, kalendorius ir prioritetai prieš prasidedant dienai.",
-  "web": "Žiniatinklis",
   "webBrowser": "Interneto naršyklė",
   "webSearchApiKey": "žiniatinklio paieškos API raktas",
   "webhookOrRestChannelPosting": "Webhook arba REST kanalo paskelbimas",
@@ -5680,8 +5622,6 @@
   "allSelected": "Visi atrinkti",
   "addCoreMemoryEntry": "Pridėti pagrindinės atminties įrašą",
   "aiCreatedAndUnspecifiedTasksUseThe": "Dirbtinio intelekto sukurtos ir nenurodytos rutinos naudoja dabartinę numatytąją reikšmę.",
-  "waitingForRunEvents": "Laukiam bėgimo renginių...",
-  "hideSteps": "Slėpti žingsnius",
   "commitTheActiveLiveCapture": "Atlikite aktyvų tiesioginį filmavimą",
   "stopCaptureAndSubmit": "Sustabdykite fiksavimą ir pateikite",
   "clickTheMicToStartSpeaking": "Norėdami pradėti kalbėti, spustelėkite mikrofoną",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Trukmė",
   "runStatTokens": "Žetonai",
   "runStatSteps": "Žingsniai",
+  "runStepsOpenRun": "Atidaryti vykdymą",
   "runStatTrigger": "Paleidiklis",
   "runStatStarted": "Pradėta",
   "runStatFirstAction": "Pirmas veiksmas",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Suglaudinimai per vykdymą",
   "adminAllPassing": "Visi sėkmingi",
   "noExpiry": "Be galiojimo pabaigos",
-  "workingOnArg1": "Dirba su {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Kalbėti",
   "healthSyncFoundNoNewRecords": "Paskutinis sinchronizavimas pavyko, bet naujų „Health Connect“ įrašų nerasta. Toliau pateikti išsaugoti rodikliai gauti per ankstesnius sinchronizavimus.",
   "trayAgentUsingComputerStop": "Agentas naudoja šį kompiuterį – Sustabdyti",
@@ -8079,6 +8012,14 @@
   "renameChat": "Pervadinti pokalbį",
   "chatName": "Pavadinimas",
   "chatOptions": "Pokalbio parinktys",
+  "canvases": "Drobės",
+  "canvasesHere": "Šiame pokalbyje",
+  "canvasesElsewhere": "Iš kitų pokalbių",
+  "canvasShow": "Žiūrėti: {title}",
+  "canvasDeleteTitle": "Ištrinti {title}?",
+  "canvasDeleteBody": "Ištrinamos visos versijos. Išsaugoti failai lieka.",
+  "canvasResize": "Keisti plotį",
+  "canvasUnreachable": "Drobės atidaryti nepavyko. Patikrink ryšį su savo serveriu.",
   "deleteChatTitle": "Ištrinti {title}?",
   "deleteChatBody": "Pokalbis ir jo žinutės ištrinami, o vykdomas darbas sustoja. Tai, ką agentas įsiminė, lieka, kaip ir vykdymo žurnalas.",
   "chatAsksYou": "{title}: yra klausimas jums",

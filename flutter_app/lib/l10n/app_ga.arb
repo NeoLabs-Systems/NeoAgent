@@ -1105,14 +1105,6 @@
       }
     }
   },
-  "arg1Helpers": "Cúntóirí {arg1}",
-  "@arg1Helpers": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1HitRatio": "(cóimheas buailte {arg1})",
   "@arg1HitRatio": {
     "placeholders": {
@@ -1315,14 +1307,6 @@
   },
   "arg1More": "+{arg1} níos mó",
   "@arg1More": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1MoreStepsInRunHistory": "{arg1} tuilleadh céimeanna sa stair rith",
-  "@arg1MoreStepsInRunHistory": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -1543,14 +1527,6 @@
       }
     }
   },
-  "arg1Planning": "{arg1} pleanála",
-  "@arg1Planning": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Providers": "Soláthraithe {arg1}",
   "@arg1Providers": {
     "placeholders": {
@@ -1677,17 +1653,6 @@
       }
     }
   },
-  "arg1SteeringArg2Queued": "{arg1} stiúrtha {arg2} scuaine",
-  "@arg1SteeringArg2Queued": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1StepArg2TapANode": "{arg1} step{arg2} · Beartaíonn nód chun iniúchadh a dhéanamh",
   "@arg1StepArg2TapANode": {
     "placeholders": {
@@ -1766,14 +1731,6 @@
   },
   "arg1WantsToTalkWithYou": "Ba mhaith le {arg1} labhairt leat.",
   "@arg1WantsToTalkWithYou": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
-  "arg1Web": "{arg1} gréasáin",
-  "@arg1Web": {
     "placeholders": {
       "arg1": {
         "type": "Object?"
@@ -2343,14 +2300,6 @@
     }
   },
   "decline": "Meath",
-  "deepRunStepArg1": "rith domhain · céim {arg1}",
-  "@deepRunStepArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "deepgramKey": "Eochracha do deepgram",
   "default2": "Réamhshocrú",
   "default3": "ROINNT",
@@ -2637,7 +2586,6 @@
   },
   "exactWebOriginsAllowedToMake": "Bunús cruinn gréasáin a cheadaítear chun iarratais tras-bhunaidh a dhéanamh, ",
   "executeJavascriptInsideYourBrowserSession": "Rith JavaScript taobh istigh de sheisiún do bhrabhsálaí.",
-  "execution": "Forghníomhú",
   "executionDetailsAreUnavailableForThis": "Níl sonraí feidhmiúcháin ar fáil don rith seo.",
   "executionPlanCreated": "Cruthaíodh plean forghníomhaithe.",
   "exerciseArg1Sessions": "Seisiúin {arg1} a fheidhmiú",
@@ -2918,7 +2866,6 @@
     }
   },
   "heldBack": "Ar siúl ar ais",
-  "helper": "Cúntóir",
   "helperArg1": "Cúntóir: {arg1}",
   "@helperArg1": {
     "placeholders": {
@@ -3311,7 +3258,6 @@
   "liveExecutionHistoryToolStepsAnd": "Stair forghníomhaithe beo, céimeanna uirlisí, agus freagraí.",
   "liveModel": "Múnla beo",
   "liveModelProvider": "Soláthraí múnla beo",
-  "liveRun": "Rith beo",
   "liveVoice": "Guth beo",
   "liveVoiceConnectionIsNotAvailable": "Níl nasc gutha beo ar fáil.",
   "liveVoiceConnectionWasClosed": "Dúnadh nasc gutha beo.",
@@ -3319,7 +3265,6 @@
   "liveVoiceFailed": "Theip ar an nguth beo.",
   "llmMemoryExportResponse": "Freagra easpórtála cuimhne LLM",
   "loadFailed": "theip ar an ualach",
-  "loadingExecutionDetails": "Sonraí feidhmiúcháin á lódáil...",
   "loadingNeoagent": "NeoAgent á luchtú",
   "loadingRunFlow": "Sreabhadh rith á lódáil…",
   "localAndPrivateNetworkUrlsAre": "Tacaítear le URLanna líonra áitiúla agus príobháideacha nuair is féidir leis an bhfreastalaí NeoAgent iad a bhaint amach. Ní nochtar fuaime riamh do NeoAgent.",
@@ -4008,7 +3953,6 @@
   "pickOneToFillInThe": "Roghnaigh ceann amháin chun an gnáthamh a líonadh. Is féidir leat gach rud a tweak ina dhiaidh sin.",
   "picksUpWhereYouLeftOff": "Piocann suas an áit a d'fhág tú",
   "plan": "Plean",
-  "planning": "Pleanáil",
   "platform": "Ardán",
   "platformArg1Arg2": "Ardán {arg1}{arg2}",
   "@platformArg1Arg2": {
@@ -5415,7 +5359,6 @@
   "waitingForCode": "Ag fanacht le cód",
   "waitingForInput": "Ag fanacht le hionchur",
   "waitingForServerOrFlutterLog": "Ag fanacht le haschur loga freastalaí nó Flutter…",
-  "waitingForTaskEvents": "Ag fanacht le taisc-imeachtaí...",
   "waitingForYou": "ag fanacht leat",
   "wantedAReplyFromArg1": "Ag iarraidh freagra ó {arg1}",
   "@wantedAReplyFromArg1": {
@@ -5435,7 +5378,6 @@
   },
   "weak": "Lag",
   "weatherCalendarAndPrioritiesBeforeYour": "Aimsir, féilire agus tosaíochtaí sula dtosaíonn do lá.",
-  "web": "Gréasán",
   "webBrowser": "Brabhsálaí gréasáin",
   "webSearchApiKey": "Eochracha cuardaigh gréasáin api",
   "webhookOrRestChannelPosting": "Postáil cainéil gréasáin nó REST",
@@ -5680,8 +5622,6 @@
   "allSelected": "Gach Roghnaithe",
   "addCoreMemoryEntry": "Cuir Iontráil Chroí-Chuimhne leis",
   "aiCreatedAndUnspecifiedTasksUseThe": "Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.",
-  "waitingForRunEvents": "Ag fanacht le himeachtaí a rith...",
-  "hideSteps": "Folaigh céimeanna",
   "commitTheActiveLiveCapture": "Tiomantas an ghabháil beo gníomhach",
   "stopCaptureAndSubmit": "Stop a ghabháil agus a chur isteach",
   "clickTheMicToStartSpeaking": "Cliceáil ar an micreafón chun tosú ag labhairt",
@@ -7414,6 +7354,7 @@
   "runStatDuration": "Fad",
   "runStatTokens": "Comharthaí",
   "runStatSteps": "Céimeanna",
+  "runStepsOpenRun": "Oscail an rith",
   "runStatTrigger": "Truicear",
   "runStatStarted": "Tosaithe",
   "runStatFirstAction": "An chéad ghníomh",
@@ -7695,14 +7636,6 @@
   "runHealthCompactions": "Dlúthuithe in aghaidh an rith",
   "adminAllPassing": "Gach rud ag éirí leis",
   "noExpiry": "Gan dul in éag",
-  "workingOnArg1": "Ag obair ar {arg1}",
-  "@workingOnArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "String"
-      }
-    }
-  },
   "assistantTalk": "Labhair",
   "healthSyncFoundNoNewRecords": "D’éirigh leis an sioncronú is déanaí ach níor aimsíodh aon taifid nua Health Connect. Tháinig na méadrachtaí stóráilte thíos ó shioncronuithe níos luaithe.",
   "trayAgentUsingComputerStop": "Tá an gníomhaire ag úsáid an ríomhaire seo — Stop",
@@ -8079,6 +8012,14 @@
   "renameChat": "Athainmnigh an comhrá",
   "chatName": "Ainm",
   "chatOptions": "Roghanna comhrá",
+  "canvases": "Canbháis",
+  "canvasesHere": "Sa chomhrá seo",
+  "canvasesElsewhere": "Ó chomhráite eile",
+  "canvasShow": "Féach ar {title}",
+  "canvasDeleteTitle": "Scrios {title}?",
+  "canvasDeleteBody": "Scriostar gach leagan de. Fanann na comhaid a shábháil tú.",
+  "canvasResize": "Athraigh an leithead",
+  "canvasUnreachable": "Níorbh fhéidir an canbhás a oscailt. Seiceáil an nasc le do fhreastalaí.",
   "deleteChatTitle": "Scrios {title}?",
   "deleteChatBody": "Scriostar an comhrá agus a theachtaireachtaí, agus stopann an obair atá ar siúl. Fanann a bhfuil i gcuimhne an ghníomhaire, agus loga na rití freisin.",
   "chatAsksYou": "{title}: tá ceist ann duit",
