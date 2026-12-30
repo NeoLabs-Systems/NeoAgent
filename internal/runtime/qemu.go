@@ -24,6 +24,8 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/proc"
 	"github.com/NeoLabs-Systems/neolabs-go/vm"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/timezone"
 )
 
 const (
@@ -868,6 +870,7 @@ func (m *QemuManager) start(ctx context.Context, key string) (*Session, error) {
 	}
 	seed, err := EnsureGuestBootstrapSeed(m.o.Dirs.vmRoot(), instanceDir, GuestBootstrap{
 		GuestToken: token, GuestAgentPort: m.guestAgentPort, Agent: agent, ServerPort: m.o.ServerPort,
+		TimeZone: timezone.Host(),
 	}, m.arch)
 	if err != nil {
 		return nil, err

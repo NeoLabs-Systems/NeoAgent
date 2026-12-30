@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"regexp"
 	"runtime"
 	"sort"
@@ -475,24 +474,7 @@ func (p *PromptSources) UserTimeZone(ctx context.Context, userID int64) (string,
 }
 
 // ServerTimeZone is the host's zone.
-func (p *PromptSources) ServerTimeZone() string { return ServerTimeZone() }
-
-// ServerTimeZone is the host's IANA zone, UTC when unknown.
-func ServerTimeZone() string {
-	if tz := strings.TrimSpace(os.Getenv("TZ")); tz != "" {
-		if zone, ok := timezone.Normalize(strings.TrimPrefix(tz, ":")); ok {
-			return zone
-		}
-	}
-	if target, err := filepath.EvalSymlinks("/etc/localtime"); err == nil {
-		if i := strings.Index(target, "zoneinfo/"); i >= 0 {
-			if zone, ok := timezone.Normalize(target[i+len("zoneinfo/"):]); ok {
-				return zone
-			}
-		}
-	}
-	return "UTC"
-}
+func (p *PromptSources) ServerTimeZone() string { return timezone.Host() }
 
 // RuntimeDetails describes the host.
 func (p *PromptSources) RuntimeDetails() string {

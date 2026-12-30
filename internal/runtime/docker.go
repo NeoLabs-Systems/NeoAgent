@@ -18,6 +18,7 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/vm"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
+	"github.com/NeoLabs-Systems/neoagent/internal/timezone"
 )
 
 const (
@@ -436,6 +437,7 @@ func (m *DockerManager) start(ctx context.Context, key string) (*Session, error)
 		"--env", guestproto.EnvToken+"="+token,
 		"--env", guestproto.EnvProfile+"="+m.image.profile,
 		"--env", "HOME="+guestproto.Home,
+		"--env", "TZ="+timezone.Host(),
 		"--security-opt", "no-new-privileges",
 		"--cap-drop", "NET_RAW", "--cap-drop", "NET_ADMIN", "--cap-drop", "SYS_ADMIN",
 		"--cap-drop", "SYS_MODULE", "--cap-drop", "SYS_PTRACE",

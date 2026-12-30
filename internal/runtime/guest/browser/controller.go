@@ -1,3 +1,9 @@
+// Package browser is the guest's browser: Chromium on the computer's desktop,
+// driven over DevTools for the agent's browser tools with human-like input.
+//
+// Pages see Chromium as it is. Scripts that dress it up as another machine
+// contradict what workers, client hints and the rendering report, and that
+// contradiction is what bot detection looks for.
 package browser
 
 import (
@@ -21,7 +27,6 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/browserx"
-	"github.com/NeoLabs-Systems/neolabs-go/webextract"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/chromium"
@@ -60,7 +65,6 @@ type Controller struct {
 	mu       sync.Mutex
 	browser  *browserx.Browser
 	page     *browserx.Page
-	identity Identity
 	mouse    Point
 	display  string
 	xvfb     *exec.Cmd
@@ -109,8 +113,6 @@ func New(cfg Config) (*Controller, error) {
 			return nil, err
 		}
 	}
-	c.identity = ChooseIdentity(c.profileDir)
-	c.mouse = Point{math.Round(float64(c.identity.Viewport.Width) / 2), math.Round(float64(c.identity.Viewport.Height) / 2)}
 	return c, nil
 }
 
@@ -156,10 +158,6 @@ func (c *Controller) ensureBrowser(ctx context.Context) error {
 	if err := c.ensureVirtualDisplay(ctx); err != nil {
 		return err
 	}
-	c.mu.Lock()
-	c.identity = ChooseIdentity(c.profileDir)
-	c.mouse = Point{math.Round(float64(c.identity.Viewport.Width) / 2), math.Round(float64(c.identity.Viewport.Height) / 2)}
-	c.mu.Unlock()
 	if browserx.EndpointAvailable(ctx, c.endpoint) {
 		return c.attach(ctx)
 	}
@@ -179,9 +177,12 @@ func (c *Controller) ensureBrowser(ctx context.Context) error {
 	clearSingletonLocks(c.profileDir)
 	guestproto.MarkChromiumSessionClean(c.profileDir)
 	args := append([]string{"--start-maximized"}, c.desktopArgs()...)
+	if c.ownsDisplay() {
+		// Nothing maximizes a window on a display without a window manager.
+		args = append(args, "--window-position=0,0", fmt.Sprintf("--window-size=%d,%d", virtualDisplayWidth, virtualDisplayHeight))
+	}
 	args = append(args, "--disable-dev-shm-usage", "--no-service-autorun", "--disable-crash-reporter",
-		"--disable-search-engine-choice-screen", "--password-store=basic",
-		"--disable-features=WebBluetooth,WebUSB,WebSerial,WebOTP,DirectSockets")
+		"--disable-search-engine-choice-screen", "--password-store=basic")
 	args = append(args, c.cfg.ExtraArgs...)
 	env := os.Environ()
 	if c.display != "" {
@@ -237,9 +238,7 @@ func (c *Controller) attach(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	stealth := stealthScript(c.identity)
 	b.OnNewPage(func(p *browserx.Page) {
-		_ = p.AddInitScript(context.Background(), stealth)
 		c.mu.Lock()
 		if c.browser == b {
 			c.page = p
@@ -249,6 +248,7 @@ func (c *Controller) attach(ctx context.Context) error {
 	c.mu.Lock()
 	c.browser = b
 	c.page = nil
+	c.mouse = Point{}
 	c.mu.Unlock()
 	if p := c.reuseOpenPage(ctx); p != nil {
 		c.mu.Lock()
@@ -315,16 +315,24 @@ func (c *Controller) ensurePage(ctx context.Context) (*browserx.Page, error) {
 	return p, nil
 }
 
+const virtualDisplayWidth, virtualDisplayHeight = 1440, 900
+
+// ownsDisplay reports a virtual display the controller started.
+func (c *Controller) ownsDisplay() bool {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.xvfb != nil
+}
+
 // ensureVirtualDisplay starts Xvfb on Linux when there is no desktop.
 func (c *Controller) ensureVirtualDisplay(ctx context.Context) error {
 	if goruntime.GOOS != "linux" {
 		return nil
 	}
 	c.mu.Lock()
-	running := c.xvfb != nil && c.xvfb.ProcessState == nil
 	display := c.display
 	c.mu.Unlock()
-	if running || strings.TrimSpace(display) != "" {
+	if c.ownsDisplay() || strings.TrimSpace(display) != "" {
 		return nil
 	}
 	chosen := ""
@@ -340,7 +348,7 @@ func (c *Controller) ensureVirtualDisplay(ctx context.Context) error {
 		return errors.New("No free X11 display is available for the browser.")
 	}
 	var stderr bytes.Buffer
-	cmd := exec.Command("Xvfb", chosen, "-screen", "0", "1440x900x24", "-ac", "-nolisten", "tcp")
+	cmd := exec.Command("Xvfb", chosen, "-screen", "0", fmt.Sprintf("%dx%dx24", virtualDisplayWidth, virtualDisplayHeight), "-ac", "-nolisten", "tcp")
 	cmd.Stderr = &stderr
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("Failed to start Xvfb: %s", err.Error())
@@ -470,192 +478,6 @@ func (c *Controller) assertNavigationAllowed(ctx context.Context, raw string) er
 	return nil
 }
 
-func (c *Controller) navigatePage(ctx context.Context, p *browserx.Page, target, referrerMode, waitUntil string) (int, error) {
-	current, _ := p.URL(ctx)
-	if referrerMode == "current" && current != "" && current != "about:blank" {
-		if _, err := p.Eval(ctx, "window.location.href = "+jsonString(target)+", undefined"); err != nil {
-			return 0, err
-		}
-		deadline := time.Now().Add(30 * time.Second)
-		for {
-			now, _ := p.URL(ctx)
-			if now != current {
-				break
-			}
-			if time.Now().After(deadline) {
-				return 0, errors.New("page.waitForURL: Timeout 30000ms exceeded.")
-			}
-			if err := sleepCtx(ctx, 50*time.Millisecond); err != nil {
-				return 0, err
-			}
-		}
-		return 0, p.WaitForLoadState(ctx, waitUntil, 30*time.Second)
-	}
-	o := browserx.GotoOptions{WaitUntil: waitUntil, Timeout: 30 * time.Second}
-	if referrerMode == "google" {
-		o.Referer = "https://www.google.com/"
-	} else if referrerMode == "current" && current != "" && current != "about:blank" {
-		o.Referer = current
-	}
-	return p.Goto(ctx, target, o)
-}
-
-func (c *Controller) botDetection(ctx context.Context, p *browserx.Page, html, content string) BotDetection {
-	title, _ := p.Title(ctx)
-	u, _ := p.URL(ctx)
-	return DetectBotChallenge(ChallengeInput{Title: title, URL: u, HTML: html, Text: content})
-}
-
-// NavigateOptions tune Navigate.
-type NavigateOptions struct {
-	WaitFor        string
-	WaitUntil      string
-	ReferrerMode   string
-	ChallengeRetry bool
-	Screenshot     bool
-	FullPage       bool
-}
-
-// NavigateResult is an opened page.
-type NavigateResult struct {
-	Title            string       `json:"title"`
-	URL              string       `json:"url"`
-	Status           int          `json:"status"`
-	PageContent      string       `json:"pageContent"`
-	BotDetection     BotDetection `json:"botDetection"`
-	ReferrerMode     string       `json:"referrerMode"`
-	ChallengeRetried bool         `json:"challengeRetried"`
-	shot
-}
-
-// NavigateError is a navigation that failed.
-type NavigateError struct {
-	Error        string       `json:"error"`
-	URL          string       `json:"url"`
-	BotDetection BotDetection `json:"botDetection"`
-	shot
-}
-
-// Navigate opens a URL, reads it like a person would and returns its content
-// as Markdown. A bot challenge on a direct visit is retried once as a visit
-// from a search result.
-func (c *Controller) Navigate(ctx context.Context, target string, o NavigateOptions) (any, error) {
-	var p *browserx.Page
-	result, err := func() (any, error) {
-		if err := c.assertNavigationAllowed(ctx, target); err != nil {
-			return nil, err
-		}
-		var err error
-		if p, err = c.ensurePage(ctx); err != nil {
-			return nil, err
-		}
-		requested := NormalizeReferrerMode(o.ReferrerMode)
-		mode := requested
-		waitUntil := NormalizeWaitUntil(o.WaitUntil)
-		load := func() (int, error) {
-			status, err := c.navigatePage(ctx, p, target, mode, waitUntil)
-			if err != nil {
-				return 0, err
-			}
-			if o.WaitFor != "" {
-				if err := p.WaitForSelector(ctx, o.WaitFor, 10*time.Second); err != nil {
-					return 0, err
-				}
-			}
-			return status, nil
-		}
-		read := func() (string, webextract.Result, BotDetection, error) {
-			html, err := p.Content(ctx)
-			if err != nil {
-				return "", webextract.Result{}, BotDetection{}, err
-			}
-			u, _ := p.URL(ctx)
-			extraction := webextract.Extract(html, u)
-			return html, extraction, c.botDetection(ctx, p, html, extraction.Markdown), nil
-		}
-		status, err := load()
-		if err != nil {
-			return nil, err
-		}
-		if err := c.pause(ctx, 700, 1800); err != nil {
-			return nil, err
-		}
-		_, extraction, detection, err := read()
-		if err != nil {
-			return nil, err
-		}
-		retried := false
-		if detection.Detected && o.ChallengeRetry && requested == "direct" {
-			retried = true
-			mode = "google"
-			if err := c.pause(ctx, 1200, 2600); err != nil {
-				return nil, err
-			}
-			if status, err = load(); err != nil {
-				return nil, err
-			}
-			if err := c.pause(ctx, 900, 2200); err != nil {
-				return nil, err
-			}
-			if _, extraction, detection, err = read(); err != nil {
-				return nil, err
-			}
-		}
-		title, err := p.Title(ctx)
-		if err != nil {
-			return nil, err
-		}
-		current, _ := p.URL(ctx)
-		var s *ScreenshotResult
-		if o.Screenshot {
-			if s, err = c.takeScreenshot(ctx, o.FullPage, ""); err != nil {
-				return nil, err
-			}
-		}
-		return NavigateResult{Title: title, URL: current, Status: status, PageContent: extraction.Markdown,
-			BotDetection: detection, ReferrerMode: mode, ChallengeRetried: retried, shot: shotOf(s)}, nil
-	}()
-	if err == nil {
-		return result, nil
-	}
-	if ctx.Err() != nil {
-		return nil, ctx.Err()
-	}
-	var s *ScreenshotResult
-	if p != nil && !p.Closed() {
-		s, _ = c.takeScreenshot(ctx, false, "")
-	}
-	return NavigateError{Error: err.Error(), URL: target, shot: shotOf(s)}, nil
-}
-
-func (c *Controller) viewport() Viewport {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	return c.identity.Viewport
-}
-
-func (c *Controller) moveMouseTo(ctx context.Context, p *browserx.Page, x, y float64, fast bool) error {
-	vp := c.viewport()
-	target := Point{clamp(math.Round(x), 0, float64(vp.Width)), clamp(math.Round(y), 0, float64(vp.Height))}
-	c.mu.Lock()
-	from := c.mouse
-	c.mu.Unlock()
-	for _, pt := range HumanMousePath(from, target, vp) {
-		if err := p.Mouse.Move(ctx, pt.X, pt.Y); err != nil {
-			return err
-		}
-		if !fast {
-			if err := c.pause(ctx, 2, 10); err != nil {
-				return err
-			}
-		}
-	}
-	c.mu.Lock()
-	c.mouse = target
-	c.mu.Unlock()
-	return nil
-}
-
 // pointIn picks a spot inside an element, as a person rarely clicks the exact centre.
 func pointIn(box *browserx.Box) (Point, bool) {
 	if box == nil || box.Width <= 0 || box.Height <= 0 {
@@ -682,6 +504,7 @@ type ActionResult struct {
 	Success bool   `json:"success"`
 	URL     string `json:"url"`
 	Title   string `json:"title"`
+	raised
 	shot
 }
 
@@ -727,7 +550,7 @@ return { found: true, box: r ? { X: r.x, Y: r.y, Width: r.width, Height: r.heigh
 	if !ok {
 		return ErrorResult{Error: "Element has no visible clickable area"}, nil
 	}
-	if err := c.moveMouseTo(ctx, p, point.X, point.Y, false); err != nil {
+	if err := c.moveMouseTo(ctx, p, point); err != nil {
 		return failed(ctx, err)
 	}
 	if err := c.press(ctx, p, [2]int{170, 320}, [2]int{80, 260}); err != nil {
@@ -749,7 +572,7 @@ func (c *Controller) actionResult(ctx context.Context, p *browserx.Page, screens
 	if err != nil {
 		return failed(ctx, err)
 	}
-	return ActionResult{Success: true, URL: u, Title: title, shot: s}, nil
+	return ActionResult{Success: true, URL: u, Title: title, raised: c.raisedChallenge(ctx, p), shot: s}, nil
 }
 
 // coordinate reads a required, finite click coordinate.
@@ -787,6 +610,7 @@ type PointResult struct {
 	Y       float64 `json:"y"`
 	URL     string  `json:"url"`
 	Title   string  `json:"title"`
+	raised
 	shot
 }
 
@@ -805,7 +629,7 @@ func (c *Controller) ClickPoint(ctx context.Context, x, y any, screenshot bool) 
 		return ErrorResult{Error: err.Error()}, nil
 	}
 	px, py = math.Max(0, px), math.Max(0, py)
-	if err := c.moveMouseTo(ctx, p, px, py, false); err != nil {
+	if err := c.moveMouseTo(ctx, p, Point{px, py}); err != nil {
 		return failed(ctx, err)
 	}
 	if err := c.press(ctx, p, [2]int{90, 220}, [2]int{70, 240}); err != nil {
@@ -823,7 +647,7 @@ func (c *Controller) ClickPoint(ctx context.Context, x, y any, screenshot bool) 
 	if err != nil {
 		return failed(ctx, err)
 	}
-	return PointResult{Success: true, X: px, Y: py, URL: u, Title: title, shot: s}, nil
+	return PointResult{Success: true, X: px, Y: py, URL: u, Title: title, raised: c.raisedChallenge(ctx, p), shot: s}, nil
 }
 
 func number(v any) float64 {
@@ -853,13 +677,12 @@ func (c *Controller) Scroll(ctx context.Context, deltaX, deltaY any, screenshot 
 	if err != nil {
 		return nil, err
 	}
-	vp := c.viewport()
-	c.mu.Lock()
-	m := c.mouse
-	c.mu.Unlock()
-	x := clamp(m.X+float64(randInt(-80, 80)), 10, float64(vp.Width-10))
-	y := clamp(m.Y+float64(randInt(-80, 80)), 10, float64(vp.Height-10))
-	if err := c.moveMouseTo(ctx, p, x, y, false); err != nil {
+	vp, err := pageViewport(ctx, p)
+	if err != nil {
+		return failed(ctx, err)
+	}
+	at := c.pointer(vp)
+	if err := c.moveMouseTo(ctx, p, Point{at.X + float64(randInt(-80, 80)), at.Y + float64(randInt(-80, 80))}); err != nil {
 		return failed(ctx, err)
 	}
 	totalX, totalY := math.Round(number(deltaX)), math.Round(number(deltaY))
@@ -875,10 +698,16 @@ func (c *Controller) Scroll(ctx context.Context, deltaX, deltaY any, screenshot 
 	return c.actionResult(ctx, p, screenshot)
 }
 
+// focus waits for the element matching selector and focuses it.
+func focus(ctx context.Context, p *browserx.Page, selector string) error {
+	return p.PressSequentially(ctx, selector, "", 0, 30*time.Second)
+}
+
 // TypedResult is text that was typed.
 type TypedResult struct {
 	Success bool   `json:"success"`
 	Typed   string `json:"typed"`
+	raised
 	shot
 }
 
@@ -901,7 +730,7 @@ func (c *Controller) Fill(ctx context.Context, selector, value string, o FillOpt
 		return ErrorResult{Error: "Element not found: " + selector}, nil
 	}
 	if point, ok := pointIn(box); ok {
-		if err := c.moveMouseTo(ctx, p, point.X, point.Y, false); err != nil {
+		if err := c.moveMouseTo(ctx, p, point); err != nil {
 			return failed(ctx, err)
 		}
 		if err := c.pause(ctx, 120, 260); err != nil {
@@ -913,11 +742,18 @@ func (c *Controller) Fill(ctx context.Context, selector, value string, o FillOpt
 			return failed(ctx, err)
 		}
 	}
-	if err := p.PressSequentially(ctx, selector, value, time.Duration(randInt(45, 140))*time.Millisecond, 30*time.Second); err != nil {
+	if err := focus(ctx, p, selector); err != nil {
+		return failed(ctx, err)
+	}
+	if err := c.typeText(ctx, p, value); err != nil {
 		return failed(ctx, err)
 	}
 	if o.PressEnter {
-		if err := p.PressOn(ctx, selector, "Enter", 30*time.Second); err != nil {
+		// Fields that move on by themselves have passed the focus on.
+		if err := focus(ctx, p, selector); err != nil {
+			return failed(ctx, err)
+		}
+		if err := p.Keyboard.Press(ctx, "Enter", keyHold()); err != nil {
 			return failed(ctx, err)
 		}
 		if err := c.cfg.Sleep(ctx, time.Second); err != nil {
@@ -928,7 +764,7 @@ func (c *Controller) Fill(ctx context.Context, selector, value string, o FillOpt
 	if err != nil {
 		return failed(ctx, err)
 	}
-	return TypedResult{Success: true, Typed: value, shot: s}, nil
+	return TypedResult{Success: true, Typed: value, raised: c.raisedChallenge(ctx, p), shot: s}, nil
 }
 
 // TypeText types into whatever has focus.
@@ -937,11 +773,11 @@ func (c *Controller) TypeText(ctx context.Context, value string, pressEnter, scr
 	if err != nil {
 		return nil, err
 	}
-	if err := p.Keyboard.Type(ctx, value, time.Duration(randInt(45, 140))*time.Millisecond); err != nil {
+	if err := c.typeText(ctx, p, value); err != nil {
 		return failed(ctx, err)
 	}
 	if pressEnter {
-		if err := p.Keyboard.Press(ctx, "Enter", 0); err != nil {
+		if err := p.Keyboard.Press(ctx, "Enter", keyHold()); err != nil {
 			return failed(ctx, err)
 		}
 		if err := c.cfg.Sleep(ctx, 800*time.Millisecond); err != nil {
@@ -952,7 +788,7 @@ func (c *Controller) TypeText(ctx context.Context, value string, pressEnter, scr
 	if err != nil {
 		return failed(ctx, err)
 	}
-	return TypedResult{Success: true, Typed: value, shot: s}, nil
+	return TypedResult{Success: true, Typed: value, raised: c.raisedChallenge(ctx, p), shot: s}, nil
 }
 
 // KeyResult is a pressed key.
@@ -972,7 +808,7 @@ func (c *Controller) PressKey(ctx context.Context, key string, screenshot bool) 
 	if key == "" {
 		return ErrorResult{Error: "key required"}, nil
 	}
-	if err := p.Keyboard.Press(ctx, key, 0); err != nil {
+	if err := p.Keyboard.Press(ctx, key, keyHold()); err != nil {
 		return failed(ctx, err)
 	}
 	if err := c.pause(ctx, 250, 700); err != nil {
@@ -1009,8 +845,7 @@ func (c *Controller) Extract(ctx context.Context, selector, attribute string, al
 	if selector == "" {
 		selector = "body"
 	}
-	html, _ := p.Content(ctx)
-	detection := c.botDetection(ctx, p, html, "")
+	detection := c.botDetection(ctx, p)
 	if all {
 		var results []string
 		body := `const attr = args[1]; return L.queryAll(args[0]).slice(0, 100).map((el) => { ` + extractValue + ` return String(v).slice(0, 50000); });`
@@ -1073,18 +908,6 @@ return String(v); })()`
 		out = utf16Prefix(out, maxEvaluateChars)
 	}
 	return EvaluateResult{Result: out, Truncated: truncated}, nil
-}
-
-func utf16Len(s string) int {
-	n := 0
-	for _, r := range s {
-		if r >= 0x10000 {
-			n += 2
-		} else {
-			n++
-		}
-	}
-	return n
 }
 
 // Launch makes sure the browser runs.

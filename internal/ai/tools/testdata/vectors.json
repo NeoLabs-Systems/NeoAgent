@@ -209,24 +209,19 @@
    "name": "browser_navigate",
    "withDescriptions": {
     "access": "read",
-    "description": "Open a URL in the computer Chromium and return page content or a screenshot. Use for: the page needs a real browser: JavaScript, a login, or interaction. Not for: a plain fetch of a known URL is enough (http_request).",
+    "description": "Open a URL in the computer Chromium and return page content or a screenshot. If a browser result has botDetection.detected true, the site wants a person: ask the user to take control in Devices and complete the check, then go on in the same tab. Do not reload the page or solve the check yourself. Use for: the page needs a real browser: JavaScript, a login, or interaction. Not for: a plain fetch of a known URL is enough (http_request).",
     "family": "browser_page",
     "name": "browser_navigate",
     "parameters": {
      "properties": {
-      "challengeRetry": {
-       "description": "Retry once with a Google referrer if a known bot challenge is detected (default true).",
-       "type": "boolean"
-      },
       "fullPage": {
        "description": "Full page screenshot (default false)",
        "type": "boolean"
       },
       "referrerMode": {
-       "description": "Navigation referrer strategy for the VM browser (default direct). google sends a Google referrer; current navigates from the current page when possible.",
+       "description": "How the page opens (default direct): direct like a typed address, current like a link on the page that is open.",
        "enum": [
         "direct",
-        "google",
         "current"
        ],
        "type": "string"
@@ -256,16 +251,12 @@
     "name": "browser_navigate",
     "parameters": {
      "properties": {
-      "challengeRetry": {
-       "type": "boolean"
-      },
       "fullPage": {
        "type": "boolean"
       },
       "referrerMode": {
        "enum": [
         "direct",
-        "google",
         "current"
        ],
        "type": "string"
@@ -7628,7 +7619,7 @@
     "fileArgs": [],
     "name": "browser_navigate",
     "family": "browser_page",
-    "description": "Open a URL in the computer Chromium and return page content or a screenshot.",
+    "description": "Open a URL in the computer Chromium and return page content or a screenshot. If a browser result has botDetection.detected true, the site wants a person: ask the user to take control in Devices and complete the check, then go on in the same tab. Do not reload the page or solve the check yourself.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -7652,14 +7643,9 @@
        "type": "string",
        "enum": [
         "direct",
-        "google",
         "current"
        ],
-       "description": "Navigation referrer strategy for the VM browser (default direct). google sends a Google referrer; current navigates from the current page when possible."
-      },
-      "challengeRetry": {
-       "type": "boolean",
-       "description": "Retry once with a Google referrer if a known bot challenge is detected (default true)."
+       "description": "How the page opens (default direct): direct like a typed address, current like a link on the page that is open."
       }
      },
      "required": [
