@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"iter"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 	"sync/atomic"
@@ -28,6 +29,8 @@ const (
 	narrationPhase     = "progress_narration"
 	// An update that takes longer than this is no longer news.
 	narrationTimeout = 20 * time.Second
+	// writingEvery is how often the backend hears of a call that is being written.
+	writingEvery = time.Second
 )
 
 // meteredProvider is a run's model client: every call is recorded in the usage
@@ -260,6 +263,7 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 		iteration := m.iteration()
 		list = sortedTools(list)
 		opt = m.options(opt)
+		opt.ToolDeltas = true // a long call is not silence, and may be worth watching
 		started := time.Now()
 		m.recordRequest(phase, iteration, opt.Model, msgs, list)
 		firstIdle := min(m.callTimeout(), streamFirstEventTimeout)
@@ -316,7 +320,7 @@ func (m *meteredProvider) Stream(ctx context.Context, msgs []llm.Message, list [
 
 // streamOnce runs one streamed request, passing content deltas on and returning
 // the final event and how long output streamed: from the first generated delta
-// (text or thinking) to the end. Reasoning goes to thinking and no further.
+// (text, thinking or a call) to the end. Reasoning goes to thinking and no further.
 func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, list []llm.Tool, opt llm.Options, firstIdle, idle time.Duration, iteration int,
 	thinking *thought, yield func(llm.Event, error) bool) (*llm.Event, bool, time.Duration, error) {
 	callCtx, cancel := context.WithCancelCause(ctx)
@@ -333,7 +337,7 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 	defer timer.Stop()
 	var content strings.Builder
 	emitted := false
-	var firstDelta time.Time
+	var firstDelta, watched time.Time
 	window := func() time.Duration {
 		if firstDelta.IsZero() {
 			return 0
@@ -353,7 +357,7 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 			}
 			return nil, emitted, 0, err
 		}
-		if firstDelta.IsZero() && (event.Type == llm.EventContent || event.Type == llm.EventThinking) {
+		if firstDelta.IsZero() && (event.Type == llm.EventContent || event.Type == llm.EventThinking || event.Type == llm.EventToolDelta) {
 			firstDelta = time.Now()
 		}
 		switch event.Type {
@@ -365,6 +369,12 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 			emitted = true
 			if !yield(event, nil) {
 				return nil, emitted, 0, nil
+			}
+		case llm.EventToolDelta:
+			thinking.flush()
+			if time.Since(watched) >= writingEvery {
+				watched = time.Now()
+				m.writing(ctx, event.ToolCalls, list)
 			}
 		case llm.EventToolCalls, llm.EventDone:
 			e := event
@@ -382,6 +392,23 @@ func (m *meteredProvider) streamOnce(ctx context.Context, msgs []llm.Message, li
 	}
 	final := llm.Event{Type: llm.EventDone, Content: content.String(), FinishReason: "stop"}
 	return &final, emitted, window(), nil
+}
+
+// writing lets the backend watch calls that are being written, of tools the model was
+// offered.
+func (m *meteredProvider) writing(ctx context.Context, calls []llm.ToolCall, offered []llm.Tool) {
+	watcher, ok := m.e.deps.Backend.(ai.CallWatcher)
+	if !ok {
+		return
+	}
+	m.r.mu.Lock()
+	session := m.r.session
+	m.r.mu.Unlock()
+	for _, call := range calls {
+		if session != nil && slices.ContainsFunc(offered, func(t llm.Tool) bool { return t.Name == call.Function.Name }) {
+			watcher.Writing(ctx, session, call)
+		}
+	}
 }
 
 // Chat is a side call (wrap-up, compaction, narration, structured answers).

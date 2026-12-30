@@ -7,7 +7,7 @@ toolchain go1.27.5
 require (
 	codeberg.org/readeck/go-readability/v2 v2.1.3
 	github.com/JohannesKaufmann/html-to-markdown/v2 v2.5.2
-	github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261227223815-450cf0d5cdda
+	github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261230151847-bef55a1e8bb8
 	github.com/andybalholm/brotli v1.2.7
 	github.com/bwmarrin/discordgo v0.29.0
 	github.com/coder/websocket v1.8.15

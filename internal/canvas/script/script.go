@@ -27,7 +27,8 @@ type Language struct {
 	Main string
 	// Words is a folder with the files that define the words, Order the order they
 	// load in; none is called like Main. The last one leaves internal.finish, which
-	// answers with a report.
+	// answers with a report. If there is an internal.sketch, it runs before a script
+	// that is still being written.
 	Words fs.FS
 	Order []string
 	// Guide explains a word in a line that starts with "- `word(".
@@ -73,9 +74,13 @@ func (r *Runner) Run(ctx context.Context, src canvas.Source, out any) ([]kernel.
 		values = []byte("{}")
 	}
 	code := src.Files[r.Main]
+	author := []kernel.Source{{Name: r.Main, Code: code}}
+	if src.Draft {
+		author = []kernel.Source{{Name: "sketch", Code: "globalThis.internal.sketch?.()"}, {Name: "draft", Code: sketched(code)}}
+	}
 	sources := append(r.sources[:len(r.sources):len(r.sources)],
-		kernel.Source{Name: "values", Code: fmt.Sprintf("Object.assign(globalThis.internal, { main: %q, values: %s })", r.Main, values)},
-		kernel.Source{Name: r.Main, Code: code},
+		kernel.Source{Name: "values", Code: fmt.Sprintf("Object.assign(globalThis.internal, { main: %q, values: %s })", r.Main, values)})
+	sources = append(append(sources, author...),
 		kernel.Source{Name: "finish", Code: "globalThis.internal.finish()"})
 	answer, meshes, err := r.kernel.Run(ctx, sources...)
 	if err != nil {

@@ -30,6 +30,13 @@ func (w *watchers) add(id string) (<-chan struct{}, func()) {
 	}
 }
 
+// any says whether somebody has the canvas open.
+func (w *watchers) any(id string) bool {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	return len(w.open[id]) > 0
+}
+
 func (w *watchers) tell(id string) {
 	w.mu.Lock()
 	defer w.mu.Unlock()

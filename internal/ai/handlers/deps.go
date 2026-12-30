@@ -379,6 +379,9 @@ type Canvases interface {
 	Read(ctx context.Context, caller canvas.Caller, req canvas.ReadRequest) (*canvas.Answer, error)
 	Edit(ctx context.Context, caller canvas.Caller, id string, change canvas.Change) (*canvas.Answer, error)
 	Export(ctx context.Context, caller canvas.Caller, id string, req canvas.ExportRequest) (*canvas.Answer, error)
+	// Draft takes an edit as far as it is written, and returns at once.
+	Draft(ctx context.Context, caller canvas.Caller, id string, change canvas.Change)
+	RunEnded(runID string)
 }
 
 // Agents creates persistent agents for a run.

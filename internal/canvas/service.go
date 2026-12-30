@@ -34,6 +34,8 @@ type Config struct {
 	Modules []Module
 	// Emit tells the user's apps about something; nil tells nobody.
 	Emit func(userID int64, event string, payload any)
+	// Working says whether a run is still going on; nil takes that for granted.
+	Working func(runID string) bool
 }
 
 // Service changes, builds and shows canvases.
@@ -41,13 +43,14 @@ type Service struct {
 	cfg     Config
 	builds  *builds
 	watch   watchers
+	drafts  drafts
 	seed    maphash.Seed
 	changes [32]sync.Mutex // one change at a time per canvas
 }
 
 // New creates a service.
 func New(cfg Config) *Service {
-	return &Service{cfg: cfg, builds: newBuilds(), seed: maphash.MakeSeed()}
+	return &Service{cfg: cfg, builds: newBuilds(), drafts: drafts{open: map[string]*draft{}}, seed: maphash.MakeSeed()}
 }
 
 // Kinds describes the modules there are.
@@ -213,6 +216,9 @@ func (s *Service) Asset(ctx context.Context, userID int64, id, key, name string)
 		return Asset{}, err
 	}
 	result, ok := s.builds.find(c.ID + ":" + key)
+	if !ok {
+		result, ok = s.findDraft(c.ID, key)
+	}
 	if !ok {
 		return Asset{}, gone
 	}

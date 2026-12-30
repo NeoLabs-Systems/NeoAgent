@@ -23,6 +23,9 @@ type Source struct {
 	UserID int64
 	Files  Files
 	Values Values
+	// Draft says that Files are still being written: what is there of them is to be
+	// shown soon, and not to be judged.
+	Draft bool
 }
 
 // Module is one kind of canvas.

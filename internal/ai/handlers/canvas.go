@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
+	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
 var canvasHandlers = map[string]handler{
@@ -40,15 +42,34 @@ func onCanvas(do func(ctx context.Context, c *call, by canvas.Caller) (*canvas.A
 		if c.b.d.Canvases == nil {
 			return errResult("Canvases are unavailable."), nil
 		}
-		answer, err := do(ctx, c, canvas.Caller{
-			Owner: canvas.Owner{UserID: c.run.UserID, AgentID: c.run.AgentID, ConversationID: c.run.ConversationID},
-			RunID: c.run.answered(),
-			Chat:  c.run.TriggerSource == "messaging",
-		})
+		answer, err := do(ctx, c, canvasCaller(c.run))
 		if err != nil {
 			return failure(ctx, err)
 		}
 		return answer, nil
+	}
+}
+
+func canvasCaller(run *Run) canvas.Caller {
+	caller := canvas.Caller{
+		Owner: canvas.Owner{UserID: run.UserID, AgentID: run.AgentID, ConversationID: run.ConversationID},
+		RunID: run.answered(),
+		Chat:  run.TriggerSource == "messaging",
+	}
+	if caller.RunID != run.RunID {
+		caller.HelperID = run.RunID
+	}
+	return caller
+}
+
+// Writing shows the edit of a canvas while the model writes it (ai.CallWatcher).
+func (b *Backend) Writing(ctx context.Context, s *ai.Session, call llm.ToolCall) {
+	if call.Function.Name != "canvas_edit" || b.d.Canvases == nil {
+		return
+	}
+	args, _ := dyn.Partial(call.Function.Arguments)
+	if change, err := canvasChange(args); err == nil {
+		b.d.Canvases.Draft(ctx, canvasCaller(b.runFor(s)), dyn.Str(args["id"]), change)
 	}
 }
 

@@ -189,7 +189,7 @@ func (a *API) state(w http.ResponseWriter, r *http.Request, userID int64) error 
 	if number > 0 {
 		state, err = a.Service.Open(ctx, userID, id, number)
 	} else {
-		state, err = a.Service.OpenShown(ctx, userID, id)
+		state, err = a.Service.OpenLive(ctx, userID, id)
 	}
 	if err != nil {
 		return err
@@ -206,7 +206,7 @@ func (a *API) writeState(w http.ResponseWriter, state *State) error {
 	_, byHand := m.(HandEditor)
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{
 		"canvas": state.Canvas, "version": state.Version, "versions": state.Versions, "exports": info.Exports,
-		"handEdit": byHand, "build": newBuilt(state.Key, state.Result),
+		"handEdit": byHand, "build": newBuilt(state.Key, state.Result), "making": a.Service.unfinished(state.Canvas.ID),
 	})
 	return nil
 }

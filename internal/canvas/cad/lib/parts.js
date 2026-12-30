@@ -54,11 +54,14 @@
   const round = (v) => Math.round(v * 100) / 100;
   const place = (p) => p.map(round);
 
-  // measure tells the size of one piece and where all of them are, and for what
-  // is printed how that will go.
-  function measure({ name, first, box, count, bought, print, line }) {
-    const [volume, area] = kernel.info(first.handle);
-    const known = { count, bought, size: place(first.bounds.size), min: place(box.min), max: place(box.max), volume: round(volume), area: round(area) };
+  // outline tells the size of one piece and where all of them are.
+  internal.outline = ({ first, box, count, bought }) => ({ count, bought, size: place(first.bounds.size), min: place(box.min), max: place(box.max) });
+
+  // measure tells what else is known about a part, and for what is printed how
+  // that will go.
+  function measure(part) {
+    const { name, first, bought, print, line } = part, [volume, area] = kernel.info(first.handle);
+    const known = { ...internal.outline(part), volume: round(volume), area: round(area) };
     if (bought) return known;
     const pieces = first.pieces, say = (kind, text) => notes.set(`${kind}:${name}`, { kind, text: `"${name}" ${text}`, line, count: 1 });
     if (pieces.length > 1) {
@@ -97,10 +100,9 @@
     return few ? pairs : [];
   }
 
-  // finish measures the parts and hands their meshes to the host.
-  internal.finish = function finish() {
+  // report hands the meshes of the parts to the host, with what is known.
+  internal.report = function report(facts, more) {
     if (!parts.length) throw new Error('the model has no part: name each finished body with part("name", body)');
-    const facts = parts.map(measure), pairs = compare(), frames = internal.frames(parts);
     let meshes = 0;
     const out = parts.map(({ name, group, solid, first, count, bought, color, print, line, pivot, poses }, i) => {
       const runs = kernel.emit(solid.handle), origins = [], mesh = meshes++;
@@ -111,9 +113,16 @@
       if (count > 1) { kernel.emit(first.handle); meshes++; }
       return { name, group, color, line, print, origins, pivot, poses, mesh, single: meshes - 1, ...facts[i] };
     });
-    const motion = frames ? { ...internal.cycle, frames } : undefined;
-    return JSON.stringify({ controls, parts: out, pairs, motion, checks, notes: [...notes.values()] });
+    return JSON.stringify({ controls, parts: out, ...more });
   };
 
+  // finish measures the parts.
+  internal.finish = function finish() {
+    const facts = parts.map(measure), pairs = compare(), frames = internal.frames(parts);
+    const motion = frames ? { ...internal.cycle, frames } : undefined;
+    return internal.report(facts, { pairs, motion, checks, notes: [...notes.values()] });
+  };
+
+  internal.parts = parts;
   globalThis.part = internal.part;
 })(globalThis);

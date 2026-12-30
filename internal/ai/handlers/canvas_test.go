@@ -7,6 +7,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
 // fakeCanvases keeps what the tools asked for.
@@ -15,7 +16,17 @@ type fakeCanvases struct {
 	read   canvas.ReadRequest
 	change canvas.Change
 	export canvas.ExportRequest
+	draft  canvas.Change
+	drafts int
+	ended  string
 }
+
+func (f *fakeCanvases) Draft(_ context.Context, by canvas.Caller, id string, change canvas.Change) {
+	f.caller, f.draft = by, change
+	f.drafts++
+}
+
+func (f *fakeCanvases) RunEnded(runID string) { f.ended = runID }
 
 func (f *fakeCanvases) Open(_ context.Context, by canvas.Caller, req canvas.OpenRequest) (*canvas.Answer, error) {
 	f.caller = by
@@ -80,5 +91,29 @@ func TestCanvasToolsPassOnWhatTheAgentAsked(t *testing.T) {
 	call("canvas_export", dyn.Map{"id": "c", "format": "stl", "part": "lid"})
 	if fake.export != (canvas.ExportRequest{Format: "stl", Part: "lid"}) {
 		t.Errorf("export = %+v", fake.export)
+	}
+}
+
+func TestCanvasEditsAreShownWhileTheyAreWritten(t *testing.T) {
+	fake := &fakeCanvases{}
+	b := New(Deps{Canvases: fake})
+	write := func(tool, args string) {
+		b.Writing(t.Context(), &ai.Session{RunID: "r", UserID: 7}, llm.ToolCall{Function: llm.FunctionCall{Name: tool, Arguments: args}})
+	}
+	write("canvas_edit", `{"id":"c"`)
+	write("canvas_read", `{"id":"c","files":["a.js"]}`)
+	if fake.drafts != 0 {
+		t.Fatalf("there is nothing to show yet, but %+v", fake.draft)
+	}
+	write("canvas_edit", `{"id":"c","files":{"a.js":"box(1`)
+	if fake.drafts != 1 || *fake.draft.Files["a.js"] != "box(1" || fake.caller.RunID != "r" || fake.caller.HelperID != "" {
+		t.Errorf("draft %+v for %+v", fake.draft, fake.caller)
+	}
+	if by := canvasCaller(&Run{RunID: "helper", ParentRun: "first"}); by.RunID != "first" || by.HelperID != "helper" {
+		t.Errorf("a helper calls as %+v", by)
+	}
+	b.ForgetRun("r")
+	if fake.ended != "r" {
+		t.Error("the canvases do not hear that the run ended")
 	}
 }

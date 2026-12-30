@@ -75,6 +75,13 @@ func search(ctx context.Context, d *board.Design, s *circuit.Study, hard effort)
 	return best.Layout, nil
 }
 
+// Sketch places the components roughly and connects nothing, for a board that is still
+// being described.
+func Sketch(d *board.Design) *board.Layout {
+	p := newPlacer(d, make([]bool, len(d.Nets)))
+	return p.unrouted(p.search(0, 4000+1000*len(d.Comps), 0))
+}
+
 // each runs n pieces of work side by side.
 func each[T any](ctx context.Context, n int, work func(i int) T) ([]T, error) {
 	out := make([]T, n)
@@ -116,9 +123,13 @@ type attempt struct {
 	cost float64
 }
 
+func (p *placer) unrouted(from placed) *board.Layout {
+	return &board.Layout{Outline: board.Outline{W: from.w, H: from.h, Corner: p.d.Corner}, Places: from.at, FillNet: board.NoNet}
+}
+
 // finish routes an arrangement.
 func (p *placer) finish(ctx context.Context, from placed, s *circuit.Study, widths []float64, rounds int) attempt {
-	l := &board.Layout{Outline: board.Outline{W: from.w, H: from.h, Corner: p.d.Corner}, Places: from.at, FillNet: board.NoNet}
+	l := p.unrouted(from)
 	r := newRouter(newField(p.d, l.Outline, l.Places, widths), widths)
 	for _, net := range r.run(ctx, rounds) { // rather open than short
 		r.paths[net] = path{}

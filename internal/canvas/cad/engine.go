@@ -24,7 +24,7 @@ var guide string
 
 var language = script.Language{
 	Main: mainFile, Guide: guide, Words: words,
-	Order: []string{"lib/shapes.js", "lib/placing.js", "lib/solids.js", "lib/motion.js", "lib/printing.js", "lib/parts.js", "lib/hardware.js", "lib/bought.js"},
+	Order: []string{"lib/shapes.js", "lib/placing.js", "lib/solids.js", "lib/motion.js", "lib/printing.js", "lib/parts.js", "lib/draft.js", "lib/hardware.js", "lib/bought.js"},
 	Slow:  "Look for an endless loop, very fine detail in field, bend or hollow, or thousands of cuts one by one: pass many tools to a single cut.",
 }
 

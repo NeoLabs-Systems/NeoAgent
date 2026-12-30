@@ -51,15 +51,20 @@ func (s *Service) Change(ctx context.Context, userID int64, id, author string, c
 		}
 		s.changed(c)
 	}
-	head := Version{Files: Files{}, Values: Values{}}
-	if c.Version > 0 {
-		if head, err = s.cfg.Store.version(ctx, id, c.Version); err != nil {
-			return nil, err
-		}
-	}
-	next, err := s.apply(ctx, c, head, change)
+	m, err := s.module(c.Kind)
 	if err != nil {
 		return nil, err
+	}
+	head, err := s.head(ctx, c)
+	if err != nil {
+		return nil, err
+	}
+	next, err := s.apply(ctx, m, c, head, change)
+	if err != nil {
+		return nil, err
+	}
+	if adopter, ok := m.(Adopter); ok && len(change.Files)+len(change.Edits) > 0 {
+		next.Files = adopter.Adopt(ctx, c.UserID, next.Files)
 	}
 	sameFiles := maps.Equal(next.Files, head.Files)
 	if sameFiles && reflect.DeepEqual(next.Values, head.Values) {
@@ -91,12 +96,23 @@ func (s *Service) Change(ctx context.Context, userID int64, id, author string, c
 	if err != nil {
 		return nil, err
 	}
+	if author == ByAgent {
+		s.settle(c.ID, true)
+	}
 	s.changed(c)
 	return &State{Canvas: c, Version: next, Versions: versions, Key: key, Result: result}, nil
 }
 
+// head is the newest version, or an empty one.
+func (s *Service) head(ctx context.Context, c Canvas) (Version, error) {
+	if c.Version == 0 {
+		return Version{Files: Files{}, Values: Values{}}, nil
+	}
+	return s.cfg.Store.version(ctx, c.ID, c.Version)
+}
+
 // apply works out the sources a change leads to.
-func (s *Service) apply(ctx context.Context, c Canvas, head Version, change Change) (Version, error) {
+func (s *Service) apply(ctx context.Context, m Module, c Canvas, head Version, change Change) (Version, error) {
 	if change.Restore > 0 {
 		var err error
 		if head, err = s.cfg.Store.version(ctx, c.ID, change.Restore); err != nil {
@@ -129,18 +145,12 @@ func (s *Service) apply(ctx context.Context, c Canvas, head Version, change Chan
 		}
 		next.Files[name] = edited.Content
 	}
-	m, err := s.module(c.Kind)
-	if err != nil {
-		return next, err
-	}
-	if adopter, ok := m.(Adopter); ok && len(change.Files)+len(change.Edits) > 0 {
-		next.Files = adopter.Adopt(ctx, c.UserID, next.Files)
-	}
 	if len(change.Hand) > 0 {
 		editor, ok := m.(HandEditor)
 		if !ok {
 			return next, apperr.New(http.StatusBadRequest, "This canvas cannot be edited by hand.", "CANVAS_HAND_EDIT")
 		}
+		var err error
 		if next.Files, err = editor.HandEdit(next.Files, change.Hand); err != nil {
 			return next, err
 		}

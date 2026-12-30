@@ -21,6 +21,7 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 ## Using it
 
 - **Open.** Ask for something to look at or hold. The canvas opens beside the chat as soon as the agent starts; on a narrow window it gets a screen of its own. The Windows and Linux apps open it in the browser.
+- **Watch it grow.** While the agent is at work, the canvas shows a blurred impression of what is written so far: parts, blocks and components appear one after the other. It turns sharp, and the controls and files appear, when the agent is done. Older versions stay within reach meanwhile.
 - **Find it again.** The message that built it has a button for it, also while the agent is still at work. The button at the top of the chat lists all canvases of the agent.
 - **Minimize or close.** Minimized, a canvas leaves a tab at the edge and comes back as it was, with the same view. Closed, it stays closed until it is opened again.
 - **Change it.** Move the controls, type into the texts of a design, or pick a part or an element and mention it in the message field. Every change is a version; older ones can be brought back.
@@ -32,6 +33,8 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 2. **`canvas_edit`** writes files, replaces exact text or sets controls. The server builds the result and returns measured facts, findings with their line, and a picture. A mistake in the source comes back with its line; the last good version stays on screen.
 3. **`canvas_read`** looks again: files, measurements, or another view.
 4. **`canvas_export`** saves a file as an artifact, to send with `send_message`.
+
+**Drafts.** The model writes a `canvas_edit` bit by bit. About once a second the agent engine hands over what is there (`ai.CallWatcher`), and the module builds it with `Source.Draft` set: quickly, without checks, leaving out what is only half written. This happens only while somebody has the canvas open, and nothing of it is stored. A canvas is unfinished from the first change of a run until every run that works on it has ended.
 
 Facts are measured, never claimed by the model. Findings inform: the agent decides whether a thin wall or an overlapping text is meant to be so. Only a circuit board with something open gets no files for the manufacturer.
 

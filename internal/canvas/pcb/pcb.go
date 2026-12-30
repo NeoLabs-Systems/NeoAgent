@@ -59,6 +59,9 @@ func (m *Module) Info() canvas.Info {
 
 // Build checks the records and, once there is one, makes and checks the board.
 func (m *Module) Build(ctx context.Context, src canvas.Source) (*canvas.Result, error) {
+	if src.Draft {
+		return m.sketch(ctx, src)
+	}
 	made := &work{}
 	mistake := error(&canvas.SourceError{Message: "there is no " + source.Main, Hint: "Start it with board(\"name\"). Records of parts alone can be proven before."})
 	if _, ok := src.Files[source.Main]; ok {

@@ -41,7 +41,10 @@ type Backend struct {
 	screens screens
 }
 
-var _ ai.ToolBackend = (*Backend)(nil)
+var (
+	_ ai.ToolBackend = (*Backend)(nil)
+	_ ai.CallWatcher = (*Backend)(nil)
+)
 
 // New builds the backend.
 func New(d Deps) *Backend {
@@ -75,6 +78,9 @@ func (b *Backend) ForgetRun(runID string) {
 	delete(b.sticky, runID)
 	b.mu.Unlock()
 	b.screens.release(runID)
+	if b.d.Canvases != nil {
+		b.d.Canvases.RunEnded(runID)
+	}
 }
 
 // ResolveCallDevice returns the resolved device metadata ({id, label, provider})
