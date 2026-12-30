@@ -1,10 +1,15 @@
 // The page of one canvas. It knows versions, controls and files; how a kind of
 // canvas looks is up to its viewer.js, whose default export is
 //
-//   mount(stage, host) -> { show(build), dispose?() }
+//   mount(stage, host) -> { show(build) }
 //
-// with host = { t, theme, el, icon, iconButton, menu, closeMenu, say, tray, asset(build, name),
+// show can take its time. When the files of the build do not come, it clears the stage,
+// so that nothing old is taken for the new build, and fails.
+//
+// host = { t, theme, el, icon, iconButton, menu, closeMenu, say, tray, asset(build, name),
 // mention(text), change(hand) }; mention is missing when there is no chat around the page.
+// It can also export words, by language, and showsFindings = true when it shows the
+// findings of a build itself.
 import { closeMenu, el, icon, iconButton, menu, say } from "./dom.js";
 import { Controls } from "./controls.js";
 import { addWords, language, t, when } from "./strings.js";
@@ -39,19 +44,20 @@ async function call(path, body) {
 const working = el("div", { className: "working", hidden: true });
 let jobs = 0;
 
-async function busy(job) {
-  const late = setTimeout(() => { working.hidden = false; }, 250);
+// waiting shows that something is under way. A canvas may have to be built again
+// first, which takes some seconds.
+async function waiting(job) {
+  const late = setTimeout(() => { working.hidden = false; if (!state) empty.hidden = false; }, 250);
   jobs++;
   try {
     return await job();
-  } catch (error) {
-    say(error.message);
-    return undefined;
   } finally {
     clearTimeout(late);
     if (--jobs === 0) working.hidden = true;
   }
 }
+
+const busy = (job) => waiting(job).catch((error) => { say(error.message); });
 
 async function load() {
   const next = await call(viewing ? `state?version=${viewing}` : "state");
@@ -65,15 +71,26 @@ async function render(next) {
   drawBanner();
   const { build } = state;
   empty.hidden = Boolean(build);
+  firstVersion.hidden = false;
   if (!build) return;
   viewer ??= await mountViewer(state.canvas.kind);
-  viewer.show(build);
   drawControls(build.controls ?? []);
+  await display(build);
+}
+
+// display puts a build on the stage.
+async function display(build) {
+  try {
+    await viewer.show(build);
+  } catch {
+    say(t("failed"));
+  }
 }
 
 async function mountViewer(kind) {
   const module = await import(`/canvas-app/${kind}/viewer.js`);
   if (module.words) addWords(module.words);
+  if (module.showsFindings) hints.remove();
   return module.default(stage, {
     t, theme, el, icon, iconButton, menu, closeMenu, say, tray,
     asset: (build, name) => `build/${build.key}/${name}`,
@@ -165,7 +182,7 @@ function drawBanner() {
   banner.hidden = !(viewing || newest?.problem);
   const found = state.build?.findings ?? [];
   hints.hidden = !found.length;
-  hints.replaceChildren(icon("hint"), `${found.length} ${t("hints")}`);
+  hints.replaceChildren(icon("hint"), found.length === 1 ? t("one hint") : t("hints", { n: found.length }));
 }
 
 function hintList() {
@@ -212,7 +229,7 @@ async function preview(values) {
     const values = wanted;
     wanted = undefined;
     const build = await call("preview", { version: state.version.version, values }).catch(() => undefined);
-    if (build && !wanted) viewer.show(build);
+    if (build && !wanted) display(build);
   }
   trying = false;
 }
@@ -236,11 +253,12 @@ function reconnect() {
   load().then(listen, (error) => { if (error.status !== 401 && error.status !== 404) setTimeout(reconnect, 3000); });
 }
 
-const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, t("emptyText")));
+const firstVersion = el("p", { hidden: true }, t("emptyText")); // hidden until it is known that there is none
+const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), firstVersion);
 const tray = el("div", { className: "tray" }, hints);
 stage.append(empty, banner, working, tray);
 
-load().then(listen, (error) => {
+waiting(load).then(listen, (error) => {
   empty.replaceChildren(el("b", {}, error.status === 401 || error.status === 404 ? t("gone") : error.message));
   empty.hidden = false;
 });

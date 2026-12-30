@@ -19,10 +19,9 @@ addWords({
   },
 });
 
-const looks = { angled: [0.62, -1, 0.62], front: [0, -1, 0], back: [0, 1, 0], left: [-1, 0, 0], right: [1, 0, 0], top: [0, -1e-4, 1], bottom: [0, -1e-4, -1] };
+const looks = { front: [0, -1, 0], back: [0, 1, 0], left: [-1, 0, 0], right: [1, 0, 0], top: [0, -1e-4, 1], bottom: [0, -1e-4, -1] };
 
 const icons = {
-  fit: "M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M9.5 9.5h5v5h-5z",
   look: "M12 3.5 19.5 7.8v8.4L12 20.500 4.500 16.200V7.800zM4.700 8 12 12.200 19.300 8M12 12.200v8",
 };
 
@@ -37,6 +36,9 @@ export function openSpace(stage, { t, el }) {
 }
 
 export class Space {
+  // corner is where the first look comes from. A viewer may choose another one.
+  corner = [0.62, -1, 0.62];
+
   constructor(stage, host, renderer) {
     Object.assign(this, { stage, host, renderer });
     const css = getComputedStyle(document.documentElement);
@@ -59,7 +61,8 @@ export class Space {
     this.sun.shadow.radius = 5;
     this.lamp = new DirectionalLight(0xffffff, 1.3);
     this.camera.add(this.lamp);
-    this.scene.add(this.camera, this.sun, this.sun.target, new HemisphereLight(0xffffff, 0xb8b2a4, 1.9));
+    this.sky = new HemisphereLight(0xffffff, 0xb8b2a4, 1.9);
+    this.scene.add(this.camera, this.sun, this.sun.target, this.sky);
     this.model = new Group();
     this.floor = new Group();
     this.scene.add(this.model, this.floor);
@@ -77,10 +80,10 @@ export class Space {
   // tools are the buttons every 3D view has: show all, and look from a side.
   tools() {
     const { t, el, iconButton, menu, closeMenu } = this.host;
-    const look = iconButton(icons.look, t("look"), () => menu(look, Object.keys(looks).map((name) => el("button", {
+    const look = iconButton(icons.look, t("look"), () => menu(look, ["angled", ...Object.keys(looks)].map((name) => el("button", {
       type: "button", role: "menuitem", onclick: () => { closeMenu(); this.fit(undefined, name); },
     }, t(name)))));
-    return [iconButton(icons.fit, t("fit"), () => this.bounds && this.fit()), look];
+    return [iconButton("fit", t("fit"), () => this.bounds && this.fit()), look];
   }
 
   // settle measures what now stands on the stage. The camera only moves when
@@ -121,7 +124,7 @@ export class Space {
   // fit shows all of it, from where the camera is or from one of the looks.
   fit(size = this.bounds.getSize(new Vector3()).length(), look) {
     const middle = this.bounds.getCenter(new Vector3());
-    const from = look ? new Vector3(...looks[look]) : this.size ? this.camera.position.clone().sub(this.orbit.target) : new Vector3(...looks.angled);
+    const from = look || !this.size ? new Vector3(...(looks[look] ?? this.corner)) : this.camera.position.clone().sub(this.orbit.target);
     this.size = size;
     this.distance = (0.56 * size) / Math.sin((this.camera.fov * Math.PI) / 360) / this.narrow;
     this.orbit.target.copy(middle);

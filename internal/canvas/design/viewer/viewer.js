@@ -4,7 +4,6 @@ import { Player } from "./player.js";
 export { words } from "./words.js";
 
 const icons = {
-  fit: "M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15",
   closer: "M12 6v12M6 12h12",
   further: "M6 12h12",
   play: "M8 5.5v13l10.5-6.5z",
@@ -24,7 +23,7 @@ class Viewer {
     for (const file of ["style.css", "player.css"]) document.head.append(el("link", { rel: "stylesheet", href: new URL(file, import.meta.url).href }));
     this.board = new Board(stage, host, { tapped: (spot, twice) => this.tap(spot, twice), opened: (at) => this.play(at), heard: (artboard, data) => this.hear(artboard, data) });
     this.playButton = iconButton(icons.play, t("play"), () => (this.player ? this.stop() : this.play(0)), { pressed: false });
-    this.zooms = [iconButton(icons.fit, t("fit"), () => this.board.fit()), iconButton(icons.closer, t("closer"), () => this.board.zoomBy(1.4)), iconButton(icons.further, t("further"), () => this.board.zoomBy(1 / 1.4))];
+    this.zooms = [iconButton("fit", t("fit"), () => this.board.fit()), iconButton(icons.closer, t("closer"), () => this.board.zoomBy(1.4)), iconButton(icons.further, t("further"), () => this.board.zoomBy(1 / 1.4))];
     this.devices = Object.entries(widths).map(([name, width]) => iconButton(icons[name], t(name), () => this.setWidth(width), { pressed: !width }));
     for (const b of this.devices) b.hidden = true;
     stage.append(el("div", { className: "tools", role: "toolbar" }, this.playButton, this.zooms, this.devices));

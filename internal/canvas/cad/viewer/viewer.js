@@ -38,6 +38,7 @@ class Viewer extends Space {
   // show loads a build. When another one is asked for meanwhile, that one wins.
   async show(build) {
     const turn = ++this.turn;
+    let problem;
     const load = async (name) => {
       const response = await fetch(this.host.asset(build, name));
       if (!response.ok) throw new Error(`${response.status}`);
@@ -45,9 +46,14 @@ class Viewer extends Space {
     };
     const parts = await Promise.all(build.scene.parts.map(async (part) => ({
       ...part, mesh: new Mesh(await load(part.asset)), path: part.path && new Float32Array(await load(part.path)),
-    }))).catch(() => undefined);
-    if (turn !== this.turn || !parts) return;
+    }))).catch((error) => { problem = error; });
+    if (turn !== this.turn) return;
     this.clear();
+    if (problem) {
+      this.drawChips();
+      this.draw();
+      throw problem;
+    }
     this.parts = parts.map((part) => this.addPart(part));
     this.settle();
     this.motion.show(build.scene.motion, this.parts);
@@ -76,6 +82,7 @@ class Viewer extends Space {
       }
     }
     this.model.clear();
+    this.parts = [];
   }
 
   // refresh applies what is hidden and where the model is cut.

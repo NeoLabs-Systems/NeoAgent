@@ -1,7 +1,7 @@
 // The words of the page. A viewer adds its own.
 const words = {
   en: {
-    close: "Close", minimize: "Minimize", versions: "Versions", save: "Save as file", controls: "Controls", hints: "Hints", reset: "Back to defaults",
+    close: "Close", minimize: "Minimize", versions: "Versions", save: "Save as file", controls: "Controls", hints: "{n} hints", "one hint": "1 hint", reset: "Back to defaults",
     rename: "Rename", emptyTitle: "Something is being made here", emptyText: "It appears as soon as the first version is ready.",
     byAgent: "Agent", byUser: "You", broken: "does not build", newest: "Newest", restore: "Restore", back: "Back to newest",
     viewing: "Version {n}", adjusted: "Adjusted by hand", behind: "The newest change does not work yet", whole: "Everything", onePart: "One part", restored: "Version {n} is back",
@@ -9,7 +9,7 @@ const words = {
     openInBrowser: "Open in the browser", ask: "Mention in chat", mentioned: "Added to your message",
   },
   de: {
-    close: "Schließen", minimize: "Minimieren", versions: "Versionen", save: "Als Datei sichern", controls: "Regler", hints: "Hinweise", reset: "Auf Standard zurück",
+    close: "Schließen", minimize: "Minimieren", versions: "Versionen", save: "Als Datei sichern", controls: "Regler", hints: "{n} Hinweise", "one hint": "1 Hinweis", reset: "Auf Standard zurück",
     rename: "Umbenennen", emptyTitle: "Hier entsteht gerade etwas", emptyText: "Es erscheint, sobald die erste Version fertig ist.",
     byAgent: "Agent", byUser: "Du", broken: "lässt sich nicht bauen", newest: "Neueste", restore: "Wiederherstellen", back: "Zur neuesten",
     viewing: "Version {n}", adjusted: "Von Hand angepasst", behind: "Die neueste Änderung funktioniert noch nicht", whole: "Alles", onePart: "Ein Teil", restored: "Version {n} ist wieder da",
