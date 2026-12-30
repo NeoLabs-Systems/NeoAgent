@@ -26,6 +26,9 @@ type ModelHandle struct {
 	ProviderName string
 	Model        string
 	SelectionID  string
+	// TextOnly is set when the provider states the model reads no images. Most
+	// providers state nothing either way.
+	TextOnly bool
 }
 
 // RunOptions are what a run was started with.
@@ -129,6 +132,8 @@ type Session struct {
 	recoveryDisarmed   bool
 	failedCalls        FailedCalls
 	codingGuidanceSent bool
+	// refusedImages are the models that turned down a request with tool images.
+	refusedImages map[string]bool
 	// nested guards what calls made from inside a call share (CallTool).
 	nested    sync.Mutex
 	nestedSeq int
@@ -150,8 +155,10 @@ type Env struct {
 	Gate     Gate
 	Resume   ResumeReviewer
 	Retain   func(s *Session, call Call, stepID string, payload any) *RetainedResult
-	Sanitize SanitizeOptions
-	Now      func() time.Time
+	// ImageFiles opens the images tools return; nil keeps them unseen.
+	ImageFiles ImageFiles
+	Sanitize   SanitizeOptions
+	Now        func() time.Time
 	// Checkpoints tracks what mutating calls change in the workspace.
 	Checkpoints Checkpointer
 	// AfterModelTurn is told when a model turn returned; AfterToolTurn after
@@ -296,7 +303,7 @@ func (s *Session) callModel(ctx context.Context) (modelTurn, error) {
 	})
 	defer timer.Stop()
 
-	messages := SanitizeConversationMessages(s.Messages)
+	messages := s.readableMessages(SanitizeConversationMessages(s.Messages))
 	opt := llm.Options{Model: s.Model.Model, MaxTokens: s.Options.MaxTokens, ReasoningEffort: s.Options.ReasoningEffort}
 	var streamed strings.Builder
 	var final *llm.Event
@@ -374,6 +381,10 @@ func (s *Session) requestTurn(ctx context.Context) (requested, error) {
 		}
 		if !reasoningRetried && isReasoningReplayError(err) && dropReasoningState(s.Messages) {
 			reasoningRetried = true
+			continue
+		}
+		if s.retryWithoutImages(err) {
+			env.Journal.Stream("", s.Iterations)
 			continue
 		}
 		env.Models.Failed(ctx, s.Model.SelectionID, err)

@@ -152,6 +152,18 @@ The tools a run codes with work through the workspace service and `executeCliCom
 7. **Compact.** `compactToolResult()` trims large results before they reach the model: 12,000 characters by default, 24,000 for files and 16,000 for commands and the browser. A stored setting below that is ignored, since a smaller budget is paid back in turns. What is cut is saved; `read_artifact` reads it by line range or finds lines with `query`.
 8. **Finish.** The step, `run:tool_end` and the run's trust record are updated.
 
+## Images in tool results
+
+A tool result is text. A tool whose definition names an image in its result (`imageResult`) also shows it to the model: the browser, Android and desktop screenshot and observe tools. The screenshot that comes with a click or a page load is not shown.
+
+| Topic | Behaviour (`internal/ai/toolimages.go`) |
+|---|---|
+| Delivery | After all results of a round, one turn carries the images. It is labelled as tool output and untrusted, and is never read as something the user said |
+| Which models | All but those the provider states read no images (OpenRouter, Ollama and NeoRouter state it). Where nothing is stated the images are sent; a model that turns the request down is asked again without them for the rest of the run |
+| Models without image input | Get a note that points to `analyze_image`, which stays for targeted questions about a file |
+| Limits | 4 images a round, 3.75 MB and 8000 pixels a side each; only files the user owns. Above 6 in the transcript the older ones are dropped, down to 3 |
+| Storage | Image bytes are read for the request only. Prompt captures keep a placeholder |
+
 ## Security hooks
 
 `services/security/tool_security_hook.js` registers three `before_tool_call` hooks; a hook that throws blocks the call.

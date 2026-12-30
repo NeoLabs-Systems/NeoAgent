@@ -19,10 +19,11 @@ type selectedModel struct {
 	ProviderName string
 	Model        string
 	SelectionID  string
+	TextOnly     bool
 }
 
 func (s selectedModel) handle() ai.ModelHandle {
-	return ai.ModelHandle{Provider: s.Provider, ProviderName: s.ProviderName, Model: s.Model, SelectionID: s.SelectionID}
+	return ai.ModelHandle{Provider: s.Provider, ProviderName: s.ProviderName, Model: s.Model, SelectionID: s.SelectionID, TextOnly: s.TextOnly}
 }
 
 func routingSettings(settings dyn.Map) aimodels.Settings {
@@ -85,7 +86,8 @@ func (e *Engine) selectModel(ctx context.Context, userID int64, agentID string, 
 	if err != nil {
 		return selectedModel{}, err
 	}
-	return selectedModel{Provider: provider, ProviderName: route.Model.Provider, Model: aimodels.RawModelID(route.Model), SelectionID: route.Model.ID}, nil
+	return selectedModel{Provider: provider, ProviderName: route.Model.Provider, Model: aimodels.RawModelID(route.Model), SelectionID: route.Model.ID,
+		TextOnly: route.Model.Vision != nil && !*route.Model.Vision}, nil
 }
 
 // initialRoute is the choice among the models in the catalog, and whether that

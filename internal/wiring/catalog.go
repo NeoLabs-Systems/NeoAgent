@@ -237,9 +237,13 @@ func (c settingsCatalogAdapter) discover(ctx context.Context, userID int64, agen
 				} else if facts.SupportsTools != nil {
 					supportsTools = *facts.SupportsTools
 				}
-				results[i] = append(results[i], map[string]any{"id": def.ID + "::" + id, "modelId": id, "label": label, "provider": def.ID,
+				row := map[string]any{"id": def.ID + "::" + id, "modelId": id, "label": label, "provider": def.ID,
 					"createdAt": createdAt, "supportsTools": supportsTools, "priceTier": model.PriceTier, "available": true,
-					"isByok": rt.status.IsBYOK, "byokLabel": rt.status.Label, "adminGranted": false})
+					"isByok": rt.status.IsBYOK, "byokLabel": rt.status.Label, "adminGranted": false}
+				if facts.SupportsVision != nil {
+					row["vision"] = *facts.SupportsVision
+				}
+				results[i] = append(results[i], row)
 			}
 		}(i, rt)
 	}

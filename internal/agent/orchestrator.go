@@ -397,13 +397,14 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		return Result{}, err
 	}
 	s.Env = ai.Env{
-		Controls: &runControls{e: e, r: r, s: s},
-		Models:   &runModels{e: e, r: r},
-		Tools:    e.deps.Backend,
-		Journal:  r.journal,
-		Resume:   e.resumeReviewer(r),
-		Retain:   e.retainer(r),
-		Sanitize: ai.SanitizeOptions{Model: selected.Model},
+		Controls:   &runControls{e: e, r: r, s: s},
+		Models:     &runModels{e: e, r: r},
+		Tools:      e.deps.Backend,
+		Journal:    r.journal,
+		Resume:     e.resumeReviewer(r),
+		Retain:     e.retainer(r),
+		Sanitize:   ai.SanitizeOptions{Model: selected.Model},
+		ImageFiles: e.deps.ImageFiles,
 	}
 	if e.deps.Gates != nil {
 		s.Env.Gate = e.deps.Gates.Gate(r)

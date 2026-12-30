@@ -485,7 +485,7 @@
    "name": "browser_screenshot",
    "withDescriptions": {
     "access": "read",
-    "description": "Take a screenshot of the current page",
+    "description": "Take a screenshot of the current page. A model that reads images is shown it directly.",
     "name": "browser_screenshot",
     "parameters": {
      "properties": {
@@ -867,7 +867,7 @@
    "name": "desktop_observe",
    "withDescriptions": {
     "access": "read",
-    "description": "Capture the current cloud computer screen plus its accessibility tree.",
+    "description": "Capture the current cloud computer screen plus its accessibility tree. A model that reads images is shown the screen directly.",
     "name": "desktop_observe",
     "parameters": {
      "properties": {
@@ -1795,7 +1795,7 @@
    "name": "android_observe",
    "withDescriptions": {
     "access": "read",
-    "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes.",
+    "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes. A model that reads images is shown the screenshot directly.",
     "name": "android_observe",
     "parameters": {
      "properties": {
@@ -1853,7 +1853,7 @@
    "name": "android_screenshot",
    "withDescriptions": {
     "access": "read",
-    "description": "Capture a screenshot from the active Android device or emulator.",
+    "description": "Capture a screenshot from the active Android device or emulator. A model that reads images is shown it directly.",
     "name": "android_screenshot",
     "parameters": {
      "properties": {},
@@ -5884,7 +5884,7 @@
    "name": "analyze_image",
    "withDescriptions": {
     "access": "read",
-    "description": "Analyze an image file using the best available vision-capable model. Use this to describe photos, read QR codes, extract text from screenshots, or answer visual questions.",
+    "description": "Ask a vision-capable model about an image file: describe a photo, read a QR code or text, or answer a visual question. A screenshot you are already shown does not need this; use it for a targeted question or when you read no images.",
     "name": "analyze_image",
     "parameters": {
      "properties": {
@@ -7884,6 +7884,7 @@
    "name": "browser_screenshot",
    "def": null,
    "meta": {
+    "imageResult": "screenshotPath",
     "group": "browser",
     "stepType": null,
     "access": "read",
@@ -7913,7 +7914,7 @@
     "resultShape": null,
     "fileArgs": [],
     "name": "browser_screenshot",
-    "description": "Take a screenshot of the current page",
+    "description": "Take a screenshot of the current page. A model that reads images is shown it directly.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -8550,6 +8551,7 @@
    "name": "desktop_observe",
    "def": null,
    "meta": {
+    "imageResult": "screenshotPath",
     "group": "desktop",
     "stepType": null,
     "access": "read",
@@ -8578,7 +8580,7 @@
     "resultShape": null,
     "fileArgs": [],
     "name": "desktop_observe",
-    "description": "Capture the current cloud computer screen plus its accessibility tree.",
+    "description": "Capture the current cloud computer screen plus its accessibility tree. A model that reads images is shown the screen directly.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -10659,6 +10661,7 @@
    "name": "android_observe",
    "def": null,
    "meta": {
+    "imageResult": "screenshotPath",
     "group": "android",
     "stepType": null,
     "access": "read",
@@ -10685,7 +10688,7 @@
     "resultShape": "device_ui",
     "fileArgs": [],
     "name": "android_observe",
-    "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes.",
+    "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes. A model that reads images is shown the screenshot directly.",
     "parameters": {
      "type": "object",
      "properties": {
@@ -10857,6 +10860,7 @@
    "name": "android_screenshot",
    "def": null,
    "meta": {
+    "imageResult": "screenshotPath",
     "group": "android",
     "stepType": null,
     "access": "read",
@@ -10883,7 +10887,7 @@
     "resultShape": null,
     "fileArgs": [],
     "name": "android_screenshot",
-    "description": "Capture a screenshot from the active Android device or emulator.",
+    "description": "Capture a screenshot from the active Android device or emulator. A model that reads images is shown it directly.",
     "parameters": {
      "type": "object",
      "properties": {}
@@ -18010,7 +18014,7 @@
      "image_path"
     ],
     "name": "analyze_image",
-    "description": "Analyze an image file using the best available vision-capable model. Use this to describe photos, read QR codes, extract text from screenshots, or answer visual questions.",
+    "description": "Ask a vision-capable model about an image file: describe a photo, read a QR code or text, or answer a visual question. A screenshot you are already shown does not need this; use it for a targeted question or when you read no images.",
     "parameters": {
      "type": "object",
      "properties": {

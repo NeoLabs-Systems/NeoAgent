@@ -49,6 +49,15 @@ func TestBillingFailureLeavesAggregatorFreeModels(t *testing.T) {
 	}
 }
 
+func TestModelRowKeepsWhatIsKnownAboutImageInput(t *testing.T) {
+	if m := modelFromRow(map[string]any{"id": "a::b"}); m.Vision != nil {
+		t.Fatalf("unknown became %v", *m.Vision)
+	}
+	if m := modelFromRow(map[string]any{"id": "a::b", "vision": false}); m.Vision == nil || *m.Vision {
+		t.Fatal("a model without image input was not recorded")
+	}
+}
+
 func TestModelRowsKeepPriceTier(t *testing.T) {
 	if m := modelFromRow(map[string]any{"id": "openrouter::x:free", "priceTier": "free"}); m.PriceTier != "free" {
 		t.Fatalf("price tier dropped: %+v", m)

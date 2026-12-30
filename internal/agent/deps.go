@@ -207,6 +207,9 @@ type Deps struct {
 	RateLimits *aimodels.RateLimiter
 	// Backend runs tools.
 	Backend ai.ToolBackend
+	// ImageFiles opens the images tools return, so the model can see them;
+	// nil leaves them as paths.
+	ImageFiles ai.ImageFiles
 	// Optional collaborators.
 	Messaging     Messaging
 	Voice         Voice

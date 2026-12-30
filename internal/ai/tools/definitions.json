@@ -413,6 +413,7 @@
   },
   {
    "name": "browser_screenshot",
+   "imageResult": "screenshotPath",
    "group": "browser",
    "access": "read",
    "stateScope": "browser",
@@ -429,7 +430,7 @@
    "policy": {
     "safe": true
    },
-   "description": "Take a screenshot of the current page",
+   "description": "Take a screenshot of the current page. A model that reads images is shown it directly.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -709,6 +710,7 @@
   },
   {
    "name": "desktop_observe",
+   "imageResult": "screenshotPath",
    "group": "desktop",
    "access": "read",
    "stateScope": "desktop",
@@ -724,7 +726,7 @@
    "policy": {
     "category": "desktop_control"
    },
-   "description": "Capture the current cloud computer screen plus its accessibility tree.",
+   "description": "Capture the current cloud computer screen plus its accessibility tree. A model that reads images is shown the screen directly.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -1435,6 +1437,7 @@
   },
   {
    "name": "android_observe",
+   "imageResult": "screenshotPath",
    "resultShape": "device_ui",
    "group": "android",
    "access": "read",
@@ -1448,7 +1451,7 @@
    "prerequisites": [
     "android"
    ],
-   "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes.",
+   "description": "Capture the current Android screen end-to-end: fresh screenshot, UI dump path, and a preview of visible UI nodes. A model that reads images is shown the screenshot directly.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -1487,6 +1490,7 @@
   },
   {
    "name": "android_screenshot",
+   "imageResult": "screenshotPath",
    "group": "android",
    "access": "read",
    "stateScope": "android",
@@ -1499,7 +1503,7 @@
    "prerequisites": [
     "android"
    ],
-   "description": "Capture a screenshot from the active Android device or emulator.",
+   "description": "Capture a screenshot from the active Android device or emulator. A model that reads images is shown it directly.",
    "parameters": {
     "type": "object",
     "properties": {}
@@ -4687,7 +4691,7 @@
     "vision",
     "analyze"
    ],
-   "description": "Analyze an image file using the best available vision-capable model. Use this to describe photos, read QR codes, extract text from screenshots, or answer visual questions.",
+   "description": "Ask a vision-capable model about an image file: describe a photo, read a QR code or text, or answer a visual question. A screenshot you are already shown does not need this; use it for a targeted question or when you read no images.",
    "fileArgs": [
     "image_path"
    ],

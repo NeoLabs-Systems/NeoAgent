@@ -79,8 +79,8 @@ func WriteWrapUp(ctx context.Context, s *Session, reason string, requestTurn *ll
 		if attempt > 0 {
 			transcript = flattenToolTurns(history, requestTurn)
 		}
-		messages := SanitizeConversationMessages(append(append([]llm.Message{}, transcript...),
-			llm.Message{Role: "system", Content: BuildWrapUpPrompt(reason, s.Options.Platform, formatting)}))
+		messages := s.readableMessages(SanitizeConversationMessages(append(append([]llm.Message{}, transcript...),
+			llm.Message{Role: "system", Content: BuildWrapUpPrompt(reason, s.Options.Platform, formatting)})))
 		result, err := s.Model.Provider.Chat(ctx, messages, nil, llm.Options{Model: s.Model.Model, MaxTokens: s.Options.MaxTokens, ReasoningEffort: s.Options.ReasoningEffort})
 		if err != nil {
 			if ctx.Err() != nil {

@@ -23,8 +23,9 @@ type Model struct {
 	Name     string `json:"name,omitempty"`
 	Provider string `json:"provider"`
 
-	ContextWindow int  `json:"contextWindow,omitempty"`
-	Vision        bool `json:"vision,omitempty"`
+	ContextWindow int `json:"contextWindow,omitempty"`
+	// Vision is what the provider states about image input; nil means it states nothing.
+	Vision *bool `json:"vision,omitempty"`
 
 	// CreatedAt is the public release date in milliseconds, when known.
 	CreatedAt     *float64 `json:"createdAt"`
