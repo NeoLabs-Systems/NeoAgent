@@ -22,27 +22,24 @@ func TestWebHistoryContextAndCompletedReply(t *testing.T) {
 	if _, err := db.W.Exec(`INSERT INTO agents (id,user_id,slug,display_name,is_default) VALUES ('main',1,'main','Main',1)`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.W.Exec(`INSERT INTO agent_settings (user_id,agent_id,key,value) VALUES (1,'main','web_chat_summary','"prior context"')`); err != nil {
+	if _, err := db.W.Exec(`INSERT INTO conversations (id,user_id,agent_id,platform,platform_chat_id) VALUES ('c',1,'main','web','c')`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := db.W.Exec(`INSERT INTO conversation_history (user_id,agent_id,role,content,created_at) VALUES (1,'main','user','first','2026-01-01'),(1,'main','assistant','second','2026-01-02'),(1,'main','user','third','2026-01-03')`); err != nil {
-		t.Fatal(err)
-	}
-	if _, err := db.W.Exec(`INSERT INTO conversations (id,user_id,agent_id,platform,platform_chat_id) VALUES ('c',1,'main','web','primary')`); err != nil {
+	if _, err := db.W.Exec(`INSERT INTO conversation_history (user_id,agent_id,conversation_id,role,content,created_at) VALUES (1,'main','c','user','first','2026-01-01'),(1,'main','c','assistant','second','2026-01-02'),(1,'main','c','user','third','2026-01-03')`); err != nil {
 		t.Fatal(err)
 	}
 	s := &socketServices{db: db, chats: &chats.Service{DB: db}}
-	got, err := s.WebContext(1, 2, "main", "c")
+	got, err := s.Recent(1, 2, "c")
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got.Summary != "prior context" || len(got.Recent) != 2 || got.Recent[0]["content"] != "second" || got.Recent[1]["content"] != "third" {
+	if len(got) != 2 || got[0]["content"] != "second" || got[1]["content"] != "third" {
 		t.Fatalf("context %#v", got)
 	}
-	if err := s.StoreWebReply(1, "main", "", sockets.RunResult{RunID: "r", Content: "ignored", Raw: map[string]any{"status": "failed"}}); err != nil {
+	if err := s.StoreWebReply(1, "main", "c", sockets.RunResult{RunID: "r", Content: "ignored", Raw: map[string]any{"status": "failed"}}); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.StoreWebReply(1, "main", "", sockets.RunResult{RunID: "r", Content: "answer", TotalTokens: 12, Raw: map[string]any{"status": "completed"}}); err != nil {
+	if err := s.StoreWebReply(1, "main", "c", sockets.RunResult{RunID: "r", Content: "answer", TotalTokens: 12, Raw: map[string]any{"status": "completed"}}); err != nil {
 		t.Fatal(err)
 	}
 	var count int

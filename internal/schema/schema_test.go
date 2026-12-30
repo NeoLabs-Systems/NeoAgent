@@ -218,3 +218,69 @@ func TestTriggersMoveOutOfTheTask(t *testing.T) {
 		t.Fatalf("second start: %v", err)
 	}
 }
+
+// Migration 28 makes the chat an agent always had one like any other.
+func TestTheMainChatBecomesAnOrdinaryOne(t *testing.T) {
+	d := open(t)
+	ctx := context.Background()
+	if err := applyBaseline(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	if err := dbx.Migrate(ctx, d.W, Steps()[:27]); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := d.W.ExecContext(ctx, `
+		INSERT INTO users (id, username, password) VALUES (1, 'u', 'x'), (2, 'v', 'x');
+		INSERT INTO agents (id, user_id, slug, display_name) VALUES ('old', 1, 'main', 'Main'), ('named', 1, 'named', 'Named'), ('loose', 1, 'loose', 'Loose'),
+			('empty', 1, 'empty', 'Empty'), ('ran', 1, 'ran', 'Ran'), ('other', 2, 'main', 'Main');
+		INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, title_set, session_key) VALUES
+			('c-old', 1, 'old', 'web', 'primary', 'Web chat', 0, 'web:primary'), ('c-named', 1, 'named', 'web', 'primary', 'Mine', 1, 'web:primary'),
+			('c-empty', 1, 'empty', 'web', 'primary', 'Web chat', 0, 'web:primary'), ('c-ran', 1, 'ran', 'web', 'primary', 'Web chat', 0, 'web:primary'),
+			('c-other', 2, 'other', 'web', 'primary', 'Web chat', 0, 'web:primary'),
+			('c-further', 1, 'old', 'web', 'c-further', 'Trip', 0, NULL), ('c-routine', 1, 'old', 'tasks', 'task:1', 'News', 0, NULL), ('c-sam', 1, 'old', 'telegram', '77', 'telegram — Sam', 0, NULL);
+		INSERT INTO conversation_history (id, user_id, agent_id, conversation_id, role, content) VALUES
+			(1, 1, 'old', NULL, 'assistant', 'Welcome'), (2, 1, 'old', 'c-old', 'user', char(10) || 'Compare the three offers for the new office and tell me which'),
+			(3, 1, 'old', 'c-routine', 'assistant', 'routine'), (4, 1, 'old', 'c-sam', 'user', 'spoken'), (5, 1, 'old', 'gone', 'assistant', 'deleted'),
+			(6, 1, 'old', 'c-further', 'user', 'only there'), (7, 1, 'named', NULL, 'user', 'Hello'), (8, 1, 'loose', NULL, 'assistant', 'A result'), (9, 2, 'other', NULL, 'user', 'Private');
+		INSERT INTO agent_runs (id, user_id, agent_id, conversation_id) VALUES ('r1', 1, 'ran', 'c-ran');
+		INSERT INTO agent_settings (user_id, agent_id, key, value) VALUES (1, 'old', 'web_chat_summary', '"They plan \"a move\"."'), (1, 'old', 'web_chat_summary_count', '4'), (1, 'old', 'theme', '1')`); err != nil {
+		t.Fatal(err)
+	}
+	rows := func(query string) string {
+		t.Helper()
+		var got string
+		if err := d.W.QueryRowContext(ctx, `SELECT COALESCE(group_concat(line, char(10)), '') FROM (`+query+`)`).Scan(&got); err != nil {
+			t.Fatal(err)
+		}
+		return got
+	}
+	chats := `SELECT agent_id || '=' || CASE agent_id WHEN 'loose' THEN 'new' ELSE id END || ' ' || title || ' [' || COALESCE(summary, '') || ']' AS line
+		FROM conversations WHERE platform = 'web' AND platform_chat_id = id AND session_key IS NULL ORDER BY agent_id, id`
+	wantChats := "loose=new A result []\nnamed=c-named Mine []\nold=c-further Trip []\n" +
+		"old=c-old Compare the three offers for the new office and… [They plan \"a move\".]\nother=c-other Private []\nran=c-ran  []"
+	messages := `SELECT c.agent_id || '=' || group_concat(h.id) AS line FROM conversations c JOIN conversation_history h ON h.conversation_id = c.id AND h.agent_id = c.agent_id
+		GROUP BY c.id ORDER BY c.agent_id, c.id`
+	const wantMessages = "loose=8\nnamed=7\nold=6\nold=1,2,3,4,5\nother=9"
+	// Twice, as on every later start.
+	for range 2 {
+		if err := Ensure(ctx, d.W); err != nil {
+			t.Fatal(err)
+		}
+		if got := rows(chats); got != wantChats {
+			t.Fatalf("chats\n%s\nwant\n%s", got, wantChats)
+		}
+		if got := rows(messages); got != wantMessages {
+			t.Fatalf("messages\n%s\nwant\n%s", got, wantMessages)
+		}
+	}
+	if got := rows(`SELECT id AS line FROM conversations WHERE platform_chat_id = 'primary' OR id = 'c-empty'`); got != "" {
+		t.Fatalf("left over: %s", got)
+	}
+	if got := rows(`SELECT key AS line FROM agent_settings`); got != "theme" {
+		t.Fatalf("settings %s", got)
+	}
+	// Search still finds what moved.
+	if got := rows(`SELECT rowid AS line FROM conversation_history_fts WHERE conversation_history_fts MATCH 'routine'`); got != "3" {
+		t.Fatalf("search %s", got)
+	}
+}

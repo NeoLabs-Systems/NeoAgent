@@ -19,6 +19,7 @@ import (
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
@@ -241,7 +242,7 @@ func newStack(t *testing.T, turns ...llm.Event) *stack {
 		DB: db, Emitter: events, Settings: fakeSettings{}, Models: fakeModels{provider}, Tools: fakeTools{registry},
 		Agents: agentscope.Resolver{DB: db}, Prompts: &ai.SystemPrompts{Sources: sources},
 		Failures: &aimodels.Failures{Store: &aimodels.HealthStore{DB: db}, Cooldowns: aimodels.DefaultCooldowns()},
-		Backend:  backend, Getenv: func(string) string { return "" },
+		Backend:  backend, Getenv: func(string) string { return "" }, OpenChat: (&chats.Service{DB: db}).OpenForWork,
 	})
 	t.Cleanup(func() { engine.Shutdown("test over", time.Second) })
 	return &stack{db: db, engine: engine, provider: provider, events: events, backend: backend}

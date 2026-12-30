@@ -448,6 +448,41 @@ func Steps() []dbx.Step {
 			) WITHOUT ROWID`)
 			return err
 		},
+		// 28: all chats of the app are alike: platform 'web' and their own id as
+		// platform_chat_id. The one marked 'primary' stood for everything of its
+		// agent that had no chat of its own. It keeps its id, gets those messages
+		// and the summary older versions kept in the settings, and is named after
+		// its first message unless the user named it. One that holds nothing goes.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `
+			INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, read_history_id)
+				SELECT lower(hex(randomblob(16))), h.user_id, h.agent_id, 'web', 'primary', '', MAX(h.id) FROM conversation_history h
+				WHERE h.agent_id IS NOT NULL
+					AND NOT EXISTS (SELECT 1 FROM conversations c WHERE c.id = h.conversation_id AND c.platform = 'web' AND c.platform_chat_id = c.id)
+					AND NOT EXISTS (SELECT 1 FROM conversations c WHERE c.user_id = h.user_id AND c.agent_id = h.agent_id AND c.platform = 'web' AND c.platform_chat_id = 'primary')
+				GROUP BY h.user_id, h.agent_id;
+			UPDATE conversation_history AS h SET conversation_id = (SELECT c.id FROM conversations c
+					WHERE c.user_id = h.user_id AND c.agent_id = h.agent_id AND c.platform = 'web' AND c.platform_chat_id = 'primary' ORDER BY c.rowid LIMIT 1)
+				WHERE h.agent_id IS NOT NULL
+					AND NOT EXISTS (SELECT 1 FROM conversations c WHERE c.id = h.conversation_id AND c.platform = 'web' AND c.platform_chat_id IN (c.id, 'primary'));
+			UPDATE conversations AS c SET summary = (SELECT CASE WHEN json_valid(s.value) THEN json_extract(s.value, '$') ELSE s.value END
+					FROM agent_settings s WHERE s.user_id = c.user_id AND s.agent_id = c.agent_id AND s.key = 'web_chat_summary')
+				WHERE c.platform = 'web' AND c.platform_chat_id = 'primary' AND COALESCE(c.summary, '') = '';
+			DELETE FROM agent_settings WHERE key IN ('web_chat_summary', 'web_chat_summary_count');
+			DELETE FROM user_settings WHERE key IN ('web_chat_summary', 'web_chat_summary_count');
+			DELETE FROM conversations AS c WHERE c.platform = 'web' AND c.platform_chat_id = 'primary' AND c.title_set = 0 AND COALESCE(c.summary, '') = ''
+				AND NOT EXISTS (SELECT 1 FROM conversation_history h WHERE h.conversation_id = c.id)
+				AND NOT EXISTS (SELECT 1 FROM conversation_messages m WHERE m.conversation_id = c.id)
+				AND NOT EXISTS (SELECT 1 FROM agent_runs r WHERE r.conversation_id = c.id)
+				AND NOT EXISTS (SELECT 1 FROM ui_surfaces u WHERE u.conversation_id = c.id)
+				AND NOT EXISTS (SELECT 1 FROM canvases v WHERE v.conversation_id = c.id);
+			UPDATE conversations AS c SET platform_chat_id = c.id, session_key = NULL, title = CASE c.title_set WHEN 1 THEN c.title ELSE COALESCE((
+					SELECT CASE WHEN length(line) > 48 THEN rtrim(substr(line, 1, 47)) || '…' ELSE line END
+					FROM (SELECT trim(replace(replace(h.content, char(13), ' '), char(10), ' ')) AS line, h.role, h.id FROM conversation_history h WHERE h.conversation_id = c.id)
+					WHERE line != '' ORDER BY role != 'user', id LIMIT 1), '') END
+				WHERE c.platform = 'web' AND c.platform_chat_id = 'primary'`)
+			return err
+		},
 	)
 }
 

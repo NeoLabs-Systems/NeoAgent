@@ -98,7 +98,7 @@ type Result struct {
 }
 
 // Context is who typed the command and where: a chat on a platform, or one of
-// the app's chats by its conversation (the agent's main chat when empty).
+// the app's chats by its conversation (the current one when empty).
 type Context struct {
 	UserID         int64
 	AgentID        string
@@ -166,8 +166,8 @@ type Catalog interface {
 type Conversations interface {
 	// Clear empties what the model reads of a conversation.
 	Clear(ctx context.Context, conversationID string) error
-	// AppChat is the agent's main chat in the app.
-	AppChat(ctx context.Context, userID int64, agentID string) (string, error)
+	// CurrentChat is the chat of the app a user means who names none.
+	CurrentChat(ctx context.Context, userID int64, agentID string) (string, error)
 	// ClearAppChat also empties what the app shows of the chat.
 	ClearAppChat(ctx context.Context, userID int64, conversationID string) error
 }
@@ -296,7 +296,7 @@ func (r *Router) chat(ctx context.Context, p Parsed, c Context) ([]string, error
 	if c.ConversationID != "" {
 		return []string{c.ConversationID}, nil
 	}
-	id, err := r.cfg.Conversations.AppChat(ctx, c.UserID, c.AgentID)
+	id, err := r.cfg.Conversations.CurrentChat(ctx, c.UserID, c.AgentID)
 	return []string{id}, err
 }
 

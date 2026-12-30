@@ -134,7 +134,7 @@ func TestClearedConversationStartsOverAndStillGetsItsReports(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	conversation, err := mm.DefaultWebConversationID(ctx, 1, "main-agent")
+	conversation, err := mm.EnsureConversation(ctx, 1, memory.ConversationParams{Platform: "web", PlatformChatID: "chat", AgentID: "main-agent"})
 	if err != nil {
 		t.Fatal(err)
 	}

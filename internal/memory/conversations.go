@@ -21,20 +21,15 @@ type ConversationParams struct {
 	Platform       string
 	PlatformChatID string
 	Title          string
-	SessionKey     string
 	AgentID        string
 }
 
 // EnsureConversation returns the id of the conversation of a chat, creating it
-// when it is new. The first web conversation of the main agent inherits the
-// summary older versions kept in settings.
+// when it is new.
 func (m *Manager) EnsureConversation(ctx context.Context, userID int64, p ConversationParams) (string, error) {
 	scoped, err := m.agentID(ctx, userID, p.AgentID)
 	if err != nil {
 		return "", err
-	}
-	if p.Platform == "" {
-		p.Platform = "web"
 	}
 	if p.Title == "" {
 		p.Title = "Conversation"
@@ -55,26 +50,10 @@ func (m *Manager) EnsureConversation(ctx context.Context, userID int64, p Conver
 	}
 
 	conversationID := m.newID()
-	migrated := ""
-	if p.Platform == "web" {
-		var slug sql.NullString
-		if _, err := one(ctx, m.db.W, []any{&slug}, `SELECT slug FROM agents WHERE user_id = ? AND id = ?`, userID, scoped); err != nil {
-			return "", err
-		}
-		if slug.String == "main" {
-			var legacy sql.NullString
-			if _, err := one(ctx, m.db.W, []any{&legacy}, `SELECT value FROM user_settings WHERE user_id = ? AND key = ?`, userID, "web_chat_summary"); err != nil {
-				return "", err
-			}
-			if legacy.Valid {
-				migrated = parseStringSetting(legacy.String)
-			}
-		}
-	}
 	_, err = m.db.W.ExecContext(ctx,
-		`INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, session_key, summary, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`,
-		conversationID, userID, scoped, p.Platform, chat, p.Title, nilIfEmptyStr(p.SessionKey), nilIfEmptyStr(migrated))
+		`INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, datetime('now'))`,
+		conversationID, userID, scoped, p.Platform, chat, p.Title)
 	return conversationID, err
 }
 
@@ -90,17 +69,6 @@ func (m *Manager) AssertOwnedConversation(ctx context.Context, userID int64, con
 		return "", ErrConversationNotFound
 	}
 	return id, nil
-}
-
-// DefaultWebConversationID is the conversation of the app's primary chat.
-func (m *Manager) DefaultWebConversationID(ctx context.Context, userID int64, agentID string) (string, error) {
-	scoped, err := m.agentID(ctx, userID, agentID)
-	if err != nil {
-		return "", err
-	}
-	return m.EnsureConversation(ctx, userID, ConversationParams{
-		Platform: "web", PlatformChatID: "primary", Title: "Web chat", SessionKey: "web:primary", AgentID: scoped,
-	})
 }
 
 // ConversationState returns the working state of a thread: its stored members
@@ -265,18 +233,6 @@ func (m *Manager) RecentThreads(ctx context.Context, userID int64, agentID, exce
 		}
 	}
 	return threads, nil
-}
-
-// SaveConversation appends one turn to the conversation history of a run.
-func (m *Manager) SaveConversation(ctx context.Context, userID int64, agentID, agentRunID, role, content string, metadata *jsx.Obj) error {
-	scoped, err := m.agentID(ctx, userID, agentID)
-	if err != nil {
-		return err
-	}
-	_, err = m.db.W.ExecContext(ctx,
-		`INSERT INTO conversation_history (user_id, agent_id, agent_run_id, role, content, metadata) VALUES (?, ?, ?, ?, ?, ?)`,
-		userID, scoped, nilIfEmptyStr(agentRunID), role, content, jsx.Marshal(objOrEmpty(metadata)))
-	return err
 }
 
 var (

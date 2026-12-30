@@ -19,8 +19,7 @@ func TestCommandRouterReachesItsDomains(t *testing.T) {
 	db := schematest.Open(t, filepath.Join(t.TempDir(), "commands.db"))
 	for _, q := range []string{`INSERT INTO users(id,username,password) VALUES(1,'owner','x')`,
 		`INSERT INTO agents(id,user_id,slug,display_name,is_default) VALUES('a1',1,'main','Main',1)`,
-		`INSERT INTO user_settings(user_id,key,value) VALUES(1,'ui_language','"de"')`,
-		`INSERT INTO agent_settings(user_id,agent_id,key,value) VALUES(1,'a1','web_chat_summary','"old"')`} {
+		`INSERT INTO user_settings(user_id,key,value) VALUES(1,'ui_language','"de"')`} {
 		if _, err := db.W.Exec(q); err != nil {
 			t.Fatal(err)
 		}
@@ -29,9 +28,9 @@ func TestCommandRouterReachesItsDomains(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	store := &settings.Store{DB: db}
+	store, appChats := &settings.Store{DB: db}, &chats.Service{DB: db}
 	router := commands.New(commands.Config{DB: db, Agents: agentscope.Resolver{DB: db}, Messages: fixedMessages{store}, Engine: commandEngine{link: &engineLink{}},
-		Conversations: commandConversations{db: db, memory: mm, chats: &chats.Service{DB: db}}})
+		Conversations: commandConversations{memory: mm, chats: appChats}})
 
 	stop, err := router.Dispatch(ctx, "/stop", commands.Context{UserID: 1, AgentID: "a1", Source: "messaging"})
 	if err != nil || !stop.Handled || stop.Content != "Gestoppt." {
@@ -43,7 +42,7 @@ func TestCommandRouterReachesItsDomains(t *testing.T) {
 	}
 	// Each chat's own conversation is emptied but stays where work under way
 	// reports back to.
-	web, err := mm.DefaultWebConversationID(ctx, 1, "a1")
+	web, err := currentChat(ctx, appChats, 1, "a1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -65,13 +64,8 @@ func TestCommandRouterReachesItsDomains(t *testing.T) {
 	if got := left(); got != "telegram:0 web:1" {
 		t.Fatalf("after clearing telegram: %s", got)
 	}
-	var n int
 	cleared, _ = router.Dispatch(ctx, "/clear", commands.Context{UserID: 1, AgentID: "a1", Source: "http"})
-	_ = db.R.QueryRow(`SELECT COUNT(*) FROM agent_settings WHERE key = 'web_chat_summary'`).Scan(&n)
-	if !cleared.Handled || n != 0 {
-		t.Fatalf("web summary kept: %d %+v", n, cleared)
-	}
-	if got := left(); got != "telegram:0 web:0" {
+	if got := left(); !cleared.Handled || got != "telegram:0 web:0" {
 		t.Fatalf("after clearing the app's chat: %s", got)
 	}
 }

@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -14,6 +15,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
+	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 )
 
 // gatedModel answers a message once its gate opens. seen gets the request that
@@ -111,7 +114,7 @@ func (a chatApp) state(t *testing.T, id string) string {
 
 func (a chatApp) transcript(t *testing.T, id string) string {
 	t.Helper()
-	recent, _, err := a.chats.Recent(context.Background(), 1, id, 50)
+	recent, err := a.chats.Recent(context.Background(), 1, id, 50)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -130,6 +133,51 @@ func wait[T any](t *testing.T, what string, ch <-chan T) T {
 	case <-time.After(20 * time.Second):
 		t.Fatal("timed out waiting for " + what)
 		panic("unreachable")
+	}
+}
+
+// A call shows in the chat it was started from. One that comes from nowhere the
+// app shows, such as a routine, or from a device that names no chat, joins the
+// chat the user was last in.
+func TestCallsJoinAChat(t *testing.T) {
+	ctx := context.Background()
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "calls.db"))
+	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'neo', 'x');
+		INSERT INTO agents (id, user_id, slug, display_name) VALUES ('a1', 1, 'main', 'Main');
+		INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title) VALUES ('routine', 1, 'a1', 'tasks', 'task:1', 'News')`); err != nil {
+		t.Fatal(err)
+	}
+	calls := callChats{&chats.Service{DB: db}}
+	chatFor := func(conversationID string) string {
+		t.Helper()
+		id, err := calls.ForCall(ctx, 1, "a1", conversationID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	first := chatFor("")
+	for _, m := range []voice.ChatMessage{{Role: "user", Content: "What's the weather?"}, {Role: "assistant", Content: "Sunny."}} {
+		m.UserID, m.AgentID, m.ChatID, m.Metadata = 1, "a1", first, map[string]any{"platform": "voice_live"}
+		if err := calls.Add(ctx, m); err != nil {
+			t.Fatal(err)
+		}
+	}
+	said, err := calls.chats.Recent(ctx, 1, first, 10)
+	if err != nil || len(said) != 2 || said[0]["role"] != "user" || said[1]["content"] != "Sunny." {
+		t.Fatalf("transcript %v, %v", said, err)
+	}
+	if chat, err := calls.chats.Chat(ctx, 1, first); err != nil || chat.Title != "What's the weather?" || chat.Unread {
+		t.Errorf("the call's chat: %+v, %v", chat, err)
+	}
+	other, err := calls.chats.Create(ctx, 1, "a1", "Trip")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for from, want := range map[string]string{other.ID: other.ID, "": first, "routine": first, "gone": first} {
+		if got := chatFor(from); got != want {
+			t.Errorf("a call from %q joins %s, want %s", from, got, want)
+		}
 	}
 }
 

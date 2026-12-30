@@ -27,7 +27,7 @@ The server opens both databases in the configured data directory in `cmd/neoagen
 | Security | `tool_policies`, `pending_approvals`, `tool_approval_log`, `approval_session_grants`, `credential_bindings`, `credential_usage_audit`, `access_audit_log` |
 | Devices and health | `desktop_companion_devices`, `geofences`, `health_metric_samples`, `health_sync_runs` |
 
-A `conversations` row is one conversation of an agent, on one platform. The app's chats are the rows with platform `web`: `platform_chat_id` is `primary` for the main chat and the row's own `id` for a further one. `title_set` marks a name the user gave, and `read_history_id` is the last message they have seen. Deleting a chat deletes its row, transcript and questions; its runs keep their log.
+A `conversations` row is one conversation of an agent, on one platform. The app's chats are the rows with platform `web` and their own `id` as `platform_chat_id`; what is said in them is in `conversation_history`. Messages of a messenger are in `messages`, by platform and chat. `title_set` marks a name the first message does not replace, and `read_history_id` is the last message the user has seen. Deleting a chat deletes its row, transcript and questions; its runs keep their log.
 
 The embedded baseline and the Go migration steps are the sources of truth for current tables, indexes and full-text search structures.
 

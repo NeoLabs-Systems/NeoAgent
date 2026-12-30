@@ -237,6 +237,9 @@ type Deps struct {
 	// ChatsChanged is told when a run starts or ends and when an answer was added
 	// to a chat of the app.
 	ChatsChanged func(userID int64)
+	// OpenChat makes sure the app has a chat with this id, for work that has no
+	// other to report to. A chat it makes is named after the work.
+	OpenChat func(ctx context.Context, userID int64, agentID, id, work string) error
 	// Getenv reads the environment; nil means os.Getenv.
 	Getenv func(string) string
 	// Stats hears anonymous product counts (internal/telemetry); nil records

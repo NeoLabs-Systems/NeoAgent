@@ -135,7 +135,7 @@ func TestRecentThreads(t *testing.T) {
 func TestClearedConversationTakesNoLateSummary(t *testing.T) {
 	mm, _, _ := newTestMemory(t)
 	ctx := context.Background()
-	id, err := mm.DefaultWebConversationID(ctx, 1, "main")
+	id, err := mm.EnsureConversation(ctx, 1, ConversationParams{Platform: "telegram", PlatformChatID: "1", AgentID: "main"})
 	if err != nil {
 		t.Fatal(err)
 	}

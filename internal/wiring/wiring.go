@@ -131,6 +131,7 @@ type App struct {
 	hubCancel context.CancelFunc
 	router    *neorouterapi.Service
 	memory    *memory.Manager
+	chats     *chats.Service
 	messaging *messaging.Manager
 	shared    *messaging.SharedConnections
 	tasks     *tasks.Runtime
@@ -381,8 +382,10 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		return dyn.Str(all["default_speech_model"])
 	}
 	voiceDir := voiceDirectory{catalog: catalog, dataDir: agentDataDir, decrypt: memMgr.DecryptLocal}
+	chatList := newChats(d.DB, msgMgr, link, emitter, app.log)
+	app.chats = chatList
 	voiceMgr, err := voice.NewManager(voice.ManagerConfig{DB: d.DB, Log: d.Log, Getenv: os.Getenv, Agents: agents, AI: voiceDir,
-		Persona: voicePersona{link: link, sources: &agent.PromptSources{DB: d.DB, Memory: memMgr}, mem: memMgr}, Engine: voiceEngine{link: link},
+		Persona: voicePersona{link: link, sources: &agent.PromptSources{DB: d.DB, Memory: memMgr}}, Chats: callChats{chatList}, Engine: voiceEngine{link: link},
 		Reply: voiceReplier{link: link, model: speechModel}, Render: prompts.Render, Sanitize: sanitize, HTTPClient: ssrf.NewClient(ssrf.Options{Timeout: 2 * time.Minute}),
 		ErrorFor: (&socketServices{users: d.Users}).ErrorMessageForUser, OnSessionOpened: d.Telemetry.VoiceSessionOpened})
 	if err != nil {
@@ -462,7 +465,6 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		},
 	})
 
-	chatList := newChats(d.DB, memMgr, link, emitter, app.log)
 	socketBackend := &socketServices{chats: chatList, link: link, db: d.DB, users: d.Users, agents: agents, mem: memMgr, msg: msgMgr, mcp: mcpMgr, integrations: intMgr, settings: baseSettings.Store}
 
 	svSvc := socialvideo.New(socialvideo.Config{Transcriber: videoTranscriber{voiceMgr}})

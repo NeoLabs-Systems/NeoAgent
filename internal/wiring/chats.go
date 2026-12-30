@@ -1,18 +1,44 @@
 package wiring
 
 import (
+	"context"
 	"log/slog"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
-	"github.com/NeoLabs-Systems/neoagent/internal/memory"
+	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
+	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
-// newChats builds the app's chats on the conversations the memory keeps.
-func newChats(db *dbx.DB, mem *memory.Manager, link *engineLink, emitter *deferredEmitter, log *slog.Logger) *chats.Service {
-	service := &chats.Service{DB: db, MainChat: mem.DefaultWebConversationID, Runs: link, Emit: emitter.EmitToUser, Log: log}
+// newChats builds the app's chats.
+func newChats(db *dbx.DB, msg *messaging.Manager, link *engineLink, emitter *deferredEmitter, log *slog.Logger) *chats.Service {
+	service := &chats.Service{DB: db, Runs: link, Addresses: msg.ConversationChatIDs, Emit: emitter.EmitToUser, Log: log}
 	emitter.onChatEvent = service.Refresh
 	return service
+}
+
+// currentChat is the id of the chat a user means who names none.
+func currentChat(ctx context.Context, from *chats.Service, userID int64, agentID string) (string, error) {
+	chat, err := from.Current(ctx, userID, agentID)
+	return chat.ID, err
+}
+
+// callChats shows calls in the app's chats.
+type callChats struct{ chats *chats.Service }
+
+func (c callChats) ForCall(ctx context.Context, userID int64, agentID, conversationID string) (string, error) {
+	if chat, err := c.chats.Chat(ctx, userID, conversationID); err == nil {
+		return chat.ID, nil
+	}
+	return currentChat(ctx, c.chats, userID, agentID)
+}
+
+func (c callChats) Add(ctx context.Context, m voice.ChatMessage) error {
+	entry := chats.Entry{UserID: m.UserID, AgentID: m.AgentID, RunID: m.RunID, ChatID: m.ChatID, Content: m.Content, Metadata: m.Metadata}
+	if m.Role == "user" {
+		return c.chats.AddUserMessage(ctx, entry)
+	}
+	return c.chats.AddReply(ctx, entry)
 }
 
 func (l *engineLink) Working(userID int64) map[string]bool {

@@ -72,11 +72,12 @@ func (e *Engine) enqueueNote(runID, content, reason, trigger string, metadata ma
 // reportRun is a run started to hand the agent news of work it left going.
 type reportRun struct {
 	userID int64
-	// route is the recorded resumeRoute of the run the work belongs to; when
-	// it names nowhere the report goes to agentID's web chat.
-	route, agentID string
-	triggerType    string
-	title, message string
+	// route is the recorded resumeRoute of the run the work belongs to. When
+	// it names nowhere, the reports on what runID left going get a chat of
+	// agentID's to themselves.
+	route, agentID, runID string
+	triggerType           string
+	title, message        string
 	// wokenBy is the trigger whose event the message carries; triggerType when
 	// empty.
 	wokenBy string
@@ -87,23 +88,15 @@ type reportRun struct {
 // with why it never got that far.
 func (e *Engine) startRunOnRoute(ctx context.Context, r reportRun, failed func(error)) <-chan error {
 	var route resumeRoute
-	var o Options
+	o := Options{TriggerType: r.triggerType, TriggerSource: "web"}
 	if r.route != "" && json.Unmarshal([]byte(r.route), &route) == nil && (route.AgentID != "" || route.TriggerSource != "" || route.ConversationID != "") {
 		o = route.options()
 		o.Context.RawUserMessage = ""
 		o.MediaAttachments = nil
-		if o.AgentID == "" {
-			o.AgentID = r.agentID
-		}
-		// The chat may have been deleted since; the main chat takes its reports.
-		if o.TriggerSource == "web" && o.ConversationID != "" && !e.conversationExists(ctx, o.ConversationID) && e.deps.Memory != nil {
-			o.ConversationID, _ = e.deps.Memory.DefaultWebConversationID(ctx, r.userID, o.AgentID)
-		}
-	} else {
-		o = Options{TriggerType: r.triggerType, TriggerSource: "web", AgentID: r.agentID}
-		if e.deps.Memory != nil {
-			o.ConversationID, _ = e.deps.Memory.DefaultWebConversationID(ctx, r.userID, r.agentID)
-		}
+	}
+	o.AgentID = orText(o.AgentID, r.agentID)
+	if orText(o.TriggerSource, "web") == "web" {
+		o.ConversationID = e.openChat(ctx, r.userID, o.AgentID, orText(o.ConversationID, r.runID), r.title)
 	}
 	o.Title, o.WokenBy = r.title, orText(r.wokenBy, r.triggerType)
 	started := make(chan error, 1)

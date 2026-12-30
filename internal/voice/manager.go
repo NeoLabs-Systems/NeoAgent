@@ -51,6 +51,7 @@ type ManagerConfig struct {
 	Agents  Agents
 	AI      AIDirectory
 	Persona Persona
+	Chats   Chats
 	Engine  Engine
 	// Reply answers calls through the speech pipeline; nil leaves it out.
 	Reply    Replier
@@ -79,7 +80,10 @@ type Call struct {
 	AgentID        string
 	Platform       string
 	DevicePlatform string
+	// ConversationID is what the call goes on from, ChatID the chat that shows
+	// it; they differ only when the former has no chat.
 	ConversationID string
+	ChatID         string
 	AgentInitiated bool
 	Provider       LiveProvider
 	tasks          *taskBridge
@@ -184,9 +188,11 @@ type OpenOptions struct {
 	UserID  int64
 	AgentID string
 	// SessionID names the call; a known id reattaches instead of starting over.
-	SessionID          string
-	Platform           string
-	Sink               livevoice.Sink
+	SessionID string
+	Platform  string
+	Sink      livevoice.Sink
+	// OriginConversation is where the call was started; empty when the client
+	// names no chat.
 	OriginConversation string
 	AgentInitiated     bool
 	// InputMode overrides the account's input mode (the wearable is push-to-talk).
@@ -209,7 +215,7 @@ func (m *Manager) OpenSession(ctx context.Context, o OpenOptions) (*Call, error)
 		if err := assertOwner(existing, o.UserID); err != nil {
 			return nil, err
 		}
-		if err := existing.Attach(ctx, o.Sink); err != nil {
+		if err := existing.Attach(ctx, chatSink{o.Sink, existing.ChatID}); err != nil {
 			return nil, err
 		}
 		return existing, nil
@@ -263,13 +269,11 @@ func (m *Manager) start(ctx context.Context, o OpenOptions, agentID string, prov
 	if id == "" {
 		id = newRunID()
 	}
-	conversationID := o.OriginConversation
-	if conversationID == "" {
-		if conversationID, err = m.cfg.Persona.DefaultWebConversationID(o.UserID, agentID); err != nil {
-			return nil, err
-		}
+	chatID, err := m.cfg.Chats.ForCall(ctx, o.UserID, agentID, o.OriginConversation)
+	if err != nil {
+		return nil, err
 	}
-	call := m.newCall(id, o, agentID, conversationID, provider, model, configured, creds)
+	call := m.newCall(id, o, agentID, chatID, provider, model, configured, creds)
 
 	m.mu.Lock()
 	m.sessions[id] = call
@@ -288,19 +292,36 @@ func (m *Manager) start(ctx context.Context, o OpenOptions, agentID string, prov
 	return call, nil
 }
 
-func (m *Manager) newCall(id string, o OpenOptions, agentID, conversationID string, provider LiveProvider, model LiveModel, settings RuntimeSettings, creds Credentials) *Call {
+// chatSink tells the client, once a call is ready, which chat shows it.
+type chatSink struct {
+	livevoice.Sink
+	chatID string
+}
+
+func (s chatSink) Send(kind string, payload map[string]any) {
+	if kind == "session_ready" {
+		payload["conversationId"] = s.chatID
+	}
+	s.Sink.Send(kind, payload)
+}
+
+func (m *Manager) newCall(id string, o OpenOptions, agentID, chatID string, provider LiveProvider, model LiveModel, settings RuntimeSettings, creds Credentials) *Call {
+	conversationID := o.OriginConversation
+	if conversationID == "" {
+		conversationID = chatID
+	}
 	render := m.cfg.Render
 	bridge := newTaskBridge(m.cfg.Engine, render, m.sanitizeError, m.cfg.Log)
 	bridge.userID, bridge.agentID, bridge.sessionID, bridge.conversationID = o.UserID, agentID, id, conversationID
 	call := &Call{
 		UserID: o.UserID, AgentID: agentID, Platform: o.Platform, DevicePlatform: o.DevicePlatform,
-		ConversationID: conversationID, AgentInitiated: o.AgentInitiated, Provider: provider, tasks: bridge,
+		ConversationID: conversationID, ChatID: chatID, AgentInitiated: o.AgentInitiated, Provider: provider, tasks: bridge,
 	}
 	call.Session = livevoice.NewSession(livevoice.Config{
 		ID:       id,
 		Provider: livevoice.Provider{ID: provider.ID, InputSampleRate: provider.InputSampleRate, OutputSampleRate: provider.OutputSampleRate},
 		Settings: livevoice.Settings{Model: model.ID, Voice: settings.LiveVoice, InputMode: settings.InputMode},
-		Sink:     o.Sink,
+		Sink:     chatSink{o.Sink, chatID},
 		NewAdapter: func(h livevoice.Handlers) livevoice.Adapter {
 			return m.newAdapter(o.UserID, agentID, provider, model, settings, creds, h)
 		},
@@ -311,7 +332,7 @@ func (m *Manager) newCall(id string, o OpenOptions, agentID, conversationID stri
 			})
 		},
 		Tasks:        bridge,
-		Store:        turnStore{db: m.cfg.DB, userID: o.UserID, agentID: agentID, conversationID: conversationID, sessionID: id},
+		Store:        turnStore{db: m.cfg.DB, chats: m.cfg.Chats, userID: o.UserID, agentID: agentID, conversationID: conversationID, chatID: chatID, sessionID: id},
 		Texts:        m.texts(),
 		DelegateTool: toolRunTask,
 		ErrorFor:     func(err error) string { return m.cfg.ErrorFor(o.UserID, err) },

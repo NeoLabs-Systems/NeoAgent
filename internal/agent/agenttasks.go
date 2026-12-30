@@ -327,10 +327,7 @@ func (e *Engine) startTaskRun(ctx context.Context, t *AgentTask) {
 		parentTrust = requester.Trust()
 	}
 	brief := e.buildBrief(ctx, claimed, owner)
-	conversation := ""
-	if e.deps.Memory != nil {
-		conversation, _ = e.deps.Memory.DefaultWebConversationID(ctx, claimed.UserID, owner.ID)
-	}
+	conversation := e.openChat(ctx, claimed.UserID, owner.ID, taskChat(claimed), claimed.Task)
 	o := Options{RunID: runID, AgentID: owner.ID, Title: claimed.Task, TriggerType: "agent_delegation", TriggerSource: "agent_delegation",
 		ConversationID: conversation, SkipConversationHistory: true, ParentTrust: parentTrust, ParentRunID: claimed.ParentRunID}
 	taskID := claimed.ID
@@ -417,13 +414,23 @@ func (e *Engine) finishTask(ctx context.Context, t *AgentTask, status, result, e
 	}
 	e.recordTaskEvent(ctx, settled, status)
 	if status == "completed" {
-		meta, _ := json.Marshal(map[string]any{"platform": "agent_task", "agentTask": map[string]any{"id": settled.ID, "mode": settled.Mode,
-			"goal": ai.ClampRunContext(settled.Task, 300), "requester": e.agentName(ctx, settled.UserID, settled.ParentAgentID)}})
-		e.addAnswer(ctx, settled.UserID, settled.TargetAgentID, settled.ChildRunID, "", settled.ResultSummary, string(meta))
+		e.showTaskEnd(ctx, settled, settled.ResultSummary)
 	} else {
+		e.showTaskEnd(ctx, settled, settled.Error)
 		e.cancelOpenChildren(ctx, settled, "The task it was part of ended.")
 	}
 	e.notifyRequester(ctx, settled)
+}
+
+// taskChat is the chat in which an agent works on a task, in as many runs as
+// that takes. An agent that takes the task over has its own.
+func taskChat(t *AgentTask) string { return t.ID + ":" + t.TargetAgentID }
+
+// showTaskEnd puts a task's result, or why it has none, into its chat.
+func (e *Engine) showTaskEnd(ctx context.Context, t *AgentTask, text string) {
+	meta, _ := json.Marshal(map[string]any{"platform": "agent_task", "agentTask": map[string]any{"id": t.ID, "mode": t.Mode,
+		"goal": ai.ClampRunContext(t.Task, 300), "requester": e.agentName(ctx, t.UserID, t.ParentAgentID)}})
+	e.addAnswer(ctx, t.UserID, t.TargetAgentID, t.ChildRunID, taskChat(t), text, string(meta))
 }
 
 func (e *Engine) cancelTask(ctx context.Context, t *AgentTask, reason string) bool {
@@ -435,6 +442,7 @@ func (e *Engine) cancelTask(ctx context.Context, t *AgentTask, reason string) bo
 		e.StopRun(t.ChildRunID, reason)
 	}
 	e.recordTaskEvent(ctx, cancelled, "cancelled")
+	e.showTaskEnd(ctx, cancelled, cancelled.Error)
 	e.cancelOpenChildren(ctx, cancelled, reason)
 	return true
 }
@@ -516,7 +524,7 @@ func (e *Engine) startReportRun(ctx context.Context, t *AgentTask) {
 	}
 	message := e.renderTaskUpdate(ctx, []*AgentTask{t}, instruction)
 	taskID := t.ID
-	e.startRunOnRoute(ctx, reportRun{userID: t.UserID, route: t.ReplyRoute, agentID: t.ParentAgentID, triggerType: "agent_task",
+	e.startRunOnRoute(ctx, reportRun{userID: t.UserID, route: t.ReplyRoute, agentID: t.ParentAgentID, runID: t.ParentRunID, triggerType: "agent_task",
 		title: "Update: " + ai.ClampRunContext(t.Task, 80), message: message}, func(err error) {
 		e.log.Error("Reporting agent task failed", "task", taskID, "error", err)
 		e.tasks().update(context.Background(), taskID, taskUpdate{reportPending: ptr(true)})

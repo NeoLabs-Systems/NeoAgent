@@ -306,7 +306,7 @@ func (e *Engine) startJobReportRun(ctx context.Context, j *backgroundJob, rep jo
 		return
 	}
 	id := j.ID
-	e.startRunOnRoute(ctx, reportRun{userID: j.UserID, route: j.Route, agentID: j.AgentID, triggerType: "background_job",
+	e.startRunOnRoute(ctx, reportRun{userID: j.UserID, route: j.Route, agentID: j.AgentID, runID: j.RunID, triggerType: "background_job",
 		title: "Background command ended: " + ai.ClampRunContext(j.Command, 60), message: rep.render(jobRunInstruction)}, func(err error) {
 		e.log.Error("Reporting background job failed", "job", id, "error", err)
 		e.execDB(context.Background(), `UPDATE background_jobs SET reported_at = NULL WHERE id = ?`, id)

@@ -72,11 +72,28 @@ type Persona interface {
 	Sections(ctx context.Context, userID int64, agentID string) ([]string, error)
 	// LocalNow is the owner's current local time as the prompt shows it.
 	LocalNow(userID int64) string
-	// DefaultWebConversationID is the conversation a call joins.
-	DefaultWebConversationID(userID int64, agentID string) (string, error)
 	// RecentContext is the conversation thread behind a call: its summary and
 	// the latest messages (role, text, and whether a message carries tool calls).
 	RecentContext(conversationID string, limit int) (Context, error)
+}
+
+// Chats is where the app shows what is said on a call.
+type Chats interface {
+	// ForCall is the chat that shows a call: the one it was started from, else
+	// the user's current one with the agent. A call can come from a
+	// conversation the app shows no chat of, such as a routine's.
+	ForCall(ctx context.Context, userID int64, agentID, conversationID string) (string, error)
+	// Add puts what was said into a chat.
+	Add(ctx context.Context, m ChatMessage) error
+}
+
+// ChatMessage is what one side said, or the outcome of the hand-off RunID.
+type ChatMessage struct {
+	UserID                 int64
+	AgentID, ChatID, RunID string
+	Role, Content          string
+	// Metadata is stored as JSON.
+	Metadata any
 }
 
 // Context is a conversation's summary and recent messages.

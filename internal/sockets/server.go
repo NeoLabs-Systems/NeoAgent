@@ -268,6 +268,21 @@ func (c *client) agentFor(candidate string) (string, error) {
 	return c.srv.cfg.Services.Agents.Resolve(context.Background(), c.userID, candidate)
 }
 
+// agentOf is the agent of a chat of the user's, whatever the client says; one
+// that names no chat gets the agent it asks for.
+func (c *client) agentOf(conversationID, candidate string) (string, error) {
+	if conversationID != "" {
+		owner, err := c.srv.cfg.Services.Conversations.Owner(c.userID, conversationID)
+		if err != nil {
+			return "", err
+		}
+		if owner != "" {
+			candidate = owner
+		}
+	}
+	return c.agentFor(candidate)
+}
+
 func agentCandidate(data map[string]any) string {
 	return firstTruthy(data["agentId"], data["agent_id"])
 }

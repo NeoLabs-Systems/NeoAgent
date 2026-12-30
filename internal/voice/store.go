@@ -9,13 +9,15 @@ import (
 )
 
 // turnStore keeps what is said on a call. A spoken turn is stored exactly like
-// a typed one: in the web chat history the app renders, and in the
-// conversation thread that later runs load as context.
+// a typed one: in the chat the app shows, and in the conversation thread that
+// later runs load as context.
 type turnStore struct {
 	db             *dbx.DB
+	chats          Chats
 	userID         int64
 	agentID        string
 	conversationID string
+	chatID         string
 	sessionID      string
 }
 
@@ -37,29 +39,23 @@ func (s turnStore) RecordTurn(role, content string) error {
 	if text == "" {
 		return nil
 	}
-	meta, _ := json.Marshal(turnMetadata{Platform: "voice_live", SessionID: s.sessionID})
 	ctx := context.Background()
-	if _, err := s.db.W.ExecContext(ctx, `INSERT INTO conversation_history (
-		user_id, agent_id, conversation_id, role, content, metadata
-	) VALUES (?, ?, ?, ?, ?, ?)`, s.userID, nullable(s.agentID), nullable(s.conversationID), role, text, string(meta)); err != nil {
+	metadata := turnMetadata{Platform: "voice_live", SessionID: s.sessionID}
+	if err := s.chats.Add(ctx, ChatMessage{UserID: s.userID, AgentID: s.agentID, ChatID: s.chatID, Role: role, Content: text, Metadata: metadata}); err != nil {
 		return err
 	}
-	if s.conversationID == "" {
-		return nil
-	}
+	meta, _ := json.Marshal(metadata)
+	// The user may delete the chat during the call.
 	_, err := s.db.W.ExecContext(ctx, `INSERT INTO conversation_messages (
 		conversation_id, agent_id, role, content, metadata_json
-	) VALUES (?, ?, ?, ?, ?)`, s.conversationID, nullable(s.agentID), role, text, string(meta))
+	) SELECT ?1, ?2, ?3, ?4, ?5 WHERE EXISTS (SELECT 1 FROM conversations WHERE id = ?1)`, s.conversationID, nullable(s.agentID), role, text, string(meta))
 	return err
 }
 
 // RecordTaskReply stores the reply of a hand-off that finishes after the call
-// ended or was never heard. Like a web chat run, its reply joins the chat
-// history (the run itself already stored it in the conversation thread).
+// ended or was never heard. Like a typed request's, its reply joins the chat
+// (the run itself already stored it in the conversation thread).
 func (s turnStore) RecordTaskReply(runID, content string) error {
-	meta, _ := json.Marshal(turnMetadata{Platform: "voice_live"})
-	_, err := s.db.W.ExecContext(context.Background(), `INSERT INTO conversation_history (
-		user_id, agent_id, agent_run_id, conversation_id, role, content, metadata
-	) VALUES (?, ?, ?, ?, 'assistant', ?, ?)`, s.userID, nullable(s.agentID), runID, nullable(s.conversationID), content, string(meta))
-	return err
+	return s.chats.Add(context.Background(), ChatMessage{UserID: s.userID, AgentID: s.agentID, ChatID: s.chatID, RunID: runID,
+		Role: "assistant", Content: content, Metadata: turnMetadata{Platform: "voice_live"}})
 }

@@ -10,13 +10,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/textx"
 )
 
-// Keys and limits of the web chat summary.
-const (
-	WebSummaryKey       = "web_chat_summary"
-	WebSummaryCountKey  = "web_chat_summary_count"
-	SummaryTriggerCount = 12
-	MaxSummaryChars     = 6000
-)
+// MaxSummaryChars is how much of a conversation summary a prompt carries.
+const MaxSummaryChars = 6000
 
 // ClampSummary trims a conversation summary to its maximum length.
 func ClampSummary(text string) string {

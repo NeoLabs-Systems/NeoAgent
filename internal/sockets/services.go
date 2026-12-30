@@ -70,7 +70,6 @@ type RunOptions struct {
 	ConversationID string
 	TriggerSource  string
 	PriorMessages  []map[string]any
-	PriorSummary   any
 	// Client holds only the keys clientRunOptions lets through: agentId,
 	// agent_id and conversationId of the client's options object.
 	Client map[string]any
@@ -120,14 +119,8 @@ type Conversations interface {
 	// Owner is the agent a conversation of the user belongs to, empty when no
 	// agent has it. It fails when the conversation is not the user's.
 	Owner(userID int64, conversationID string) (agentID string, err error)
-	DefaultWebID(userID int64, agentID string) (string, error)
-}
-
-// ChatContext is getWebChatContext: the recent messages of the web chat and
-// its rolling summary.
-type ChatContext struct {
-	Recent  []map[string]any // {role, content, ...}
-	Summary any
+	// Current is the chat with an agent that a client means when it names none.
+	Current(userID int64, agentID string) (string, error)
 }
 
 // UserMessage is what the user wrote in a chat.
@@ -143,7 +136,8 @@ type Chat interface {
 	// EnsureSettings is ensureDefaultAiSettings + getAiSettings and returns the
 	// chat_history_window.
 	EnsureSettings(userID int64, agentID string) (historyWindow int, err error)
-	WebContext(userID int64, historyWindow int, agentID, conversationID string) (ChatContext, error)
+	// Recent is the end of a chat, oldest message first: {role, content}.
+	Recent(userID int64, limit int, conversationID string) ([]map[string]any, error)
 	StoreUserMessage(ctx context.Context, m UserMessage) error
 	StoreWebReply(userID int64, agentID, conversationID string, result RunResult) error
 }
@@ -162,6 +156,9 @@ type OpenVoiceSession struct {
 	AgentID   string
 	Peer      Peer
 	SessionID string // empty to start a new session
+	// ConversationID is the chat the call was started from, empty when the
+	// client names none.
+	ConversationID string
 }
 
 // VoiceRuntime is voice/voice_runtime_manager.

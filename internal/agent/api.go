@@ -22,21 +22,17 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
 
-// ChatContext is the web chat's recent messages and rolling summary.
-type ChatContext struct {
-	Recent  []map[string]any
-	Summary string
-}
-
 // APIDeps are what the run routes need beyond the engine.
 type APIDeps struct {
 	// Commands handles chat commands; handled reports whether task was one.
 	Commands func(ctx context.Context, task string, userID int64, agentID, conversationID string) (handled bool, content string, events any, err error)
 	// OwnedConversation checks the conversation a request names and tells whose
 	// it is; agentID is empty when no agent has it.
-	OwnedConversation   func(ctx context.Context, userID int64, conversationID string) (agentID string, err error)
-	DefaultConversation func(ctx context.Context, userID int64, agentID string) (string, error)
-	WebContext          func(ctx context.Context, userID int64, agentID, conversationID string) (ChatContext, int, error)
+	OwnedConversation func(ctx context.Context, userID int64, conversationID string) (agentID string, err error)
+	// CurrentChat is the chat of a request that names none.
+	CurrentChat func(ctx context.Context, userID int64, agentID string) (string, error)
+	// RecentMessages is the end of a chat, as many messages as window says.
+	RecentMessages func(ctx context.Context, userID int64, agentID, conversationID string) (recent []map[string]any, window int, err error)
 	// StoreUserMessage adds what the user wrote to a chat.
 	StoreUserMessage func(ctx context.Context, userID int64, agentID, conversationID, content string) error
 }
@@ -143,7 +139,7 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 		owner, err = a.deps.OwnedConversation(ctx, userID, conversationID)
 		agentID = orText(owner, agentID)
 	} else {
-		conversationID, err = a.deps.DefaultConversation(ctx, userID, agentID)
+		conversationID, err = a.deps.CurrentChat(ctx, userID, agentID)
 	}
 	if err != nil {
 		httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
@@ -166,17 +162,16 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 		a.e.log.Error("Could not store a chat message", "error", err)
 	}
 	var prior []map[string]any
-	var summary string
-	if a.deps.WebContext != nil {
-		chat, window, err := a.deps.WebContext(ctx, userID, agentID, conversationID)
+	if a.deps.RecentMessages != nil {
+		recent, window, err := a.deps.RecentMessages(ctx, userID, agentID, conversationID)
 		if err == nil {
 			last := -1
-			for i, m := range chat.Recent {
+			for i, m := range recent {
 				if m["role"] == "user" && m["content"] == task {
 					last = i
 				}
 			}
-			for i, m := range chat.Recent {
+			for i, m := range recent {
 				if i != last {
 					prior = append(prior, m)
 				}
@@ -184,7 +179,6 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 			if len(prior) > window {
 				prior = prior[len(prior)-window:]
 			}
-			summary = chat.Summary
 		}
 	}
 	opts, _ := body["options"].(map[string]any)
@@ -199,7 +193,7 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 	result, err := a.e.Run(ctx, userID, task, Options{
 		AgentID: agentID, ConversationID: conversationID,
 		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID,
-		PriorMessages: messagesFromRows(prior), PriorSummary: summary,
+		PriorMessages: messagesFromRows(prior),
 	})
 	if err != nil {
 		a.e.log.Error("Run failed", "error", err)

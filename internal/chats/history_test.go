@@ -9,21 +9,22 @@ import (
 	"testing"
 )
 
-// The chat reads oldest first, merges other platforms' messages and pages
-// backwards with the cursor the previous page returned.
+// A chat reads oldest first, merges what was said on calls with the messages
+// of its platform and pages backwards with the cursor the previous page
+// returned.
 func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 	f := newFixture(t)
 	db := f.db
 	for _, statement := range []string{
 		// Both stored time formats, and a tie between the two tables.
-		`INSERT INTO conversation_history (user_id, agent_id, role, content, created_at) VALUES
-			(1, 'a1', 'user', 'one', '2026-01-01 10:00:00'),
-			(1, 'a1', 'assistant', 'three', '2026-01-01 10:02:00'),
-			(1, 'a1', 'user', 'five', '2026-01-01 10:04:00')`,
-		`INSERT INTO messages (user_id, agent_id, role, content, platform, metadata, created_at) VALUES
-			(1, 'a1', 'user', 'two', 'telegram', '{"senderName":"Sam"}', '2026-01-01T10:01:00.000Z'),
-			(1, 'a1', 'user', 'four', 'telegram', NULL, '2026-01-01 10:02:00'),
-			(1, 'a1', 'user', 'web copy', 'web', NULL, '2026-01-01 10:05:00')`,
+		`INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title) VALUES ('sam', 1, 'a1', 'telegram', '77', 'telegram — Sam')`,
+		`INSERT INTO conversation_history (user_id, agent_id, conversation_id, role, content, created_at) VALUES
+			(1, 'a1', 'sam', 'user', 'one', '2026-01-01 10:00:00'),
+			(1, 'a1', 'sam', 'assistant', 'three', '2026-01-01 10:02:00'),
+			(1, 'a1', 'sam', 'user', 'five', '2026-01-01 10:04:00')`,
+		`INSERT INTO messages (user_id, agent_id, role, content, platform, platform_chat_id, metadata, created_at) VALUES
+			(1, 'a1', 'user', 'two', 'telegram', '77', '{"senderName":"Sam"}', '2026-01-01T10:01:00.000Z'),
+			(1, 'a1', 'user', 'four', 'telegram', '77', NULL, '2026-01-01 10:02:00')`,
 	} {
 		if _, err := db.W.Exec(statement); err != nil {
 			t.Fatal(err)
@@ -38,6 +39,7 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 		NextBeforeID        string           `json:"nextBeforeId"`
 	}
 	get := func(params url.Values) (p page, contents []string) {
+		params.Set("conversationId", "sam")
 		code, body := f.call(t, 1, "GET", "/api/agents/chat-history?"+params.Encode(), "")
 		if code != http.StatusOK {
 			t.Fatalf("status %d: %s", code, body)
@@ -73,8 +75,8 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 	// The cursor is a string in JSON, but the tables use integer IDs. Make
 	// the last digit roll over during a burst in one second and page through it.
 	for i := 0; i < 12; i++ {
-		_, err := db.W.Exec(`INSERT INTO conversation_history (user_id, agent_id, role, content, created_at)
-            VALUES (1, 'a1', 'user', ?, '2026-01-02 12:30:01')`, fmt.Sprint(i))
+		_, err := db.W.Exec(`INSERT INTO conversation_history (user_id, agent_id, conversation_id, role, content, created_at)
+            VALUES (1, 'a1', 'sam', 'user', ?, '2026-01-02 12:30:01')`, fmt.Sprint(i))
 		if err != nil {
 			t.Fatal(err)
 		}

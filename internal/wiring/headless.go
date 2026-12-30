@@ -13,6 +13,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agentimport"
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 )
 
@@ -53,12 +54,16 @@ func (a *App) RunHeadless(ctx context.Context, req HeadlessRequest) (agent.Resul
 			return agent.Result{}, err
 		}
 	}
-	conversation, err := a.memory.DefaultWebConversationID(ctx, userID, agentID)
+	if a.engine == nil {
+		return agent.Result{}, errEngineNotReady
+	}
+	chat, err := a.chats.Create(ctx, userID, agentID, "")
 	if err != nil {
 		return agent.Result{}, err
 	}
-	if a.engine == nil {
-		return agent.Result{}, errEngineNotReady
+	// The app shows the run in a chat of its own, named after the instruction.
+	if err := a.chats.AddUserMessage(ctx, chats.Entry{UserID: userID, AgentID: agentID, ChatID: chat.ID, Content: req.Instruction, Metadata: map[string]any{"platform": "cli"}}); err != nil {
+		return agent.Result{}, err
 	}
 	restore, err := a.lendHeadlessWorkspace(ctx, userID, req.WorkspaceRoot, logf)
 	if err != nil {
@@ -67,10 +72,14 @@ func (a *App) RunHeadless(ctx context.Context, req HeadlessRequest) (agent.Resul
 	// Partial output is what a grader needs most, so it comes back even when
 	// the run fails.
 	defer restore()
-	return a.engine.Run(ctx, userID, req.Instruction, agent.Options{
-		AgentID: agentID, ConversationID: conversation, DeviceTarget: "cloud", WorkspaceRoot: req.WorkspaceRoot,
+	result, err := a.engine.Run(ctx, userID, req.Instruction, agent.Options{
+		AgentID: agentID, ConversationID: chat.ID, DeviceTarget: "cloud", WorkspaceRoot: req.WorkspaceRoot,
 		TriggerType: "user", TriggerSource: "cli", Model: selection,
 	})
+	if err == nil {
+		err = storeWebReply(a.chats, userID, agentID, chat.ID, result.RunID, result.Content, result.Status, result.TotalTokens, nil)
+	}
+	return result, err
 }
 
 // headlessAgent is the account and agent a CLI run acts as: the install's

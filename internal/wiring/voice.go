@@ -16,7 +16,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
-	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
@@ -276,7 +275,6 @@ func (v voiceEngine) ApplyBackgroundAction(userID int64, agentID string, runs []
 type voicePersona struct {
 	link    *engineLink
 	sources *agent.PromptSources
-	mem     *memory.Manager
 }
 
 func (p voicePersona) Sections(ctx context.Context, userID int64, agentID string) ([]string, error) {
@@ -285,10 +283,6 @@ func (p voicePersona) Sections(ctx context.Context, userID int64, agentID string
 
 func (p voicePersona) LocalNow(userID int64) string {
 	return p.sources.LocalNow(context.Background(), userID, time.Now())
-}
-
-func (p voicePersona) DefaultWebConversationID(userID int64, agentID string) (string, error) {
-	return p.mem.DefaultWebConversationID(context.Background(), userID, agentID)
 }
 
 func (p voicePersona) RecentContext(conversationID string, limit int) (voice.Context, error) {
@@ -389,7 +383,7 @@ func (s socketVoice) OpenFlutterSession(ctx context.Context, o sockets.OpenVoice
 	if o.Peer == nil {
 		return "", errors.New("Socket is required to open a voice session.")
 	}
-	call, err := s.m.OpenFlutterSession(ctx, voice.OpenOptions{UserID: o.UserID, AgentID: o.AgentID, SessionID: o.SessionID, Sink: peerSink(o.Peer)})
+	call, err := s.m.OpenFlutterSession(ctx, voice.OpenOptions{UserID: o.UserID, AgentID: o.AgentID, SessionID: o.SessionID, OriginConversation: o.ConversationID, Sink: peerSink(o.Peer)})
 	if err != nil {
 		return "", err
 	}

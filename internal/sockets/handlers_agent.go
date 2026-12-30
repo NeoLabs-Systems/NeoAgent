@@ -141,24 +141,15 @@ func (c *client) agentRun(ev *realtime.Event) {
 		})
 	}
 
-	owner := ""
-	if conversationID != "" {
-		var err error
-		if owner, err = svc.Conversations.Owner(c.userID, conversationID); err != nil {
-			fail(err)
-			return
-		}
-	}
 	// {...options, agentId: data.agentId}: the top-level agentId wins and the
-	// options' own agentId is ignored. A chat keeps its agent whatever they say,
-	// and a client that names no chat means the agent's main one.
-	agentID, err := c.agentFor(firstTruthy(owner, data["agentId"], options["agent_id"]))
+	// options' own agentId is ignored.
+	agentID, err := c.agentOf(conversationID, firstTruthy(data["agentId"], options["agent_id"]))
 	if err != nil {
 		fail(err)
 		return
 	}
 	if conversationID == "" {
-		if conversationID, err = svc.Conversations.DefaultWebID(c.userID, agentID); err != nil {
+		if conversationID, err = svc.Conversations.Current(c.userID, agentID); err != nil {
 			fail(err)
 			return
 		}
@@ -238,18 +229,18 @@ func (c *client) agentRun(ev *realtime.Event) {
 			fail(err)
 			return
 		}
-		chat, err := svc.Chat.WebContext(c.userID, window, agentID, conversationID)
+		recent, err := svc.Chat.Recent(c.userID, window, conversationID)
 		if err != nil {
 			fail(err)
 			return
 		}
-		prior := priorMessages(chat.Recent, task, window)
+		prior := priorMessages(recent, task, window)
 
 		runID = uuid.NewString()
 		result, err := svc.Engine.Run(ctx, c.userID, task, RunOptions{
 			RunID: runID, AgentID: agentID, ConversationID: conversationID, TriggerSource: webSource,
-			PriorMessages: prior, PriorSummary: chat.Summary,
-			Client: clientRunOptions(options),
+			PriorMessages: prior,
+			Client:        clientRunOptions(options),
 		})
 		if err != nil {
 			fail(err)

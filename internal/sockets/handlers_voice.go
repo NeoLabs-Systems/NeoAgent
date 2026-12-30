@@ -62,11 +62,12 @@ func (c *client) voiceCallDecline(ev *realtime.Event) {
 
 func (c *client) voiceSessionOpen(ev *realtime.Event) {
 	data := ev.Object(0)
-	agentID, err := c.agentFor(agentCandidate(data))
+	conversationID := optionalString(data["conversationId"], 128)
+	agentID, err := c.agentOf(conversationID, agentCandidate(data))
 	var sessionID string
 	if err == nil {
 		sessionID, err = c.srv.cfg.Services.Voice.OpenFlutterSession(context.Background(), OpenVoiceSession{
-			UserID: c.userID, AgentID: agentID, Peer: c.sock, SessionID: optionalString(data["sessionId"], 128),
+			UserID: c.userID, AgentID: agentID, Peer: c.sock, SessionID: optionalString(data["sessionId"], 128), ConversationID: conversationID,
 		})
 	}
 	if err != nil {

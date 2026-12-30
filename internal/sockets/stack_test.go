@@ -169,8 +169,8 @@ func (f *fakeBackend) Owner(userID int64, conversationID string) (string, error)
 	return f.convAgent[conversationID], nil
 }
 
-func (f *fakeBackend) DefaultWebID(userID int64, agentID string) (string, error) {
-	return "conv-default-" + agentID, nil
+func (f *fakeBackend) Current(userID int64, agentID string) (string, error) {
+	return "current-" + agentID, nil
 }
 
 // Chat
@@ -178,9 +178,9 @@ func (f *fakeBackend) EnsureSettings(userID int64, agentID string) (int, error) 
 	return f.chatWindow, nil
 }
 
-func (f *fakeBackend) WebContext(userID int64, window int, agentID, conversationID string) (ChatContext, error) {
+func (f *fakeBackend) Recent(userID int64, limit int, conversationID string) ([]map[string]any, error) {
 	f.record("context conv=%s", conversationID)
-	return ChatContext{Recent: f.chatRecent, Summary: "summary"}, nil
+	return f.chatRecent, nil
 }
 
 func (f *fakeBackend) StoreUserMessage(ctx context.Context, m UserMessage) error {
@@ -235,7 +235,7 @@ func (f *fakeBackend) Statuses(userID int64, agentID string) (any, error) {
 
 // Voice
 func (f *fakeBackend) OpenFlutterSession(_ context.Context, o OpenVoiceSession) (string, error) {
-	f.record("voice-open user=%d agent=%s session=%q peer=%t", o.UserID, o.AgentID, o.SessionID, o.Peer != nil)
+	f.record("voice-open user=%d agent=%s session=%q peer=%t chat=%q", o.UserID, o.AgentID, o.SessionID, o.Peer != nil, o.ConversationID)
 	if gate := f.voiceOpenGates[o.SessionID]; gate != nil {
 		<-gate
 	}

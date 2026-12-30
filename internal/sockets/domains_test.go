@@ -117,6 +117,15 @@ func TestVoiceSessionEvents(t *testing.T) {
 	st.fake.waitFor(t, `voice-open user=1 agent=agent-other session="" peer=true`)
 	c.emit("voice:session_open", map[string]any{"sessionId": " resume-me "})
 	st.fake.waitFor(t, `voice-open user=1 agent=agent-main session="resume-me"`)
+	// A call started in a chat joins it, with the chat's agent.
+	c.emit("voice:session_open", map[string]any{"conversationId": "c-other"})
+	if got := obj(c.expect("voice:error")[0])["error"]; got != "conversation not found" {
+		t.Fatalf("call in somebody else's chat: %v", got)
+	}
+	st.fake.own("c-other")
+	st.fake.convAgent = map[string]string{"c-other": "other"}
+	c.emit("voice:session_open", map[string]any{"agentId": "main", "conversationId": "c-other"})
+	st.fake.waitFor(t, `voice-open user=1 agent=agent-other session="" peer=true chat="c-other"`)
 
 	chunk := []byte{1, 2, 3, 250, 255}
 	c.emit("voice:audio", map[string]any{"sessionId": "s1", "audioBase64": base64.StdEncoding.EncodeToString(chunk)})

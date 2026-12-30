@@ -469,7 +469,8 @@ type deferredEmitter struct {
 	onChatEvent func(userID int64)
 }
 
-var chatEvents = map[string]bool{"tool:approval_required": true, "tool:approval_resolved": true, "a2ui:resolved": true, "run:background": true}
+var chatEvents = map[string]bool{"tool:approval_required": true, "tool:approval_resolved": true, "a2ui:resolved": true, "run:background": true,
+	"messaging:message": true, "messaging:sent": true}
 
 func (d *deferredEmitter) Set(s *sockets.Server) {
 	d.mu.Lock()
@@ -669,8 +670,8 @@ func conversationOwner(ctx context.Context, db *dbx.DB, userID int64, conversati
 	return agentID.String, err
 }
 
-func (s *socketServices) DefaultWebID(userID int64, agentID string) (string, error) {
-	return s.mem.DefaultWebConversationID(context.Background(), userID, agentID)
+func (s *socketServices) Current(userID int64, agentID string) (string, error) {
+	return currentChat(context.Background(), s.chats, userID, agentID)
 }
 
 func (s *socketServices) EnsureSettings(userID int64, agentID string) (int, error) {
@@ -685,32 +686,8 @@ func (s *socketServices) EnsureSettings(userID int64, agentID string) (int, erro
 	return window, nil
 }
 
-// WebContext is the end of a chat. Older versions kept a rolling summary per
-// agent, which is about the main chat.
-func (s *socketServices) WebContext(userID int64, window int, agentID, conversationID string) (sockets.ChatContext, error) {
-	ctx := context.Background()
-	recent, main, err := s.chats.Recent(ctx, userID, conversationID, window)
-	if err != nil {
-		return sockets.ChatContext{}, err
-	}
-	if !main {
-		return sockets.ChatContext{Recent: recent, Summary: ""}, nil
-	}
-	var summary string
-	var raw string
-	err = s.db.R.QueryRowContext(ctx, `SELECT value FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key = 'web_chat_summary'`, userID, agentID).Scan(&raw)
-	if err == nil {
-		if json.Unmarshal([]byte(raw), &summary) != nil {
-			summary = raw
-		}
-		summary = strings.TrimSpace(summary)
-		if len([]rune(summary)) > 6000 {
-			summary = string([]rune(summary)[:6000]) + "\n...[summary trimmed]"
-		}
-	} else if err != sql.ErrNoRows {
-		return sockets.ChatContext{}, err
-	}
-	return sockets.ChatContext{Recent: recent, Summary: summary}, nil
+func (s *socketServices) Recent(userID int64, limit int, conversationID string) ([]map[string]any, error) {
+	return s.chats.Recent(context.Background(), userID, conversationID, limit)
 }
 
 func (s *socketServices) StoreUserMessage(ctx context.Context, m sockets.UserMessage) error {

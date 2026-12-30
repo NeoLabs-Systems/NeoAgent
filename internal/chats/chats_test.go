@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -18,7 +19,6 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
-	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
@@ -63,13 +63,9 @@ func newFixture(t *testing.T) fixture {
 		INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('a1', 1, 'main', 'Main', 1), ('a2', 1, 'research', 'Research', 0), ('b1', 2, 'main', 'Main', 1)`); err != nil {
 		t.Fatal(err)
 	}
-	mem, err := memory.New(ctx, memory.Config{DB: db})
-	if err != nil {
-		t.Fatal(err)
-	}
 	f := fixture{db: db, runs: &fakeRuns{}, events: make(chan event, 32)}
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
-	f.chats = &Service{DB: db, MainChat: mem.DefaultWebConversationID, Runs: f.runs, Log: log,
+	f.chats = &Service{DB: db, Runs: f.runs, Log: log,
 		Emit: func(user int64, name string, payload any) {
 			if name == ChangedEvent {
 				f.events <- event{user, payload.(map[string]any)}
@@ -174,33 +170,118 @@ func (f fixture) transcript(t *testing.T, query string) string {
 	return strings.Join(out, "|")
 }
 
-// What an agent's chat held before there were several is its main chat, also
-// for an app that knows of no other.
-func TestTheOldChatIsTheMainChat(t *testing.T) {
+// A request that names no chat means the one the user last said something in,
+// for reading and sending alike.
+func TestTheCurrentChat(t *testing.T) {
 	f := newFixture(t)
-	f.exec(t, `INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title) VALUES ('old', 1, 'a1', 'web', 'primary', 'Web chat'), ('task', 1, 'a1', 'tasks', 'task:1', 'T')`)
-	f.exec(t, `INSERT INTO conversation_history (user_id, agent_id, conversation_id, role, content, created_at) VALUES
-		(1, 'a1', NULL, 'user', 'before', '2026-01-01 10:00:00'), (1, 'a1', 'old', 'assistant', 'answer', '2026-01-01 10:01:00'),
-		(1, 'a1', 'task', 'assistant', 'routine', '2026-01-01 10:02:00'), (1, 'a1', 'gone', 'assistant', 'lost', '2026-01-01 10:03:00')`)
-	extra := f.create(t, "a1")
-	f.say(t, extra, "only here")
+	current := func(agentID string) string {
+		t.Helper()
+		chat, err := f.chats.Current(context.Background(), 1, agentID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return chat.ID
+	}
+	first := current("a1")
+	if f.chat(t, first).AgentID != "a1" || current("a1") != first {
+		t.Fatal("an agent without a chat gets a new one each time")
+	}
+	f.say(t, f.chat(t, first), "in the first")
+	second := f.create(t, "a1")
+	f.say(t, second, "in the second")
+	other := f.create(t, "a2")
+	f.say(t, other, "to the other agent")
+	// What the agent reports on its own does not move the user elsewhere.
+	if err := f.chats.OpenForWork(context.Background(), 1, "a1", "task-1", "Research"); err != nil {
+		t.Fatal(err)
+	}
+	f.reply(t, f.chat(t, "task-1"), "r", "Done")
+	if got := current("a1"); got != second.ID || f.transcript(t, "agentId=a1") != "in the second" || f.transcript(t, "") != "in the second" {
+		t.Fatalf("current chat %s", got)
+	}
+	if got := f.transcript(t, "agentId=a2"); got != "to the other agent" {
+		t.Fatalf("the other agent's chat shows %s", got)
+	}
+	f.say(t, f.chat(t, first), "back again")
+	if current("a1") != first {
+		t.Fatal("the user went back to the first chat")
+	}
+	if err := f.chats.Delete(context.Background(), 1, first); err != nil || current("a1") != second.ID {
+		t.Fatalf("after deleting it: %v", err)
+	}
+}
 
-	chats := f.list(t, 1)
-	if len(chats) != 3 || !chats[0].Main || !chats[1].Main || chats[2] != f.chat(t, extra.ID) {
-		t.Fatalf("chats %+v", chats)
-	}
-	main := f.chat(t, "old")
-	if want := (Chat{ID: "old", AgentID: "a1", Main: true, State: StateIdle, UpdatedAt: "2026-01-01 10:03:00"}); main != want {
-		t.Fatalf("main chat %+v, want %+v", main, want)
-	}
-	const all = "before|answer|routine|lost"
-	for _, query := range []string{"", "agentId=a1", "conversationId=old"} {
-		if got := f.transcript(t, query); got != all {
-			t.Errorf("history?%s = %s", query, got)
+// Work brings the id of its chat, so all of it lands in one, also after the
+// user deleted that.
+func TestAChatForWork(t *testing.T) {
+	f := newFixture(t)
+	open := func() {
+		t.Helper()
+		if err := f.chats.OpenForWork(context.Background(), 1, "a1", "task-1", "Compare the offers\nand more"); err != nil {
+			t.Fatal(err)
 		}
 	}
-	if got := f.transcript(t, "conversationId="+extra.ID); got != "only here" {
-		t.Errorf("new chat shows %s", got)
+	open()
+	open()
+	if chat := f.chat(t, "task-1"); chat.Title != "Compare the offers" || chat.Unread || len(f.list(t, 1)) != 1 {
+		t.Fatalf("chats %+v", f.list(t, 1))
+	}
+	f.reply(t, f.chat(t, "task-1"), "r1", "The first is cheapest.")
+	if !f.chat(t, "task-1").Unread {
+		t.Fatal("the result is not new")
+	}
+	if err := f.chats.Delete(context.Background(), 1, "task-1"); err != nil {
+		t.Fatal(err)
+	}
+	open()
+	if got := f.transcript(t, "conversationId=task-1"); got != "" {
+		t.Fatalf("deleted messages are back: %s", got)
+	}
+}
+
+// Conversations on messengers are listed to be read; they are changed where
+// they take place.
+func TestMessengerChats(t *testing.T) {
+	f := newFixture(t)
+	f.chats.Addresses = func(_ context.Context, _ int64, _, platform, id string) []string {
+		if platform == "whatsapp" {
+			return []string{id, "49170"}
+		}
+		return []string{id}
+	}
+	f.exec(t, `INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title) VALUES
+		('sam', 1, 'a1', 'telegram', '77', 'telegram — Sam'), ('max', 1, 'a1', 'whatsapp', 'lid-1', 'whatsapp — Max'),
+		('routine', 1, 'a1', 'tasks', 'task:1', 'News'), ('quiet', 1, 'a1', 'slack', 'C1', 'slack — Team')`)
+	f.exec(t, `INSERT INTO messages (user_id, agent_id, role, content, platform, platform_chat_id, created_at) VALUES
+		(1, 'a1', 'user', 'hi from Sam', 'telegram', '77', '2026-01-01T10:00:00.000Z'), (1, 'a1', 'assistant', 'hello Sam', 'telegram', '77', '2026-01-01 10:01:00'),
+		(1, 'a1', 'user', 'someone else', 'telegram', '78', '2026-01-01 10:02:00'),
+		(1, 'a1', 'user', 'by number', 'whatsapp', '49170', '2026-01-01 10:03:00'), (1, 'a1', 'assistant', 'by lid', 'whatsapp', 'lid-1', '2026-01-01 10:04:00'),
+		(1, 'a2', 'user', 'to a2', 'telegram', '77', '2026-01-01 10:05:00'), (2, 'b1', 'user', 'to bob', 'telegram', '77', '2026-01-01 10:06:00')`)
+	f.exec(t, `INSERT INTO conversation_history (user_id, agent_id, conversation_id, role, content, metadata, created_at) VALUES
+		(1, 'a1', 'sam', 'assistant', 'on the phone', '{"platform":"voice_live"}', '2026-01-01 10:00:30')`)
+	want := []Chat{
+		{ID: "max", AgentID: "a1", Platform: "whatsapp", Title: "Max", State: StateIdle, UpdatedAt: "2026-01-01 10:04:00", address: "lid-1"},
+		{ID: "sam", AgentID: "a1", Platform: "telegram", Title: "Sam", State: StateIdle, UpdatedAt: "2026-01-01 10:01:00", address: "77"},
+	}
+	if got := f.list(t, 1); !slices.Equal(got, want) {
+		t.Fatalf("chats %+v, want %+v", got, want)
+	}
+	for id, want := range map[string]string{"sam": "hi from Sam|on the phone|hello Sam", "max": "by number|by lid"} {
+		if got := f.transcript(t, "conversationId="+id); got != want {
+			t.Errorf("%s shows %s, want %s", id, got, want)
+		}
+	}
+	for _, c := range [][2]string{{"PATCH", ""}, {"DELETE", ""}, {"POST", "/read"}} {
+		if code, body := f.call(t, 1, c[0], "/api/chats/sam"+c[1], `{"title":"mine"}`); code != 409 || !strings.Contains(body, "CHAT_ELSEWHERE") {
+			t.Errorf("%s: %d %s", c[0], code, body)
+		}
+	}
+	if err := f.chats.Clear(context.Background(), 1, "sam"); err == nil {
+		t.Error("the app emptied a chat on Telegram")
+	}
+	current, err := f.chats.Current(context.Background(), 1, "a1")
+	if err != nil || current.Platform != appPlatform {
+		t.Errorf("a messenger chat became the current one: %+v, %v", current, err)
 	}
 }
 
@@ -208,10 +289,10 @@ func TestChatRoutes(t *testing.T) {
 	f := newFixture(t)
 	code, body := f.call(t, 1, "POST", "/api/chats", `{"agentId":"a2"}`)
 	var chat Chat
-	if err := json.Unmarshal([]byte(body), &chat); err != nil || code != http.StatusCreated || chat.AgentID != "a2" || chat.Main || chat.Title != "" {
+	if err := json.Unmarshal([]byte(body), &chat); err != nil || code != http.StatusCreated || chat.AgentID != "a2" || chat.Title != "" {
 		t.Fatalf("create: %d %s", code, body)
 	}
-	want := `{"id":"` + chat.ID + `","agentId":"a2","title":"","main":false,"state":"idle","unread":false,"updatedAt":"` + chat.UpdatedAt + `"}`
+	want := `{"id":"` + chat.ID + `","agentId":"a2","platform":"web","title":"","state":"idle","unread":false,"updatedAt":"` + chat.UpdatedAt + `"}`
 	if body != want {
 		t.Errorf("chat %s, want %s", body, want)
 	}
@@ -236,20 +317,16 @@ func TestChatRoutes(t *testing.T) {
 		}
 	}
 
-	for _, c := range f.list(t, 1) {
-		if !c.Main {
-			continue
-		}
-		if code, body := f.call(t, 1, "DELETE", "/api/chats/"+c.ID, ""); code != 409 || !strings.Contains(body, "MAIN_CHAT") {
-			t.Errorf("delete main: %d %s", code, body)
-		}
-	}
 	f.say(t, chat, "hello")
 	if code, body := f.call(t, 1, "DELETE", path, ""); code != 200 || body != `{"success":true}` {
 		t.Errorf("delete: %d %s", code, body)
 	}
 	if code, _ := f.call(t, 1, "DELETE", path, ""); code != 404 {
 		t.Errorf("delete twice: %d", code)
+	}
+	// An agent can do without any chat.
+	if _, body := f.call(t, 1, "GET", "/api/chats", ""); body != `{"chats":[]}` {
+		t.Errorf("chats left: %s", body)
 	}
 }
 
@@ -284,25 +361,13 @@ func TestTitles(t *testing.T) {
 	if err := f.chats.Clear(context.Background(), 1, chat.ID); err != nil || title() != "Mine" {
 		t.Fatalf("the user's name was lost: %q, %v", title(), err)
 	}
-	// The main chat keeps its place without a name of its own.
-	main := f.list(t, 1)[0]
-	f.say(t, main, "Hello")
-	if got := f.chat(t, main.ID).Title; got != "" {
-		t.Fatalf("main chat named %q", got)
-	}
 }
 
 func TestStateAndUnread(t *testing.T) {
 	f := newFixture(t)
-	var main Chat
-	for _, c := range f.list(t, 1) {
-		if c.AgentID == "a1" {
-			main = c
-		}
-	}
-	chat, other := f.create(t, "a1"), f.create(t, "a1")
+	chat, other, idle := f.create(t, "a1"), f.create(t, "a1"), f.create(t, "a1")
 	f.runs.working = map[string]bool{chat.ID: true}
-	if f.chat(t, chat.ID).State != StateRunning || f.chat(t, other.ID).State != StateIdle || f.chat(t, main.ID).State != StateIdle {
+	if f.chat(t, chat.ID).State != StateRunning || f.chat(t, other.ID).State != StateIdle || f.chat(t, idle.ID).State != StateIdle {
 		t.Fatalf("%+v", f.list(t, 1))
 	}
 	f.runs.working = map[string]bool{chat.ID: false}
@@ -325,8 +390,8 @@ func TestStateAndUnread(t *testing.T) {
 	if got := f.chat(t, other.ID); got.State != StateApproval || got.Unread {
 		t.Fatalf("chat with a sub-agent's approval: %+v", got)
 	}
-	if got := f.chat(t, main.ID); got.State != StateIdle {
-		t.Fatalf("main chat: %+v", got)
+	if got := f.chat(t, idle.ID); got.State != StateIdle {
+		t.Fatalf("chat without work: %+v", got)
 	}
 	f.exec(t, `UPDATE pending_approvals SET expires_at = '2020-01-01T00:00:00.000Z'`)
 	if got := f.chat(t, other.ID); got.State != StateIdle {
@@ -365,8 +430,8 @@ func TestDeleteDuringARun(t *testing.T) {
 	if len(f.runs.stopped) == 0 || f.runs.stopped[0] != chat.ID {
 		t.Fatalf("stopped %v", f.runs.stopped)
 	}
-	if got := f.transcript(t, "agentId=a1"); got != "" {
-		t.Fatalf("the deleted chat's messages moved to the main chat: %s", got)
+	if chats := f.list(t, 1); len(chats) != 1 {
+		t.Fatalf("the late answer opened a chat: %+v", chats)
 	}
 	if got := f.transcript(t, "conversationId="+other.ID); got != "stay" {
 		t.Fatalf("the other chat lost its messages: %s", got)
@@ -386,9 +451,8 @@ func TestChangesAreAnnounced(t *testing.T) {
 			return event{}
 		}
 	}
-	f.list(t, 1)
 	chat := f.create(t, "a1")
-	if e := next(); e.user != 1 || len(e.payload["chats"].([]Chat)) != 3 {
+	if e := next(); e.user != 1 || len(e.payload["chats"].([]Chat)) != 1 {
 		t.Fatalf("first event %+v", e)
 	}
 	f.say(t, chat, "Hello")

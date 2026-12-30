@@ -1,15 +1,15 @@
-// Package chats is an agent's chats in the app. Every agent has a main chat,
-// made on first use and kept for good, and any number of further ones. A chat
-// is a conversation of the "web" platform, so runs, questions, the task ledger
-// and what the model reads hang on it like on any other conversation; this
-// package adds the list, its live state and the transcript the app shows.
+// Package chats is an agent's chats in the app: any number, or none, all
+// alike. A chat is a conversation of the "web" platform, so runs, questions,
+// the task ledger and what the model reads hang on it like on any other
+// conversation; this package adds the list, its live state and the transcript
+// the app shows. The conversations an agent has on messengers are in the list
+// too, to read: they are answered where they are.
 package chats
 
 import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 	"log/slog"
 	"net/http"
 	"strings"
@@ -32,15 +32,18 @@ const (
 )
 
 // Chat is one entry of the list. Title is empty until the first message names
-// it; the main chat has one only when the user gave it a name.
+// it. Platform is appPlatform for the app's own chats, else the messenger.
 type Chat struct {
 	ID        string `json:"id"`
 	AgentID   string `json:"agentId"`
+	Platform  string `json:"platform"`
 	Title     string `json:"title"`
-	Main      bool   `json:"main"`
 	State     string `json:"state"`
 	Unread    bool   `json:"unread"`
 	UpdatedAt string `json:"updatedAt"`
+
+	// address is the chat's id on its platform.
+	address string
 }
 
 // Runs is the agent engine as chats need it.
@@ -54,10 +57,10 @@ type Runs interface {
 
 // Service keeps the chats of all accounts.
 type Service struct {
-	DB *dbx.DB
-	// MainChat is the id of an agent's main chat, which it makes when missing.
-	MainChat func(ctx context.Context, userID int64, agentID string) (string, error)
-	Runs     Runs
+	DB   *dbx.DB
+	Runs Runs
+	// Addresses are all ids a messenger knows a chat by.
+	Addresses func(ctx context.Context, userID int64, agentID, platform, chatID string) []string
 	// Emit sends an event to the user's connected apps.
 	Emit func(userID int64, event string, payload any)
 	Log  *slog.Logger
@@ -71,56 +74,48 @@ type Service struct {
 }
 
 var (
-	errNotFound = apperr.New(http.StatusNotFound, "Chat not found.", "CHAT_NOT_FOUND")
-	errMain     = apperr.New(http.StatusConflict, "The main chat cannot be deleted. Clear it instead.", "MAIN_CHAT")
-	errNoTitle  = apperr.New(http.StatusBadRequest, "A chat needs a name.", "CHAT_TITLE_REQUIRED")
+	errNotFound  = apperr.New(http.StatusNotFound, "Chat not found.", "CHAT_NOT_FOUND")
+	errElsewhere = apperr.New(http.StatusConflict, "This chat belongs to a messenger and can only be changed there.", "CHAT_ELSEWHERE")
+	errNoTitle   = apperr.New(http.StatusBadRequest, "A chat needs a name.", "CHAT_TITLE_REQUIRED")
 )
 
 const maxTitle = 120
 
-// Among all conversations c, the main chat of an agent carries a fixed name
-// and a further chat its own id.
-const (
-	isMain  = `c.platform = 'web' AND c.platform_chat_id = 'primary'`
-	isExtra = `c.platform = 'web' AND c.platform_chat_id = c.id`
-)
+const appPlatform = "web"
 
-// ofMain and ofExtra say that a row with this agent and conversation belongs to
-// chat c. The main chat stands for everything that has no chat of its own.
-func ofMain(agent, conversation string) string {
-	return agent + ` = c.agent_id AND (` + conversation + ` IS NULL OR ` + conversation + ` NOT IN (` + extraChats("c.user_id", "c.agent_id") + `))`
-}
+// inApp tells the app's chats among all conversations c: they carry their own
+// id as the platform's.
+const inApp = `c.platform = '` + appPlatform + `' AND c.platform_chat_id = c.id`
 
-func ofExtra(_, conversation string) string { return conversation + ` = c.id` }
+// chatsQuery reads the app's chats and the conversations on platforms the
+// agent has messages on. The title of the latter names the platform first,
+// which the app shows as an icon. What was said on a call was heard, and
+// nothing on a messenger waits to be read here.
+const chatsQuery = `SELECT c.id, c.agent_id, c.platform, COALESCE(c.platform_chat_id, ''),
+	CASE c.platform WHEN '` + appPlatform + `' THEN COALESCE(c.title, '') ELSE replace(COALESCE(c.title, ''), c.platform || ' — ', '') END,
+	CASE
+		WHEN EXISTS (SELECT 1 FROM pending_approvals p JOIN agent_runs r ON r.id = p.run_id LEFT JOIN agent_runs parent ON parent.id = r.parent_run_id
+			WHERE p.user_id = c.user_id AND p.status = 'pending' AND julianday(p.expires_at) > julianday('now')
+				AND COALESCE(r.conversation_id, parent.conversation_id) = c.id) THEN '` + StateApproval + `'
+		WHEN EXISTS (SELECT 1 FROM ui_surfaces q WHERE q.user_id = c.user_id AND q.status = 'open' AND q.channel = 'web' AND q.conversation_id = c.id
+			AND EXISTS (SELECT 1 FROM conversation_history h WHERE h.agent_run_id = q.run_id)) THEN '` + StateQuestion + `'
+		ELSE '` + StateIdle + `' END,
+	COALESCE((SELECT h.id FROM conversation_history h WHERE h.conversation_id = c.id AND h.role = 'assistant'
+		AND COALESCE(json_extract(h.metadata, '$.platform'), '') != 'voice_live' ORDER BY h.created_at DESC, h.id DESC LIMIT 1) > c.read_history_id, 0),
+	COALESCE(
+		(SELECT datetime(m.created_at) FROM messages m WHERE m.platform = c.platform AND m.platform_chat_id = c.platform_chat_id
+			AND m.user_id = c.user_id AND m.agent_id = c.agent_id ORDER BY m.id DESC LIMIT 1),
+		(SELECT h.created_at FROM conversation_history h WHERE h.conversation_id = c.id ORDER BY h.created_at DESC, h.id DESC LIMIT 1),
+		c.created_at) AS updated
+	FROM conversations c JOIN agents a ON a.id = c.agent_id AND a.status != 'archived'
+	WHERE c.user_id = @userId AND (@chatId = '' OR c.id = @chatId) AND (` + inApp + ` OR c.platform != '` + appPlatform + `' AND EXISTS (
+		SELECT 1 FROM messages m WHERE m.platform = c.platform AND m.user_id = c.user_id AND m.agent_id = c.agent_id))
+	ORDER BY updated DESC, c.id`
 
-// selectChats reads the chats of one kind; title is the name the app shows. A
-// room shows its own approvals, and what was said on a call was heard.
-func selectChats(kind, title string, main int, of func(agent, conversation string) string) string {
-	return fmt.Sprintf(`SELECT c.id, c.agent_id, %[1]s, %[2]d,
-		CASE
-			WHEN EXISTS (SELECT 1 FROM pending_approvals p JOIN agent_runs r ON r.id = p.run_id LEFT JOIN agent_runs parent ON parent.id = r.parent_run_id
-				LEFT JOIN conversations at ON at.id = COALESCE(r.conversation_id, parent.conversation_id)
-				WHERE p.user_id = c.user_id AND p.status = 'pending' AND julianday(p.expires_at) > julianday('now')
-					AND COALESCE(at.platform, '') != 'room' AND %[5]s) THEN '`+StateApproval+`'
-			WHEN EXISTS (SELECT 1 FROM ui_surfaces q WHERE q.user_id = c.user_id AND q.status = 'open' AND q.channel = 'web' AND %[6]s
-				AND EXISTS (SELECT 1 FROM conversation_history h WHERE h.agent_run_id = q.run_id)) THEN '`+StateQuestion+`'
-			ELSE '`+StateIdle+`' END,
-		COALESCE((SELECT h.id FROM conversation_history h WHERE %[3]s AND h.role = 'assistant'
-			AND COALESCE(json_extract(h.metadata, '$.platform'), '') != 'voice_live' ORDER BY h.created_at DESC, h.id DESC LIMIT 1) > c.read_history_id, 0),
-		COALESCE((SELECT h.created_at FROM conversation_history h WHERE %[3]s ORDER BY h.created_at DESC, h.id DESC LIMIT 1), c.created_at) AS updated
-		FROM conversations c JOIN agents a ON a.id = c.agent_id AND a.status != 'archived'
-		WHERE c.user_id = @userId AND (@chatId = '' OR c.id = @chatId) AND %[4]s`,
-		title, main, `h.user_id = c.user_id AND `+of("h.agent_id", "h.conversation_id"), kind, of("r.agent_id", "at.id"), of("q.agent_id", "q.conversation_id"))
-}
-
-var chatsQuery = `SELECT * FROM (` +
-	selectChats(isMain, `CASE c.title_set WHEN 1 THEN c.title ELSE '' END`, 1, ofMain) + ` UNION ALL ` +
-	selectChats(isExtra, `COALESCE(c.title, '')`, 0, ofExtra) + `)`
-
-// query reads the user's chats, or only the one named: main chats first, then
-// the most recently active.
+// query reads the user's chats, or only the one named, the most recently
+// active first.
 func (s *Service) query(ctx context.Context, userID int64, id string) ([]Chat, error) {
-	rows, err := s.DB.R.QueryContext(ctx, chatsQuery+` ORDER BY 4 DESC, updated DESC, 1`, sql.Named("userId", userID), sql.Named("chatId", id))
+	rows, err := s.DB.R.QueryContext(ctx, chatsQuery, sql.Named("userId", userID), sql.Named("chatId", id))
 	if err != nil {
 		return nil, err
 	}
@@ -132,7 +127,7 @@ func (s *Service) query(ctx context.Context, userID int64, id string) ([]Chat, e
 	chats := []Chat{}
 	for rows.Next() {
 		var c Chat
-		if err := rows.Scan(&c.ID, &c.AgentID, &c.Title, &c.Main, &c.State, &c.Unread, &c.UpdatedAt); err != nil {
+		if err := rows.Scan(&c.ID, &c.AgentID, &c.Platform, &c.address, &c.Title, &c.State, &c.Unread, &c.UpdatedAt); err != nil {
 			return nil, err
 		}
 		if waited, works := working[c.ID]; works && c.State == StateIdle {
@@ -146,32 +141,8 @@ func (s *Service) query(ctx context.Context, userID int64, id string) ([]Chat, e
 	return chats, rows.Err()
 }
 
-// List is every chat of the user's agents. Each agent has at least its main
-// chat.
+// List is every chat of the user's agents.
 func (s *Service) List(ctx context.Context, userID int64) ([]Chat, error) {
-	rows, err := s.DB.R.QueryContext(ctx, `SELECT a.id FROM agents a WHERE a.user_id = ? AND a.status != 'archived'
-		AND NOT EXISTS (SELECT 1 FROM conversations c WHERE c.user_id = a.user_id AND c.agent_id = a.id AND `+isMain+`)`, userID)
-	if err != nil {
-		return nil, err
-	}
-	var without []string
-	for rows.Next() {
-		var id string
-		if err := rows.Scan(&id); err != nil {
-			rows.Close()
-			return nil, err
-		}
-		without = append(without, id)
-	}
-	rows.Close()
-	if err := rows.Err(); err != nil {
-		return nil, err
-	}
-	for _, agentID := range without {
-		if _, err := s.MainChat(ctx, userID, agentID); err != nil {
-			return nil, err
-		}
-	}
 	return s.query(ctx, userID, "")
 }
 
@@ -190,18 +161,60 @@ func (s *Service) Chat(ctx context.Context, userID int64, id string) (Chat, erro
 	return found[0], nil
 }
 
-// Create opens a further chat with an agent. Without a title its first message
-// names it.
+// own is one of the user's chats that the app keeps, so it can change it.
+func (s *Service) own(ctx context.Context, userID int64, id string) (Chat, error) {
+	chat, err := s.Chat(ctx, userID, id)
+	if err == nil && chat.Platform != appPlatform {
+		err = errElsewhere
+	}
+	return chat, err
+}
+
+// Create opens a chat with an agent. Without a title its first message names
+// it.
 func (s *Service) Create(ctx context.Context, userID int64, agentID, title string) (Chat, error) {
-	title = cleanTitle(title)
 	id := uuid.NewString()
-	if _, err := s.DB.W.ExecContext(ctx, `INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, title_set, read_history_id)
-		VALUES (?, ?, ?, 'web', ?, ?, ?, 0)`, id, userID, agentID, id, title, title != ""); err != nil {
+	if err := s.open(ctx, userID, agentID, id, cleanTitle(title)); err != nil {
 		return Chat{}, err
+	}
+	return s.Chat(ctx, userID, id)
+}
+
+// Current is the chat the user means when they name none: where they last
+// said something, else the agent's newest, else a new one. Apps from before
+// there were several chats, devices that call, and commands end up there.
+func (s *Service) Current(ctx context.Context, userID int64, agentID string) (Chat, error) {
+	var id string
+	err := s.DB.R.QueryRowContext(ctx, `SELECT c.id FROM conversations c WHERE c.user_id = ? AND c.agent_id = ? AND `+inApp+`
+		ORDER BY (SELECT MAX(h.id) FROM conversation_history h WHERE h.conversation_id = c.id AND h.role = 'user') DESC, c.created_at DESC, c.rowid DESC
+		LIMIT 1`, userID, agentID).Scan(&id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return s.Create(ctx, userID, agentID, "")
+	}
+	if err != nil {
+		return Chat{}, err
+	}
+	return s.Chat(ctx, userID, id)
+}
+
+// OpenForWork makes sure there is a chat with this id, for work that has no
+// other to report to. The chat is named after the work.
+func (s *Service) OpenForWork(ctx context.Context, userID int64, agentID, id, work string) error {
+	return s.open(ctx, userID, agentID, id, titleFrom(work))
+}
+
+func (s *Service) open(ctx context.Context, userID int64, agentID, id, title string) error {
+	made, err := s.DB.W.ExecContext(ctx, `INSERT INTO conversations (id, user_id, agent_id, platform, platform_chat_id, title, title_set, read_history_id)
+		VALUES (?, ?, ?, '`+appPlatform+`', ?, ?, ?, 0) ON CONFLICT (id) DO NOTHING`, id, userID, agentID, id, title, title != "")
+	if err != nil {
+		return err
+	}
+	if n, err := made.RowsAffected(); err != nil || n == 0 {
+		return err
 	}
 	// At once, so every app knows the chat before its first run starts.
 	s.publish(userID)
-	return s.Chat(ctx, userID, id)
+	return nil
 }
 
 // Rename names a chat for good: no message renames it after that.
@@ -209,7 +222,7 @@ func (s *Service) Rename(ctx context.Context, userID int64, id, title string) (C
 	if title = cleanTitle(title); title == "" {
 		return Chat{}, errNoTitle
 	}
-	if _, err := s.Chat(ctx, userID, id); err != nil {
+	if _, err := s.own(ctx, userID, id); err != nil {
 		return Chat{}, err
 	}
 	if _, err := s.DB.W.ExecContext(ctx, `UPDATE conversations SET title = ?, title_set = 1 WHERE id = ? AND user_id = ?`, title, id, userID); err != nil {
@@ -221,7 +234,7 @@ func (s *Service) Rename(ctx context.Context, userID int64, id, title string) (C
 
 // MarkRead says the user has seen everything in a chat so far.
 func (s *Service) MarkRead(ctx context.Context, userID int64, id string) (Chat, error) {
-	if _, err := s.Chat(ctx, userID, id); err != nil {
+	if _, err := s.own(ctx, userID, id); err != nil {
 		return Chat{}, err
 	}
 	if _, err := s.DB.W.ExecContext(ctx, `UPDATE conversations SET read_history_id = (SELECT COALESCE(MAX(id), 0) FROM conversation_history)
@@ -236,15 +249,11 @@ func (s *Service) MarkRead(ctx context.Context, userID int64, id string) (Chat, 
 // a stopped run still writes finds no conversation and is dropped. The run log
 // and what the agent remembers stay.
 func (s *Service) Delete(ctx context.Context, userID int64, id string) error {
-	chat, err := s.Chat(ctx, userID, id)
-	if err != nil {
+	if _, err := s.own(ctx, userID, id); err != nil {
 		return err
 	}
-	if chat.Main {
-		return errMain
-	}
 	s.stop(userID, id)
-	err = s.inTx(ctx, func(tx *sql.Tx) error {
+	err := s.inTx(ctx, func(tx *sql.Tx) error {
 		for _, statement := range []string{
 			`DELETE FROM conversation_history WHERE conversation_id = ? AND user_id = ?`,
 			`DELETE FROM ui_surfaces WHERE conversation_id = ? AND user_id = ?`,

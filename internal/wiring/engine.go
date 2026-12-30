@@ -607,6 +607,7 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 		SystemOne:    s.systemOne,
 		Backend:      backend,
 		ChatsChanged: s.chats.Refresh,
+		OpenChat:     s.chats.OpenForWork,
 		RunEnded: func(runID string) {
 			backend.ForgetRun(runID)
 			if s.onRunEnded != nil {
@@ -685,17 +686,16 @@ func (s engineSources) api(e *agent.Engine, socket *socketServices) *agent.API {
 		OwnedConversation: func(ctx context.Context, userID int64, id string) (string, error) {
 			return conversationOwner(ctx, s.db, userID, id)
 		},
-		DefaultConversation: func(ctx context.Context, userID int64, agentID string) (string, error) {
-			return s.memory.DefaultWebConversationID(ctx, userID, agentID)
+		CurrentChat: func(ctx context.Context, userID int64, agentID string) (string, error) {
+			return currentChat(ctx, s.chats, userID, agentID)
 		},
-		WebContext: func(ctx context.Context, userID int64, agentID, conversationID string) (agent.ChatContext, int, error) {
+		RecentMessages: func(ctx context.Context, userID int64, agentID, conversationID string) ([]map[string]any, int, error) {
 			window, err := socket.EnsureSettings(userID, agentID)
 			if err != nil {
-				return agent.ChatContext{}, 0, err
+				return nil, 0, err
 			}
-			chat, err := socket.WebContext(userID, window, agentID, conversationID)
-			summary, _ := chat.Summary.(string)
-			return agent.ChatContext{Recent: chat.Recent, Summary: summary}, window, err
+			recent, err := s.chats.Recent(ctx, userID, conversationID, window)
+			return recent, window, err
 		},
 		StoreUserMessage: func(ctx context.Context, userID int64, agentID, conversationID, content string) error {
 			return s.chats.AddUserMessage(ctx, chats.Entry{UserID: userID, AgentID: agentID, ChatID: conversationID, Content: content, Metadata: map[string]any{"platform": "flutter"}})
@@ -814,11 +814,10 @@ func (l *engineLink) run(ctx context.Context, userID int64, task string, o socke
 			prior = append(prior, llm.Message{Role: role, Content: m["content"]})
 		}
 	}
-	summary, _ := o.PriorSummary.(string)
 	originDeviceID, _ := o.Client["originDeviceId"].(string)
 	deviceTarget, _ := o.Client["deviceTarget"].(string)
 	result, err := e.Run(ctx, userID, task, agent.Options{RunID: o.RunID, AgentID: o.AgentID, ConversationID: o.ConversationID, TriggerSource: o.TriggerSource,
-		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID, PriorMessages: prior, PriorSummary: summary})
+		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID, PriorMessages: prior})
 	if err != nil {
 		return sockets.RunResult{}, err
 	}
@@ -1317,7 +1316,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	sources.commands = commands.New(commands.Config{DB: w.d.DB, Agents: w.agents, Messages: fixedMessages{w.settings}, Engine: commandEngine{w.link},
 		Queues: commandQueues{w.messaging}, Messaging: commandMessaging{mgr: w.messaging, db: w.d.DB},
-		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Conversations: commandConversations{db: w.d.DB, memory: sources.memory, chats: w.chats}})
+		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Conversations: commandConversations{memory: sources.memory, chats: w.chats}})
 	a.commands = sources.commands
 	e := buildEngine(sources, backend, learning)
 	w.link.set(e)

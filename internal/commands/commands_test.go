@@ -213,8 +213,8 @@ func (f *fakeConversations) Clear(_ context.Context, id string) error {
 	f.cleared = append(f.cleared, id)
 	return nil
 }
-func (f *fakeConversations) AppChat(context.Context, int64, string) (string, error) {
-	return "main-chat", nil
+func (f *fakeConversations) CurrentChat(context.Context, int64, string) (string, error) {
+	return "current-chat", nil
 }
 func (f *fakeConversations) ClearAppChat(_ context.Context, _ int64, id string) error {
 	f.app = append(f.app, id)
@@ -259,7 +259,7 @@ func TestScenarioMatchesNode(t *testing.T) {
 		}
 	}
 
-	engine := &fakeEngine{runs: []run{{"r1", 1, mainID, "main-chat"}, {"r2", 1, "other", "x"}, {"r3", 2, mainID, "y"}}}
+	engine := &fakeEngine{runs: []run{{"r1", 1, mainID, "current-chat"}, {"r2", 1, "other", "x"}, {"r3", 2, mainID, "y"}}}
 	queues := &fakeQueues{byKey: map[string]*queue{
 		"1:" + mainID + ":web": {running: true, pending: 2, cancelRequested: new(bool)},
 		"1:" + mainID + ":tg":  {pending: 1},
@@ -288,7 +288,7 @@ func TestScenarioMatchesNode(t *testing.T) {
 			}
 			for _, e := range eventsOf(step.Result) {
 				if step.Context.Source != "messaging" {
-					e["payload"] = map[string]any{"conversationId": "main-chat"}
+					e["payload"] = map[string]any{"conversationId": "current-chat"}
 				}
 			}
 			c := step.Context
@@ -349,7 +349,7 @@ func TestScenarioMatchesNode(t *testing.T) {
 			}
 		})
 	}
-	if !slices.Equal(conversations.app, []string{"main-chat"}) {
+	if !slices.Equal(conversations.app, []string{"current-chat"}) {
 		t.Errorf("app chats cleared: %v, want the main one", conversations.app)
 	}
 }

@@ -54,7 +54,6 @@ func TestAgentRunStoresMessageRunsEngineAndStoresReply(t *testing.T) {
 		`"AgentID":"agent-other"`, `"ConversationID":"c-owned"`, `"TriggerSource":"web"`,
 		// last 2 of the non-matching recent messages
 		`"PriorMessages":[{"content":"old reply","role":"assistant"},{"content":"old reply 2","role":"assistant"}]`,
-		`"PriorSummary":"summary"`,
 		// only agentId, agent_id and conversationId pass through from the client
 		`"Client":{"conversationId":"c-owned"}`,
 	} {
@@ -93,11 +92,12 @@ func TestAgentRunAnswersSurfacesOnlyWhenAsked(t *testing.T) {
 	st.fake.waitFor(t, "answer surface user=1")
 }
 
-func TestAgentRunUsesTheDefaultConversation(t *testing.T) {
+// An app that names no chat means the current one.
+func TestAgentRunUsesTheCurrentChat(t *testing.T) {
 	st := newStack(t)
 	c := st.connect(1)
 	c.emit("agent:run", map[string]any{"task": "hi"})
-	st.fake.waitFor(t, "store user=1 agent=agent-main conv=conv-default-agent-main")
+	st.fake.waitFor(t, "store user=1 agent=agent-main conv=current-agent-main")
 }
 
 func TestAgentRunRejectsBadTasks(t *testing.T) {
@@ -128,7 +128,7 @@ func TestAgentRunFailureCarriesRunIDCodeAndRateLimit(t *testing.T) {
 	c.emit("agent:run", map[string]any{"task": "x"})
 	got := obj(c.expect("run:error")[0])
 	runID, _ := got["runId"].(string)
-	if len(runID) != 36 || got["error"] != "denied" || got["code"] != "MODEL_LIMIT" || got["conversationId"] != "conv-default-agent-main" {
+	if len(runID) != 36 || got["error"] != "denied" || got["code"] != "MODEL_LIMIT" || got["conversationId"] != "current-agent-main" {
 		t.Fatalf("%v", got)
 	}
 	if _, has := got["rateLimit"]; has {
@@ -170,7 +170,7 @@ func TestAgentRunHandlesCommandsWithoutRunningTheEngine(t *testing.T) {
 	if got := c.expect("x:empty"); len(got) != 1 || len(obj(got[0])) != 0 {
 		t.Fatalf("event without payload sends {}: %v", got)
 	}
-	if got := obj(c.expect("run:complete")[0]); got["content"] != "Done." || got["conversationId"] != "conv-default-agent-main" {
+	if got := obj(c.expect("run:complete")[0]); got["content"] != "Done." || got["conversationId"] != "current-agent-main" {
 		t.Fatal(got)
 	}
 	if st.fake.has("run ") || len(historyRows(st)) != 0 {

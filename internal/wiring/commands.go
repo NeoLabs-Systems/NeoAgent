@@ -6,7 +6,6 @@ import (
 	"sort"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
-	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
@@ -136,7 +135,6 @@ func (c commandCatalog) EnabledSkills() []string {
 }
 
 type commandConversations struct {
-	db     *dbx.DB
 	memory *memory.Manager
 	chats  *chats.Service
 }
@@ -145,23 +143,13 @@ func (c commandConversations) Clear(ctx context.Context, conversationID string) 
 	return c.memory.ClearConversation(ctx, conversationID)
 }
 
-func (c commandConversations) AppChat(ctx context.Context, userID int64, agentID string) (string, error) {
-	return c.memory.DefaultWebConversationID(ctx, userID, agentID)
+func (c commandConversations) CurrentChat(ctx context.Context, userID int64, agentID string) (string, error) {
+	return currentChat(ctx, c.chats, userID, agentID)
 }
 
-// ClearAppChat also drops the summary older versions kept of the main chat.
 func (c commandConversations) ClearAppChat(ctx context.Context, userID int64, conversationID string) error {
-	chat, err := c.chats.Chat(ctx, userID, conversationID)
-	if err != nil {
-		return err
-	}
 	if err := c.chats.Clear(ctx, userID, conversationID); err != nil {
 		return err
-	}
-	if chat.Main {
-		if _, err := c.db.W.ExecContext(ctx, `DELETE FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key IN (?, ?)`, userID, chat.AgentID, ai.WebSummaryKey, ai.WebSummaryCountKey); err != nil {
-			return err
-		}
 	}
 	return c.Clear(ctx, conversationID)
 }

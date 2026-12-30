@@ -44,7 +44,7 @@ Agents pass work to each other in the background. You keep talking to one agent;
 - **Agent tasks** go to one of your lasting agents. The asking agent is not blocked: the other agent works in its own run and the answer comes back when it is done, also after a restart.
 - **Delegate or hand over.** When an agent *delegates*, it stays responsible and builds on the result. When it *hands over*, the other agent owns the request from then on and its result is passed on to you.
 - **Questions.** The working agent can ask the one that asked; the task waits for the answer.
-- **Own chat.** The result also lands in the working agent's main chat, so you can carry on with it there.
+- **Own chat.** The agent works on a task in a chat of its own, named after the task. You can watch it there, and carry on once the result is in.
 - **Overview.** **Settings › Agents › Work between agents** lists open and finished work, who asked whom, and the result. **Stop** cancels open work.
 - **Who may pass work.** **Can pass work to other agents** is on for the main agent by default; **Other agents can give it work** is on for every other agent. **Only to the agents I pick** limits the targets.
 - **Limits.** One run starts at most 3 agent tasks, work goes at most three agents deep and never back to an agent already on it, and at most 2 agent tasks run at once per account.
@@ -52,17 +52,19 @@ Agents pass work to each other in the background. You keep talking to one agent;
 
 ### Several chats with one agent
 
-Every agent has a **main chat**. **New chat** in the sidebar opens a further one, so an agent can work on several things at once without mixing them up. On a phone the chats are in the drawer behind the chat button at the top left.
+**New chat** in the sidebar opens a chat, so an agent can work on several things at once without mixing them up. All chats are alike, and an agent can have none. On a phone the chats are in the drawer behind the chat button at the top left.
 
 - **At the same time.** Runs in different chats work in parallel. Steering, **Stop**, `/stop` and `/new` act only on the chat they are used in.
 - **At a glance.** A chat's icon shows that the agent is working, asks something, needs an approval or has a new reply. Chats that need you, of any agent, are listed first under **Waiting for you**.
 - **Apart and shared.** An agent never reads the transcript of another chat, only what it [remembers](memory.md) and a short summary of recent conversations. Memory, settings, permissions, background tasks and the computer are shared by all chats of an agent.
 - **Name.** The first message names a chat. **Rename** in its menu changes that for good.
-- **Delete.** Deletes the chat with its messages and stops its run. What the agent remembers and the run log stay. The main chat cannot be deleted; `/new` empties it.
-- **Main chat only.** Voice calls, the CLI, results of agent tasks and older apps use the main chat.
+- **Delete.** Deletes the chat with its messages and stops its run. What the agent remembers and the run log stay. `/new` empties a chat instead.
+- **Calls.** Every chat has a call button, and what is said on the call is written into that chat.
+- **No chat named.** A device that calls the agent and an app from before there were several chats use the chat you last wrote or spoke in, or a new one.
+- **Work on its own.** A `neoagent exec` run and the report of background work that belongs to no chat, or whose chat you deleted, open a chat named after the work.
 - **One screen.** The browser, the desktop and the phone can each be driven by one run at a time. A second run is told that it is in use and goes on without it; a screen is free again when the run ends or has not used it for two minutes. Files have no such guard: when two chats change the same file, the last change wins.
 
-Further chats exist only in the app. In a messenger every chat is already a conversation of its own, and `/new` starts it over:
+In a messenger every chat is already a conversation of its own, and `/new` starts it over. The app lists those the agent takes part in under **Messaging**, to read; they are answered in the messenger.
 
 | Channel | One conversation per |
 |---|---|
