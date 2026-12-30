@@ -16,7 +16,7 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 | `pcb` | Circuit boards with two layers of copper, ready for a manufacturer | `board.js`, `<part>.part.json` | Gerber and drill files as ZIP, parts list and placement as CSV, GLB, PNG |
 | `design` | Anything flat: posters, screens, slides, click-through prototypes | HTML artboards, CSS, SVG, `controls.json` | PNG, PDF, one HTML file |
 
-3D parts are computed in the server itself, with the [Manifold](https://github.com/elalish/manifold) geometry kernel; nothing has to be installed, and there is no STEP export. Circuit boards are placed, routed, checked and drawn there too, without KiCad or any other program. Pictures of a design, and its PNG and PDF, are drawn by the browser of the user's [cloud computer](runtime-and-tools.md). Without one the design still shows live in the app.
+3D parts are computed in the server itself, with the [Manifold](https://github.com/elalish/manifold) geometry kernel; nothing has to be installed, and there is no STEP export. Circuit boards are placed, routed, checked and drawn there too, without KiCad or any other program. Pictures of a design, and its PNG and PDF, are drawn by the browser of the user's [cloud computer](runtime-and-tools.md), or, with `TERMINAL_ENV=host`, by the Chromium or Chrome installed on the server. Without one the design still shows live in the app.
 
 ## Using it
 
