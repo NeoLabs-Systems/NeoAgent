@@ -1,7 +1,7 @@
 // The model: its parts, and what is measured.
 (({ kernel, internal }) => {
   const { Shape, Solid, solids, number, describe, union, controls, checks } = internal;
-  const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"], METAL = "#a7abb0";
+  const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"], METAL = "#a7abb0", PAPER = "#efe9dc";
   const FEW = 12; // parts up to which the gaps between all of them are told
   const MANY = 8; // findings of one kind that are told one by one
   internal.CONTACT = 0.02; // parts less deep in each other than this only touch
@@ -10,23 +10,24 @@
 
   // part names a finished body; a list of bodies is several pieces of the same
   // thing. print turns it, in degrees around x, y and z, the way it should lie on
-  // the printer, or is false for what is bought. motion moves it, see motion.js.
-  internal.part = function part(name, body, { color, print = [0, 0, 0], group = "", motion } = {}) {
+  // the printer, or is false for what is bought. motion moves it, see motion.js. A
+  // prop is no part of the thing, it only shows how the thing is used.
+  internal.part = function part(name, body, { color, print = [0, 0, 0], group = "", motion, prop = false } = {}) {
     if (typeof name !== "string" || !name) throw new TypeError(`part needs a name first, got ${describe(name)}`);
     if (parts.some((p) => p.name === name)) throw new RangeError(`there are two parts named "${name}"`);
     if (body instanceof Shape) throw new TypeError(`part "${name}" is a flat shape: extrude it first`);
     const start = motion ? internal.pose(motion, 0) : null, pieces = solids([body], "part").map((s) => (start ? s.transform(start) : s));
     if (!pieces.length || pieces.some((s) => s.empty)) throw new RangeError(`part "${name}" is empty: nothing is left of it`);
-    const [first] = pieces, volume = first.volume, bought = print === false, line = internal.line();
+    const [first] = pieces, volume = first.volume, bought = !prop && print === false, line = internal.line();
     if (pieces.some((s) => Math.abs(s.volume - volume) > 1e-3 * volume)) {
       throw new RangeError(`the bodies of part "${name}" differ: a list is for several pieces of the same thing. Join bodies with union, or name each one`);
     }
     const solid = pieces.length > 1 ? union(pieces) : first;
     if (solid.volume < (pieces.length - 1e-3) * volume) internal.note("overlap", `pieces of "${name}" overlap each other`);
-    const own = bought ? METAL : PALETTE[parts.filter((p) => !p.bought).length % PALETTE.length];
+    const own = prop ? PAPER : bought ? METAL : PALETTE[parts.filter((p) => !p.bought && !p.prop).length % PALETTE.length];
     const single = ({ handle, bounds }) => ({ handle, box: bounds, triangles: kernel.info(handle)[3] });
     parts.push({
-      name, group: String(group), solid, first, pieces: pieces.map(single), count: pieces.length, bought, print: bought ? [0, 0, 0] : print, line, color: color ?? own,
+      name, group: String(group), solid, first, pieces: pieces.map(single), count: pieces.length, bought, prop: Boolean(prop), print: print || [0, 0, 0], line, color: color ?? own,
       motion, start: start && internal.matrix.back(start), box: solid.bounds,
     });
     return solid;
@@ -55,14 +56,14 @@
   const place = (p) => p.map(round);
 
   // outline tells the size of one piece and where all of them are.
-  internal.outline = ({ first, box, count, bought }) => ({ count, bought, size: place(first.bounds.size), min: place(box.min), max: place(box.max) });
+  internal.outline = ({ first, box, count, bought, prop }) => ({ count, bought, prop, size: place(first.bounds.size), min: place(box.min), max: place(box.max) });
 
   // measure tells what else is known about a part, and for what is printed how
   // that will go.
   function measure(part) {
-    const { name, first, bought, print, line } = part, [volume, area] = kernel.info(first.handle);
+    const { name, first, bought, prop, print, line } = part, [volume, area] = kernel.info(first.handle);
     const known = { ...internal.outline(part), volume: round(volume), area: round(area) };
-    if (bought) return known;
+    if (bought || prop) return known;
     const pieces = first.pieces, say = (kind, text) => notes.set(`${kind}:${name}`, { kind, text: `"${name}" ${text}`, line, count: 1 });
     if (pieces.length > 1) {
       const loose = pieces.map((p) => p.bounds).slice(0, 4).map((b) => `${place(b.size).join(" x ")} at (${place(b.center).join(", ")})`);
@@ -102,7 +103,7 @@
 
   // report hands the meshes of the parts to the host, with what is known.
   internal.report = function report(facts, more) {
-    if (!parts.length) throw new Error('the model has no part: name each finished body with part("name", body)');
+    if (parts.every((p) => p.prop)) throw new Error('the model has no part: name each finished body with part("name", body)');
     let meshes = 0;
     const out = parts.map(({ name, group, solid, first, count, bought, color, print, line, pivot, poses }, i) => {
       const runs = kernel.emit(solid.handle), origins = [], mesh = meshes++;

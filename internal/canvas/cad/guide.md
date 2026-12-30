@@ -23,6 +23,7 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 - State what matters with `expect`: fits, clearances, hole distances. Say it is done once the current version is built, its expectations hold and you have read its measurements.
 - Findings are observations, not orders. Leave one alone when it is meant to be so.
 - Machines: build around bought parts with `print: false`, give repeated pieces as a list, and put parts that belong together in a `group`. Get one module right, then repeat it. Let what turns or slides move, and look at a few moments of it.
+- Show it in use: when the thing holds, moves, cuts or covers something, set that in as a prop, true to size, and let it go through its motion. A letter opener needs a letter, a stand its phone.
 - Not everything here is a round-edged box. Take the shape from what the part does, and from what it touches.
 
 ## Controls
@@ -96,9 +97,10 @@ True outside sizes, to build around. Pass them to `part` with `print: false`.
 
 ## Finishing
 
-- `part(name, body, { color, print, group, motion })` — names a finished body; there must be at least one. Place parts where they sit in use, not side by side. A list of bodies is several pieces of the same thing. print turns a part, as [x, y, z] degrees, the way it lies on the printer, or is false for one that is bought. group is a name to show and hide it by.
+- `part(name, body, { color, print, group, motion, prop })` — names a finished body; there must be at least one. Place parts where they sit in use, not side by side. A list of bodies is several pieces of the same thing. print turns a part, as [x, y, z] degrees, the way it lies on the printer, or is false for one that is bought. group is a name to show and hide it by.
+- `prop: true` is for what is not part of the thing and only shows its use. The user sees it, also in pictures, and can hide it; it is in no 3D file, nor in the parts list. What it runs into is found like for any part, so it also tests the fit. Bodies stay rigid: for something that is cut or opened, take two props that part ways.
 - motion moves a part while t runs from 0 to 1: `(p, t) => p.turn("z", 360 * t, [x, y, z])`, with `.move`, `.rotate` and `.turn`. Parts that share a motion move as one. What runs into each other on the way is found.
-- `cycle({ until, seconds })` — how far t runs, and how long that takes when it is played. End where it began, so that it runs round.
+- `cycle({ until, seconds })` — how far t runs, and how long that takes when it is played. End where it began, so that it runs round. Only what passes through may end elsewhere, out of the way: it starts over.
 - `expect(what, actual, wanted, { within })` — reports whether something came out as intended. Without wanted, actual must be true.
 - `.along(axis, { x, y, z })` — what a line through that point meets: `{ solid: [lengths], free: [lengths] }`.
 - `.bounds` — `{ min, max, size, center }`, each [x, y, z]. `.volume` — in mm³.

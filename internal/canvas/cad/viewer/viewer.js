@@ -1,6 +1,6 @@
 // The 3D side of the canvas page: millimetres, z up.
 import {
-  BufferAttribute, BufferGeometry, DoubleSide, Group, LineBasicMaterial, LineSegments, Mesh as Drawn, MeshBasicMaterial, MeshStandardMaterial,
+  Box3, BufferAttribute, BufferGeometry, DoubleSide, Group, LineBasicMaterial, LineSegments, Mesh as Drawn, MeshBasicMaterial, MeshStandardMaterial,
   Points, PointsMaterial, Vector3,
 } from "../page/vendor/three.module.js";
 import { openSpace, Space } from "../page/space.js";
@@ -55,7 +55,7 @@ class Viewer extends Space {
       throw problem;
     }
     this.parts = parts.map((part) => this.addPart(part));
-    this.settle();
+    this.settle(this.frame());
     this.motion.show(build.scene.motion, this.parts);
     this.refresh();
     this.drawChips();
@@ -70,6 +70,14 @@ class Viewer extends Space {
     const node = new Group().add(surface, lines);
     this.model.add(node);
     return { ...part, node, surface, lines, get visible() { return node.visible; } };
+  }
+
+  // frame is the space of the model, and of the props around it as far as they leave
+  // the model large enough to see.
+  frame() {
+    const all = new Box3().setFromObject(this.model), own = new Box3();
+    for (const p of this.parts) if (!p.prop) own.expandByObject(p.node);
+    return all.intersect(own.expandByScalar(own.getSize(new Vector3()).length() / 3));
   }
 
   clear() {
@@ -131,8 +139,9 @@ class Viewer extends Space {
 
   chip({ name, parts }) {
     const { el } = this.host, seen = () => String(parts.some((p) => p.visible));
+    const prop = parts.every((p) => p.prop);
     const chip = el("button", {
-      type: "button", className: "chip", "aria-pressed": seen(), onclick: () => {
+      type: "button", className: prop ? "chip prop" : "chip", title: prop ? this.host.t("prop") : "", "aria-pressed": seen(), onclick: () => {
         const hide = parts.some((p) => p.visible);
         for (const p of parts) hide ? this.hidden.add(p.name) : this.hidden.delete(p.name);
         this.select();
@@ -207,7 +216,7 @@ class Viewer extends Space {
       is.kind === "round" && `${t("diameter")} ${mm(is.diameter)}, ${t("length")} ${mm(is.length)}`,
       is.kind === "free" && `${t("area")} ${this.number(is.area)} mm²`,
     ].filter(Boolean)[0];
-    const stock = [part.count > 1 && t("pieces", part), part.bought && t("bought")].filter(Boolean).join(", ");
+    const stock = [part.count > 1 && t("pieces", part), part.bought && t("bought"), part.prop && t("prop")].filter(Boolean).join(", ");
     this.info.replaceChildren(...[
       el("h2", {}, part.name), stock && el("p", {}, stock), el("p", {}, says), origin && el("p", {}, t("madeBy", origin)),
       el("div", { className: "row" },

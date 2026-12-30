@@ -148,11 +148,21 @@ func (m *Module) Picture(_ context.Context, _ canvas.Source, built *canvas.Resul
 	return picture(built.Kept.(model), view)
 }
 
+// without leaves out some of the parts.
+func without(parts []part, which func(part) bool) []part {
+	return slices.DeleteFunc(slices.Clone(parts), which)
+}
+
+func isProp(p part) bool { return p.Prop }
+
+func notPrinted(p part) bool { return p.Bought || p.Prop }
+
 // Export writes the model as a file. For printers the parts lie on the bed and
-// bought ones are left out, for everything else they stay together.
+// bought ones are left out, for everything else they stay together. Only a picture
+// has the props.
 func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result, req canvas.ExportRequest) ([]byte, error) {
 	whole := built.Kept.(model)
-	parts := whole.parts
+	parts := without(whole.parts, isProp)
 	if req.Part != "" {
 		at := slices.IndexFunc(parts, func(p part) bool { return p.Name == req.Part })
 		if at < 0 {
@@ -163,7 +173,7 @@ func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result
 	switch req.Format {
 	case "stl", "3mf":
 		if req.Part == "" {
-			parts = slices.DeleteFunc(slices.Clone(parts), func(p part) bool { return p.Bought })
+			parts = without(parts, notPrinted)
 		}
 		if len(parts) == 0 {
 			return nil, &canvas.SourceError{Message: "there is nothing to print: every part is a bought one"}
@@ -173,9 +183,9 @@ func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result
 		}
 		return threeMF(plate(parts))
 	case "glb":
-		return glb(whole)
+		return glb(model{parts: parts, motion: whole.motion})
 	case "png":
-		return render.PNG(portrait(parts))
+		return render.PNG(portrait(whole.parts))
 	case "csv":
 		return partsList(parts)
 	}

@@ -171,9 +171,10 @@ function visit(version) {
   busy(load);
 }
 
-// formatList offers the whole and, when there are few, every part beside it.
+// formatList offers the whole and, when there are few, every part beside it. A prop is
+// only there to look at.
 function formatList() {
-  const parts = state.build.scene?.parts ?? [], byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
+  const parts = (state.build.scene?.parts ?? []).filter((p) => !p.prop), byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
   const file = (format, part) => `export/${format}?version=${state.version.version}${part ? `&part=${encodeURIComponent(part)}` : ""}`;
   const one = (p) => byPart.map((e) => formatButton(e.label, p.name, file(e.format, p.name)));
   const whole = state.exports.map((e) => formatButton(e.label, byPart.includes(e) ? t("whole") : "", file(e.format)));

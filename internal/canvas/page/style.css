@@ -56,6 +56,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .chip[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
 .chip .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
 .chip.warn { color: var(--warning); }
+.chip.prop { border-style: dashed; }
 .card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--round-2); box-shadow: 0 8px 28px var(--shadow); padding: var(--space-2) var(--space-3); max-width: min(360px, 100%); }
 .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
 .card p { margin: 0; color: var(--ink-2); font-size: 13px; }

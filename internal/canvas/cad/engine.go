@@ -69,6 +69,7 @@ type measures struct {
 	Group    string     `json:"group,omitempty"`
 	Count    int        `json:"count,omitempty"`
 	Bought   bool       `json:"bought,omitempty"`
+	Prop     bool       `json:"prop,omitempty"` // only shows the use, and is in no 3D file
 	Size     [3]float64 `json:"size"`
 	Min      [3]float64 `json:"min"`
 	Max      [3]float64 `json:"max"`
