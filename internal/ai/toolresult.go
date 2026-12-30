@@ -61,6 +61,8 @@ type RetainedResult struct {
 // ResultOptions bound a compacted tool result.
 type ResultOptions struct {
 	SoftLimit, HardLimit int
+	// Shape overrides the tool's own result shape.
+	Shape string
 	// RetainFullResult saves a payload that did not fit; it returns nil when it cannot.
 	RetainFullResult func(payload any) *RetainedResult
 }
@@ -159,7 +161,10 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 		toolArgs = dyn.Map{}
 	}
 	c := &resultCompactor{}
-	shape := s.Tools.Meta(toolName, nil).ResultShape
+	shape := options.Shape
+	if shape == "" {
+		shape = s.Tools.Meta(toolName, nil).ResultShape
+	}
 	if shape == "" {
 		shape = toolName
 	}
@@ -445,6 +450,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "exitCode", Value: res("exitCode")},
 			{Key: "toolCalls", Value: res("toolCalls")},
 			{Key: "note", Value: res("note")},
+			{Key: "alreadyDone", Value: c.tail(dyn.Str(res("alreadyDone")), soft(0.2), toolResult)},
 			{Key: "output", Value: c.tail(dyn.Str(res("stdout")), soft(0.8), toolResult)},
 		}.Trim()
 	case "task_list":
