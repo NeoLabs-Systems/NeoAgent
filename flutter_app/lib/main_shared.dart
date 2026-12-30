@@ -1132,96 +1132,98 @@ class _ChatBubble extends StatelessWidget {
           Flexible(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 672),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 220),
-                curve: Curves.easeOutCubic,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 16,
-                ),
-                decoration: BoxDecoration(
-                  gradient: isUser
-                      ? LinearGradient(
-                          colors: <Color>[
-                            _accentAlt,
-                            Color.lerp(_accent, _accentAlt, 0.28)!,
-                          ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        )
-                      : null,
-                  color: isUser ? null : _bgCard,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(isUser ? 21 : 8),
-                    topRight: Radius.circular(isUser ? 8 : 21),
-                    bottomLeft: const Radius.circular(21),
-                    bottomRight: const Radius.circular(21),
+              child: _WithMessageFoot(
+                foot: _MessageFoot(entry: entry, onEdit: onEdit),
+                atEnd: isUser,
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
                   ),
-                  border: Border.all(
-                    color: isUser ? Colors.transparent : _border,
-                  ),
-                  boxShadow: <BoxShadow>[
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
+                  decoration: BoxDecoration(
+                    gradient: isUser
+                        ? LinearGradient(
+                            colors: <Color>[
+                              _accentAlt,
+                              Color.lerp(_accent, _accentAlt, 0.28)!,
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          )
+                        : null,
+                    color: isUser ? null : _bgCard,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(isUser ? 21 : 8),
+                      topRight: Radius.circular(isUser ? 8 : 21),
+                      bottomLeft: const Radius.circular(21),
+                      bottomRight: const Radius.circular(21),
                     ),
-                  ],
-                ),
-                child: Column(
-                  crossAxisAlignment: isUser
-                      ? CrossAxisAlignment.end
-                      : CrossAxisAlignment.start,
-                  children: <Widget>[
-                    if (roomSpeaker != null) _RoomSpeakerName(roomSpeaker),
-                    if (!isUser && entry.agentTask != null)
-                      _AgentTaskHeader(task: entry.agentTask!),
-                    if (!isUser && showPlatform && entry.platformTag != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: _StatusPill(
-                          label: entry.platformTag!,
-                          color: entry.platform == 'live' ? _info : _warning,
+                    border: Border.all(
+                      color: isUser ? Colors.transparent : _border,
+                    ),
+                    boxShadow: <BoxShadow>[
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.05),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: isUser
+                        ? CrossAxisAlignment.end
+                        : CrossAxisAlignment.start,
+                    children: <Widget>[
+                      if (roomSpeaker != null) _RoomSpeakerName(roomSpeaker),
+                      if (!isUser && entry.agentTask != null)
+                        _AgentTaskHeader(task: entry.agentTask!),
+                      if (!isUser && showPlatform && entry.platformTag != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: _StatusPill(
+                            label: entry.platformTag!,
+                            color: entry.platform == 'live' ? _info : _warning,
+                          ),
                         ),
-                      ),
-                    if (!isUser && entry.a2uiSurface != null)
-                      A2uiQuestion(
-                        createSurface: entry.a2uiSurface!,
-                        answered: entry.a2uiState != null,
-                        // A question asked in a chat is answered there.
-                        onAnswer: entry.platformTag == null
-                            ? onAnswerSurface
-                            : null,
-                        fallback: _messageMarkdown(isUser),
-                      )
-                    else
-                      _messageMarkdown(isUser),
-                    if (appLinks.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 12),
-                      _AppLinkCards(
-                        links: appLinks,
-                        controller: linkController!,
-                      ),
+                      if (!isUser && entry.a2uiSurface != null)
+                        A2uiQuestion(
+                          createSurface: entry.a2uiSurface!,
+                          answered: entry.a2uiState != null,
+                          // A question asked in a chat is answered there.
+                          onAnswer: entry.platformTag == null
+                              ? onAnswerSurface
+                              : null,
+                          fallback: _messageMarkdown(isUser),
+                        )
+                      else
+                        _messageMarkdown(isUser),
+                      if (appLinks.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 12),
+                        _AppLinkCards(
+                          links: appLinks,
+                          controller: linkController!,
+                        ),
+                      ],
+                      if (sharedAttachments.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 10),
+                        _SharedAttachmentChipWrap(
+                          attachments: sharedAttachments,
+                          isUser: isUser,
+                        ),
+                      ],
+                      if (canvases.isNotEmpty) ...<Widget>[
+                        const SizedBox(height: 12),
+                        _CanvasCards(canvases: canvases, atWork: isTransient),
+                      ],
+                      if (steps != null) ...<Widget>[
+                        const SizedBox(height: 6),
+                        steps!,
+                      ],
+                      ?footer,
                     ],
-                    if (sharedAttachments.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 10),
-                      _SharedAttachmentChipWrap(
-                        attachments: sharedAttachments,
-                        isUser: isUser,
-                      ),
-                    ],
-                    if (canvases.isNotEmpty) ...<Widget>[
-                      const SizedBox(height: 12),
-                      _CanvasCards(canvases: canvases, atWork: isTransient),
-                    ],
-                    if (steps != null) ...<Widget>[
-                      const SizedBox(height: 6),
-                      steps!,
-                    ],
-                    ?footer,
-                    const SizedBox(height: 4),
-                    _MessageFoot(entry: entry, onEdit: onEdit),
-                  ],
+                  ),
                 ),
               ),
             ),

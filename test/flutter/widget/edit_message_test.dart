@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:neoagent_flutter/main.dart';
@@ -55,12 +56,21 @@ void main() {
       .map((widget) => widget.opacity)
       .where((opacity) => opacity == 0.4);
 
+  /// With a mouse, which has to be on the message for its foot to show.
+  Future<void> tapEdit(WidgetTester tester, Finder button) async {
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: tester.getCenter(button));
+    addTearDown(mouse.removePointer);
+    await tester.pumpAndSettle();
+    await tester.tap(button, kind: PointerDeviceKind.mouse);
+  }
+
   testWidgets('an edited message takes the chat back to there', (tester) async {
     await show(tester);
     expect(edit, findsNWidgets(2), reason: 'only on what the user wrote');
     await tester.enterText(find.byType(TextField), 'half a thought');
 
-    await tester.tap(edit.last);
+    await tapEdit(tester, edit.last);
     await tester.pump();
     expect(typed(tester), 'Rome');
     expect(faded(tester), hasLength(2), reason: 'Rome and its answer go');
@@ -82,7 +92,7 @@ void main() {
 
   testWidgets('cancelling changes nothing', (tester) async {
     await show(tester);
-    await tester.tap(edit.first);
+    await tapEdit(tester, edit.first);
     await tester.pump();
     expect(faded(tester), hasLength(4));
     await tester.tap(find.byTooltip('Cancel'));
@@ -95,7 +105,7 @@ void main() {
 
   testWidgets('when the server cannot go back the text stays', (tester) async {
     await show(tester);
-    await tester.tap(edit.last);
+    await tapEdit(tester, edit.last);
     await tester.pump();
     await tester.enterText(find.byType(TextField), 'Lisbon');
     await tester.pumpAndSettle();
@@ -127,6 +137,47 @@ void main() {
       'Plan a trip',
       'Where to?',
     ], reason: 'what still arrives of it leaves nothing behind');
+  });
+
+  testWidgets('time and buttons show only while a message is pointed at', (
+    tester,
+  ) async {
+    await show(tester);
+    final rome = find.text('Rome', findRichText: true);
+    List<double> shown() => tester
+        .widgetList<AnimatedOpacity>(
+          find.ancestor(
+            of: find.byTooltip('Copy'),
+            matching: find.byType(AnimatedOpacity),
+          ),
+        )
+        .map((widget) => widget.opacity)
+        .toList();
+    expect(shown(), <double>[0, 0, 0, 0]);
+    final place = tester.getTopLeft(rome);
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: tester.getCenter(rome));
+    await tester.pumpAndSettle();
+    expect(shown(), <double>[0, 0, 1, 0]);
+    expect(tester.getTopLeft(rome), place, reason: 'nothing moves');
+    await mouse.moveTo(tester.getCenter(find.byTooltip('Copy').at(2)));
+    await tester.pumpAndSettle();
+    expect(shown(), <double>[0, 0, 1, 0], reason: 'the way to the buttons');
+    await mouse.down(tester.getCenter(find.byTooltip('Copy').at(2)));
+    await mouse.up();
+    await mouse.moveTo(Offset.zero);
+    await tester.pump(const Duration(seconds: 3));
+    expect(shown(), <double>[0, 0, 0, 0]);
+    await mouse.removePointer();
+
+    // A finger taps the message, and anywhere else to put them away.
+    await tester.tap(rome);
+    await tester.pumpAndSettle();
+    expect(shown(), <double>[0, 0, 1, 0]);
+    await tester.tap(find.text('Where to?', findRichText: true));
+    await tester.pumpAndSettle();
+    expect(shown(), <double>[0, 1, 0, 0]);
   });
 
   testWidgets('messages of a messenger are changed there', (tester) async {

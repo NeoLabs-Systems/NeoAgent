@@ -843,7 +843,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
         ...messages.indexed.map(((int, ChatEntry) item) {
           final (index, entry) = item;
           return Padding(
-            padding: const EdgeInsets.only(bottom: 18),
+            // Under a message its foot is the space to the next.
+            padding: EdgeInsets.only(bottom: entry.typing ? 18 : 0),
             child: _ChatBubble(
               entry: entry,
               onAnswerSurface: controller.answerSurface,

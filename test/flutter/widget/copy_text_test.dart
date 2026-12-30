@@ -57,6 +57,8 @@ void main() {
     await tester.pump();
 
     expect(find.byTooltip('Copy'), findsNWidgets(2));
+    await tester.tap(find.textContaining('Yes:', findRichText: true));
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Copy').last);
     await tester.pump();
     expect(copied, <String>['Yes:\n\n- all `green`']);
