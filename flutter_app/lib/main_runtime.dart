@@ -142,7 +142,10 @@ class _NeoAgentAppState extends State<NeoAgentApp>
         _desktopTrayIconAsset,
         isTemplate: defaultTargetPlatform == TargetPlatform.macOS,
       );
-      await trayManager.setToolTip('NeoAgent');
+      // tray_manager has no setToolTip on Linux.
+      if (defaultTargetPlatform != TargetPlatform.linux) {
+        await trayManager.setToolTip('NeoAgent');
+      }
       await _syncTrayMenu();
       await _syncAssistantHotkey();
       _desktopShellInitialized = true;
@@ -226,13 +229,15 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       ],
     );
     await trayManager.setContextMenu(_trayMenu!);
-    try {
-      await trayManager.setToolTip(
-        agentActive
-            ? 'NeoAgent — Agent is using this computer'
-            : (paused ? 'NeoAgent — Paused' : 'NeoAgent'),
-      );
-    } catch (_) {}
+    if (defaultTargetPlatform != TargetPlatform.linux) {
+      try {
+        await trayManager.setToolTip(
+          agentActive
+              ? 'NeoAgent — Agent is using this computer'
+              : (paused ? 'NeoAgent — Paused' : 'NeoAgent'),
+        );
+      } catch (_) {}
+    }
   }
 
   Future<void> _syncAssistantHotkey() async {

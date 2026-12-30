@@ -1067,7 +1067,10 @@ class NeoAgentController extends ChangeNotifier {
     } on MissingPluginException {
       _handleMissingConnectivityPlugin();
     } catch (_) {
-      if (!networkStatusKnown) {
+      // Without NetworkManager on Linux, subscribing would throw unhandled.
+      if (defaultTargetPlatform == TargetPlatform.linux) {
+        _handleMissingConnectivityPlugin();
+      } else if (!networkStatusKnown) {
         networkStatusKnown = true;
         hasNetworkConnection = true;
         notifyListeners();

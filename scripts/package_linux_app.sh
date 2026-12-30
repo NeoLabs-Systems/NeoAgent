@@ -148,7 +148,7 @@ build_deb() {
     "Architecture: $DEB_ARCH" \
     'Maintainer: NeoAgent <https://github.com/NeoLabs-Systems/NeoAgent>' \
     'Depends: libgtk-3-0t64 | libgtk-3-0, libkeybinder-3.0-0, libayatana-appindicator3-1' \
-    'Recommends: xdotool, gnome-screenshot | grim | kde-spectacle' \
+    'Recommends: network-manager, xdotool, gnome-screenshot | grim | kde-spectacle' \
     'Description: NeoAgent Flutter desktop app' \
     ' Lets NeoAgent see and control this computer. Screen capture uses' \
     ' gnome-screenshot, grim or spectacle; mouse and keyboard control uses' \
@@ -192,6 +192,7 @@ build_pacman() {
     --depends gtk3 \
     --depends libkeybinder3 \
     --depends libayatana-appindicator \
+    --pacman-optional-depends "networkmanager: network status detection" \
     --pacman-optional-depends "xdotool: mouse and keyboard control (X11 session)" \
     --pacman-optional-depends "grim: screen capture on wlroots compositors" \
     --pacman-optional-depends "gnome-screenshot: screen capture on GNOME" \
