@@ -122,10 +122,13 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 			WHERE conversation_id = ? AND run_id = ? AND role = 'user' ORDER BY id DESC LIMIT 1`,
 			r.ConversationID, r.ID).Scan(&ownerMessageID, &latestOwnerText)
 		instructions = append(instructions,
-			"From the latest authenticated owner message only, use assistant_self for an explicit lasting speaking preference or correction. Ignore one-time style requests, jokes, and inferred preferences. Use the existing speaking preference topic as predicate when it covers the same behavior, even if the words or language change. Otherwise name the lasting behavior with a short, reusable predicate.",
+			"From the latest authenticated owner message only, use assistant_self for an explicit lasting speaking preference or correction. Ignore one-time style requests, jokes, and inferred preferences. Use the existing speaking preference topic as predicate when it covers the same behavior, even if the words or language change. Otherwise name the lasting behavior with a short, reusable predicate. When they say which language to use with them, the predicate is always \"language\".",
 			"Use episodic for a specific owner-originated or explicitly adopted reference that could make a later conversation more natural, such as the owner's own nickname for a recurring situation. Skip routine chat and any sensitive fact. For these two categories quote the complete relevant clause in evidence, including what it applies to and any qualifiers, in at most 150 characters. Use the owner's exact language. Do not quote the assistant.")
 	}
 	room := ""
+	if !shared {
+		instructions = append(instructions, memoryLanguage(ownerLanguage(ctx, e.deps.DB, e.deps.Memory, r.UserID, r.AgentID)))
+	}
 	if shared {
 		parts := []string{"This is a shared room. Extract only durable room or participant facts that are safe and useful in engine room.",
 			"Do not infer or store facts about the authenticated owner from another participant’s message."}

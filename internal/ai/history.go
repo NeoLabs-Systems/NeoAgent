@@ -177,7 +177,7 @@ func SummaryRefreshMessages(existingSummary string, messages []llm.Message, labe
 		existing = "Existing summary:\n" + ClampSummary(existingSummary)
 	}
 	return []llm.Message{
-		{Role: "system", Content: "Compress conversation context. Preserve user goals, constraints, preferences, decisions, promised follow-ups, recurring schedules, important facts, tool outcomes, unresolved issues, and any user-stated communication preferences. Keep concrete details (names, dates, times, statuses) and avoid vague wording. Output plain text only."},
+		{Role: "system", Content: "Compress conversation context. Preserve user goals, constraints, preferences, decisions, promised follow-ups, recurring schedules, important facts, tool outcomes, unresolved issues, and any user-stated communication preferences. Keep concrete details (names, dates, times, statuses) and avoid vague wording. Write in the language the user writes in. Output plain text only."},
 		{Role: "user", Content: strings.Join([]string{
 			existing,
 			"New " + label + " messages:\n" + SerializeHistoryForSummary(messages),

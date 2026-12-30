@@ -20,6 +20,10 @@ After each completed run, the model reviews the conversation and saves what will
 | Events | Things with meaningful dates |
 | Episodic and procedural | What happened, how you like things done |
 
+### Which language it speaks
+
+Tell any agent which language to use ("talk to me in German") and all your agents keep to it, whatever language you write in yourself: in chats, calls, routines, progress updates, work agents hand each other, and new memories. Until you say so, they use the language you write in, or the app's language when a routine or agent works without a message from you. Tell one agent something else and only that one changes. Asking for a single reply or text in another language does not change it. Memories from before stay in the language they were written in.
+
 - **Left out.** Secrets, credentials, raw tool output, routine narration, guesses and unverified claims.
 - **On request.** The agent can also save a memory explicitly with `memory_save`.
 - **Short.** A memory is one fact of at most 150 characters.

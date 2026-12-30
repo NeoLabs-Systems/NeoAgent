@@ -256,7 +256,7 @@ func formatStyleNotes(notes []string) string {
 	}
 	lines := []string{"## Living Style Notes",
 		"How this relationship usually texts. Interpret freely; do not treat as rigid knobs or scripts.",
-		"They may gently shape register (tone, length, casing, humor, language mix).",
+		"They may gently shape register (tone, length, casing, humor).",
 		"Safety, truth, and the current request still win. Do not announce these notes."}
 	for _, n := range list {
 		lines = append(lines, "- "+n)
@@ -309,11 +309,16 @@ func (p *PromptSources) personaContext(ctx context.Context, userID int64, c ai.P
 		if preferences, err := p.Memory.SpeakingPreferences(ctx, userID, c.AgentID); err == nil && len(preferences) > 0 {
 			var lines []string
 			for _, preference := range preferences {
-				lines = append(lines, "- "+preference.Text)
+				// The language goes to every run, with the rule for it.
+				if !preference.IsLanguage() {
+					lines = append(lines, "- "+preference.Text)
+				}
 			}
-			dynamic = append(dynamic, "## Owner's standing speaking preferences\n"+
-				"Use these owner-authored preferences for how you talk. The current request takes priority.\n"+
-				strings.Join(lines, "\n"))
+			if len(lines) > 0 {
+				dynamic = append(dynamic, "## Owner's standing speaking preferences\n"+
+					"Use these owner-authored preferences for how you talk. The current request takes priority.\n"+
+					strings.Join(lines, "\n"))
+			}
 		}
 	}
 	shownIdentity := jsx.NewObj()

@@ -111,7 +111,11 @@ const factsSchema = `{
   ]
 }`
 
-func buildDocumentFactsPrompt(owner memory.Owner, units []extractionUnit, knownMemories []string, now time.Time) string {
+func buildDocumentFactsPrompt(owner memory.Owner, units []extractionUnit, knownMemories []string, language string, now time.Time) string {
+	languageRule := `- Write in the language of "Already known"; if it is empty, write in English.`
+	if language != "" {
+		languageRule = "- Write every memory in the owner's language, whatever language the sources and \"Already known\" are in. " + language
+	}
 	known := knownMemories
 	if len(known) > maxKnownMemories {
 		known = known[:maxKnownMemories]
@@ -145,7 +149,7 @@ func buildDocumentFactsPrompt(owner memory.Owner, units []extractionUnit, knownM
 		"- Give absolute dates (month and year at least) when timing matters; resolve relative dates against the source date.",
 		"- One memory per topic: when several sources are about the same thing (an offer accepted, then the welcome mail), write one memory that combines them.",
 		`- Do not repeat anything in "Already known", not even reworded. If a source shows a known fact has changed (new employer, new address), write the new fact with relation "updates" and the same subject and predicate. The memory text states only the current fact, never the old value.`,
-		`- Write in the language of "Already known"; if it is empty, write in English.`,
+		languageRule,
 		"- Most sources hold nothing worth remembering. An empty list is the right answer then; never pad it with weak facts.",
 		`- "source" is the number of the source the fact comes from.`,
 		"",
@@ -224,6 +228,7 @@ func (e *Engine) ExtractDocumentFacts(ctx context.Context, userID int64, agentID
 	// Facts from earlier batches count as known, so a later mail about the same
 	// thing does not add it again.
 	var learned []string
+	language := ownerLanguage(ctx, e.deps.DB, e.deps.Memory, userID, agentID)
 	failed := 0
 	var lastErr error
 	for _, batch := range batches {
@@ -240,7 +245,7 @@ func (e *Engine) ExtractDocumentFacts(ctx context.Context, userID int64, agentID
 				return err
 			}
 			answer, err := e.InferStructured(ctx, StructuredRequest{UserID: userID, AgentID: agentID, Purpose: "general",
-				Prompt: buildDocumentFactsPrompt(req.Owner, batch, append(append([]string{}, learned...), known...), time.Now()),
+				Prompt: buildDocumentFactsPrompt(req.Owner, batch, append(append([]string{}, learned...), known...), language, time.Now()),
 				// Thinking models spend most of it on reasoning; the facts themselves are short.
 				MaxTokens: 8000, Phase: "document_extraction", Background: true})
 			if err != nil {

@@ -633,6 +633,10 @@ func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, request string) 
 			sections.Current = strings.Join(nonEmpty(sections.Current, timeline), "\n\n")
 		}
 	}
+	group := o.Context.Social != nil && o.Context.Social.IsGroup
+	if r.Public == nil && audience != "shared" && !group {
+		sections.Current = strings.Join(nonEmpty(sections.Current, ownerLanguage(ctx, e.deps.DB, e.deps.Memory, r.UserID, r.AgentID)), "\n\n")
+	}
 	if r.Public != nil && r.Public.PromptGuide != "" {
 		sections.Dynamic = strings.Join(nonEmpty(sections.Dynamic, r.Public.PromptGuide), "\n\n")
 	}
