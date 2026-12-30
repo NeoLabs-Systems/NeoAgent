@@ -1138,7 +1138,7 @@ func jsStringify(v any) string {
 
 // ClassifyRecentTarget turns a recent message into an access target, or false.
 func ClassifyRecentTarget(platform string, row RecentRow) (AccessTarget, bool) {
-	chatID := jsTrim(row.PlatformChatID)
+	chatID, _ := SplitThread(jsTrim(row.PlatformChatID))
 	m := row.Metadata
 	if m == nil {
 		m = map[string]any{}
@@ -1188,7 +1188,7 @@ func ClassifyRecentTarget(platform string, row RecentRow) (AccessTarget, bool) {
 
 // ContextFromMessage builds the access context of a queued message.
 func ContextFromMessage(m Message) AccessContext {
-	chatID := jsTrim(m.ChatID)
+	chatID, _ := SplitThread(jsTrim(m.ChatID))
 	senderID := jsTrim(m.Sender)
 	caps := PlatformCapabilities(m.Platform)
 	phone := ""
@@ -1209,8 +1209,8 @@ func ContextFromMessage(m Message) AccessContext {
 		NormalizedChatID: strings.TrimPrefix(chatID, "dm_"),
 	}
 	if m.IsGroup {
-		c.GroupID = jsTrim(firstNonEmpty(string(m.GroupID), m.ChatID))
-		c.ChannelID = jsTrim(firstNonEmpty(string(m.ChannelID), m.ChatID))
+		c.GroupID = jsTrim(firstNonEmpty(string(m.GroupID), chatID))
+		c.ChannelID = jsTrim(firstNonEmpty(string(m.ChannelID), chatID))
 	}
 	return c
 }

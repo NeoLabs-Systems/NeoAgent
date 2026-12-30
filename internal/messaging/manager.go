@@ -635,6 +635,7 @@ func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
 		}
 	}
 	k := connKey{userID: userID, agentID: agentID, platform: platform}
+	_, thread := SplitThread(in.ChatID)
 	msg := Message{
 		AgentID:           k.agentID,
 		Platform:          k.platform,
@@ -671,7 +672,7 @@ func (m *Manager) Ingest(userID int64, agentID, platform string, in Inbound) {
 		ChannelContext:    in.ChannelContext,
 		ReplyToMessageID:  nstr(in.ReplyToMessageID),
 		ReplyTo:           in.ReplyTo,
-		ThreadID:          nstr(in.ThreadID),
+		ThreadID:          nstr(thread),
 		EventType:         in.EventType,
 		Metadata:          in.Metadata,
 	}
