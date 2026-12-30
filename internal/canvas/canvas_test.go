@@ -6,18 +6,14 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
-	"os"
 	"path/filepath"
 	"strings"
-	"sync"
 	"sync/atomic"
 	"testing"
 	"testing/fstest"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/parallel"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
 )
 
@@ -88,44 +84,12 @@ type fixture struct {
 	events  []map[string]any
 }
 
-// twoUsers is a database with two users. Making its tables takes a while, so the tests
-// copy it.
-var twoUsers = sync.OnceValues(func() ([]byte, error) {
-	folder, err := os.MkdirTemp("", "canvas")
-	if err != nil {
-		return nil, err
-	}
-	defer os.RemoveAll(folder)
-	file := filepath.Join(folder, "canvas.db")
-	db, err := dbx.Open(context.Background(), file, dbx.Options{})
-	if err != nil {
-		return nil, err
-	}
-	err = schema.Ensure(context.Background(), db.W)
-	if err == nil {
-		_, err = db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x'), (2, 'other', 'x')`)
-	}
-	if err := errors.Join(err, db.Close()); err != nil {
-		return nil, err
-	}
-	return os.ReadFile(file)
-})
-
 func setup(t *testing.T) *fixture {
 	t.Helper()
-	content, err := twoUsers()
-	if err != nil {
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "canvas.db"))
+	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x'), (2, 'other', 'x')`); err != nil {
 		t.Fatal(err)
 	}
-	file := filepath.Join(t.TempDir(), "canvas.db")
-	if err := os.WriteFile(file, content, 0o600); err != nil {
-		t.Fatal(err)
-	}
-	db, err := dbx.Open(t.Context(), file, dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
 	f := &fixture{module: &notes{}}
 	f.service = New(Config{Store: &Store{DB: db}, Modules: []Module{f.module}, Emit: func(_ int64, _ string, payload any) {
 		// As the app gets it.

@@ -10,13 +10,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 type anyEnv struct{}
@@ -28,14 +26,7 @@ func (anyEnv) RemoteAgentsConnected(int64) bool { return true }
 // TestAgentLearnsEveryKindOfCanvas checks for each module that the tools name
 // it and its formats, and that its guide reaches the agent whole.
 func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
-	db, err := dbx.Open(t.Context(), filepath.Join(t.TempDir(), "canvas.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(t.Context(), db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "canvas.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x')`); err != nil {
 		t.Fatal(err)
 	}
