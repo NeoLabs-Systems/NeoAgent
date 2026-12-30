@@ -26,6 +26,16 @@ type Config struct {
 	UserID func(*http.Request) (int64, bool)
 	// IsAdmin decides who reads technical run failures.
 	IsAdmin func(ctx context.Context, userID int64) bool
+	Tasks   Tasks
+}
+
+// Tasks is the work agents hand to each other, each task the way the app reads
+// it.
+type Tasks interface {
+	ListAgentTasks(ctx context.Context, userID int64) ([]map[string]any, error)
+	// CancelTaskForUser stops the task if it is still open. It returns nil for
+	// one the user does not have.
+	CancelTaskForUser(ctx context.Context, userID int64, taskID string) map[string]any
 }
 
 // API serves /api/agent-profiles/* and /api/agents/*.
@@ -42,8 +52,8 @@ func New(cfg Config) *API {
 // Routes registers /api/agent-profiles and /api/agents endpoints on mux.
 func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/agent-profiles", a.requireAuth(a.handleListProfiles))
-	mux.HandleFunc("GET /api/agent-profiles/tasks", a.requireAuth(a.handleListDelegationTasks))
-	mux.HandleFunc("POST /api/agent-profiles/tasks/{taskId}/cancel", a.requireAuth(a.handleCancelDelegationTask))
+	mux.HandleFunc("GET /api/agent-profiles/tasks", a.requireAuth(a.handleListTasks))
+	mux.HandleFunc("POST /api/agent-profiles/tasks/{taskId}/cancel", a.requireAuth(a.handleCancelTask))
 	mux.HandleFunc("POST /api/agent-profiles", a.requireAuth(a.handleCreateProfile))
 	mux.HandleFunc("PUT /api/agent-profiles/{id}", a.requireAuth(a.handleUpdateProfile))
 	mux.HandleFunc("POST /api/agent-profiles/{id}/default", a.requireAuth(a.handleSetDefaultProfile))
@@ -168,38 +178,24 @@ func (a *API) handleArchiveProfile(w http.ResponseWriter, r *http.Request, userI
 	httpx.WriteJSON(w, http.StatusOK, map[string]any{"archived": true})
 }
 
-func (a *API) handleListDelegationTasks(w http.ResponseWriter, r *http.Request, userID int64) {
-	rows, err := a.cfg.DB.R.QueryContext(r.Context(), `SELECT id, parent_agent_id, target_agent_id, task, status, COALESCE(result_summary, ''), COALESCE(error, ''), created_at FROM agent_delegations WHERE user_id = ? ORDER BY created_at DESC LIMIT 100`, userID)
+func (a *API) handleListTasks(w http.ResponseWriter, r *http.Request, userID int64) {
+	list, err := a.cfg.Tasks.ListAgentTasks(r.Context(), userID)
 	if err != nil {
-		httpx.WriteJSON(w, http.StatusOK, map[string]any{"tasks": []any{}})
+		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": sanitized(err)})
 		return
 	}
-	defer rows.Close()
-	out := []map[string]any{}
-	for rows.Next() {
-		var id, parent, target, task, status, summary, errMsg, createdAt string
-		if rows.Scan(&id, &parent, &target, &task, &status, &summary, &errMsg, &createdAt) == nil {
-			out = append(out, map[string]any{
-				"id": id, "parentAgentId": parent, "targetAgentId": target,
-				"task": task, "status": status, "resultSummary": summary,
-				"error": errMsg, "createdAt": createdAt,
-			})
-		}
-	}
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"tasks": out})
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"tasks": list})
 }
 
-func (a *API) handleCancelDelegationTask(w http.ResponseWriter, r *http.Request, userID int64) {
-	res, err := a.cfg.DB.W.ExecContext(r.Context(), `UPDATE agent_delegations SET status = 'cancelled' WHERE id = ? AND user_id = ?`, r.PathValue("taskId"), userID)
-	if err != nil {
+func (a *API) handleCancelTask(w http.ResponseWriter, r *http.Request, userID int64) {
+	// Stopping reaches the work handed on from this one, so it goes through
+	// even if the app does not wait for the answer.
+	task := a.cfg.Tasks.CancelTaskForUser(context.WithoutCancel(r.Context()), userID, r.PathValue("taskId"))
+	if task == nil {
 		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Task not found."})
 		return
 	}
-	if n, _ := res.RowsAffected(); n == 0 {
-		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Task not found."})
-		return
-	}
-	httpx.WriteJSON(w, http.StatusOK, map[string]any{"id": r.PathValue("taskId"), "status": "cancelled"})
+	httpx.WriteJSON(w, http.StatusOK, task)
 }
 
 func (a *API) handleListRuns(w http.ResponseWriter, r *http.Request, userID int64) {

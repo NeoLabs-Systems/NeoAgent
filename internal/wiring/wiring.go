@@ -622,7 +622,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		behavior.New(behavior.Config{DB: d.DB, Pipeline: app.behavior}),
 		providersignin.New(providersignin.Config{DB: d.DB, PublicURL: d.Cfg.PublicURL, Flows: modelFlows, BindState: d.BindOAuthState}),
 		delegation.New(delegation.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }, PublicURL: d.Cfg.PublicURL, Log: d.Log}),
-		agentsapi.New(agentsapi.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }}),
+		agentsapi.New(agentsapi.Config{DB: d.DB, IsAdmin: func(ctx context.Context, uid int64) bool { return d.Users.IsAdmin(ctx, uid) }, Tasks: app.engine}),
 		engineAPI,
 		a2a.NewServer(a2a.ServerConfig{Runs: a2aRuns{db: d.DB, memory: memMgr, engine: func() *agent.Engine { return app.engine }, watch: app.runWatch},
 			Access: a2aStore, BaseURL: a2aBaseURL(d), Version: d.Version}),

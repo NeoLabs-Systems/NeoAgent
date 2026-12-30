@@ -79,18 +79,25 @@ func (s taskStore) one(ctx context.Context, where string, args ...any) *AgentTas
 }
 
 func (s taskStore) many(ctx context.Context, where string, args ...any) []*AgentTask {
+	list, _ := s.query(ctx, where, args...)
+	return list
+}
+
+func (s taskStore) query(ctx context.Context, where string, args ...any) ([]*AgentTask, error) {
 	rows, err := s.db.W.QueryContext(ctx, `SELECT `+taskColumns+` FROM agent_delegations WHERE `+where, args...)
 	if err != nil {
-		return nil
+		return nil, err
 	}
 	defer rows.Close()
 	var out []*AgentTask
 	for rows.Next() {
-		if t, err := scanTask(rows); err == nil {
-			out = append(out, t)
+		t, err := scanTask(rows)
+		if err != nil {
+			return out, err
 		}
+		out = append(out, t)
 	}
-	return out
+	return out, rows.Err()
 }
 
 func inList(values []string) (string, []any) {
@@ -385,9 +392,14 @@ func (s taskStore) agentNames(ctx context.Context, userID int64) map[string]stri
 	return names
 }
 
-// SerializeTask is a task as the app shows it.
+// serialize is view for a single task.
 func (s taskStore) serialize(ctx context.Context, t *AgentTask) map[string]any {
-	names := s.agentNames(ctx, t.UserID)
+	return t.view(s.agentNames(ctx, t.UserID))
+}
+
+// view is the task as the app (AgentTask in main_models.dart) and the agents
+// read it.
+func (t *AgentTask) view(names map[string]string) map[string]any {
 	return map[string]any{
 		"id": t.ID, "mode": t.Mode, "goal": t.Task, "expectedOutput": t.ExpectedOutput, "status": t.Status, "result": t.ResultSummary, "error": t.Error,
 		"awaitingReply": t.AwaitingReply, "requester": map[string]any{"id": t.ParentAgentID, "name": names[t.ParentAgentID]},

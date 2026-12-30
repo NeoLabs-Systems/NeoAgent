@@ -765,16 +765,18 @@ func (e *Engine) CancelTaskForUser(ctx context.Context, userID int64, taskID str
 	return e.tasks().serialize(ctx, e.tasks().byID(ctx, t.ID))
 }
 
-// ListAgentTasks lists the account's tasks, open ones first.
-func (e *Engine) ListAgentTasks(ctx context.Context, userID int64, limit int) []map[string]any {
-	if limit <= 0 {
-		limit = 50
+// ListAgentTasks lists the account's latest tasks for the app, open ones first.
+func (e *Engine) ListAgentTasks(ctx context.Context, userID int64) ([]map[string]any, error) {
+	placeholders, open := inList(openTaskStatuses)
+	list, err := e.tasks().query(ctx, `user_id = ? ORDER BY CASE WHEN status IN (`+placeholders+`) THEN 0 ELSE 1 END, updated_at DESC LIMIT 50`,
+		append([]any{userID}, open...)...)
+	if err != nil {
+		return nil, err
 	}
-	placeholders, values := inList(openTaskStatuses)
-	args := append([]any{userID}, values...)
-	out := []map[string]any{}
-	for _, t := range e.tasks().many(ctx, `user_id = ? ORDER BY CASE WHEN status IN (`+placeholders+`) THEN 0 ELSE 1 END, updated_at DESC LIMIT ?`, append(args, limit)...) {
-		out = append(out, e.tasks().serialize(ctx, t))
+	names := e.tasks().agentNames(ctx, userID)
+	out := make([]map[string]any, len(list))
+	for i, t := range list {
+		out[i] = t.view(names)
 	}
-	return out
+	return out, nil
 }
