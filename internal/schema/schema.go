@@ -414,7 +414,8 @@ func Steps() []dbx.Step {
 			return err
 		},
 		// 27: what agents build beside the chat, and every version of it.
-		// agent_version is the last version the agent has seen.
+		// agent_version is the last version the agent has seen. canvas_runs says
+		// in which runs an agent worked on it.
 		func(ctx context.Context, tx *sql.Tx) error {
 			_, err := tx.ExecContext(ctx, `CREATE TABLE canvases (
 				id TEXT PRIMARY KEY,
@@ -439,7 +440,12 @@ func Steps() []dbx.Step {
 				problem TEXT NOT NULL DEFAULT '',
 				created_at TEXT NOT NULL,
 				PRIMARY KEY (canvas_id, version)
-			)`)
+			);
+			CREATE TABLE canvas_runs (
+				canvas_id TEXT NOT NULL REFERENCES canvases(id) ON DELETE CASCADE,
+				run_id TEXT NOT NULL,
+				PRIMARY KEY (canvas_id, run_id)
+			) WITHOUT ROWID`)
 			return err
 		},
 	)

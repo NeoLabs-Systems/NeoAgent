@@ -161,9 +161,8 @@ class Viewer {
   fit(size = this.bounds.getSize(new Vector3()).length(), look) {
     const middle = this.bounds.getCenter(new Vector3());
     const from = look ? new Vector3(...looks[look]) : this.size ? this.camera.position.clone().sub(this.orbit.target) : new Vector3(...looks.angled);
-    const narrow = Math.min(1, this.camera.aspect);
     this.size = size;
-    this.distance = (0.56 * size) / Math.sin((this.camera.fov * Math.PI) / 360) / narrow;
+    this.distance = (0.56 * size) / Math.sin((this.camera.fov * Math.PI) / 360) / this.narrow;
     this.orbit.target.copy(middle);
     this.camera.position.copy(middle).addScaledVector(from.normalize(), this.distance);
     this.camera.near = size / 200;
@@ -175,11 +174,18 @@ class Viewer {
     this.draw();
   }
 
+  // narrow is below 1 where the stage is higher than wide and shows less.
+  get narrow() { return Math.min(1, this.camera.aspect); }
+
   resize() {
     const { clientWidth: width, clientHeight: height } = this.stage;
     if (!width || !height) return;
     this.renderer.setSize(width, height);
+    const before = this.narrow;
     this.camera.aspect = width / height;
+    // What was in view stays in view.
+    const { position } = this.camera, { target } = this.orbit;
+    position.sub(target).multiplyScalar(before / this.narrow).add(target);
     this.camera.updateProjectionMatrix();
     this.draw();
   }

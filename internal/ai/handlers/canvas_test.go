@@ -42,7 +42,7 @@ func TestCanvasToolsPassOnWhatTheAgentAsked(t *testing.T) {
 	b := New(Deps{Canvases: fake})
 	call := func(name string, args dyn.Map) dyn.Map {
 		t.Helper()
-		out, err := b.Execute(t.Context(), &ai.Session{UserID: 7, AgentID: "ada", TriggerSource: "messaging"}, ai.Call{Name: name, Arguments: args}, "")
+		out, err := b.Execute(t.Context(), &ai.Session{RunID: "r", UserID: 7, AgentID: "ada", TriggerSource: "messaging"}, ai.Call{Name: name, Arguments: args}, "")
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -52,7 +52,10 @@ func TestCanvasToolsPassOnWhatTheAgentAsked(t *testing.T) {
 	if out := call("canvas_open", dyn.Map{"kind": "cad", "title": "Box"}); out["kind"] != "cad" || out["title"] != "Box" {
 		t.Errorf("open answers %v", out)
 	}
-	if fake.caller.UserID != 7 || fake.caller.AgentID != "ada" || !fake.caller.Chat {
+	if got := (&Run{RunID: "helper", ParentRun: "first"}).answered(); got != "first" {
+		t.Errorf("a sub-agent's work belongs to %q", got)
+	}
+	if fake.caller.UserID != 7 || fake.caller.RunID != "r" || fake.caller.AgentID != "ada" || !fake.caller.Chat {
 		t.Errorf("caller = %+v", fake.caller)
 	}
 	if out := call("canvas_read", dyn.Map{"id": "c", "files": []any{"a.js"}, "view": dyn.Map{"from": "top"}, "version": 3.0}); out["picture"] != "/p.png" {

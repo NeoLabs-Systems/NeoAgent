@@ -95,7 +95,16 @@ func setup(t *testing.T) *fixture {
 	}
 	f := &fixture{module: &notes{}}
 	f.service = New(Config{Store: &Store{DB: db}, Modules: []Module{f.module}, Emit: func(_ int64, _ string, payload any) {
-		f.events = append(f.events, payload.(map[string]any))
+		// As the app gets it.
+		raw, err := json.Marshal(payload)
+		if err != nil {
+			t.Error(err)
+		}
+		var event map[string]any
+		if err := json.Unmarshal(raw, &event); err != nil {
+			t.Error(err)
+		}
+		f.events = append(f.events, event)
 	}})
 	return f
 }

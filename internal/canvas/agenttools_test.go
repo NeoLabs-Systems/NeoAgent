@@ -56,6 +56,43 @@ func TestAgentMakesACanvas(t *testing.T) {
 	}
 }
 
+func TestTheAppHearsInWhichRunsACanvasCameUp(t *testing.T) {
+	t.Parallel()
+	f := setup(t)
+	tools, ctx := f.tools(), t.Context()
+	in := func(run string) Caller { c := me; c.RunID = run; return c }
+	last := func() []any { runs, _ := f.events[len(f.events)-1]["runs"].([]any); return runs }
+
+	opened, err := tools.Open(ctx, in("r1"), OpenRequest{Kind: "notes", Title: "List"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := last(); !slices.Equal(got, []any{"r1"}) {
+		t.Errorf("a new canvas is told with runs %v", got)
+	}
+	if _, err := tools.Edit(ctx, in("r1"), opened.ID, write("hello")); err != nil {
+		t.Fatal(err)
+	}
+	f.change(t, opened.ID, ByUser, write("mine"))
+	if got := last(); !slices.Equal(got, []any{"r1"}) {
+		t.Errorf("after more work in the same run and by the user: %v", got)
+	}
+	if _, err := tools.Open(ctx, in("r2"), OpenRequest{ID: opened.ID}); err != nil {
+		t.Fatal(err)
+	}
+	if got := last(); !slices.Equal(got, []any{"r1", "r2"}) {
+		t.Errorf("after it was opened again: %v", got)
+	}
+	// Only looking at it is no reason to show it.
+	if _, err := tools.Read(ctx, in("r3"), ReadRequest{ID: opened.ID}); err != nil {
+		t.Fatal(err)
+	}
+	list, err := f.service.List(ctx, 1, Filter{})
+	if err != nil || !slices.Equal(list[0].runs, []string{"r1", "r2"}) {
+		t.Errorf("the list has %+v, %v", list, err)
+	}
+}
+
 func TestAgentHearsWhatTheUserChanged(t *testing.T) {
 	t.Parallel()
 	f := setup(t)

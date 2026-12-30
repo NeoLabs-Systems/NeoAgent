@@ -76,7 +76,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .control input[type="range"] { grid-column: 1 / -1; }
 .control.wide > :last-child { grid-column: 1 / -1; }
 .number { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 12px; }
-.number input { width: 62px; text-align: right; font-variant-numeric: tabular-nums; appearance: textfield; }
+.number input { width: 62px; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; appearance: textfield; }
 .number input::-webkit-inner-spin-button { display: none; }
 .field { min-height: 30px; padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--raised); width: 100%; }
 .field:focus { border-color: var(--accent); outline: none; }

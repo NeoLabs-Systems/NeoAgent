@@ -42,6 +42,7 @@ func onCanvas(do func(ctx context.Context, c *call, by canvas.Caller) (*canvas.A
 		}
 		answer, err := do(ctx, c, canvas.Caller{
 			Owner: canvas.Owner{UserID: c.run.UserID, AgentID: c.run.AgentID, ConversationID: c.run.ConversationID},
+			RunID: c.run.answered(),
 			Chat:  c.run.TriggerSource == "messaging",
 		})
 		if err != nil {

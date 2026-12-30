@@ -65,7 +65,11 @@ func (a *API) Routes(mux *http.ServeMux) {
 func (a *API) list(r *http.Request, userID int64, _ map[string]any) (any, error) {
 	q := r.URL.Query()
 	canvases, err := a.Service.List(r.Context(), userID, Filter{AgentID: q.Get("agentId"), ConversationID: q.Get("conversationId")})
-	return map[string]any{"canvases": canvases}, err
+	out := make([]summary, len(canvases))
+	for i, c := range canvases {
+		out[i] = summarize(c)
+	}
+	return map[string]any{"canvases": out}, err
 }
 
 func (a *API) remove(r *http.Request, userID int64, _ map[string]any) (any, error) {

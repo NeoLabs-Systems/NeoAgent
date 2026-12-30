@@ -41,10 +41,7 @@ func screenOf(tool string) string {
 // take gives the screen a tool drives to the run, or says who is in the way.
 // A run and its sub-agents count as one.
 func (s *screens) take(run *Run, tool string, now time.Time) (refusal string) {
-	kind, owner := screenOf(tool), run.RunID
-	if run.ScreenRun != "" {
-		owner = run.ScreenRun
-	}
+	kind, owner := screenOf(tool), run.answered()
 	if kind == "" || owner == "" {
 		return ""
 	}

@@ -9,7 +9,7 @@ func TestOneRunDrivesAScreenAtATime(t *testing.T) {
 	var s screens
 	now := time.Now()
 	first, second := &Run{UserID: 1, RunID: "first"}, &Run{UserID: 1, RunID: "second"}
-	helper := &Run{UserID: 1, RunID: "helper", ScreenRun: "first"}
+	helper := &Run{UserID: 1, RunID: "helper", ParentRun: "first"}
 	free := func(run *Run, tool string, at time.Time) bool { return s.take(run, tool, at) == "" }
 
 	if !free(first, "browser_navigate", now) || !free(helper, "browser_click", now) {

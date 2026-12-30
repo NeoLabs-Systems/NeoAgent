@@ -912,7 +912,7 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 		run.TaskID = fmt.Sprint(o.TaskID)
 	}
 	if r.SubagentDepth > 0 {
-		run.ScreenRun = o.ParentRunID
+		run.ParentRun = o.ParentRunID
 	}
 	run.ScheduledAt = o.ScheduledAt
 	if trust := r.Trust(); trust != nil {

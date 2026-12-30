@@ -43,6 +43,8 @@ type Canvas struct {
 	UpdatedAt string `json:"updatedAt"`
 
 	agentVersion int
+	// runs are those an agent worked on it in.
+	runs []string
 }
 
 // Version is one state of a canvas.
@@ -74,12 +76,16 @@ func (s *Store) create(ctx context.Context, owner Owner, kind, title string) (Ca
 }
 
 const selectCanvas = `SELECT id, user_id, agent_id, conversation_id, kind, title, agent_version, created_at, updated_at,
-	(SELECT COALESCE(MAX(version), 0) FROM canvas_versions WHERE canvas_id = canvases.id) FROM canvases `
+	(SELECT COALESCE(MAX(version), 0) FROM canvas_versions WHERE canvas_id = canvases.id),
+	(SELECT json_group_array(run_id) FROM canvas_runs WHERE canvas_id = canvases.id) FROM canvases `
 
 func scanCanvas(row interface{ Scan(...any) error }) (Canvas, error) {
 	var c Canvas
-	err := row.Scan(&c.ID, &c.UserID, &c.AgentID, &c.ConversationID, &c.Kind, &c.Title, &c.agentVersion, &c.CreatedAt, &c.UpdatedAt, &c.Version)
-	return c, err
+	var runs []byte
+	if err := row.Scan(&c.ID, &c.UserID, &c.AgentID, &c.ConversationID, &c.Kind, &c.Title, &c.agentVersion, &c.CreatedAt, &c.UpdatedAt, &c.Version, &runs); err != nil {
+		return Canvas{}, err
+	}
+	return c, json.Unmarshal(runs, &c.runs)
 }
 
 func (s *Store) get(ctx context.Context, userID int64, id string) (Canvas, error) {
@@ -118,6 +124,12 @@ func (s *Store) rename(ctx context.Context, id, title string) error {
 
 func (s *Store) remove(ctx context.Context, id string) error {
 	_, err := s.DB.W.ExecContext(ctx, `DELETE FROM canvases WHERE id = ?`, id)
+	return err
+}
+
+// workedOn records that an agent worked on a canvas in a run.
+func (s *Store) workedOn(ctx context.Context, id, runID string) error {
+	_, err := s.DB.W.ExecContext(ctx, `INSERT OR IGNORE INTO canvas_runs (canvas_id, run_id) VALUES (?, ?)`, id, runID)
 	return err
 }
 

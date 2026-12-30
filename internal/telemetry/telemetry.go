@@ -300,7 +300,7 @@ func MessagingPlatform(platform string) string {
 // toolGroups are the groups of the built-in tool registry
 // (internal/ai/tools/definitions.json).
 var toolGroups = map[string]bool{
-	"agents": true, "android": true, "browser": true, "config": true, "control": true, "data": true,
+	"agents": true, "android": true, "browser": true, "canvas": true, "config": true, "control": true, "data": true,
 	"desktop": true, "files": true, "media": true, "memory": true, "messaging": true, "mcp": true,
 	"shell": true, "skills": true, "tasks": true, "web": true, "integration": true,
 }

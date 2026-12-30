@@ -25,6 +25,7 @@ features:
   - android
   - artifacts
   - behavior
+  - canvases
   - computer
   - delegation
   - integrations
@@ -84,7 +85,7 @@ events:
     props:
       group:
         label: Tool group
-        values: [agents, android, browser, config, control, data, desktop, files, media, memory, messaging, mcp, shell, skills, tasks, web, integration, custom]
+        values: [agents, android, browser, canvas, config, control, data, desktop, files, media, memory, messaging, mcp, shell, skills, tasks, web, integration, custom]
       outcome:
         label: Outcome
         values: [ok, error, blocked]

@@ -22,6 +22,8 @@ type AgentTools struct {
 // Caller is the run a tool call belongs to.
 type Caller struct {
 	Owner
+	// RunID is the run whose answer the user reads.
+	RunID string
 	// Chat is true when the user reads along in a messenger, which shows no
 	// canvas.
 	Chat bool
@@ -65,6 +67,13 @@ type OpenRequest struct{ ID, Kind, Title string }
 // Open answers canvas_open.
 func (t *AgentTools) Open(ctx context.Context, caller Caller, req OpenRequest) (*Answer, error) {
 	if req.ID != "" {
+		c, err := t.Service.cfg.Store.get(ctx, caller.UserID, req.ID)
+		if err != nil {
+			return nil, err
+		}
+		if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
+			return nil, err
+		}
 		return t.Read(ctx, caller, ReadRequest{ID: req.ID, Guide: true})
 	}
 	if req.Kind == "" {
@@ -77,6 +86,9 @@ func (t *AgentTools) Open(ctx context.Context, caller Caller, req OpenRequest) (
 	}
 	c, err := t.Service.Create(ctx, caller.Owner, req.Kind, req.Title)
 	if err != nil {
+		return nil, err
+	}
+	if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
 		return nil, err
 	}
 	info := module.Info()
@@ -144,6 +156,10 @@ func (t *AgentTools) Read(ctx context.Context, caller Caller, req ReadRequest) (
 func (t *AgentTools) Edit(ctx context.Context, caller Caller, id string, change Change) (*Answer, error) {
 	c, err := t.Service.cfg.Store.get(ctx, caller.UserID, id)
 	if err != nil {
+		return nil, err
+	}
+	// Before the build, which can take a while: the user sees it from the start.
+	if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
 		return nil, err
 	}
 	byUser, err := t.byUser(ctx, c)

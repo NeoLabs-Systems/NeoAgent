@@ -20,8 +20,9 @@ type Run struct {
 	UserID  int64
 	AgentID string
 	RunID   string
-	// ScreenRun is the run a sub-agent helps, which shares its screens.
-	ScreenRun string
+	// ParentRun is the run a sub-agent helps. It shares its screens, and its
+	// answer is the one the user reads.
+	ParentRun string
 
 	// TriggerType is "user", "subagent", ...; TriggerSource is "web",
 	// "messaging", "agent_delegation", "task", ...
@@ -58,6 +59,15 @@ type Run struct {
 	// Persisted is true when the run has a row in agent_runs, so its
 	// deliveries go through the outbox.
 	Persisted bool
+}
+
+// answered is the run whose answer the user reads: the one a sub-agent helps,
+// or this one.
+func (r *Run) answered() string {
+	if r.ParentRun != "" {
+		return r.ParentRun
+	}
+	return r.RunID
 }
 
 // Inbound is the incoming chat message of a messaging run.

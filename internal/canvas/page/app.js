@@ -16,6 +16,7 @@ document.documentElement.lang = language;
 
 const bar = document.getElementById("bar"), stage = document.getElementById("stage"), panel = document.getElementById("controls");
 const embedded = query.has("embedded");
+const beside = query.get("embedded") === "beside"; // of the chat, which can have the room back
 
 let state; // what the server last told
 let viewer, viewing = 0; // the version the user went back to, 0 for the newest
@@ -30,6 +31,7 @@ function tell(message) {
 async function call(path, body) {
   const response = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const answer = await response.json().catch(() => ({}));
+  if (response.status === 401 && embedded) tell({ type: "expired" }); // the app opens the page anew
   if (!response.ok) throw Object.assign(new Error(answer.problem ?? answer.error ?? t("failed")), { status: response.status });
   return answer;
 }
@@ -75,7 +77,7 @@ async function mountViewer(kind) {
   return module.default(stage, {
     t, theme, el, icon, iconButton, menu, closeMenu, say, tray,
     asset: (build, name) => `build/${build.key}/${name}`,
-    mention: embedded ? (text) => { tell({ type: "mention", text }); say(t("mentioned")); } : undefined,
+    mention: embedded ? (text) => { tell({ type: "mention", text: `${state.canvas.title}, ${text}` }); say(t("mentioned")); } : undefined,
     change: (hand) => set({ hand }),
   });
 }
@@ -96,6 +98,7 @@ controlsButton.hidden = true;
 function drawBar() {
   if (!bar.firstChild) {
     bar.append(el("div", { className: "title" }, title), versionsButton, saveButton, controlsButton);
+    if (beside) bar.append(iconButton("minimize", t("minimize"), () => tell({ type: "minimize" })));
     if (embedded) bar.append(iconButton("close", t("close"), () => tell({ type: "close" })));
   }
   if (document.activeElement !== title) title.textContent = state.canvas.title;
@@ -215,12 +218,22 @@ async function preview(values) {
 }
 
 // Live: the server says when something changed.
+let lost = false;
+
 function listen() {
   const events = new EventSource("events");
-  let lost = false;
   events.onopen = () => { if (lost) load().catch(() => {}); lost = false; };
   events.onmessage = () => { if (!viewing) load().catch(() => {}); };
-  events.onerror = () => { if (!lost) say(t("offline")); lost = true; };
+  events.onerror = () => {
+    if (!lost) say(t("offline"));
+    lost = true;
+    // The browser tries again by itself, but not after an answer such as 502.
+    if (events.readyState === EventSource.CLOSED) setTimeout(reconnect, 3000);
+  };
+}
+
+function reconnect() {
+  load().then(listen, (error) => { if (error.status !== 401 && error.status !== 404) setTimeout(reconnect, 3000); });
 }
 
 const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, t("emptyText")));
