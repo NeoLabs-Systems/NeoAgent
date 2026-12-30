@@ -3,6 +3,7 @@ package agent
 import (
 	"context"
 	"errors"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -50,11 +51,14 @@ func TestMessageDuringAnOutageIsAnswered(t *testing.T) {
 // Pausing while the first wait is on pauses the run instead of failing it.
 func TestPauseDuringAnOutage(t *testing.T) {
 	st := newStack(t, llm.Event{Content: "Here."})
-	st.engine.deps.Failures.Cooldowns.Recovery = 300 * time.Millisecond
+	st.engine.deps.Failures.Cooldowns.Recovery = time.Second
 	st.engine.deps.Failures.RecordFailure(context.Background(), 1, "main-agent", "fake::model-1", overloaded())
 	done := make(chan Result, 1)
 	go func() {
-		result, _ := st.engine.Run(context.Background(), 1, "Anyone there?", Options{RunID: "run-wait"})
+		result, err := st.engine.Run(context.Background(), 1, "Anyone there?", Options{RunID: "run-wait"})
+		if err != nil {
+			t.Errorf("run failed: %v", err)
+		}
 		done <- result
 	}()
 	reached := func(what string, ok func() bool) {
@@ -75,6 +79,30 @@ func TestPauseDuringAnOutage(t *testing.T) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("run did not finish after resume")
+	}
+}
+
+// A provider can be back just between finding no model and asking when there
+// will be one. The run goes on, wherever in that sequence the rest ends.
+func TestRestEndingDuringSelectionDoesNotFailTheRun(t *testing.T) {
+	for looks := int64(0); looks <= 6; looks++ {
+		st := newStack(t)
+		failures := st.engine.deps.Failures
+		failures.Cooldowns.Recovery = 20 * time.Millisecond
+		start := time.Now()
+		failures.Now = func() time.Time { return start }
+		failures.RecordFailure(context.Background(), 1, "main-agent", "fake::model-1", overloaded())
+		var seen atomic.Int64
+		failures.Now = func() time.Time { // the rest is over after this many looks at the clock
+			if seen.Add(1) <= looks {
+				return start
+			}
+			return start.Add(time.Minute)
+		}
+		selected, err := st.engine.selectWhenReady(context.Background(), &Run{ID: "run-1", UserID: 1, AgentID: "main-agent"}, start)
+		if err != nil || selected.SelectionID != "fake::model-1" {
+			t.Errorf("back after %d looks: selected %q, err %v", looks, selected.SelectionID, err)
+		}
 	}
 }
 

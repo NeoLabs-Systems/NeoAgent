@@ -46,10 +46,18 @@ func (e *Engine) awaitRecovery(ctx context.Context, r *Run, since time.Time) boo
 // selectWhenReady picks the run's model, waiting out an outage since then.
 func (e *Engine) selectWhenReady(ctx context.Context, r *Run, since time.Time) (selectedModel, error) {
 	for {
+		_, resting := e.deps.Failures.RecoversAt(ctx, r.UserID, r.AgentID)
 		selected, err := e.selectModel(ctx, r.UserID, r.AgentID, r.TriggerType == "subagent", r.Options.Model, aimodels.Hint{}, e.statusNotifier(r))
 		var none *aimodels.Unavailable
-		if errors.As(err, &none) && e.awaitRecovery(ctx, r, since) {
-			continue
+		if errors.As(err, &none) {
+			if e.awaitRecovery(ctx, r, since) {
+				continue
+			}
+			// The rest may have ended since the selection: then there is nothing
+			// left to wait for, and the model can be asked.
+			if _, still := e.deps.Failures.RecoversAt(ctx, r.UserID, r.AgentID); resting && !still && ctx.Err() == nil {
+				continue
+			}
 		}
 		if ctx.Err() != nil {
 			return selectedModel{}, ctx.Err()
