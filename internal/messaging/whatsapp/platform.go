@@ -925,7 +925,8 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messag
 	return p.send(ctx, to, content, "")
 }
 
-// SendFile delivers an attachment with the text as its caption.
+// SendFile delivers an attachment with the text as its caption, or behind it
+// where the kind of file has none.
 func (p *Platform) SendFile(ctx context.Context, to, content, file string, _ messaging.SendOptions) (messaging.SendResult, error) {
 	return p.send(ctx, to, content, file)
 }
@@ -939,23 +940,37 @@ func (p *Platform) send(ctx context.Context, to, content, mediaPath string) (mes
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	msg, err := p.outboundMessage(ctx, cl, p.withAgentLabel(content), mediaPath)
+	messages, err := p.outboundMessages(ctx, cl, p.withAgentLabel(content), mediaPath)
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	id, err := cl.Send(ctx, jid, msg)
-	if err != nil {
-		return messaging.SendResult{}, err
+	var first string
+	for i, msg := range messages {
+		id, err := cl.Send(ctx, jid, msg)
+		if err != nil {
+			if i > 0 {
+				return messaging.SendResult{}, &messaging.SendError{Msg: "The file arrived, but its text did not: " + err.Error(), Ambiguous: true}
+			}
+			return messaging.SendResult{}, err
+		}
+		// Every send records its message id, which is what keeps this agent from
+		// reading its own replies back.
+		p.remember(id)
+		if i == 0 {
+			first = id
+		}
 	}
-	// Every send records its message id, which is what keeps this agent from
-	// reading its own replies back.
-	p.remember(id)
-	return messaging.SendResult{Success: true, MessageID: id}, nil
+	return messaging.SendResult{Success: true, MessageID: first}, nil
 }
 
-func (p *Platform) outboundMessage(ctx context.Context, cl waClient, body, mediaPath string) (*waE2E.Message, error) {
+func textMessage(body string) *waE2E.Message {
+	return &waE2E.Message{ExtendedTextMessage: &waE2E.ExtendedTextMessage{Text: &body}}
+}
+
+// outboundMessages are the WhatsApp messages that carry one send, in order.
+func (p *Platform) outboundMessages(ctx context.Context, cl waClient, body, mediaPath string) ([]*waE2E.Message, error) {
 	if mediaPath == "" {
-		return &waE2E.Message{ExtendedTextMessage: &waE2E.ExtendedTextMessage{Text: &body}}, nil
+		return []*waE2E.Message{textMessage(body)}, nil
 	}
 	data, err := os.ReadFile(mediaPath)
 	if err != nil {
@@ -971,20 +986,26 @@ func (p *Platform) outboundMessage(ctx context.Context, cl waClient, body, media
 		caption = &body
 	}
 	length := up.Length
+	one := func(m *waE2E.Message) ([]*waE2E.Message, error) { return []*waE2E.Message{m}, nil }
 	switch kind {
 	case mediaImage:
-		return &waE2E.Message{ImageMessage: &waE2E.ImageMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
-			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, Caption: caption}}, nil
+		return one(&waE2E.Message{ImageMessage: &waE2E.ImageMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
+			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, Caption: caption}})
 	case mediaVideo:
-		return &waE2E.Message{VideoMessage: &waE2E.VideoMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
-			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, Caption: caption}}, nil
+		return one(&waE2E.Message{VideoMessage: &waE2E.VideoMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
+			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, Caption: caption}})
 	case mediaAudio:
-		return &waE2E.Message{AudioMessage: &waE2E.AudioMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
-			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime}}, nil
+		// An audio message has no caption.
+		audio := &waE2E.Message{AudioMessage: &waE2E.AudioMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
+			FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime}}
+		if caption == nil {
+			return one(audio)
+		}
+		return []*waE2E.Message{audio, textMessage(body)}, nil
 	}
 	name := filepath.Base(mediaPath)
-	return &waE2E.Message{DocumentMessage: &waE2E.DocumentMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
-		FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, FileName: &name, Caption: caption}}, nil
+	return one(&waE2E.Message{DocumentMessage: &waE2E.DocumentMessage{URL: &up.URL, DirectPath: &up.DirectPath, MediaKey: up.MediaKey,
+		FileEncSHA256: up.FileEncSHA256, FileSHA256: up.FileSHA256, FileLength: &length, Mimetype: &mime, FileName: &name, Caption: caption}})
 }
 
 // mediaKindFor picks how a file is sent from its extension and, for audio,
