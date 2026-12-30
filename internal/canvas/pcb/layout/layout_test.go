@@ -6,6 +6,7 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/board"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/circuit"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/drc"
@@ -28,6 +29,7 @@ func lay(t *testing.T, d *board.Design) (*board.Layout, *verdict.Report) {
 }
 
 func TestExamplesCanBeLaid(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	for _, name := range []string{pcbtest.Small, pcbtest.Large} {
 		if _, r := lay(t, pcbtest.Example(t, name)); r.Open() > 0 {
@@ -37,6 +39,7 @@ func TestExamplesCanBeLaid(t *testing.T) {
 }
 
 func TestSameDesignSameLayout(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	d := pcbtest.Example(t, pcbtest.Small)
 	first, _ := lay(t, d)
@@ -61,6 +64,7 @@ func TestGivenSizeIsKept(t *testing.T) {
 
 // A board that is too small comes back as good as it gets, and the check says so.
 func TestTooSmallIsReported(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	d := pcbtest.Example(t, pcbtest.Small)
 	d.Width, d.Height = 12, 12

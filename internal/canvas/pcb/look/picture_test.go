@@ -6,6 +6,8 @@ import (
 	"image/png"
 	"strings"
 	"testing"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 )
 
 func drawing(t *testing.T, b Board, view string) []byte {
@@ -18,6 +20,7 @@ func drawing(t *testing.T, b Board, view string) []byte {
 }
 
 func TestPicturesAreTheSameEveryTime(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	b := example(t, "climate-breakout")
 	for _, view := range []string{`{}`, `{"show":"circuit"}`} {
@@ -36,6 +39,9 @@ func TestPictures(t *testing.T) {
 	}
 	for _, view := range views {
 		t.Run(view, func(t *testing.T) {
+			if view != "{}" { // which has the most in it
+				canvastest.SkipUnderRace(t)
+			}
 			t.Parallel()
 			img, err := png.Decode(bytes.NewReader(drawing(t, b, view)))
 			if err != nil {

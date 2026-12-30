@@ -7,6 +7,7 @@ import (
 	"sync"
 	"testing"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/board"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/circuit"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/drc"
@@ -51,6 +52,7 @@ type broken struct {
 
 // Every single track, via and component of a good board is spoiled once.
 func TestEveryFaultIsFound(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	eachExample(t, func(t *testing.T, d *board.Design) {
 		var all []broken
 		spoil := func(what string, change func(l *board.Layout), rules ...string) {

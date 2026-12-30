@@ -61,8 +61,8 @@ jobs:
       - name: Test
         run: go test -race -count=1 ./...
 
-      - name: Exercise Chromium integration without race instrumentation
-        run: go test -count=1 ./internal/runtime/guest/browser
+      - name: Exercise Chromium integration and canvas computations without race instrumentation
+        run: go test -count=1 ./internal/runtime/guest/browser ./internal/canvas/...
 
       - name: Setup contract is current
         run: go run ./cmd/neoagent-release setup-contract --check

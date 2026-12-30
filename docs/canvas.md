@@ -87,6 +87,8 @@ Inside `internal/canvas/pcb` each package does one thing, and those that check i
 
 After a change to the layout engine or to an example, `go test ./internal/canvas/pcb/pcbtest -update` stores the layouts again that the tests of the other packages use.
 
+Tests that only compute skip the race detector with `canvastest.SkipUnderRace`; run `go test ./internal/canvas/...` without `-race` too, as CI does.
+
 ## Isolation
 
 - **Models and boards** run in a WebAssembly sandbox with limits on time and memory, without files or network. Datasheets are read in one of their own.

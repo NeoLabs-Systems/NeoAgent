@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 )
 
@@ -192,6 +193,7 @@ cycle({ until: 2, seconds: 3 });`)
 }
 
 func TestFilm(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	src := source(gears("-2"))
 	r := build(t, src.Files[mainFile])

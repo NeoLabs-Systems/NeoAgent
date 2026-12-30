@@ -15,6 +15,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/pcbtest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/source"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
@@ -74,6 +75,7 @@ func stages(built *canvas.Result) map[string]string {
 }
 
 func TestBoardWithAPartOfItsOwn(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	src := canvas.Source{Files: ownPart(t)}
 	built := build(t, src.Files)
@@ -105,6 +107,7 @@ func TestBoardWithAPartOfItsOwn(t *testing.T) {
 
 // A number nobody can find in the datasheet keeps the board from being made.
 func TestInventedValueStopsManufacturing(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	src := canvas.Source{Files: ownPart(t, `"IN.v_max": {"value": 5.5`, `"IN.v_max": {"value": 6.0`)}
 	built := build(t, src.Files)
@@ -221,6 +224,7 @@ func TestLayoutsAreRemembered(t *testing.T) {
 }
 
 func TestGuide(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	if left := regexp.MustCompile(`\{\{.*?\}\}`).FindString(guide); left != "" {
 		t.Errorf("%s was not filled in", left)

@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
@@ -250,6 +251,7 @@ func TestExports(t *testing.T) {
 }
 
 func TestPictures(t *testing.T) {
+	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	src := source(`part("base", box(20, 10, 5)); part("lid", box(20, 10, 2).move(0, 0, 30));`)
 	r := build(t, src.Files[mainFile])
