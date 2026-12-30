@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neoagent_flutter/main.dart';
 import 'package:neoagent_flutter/src/backend_client.dart';
@@ -30,6 +31,15 @@ class _DelayedRooms extends BackendClient {
 }
 
 void main() {
+  // The controller's recorder asks its plugin; without an answer the error can
+  // land in the test before it ends.
+  TestWidgetsFlutterBinding.ensureInitialized();
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+        const MethodChannel('com.llfbandit.record/messages'),
+        (_) async => null,
+      );
+
   test('late room POST and history do not affect a newer room view', () async {
     final api = _DelayedRooms();
     final controller = NeoAgentController(
