@@ -44,7 +44,6 @@ class ChatPanel extends StatefulWidget {
 class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   static const double _autoScrollBottomThreshold = 120;
   static const double _stickResumeThreshold = 8;
-  static const double _olderHistoryLoadThreshold = 180;
   static const int _initialSettleFrameBudget = 120;
 
   late final ChatView _view = widget.controller.openChatView;
@@ -53,19 +52,26 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   late final Future<List<_ChatCommand>> _chatCommands = _fetchChatCommands(
     widget.controller,
   ).catchError((Object _) => const <_ChatCommand>[]);
-  late final ScrollController _scrollController = ScrollController(
+  late final SmoothScrollController _scrollController = SmoothScrollController(
     initialScrollOffset: _view.scrollOffset ?? 0,
   );
   List<SharedChatAttachment> get _pendingSharedAttachments => _view.attachments;
   set _pendingSharedAttachments(List<SharedChatAttachment> value) =>
       _view.attachments = value;
   String _lastScrollContentSignature = '';
-  bool _stickToBottom = true;
+
+  /// Whether the thread follows what is added at its end.
+  final ValueNotifier<bool> _following = ValueNotifier<bool>(true);
+  bool get _stickToBottom => _following.value;
+  set _stickToBottom(bool value) => _following.value = value;
   bool _ignoreScrollUpdates = false;
 
   /// True from the moment a drag begins until its momentum settles. Auto-follow
   /// never re-pins while this is set.
   bool _userScrollActive = false;
+
+  /// Whether the user last scrolled towards older messages.
+  bool _scrollingUp = false;
   bool _loadingOlderHistory = false;
   int _scrollGeneration = 0;
   // Opacity-hide the list while the initial batch of messages settles to the
@@ -153,6 +159,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     _composerController.dispose();
     _composerFocus.dispose();
     _scrollController.dispose();
+    _following.dispose();
     _dictationCapture?.dispose();
     _connectionBannerTimer?.cancel();
     super.dispose();
@@ -388,14 +395,14 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       } else {
         // Forward = toward older messages (offset shrinks). Reverse keeps
         // follow suppressed for the gesture without flashing the jump button.
-        _beginUserScroll(
-          unstick: notification.direction == ScrollDirection.forward,
-        );
+        _scrollingUp = notification.direction == ScrollDirection.forward;
+        _beginUserScroll(unstick: _scrollingUp);
       }
       return false;
     }
     if (notification is ScrollStartNotification &&
         notification.dragDetails != null) {
+      _scrollingUp = false;
       _beginUserScroll(unstick: true);
     } else if (notification is ScrollEndNotification) {
       _finishUserScroll();
@@ -407,23 +414,19 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     _userScrollActive = true;
     // Cancels any in-flight settle pass, which re-asserts _stickToBottom.
     _scrollGeneration++;
-    if (unstick && (_stickToBottom || _awaitingInitialScrollSettle)) {
-      setState(() {
-        _stickToBottom = false;
-        _awaitingInitialScrollSettle = false;
-      });
+    if (!unstick) return;
+    _stickToBottom = false;
+    if (_awaitingInitialScrollSettle) {
+      setState(() => _awaitingInitialScrollSettle = false);
     }
   }
 
   void _finishUserScroll() {
     if (!_userScrollActive) return;
     _userScrollActive = false;
-    // Resume follow only when they actually landed on the last pixel, not
-    // merely inside the 120px near-bottom band they were trying to leave.
-    final atBottom = _isAtBottom;
-    if (_stickToBottom != atBottom) {
-      setState(() => _stickToBottom = atBottom);
-    }
+    // Follow again only when they came down to the last pixel. A step up may be
+    // as small as a wheel or a trackpad makes it.
+    _stickToBottom = !_scrollingUp && _isAtBottom;
     _rememberScroll();
   }
 
@@ -438,6 +441,12 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       _scrollController.jumpTo(position.maxScrollExtent);
       _ignoreScrollUpdates = false;
     });
+  }
+
+  Future<void> _glideToBottom() async {
+    await _scrollController.glideToEnd();
+    // Unless the user went elsewhere on the way.
+    if (mounted && _isNearBottom) _scheduleScrollToBottom(force: true);
   }
 
   bool get _isNearBottom {
@@ -458,7 +467,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     if (!_scrollController.hasClients) return false;
     final pos = _scrollController.position;
     if (!pos.hasContentDimensions) return false;
-    return pos.pixels <= _olderHistoryLoadThreshold;
+    // Early enough that nobody has to wait at the top.
+    return pos.pixels <= 1.5 * pos.viewportDimension;
   }
 
   void _handleScrollPositionChanged() {
@@ -474,7 +484,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     // offset. That two-way sync fought the user's first 120px of travel.
     if (_stickToBottom && !_isNearBottom) {
       _scrollGeneration++;
-      setState(() => _stickToBottom = false);
+      _stickToBottom = false;
     }
     _rememberScroll();
   }
@@ -493,34 +503,12 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       return;
     }
     _loadingOlderHistory = true;
-    final hasClients = _scrollController.hasClients;
-    final previousPixels = hasClients ? _scrollController.position.pixels : 0.0;
-    final previousMaxExtent = hasClients
-        ? _scrollController.position.maxScrollExtent
-        : 0.0;
     final loaded = await controller.loadOlderChatHistory();
-    if (!mounted || !loaded) {
-      _loadingOlderHistory = false;
-      return;
-    }
+    _loadingOlderHistory = false;
+    if (!mounted || !loaded || !_scrollController.hasClients) return;
+    _scrollController.growsAbove();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scrollController.hasClients) {
-        _loadingOlderHistory = false;
-        return;
-      }
-      final position = _scrollController.position;
-      final extentDelta = position.maxScrollExtent - previousMaxExtent;
-      final targetOffset = (previousPixels + extentDelta).clamp(
-        0.0,
-        position.maxScrollExtent,
-      );
-      _ignoreScrollUpdates = true;
-      _scrollController.jumpTo(targetOffset.toDouble());
-      _ignoreScrollUpdates = false;
-      _loadingOlderHistory = false;
-      if (_isNearTop) {
-        unawaited(_maybeLoadOlderHistory());
-      }
+      if (mounted && _isNearTop) unawaited(_maybeLoadOlderHistory());
     });
   }
 
@@ -718,18 +706,17 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
 
     final closing = _closingMessages(messages);
     final threadChildren = <Widget>[
-      if (controller.isLoadingOlderChatHistory) ...<Widget>[
-        const Padding(
-          padding: EdgeInsets.only(bottom: 16),
-          child: Center(
-            child: SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          ),
-        ),
-      ],
+      SizedBox(
+        height: 30, // of its own, so that loading moves nothing
+        child: controller.isLoadingOlderChatHistory
+            ? const Center(
+                child: SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              )
+            : null,
+      ),
       // The main chat has it once something is in it, further chats never do.
       if (controller.usageAndLimits case final usage?
           when usage.hasLimits &&
@@ -902,7 +889,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         controller: _scrollController,
                         padding: EdgeInsets.fromLTRB(
                           sidePadding,
-                          30,
+                          0,
                           sidePadding,
                           18,
                         ),
@@ -922,17 +909,16 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                   ),
                 ),
               ),
-              if (!_stickToBottom)
-                Positioned(
-                  bottom: 14,
-                  right: 16,
-                  child: _ScrollToBottomButton(
-                    onTap: () {
-                      setState(() => _stickToBottom = true);
-                      _scheduleScrollToBottom(force: true);
-                    },
-                  ),
+              Positioned(
+                bottom: 14,
+                right: 16,
+                child: ValueListenableBuilder<bool>(
+                  valueListenable: _following,
+                  builder: (context, following, _) => following
+                      ? const SizedBox.shrink()
+                      : _ScrollToBottomButton(onTap: _glideToBottom),
                 ),
+              ),
             ],
           ),
         ),
