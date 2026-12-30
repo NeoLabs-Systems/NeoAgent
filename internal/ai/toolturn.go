@@ -90,6 +90,8 @@ type plannedCall struct {
 	isReadOnly  bool
 	fingerprint string
 	claimedRead bool
+	// nested: made from inside another call (CallTools), not by the model.
+	nested bool
 }
 
 type reviewResult struct {
@@ -103,6 +105,7 @@ type callOutcome struct {
 	call           Call
 	meta           tools.Meta
 	success        bool
+	blocked        bool
 	suppressed     bool
 	progressed     bool
 	execution      ToolExecution
@@ -141,6 +144,9 @@ func (s *Session) definitionFor(name string) *tools.Definition {
 
 // dispatchRefusal is what this run may do at all, checked for every call.
 func (s *Session) dispatchRefusal(planned *plannedCall) string {
+	if planned.nested && slices.Contains(notNested, planned.call.Name) {
+		return planned.call.Name + " cannot be called from code; call it yourself."
+	}
 	options := s.Options.Tools
 	var catalog []tools.Definition
 	if s.Catalog != nil {
@@ -223,6 +229,12 @@ func (s *Session) reviewCall(ctx context.Context, planned *plannedCall, stepInde
 			s.Env.Journal.Publish("tool_suppressed", map[string]any{"tool": map[string]any{"name": call.Name, "call_fingerprint": planned.fingerprint}, "reason": "tool_resting"})
 			return reviewResult{message: reason, result: dyn.Map{"status": "blocked", "reason": reason}}
 		}
+	}
+
+	// The checks below hold back what the model has already seen. A script saw
+	// none of it, repeats a call on purpose, and is bounded by its own time.
+	if planned.nested {
+		return reviewResult{allowed: true}
 	}
 
 	if s.failedCalls.Seen(call.Name, call.Arguments) {
@@ -453,7 +465,7 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		ReadOnly: planned.isReadOnly, Progressed: progressed, Fingerprint: planned.fingerprint, Shown: compacted, Test: testResult})
 	s.Env.Journal.ToolEnd(s, stepID, call, compacted, errorMessage)
 
-	outcome := callOutcome{call: call, meta: meta, success: success, suppressed: suppressed, progressed: progressed, execution: execution, fingerprint: planned.fingerprint, result: result}
+	outcome := callOutcome{call: call, meta: meta, success: success, blocked: blocked, suppressed: suppressed, progressed: progressed, execution: execution, fingerprint: planned.fingerprint, result: result}
 	if call.Name == "send_message" && success {
 		outcome.sentMessage, _ = sentMessageText(call, result)
 	}

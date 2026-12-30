@@ -450,6 +450,7 @@ func (s *Shaper) CompactToolResult(toolName string, toolArgs dyn.Map, toolResult
 			{Key: "exitCode", Value: res("exitCode")},
 			{Key: "toolCalls", Value: res("toolCalls")},
 			{Key: "note", Value: res("note")},
+			{Key: "alreadyDone", Value: c.tail(dyn.Str(res("alreadyDone")), soft(0.2), toolResult)},
 			{Key: "output", Value: c.tail(dyn.Str(res("stdout")), soft(0.8), toolResult)},
 		}.Trim()
 	case "task_list":
