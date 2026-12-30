@@ -1,0 +1,231 @@
+// The page of one canvas. It knows versions, controls and files; how a kind of
+// canvas looks is up to its viewer.js, whose default export is
+//
+//   mount(stage, host) -> { show(build), dispose?() }
+//
+// with host = { t, theme, el, icon, iconButton, menu, closeMenu, say, tray, asset(build, name),
+// mention(text), change(hand) }; mention is missing when there is no chat around the page.
+import { closeMenu, el, icon, iconButton, menu, say } from "./dom.js";
+import { Controls } from "./controls.js";
+import { addWords, language, t, when } from "./strings.js";
+
+const query = new URLSearchParams(location.search);
+const theme = query.get("theme") ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+document.documentElement.dataset.theme = theme;
+document.documentElement.lang = language;
+
+const bar = document.getElementById("bar"), stage = document.getElementById("stage"), panel = document.getElementById("controls");
+const embedded = query.has("embedded");
+
+let state; // what the server last told
+let viewer, viewing = 0; // the version the user went back to, 0 for the newest
+
+// tell passes something to the app around the page.
+function tell(message) {
+  const text = JSON.stringify({ canvas: state?.canvas.id, ...message });
+  if (window.CanvasHost) window.CanvasHost.postMessage(text);
+  else parent.postMessage(text, location.origin);
+}
+
+async function call(path, body) {
+  const response = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok) throw Object.assign(new Error(answer.problem ?? answer.error ?? t("failed")), { status: response.status });
+  return answer;
+}
+
+const working = el("div", { className: "working", hidden: true });
+let jobs = 0;
+
+async function busy(job) {
+  const late = setTimeout(() => { working.hidden = false; }, 250);
+  jobs++;
+  try {
+    return await job();
+  } catch (error) {
+    say(error.message);
+    return undefined;
+  } finally {
+    clearTimeout(late);
+    if (--jobs === 0) working.hidden = true;
+  }
+}
+
+async function load() {
+  const next = await call(viewing ? `state?version=${viewing}` : "state");
+  await render(next);
+}
+
+async function render(next) {
+  state = next;
+  document.title = state.canvas.title;
+  drawBar();
+  drawBanner();
+  const { build } = state;
+  empty.hidden = Boolean(build);
+  if (!build) return;
+  viewer ??= await mountViewer(state.canvas.kind);
+  viewer.show(build);
+  drawControls(build.controls ?? []);
+}
+
+async function mountViewer(kind) {
+  const module = await import(`/canvas-app/${kind}/viewer.js`);
+  if (module.words) addWords(module.words);
+  return module.default(stage, {
+    t, theme, el, icon, iconButton, menu, closeMenu, say, tray,
+    asset: (build, name) => `build/${build.key}/${name}`,
+    mention: embedded ? (text) => { tell({ type: "mention", text }); say(t("mentioned")); } : undefined,
+    change: (hand) => set({ hand }),
+  });
+}
+
+// The bar on top.
+const title = el("h1", { title: t("rename"), contentEditable: "plaintext-only", spellcheck: false });
+title.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === "Escape") { event.preventDefault(); title.blur(); } });
+title.addEventListener("blur", () => {
+  const name = title.textContent.trim();
+  if (name && name !== state.canvas.title) busy(async () => render(await call("change", { title: name })));
+  else title.textContent = state.canvas.title;
+});
+const versionsButton = iconButton("history", t("versions"), () => menu(versionsButton, versionList()), { text: "" });
+const saveButton = iconButton("save", t("save"), () => menu(saveButton, formatList()));
+const controlsButton = iconButton("sliders", t("controls"), () => showControls(panel.hidden), { pressed: true });
+controlsButton.hidden = true;
+
+function drawBar() {
+  if (!bar.firstChild) {
+    bar.append(el("div", { className: "title" }, title), versionsButton, saveButton, controlsButton);
+    if (embedded) bar.append(iconButton("close", t("close"), () => tell({ type: "close" })));
+  }
+  if (document.activeElement !== title) title.textContent = state.canvas.title;
+  versionsButton.hidden = !state.versions?.length;
+  versionsButton.lastChild.textContent = `v${state.version.version}`;
+  saveButton.hidden = !state.build;
+}
+
+function versionList() {
+  return state.versions.map((v, i) => el("button", {
+    type: "button", role: "menuitem", "aria-current": String(v.version === state.version.version),
+    onclick: () => { closeMenu(); visit(i === 0 ? 0 : v.version); },
+  }, el("span", {}, v.note || t(v.author === "user" ? "adjusted" : "viewing", { n: v.version })),
+  el("small", { className: v.problem ? "bad" : "" }, v.problem ? t("broken") : i === 0 ? t("newest") : `v${v.version}`),
+  el("small", {}, `${v.author === "user" ? t("byUser") : t("byAgent")}, ${when(v.createdAt)}`)));
+}
+
+function visit(version) {
+  viewing = version;
+  busy(load);
+}
+
+function formatList() {
+  const parts = state.build.scene?.parts ?? [];
+  const file = (format, part) => `export/${format}?version=${state.version.version}${part ? `&part=${encodeURIComponent(part)}` : ""}`;
+  return state.exports.flatMap((e) => [
+    formatButton(e.label, parts.length > 1 && e.byPart ? t("whole") : "", file(e.format)),
+    ...(e.byPart && parts.length > 1 ? parts.map((p) => formatButton(e.label, p.name, file(e.format, p.name))) : []),
+  ]);
+}
+
+function formatButton(label, what, path) {
+  return el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); save(path); } }, el("span", {}, label), el("small", {}, what));
+}
+
+// save fetches first, so that a failure can be told instead of saved.
+function save(path) {
+  if (window.CanvasHost) return tell({ type: "save", path });
+  return busy(async () => {
+    const response = await fetch(path);
+    if (!response.ok) throw new Error((await response.json().catch(() => ({}))).problem ?? t("failed"));
+    const name = /filename\*?=(?:utf-8'')?"?([^";]+)/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? "canvas";
+    const url = URL.createObjectURL(await response.blob());
+    el("a", { href: url, download: decodeURIComponent(name) }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  });
+}
+
+// What the user should know about the version on the stage.
+const banner = el("div", { className: "banner", hidden: true });
+const hints = el("button", { type: "button", className: "chip warn", hidden: true, onclick: () => menu(hints, hintList()) });
+
+function drawBanner() {
+  const newest = state.versions?.[0], shown = state.version.version;
+  if (viewing && newest) {
+    banner.replaceChildren(el("span", {}, t("viewing", { n: shown })),
+      el("button", { type: "button", className: "button quiet", onclick: () => visit(0) }, t("back")),
+      el("button", { type: "button", className: "button", onclick: () => restore(shown) }, t("restore")));
+  } else if (newest?.problem) {
+    banner.replaceChildren(el("span", { title: newest.problem }, t("behind")), el("span"));
+  }
+  banner.hidden = !(viewing || newest?.problem);
+  const found = state.build?.findings ?? [];
+  hints.hidden = !found.length;
+  hints.replaceChildren(icon("hint"), `${found.length} ${t("hints")}`);
+}
+
+function hintList() {
+  return state.build.findings.map((f) => el("div", { className: "says" }, f.text, f.where && el("small", {}, f.where)));
+}
+
+function restore(version) {
+  viewing = 0;
+  busy(async () => {
+    await render(await call("change", { restore: version }));
+    say(t("restored", { n: version }));
+  });
+}
+
+// The controls. While one moves, only the latest value is worth building.
+const controls = new Controls(panel, { onTry: preview, onSet: (values) => set({ values }) });
+let wanted, trying = false, panelWanted = true;
+
+// set changes what is on the stage, also when that is not the newest version.
+function set(change) {
+  const shown = state.version.version;
+  const from = shown === state.versions[0].version ? {} : { restore: shown };
+  viewing = 0;
+  return busy(async () => render(await call("change", { ...from, ...change })));
+}
+
+function drawControls(list) {
+  controlsButton.hidden = !list.length;
+  if (list.length) controls.show(list);
+  panel.hidden = !list.length || !panelWanted;
+}
+
+function showControls(on) {
+  panelWanted = on;
+  panel.hidden = !on;
+  controlsButton.setAttribute("aria-pressed", String(on));
+}
+
+async function preview(values) {
+  wanted = { ...wanted, ...values };
+  if (trying) return;
+  trying = true;
+  while (wanted) {
+    const values = wanted;
+    wanted = undefined;
+    const build = await call("preview", { version: state.version.version, values }).catch(() => undefined);
+    if (build && !wanted) viewer.show(build);
+  }
+  trying = false;
+}
+
+// Live: the server says when something changed.
+function listen() {
+  const events = new EventSource("events");
+  let lost = false;
+  events.onopen = () => { if (lost) load().catch(() => {}); lost = false; };
+  events.onmessage = () => { if (!viewing) load().catch(() => {}); };
+  events.onerror = () => { if (!lost) say(t("offline")); lost = true; };
+}
+
+const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, t("emptyText")));
+const tray = el("div", { className: "tray" }, hints);
+stage.append(empty, banner, working, tray);
+
+load().then(listen, (error) => {
+  empty.replaceChildren(el("b", {}, error.status === 401 || error.status === 404 ? t("gone") : error.message));
+  empty.hidden = false;
+});

@@ -1,0 +1,120 @@
+/* The colors are those of the app: light by day, dark by night. */
+:root {
+  --page: #f4f1e8; --well: #edeade; --raised: #fdfcf8; --ink: #1c2117; --ink-2: #49503f; --ink-3: #656b5d;
+  --accent: #b07d2b; --on-accent: #fff; --wash: #b07d2b24; --line: #1c21171a; --line-2: #1c211729;
+  --danger: #ae473c; --warning: #9a6b1e; --success: #527c4f; --shadow: #1c211724;
+  --space-1: 8px; --space-2: 12px; --space-3: 16px; --space-4: 24px; --round: 10px; --round-2: 16px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --page: #0e1511; --well: #0a100d; --raised: #171f1a; --ink: #ecefe5; --ink-2: #aeb7a6; --ink-3: #838d7d;
+  --accent: #e1b052; --on-accent: #14110a; --wash: #e1b05224; --line: #e0f0e014; --line-2: #e0f0e024;
+  --danger: #de8a78; --warning: #d9a24b; --success: #74c07c; --shadow: #0006;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column; background: var(--page); color: var(--ink); overflow: hidden;
+  font: 600 14px/1.45 "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The bar on top. */
+#bar { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 6px var(--space-1) 6px var(--space-3); border-bottom: 1px solid var(--line); }
+#bar .title { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--space-1); }
+#bar h1 { font-size: 15px; font-weight: 700; margin: 0; padding: 4px 6px; margin-left: -6px; border-radius: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bar h1[contenteditable]:hover { background: var(--well); }
+#bar h1[contenteditable]:focus { background: var(--raised); text-overflow: clip; }
+.icon {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 36px; height: 36px; padding: 0 9px;
+  border: 0; border-radius: var(--round); background: none; color: var(--ink-2); cursor: pointer; white-space: nowrap; font-size: 13px;
+}
+.icon:hover { background: var(--well); color: var(--ink); }
+.icon[aria-pressed="true"], .icon[aria-expanded="true"] { background: var(--wash); color: var(--accent); }
+.icon svg, .chip svg { width: 18px; height: 18px; flex: none; }
+.button { border: 0; border-radius: var(--round); padding: 8px 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; cursor: pointer; }
+.button.quiet { background: none; color: var(--ink-2); padding-inline: 10px; }
+.button.quiet:hover { background: var(--well); color: var(--ink); }
+
+/* The stage and what lies on it. */
+main { flex: 1; min-height: 0; display: flex; }
+#stage { flex: 1; min-width: 0; min-height: 0; position: relative; background: var(--well); overflow: hidden; }
+.empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-1); text-align: center; padding: var(--space-4); color: var(--ink-3); }
+.empty b { color: var(--ink); font-size: 16px; font-weight: 700; }
+.empty p { margin: 0; max-width: 34ch; }
+.pulse { width: 34px; height: 34px; margin-bottom: 6px; border-radius: 10px; background: var(--accent); animation: breathe 1.8s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(.78) rotate(45deg); opacity: .55; } }
+.tools { position: absolute; top: var(--space-2); left: var(--space-2); display: flex; flex-direction: column; gap: 2px; padding: 4px; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 16px var(--shadow); z-index: 2; }
+.tray { position: absolute; left: var(--space-2); right: var(--space-2); bottom: var(--space-2); display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-1); pointer-events: none; z-index: 2; }
+.tray > * { pointer-events: auto; }
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--raised); color: var(--ink-2); font-size: 13px; cursor: pointer; }
+.chip:hover { color: var(--ink); border-color: var(--ink-3); }
+.chip[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+.chip .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
+.chip.warn { color: var(--warning); }
+.card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--round-2); box-shadow: 0 8px 28px var(--shadow); padding: var(--space-2) var(--space-3); max-width: min(360px, 100%); }
+.card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.card p { margin: 0; color: var(--ink-2); font-size: 13px; }
+.card .row { display: flex; gap: 4px; margin-top: var(--space-1); }
+.banner { position: absolute; top: var(--space-2); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: var(--space-1); padding: 4px 4px 4px 14px; background: var(--raised); border: 1px solid var(--line-2); border-radius: 999px; box-shadow: 0 4px 16px var(--shadow); font-size: 13px; z-index: 3; white-space: nowrap; max-width: calc(100% - 132px); }
+.banner span { overflow: hidden; text-overflow: ellipsis; }
+.banner .button { padding: 5px 12px; border-radius: 999px; }
+.working { position: absolute; inset: 0 0 auto; height: 2px; overflow: hidden; z-index: 4; }
+.working::after { content: ""; position: absolute; inset: 0; width: 35%; background: var(--accent); animation: slide 1s ease-in-out infinite; }
+@keyframes slide { from { left: -35%; } to { left: 100%; } }
+
+/* The controls: beside the stage when there is room, below it when not. */
+#controls { width: 280px; flex: none; overflow: auto; padding: var(--space-3); border-left: 1px solid var(--line); }
+#controls h2 { margin: var(--space-3) 0 var(--space-1); font-size: 12px; font-weight: 700; color: var(--ink-3); }
+#controls h2:first-child { margin-top: 0; }
+.control { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px var(--space-1); padding: 7px 0; }
+.control label { font-size: 13px; }
+.control input[type="range"] { grid-column: 1 / -1; }
+.control.wide > :last-child { grid-column: 1 / -1; }
+.number { display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); font-size: 12px; }
+.number input { width: 62px; text-align: right; font-variant-numeric: tabular-nums; appearance: textfield; }
+.number input::-webkit-inner-spin-button { display: none; }
+.field { min-height: 30px; padding: 3px 8px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--raised); width: 100%; }
+.field:focus { border-color: var(--accent); outline: none; }
+input[type="range"] { appearance: none; width: 100%; height: 24px; margin: 0; background: none; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--at, 50%), var(--line-2) var(--at, 50%)); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--at, 50%), var(--line-2) var(--at, 50%)); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; background: var(--raised); border: 2px solid var(--accent); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--raised); border: 2px solid var(--accent); }
+.switch { appearance: none; width: 40px; height: 24px; margin: 0; border-radius: 12px; background: var(--line-2); position: relative; cursor: pointer; transition: background .15s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--raised); transition: left .15s; }
+.switch:checked { background: var(--accent); }
+.switch:checked::after { left: 19px; }
+.segments { display: flex; padding: 3px; gap: 2px; border-radius: var(--round); background: var(--well); }
+.segments button { flex: 1; border: 0; border-radius: 8px; padding: 5px 8px; background: none; color: var(--ink-2); font-size: 13px; cursor: pointer; }
+.segments button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 4px var(--shadow); }
+input[type="color"] { width: 40px; height: 28px; padding: 2px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--raised); cursor: pointer; }
+
+/* Menus. */
+.menu { position: fixed; z-index: 10; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); max-height: min(420px, 70vh); overflow: auto; margin: 0; padding: 6px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--raised); color: var(--ink); box-shadow: 0 12px 40px var(--shadow); inset: auto; }
+.menu button { display: grid; grid-template-columns: 1fr auto; gap: 0 var(--space-2); width: 100%; padding: 8px 10px; border: 0; border-radius: var(--round); background: none; text-align: left; cursor: pointer; }
+.menu button:hover, .menu button[aria-current="true"] { background: var(--wash); }
+.menu small { color: var(--ink-3); font-size: 12px; }
+.menu small.bad { color: var(--danger); }
+.menu .says { padding: 8px 10px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.menu .says + .says { border-top: 1px solid var(--line); }
+.menu .says small { display: block; }
+
+#status { position: fixed; bottom: var(--space-4); left: 50%; translate: -50% 12px; max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; z-index: 20; }
+#status.shown { opacity: 1; translate: -50% 0; }
+
+@media (max-width: 719px) {
+  main { flex-direction: column; }
+  #controls { width: auto; max-height: 38%; border-left: 0; border-top: 1px solid var(--line); padding: var(--space-1) var(--space-3) max(var(--space-2), env(safe-area-inset-bottom)); }
+  #bar .label { display: none; }
+}
+@media (pointer: coarse) {
+  .icon { min-width: 44px; height: 44px; }
+  input[type="range"] { height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 3s !important; transition: none !important; }
+}

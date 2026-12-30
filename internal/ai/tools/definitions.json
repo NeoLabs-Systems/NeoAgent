@@ -1839,6 +1839,256 @@
    "availableWhen": true
   },
   {
+   "name": "canvas_open",
+   "resultShape": "bounded",
+   "imageResult": "picture",
+   "group": "canvas",
+   "access": "write",
+   "sideEffect": "artifact",
+   "stateScope": "canvas",
+   "latencyClass": "local",
+   "untrusted": false,
+   "readResult": true,
+   "capabilities": [
+    "canvas",
+    "design",
+    "3d",
+    "cad",
+    "model",
+    "print",
+    "poster",
+    "mockup",
+    "prototype",
+    "layout"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "whenToUse": [
+    "the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, or a real object such as a bracket, case or adapter",
+    "going on with a canvas from earlier"
+   ],
+   "whenNotToUse": [
+    "plain text, a photo-like picture (generate_image) or an app that has to run for others"
+   ],
+   "description": "Open a canvas: a workspace beside the chat where you design something and the user watches, sets sliders and saves files. Pass kind and title for a new one, id to go on with one, or nothing to list both. The answer has the guide for that kind: read it before canvas_edit.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "kind": {
+      "type": "string",
+      "description": "What the new canvas is for: cad for real objects with exact measurements, such as parts to 3D print; design for anything flat, such as posters, screens, cards and prototypes."
+     },
+     "title": {
+      "type": "string",
+      "description": "A short name for a new canvas, in the user's language."
+     },
+     "id": {
+      "type": "string",
+      "description": "An existing canvas to go on with."
+     }
+    }
+   }
+  },
+  {
+   "name": "canvas_edit",
+   "resultShape": "bounded",
+   "imageResult": "picture",
+   "group": "canvas",
+   "access": "write",
+   "sideEffect": "artifact",
+   "stateScope": "canvas",
+   "latencyClass": "local",
+   "untrusted": false,
+   "readResult": true,
+   "repeatable": true,
+   "capabilities": [
+    "canvas",
+    "design",
+    "3d",
+    "cad",
+    "edit"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "whenToUse": [
+    "writing or changing what is on a canvas"
+   ],
+   "description": "Change a canvas and build it. files writes whole files, for a first version or a rewrite; edits replaces exact text and is best for any smaller change. Returns what came out: measured facts, findings with their line, and a picture. Read them before you call it done.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The canvas, as canvas_open returned it."
+     },
+     "files": {
+      "type": "object",
+      "description": "File name to its complete content; null removes the file.",
+      "additionalProperties": {
+       "type": [
+        "string",
+        "null"
+       ]
+      }
+     },
+     "edits": {
+      "type": "array",
+      "description": "Exact replacements, all or none.",
+      "items": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "type": "string",
+         "description": "The file; may be left out when the canvas has only one."
+        },
+        "oldText": {
+         "type": "string",
+         "description": "The exact text to replace; it must occur once."
+        },
+        "newText": {
+         "type": "string",
+         "description": "The replacement."
+        },
+        "replace_all": {
+         "type": "boolean",
+         "description": "Replace every occurrence."
+        }
+       },
+       "required": [
+        "oldText",
+        "newText"
+       ]
+      }
+     },
+     "values": {
+      "type": "object",
+      "description": "Control name to a new setting; null sets it back to its default. Leave the user's settings alone unless they ask."
+     },
+     "restore": {
+      "type": "integer",
+      "description": "Go back to this version first."
+     },
+     "title": {
+      "type": "string",
+      "description": "A new title."
+     },
+     "note": {
+      "type": "string",
+      "description": "What changed, in a few words in the user's language; shown in the list of versions."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  },
+  {
+   "name": "canvas_read",
+   "resultShape": "bounded",
+   "imageResult": "picture",
+   "group": "canvas",
+   "access": "read",
+   "stateScope": "canvas",
+   "latencyClass": "local",
+   "untrusted": false,
+   "repeatable": true,
+   "capabilities": [
+    "canvas",
+    "design",
+    "3d",
+    "cad",
+    "view",
+    "inspect"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "whenToUse": [
+    "looking at a canvas again: its files, settings, measurements, or another view of it",
+    "the user changed something on it"
+   ],
+   "description": "Read a canvas: its files, control settings, facts, findings, versions and a picture. view asks for a particular picture, in the words of the canvas's guide.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The canvas, as canvas_open returned it."
+     },
+     "files": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Only these files; all without it."
+     },
+     "view": {
+      "type": "object",
+      "description": "What the picture shows, as the guide describes it."
+     },
+     "version": {
+      "type": "integer",
+      "description": "An older version; the newest without it."
+     }
+    },
+    "required": [
+     "id"
+    ]
+   }
+  },
+  {
+   "name": "canvas_export",
+   "resultShape": "bounded",
+   "group": "canvas",
+   "access": "write",
+   "sideEffect": "artifact",
+   "stateScope": "canvas",
+   "latencyClass": "local",
+   "untrusted": false,
+   "repeatable": true,
+   "capabilities": [
+    "canvas",
+    "design",
+    "3d",
+    "cad",
+    "export",
+    "file",
+    "stl",
+    "pdf",
+    "png"
+   ],
+   "policy": {
+    "safe": true
+   },
+   "whenToUse": [
+    "the user wants a file of a canvas, or reads along in a chat that shows no canvas"
+   ],
+   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png. design: png, pdf, html.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "description": "The canvas, as canvas_open returned it."
+     },
+     "format": {
+      "type": "string",
+      "description": "The file format."
+     },
+     "part": {
+      "type": "string",
+      "description": "One part or artboard by its name; all of it without."
+     }
+    },
+    "required": [
+     "id",
+     "format"
+    ]
+   }
+  },
+  {
    "name": "memory_save",
    "selection": "default",
    "resultShape": "status",

@@ -2234,6 +2234,297 @@
    }
   },
   {
+   "name": "canvas_open",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Open a canvas: a workspace beside the chat where you design something and the user watches, sets sliders and saves files. Pass kind and title for a new one, id to go on with one, or nothing to list both. The answer has the guide for that kind: read it before canvas_edit. Use for: the user wants something designed that they look at or hold: a poster, screen, card, slide or prototype, or a real object such as a bracket, case or adapter; going on with a canvas from earlier. Not for: plain text, a photo-like picture (generate_image) or an app that has to run for others.",
+    "name": "canvas_open",
+    "parameters": {
+     "properties": {
+      "id": {
+       "description": "An existing canvas to go on with.",
+       "type": "string"
+      },
+      "kind": {
+       "description": "What the new canvas is for: cad for real objects with exact measurements, such as parts to 3D print; design for anything flat, such as posters, screens,",
+       "type": "string"
+      },
+      "title": {
+       "description": "A short name for a new canvas, in the user's language.",
+       "type": "string"
+      }
+     },
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "canvas_open",
+    "parameters": {
+     "properties": {
+      "id": {
+       "type": "string"
+      },
+      "kind": {
+       "type": "string"
+      },
+      "title": {
+       "type": "string"
+      }
+     },
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "canvas_edit",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Change a canvas and build it. files writes whole files, for a first version or a rewrite; edits replaces exact text and is best for any smaller change. Returns what came out: measured facts, findings with their line, and a picture. Read them before you call it done. Use for: writing or changing what is on a canvas.",
+    "name": "canvas_edit",
+    "parameters": {
+     "properties": {
+      "edits": {
+       "description": "Exact replacements, all or none.",
+       "items": {
+        "properties": {
+         "file": {
+          "description": "The file; may be left out when the canvas has only one.",
+          "type": "string"
+         },
+         "newText": {
+          "description": "The replacement.",
+          "type": "string"
+         },
+         "oldText": {
+          "description": "The exact text to replace; it must occur once.",
+          "type": "string"
+         },
+         "replace_all": {
+          "description": "Replace every occurrence.",
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "oldText",
+         "newText"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "files": {
+       "additionalProperties": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "description": "File name to its complete content; null removes the file.",
+       "type": "object"
+      },
+      "id": {
+       "description": "The canvas, as canvas_open returned it.",
+       "type": "string"
+      },
+      "note": {
+       "description": "What changed, in a few words in the user's language; shown in the list of versions.",
+       "type": "string"
+      },
+      "restore": {
+       "description": "Go back to this version first.",
+       "type": "integer"
+      },
+      "title": {
+       "description": "A new title.",
+       "type": "string"
+      },
+      "values": {
+       "description": "Control name to a new setting; null sets it back to its default. Leave the user's settings alone unless they ask.",
+       "type": "object"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "canvas_edit",
+    "parameters": {
+     "properties": {
+      "edits": {
+       "items": {
+        "properties": {
+         "file": {
+          "type": "string"
+         },
+         "newText": {
+          "type": "string"
+         },
+         "oldText": {
+          "type": "string"
+         },
+         "replace_all": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "oldText",
+         "newText"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "files": {
+       "additionalProperties": {
+        "type": [
+         "string",
+         "null"
+        ]
+       },
+       "type": "object"
+      },
+      "id": {
+       "type": "string"
+      },
+      "note": {
+       "type": "string"
+      },
+      "restore": {
+       "type": "integer"
+      },
+      "title": {
+       "type": "string"
+      },
+      "values": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "canvas_read",
+   "withDescriptions": {
+    "access": "read",
+    "description": "Read a canvas: its files, control settings, facts, findings, versions and a picture. view asks for a particular picture, in the words of the canvas's guide. Use for: looking at a canvas again: its files, settings, measurements, or another view of it; the user changed something on it.",
+    "name": "canvas_read",
+    "parameters": {
+     "properties": {
+      "files": {
+       "description": "Only these files; all without it.",
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "id": {
+       "description": "The canvas, as canvas_open returned it.",
+       "type": "string"
+      },
+      "version": {
+       "description": "An older version; the newest without it.",
+       "type": "integer"
+      },
+      "view": {
+       "description": "What the picture shows, as the guide describes it.",
+       "type": "object"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "read",
+    "name": "canvas_read",
+    "parameters": {
+     "properties": {
+      "files": {
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "id": {
+       "type": "string"
+      },
+      "version": {
+       "type": "integer"
+      },
+      "view": {
+       "type": "object"
+      }
+     },
+     "required": [
+      "id"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
+   "name": "canvas_export",
+   "withDescriptions": {
+    "access": "write",
+    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png. design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
+    "name": "canvas_export",
+    "parameters": {
+     "properties": {
+      "format": {
+       "description": "The file format.",
+       "type": "string"
+      },
+      "id": {
+       "description": "The canvas, as canvas_open returned it.",
+       "type": "string"
+      },
+      "part": {
+       "description": "One part or artboard by its name; all of it without.",
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "format"
+     ],
+     "type": "object"
+    }
+   },
+   "withoutDescriptions": {
+    "access": "write",
+    "name": "canvas_export",
+    "parameters": {
+     "properties": {
+      "format": {
+       "type": "string"
+      },
+      "id": {
+       "type": "string"
+      },
+      "part": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "id",
+      "format"
+     ],
+     "type": "object"
+    }
+   }
+  },
+  {
    "name": "memory_save",
    "withDescriptions": {
     "access": "write",
@@ -19725,6 +20016,10 @@
   "http_request",
   "web_extract",
   "share_web_page",
+  "canvas_open",
+  "canvas_edit",
+  "canvas_read",
+  "canvas_export",
   "memory_save",
   "memory_recall",
   "memory_list",

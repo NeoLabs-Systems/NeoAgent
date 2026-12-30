@@ -263,7 +263,7 @@ func (r *Registry) StepType(name string, definition *Definition) string {
 // ResultBudget names which result budget a tool's output is held to.
 func ResultBudget(meta Meta) string {
 	switch meta.Group {
-	case "files":
+	case "files", "canvas":
 		return "file"
 	case "browser":
 		return "browser"

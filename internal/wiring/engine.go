@@ -31,6 +31,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/hub"
@@ -1202,6 +1203,7 @@ type engineWiring struct {
 	credentials  *credentials.Broker
 	embedder     memoryEmbeddingAdapter
 	a2a          *a2a.Store
+	canvases     *canvas.Service
 }
 
 // roomEmitter adds room events to the deferred socket emitter.
@@ -1264,7 +1266,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		Workspaces: w.workspaces, Artifacts: w.artifacts, Router: w.router, SocialVideo: w.socialVideo, SocialReach: w.socialReach,
 		SystemOne: w.systemOne, Version: w.d.Version, Getenv: os.Getenv, Transcribe: transcribe, AnalyzeImage: w.link.analyzeImage, Speech: w.voice.Synthesizer(),
 		Credentials: w.credentials, Settings: w.settings, SettingsModels: assistantModels{w.catalog}, Behavior: behaviorDelivery{w.behavior}, Calls: w.calls,
-		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB}, RemoteAgents: toolRemoteAgents{w.a2a},
+		GitProxy: w.gitProxy, Health: &mobilesync.Health{DB: w.d.DB}, RemoteAgents: toolRemoteAgents{w.a2a}, Canvases: w.canvases,
 		Emit:          func(userID int64, event string, payload any) { w.emitter.EmitToUser(userID, event, payload) },
 		PublicBaseURL: func() string { return publicBaseURL(w.d) },
 		Embed: func(ctx context.Context, text string) ([]float32, error) {

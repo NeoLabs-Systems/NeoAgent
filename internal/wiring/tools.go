@@ -15,6 +15,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
@@ -91,6 +92,7 @@ type toolSources struct {
 	SetRunDeviceTarget func(runID, target string)
 	// RemoteAgents backs the a2a_* tools.
 	RemoteAgents handlers.RemoteAgents
+	Canvases     *canvas.Service
 	Getenv       func(string) string
 	Version      string
 }
@@ -151,6 +153,9 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 	}
 	if s.Credentials != nil {
 		d.Credentials = toolCredentials{b: s.Credentials, computers: s.Computer}
+	}
+	if s.Canvases != nil && s.Artifacts != nil {
+		d.Canvases = &canvas.AgentTools{Service: s.Canvases, Keep: keepCanvasFile(s.Artifacts)}
 	}
 	if s.Artifacts != nil {
 		d.Artifacts = toolArtifacts{s: s.Artifacts}

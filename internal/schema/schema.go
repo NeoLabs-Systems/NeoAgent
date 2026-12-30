@@ -413,6 +413,35 @@ func Steps() []dbx.Step {
 			ALTER TABLE conversations ADD COLUMN read_history_id INTEGER`)
 			return err
 		},
+		// 27: what agents build beside the chat, and every version of it.
+		// agent_version is the last version the agent has seen.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE canvases (
+				id TEXT PRIMARY KEY,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				agent_id TEXT NOT NULL DEFAULT '',
+				conversation_id TEXT NOT NULL DEFAULT '',
+				kind TEXT NOT NULL,
+				title TEXT NOT NULL,
+				agent_version INTEGER NOT NULL DEFAULT 0,
+				created_at TEXT NOT NULL,
+				updated_at TEXT NOT NULL
+			);
+			CREATE INDEX idx_canvases_user ON canvases(user_id, updated_at DESC);
+			CREATE TABLE canvas_versions (
+				canvas_id TEXT NOT NULL REFERENCES canvases(id) ON DELETE CASCADE,
+				version INTEGER NOT NULL,
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				author TEXT NOT NULL CHECK(author IN ('agent', 'user')),
+				note TEXT NOT NULL DEFAULT '',
+				files_json TEXT NOT NULL,
+				values_json TEXT NOT NULL,
+				problem TEXT NOT NULL DEFAULT '',
+				created_at TEXT NOT NULL,
+				PRIMARY KEY (canvas_id, version)
+			)`)
+			return err
+		},
 	)
 }
 

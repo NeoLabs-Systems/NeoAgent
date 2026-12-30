@@ -51,7 +51,7 @@ func New(d Deps) *Backend {
 	b := &Backend{d: d, diag: map[string]map[string]diagnosticState{}, sticky: map[string]string{}}
 	b.handlers = map[string]handler{}
 	for _, group := range []map[string]handler{
-		shellHandlers, browserHandlers, deviceHandlers(), webHandlers, sharingHandlers,
+		shellHandlers, browserHandlers, deviceHandlers(), webHandlers, sharingHandlers, canvasHandlers,
 		memoryHandlers, messagingHandlers, fileHandlers, codingHandlers, skillHandlers,
 		controlHandlers, agentHandlers, taskHandlers, mcpHandlers, mediaHandlers, dataHandlers, remoteAgentHandlers,
 	} {

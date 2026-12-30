@@ -31,6 +31,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/datasharing"
@@ -552,12 +553,13 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	inbound.behavior = app.behavior
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
 	a2aStore := newA2AStore(d.DB, localBox)
+	canvases := newCanvases(d.DB, emitter.EmitToUser)
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, chats: chatList, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
 		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
-		a2a: a2aStore,
+		a2a: a2aStore, canvases: canvases,
 	})
 	intAPI := integrations.New(integrations.Config{Manager: intMgr, Log: d.Log, BindState: d.BindOAuthState, Home: d.Cfg.Paths.Home, Root: d.Cfg.AppDir})
 	wearableAPI, wearableGateway := newWearable(d, voiceMgr, taskRt, sanitize)
@@ -604,6 +606,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		}}),
 		&datasharing.API{Users: d.Users, TrustProxy: d.Cfg.TrustProxy},
 		artifacts.New(artifacts.Config{DB: d.DB, Root: artifactsDir}),
+		&canvas.API{Service: canvases, Log: d.Log, Secure: d.Cfg.SecureCookie},
 		runtimeapi.New(),
 		app.computer.API,
 		app.computer.System,

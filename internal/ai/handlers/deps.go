@@ -6,6 +6,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -35,6 +36,7 @@ type Deps struct {
 	SocialVideo  SocialVideo
 	SocialReach  SocialReach
 	WebShares    WebShares
+	Canvases     Canvases
 	Agents       Agents
 	Calls        AgentCalls
 	Settings     AppSettings
@@ -369,6 +371,14 @@ type WebShares interface {
 	Share(ctx context.Context, userID int64, agentID string, name, port any) (any, error)
 	Stop(ctx context.Context, userID int64, name any) (any, error)
 	List(ctx context.Context, userID int64) (any, error)
+}
+
+// Canvases is what the canvas_* tools work on.
+type Canvases interface {
+	Open(ctx context.Context, caller canvas.Caller, req canvas.OpenRequest) (*canvas.Answer, error)
+	Read(ctx context.Context, caller canvas.Caller, req canvas.ReadRequest) (*canvas.Answer, error)
+	Edit(ctx context.Context, caller canvas.Caller, id string, change canvas.Change) (*canvas.Answer, error)
+	Export(ctx context.Context, caller canvas.Caller, id string, req canvas.ExportRequest) (*canvas.Answer, error)
 }
 
 // Agents creates persistent agents for a run.
