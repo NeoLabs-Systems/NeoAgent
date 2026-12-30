@@ -112,6 +112,12 @@ func TestReplaysNodeConversation(t *testing.T) {
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x'), (2, 'bob', 'x')`); err != nil {
 		t.Fatal(err)
 	}
+	// The list is sorted by the second a task was created in, and Node was
+	// recorded creating them all within one.
+	if _, err := db.W.Exec(`CREATE TRIGGER same_second AFTER INSERT ON scheduled_tasks BEGIN
+		UPDATE scheduled_tasks SET created_at = '2026-01-01 00:00:00' WHERE id = NEW.id; END`); err != nil {
+		t.Fatal(err)
+	}
 	box, err := secretbox.New("enc:v1:", "x")
 	if err != nil {
 		t.Fatal(err)
