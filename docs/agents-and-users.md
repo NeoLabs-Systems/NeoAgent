@@ -56,7 +56,7 @@ Agents pass work to each other in the background. You keep talking to one agent;
 
 - **At the same time.** Runs in different chats work in parallel. Steering, **Stop**, `/stop` and `/new` act only on the chat they are used in.
 - **At a glance.** A chat's icon shows that the agent is working, asks something, needs an approval or has a new reply. Chats that need you, of any agent, are listed first under **Waiting for you**.
-- **Apart and shared.** An agent never reads the transcript of another chat, only what it [remembers](memory.md) and a short summary of recent conversations. Memory, settings, permissions, background tasks and the computer are shared by all chats of an agent.
+- **Apart and shared.** The messages of one chat are not part of another. The agent does get short summaries of its three latest other chats from the last three days and what it [remembers](memory.md), and it can search earlier messages of all its chats, which returns short excerpts. Memory, settings, permissions, background tasks and the computer are shared by all chats of an agent.
 - **Name.** The first message names a chat. **Rename** in its menu changes that for good.
 - **Delete.** Deletes the chat with its messages and stops its run. What the agent remembers and the run log stay. `/new` empties a chat instead.
 - **Calls.** Every chat has a call button, and what is said on the call is written into that chat.
