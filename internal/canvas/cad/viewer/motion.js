@@ -1,5 +1,5 @@
 // Motion plays the poses that moving parts take while a cycle runs.
-import { Quaternion, Vector3 } from "./vendor/three.module.js";
+import { Quaternion, Vector3 } from "../page/vendor/three.module.js";
 
 const icons = { play: "M8 5.500v13l10.500-6.500z", pause: "M8.500 6v12M15.500 6v12" };
 const quaternion = new Quaternion(), end = new Vector3(), center = new Vector3();

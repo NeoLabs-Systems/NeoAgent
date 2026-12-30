@@ -1,76 +1,38 @@
 // The 3D side of the canvas page: millimetres, z up.
 import {
-  Box3, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, GridHelper, Group, HemisphereLight, LineBasicMaterial, LineSegments,
-  Mesh as Drawn, MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, Points, PointsMaterial, PlaneGeometry, Raycaster, Scene, ShadowMaterial,
-  Vector2, Vector3, WebGLRenderer, PCFShadowMap,
-} from "./vendor/three.module.js";
-import { OrbitControls } from "./vendor/OrbitControls.js";
+  BufferAttribute, BufferGeometry, DoubleSide, Group, LineBasicMaterial, LineSegments, Mesh as Drawn, MeshBasicMaterial, MeshStandardMaterial,
+  Points, PointsMaterial, Vector3,
+} from "../page/vendor/three.module.js";
+import { openSpace, Space } from "../page/space.js";
 import { Mesh } from "./mesh.js";
 import { Motion } from "./motion.js";
 import { Section } from "./section.js";
 export { words } from "./words.js";
 
 const crowd = 10; // parts and groups that still fit on the stage as chips
-const looks = { angled: [0.62, -1, 0.62], front: [0, -1, 0], back: [0, 1, 0], left: [-1, 0, 0], right: [1, 0, 0], top: [0, -1e-4, 1], bottom: [0, -1e-4, -1] };
 
 const icons = {
-  fit: "M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M9.5 9.5h5v5h-5z",
-  look: "M12 3.5 19.5 7.8v8.4L12 20.500 4.500 16.200V7.800zM4.700 8 12 12.200 19.300 8M12 12.200v8",
   section: "M4 4v16M8 6h8.500a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8M12 6v12M16 9v6",
   ruler: "M4 15.500 15.500 4 20 8.500 8.500 20zM8 11.500l2 2M11 8.500l2.500 2.500M14 5.500l2 2",
 };
 
 export default function mount(stage, host) {
-  const { t, el } = host;
-  let renderer;
-  try {
-    renderer = new WebGLRenderer({ antialias: true, stencil: true, alpha: true });
-  } catch {
-    const sorry = el("div", { className: "empty" }, el("p", {}, t("no3d")));
-    stage.append(sorry);
-    return { show() {}, dispose: () => sorry.remove() };
-  }
-  return new Viewer(stage, host, renderer);
+  const renderer = openSpace(stage, host);
+  return renderer ? new Viewer(stage, host, renderer) : { show() {} };
 }
 
-class Viewer {
+class Viewer extends Space {
   constructor(stage, host, renderer) {
-    Object.assign(this, { stage, host, renderer, parts: [], hidden: new Set(), section: new Section(), ruler: undefined, turn: 0 });
-    const css = getComputedStyle(document.documentElement);
-    this.ink = new Color(css.getPropertyValue("--ink").trim());
-    this.accent = new Color(css.getPropertyValue("--accent").trim());
-
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = PCFShadowMap;
-    renderer.domElement.style.cssText = "position:absolute;inset:0;touch-action:none;outline-offset:-2px";
-    renderer.domElement.tabIndex = 0;
-    stage.prepend(renderer.domElement);
-
-    this.scene = new Scene();
-    this.camera = new PerspectiveCamera(24, 1, 1, 1000);
-    this.camera.up.set(0, 0, 1);
-    this.sun = new DirectionalLight(0xffffff, 2.3);
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(2048, 2048);
-    this.sun.shadow.radius = 5;
-    this.lamp = new DirectionalLight(0xffffff, 1.3);
-    this.camera.add(this.lamp);
-    this.scene.add(this.camera, this.sun, this.sun.target, new HemisphereLight(0xffffff, 0xb8b2a4, 1.9));
-    this.model = new Group();
-    this.floor = new Group();
+    super(stage, host, renderer);
+    Object.assign(this, { parts: [], hidden: new Set(), section: new Section(), ruler: undefined, turn: 0 });
     this.marks = new Group();
-    this.scene.add(this.model, this.floor, this.section.group, this.marks);
-
-    this.orbit = new OrbitControls(this.camera, renderer.domElement);
-    this.orbit.enableDamping = !matchMedia("(prefers-reduced-motion: reduce)").matches;
-    this.orbit.dampingFactor = 0.12;
-    this.orbit.listenToKeyEvents(renderer.domElement);
-    this.orbit.addEventListener("change", () => this.draw());
+    this.scene.add(this.section.group, this.marks);
     this.drawTools();
-    this.listenForTaps();
-    new ResizeObserver(() => this.resize()).observe(stage);
-    this.resize();
+    addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      this.setRuler(false);
+      this.select();
+    });
   }
 
   // show loads a build. When another one is asked for meanwhile, that one wins.
@@ -87,10 +49,7 @@ class Viewer {
     if (turn !== this.turn || !parts) return;
     this.clear();
     this.parts = parts.map((part) => this.addPart(part));
-    this.bounds = new Box3().setFromObject(this.model);
-    const size = this.bounds.getSize(new Vector3()).length() || 1;
-    if (!this.size || size > 1.35 * this.size || size < 0.7 * this.size) this.fit(size);
-    this.drawFloor(size);
+    this.settle();
     this.motion.show(build.scene.motion, this.parts);
     this.refresh();
     this.drawChips();
@@ -131,85 +90,12 @@ class Viewer {
     this.draw();
   }
 
-  drawFloor(size) {
-    for (const o of this.floor.children) { o.geometry.dispose(); o.material.dispose(); }
-    this.floor.clear();
-    const step = [1, 5, 10, 50, 100, 500].find((s) => size / s < 40) ?? 1000, cells = 2 * Math.ceil((1.1 * size) / step);
-    const grid = new GridHelper(cells * step, cells, this.ink, this.ink);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.09;
-    grid.material.depthWrite = false;
-    grid.rotation.x = Math.PI / 2;
-    const shade = new Drawn(new PlaneGeometry(8 * size, 8 * size), new ShadowMaterial({ opacity: this.host.theme === "dark" ? 0.4 : 0.16 }));
-    shade.receiveShadow = true;
-    this.floor.add(grid, shade);
-    this.floor.position.z = this.bounds.min.z - size / 2000;
-
-    const middle = this.bounds.getCenter(new Vector3()), light = this.sun.shadow.camera;
-    this.sun.target.position.copy(middle);
-    this.sun.position.copy(middle).add(new Vector3(-0.5, -0.65, 1.5).multiplyScalar(size));
-    light.left = light.bottom = -size;
-    light.right = light.top = size;
-    light.near = size / 100;
-    light.far = 4 * size;
-    light.updateProjectionMatrix();
-    this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.normalBias = size / 700;
-  }
-
-  // The camera.
-  fit(size = this.bounds.getSize(new Vector3()).length(), look) {
-    const middle = this.bounds.getCenter(new Vector3());
-    const from = look ? new Vector3(...looks[look]) : this.size ? this.camera.position.clone().sub(this.orbit.target) : new Vector3(...looks.angled);
-    this.size = size;
-    this.distance = (0.56 * size) / Math.sin((this.camera.fov * Math.PI) / 360) / this.narrow;
-    this.orbit.target.copy(middle);
-    this.camera.position.copy(middle).addScaledVector(from.normalize(), this.distance);
-    this.camera.near = size / 200;
-    this.camera.far = 30 * size;
-    this.camera.updateProjectionMatrix();
-    this.orbit.minDistance = size / 20;
-    this.orbit.maxDistance = 6 * size;
-    this.orbit.update();
-    this.draw();
-  }
-
-  // narrow is below 1 where the stage is higher than wide and shows less.
-  get narrow() { return Math.min(1, this.camera.aspect); }
-
-  resize() {
-    const { clientWidth: width, clientHeight: height } = this.stage;
-    if (!width || !height) return;
-    this.renderer.setSize(width, height);
-    const before = this.narrow;
-    this.camera.aspect = width / height;
-    // What was in view stays in view.
-    const { position } = this.camera, { target } = this.orbit;
-    position.sub(target).multiplyScalar(before / this.narrow).add(target);
-    this.camera.updateProjectionMatrix();
-    this.draw();
-  }
-
-  // draw paints once per frame and only when something changed.
-  draw() {
-    if (this.waiting) return;
-    this.waiting = requestAnimationFrame(() => {
-      this.waiting = undefined;
-      this.orbit.update();
-      this.renderer.render(this.scene, this.camera);
-      this.placeLabel();
-    });
-  }
-
   // The tools at the side.
   drawTools() {
-    const { t, el, iconButton, menu, closeMenu } = this.host;
-    const look = iconButton(icons.look, t("look"), () => menu(look, Object.keys(looks).map((name) => el("button", {
-      type: "button", role: "menuitem", onclick: () => { closeMenu(); this.fit(undefined, name); },
-    }, t(name)))));
+    const { t, el, iconButton } = this.host;
     this.cut = iconButton(icons.section, t("section"), () => this.cutOpen(this.section.axis ? undefined : "y"), { pressed: false });
     this.rule = iconButton(icons.ruler, t("ruler"), () => this.setRuler(!this.ruler), { pressed: false });
-    this.stage.append(el("div", { className: "tools", role: "toolbar" }, iconButton(icons.fit, t("fit"), () => this.bounds && this.fit()), look, this.cut, this.rule));
+    this.stage.append(el("div", { className: "tools", role: "toolbar" }, this.tools(), this.cut, this.rule));
     this.info = el("div", { className: "card", hidden: true });
     this.slider = el("div", { className: "card", hidden: true });
     this.chips = el("div", { style: "display:contents" });
@@ -278,34 +164,17 @@ class Viewer {
     }
   }
 
-  // A tap is a press that did not turn the model.
-  listenForTaps() {
-    const canvas = this.renderer.domElement;
-    let from;
-    canvas.addEventListener("pointerdown", (e) => { from = [e.clientX, e.clientY]; });
-    canvas.addEventListener("pointerup", (e) => {
-      if (!from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) return;
-      const hit = this.hit(e);
-      if (!this.ruler) this.select(hit);
-      else if (hit) this.measure(this.snap(hit, e));
-    });
-    canvas.addEventListener("dblclick", () => this.bounds && this.fit());
-    addEventListener("keydown", (e) => {
-      if (e.key !== "Escape") return;
-      this.setRuler(false);
-      this.select();
-    });
+  tapped(event) {
+    const hit = this.hit(event);
+    if (!this.ruler) this.select(hit);
+    else if (hit) this.measure(this.snap(hit, event));
   }
 
   hit(event) {
-    const box = this.renderer.domElement.getBoundingClientRect(), ray = new Raycaster();
-    ray.setFromCamera(new Vector2(((event.clientX - box.left) / box.width) * 2 - 1, 1 - ((event.clientY - box.top) / box.height) * 2), this.camera);
-    const hits = ray.intersectObjects(this.parts.filter((p) => p.visible).map((p) => p.surface));
+    const hits = this.under(event, this.parts.filter((p) => p.visible).map((p) => p.surface));
     const first = hits.find((h) => this.section.planes.every((plane) => plane.distanceToPoint(h.point) >= 0));
     return first && { point: first.point, triangle: first.faceIndex, part: this.parts.find((p) => p.surface === first.object) };
   }
-
-  number(value) { return new Intl.NumberFormat(document.documentElement.lang, { maximumFractionDigits: 2 }).format(value); }
 
   // select marks the face that was tapped and says what it is.
   select(hit) {
@@ -382,7 +251,8 @@ class Viewer {
     this.label.title = `x ${this.number(Math.abs(d.x))}, y ${this.number(Math.abs(d.y))}, z ${this.number(Math.abs(d.z))}`;
   }
 
-  placeLabel() {
+  // The label of the ruler goes along with the model.
+  drawn() {
     if (this.label.hidden) return;
     const [a, b] = this.ends, at = a.clone().add(b).multiplyScalar(0.5).project(this.camera);
     this.label.style.left = `${((at.x + 1) / 2) * this.stage.clientWidth}px`;

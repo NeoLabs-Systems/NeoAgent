@@ -3,28 +3,30 @@ package cad
 import (
 	"context"
 	"embed"
-	"encoding/json"
 	"errors"
 	"fmt"
-	"regexp"
-	"strconv"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/cad/kernel"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
 // mainFile is the one source of a 3D canvas.
 const mainFile = "model.js"
 
-// The language of the scripts, in the order its files load.
-var libraryFiles = []string{"start.js", "shapes.js", "placing.js", "solids.js", "motion.js", "printing.js", "parts.js", "hardware.js", "bought.js"}
-
 //go:embed lib/*.js
-var library embed.FS
+var words embed.FS
 
 //go:embed guide.md
 var guide string
+
+var language = script.Language{
+	Main: mainFile, Guide: guide, Words: words,
+	Order: []string{"lib/shapes.js", "lib/placing.js", "lib/solids.js", "lib/motion.js", "lib/printing.js", "lib/parts.js", "lib/hardware.js", "lib/bought.js"},
+	Slow:  "Look for an endless loop, very fine detail in field, bend or hollow, or thousands of cuts one by one: pass many tools to a single cut.",
+}
 
 // report is what finish answers.
 type report struct {
@@ -32,7 +34,7 @@ type report struct {
 	Parts    []part           `json:"parts"`
 	Pairs    []pair           `json:"pairs"`
 	Motion   *motion          `json:"motion"`
-	Checks   []check          `json:"checks"`
+	Checks   []script.Check   `json:"checks"`
 	Notes    []note           `json:"notes"`
 }
 
@@ -51,7 +53,7 @@ type part struct {
 	Line    int        `json:"line"`
 	Print   [3]float64 `json:"print"`
 	Origins []origin   `json:"origins"`
-	Pivot   vec        `json:"pivot,omitzero"`
+	Pivot   render.Vec `json:"pivot,omitzero"`
 	Poses   []pose     `json:"poses,omitempty"`
 	// Mesh and Single say which meshes are all pieces and one piece of it.
 	Mesh   int `json:"mesh"`
@@ -91,14 +93,6 @@ type pair struct {
 	Gap     *float64 `json:"gap,omitempty"`
 }
 
-type check struct {
-	What   string `json:"what"`
-	Actual any    `json:"actual"`
-	Wanted any    `json:"wanted"`
-	OK     bool   `json:"ok"`
-	Line   int    `json:"line"`
-}
-
 type note struct {
 	Kind, Text, Part string
 	Line, Count      int
@@ -106,8 +100,7 @@ type note struct {
 
 // run executes a model and reads its report.
 func (m *Module) run(ctx context.Context, src canvas.Source) (*report, error) {
-	code, ok := src.Files[mainFile]
-	if !ok || strings.TrimSpace(code) == "" {
+	if strings.TrimSpace(src.Files[mainFile]) == "" {
 		return nil, &canvas.SourceError{Message: "a 3D canvas needs the file " + mainFile}
 	}
 	for name := range src.Files {
@@ -115,24 +108,10 @@ func (m *Module) run(ctx context.Context, src canvas.Source) (*report, error) {
 			return nil, &canvas.SourceError{Message: fmt.Sprintf("a 3D canvas has the one file %s, so %s does nothing: put its code in there", mainFile, name)}
 		}
 	}
-	values, err := json.Marshal(src.Values)
+	var r report
+	meshes, err := m.script.Run(ctx, src, &r)
 	if err != nil {
 		return nil, err
-	}
-	if src.Values == nil {
-		values = []byte("{}")
-	}
-	sources := append(m.library[:len(m.library):len(m.library)],
-		kernel.Source{Name: "values", Code: "globalThis.internal.values = " + string(values)},
-		kernel.Source{Name: mainFile, Code: code},
-		kernel.Source{Name: "finish", Code: "globalThis.internal.finish()"})
-	answer, meshes, err := m.kernel.Run(ctx, sources...)
-	if err != nil {
-		return nil, explain(err, code)
-	}
-	var r report
-	if err := json.Unmarshal([]byte(answer), &r); err != nil {
-		return nil, fmt.Errorf("the model's report is unreadable: %w", err)
 	}
 	for i := range r.Parts {
 		p := &r.Parts[i]
@@ -142,62 +121,4 @@ func (m *Module) run(ctx context.Context, src canvas.Source) (*report, error) {
 		p.mesh, p.single = meshes[p.Mesh], meshes[p.Single]
 	}
 	return &r, nil
-}
-
-func loadLibrary() []kernel.Source {
-	out := make([]kernel.Source, len(libraryFiles))
-	for i, name := range libraryFiles {
-		code, err := library.ReadFile("lib/" + name)
-		if err != nil {
-			panic("cad: " + err.Error())
-		}
-		out[i] = kernel.Source{Name: "lib/" + name, Code: string(code)}
-	}
-	return out
-}
-
-var (
-	modelFrame   = regexp.MustCompile(`\b` + regexp.QuoteMeta(mainFile) + `:(\d+)(?::(\d+))?`)
-	libraryFrame = regexp.MustCompile(`at (\w+) \(lib/`)
-	guideWord    = regexp.MustCompile("^- .*`\\.?(\\w+)\\(")
-)
-
-// explain turns an exception into a mistake its author can find: the line that
-// was running, its text, and how the word it used is written.
-func explain(err error, code string) error {
-	if errors.Is(err, kernel.ErrTimeout) || errors.Is(err, kernel.ErrCrashed) {
-		return &canvas.SourceError{
-			Message: "the model was stopped: " + err.Error(),
-			Hint:    "Look for an endless loop, very fine detail in field, bend or hollow, or thousands of cuts one by one: pass many tools to a single cut.",
-		}
-	}
-	var thrown *kernel.ScriptError
-	if !errors.As(err, &thrown) {
-		return err
-	}
-	out := &canvas.SourceError{Message: thrown.Message}
-	for _, frame := range strings.Split(thrown.Stack, "\n") {
-		if at := modelFrame.FindStringSubmatch(frame); at != nil {
-			out.Where = at[0]
-			line, _ := strconv.Atoi(at[1])
-			if lines := strings.Split(code, "\n"); line > 0 && line <= len(lines) {
-				out.Line = strings.TrimSpace(lines[line-1])
-			}
-			break
-		}
-		if word := libraryFrame.FindStringSubmatch(frame); word != nil {
-			out.Hint = usage(word[1])
-		}
-	}
-	return out
-}
-
-// usage is the line of the guide that explains a word.
-func usage(word string) string {
-	for _, line := range strings.Split(guide, "\n") {
-		if m := guideWord.FindStringSubmatch(line); m != nil && m[1] == word {
-			return strings.TrimPrefix(line, "- ")
-		}
-	}
-	return ""
 }

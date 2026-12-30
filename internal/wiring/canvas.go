@@ -11,6 +11,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/cad"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/design"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 	"github.com/NeoLabs-Systems/neoagent/internal/files"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
@@ -19,7 +20,7 @@ import (
 
 // canvasModules are the kinds of canvas there are.
 func canvasModules(images design.Images, computers *runtime.Manager) []canvas.Module {
-	return []canvas.Module{cad.New(), design.New(images, drawPage(computers))}
+	return []canvas.Module{cad.New(kernel.New()), design.New(images, drawPage(computers))}
 }
 
 func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), modules []canvas.Module) *canvas.Service {

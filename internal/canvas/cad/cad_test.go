@@ -17,9 +17,10 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
-var module = New()
+var module = New(kernel.New())
 
 func source(code string) canvas.Source { return canvas.Source{Files: canvas.Files{mainFile: code}} }
 
@@ -296,7 +297,7 @@ func TestPrintAdvice(t *testing.T) {
 
 func TestViewerIsThere(t *testing.T) {
 	t.Parallel()
-	for _, name := range []string{"viewer.js", "mesh.js", "vendor/three.module.js", "vendor/LICENSE-three.txt"} {
+	for _, name := range []string{"viewer.js", "mesh.js"} {
 		if _, err := fs.Stat(module.Viewer(), name); err != nil {
 			t.Error(err)
 		}

@@ -2,7 +2,7 @@
 import {
   AlwaysStencilFunc, BackSide, DecrementWrapStencilOp, FrontSide, Group, IncrementWrapStencilOp, Mesh, MeshBasicMaterial,
   NotEqualStencilFunc, Plane, PlaneGeometry, ReplaceStencilOp, Vector3,
-} from "./vendor/three.module.js";
+} from "../page/vendor/three.module.js";
 
 const directions = { x: new Vector3(-1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(0, 0, -1) };
 

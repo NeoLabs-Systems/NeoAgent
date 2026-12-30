@@ -1,50 +1,12 @@
-// The model: its controls, its parts, what it promises, and what is measured.
+// The model: its parts, and what is measured.
 (({ kernel, internal }) => {
-  const { Shape, Solid, solids, number, describe, union } = internal;
+  const { Shape, Solid, solids, number, describe, union, controls, checks } = internal;
   const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"], METAL = "#a7abb0";
   const FEW = 12; // parts up to which the gaps between all of them are told
   const MANY = 8; // findings of one kind that are told one by one
   internal.CONTACT = 0.02; // parts less deep in each other than this only touch
 
-  const controls = [], parts = [], checks = [], notes = new Map();
-
-  // param is a control the user can change. Its default says what kind it is: a
-  // number, true or false, a "#rrggbb" color, one of options, or a text.
-  internal.param = function param(name, value, { label, min, max, step, unit, options, group } = {}) {
-    if (typeof name !== "string" || !name) throw new TypeError(`param needs a name first, got ${describe(name)}`);
-    if (controls.some((c) => c.name === name)) throw new RangeError(`there are two params named "${name}"`);
-    const control = { name, label: label ?? name, default: value, group };
-    if (options) {
-      control.type = "choice";
-      control.options = options;
-      if (!options.includes(value)) throw new RangeError(`the default of param "${name}" is not one of its options`);
-    } else if (typeof value === "number") {
-      control.type = "number";
-      control.min = min ?? Math.min(0, value * 2);
-      control.max = max ?? Math.max(0, value * 2);
-      control.step = step ?? (Number.isInteger(value) ? 1 : 0.1);
-      control.unit = unit ?? "mm";
-      if (!(control.min < control.max)) throw new RangeError(`param "${name}" needs a min below its max`);
-    } else if (typeof value === "boolean") {
-      control.type = "switch";
-    } else if (typeof value === "string") {
-      control.type = /^#[0-9a-f]{6}$/i.test(value) ? "color" : "text";
-    } else {
-      throw new TypeError(`the default of param "${name}" must be a number, text or true/false, got ${describe(value)}`);
-    }
-    control.value = accept(control, internal.values[name]);
-    controls.push(control);
-    return control.value;
-  };
-
-  // accept takes a value the user set if the control still allows it.
-  function accept(control, set) {
-    if (set === undefined || set === null || typeof set !== typeof control.default) return control.default;
-    if (control.type === "number") return Math.min(control.max, Math.max(control.min, set));
-    if (control.type === "choice") return control.options.includes(set) ? set : control.default;
-    if (control.type === "color") return /^#[0-9a-f]{6}$/i.test(set) ? set : control.default;
-    return typeof set === "string" ? set.slice(0, 200) : set;
-  }
+  const parts = [], notes = new Map();
 
   // part names a finished body; a list of bodies is several pieces of the same
   // thing. print turns it, in degrees around x, y and z, the way it should lie on
@@ -68,15 +30,6 @@
       motion, start: start && internal.matrix.back(start), box: solid.bounds,
     });
     return solid;
-  };
-
-  // expect states what must be true, so that the result says whether it is.
-  internal.expect = function expect(what, actual, wanted = true, { within = 0.05 } = {}) {
-    const ok = typeof wanted === "number"
-      ? typeof actual === "number" && Math.abs(actual - wanted) <= within
-      : actual === wanted;
-    checks.push({ what: String(what), actual: actual ?? null, wanted, ok, line: internal.line() });
-    return ok;
   };
 
   // along lists what a straight line through a point meets, from low to high:
@@ -162,5 +115,5 @@
     return JSON.stringify({ controls, parts: out, pairs, motion, checks, notes: [...notes.values()] });
   };
 
-  Object.assign(globalThis, { param: internal.param, part: internal.part, expect: internal.expect });
+  globalThis.part = internal.part;
 })(globalThis);

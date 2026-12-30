@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 )
 
 func kinds(r *canvas.Result) []string {
@@ -85,7 +86,7 @@ part("rail", box(140, 20, 5).move(50, 0, 8), { print: false });`)
 		t.Errorf("findings %+v", r.Findings)
 	}
 	one, two := r.Kept.(model).parts[0], plate(r.Kept.(model).parts[:1])
-	if len(two) != 3 || len(two[0].triangles) != len(one.single.Triangles) {
+	if len(two) != 3 || len(two[0].Triangles) != len(one.single.Triangles) {
 		t.Errorf("the print bed holds %d bodies", len(two))
 	}
 	// The bought rail is not printed, but can be saved when it is asked for.
@@ -176,9 +177,9 @@ cycle({ until: 2, seconds: 3 });`)
 	tip := m.parts[1]
 	for i := range 101 {
 		share := float64(i) / 100
-		c := body{points: []vec{tip.Pivot}}.posed(tip.Pivot, poseAt(tip.Poses, share)).points[0]
+		c := posed(render.Body{Points: []render.Vec{tip.Pivot}}, tip.Pivot, poseAt(tip.Poses, share)).Points[0]
 		sin, cos := math.Sincos(4 * math.Pi * share)
-		if want := (vec{100 * cos, 100 * sin, 2}); c.sub(want).length() > 0.35 {
+		if want := (render.Vec{100 * cos, 100 * sin, 2}); c.Sub(want).Length() > 0.35 {
 			t.Fatalf("at %v of the cycle the tip is at %v, want %v", share, c, want)
 		}
 	}
@@ -280,13 +281,13 @@ func TestEndFacesLieFlat(t *testing.T) {
 	} {
 		p := build(t, `part("it", `+code+`)`).Kept.(model).parts[0]
 		b := newBody(p, p.mesh)
-		_, hi := b.bounds()
-		for i := 0; i < len(b.triangles); i += 3 {
-			a, u, v := b.corner(i), b.corner(i+1), b.corner(i+2)
+		_, hi := b.Bounds()
+		for i := 0; i < len(b.Triangles); i += 3 {
+			a, u, v := b.Corner(i), b.Corner(i+1), b.Corner(i+2)
 			if a[2] != hi[2] || u[2] != hi[2] || v[2] != hi[2] {
 				continue
 			}
-			if up := u.sub(a).cross(v.sub(a))[2]; up < -1e-4 {
+			if up := u.Sub(a).Cross(v.Sub(a))[2]; up < -1e-4 {
 				t.Errorf("%s: a triangle of the top face looks down, by %v mm²", code, -up/2)
 				break
 			}

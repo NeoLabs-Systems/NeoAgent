@@ -1,5 +1,5 @@
 // Reading meshes, and finding out what a face is.
-import { BufferAttribute, BufferGeometry, Vector3 } from "./vendor/three.module.js";
+import { BufferAttribute, BufferGeometry, Vector3 } from "../page/vendor/three.module.js";
 
 const crease = Math.cos((30 * Math.PI) / 180);
 

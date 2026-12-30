@@ -1,5 +1,6 @@
 // Flat outlines: what bodies are extruded, revolved and swept from.
 (({ kernel, internal }) => {
+  const { describe } = internal;
   const TOLERANCE = 0.02; // how far a facet may stay off the true curve, in mm
 
   // facets is how many straight pieces a circle of this radius gets.
@@ -21,14 +22,6 @@
     return value;
   }
 
-  function describe(value) {
-    if (value === undefined) return "nothing";
-    if (value instanceof Shape) return "a flat shape";
-    if (value && value.constructor && value.constructor.name === "Solid") return "a body";
-    const text = JSON.stringify(value);
-    return text === undefined ? typeof value : text.slice(0, 60);
-  }
-
   function shapes(list, what) {
     return list.flat(Infinity).filter(Boolean).map((s) => {
       if (!(s instanceof Shape)) throw new TypeError(`${what} takes flat shapes, got ${describe(s)}`);
@@ -37,6 +30,8 @@
   }
 
   class Shape {
+    static what = "a flat shape";
+
     constructor(handle) { this.handle = handle; }
 
     add(...others) { return new Shape(kernel.shapeBoolean([this.handle, ...shapes(others, "add")], 0)); }
@@ -157,6 +152,6 @@
   }
 
   const words = { polygon, circle, rect, slot, ngon, stroke, text, smooth };
-  Object.assign(internal, { Shape, facets, number, size, describe }, words);
+  Object.assign(internal, { Shape, facets, number, size }, words);
   Object.assign(globalThis, words);
 })(globalThis);

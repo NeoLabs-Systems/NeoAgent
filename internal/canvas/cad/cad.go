@@ -12,17 +12,16 @@ import (
 	"strconv"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/cad/kernel"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
 // Module implements canvas.Module.
-type Module struct {
-	kernel  *kernel.Kernel
-	library []kernel.Source
-}
+type Module struct{ script *script.Runner }
 
 // New creates the module.
-func New() *Module { return &Module{kernel: kernel.New(), library: loadLibrary()} }
+func New(k *kernel.Kernel) *Module { return &Module{script: script.New(k, language)} }
 
 // Info describes the module.
 func (m *Module) Info() canvas.Info {
@@ -42,20 +41,20 @@ func (m *Module) Info() canvas.Info {
 // facts are what the agent learns about a built model. Of a large one it learns
 // the groups first, and the parts of those it looks at.
 type facts struct {
-	Unit         string     `json:"unit"`
-	Parts        []measures `json:"parts,omitempty"`
-	Groups       []group    `json:"groups,omitempty"`
-	Pairs        []pair     `json:"pairs,omitempty"`
-	Motion       *motion    `json:"motion,omitempty"`
-	Expectations []check    `json:"expectations,omitempty"`
+	Unit         string         `json:"unit"`
+	Parts        []measures     `json:"parts,omitempty"`
+	Groups       []group        `json:"groups,omitempty"`
+	Pairs        []pair         `json:"pairs,omitempty"`
+	Motion       *motion        `json:"motion,omitempty"`
+	Expectations []script.Check `json:"expectations,omitempty"`
 }
 
 // group is some of the parts of a large model.
 type group struct {
-	Name  string   `json:"group"`
-	Parts []string `json:"parts"`
-	Min   vec      `json:"min"`
-	Max   vec      `json:"max"`
+	Name  string     `json:"group"`
+	Parts []string   `json:"parts"`
+	Min   render.Vec `json:"min"`
+	Max   render.Vec `json:"max"`
 }
 
 // manyParts is from where on parts are told by group.
@@ -95,7 +94,7 @@ func (m *Module) Build(ctx context.Context, src canvas.Source) (*canvas.Result, 
 	return &canvas.Result{
 		Controls: r.Controls,
 		Facts:    known,
-		Findings: findings(r),
+		Findings: m.findings(r),
 		Scene:    map[string]any{"parts": scene, "motion": r.Motion, "expectations": r.Checks},
 		Assets:   assets,
 		Kept:     model{parts: r.Parts, motion: r.Motion},
@@ -136,32 +135,12 @@ func groups(parts []part) []group {
 	return out
 }
 
-func findings(r *report) []canvas.Finding {
-	var out []canvas.Finding
-	for _, c := range r.Checks {
-		if !c.OK {
-			out = append(out, canvas.Finding{Kind: "expectation", Text: c.What + ": " + c.difference(), Where: where(c.Line)})
-		}
-	}
+func (m *Module) findings(r *report) []canvas.Finding {
+	out := m.script.Broken(r.Checks)
 	for _, n := range r.Notes {
-		out = append(out, canvas.Finding{Kind: n.Kind, Text: n.Text, Where: where(n.Line), Count: n.Count})
+		out = append(out, canvas.Finding{Kind: n.Kind, Text: n.Text, Where: m.script.Where(n.Line), Count: n.Count})
 	}
 	return out
-}
-
-// difference says what was wanted and what came out.
-func (c check) difference() string {
-	if c.Wanted == true {
-		return fmt.Sprintf("does not hold, it is %v", c.Actual)
-	}
-	return fmt.Sprintf("is %v, wanted %v", c.Actual, c.Wanted)
-}
-
-func where(line int) string {
-	if line == 0 {
-		return ""
-	}
-	return mainFile + ":" + strconv.Itoa(line)
 }
 
 // Picture draws the model.
@@ -196,7 +175,7 @@ func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result
 	case "glb":
 		return glb(whole)
 	case "png":
-		return encodePNG(portrait(parts))
+		return render.PNG(portrait(parts))
 	case "csv":
 		return partsList(parts)
 	}

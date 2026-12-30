@@ -21,6 +21,8 @@
   const handles = (list) => list.map((s) => s.handle);
 
   class Solid {
+    static what = "a body";
+
     constructor(handle) { this.handle = handle; }
 
     add(...others) { return new Solid(kernel.boolean([this.handle, ...handles(solids(others, "add"))], 0)); }

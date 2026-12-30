@@ -13,21 +13,23 @@ import (
 	"math"
 	"strconv"
 	"strings"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 )
 
 // stl writes the bodies as one binary STL file.
-func stl(bodies []body) []byte {
+func stl(bodies []render.Body) []byte {
 	var triangles int
 	for _, b := range bodies {
-		triangles += len(b.triangles) / 3
+		triangles += len(b.Triangles) / 3
 	}
 	out := make([]byte, 80, 84+50*triangles)
 	copy(out, "NeoAgent, millimetres")
 	out = binary.LittleEndian.AppendUint32(out, uint32(triangles))
 	for _, b := range bodies {
-		for t := 0; t < len(b.triangles); t += 3 {
-			p, q, r := b.corner(t), b.corner(t+1), b.corner(t+2)
-			for _, v := range [4]vec{q.sub(p).cross(r.sub(p)).unit(), p, q, r} {
+		for t := 0; t < len(b.Triangles); t += 3 {
+			p, q, r := b.Corner(t), b.Corner(t+1), b.Corner(t+2)
+			for _, v := range [4]render.Vec{q.Sub(p).Cross(r.Sub(p)).Unit(), p, q, r} {
 				out = appendVec(out, v)
 			}
 			out = append(out, 0, 0)
@@ -36,7 +38,7 @@ func stl(bodies []body) []byte {
 	return out
 }
 
-func appendVec(out []byte, v vec) []byte {
+func appendVec(out []byte, v render.Vec) []byte {
 	for _, c := range v {
 		out = appendFloat(out, c)
 	}
@@ -48,21 +50,21 @@ func appendFloat(out []byte, v float64) []byte {
 }
 
 // threeMF writes the bodies as a 3MF package: named, colored and in millimetres.
-func threeMF(bodies []body) ([]byte, error) {
+func threeMF(bodies []render.Body) ([]byte, error) {
 	var model strings.Builder
 	model.WriteString(xml.Header + `<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources><basematerials id="1">`)
 	for _, b := range bodies {
-		fmt.Fprintf(&model, `<base name="%s" displaycolor="%s"/>`, escape(b.name), escape(strings.ToUpper(b.color)))
+		fmt.Fprintf(&model, `<base name="%s" displaycolor="%s"/>`, escape(b.Name), escape(strings.ToUpper(b.Color)))
 	}
 	model.WriteString(`</basematerials>`)
 	for i, b := range bodies {
-		fmt.Fprintf(&model, `<object id="%d" type="model" name="%s" pid="1" pindex="%d"><mesh><vertices>`, i+2, escape(b.name), i)
-		for _, p := range b.points {
+		fmt.Fprintf(&model, `<object id="%d" type="model" name="%s" pid="1" pindex="%d"><mesh><vertices>`, i+2, escape(b.Name), i)
+		for _, p := range b.Points {
 			model.WriteString(`<vertex x="` + short(p[0]) + `" y="` + short(p[1]) + `" z="` + short(p[2]) + `"/>`)
 		}
 		model.WriteString(`</vertices><triangles>`)
-		for t := 0; t < len(b.triangles); t += 3 {
-			fmt.Fprintf(&model, `<triangle v1="%d" v2="%d" v3="%d"/>`, b.triangles[t], b.triangles[t+1], b.triangles[t+2])
+		for t := 0; t < len(b.Triangles); t += 3 {
+			fmt.Fprintf(&model, `<triangle v1="%d" v2="%d" v3="%d"/>`, b.Triangles[t], b.Triangles[t+1], b.Triangles[t+2])
 		}
 		model.WriteString(`</triangles></mesh></object>`)
 	}
@@ -109,7 +111,7 @@ func partsList(parts []part) ([]byte, error) {
 		if p.Bought {
 			made = "bought"
 		}
-		rows = append(rows, []string{p.Name, p.Group, strconv.Itoa(max(1, p.Count)), made, number(p.Size[0]), number(p.Size[1]), number(p.Size[2]), number(p.Volume / 1000)})
+		rows = append(rows, []string{p.Name, p.Group, strconv.Itoa(max(1, p.Count)), made, render.Number(p.Size[0]), render.Number(p.Size[1]), render.Number(p.Size[2]), render.Number(p.Volume / 1000)})
 	}
 	err := table.WriteAll(rows)
 	return out.Bytes(), err
@@ -141,18 +143,18 @@ func glb(m model) ([]byte, error) {
 	for i, b := range bodies {
 		// A part that moves is written around its pivot, and its node puts it there.
 		pivot, poses := m.parts[i].Pivot, m.parts[i].Poses
-		b = b.moved(pivot.scale(-1))
-		lo, hi := b.bounds()
+		b = b.Moved(pivot.Scale(-1))
+		lo, hi := b.Bounds()
 		start := len(data)
-		for k := range b.triangles {
-			data = appendVec(data, b.corner(k))
+		for k := range b.Triangles {
+			data = appendVec(data, b.Corner(k))
 		}
-		position := store(start, len(b.triangles), "VEC3", object{"min": float32s(lo), "max": float32s(hi)})
+		position := store(start, len(b.Triangles), "VEC3", object{"min": float32s(lo), "max": float32s(hi)})
 		start = len(data)
-		for _, n := range b.normals() {
+		for _, n := range b.Normals() {
 			data = appendVec(data, n)
 		}
-		normal := store(start, len(b.triangles), "VEC3", nil)
+		normal := store(start, len(b.Triangles), "VEC3", nil)
 		animate := func(path, kind string) {
 			samplers = append(samplers, object{"input": times, "output": store(start, len(poses), kind, nil)})
 			channels = append(channels, object{"sampler": len(samplers) - 1, "target": object{"node": i, "path": path}})
@@ -160,7 +162,7 @@ func glb(m model) ([]byte, error) {
 		if poses != nil {
 			start = len(data)
 			for _, p := range poses {
-				data = appendVec(data, pivot.add(vec{float64(p[0]), float64(p[1]), float64(p[2])}))
+				data = appendVec(data, pivot.Add(render.Vec{float64(p[0]), float64(p[1]), float64(p[2])}))
 			}
 			animate("translation", "VEC3")
 			start = len(data)
@@ -171,14 +173,14 @@ func glb(m model) ([]byte, error) {
 			}
 			animate("rotation", "VEC4")
 		}
-		c := parseColor(b.color)
-		materials = append(materials, object{"name": b.name, "pbrMetallicRoughness": object{
+		c := render.ParseColor(b.Color)
+		materials = append(materials, object{"name": b.Name, "pbrMetallicRoughness": object{
 			"baseColorFactor": []float64{c[0], c[1], c[2], 1}, "metallicFactor": 0, "roughnessFactor": 0.6,
 		}})
-		meshes = append(meshes, object{"name": b.name, "primitives": []object{{
+		meshes = append(meshes, object{"name": b.Name, "primitives": []object{{
 			"attributes": object{"POSITION": position, "NORMAL": normal}, "material": i,
 		}}})
-		nodes = append(nodes, object{"name": b.name, "mesh": i, "translation": pivot})
+		nodes = append(nodes, object{"name": b.Name, "mesh": i, "translation": pivot})
 		children[i] = i
 	}
 	nodes = append(nodes, object{
@@ -209,4 +211,4 @@ func glb(m model) ([]byte, error) {
 	return append(append(out, "BIN\x00"...), data...), nil
 }
 
-func float32s(v vec) []float32 { return []float32{float32(v[0]), float32(v[1]), float32(v[2])} }
+func float32s(v render.Vec) []float32 { return []float32{float32(v[0]), float32(v[1]), float32(v[2])} }
