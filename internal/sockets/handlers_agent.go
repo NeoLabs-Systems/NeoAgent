@@ -3,6 +3,7 @@ package sockets
 import (
 	"context"
 	"errors"
+	"slices"
 
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/realtime"
@@ -267,16 +268,15 @@ func clientRunOptions(options map[string]any) map[string]any {
 }
 
 // priorMessages is recentMessages without the task just stored, last `window`
-// of them (Array.prototype.slice(-window): a window of 0 keeps all).
+// of them (Array.prototype.slice(-window): a window of 0 keeps all). An earlier
+// message with the same words, a second "yes", stays.
 func priorMessages(recent []map[string]any, task string, window int) []map[string]any {
-	kept := make([]map[string]any, 0, len(recent))
-	for _, m := range recent {
-		if role, _ := m["role"].(string); role == "user" {
-			if content, _ := m["content"].(string); content == task {
-				continue
-			}
+	kept := slices.Clone(recent)
+	for i, m := range slices.Backward(kept) {
+		if m["role"] == "user" && m["content"] == task {
+			kept = slices.Delete(kept, i, i+1)
+			break
 		}
-		kept = append(kept, m)
 	}
 	start := len(kept) - window
 	if window <= 0 {

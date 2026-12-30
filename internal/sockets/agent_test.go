@@ -2,6 +2,7 @@ package sockets
 
 import (
 	"errors"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -332,5 +333,19 @@ func TestAgentRunDetailChecksOwnership(t *testing.T) {
 	c.emit("agent:run_detail", map[string]any{})
 	if got := obj(c.expect("error")[0])["message"]; got != "runId is required" {
 		t.Fatal(got)
+	}
+}
+
+func TestPriorMessagesKeepAnEarlierMessageWithTheSameWords(t *testing.T) {
+	say := func(role, content string) map[string]any { return map[string]any{"role": role, "content": content} }
+	recent := []map[string]any{say("assistant", "Delete a.txt?"), say("user", "yes"), say("assistant", "Done. And b.txt?"), say("user", "yes")}
+	if got := priorMessages(recent, "yes", 10); !reflect.DeepEqual(got, recent[:3]) {
+		t.Errorf("prior messages %v", got)
+	}
+	if got := priorMessages(recent, "yes", 2); !reflect.DeepEqual(got, recent[1:3]) {
+		t.Errorf("last two prior messages %v", got)
+	}
+	if len(recent) != 4 || recent[3]["content"] != "yes" {
+		t.Errorf("the transcript itself was changed: %v", recent)
 	}
 }
