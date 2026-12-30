@@ -46,13 +46,13 @@ func (p *Platform) SendFile(ctx context.Context, to, content, file string, opts 
 	if len(utf16.Encode([]rune(content))) > captionLimit {
 		caption, rest = "", content
 	}
-	chatID := apiChatID(to)
+	chat, topic := address(to)
 	upload := &models.InputFileUpload{Filename: filepath.Base(file), Data: f}
 	var sent *models.Message
 	if photo {
-		sent, err = b.SendPhoto(ctx, &bot.SendPhotoParams{ChatID: chatID, Photo: upload, Caption: caption})
+		sent, err = b.SendPhoto(ctx, &bot.SendPhotoParams{ChatID: chat, MessageThreadID: topic, Photo: upload, Caption: caption})
 	} else {
-		sent, err = b.SendDocument(ctx, &bot.SendDocumentParams{ChatID: chatID, Document: upload, Caption: caption})
+		sent, err = b.SendDocument(ctx, &bot.SendDocumentParams{ChatID: chat, MessageThreadID: topic, Document: upload, Caption: caption})
 	}
 	if err != nil {
 		return messaging.SendResult{}, err
@@ -61,7 +61,7 @@ func (p *Platform) SendFile(ctx context.Context, to, content, file string, opts 
 	if label == "" {
 		label = "[file: " + filepath.Base(file) + "]"
 	}
-	result := p.delivered(chatID, label, sent)
+	result := p.delivered(to, label, sent)
 	if rest != "" {
 		if _, err := p.SendMessage(ctx, to, rest, opts); err != nil {
 			return messaging.SendResult{}, &messaging.SendError{Msg: "The file arrived, but its text did not: " + err.Error(), Ambiguous: true}

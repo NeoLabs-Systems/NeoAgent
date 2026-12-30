@@ -112,9 +112,6 @@ type WebhookResult struct {
 
 // SendOptions are the per-send extras.
 type SendOptions struct {
-	// ThreadID and ReplyTo carry reply targeting where the platform has it.
-	ThreadID string
-	ReplyTo  string
 	// RunID is the agent run the message belongs to (GitHub keeps one comment
 	// per run and thread).
 	RunID string
@@ -340,7 +337,6 @@ type Inbound struct {
 	ChannelContext   []ContextEntry
 	ReplyToMessageID string
 	ReplyTo          *ReplyRef
-	ThreadID         string
 	EventType        string
 	Metadata         map[string]any
 }

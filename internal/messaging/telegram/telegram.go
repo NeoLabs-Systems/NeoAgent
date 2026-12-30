@@ -312,10 +312,12 @@ func (p *Platform) handleMessage(msg *models.Message) {
 	private := msg.Chat.Type == models.ChatTypePrivate
 	userID := strconv.FormatInt(msg.From.ID, 10)
 	rawChatID := strconv.FormatInt(msg.Chat.ID, 10)
-	outputChatID := rawChatID
+	outputChatID := conversationID(msg)
 	if private {
 		outputChatID = dmPrefix + userID
 	}
+	// The access rules are the group's, whatever the topic.
+	accessChatID, _ := messaging.SplitThread(outputChatID)
 	text := textOf(msg)
 	username := ""
 	if msg.From.Username != "" {
@@ -328,7 +330,7 @@ func (p *Platform) handleMessage(msg *models.Message) {
 			p.groups.set(rawChatID, first(msg.Chat.Title, rawChatID))
 		}
 	}
-	p.context.add(rawChatID, messaging.ContextEntry{Author: displayName, Content: contextText(msg), Mine: false})
+	p.context.add(contextKey(outputChatID), messaging.ContextEntry{Author: displayName, Content: contextText(msg), Mine: false})
 
 	mentioned := !private && p.isMentioned(msg)
 	groupID := ""
@@ -336,7 +338,7 @@ func (p *Platform) handleMessage(msg *models.Message) {
 		groupID = rawChatID
 	}
 	access := p.guard.Check(messaging.AccessContext{
-		Platform: name, SenderID: userID, ChatID: outputChatID,
+		Platform: name, SenderID: userID, ChatID: accessChatID,
 		IsDirect: private, IsShared: !private, GroupID: groupID, RoleIDs: []string{},
 		WasMentioned: mentioned, Text: text, MessageID: strconv.Itoa(msg.ID), SenderName: displayName,
 	}, messaging.BlockedOptions{
@@ -378,8 +380,8 @@ func (p *Platform) handleMessage(msg *models.Message) {
 	}
 	if !private {
 		in.GroupID = rawChatID
-		in.ChannelName = first(msg.Chat.Title, rawChatID)
-		in.ChannelContext = p.context.get(rawChatID)
+		in.ChannelName = first(topicName(msg), msg.Chat.Title, rawChatID)
+		in.ChannelContext = p.context.get(contextKey(outputChatID))
 	}
 	// In a forum topic every message points at the topic's opening notice,
 	// which is not a reply to anything the sender chose.
@@ -395,6 +397,26 @@ func (p *Platform) handleMessage(msg *models.Message) {
 		in.RepliedToAgent = !private && fromBot
 	}
 	p.ev.Message(in)
+}
+
+// conversationID is the chat a group message belongs to: its forum topic, or
+// the group. Only a topic message is in a thread of its own; ordinary groups
+// also number their reply chains. The General topic counts as the group.
+func conversationID(m *models.Message) string {
+	chatID := strconv.FormatInt(m.Chat.ID, 10)
+	if !m.IsTopicMessage || m.MessageThreadID == 0 {
+		return chatID
+	}
+	return messaging.ThreadChatID(chatID, strconv.Itoa(m.MessageThreadID))
+}
+
+// topicName is the forum topic's name, which Telegram only tells through the
+// opening notice a message points at.
+func topicName(m *models.Message) string {
+	if m.ReplyToMessage == nil || m.ReplyToMessage.ForumTopicCreated == nil {
+		return ""
+	}
+	return m.ReplyToMessage.ForumTopicCreated.Name
 }
 
 func atName(username string) string {
@@ -500,7 +522,20 @@ func (p *Platform) handleReaction(update *models.MessageReactionUpdated) {
 
 var errNotConnected = errors.New("Telegram not connected")
 
-func apiChatID(chatID string) string { return strings.TrimPrefix(chatID, dmPrefix) }
+// address is what the Bot API calls a chat id: the chat, and the forum topic in
+// it or 0.
+func address(chatID string) (string, int) {
+	chatID = strings.TrimPrefix(chatID, dmPrefix)
+	chat, thread := messaging.SplitThread(chatID)
+	topic, err := strconv.Atoi(thread)
+	if err != nil {
+		return chatID, 0
+	}
+	return chat, topic
+}
+
+// contextKey is where a chat's recent messages are kept.
+func contextKey(chatID string) string { return strings.TrimPrefix(chatID, dmPrefix) }
 
 func (p *Platform) connected() (*bot.Bot, error) {
 	b := p.client()
@@ -525,18 +560,18 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messag
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	chatID := apiChatID(to)
-	sent, err := b.SendMessage(ctx, &bot.SendMessageParams{ChatID: chatID, Text: content})
+	chat, topic := address(to)
+	sent, err := b.SendMessage(ctx, &bot.SendMessageParams{ChatID: chat, MessageThreadID: topic, Text: content})
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	return p.delivered(chatID, content, sent), nil
+	return p.delivered(to, content, sent), nil
 }
 
 // delivered records what the bot sent as channel context.
 func (p *Platform) delivered(chatID, content string, sent *models.Message) messaging.SendResult {
 	if me := p.botUser(); me != nil {
-		p.context.add(chatID, messaging.ContextEntry{Author: "[bot] " + me.Username, Content: content, Mine: true})
+		p.context.add(contextKey(chatID), messaging.ContextEntry{Author: "[bot] " + me.Username, Content: content, Mine: true})
 	}
 	result := messaging.SendResult{Success: true}
 	if sent != nil && sent.ID != 0 {
@@ -555,8 +590,9 @@ func (p *Platform) SendReaction(ctx context.Context, chatID, messageID, emoji st
 	if err != nil {
 		return fmt.Errorf("invalid Telegram message id %q", messageID)
 	}
+	chat, _ := address(chatID)
 	_, err = b.SetMessageReaction(ctx, &bot.SetMessageReactionParams{
-		ChatID: apiChatID(chatID), MessageID: id,
+		ChatID: chat, MessageID: id,
 		Reaction: []models.ReactionType{{Type: models.ReactionTypeTypeEmoji, ReactionTypeEmoji: &models.ReactionTypeEmoji{Emoji: emoji}}},
 	})
 	return err
@@ -569,7 +605,8 @@ func (p *Platform) SendTyping(ctx context.Context, chatID string, typing bool) e
 	if err != nil || !typing {
 		return nil
 	}
-	_, _ = b.SendChatAction(ctx, &bot.SendChatActionParams{ChatID: apiChatID(chatID), Action: models.ChatActionTyping})
+	chat, topic := address(chatID)
+	_, _ = b.SendChatAction(ctx, &bot.SendChatActionParams{ChatID: chat, MessageThreadID: topic, Action: models.ChatActionTyping})
 	return nil
 }
 

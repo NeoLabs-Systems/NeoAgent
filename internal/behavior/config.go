@@ -11,6 +11,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -524,8 +525,8 @@ func resolve(stored Stored, present bool, platform, chatID string, isGroup bool)
 	if chatID != "" {
 		scope.ChatID = &chatID
 	}
-	if isGroup && platform != "" && chatID != "" {
-		key := RoomKey(platform, chatID)
+	if room, _ := messaging.SplitThread(chatID); isGroup && platform != "" && room != "" {
+		key := RoomKey(platform, room)
 		scope.RoomKey = &key
 		if o := stored.RoomOverrides.find(key); o != nil {
 			leaf = merge(leaf, o)

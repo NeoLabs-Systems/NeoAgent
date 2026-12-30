@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"log/slog"
 	"math"
 	"net/http"
 	"strconv"
@@ -23,8 +24,14 @@ import (
 	slackapi "github.com/slack-go/slack"
 )
 
-// maxSignatureAge is how far a signed request's timestamp may be from now.
-const maxSignatureAge = 5 * 60
+const (
+	// maxSignatureAge is how far a signed request's timestamp may be from now.
+	maxSignatureAge = 5 * 60
+	// Slack repeats an event that is not answered within three seconds.
+	historyTimeout = 2 * time.Second
+	historyPage    = 200
+	historyLimit   = 20
+)
 
 // Deps are the adapter's outside dependencies.
 type Deps struct {
@@ -40,8 +47,12 @@ type Deps struct {
 func Factory(deps Deps) messaging.Factory {
 	return func(cfg messaging.Config, ev messaging.Events) (messaging.Platform, error) {
 		s := httpplatforms.Settings(cfg.Settings)
+		log := cfg.Log
+		if log == nil {
+			log = slog.Default()
+		}
 		p := &Platform{
-			deps: deps, ev: ev, settings: s,
+			deps: deps, ev: ev, settings: s, log: log,
 			guard:         messaging.NewAccessGuard("slack", cfg, ev),
 			botToken:      s.Str("botToken", "token"),
 			signingSecret: s.Str("signingSecret"),
@@ -69,6 +80,7 @@ type Platform struct {
 	ev       messaging.Events
 	settings httpplatforms.Settings
 	guard    *messaging.AccessGuard
+	log      *slog.Logger
 	api      *slackapi.Client
 
 	botToken, signingSecret, inboundSecret string
@@ -141,11 +153,73 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messag
 	if p.botToken == "" {
 		return messaging.SendResult{}, errors.New("Slack bot token is required for outbound messages")
 	}
-	_, ts, err := p.api.PostMessageContext(ctx, to, slackapi.MsgOptionText(content, false))
+	ts, err := p.post(ctx, to, slackapi.MsgOptionText(content, false))
 	if err != nil {
 		return messaging.SendResult{}, fmt.Errorf("Slack post failed: %w", err)
 	}
 	return messaging.SendResult{Success: true, MessageID: ts}, nil
+}
+
+// post writes to a channel, or into the thread the chat id names.
+func (p *Platform) post(ctx context.Context, chatID string, options ...slackapi.MsgOption) (string, error) {
+	channel, thread := messaging.SplitThread(chatID)
+	if thread != "" {
+		options = append(options, slackapi.MsgOptionTS(thread))
+	}
+	_, ts, err := p.api.PostMessageContext(ctx, channel, options...)
+	return ts, err
+}
+
+// conversationID is the chat a message belongs to: its thread, or the channel.
+// The message a thread hangs on names itself as the thread, but it was written
+// in the channel.
+func conversationID(channel, thread, ts string) string {
+	if thread == "" || thread == ts {
+		return channel
+	}
+	return messaging.ThreadChatID(channel, thread)
+}
+
+// threadHistory is the message a thread hangs on and the latest replies, oldest
+// first. The thread is a conversation of its own, so this is how the agent
+// learns what it is about. Slack failing leaves it empty.
+func (p *Platform) threadHistory(ctx context.Context, channel, thread string) []messaging.ContextEntry {
+	if p.botToken == "" {
+		return nil
+	}
+	ctx, cancel := context.WithTimeout(ctx, historyTimeout)
+	defer cancel()
+	var messages []slackapi.Message
+	for cursor, more := "", true; more; {
+		var page []slackapi.Message
+		var err error
+		page, more, cursor, err = p.api.GetConversationRepliesContext(ctx, &slackapi.GetConversationRepliesParameters{
+			ChannelID: channel, Timestamp: thread, Cursor: cursor, Limit: historyPage,
+		})
+		if err != nil {
+			p.log.Warn("Slack thread history is unavailable", "error", err)
+			return nil
+		}
+		for _, m := range page {
+			// Every page starts with the message the thread hangs on.
+			if len(messages) == 0 || m.Timestamp != thread {
+				messages = append(messages, m)
+			}
+		}
+		if len(messages) > historyLimit {
+			messages = append(messages[:1], messages[len(messages)-historyLimit+1:]...)
+		}
+	}
+	bot := p.botID()
+	var history []messaging.ContextEntry
+	for _, m := range messages {
+		author := orDefault(m.Username, m.BotID)
+		if m.User != "" {
+			author = "<@" + m.User + ">"
+		}
+		history = append(history, messaging.ContextEntry{Author: author, Content: m.Text, Mine: bot != "" && m.User == bot})
+	}
+	return history
 }
 
 func (p *Platform) verify(r *http.Request, raw []byte, body any) bool {
@@ -270,11 +344,11 @@ func (p *Platform) HandleWebhook(r *http.Request, raw []byte) messaging.WebhookR
 		tag = "<@" + user + ">"
 	}
 	in := messaging.Inbound{
-		Platform: "slack", ChatID: chat, Sender: sender,
+		Platform: "slack", ChatID: conversationID(chat, field(event, "thread_ts"), field(event, "ts")), Sender: sender,
 		SenderName: field(event, "username"), SenderUsername: field(event, "username"), SenderTag: tag,
 		Content: content, IsGroup: isGroup, WasMentioned: mentioned,
-		MessageID: orDefault(field(event, "client_msg_id"), orDefault(field(event, "ts"), newID())),
-		Timestamp: eventTime(event), ThreadID: field(event, "thread_ts"),
+		MessageID:      orDefault(field(event, "client_msg_id"), orDefault(field(event, "ts"), newID())),
+		Timestamp:      eventTime(event),
 		RepliedToAgent: field(event, "thread_ts") != "" && bot != "" && field(event, "parent_user_id") == bot,
 	}
 	ctx := messaging.AccessContext{Platform: "slack", SenderID: sender, ChatID: chat, IsDirect: !isGroup, IsShared: isGroup, RoleIDs: []string{}, WasMentioned: mentioned}
@@ -286,6 +360,9 @@ func (p *Platform) HandleWebhook(r *http.Request, raw []byte) messaging.WebhookR
 	}
 	if !p.guard.Check(ctx, opts).Allowed {
 		return messaging.WebhookResult{Handled: true, Status: http.StatusAccepted, Body: "blocked"}
+	}
+	if channel, thread := messaging.SplitThread(in.ChatID); thread != "" {
+		in.ChannelContext = p.threadHistory(r.Context(), channel, thread)
 	}
 	p.ev.Message(in)
 	return messaging.WebhookResult{Handled: true, Status: http.StatusOK, Body: "OK"}

@@ -2214,7 +2214,7 @@
      },
      "to": {
       "type": "string",
-      "description": "Recipient/chat ID for the connected platform, such as a WhatsApp chat ID, Slack channel ID, Matrix room ID, Discord channel snowflake / \"dm_<userId>\", Telegram \"dm_<userId>\" / raw group chat ID, IRC channel, or webhook target. \"owner\" sends to the owner's own chat on that platform, when one is verified."
+      "description": "Recipient/chat ID for the connected platform, such as a WhatsApp chat ID, Slack channel ID, Matrix room ID, Discord channel snowflake / \"dm_<userId>\", Telegram \"dm_<userId>\" / raw group chat ID, IRC channel, or webhook target. A chat ID ending in \":thread:<id>\" is a Slack thread or Telegram topic; without that ending it is the channel or group itself. \"owner\" sends to the owner's own chat on that platform, when one is verified."
      },
      "content": {
       "type": "string",

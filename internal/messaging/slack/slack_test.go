@@ -47,6 +47,8 @@ func fakeSlack(t *testing.T, posts *[]url.Values) *httptest.Server {
 		switch r.URL.Path {
 		case "/api/auth.test":
 			w.Write([]byte(`{"ok":true,"user_id":"UBOT","bot_id":"BBOT"}`))
+		case "/api/conversations.replies":
+			w.Write([]byte(`{"ok":true,"messages":[]}`))
 		case "/api/chat.postMessage", "/api/chat.delete":
 			*posts = append(*posts, r.PostForm)
 			w.Write([]byte(`{"ok":true,"ts":"1.2","channel":"C1"}`))
@@ -114,13 +116,13 @@ func TestConnectSendAndEvents(t *testing.T) {
 	}
 	m := rec.messages[0]
 	want := messaging.Inbound{
-		Platform: "slack", ChatID: "C9", Sender: "U1", SenderTag: "<@U1>", Content: "hi there", IsGroup: true,
+		Platform: "slack", ChatID: "C9:thread:1699999999.000000", Sender: "U1", SenderTag: "<@U1>", Content: "hi there", IsGroup: true,
 		WasMentioned: true, RepliedToAgent: true, MessageID: "cm1", Timestamp: "2023-11-14T22:13:20.000Z",
-		ThreadID: "1699999999.000000", ChannelID: "C9", GroupID: "C9",
+		ChannelID: "C9", GroupID: "C9",
 	}
 	if m.Platform != want.Platform || m.ChatID != want.ChatID || m.Sender != want.Sender || m.SenderTag != want.SenderTag || m.Content != want.Content ||
 		m.IsGroup != want.IsGroup || m.WasMentioned != want.WasMentioned || m.RepliedToAgent != want.RepliedToAgent || m.MessageID != want.MessageID ||
-		m.Timestamp != want.Timestamp || m.ThreadID != want.ThreadID || m.ChannelID != want.ChannelID || m.GroupID != want.GroupID {
+		m.Timestamp != want.Timestamp || m.ChannelID != want.ChannelID || m.GroupID != want.GroupID {
 		t.Fatalf("%+v", m)
 	}
 
