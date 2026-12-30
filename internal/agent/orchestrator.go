@@ -289,13 +289,11 @@ func (e *Engine) transition(r *Run, toState, reason string, patch runledger.Patc
 
 func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dyn.Map, startedAt time.Time) (res Result, runErr error) {
 	o := r.Options
-	interruptedByCaller := false
 	stopWatch := make(chan struct{})
 	defer close(stopWatch)
 	go func() {
 		select {
 		case <-ctx.Done():
-			interruptedByCaller = true
 			reason := "Agent run interrupted by its caller."
 			if cause := context.Cause(ctx); cause != nil && cause != context.Canceled {
 				reason = cause.Error()
@@ -304,7 +302,6 @@ func (e *Engine) runLoop(ctx context.Context, r *Run, s *ai.Session, settings dy
 		case <-stopWatch:
 		}
 	}()
-	_ = interruptedByCaller
 	defer func() {
 		if runErr == nil {
 			return
