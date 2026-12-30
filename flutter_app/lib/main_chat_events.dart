@@ -20,6 +20,8 @@ extension NeoAgentChatEvents on NeoAgentController {
 
     on('chats:changed', _applyChatChanges);
     on('chat:cleared', _onChatCleared);
+    on('messaging:message', _onMessengerMessage);
+    on('messaging:sent', _onMessengerMessage);
     on('run:start', _onRunStart);
     on('run:background', _onRunBackground);
     on('run:complete', _onRunComplete);

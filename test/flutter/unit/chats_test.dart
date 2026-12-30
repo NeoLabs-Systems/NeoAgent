@@ -263,9 +263,7 @@ void main() {
       expect(_texts(telegram), <String>['Ping']);
 
       backend.history['tg']!.add(messageJson('assistant', 'Pong', id: 2));
-      server.send('chats:changed', <String, dynamic>{
-        'chats': <dynamic>[_onTelegram()],
-      });
+      server.send('messaging:sent', <String, dynamic>{'platform': 'telegram'});
       await pumpEventQueue();
       expect(_texts(telegram), <String>['Ping', 'Pong']);
     });

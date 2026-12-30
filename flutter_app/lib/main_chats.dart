@@ -145,26 +145,26 @@ extension NeoAgentChats on NeoAgentController {
   }
 
   void _applyChatChanges(Map<String, dynamic> payload) {
-    final changed = _decodeModelList(
-      'chats',
-      payload['chats'],
-      ChatSummary.fromJson,
+    chats.put(
+      _decodeModelList('chats', payload['chats'], ChatSummary.fromJson),
     );
-    chats.put(changed);
-    // What is written on a messenger is known from here only.
-    final onMessengers = <String>{
-      for (final chat in changed)
-        if (!chat.inApp) chat.id,
-    };
-    for (final chat in _sessions) {
-      if (onMessengers.contains(chat.id)) chat.outdate();
-    }
     for (final id in _jsonList(payload['deleted'])) {
       _forgetChat(id.toString());
     }
     _followRuns();
     markOpenChatRead();
     _notify();
+    unawaited(_loadChat(openChat));
+  }
+
+  /// Something was written on a messenger, by either side. The event does not
+  /// name the chat, so those on the platform are read again when they show.
+  void _onMessengerMessage(Map<String, dynamic> payload) {
+    for (final chat in _sessions) {
+      final summary = chats[chat.id];
+      if (summary == null || summary.inApp) continue;
+      if (summary.platform == payload['platform']) chat.outdate();
+    }
     unawaited(_loadChat(openChat));
   }
 
