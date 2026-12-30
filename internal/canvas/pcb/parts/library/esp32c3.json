@@ -1,0 +1,98 @@
+{
+  "mpn": "ESP32-C3-WROOM-02-N4",
+  "manufacturer": "Espressif",
+  "kind": "module",
+  "description": "Wi-Fi/Bluetooth module with ESP32-C3, 4 MB flash",
+  "datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+  "datasheet_sha256": "622db737a711a75e89185aed850f3854c77d515c32ddf0ba9886653663cfdabe",
+  "package": {
+    "name": "ESP32-C3-WROOM-02",
+    "units": {"page": 37, "quote": "Unit: mm"},
+    "dims": {
+      "W": {"nom": 18, "cite": {"page": 37, "quote": "18 7.1"}},
+      "H": {"nom": 20, "cite": {"page": 37, "quote": "20"}},
+      "ant": {"nom": 6, "cite": {"page": 37, "quote": "Antenna Area 6"}},
+      "top": {"nom": 7.1, "cite": {"page": 37, "quote": "7.1"}},
+      "e": {"nom": 1.5, "cite": {"page": 37, "quote": "1.5 2.9"}},
+      "PL": {"nom": 1.5, "cite": {"page": 37, "quote": "18 x 1.5"}},
+      "PW": {"nom": 0.9, "cite": {"page": 37, "quote": "0.7 20 0.9"}},
+      "over": {"nom": 0.5, "cite": {"page": 37, "quote": "0.5 0.5"}},
+      "span": {"nom": 17.5, "cite": {"page": 37, "quote": "17.5"}},
+      "bot": {"nom": 0.9, "cite": {"page": 37, "quote": "2.9 0.9"}},
+      "EX": {"nom": 9.96, "cite": {"page": 37, "quote": "9.96"}},
+      "EY": {"nom": 6.7, "cite": {"page": 37, "quote": "6.7"}},
+      "EW": {"nom": 2.9, "cite": {"page": 37, "quote": "0.9 x 2.9"}},
+      "t": {"nom": 0.7, "cite": {"page": 37, "quote": "6.7 0.7"}},
+      "g": {"nom": 0.4, "cite": {"page": 37, "quote": "0.4 0.4"}}
+    },
+    "checks": ["H = top + 8*e + bot", "W + 2*over = span + PL", "EW = 3*t + 2*g"],
+    "rows": {
+      "left": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "right": ["10", "11", "12", "13", "14", "15", "16", "17", "18"],
+      "pitch": "e",
+      "shift": ["0", "H/2 - top - 4*e"]
+    },
+    "land": {"cx": "span", "len": "PL", "wid": "PW"},
+    "extra": [
+      {
+        "pin": "19",
+        "at": [
+          ["EX - W/2 - t - g", "EY - H/2 + t + g"],
+          ["EX - W/2 + 0", "EY - H/2 + t + g"],
+          ["EX - W/2 + t + g", "EY - H/2 + t + g"],
+          ["EX - W/2 - t - g", "EY - H/2 + 0"],
+          ["EX - W/2 + 0", "EY - H/2 + 0"],
+          ["EX - W/2 + t + g", "EY - H/2 + 0"],
+          ["EX - W/2 - t - g", "EY - H/2 - t - g"],
+          ["EX - W/2 + 0", "EY - H/2 - t - g"],
+          ["EX - W/2 + t + g", "EY - H/2 - t - g"]
+        ],
+        "size": ["t", "t"]
+      }
+    ],
+    "body": ["W", "H"],
+    "keepout": [["-W/2", "H/2 - ant", "W/2", "H/2"]]
+  },
+  "pin_source": {"pages": [10, 11], "mode": "table"},
+  "pins": [
+    {"n": "1", "name": "3V3", "type": "power_in"},
+    {"n": "2", "name": "EN", "type": "input", "domain": "3V3"},
+    {"n": "3", "name": "IO4", "type": "bidir", "domain": "3V3"},
+    {"n": "4", "name": "IO5", "type": "bidir", "domain": "3V3"},
+    {"n": "5", "name": "IO6", "type": "bidir", "domain": "3V3"},
+    {"n": "6", "name": "IO7", "type": "bidir", "domain": "3V3"},
+    {"n": "7", "name": "IO8", "type": "bidir", "domain": "3V3"},
+    {"n": "8", "name": "IO9", "type": "bidir", "domain": "3V3"},
+    {"n": "9", "name": "GND", "type": "ground"},
+    {"n": "10", "name": "IO10", "type": "bidir", "domain": "3V3"},
+    {"n": "11", "name": "RXD", "type": "bidir", "domain": "3V3"},
+    {"n": "12", "name": "TXD", "type": "bidir", "domain": "3V3"},
+    {"n": "13", "name": "IO18", "type": "bidir", "domain": "3V3"},
+    {"n": "14", "name": "IO19", "type": "bidir", "domain": "3V3"},
+    {"n": "15", "name": "IO3", "type": "bidir", "domain": "3V3"},
+    {"n": "16", "name": "IO2", "type": "bidir", "domain": "3V3"},
+    {"n": "17", "name": "IO1", "type": "bidir", "domain": "3V3"},
+    {"n": "18", "name": "IO0", "type": "bidir", "domain": "3V3"},
+    {"n": "19", "name": "GND", "type": "ground"}
+  ],
+  "facts": {
+    "3V3.v_min": {"value": 3.0, "unit": "V", "cite": {"page": 21, "quote": "VDD33 Power supply voltage 3.0 3.3 3.6 V"}},
+    "3V3.v_max": {"value": 3.6, "unit": "V", "cite": {"page": 21, "quote": "VDD33 Power supply voltage 3.0 3.3 3.6 V"}},
+    "3V3.v_abs_max": {"value": 3.6, "unit": "V", "cite": {"page": 21, "quote": "VDD33 Power supply voltage -0.3 3.6 V"}},
+    "3V3.i_supply_max": {"value": 345, "unit": "mA", "cite": {"page": 22, "quote": "802.11b, 1 Mbps, @20.5 dBm 345", "label": "Work mode Description Peak (mA)"}},
+    "3V3.i_supply_need": {"value": 0.5, "unit": "A", "cite": {"page": 21, "quote": "Current delivered by external power supply 0.5 - - A"}},
+    "3V3.vih_min": {"value": 0.75, "unit": "xVDD", "cite": {"page": 21, "quote": "High-level input voltage 0.75 x VDD"}},
+    "3V3.vil_max": {"value": 0.25, "unit": "xVDD", "cite": {"page": 21, "quote": "Low-level input voltage -0.3 - 0.25 x VDD"}},
+    "3V3.voh_min": {"value": 0.8, "unit": "xVDD", "cite": {"page": 21, "quote": "High-level output voltage 0.8 x VDD"}},
+    "3V3.vol_max": {"value": 0.1, "unit": "xVDD", "cite": {"page": 21, "quote": "Low-level output voltage - - 0.1 x VDD"}},
+    "part.c_pin": {"value": 2, "unit": "pF", "cite": {"page": 21, "quote": "CIN Pin capacitance - 2 - pF"}}
+  },
+  "requires": [
+    {"what": "capacitor", "pin": "3V3", "to": "GND", "min": "10uF", "cite": {"page": 33, "quote": "C1 10uF"}},
+    {"what": "capacitor", "pin": "3V3", "to": "GND", "min": "0.1uF", "cite": {"page": 33, "quote": "C2 0.1uF"}},
+    {"what": "pullup", "pin": "EN", "to": "3V3", "min": "10kΩ", "max": "10kΩ", "cite": {"page": 33, "quote": "R = 10 kΩ and"}},
+    {"what": "capacitor", "pin": "EN", "to": "GND", "min": "1uF", "cite": {"page": 33, "quote": "C = 1 uF"}},
+    {"what": "not_floating", "pin": "EN", "cite": {"page": 11, "quote": "Do not leave the EN pin floating"}},
+    {"what": "pullup", "pin": "IO2", "to": "3V3", "cite": {"page": 13, "quote": "it is recommended to pull this pin up due"}}
+  ]
+}

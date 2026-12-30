@@ -1,0 +1,73 @@
+{
+  "mpn": "MCP1703AT-3302E/DB",
+  "manufacturer": "Microchip Technology",
+  "kind": "ldo",
+  "description": "3.3 V / 250 mA LDO, 16 V input, SOT-223",
+  "datasheet": "https://ww1.microchip.com/downloads/en/DeviceDoc/20005122B.pdf",
+  "datasheet_sha256": "ee4e9c3b0b2c09bb94a5b8f4a54017d4c4a535df67e0abe93495077013afc780",
+  "ordering": {"page": 29, "quote": "MCP1703AT-3302E/XX: Tape and Reel,"},
+  "package": {
+    "name": "3-Lead Plastic Small Outline Transistor (DB) [SOT-223]",
+    "standard": "SOT-223",
+    "units": {"page": 22, "image": "table head of drawing C04-032B: Units MILLIMETERS, columns MIN NOM MAX"},
+    "dims": {
+      "e": {"nom": 2.3, "cite": {"page": 22, "image": "table row Lead Pitch e: 2.30 BSC"}},
+      "e1": {"nom": 4.6, "cite": {"page": 22, "image": "table row Outside Lead Pitch e1: 4.60 BSC"}},
+      "E": {"min": 6.7, "nom": 7.0, "max": 7.3, "cite": {"page": 22, "image": "table row Overall Width E: 6.70 7.00 7.30"}},
+      "E1": {"min": 3.3, "nom": 3.5, "max": 3.7, "cite": {"page": 22, "image": "table row Molded Package Width E1: 3.30 3.50 3.70"}},
+      "D": {"min": 6.3, "nom": 6.5, "max": 6.7, "cite": {"page": 22, "image": "table row Overall Length D: 6.30 6.50 6.70"}},
+      "L": {"min": 0.75, "cite": {"page": 22, "image": "table row Foot Length L: MIN 0.75, no NOM, no MAX"}},
+      "b": {"min": 0.6, "nom": 0.76, "max": 0.84, "cite": {"page": 22, "image": "table row Lead Width b: 0.60 0.76 0.84"}},
+      "C": {"nom": 6.1, "cite": {"page": 23, "image": "land pattern C04-2032A, row Contact Pad Spacing C: NOM 6.10, drawn between pad centres"}},
+      "EP": {"nom": 2.3, "cite": {"page": 23, "image": "land pattern row Contact Pitch E: 2.30 BSC"}},
+      "X1": {"nom": 0.95, "cite": {"page": 23, "image": "land pattern row Contact Pad Width X1: MAX 0.95"}},
+      "X2": {"nom": 3.25, "cite": {"page": 23, "image": "land pattern row Contact Pad Width X2 (tab): MAX 3.25"}},
+      "Y": {"nom": 1.9, "cite": {"page": 23, "image": "land pattern row Contact Pad Length Y: MAX 1.90, same for tab and leads"}}
+    },
+    "rows": {"bottom": ["1", "2", "3"], "pitch": "e"},
+    "ipc": {"lead": "gullwing", "span_y": "E", "foot": "L", "width": "b"},
+    "land": {"cy": "C", "len": "Y", "wid": "X1"},
+    "extra": [{"pin": "Tab", "at": [["0", "C/2"]], "size": ["X2", "Y"], "shape": "rect"}],
+    "checks": ["e1 = 2*e", "EP = e"],
+    "body": ["D", "E1"]
+  },
+  "pin_source": {"pages": [11], "mode": "table", "column": "SOT-223"},
+  "pins": [
+    {"n": "1", "name": "VIN", "type": "power_in"},
+    {"n": "2", "name": "GND", "type": "ground"},
+    {"n": "3", "name": "VOUT", "type": "power_out"},
+    {"n": "Tab", "name": "GND", "type": "ground"}
+  ],
+  "facts": {
+    "VIN.v_min": {"value": 2.7, "unit": "V", "cite": {"page": 3, "quote": "Input Operating Voltage | VIN | 2.7 | - | 16.0 | V | Note 1"}},
+    "VIN.v_max": {"value": 16.0, "unit": "V", "cite": {"page": 3, "quote": "Input Operating Voltage | VIN | 2.7 | - | 16.0 | V | Note 1"}},
+    "VIN.v_abs_max": {
+      "value": 18,
+      "unit": "V",
+      "cite": {"page": 3, "quote": "VDD ..................................................................................+18V"}
+    },
+    "VOUT.v_out_nom": {"value": 3.3, "unit": "V", "cite": {"page": 29, "quote": "33 | = 3.3V \"Standard\"", "label": "Output Voltage*"}},
+    "VOUT.i_out_max": {"value": 250, "unit": "mA", "cite": {"page": 3, "quote": "Maximum Output Current | IOUT | 250 | - | - | mA | For VR ≥ 2.5V"}},
+    "part.v_out_tol": {"value": 3.0, "unit": "%", "cite": {"page": 3, "quote": "Output Voltage Regulation | VOUT | VR -3.0% | VR ±0.4% | VR +3.0% | V"}},
+    "part.v_dropout_max": {"value": 725, "unit": "mV", "cite": {"page": 4, "quote": "- | 525 | 725 | mV | IL = 250 mA, 3.3V ≤ VR < 5.0V", "label": "Dropout Voltage"}},
+    "part.i_q": {"value": 5, "unit": "uA", "cite": {"page": 3, "quote": "Input Quiescent Current | Iq | - | 2.0 | 5 | uA | IL = 0 mA"}},
+    "part.theta_ja": {
+      "value": 62,
+      "unit": "°C/W",
+      "cite": {"page": 4, "quote": "Thermal Resistance, 3LD SOT-223 | θJA | - | 62 | - | EIA/JEDEC JESD51-7 °C/W"},
+      "cond": "JESD51-7 four-layer FR-4 board"
+    },
+    "part.t_j_max": {"value": 125, "unit": "°C", "cite": {"page": 4, "quote": "Operating Junction Temperature Range | TJ | -40 | - | +125 | °C"}}
+  },
+  "requires": [
+    {"what": "capacitor", "pin": "VIN", "to": "GND", "min": "1uF", "cite": {"page": 11, "quote": "applications, 1 uF of capacitance ensures stable"}},
+    {
+      "what": "capacitor",
+      "pin": "VOUT",
+      "to": "GND",
+      "min": "1uF",
+      "max": "22uF",
+      "cite": {"page": 1, "quote": "Stable with 1.0 uF to 22 uF Ceramic Output"}
+    }
+  ]
+}

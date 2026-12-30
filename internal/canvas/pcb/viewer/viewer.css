@@ -1,0 +1,125 @@
+/* The board's side of the canvas page. Copper has the colors layout programs give it. */
+:root { --front: #c9512a; --behind: #2f69b3; --wire: #3f7d53; --name: #2f6fd0; --board: #fbfaf6; }
+:root[data-theme="dark"] { --front: #e5795a; --behind: #5f97de; --wire: #6db585; --name: #7fabf0; --board: #131b17; }
+
+.pane { position: absolute; inset: 0; }
+.pane.off { visibility: hidden; }
+.tabs { position: absolute; top: var(--space-2); left: var(--space-2); z-index: 2; background: var(--raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 4px 16px var(--shadow); }
+.tabs button { padding: 6px 12px; border-radius: 10px; }
+.tabs button[aria-pressed="true"] { background: var(--wash); color: var(--accent); box-shadow: none; }
+.tools.below { top: 62px; flex-direction: column; }
+.waits { z-index: 1; }
+.waits small { max-width: 52ch; margin-top: var(--space-1); font-size: 12px; overflow-wrap: anywhere; }
+
+/* What was picked, and the way to what it is connected with. */
+.quiet { color: var(--ink-3); font-weight: 600; }
+.nets { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--space-1); }
+.nets button { padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 7px; background: none; font-size: 12px; cursor: pointer; }
+.nets button:hover { border-color: var(--accent); color: var(--accent); }
+.nets small { align-self: center; color: var(--ink-3); }
+
+/* Drawings. */
+.sheet { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; cursor: grab; outline-offset: -2px; font-family: inherit; font-weight: 600; }
+.sheet:active { cursor: grabbing; }
+.sheet:focus:not(:focus-visible) { outline: none; }
+.sheet path, .sheet circle { stroke-linecap: round; stroke-linejoin: round; }
+.sheet [data-net], .sheet [data-comp] { cursor: pointer; }
+.tip { position: absolute; top: 0; left: 0; min-height: 0; padding: 3px 9px; pointer-events: none; z-index: 3; white-space: pre; }
+
+.ground { fill: var(--board); }
+.outline { fill: none; stroke: var(--ink-3); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.areas path { fill: transparent; }
+.front { --copper: var(--front); }
+.behind { --copper: var(--behind); }
+.fill { fill: var(--copper); fill-opacity: .13; pointer-events: none; }
+.track { fill: none; stroke: var(--copper); }
+.pad { fill: var(--copper); }
+.behind .track, .behind .pad { opacity: .8; }
+.holes { fill: var(--well); }
+.holes, .print, .parts, .open, .spots { pointer-events: none; }
+.print path { fill: none; stroke: var(--ink-2); opacity: .75; }
+.print .dot { fill: var(--ink-2); stroke: none; }
+.parts .body { fill: none; stroke: var(--ink-3); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.parts .ref, .netname { fill: var(--ink); paint-order: stroke; stroke: var(--board); stroke-width: .12em; stroke-linejoin: round; }
+.netname { fill: #fff; stroke: var(--front); stroke-width: .3em; display: none; }
+.near .netname { display: inline; }
+.near .parts .ref { opacity: .25; }
+.no-front .front, .no-behind .behind, .no-print .print, .no-parts .parts { display: none; }
+.open path { fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-dasharray: 2 5; vector-effect: non-scaling-stroke; }
+.spots circle { fill: none; stroke: var(--danger); stroke-width: 2.5px; }
+.spots .halo { opacity: .35; }
+.layer-front { --dot: var(--front); }
+.layer-behind { --dot: var(--behind); }
+.layer-print { --dot: var(--ink-3); }
+.layer-parts { --dot: var(--ink); }
+
+/* A picked net stands out because the rest steps back. */
+.picked .front > *, .picked .behind > *, .picked .print { opacity: .16; }
+.picked .front > .on, .picked .behind > .on { opacity: 1; }
+.picked .on.fill { fill-opacity: .3; }
+.picked .netname:not(.on) { display: none; }
+.picked .open path { opacity: .2; }
+.picked .open .on { opacity: 1; stroke: var(--danger); stroke-width: 2.5px; }
+.parts .on .body { stroke: var(--accent); stroke-width: 2.5px; }
+.parts .on .ref { fill: var(--accent); opacity: 1; }
+
+/* The circuit. */
+.mark-frame { fill: var(--board); stroke: var(--line-2); stroke-width: .06; }
+.mark-body { fill: var(--raised); stroke: var(--ink-2); stroke-width: .1; }
+.mark-solid { fill: var(--ink-2); }
+.mark-line { fill: none; stroke: var(--ink-2); stroke-width: .1; }
+.mark-wire path { fill: none; stroke: var(--wire); stroke-width: .1; }
+.mark-wire .grip { stroke: transparent; stroke-width: 1; }
+.mark-ref { fill: var(--ink); font-weight: 700; }
+.mark-value { fill: var(--ink-3); }
+.mark-pin { fill: var(--ink-2); }
+.mark-number { fill: var(--ink-3); opacity: .8; }
+.mark-tag { fill: var(--name); }
+.mark-rail { fill: var(--front); }
+.mark-wire.on path:not(.grip), .mark-line.on, .mark-body.on { stroke: var(--accent); stroke-width: .2; }
+.mark-solid.on, text[class^="mark-"].on { fill: var(--accent); }
+
+/* The checks. */
+.light { width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--ink-3); }
+[data-state="fine"] .light { background: var(--success); }
+[data-state="fault"] .light { background: var(--danger); }
+[data-state="gap"] .light { background: var(--warning); }
+.card.checks { position: absolute; top: var(--space-2); right: var(--space-2); z-index: 3; width: 360px; max-height: calc(100% - 72px); overflow: auto; padding: 0 var(--space-3) var(--space-2); overscroll-behavior: contain; }
+.checks header { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 0 0; padding: 8px 0 4px; background: var(--raised); z-index: 1; }
+.checks header h2 { margin: 0; }
+.checks article + article { border-top: 1px solid var(--line); }
+.checks h3 { display: flex; align-items: center; gap: 8px; margin: 0; padding: 9px 0; font-size: 13px; font-weight: 700; }
+.checks h3 small { margin-left: auto; }
+.checks small { color: var(--ink-3); font-size: 12px; font-weight: 600; }
+.checks small[data-state="fault"] { color: var(--danger); }
+.checks small[data-state="gap"], .checks small[data-state="warning"] { color: var(--warning); }
+.checks li span { font-weight: 500; }
+.checks ul { list-style: none; margin: 0 -8px 8px; padding: 0; }
+.checks li > * { display: grid; gap: 1px; width: 100%; padding: 6px 8px; border: 0; border-radius: 8px; background: none; font-size: 13px; text-align: left; overflow-wrap: anywhere; }
+.checks li > button { cursor: pointer; }
+.checks li > button:hover { background: var(--well); }
+.checks summary { padding: 0 0 9px; color: var(--ink-2); font-size: 12px; cursor: pointer; }
+.curves { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); padding-bottom: var(--space-1); }
+.curves figure { margin: 0; min-width: 0; }
+.curves figcaption { font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.curves figcaption b { color: var(--ink); }
+.curves svg { display: block; width: 100%; overflow: visible; }
+.curves path { fill: none; vector-effect: non-scaling-stroke; }
+.curves .volts { stroke: var(--accent); stroke-width: 2px; stroke-linejoin: round; }
+.curves .zero { stroke: var(--line-2); }
+.curves .limit { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+.curves .dot { fill: var(--accent); }
+.ends { display: flex; justify-content: space-between; }
+
+@media (min-width: 720px) {
+  .beside { right: 372px; }
+}
+@media (max-width: 719px) {
+  .tools.alone { top: var(--space-2); left: auto; right: var(--space-2); }
+  .waits.beside { bottom: calc(60% + 56px); }
+  .card.checks { top: auto; left: var(--space-2); bottom: 56px; width: auto; max-width: none; max-height: 60%; }
+}
+@media (pointer: coarse) {
+  .tabs button { padding-block: 9px; }
+  .tools.below:not(.alone) { top: 68px; }
+}

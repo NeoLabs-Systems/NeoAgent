@@ -1,0 +1,96 @@
+{
+  "mpn": "HDC3020DEFR",
+  "manufacturer": "Texas Instruments",
+  "kind": "sensor",
+  "description": "I2C humidity and temperature sensor",
+  "datasheet": "https://www.ti.com/lit/ds/symlink/hdc3020.pdf",
+  "datasheet_sha256": "733d31c0cfce545c4caa1e2a3b03ed3ca7191dbc165f171a0e2650b679328cc7",
+  "package": {
+    "name": "DEF0008A-C01",
+    "units": {"page": 41, "quote": "All linear dimensions are in millimeters"},
+    "dims": {
+      "B": {"min": 2.4, "max": 2.6, "cite": {"page": 41, "quote": "2.6 | A B 2.4"}},
+      "L": {"min": 0.35, "max": 0.45, "cite": {"page": 41, "quote": "0.45 8X 0.35"}},
+      "b": {"min": 0.2, "max": 0.3, "cite": {"page": 41, "quote": "0.3 8X 0.2"}},
+      "S": {"nom": 1.5, "cite": {"page": 41, "quote": "2X 9 1.5"}},
+      "e": {"nom": 0.5, "cite": {"page": 42, "quote": "6X (0.5)"}},
+      "C": {"nom": 2.3, "cite": {"page": 42, "quote": "(2.3)"}},
+      "PL": {"nom": 0.6, "cite": {"page": 42, "quote": "8X (0.6)"}},
+      "PW": {"nom": 0.25, "cite": {"page": 42, "quote": "8X (0.25)"}},
+      "TX": {"nom": 1.2, "cite": {"page": 42, "quote": "(1.2)"}},
+      "TY": {"nom": 1.9, "cite": {"page": 42, "quote": "(1.9)"}}
+    },
+    "rows": {"left": ["1", "2", "3", "4"], "right": ["5", "6", "7", "8"], "pitch": "e"},
+    "ipc": {"lead": "nolead", "span_x": "B", "foot": "L", "width": "b"},
+    "land": {"cx": "C", "len": "PL", "wid": "PW"},
+    "extra": [{"pin": "9", "at": [["0", "0"]], "size": ["TX", "TY"], "shape": "rect", "paste": 0.85}],
+    "checks": ["S = 3*e"],
+    "body": ["B", "B"],
+    "keepout": [["-(C - PL)/2", "-B/2", "(C - PL)/2", "B/2"]]
+  },
+  "pin_source": {"pages": [4], "mode": "table", "column": "NO."},
+  "pins": [
+    {"n": "1", "name": "SDA", "type": "bidir", "domain": "VDD"},
+    {"n": "2", "name": "ADDR", "type": "input", "domain": "VDD"},
+    {"n": "3", "name": "ALERT", "type": "output", "domain": "VDD"},
+    {"n": "4", "name": "SCL", "type": "input", "domain": "VDD"},
+    {"n": "5", "name": "VDD", "type": "power_in", "domain": "VDD"},
+    {"n": "6", "name": "RESET", "type": "input", "domain": "VDD"},
+    {"n": "7", "name": "ADDR1", "type": "input", "domain": "VDD"},
+    {"n": "8", "name": "GND", "type": "ground"},
+    {"n": "9", "name": "Thermal Pad", "type": "ground"}
+  ],
+  "facts": {
+    "VDD.v_min": {"value": 1.62, "unit": "V", "cite": {"page": 5, "quote": "VDD | Supply voltage | 1.62 | 5.5 | V"}},
+    "VDD.v_max": {"value": 5.5, "unit": "V", "cite": {"page": 5, "quote": "VDD | Supply voltage | 1.62 | 5.5 | V"}},
+    "VDD.v_abs_max": {"value": 6.0, "unit": "V", "cite": {"page": 5, "quote": "VDD | Applied Voltage on VDD pin | -0.3 | 6.0 | V"}},
+    "VDD.i_supply_max": {
+      "value": 100,
+      "unit": "mA",
+      "cite": {
+        "page": 36,
+        "quote": "the EEPROM programming features, then the user must verify that the power supply and VDD /GND traces can handle up to 100mA."
+      },
+      "cond": "heater on or EEPROM programming"
+    },
+    "VDD.vih_min": {"value": 0.7, "unit": "xVDD", "cite": {"page": 7, "quote": "VIH | HIGH-level input voltage | 0.7*VDD | V"}},
+    "VDD.vil_max": {"value": 0.3, "unit": "xVDD", "cite": {"page": 7, "quote": "VIL | LOW-level input voltage | 0.3*VDD | V"}},
+    "VDD.vol_max": {"value": 0.4, "unit": "V", "cite": {"page": 7, "quote": "VOL | LOW-level output voltage | IOL = 3 mA | 0.4 | V"}},
+    "part.c_pin": {"value": 4.5, "unit": "pF", "cite": {"page": 7, "quote": "CIN | Input Capacitance | 4.5 | pF"}},
+    "part.f_i2c_max": {"value": 1, "unit": "MHz", "cite": {"page": 1, "quote": "I2 C interface compatibility up to 1MHz speeds"}},
+    "part.t_a_max": {"value": 80, "unit": "°C", "cite": {"page": 5, "quote": "TRH | Relative Humidity Sensor - Operating free-air temperature | -20 | 80 | °C"}}
+  },
+  "requires": [
+    {
+      "what": "capacitor",
+      "pin": "VDD",
+      "to": "GND",
+      "min": "0.1uF",
+      "cite": {"page": 36, "quote": "TI recommends a multilayer ceramic bypass X7R capacitor of 0.1 uF between the VDD and GND pins."}
+    },
+    {"what": "pullup", "pin": "SDA", "to": "VDD", "cite": {"page": 36, "quote": "The SCL and the SDA lines require pullup resistors"}},
+    {"what": "pullup", "pin": "SCL", "to": "VDD", "cite": {"page": 36, "quote": "The SCL and the SDA lines require pullup resistors"}},
+    {
+      "what": "not_floating",
+      "pin": "ADDR",
+      "cite": {"page": 34, "quote": "The ADDR and ADDR0 pins must be connected directly to GND or VDD for address selection"}
+    },
+    {
+      "what": "not_floating",
+      "pin": "ADDR1",
+      "cite": {"page": 34, "quote": "The ADDR and ADDR0 pins must be connected directly to GND or VDD for address selection"}
+    },
+    {
+      "what": "tie",
+      "pin": "RESET",
+      "to": "VDD",
+      "cite": {"page": 4, "quote": "RESET | 6 | I | Reset Pin. Active Low, internal pull-up resistor to VDD. If not used, tie to VDD"}
+    },
+    {"what": "float", "pin": "ALERT", "cite": {"page": 4, "quote": "If not used, must be left floating."}},
+    {
+      "what": "float",
+      "pin": "Thermal Pad",
+      "cite": {"page": 36, "quote": "Soldering the package thermal pad to a board pad that is left floating is best practice."}
+    }
+  ]
+}

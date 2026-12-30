@@ -1,0 +1,74 @@
+{
+  "mpn": "SHT40-AD1B-R2",
+  "manufacturer": "Sensirion",
+  "kind": "sensor",
+  "description": "I2C humidity and temperature sensor, address 0x44",
+  "datasheet": "https://sensirion.com/media/documents/33FD6951/661CD142/HT_DS_Datasheet_SHT4x.pdf",
+  "datasheet_sha256": "2d471eb9d9f57f619f697118a579240eaf160b8aa49275e0170ccf33eda16e93",
+  "package": {
+    "name": "DFN-4 1.5x1.5",
+    "units": {"page": 15, "quote": "Dimensional drawing of SHT4x including package tolerances (units mm)."},
+    "dims": {
+      "B": {"min": 1.4, "nom": 1.5, "max": 1.6, "cite": {"page": 15, "image": "Figure 15 top view: 1.5 ±0.1 in both directions"}},
+      "e": {"nom": 0.8, "cite": {"page": 15, "image": "Figure 15 bottom view: Pitch 0.8"}},
+      "L": {"min": 0.2, "nom": 0.3, "max": 0.4, "cite": {"page": 15, "image": "Figure 15 bottom view: contact length 0.3 ±0.1, from package edge inwards"}},
+      "b": {"min": 0.25, "nom": 0.3, "max": 0.35, "cite": {"page": 15, "image": "Figure 15 bottom view: contact width 0.3 ±0.05"}},
+      "CX": {"nom": 1.4, "cite": {"page": 16, "image": "Figure 17: 1.4 between pad centre lines, horizontal"}},
+      "PP": {"nom": 0.8, "cite": {"page": 16, "image": "Figure 17: 0.8 between pad centre lines, vertical"}},
+      "PL": {"nom": 0.5, "cite": {"page": 16, "image": "Figure 17: pad 0.5 long"}},
+      "PW": {"nom": 0.3, "cite": {"page": 16, "image": "Figure 17: pad 0.3 wide"}},
+      "O": {"nom": 0.2, "cite": {"page": 16, "image": "Figure 17: (0.2) pad outside the package outline"}}
+    },
+    "rows": {"left": ["1", "2"], "right": ["3", "4"], "pitch": "e"},
+    "ipc": {"lead": "nolead", "span_x": "B", "foot": "L", "width": "b"},
+    "land": {"cx": "CX", "len": "PL", "wid": "PW"},
+    "checks": ["O = (CX + PL - B)/2", "PP = e"],
+    "body": ["B", "B"],
+    "keepout": [["-(CX - PL)/2", "-B/2", "(CX - PL)/2", "B/2"]]
+  },
+  "pin_source": {"pages": [16], "mode": "table"},
+  "pins": [
+    {"n": "1", "name": "SDA", "type": "bidir", "domain": "VDD"},
+    {"n": "2", "name": "SCL", "type": "input", "domain": "VDD"},
+    {"n": "3", "name": "VDD", "type": "power_in", "domain": "VDD"},
+    {"n": "4", "name": "VSS", "type": "ground"}
+  ],
+  "facts": {
+    "VDD.v_min": {"value": 1.08, "unit": "V", "cite": {"page": 9, "quote": "Supply voltage | VDD | 1.08 | 3.3 | 3.6 | V"}},
+    "VDD.v_max": {"value": 3.6, "unit": "V", "cite": {"page": 9, "quote": "Supply voltage | VDD | 1.08 | 3.3 | 3.6 | V"}},
+    "VDD.i_supply_max": {
+      "value": 100,
+      "unit": "mA",
+      "cite": {"page": 9, "quote": "Nomin. heater \"200 mW\" | - | 60 | 100 | mA"},
+      "cond": "heater on at 200 mW, at most 10 % of the time"
+    },
+    "VDD.vih_min": {"value": 0.7, "unit": "xVDD", "cite": {"page": 9, "quote": "High | level | input | 0.7* VIH | - | - | VDD | V | - voltage | VDD"}},
+    "VDD.vil_max": {"value": 0.3, "unit": "xVDD", "cite": {"page": 9, "quote": "Low | level | input | 0.3* VIL | - | 0 | - | V | - voltage | VDD"}},
+    "VDD.vol_max": {"value": 0.4, "unit": "V", "cite": {"page": 9, "quote": "VDD > 2.0 V, - | - | 0.4 | V | - Rpullup > 390 Ω", "label": "VOL"}},
+    "part.t_a_max": {"value": 125, "unit": "°C", "cite": {"page": 10, "quote": "Operating temperature range | -40 °C ... 125 °C"}}
+  },
+  "requires": [
+    {
+      "what": "capacitor",
+      "pin": "VDD",
+      "to": "VSS",
+      "min": "100nF",
+      "cite": {"page": 3, "image": "Figure 1 typical application circuit: 100 nF between VDD and GND"}
+    },
+    {
+      "what": "pullup",
+      "pin": "SDA",
+      "to": "VDD",
+      "min": "390",
+      "cite": {"page": 9, "quote": "VDD ≥ 1.62 V | 390 | - | - | Ω", "label": "Pull up resistors"}
+    },
+    {
+      "what": "pullup",
+      "pin": "SCL",
+      "to": "VDD",
+      "min": "390",
+      "cite": {"page": 9, "quote": "VDD ≥ 1.62 V | 390 | - | - | Ω", "label": "Pull up resistors"}
+    }
+  ],
+  "not_given": {"VDD.v_abs_max": {"page": 10, "quote": "Max. voltage on any pin | VSS -0.3 V ... VDD +0.3 V"}}
+}

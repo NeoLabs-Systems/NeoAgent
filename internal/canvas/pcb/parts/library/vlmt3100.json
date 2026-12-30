@@ -1,0 +1,42 @@
+{
+  "mpn": "VLMT3100-GS08",
+  "manufacturer": "Vishay Semiconductors",
+  "kind": "led",
+  "description": "red low current LED, PLCC-2",
+  "datasheet": "https://www.vishay.com/docs/81710/vlmt3100.pdf",
+  "datasheet_sha256": "249a0cb8e093f7443aed2c33c20cecba02ef4f076d90eeac61497e6cab5863aa",
+  "package": {
+    "name": "PLCC-2",
+    "units": {"page": 4, "quote": "PACKAGE DIMENSIONS in millimeters"},
+    "dims": {
+      "S": {"nom": 3.5, "cite": {"page": 4, "quote": "3.5 ± 0.2"}},
+      "F": {"nom": 0.8, "cite": {"page": 4, "quote": "0.8"}},
+      "W": {"nom": 2.2, "cite": {"page": 4, "quote": "2.2"}},
+      "BX": {"nom": 3, "cite": {"page": 4, "quote": "+ 0.15 3"}},
+      "BY": {"nom": 2.8, "cite": {"page": 4, "quote": "± 2.8"}},
+      "G": {"nom": 1.2, "cite": {"page": 4, "quote": "1.2"}},
+      "PL": {"nom": 1.6, "cite": {"page": 4, "quote": "1.6 (1.9)"}},
+      "PW": {"nom": 2.6, "cite": {"page": 4, "quote": "2.6"}}
+    },
+    "rows": {"left": ["C"], "right": ["A"], "pitch": "PW"},
+    "ipc": {"lead": "jlead", "span_x": "S", "foot": "F", "width": "W"},
+    "land": {"cx": "G + PL", "len": "PL", "wid": "PW"},
+    "body": ["BX", "BY"]
+  },
+  "pin_source": {
+    "pages": [4],
+    "mode": "image",
+    "image": "top view of PACKAGE DIMENSIONS: letter C beside the left lead (bevelled corner, 'Pin identification'), letter A beside the right lead"
+  },
+  "pins": [{"n": "C", "name": "C", "type": "passive"}, {"n": "A", "name": "A", "type": "passive"}],
+  "facts": {
+    "part.v_f_typ": {"value": 1.7, "unit": "V", "cite": {"page": 2, "quote": "Forward voltage | IF = 2 mA | VF | - | 1.7 | 2.4 | V"}},
+    "part.v_f_max": {"value": 2.4, "unit": "V", "cite": {"page": 2, "quote": "Forward voltage | IF = 2 mA | VF | - | 1.7 | 2.4 | V"}},
+    "part.i_f_max": {"value": 7, "unit": "mA", "cite": {"page": 2, "quote": "DC forward current | Tamb ≤ 90 °C | IF | 7 | mA"}},
+    "part.v_r_max": {"value": 6, "unit": "V", "cite": {"page": 2, "quote": "Reverse voltage (1) | VR | 6 | V"}},
+    "part.t_j_max": {"value": 100, "unit": "°C", "cite": {"page": 2, "quote": "Junction temperature | Tj | 100 | °C"}},
+    "part.t_a_max": {"value": 100, "unit": "°C", "cite": {"page": 2, "quote": "Operating temperature range | Tamb | -40 to +100 | °C"}},
+    "part.theta_ja": {"value": 500, "unit": "K/W", "cite": {"page": 2, "quote": "RthJA | 500 | K/W"}}
+  },
+  "requires": []
+}

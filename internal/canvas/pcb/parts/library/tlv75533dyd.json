@@ -1,0 +1,72 @@
+{
+  "mpn": "TLV75533PDYDR",
+  "manufacturer": "Texas Instruments",
+  "kind": "ldo",
+  "description": "3.3 V / 500 mA low-dropout regulator",
+  "datasheet": "https://www.ti.com/lit/ds/symlink/tlv755p.pdf",
+  "datasheet_sha256": "2ff562354571b17bc53c5699f42c369e32980b6bc21ac26765c5be2618a9483e",
+  "package": {
+    "name": "DYD0005A",
+    "units": {"page": 37, "quote": "All linear dimensions are in millimeters"},
+    "dims": {
+      "e": {"nom": 0.95, "cite": {"page": 38, "quote": "2X (0.95)"}},
+      "span": {"nom": 1.9, "cite": {"page": 38, "quote": "SYMM (1.9)"}},
+      "C": {"nom": 2.565, "cite": {"page": 38, "quote": "(2.565)"}},
+      "PL": {"nom": 0.865, "cite": {"page": 38, "quote": "5X (0.865)"}},
+      "PW": {"nom": 0.6, "cite": {"page": 38, "quote": "5X (0.6)"}},
+      "D": {"min": 2.75, "max": 3.05, "cite": {"page": 37, "quote": "3.05 2.75"}},
+      "E": {"min": 1.45, "max": 1.75, "cite": {"page": 37, "quote": "1.75 1.25 B A 1.45"}},
+      "TW": {"nom": 0.934, "cite": {"page": 38, "quote": "(0.934)"}},
+      "TH": {"nom": 1.7, "cite": {"page": 38, "quote": "(1.7)"}},
+      "TX": {"nom": 0.207, "cite": {"page": 38, "quote": "(0.207)"}},
+      "H": {"min": 2.75, "max": 2.95, "cite": {"page": 37, "quote": "2.95 2.75"}},
+      "L": {"min": 0.3, "max": 0.56, "cite": {"page": 37, "quote": "0.56 8 TYP TYP 0.30"}},
+      "b": {"min": 0.3, "max": 0.5, "cite": {"page": 37, "quote": "0.5 5X 0.3"}}
+    },
+    "checks": ["span = 2*e"],
+    "rows": {"left": ["1", "2", "3"], "right": ["4", null, "5"], "pitch": "e"},
+    "ipc": {"lead": "gullwing", "span_x": "H", "foot": "L", "width": "b"},
+    "land": {"cx": "C", "len": "PL", "wid": "PW"},
+    "extra": [{"pin": "Pad", "at": [["TX", "0"]], "size": ["TW", "TH"], "paste": 0.9}],
+    "body": ["E", "D"]
+  },
+  "pin_source": {"pages": [3], "mode": "table", "column": "DYD"},
+  "pins": [
+    {"n": "1", "name": "IN", "type": "power_in"},
+    {"n": "2", "name": "GND", "type": "ground"},
+    {"n": "3", "name": "EN", "type": "input"},
+    {"n": "4", "name": "NC", "type": "nc"},
+    {"n": "5", "name": "OUT", "type": "power_out"},
+    {"n": "Pad", "name": "Thermal pad", "type": "ground"}
+  ],
+  "facts": {
+    "IN.v_min": {"value": 1.45, "unit": "V", "cite": {"page": 4, "quote": "VIN Input voltage 1.45 5.5 V"}},
+    "IN.v_max": {"value": 5.5, "unit": "V", "cite": {"page": 4, "quote": "VIN Input voltage 1.45 5.5 V"}},
+    "IN.v_abs_max": {"value": 6.0, "unit": "V", "cite": {"page": 4, "quote": "Supply voltage, VIN -0.3 6.0 V"}},
+    "EN.v_max": {"value": 5.5, "unit": "V", "cite": {"page": 4, "quote": "VEN Enable voltage 0 5.5 V"}},
+    "EN.v_abs_max": {"value": 6.0, "unit": "V", "cite": {"page": 4, "quote": "Enable voltage, VEN -0.3 6.0 V"}},
+    "EN.vih_min": {"value": 1, "unit": "V", "cite": {"page": 6, "quote": "VHI EN pin high voltage (enabled) 1 V"}},
+    "EN.vil_max": {"value": 0.3, "unit": "V", "cite": {"page": 6, "quote": "VLO EN pin low voltage (enabled) 0.3 V"}},
+    "OUT.v_out_nom": {"value": 3.3, "unit": "V", "cite": {"page": 23, "quote": "xx(x) is the nominal output voltage", "code": "33"}},
+    "OUT.i_out_max": {"value": 500, "unit": "mA", "cite": {"page": 4, "quote": "IOUT Output current 0 500 mA"}},
+    "part.v_out_tol": {"value": 1.5, "unit": "%", "cite": {"page": 5, "quote": "VOUT ≥ 1V -1.5 1.5 %"}},
+    "part.v_dropout_max": {
+      "value": 258,
+      "unit": "mV",
+      "cite": {"page": 6, "quote": "3.3V ≤ VOUT < 5.0V, DYD package 258", "label": "VDO Dropout voltage mV"},
+      "cond": "500 mA, TJ up to 125 °C"
+    },
+    "part.i_q": {"value": 40, "unit": "uA", "cite": {"page": 5, "quote": "-40°C ≤ TJ ≤ +125°C, IOUT = 0mA 40", "label": "IGND Ground current"}},
+    "part.theta_ja": {
+      "value": 92.5,
+      "unit": "°C/W",
+      "cite": {"page": 5, "quote": "RθJA Junction-to-ambient thermal resistance 92.5 168.4 231.1 100.2", "column": "DYD"},
+      "cond": "JEDEC board"
+    },
+    "part.t_j_max": {"value": 125, "unit": "°C", "cite": {"page": 4, "quote": "TJ Junction temperature -40 125 °C"}}
+  },
+  "requires": [
+    {"what": "capacitor", "pin": "IN", "to": "GND", "min": "1uF", "cite": {"page": 4, "quote": "CIN Input capacitor 1 uF"}},
+    {"what": "capacitor", "pin": "OUT", "to": "GND", "min": "1uF", "max": "200uF", "cite": {"page": 4, "quote": "COUT Output capacitor 1 200 uF"}}
+  ]
+}

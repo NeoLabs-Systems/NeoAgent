@@ -1,0 +1,42 @@
+{
+  "mpn": "USBLC6-2SC6",
+  "manufacturer": "STMicroelectronics",
+  "kind": "esd",
+  "description": "USB ESD protection",
+  "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf",
+  "datasheet_sha256": "bc30154f310cd631043214ed52571daefe04270587ec55072d49a23bd18b9068",
+  "package": {
+    "name": "SOT23-6L",
+    "standard": "SOT-23-6",
+    "units": {"page": 12, "quote": "Millimeters"},
+    "dims": {
+      "H": {"min": 2.6, "max": 3, "cite": {"page": 12, "quote": "H 2.6 3"}},
+      "L": {"min": 0.3, "max": 0.6, "cite": {"page": 12, "quote": "L 0.3 0.6"}},
+      "b": {"min": 0.3, "max": 0.5, "cite": {"page": 12, "quote": "b 0.30 0.5"}},
+      "e": {"nom": 0.95, "cite": {"page": 12, "quote": "e 0.95"}},
+      "D": {"min": 2.8, "max": 3.05, "cite": {"page": 12, "quote": "D 2.8 3.05"}},
+      "E": {"min": 1.5, "max": 1.75, "cite": {"page": 12, "quote": "E 1.5 1.75"}},
+      "C": {"nom": 2.3, "cite": {"page": 13, "quote": "2.30"}},
+      "PL": {"nom": 1.2, "cite": {"page": 13, "quote": "1.20"}},
+      "PW": {"nom": 0.6, "cite": {"page": 13, "quote": "0.60"}},
+      "Z": {"nom": 3.5, "cite": {"page": 13, "quote": "3.50"}},
+      "G": {"nom": 1.1, "cite": {"page": 13, "quote": "1.10"}}
+    },
+    "checks": ["Z = C + PL", "G = C - PL"],
+    "rows": {"left": ["1", "2", "3"], "right": ["4", "5", "6"], "pitch": "e"},
+    "ipc": {"lead": "gullwing", "span_x": "H", "foot": "L", "width": "b"},
+    "land": {"cx": "C", "len": "PL", "wid": "PW"},
+    "body": ["E", "D"]
+  },
+  "pin_source": {"pages": [1], "mode": "drawing"},
+  "pins": [
+    {"n": "1", "name": "I/O1", "type": "passive"},
+    {"n": "2", "name": "GND", "type": "ground"},
+    {"n": "3", "name": "I/O2", "type": "passive"},
+    {"n": "4", "name": "I/O2", "type": "passive"},
+    {"n": "5", "name": "VBUS", "type": "passive"},
+    {"n": "6", "name": "I/O1", "type": "passive"}
+  ],
+  "facts": {"part.v_r_max": {"value": 5.25, "unit": "V", "cite": {"page": 2, "quote": "IRM Leakage current VRM = 5.25 V"}}},
+  "requires": []
+}
