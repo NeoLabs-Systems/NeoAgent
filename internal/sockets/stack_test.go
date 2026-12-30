@@ -31,6 +31,7 @@ import (
 type fakeBackend struct {
 	mu    sync.Mutex
 	calls []string
+	db    *dbx.DB
 
 	// behaviour switches
 	runErr         error
@@ -41,6 +42,7 @@ type fakeBackend struct {
 	chatWindow     int
 	chatRecent     []map[string]any
 	ownedConv      map[string]bool
+	convAgent      map[string]string
 	acceptResult   AcceptResult
 	voiceOpenErr   error
 	voiceOpenGates map[string]chan struct{} // sessions that open once their gate closes
@@ -110,8 +112,8 @@ func (f *fakeBackend) Resolve(_ context.Context, userID int64, candidate string)
 }
 
 // Engine
-func (f *fakeBackend) FindSteerableRun(userID int64, source string) (SteerableRun, bool) {
-	if f.steerable != nil {
+func (f *fakeBackend) FindSteerableRun(userID int64, source, conversationID string) (SteerableRun, bool) {
+	if f.steerable != nil && f.steerable.ConversationID == conversationID {
 		return *f.steerable, true
 	}
 	return SteerableRun{}, false
@@ -137,8 +139,8 @@ func (f *fakeBackend) Abort(runID string, userID int64) error {
 }
 
 // Commands
-func (f *fakeBackend) Dispatch(_ context.Context, task string, userID int64, agentID, source, socketID string) (CommandResult, error) {
-	f.record("command %s agent=%s source=%s", task, agentID, source)
+func (f *fakeBackend) Dispatch(_ context.Context, task string, userID int64, agentID, conversationID, source string) (CommandResult, error) {
+	f.record("command %s agent=%s conv=%s source=%s", task, agentID, conversationID, source)
 	if f.command != nil {
 		return *f.command, nil
 	}
@@ -152,14 +154,14 @@ func (f *fakeBackend) own(conversationID string) {
 	f.ownedConv[conversationID] = true
 }
 
-func (f *fakeBackend) AssertOwned(userID int64, conversationID string) error {
+func (f *fakeBackend) Owner(userID int64, conversationID string) (string, error) {
 	f.mu.Lock()
 	owned := f.ownedConv[conversationID]
 	f.mu.Unlock()
 	if !owned {
-		return errors.New("conversation not found")
+		return "", errors.New("conversation not found")
 	}
-	return nil
+	return f.convAgent[conversationID], nil
 }
 
 func (f *fakeBackend) DefaultWebID(userID int64, agentID string) (string, error) {
@@ -171,8 +173,19 @@ func (f *fakeBackend) EnsureSettings(userID int64, agentID string) (int, error) 
 	return f.chatWindow, nil
 }
 
-func (f *fakeBackend) WebContext(userID int64, window int, agentID string) (ChatContext, error) {
+func (f *fakeBackend) WebContext(userID int64, window int, agentID, conversationID string) (ChatContext, error) {
+	f.record("context conv=%s", conversationID)
 	return ChatContext{Recent: f.chatRecent, Summary: "summary"}, nil
+}
+
+func (f *fakeBackend) StoreUserMessage(ctx context.Context, m UserMessage) error {
+	metadata, err := json.Marshal(m.Metadata)
+	if err != nil {
+		return err
+	}
+	_, err = f.db.W.ExecContext(ctx, `INSERT INTO conversation_history (user_id, agent_id, agent_run_id, conversation_id, role, content, metadata)
+		VALUES (?, ?, ?, ?, 'user', ?, ?)`, m.UserID, nullString(m.AgentID), nullString(m.RunID), nullString(m.ConversationID), m.Content, string(metadata))
+	return err
 }
 
 func (f *fakeBackend) StoreWebReply(userID int64, agentID, conversationID string, r RunResult) error {
@@ -394,6 +407,7 @@ func newStack(t *testing.T, opts ...func(*stackOpts)) *stack {
 		t.Fatal(err)
 	}
 
+	o.fake.db = db
 	origins := httpx.ParseOrigins("")
 	cfg := Config{
 		DB:       db,

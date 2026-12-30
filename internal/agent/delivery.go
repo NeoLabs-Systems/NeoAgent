@@ -572,8 +572,7 @@ func (e *Engine) PublishInterim(ctx context.Context, req InterimRequest) (Interi
 					return runledger.Transmission{OK: true}, nil
 				}
 				meta := dyn.Stringify(metadata)
-				e.execDB(ctx, `INSERT INTO conversation_history (user_id, agent_id, agent_run_id, conversation_id, role, content, metadata) VALUES (?, ?, ?, ?, 'assistant', ?, ?)`,
-					req.UserID, nullString(req.AgentID), req.RunID, nullString(req.ConversationID), content, meta)
+				e.addAnswer(ctx, req.UserID, req.AgentID, req.RunID, req.ConversationID, content, meta)
 				if req.ConversationID != "" {
 					e.execDB(ctx, `INSERT INTO conversation_messages (conversation_id, run_id, agent_id, role, content, metadata_json) VALUES (?, ?, ?, 'assistant', ?, ?)`,
 						req.ConversationID, req.RunID, nullString(req.AgentID), content, meta)

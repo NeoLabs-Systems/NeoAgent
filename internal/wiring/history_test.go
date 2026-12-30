@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
@@ -36,8 +37,11 @@ func TestWebHistoryContextAndCompletedReply(t *testing.T) {
 	if _, err := db.W.Exec(`INSERT INTO conversation_history (user_id,agent_id,role,content,created_at) VALUES (1,'main','user','first','2026-01-01'),(1,'main','assistant','second','2026-01-02'),(1,'main','user','third','2026-01-03')`); err != nil {
 		t.Fatal(err)
 	}
-	s := &socketServices{db: db}
-	got, err := s.WebContext(1, 2, "main")
+	if _, err := db.W.Exec(`INSERT INTO conversations (id,user_id,agent_id,platform,platform_chat_id) VALUES ('c',1,'main','web','primary')`); err != nil {
+		t.Fatal(err)
+	}
+	s := &socketServices{db: db, chats: &chats.Service{DB: db}}
+	got, err := s.WebContext(1, 2, "main", "c")
 	if err != nil {
 		t.Fatal(err)
 	}

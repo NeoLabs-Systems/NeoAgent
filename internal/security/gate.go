@@ -2,6 +2,7 @@ package security
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"log/slog"
@@ -234,7 +235,7 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 		}
 		return s
 	}
-	payload := map[string]any{"approvalId": id, "runId": runID, "agentId": nullable(req.AgentID), "toolName": req.ToolName, "toolArgs": args, "category": category,
+	payload := map[string]any{"approvalId": id, "runId": runID, "conversationId": nullable(g.conversationOf(req.RunID)), "agentId": nullable(req.AgentID), "toolName": req.ToolName, "toolArgs": args, "category": category,
 		"expiresAt": expires, "reason": reason, "title": nullable(copy.Title), "action": nullable(copy.Action), "detail": nullable(copy.Detail),
 		"protected": req.Protected, "smartReviewed": req.SmartReviewed, "suggestedPattern": SuggestPattern(args)}
 	entry := &pendingApproval{result: make(chan string, 1), userID: req.UserID, runID: req.RunID, agentID: req.AgentID, toolName: req.ToolName, args: args,
@@ -307,6 +308,15 @@ func (g *Gate) Shutdown() {
 	for _, id := range ids {
 		g.expire(id, "Approval expired because the server restarted.")
 	}
+}
+
+// conversationOf is the conversation a run works in; a sub-agent works in the
+// one of the run that started it.
+func (g *Gate) conversationOf(runID string) string {
+	var id sql.NullString
+	_ = g.DB.R.QueryRow(`SELECT COALESCE(r.conversation_id, parent.conversation_id) FROM agent_runs r
+		LEFT JOIN agent_runs parent ON parent.id = r.parent_run_id WHERE r.id = ?`, runID).Scan(&id)
+	return id.String
 }
 
 // OfferPending re-sends the approvals still waiting on a user to a client that

@@ -229,6 +229,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	e.mu.Lock()
 	e.runs[runID] = r
 	e.mu.Unlock()
+	e.chatsChanged(userID)
 	if o.OnStarted != nil {
 		o.OnStarted()
 	}
@@ -265,6 +266,7 @@ func (e *Engine) run(ctx context.Context, userID int64, message string, o Option
 	e.mu.Lock()
 	delete(e.runs, runID)
 	e.mu.Unlock()
+	e.chatsChanged(userID)
 	runCancel(errors.New("run ended"))
 	e.announceBackgroundEnded(r)
 	e.onAgentTaskRunEnded(r)

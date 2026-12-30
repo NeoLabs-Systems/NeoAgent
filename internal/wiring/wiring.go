@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"github.com/NeoLabs-Systems/neoagent/internal/a2a"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
 	"log/slog"
@@ -460,7 +461,8 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		},
 	})
 
-	socketBackend := &socketServices{link: link, db: d.DB, users: d.Users, agents: agents, mem: memMgr, msg: msgMgr, mcp: mcpMgr, integrations: intMgr, settings: baseSettings.Store}
+	chatList := newChats(d.DB, memMgr, link, emitter, app.log)
+	socketBackend := &socketServices{chats: chatList, link: link, db: d.DB, users: d.Users, agents: agents, mem: memMgr, msg: msgMgr, mcp: mcpMgr, integrations: intMgr, settings: baseSettings.Store}
 
 	svSvc := socialvideo.New(socialvideo.Config{Transcriber: videoTranscriber{voiceMgr}})
 	srSvc := socialreach.New(socialreach.Config{DB: d.DB, Box: localBox, Video: svSvc})
@@ -551,7 +553,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
 	a2aStore := newA2AStore(d.DB, localBox)
 	engineAPI := app.wireEngine(ctx, engineWiring{
-		d: d, link: link, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
+		d: d, link: link, chats: chatList, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
 		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
@@ -619,6 +621,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		a2a.NewServer(a2a.ServerConfig{Runs: a2aRuns{db: d.DB, memory: memMgr, engine: func() *agent.Engine { return app.engine }, watch: app.runWatch},
 			Access: a2aStore, BaseURL: a2aBaseURL(d), Version: d.Version}),
 		&a2a.API{Store: a2aStore, BaseURL: a2aBaseURL(d), Log: d.Log},
+		&chats.API{Chats: chatList, Agents: agents, Log: d.Log},
 		&rooms.API{Log: d.Log, Router: &rooms.Router{Store: &rooms.Store{DB: d.DB}, Log: d.Log, Emit: emitter.EmitToUser,
 			Runner: roomRuns{memory: memMgr, engine: func() *agent.Engine { return app.engine }}}},
 		wearableAPI,

@@ -231,6 +231,9 @@ type Deps struct {
 	// RunEnded is told when a run has ended (the tool backend drops what it
 	// kept for it).
 	RunEnded func(runID string)
+	// ChatsChanged is told when a run starts or ends and when an answer was added
+	// to a chat of the app.
+	ChatsChanged func(userID int64)
 	// Getenv reads the environment; nil means os.Getenv.
 	Getenv func(string) string
 	// Stats hears anonymous product counts (internal/telemetry); nil records

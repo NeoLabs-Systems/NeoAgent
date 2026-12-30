@@ -20,6 +20,8 @@ type Run struct {
 	UserID  int64
 	AgentID string
 	RunID   string
+	// ScreenRun is the run a sub-agent helps, which shares its screens.
+	ScreenRun string
 
 	// TriggerType is "user", "subagent", ...; TriggerSource is "web",
 	// "messaging", "agent_delegation", "task", ...

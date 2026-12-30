@@ -405,6 +405,14 @@ func Steps() []dbx.Step {
 			ALTER TABLE scheduled_tasks ADD COLUMN last_skip_json TEXT`)
 			return err
 		},
+		// 26: several chats with an agent in the app. title_set says the user
+		// named the chat, and read_history_id is the last message they had seen;
+		// without one nothing counts as new.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `ALTER TABLE conversations ADD COLUMN title_set INTEGER NOT NULL DEFAULT 0;
+			ALTER TABLE conversations ADD COLUMN read_history_id INTEGER`)
+			return err
+		},
 	)
 }
 

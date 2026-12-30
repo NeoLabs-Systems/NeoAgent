@@ -2,7 +2,6 @@ package sockets
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
@@ -112,9 +111,6 @@ func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agen
 	// asObject never returns nil, so a missing answer is an empty one.
 	answer := asObject(options["a2ui"])
 	if len(answer) == 0 {
-		if conversationID == "" {
-			conversationID, _ = c.srv.cfg.Services.Conversations.DefaultWebID(c.userID, agentID)
-		}
 		svc.PassOverSurfaces(ctx, c.userID, agentID, conversationID)
 		return task, nil, nil
 	}
@@ -125,26 +121,13 @@ func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agen
 	return text, meta["a2ui"], nil
 }
 
-func (c *client) insertUserMessage(ctx context.Context, agentID, runID, conversationID, task string, meta any) error {
-	raw, err := json.Marshal(meta)
-	if err != nil {
-		return err
-	}
-	_, err = c.srv.cfg.DB.W.ExecContext(ctx,
-		`INSERT INTO conversation_history (
-			user_id, agent_id, agent_run_id, conversation_id, role, content, metadata
-		) VALUES (?, ?, ?, ?, 'user', ?, ?)`,
-		c.userID, nullString(agentID), nullString(runID), nullString(conversationID), task, string(raw))
-	return err
-}
-
 func (c *client) agentRun(ev *realtime.Event) {
 	ctx := context.Background()
 	svc := c.srv.cfg.Services
 	data := ev.Object(0)
 	options := asObject(data["options"])
 	task, _ := data["task"].(string)
-	requestedConversationID := optionalString(options["conversationId"], 128)
+	conversationID := optionalString(options["conversationId"], 128)
 	var runID string // known before the run starts so a failure is attributed to its run
 
 	fail := func(err error) {
@@ -154,24 +137,33 @@ func (c *client) agentRun(ev *realtime.Event) {
 			Error:          c.errorText(err),
 			Code:           publicCode(err),
 			RateLimit:      rateLimitOf(err),
-			ConversationID: nullable(requestedConversationID),
+			ConversationID: nullable(conversationID),
 		})
 	}
 
-	if requestedConversationID != "" {
-		if err := svc.Conversations.AssertOwned(c.userID, requestedConversationID); err != nil {
+	owner := ""
+	if conversationID != "" {
+		var err error
+		if owner, err = svc.Conversations.Owner(c.userID, conversationID); err != nil {
 			fail(err)
 			return
 		}
 	}
 	// {...options, agentId: data.agentId}: the top-level agentId wins and the
-	// options' own agentId is ignored.
-	agentID, err := c.agentFor(firstTruthy(data["agentId"], options["agent_id"]))
+	// options' own agentId is ignored. A chat keeps its agent whatever they say,
+	// and a client that names no chat means the agent's main one.
+	agentID, err := c.agentFor(firstTruthy(owner, data["agentId"], options["agent_id"]))
 	if err != nil {
 		fail(err)
 		return
 	}
-	task, surfaceMeta, err := c.surfaceAnswer(ctx, options, agentID, requestedConversationID, task)
+	if conversationID == "" {
+		if conversationID, err = svc.Conversations.DefaultWebID(c.userID, agentID); err != nil {
+			fail(err)
+			return
+		}
+	}
+	task, surfaceMeta, err := c.surfaceAnswer(ctx, options, agentID, conversationID, task)
 	if err != nil {
 		fail(err)
 		return
@@ -194,7 +186,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 			}
 		}()
 		if svc.Commands != nil {
-			res, err := svc.Commands.Dispatch(ctx, task, c.userID, agentID, webSource, c.sock.ID())
+			res, err := svc.Commands.Dispatch(ctx, task, c.userID, agentID, conversationID, webSource)
 			if err != nil {
 				fail(err)
 				return
@@ -211,22 +203,18 @@ func (c *client) agentRun(ev *realtime.Event) {
 				if content == "" {
 					content = "Done."
 				}
-				_ = c.sock.Emit("run:complete", map[string]any{"content": content})
+				_ = c.sock.Emit("run:complete", map[string]any{"content": content, "conversationId": conversationID})
 				return
 			}
 		}
 
-		if active, ok := svc.Engine.FindSteerableRun(c.userID, webSource); ok {
+		if active, ok := svc.Engine.FindSteerableRun(c.userID, webSource, conversationID); ok {
 			queued := svc.Engine.EnqueueSteering(active.RunID, task, SteerOptions{
-				Platform: webSource, ConversationID: active.ConversationID, SocketID: c.sock.ID(),
+				Platform: webSource, ConversationID: conversationID, SocketID: c.sock.ID(),
 			})
 			if queued {
-				owner := active.AgentID
-				if owner == "" {
-					owner = agentID
-				}
-				if err := c.insertUserMessage(ctx, owner, active.RunID, active.ConversationID, task,
-					steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), A2UI: surfaceMeta}); err != nil {
+				if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, RunID: active.RunID, ConversationID: conversationID, Content: task,
+					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), A2UI: surfaceMeta}}); err != nil {
 					fail(err)
 				}
 				return
@@ -238,18 +226,12 @@ func (c *client) agentRun(ev *realtime.Event) {
 			fail(err)
 			return
 		}
-		conversationID := requestedConversationID
-		if conversationID == "" {
-			if conversationID, err = svc.Conversations.DefaultWebID(c.userID, agentID); err != nil {
-				fail(err)
-				return
-			}
-		}
-		if err := c.insertUserMessage(ctx, agentID, "", conversationID, task, webMeta{Platform: webSource, A2UI: surfaceMeta}); err != nil {
+		if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, ConversationID: conversationID, Content: task,
+			Metadata: webMeta{Platform: webSource, A2UI: surfaceMeta}}); err != nil {
 			fail(err)
 			return
 		}
-		chat, err := svc.Chat.WebContext(c.userID, window, agentID)
+		chat, err := svc.Chat.WebContext(c.userID, window, agentID, conversationID)
 		if err != nil {
 			fail(err)
 			return

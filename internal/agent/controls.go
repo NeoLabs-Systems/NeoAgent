@@ -576,16 +576,6 @@ func (c *runControls) AwaitBackgroundWork(ctx context.Context) bool {
 // run lives on.
 func (c *runControls) TurnContext(context.Context) context.Context { return c.r.Context() }
 
-// StopUserRuns stops every active run of a user, restricted to one agent when
-// agentID is set (/stop).
-func (e *Engine) StopUserRuns(userID int64, agentID string) {
-	for _, r := range e.activeRuns() {
-		if r.UserID == userID && (agentID == "" || r.AgentID == agentID) {
-			e.StopRun(r.ID, "")
-		}
-	}
-}
-
 // ActiveRunCount counts a user's active runs, restricted to one agent when
 // agentID is set.
 func (e *Engine) ActiveRunCount(userID int64, agentID string) int {

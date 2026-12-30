@@ -95,6 +95,10 @@ func (e *Engine) startRunOnRoute(ctx context.Context, r reportRun, failed func(e
 		if o.AgentID == "" {
 			o.AgentID = r.agentID
 		}
+		// The chat may have been deleted since; the main chat takes its reports.
+		if o.TriggerSource == "web" && o.ConversationID != "" && !e.conversationExists(ctx, o.ConversationID) && e.deps.Memory != nil {
+			o.ConversationID, _ = e.deps.Memory.DefaultWebConversationID(ctx, r.userID, o.AgentID)
+		}
 	} else {
 		o = Options{TriggerType: r.triggerType, TriggerSource: "web", AgentID: r.agentID}
 		if e.deps.Memory != nil {

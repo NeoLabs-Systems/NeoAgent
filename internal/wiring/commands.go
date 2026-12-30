@@ -8,6 +8,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
@@ -36,10 +37,8 @@ func (f fixedMessages) Fixed(ctx context.Context, userID int64, agentID, key str
 
 type commandEngine struct{ link *engineLink }
 
-func (c commandEngine) StopRuns(userID int64, agentID string) {
-	if e := c.link.get(); e != nil {
-		e.StopUserRuns(userID, agentID)
-	}
+func (c commandEngine) StopRuns(userID int64, conversationID string) {
+	c.link.StopConversation(userID, conversationID)
 }
 
 func (c commandEngine) ActiveRuns(userID int64, agentID string) int {
@@ -49,12 +48,12 @@ func (c commandEngine) ActiveRuns(userID int64, agentID string) int {
 	return 0
 }
 
-func (c commandEngine) Reply(ctx context.Context, userID int64, prompt, agentID string) (string, error) {
+func (c commandEngine) Reply(ctx context.Context, userID int64, prompt, agentID, conversationID string) (string, error) {
 	e := c.link.get()
 	if e == nil {
 		return "", errEngineNotReady
 	}
-	result, err := e.Run(ctx, userID, prompt, agent.Options{AgentID: agentID})
+	result, err := e.Run(ctx, userID, prompt, agent.Options{AgentID: agentID, ShownIn: conversationID})
 	return result.Content, err
 }
 
@@ -63,7 +62,9 @@ type commandQueues struct{ mgr *messaging.Manager }
 func (q commandQueues) Summary(userID int64, agentID string) (bool, int) {
 	return q.mgr.QueueSummary(userID, agentID)
 }
-func (q commandQueues) CancelAll(userID int64, agentID string) { q.mgr.CancelQueues(userID, agentID) }
+func (q commandQueues) CancelChat(ctx context.Context, userID int64, agentID, platform, chatID string) {
+	q.mgr.CancelChat(ctx, userID, agentID, platform, chatID)
+}
 func (q commandQueues) ReleaseAbandonedJobs(userID int64, agentID string) {
 	q.mgr.ReleaseAbandonedJobs(context.Background(), userID, agentID)
 }
@@ -137,34 +138,43 @@ func (c commandCatalog) EnabledSkills() []string {
 type commandConversations struct {
 	db     *dbx.DB
 	memory *memory.Manager
+	chats  *chats.Service
 }
 
 func (c commandConversations) Clear(ctx context.Context, conversationID string) error {
 	return c.memory.ClearConversation(ctx, conversationID)
 }
 
-// ClearWebChat also drops the summary of the visible chat, which is kept in
-// the settings.
-func (c commandConversations) ClearWebChat(ctx context.Context, userID int64, agentID string) error {
-	if _, err := c.db.W.ExecContext(ctx, `DELETE FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key IN (?, ?)`, userID, agentID, ai.WebSummaryKey, ai.WebSummaryCountKey); err != nil {
-		return err
-	}
-	id, err := c.memory.DefaultWebConversationID(ctx, userID, agentID)
+func (c commandConversations) AppChat(ctx context.Context, userID int64, agentID string) (string, error) {
+	return c.memory.DefaultWebConversationID(ctx, userID, agentID)
+}
+
+// ClearAppChat also drops the summary older versions kept of the main chat.
+func (c commandConversations) ClearAppChat(ctx context.Context, userID int64, conversationID string) error {
+	chat, err := c.chats.Chat(ctx, userID, conversationID)
 	if err != nil {
 		return err
 	}
-	return c.Clear(ctx, id)
+	if err := c.chats.Clear(ctx, userID, conversationID); err != nil {
+		return err
+	}
+	if chat.Main {
+		if _, err := c.db.W.ExecContext(ctx, `DELETE FROM agent_settings WHERE user_id = ? AND agent_id = ? AND key IN (?, ?)`, userID, chat.AgentID, ai.WebSummaryKey, ai.WebSummaryCountKey); err != nil {
+			return err
+		}
+	}
+	return c.Clear(ctx, conversationID)
 }
 
 // socketCommands is the router as the app's chat socket uses it; the router
 // exists once the engine is wired.
 type socketCommands struct{ app *App }
 
-func (s socketCommands) Dispatch(ctx context.Context, task string, userID int64, agentID, source, socketID string) (sockets.CommandResult, error) {
+func (s socketCommands) Dispatch(ctx context.Context, task string, userID int64, agentID, conversationID, source string) (sockets.CommandResult, error) {
 	if s.app.commands == nil {
 		return sockets.CommandResult{}, nil
 	}
-	result, err := s.app.commands.Dispatch(ctx, task, commands.Context{UserID: userID, AgentID: agentID, Source: source})
+	result, err := s.app.commands.Dispatch(ctx, task, commands.Context{UserID: userID, AgentID: agentID, Source: source, ConversationID: conversationID})
 	if err != nil {
 		return sockets.CommandResult{}, err
 	}

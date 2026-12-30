@@ -24,7 +24,7 @@ func TestMultiStepRunUsesOnlyOwnedConversations(t *testing.T) {
 	}
 	api := NewAPI(st.engine, APIDeps{OwnedConversation: func(ctx context.Context, userID int64, id string) (string, error) {
 		if userID == 1 && id == "mine" {
-			return id, nil
+			return "main-agent", nil
 		}
 		return "", errors.New("Conversation not found.")
 	}})

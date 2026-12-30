@@ -256,7 +256,7 @@ func TestStopAndNewCommandsRunImmediatelyOnWhatsApp(t *testing.T) {
 			Execute: func(context.Context, *Message) Outcome {
 				ran = true
 				if IsStopCommand(&msg) {
-					q.CancelAgent(1, "agent")
+					q.CancelChat(1, "agent", "whatsapp", "chat")
 				}
 				return Outcome{Result: map[string]any{"command": true}}
 			},

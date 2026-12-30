@@ -2,24 +2,20 @@ package messaging
 
 import "context"
 
-// CancelAgent cancels one agent's chat queues (/stop): a running chat stops
-// after its current run, and waiting messages are released as cancelled.
-func (q *Queues) CancelAgent(userID int64, agentID string) {
-	keys := q.SummarizeAgent(userID, agentID).Keys
+// CancelChat cancels one chat's queue (/stop): a running chat stops after its
+// current run, and waiting messages are released as cancelled.
+func (q *Queues) CancelChat(userID int64, agentID, platform, chatID string) {
+	key := QueueKey(userID, &Message{AgentID: agentID, Platform: platform, ChatID: chatID})
 	q.mu.Lock()
 	defer q.mu.Unlock()
-	for _, key := range keys {
-		queue := q.queues[key]
-		if queue == nil {
-			continue
-		}
-		queue.cancelRequested = true
-		cancelPending(queue)
-		if !queue.running {
-			queue.pending = nil
-			queue.cancelRequested = false
-			delete(q.queues, key)
-		}
+	queue := q.queues[key]
+	if queue == nil {
+		return
+	}
+	queue.cancelRequested = true
+	cancelPending(queue)
+	if !queue.running {
+		delete(q.queues, key)
 	}
 }
 
@@ -29,8 +25,12 @@ func (m *Manager) QueueSummary(userID int64, agentID string) (bool, int) {
 	return s.Running, s.Pending
 }
 
-// CancelQueues cancels an agent's chat queues.
-func (m *Manager) CancelQueues(userID int64, agentID string) { m.queues.CancelAgent(userID, agentID) }
+// CancelChat cancels the queue of a chat under every address it is known by.
+func (m *Manager) CancelChat(ctx context.Context, userID int64, agentID, platform, chatID string) {
+	for _, id := range m.ConversationChatIDs(ctx, userID, agentID, platform, chatID) {
+		m.queues.CancelChat(userID, agentID, platform, id)
+	}
+}
 
 // ReleaseAbandonedJobs puts an agent's inbound jobs that nothing works on any
 // more back in line (releaseAbandonedInboundJobs).

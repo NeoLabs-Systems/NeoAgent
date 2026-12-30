@@ -6,9 +6,11 @@ import (
 	"errors"
 	"fmt"
 	"github.com/NeoLabs-Systems/neoagent/internal/a2a"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/gitproxy"
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
+	"log/slog"
 	"os"
 	"slices"
 	"strconv"
@@ -541,6 +543,7 @@ func (a agentSurfaces) Open(ctx context.Context, ask agent.SurfaceAsk) (agent.Su
 
 type engineSources struct {
 	db           *dbx.DB
+	chats        *chats.Service
 	users        *accounts.Repo
 	agents       agentscope.Resolver
 	settings     *settings.Store
@@ -593,10 +596,11 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 		DB: s.db, Emitter: s.emitter, Settings: agentSettings{s.settings}, Models: agentModels{s.catalog},
 		Tools:  s.tools(),
 		Agents: s.agents, Memory: s.memory, Prompts: &ai.SystemPrompts{Sources: &agent.PromptSources{DB: s.db, Memory: s.memory}}, Failures: s.failures,
-		RateLimits: &aimodels.RateLimiter{DB: s.db, Config: aimodels.RateLimitConfigFromEnv(os.Getenv)},
-		Extras:     agentExtras{timeline: s.timeline, skills: s.skills},
-		SystemOne:  s.systemOne,
-		Backend:    backend,
+		RateLimits:   &aimodels.RateLimiter{DB: s.db, Config: aimodels.RateLimitConfigFromEnv(os.Getenv)},
+		Extras:       agentExtras{timeline: s.timeline, skills: s.skills},
+		SystemOne:    s.systemOne,
+		Backend:      backend,
+		ChatsChanged: s.chats.Refresh,
 		RunEnded: func(runID string) {
 			backend.ForgetRun(runID)
 			if s.onRunEnded != nil {
@@ -648,54 +652,46 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 	e := agent.New(deps)
 	e.IsAdmin = func(ctx context.Context, userID int64) bool { return s.users != nil && s.users.IsAdmin(ctx, userID) }
 	e.StoreWebReply = func(userID int64, agentID, conversationID string, result agent.Result) {
-		storeWebReply(s.db, userID, agentID, conversationID, result, "web")
+		var surface any
+		if result.A2UI != nil {
+			surface = result.A2UI
+		}
+		if err := storeWebReply(s.chats, userID, agentID, conversationID, result.RunID, result.Content, result.Status, result.TotalTokens, surface); err != nil {
+			slog.Default().Error("Could not store a chat reply", "error", err)
+		}
 	}
 	return e
 }
 
-func storeWebReply(db *dbx.DB, userID int64, agentID, conversationID string, result agent.Result, platform string) {
-	if result.Status != "completed" || result.Content == "" {
-		return
-	}
-	meta := map[string]any{"tokens": result.TotalTokens, "platform": platform}
-	if result.A2UI != nil {
-		meta["a2ui"] = result.A2UI
-	}
-	metadata, _ := json.Marshal(meta)
-	var conversation any
-	if conversationID != "" {
-		conversation = conversationID
-	}
-	_, _ = db.W.Exec(`INSERT INTO conversation_history (user_id, agent_id, agent_run_id, conversation_id, role, content, metadata) VALUES (?, ?, ?, ?, 'assistant', ?, ?)`,
-		userID, agentID, result.RunID, conversation, result.Content, string(metadata))
-}
-
 func (s engineSources) api(e *agent.Engine, socket *socketServices) *agent.API {
 	return agent.NewAPI(e, agent.APIDeps{
-		Commands: func(ctx context.Context, task string, userID int64, agentID string) (bool, string, any, error) {
+		Commands: func(ctx context.Context, task string, userID int64, agentID, conversationID string) (bool, string, any, error) {
 			if s.commands == nil {
 				return false, "", nil, nil
 			}
-			result, err := s.commands.Dispatch(ctx, task, commands.Context{UserID: userID, AgentID: agentID, Source: "http"})
+			result, err := s.commands.Dispatch(ctx, task, commands.Context{UserID: userID, AgentID: agentID, Source: "http", ConversationID: conversationID})
 			if err != nil {
 				return false, "", nil, err
 			}
 			return result.Handled, result.Content, result.Events, nil
 		},
 		OwnedConversation: func(ctx context.Context, userID int64, id string) (string, error) {
-			return s.memory.AssertOwnedConversation(ctx, userID, id)
+			return conversationOwner(ctx, s.db, userID, id)
 		},
 		DefaultConversation: func(ctx context.Context, userID int64, agentID string) (string, error) {
 			return s.memory.DefaultWebConversationID(ctx, userID, agentID)
 		},
-		WebContext: func(ctx context.Context, userID int64, agentID string) (agent.ChatContext, int, error) {
+		WebContext: func(ctx context.Context, userID int64, agentID, conversationID string) (agent.ChatContext, int, error) {
 			window, err := socket.EnsureSettings(userID, agentID)
 			if err != nil {
 				return agent.ChatContext{}, 0, err
 			}
-			chat, err := socket.WebContext(userID, window, agentID)
+			chat, err := socket.WebContext(userID, window, agentID, conversationID)
 			summary, _ := chat.Summary.(string)
 			return agent.ChatContext{Recent: chat.Recent, Summary: summary}, window, err
+		},
+		StoreUserMessage: func(ctx context.Context, userID int64, agentID, conversationID, content string) error {
+			return s.chats.AddUserMessage(ctx, chats.Entry{UserID: userID, AgentID: agentID, ChatID: conversationID, Content: content, Metadata: map[string]any{"platform": "flutter"}})
 		},
 	})
 }
@@ -780,12 +776,12 @@ func priorMessages(v any) []llm.Message {
 
 // ── Chat over sockets ───────────────────────────────────────────────────────
 
-func (l *engineLink) findSteerable(userID int64, triggerSource string) (sockets.SteerableRun, bool) {
+func (l *engineLink) findSteerable(userID int64, triggerSource, conversationID string) (sockets.SteerableRun, bool) {
 	e := l.get()
 	if e == nil {
 		return sockets.SteerableRun{}, false
 	}
-	r := e.FindSteerableRun(userID, triggerSource, "")
+	r := e.FindSteerableRun(userID, triggerSource, conversationID)
 	if r == nil {
 		return sockets.SteerableRun{}, false
 	}
@@ -907,6 +903,9 @@ func (h handlerEngine) Run(runID string) *handlers.Run {
 		StageProactiveMessages: o.StageProactiveMessages, Delivery: handlerDelivery{r.Delivery}, DeliveryScopeID: r.DeliveryScopeID, Persisted: true}
 	if o.TaskID != 0 {
 		run.TaskID = fmt.Sprint(o.TaskID)
+	}
+	if r.SubagentDepth > 0 {
+		run.ScreenRun = o.ParentRunID
 	}
 	run.ScheduledAt = o.ScheduledAt
 	if trust := r.Trust(); trust != nil {
@@ -1166,6 +1165,7 @@ func (t taskResumer) ResumeInterruptedTask(ctx context.Context, taskID, userID i
 type engineWiring struct {
 	d            Deps
 	link         *engineLink
+	chats        *chats.Service
 	emitter      *deferredEmitter
 	agents       agentscope.Resolver
 	settings     *settings.Store
@@ -1279,7 +1279,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 			}
 		},
 	})
-	sources := engineSources{db: w.d.DB, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
+	sources := engineSources{db: w.d.DB, chats: w.chats, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
 		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
 		surfaces: questions, android: w.android}
@@ -1308,7 +1308,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	}
 	sources.commands = commands.New(commands.Config{DB: w.d.DB, Agents: w.agents, Messages: fixedMessages{w.settings}, Engine: commandEngine{w.link},
 		Queues: commandQueues{w.messaging}, Messaging: commandMessaging{mgr: w.messaging, db: w.d.DB},
-		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Conversations: commandConversations{db: w.d.DB, memory: sources.memory}})
+		Catalog: commandCatalog{tools: sources.tools(), models: w.catalog, skills: w.skills}, Conversations: commandConversations{db: w.d.DB, memory: sources.memory, chats: w.chats}})
 	a.commands = sources.commands
 	e := buildEngine(sources, backend, learning)
 	w.link.set(e)

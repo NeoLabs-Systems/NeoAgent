@@ -87,7 +87,8 @@ type RunResult struct {
 
 // Engine is the AI agent engine (ai/loop/agent_engine).
 type Engine interface {
-	FindSteerableRun(userID int64, triggerSource string) (SteerableRun, bool)
+	// FindSteerableRun is the run going in a conversation that takes follow-ups.
+	FindSteerableRun(userID int64, triggerSource, conversationID string) (SteerableRun, bool)
 	EnqueueSteering(runID, task string, opts SteerOptions) bool
 	Run(ctx context.Context, userID int64, task string, opts RunOptions) (RunResult, error)
 	Abort(runID string, userID int64) error // empty runID aborts the user's current run
@@ -108,13 +109,14 @@ type CommandResult struct {
 
 // Commands is app.locals.commandRouter; it may be nil.
 type Commands interface {
-	Dispatch(ctx context.Context, task string, userID int64, agentID, source, socketID string) (CommandResult, error)
+	Dispatch(ctx context.Context, task string, userID int64, agentID, conversationID, source string) (CommandResult, error)
 }
 
 // Conversations is the memory manager's conversation bookkeeping.
 type Conversations interface {
-	// AssertOwned fails unless the conversation belongs to the user.
-	AssertOwned(userID int64, conversationID string) error
+	// Owner is the agent a conversation of the user belongs to, empty when no
+	// agent has it. It fails when the conversation is not the user's.
+	Owner(userID int64, conversationID string) (agentID string, err error)
 	DefaultWebID(userID int64, agentID string) (string, error)
 }
 
@@ -125,12 +127,21 @@ type ChatContext struct {
 	Summary any
 }
 
+// UserMessage is what the user wrote in a chat.
+type UserMessage struct {
+	UserID                         int64
+	AgentID, RunID, ConversationID string
+	Content                        string
+	Metadata                       any
+}
+
 // Chat is ai/settings and ai/history as the web chat uses them.
 type Chat interface {
 	// EnsureSettings is ensureDefaultAiSettings + getAiSettings and returns the
 	// chat_history_window.
 	EnsureSettings(userID int64, agentID string) (historyWindow int, err error)
-	WebContext(userID int64, historyWindow int, agentID string) (ChatContext, error)
+	WebContext(userID int64, historyWindow int, agentID, conversationID string) (ChatContext, error)
+	StoreUserMessage(ctx context.Context, m UserMessage) error
 	StoreWebReply(userID int64, agentID, conversationID string, result RunResult) error
 }
 

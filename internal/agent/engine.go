@@ -134,7 +134,7 @@ func (e *Engine) Emit(userID int64, event string, payload map[string]any) {
 	if runID, _ := out["runId"].(string); runID != "" && out["conversationId"] == nil {
 		conversation, device := "", ""
 		if r, ok := e.RunInfo(runID); ok {
-			conversation, device = r.ConversationID, r.DeviceTarget
+			conversation, device = r.chat(), r.DeviceTarget
 		} else if e.deps.DB != nil {
 			var c, d sql.NullString
 			_ = e.deps.DB.R.QueryRow(`SELECT conversation_id, device_target FROM agent_runs WHERE id = ?`, runID).Scan(&c, &d)

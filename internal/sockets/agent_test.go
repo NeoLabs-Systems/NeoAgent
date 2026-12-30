@@ -128,7 +128,7 @@ func TestAgentRunFailureCarriesRunIDCodeAndRateLimit(t *testing.T) {
 	c.emit("agent:run", map[string]any{"task": "x"})
 	got := obj(c.expect("run:error")[0])
 	runID, _ := got["runId"].(string)
-	if len(runID) != 36 || got["error"] != "denied" || got["code"] != "MODEL_LIMIT" || got["conversationId"] != nil {
+	if len(runID) != 36 || got["error"] != "denied" || got["code"] != "MODEL_LIMIT" || got["conversationId"] != "conv-default-agent-main" {
 		t.Fatalf("%v", got)
 	}
 	if _, has := got["rateLimit"]; has {
@@ -170,7 +170,7 @@ func TestAgentRunHandlesCommandsWithoutRunningTheEngine(t *testing.T) {
 	if got := c.expect("x:empty"); len(got) != 1 || len(obj(got[0])) != 0 {
 		t.Fatalf("event without payload sends {}: %v", got)
 	}
-	if got := obj(c.expect("run:complete")[0])["content"]; got != "Done." {
+	if got := obj(c.expect("run:complete")[0]); got["content"] != "Done." || got["conversationId"] != "conv-default-agent-main" {
 		t.Fatal(got)
 	}
 	if st.fake.has("run ") || len(historyRows(st)) != 0 {
@@ -180,17 +180,19 @@ func TestAgentRunHandlesCommandsWithoutRunningTheEngine(t *testing.T) {
 
 func TestAgentRunSteersAnActiveRun(t *testing.T) {
 	st := newStack(t)
-	st.fake.steerable = &SteerableRun{RunID: "run-active", AgentID: "agent-other", ConversationID: "conv-x"}
+	st.fake.steerable = &SteerableRun{RunID: "run-active", AgentID: "agent-main", ConversationID: "conv-x"}
 	st.fake.steerQueued = true
+	st.fake.own("conv-x")
 	c := st.connect(1)
-	c.emit("agent:run", map[string]any{"task": "change course"})
+	inChat := map[string]any{"conversationId": "conv-x"}
+	c.emit("agent:run", map[string]any{"task": "change course", "options": inChat})
 	st.fake.waitFor(t, "steer run=run-active task=change course platform=web conv=conv-x socket=true")
 	deadline := time.Now().Add(2 * time.Second)
 	for len(historyRows(st)) == 0 && time.Now().Before(deadline) {
 		time.Sleep(10 * time.Millisecond)
 	}
 	rows := historyRows(st)
-	if len(rows) != 1 || rows[0]["agent_run_id"] != "run-active" || rows[0]["agent_id"] != "agent-other" ||
+	if len(rows) != 1 || rows[0]["agent_run_id"] != "run-active" || rows[0]["agent_id"] != "agent-main" ||
 		rows[0]["conversation_id"] != "conv-x" ||
 		rows[0]["metadata"] != `{"platform":"web","steering":true,"agentId":"agent-main"}` {
 		t.Fatalf("%v", rows)
@@ -199,10 +201,27 @@ func TestAgentRunSteersAnActiveRun(t *testing.T) {
 		t.Fatal("a steered message must not start a second run")
 	}
 
+	// A message in another chat starts a run of its own next to it.
+	c.emit("agent:run", map[string]any{"task": "elsewhere"})
+	st.fake.waitFor(t, "run user=1 task=elsewhere")
+
 	// Not queued: the message becomes a normal run.
 	st.fake.steerQueued = false
-	c.emit("agent:run", map[string]any{"task": "second"})
+	c.emit("agent:run", map[string]any{"task": "second", "options": inChat})
 	st.fake.waitFor(t, "run user=1 task=second")
+}
+
+// A chat belongs to one agent, whichever agent the client has selected.
+func TestAgentRunKeepsTheAgentOfTheChat(t *testing.T) {
+	st := newStack(t)
+	st.fake.own("c-owned")
+	st.fake.convAgent = map[string]string{"c-owned": "other"}
+	c := st.connect(1)
+	c.emit("agent:run", map[string]any{"task": "hi", "agentId": "main", "options": map[string]any{"conversationId": "c-owned"}})
+	st.fake.waitFor(t, "store user=1 agent=agent-other conv=c-owned")
+	if !st.fake.has("context conv=c-owned") {
+		t.Fatalf("the run did not read its chat: %v", st.fake.seen())
+	}
 }
 
 func TestAgentAbort(t *testing.T) {

@@ -31,11 +31,14 @@ type ChatContext struct {
 // APIDeps are what the run routes need beyond the engine.
 type APIDeps struct {
 	// Commands handles chat commands; handled reports whether task was one.
-	Commands func(ctx context.Context, task string, userID int64, agentID string) (handled bool, content string, events any, err error)
-	// Conversation resolves the conversation a web run goes to.
-	OwnedConversation   func(ctx context.Context, userID int64, conversationID string) (string, error)
+	Commands func(ctx context.Context, task string, userID int64, agentID, conversationID string) (handled bool, content string, events any, err error)
+	// OwnedConversation checks the conversation a request names and tells whose
+	// it is; agentID is empty when no agent has it.
+	OwnedConversation   func(ctx context.Context, userID int64, conversationID string) (agentID string, err error)
 	DefaultConversation func(ctx context.Context, userID int64, agentID string) (string, error)
-	WebContext          func(ctx context.Context, userID int64, agentID string) (ChatContext, int, error)
+	WebContext          func(ctx context.Context, userID int64, agentID, conversationID string) (ChatContext, int, error)
+	// StoreUserMessage adds what the user wrote to a chat.
+	StoreUserMessage func(ctx context.Context, userID int64, agentID, conversationID, content string) error
 }
 
 // API serves the run routes under /api/agents.
@@ -133,8 +136,21 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 		return
 	}
 	ctx := r.Context()
+	conversationID := fmtAny(options["conversationId"])
+	var err error
+	if conversationID != "" {
+		var owner string
+		owner, err = a.deps.OwnedConversation(ctx, userID, conversationID)
+		agentID = orText(owner, agentID)
+	} else {
+		conversationID, err = a.deps.DefaultConversation(ctx, userID, agentID)
+	}
+	if err != nil {
+		httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
+		return
+	}
 	if a.deps.Commands != nil {
-		handled, content, events, err := a.deps.Commands(ctx, task, userID, agentID)
+		handled, content, events, err := a.deps.Commands(ctx, task, userID, agentID, conversationID)
 		if err == nil && handled {
 			if content == "" {
 				content = "Done."
@@ -146,22 +162,13 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 			return
 		}
 	}
-	var conversationID string
-	var err error
-	if requested := fmtAny(options["conversationId"]); requested != "" {
-		conversationID, err = a.deps.OwnedConversation(ctx, userID, requested)
-	} else {
-		conversationID, err = a.deps.DefaultConversation(ctx, userID, agentID)
+	if err := a.deps.StoreUserMessage(ctx, userID, agentID, conversationID, task); err != nil {
+		a.e.log.Error("Could not store a chat message", "error", err)
 	}
-	if err != nil {
-		httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
-		return
-	}
-	a.e.execDB(ctx, `INSERT INTO conversation_history (user_id, agent_id, role, content, metadata) VALUES (?, ?, 'user', ?, '{"platform":"flutter"}')`, userID, agentID, task)
 	var prior []map[string]any
 	var summary string
 	if a.deps.WebContext != nil {
-		chat, window, err := a.deps.WebContext(ctx, userID, agentID)
+		chat, window, err := a.deps.WebContext(ctx, userID, agentID, conversationID)
 		if err == nil {
 			last := -1
 			for i, m := range chat.Recent {
@@ -200,7 +207,7 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 		return
 	}
 	if a.e.StoreWebReply != nil {
-		a.e.StoreWebReply(userID, agentID, "", result)
+		a.e.StoreWebReply(userID, agentID, conversationID, result)
 	}
 	httpx.WriteJSON(w, http.StatusOK, result)
 }
@@ -224,11 +231,12 @@ func (a *API) handleMultiStep(w http.ResponseWriter, r *http.Request, userID int
 	}
 	conversationID := fmtAny(options["conversationId"])
 	if conversationID != "" {
-		var err error
-		if conversationID, err = a.deps.OwnedConversation(r.Context(), userID, conversationID); err != nil {
+		owner, err := a.deps.OwnedConversation(r.Context(), userID, conversationID)
+		if err != nil {
 			httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
 			return
 		}
+		agentID = orText(owner, agentID)
 	}
 	id := newOrchestrationID()
 	a.e.Emit(userID, "orchestration:start", map[string]any{"orchestrationId": id, "task": task, "requestedSteps": steps})

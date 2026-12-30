@@ -57,6 +57,8 @@ type Options struct {
 	RunID, Title   string
 	AgentID        string
 	ConversationID string
+	// ShownIn is the conversation whose chat shows a run that is not part of it.
+	ShownIn string
 	// TriggerType is "user", "task", "subagent", "agent_delegation", ...;
 	// TriggerSource the surface ("web", "messaging", "voice_live", "tasks", ...).
 	TriggerType, TriggerSource string

@@ -50,7 +50,6 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("DELETE /api/agent-profiles/{id}", a.requireAuth(a.handleArchiveProfile))
 
 	mux.HandleFunc("GET /api/agents", a.requireAuth(a.handleListRuns))
-	mux.HandleFunc("GET /api/agents/chat-history", a.requireAuth(a.handleChatHistory))
 	mux.HandleFunc("GET /api/agents/capture-next", a.requireAuth(a.handleGetCaptureNext))
 	mux.HandleFunc("POST /api/agents/capture-next", a.requireAuth(a.handlePostCaptureNext))
 }
@@ -221,7 +220,7 @@ func (a *API) handleListRuns(w http.ResponseWriter, r *http.Request, userID int6
 		return
 	}
 	defer rows.Close()
-	runs, err := scanObjects(rows)
+	runs, err := jsonobj.FromRows(rows)
 	if err != nil {
 		httpx.WriteJSON(w, http.StatusInternalServerError, map[string]any{"error": "Internal server error"})
 		return

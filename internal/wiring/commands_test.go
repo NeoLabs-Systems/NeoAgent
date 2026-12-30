@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema"
@@ -38,7 +39,7 @@ func TestCommandRouterReachesItsDomains(t *testing.T) {
 	}
 	store := &settings.Store{DB: db}
 	router := commands.New(commands.Config{DB: db, Agents: agentscope.Resolver{DB: db}, Messages: fixedMessages{store}, Engine: commandEngine{link: &engineLink{}},
-		Conversations: commandConversations{db: db, memory: mm}})
+		Conversations: commandConversations{db: db, memory: mm, chats: &chats.Service{DB: db}}})
 
 	stop, err := router.Dispatch(ctx, "/stop", commands.Context{UserID: 1, AgentID: "a1", Source: "messaging"})
 	if err != nil || !stop.Handled || stop.Content != "Gestoppt." {

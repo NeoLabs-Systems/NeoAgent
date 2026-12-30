@@ -419,8 +419,7 @@ func (e *Engine) finishTask(ctx context.Context, t *AgentTask, status, result, e
 	if status == "completed" {
 		meta, _ := json.Marshal(map[string]any{"platform": "agent_task", "agentTask": map[string]any{"id": settled.ID, "mode": settled.Mode,
 			"goal": ai.ClampRunContext(settled.Task, 300), "requester": e.agentName(ctx, settled.UserID, settled.ParentAgentID)}})
-		e.execDB(ctx, `INSERT INTO conversation_history (user_id, agent_id, agent_run_id, role, content, metadata) VALUES (?, ?, ?, 'assistant', ?, ?)`,
-			settled.UserID, settled.TargetAgentID, nullString(settled.ChildRunID), settled.ResultSummary, string(meta))
+		e.addAnswer(ctx, settled.UserID, settled.TargetAgentID, settled.ChildRunID, "", settled.ResultSummary, string(meta))
 	} else {
 		e.cancelOpenChildren(ctx, settled, "The task it was part of ended.")
 	}

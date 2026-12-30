@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/runwatch"
 	"time"
 
@@ -458,7 +459,11 @@ type deferredEmitter struct {
 	mu    sync.RWMutex
 	srv   *sockets.Server
 	watch runwatch.Hub
+	// onChatEvent hears the events that change what a chat is waiting for.
+	onChatEvent func(userID int64)
 }
+
+var chatEvents = map[string]bool{"tool:approval_required": true, "tool:approval_resolved": true, "a2ui:resolved": true, "run:background": true}
 
 func (d *deferredEmitter) Set(s *sockets.Server) {
 	d.mu.Lock()
@@ -473,6 +478,9 @@ func (d *deferredEmitter) EmitToUser(userID int64, event string, payload any) {
 	d.watch.Publish(event, payload)
 	if s != nil {
 		s.EmitToUser(userID, event, payload)
+	}
+	if chatEvents[event] && d.onChatEvent != nil {
+		d.onChatEvent(userID)
 	}
 }
 
@@ -495,6 +503,7 @@ type socketServices struct {
 	mcp          *mcpserver.Manager
 	integrations *integrations.Manager
 	settings     *settings.Store
+	chats        *chats.Service
 	// surfaces is set once the engine is wired.
 	surfaces *surfaces.Service
 }
@@ -585,8 +594,8 @@ func (s *socketServices) Resolve(ctx context.Context, userID int64, candidate st
 	return s.agents.Resolve(ctx, userID, candidate)
 }
 
-func (s *socketServices) FindSteerableRun(userID int64, triggerSource string) (sockets.SteerableRun, bool) {
-	return s.link.findSteerable(userID, triggerSource)
+func (s *socketServices) FindSteerableRun(userID int64, triggerSource, conversationID string) (sockets.SteerableRun, bool) {
+	return s.link.findSteerable(userID, triggerSource, conversationID)
 }
 func (s *socketServices) EnqueueSteering(runID, task string, o sockets.SteerOptions) bool {
 	return s.link.enqueueSteering(runID, task, o)
@@ -636,9 +645,18 @@ func (s *socketServices) List(ctx context.Context, runID string) ([]any, error) 
 	return events, rows.Err()
 }
 
-func (s *socketServices) AssertOwned(userID int64, conversationID string) error {
-	_, err := s.mem.AssertOwnedConversation(context.Background(), userID, conversationID)
-	return err
+func (s *socketServices) Owner(userID int64, conversationID string) (string, error) {
+	return conversationOwner(context.Background(), s.db, userID, conversationID)
+}
+
+// conversationOwner is the agent a user's conversation belongs to.
+func conversationOwner(ctx context.Context, db *dbx.DB, userID int64, conversationID string) (string, error) {
+	var agentID sql.NullString
+	err := db.R.QueryRowContext(ctx, `SELECT agent_id FROM conversations WHERE id = ? AND user_id = ?`, conversationID, userID).Scan(&agentID)
+	if errors.Is(err, sql.ErrNoRows) {
+		return "", memory.ErrConversationNotFound
+	}
+	return agentID.String, err
 }
 
 func (s *socketServices) DefaultWebID(userID int64, agentID string) (string, error) {
@@ -656,31 +674,17 @@ func (s *socketServices) EnsureSettings(userID int64, agentID string) (int, erro
 	}
 	return window, nil
 }
-func (s *socketServices) WebContext(userID int64, window int, agentID string) (sockets.ChatContext, error) {
+
+// WebContext is the end of a chat. Older versions kept a rolling summary per
+// agent, which is about the main chat.
+func (s *socketServices) WebContext(userID int64, window int, agentID, conversationID string) (sockets.ChatContext, error) {
 	ctx := context.Background()
-	rows, err := s.db.R.QueryContext(ctx, `SELECT role, content FROM conversation_history WHERE user_id = ? AND agent_id = ? ORDER BY created_at DESC LIMIT ?`, userID, agentID, window)
+	recent, main, err := s.chats.Recent(ctx, userID, conversationID, window)
 	if err != nil {
 		return sockets.ChatContext{}, err
 	}
-	defer rows.Close()
-	recent := []map[string]any{}
-	for rows.Next() {
-		var role string
-		var content *string
-		if err := rows.Scan(&role, &content); err != nil {
-			return sockets.ChatContext{}, err
-		}
-		text := ""
-		if content != nil {
-			text = *content
-		}
-		recent = append(recent, map[string]any{"role": role, "content": text})
-	}
-	if err := rows.Err(); err != nil {
-		return sockets.ChatContext{}, err
-	}
-	for i, j := 0, len(recent)-1; i < j; i, j = i+1, j-1 {
-		recent[i], recent[j] = recent[j], recent[i]
+	if !main {
+		return sockets.ChatContext{Recent: recent, Summary: ""}, nil
 	}
 	var summary string
 	var raw string
@@ -698,21 +702,29 @@ func (s *socketServices) WebContext(userID int64, window int, agentID string) (s
 	}
 	return sockets.ChatContext{Recent: recent, Summary: summary}, nil
 }
+
+func (s *socketServices) StoreUserMessage(ctx context.Context, m sockets.UserMessage) error {
+	return s.chats.AddUserMessage(ctx, chats.Entry{UserID: m.UserID, AgentID: m.AgentID, RunID: m.RunID, ChatID: m.ConversationID, Content: m.Content, Metadata: m.Metadata})
+}
+
 func (s *socketServices) StoreWebReply(userID int64, agentID, conversationID string, result sockets.RunResult) error {
 	raw, ok := result.Raw.(map[string]any)
-	if !ok || raw["status"] != "completed" || result.Content == "" {
+	if !ok {
 		return nil
 	}
-	meta := map[string]any{"tokens": result.TotalTokens, "platform": "web"}
-	if surface := raw["a2ui"]; surface != nil {
+	return storeWebReply(s.chats, userID, agentID, conversationID, result.RunID, result.Content, raw["status"], result.TotalTokens, raw["a2ui"])
+}
+
+// storeWebReply adds a finished run's answer to its chat.
+func storeWebReply(to *chats.Service, userID int64, agentID, conversationID, runID, content string, status, tokens, surface any) error {
+	if status != "completed" || content == "" {
+		return nil
+	}
+	meta := map[string]any{"tokens": tokens, "platform": "web"}
+	if surface != nil {
 		meta["a2ui"] = surface
 	}
-	metadata, err := json.Marshal(meta)
-	if err != nil {
-		return err
-	}
-	_, err = s.db.W.ExecContext(context.Background(), `INSERT INTO conversation_history (user_id, agent_id, agent_run_id, conversation_id, role, content, metadata) VALUES (?, ?, ?, ?, 'assistant', ?, ?)`, userID, agentID, result.RunID, conversationID, result.Content, string(metadata))
-	return err
+	return to.AddReply(context.Background(), chats.Entry{UserID: userID, AgentID: agentID, RunID: runID, ChatID: conversationID, Content: content, Metadata: meta})
 }
 
 func (s *socketServices) Connect(ctx context.Context, userID int64, platform string, cfg map[string]any, agentID string) (any, error) {

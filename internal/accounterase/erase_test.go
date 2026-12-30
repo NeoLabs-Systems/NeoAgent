@@ -142,6 +142,10 @@ func TestExportMatchesNode(t *testing.T) {
 	// secret, which Node's redaction missed.
 	acc := w["data"].(map[string]any)["account"].(map[string]any)
 	acc["password_login_enabled"] = float64(1)
+	// Node had one chat per agent.
+	for _, c := range w["data"].(map[string]any)["conversations"].([]any) {
+		c.(map[string]any)["title_set"], c.(map[string]any)["read_history_id"] = float64(0), nil
+	}
 	if !reflect.DeepEqual(g, w) {
 		t.Errorf("export differs:\n got  %v\n want %v", g, w)
 	}

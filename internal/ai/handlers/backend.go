@@ -37,6 +37,8 @@ type Backend struct {
 	mu     sync.Mutex
 	diag   map[string]map[string]diagnosticState
 	sticky map[string]string
+
+	screens screens
 }
 
 var _ ai.ToolBackend = (*Backend)(nil)
@@ -72,6 +74,7 @@ func (b *Backend) ForgetRun(runID string) {
 	delete(b.diag, runID)
 	delete(b.sticky, runID)
 	b.mu.Unlock()
+	b.screens.release(runID)
 }
 
 // ResolveCallDevice returns the resolved device metadata ({id, label, provider})
@@ -308,6 +311,9 @@ func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name str
 			return dyn.Map{"error": err.Error()}, nil
 		}
 		args = staged
+	}
+	if refusal := b.screens.take(&runCopy, name, b.d.Now()); refusal != "" {
+		return attachDeviceInfo(dyn.Map{"error": refusal}, deviceInfo), nil
 	}
 	c := &call{b: b, session: s, run: &runCopy, name: name, args: args, stepID: stepID}
 	if err := b.acquireComputerControl(c); err != nil {

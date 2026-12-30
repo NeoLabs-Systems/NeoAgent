@@ -1,34 +1,20 @@
-package agentsapi
+package chats
 
 import (
-	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
-	"net/http/httptest"
 	"net/url"
 	"slices"
 	"testing"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 // The chat reads oldest first, merges other platforms' messages and pages
 // backwards with the cursor the previous page returned.
 func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, t.TempDir()+"/chat.db", dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	f := newFixture(t)
+	db := f.db
 	for _, statement := range []string{
-		`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x')`,
-		`INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('a1', 1, 'main', 'Main', 1)`,
 		// Both stored time formats, and a tie between the two tables.
 		`INSERT INTO conversation_history (user_id, agent_id, role, content, created_at) VALUES
 			(1, 'a1', 'user', 'one', '2026-01-01 10:00:00'),
@@ -39,12 +25,10 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 			(1, 'a1', 'user', 'four', 'telegram', NULL, '2026-01-01 10:02:00'),
 			(1, 'a1', 'user', 'web copy', 'web', NULL, '2026-01-01 10:05:00')`,
 	} {
-		if _, err := db.W.ExecContext(ctx, statement); err != nil {
+		if _, err := db.W.Exec(statement); err != nil {
 			t.Fatal(err)
 		}
 	}
-	mux := http.NewServeMux()
-	New(Config{DB: db, UserID: func(*http.Request) (int64, bool) { return 1, true }}).Routes(mux)
 
 	type page struct {
 		Messages            []map[string]any `json:"messages"`
@@ -54,12 +38,11 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 		NextBeforeID        string           `json:"nextBeforeId"`
 	}
 	get := func(params url.Values) (p page, contents []string) {
-		rec := httptest.NewRecorder()
-		mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/agents/chat-history?"+params.Encode(), nil))
-		if rec.Code != http.StatusOK {
-			t.Fatalf("status %d: %s", rec.Code, rec.Body)
+		code, body := f.call(t, 1, "GET", "/api/agents/chat-history?"+params.Encode(), "")
+		if code != http.StatusOK {
+			t.Fatalf("status %d: %s", code, body)
 		}
-		if err := json.Unmarshal(rec.Body.Bytes(), &p); err != nil {
+		if err := json.Unmarshal([]byte(body), &p); err != nil {
 			t.Fatal(err)
 		}
 		for _, m := range p.Messages {
@@ -107,10 +90,7 @@ func TestChatHistoryOrderMergeAndPaging(t *testing.T) {
 	}
 
 	params.Set("beforeId", "not-a-row-id")
-	rec := httptest.NewRecorder()
-	mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/agents/chat-history?"+params.Encode(), nil))
-	if rec.Code != http.StatusBadRequest {
-		t.Fatalf("malformed cursor status = %d", rec.Code)
+	if code, body := f.call(t, 1, "GET", "/api/agents/chat-history?"+params.Encode(), ""); code != http.StatusBadRequest || body != `{"error":"Invalid message cursor"}` {
+		t.Fatalf("malformed cursor: %d %s", code, body)
 	}
-
 }

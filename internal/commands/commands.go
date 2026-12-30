@@ -97,13 +97,15 @@ type Result struct {
 	Error    string    `json:"error,omitempty"`
 }
 
-// Context is who typed the command and where.
+// Context is who typed the command and where: a chat on a platform, or one of
+// the app's chats by its conversation (the agent's main chat when empty).
 type Context struct {
-	UserID   int64
-	AgentID  string
-	Source   string
-	Platform string
-	ChatID   string
+	UserID         int64
+	AgentID        string
+	Source         string
+	Platform       string
+	ChatID         string
+	ConversationID string
 }
 
 // Model is one entry of the model catalogue.
@@ -128,18 +130,19 @@ type Messages interface {
 
 // Engine is the agent loop: its active runs and a way to ask it for a reply.
 type Engine interface {
-	// StopRuns stops every active run of the user, restricted to agentID.
-	StopRuns(userID int64, agentID string)
+	// StopRuns stops every active run in a conversation.
+	StopRuns(userID int64, conversationID string)
 	ActiveRuns(userID int64, agentID string) int
-	// Reply runs the agent once and returns its text.
-	Reply(ctx context.Context, userID int64, prompt, agentID string) (string, error)
+	// Reply runs the agent once and returns its text. The app shows the run in
+	// the chat conversationID names; the conversation does not keep it.
+	Reply(ctx context.Context, userID int64, prompt, agentID, conversationID string) (string, error)
 }
 
 // Queues is the inbound message queue of the messaging domain.
 type Queues interface {
 	Summary(userID int64, agentID string) (running bool, pending int)
-	// CancelAll cancels running work and drops pending messages.
-	CancelAll(userID int64, agentID string)
+	// CancelChat cancels a chat's running work and drops its pending messages.
+	CancelChat(ctx context.Context, userID int64, agentID, platform, chatID string)
 	// ReleaseAbandonedJobs frees inbound jobs nobody works on any more.
 	ReleaseAbandonedJobs(userID int64, agentID string)
 }
@@ -159,11 +162,14 @@ type Catalog interface {
 	EnabledSkills() []string
 }
 
-// Conversations empties what the model reads of a chat.
+// Conversations empties chats.
 type Conversations interface {
+	// Clear empties what the model reads of a conversation.
 	Clear(ctx context.Context, conversationID string) error
-	// ClearWebChat does it for the app's chat.
-	ClearWebChat(ctx context.Context, userID int64, agentID string) error
+	// AppChat is the agent's main chat in the app.
+	AppChat(ctx context.Context, userID int64, agentID string) (string, error)
+	// ClearAppChat also empties what the app shows of the chat.
+	ClearAppChat(ctx context.Context, userID int64, conversationID string) error
 }
 
 // Config wires the router. Engine, Queues and Messaging may be nil
@@ -205,12 +211,12 @@ func (r *Router) Dispatch(ctx context.Context, input string, c Context) (Result,
 	if err != nil {
 		return Result{}, err
 	}
+	c.AgentID = agentID
 	switch resolved {
 	case "new":
-		c.AgentID = agentID
 		return r.clear(ctx, parsed, c)
 	case "stop":
-		return r.stop(ctx, c.UserID, agentID), nil
+		return r.stop(ctx, parsed, c)
 	case "help":
 		if c.Source == "messaging" && c.Platform == "discord" {
 			return Result{Handled: true, Content: helpCommands}, nil
@@ -239,35 +245,30 @@ func optional(s string) *string {
 }
 
 func (r *Router) clear(ctx context.Context, p Parsed, c Context) (Result, error) {
-	events := []Event{{Name: "chat:cleared", Payload: map[string]any{}}}
+	ids, err := r.chat(ctx, p, c)
+	if err != nil {
+		return Result{}, err
+	}
 	if p.Source == "messaging" {
-		platform, chatID := strings.TrimSpace(c.Platform), strings.TrimSpace(c.ChatID)
-		if platform != "" && chatID != "" {
-			ids, err := r.conversations(ctx, c.UserID, c.AgentID, platform, chatID)
-			if err != nil {
+		for _, id := range ids {
+			if err := r.cfg.Conversations.Clear(ctx, id); err != nil {
 				return Result{}, err
-			}
-			for _, id := range ids {
-				if err := r.cfg.Conversations.Clear(ctx, id); err != nil {
-					return Result{}, err
-				}
 			}
 		}
 		return Result{
-			Handled: true, Content: r.cfg.Messages.Fixed(ctx, c.UserID, c.AgentID, "contextCleared", nil), Events: events,
+			Handled: true, Content: r.cfg.Messages.Fixed(ctx, c.UserID, c.AgentID, "contextCleared", nil),
+			Events:   []Event{{Name: "chat:cleared", Payload: map[string]any{}}},
 			Metadata: &Metadata{Source: p.Source, Platform: optional(c.Platform), ChatID: optional(c.ChatID), WithChat: true},
 		}, nil
 	}
-	if _, err := r.cfg.DB.W.ExecContext(ctx, `DELETE FROM conversation_history WHERE user_id = ? AND agent_id = ?`, c.UserID, c.AgentID); err != nil {
+	if err := r.cfg.Conversations.ClearAppChat(ctx, c.UserID, ids[0]); err != nil {
 		return Result{}, err
 	}
-	if err := r.cfg.Conversations.ClearWebChat(ctx, c.UserID, c.AgentID); err != nil {
-		return Result{}, err
-	}
+	events := []Event{{Name: "chat:cleared", Payload: map[string]any{"conversationId": ids[0]}}}
 	if p.Source == "web" && r.cfg.Engine != nil {
 		// The model words the acknowledgement; there is no canned text.
 		reply, err := r.cfg.Engine.Reply(ctx, c.UserID,
-			"context was just cleared. say something very brief (1-2 sentences max) acknowledging the fresh start, in your own style. no tools needed.", c.AgentID)
+			"context was just cleared. say something very brief (1-2 sentences max) acknowledging the fresh start, in your own style. no tools needed.", c.AgentID, ids[0])
 		if err != nil {
 			return Result{Handled: true, Content: r.cfg.Messages.Fixed(ctx, c.UserID, c.AgentID, "contextCleared", nil), Events: events, Error: err.Error()}, nil
 		}
@@ -280,6 +281,23 @@ func (r *Router) clear(ctx context.Context, p Parsed, c Context) (Result, error)
 		Handled: true, Content: r.cfg.Messages.Fixed(ctx, c.UserID, c.AgentID, "contextCleared", nil), Events: events,
 		Metadata: &Metadata{Source: p.Source, Platform: optional(c.Platform)},
 	}, nil
+}
+
+// chat is the conversations of the chat the command was typed in: exactly one
+// in the app, and on a platform one per address the chat is known under.
+func (r *Router) chat(ctx context.Context, p Parsed, c Context) ([]string, error) {
+	if p.Source == "messaging" {
+		platform, chatID := strings.TrimSpace(c.Platform), strings.TrimSpace(c.ChatID)
+		if platform == "" || chatID == "" {
+			return nil, nil
+		}
+		return r.conversations(ctx, c.UserID, c.AgentID, platform, chatID)
+	}
+	if c.ConversationID != "" {
+		return []string{c.ConversationID}, nil
+	}
+	id, err := r.cfg.Conversations.AppChat(ctx, c.UserID, c.AgentID)
+	return []string{id}, err
 }
 
 // conversations finds the conversations of a chat: through the messaging
@@ -301,15 +319,22 @@ func (r *Router) conversations(ctx context.Context, userID int64, agentID, platf
 	return []string{id}, nil
 }
 
-func (r *Router) stop(ctx context.Context, userID int64, agentID string) Result {
+// stop ends what is going on in the chat it was typed in, and nothing else.
+func (r *Router) stop(ctx context.Context, p Parsed, c Context) (Result, error) {
+	ids, err := r.chat(ctx, p, c)
+	if err != nil {
+		return Result{}, err
+	}
 	if r.cfg.Engine != nil {
-		r.cfg.Engine.StopRuns(userID, agentID)
+		for _, id := range ids {
+			r.cfg.Engine.StopRuns(c.UserID, id)
+		}
 	}
-	if r.cfg.Queues != nil {
-		r.cfg.Queues.CancelAll(userID, agentID)
-		r.cfg.Queues.ReleaseAbandonedJobs(userID, agentID)
+	if r.cfg.Queues != nil && p.Source == "messaging" {
+		r.cfg.Queues.CancelChat(ctx, c.UserID, c.AgentID, strings.TrimSpace(c.Platform), strings.TrimSpace(c.ChatID))
+		r.cfg.Queues.ReleaseAbandonedJobs(c.UserID, c.AgentID)
 	}
-	return Result{Handled: true, Content: r.cfg.Messages.Fixed(ctx, userID, agentID, "stopped", nil)}
+	return Result{Handled: true, Content: r.cfg.Messages.Fixed(ctx, c.UserID, c.AgentID, "stopped", nil)}, nil
 }
 
 func (r *Router) status(userID int64, agentID string) Result {

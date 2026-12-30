@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -112,6 +113,7 @@ type run struct {
 	id      string
 	user    int64
 	agentID string
+	chat    string
 }
 
 type fakeEngine struct {
@@ -119,9 +121,9 @@ type fakeEngine struct {
 	stopped []string
 }
 
-func (e *fakeEngine) StopRuns(user int64, agent string) {
+func (e *fakeEngine) StopRuns(user int64, conversation string) {
 	for _, r := range e.runs {
-		if r.user == user && (agent == "" || r.agentID == agent) {
+		if r.user == user && r.chat == conversation {
 			e.stopped = append(e.stopped, r.id)
 		}
 	}
@@ -137,7 +139,7 @@ func (e *fakeEngine) ActiveRuns(user int64, agent string) int {
 	return n
 }
 
-func (*fakeEngine) Reply(context.Context, int64, string, string) (string, error) {
+func (*fakeEngine) Reply(context.Context, int64, string, string, string) (string, error) {
 	return "fresh!", nil
 }
 
@@ -173,10 +175,10 @@ func (q *fakeQueues) Summary(user int64, agent string) (bool, int) {
 	return running, pending
 }
 
-func (q *fakeQueues) CancelAll(user int64, agent string) {
+func (q *fakeQueues) CancelChat(_ context.Context, user int64, agent, platform, chat string) {
 	yes := true
-	for _, k := range q.keys(user, agent) {
-		item := q.byKey[k]
+	k := fmt.Sprintf("%d:%s:%s:%s", user, agent, platform, chat)
+	if item := q.byKey[k]; item != nil {
 		item.cancelRequested = &yes
 		if !item.running {
 			delete(q.byKey, k)
@@ -202,15 +204,26 @@ func (fakeCatalog) Models(context.Context, int64, string) ([]Model, error) { ret
 func (fakeCatalog) EnabledSkills() []string                                { return []string{"beta", "alpha"} }
 
 type fakeConversations struct {
+	db      *dbx.DB
 	cleared []string
-	web     int
+	app     []string
 }
 
 func (f *fakeConversations) Clear(_ context.Context, id string) error {
 	f.cleared = append(f.cleared, id)
 	return nil
 }
-func (f *fakeConversations) ClearWebChat(context.Context, int64, string) error { f.web++; return nil }
+func (f *fakeConversations) AppChat(context.Context, int64, string) (string, error) {
+	return "main-chat", nil
+}
+func (f *fakeConversations) ClearAppChat(_ context.Context, _ int64, id string) error {
+	f.app = append(f.app, id)
+	if f.db == nil {
+		return nil
+	}
+	_, err := f.db.W.Exec(`DELETE FROM conversation_history`)
+	return err
+}
 
 func TestScenarioMatchesNode(t *testing.T) {
 	sc := load(t)
@@ -253,21 +266,38 @@ func TestScenarioMatchesNode(t *testing.T) {
 		}
 	}
 
-	engine := &fakeEngine{runs: []run{{"r1", 1, mainID}, {"r2", 1, "other"}, {"r3", 2, mainID}}}
+	engine := &fakeEngine{runs: []run{{"r1", 1, mainID, "main-chat"}, {"r2", 1, "other", "x"}, {"r3", 2, mainID, "y"}}}
 	queues := &fakeQueues{byKey: map[string]*queue{
 		"1:" + mainID + ":web": {running: true, pending: 2, cancelRequested: new(bool)},
 		"1:" + mainID + ":tg":  {pending: 1},
 		"2:x:y":                {running: true, pending: 1},
 	}}
-	conversations := &fakeConversations{}
+	conversations := &fakeConversations{db: db}
 	router := New(Config{
 		DB: db, Agents: fakeAgents{mainID}, Messages: fakeMessages{}, Engine: engine, Queues: queues,
 		Messaging: fakeMessaging{}, Catalog: fakeCatalog{}, Conversations: conversations,
 	})
 
+	untouched := map[string]map[string]any{
+		"1:" + mainID + ":web": {"running": true, "pending": 2.0, "cancelRequested": false},
+		"1:" + mainID + ":tg":  {"running": false, "pending": 1.0, "cancelRequested": nil},
+		"2:x:y":                {"running": true, "pending": 1.0, "cancelRequested": nil},
+	}
 	for _, step := range sc.Results {
 		t.Run(step.Input, func(t *testing.T) {
 			engine.stopped, queues.released = nil, nil
+			// Node stopped and emptied everything an agent had in the app.
+			if step.Input == "/stop" && step.Context.Source != "messaging" {
+				step.Released = nil
+			}
+			if step.Queues != nil {
+				step.Queues = untouched
+			}
+			for _, e := range eventsOf(step.Result) {
+				if step.Context.Source != "messaging" {
+					e["payload"] = map[string]any{"conversationId": "main-chat"}
+				}
+			}
 			c := step.Context
 			got, err := router.Dispatch(ctx, step.Input, Context{UserID: c.UserID, AgentID: c.AgentID, Source: c.Source, Platform: c.Platform, ChatID: c.ChatID})
 			if err != nil {
@@ -326,9 +356,55 @@ func TestScenarioMatchesNode(t *testing.T) {
 			}
 		})
 	}
-	if conversations.web != 1 {
-		t.Errorf("web chat cleared %d times, want 1", conversations.web)
+	if !slices.Equal(conversations.app, []string{"main-chat"}) {
+		t.Errorf("app chats cleared: %v, want the main one", conversations.app)
 	}
+}
+
+// /stop and /new reach the chat they are typed in and no other.
+func TestStopAndNewStayInTheirChat(t *testing.T) {
+	ctx := context.Background()
+	busy := func() map[string]*queue {
+		return map[string]*queue{"1:a:telegram:t1": {running: true, pending: 1}, "1:a:telegram:t2": {pending: 1}}
+	}
+	engine := &fakeEngine{runs: []run{{"first", 1, "a", "chat-1"}, {"second", 1, "a", "chat-2"}, {"telegram", 1, "a", "c1"}}}
+	queues, conversations := &fakeQueues{byKey: busy()}, &fakeConversations{}
+	router := New(Config{Agents: fakeAgents{"a"}, Messages: fakeMessages{}, Engine: engine, Queues: queues, Messaging: fakeMessaging{}, Conversations: conversations})
+	dispatch := func(line string, c Context) Result {
+		t.Helper()
+		c.UserID = 1
+		result, err := router.Dispatch(ctx, line, c)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+
+	dispatch("/stop", Context{Source: "web", ConversationID: "chat-2"})
+	if !slices.Equal(engine.stopped, []string{"second"}) || len(queues.byKey) != 2 || len(queues.released) != 0 {
+		t.Fatalf("stopped %v, queues %v", engine.stopped, queues.byKey)
+	}
+	engine.stopped = nil
+	dispatch("/stop", Context{Source: "messaging", Platform: "telegram", ChatID: "t2"})
+	if !slices.Equal(engine.stopped, []string{"telegram"}) || queues.byKey["1:a:telegram:t2"] != nil || queues.byKey["1:a:telegram:t1"].cancelRequested != nil {
+		t.Fatalf("stopped %v, queues %v", engine.stopped, queues.byKey)
+	}
+
+	cleared := dispatch("/new", Context{Source: "web", ConversationID: "chat-2"})
+	if !slices.Equal(conversations.app, []string{"chat-2"}) || len(conversations.cleared) != 0 {
+		t.Fatalf("cleared %v %v", conversations.app, conversations.cleared)
+	}
+	if payload := cleared.Events[0].Payload.(map[string]any); payload["conversationId"] != "chat-2" {
+		t.Fatalf("event %v", payload)
+	}
+}
+
+func eventsOf(result map[string]any) (events []map[string]any) {
+	list, _ := result["events"].([]any)
+	for _, e := range list {
+		events = append(events, e.(map[string]any))
+	}
+	return events
 }
 
 func orNil(s []string) []string {
@@ -342,7 +418,7 @@ func orNilS(s []string) []string { return orNil(s) }
 
 type failingEngine struct{ fakeEngine }
 
-func (*failingEngine) Reply(context.Context, int64, string, string) (string, error) {
+func (*failingEngine) Reply(context.Context, int64, string, string, string) (string, error) {
 	return "", errors.New("model down")
 }
 
