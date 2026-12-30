@@ -41,12 +41,8 @@ jobs:
       - name: Check clean web bundle staging
         run: bash test/web_bundle_staging.sh
 
-      - name: Check formatting
-        run: |
-          unformatted="$(gofmt -l cmd internal registry)"
-          if [ -n "$unformatted" ]; then
-            echo "::error::gofmt needed:"; echo "$unformatted"; exit 1
-          fi
+      - name: Formatting, vet, staticcheck and tests
+        run: ./.neoagent/check
 
       - name: Test landing pages and firmware resampler
         run: |
@@ -54,12 +50,6 @@ jobs:
           node --test test/landing/notice-display.test.cjs
           cc -Wall -Wextra -Werror -std=c11 -Ifirmware/neoagent_wearable_esp32s3_amoled/components/voice/include test/firmware/pcm_resampler_test.c firmware/neoagent_wearable_esp32s3_amoled/components/voice/pcm_resampler.c -o "$RUNNER_TEMP/pcm_resampler_test"
           "$RUNNER_TEMP/pcm_resampler_test"
-
-      - name: Vet
-        run: go vet ./...
-
-      - name: Test
-        run: go test -race -count=1 ./...
 
       - name: Exercise Chromium integration without race instrumentation
         run: go test -count=1 ./internal/runtime/guest/browser
@@ -79,9 +69,6 @@ jobs:
 
       - name: Set up Go
         uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
-
-      - name: Staticcheck
-        run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
 
       - name: Vulnerability check
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...

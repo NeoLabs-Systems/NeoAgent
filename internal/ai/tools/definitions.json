@@ -3266,36 +3266,6 @@
    "availableWhen": true
   },
   {
-   "name": "workspace_rollback",
-   "group": "files",
-   "access": "write",
-   "sideEffect": "workspace",
-   "stateScope": "workspace",
-   "latencyClass": "local",
-   "untrusted": false,
-   "capabilities": [
-    "git",
-    "undo",
-    "rollback",
-    "restore",
-    "checkpoint"
-   ],
-   "prerequisites": [
-    "computer"
-   ],
-   "policy": {
-    "category": "file_write"
-   },
-   "whenToUse": [
-    "your changes made things worse and you cannot fix them forward"
-   ],
-   "description": "Automatic rollback is disabled in shared workspaces because ownership of changes cannot be proven. Use repo_diff and correct specific edits forward.",
-   "parameters": {
-    "type": "object",
-    "properties": {}
-   }
-  },
-  {
    "name": "repo_overview",
    "selection": "coding",
    "resultShape": "bounded",

@@ -38,9 +38,7 @@ go run ./cmd/neoagent serve
 | Command | Runs |
 |---|---|
 | `go test ./internal/<package>/...` | One package while you work |
-| `go test -race ./...` | Every Go test; CI runs this |
-| `go vet ./...` and `gofmt -l cmd internal` | Vet and formatting, both required by CI |
-| `go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...` | Staticcheck with `staticcheck.conf` |
+| `./.neoagent/check` | Everything a change to the Go code must pass: gofmt, `go vet`, staticcheck and `go test -race ./...`. CI runs it, and so does NeoAgent before it finishes work on this repository |
 | `cd flutter_app && flutter test --concurrency=2 test ../test/flutter/unit ../test/flutter/widget` | Flutter unit and widget tests |
 
 - **Recorded behaviour.** Many tests replay request/response scenarios and vectors in `testdata/`. A changed API response or prompt text fails them on purpose; update the recording together with the change.

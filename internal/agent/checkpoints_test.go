@@ -2,9 +2,11 @@ package agent
 
 import (
 	"context"
+	"encoding/json"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -13,6 +15,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
+	"github.com/NeoLabs-Systems/neoagent/internal/workspace/repotools"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
@@ -60,7 +63,9 @@ func (b *writingBackend) Execute(ctx context.Context, s *ai.Session, call ai.Cal
 	return map[string]any{"ok": true}, nil
 }
 
-func TestCheckpointsRecordWhatTheRunChanged(t *testing.T) {
+// newRepository is a committed repository with an a.txt and the given files.
+func newRepository(t *testing.T, scripts map[string]string) string {
+	t.Helper()
 	for _, bin := range []string{"git", "python3"} {
 		if _, err := exec.LookPath(bin); err != nil {
 			t.Skip(bin + " is not installed")
@@ -75,10 +80,23 @@ func TestCheckpointsRecordWhatTheRunChanged(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "a.txt"), []byte("one"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	if out, err := exec.Command("sh", "-c", "cd "+dir+" && git add a.txt && git commit -qm init").CombinedOutput(); err != nil {
+	for name, script := range scripts {
+		file := filepath.Join(dir, name)
+		if err := os.MkdirAll(filepath.Dir(file), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(file, []byte(script), 0o755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if out, err := exec.Command("sh", "-c", "cd "+dir+" && git add . && git commit -qm init").CombinedOutput(); err != nil {
 		t.Fatalf("commit: %v %s", err, out)
 	}
+	return dir
+}
 
+func TestCheckpointsRecordWhatTheRunChanged(t *testing.T) {
+	dir := newRepository(t, nil)
 	st := newStack(t,
 		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c1", "write_file", map[string]any{"path": "a.txt", "content": "two"})}},
 		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c2", "task_ledger", map[string]any{"goal": "check"})}},
@@ -105,6 +123,82 @@ func TestCheckpointsRecordWhatTheRunChanged(t *testing.T) {
 	}
 	if got := st.scalar(t, `SELECT COUNT(*) FROM agent_run_events WHERE run_id = 'run-cp' AND event_type = 'workspace.changed'`); got != "1" {
 		t.Fatalf("workspace events %s", got)
+	}
+}
+
+// repositoryBackend writes files and runs run_tests for real.
+type repositoryBackend struct{ localWorkspace }
+
+func (b repositoryBackend) Run(ctx context.Context, script string, timeout time.Duration) (dyn.Map, error) {
+	return b.RunInWorkspace(ctx, 1, "", "", script, timeout)
+}
+
+func (b repositoryBackend) Execute(ctx context.Context, _ *ai.Session, call ai.Call, _ string) (any, error) {
+	if call.Name == "run_tests" {
+		result, err := repotools.RunTests(ctx, b, call.Arguments, nil, "", "")
+		if err != nil {
+			return nil, err
+		}
+		// The loop gets results as plain JSON.
+		raw, err := json.Marshal(result)
+		if err != nil {
+			return nil, err
+		}
+		var plain any
+		err = json.Unmarshal(raw, &plain)
+		return plain, err
+	}
+	if err := os.WriteFile(filepath.Join(b.dir, dyn.Str(call.Arguments["path"])), []byte(dyn.Str(call.Arguments["content"])), 0o644); err != nil {
+		return nil, err
+	}
+	return map[string]any{"success": true}, nil
+}
+
+// The check writes a file of its own each time, which must not make the
+// repository due again.
+const countingCheck = `#!/bin/sh
+cd "$(dirname "$0")/.."
+echo run >> runs.txt
+if ! grep -q good a.txt; then echo "a.txt is not good"; exit 1; fi
+`
+
+func TestTheRepositoryCheckDecidesWhenARunIsDone(t *testing.T) {
+	write := func(id, content string) llm.Event {
+		return llm.Event{ToolCalls: []llm.ToolCall{toolCall(id, "write_file", map[string]any{"path": "a.txt", "content": content})}}
+	}
+	for _, tc := range []struct {
+		name    string
+		scripts map[string]string
+		turns   []llm.Event
+		answer  string
+		runs    int
+	}{
+		{"it fails, is fixed and passes", map[string]string{ai.ProjectCheck: countingCheck},
+			[]llm.Event{write("c1", "bad"), {Content: "Done."}, write("c2", "good"), {Content: "Fixed."}}, "Fixed.", 2},
+		{"it cannot be fixed", map[string]string{ai.ProjectCheck: countingCheck},
+			[]llm.Event{write("c1", "bad"), {Content: "Done."}, {Content: "a.txt is still bad."}}, "a.txt is still bad.", 1},
+		{"none is declared", nil, []llm.Event{write("c1", "bad"), {Content: "Done."}}, "Done.", 0},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			dir := newRepository(t, tc.scripts)
+			st := newStack(t, tc.turns...)
+			st.engine.deps.Backend = repositoryBackend{localWorkspace{dir: dir}}
+			st.engine.deps.Commands = localWorkspace{dir: dir}
+			got, err := st.engine.Run(context.Background(), 1, "Edit a.txt", Options{RunID: "run-check"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Content != tc.answer {
+				t.Errorf("answered %q, want %q", got.Content, tc.answer)
+			}
+			log, _ := os.ReadFile(filepath.Join(dir, "runs.txt"))
+			if runs := strings.Count(string(log), "run"); runs != tc.runs {
+				t.Errorf("the check ran %d times, want %d", runs, tc.runs)
+			}
+			if steps := st.scalar(t, `SELECT COUNT(*) FROM agent_steps WHERE run_id = 'run-check' AND tool_name = 'run_tests'`); steps != strconv.Itoa(tc.runs) {
+				t.Errorf("%s recorded steps, want %d", steps, tc.runs)
+			}
+		})
 	}
 }
 

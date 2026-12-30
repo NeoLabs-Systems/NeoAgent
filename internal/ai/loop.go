@@ -699,7 +699,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			// Follow-ups that arrived while the model wrote this, and the results
 			// of work it started in the background, are read before anything is
 			// delivered.
-			if env.Controls.HasPendingSteering() || env.Controls.AwaitBackgroundWork(turnCtx) {
+			if !s.settled(turnCtx) || !s.passesChecks(turnCtx) {
 				continue
 			}
 			env.Controls.OpenSteeringIntake(false)
@@ -716,7 +716,8 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 		if env.AfterToolTurn != nil {
 			env.AfterToolTurn(ctx, s, decision, turn)
 		}
-		if turn.TerminalAnswer != nil && !env.Controls.HasPendingSteering() && !env.Controls.AwaitBackgroundWork(turnCtx) {
+		// A question is not the end of the work, so the checks wait for that.
+		if turn.TerminalAnswer != nil && s.settled(turnCtx) && (turn.AsksUser || s.passesChecks(turnCtx)) {
 			env.Controls.OpenSteeringIntake(false)
 			return LoopResult{Type: "answer", Content: *turn.TerminalAnswer}, nil
 		}
