@@ -90,11 +90,26 @@ type toolSources struct {
 	// no embedding provider answers.
 	Embed              func(ctx context.Context, text string) ([]float32, error)
 	SetRunDeviceTarget func(runID, target string)
+	Trace              func(ctx context.Context, run *handlers.Run, device string) context.Context
 	// RemoteAgents backs the a2a_* tools.
 	RemoteAgents handlers.RemoteAgents
 	Canvases     *canvas.Service
 	Getenv       func(string) string
 	Version      string
+}
+
+// computerWorkspace is the file service of the users' computers.
+func computerWorkspace(m *runtime.Manager, workspaces *workspace.Manager) *handlers.ComputerWorkspace {
+	return &handlers.ComputerWorkspace{
+		Request: func(ctx context.Context, userID int64, method, path string, body any, deviceTarget string) (dyn.Map, error) {
+			return guestMap(m.RequestComputer(ctx, userKey(userID), method, path, body, deviceTarget, runtime.RequestOptions{}))
+		},
+		Resolve: resolverOf(workspaces),
+		Local:   workspaces,
+		UseLocal: func(userID int64, deviceTarget string) bool {
+			return m.CloudWorkspaceLocal(userKey(userID), deviceTarget)
+		},
+	}
 }
 
 // buildToolBackend turns the domain services into the tool backend.
@@ -109,6 +124,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 		DB:                 s.DB,
 		Tools:              s.Tools,
 		SetRunDeviceTarget: s.SetRunDeviceTarget,
+		Trace:              s.Trace,
 		BraveSearchKey:     getenv("BRAVE_SEARCH_API_KEY"),
 		HTTP:               handlers.NewHTTPRequester(s.Version, getenv),
 		URLCheck: func(ctx context.Context, raw string) (bool, string) {
@@ -122,16 +138,7 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 	if s.Computer != nil {
 		d.Runtime = toolRuntime{m: s.Computer, android: s.Android}
 		d.Devices = toolDeviceResolver{m: s.Computer}
-		d.Workspace = &handlers.ComputerWorkspace{
-			Request: func(ctx context.Context, userID int64, method, path string, body any, deviceTarget string) (dyn.Map, error) {
-				return guestMap(s.Computer.RequestComputer(ctx, userKey(userID), method, path, body, deviceTarget, runtime.RequestOptions{}))
-			},
-			Resolve: resolverOf(s.Workspaces),
-			Local:   s.Workspaces,
-			UseLocal: func(userID int64, deviceTarget string) bool {
-				return s.Computer.CloudWorkspaceLocal(userKey(userID), deviceTarget)
-			},
-		}
+		d.Workspace = computerWorkspace(s.Computer, s.Workspaces)
 	}
 	if s.Memory != nil {
 		d.Memory = toolMemory{m: s.Memory}
@@ -862,7 +869,7 @@ type toolArtifacts struct{ s *artifacts.Store }
 func (t toolArtifacts) CreateBuffer(ctx context.Context, userID int64, a handlers.NewArtifact) (handlers.StoredArtifact, error) {
 	stored, err := t.s.CreateBufferArtifact(ctx, userKey(userID), artifacts.File{
 		Kind: a.Kind, Backend: a.Backend, Extension: a.Extension, ContentType: a.ContentType,
-		FilenameBase: a.FilenameBase, Content: a.Content, Metadata: a.Metadata,
+		FilenameBase: a.FilenameBase, OriginalFilename: a.Name, Content: a.Content, Metadata: a.Metadata, Internal: a.Internal,
 	})
 	if err != nil {
 		return handlers.StoredArtifact{}, err

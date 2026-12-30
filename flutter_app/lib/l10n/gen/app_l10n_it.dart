@@ -14673,4 +14673,99 @@ class AppL10nIt extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Come funzionano l\'accesso delegato, le catene e l\'uscita da un team.';
+
+  @override
+  String get library => 'Libreria';
+
+  @override
+  String get librarySubtitle =>
+      'Ciò che i tuoi agenti hanno creato, catturato e citato.';
+
+  @override
+  String get libraryImages => 'Immagini';
+
+  @override
+  String get libraryLinks => 'Link';
+
+  @override
+  String get librarySearch => 'Cerca nomi, cartelle e chat';
+
+  @override
+  String get libraryAllComputers => 'Tutti i computer';
+
+  @override
+  String get libraryBrowseFiles => 'Tutti i file';
+
+  @override
+  String get libraryFilesPrivate => 'File non condivisi';
+
+  @override
+  String get libraryEmpty => 'Ancora niente qui';
+
+  @override
+  String get libraryEmptyBody =>
+      'Qui si raccolgono immagini, file e link dei tuoi agenti.';
+
+  @override
+  String get libraryNoMatch => 'Nessun risultato';
+
+  @override
+  String get libraryNoMatchBody => 'Prova un’altra parola o meno filtri.';
+
+  @override
+  String get libraryShowEverything => 'Mostra tutto';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer è spento. I suoi file si apriranno quando sarà acceso.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer non è connesso. I suoi file si apriranno quando tornerà.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer non condivide i suoi file con NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Questo computer non è raggiungibile al momento.';
+
+  @override
+  String get libraryFileGone => 'Questo file non c’è più.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file modificati',
+      one: '1 file modificato',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Scarica';
+
+  @override
+  String get libraryShowInFolder => 'Mostra nella cartella';
+
+  @override
+  String get libraryOpenCanvas => 'Apri area di lavoro';
+
+  @override
+  String get libraryOfChat => 'Mostra nella libreria';
+
+  @override
+  String get libraryEmptyFolder => 'Questa cartella è vuota.';
+
+  @override
+  String get libraryNoPreview => 'Nessuna anteprima per questo file.';
+
+  @override
+  String get libraryPreviewCut => 'È mostrato solo l’inizio.';
 }

@@ -14605,4 +14605,99 @@ class AppL10nNl extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Hoe gedelegeerde toegang, ketens en het verlaten van een team werken.';
+
+  @override
+  String get library => 'Bibliotheek';
+
+  @override
+  String get librarySubtitle =>
+      'Wat je agenten hebben gemaakt, vastgelegd en genoemd.';
+
+  @override
+  String get libraryImages => 'Afbeeldingen';
+
+  @override
+  String get libraryLinks => 'Links';
+
+  @override
+  String get librarySearch => 'Zoek namen, mappen en chats';
+
+  @override
+  String get libraryAllComputers => 'Alle computers';
+
+  @override
+  String get libraryBrowseFiles => 'Alle bestanden';
+
+  @override
+  String get libraryFilesPrivate => 'Bestanden niet gedeeld';
+
+  @override
+  String get libraryEmpty => 'Hier is nog niets';
+
+  @override
+  String get libraryEmptyBody =>
+      'Afbeeldingen, bestanden en links van je agenten komen hier samen.';
+
+  @override
+  String get libraryNoMatch => 'Niets gevonden';
+
+  @override
+  String get libraryNoMatchBody => 'Probeer een ander woord of minder filters.';
+
+  @override
+  String get libraryShowEverything => 'Alles tonen';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer staat uit. De bestanden gaan open zodra hij draait.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer is niet verbonden. De bestanden gaan open zodra hij terug is.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer deelt zijn bestanden niet met NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Deze computer is nu niet bereikbaar.';
+
+  @override
+  String get libraryFileGone => 'Dit bestand is er niet meer.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gewijzigde bestanden',
+      one: '1 gewijzigd bestand',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Downloaden';
+
+  @override
+  String get libraryShowInFolder => 'Tonen in map';
+
+  @override
+  String get libraryOpenCanvas => 'Canvas openen';
+
+  @override
+  String get libraryOfChat => 'Tonen in bibliotheek';
+
+  @override
+  String get libraryEmptyFolder => 'Deze map is leeg.';
+
+  @override
+  String get libraryNoPreview => 'Er is geen voorbeeld van dit bestand.';
+
+  @override
+  String get libraryPreviewCut => 'Alleen het begin wordt getoond.';
 }

@@ -483,6 +483,56 @@ func Steps() []dbx.Step {
 				WHERE c.platform = 'web' AND c.platform_chat_id = 'primary'`)
 			return err
 		},
+		// 29: a stored file knows which agent and run made it, and on which
+		// computer. series joins those that are shown as one: the screenshots of a
+		// run, or the copies of one workspace file. internal ones are for the server
+		// and the model only. What older rows can say comes from the steps of the
+		// runs: the first step that names a file is the one that made it. A
+		// screenshot no step names was the live view of a computer. picture is the
+		// last overall picture an agent took of a canvas.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `
+			ALTER TABLE artifacts ADD COLUMN agent_id TEXT NOT NULL DEFAULT '';
+			ALTER TABLE artifacts ADD COLUMN run_id TEXT NOT NULL DEFAULT '';
+			ALTER TABLE artifacts ADD COLUMN device TEXT NOT NULL DEFAULT '';
+			ALTER TABLE artifacts ADD COLUMN series TEXT NOT NULL DEFAULT '';
+			ALTER TABLE artifacts ADD COLUMN internal INTEGER NOT NULL DEFAULT 0;
+			CREATE INDEX idx_artifacts_series ON artifacts(user_id, series, created_at DESC) WHERE series != '';
+			ALTER TABLE canvases ADD COLUMN picture TEXT NOT NULL DEFAULT '';
+			CREATE TEMP TABLE made_by (id TEXT PRIMARY KEY, run_id TEXT NOT NULL) WITHOUT ROWID;
+			INSERT OR IGNORE INTO made_by SELECT substr(screenshot_path, 16, 36), run_id FROM agent_steps
+				WHERE screenshot_path LIKE '/api/artifacts/%' ORDER BY rowid;
+			INSERT OR IGNORE INTO made_by SELECT substr(result, instr(result, '/api/artifacts/') + 15, 36), run_id FROM agent_steps
+				WHERE instr(result, '/api/artifacts/') > 0 ORDER BY rowid;
+			UPDATE artifacts SET run_id = r.id, agent_id = COALESCE(r.agent_id, ''),
+				device = CASE WHEN kind IN ('browser-screenshot', 'desktop-screenshot') THEN COALESCE(r.device_target, '') ELSE '' END
+				FROM made_by m JOIN agent_runs r ON r.id = m.run_id WHERE m.id = artifacts.id AND r.user_id = artifacts.user_id;
+			DROP TABLE made_by;
+			UPDATE artifacts SET internal = 1 WHERE kind IN ('command-output', 'tool-result', 'canvas') OR kind LIKE '%-screenshot' AND run_id = '';
+			UPDATE artifacts SET series = 'screens:' || run_id WHERE kind LIKE '%-screenshot' AND run_id != '';
+			UPDATE artifacts SET series = 'file::' || replace(json_extract(metadata_json, '$.workspacePath'), '/home/neo/workspace/', '')
+				WHERE kind = 'workspace-file' AND json_valid(metadata_json) AND json_extract(metadata_json, '$.workspacePath') IS NOT NULL`)
+			return err
+		},
+		// 30: which files of the workspaces agents worked on. The computer has the
+		// file; this only says where it is, so files of a computer that is off are
+		// listed too. A folder stands for everything in it when a run changed many.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE workspace_files (
+				user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+				device TEXT NOT NULL,
+				path TEXT NOT NULL,
+				folder INTEGER NOT NULL DEFAULT 0,
+				content_type TEXT NOT NULL DEFAULT '',
+				size INTEGER NOT NULL DEFAULT 0,
+				changed_at TEXT NOT NULL,
+				agent_id TEXT NOT NULL DEFAULT '',
+				run_id TEXT NOT NULL DEFAULT '',
+				PRIMARY KEY (user_id, device, path)
+			) WITHOUT ROWID;
+			CREATE INDEX idx_workspace_files_changed ON workspace_files(user_id, changed_at DESC)`)
+			return err
+		},
 	)
 }
 

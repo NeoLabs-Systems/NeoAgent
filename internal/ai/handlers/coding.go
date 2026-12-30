@@ -76,6 +76,7 @@ func (l artifactLogs) SaveLog(ctx context.Context, content []byte, runID, stepID
 		Kind: "command-output", Backend: "computer", Extension: "log", ContentType: "text/plain; charset=utf-8",
 		FilenameBase: "test-run", Content: content,
 		Metadata: dyn.Map{"runId": nilIfEmpty(runID), "stepId": nilIfEmpty(stepID)},
+		Internal: true,
 	})
 	if err != nil {
 		return "", err

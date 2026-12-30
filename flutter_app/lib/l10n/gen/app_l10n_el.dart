@@ -14671,4 +14671,100 @@ class AppL10nEl extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Πώς λειτουργούν η εξουσιοδοτημένη πρόσβαση, οι αλυσίδες και η αποχώρηση από μια ομάδα.';
+
+  @override
+  String get library => 'Βιβλιοθήκη';
+
+  @override
+  String get librarySubtitle =>
+      'Όσα δημιούργησαν, κατέγραψαν και ανέφεραν οι πράκτορές σας.';
+
+  @override
+  String get libraryImages => 'Εικόνες';
+
+  @override
+  String get libraryLinks => 'Σύνδεσμοι';
+
+  @override
+  String get librarySearch => 'Αναζήτηση ονομάτων, φακέλων και συνομιλιών';
+
+  @override
+  String get libraryAllComputers => 'Όλοι οι υπολογιστές';
+
+  @override
+  String get libraryBrowseFiles => 'Όλα τα αρχεία';
+
+  @override
+  String get libraryFilesPrivate => 'Τα αρχεία δεν κοινοποιούνται';
+
+  @override
+  String get libraryEmpty => 'Τίποτα εδώ ακόμη';
+
+  @override
+  String get libraryEmptyBody =>
+      'Εδώ συγκεντρώνονται εικόνες, αρχεία και σύνδεσμοι από τους πράκτορές σας.';
+
+  @override
+  String get libraryNoMatch => 'Δεν βρέθηκε τίποτα';
+
+  @override
+  String get libraryNoMatchBody => 'Δοκιμάστε άλλη λέξη ή λιγότερα φίλτρα.';
+
+  @override
+  String get libraryShowEverything => 'Εμφάνιση όλων';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return 'Εκτός λειτουργίας: $computer. Τα αρχεία του θα ανοίγουν μόλις λειτουργήσει.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return 'Χωρίς σύνδεση: $computer. Τα αρχεία του θα ανοίγουν μόλις επιστρέψει.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return 'Τα αρχεία δεν κοινοποιούνται στο NeoAgent: $computer.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Δεν υπάρχει πρόσβαση σε αυτόν τον υπολογιστή αυτή τη στιγμή.';
+
+  @override
+  String get libraryFileGone => 'Αυτό το αρχείο δεν υπάρχει πια.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count αλλαγμένα αρχεία',
+      one: '1 αλλαγμένο αρχείο',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Λήψη';
+
+  @override
+  String get libraryShowInFolder => 'Εμφάνιση στον φάκελο';
+
+  @override
+  String get libraryOpenCanvas => 'Άνοιγμα καμβά';
+
+  @override
+  String get libraryOfChat => 'Εμφάνιση στη βιβλιοθήκη';
+
+  @override
+  String get libraryEmptyFolder => 'Αυτός ο φάκελος είναι κενός.';
+
+  @override
+  String get libraryNoPreview =>
+      'Δεν υπάρχει προεπισκόπηση για αυτό το αρχείο.';
+
+  @override
+  String get libraryPreviewCut => 'Εμφανίζεται μόνο η αρχή.';
 }

@@ -250,6 +250,8 @@ type Deps struct {
 	// Computers lets the engine watch the commands runs left running in the
 	// background; nil leaves them unwatched.
 	Computers Computers
+	// JobEnded hears of a command that ended after running in the background.
+	JobEnded func(job EndedJob)
 }
 
 // Stats receives the anonymous product counts of runs, tool calls and model

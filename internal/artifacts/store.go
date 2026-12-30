@@ -27,6 +27,11 @@ type File struct {
 	Kind, Backend, Extension, ContentType, FilenameBase, OriginalFilename string
 	Content                                                               []byte
 	Metadata                                                              map[string]any
+	// Series joins artifacts that are shown as one entry, the newest of them.
+	Series string
+	// Internal says that only the server and the model work with it, so it is
+	// not among what the user finds in the library.
+	Internal bool
 }
 
 // Stored is a written artifact.
@@ -57,6 +62,10 @@ func sanitizeSegment(value, fallback string) string {
 func URL(id string) string {
 	return "/api/artifacts/" + encodeSegment(strings.TrimSpace(id)) + "/content"
 }
+
+// Name is what the user knows an artifact by. One that got no name of its own
+// is called like its file, which starts with the id.
+func Name(id, original string) string { return strings.TrimPrefix(original, id+"-") }
 
 func encodeSegment(s string) string {
 	var b strings.Builder
@@ -133,8 +142,11 @@ func (s *Store) CreateBufferArtifact(ctx context.Context, userKey string, f File
 	if f.ContentType != "" {
 		contentType = f.ContentType
 	}
-	if _, err := s.DB.W.ExecContext(ctx, `INSERT INTO artifacts (id, user_id, kind, backend, content_type, storage_path, original_filename, byte_size, metadata_json)
-      VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)`, id, userKey, kind, backend, contentType, storagePath, original, string(meta)); err != nil {
+	origin := OriginFrom(ctx)
+	if _, err := s.DB.W.ExecContext(ctx, `INSERT INTO artifacts (id, user_id, kind, backend, content_type, storage_path, original_filename, byte_size, metadata_json,
+			agent_id, run_id, device, series, internal)
+		VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?)`, id, userKey, kind, backend, contentType, storagePath, original, string(meta),
+		origin.AgentID, origin.RunID, origin.Device, f.Series, f.Internal); err != nil {
 		return Stored{}, err
 	}
 	fail := func(err error) (Stored, error) {

@@ -814,6 +814,55 @@ class DesktopCompanionActions {
     return <String, Object?>{'results': results};
   }
 
+  /// The files under [path] that changed in the last [within], those programs
+  /// keep for themselves aside.
+  Future<Map<String, Object?>> changedFiles({
+    required String path,
+    required Duration within,
+    required int maxResults,
+    String? workspaceRoot,
+  }) async {
+    final rootPath = _resolveWorkspaceDirectory(workspaceRoot).absolute.path;
+    final since = DateTime.now().subtract(within);
+    final results = <Map<String, Object?>>[];
+    final folders = <Directory>[
+      await _workspaceEntity(path, directory: true, workspaceRoot: workspaceRoot)
+          as Directory,
+    ];
+    while (folders.isNotEmpty && results.length < maxResults) {
+      // One the companion may not look into has nothing to tell.
+      final entries = folders
+          .removeLast()
+          .list(followLinks: false)
+          .handleError((_) {}, test: (error) => error is FileSystemException);
+      await for (final entity in entries) {
+        final name = entity.uri.pathSegments.lastWhere((part) => part.isNotEmpty);
+        if (name.startsWith('.') || name == 'node_modules') continue;
+        if (entity is Directory) folders.add(entity);
+        if (entity is! File || results.length >= maxResults) continue;
+        final stat = await entity.stat();
+        // A download keeps the time it was written elsewhere; the other one says
+        // when it arrived here.
+        final changed = stat.changed.isAfter(stat.modified)
+            ? stat.changed
+            : stat.modified;
+        if (changed.isBefore(since)) continue;
+        results.add(<String, Object?>{
+          'path': entity.absolute.path
+              .substring(rootPath.length)
+              .replaceAll('\\', '/')
+              .replaceFirst(RegExp(r'^/+'), ''),
+          'size': stat.size,
+          'modifiedAt': changed.toUtc().toIso8601String(),
+        });
+      }
+    }
+    return <String, Object?>{
+      'results': results,
+      'truncated': results.length >= maxResults,
+    };
+  }
+
   Future<Map<String, Object?>> getTree() async {
     if (_isPhone) return _nativeBridge.getTree();
     return <String, Object?>{

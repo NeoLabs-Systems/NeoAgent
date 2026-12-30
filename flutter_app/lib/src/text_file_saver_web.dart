@@ -37,3 +37,9 @@ Future<bool> saveBytesFile({
   Timer(const Duration(seconds: 5), () => web.URL.revokeObjectURL(url));
   return true;
 }
+
+/// A browser has no such place; it shows files itself.
+Future<Uri> keepTemporaryFile({
+  required String fileName,
+  required Uint8List bytes,
+}) => throw UnsupportedError('There are no temporary files here.');

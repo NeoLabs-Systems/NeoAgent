@@ -40,6 +40,14 @@ type jobWatch struct {
 	on bool
 }
 
+// EndedJob is a background command that is over.
+type EndedJob struct {
+	UserID         int64
+	AgentID, RunID string
+	Computer       string
+	Took           time.Duration
+}
+
 type backgroundJob struct {
 	ID, AgentID, RunID, DeviceTarget, ProcessID, Command, Route, Status string
 	UserID                                                              int64
@@ -234,7 +242,13 @@ func (e *Engine) endJob(ctx context.Context, j *backgroundJob, status string, co
 	if err != nil {
 		return
 	}
-	if n, _ := res.RowsAffected(); n != 1 || quiet {
+	if n, _ := res.RowsAffected(); n != 1 {
+		return
+	}
+	if status != "lost" && e.deps.JobEnded != nil {
+		e.deps.JobEnded(EndedJob{UserID: j.UserID, AgentID: j.AgentID, RunID: j.RunID, Computer: j.DeviceTarget, Took: ran})
+	}
+	if quiet {
 		return
 	}
 	j.Status, j.ExitCode = status, exit

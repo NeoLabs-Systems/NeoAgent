@@ -14611,4 +14611,100 @@ class AppL10nLt extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Kaip veikia deleguota prieiga, grandinės ir išėjimas iš komandos.';
+
+  @override
+  String get library => 'Biblioteka';
+
+  @override
+  String get librarySubtitle =>
+      'Ką jūsų agentai sukūrė, užfiksavo ir paminėjo.';
+
+  @override
+  String get libraryImages => 'Vaizdai';
+
+  @override
+  String get libraryLinks => 'Nuorodos';
+
+  @override
+  String get librarySearch => 'Ieškoti pavadinimų, aplankų ir pokalbių';
+
+  @override
+  String get libraryAllComputers => 'Visi kompiuteriai';
+
+  @override
+  String get libraryBrowseFiles => 'Visi failai';
+
+  @override
+  String get libraryFilesPrivate => 'Failai nebendrinami';
+
+  @override
+  String get libraryEmpty => 'Čia dar nieko nėra';
+
+  @override
+  String get libraryEmptyBody =>
+      'Čia kaupiasi jūsų agentų vaizdai, failai ir nuorodos.';
+
+  @override
+  String get libraryNoMatch => 'Nieko nerasta';
+
+  @override
+  String get libraryNoMatchBody => 'Pabandykite kitą žodį arba mažiau filtrų.';
+
+  @override
+  String get libraryShowEverything => 'Rodyti viską';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer išjungtas. Failus bus galima atidaryti, kai jis veiks.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer neprijungtas. Failus bus galima atidaryti, kai jis grįš.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer nebendrina savo failų su „NeoAgent“.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Šis kompiuteris dabar nepasiekiamas.';
+
+  @override
+  String get libraryFileGone => 'Šio failo nebėra.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pakeistų failų',
+      few: '$count pakeisti failai',
+      one: '$count pakeistas failas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Atsisiųsti';
+
+  @override
+  String get libraryShowInFolder => 'Rodyti aplanke';
+
+  @override
+  String get libraryOpenCanvas => 'Atidaryti drobę';
+
+  @override
+  String get libraryOfChat => 'Rodyti bibliotekoje';
+
+  @override
+  String get libraryEmptyFolder => 'Šis aplankas tuščias.';
+
+  @override
+  String get libraryNoPreview => 'Šio failo peržiūros nėra.';
+
+  @override
+  String get libraryPreviewCut => 'Rodoma tik pradžia.';
 }

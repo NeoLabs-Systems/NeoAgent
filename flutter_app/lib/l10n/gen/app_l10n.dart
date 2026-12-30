@@ -24039,6 +24039,162 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'How delegated access, chains, and leaving a team work.'**
   String get settingsTeamHowItWorksDescription;
+
+  /// No description provided for @library.
+  ///
+  /// In en, this message translates to:
+  /// **'Library'**
+  String get library;
+
+  /// No description provided for @librarySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your agents made, captured and mentioned.'**
+  String get librarySubtitle;
+
+  /// No description provided for @libraryImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get libraryImages;
+
+  /// No description provided for @libraryLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Links'**
+  String get libraryLinks;
+
+  /// No description provided for @librarySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search names, folders and chats'**
+  String get librarySearch;
+
+  /// No description provided for @libraryAllComputers.
+  ///
+  /// In en, this message translates to:
+  /// **'All computers'**
+  String get libraryAllComputers;
+
+  /// No description provided for @libraryBrowseFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'All files'**
+  String get libraryBrowseFiles;
+
+  /// No description provided for @libraryFilesPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Files not shared'**
+  String get libraryFilesPrivate;
+
+  /// No description provided for @libraryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get libraryEmpty;
+
+  /// No description provided for @libraryEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures, files and links from your agents collect here.'**
+  String get libraryEmptyBody;
+
+  /// No description provided for @libraryNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get libraryNoMatch;
+
+  /// No description provided for @libraryNoMatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another word or fewer filters.'**
+  String get libraryNoMatchBody;
+
+  /// No description provided for @libraryShowEverything.
+  ///
+  /// In en, this message translates to:
+  /// **'Show everything'**
+  String get libraryShowEverything;
+
+  /// No description provided for @libraryComputerOff.
+  ///
+  /// In en, this message translates to:
+  /// **'{computer} is off. Its files open once it runs.'**
+  String libraryComputerOff(String computer);
+
+  /// No description provided for @libraryComputerAway.
+  ///
+  /// In en, this message translates to:
+  /// **'{computer} is not connected. Its files open once it is back.'**
+  String libraryComputerAway(String computer);
+
+  /// No description provided for @libraryComputerPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'{computer} does not share its files with NeoAgent.'**
+  String libraryComputerPrivate(String computer);
+
+  /// No description provided for @libraryComputerOutOfReach.
+  ///
+  /// In en, this message translates to:
+  /// **'This computer is out of reach right now.'**
+  String get libraryComputerOutOfReach;
+
+  /// No description provided for @libraryFileGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is no longer there.'**
+  String get libraryFileGone;
+
+  /// No description provided for @libraryChangedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 changed file} other{{count} changed files}}'**
+  String libraryChangedFiles(int count);
+
+  /// No description provided for @libraryDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get libraryDownload;
+
+  /// No description provided for @libraryShowInFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in folder'**
+  String get libraryShowInFolder;
+
+  /// No description provided for @libraryOpenCanvas.
+  ///
+  /// In en, this message translates to:
+  /// **'Open canvas'**
+  String get libraryOpenCanvas;
+
+  /// No description provided for @libraryOfChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Show in Library'**
+  String get libraryOfChat;
+
+  /// No description provided for @libraryEmptyFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'This folder is empty.'**
+  String get libraryEmptyFolder;
+
+  /// No description provided for @libraryNoPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no preview for this file.'**
+  String get libraryNoPreview;
+
+  /// No description provided for @libraryPreviewCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the beginning is shown.'**
+  String get libraryPreviewCut;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

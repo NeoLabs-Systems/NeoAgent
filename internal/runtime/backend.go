@@ -16,6 +16,9 @@ type Artifact struct {
 	Kind, Backend, Extension, ContentType, FilenameBase string
 	Content                                             []byte
 	Metadata                                            map[string]any
+	// Internal says that it is not a screenshot but something only the server
+	// and the model read.
+	Internal bool
 }
 
 // StoredArtifact is where an artifact landed.
@@ -390,6 +393,7 @@ func (b *VMBackend) materializeOutput(ctx context.Context, client *GuestClient, 
 				"stdoutBytes": result.Float("stdoutBytes"), "stderrBytes": result.Float("stderrBytes"),
 				"complete": complete,
 			},
+			Internal: true,
 		})
 	}
 	if err != nil {

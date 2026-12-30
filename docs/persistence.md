@@ -20,6 +20,7 @@ The server opens both databases in the configured data directory in `cmd/neoagen
 | Agents | `agents`, `agent_settings`, `agent_delegations` |
 | Conversations | `conversations`, `conversation_messages`, `conversation_history`, `messages` |
 | Runs | `agent_runs`, `agent_steps`, `agent_run_events`, `agent_run_thinking`, `agent_model_usage`, `agent_run_controls`, `agent_run_checkpoints`, `agent_outbox`, `agent_delivery_attempts` |
+| Files | `artifacts`, `workspace_files` |
 | Tasks | `scheduled_tasks`, `task_webhook_secrets`, `task_webhook_deliveries` |
 | Connections | `integration_connections`, `integration_oauth_states`, `platform_connections`, `messaging_inbound_jobs`, `mcp_servers` |
 | Memory | `memories`, `memory_facts`, `memory_relations`, `memory_entities`, `core_memory`, ingestion and retrieval tables |
@@ -28,6 +29,8 @@ The server opens both databases in the configured data directory in `cmd/neoagen
 | Devices and health | `desktop_companion_devices`, `geofences`, `health_metric_samples`, `health_sync_runs` |
 
 A `conversations` row is one conversation of an agent, on one platform. The app's chats are the rows with platform `web` and their own `id` as `platform_chat_id`; what is said in them is in `conversation_history`. Messages of a messenger are in `messages`, by platform and chat. `title_set` marks a name the first message does not replace, and `read_history_id` is the last message the user has seen. Deleting a chat deletes its row, transcript and questions; its runs keep their log.
+
+`artifacts` are files the server keeps, with the agent, run and computer they are from; rows of the same `series` are shown as one. `workspace_files` only says which files agents changed in a workspace: the computer has the file, and the row goes when the file does.
 
 The embedded baseline and the Go migration steps are the sources of truth for current tables, indexes and full-text search structures.
 

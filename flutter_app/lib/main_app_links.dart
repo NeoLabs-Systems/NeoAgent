@@ -67,7 +67,9 @@ List<AppLink> _appLinksIn(String text) {
       : null;
   return (
     title: integration?.label ?? section.label,
-    subtitle: integration == null
+    subtitle: section == AppSection.library
+        ? appStrings.librarySubtitle
+        : integration == null
         ? section.group.label
         : integration.isConnected
         ? integration.statusLabel

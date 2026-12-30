@@ -962,6 +962,14 @@ class DesktopCompanionManager extends ChangeNotifier {
           workspaceRoot: payload['workspaceRoot']?.toString(),
         );
       case 'searchFiles':
+        if (payload['changedWithin'] case final num seconds) {
+          return _actions.changedFiles(
+            path: payload['path']?.toString() ?? '.',
+            within: Duration(milliseconds: (seconds * 1000).round()),
+            maxResults: (payload['maxResults'] as num?)?.round() ?? 100,
+            workspaceRoot: payload['workspaceRoot']?.toString(),
+          );
+        }
         return _actions.searchFiles(
           path: payload['path']?.toString() ?? '.',
           query: payload['query']?.toString() ?? '',

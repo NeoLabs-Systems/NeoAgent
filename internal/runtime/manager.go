@@ -161,6 +161,19 @@ func (m *Manager) ComputerState(key, deviceTarget string) string {
 	return ComputerOff
 }
 
+// FilesReachable reports whether a computer answers file requests as it is,
+// without being started. The server's own machine always does.
+func (m *Manager) FilesReachable(key, deviceTarget string) bool {
+	c, _, err := m.computerFor(key, deviceTarget)
+	if err != nil {
+		return false
+	}
+	if l, device := c.(*LocalBackend); device && l.Host != nil {
+		return true
+	}
+	return c.Alive(key)
+}
+
 // Backend is the guest backend, or nil.
 func (m *Manager) Backend() *VMBackend { return m.backend }
 

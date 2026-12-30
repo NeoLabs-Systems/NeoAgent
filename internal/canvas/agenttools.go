@@ -266,7 +266,10 @@ func (t *AgentTools) describe(ctx context.Context, state *State, view json.RawMe
 	if picture.Facts != nil {
 		answer.Facts = picture.Facts
 	}
-	answer.Picture, err = t.Keep(ctx, c.UserID, File{Name: slug(c.Title) + ".png", ContentType: "image/png", Content: picture.PNG})
+	answer.Picture, err = t.Keep(ctx, c.UserID, File{Name: slug(c.Title) + ".png", ContentType: "image/png", Content: picture.PNG, Internal: true})
+	if err == nil && len(view) == 0 {
+		err = t.Service.cfg.Store.setPicture(ctx, c.ID, answer.Picture)
+	}
 	return answer, err
 }
 

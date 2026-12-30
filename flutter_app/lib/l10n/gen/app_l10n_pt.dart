@@ -14627,4 +14627,100 @@ class AppL10nPt extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Como funcionam o acesso delegado, as cadeias e sair de uma equipa.';
+
+  @override
+  String get library => 'Biblioteca';
+
+  @override
+  String get librarySubtitle =>
+      'O que os seus agentes criaram, captaram e mencionaram.';
+
+  @override
+  String get libraryImages => 'Imagens';
+
+  @override
+  String get libraryLinks => 'Links';
+
+  @override
+  String get librarySearch => 'Pesquisar nomes, pastas e chats';
+
+  @override
+  String get libraryAllComputers => 'Todos os computadores';
+
+  @override
+  String get libraryBrowseFiles => 'Todos os arquivos';
+
+  @override
+  String get libraryFilesPrivate => 'Arquivos não partilhados';
+
+  @override
+  String get libraryEmpty => 'Ainda não há nada aqui';
+
+  @override
+  String get libraryEmptyBody =>
+      'As imagens, arquivos e links dos seus agentes reúnem-se aqui.';
+
+  @override
+  String get libraryNoMatch => 'Nada encontrado';
+
+  @override
+  String get libraryNoMatchBody =>
+      'Experimente outra palavra ou menos filtros.';
+
+  @override
+  String get libraryShowEverything => 'Mostrar tudo';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer está desligado. Os arquivos abrem quando estiver a funcionar.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer não está ligado à rede. Os arquivos abrem quando voltar.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer não partilha os seus arquivos com o NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Este computador não está acessível neste momento.';
+
+  @override
+  String get libraryFileGone => 'Este arquivo já não existe.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count arquivos alterados',
+      one: '1 arquivo alterado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Transferir';
+
+  @override
+  String get libraryShowInFolder => 'Mostrar na pasta';
+
+  @override
+  String get libraryOpenCanvas => 'Abrir tela';
+
+  @override
+  String get libraryOfChat => 'Mostrar na biblioteca';
+
+  @override
+  String get libraryEmptyFolder => 'Esta pasta está vazia.';
+
+  @override
+  String get libraryNoPreview => 'Não há pré-visualização deste arquivo.';
+
+  @override
+  String get libraryPreviewCut => 'Só é mostrado o início.';
 }

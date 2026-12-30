@@ -17,6 +17,7 @@ const sidebars = {
         'integrations',
         'custom-integrations',
         'canvas',
+        'library',
         'shared-messaging',
         'devices',
         'health',

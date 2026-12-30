@@ -57,8 +57,13 @@ func newFakeRouter(t *testing.T) *fakeRouter {
 	if _, err := exec.LookPath("setsid"); err != nil {
 		tool("setsid", "#!/usr/bin/perl\nuse POSIX; POSIX::setsid(); exec @ARGV;\n")
 		tool("stat", `#!/usr/bin/perl
-splice @ARGV, 0, 3;
-for (@ARGV) { my @s = stat $_ or next; print join("|", -d _ ? "directory" : "regular file", $s[7], $s[9], $_), "\n"; }
+my $format;
+while (@ARGV && $ARGV[0] =~ /^-/) { $format = $ARGV[1], shift if $ARGV[0] eq "-c"; shift; }
+for (@ARGV) {
+	my @s = stat $_ or next;
+	my %is = (F => -d _ ? "directory" : "regular file", s => $s[7], Y => $s[9], Z => $s[10], n => $_);
+	print $format =~ s/%(.)/$is{$1}/gr, "\n";
+}
 `)
 	}
 	mux := http.NewServeMux()
@@ -286,6 +291,10 @@ func TestSandboxRunsCommandsFilesAndProcesses(t *testing.T) {
 	found, err := m.RequestComputer(ctx, "1", http.MethodPost, "/workspace/search", map[string]any{"query": "needle"}, "", RequestOptions{})
 	if err != nil || !strings.Contains(mustJSON(t, found), `{"path":"src/app.txt","line":2,"text":"needle: here"}`) {
 		t.Fatalf("search = %v, %v", mustJSON(t, found), err)
+	}
+	lately, err := m.RequestComputer(ctx, "1", http.MethodPost, "/workspace/search", map[string]any{"changedWithin": 60.0}, "", RequestOptions{})
+	if got := mustJSON(t, lately); err != nil || !strings.Contains(got, `{"path":"src/app.txt","size":19,"modifiedAt":"20`) || !strings.Contains(got, `"path":"a|b.txt"`) {
+		t.Fatalf("changed lately = %v, %v", got, err)
 	}
 	named, err := m.RequestComputer(ctx, "1", http.MethodPost, "/workspace/search", map[string]any{"filename": "app"}, "", RequestOptions{})
 	if err != nil || !strings.Contains(mustJSON(t, named), `{"path":"src/app.txt","size":19}`) {

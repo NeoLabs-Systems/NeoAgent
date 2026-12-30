@@ -14546,4 +14546,99 @@ class AppL10nDa extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Hvordan delegeret adgang, kæder og det at forlade et team fungerer.';
+
+  @override
+  String get library => 'Bibliotek';
+
+  @override
+  String get librarySubtitle =>
+      'Hvad dine agenter har lavet, optaget og nævnt.';
+
+  @override
+  String get libraryImages => 'Billeder';
+
+  @override
+  String get libraryLinks => 'Links';
+
+  @override
+  String get librarySearch => 'Søg i navne, mapper og chats';
+
+  @override
+  String get libraryAllComputers => 'Alle computere';
+
+  @override
+  String get libraryBrowseFiles => 'Alle filer';
+
+  @override
+  String get libraryFilesPrivate => 'Filer deles ikke';
+
+  @override
+  String get libraryEmpty => 'Intet her endnu';
+
+  @override
+  String get libraryEmptyBody =>
+      'Her samles billeder, filer og links fra dine agenter.';
+
+  @override
+  String get libraryNoMatch => 'Intet fundet';
+
+  @override
+  String get libraryNoMatchBody => 'Prøv et andet ord eller færre filtre.';
+
+  @override
+  String get libraryShowEverything => 'Vis alt';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer er slukket. Filerne kan åbnes, når den kører.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer er ikke forbundet. Filerne kan åbnes, når den er tilbage.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer deler ikke sine filer med NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Denne computer kan ikke nås lige nu.';
+
+  @override
+  String get libraryFileGone => 'Denne fil findes ikke længere.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ændrede filer',
+      one: '1 ændret fil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Download';
+
+  @override
+  String get libraryShowInFolder => 'Vis i mappe';
+
+  @override
+  String get libraryOpenCanvas => 'Åbn lærred';
+
+  @override
+  String get libraryOfChat => 'Vis i biblioteket';
+
+  @override
+  String get libraryEmptyFolder => 'Denne mappe er tom.';
+
+  @override
+  String get libraryNoPreview => 'Der er ingen forhåndsvisning af denne fil.';
+
+  @override
+  String get libraryPreviewCut => 'Kun begyndelsen vises.';
 }

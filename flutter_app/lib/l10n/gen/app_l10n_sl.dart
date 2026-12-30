@@ -14610,4 +14610,101 @@ class AppL10nSl extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Kako delujejo pooblaščeni dostop, verige in zapuščanje ekipe.';
+
+  @override
+  String get library => 'Knjižnica';
+
+  @override
+  String get librarySubtitle =>
+      'Kaj so vaši agenti ustvarili, zajeli in omenili.';
+
+  @override
+  String get libraryImages => 'Slike';
+
+  @override
+  String get libraryLinks => 'Povezave';
+
+  @override
+  String get librarySearch => 'Išči imena, mape in klepete';
+
+  @override
+  String get libraryAllComputers => 'Vsi računalniki';
+
+  @override
+  String get libraryBrowseFiles => 'Vse datoteke';
+
+  @override
+  String get libraryFilesPrivate => 'Datoteke niso deljene';
+
+  @override
+  String get libraryEmpty => 'Tukaj še ni ničesar';
+
+  @override
+  String get libraryEmptyBody =>
+      'Tukaj se zbirajo slike, datoteke in povezave vaših agentov.';
+
+  @override
+  String get libraryNoMatch => 'Nič ni najdeno';
+
+  @override
+  String get libraryNoMatchBody => 'Poskusite z drugo besedo ali manj filtri.';
+
+  @override
+  String get libraryShowEverything => 'Pokaži vse';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer je izklopljen. Datoteke se bodo odprle, ko bo deloval.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer ni povezan. Datoteke se bodo odprle, ko se vrne.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer ne deli svojih datotek z NeoAgentom.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Ta računalnik trenutno ni dosegljiv.';
+
+  @override
+  String get libraryFileGone => 'Te datoteke ni več.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spremenjenih datotek',
+      few: '$count spremenjene datoteke',
+      two: '$count spremenjeni datoteki',
+      one: '$count spremenjena datoteka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Prenesi';
+
+  @override
+  String get libraryShowInFolder => 'Pokaži v mapi';
+
+  @override
+  String get libraryOpenCanvas => 'Odpri platno';
+
+  @override
+  String get libraryOfChat => 'Pokaži v knjižnici';
+
+  @override
+  String get libraryEmptyFolder => 'Ta mapa je prazna.';
+
+  @override
+  String get libraryNoPreview => 'Za to datoteko ni predogleda.';
+
+  @override
+  String get libraryPreviewCut => 'Prikazan je samo začetek.';
 }

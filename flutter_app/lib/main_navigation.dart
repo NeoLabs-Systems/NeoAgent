@@ -15,6 +15,7 @@ NeoAgentAppMode _appModeFromEnvironment() {
 enum AppSection {
   chat,
   voiceAssistant,
+  library,
   devices,
   runs,
   settings,
@@ -27,13 +28,15 @@ enum AppSection {
   admin,
 }
 
-enum SidebarGroup { chat, automation, settings, admin }
+enum SidebarGroup { chat, library, automation, settings, admin }
 
 extension SidebarGroupX on SidebarGroup {
   String get label {
     switch (this) {
       case SidebarGroup.chat:
         return appStrings.chat;
+      case SidebarGroup.library:
+        return appStrings.library;
       case SidebarGroup.automation:
         return appStrings.automation;
       case SidebarGroup.settings:
@@ -47,6 +50,8 @@ extension SidebarGroupX on SidebarGroup {
     switch (this) {
       case SidebarGroup.chat:
         return Icons.chat_bubble_outline;
+      case SidebarGroup.library:
+        return Icons.photo_library_outlined;
       case SidebarGroup.automation:
         return Icons.auto_awesome_outlined;
       case SidebarGroup.settings:
@@ -64,6 +69,8 @@ extension AppSectionX on AppSection {
         return appStrings.chat;
       case AppSection.voiceAssistant:
         return appStrings.voiceAssistant;
+      case AppSection.library:
+        return appStrings.library;
       case AppSection.devices:
         return appStrings.devices;
       case AppSection.runs:
@@ -93,6 +100,8 @@ extension AppSectionX on AppSection {
         return Icons.chat_bubble_outline;
       case AppSection.voiceAssistant:
         return Icons.keyboard_voice_outlined;
+      case AppSection.library:
+        return Icons.photo_library_outlined;
       case AppSection.devices:
         return Icons.devices_other_outlined;
       case AppSection.runs:
@@ -121,6 +130,8 @@ extension AppSectionX on AppSection {
       case AppSection.chat:
       case AppSection.voiceAssistant:
         return SidebarGroup.chat;
+      case AppSection.library:
+        return SidebarGroup.library;
       case AppSection.devices:
       case AppSection.skills:
       case AppSection.integrations:

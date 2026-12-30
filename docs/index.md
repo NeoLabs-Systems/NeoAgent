@@ -35,6 +35,7 @@ Run it on a machine you administer, start with restricted tool permissions, and 
 | [Integrations](integrations.md) | App accounts and messaging channels |
 | [Custom integrations](custom-integrations.md) | Connect any API with an uploaded zip |
 | [Canvas](canvas.md) | Designs, 3D parts and circuit boards beside the chat |
+| [Library](library.md) | What agents made, captured or mentioned, in one place |
 | [Devices](devices.md) | Cloud computer, desktop, Android, wearable |
 | [Health](health.md) | Health Connect |
 | [Skills and MCP](skills.md) | Skills, Teach Mode, MCP servers |

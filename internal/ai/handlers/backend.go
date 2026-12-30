@@ -306,6 +306,14 @@ func (b *Backend) execute(ctx context.Context, s *ai.Session, run *Run, name str
 		}
 	}
 
+	if b.d.Trace != nil {
+		device := ""
+		if b.isComputerTool(name) || len(fileArgs) > 0 {
+			device = target
+		}
+		ctx = b.d.Trace(ctx, &runCopy, device)
+	}
+
 	// Files the agent made are fetched from its computer into owned artifacts
 	// before the tool reads them.
 	if len(fileArgs) > 0 && b.d.StageFiles != nil {

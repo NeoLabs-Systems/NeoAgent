@@ -22,7 +22,7 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 
 - **Open.** Ask for something to look at or hold. The canvas opens beside the chat as soon as the agent starts; on a narrow window it gets a screen of its own. The Windows and Linux apps open it in the browser.
 - **Watch it grow.** While the agent is at work, the canvas shows a blurred impression of what is written so far: parts, blocks and components appear one after the other. It turns sharp, and the controls and files appear, when the agent is done. Older versions stay within reach meanwhile.
-- **Find it again.** The message that built it has a button for it, also while the agent is still at work. The button at the top of the chat lists all canvases of the agent.
+- **Find it again.** The message that built it has a button for it, also while the agent is still at work. The button at the top of the chat lists all canvases of the agent, and the [Library](library.md) those of all agents.
 - **Minimize or close.** Minimized, a canvas leaves a tab at the edge and comes back as it was, with the same view. Closed, it stays closed until it is opened again.
 - **See it in use.** 3D designs come with what they are for, such as a letter that runs through a letter opener. It can be hidden like any part, is in pictures, and never in STL, 3MF, GLB or the parts list. In a model these are parts with `prop: true`.
 - **Change it.** Move the controls, type into the texts of a design, or pick a part or an element and mention it in the message field. Every change is a version; older ones can be brought back.

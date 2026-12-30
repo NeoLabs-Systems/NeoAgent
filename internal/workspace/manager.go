@@ -551,6 +551,9 @@ func (m *Manager) SearchFiles(userKey string, o Options) (Obj, error) {
 	if err != nil {
 		return nil, err
 	}
+	if within, ok := number(o["changedWithin"]); ok && within > 0 {
+		return m.changedFiles(userKey, rel, time.Duration(within*float64(time.Second)))
+	}
 	query := strings.TrimSpace(o.str("query"))
 	if query == "" {
 		return Obj{{"results", []any{}}, {"message", "query is required"}}, nil

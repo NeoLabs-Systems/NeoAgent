@@ -53,7 +53,8 @@ func isCloudRuntimeUnavailable(err error) bool {
 		strings.Contains(msg, "Computer runtime is unavailable")
 }
 
-func (w *ComputerWorkspace) request(ctx context.Context, userID int64, method, reqPath string, body any, deviceTarget string) (dyn.Map, error) {
+// Do sends one file request to wherever the workspace of a computer is.
+func (w *ComputerWorkspace) Do(ctx context.Context, userID int64, method, reqPath string, body any, deviceTarget string) (dyn.Map, error) {
 	if w.UsesLocal(userID, deviceTarget) {
 		return w.requestLocal(userID, method, reqPath, body)
 	}
@@ -127,7 +128,7 @@ var _ Workspace = (*ComputerWorkspace)(nil)
 const workspaceReadCap = 20000
 
 func (w *ComputerWorkspace) readContent(ctx context.Context, r FileRequest, path any) (dyn.Map, error) {
-	result, err := w.request(ctx, r.UserID, "GET", "/workspace/files/content?path="+url.QueryEscape(str(path)), nil, r.DeviceTarget)
+	result, err := w.Do(ctx, r.UserID, "GET", "/workspace/files/content?path="+url.QueryEscape(str(path)), nil, r.DeviceTarget)
 	if err != nil {
 		return nil, err
 	}
@@ -143,7 +144,7 @@ func (w *ComputerWorkspace) readContent(ctx context.Context, r FileRequest, path
 // back: the content route is for showing a file and is not exact for one that
 // is not UTF-8.
 func (w *ComputerWorkspace) readExact(ctx context.Context, r FileRequest) (string, error) {
-	result, err := w.request(ctx, r.UserID, "GET", "/workspace/files/download?path="+url.QueryEscape(str(r.Args["path"])), nil, r.DeviceTarget)
+	result, err := w.Do(ctx, r.UserID, "GET", "/workspace/files/download?path="+url.QueryEscape(str(r.Args["path"])), nil, r.DeviceTarget)
 	if err != nil {
 		return "", err
 	}
@@ -206,7 +207,7 @@ func (w *ComputerWorkspace) ReadFile(ctx context.Context, r FileRequest) (dyn.Ma
 }
 
 func (w *ComputerWorkspace) write(ctx context.Context, r FileRequest, path any, content string) (dyn.Map, error) {
-	result, err := w.request(ctx, r.UserID, "PUT", "/workspace/files/content", dyn.Map{"path": path, "content": content}, r.DeviceTarget)
+	result, err := w.Do(ctx, r.UserID, "PUT", "/workspace/files/content", dyn.Map{"path": path, "content": content}, r.DeviceTarget)
 	if err != nil {
 		return dyn.Map{"success": false, "error": err.Error(), "path": pathOrNil(path)}, nil
 	}
@@ -302,7 +303,7 @@ func (w *ComputerWorkspace) ReplaceFileRange(ctx context.Context, r FileRequest)
 }
 
 func (w *ComputerWorkspace) ListDirectory(ctx context.Context, r FileRequest) (dyn.Map, error) {
-	result, err := w.request(ctx, r.UserID, "GET", "/workspace/files?path="+url.QueryEscape(orString(r.Args["path"], ".")), nil, r.DeviceTarget)
+	result, err := w.Do(ctx, r.UserID, "GET", "/workspace/files?path="+url.QueryEscape(orString(r.Args["path"], ".")), nil, r.DeviceTarget)
 	if err != nil {
 		return dyn.Map{"error": err.Error(), "entries": []any{}}, nil
 	}
@@ -311,7 +312,7 @@ func (w *ComputerWorkspace) ListDirectory(ctx context.Context, r FileRequest) (d
 
 func (w *ComputerWorkspace) SearchFiles(ctx context.Context, r FileRequest) (dyn.Map, error) {
 	a := r.Args
-	result, err := w.request(ctx, r.UserID, "POST", "/workspace/search", dyn.Map{
+	result, err := w.Do(ctx, r.UserID, "POST", "/workspace/search", dyn.Map{
 		"path":       orAny(a["path"], "."),
 		"glob":       orAny(a["glob"], orAny(a["pattern"], "")),
 		"query":      orAny(a["query"], ""),

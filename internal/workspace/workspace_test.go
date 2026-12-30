@@ -234,6 +234,10 @@ func TestListAndSearch(t *testing.T) {
 	if !strings.Contains(j(t, s), `"count":1`) {
 		t.Fatal(j(t, s))
 	}
+	s, _ = m.SearchFiles("1", Options{"changedWithin": 60.0})
+	if got := j(t, s); !strings.Contains(got, `{"path":"a/top.txt","size":12,"modifiedAt":"20`) || strings.Contains(got, "hidden") || !strings.Contains(got, `"truncated":false`) {
+		t.Fatal(got)
+	}
 	s, _ = m.SearchFiles("1", Options{"query": " "})
 	if j(t, s) != `{"results":[],"message":"query is required"}` {
 		t.Fatal(j(t, s))

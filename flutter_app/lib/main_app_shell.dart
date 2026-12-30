@@ -2838,6 +2838,8 @@ class _SectionBody extends StatelessWidget {
         );
       case AppSection.voiceAssistant:
         return AgentCallScreen(controller: controller, embedded: true);
+      case AppSection.library:
+        return LibraryPanel(controller: controller);
       case AppSection.devices:
         return DevicesPanel(key: devicesPanelKey, controller: controller);
       case AppSection.runs:

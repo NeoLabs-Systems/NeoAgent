@@ -59,7 +59,7 @@ func (c canvasFiles) Keep(ctx context.Context, userID int64, reference string) (
 	if err != nil {
 		return "", err
 	}
-	return keepCanvasFile(c.artifacts)(ctx, userID, canvas.File{Name: path.Base(reference), ContentType: http.DetectContentType(content), Content: content})
+	return keepCanvasFile(c.artifacts)(ctx, userID, canvas.File{Name: path.Base(reference), ContentType: http.DetectContentType(content), Content: content, Internal: true})
 }
 
 // keepCanvasFile stores pictures and exports of canvases as artifacts.
@@ -68,7 +68,7 @@ func keepCanvasFile(store *artifacts.Store) func(ctx context.Context, userID int
 		ending := path.Ext(f.Name)
 		stored, err := store.CreateBufferArtifact(ctx, userKey(userID), artifacts.File{
 			Kind: "canvas", FilenameBase: strings.TrimSuffix(f.Name, ending), Extension: ending,
-			OriginalFilename: f.Name, ContentType: f.ContentType, Content: f.Content,
+			OriginalFilename: f.Name, ContentType: f.ContentType, Content: f.Content, Internal: f.Internal,
 		})
 		return stored.URL, err
 	}

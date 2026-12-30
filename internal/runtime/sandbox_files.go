@@ -3,6 +3,7 @@ package runtime
 import (
 	"context"
 	"encoding/base64"
+	"math"
 	"net/http"
 	"net/url"
 	"path"
@@ -173,6 +174,9 @@ func (s sandboxBox) search(ctx context.Context, payload map[string]any) (*Object
 	if n, ok := payload["maxResults"].(float64); ok && n >= 1 {
 		limit = min(500, int(n))
 	}
+	if within, ok := payload["changedWithin"].(float64); ok && within > 0 {
+		return s.changed(ctx, root, within, limit)
+	}
 	files := `find . -type f -not -path '*/.git/*' -not -path '*/node_modules/*' -not -path '*/.cache/*'`
 	if name != "" {
 		files += " -iname " + shellQuote("*"+name+"*")
@@ -208,4 +212,29 @@ func (s sandboxBox) search(ctx context.Context, payload map[string]any) (*Object
 		results = append(results, obj("path", found(file), "line", n, "text", text))
 	}
 	return obj("results", results, "truncated", len(results) >= limit), nil
+}
+
+// changed lists the files under root that changed in the last so many seconds,
+// by the clock of the sandbox. find only knows whole minutes, so it gives some
+// more to choose from.
+func (s sandboxBox) changed(ctx context.Context, root string, within float64, limit int) (*Object, error) {
+	lines, err := s.inFolder(ctx, root, `date +%s; find . -type f -not -path '*/.*' -not -path '*/node_modules/*' -cmin -`+strconv.Itoa(int(math.Ceil(within/60))+1)+
+		` -exec stat -c '%Z|%s|%n' {} + 2>/dev/null`)
+	if err != nil || len(lines) == 0 {
+		return nil, err
+	}
+	now, _ := strconv.ParseFloat(lines[0], 64)
+	results := []any{}
+	for _, line := range lines[1:] {
+		f := strings.SplitN(line, "|", 3)
+		if len(f) != 3 || len(results) == limit {
+			continue
+		}
+		at, _ := strconv.ParseInt(f[0], 10, 64)
+		size, _ := strconv.ParseInt(f[1], 10, 64)
+		if float64(at) >= now-within {
+			results = append(results, obj("path", s.rel(path.Join(root, f[2])), "size", size, "modifiedAt", isoTime(time.Unix(at, 0))))
+		}
+	}
+	return obj("results", results, "truncated", len(results) == limit), nil
 }

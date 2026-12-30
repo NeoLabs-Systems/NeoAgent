@@ -13,6 +13,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/handlers"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/files"
+	"github.com/NeoLabs-Systems/neoagent/internal/fileview"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime/guestproto"
@@ -213,7 +214,8 @@ type stagedArtifacts struct {
 func (a stagedArtifacts) StoreBufferArtifact(ctx context.Context, userID int64, in files.BufferArtifact) (string, error) {
 	stored, err := a.s.CreateBufferArtifact(ctx, userKey(userID), artifacts.File{
 		Kind: in.Kind, FilenameBase: in.FilenameBase, Extension: in.Extension, OriginalFilename: in.OriginalFilename,
-		Content: in.Content, Metadata: in.Metadata,
+		ContentType: fileview.TypeOf(in.OriginalFilename), Content: in.Content, Metadata: in.Metadata,
+		Series: artifacts.Copies(ctx, guestproto.FromWorkspacePath(dyn.Str(in.Metadata["workspacePath"]), "")),
 	})
 	return stored.StoragePath, err
 }

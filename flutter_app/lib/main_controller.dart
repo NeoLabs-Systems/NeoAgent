@@ -273,6 +273,11 @@ class NeoAgentController extends ChangeNotifier {
   /// What the agents built beside the chats.
   final CanvasList canvases = CanvasList();
 
+  /// What the agents made, captured or mentioned.
+  late final Library library = Library(
+    (path) => _backendClient.getMap(backendUrl, path),
+  );
+
   // The open chat's state, as the page and the mascot read it.
   List<ChatEntry> get chatMessages => openChat.messages;
   set chatMessages(List<ChatEntry> value) => openChat.messages = value;
@@ -674,6 +679,7 @@ class NeoAgentController extends ChangeNotifier {
     _systemCallActions?.cancel();
     _socket?.dispose();
     runActivity.dispose();
+    library.dispose();
     unawaited(_runThinkingEvents.close());
     _diagnosticLogSubscription?.cancel();
     _connectivitySubscription?.cancel();
@@ -2038,6 +2044,7 @@ class NeoAgentController extends ChangeNotifier {
     }
     _clearChats();
     canvases.clear();
+    library.clear();
     _blockedSenderQueue.clear();
     skills = const <SkillItem>[];
     customIntegrationsEnabled = false;
@@ -9548,6 +9555,7 @@ class NeoAgentController extends ChangeNotifier {
     });
     listenToChats(socket);
     listenToCanvases(socket);
+    listenToLibrary(socket);
     socket.on('tasks:task_complete', (dynamic _) {
       unawaited(refreshTasks());
     });

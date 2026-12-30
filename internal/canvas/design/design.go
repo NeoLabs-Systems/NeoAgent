@@ -40,7 +40,7 @@ var guide string
 // Info describes the module.
 func (m *Module) Info() canvas.Info {
 	return canvas.Info{
-		Kind: "design", Title: "Design", Main: mainFile, Guide: guide,
+		Kind: "design", Title: "Design", Main: mainFile, Guide: guide, IsPicture: true,
 		Purpose: "anything flat, such as posters, cards, slides, social media posts, app screens, web pages and prototypes to click through",
 		Exports: []canvas.Export{
 			{Format: "png", Label: "PNG", ContentType: "image/png", ByPart: true},

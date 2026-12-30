@@ -36,6 +36,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials"
 	"github.com/NeoLabs-Systems/neoagent/internal/hub"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
+	"github.com/NeoLabs-Systems/neoagent/internal/library"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
@@ -524,7 +525,7 @@ type agentArtifacts struct{ store *artifacts.Store }
 
 func (a agentArtifacts) CreateTextArtifact(ctx context.Context, userID int64, kind, filenameBase, contentType, content string, metadata map[string]any) (string, error) {
 	stored, err := a.store.CreateBufferArtifact(ctx, userKey(userID), artifacts.File{Kind: kind, Backend: "local", Extension: "txt", ContentType: contentType,
-		FilenameBase: filenameBase, Content: []byte(content), Metadata: metadata})
+		FilenameBase: filenameBase, Content: []byte(content), Metadata: metadata, Internal: true})
 	return stored.ID, err
 }
 
@@ -588,6 +589,7 @@ type engineSources struct {
 	stats                agent.Stats
 	validateOriginDevice func(ctx context.Context, userID int64, deviceID string) bool
 	onRunEnded           func(runID string)
+	jobEnded             func(job agent.EndedJob)
 	computers            agent.Computers
 	android              *android.Host
 	computer             *runtime.Manager
@@ -624,6 +626,7 @@ func buildEngine(s engineSources, backend *handlers.Backend, learning *skilllear
 				s.onRunEnded(runID)
 			}
 		},
+		JobEnded:             s.jobEnded,
 		ValidateOriginDevice: s.validateOriginDevice,
 		ImageFiles:           s.imageFiles,
 	}
@@ -1213,6 +1216,7 @@ type engineWiring struct {
 	embedder     memoryEmbeddingAdapter
 	a2a          *a2a.Store
 	canvases     *canvas.Service
+	library      *library.Service
 }
 
 // roomEmitter adds room events to the deferred socket emitter.
@@ -1288,6 +1292,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		InferStructured: func(ctx context.Context, userID int64, agentID, system, prompt string, maxTokens int) (dyn.Map, error) {
 			return w.link.inferStructured(ctx, agent.StructuredRequest{UserID: userID, AgentID: agentID, Purpose: "fast", System: system, Prompt: prompt, MaxTokens: maxTokens})
 		},
+		Trace: traceRun(w.library),
 		SetRunDeviceTarget: func(runID, target string) {
 			if e := w.link.get(); e != nil {
 				if r, ok := e.RunInfo(runID); ok {
@@ -1307,6 +1312,10 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 		sources.computers = jobComputers{m: a.computer.Manager}
 		sources.onRunEnded = func(runID string) {
 			a.computer.Manager.ReleaseOwner(runID)
+			w.library.RunEnded(runID)
+		}
+		sources.jobEnded = func(j agent.EndedJob) {
+			w.library.Finished(library.Run{ID: j.RunID, AgentID: j.AgentID, UserID: j.UserID}, j.Computer, j.Took)
 		}
 		if reg := a.computer.Manager.LocalRegistry(); reg != nil {
 			sources.validateOriginDevice = func(ctx context.Context, userID int64, deviceID string) bool {

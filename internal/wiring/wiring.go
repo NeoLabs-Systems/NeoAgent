@@ -47,6 +47,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/notion"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/slack"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/spotify"
+	"github.com/NeoLabs-Systems/neoagent/internal/library"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
@@ -137,6 +138,7 @@ type App struct {
 	tasks     *tasks.Runtime
 	sockets   *sockets.Server
 	computer  *computer
+	library   *library.Service
 	wearables *wearable.Gateway
 	// Front serves shared web pages ahead of the app.
 	Front func(http.Handler) http.Handler
@@ -555,14 +557,15 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	inbound.behavior = app.behavior
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
 	a2aStore := newA2AStore(d.DB, localBox)
-	canvases := newCanvases(d.DB, emitter.EmitToUser, link,
-		canvasModules(canvasFiles{messageMedia{artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces: workspaces}}, app.computer.Manager))
+	modules := canvasModules(canvasFiles{messageMedia{artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces: workspaces}}, app.computer.Manager)
+	canvases := newCanvases(d.DB, emitter.EmitToUser, link, modules)
+	app.library = newLibrary(d, app.computer, workspaces, modules, emitter.EmitToUser)
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, chats: chatList, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
 		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
-		a2a: a2aStore, canvases: canvases,
+		a2a: a2aStore, canvases: canvases, library: app.library,
 	})
 	intAPI := integrations.New(integrations.Config{Manager: intMgr, Log: d.Log, BindState: d.BindOAuthState, Home: d.Cfg.Paths.Home, Root: d.Cfg.AppDir})
 	wearableAPI, wearableGateway := newWearable(d, voiceMgr, taskRt, sanitize)
@@ -610,6 +613,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		&datasharing.API{Users: d.Users, TrustProxy: d.Cfg.TrustProxy},
 		artifacts.New(artifacts.Config{DB: d.DB, Root: artifactsDir}),
 		&canvas.API{Service: canvases, Log: d.Log, Secure: d.Cfg.SecureCookie},
+		&library.API{Library: app.library, Artifacts: library.Artifacts{DB: d.DB}, Log: d.Log},
 		runtimeapi.New(),
 		app.computer.API,
 		app.computer.System,
@@ -747,6 +751,9 @@ func (a *App) Stop() {
 	}
 	if a.memory != nil {
 		a.memory.Stop()
+	}
+	if a.library != nil {
+		a.library.Close()
 	}
 	if a.computer != nil {
 		a.computer.Shutdown()

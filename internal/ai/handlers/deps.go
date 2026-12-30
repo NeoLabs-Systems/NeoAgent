@@ -65,6 +65,10 @@ type Deps struct {
 	// SetRunDeviceTarget updates a run's sticky computer target when the model
 	// explicitly addresses a device on a tool call.
 	SetRunDeviceTarget func(runID, target string)
+	// Trace is told of every tool call before it starts, with the computer it
+	// works on when it needs one. What the call makes carries the returned
+	// context, so its origin is known.
+	Trace func(ctx context.Context, run *Run, device string) context.Context
 }
 
 // DeviceInfo describes the computer a tool call runs on.
@@ -315,8 +319,12 @@ type Artifacts interface {
 // NewArtifact is a buffer to store.
 type NewArtifact struct {
 	Kind, Backend, FilenameBase, Extension, ContentType string
-	Content                                             []byte
-	Metadata                                            dyn.Map
+	// Name is what the user sees; empty takes one made of the other fields.
+	Name     string
+	Content  []byte
+	Metadata dyn.Map
+	// Internal says that only the server and the model work with it.
+	Internal bool
 }
 
 // StoredArtifact is a stored artifact.

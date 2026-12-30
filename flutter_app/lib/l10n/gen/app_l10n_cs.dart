@@ -14578,4 +14578,99 @@ class AppL10nCs extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Jak funguje delegovaný přístup, řetězce a opuštění týmu.';
+
+  @override
+  String get library => 'Knihovna';
+
+  @override
+  String get librarySubtitle =>
+      'Co vaši agenti vytvořili, zachytili a zmínili.';
+
+  @override
+  String get libraryImages => 'Obrázky';
+
+  @override
+  String get libraryLinks => 'Odkazy';
+
+  @override
+  String get librarySearch => 'Hledat názvy, složky a chaty';
+
+  @override
+  String get libraryAllComputers => 'Všechny počítače';
+
+  @override
+  String get libraryBrowseFiles => 'Všechny soubory';
+
+  @override
+  String get libraryFilesPrivate => 'Soubory nejsou sdílené';
+
+  @override
+  String get libraryEmpty => 'Zatím tu nic není';
+
+  @override
+  String get libraryEmptyBody =>
+      'Tady se shromažďují obrázky, soubory a odkazy od vašich agentů.';
+
+  @override
+  String get libraryNoMatch => 'Nic nenalezeno';
+
+  @override
+  String get libraryNoMatchBody => 'Zkuste jiné slovo nebo méně filtrů.';
+
+  @override
+  String get libraryShowEverything => 'Zobrazit vše';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer je vypnutý. Soubory půjdou otevřít, až poběží.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer není připojený. Soubory půjdou otevřít, až bude zpět.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer nesdílí své soubory s NeoAgentem.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach => 'Tento počítač teď není dostupný.';
+
+  @override
+  String get libraryFileGone => 'Tento soubor už neexistuje.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count změněných souborů',
+      few: '$count změněné soubory',
+      one: '1 změněný soubor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Stáhnout';
+
+  @override
+  String get libraryShowInFolder => 'Zobrazit ve složce';
+
+  @override
+  String get libraryOpenCanvas => 'Otevřít plátno';
+
+  @override
+  String get libraryOfChat => 'Zobrazit v knihovně';
+
+  @override
+  String get libraryEmptyFolder => 'Tato složka je prázdná.';
+
+  @override
+  String get libraryNoPreview => 'Pro tento soubor není náhled.';
+
+  @override
+  String get libraryPreviewCut => 'Zobrazen je jen začátek.';
 }

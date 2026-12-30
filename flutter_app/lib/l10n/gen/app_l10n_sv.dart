@@ -14564,4 +14564,100 @@ class AppL10nSv extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Hur delegerad åtkomst, kedjor och att lämna ett team fungerar.';
+
+  @override
+  String get library => 'Bibliotek';
+
+  @override
+  String get librarySubtitle =>
+      'Vad dina agenter har skapat, fångat och nämnt.';
+
+  @override
+  String get libraryImages => 'Bilder';
+
+  @override
+  String get libraryLinks => 'Länkar';
+
+  @override
+  String get librarySearch => 'Sök namn, mappar och chattar';
+
+  @override
+  String get libraryAllComputers => 'Alla datorer';
+
+  @override
+  String get libraryBrowseFiles => 'Alla filer';
+
+  @override
+  String get libraryFilesPrivate => 'Filer delas inte';
+
+  @override
+  String get libraryEmpty => 'Inget här än';
+
+  @override
+  String get libraryEmptyBody =>
+      'Här samlas bilder, filer och länkar från dina agenter.';
+
+  @override
+  String get libraryNoMatch => 'Inget hittades';
+
+  @override
+  String get libraryNoMatchBody => 'Prova ett annat ord eller färre filter.';
+
+  @override
+  String get libraryShowEverything => 'Visa allt';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer är avstängd. Filerna går att öppna när den är igång.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer är inte ansluten. Filerna går att öppna när den är tillbaka.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer delar inte sina filer med NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Den här datorn går inte att nå just nu.';
+
+  @override
+  String get libraryFileGone => 'Den här filen finns inte längre.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ändrade filer',
+      one: '1 ändrad fil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Ladda ner';
+
+  @override
+  String get libraryShowInFolder => 'Visa i mapp';
+
+  @override
+  String get libraryOpenCanvas => 'Öppna arbetsyta';
+
+  @override
+  String get libraryOfChat => 'Visa i biblioteket';
+
+  @override
+  String get libraryEmptyFolder => 'Den här mappen är tom.';
+
+  @override
+  String get libraryNoPreview =>
+      'Det finns ingen förhandsvisning av den här filen.';
+
+  @override
+  String get libraryPreviewCut => 'Bara början visas.';
 }

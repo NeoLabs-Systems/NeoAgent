@@ -68,9 +68,10 @@ func publishMCPStatus(rt *tasks.Runtime, e mcpserver.StatusEvent) {
 type androidArtifacts struct{ store *artifacts.Store }
 
 func (a androidArtifacts) CreateBufferArtifact(ctx context.Context, userID string, in android.BufferArtifact) (string, error) {
+	series, internal := artifacts.Screens(ctx)
 	stored, err := a.store.CreateBufferArtifact(ctx, userID, artifacts.File{
 		Kind: in.Kind, Backend: in.Backend, Extension: in.Extension, ContentType: in.ContentType,
-		FilenameBase: in.FilenameBase, Content: in.Content,
+		FilenameBase: in.FilenameBase, Content: in.Content, Series: series, Internal: internal,
 	})
 	return stored.URL, err
 }

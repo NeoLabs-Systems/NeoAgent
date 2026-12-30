@@ -16,3 +16,9 @@ Future<bool> saveBytesFile({
 }) async {
   return false;
 }
+
+/// A browser has no such place; it shows files itself.
+Future<Uri> keepTemporaryFile({
+  required String fileName,
+  required Uint8List bytes,
+}) => throw UnsupportedError('There are no temporary files here.');

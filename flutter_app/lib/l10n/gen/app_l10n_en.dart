@@ -14509,4 +14509,99 @@ class AppL10nEn extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'How delegated access, chains, and leaving a team work.';
+
+  @override
+  String get library => 'Library';
+
+  @override
+  String get librarySubtitle =>
+      'What your agents made, captured and mentioned.';
+
+  @override
+  String get libraryImages => 'Images';
+
+  @override
+  String get libraryLinks => 'Links';
+
+  @override
+  String get librarySearch => 'Search names, folders and chats';
+
+  @override
+  String get libraryAllComputers => 'All computers';
+
+  @override
+  String get libraryBrowseFiles => 'All files';
+
+  @override
+  String get libraryFilesPrivate => 'Files not shared';
+
+  @override
+  String get libraryEmpty => 'Nothing here yet';
+
+  @override
+  String get libraryEmptyBody =>
+      'Pictures, files and links from your agents collect here.';
+
+  @override
+  String get libraryNoMatch => 'Nothing found';
+
+  @override
+  String get libraryNoMatchBody => 'Try another word or fewer filters.';
+
+  @override
+  String get libraryShowEverything => 'Show everything';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer is off. Its files open once it runs.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer is not connected. Its files open once it is back.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer does not share its files with NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'This computer is out of reach right now.';
+
+  @override
+  String get libraryFileGone => 'This file is no longer there.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changed files',
+      one: '1 changed file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Download';
+
+  @override
+  String get libraryShowInFolder => 'Show in folder';
+
+  @override
+  String get libraryOpenCanvas => 'Open canvas';
+
+  @override
+  String get libraryOfChat => 'Show in Library';
+
+  @override
+  String get libraryEmptyFolder => 'This folder is empty.';
+
+  @override
+  String get libraryNoPreview => 'There is no preview for this file.';
+
+  @override
+  String get libraryPreviewCut => 'Only the beginning is shown.';
 }

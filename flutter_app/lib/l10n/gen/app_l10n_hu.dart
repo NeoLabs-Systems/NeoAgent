@@ -14619,4 +14619,98 @@ class AppL10nHu extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Hogyan működik a delegált hozzáférés, a láncok és a csapat elhagyása.';
+
+  @override
+  String get library => 'Könyvtár';
+
+  @override
+  String get librarySubtitle =>
+      'Amit az ügynökei készítettek, rögzítettek és említettek.';
+
+  @override
+  String get libraryImages => 'Képek';
+
+  @override
+  String get libraryLinks => 'Hivatkozások';
+
+  @override
+  String get librarySearch => 'Nevek, mappák és csevegések keresése';
+
+  @override
+  String get libraryAllComputers => 'Minden számítógép';
+
+  @override
+  String get libraryBrowseFiles => 'Minden fájl';
+
+  @override
+  String get libraryFilesPrivate => 'A fájlok nincsenek megosztva';
+
+  @override
+  String get libraryEmpty => 'Itt még nincs semmi';
+
+  @override
+  String get libraryEmptyBody =>
+      'Itt gyűlnek össze az ügynökei képei, fájljai és hivatkozásai.';
+
+  @override
+  String get libraryNoMatch => 'Nincs találat';
+
+  @override
+  String get libraryNoMatchBody => 'Próbáljon másik szót vagy kevesebb szűrőt.';
+
+  @override
+  String get libraryShowEverything => 'Minden megjelenítése';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return 'Kikapcsolva: $computer. A fájljai megnyithatók lesznek, amint működik.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return 'Nincs csatlakoztatva: $computer. A fájljai megnyithatók lesznek, amint visszatér.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return 'Nem osztja meg a fájljait a NeoAgenttel: $computer.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach => 'Ez a számítógép most nem érhető el.';
+
+  @override
+  String get libraryFileGone => 'Ez a fájl már nem létezik.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count módosított fájl',
+      one: '1 módosított fájl',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Letöltés';
+
+  @override
+  String get libraryShowInFolder => 'Megjelenítés a mappában';
+
+  @override
+  String get libraryOpenCanvas => 'Vászon megnyitása';
+
+  @override
+  String get libraryOfChat => 'Megjelenítés a könyvtárban';
+
+  @override
+  String get libraryEmptyFolder => 'Ez a mappa üres.';
+
+  @override
+  String get libraryNoPreview => 'Ehhez a fájlhoz nincs előnézet.';
+
+  @override
+  String get libraryPreviewCut => 'Csak az eleje látható.';
 }

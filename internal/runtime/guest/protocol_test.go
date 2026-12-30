@@ -7,6 +7,7 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/hex"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net"
@@ -415,6 +416,34 @@ func TestSearchAndListBounds(t *testing.T) {
 	text := got["results"].([]any)[0].(map[string]any)["text"].(string)
 	if utf16Len(text) != 500 {
 		t.Fatalf("text length %d", utf16Len(text))
+	}
+}
+
+// A download keeps the time the file had elsewhere, but it arrived just now.
+func TestSearchForWhatChangedLately(t *testing.T) {
+	h := newHarness(t, nil)
+	h.write("made.txt", "12345")
+	h.write("got/report.pdf", "1")
+	h.write(".cache/x", "1")
+	h.write("app/node_modules/x.js", "1")
+	long := time.Now().AddDate(-2, 0, 0)
+	if err := os.Chtimes(filepath.Join(h.workspace, "got/report.pdf"), long, long); err != nil {
+		t.Fatal(err)
+	}
+	search := func(within float64) string {
+		raw, _ := json.Marshal(h.json(h.do("POST", "/workspace/search", map[string]any{"changedWithin": within, "maxResults": 500}, nil))["results"])
+		return string(raw)
+	}
+	got := search(60)
+	if !strings.Contains(got, `"path":"made.txt","size":5`) || !strings.Contains(got, `"path":"got/report.pdf"`) || strings.Contains(got, "cache") || strings.Contains(got, "node_modules") {
+		t.Fatal(got)
+	}
+	if strings.Contains(got, long.Format("2006-")) {
+		t.Fatalf("the time from elsewhere: %s", got)
+	}
+	time.Sleep(20 * time.Millisecond)
+	if got := search(0.01); got != "[]" {
+		t.Fatalf("nothing changed in the last moment: %s", got)
 	}
 }
 

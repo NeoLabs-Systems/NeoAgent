@@ -2,6 +2,7 @@ package schema
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
@@ -282,5 +283,60 @@ func TestTheMainChatBecomesAnOrdinaryOne(t *testing.T) {
 	// Search still finds what moved.
 	if got := rows(`SELECT rowid AS line FROM conversation_history_fts WHERE conversation_history_fts MATCH 'routine'`); got != "3" {
 		t.Fatalf("search %s", got)
+	}
+}
+
+// Migration 29 finds out which run older files came from.
+func TestOldFilesFindTheirRun(t *testing.T) {
+	d := open(t)
+	ctx := context.Background()
+	if err := applyBaseline(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	if err := dbx.Migrate(ctx, d.W, Steps()[:28]); err != nil {
+		t.Fatal(err)
+	}
+	id := func(n int) string { return fmt.Sprintf("%08d-0000-4000-8000-000000000000", n) }
+	address := func(n int) string { return "/api/artifacts/" + id(n) + "/content" }
+	if _, err := d.W.ExecContext(ctx, `
+		INSERT INTO users (id, username, password) VALUES (1, 'u', 'x'), (2, 'v', 'x');
+		INSERT INTO agents (id, user_id, slug, display_name) VALUES ('main', 1, 'main', 'Main');
+		INSERT INTO agent_runs (id, user_id, agent_id, device_target) VALUES ('first', 1, 'main', 'local:mac'), ('later', 1, 'main', NULL)`); err != nil {
+		t.Fatal(err)
+	}
+	for n, kind := range []string{"browser-screenshot", "desktop-screenshot", "generated-image", "command-output", "workspace-file", "generated-image", "canvas"} {
+		user, metadata := 1, "{}"
+		if n == 5 {
+			user = 2
+		}
+		if kind == "workspace-file" {
+			metadata = `{"workspacePath":"/home/neo/workspace/out/costs.csv"}`
+		}
+		if _, err := d.W.ExecContext(ctx, `INSERT INTO artifacts (id, user_id, kind, backend, storage_path, metadata_json) VALUES (?, ?, ?, 'x', '', ?)`, id(n), user, kind, metadata); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := d.W.ExecContext(ctx, `INSERT INTO agent_steps (id, run_id, step_index, type, screenshot_path, result) VALUES
+		('s1', 'first', 1, 'tool', ?, NULL), ('s2', 'first', 2, 'tool', NULL, ?), ('s3', 'later', 1, 'tool', NULL, ?), ('s4', 'later', 2, 'tool', NULL, ?)`,
+		address(0), `{"path":"`+address(2)+`"}`, `{"path":"`+address(2)+`"}`, `{"path":"`+address(5)+`"}`); err != nil {
+		t.Fatal(err)
+	}
+	if err := Ensure(ctx, d.W); err != nil {
+		t.Fatal(err)
+	}
+	var got string
+	if err := d.W.QueryRowContext(ctx, `SELECT group_concat(kind || ' ' || user_id || ' run=' || run_id || ' agent=' || agent_id || ' device=' || device || ' series=' || series || ' internal=' || internal, char(10))
+		FROM (SELECT * FROM artifacts ORDER BY id)`).Scan(&got); err != nil {
+		t.Fatal(err)
+	}
+	want := `browser-screenshot 1 run=first agent=main device=local:mac series=screens:first internal=0
+desktop-screenshot 1 run= agent= device= series= internal=1
+generated-image 1 run=first agent=main device= series= internal=0
+command-output 1 run= agent= device= series= internal=1
+workspace-file 1 run= agent= device= series=file::out/costs.csv internal=0
+generated-image 2 run= agent= device= series= internal=0
+canvas 1 run= agent= device= series= internal=1`
+	if got != want {
+		t.Fatalf("files\n%s\nwant\n%s", got, want)
 	}
 }

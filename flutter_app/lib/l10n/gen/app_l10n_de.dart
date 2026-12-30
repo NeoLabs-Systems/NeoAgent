@@ -14672,4 +14672,100 @@ class AppL10nDe extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Wie delegierter Zugriff, Ketten und das Verlassen eines Teams funktionieren.';
+
+  @override
+  String get library => 'Bibliothek';
+
+  @override
+  String get librarySubtitle =>
+      'Was Ihre Agenten erstellt, aufgenommen und erwähnt haben.';
+
+  @override
+  String get libraryImages => 'Bilder';
+
+  @override
+  String get libraryLinks => 'Links';
+
+  @override
+  String get librarySearch => 'Namen, Ordner und Chats durchsuchen';
+
+  @override
+  String get libraryAllComputers => 'Alle Computer';
+
+  @override
+  String get libraryBrowseFiles => 'Alle Dateien';
+
+  @override
+  String get libraryFilesPrivate => 'Dateien nicht geteilt';
+
+  @override
+  String get libraryEmpty => 'Noch nichts da';
+
+  @override
+  String get libraryEmptyBody =>
+      'Hier sammeln sich Bilder, Dateien und Links Ihrer Agenten.';
+
+  @override
+  String get libraryNoMatch => 'Nichts gefunden';
+
+  @override
+  String get libraryNoMatchBody =>
+      'Versuchen Sie ein anderes Wort oder weniger Filter.';
+
+  @override
+  String get libraryShowEverything => 'Alles zeigen';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer ist aus. Die Dateien lassen sich öffnen, sobald er läuft.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer ist nicht verbunden. Die Dateien lassen sich öffnen, sobald er wieder da ist.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer teilt seine Dateien nicht mit NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Dieser Computer ist gerade nicht erreichbar.';
+
+  @override
+  String get libraryFileGone => 'Diese Datei gibt es nicht mehr.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count geänderte Dateien',
+      one: '1 geänderte Datei',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Herunterladen';
+
+  @override
+  String get libraryShowInFolder => 'Im Ordner zeigen';
+
+  @override
+  String get libraryOpenCanvas => 'Arbeitsfläche öffnen';
+
+  @override
+  String get libraryOfChat => 'In der Bibliothek zeigen';
+
+  @override
+  String get libraryEmptyFolder => 'Dieser Ordner ist leer.';
+
+  @override
+  String get libraryNoPreview => 'Für diese Datei gibt es keine Vorschau.';
+
+  @override
+  String get libraryPreviewCut => 'Nur der Anfang wird gezeigt.';
 }

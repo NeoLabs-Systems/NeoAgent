@@ -179,7 +179,9 @@ func TestFinishedJobStartsARunOnceItsRunEnded(t *testing.T) {
 func TestStoppedJobIsNotReported(t *testing.T) {
 	st, computers := jobStack(t)
 	st.insertJob(t, "job-1", "run-gone", "p1", "npm run dev")
-	computers.set("p1", map[string]any{"id": "p1", "command": "npm run dev", "status": "stopped", "signal": "SIGTERM"})
+	ended := make(chan EndedJob, 1)
+	st.engine.deps.JobEnded = func(job EndedJob) { ended <- job }
+	computers.set("p1", map[string]any{"id": "p1", "command": "npm run dev", "status": "stopped", "signal": "SIGTERM", "runningMs": 90000})
 	st.engine.watchJobs()
 	waitFor(t, "the job was never settled", func() bool {
 		return st.scalar(t, `SELECT status FROM background_jobs`) == "stopped"
@@ -190,6 +192,9 @@ func TestStoppedJobIsNotReported(t *testing.T) {
 	}
 	if st.scalar(t, `SELECT COALESCE(reported_at, '') FROM background_jobs`) == "" {
 		t.Fatal("a stopped job is still owed a report")
+	}
+	if got, want := <-ended, (EndedJob{UserID: 1, AgentID: "main-agent", RunID: "run-gone", Computer: "cloud", Took: 90 * time.Second}); got != want {
+		t.Fatalf("ended: %+v", got)
 	}
 }
 

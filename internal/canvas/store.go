@@ -136,6 +136,12 @@ func (s *Store) rename(ctx context.Context, id, title string) error {
 	return err
 }
 
+// setPicture remembers where the last picture of the whole canvas is.
+func (s *Store) setPicture(ctx context.Context, id, address string) error {
+	_, err := s.DB.W.ExecContext(ctx, `UPDATE canvases SET picture = ? WHERE id = ?`, address, id)
+	return err
+}
+
 func (s *Store) remove(ctx context.Context, id string) error {
 	_, err := s.DB.W.ExecContext(ctx, `DELETE FROM canvases WHERE id = ?`, id)
 	return err

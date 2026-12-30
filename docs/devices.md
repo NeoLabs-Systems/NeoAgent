@@ -59,7 +59,7 @@ The agent can publish a web app it runs on its computer at `https://<your server
 
 The result is a skill; see [Skills and MCP](skills.md).
 
-## 💻 This device
+## 💻 This device {#this-device}
 
 The desktop app for macOS, Windows and Linux can lend your own computer: switch the provider from **Cloud** to **This device**. When the server runs on the same computer, Devices offers **Use this computer**, which does both steps below in one click.
 

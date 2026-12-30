@@ -149,13 +149,18 @@ func (c *computer) Shutdown() {
 	c.Devices.CloseAll()
 }
 
-// artifactAdapter stores computer artifacts in the artifact store.
+// artifactAdapter stores screenshots and command output of computers in the
+// artifact store.
 type artifactAdapter struct{ store *artifacts.Store }
 
 func (a artifactAdapter) CreateBufferArtifact(ctx context.Context, userKey string, in runtime.Artifact) (runtime.StoredArtifact, error) {
+	series, internal := artifacts.Screens(ctx)
+	if in.Internal {
+		series, internal = "", true
+	}
 	stored, err := a.store.CreateBufferArtifact(ctx, userKey, artifacts.File{
 		Kind: in.Kind, Backend: in.Backend, Extension: in.Extension, ContentType: in.ContentType,
-		FilenameBase: in.FilenameBase, Content: in.Content, Metadata: in.Metadata,
+		FilenameBase: in.FilenameBase, Content: in.Content, Metadata: in.Metadata, Series: series, Internal: internal,
 	})
 	if err != nil {
 		return runtime.StoredArtifact{}, err

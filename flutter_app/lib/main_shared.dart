@@ -166,6 +166,7 @@ class _PanelSurface extends StatelessWidget {
 List<AppSection> _mainSections(NeoAgentController controller) {
   return <AppSection>[
     AppSection.chat,
+    AppSection.library,
     AppSection.devices,
     AppSection.tasks,
     AppSection.integrations,

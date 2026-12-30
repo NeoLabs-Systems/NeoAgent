@@ -40,3 +40,16 @@ Future<bool> saveBytesFile({
   await File(destination).writeAsBytes(bytes, flush: true);
   return true;
 }
+
+/// Puts a file where another app can open it from, and returns its address. The
+/// system clears that place itself.
+Future<Uri> keepTemporaryFile({
+  required String fileName,
+  required Uint8List bytes,
+}) async {
+  final folder = await Directory.systemTemp.createTemp('neoagent-');
+  final name = fileName.replaceAll(RegExp(r'[/\\:*?"<>|\x00-\x1f]'), '_');
+  final file = File('${folder.path}${Platform.pathSeparator}$name');
+  await file.writeAsBytes(bytes, flush: true);
+  return file.uri;
+}

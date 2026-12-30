@@ -68,6 +68,8 @@ type Info struct {
 	// Main is the file name a guide example is stored under.
 	Main    string
 	Exports []Export
+	// IsPicture says that a result is a picture, and not a thing with pictures of it.
+	IsPicture bool
 }
 
 // Export is a file format a result can be saved as; Format is also the ending of

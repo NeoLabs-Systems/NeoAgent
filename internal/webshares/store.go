@@ -127,18 +127,19 @@ type Share struct {
 	URL       string `json:"url"`
 	CreatedAt string `json:"created_at"`
 	UpdatedAt string `json:"updated_at"`
+	AgentID   string `json:"-"`
 }
 
 type shareRow struct {
-	id, slug, title, createdAt, updatedAt string
-	port                                  int64
+	id, slug, title, createdAt, updatedAt, agentID string
+	port                                           int64
 }
 
-const rowColumns = `id, slug, COALESCE(title, ''), port, created_at, updated_at`
+const rowColumns = `id, slug, COALESCE(title, ''), port, created_at, updated_at, COALESCE(agent_id, '')`
 
 func scanRow(sc interface{ Scan(...any) error }) (shareRow, error) {
 	var r shareRow
-	err := sc.Scan(&r.id, &r.slug, &r.title, &r.port, &r.createdAt, &r.updatedAt)
+	err := sc.Scan(&r.id, &r.slug, &r.title, &r.port, &r.createdAt, &r.updatedAt, &r.agentID)
 	return r, err
 }
 
@@ -147,7 +148,7 @@ func describe(r shareRow, username, baseURL string) Share {
 	if name == "" {
 		name = r.slug
 	}
-	return Share{ID: r.id, Name: name, Slug: r.slug, Port: r.port, URL: shareURL(baseURL, username, r.slug), CreatedAt: r.createdAt, UpdatedAt: r.updatedAt}
+	return Share{ID: r.id, Name: name, Slug: r.slug, Port: r.port, URL: shareURL(baseURL, username, r.slug), CreatedAt: r.createdAt, UpdatedAt: r.updatedAt, AgentID: r.agentID}
 }
 
 // List lists a user's shares, oldest first.

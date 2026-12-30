@@ -7,6 +7,9 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/filetime"
 )
 
 var skippedSearchDirs = map[string]bool{".git": true, "node_modules": true, ".cache": true}
@@ -38,6 +41,12 @@ func (s *Server) workspaceSearch(w http.ResponseWriter, r *http.Request) {
 		if finite(limit) {
 			maximum = int(math.Min(500, math.Max(1, limit)))
 		}
+		// changedWithin asks only for files that changed in the last so many
+		// seconds, by the clock of this computer.
+		var since time.Time
+		if within := number(body, "changedWithin"); finite(within) && within > 0 {
+			since = time.Now().Add(-time.Duration(within * float64(time.Second)))
+		}
 		real, err := filepath.EvalSymlinks(start)
 		if err != nil {
 			return nil, err
@@ -64,7 +73,7 @@ func (s *Server) workspaceSearch(w http.ResponseWriter, r *http.Request) {
 					}
 					entryPath := filepath.Join(current, entry.Name())
 					if entry.IsDir() {
-						if !skippedSearchDirs[entry.Name()] {
+						if !skippedSearchDirs[entry.Name()] && (since.IsZero() || !strings.HasPrefix(entry.Name(), ".")) {
 							pending = append(pending, entryPath)
 						}
 						continue
@@ -81,6 +90,17 @@ func (s *Server) workspaceSearch(w http.ResponseWriter, r *http.Request) {
 					}
 					within, _ := filepath.Rel(rel, entryPath)
 					display := s.ws.relative(filepath.Join(start, within))
+					if !since.IsZero() {
+						changed := filetime.Changed(info)
+						if changed.Before(since) {
+							continue
+						}
+						results = append(results, obj("path", display, "size", info.Size(), "modifiedAt", isoTime(changed)))
+						if len(results) >= maximum {
+							break
+						}
+						continue
+					}
 					if contentQuery == "" {
 						results = append(results, obj("path", display, "size", info.Size()))
 						if len(results) >= maximum {

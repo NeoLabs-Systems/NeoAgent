@@ -14633,4 +14633,101 @@ class AppL10nRo extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Cum funcționează accesul delegat, lanțurile și părăsirea unei echipe.';
+
+  @override
+  String get library => 'Bibliotecă';
+
+  @override
+  String get librarySubtitle =>
+      'Ce au creat, capturat și menționat agenții tăi.';
+
+  @override
+  String get libraryImages => 'Imagini';
+
+  @override
+  String get libraryLinks => 'Linkuri';
+
+  @override
+  String get librarySearch => 'Caută nume, dosare și chaturi';
+
+  @override
+  String get libraryAllComputers => 'Toate calculatoarele';
+
+  @override
+  String get libraryBrowseFiles => 'Toate fișierele';
+
+  @override
+  String get libraryFilesPrivate => 'Fișierele nu sunt partajate';
+
+  @override
+  String get libraryEmpty => 'Încă nimic aici';
+
+  @override
+  String get libraryEmptyBody =>
+      'Aici se adună imaginile, fișierele și linkurile de la agenții tăi.';
+
+  @override
+  String get libraryNoMatch => 'Nu s-a găsit nimic';
+
+  @override
+  String get libraryNoMatchBody => 'Încearcă alt cuvânt sau mai puține filtre.';
+
+  @override
+  String get libraryShowEverything => 'Arată tot';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer este oprit. Fișierele se vor deschide când pornește.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer nu este conectat. Fișierele se vor deschide când revine.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer nu își partajează fișierele cu NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Acest calculator nu este accesibil acum.';
+
+  @override
+  String get libraryFileGone => 'Acest fișier nu mai există.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count de fișiere modificate',
+      few: '$count fișiere modificate',
+      one: '1 fișier modificat',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Descarcă';
+
+  @override
+  String get libraryShowInFolder => 'Arată în dosar';
+
+  @override
+  String get libraryOpenCanvas => 'Deschide planșa';
+
+  @override
+  String get libraryOfChat => 'Arată în bibliotecă';
+
+  @override
+  String get libraryEmptyFolder => 'Acest dosar este gol.';
+
+  @override
+  String get libraryNoPreview =>
+      'Nu există previzualizare pentru acest fișier.';
+
+  @override
+  String get libraryPreviewCut => 'Este afișat doar începutul.';
 }

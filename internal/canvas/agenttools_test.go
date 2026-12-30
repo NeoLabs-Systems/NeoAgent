@@ -35,6 +35,13 @@ func TestAgentMakesACanvas(t *testing.T) {
 	if err != nil || !made.Success || made.Version != 1 || made.Picture != "/kept/list.png?picture of hello" || made.Controls["size"] != 10.0 || len(made.Findings) != 1 {
 		t.Fatalf("edit: %+v, %v", made, err)
 	}
+	pictured := func() (picture string) {
+		_ = f.service.cfg.Store.DB.R.QueryRow(`SELECT picture FROM canvases WHERE id = ?`, opened.ID).Scan(&picture)
+		return picture
+	}
+	if got := pictured(); got != made.Picture {
+		t.Errorf("remembers %q as its picture", got)
+	}
 	if made.Files != nil || made.Guide != "" {
 		t.Error("the answer to an edit repeats what the agent knows")
 	}

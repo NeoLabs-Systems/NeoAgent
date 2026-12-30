@@ -14610,4 +14610,99 @@ class AppL10nBg extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Как работят делегираният достъп, веригите и напускането на екип.';
+
+  @override
+  String get library => 'Библиотека';
+
+  @override
+  String get librarySubtitle =>
+      'Какво създадоха, заснеха и споменаха Вашите агенти.';
+
+  @override
+  String get libraryImages => 'Изображения';
+
+  @override
+  String get libraryLinks => 'Връзки';
+
+  @override
+  String get librarySearch => 'Търсене на имена, папки и чатове';
+
+  @override
+  String get libraryAllComputers => 'Всички компютри';
+
+  @override
+  String get libraryBrowseFiles => 'Всички файлове';
+
+  @override
+  String get libraryFilesPrivate => 'Файловете не се споделят';
+
+  @override
+  String get libraryEmpty => 'Все още няма нищо';
+
+  @override
+  String get libraryEmptyBody =>
+      'Тук се събират изображения, файлове и връзки от Вашите агенти.';
+
+  @override
+  String get libraryNoMatch => 'Нищо не е намерено';
+
+  @override
+  String get libraryNoMatchBody => 'Опитайте с друга дума или по-малко филтри.';
+
+  @override
+  String get libraryShowEverything => 'Показване на всичко';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer е изключен. Файловете му ще се отварят, когато заработи.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer не е свързан. Файловете му ще се отварят, когато се върне.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer не споделя файловете си с NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Този компютър не е достъпен в момента.';
+
+  @override
+  String get libraryFileGone => 'Този файл вече го няма.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count променени файла',
+      one: '1 променен файл',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Изтегляне';
+
+  @override
+  String get libraryShowInFolder => 'Показване в папката';
+
+  @override
+  String get libraryOpenCanvas => 'Отваряне на платното';
+
+  @override
+  String get libraryOfChat => 'Показване в библиотеката';
+
+  @override
+  String get libraryEmptyFolder => 'Тази папка е празна.';
+
+  @override
+  String get libraryNoPreview => 'Няма преглед за този файл.';
+
+  @override
+  String get libraryPreviewCut => 'Показано е само началото.';
 }

@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/files"
@@ -75,7 +76,7 @@ func generateImage(ctx context.Context, c *call) (any, error) {
 		default:
 			return errResult("The image provider did not return a supported image."), nil
 		}
-		files = append(files, NewArtifact{Kind: "generated-image", FilenameBase: "generated-image", Extension: ext, ContentType: mime, Content: content})
+		files = append(files, NewArtifact{Kind: "generated-image", Name: pictureName(prompt, ext), FilenameBase: "generated-image", Extension: ext, ContentType: mime, Content: content})
 	}
 	artifacts := []any{}
 	paths := []any{}
@@ -94,6 +95,25 @@ func generateImage(ctx context.Context, c *call) (any, error) {
 		{Key: "count", Value: len(artifacts)},
 		{Key: "message", Value: fmt.Sprintf("Generated %d image(s). Use send_message with media_path to share.", len(artifacts))},
 	}, nil
+}
+
+// pictureName is the beginning of what the picture was to show, so the user
+// recognizes it in a list.
+func pictureName(prompt, ext string) string {
+	var name strings.Builder
+	for _, word := range strings.FieldsFunc(prompt, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) && r != '-' }) {
+		if lenUTF16(name.String())+lenUTF16(word) > 50 {
+			break
+		}
+		if name.Len() > 0 {
+			name.WriteByte(' ')
+		}
+		name.WriteString(word)
+	}
+	if name.Len() == 0 {
+		return ""
+	}
+	return name.String() + "." + ext
 }
 
 func generateTable(_ context.Context, c *call) (any, error) {

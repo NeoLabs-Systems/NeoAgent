@@ -14655,4 +14655,101 @@ class AppL10nPl extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Jak działają delegowany dostęp, łańcuchy i opuszczanie zespołu.';
+
+  @override
+  String get library => 'Biblioteka';
+
+  @override
+  String get librarySubtitle =>
+      'Co Twoi agenci stworzyli, zarejestrowali i wspomnieli.';
+
+  @override
+  String get libraryImages => 'Obrazy';
+
+  @override
+  String get libraryLinks => 'Linki';
+
+  @override
+  String get librarySearch => 'Szukaj nazw, folderów i czatów';
+
+  @override
+  String get libraryAllComputers => 'Wszystkie komputery';
+
+  @override
+  String get libraryBrowseFiles => 'Wszystkie pliki';
+
+  @override
+  String get libraryFilesPrivate => 'Pliki nieudostępnione';
+
+  @override
+  String get libraryEmpty => 'Na razie nic tu nie ma';
+
+  @override
+  String get libraryEmptyBody =>
+      'Tu zbierają się obrazy, pliki i linki od Twoich agentów.';
+
+  @override
+  String get libraryNoMatch => 'Nic nie znaleziono';
+
+  @override
+  String get libraryNoMatchBody => 'Spróbuj innego słowa lub mniej filtrów.';
+
+  @override
+  String get libraryShowEverything => 'Pokaż wszystko';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer jest wyłączony. Pliki otworzą się, gdy zacznie działać.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer nie jest połączony. Pliki otworzą się, gdy wróci.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer nie udostępnia swoich plików NeoAgentowi.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Ten komputer jest teraz nieosiągalny.';
+
+  @override
+  String get libraryFileGone => 'Tego pliku już nie ma.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zmienionego pliku',
+      many: '$count zmienionych plików',
+      few: '$count zmienione pliki',
+      one: '1 zmieniony plik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Pobierz';
+
+  @override
+  String get libraryShowInFolder => 'Pokaż w folderze';
+
+  @override
+  String get libraryOpenCanvas => 'Otwórz obszar roboczy';
+
+  @override
+  String get libraryOfChat => 'Pokaż w bibliotece';
+
+  @override
+  String get libraryEmptyFolder => 'Ten folder jest pusty.';
+
+  @override
+  String get libraryNoPreview => 'Brak podglądu tego pliku.';
+
+  @override
+  String get libraryPreviewCut => 'Pokazano tylko początek.';
 }

@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/fileview"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -52,10 +53,9 @@ func (a *API) handleContent(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	var contentType sql.NullString
-	var storagePath string
-	err := a.cfg.DB.R.QueryRowContext(r.Context(), `SELECT content_type, storage_path FROM artifacts WHERE id = ? AND user_id = ?`, r.PathValue("id"), uid).
-		Scan(&contentType, &storagePath)
+	var contentType, storagePath, name string
+	err := a.cfg.DB.R.QueryRowContext(r.Context(), `SELECT COALESCE(content_type, ''), storage_path, COALESCE(original_filename, '') FROM artifacts WHERE id = ? AND user_id = ?`,
+		r.PathValue("id"), uid).Scan(&contentType, &storagePath, &name)
 	if errors.Is(err, sql.ErrNoRows) {
 		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "Artifact not found"})
 		return
@@ -92,9 +92,6 @@ func (a *API) handleContent(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteJSON(w, http.StatusNotFound, map[string]any{"error": "File not found"})
 		return
 	}
-	if contentType.Valid && contentType.String != "" {
-		w.Header().Set("Content-Type", contentType.String)
-	}
 	w.Header().Set("Cache-Control", "private, max-age=60")
-	http.ServeContent(w, r, info.Name(), info.ModTime(), f)
+	fileview.Serve(w, r, fileview.File{Name: Name(r.PathValue("id"), name), ContentType: contentType, ModTime: info.ModTime(), Content: f})
 }

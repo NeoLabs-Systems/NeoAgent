@@ -14652,4 +14652,100 @@ class AppL10nGa extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Conas a oibríonn rochtain tarmligthe, slabhraí agus fágáil foirne.';
+
+  @override
+  String get library => 'Leabharlann';
+
+  @override
+  String get librarySubtitle =>
+      'An méid a chruthaigh, a ghabh agus a luaigh do ghníomhairí.';
+
+  @override
+  String get libraryImages => 'Íomhánna';
+
+  @override
+  String get libraryLinks => 'Naisc';
+
+  @override
+  String get librarySearch => 'Cuardaigh ainmneacha, fillteáin agus comhráite';
+
+  @override
+  String get libraryAllComputers => 'Gach ríomhaire';
+
+  @override
+  String get libraryBrowseFiles => 'Gach comhad';
+
+  @override
+  String get libraryFilesPrivate => 'Ní roinntear na comhaid';
+
+  @override
+  String get libraryEmpty => 'Níl aon rud anseo fós';
+
+  @override
+  String get libraryEmptyBody =>
+      'Bailítear íomhánna, comhaid agus naisc ó do ghníomhairí anseo.';
+
+  @override
+  String get libraryNoMatch => 'Níor aimsíodh aon rud';
+
+  @override
+  String get libraryNoMatchBody =>
+      'Bain triail as focal eile nó níos lú scagairí.';
+
+  @override
+  String get libraryShowEverything => 'Taispeáin gach rud';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return 'Tá $computer múchta. Osclófar a chomhaid nuair a bheidh sé ag rith.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return 'Níl $computer ceangailte. Osclófar a chomhaid nuair a bheidh sé ar ais.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return 'Ní roinneann $computer a chomhaid le NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Níl teacht ar an ríomhaire seo faoi láthair.';
+
+  @override
+  String get libraryFileGone => 'Níl an comhad seo ann a thuilleadh.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comhad athraithe',
+      one: '1 chomhad athraithe',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Íoslódáil';
+
+  @override
+  String get libraryShowInFolder => 'Taispeáin san fhillteán';
+
+  @override
+  String get libraryOpenCanvas => 'Oscail an canbhás';
+
+  @override
+  String get libraryOfChat => 'Taispeáin sa leabharlann';
+
+  @override
+  String get libraryEmptyFolder => 'Tá an fillteán seo folamh.';
+
+  @override
+  String get libraryNoPreview => 'Níl aon réamhamharc ar an gcomhad seo.';
+
+  @override
+  String get libraryPreviewCut => 'Ní thaispeántar ach an tús.';
 }

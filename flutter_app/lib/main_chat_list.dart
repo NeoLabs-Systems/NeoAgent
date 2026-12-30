@@ -147,6 +147,7 @@ class _ChatListView extends StatelessWidget {
               controller: controller,
               chat: chat,
               size: touch ? 44 : 28,
+              onOpened: onOpened,
             )
           : null,
       onTap: () => _open(() => controller.openChatById(chat.id)),
@@ -491,17 +492,21 @@ class _ChatRowMenuButton extends StatelessWidget {
   }
 }
 
-/// What can be done with a chat: name it, or delete it.
+/// What can be done with a chat: name it, see what came up in it, or delete it.
 class _ChatMenuButton extends StatelessWidget {
   const _ChatMenuButton({
     required this.controller,
     required this.chat,
     required this.size,
+    this.onOpened,
   });
 
   final NeoAgentController controller;
   final ChatSummary chat;
   final double size;
+
+  /// Called as soon as the user picked something that opens another page.
+  final VoidCallback? onOpened;
 
   @override
   Widget build(BuildContext context) {
@@ -511,6 +516,14 @@ class _ChatMenuButton extends StatelessWidget {
           leadingIcon: const Icon(Icons.edit_outlined, size: 18),
           onPressed: () => _renameChat(context, controller, chat),
           child: Text(appStrings.rename),
+        ),
+        MenuItemButton(
+          leadingIcon: const Icon(Icons.photo_library_outlined, size: 18),
+          onPressed: () {
+            onOpened?.call();
+            controller.openLibraryOf(chat);
+          },
+          child: Text(appStrings.libraryOfChat),
         ),
         MenuItemButton(
           leadingIcon: Icon(

@@ -244,6 +244,9 @@ func (s *Service) Picture(ctx context.Context, state *State, view json.RawMessag
 type File struct {
 	Name, ContentType string
 	Content           []byte
+	// Internal says that the user did not ask for it, such as a picture for the
+	// agent to look at.
+	Internal bool
 }
 
 // Export saves an opened canvas in one of the formats of its module.

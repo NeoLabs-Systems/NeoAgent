@@ -14626,4 +14626,101 @@ class AppL10nMt extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Kif jaħdmu l-aċċess delegat, il-ktajjen u t-tluq minn tim.';
+
+  @override
+  String get library => 'Librerija';
+
+  @override
+  String get librarySubtitle =>
+      'Dak li l-aġenti tiegħek għamlu, qabdu u semmew.';
+
+  @override
+  String get libraryImages => 'Stampi';
+
+  @override
+  String get libraryLinks => 'Rabtiet';
+
+  @override
+  String get librarySearch => 'Fittex ismijiet, folders u chats';
+
+  @override
+  String get libraryAllComputers => 'Il-kompjuters kollha';
+
+  @override
+  String get libraryBrowseFiles => 'Il-fajls kollha';
+
+  @override
+  String get libraryFilesPrivate => 'Il-fajls mhumiex kondiviżi';
+
+  @override
+  String get libraryEmpty => 'Għad m’hawn xejn';
+
+  @override
+  String get libraryEmptyBody =>
+      'Hawn jinġabru stampi, fajls u rabtiet mill-aġenti tiegħek.';
+
+  @override
+  String get libraryNoMatch => 'Ma nstab xejn';
+
+  @override
+  String get libraryNoMatchBody => 'Ipprova kelma oħra jew inqas filtri.';
+
+  @override
+  String get libraryShowEverything => 'Uri kollox';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer mitfi. Il-fajls tiegħu jinfetħu meta jkun qed jaħdem.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer mhuwiex imqabbad. Il-fajls tiegħu jinfetħu meta jerġa’ lura.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer ma jaqsamx il-fajls tiegħu ma’ NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Dan il-kompjuter ma jistax jintlaħaq bħalissa.';
+
+  @override
+  String get libraryFileGone => 'Dan il-fajl m’għadux hemm.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fajl mibdul',
+      many: '$count-il fajl mibdul',
+      few: '$count fajls mibdula',
+      one: 'fajl wieħed mibdul',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Niżżel';
+
+  @override
+  String get libraryShowInFolder => 'Uri fil-folder';
+
+  @override
+  String get libraryOpenCanvas => 'Iftaħ il-kanvas';
+
+  @override
+  String get libraryOfChat => 'Uri fil-librerija';
+
+  @override
+  String get libraryEmptyFolder => 'Dan il-folder huwa vojt.';
+
+  @override
+  String get libraryNoPreview => 'M’hemmx previżjoni għal dan il-fajl.';
+
+  @override
+  String get libraryPreviewCut => 'Jidher il-bidu biss.';
 }

@@ -14668,4 +14668,99 @@ class AppL10nEs extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Cómo funcionan el acceso delegado, las cadenas y salir de un equipo.';
+
+  @override
+  String get library => 'Biblioteca';
+
+  @override
+  String get librarySubtitle =>
+      'Lo que sus agentes han creado, capturado y mencionado.';
+
+  @override
+  String get libraryImages => 'Imágenes';
+
+  @override
+  String get libraryLinks => 'Enlaces';
+
+  @override
+  String get librarySearch => 'Buscar nombres, carpetas y chats';
+
+  @override
+  String get libraryAllComputers => 'Todos los ordenadores';
+
+  @override
+  String get libraryBrowseFiles => 'Todos los archivos';
+
+  @override
+  String get libraryFilesPrivate => 'Archivos no compartidos';
+
+  @override
+  String get libraryEmpty => 'Aún no hay nada';
+
+  @override
+  String get libraryEmptyBody =>
+      'Aquí se reúnen las imágenes, archivos y enlaces de sus agentes.';
+
+  @override
+  String get libraryNoMatch => 'No se encontró nada';
+
+  @override
+  String get libraryNoMatchBody => 'Pruebe con otra palabra o menos filtros.';
+
+  @override
+  String get libraryShowEverything => 'Mostrar todo';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer está apagado. Sus archivos se abrirán cuando funcione.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer no está conectado. Sus archivos se abrirán cuando vuelva.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer no comparte sus archivos con NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Ahora no se puede acceder a este ordenador.';
+
+  @override
+  String get libraryFileGone => 'Este archivo ya no existe.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos modificados',
+      one: '1 archivo modificado',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Descargar';
+
+  @override
+  String get libraryShowInFolder => 'Mostrar en la carpeta';
+
+  @override
+  String get libraryOpenCanvas => 'Abrir lienzo';
+
+  @override
+  String get libraryOfChat => 'Mostrar en la biblioteca';
+
+  @override
+  String get libraryEmptyFolder => 'Esta carpeta está vacía.';
+
+  @override
+  String get libraryNoPreview => 'No hay vista previa de este archivo.';
+
+  @override
+  String get libraryPreviewCut => 'Solo se muestra el principio.';
 }

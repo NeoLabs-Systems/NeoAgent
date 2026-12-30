@@ -14552,4 +14552,98 @@ class AppL10nEt extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Kuidas delegeeritud juurdepääs, ahelad ja meeskonnast lahkumine töötavad.';
+
+  @override
+  String get library => 'Kogu';
+
+  @override
+  String get librarySubtitle =>
+      'Mida teie agendid on loonud, jäädvustanud ja maininud.';
+
+  @override
+  String get libraryImages => 'Pildid';
+
+  @override
+  String get libraryLinks => 'Lingid';
+
+  @override
+  String get librarySearch => 'Otsi nimesid, kaustu ja vestlusi';
+
+  @override
+  String get libraryAllComputers => 'Kõik arvutid';
+
+  @override
+  String get libraryBrowseFiles => 'Kõik failid';
+
+  @override
+  String get libraryFilesPrivate => 'Faile ei jagata';
+
+  @override
+  String get libraryEmpty => 'Siin pole veel midagi';
+
+  @override
+  String get libraryEmptyBody =>
+      'Siia kogunevad teie agentide pildid, failid ja lingid.';
+
+  @override
+  String get libraryNoMatch => 'Midagi ei leitud';
+
+  @override
+  String get libraryNoMatchBody => 'Proovige teist sõna või vähem filtreid.';
+
+  @override
+  String get libraryShowEverything => 'Näita kõike';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer on välja lülitatud. Failid avanevad, kui see töötab.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer pole ühendatud. Failid avanevad, kui see on tagasi.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer ei jaga oma faile NeoAgentiga.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach => 'See arvuti pole praegu kättesaadav.';
+
+  @override
+  String get libraryFileGone => 'Seda faili enam pole.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count muudetud faili',
+      one: '1 muudetud fail',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Laadi alla';
+
+  @override
+  String get libraryShowInFolder => 'Näita kaustas';
+
+  @override
+  String get libraryOpenCanvas => 'Ava lõuend';
+
+  @override
+  String get libraryOfChat => 'Näita kogus';
+
+  @override
+  String get libraryEmptyFolder => 'See kaust on tühi.';
+
+  @override
+  String get libraryNoPreview => 'Sellel failil pole eelvaadet.';
+
+  @override
+  String get libraryPreviewCut => 'Näidatakse ainult algust.';
 }

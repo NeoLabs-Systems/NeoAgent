@@ -308,7 +308,9 @@ class _ToolsChipBar<T> extends StatelessWidget {
   });
 
   final List<T> options;
-  final T selected;
+
+  /// Null while none of them applies.
+  final T? selected;
   final String Function(T option) label;
   final IconData? Function(T option)? icon;
   final ValueChanged<T> onSelected;
@@ -349,10 +351,14 @@ class _ToolsChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.icon,
+    this.trailingIcon,
   });
 
   final String label;
   final IconData? icon;
+
+  /// What pressing it does, when that is not selecting it.
+  final IconData? trailingIcon;
   final bool selected;
   final VoidCallback onTap;
 
@@ -388,6 +394,10 @@ class _ToolsChip extends StatelessWidget {
                   fontSize: 12.5,
                 ),
               ),
+              if (trailingIcon != null) ...<Widget>[
+                const SizedBox(width: 4),
+                Icon(trailingIcon, size: 15, color: foreground),
+              ],
             ],
           ),
         ),

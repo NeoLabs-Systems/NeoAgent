@@ -14575,4 +14575,100 @@ class AppL10nFi extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Miten delegoitu käyttöoikeus, ketjut ja tiimistä poistuminen toimivat.';
+
+  @override
+  String get library => 'Kirjasto';
+
+  @override
+  String get librarySubtitle =>
+      'Mitä agenttisi ovat luoneet, tallentaneet ja maininneet.';
+
+  @override
+  String get libraryImages => 'Kuvat';
+
+  @override
+  String get libraryLinks => 'Linkit';
+
+  @override
+  String get librarySearch => 'Hae nimiä, kansioita ja keskusteluja';
+
+  @override
+  String get libraryAllComputers => 'Kaikki tietokoneet';
+
+  @override
+  String get libraryBrowseFiles => 'Kaikki tiedostot';
+
+  @override
+  String get libraryFilesPrivate => 'Tiedostoja ei jaeta';
+
+  @override
+  String get libraryEmpty => 'Täällä ei ole vielä mitään';
+
+  @override
+  String get libraryEmptyBody =>
+      'Agenttiesi kuvat, tiedostot ja linkit kertyvät tänne.';
+
+  @override
+  String get libraryNoMatch => 'Mitään ei löytynyt';
+
+  @override
+  String get libraryNoMatchBody =>
+      'Kokeile toista sanaa tai vähemmän suodattimia.';
+
+  @override
+  String get libraryShowEverything => 'Näytä kaikki';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer on sammutettu. Tiedostot avautuvat, kun se on käynnissä.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer ei ole yhteydessä. Tiedostot avautuvat, kun se palaa.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer ei jaa tiedostojaan NeoAgentille.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach =>
+      'Tähän tietokoneeseen ei saada nyt yhteyttä.';
+
+  @override
+  String get libraryFileGone => 'Tätä tiedostoa ei enää ole.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count muuttunutta tiedostoa',
+      one: '1 muuttunut tiedosto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Lataa';
+
+  @override
+  String get libraryShowInFolder => 'Näytä kansiossa';
+
+  @override
+  String get libraryOpenCanvas => 'Avaa työpohja';
+
+  @override
+  String get libraryOfChat => 'Näytä kirjastossa';
+
+  @override
+  String get libraryEmptyFolder => 'Tämä kansio on tyhjä.';
+
+  @override
+  String get libraryNoPreview => 'Tälle tiedostolle ei ole esikatselua.';
+
+  @override
+  String get libraryPreviewCut => 'Vain alku näytetään.';
 }

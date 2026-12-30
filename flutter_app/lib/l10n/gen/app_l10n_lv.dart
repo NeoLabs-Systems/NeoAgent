@@ -14577,4 +14577,99 @@ class AppL10nLv extends AppL10n {
   @override
   String get settingsTeamHowItWorksDescription =>
       'Kā darbojas deleģētā piekļuve, ķēdes un izstāšanās no komandas.';
+
+  @override
+  String get library => 'Bibliotēka';
+
+  @override
+  String get librarySubtitle =>
+      'Ko jūsu aģenti ir izveidojuši, uzņēmuši un pieminējuši.';
+
+  @override
+  String get libraryImages => 'Attēli';
+
+  @override
+  String get libraryLinks => 'Saites';
+
+  @override
+  String get librarySearch => 'Meklēt nosaukumus, mapes un tērzēšanas';
+
+  @override
+  String get libraryAllComputers => 'Visi datori';
+
+  @override
+  String get libraryBrowseFiles => 'Visi faili';
+
+  @override
+  String get libraryFilesPrivate => 'Faili netiek kopīgoti';
+
+  @override
+  String get libraryEmpty => 'Šeit vēl nekā nav';
+
+  @override
+  String get libraryEmptyBody =>
+      'Šeit krājas jūsu aģentu attēli, faili un saites.';
+
+  @override
+  String get libraryNoMatch => 'Nekas nav atrasts';
+
+  @override
+  String get libraryNoMatchBody => 'Mēģiniet citu vārdu vai mazāk filtru.';
+
+  @override
+  String get libraryShowEverything => 'Rādīt visu';
+
+  @override
+  String libraryComputerOff(String computer) {
+    return '$computer ir izslēgts. Failus varēs atvērt, kad tas darbosies.';
+  }
+
+  @override
+  String libraryComputerAway(String computer) {
+    return '$computer nav savienots. Failus varēs atvērt, kad tas atgriezīsies.';
+  }
+
+  @override
+  String libraryComputerPrivate(String computer) {
+    return '$computer nekopīgo savus failus ar NeoAgent.';
+  }
+
+  @override
+  String get libraryComputerOutOfReach => 'Šis dators pašlaik nav sasniedzams.';
+
+  @override
+  String get libraryFileGone => 'Šī faila vairs nav.';
+
+  @override
+  String libraryChangedFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mainīti faili',
+      one: '$count mainīts fails',
+      zero: '$count mainītu failu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get libraryDownload => 'Lejupielādēt';
+
+  @override
+  String get libraryShowInFolder => 'Rādīt mapē';
+
+  @override
+  String get libraryOpenCanvas => 'Atvērt audeklu';
+
+  @override
+  String get libraryOfChat => 'Rādīt bibliotēkā';
+
+  @override
+  String get libraryEmptyFolder => 'Šī mape ir tukša.';
+
+  @override
+  String get libraryNoPreview => 'Šim failam nav priekšskatījuma.';
+
+  @override
+  String get libraryPreviewCut => 'Redzams tikai sākums.';
 }

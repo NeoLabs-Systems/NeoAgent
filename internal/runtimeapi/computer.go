@@ -891,6 +891,7 @@ func (c *ComputerAPI) localCommandOutput(r *http.Request, user int64, _ *session
 			FilenameBase: "command-output", Content: data,
 			Metadata: map[string]any{"deviceId": claim.DeviceID, "sessionId": claim.SessionID, "commandId": claim.CommandID,
 				"runId": claim.RunID, "stepId": claim.StepID, "stdoutBytes": stdout, "stderrBytes": stderr, "complete": complete},
+			Internal: true,
 		})
 	}()
 	if err != nil {

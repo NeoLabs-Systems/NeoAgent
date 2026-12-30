@@ -45,3 +45,34 @@ func TestCreateBufferArtifact(t *testing.T) {
 		t.Fatalf("rows %d", rows)
 	}
 }
+
+// A file remembers the work it came from, whoever stores it.
+func TestOrigin(t *testing.T) {
+	dir := t.TempDir()
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
+	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (7, 'u', 'x')`); err != nil {
+		t.Fatal(err)
+	}
+	store := &Store{DB: db, Root: filepath.Join(dir, "artifacts")}
+	run := WithOrigin(t.Context(), Origin{AgentID: "main", RunID: "r", Device: "local:mac"})
+	for _, c := range []struct {
+		ctx  context.Context
+		want string
+	}{{run, "main r local:mac screens:r 0"}, {t.Context(), "    1"}} {
+		series, internal := Screens(c.ctx)
+		stored, err := store.CreateBufferArtifact(c.ctx, "7", File{Kind: "browser-screenshot", Extension: ".png", Content: []byte("x"), Series: series, Internal: internal})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var got, original string
+		if err := db.R.QueryRow(`SELECT agent_id || ' ' || run_id || ' ' || device || ' ' || series || ' ' || internal, original_filename FROM artifacts WHERE id = ?`, stored.ID).Scan(&got, &original); err != nil || got != c.want {
+			t.Errorf("%v %q, want %q", err, got, c.want)
+		}
+		if name := Name(stored.ID, original); strings.Contains(name, stored.ID) || !strings.HasSuffix(name, ".png") {
+			t.Errorf("name %q of %q", name, original)
+		}
+	}
+	if got := Copies(run, "a/b.csv"); got != "file:local:mac:a/b.csv" {
+		t.Error(got)
+	}
+}

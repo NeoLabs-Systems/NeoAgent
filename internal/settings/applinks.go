@@ -44,6 +44,7 @@ var AppSections = []AppSection{
 	{"mcp", "MCP servers."},
 	{"tasks", "Scheduled and triggered tasks."},
 	{"memory", "Saved memories and core memory."},
+	{"library", "What the agents made, captured or mentioned: pictures, screenshots, files, canvases, links, tables."},
 	{"devices", "Paired phones, computers and the wearable."},
 	{"health", "Synced health data."},
 	{"runs", "Past agent runs and logs."},
