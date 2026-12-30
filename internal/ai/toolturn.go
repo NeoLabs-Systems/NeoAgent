@@ -417,9 +417,15 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		merged["repeated_call"] = "Identical to your previous call: same arguments, same result, nothing changed."
 		shown = merged
 	}
+	// A call that did not run is answered by the harness, not the tool. Cut like
+	// the tool's own result, a read that was held back looks like an empty file.
+	shape := ""
+	if !review.allowed {
+		shape = "bounded"
+	}
 	limits := s.Guards.Policy.ResolveToolResultLimits(meta)
 	compacted := s.Shaper.CompactToolResult(call.Name, args, shown, ResultOptions{
-		SoftLimit: limits.Soft, HardLimit: limits.Hard,
+		SoftLimit: limits.Soft, HardLimit: limits.Hard, Shape: shape,
 		RetainFullResult: func(payload any) *RetainedResult {
 			if s.Env.Retain == nil {
 				return nil
@@ -427,6 +433,10 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 			return s.Env.Retain(s, call, stepID, payload)
 		},
 	})
+
+	if !review.allowed {
+		execution.Summary = compacted
+	}
 
 	status := "completed"
 	if !success {
