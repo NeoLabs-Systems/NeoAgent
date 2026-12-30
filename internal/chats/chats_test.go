@@ -2,6 +2,7 @@ package chats
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"io"
 	"log/slog"
@@ -282,6 +283,34 @@ func TestMessengerChats(t *testing.T) {
 	current, err := f.chats.Current(context.Background(), 1, "a1")
 	if err != nil || current.Platform != appPlatform {
 		t.Errorf("a messenger chat became the current one: %+v, %v", current, err)
+	}
+}
+
+// The list is read on every change, so it must not go through all messages for
+// every room.
+func TestTheListLooksMessagesUpByPlatform(t *testing.T) {
+	f := newFixture(t)
+	rows, err := f.db.R.Query(`EXPLAIN QUERY PLAN `+chatsQuery, sql.Named("userId", 1), sql.Named("chatId", ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	lookups := 0
+	for rows.Next() {
+		var id, parent, unused int
+		var step string
+		if err := rows.Scan(&id, &parent, &unused, &step); err != nil {
+			t.Fatal(err)
+		}
+		if strings.HasPrefix(step, "SEARCH m ") || strings.HasPrefix(step, "SCAN m") {
+			lookups++
+			if !strings.Contains(step, "(platform=?") {
+				t.Errorf("messages are read with %q", step)
+			}
+		}
+	}
+	if lookups != 2 {
+		t.Errorf("%d lookups of messages in the plan", lookups)
 	}
 }
 

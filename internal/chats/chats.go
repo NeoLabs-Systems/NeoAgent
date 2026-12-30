@@ -91,6 +91,9 @@ const inApp = `c.platform = '` + appPlatform + `' AND c.platform_chat_id = c.id`
 // agent has messages on. The title of the latter names the platform first,
 // which the app shows as an icon. What was said on a call was heard, and
 // nothing on a messenger waits to be read here.
+//
+// The + keeps SQLite on the index by platform: rooms and the like have no
+// messages at all, and by agent it would read every message to find that out.
 const chatsQuery = `SELECT c.id, c.agent_id, c.platform, COALESCE(c.platform_chat_id, ''),
 	CASE c.platform WHEN '` + appPlatform + `' THEN COALESCE(c.title, '') ELSE replace(COALESCE(c.title, ''), c.platform || ' — ', '') END,
 	CASE
@@ -109,7 +112,7 @@ const chatsQuery = `SELECT c.id, c.agent_id, c.platform, COALESCE(c.platform_cha
 		c.created_at) AS updated
 	FROM conversations c JOIN agents a ON a.id = c.agent_id AND a.status != 'archived'
 	WHERE c.user_id = @userId AND (@chatId = '' OR c.id = @chatId) AND (` + inApp + ` OR c.platform != '` + appPlatform + `' AND EXISTS (
-		SELECT 1 FROM messages m WHERE m.platform = c.platform AND m.user_id = c.user_id AND m.agent_id = c.agent_id))
+		SELECT 1 FROM messages m WHERE m.platform = c.platform AND +m.user_id = c.user_id AND +m.agent_id = c.agent_id))
 	ORDER BY updated DESC, c.id`
 
 // query reads the user's chats, or only the one named, the most recently
