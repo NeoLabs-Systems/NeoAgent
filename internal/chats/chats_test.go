@@ -502,3 +502,20 @@ func TestChangesAreAnnounced(t *testing.T) {
 	case <-time.After(4 * refreshDelay):
 	}
 }
+
+func TestAStoredMessageIsKnownByTheIDTheAppGaveIt(t *testing.T) {
+	f := newFixture(t)
+	chat, other := f.create(t, "a1"), f.create(t, "a1")
+	if err := f.chats.AddUserMessage(t.Context(), Entry{UserID: 1, AgentID: "a1", ChatID: chat.ID, Content: "hi", Metadata: map[string]any{"messageId": "m1"}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		user     int64
+		chat, id string
+		want     bool
+	}{{1, chat.ID, "m1", true}, {1, chat.ID, "m2", false}, {1, other.ID, "m1", false}, {2, chat.ID, "m1", false}} {
+		if got, err := f.chats.HasUserMessage(t.Context(), c.user, c.chat, c.id); err != nil || got != c.want {
+			t.Errorf("user %d, chat %s, id %s: %v %v", c.user, c.chat, c.id, got, err)
+		}
+	}
+}

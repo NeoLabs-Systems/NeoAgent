@@ -2974,6 +2974,14 @@ DateTime? _parseOptionalTimestamp(String? raw) {
   return _parseTimestamp(raw);
 }
 
+String _randomId() {
+  final random = math.Random.secure();
+  return List<String>.generate(
+    32,
+    (_) => random.nextInt(16).toRadixString(16),
+  ).join();
+}
+
 String _formatTimestamp(DateTime value) {
   final hour = value.hour.toString().padLeft(2, '0');
   final minute = value.minute.toString().padLeft(2, '0');

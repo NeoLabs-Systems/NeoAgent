@@ -2493,6 +2493,9 @@ class ChatEntry {
 
   String get createdAtLabel => _formatTimestamp(createdAt);
 
+  /// The id the app that sent this message gave it.
+  String? get messageId => metadata['messageId']?.toString();
+
   /// Set on a message an agent wrote as the result of a task another agent
   /// handed it.
   ({String requester, String goal, bool handoff})? get agentTask {

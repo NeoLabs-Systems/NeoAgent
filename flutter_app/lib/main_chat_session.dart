@@ -54,6 +54,15 @@ class ChatSession {
   /// one is not taken for current.
   int revision = 0;
 
+  /// What was sent over the socket and is not confirmed yet, by message id.
+  final Map<String, Map<String, dynamic>> unconfirmed =
+      <String, Map<String, dynamic>>{};
+
+  void confirm(String messageId) {
+    // A history read before this may lack the message.
+    if (unconfirmed.remove(messageId) != null) revision++;
+  }
+
   /// Whether [messages] is what the server has.
   bool loaded;
   bool loading = false;

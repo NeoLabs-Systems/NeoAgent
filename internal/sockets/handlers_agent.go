@@ -89,15 +89,18 @@ func nullString(s string) any {
 // webMeta and steeringMeta are the metadata JSON of a stored web message.
 type webMeta struct {
 	Platform string `json:"platform"`
+	// MessageID is the app's own id of the message.
+	MessageID string `json:"messageId,omitempty"`
 	// A2UI is the surface answer the message is, when it is one.
 	A2UI any `json:"a2ui,omitempty"`
 }
 
 type steeringMeta struct {
-	Platform string  `json:"platform"`
-	Steering bool    `json:"steering"`
-	AgentID  *string `json:"agentId"`
-	A2UI     any     `json:"a2ui,omitempty"`
+	Platform  string  `json:"platform"`
+	Steering  bool    `json:"steering"`
+	AgentID   *string `json:"agentId"`
+	MessageID string  `json:"messageId,omitempty"`
+	A2UI      any     `json:"a2ui,omitempty"`
 }
 
 // surfaceAnswer turns an agent:run that answers an A2UI surface into the
@@ -122,6 +125,9 @@ func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agen
 	return text, meta["a2ui"], nil
 }
 
+// agentRun takes a message. It is acknowledged once it is stored, or once the
+// app was told why not: until then the app keeps it, and sends it again with
+// the same messageId after a lost connection.
 func (c *client) agentRun(ev *realtime.Event) {
 	ctx := context.Background()
 	svc := c.srv.cfg.Services
@@ -129,6 +135,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 	options := asObject(data["options"])
 	task, _ := data["task"].(string)
 	conversationID := optionalString(options["conversationId"], 128)
+	messageID := optionalString(data["messageId"], 128)
 	var runID string // known before the run starts so a failure is attributed to its run
 
 	fail := func(err error) {
@@ -140,6 +147,12 @@ func (c *client) agentRun(ev *realtime.Event) {
 			RateLimit:      rateLimitOf(err),
 			ConversationID: nullable(conversationID),
 		})
+		ev.Ack()
+	}
+	reject := func(reason, message string) {
+		c.srv.log.Warn("[WS] agent:run rejected: "+reason, "userId", c.userID)
+		_ = c.sock.Emit("error", map[string]any{"message": message})
+		ev.Ack()
 	}
 
 	// {...options, agentId: data.agentId}: the top-level agentId wins and the
@@ -155,19 +168,28 @@ func (c *client) agentRun(ev *realtime.Event) {
 			return
 		}
 	}
+	if messageID != "" {
+		stored, err := svc.Chat.HasUserMessage(ctx, c.userID, conversationID, messageID)
+		if err != nil {
+			fail(err)
+			return
+		}
+		if stored {
+			ev.Ack()
+			return
+		}
+	}
 	task, surfaceMeta, err := c.surfaceAnswer(ctx, options, agentID, conversationID, task)
 	if err != nil {
 		fail(err)
 		return
 	}
 	if task == "" {
-		c.srv.log.Warn("[WS] agent:run rejected: invalid task payload", "userId", c.userID)
-		_ = c.sock.Emit("error", map[string]any{"message": "Task must be a non-empty string"})
+		reject("invalid task payload", "Task must be a non-empty string")
 		return
 	}
 	if utf16Len(task) > maxAgentTaskChars {
-		c.srv.log.Warn("[WS] agent:run rejected: task too long", "userId", c.userID)
-		_ = c.sock.Emit("error", map[string]any{"message": "Message too long (max 50,000 characters)"})
+		reject("task too long", "Message too long (max 50,000 characters)")
 		return
 	}
 
@@ -196,6 +218,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 					content = "Done."
 				}
 				_ = c.sock.Emit("run:complete", map[string]any{"content": content, "conversationId": conversationID})
+				ev.Ack()
 				return
 			}
 		}
@@ -213,9 +236,11 @@ func (c *client) agentRun(ev *realtime.Event) {
 			})
 			if queued {
 				if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, RunID: steered, ConversationID: conversationID, Content: task,
-					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), A2UI: surfaceMeta}}); err != nil {
+					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), MessageID: messageID, A2UI: surfaceMeta}}); err != nil {
 					fail(err)
+					return
 				}
+				ev.Ack()
 				return
 			}
 		}
@@ -226,10 +251,11 @@ func (c *client) agentRun(ev *realtime.Event) {
 			return
 		}
 		if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, ConversationID: conversationID, Content: task,
-			Metadata: webMeta{Platform: webSource, A2UI: surfaceMeta}}); err != nil {
+			Metadata: webMeta{Platform: webSource, MessageID: messageID, A2UI: surfaceMeta}}); err != nil {
 			fail(err)
 			return
 		}
+		ev.Ack()
 		recent, err := svc.Chat.Recent(c.userID, window, conversationID)
 		if err != nil {
 			fail(err)

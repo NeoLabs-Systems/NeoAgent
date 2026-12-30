@@ -95,11 +95,7 @@ class PhoneSync extends ChangeNotifier {
   Future<String> _deviceId() async {
     final stored = _prefs?.getString(_deviceIdKey) ?? '';
     if (stored.isNotEmpty) return stored;
-    final random = math.Random.secure();
-    final id = List<String>.generate(
-      32,
-      (_) => random.nextInt(16).toRadixString(16),
-    ).join();
+    final id = _randomId();
     await _prefs?.setString(_deviceIdKey, id);
     return id;
   }

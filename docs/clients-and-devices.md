@@ -33,6 +33,7 @@ description: Application modes, backend communication, Android bridges, and how 
 | Real time | `socket_io_client`; events update `MainController`, which notifies the UI |
 | Strings | `lib/l10n/app_en.arb`, `lib/l10n/app_de.arb`, generated into `lib/l10n/gen/` |
 
+- **Sending.** A message stays in its `ChatSession` as `unconfirmed`, and in the transcript, until the server acknowledged it. After a reconnect it is sent again with the same id.
 - **Discovery.** Desktop and mobile apps find servers on the LAN over mDNS (`_neoagent._tcp.local`) and confirm with `GET /api/setup/handshake`.
 - **Setup contract.** `lib/src/setup_contract.g.dart` is generated from `lib/setup/contract.json` by `scripts/generate_setup_contract.js`.
 

@@ -66,6 +66,16 @@ func (s *Service) AddUserMessage(ctx context.Context, e Entry) error {
 	return err
 }
 
+// HasUserMessage says whether the message an app gave this id was stored in the
+// last days; an app sends one again as soon as it is back online.
+func (s *Service) HasUserMessage(ctx context.Context, userID int64, chatID, messageID string) (bool, error) {
+	var stored bool
+	err := s.DB.R.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM conversation_history
+		WHERE conversation_id = ? AND created_at > datetime('now', '-7 days') AND user_id = ? AND role = 'user'
+		AND json_extract(metadata, '$.messageId') = ?)`, chatID, userID, messageID).Scan(&stored)
+	return stored, err
+}
+
 // AddReply stores what the agent answered.
 func (s *Service) AddReply(ctx context.Context, e Entry) error {
 	_, err := s.add(ctx, s.DB.W, "assistant", e)

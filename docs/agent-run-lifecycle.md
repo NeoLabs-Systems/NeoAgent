@@ -30,6 +30,8 @@ description: The five stages of a durable agent run, from context resolution to 
 3. Insert the `agent_runs` row with `runtime_state = accepted` and take the run lease.
 4. Emit `run:start` and a `run.started` event.
 
+A message from the app carries a `messageId` the app made. `agent:run` is acknowledged once the message is stored, or once the app was told why it was refused. After a lost connection the app sends again what was not acknowledged; an id that is already stored is acknowledged and starts nothing.
+
 ## 2. Assemble context
 
 These steps run concurrently where possible:

@@ -227,6 +227,66 @@ func TestAgentRunSteersTheBackgroundWorkItNames(t *testing.T) {
 	st.fake.waitFor(t, "steer run=run-active task=too late")
 }
 
+// An app that lost its connection cannot know whether its message arrived, so
+// it sends it again.
+func TestAMessageSentAgainIsTakenOnce(t *testing.T) {
+	st := newStack(t)
+	send := func(task, id string) {
+		t.Helper()
+		st.connect(1).emitAcked("agent:run", map[string]any{"task": task, "messageId": id})
+	}
+	stored := func(want int) {
+		t.Helper()
+		if rows := historyRows(st); len(rows) != want {
+			t.Fatalf("stored %v, want %d messages", rows, want)
+		}
+	}
+	send("book the flight", "m1")
+	stored(1)
+	st.fake.waitFor(t, "run user=1 task=book the flight")
+	send("book the flight", "m1")
+	stored(1)
+	// The same words under another id are another message.
+	send("book the flight", "m2")
+	stored(2)
+
+	st.fake.steerable = &SteerableRun{RunID: "run-active", AgentID: "agent-main", ConversationID: "current-agent-main"}
+	st.fake.steerQueued = true
+	send("window seat", "m3")
+	send("window seat", "m3")
+	stored(3)
+	if steered := strings.Count(strings.Join(st.fake.seen(), "\n"), "steer run="); steered != 1 {
+		t.Fatalf("steered %d times", steered)
+	}
+}
+
+// Nothing is sent again that the app was already told about.
+func TestARefusedMessageIsAcknowledged(t *testing.T) {
+	st := newStack(t)
+	c := st.connect(1)
+	c.emitAcked("agent:run", map[string]any{"task": "", "messageId": "m1"})
+	c.expect("error")
+	c.emitAcked("agent:run", map[string]any{"task": "hi", "messageId": "m2", "options": map[string]any{"conversationId": "someone-elses"}})
+	c.expect("run:error")
+	st.fake.command = &CommandResult{Handled: true, Content: "Cleared."}
+	c.emitAcked("agent:run", map[string]any{"task": "/clear", "messageId": "m3"})
+	c.expect("run:complete")
+}
+
+func TestPriorMessagesKeepAnEarlierMessageWithTheSameWords(t *testing.T) {
+	say := func(role, content string) map[string]any { return map[string]any{"role": role, "content": content} }
+	recent := []map[string]any{say("assistant", "Delete a.txt?"), say("user", "yes"), say("assistant", "Done. And b.txt?"), say("user", "yes")}
+	if got := priorMessages(recent, "yes", 10); !reflect.DeepEqual(got, recent[:3]) {
+		t.Errorf("prior messages %v", got)
+	}
+	if got := priorMessages(recent, "yes", 2); !reflect.DeepEqual(got, recent[1:3]) {
+		t.Errorf("last two prior messages %v", got)
+	}
+	if len(recent) != 4 || recent[3]["content"] != "yes" {
+		t.Errorf("the transcript itself was changed: %v", recent)
+	}
+}
+
 // A chat belongs to one agent, whichever agent the client has selected.
 func TestAgentRunKeepsTheAgentOfTheChat(t *testing.T) {
 	st := newStack(t)
@@ -333,19 +393,5 @@ func TestAgentRunDetailChecksOwnership(t *testing.T) {
 	c.emit("agent:run_detail", map[string]any{})
 	if got := obj(c.expect("error")[0])["message"]; got != "runId is required" {
 		t.Fatal(got)
-	}
-}
-
-func TestPriorMessagesKeepAnEarlierMessageWithTheSameWords(t *testing.T) {
-	say := func(role, content string) map[string]any { return map[string]any{"role": role, "content": content} }
-	recent := []map[string]any{say("assistant", "Delete a.txt?"), say("user", "yes"), say("assistant", "Done. And b.txt?"), say("user", "yes")}
-	if got := priorMessages(recent, "yes", 10); !reflect.DeepEqual(got, recent[:3]) {
-		t.Errorf("prior messages %v", got)
-	}
-	if got := priorMessages(recent, "yes", 2); !reflect.DeepEqual(got, recent[1:3]) {
-		t.Errorf("last two prior messages %v", got)
-	}
-	if len(recent) != 4 || recent[3]["content"] != "yes" {
-		t.Errorf("the transcript itself was changed: %v", recent)
 	}
 }

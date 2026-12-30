@@ -139,6 +139,8 @@ type Chat interface {
 	// Recent is the end of a chat, oldest message first: {role, content}.
 	Recent(userID int64, limit int, conversationID string) ([]map[string]any, error)
 	StoreUserMessage(ctx context.Context, m UserMessage) error
+	// HasUserMessage says whether the message an app gave this id is stored.
+	HasUserMessage(ctx context.Context, userID int64, conversationID, messageID string) (bool, error)
 	StoreWebReply(userID int64, agentID, conversationID string, result RunResult) error
 }
 

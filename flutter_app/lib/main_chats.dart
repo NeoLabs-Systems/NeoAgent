@@ -304,8 +304,17 @@ extension NeoAgentChats on NeoAgentController {
   );
 
   void _applyHistory(ChatSession chat, Map<String, dynamic> history) {
+    final stored = _historyEntries(history);
+    final storedIds = stored.map((entry) => entry.messageId).toSet();
     chat
-      ..messages = _historyEntries(history)
+      ..messages = <ChatEntry>[
+        ...stored,
+        ...chat.messages.where(
+          (entry) =>
+              chat.unconfirmed.containsKey(entry.messageId) &&
+              !storedIds.contains(entry.messageId),
+        ),
+      ]
       ..applyCursor(history)
       ..loaded = true;
   }
@@ -407,6 +416,7 @@ extension NeoAgentChats on NeoAgentController {
     final addressed = connected ? addressedRun : null;
     final canSteerLiveRun = chat.sending && connected;
     if (outgoingTask.isEmpty || (chat.sending && !canSteerLiveRun)) return;
+    final messageId = _randomId();
     chat.messages = <ChatEntry>[
       ...chat.messages,
       ChatEntry(
@@ -420,13 +430,13 @@ extension NeoAgentChats on NeoAgentController {
         platform: 'flutter',
         createdAt: DateTime.now(),
         runId: addressed?.runId,
-        metadata: attachments.isEmpty
-            ? const <String, dynamic>{}
-            : <String, dynamic>{
-                'sharedAttachments': attachments
-                    .map((item) => item.toJson())
-                    .toList(growable: false),
-              },
+        metadata: <String, dynamic>{
+          'messageId': messageId,
+          if (attachments.isNotEmpty)
+            'sharedAttachments': attachments
+                .map((item) => item.toJson())
+                .toList(growable: false),
+        },
       ),
     ];
     errorMessage = null;
@@ -441,6 +451,7 @@ extension NeoAgentChats on NeoAgentController {
       if (_socket != null && socketConnected) {
         _emitRun(
           chat,
+          messageId,
           outgoingTask,
           options: <String, dynamic>{'steerRunId': ?addressed?.runId},
         );
@@ -517,11 +528,13 @@ extension NeoAgentChats on NeoAgentController {
 
   void _emitRun(
     ChatSession chat,
+    String messageId,
     String task, {
     Map<String, dynamic> options = const <String, dynamic>{},
   }) {
     final agentId = chat.agentId.isEmpty ? null : chat.agentId;
-    _socket!.emit('agent:run', <String, dynamic>{
+    chat.unconfirmed[messageId] = <String, dynamic>{
+      'messageId': messageId,
       'task': task,
       'agentId': agentId,
       'options': <String, dynamic>{
@@ -530,7 +543,30 @@ extension NeoAgentChats on NeoAgentController {
         'originDeviceId': ?_originDeviceId,
         ...options,
       },
-    });
+    };
+    _emitUnconfirmed(chat, messageId);
+  }
+
+  void _emitUnconfirmed(ChatSession chat, String messageId) {
+    _socket!.emitWithAck(
+      'agent:run',
+      chat.unconfirmed[messageId],
+      ack: ([Object? _]) {
+        _serverConfirmsMessages = true;
+        chat.confirm(messageId);
+      },
+    );
+  }
+
+  /// Sends again what may have been lost with the last connection. The server
+  /// takes a message with the same id once.
+  void _resendUnconfirmed() {
+    for (final chat in _sessions) {
+      if (!_serverConfirmsMessages) chat.unconfirmed.clear();
+      for (final messageId in chat.unconfirmed.keys.toList()) {
+        _emitUnconfirmed(chat, messageId);
+      }
+    }
   }
 
   /// Answers a question the agent asked as an A2UI surface. The server words
@@ -548,6 +584,7 @@ extension NeoAgentChats on NeoAgentController {
     if (!steers) chat.startSending(task);
     _emitRun(
       chat,
+      _randomId(),
       task,
       options: <String, dynamic>{
         'a2ui': <String, dynamic>{'message': message, 'dataModel': dataModel},

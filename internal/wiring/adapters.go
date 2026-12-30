@@ -694,6 +694,10 @@ func (s *socketServices) StoreUserMessage(ctx context.Context, m sockets.UserMes
 	return s.chats.AddUserMessage(ctx, chats.Entry{UserID: m.UserID, AgentID: m.AgentID, RunID: m.RunID, ChatID: m.ConversationID, Content: m.Content, Metadata: m.Metadata})
 }
 
+func (s *socketServices) HasUserMessage(ctx context.Context, userID int64, conversationID, messageID string) (bool, error) {
+	return s.chats.HasUserMessage(ctx, userID, conversationID, messageID)
+}
+
 func (s *socketServices) StoreWebReply(userID int64, agentID, conversationID string, result sockets.RunResult) error {
 	raw, ok := result.Raw.(map[string]any)
 	if !ok {

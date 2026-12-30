@@ -131,6 +131,10 @@ class NeoAgentController extends ChangeNotifier {
   /// then the next check can follow straight away.
   bool _qrLoginServerHoldsPolls = false;
   bool _socketHasConnectedOnce = false;
+
+  /// An older server confirms no message. It would also take one twice, so
+  /// nothing is sent to it again.
+  bool _serverConfirmsMessages = false;
   bool _onboardingManuallyReopened = false;
   bool _onboardingCompletedLocally = false;
   List<LogEntry> _clientLogs = const <LogEntry>[];
@@ -9025,7 +9029,7 @@ class NeoAgentController extends ChangeNotifier {
 
   void _disconnectSocket() {
     socketConnected = false;
-    _socketHasConnectedOnce = false;
+    _socketHasConnectedOnce = _serverConfirmsMessages = false;
     if (_liveVoiceSessionOpenCompleter != null &&
         !_liveVoiceSessionOpenCompleter!.isCompleted) {
       _liveVoiceSessionOpenCompleter!.completeError(
@@ -9090,6 +9094,7 @@ class NeoAgentController extends ChangeNotifier {
         unawaited(refreshComputerDevices());
       }
       if (_socketHasConnectedOnce && isAuthenticated) {
+        _resendUnconfirmed();
         unawaited(refresh());
       }
       _socketHasConnectedOnce = true;

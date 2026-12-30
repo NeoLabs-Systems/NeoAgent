@@ -193,6 +193,12 @@ func (f *fakeBackend) StoreUserMessage(ctx context.Context, m UserMessage) error
 	return err
 }
 
+func (f *fakeBackend) HasUserMessage(ctx context.Context, userID int64, conversationID, messageID string) (stored bool, err error) {
+	err = f.db.R.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM conversation_history
+		WHERE user_id = ? AND conversation_id = ? AND json_extract(metadata, '$.messageId') = ?)`, userID, conversationID, messageID).Scan(&stored)
+	return stored, err
+}
+
 func (f *fakeBackend) StoreWebReply(userID int64, agentID, conversationID string, r RunResult) error {
 	f.record("store user=%d agent=%s conv=%s run=%s", userID, agentID, conversationID, r.RunID)
 	return nil
@@ -496,14 +502,15 @@ func (s *stack) exec(query string, args ...any) sql.Result {
 
 // tclient is a Socket.IO client written against the wire protocol.
 type tclient struct {
-	t      *testing.T
-	ws     *websocket.Conn
-	mu     sync.Mutex
-	acks   map[int]chan []any
-	events chan received
-	closed chan struct{}
-	conn   chan struct{}
-	gone   chan struct{} // server sent a DISCONNECT packet
+	t       *testing.T
+	ws      *websocket.Conn
+	mu      sync.Mutex
+	acks    map[int]chan []any
+	nextAck int
+	events  chan received
+	closed  chan struct{}
+	conn    chan struct{}
+	gone    chan struct{} // server sent a DISCONNECT packet
 }
 
 type received struct {
@@ -624,7 +631,28 @@ func (c *tclient) onSIO(s string, pending **received, want, pendingAck *int) {
 	}
 }
 
-// emit sends an event; with ack it waits for the acknowledgement.
+// emitAcked sends an event and waits for the acknowledgement.
+func (c *tclient) emitAcked(name string, args ...any) {
+	c.t.Helper()
+	payload, err := json.Marshal(append([]any{name}, args...))
+	if err != nil {
+		c.t.Fatal(err)
+	}
+	answered := make(chan []any, 1)
+	c.mu.Lock()
+	c.nextAck++
+	id := c.nextAck
+	c.acks[id] = answered
+	c.mu.Unlock()
+	c.sendRaw(fmt.Sprintf("42%d%s", id, payload))
+	select {
+	case <-answered:
+	case <-time.After(3 * time.Second):
+		c.t.Fatalf("%s was not acknowledged", name)
+	}
+}
+
+// emit sends an event.
 func (c *tclient) emit(name string, args ...any) {
 	c.t.Helper()
 	payload, err := json.Marshal(append([]any{name}, args...))
