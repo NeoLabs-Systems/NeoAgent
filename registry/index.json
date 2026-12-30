@@ -250,17 +250,6 @@
   ],
   "packages": [
     {
-      "id": "via",
-      "kind": "skills",
-      "name": "EE Workcenter",
-      "description": "Electronics design with KiCad, ngspice and FreeRouting: board design as code, routing, ERC/DRC/simulation gates, procurement and verification.",
-      "category": "tools",
-      "tier": "official",
-      "source": "builtin:via",
-      "homepage": "https://github.com/ThyFriendlyFox/via/tree/main/.claude/skills",
-      "author": "ThyFriendlyFox"
-    },
-    {
       "id": "superpowers",
       "kind": "skills",
       "name": "Superpowers",
