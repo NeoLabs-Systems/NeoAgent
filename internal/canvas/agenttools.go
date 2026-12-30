@@ -90,7 +90,7 @@ func (t *AgentTools) Open(ctx context.Context, caller Caller, req OpenRequest) (
 	if err != nil {
 		return nil, err
 	}
-	if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
+	if _, err := t.begin(ctx, caller, c.ID); err != nil {
 		return nil, err
 	}
 	info := module.Info()
@@ -154,7 +154,7 @@ func (t *AgentTools) Read(ctx context.Context, caller Caller, req ReadRequest) (
 	return answer, err
 }
 
-// begin finds a canvas for a change. The user sees from the start that it is worked on.
+// begin finds a canvas to work on. The user sees from the start that it is worked on.
 func (t *AgentTools) begin(ctx context.Context, caller Caller, id string) (Canvas, error) {
 	c, err := t.Service.cfg.Store.get(ctx, caller.UserID, id)
 	if err != nil {

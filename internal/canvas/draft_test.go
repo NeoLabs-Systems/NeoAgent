@@ -38,6 +38,23 @@ func openedByAPage(t *testing.T) *drafting {
 	return d
 }
 
+// TestStoppedBeforeAnything: a canvas nobody works on any more does not say that
+// something is coming.
+func TestStoppedBeforeAnything(t *testing.T) {
+	d := openedByAPage(t)
+	by := Caller{Owner: Owner{UserID: 1, AgentID: "a"}, RunID: "stopped"}
+	made, err := d.agent.Open(t.Context(), by, OpenRequest{Kind: "notes", Title: "Mine"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !d.service.unfinished(made.ID) {
+		t.Error("a canvas that was just opened for work is finished")
+	}
+	if d.service.RunEnded("stopped"); d.service.unfinished(made.ID) {
+		t.Error("the canvas waits for a run that is over")
+	}
+}
+
 // look loads the state as the page does, and the text of what is shown.
 func (d *drafting) look(t *testing.T) (live, string) {
 	t.Helper()

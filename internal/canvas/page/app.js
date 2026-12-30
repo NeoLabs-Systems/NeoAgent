@@ -93,7 +93,7 @@ async function render(next) {
   drawBanner();
   const { build } = state;
   empty.hidden = Boolean(build);
-  firstVersion.hidden = false;
+  empty.replaceChildren(...(unfinished() ? coming(t("emptyText")) : [el("b", {}, t("nothingTitle")), el("p", {}, t("nothingText"))]));
   drawControls(build?.controls ?? []);
   if (unfinished()) veil(true);
   if (build) {
@@ -288,8 +288,8 @@ function reconnect() {
   load().then(listen, (error) => { if (error.status !== 401 && error.status !== 404) setTimeout(reconnect, 3000); });
 }
 
-const firstVersion = el("p", { hidden: true }, t("emptyText")); // hidden until it is known that there is none
-const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), firstVersion);
+const coming = (text = "") => [el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, text)];
+const empty = el("div", { className: "empty", hidden: true }, coming()); // until it is known what there is
 const tray = el("div", { className: "tray" }, hints);
 const sign = el("div", { className: "sign", hidden: true }, el("div", { className: "pulse" }), t("making"));
 stage.append(empty, banner, working, tray);

@@ -9,8 +9,8 @@ import (
 // keptDrafts is how many drafts of a canvas stay, for pages still loading an older one.
 const keptDrafts = 3
 
-// drafts are the canvases that runs are at work on. From its first change until those runs
-// end a canvas is unfinished, also between two versions, and shows what is written so
+// drafts are the canvases that runs are at work on. From when they make or change it until
+// those runs end a canvas is unfinished, also between two versions, and shows what is written so
 // far. Nothing of this is stored.
 type drafts struct {
 	mu   sync.Mutex
