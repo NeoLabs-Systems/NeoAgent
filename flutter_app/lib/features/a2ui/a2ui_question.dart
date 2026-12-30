@@ -1,8 +1,12 @@
 import 'package:a2ui_core/a2ui_core.dart';
 import 'package:a2ui_flutter/a2ui_flutter.dart';
 import 'package:a2ui_flutter/basic_catalog.dart';
-import 'package:material_ui/material_ui.dart';
+// The renderer needs the SDK's own Material, see _SdkMaterial.
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as sdk;
+import 'package:flutter_localizations/flutter_localizations.dart' as sdk;
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Called with a renderer-to-agent `action` message and the surface's data
 /// model when the person answers a question.
@@ -108,7 +112,50 @@ class _A2uiQuestionState extends State<A2uiQuestion> {
             data: markdown,
             styleSheet: MarkdownStyleSheet(p: style),
           ),
-          child: A2uiSurface(key: ObjectKey(surface), surface: surface),
+          child: _SdkMaterial(
+            child: A2uiSurface(key: ObjectKey(surface), surface: surface),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The renderer is built with the Material widgets of the Flutter SDK, which
+/// know nothing of the app's own from material_ui. This gives them what they
+/// look for above them, in the app's colors.
+class _SdkMaterial extends StatelessWidget {
+  const _SdkMaterial({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final app = Theme.of(context).colorScheme;
+    return Localizations.override(
+      context: context,
+      delegates: const <LocalizationsDelegate<dynamic>>[
+        // ignore: deprecated_member_use
+        sdk.GlobalMaterialLocalizations.delegate,
+      ],
+      child: sdk.Theme(
+        data: sdk.ThemeData(
+          colorScheme: sdk.ColorScheme.fromSeed(
+            seedColor: app.primary,
+            brightness: app.brightness,
+            primary: app.primary,
+            onPrimary: app.onPrimary,
+            surface: app.surface,
+            onSurface: app.onSurface,
+            onSurfaceVariant: app.onSurfaceVariant,
+            outline: app.outline,
+            error: app.error,
+          ),
+          fontFamily: DefaultTextStyle.of(context).style.fontFamily,
+        ),
+        child: sdk.Material(
+          type: sdk.MaterialType.transparency,
+          child: child,
         ),
       ),
     );
