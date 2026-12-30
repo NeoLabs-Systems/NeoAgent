@@ -373,6 +373,13 @@ func TestQemuReadinessNamesWhatIsMissing(t *testing.T) {
 	}
 }
 
+func TestComputerClockFollowsTheServer(t *testing.T) {
+	userData := CloudInitUserData(GuestBootstrap{GuestToken: "t", GuestAgentPort: 8421, TimeZone: "Europe/Vienna"})
+	if !strings.Contains(userData, "\ntimezone: Europe/Vienna\n") {
+		t.Fatalf("no time zone in %.200s", userData)
+	}
+}
+
 func TestGuestImageDockerfile(t *testing.T) {
 	df := GuestImageDockerfile("debian:trixie-slim", "browser_cli")
 	for _, want := range []string{"FROM debian:trixie-slim", "chromium", "COPY neoagent-guest /usr/local/bin/neoagent-guest", "touch /var/lib/neoagent/browser-runtime-ready", `CMD ["/usr/local/bin/neoagent-guest"]`} {

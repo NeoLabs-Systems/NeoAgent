@@ -9,6 +9,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
+	"github.com/NeoLabs-Systems/neoagent/internal/timezone"
 )
 
 // VoicePersonaSections is the persona for a live voice call, where the live
@@ -86,7 +87,7 @@ func (p *PromptSources) voiceMemory(ctx context.Context, userID int64, agentID, 
 func (p *PromptSources) LocalNow(ctx context.Context, userID int64, now time.Time) string {
 	zone, ok := p.UserTimeZone(ctx, userID)
 	if !ok {
-		zone = ServerTimeZone()
+		zone = timezone.Host()
 	}
 	loc, err := time.LoadLocation(zone)
 	if err != nil {

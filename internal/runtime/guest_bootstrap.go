@@ -32,6 +32,8 @@ type GuestBootstrap struct {
 	// ServerPort is the port of this server, the only private address the
 	// guest's firewall lets through (for the Git proxy).
 	ServerPort int
+	// TimeZone is the IANA zone the computer's clock shows.
+	TimeZone string
 }
 
 func encodeGuestToken(token string) string {
@@ -62,10 +64,11 @@ func CloudInitScript(guestToken string, guestAgentPort int) string {
 	return replacer.Replace(bootstrapTemplate)
 }
 
-func cloudInitPreamble() []string {
+func cloudInitPreamble(timeZone string) []string {
 	return []string{
 		"#cloud-config",
 		"package_update: false",
+		"timezone: " + timeZone,
 		"users:",
 		"  - default",
 		"  - name: neo",
@@ -220,7 +223,7 @@ func guestFirewallWriteFile(serverPort int) []string {
 func CloudInitUserData(b GuestBootstrap) string {
 	script := CloudInitScript(b.GuestToken, b.GuestAgentPort)
 	var lines []string
-	lines = append(lines, cloudInitPreamble()...)
+	lines = append(lines, cloudInitPreamble(b.TimeZone)...)
 	lines = append(lines, "write_files:")
 	lines = append(lines, guestEnvWriteFile(encodeGuestToken(b.GuestToken), b.GuestAgentPort)...)
 	lines = append(lines, guestAgentWriteFile(b.Agent)...)
