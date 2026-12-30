@@ -28,6 +28,7 @@ type fakeRuns struct {
 	mu      sync.Mutex
 	working map[string]bool
 	stopped []string
+	since   string
 }
 
 func (f *fakeRuns) Working(int64) map[string]bool {
@@ -40,6 +41,10 @@ func (f *fakeRuns) StopConversation(_ int64, id string) {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.stopped = append(f.stopped, id)
+}
+
+func (f *fakeRuns) StopSince(_ context.Context, _ int64, id string, since time.Time) {
+	f.since = id + " " + since.Format(time.DateTime)
 }
 
 type event struct {

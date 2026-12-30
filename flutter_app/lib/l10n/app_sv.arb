@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "till exempel Alexs bärbara dator",
   "eGMyLocalServer": "t.ex. Min lokala server",
   "edit": "Redigera",
+  "editMessage": "Redigera meddelande",
+  "editMessageHint": "Allt efter det tas bort från chatten. Det agenten redan har gjort finns kvar.",
   "editAgent": "Redigera agent",
   "editCoreMemoryEntry": "Redigera Core Memory Entry",
   "editInstructions": "Redigera instruktioner",

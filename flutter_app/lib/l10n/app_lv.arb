@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "piem. Aleksa klēpjdators",
   "eGMyLocalServer": "piem. Mans vietējais serveris",
   "edit": "Rediģēt",
+  "editMessage": "Rediģēt ziņu",
+  "editMessageHint": "Viss pēc tās tiek izņemts no tērzēšanas. Aģenta jau paveiktais paliek.",
   "editAgent": "Rediģēt aģentu",
   "editCoreMemoryEntry": "Rediģēt galvenās atmiņas ierakstu",
   "editInstructions": "Rediģēt instrukcijas",

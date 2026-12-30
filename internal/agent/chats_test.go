@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"testing"
+	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 
@@ -137,5 +138,50 @@ func TestReportsFindTheirChat(t *testing.T) {
 				t.Errorf("chat %+v, want it named %q", chat, c.title)
 			}
 		})
+	}
+}
+
+// Going back in a chat stops what was started since, and has it over with
+// before the messages go. Background work from before goes on.
+func TestStopSince(t *testing.T) {
+	st := newStack(t, llm.Event{Content: "one"}, llm.Event{Content: "two"})
+	if _, err := st.db.W.Exec(`INSERT INTO conversations (id, user_id, platform) VALUES ('chat', 1, 'web'), ('other', 1, 'web')`); err != nil {
+		t.Fatal(err)
+	}
+	earlier := st.startBlocked(t, Options{RunID: "earlier", TriggerSource: "web", ConversationID: "chat"})
+	r, _ := st.engine.RunInfo("earlier")
+	if !st.engine.moveToBackground(r) {
+		t.Fatal("not moved")
+	}
+	going := func() (ids []string) {
+		for _, r := range st.engine.activeRuns() {
+			ids = append(ids, r.ID)
+		}
+		return ids
+	}
+	st.engine.StopSince(t.Context(), 1, "chat", time.Now())
+	st.engine.StopSince(t.Context(), 1, "other", time.Time{})
+	st.engine.StopSince(t.Context(), 2, "chat", time.Time{})
+	if got := going(); len(got) != 1 {
+		t.Fatalf("earlier background work was stopped: %v", got)
+	}
+	st.engine.StopSince(t.Context(), 1, "chat", r.StartedAt)
+	if got := going(); len(got) != 0 {
+		t.Errorf("still going: %v", got)
+	}
+	if got := earlier(); got.Status != "stopped" {
+		t.Errorf("ended %q", got.Status)
+	}
+
+	// The run the user waits for goes whenever it started: what is taken back
+	// may be a follow-up it has read.
+	waited := st.startBlocked(t, Options{RunID: "waited", TriggerSource: "web", ConversationID: "chat"})
+	waitFor(t, "the run never started", func() bool { return len(going()) == 1 })
+	st.engine.StopSince(t.Context(), 1, "chat", time.Now().Add(time.Hour))
+	if got := going(); len(got) != 0 {
+		t.Errorf("still going: %v", got)
+	}
+	if got := waited(); got.Status != "stopped" {
+		t.Errorf("ended %q", got.Status)
 	}
 }

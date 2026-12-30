@@ -2987,6 +2987,13 @@ class AppL10nPt extends AppL10n {
   String get edit => 'Editar';
 
   @override
+  String get editMessage => 'Editar mensagem';
+
+  @override
+  String get editMessageHint =>
+      'Tudo o que vem depois é removido da conversa. O que o agente já fez mantém-se.';
+
+  @override
   String get editAgent => 'Editar agente';
 
   @override

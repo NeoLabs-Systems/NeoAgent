@@ -2995,6 +2995,13 @@ class AppL10nGa extends AppL10n {
   String get edit => 'Cuir in eagar';
 
   @override
+  String get editMessage => 'Cuir an teachtaireacht in eagar';
+
+  @override
+  String get editMessageHint =>
+      'Baintear gach rud ina diaidh ón gcomhrá. Fanann an méid atá déanta ag an ngníomhaire cheana.';
+
+  @override
   String get editAgent => 'Cuir Gníomhaire in Eagar';
 
   @override

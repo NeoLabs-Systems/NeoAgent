@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "de ex. Laptopul lui Alex",
   "eGMyLocalServer": "de ex. Serverul meu local",
   "edit": "Editați",
+  "editMessage": "Editează mesajul",
+  "editMessageHint": "Tot ce urmează este eliminat din conversație. Ce a făcut deja agentul rămâne.",
   "editAgent": "Editați agentul",
   "editCoreMemoryEntry": "Editați intrarea memoriei de bază",
   "editInstructions": "Editați instrucțiunile",

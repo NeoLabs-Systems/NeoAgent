@@ -3,16 +3,18 @@ package wiring
 import (
 	"context"
 	"log/slog"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
+	"github.com/NeoLabs-Systems/neoagent/internal/memory"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 // newChats builds the app's chats.
-func newChats(db *dbx.DB, msg *messaging.Manager, link *engineLink, emitter *deferredEmitter, log *slog.Logger) *chats.Service {
-	service := &chats.Service{DB: db, Runs: link, Addresses: msg.ConversationChatIDs, Emit: emitter.EmitToUser, Log: log}
+func newChats(db *dbx.DB, mem *memory.Manager, msg *messaging.Manager, link *engineLink, emitter *deferredEmitter, log *slog.Logger) *chats.Service {
+	service := &chats.Service{DB: db, Runs: link, Context: mem, Addresses: msg.ConversationChatIDs, Emit: emitter.EmitToUser, Log: log}
 	emitter.onChatEvent = service.Refresh
 	return service
 }
@@ -51,5 +53,11 @@ func (l *engineLink) Working(userID int64) map[string]bool {
 func (l *engineLink) StopConversation(userID int64, conversationID string) {
 	if e := l.get(); e != nil {
 		e.StopConversation(userID, conversationID)
+	}
+}
+
+func (l *engineLink) StopSince(ctx context.Context, userID int64, conversationID string, since time.Time) {
+	if e := l.get(); e != nil {
+		e.StopSince(ctx, userID, conversationID, since)
 	}
 }

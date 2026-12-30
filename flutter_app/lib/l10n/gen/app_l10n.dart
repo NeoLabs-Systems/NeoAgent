@@ -4876,6 +4876,18 @@ abstract class AppL10n {
   /// **'Edit'**
   String get edit;
 
+  /// No description provided for @editMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit message'**
+  String get editMessage;
+
+  /// No description provided for @editMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything after it is removed from the chat. What the agent already did stays done.'**
+  String get editMessageHint;
+
   /// No description provided for @editAgent.
   ///
   /// In en, this message translates to:

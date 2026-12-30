@@ -2977,6 +2977,13 @@ class AppL10nBg extends AppL10n {
   String get edit => 'Редактиране';
 
   @override
+  String get editMessage => 'Редактиране на съобщението';
+
+  @override
+  String get editMessageHint =>
+      'Всичко след него се премахва от чата. Направеното от агента остава.';
+
+  @override
   String get editAgent => 'Edit Agent';
 
   @override

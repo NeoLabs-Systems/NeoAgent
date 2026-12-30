@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "e.g. ríomhaire glúine Alex",
   "eGMyLocalServer": "e.g. Mo freastalaí áitiúil",
   "edit": "Cuir in eagar",
+  "editMessage": "Cuir an teachtaireacht in eagar",
+  "editMessageHint": "Baintear gach rud ina diaidh ón gcomhrá. Fanann an méid atá déanta ag an ngníomhaire cheana.",
   "editAgent": "Cuir Gníomhaire in Eagar",
   "editCoreMemoryEntry": "Cuir Iontráil Chroí-Chuimhne in Eagar",
   "editInstructions": "Cuir na treoracha in eagar",

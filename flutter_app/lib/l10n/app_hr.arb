@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "npr. Alexovo prijenosno računalo",
   "eGMyLocalServer": "npr. My local server",
   "edit": "Uredi",
+  "editMessage": "Uredi poruku",
+  "editMessageHint": "Sve nakon nje uklanja se iz razgovora. Što je agent već učinio, ostaje.",
   "editAgent": "Uredi agenta",
   "editCoreMemoryEntry": "Uredi unos osnovne memorije",
   "editInstructions": "Uredi upute",

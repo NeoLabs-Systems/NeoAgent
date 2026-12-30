@@ -11,6 +11,22 @@ class ChatView {
 
   /// The background work the next message is for.
   String? addressedRunId;
+
+  /// The message being said differently, and what was typed before.
+  MessageEdit? edit;
+}
+
+/// An earlier message in the composer. Sending it takes the chat back to there.
+class MessageEdit {
+  const MessageEdit({
+    required this.entry,
+    required this.draft,
+    required this.attachments,
+  });
+
+  final ChatEntry entry;
+  final TextEditingValue draft;
+  final List<SharedChatAttachment> attachments;
 }
 
 /// One chat as the app holds it: its transcript and the runs going in it. A
@@ -212,6 +228,19 @@ class ChatSession {
         metadata: metadata,
       ),
     ];
+  }
+
+  /// Drops a message and everything after it, and the run that was going: the
+  /// server stopped it, and what still arrives of it belongs to nothing here.
+  void rewindTo(ChatEntry entry) {
+    final index = messages.indexWhere(entry.isSameMessage);
+    if (index >= 0) messages = messages.sublist(0, index);
+    run
+      ?..over = true
+      ..steps = const <ToolEventItem>[];
+    loseSight();
+    failedRunId = null;
+    view.addressedRunId = null;
   }
 
   void clear() {

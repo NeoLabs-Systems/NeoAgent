@@ -2975,6 +2975,13 @@ class AppL10nRo extends AppL10n {
   String get edit => 'Editați';
 
   @override
+  String get editMessage => 'Editează mesajul';
+
+  @override
+  String get editMessageHint =>
+      'Tot ce urmează este eliminat din conversație. Ce a făcut deja agentul rămâne.';
+
+  @override
   String get editAgent => 'Editați agentul';
 
   @override

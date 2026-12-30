@@ -163,3 +163,43 @@ func TestClearedConversationTakesNoLateSummary(t *testing.T) {
 		t.Fatalf("the cleared conversation got %v back", got)
 	}
 }
+
+// Going back to a message leaves what was said before it, also in the second it
+// was written, and nothing that was derived from the rest.
+func TestRewindConversation(t *testing.T) {
+	mm, _, _ := newTestMemory(t)
+	ctx := context.Background()
+	id, err := mm.EnsureConversation(ctx, 1, ConversationParams{Platform: "web", PlatformChatID: "1", AgentID: "main"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, m := range [][3]string{{"user", "Plan a trip", "10:00:01"}, {"assistant", "Where to?", "10:00:05"}, {"user", "Rome", "10:00:05"},
+		{"assistant", "Booked", "10:00:09"}, {"user", "Thanks", "10:01:00"}} {
+		if _, err := mm.db.W.ExecContext(ctx, `INSERT INTO conversation_messages (conversation_id, role, content, created_at) VALUES (?, ?, ?, '2026-12-30 ' || ?)`,
+			id, m[0], m[1], m[2]); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := mm.db.W.ExecContext(ctx, `UPDATE conversations SET summary = 'Older.', working_state_json = '{"summary":"Rome is booked."}',
+		last_verified_facts_json = '["Rome"]', task_ledger_json = '{}' WHERE id = ?`, id); err != nil {
+		t.Fatal(err)
+	}
+	left := func(second int) (messages, derived string) {
+		t.Helper()
+		if err := mm.RewindConversation(ctx, id, time.Date(2026, 12, 30, 10, 0, second, 0, time.UTC)); err != nil {
+			t.Fatal(err)
+		}
+		if err := mm.db.R.QueryRowContext(ctx, `SELECT COALESCE((SELECT group_concat(content, '|' ORDER BY id) FROM conversation_messages WHERE conversation_id = c.id), ''),
+			COALESCE(summary, '-') || COALESCE(working_state_json, '-') || COALESCE(last_verified_facts_json, '-') || COALESCE(task_ledger_json, '-')
+			FROM conversations c WHERE id = ?`, id).Scan(&messages, &derived); err != nil {
+			t.Fatal(err)
+		}
+		return messages, derived
+	}
+	if messages, derived := left(5); messages != "Plan a trip|Where to?" || derived != "Older.---" {
+		t.Errorf("left %q and %q", messages, derived)
+	}
+	if messages, derived := left(1); messages != "" || derived != "----" {
+		t.Errorf("at the start: %q and %q", messages, derived)
+	}
+}

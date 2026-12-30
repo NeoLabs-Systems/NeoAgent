@@ -2997,6 +2997,13 @@ class AppL10nDe extends AppL10n {
   String get edit => 'Bearbeiten';
 
   @override
+  String get editMessage => 'Nachricht bearbeiten';
+
+  @override
+  String get editMessageHint =>
+      'Alles danach wird aus dem Chat entfernt. Was der Agent schon getan hat, bleibt.';
+
+  @override
   String get editAgent => 'Agent bearbeiten';
 
   @override

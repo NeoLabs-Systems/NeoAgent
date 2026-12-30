@@ -322,6 +322,35 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     }
   }
 
+  /// Takes an earlier message into the composer. What was typed there comes
+  /// back afterwards.
+  void _editMessage(ChatEntry entry) {
+    final previous = _view.edit;
+    setState(() {
+      _view.edit = MessageEdit(
+        entry: entry,
+        draft: previous?.draft ?? _composerController.value,
+        attachments: previous?.attachments ?? _pendingSharedAttachments,
+      );
+      _pendingSharedAttachments = entry.sharedAttachments;
+      _composerController.value = TextEditingValue(
+        text: entry.content,
+        selection: TextSelection.collapsed(offset: entry.content.length),
+      );
+    });
+    _composerFocus.requestFocus();
+  }
+
+  void _endEdit() {
+    final edit = _view.edit;
+    if (edit == null) return;
+    setState(() {
+      _view.edit = null;
+      _pendingSharedAttachments = edit.attachments;
+      _composerController.value = edit.draft;
+    });
+  }
+
   void _useStarter(String prompt) {
     _composerController.text = prompt;
     _composerController.selection = TextSelection.collapsed(
@@ -708,6 +737,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     }
 
     final closing = _closingMessages(messages);
+    // From here on, sending the edited message removes what is there.
+    final edit = _view.edit;
+    final goesFrom = edit == null
+        ? -1
+        : messages.indexWhere(edit.entry.isSameMessage);
     final threadChildren = <Widget>[
       SizedBox(
         height: 30, // of its own, so that loading moves nothing
@@ -806,8 +840,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           ),
         )
       else
-        ...messages.map(
-          (entry) => Padding(
+        ...messages.indexed.map(((int, ChatEntry) item) {
+          final (index, entry) = item;
+          return Padding(
             padding: const EdgeInsets.only(bottom: 18),
             child: _ChatBubble(
               entry: entry,
@@ -834,9 +869,13 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                     )
                   : null,
               footer: entry.transient ? _backgroundBar(entry.runId) : null,
+              goes: goesFrom >= 0 && index >= goesFrom,
+              onEdit: controller.canEditMessage(entry)
+                  ? () => _editMessage(entry)
+                  : null,
             ),
-          ),
-        ),
+          );
+        }),
     ];
 
     Future<void> sendComposerMessage() async {
@@ -848,13 +887,30 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
       setState(() {
         _isSendingChatMessage = true;
       });
-      _composerController.clear();
       final outgoingAttachments = _pendingSharedAttachments;
-      _clearSharedPayload();
       try {
+        if (_view.edit case final edit?) {
+          await controller.rewindTo(edit.entry);
+          if (!mounted) {
+            // Another chat was opened meanwhile: the text waits as a draft.
+            _view.edit = null;
+            return;
+          }
+          _endEdit();
+          _scheduleScrollToBottom(force: true);
+        } else {
+          _composerController.clear();
+          _clearSharedPayload();
+        }
         await controller.sendMessage(
           task,
           sharedAttachments: outgoingAttachments,
+        );
+      } catch (error) {
+        // The chat could not go back; the text is still in the composer.
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(controller.friendlyErrorMessage(error))),
         );
       } finally {
         if (mounted) {
@@ -982,7 +1038,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           onClear: _clearSharedPayload,
                         ),
                       ),
-                    if (controller.addressedRun case final run?
+                    if (edit != null)
+                      _MessageEditStrip(onCancel: _endEdit)
+                    else if (controller.addressedRun case final run?
                         when room == null)
                       _AddressedRunStrip(
                         run: run,
@@ -1094,7 +1152,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                                         tooltip: appStrings.send2,
                                         icon:
                                             controller.hasLiveRun &&
-                                                room == null
+                                                room == null &&
+                                                edit == null
                                             ? Icons.alt_route_rounded
                                             : Icons.north_east_rounded,
                                         color: Colors.white,

@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "pvz. Alekso nešiojamasis kompiuteris",
   "eGMyLocalServer": "pvz. Mano vietinis serveris",
   "edit": "Redaguoti",
+  "editMessage": "Redaguoti žinutę",
+  "editMessageHint": "Viskas po jos pašalinama iš pokalbio. Tai, ką agentas jau padarė, lieka.",
   "editAgent": "Redaguoti agentą",
   "editCoreMemoryEntry": "Redaguoti pagrindinės atminties įrašą",
   "editInstructions": "Redaguoti instrukcijas",

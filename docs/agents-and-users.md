@@ -58,6 +58,7 @@ Agents pass work to each other in the background. You keep talking to one agent;
 - **At a glance.** A chat's icon shows that the agent is working, asks something, needs an approval or has a new reply. Chats that need you, of any agent, are listed first under **Waiting for you**.
 - **Apart and shared.** The messages of one chat are not part of another. The agent does get short summaries of its three latest other chats from the last three days and what it [remembers](memory.md), and it can search earlier messages of all its chats, which returns short excerpts. Memory, settings, permissions, background tasks and the computer are shared by all chats of an agent.
 - **Name.** The first message names a chat. **Rename** in its menu changes that for good.
+- **Edit a message.** The pencil on one of your messages puts it back into the message field. Sending it removes that message and everything after it from the chat, for the agent too, and stops what it was still doing for them. What the agent had already done stays done, and so do its memory and the run log. Background work from before goes on. Messages on a messenger and answers to a question cannot be edited.
 - **Delete.** Deletes the chat with its messages and stops its run. What the agent remembers and the run log stay. `/new` empties a chat instead.
 - **Calls.** Every chat has a call button, and what is said on the call is written into that chat.
 - **No chat named.** A device that calls the agent and an app from before there were several chats use the chat you last wrote or spoke in, or a new one.

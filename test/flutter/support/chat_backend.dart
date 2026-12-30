@@ -65,6 +65,17 @@ class ChatBackend extends BackendClient {
       chats.add(chat);
       return chat;
     }
+    if (path.endsWith('/rewind')) {
+      final messages = history[path.split('/')[3]] ?? <Map<String, dynamic>>[];
+      final from = messages.indexWhere(
+        (message) => message['id'] == payload['historyId'],
+      );
+      if (from < 0) {
+        throw const BackendException('Gone', statusCode: 404);
+      }
+      messages.removeRange(from, messages.length);
+      return <String, dynamic>{};
+    }
     if (path.endsWith('/ticket')) {
       final id = path.split('/')[3];
       return <String, dynamic>{'path': '/canvas/$id/?ticket=${++_tickets}'};

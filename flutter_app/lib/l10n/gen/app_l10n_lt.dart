@@ -2977,6 +2977,13 @@ class AppL10nLt extends AppL10n {
   String get edit => 'Redaguoti';
 
   @override
+  String get editMessage => 'Redaguoti žinutę';
+
+  @override
+  String get editMessageHint =>
+      'Viskas po jos pašalinama iš pokalbio. Tai, ką agentas jau padarė, lieka.';
+
+  @override
   String get editAgent => 'Redaguoti agentą';
 
   @override

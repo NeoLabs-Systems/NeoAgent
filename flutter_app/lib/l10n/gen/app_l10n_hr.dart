@@ -2969,6 +2969,13 @@ class AppL10nHr extends AppL10n {
   String get edit => 'Uredi';
 
   @override
+  String get editMessage => 'Uredi poruku';
+
+  @override
+  String get editMessageHint =>
+      'Sve nakon nje uklanja se iz razgovora. Što je agent već učinio, ostaje.';
+
+  @override
   String get editAgent => 'Uredi agenta';
 
   @override

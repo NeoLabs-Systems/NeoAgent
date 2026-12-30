@@ -493,6 +493,34 @@ extension NeoAgentChats on NeoAgentController {
     }
   }
 
+  /// Whether a message can be said differently: the user's own, written here,
+  /// that the server has. An answer to a question belongs to the question.
+  bool canEditMessage(ChatEntry entry) =>
+      activeRoomId == null &&
+      openMessengerChat == null &&
+      entry.role == 'user' &&
+      entry.platformTag == null &&
+      entry.metadata['a2ui'] == null &&
+      (entry.id.isNotEmpty ||
+          entry.messageId != null &&
+              !openChat.unconfirmed.containsKey(entry.messageId));
+
+  /// Takes the open chat back to before a message, for the agent too. What was
+  /// done since stays done.
+  Future<void> rewindTo(ChatEntry entry) async {
+    final chat = openChat;
+    await _backendClient.postMap(
+      backendUrl,
+      '${_chatPath(chat.id)}/rewind',
+      <String, dynamic>{
+        'historyId': entry.id,
+        'messageId': entry.messageId ?? '',
+      },
+    );
+    chat.rewindTo(entry);
+    _notify();
+  }
+
   /// The chat a call is started from. Null leaves the choice to the server:
   /// the chats are not known yet, or the open one is on a messenger.
   Future<String?> _chatForCall() async {

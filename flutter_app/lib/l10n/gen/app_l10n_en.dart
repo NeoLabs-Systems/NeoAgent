@@ -2954,6 +2954,13 @@ class AppL10nEn extends AppL10n {
   String get edit => 'Edit';
 
   @override
+  String get editMessage => 'Edit message';
+
+  @override
+  String get editMessageHint =>
+      'Everything after it is removed from the chat. What the agent already did stays done.';
+
+  @override
   String get editAgent => 'Edit Agent';
 
   @override

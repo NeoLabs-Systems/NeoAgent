@@ -2984,6 +2984,13 @@ class AppL10nPl extends AppL10n {
   String get edit => 'Edytuj';
 
   @override
+  String get editMessage => 'Edytuj wiadomość';
+
+  @override
+  String get editMessageHint =>
+      'Wszystko po niej zostanie usunięte z czatu. To, co agent już zrobił, pozostaje.';
+
+  @override
   String get editAgent => 'Edytuj agenta';
 
   @override

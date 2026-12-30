@@ -384,7 +384,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		return dyn.Str(all["default_speech_model"])
 	}
 	voiceDir := voiceDirectory{catalog: catalog, dataDir: agentDataDir, decrypt: memMgr.DecryptLocal}
-	chatList := newChats(d.DB, msgMgr, link, emitter, app.log)
+	chatList := newChats(d.DB, memMgr, msgMgr, link, emitter, app.log)
 	app.chats = chatList
 	voiceMgr, err := voice.NewManager(voice.ManagerConfig{DB: d.DB, Log: d.Log, Getenv: os.Getenv, Agents: agents, AI: voiceDir,
 		Persona: voicePersona{link: link, sources: &agent.PromptSources{DB: d.DB, Memory: memMgr}}, Chats: callChats{chatList}, Engine: voiceEngine{link: link},

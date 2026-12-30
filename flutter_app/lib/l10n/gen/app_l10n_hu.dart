@@ -2990,6 +2990,13 @@ class AppL10nHu extends AppL10n {
   String get edit => 'Szerkesztés';
 
   @override
+  String get editMessage => 'Üzenet szerkesztése';
+
+  @override
+  String get editMessageHint =>
+      'Minden, ami utána következik, törlődik a csevegésből. Amit az ügynök már elvégzett, megmarad.';
+
+  @override
   String get editAgent => 'Ügynök szerkesztése';
 
   @override

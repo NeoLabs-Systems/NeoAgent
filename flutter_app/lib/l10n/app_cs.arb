@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "např. Alexův notebook",
   "eGMyLocalServer": "např. Můj lokální server",
   "edit": "Upravit",
+  "editMessage": "Upravit zprávu",
+  "editMessageHint": "Vše po ní se z chatu odstraní. Co agent už udělal, zůstane.",
   "editAgent": "Edit Agent",
   "editCoreMemoryEntry": "Upravit položku Core Memory Entry",
   "editInstructions": "Upravit pokyny",

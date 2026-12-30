@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "bijv. De laptop van Alex",
   "eGMyLocalServer": "bijv. Mijn lokale server",
   "edit": "Bewerken",
+  "editMessage": "Bericht bewerken",
+  "editMessageHint": "Alles erna wordt uit de chat verwijderd. Wat de agent al heeft gedaan, blijft.",
   "editAgent": "Agent bewerken",
   "editCoreMemoryEntry": "Bewerk het kerngeheugenitem",
   "editInstructions": "Instructies bewerken",

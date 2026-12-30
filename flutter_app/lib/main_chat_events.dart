@@ -20,6 +20,7 @@ extension NeoAgentChatEvents on NeoAgentController {
 
     on('chats:changed', _applyChatChanges);
     on('chat:cleared', _onChatCleared);
+    on('chat:rewound', _onChatRewound);
     on('messaging:message', _onMessengerMessage);
     on('messaging:sent', _onMessengerMessage);
     on('run:start', _onRunStart);
@@ -448,6 +449,12 @@ extension NeoAgentChatEvents on NeoAgentController {
   void _onChatCleared(Map<String, dynamic> payload) {
     chatOfConversation(payload['conversationId']?.toString())?.clear();
     _notify();
+  }
+
+  /// A chat went back to an earlier message, perhaps on another device.
+  void _onChatRewound(Map<String, dynamic> payload) {
+    chatOfConversation(payload['conversationId']?.toString())?.outdate();
+    unawaited(_loadChat(openChat));
   }
 
   void _onSurfaceResolved(Map<String, dynamic> payload) {

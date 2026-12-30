@@ -2976,6 +2976,13 @@ class AppL10nLv extends AppL10n {
   String get edit => 'Rediģēt';
 
   @override
+  String get editMessage => 'Rediģēt ziņu';
+
+  @override
+  String get editMessageHint =>
+      'Viss pēc tās tiek izņemts no tērzēšanas. Aģenta jau paveiktais paliek.';
+
+  @override
   String get editAgent => 'Rediģēt aģentu';
 
   @override

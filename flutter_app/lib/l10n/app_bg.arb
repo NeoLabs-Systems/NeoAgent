@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "напр. Лаптопът на Алекс",
   "eGMyLocalServer": "напр. Моят локален сървър",
   "edit": "Редактиране",
+  "editMessage": "Редактиране на съобщението",
+  "editMessageHint": "Всичко след него се премахва от чата. Направеното от агента остава.",
   "editAgent": "Edit Agent",
   "editCoreMemoryEntry": "Edit Core Memory Entry",
   "editInstructions": "Редактирайте инструкциите",

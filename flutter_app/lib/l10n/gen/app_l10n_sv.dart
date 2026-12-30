@@ -2968,6 +2968,13 @@ class AppL10nSv extends AppL10n {
   String get edit => 'Redigera';
 
   @override
+  String get editMessage => 'Redigera meddelande';
+
+  @override
+  String get editMessageHint =>
+      'Allt efter det tas bort från chatten. Det agenten redan har gjort finns kvar.';
+
+  @override
   String get editAgent => 'Redigera agent';
 
   @override

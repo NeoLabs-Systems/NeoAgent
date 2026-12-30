@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "par ex. L'ordinateur portable d'Alex",
   "eGMyLocalServer": "par ex. Mon serveur local",
   "edit": "Modifier",
+  "editMessage": "Modifier le message",
+  "editMessageHint": "Tout ce qui suit est retiré de la discussion. Ce que l’agent a déjà fait reste fait.",
   "editAgent": "Modifier l'agent",
   "editCoreMemoryEntry": "Modifier l'entrée de la mémoire principale",
   "editInstructions": "Modifier les instructions",

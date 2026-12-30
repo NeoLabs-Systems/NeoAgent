@@ -113,6 +113,27 @@ func (m *Manager) ClearConversation(ctx context.Context, conversationID string) 
 	})
 }
 
+// RewindConversation takes the user's message written at since, and all that
+// came after it, out of a conversation. Its working state was derived from
+// those too, so the next run sums it up anew. The summary covers what is older
+// than any stored message and only goes when none is left.
+func (m *Manager) RewindConversation(ctx context.Context, conversationID string, since time.Time) error {
+	// Stored times have whole seconds. An answer from the second the message was
+	// written in stays: it was there before the message, so it has a lower id.
+	at := since.UTC().Format(time.DateTime)
+	return atomically(ctx, m.db.W, func(tx queryer) error {
+		if _, err := tx.ExecContext(ctx, `DELETE FROM conversation_messages WHERE conversation_id = ?1 AND (created_at > ?2
+			OR id >= (SELECT MIN(id) FROM conversation_messages WHERE conversation_id = ?1 AND role = 'user' AND created_at >= ?2))`, conversationID, at); err != nil {
+			return err
+		}
+		_, err := tx.ExecContext(ctx, `UPDATE conversations
+       SET working_state_json = NULL, last_verified_facts_json = NULL, task_ledger_json = NULL, updated_at = datetime('now'),
+         summary = CASE WHEN EXISTS (SELECT 1 FROM conversation_messages WHERE conversation_id = conversations.id) THEN summary END
+       WHERE id = ?`, conversationID)
+		return err
+	})
+}
+
 // UpdateConversationState stores the working state of a thread as summed up
 // after runID, unless the conversation was cleared meanwhile.
 func (m *Manager) UpdateConversationState(ctx context.Context, conversationID, runID string, state *jsx.Obj) error {

@@ -2975,6 +2975,13 @@ class AppL10nSk extends AppL10n {
   String get edit => 'Upraviť';
 
   @override
+  String get editMessage => 'Upraviť správu';
+
+  @override
+  String get editMessageHint =>
+      'Všetko po nej sa z četu odstráni. Čo agent už urobil, zostane.';
+
+  @override
   String get editAgent => 'Edit Agent';
 
   @override

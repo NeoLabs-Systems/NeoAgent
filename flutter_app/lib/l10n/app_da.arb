@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "f.eks. Alex's bærbare computer",
   "eGMyLocalServer": "f.eks. Min lokale server",
   "edit": "Rediger",
+  "editMessage": "Rediger besked",
+  "editMessageHint": "Alt efter den fjernes fra chatten. Det, agenten allerede har gjort, bliver stående.",
   "editAgent": "Rediger agent",
   "editCoreMemoryEntry": "Rediger Core Memory Entry",
   "editInstructions": "Rediger instruktioner",

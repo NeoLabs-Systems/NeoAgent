@@ -2975,6 +2975,13 @@ class AppL10nFi extends AppL10n {
   String get edit => 'Muokkaa';
 
   @override
+  String get editMessage => 'Muokkaa viestiä';
+
+  @override
+  String get editMessageHint =>
+      'Kaikki sen jälkeinen poistetaan keskustelusta. Agentin jo tekemät asiat säilyvät.';
+
+  @override
   String get editAgent => 'Muokkaa agenttia';
 
   @override

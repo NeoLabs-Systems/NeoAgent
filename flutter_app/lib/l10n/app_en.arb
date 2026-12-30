@@ -2457,6 +2457,8 @@
   "eGAlexSLaptop": "e.g. Alex’s laptop",
   "eGMyLocalServer": "e.g. My local server",
   "edit": "Edit",
+  "editMessage": "Edit message",
+  "editMessageHint": "Everything after it is removed from the chat. What the agent already did stays done.",
   "editAgent": "Edit Agent",
   "editCoreMemoryEntry": "Edit Core Memory Entry",
   "editInstructions": "Edit instructions",

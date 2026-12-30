@@ -2974,6 +2974,13 @@ class AppL10nMt extends AppL10n {
   String get edit => 'Editja';
 
   @override
+  String get editMessage => 'Editja l-messaġġ';
+
+  @override
+  String get editMessageHint =>
+      'Dak kollu ta’ warajh jitneħħa miċ-chat. Dak li l-aġent diġà għamel jibqa’.';
+
+  @override
   String get editAgent => 'Editja aġent';
 
   @override

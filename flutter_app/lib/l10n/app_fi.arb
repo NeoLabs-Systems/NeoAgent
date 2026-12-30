@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "esim. Alexin kannettava tietokone",
   "eGMyLocalServer": "esim. Oma paikallinen palvelin",
   "edit": "Muokkaa",
+  "editMessage": "Muokkaa viestiä",
+  "editMessageHint": "Kaikki sen jälkeinen poistetaan keskustelusta. Agentin jo tekemät asiat säilyvät.",
   "editAgent": "Muokkaa agenttia",
   "editCoreMemoryEntry": "Muokkaa ydinmuistimerkintää",
   "editInstructions": "Muokkaa ohjeita",

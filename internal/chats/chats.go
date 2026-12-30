@@ -14,6 +14,7 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -53,12 +54,23 @@ type Runs interface {
 	Working(userID int64) map[string]bool
 	// StopConversation stops every run of a conversation.
 	StopConversation(userID int64, conversationID string)
+	// StopSince stops the run the user waits for in a conversation and those
+	// started there since, and returns once they have ended.
+	StopSince(ctx context.Context, userID int64, conversationID string, since time.Time)
+}
+
+// Context is what the model reads of a conversation.
+type Context interface {
+	// RewindConversation takes everything since a moment out of it.
+	RewindConversation(ctx context.Context, conversationID string, since time.Time) error
 }
 
 // Service keeps the chats of all accounts.
 type Service struct {
 	DB   *dbx.DB
 	Runs Runs
+	// Context goes back with a chat that is rewound.
+	Context Context
 	// Addresses are all ids a messenger knows a chat by.
 	Addresses func(ctx context.Context, userID int64, agentID, platform, chatID string) []string
 	// Emit sends an event to the user's connected apps.
@@ -76,6 +88,7 @@ type Service struct {
 var (
 	errNotFound  = apperr.New(http.StatusNotFound, "Chat not found.", "CHAT_NOT_FOUND")
 	errElsewhere = apperr.New(http.StatusConflict, "This chat belongs to a messenger and can only be changed there.", "CHAT_ELSEWHERE")
+	errNoMessage = apperr.New(http.StatusNotFound, "This message is no longer in the chat.", "CHAT_MESSAGE_NOT_FOUND")
 	errNoTitle   = apperr.New(http.StatusBadRequest, "A chat needs a name.", "CHAT_TITLE_REQUIRED")
 )
 

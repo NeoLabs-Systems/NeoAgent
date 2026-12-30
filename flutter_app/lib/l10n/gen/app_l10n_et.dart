@@ -2979,6 +2979,13 @@ class AppL10nEt extends AppL10n {
   String get edit => 'Muuda';
 
   @override
+  String get editMessage => 'Muuda sõnumit';
+
+  @override
+  String get editMessageHint =>
+      'Kõik pärast seda eemaldatakse vestlusest. Agendi juba tehtu jääb alles.';
+
+  @override
   String get editAgent => 'Redigeeri agenti';
 
   @override

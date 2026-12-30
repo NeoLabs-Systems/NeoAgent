@@ -2963,6 +2963,13 @@ class AppL10nDa extends AppL10n {
   String get edit => 'Rediger';
 
   @override
+  String get editMessage => 'Rediger besked';
+
+  @override
+  String get editMessageHint =>
+      'Alt efter den fjernes fra chatten. Det, agenten allerede har gjort, bliver stående.';
+
+  @override
   String get editAgent => 'Rediger agent';
 
   @override

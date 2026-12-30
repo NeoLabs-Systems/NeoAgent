@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "napr. Alexov notebook",
   "eGMyLocalServer": "napr. Môj lokálny server",
   "edit": "Upraviť",
+  "editMessage": "Upraviť správu",
+  "editMessageHint": "Všetko po nej sa z četu odstráni. Čo agent už urobil, zostane.",
   "editAgent": "Edit Agent",
   "editCoreMemoryEntry": "Upravte položku základnej pamäte",
   "editInstructions": "Upravte pokyny",

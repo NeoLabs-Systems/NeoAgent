@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "például Alex laptopja",
   "eGMyLocalServer": "pl. A helyi szerverem",
   "edit": "Szerkesztés",
+  "editMessage": "Üzenet szerkesztése",
+  "editMessageHint": "Minden, ami utána következik, törlődik a csevegésből. Amit az ügynök már elvégzett, megmarad.",
   "editAgent": "Ügynök szerkesztése",
   "editCoreMemoryEntry": "Szerkessze az alapvető memóriabejegyzést",
   "editInstructions": "Szerkessze az utasításokat",

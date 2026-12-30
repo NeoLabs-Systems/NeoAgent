@@ -1047,10 +1047,18 @@ class _ChatBubble extends StatelessWidget {
     this.canvases = const <CanvasSummary>[],
     this.steps,
     this.footer,
+    this.onEdit,
+    this.goes = false,
     this.showPlatform = true,
   });
 
   final ChatEntry entry;
+
+  /// Takes the message into the composer to say it differently.
+  final VoidCallback? onEdit;
+
+  /// Whether sending the edited message removes this one.
+  final bool goes;
 
   /// Off where every message is from the same messenger.
   final bool showPlatform;
@@ -1087,13 +1095,7 @@ class _ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final isUser = entry.role == 'user';
     final isTransient = entry.transient;
-    final sharedAttachments = (entry.metadata['sharedAttachments'] is List)
-        ? (entry.metadata['sharedAttachments'] as List)
-              .whereType<Map>()
-              .map((item) => SharedChatAttachment.fromJson(item))
-              .where((item) => item.isValid)
-              .toList(growable: false)
-        : const <SharedChatAttachment>[];
+    final sharedAttachments = entry.sharedAttachments;
 
     if (entry.typing) {
       return _TypingIndicatorBubble(
@@ -1109,7 +1111,11 @@ class _ChatBubble extends StatelessWidget {
         : const <AppLink>[];
 
     return Opacity(
-      opacity: isTransient ? 0.92 : 1,
+      opacity: goes
+          ? 0.4
+          : isTransient
+          ? 0.92
+          : 1,
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: isUser
@@ -1214,7 +1220,7 @@ class _ChatBubble extends StatelessWidget {
                     ],
                     ?footer,
                     const SizedBox(height: 4),
-                    _MessageFoot(entry: entry),
+                    _MessageFoot(entry: entry, onEdit: onEdit),
                   ],
                 ),
               ),

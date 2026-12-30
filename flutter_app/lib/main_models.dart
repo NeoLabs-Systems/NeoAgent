@@ -2496,6 +2496,19 @@ class ChatEntry {
   /// The id the app that sent this message gave it.
   String? get messageId => metadata['messageId']?.toString();
 
+  /// Whether another entry is this message; a history read anew has one of its
+  /// own for it.
+  bool isSameMessage(ChatEntry other) =>
+      id.isNotEmpty && other.id == id ||
+      messageId != null && other.messageId == messageId;
+
+  /// What the user attached in this app.
+  List<SharedChatAttachment> get sharedAttachments => <SharedChatAttachment>[
+    if (metadata['sharedAttachments'] case final List<dynamic> items)
+      for (final item in items.whereType<Map<dynamic, dynamic>>())
+        SharedChatAttachment.fromJson(item),
+  ].where((item) => item.isValid).toList(growable: false);
+
   /// Set on a message an agent wrote as the result of a task another agent
   /// handed it.
   ({String requester, String goal, bool handoff})? get agentTask {

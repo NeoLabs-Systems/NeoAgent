@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "eż. Il-laptop ta’ Alex",
   "eGMyLocalServer": "eż. Is-server lokali tiegħi",
   "edit": "Editja",
+  "editMessage": "Editja l-messaġġ",
+  "editMessageHint": "Dak kollu ta’ warajh jitneħħa miċ-chat. Dak li l-aġent diġà għamel jibqa’.",
   "editAgent": "Editja aġent",
   "editCoreMemoryEntry": "Edit Core Memory Dħul",
   "editInstructions": "Editja l-istruzzjonijiet",

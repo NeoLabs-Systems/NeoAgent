@@ -2,6 +2,8 @@ package agent
 
 import (
 	"context"
+	"slices"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -33,6 +35,32 @@ func (e *Engine) StopConversation(userID int64, conversationID string) {
 	for _, r := range e.activeRuns() {
 		if conversationID != "" && r.UserID == userID && r.chat() == conversationID {
 			e.StopRun(r.ID, "")
+		}
+	}
+}
+
+// stopPatience is how long StopSince waits for the runs to end. A tool that
+// does not let go must not hold up the user for longer.
+const stopPatience = 5 * time.Second
+
+// StopSince stops the run a user waits for in a conversation and the ones
+// started there since, and waits until they have written their last. Background
+// work from before goes on.
+func (e *Engine) StopSince(ctx context.Context, userID int64, conversationID string, since time.Time) {
+	stopping := map[string]bool{}
+	for _, r := range e.activeRuns() {
+		if conversationID != "" && r.UserID == userID && r.chat() == conversationID && (!r.InBackground() || !r.StartedAt.Before(since)) {
+			e.StopRun(r.ID, "")
+			stopping[r.ID] = true
+		}
+	}
+	ctx, cancel := context.WithTimeout(ctx, stopPatience)
+	defer cancel()
+	for slices.ContainsFunc(e.activeRuns(), func(r *Run) bool { return stopping[r.ID] }) {
+		select {
+		case <-ctx.Done():
+			return
+		case <-time.After(20 * time.Millisecond):
 		}
 	}
 }

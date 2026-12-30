@@ -2969,6 +2969,13 @@ class AppL10nCs extends AppL10n {
   String get edit => 'Upravit';
 
   @override
+  String get editMessage => 'Upravit zprávu';
+
+  @override
+  String get editMessageHint =>
+      'Vše po ní se z chatu odstraní. Co agent už udělal, zůstane.';
+
+  @override
   String get editAgent => 'Edit Agent';
 
   @override

@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "np. Laptop Alexa",
   "eGMyLocalServer": "np. Mój lokalny serwer",
   "edit": "Edytuj",
+  "editMessage": "Edytuj wiadomość",
+  "editMessageHint": "Wszystko po niej zostanie usunięte z czatu. To, co agent już zrobił, pozostaje.",
   "editAgent": "Edytuj agenta",
   "editCoreMemoryEntry": "Edytuj wpis pamięci rdzenia",
   "editInstructions": "Edytuj instrukcje",

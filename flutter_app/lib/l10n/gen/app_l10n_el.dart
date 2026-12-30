@@ -2997,6 +2997,13 @@ class AppL10nEl extends AppL10n {
   String get edit => 'Επεξεργασία';
 
   @override
+  String get editMessage => 'Επεξεργασία μηνύματος';
+
+  @override
+  String get editMessageHint =>
+      'Ό,τι ακολουθεί αφαιρείται από τη συνομιλία. Όσα έκανε ήδη ο πράκτορας παραμένουν.';
+
+  @override
   String get editAgent => 'Επεξεργασία πράκτορα';
 
   @override

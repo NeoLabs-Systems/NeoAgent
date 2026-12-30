@@ -2453,6 +2453,8 @@
   "eGAlexSLaptop": "per esempio. Il portatile di Alex",
   "eGMyLocalServer": "ad es. Il mio server locale",
   "edit": "Modifica",
+  "editMessage": "Modifica messaggio",
+  "editMessageHint": "Tutto ciò che segue viene rimosso dalla chat. Quello che l’agente ha già fatto resta.",
   "editAgent": "Modifica agente",
   "editCoreMemoryEntry": "Modifica voce memoria principale",
   "editInstructions": "Modifica istruzioni",
