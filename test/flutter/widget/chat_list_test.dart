@@ -87,8 +87,9 @@ void main() {
     expect(controller.openChatSummary?.id, 'trip');
   });
 
-  testWidgets('the usage bar is left out of a new chat', (tester) async {
+  testWidgets('the usage bar is in the main chat only', (tester) async {
     final server = backend()
+      ..history[''] = <Map<String, dynamic>>[messageJson('user', 'Hello')]
       ..history['trip'] = <Map<String, dynamic>>[messageJson('user', 'Hi')];
     final controller = await _pump(tester, server, _desktop);
     controller.usageAndLimits = AccountUsageAndLimits.fromJson(
@@ -101,6 +102,11 @@ void main() {
     expect(find.text('4-hour usage'), findsNothing);
     await tester.tap(_row('trip'));
     await _settle(tester);
+    expect(find.text('Hi'), findsOneWidget);
+    expect(find.text('4-hour usage'), findsNothing);
+    await tester.tap(_row('main'));
+    await _settle(tester);
+    expect(find.text('Hello'), findsOneWidget);
     expect(find.text('4-hour usage'), findsOneWidget);
   });
 

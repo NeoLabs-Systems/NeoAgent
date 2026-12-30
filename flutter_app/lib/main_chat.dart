@@ -709,9 +709,11 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           ),
         ),
       ],
-      // An empty chat starts without it.
+      // The main chat has it once something is in it, further chats never do.
       if (controller.usageAndLimits case final usage?
-          when usage.hasLimits && messages.isNotEmpty) ...<Widget>[
+          when usage.hasLimits &&
+              messages.isNotEmpty &&
+              (room != null || controller.openChat.main)) ...<Widget>[
         _RateLimitStatusCard(usage: usage),
         const SizedBox(height: 16),
       ],
