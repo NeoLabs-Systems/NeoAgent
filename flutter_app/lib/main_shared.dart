@@ -229,7 +229,8 @@ List<Widget> _buildSidebarItems(
   final mainSections = _mainSections(controller);
   final current = controller.selectedSection.canonicalSection;
   for (final group in SidebarGroup.values) {
-    if (group == SidebarGroup.settings) continue;
+    // Settings has a button of its own, and the chats are listed above.
+    if (group == SidebarGroup.settings || group == SidebarGroup.chat) continue;
     final sections = mainSections
         .where((section) => section.group == group)
         .toList();
@@ -246,8 +247,7 @@ List<Widget> _buildSidebarItems(
       _SidebarButton(
         label: group.label,
         icon: group.icon,
-        // The open chat's row above the menu is the marked one.
-        active: active && parentSection != AppSection.chat,
+        active: active,
         trailing: hasChildren
             ? Icon(
                 expanded ? Icons.expand_less : Icons.expand_more,
