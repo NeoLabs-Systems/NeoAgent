@@ -1223,11 +1223,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 αριστερά';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 αριστερά $arg2';
   }
@@ -4685,15 +4680,9 @@ class AppL10nEl extends AppL10n {
   String get n4HourLimitTokens => 'Όριο 4 ωρών (κουπόνια)';
 
   @override
-  String get n4HourUsage => '4ωρη χρήση';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return 'Όριο 4 ωρών $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7ήμερη χρήση';
 
   @override
   String get n7Days => '7 ημέρες';
@@ -14557,9 +14546,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Κύρια συνομιλία';
-
-  @override
   String get chats => 'Συνομιλίες';
 
   @override
@@ -14649,6 +14635,11 @@ class AppL10nEl extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: υπάρχει μια ερώτηση για εσάς';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Αυτή η συνομιλία γίνεται στο $platform. Απαντήστε εκεί.';
   }
 
   @override

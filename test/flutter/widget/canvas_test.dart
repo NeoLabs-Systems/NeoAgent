@@ -43,7 +43,7 @@ class _App {
     final backend = _Backend()
       ..canvases.addAll(canvases)
       ..chats.addAll(<Map<String, dynamic>>[
-        chatJson('main', main: true),
+        chatJson('home', title: 'Home'),
         chatJson('trip', title: 'Trip to Rome'),
       ]);
     final controller = await chatController(backend)
@@ -196,7 +196,7 @@ void main() {
       final app = await _App.start(tester, size);
       const run = <String, dynamic>{
         'runId': 'r1',
-        'conversationId': 'main',
+        'conversationId': 'home',
         'agentId': 'neo',
         'triggerSource': 'web',
       };

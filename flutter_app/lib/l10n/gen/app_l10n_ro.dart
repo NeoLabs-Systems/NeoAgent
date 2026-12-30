@@ -1214,11 +1214,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 a plecat';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 a părăsit $arg2';
   }
@@ -4657,15 +4652,9 @@ class AppL10nRo extends AppL10n {
   String get n4HourLimitTokens => 'Limită de 4 ore (jetoane)';
 
   @override
-  String get n4HourUsage => '4 ore de utilizare';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return 'Limită de 4 ore $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 zile de utilizare';
 
   @override
   String get n7Days => '7 zile';
@@ -14519,9 +14508,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Chat principal';
-
-  @override
   String get chats => 'Chaturi';
 
   @override
@@ -14611,6 +14597,11 @@ class AppL10nRo extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title are o întrebare pentru dvs.';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Acest chat este pe $platform. Răspundeți acolo.';
   }
 
   @override

@@ -41,7 +41,7 @@ void main() {
   setUp(() async {
     backend = _Backend()
       ..chats.addAll(<Map<String, dynamic>>[
-        chatJson('main', main: true, state: 'background'),
+        chatJson('home', title: 'Home', state: 'background'),
         chatJson('trip', title: 'Trip', state: 'background'),
       ]);
     controller = await chatController(backend);
@@ -51,7 +51,7 @@ void main() {
   void run(String event, String runId, [Map<String, dynamic>? more]) =>
       server.send(event, <String, dynamic>{
         'runId': runId,
-        'conversationId': 'main',
+        'conversationId': 'home',
         'agentId': 'neo',
         'triggerSource': 'web',
         ...?more,
@@ -125,7 +125,7 @@ void main() {
     expect(thread(), <String>['<r1>']);
 
     backend.runs = <Map<String, dynamic>>[
-      _listed('r1', 'main'),
+      _listed('r1', 'home'),
       _listed('r2', 'trip'),
       _listed('r3', 'whatsapp'),
     ];
@@ -138,7 +138,7 @@ void main() {
 
     // Its end went missing on the way.
     backend.runs = <Map<String, dynamic>>[
-      _listed('r1', 'main', status: 'completed'),
+      _listed('r1', 'home', status: 'completed'),
       _listed('r2', 'trip', status: 'stopped'),
     ];
     await controller.refreshRunsOnly();
@@ -150,11 +150,11 @@ void main() {
   test('a chat the server calls idle has no work left', () async {
     moved('r1');
     server.send('chats:changed', <String, dynamic>{
-      'chats': <dynamic>[chatJson('main', main: true, state: 'background')],
+      'chats': <dynamic>[chatJson('home', title: 'Home', state: 'background')],
     });
     expect(controller.backgroundTasks, hasLength(1));
     server.send('chats:changed', <String, dynamic>{
-      'chats': <dynamic>[chatJson('main', main: true)],
+      'chats': <dynamic>[chatJson('home', title: 'Home')],
     });
     expect(controller.backgroundTasks, isEmpty);
   });
@@ -179,7 +179,7 @@ void main() {
     expect(controller.hasLiveRun, isFalse);
 
     server.send('chats:changed', <String, dynamic>{
-      'chats': <dynamic>[chatJson('main', main: true, state: 'running')],
+      'chats': <dynamic>[chatJson('home', title: 'Home', state: 'running')],
     });
     run('run:stream', 'r1', <String, dynamic>{'content': 'Found'});
     expect(controller.streamingAssistant, 'Found');
@@ -187,19 +187,25 @@ void main() {
   });
 
   test('sub-agents and work for other places take no part in the chat', () {
-    run('run:start', 'child', <String, dynamic>{'parentRunId': 'r1'});
-    run('run:stream', 'child', <String, dynamic>{
-      'parentRunId': 'r1',
-      'content': 'x',
-    });
+    // A sub-agent has no conversation of its own.
+    const child = <String, dynamic>{'conversationId': null, 'parentRunId': 'r1'};
+    run('run:start', 'child', child);
+    run('run:stream', 'child', <String, dynamic>{...child, 'content': 'x'});
     // Also after a reload, when its start was missed.
     server.send('chats:changed', <String, dynamic>{
-      'chats': <dynamic>[chatJson('main', main: true, state: 'running')],
+      'chats': <dynamic>[chatJson('home', title: 'Home', state: 'running')],
     });
-    run('run:stream', 'other', <String, dynamic>{
-      'parentRunId': 'r1',
-      'content': 'x',
-    });
+    run('run:stream', 'other', <String, dynamic>{...child, 'content': 'x'});
     expect(thread(), isEmpty);
+  });
+
+  test('a task another agent handed over works in its own chat', () {
+    run('run:start', 'r2', <String, dynamic>{
+      'conversationId': 'trip',
+      'parentRunId': 'r1',
+      'triggerSource': 'agent_delegation',
+    });
+    expect(controller.hasLiveRun, isFalse);
+    expect(controller.chatOfConversation('trip')?.run?.runId, 'r2');
   });
 }

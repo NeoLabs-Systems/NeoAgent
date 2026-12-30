@@ -18,13 +18,14 @@ enum ChatState {
   bool get waitsForUser => this == question || this == approval;
 }
 
-/// One of an agent's chats in the list.
+/// One of an agent's chats in the list: a chat of the app, or one on a
+/// messenger that the app only shows.
 class ChatSummary {
   const ChatSummary({
     required this.id,
     required this.agentId,
+    this.platform = _appPlatform,
     this.title = '',
-    this.main = false,
     this.state = ChatState.idle,
     this.unread = false,
     required this.updatedAt,
@@ -33,33 +34,37 @@ class ChatSummary {
   factory ChatSummary.fromJson(Map<dynamic, dynamic> json) => ChatSummary(
     id: json['id']?.toString() ?? '',
     agentId: json['agentId']?.toString() ?? '',
+    platform: json['platform']?.toString() ?? _appPlatform,
     title: json['title']?.toString() ?? '',
-    main: json['main'] == true,
     state: ChatState.parse(json['state']),
     unread: json['unread'] == true,
     updatedAt: _utc(json['updatedAt']?.toString() ?? ''),
   );
 
+  static const String _appPlatform = 'web';
+
   final String id;
   final String agentId;
 
-  /// Empty until the first message names the chat; the main chat has one only
-  /// when the user gave it a name.
-  final String title;
+  /// Where the chat is held.
+  final String platform;
 
-  /// The chat every agent has from the start. It cannot be deleted.
-  final bool main;
+  /// Empty until the first message names the chat.
+  final String title;
   final ChatState state;
 
   /// It holds a reply the user has not seen.
   final bool unread;
   final DateTime updatedAt;
 
+  /// Whether the user writes to it here and not on a messenger.
+  bool get inApp => platform == _appPlatform;
+
   ChatSummary seen() => ChatSummary(
     id: id,
     agentId: agentId,
+    platform: platform,
     title: title,
-    main: main,
     state: state,
     updatedAt: updatedAt,
   );
@@ -76,13 +81,15 @@ class ChatSummary {
 class ChatList {
   final Map<String, ChatSummary> _chats = <String, ChatSummary>{};
 
-  bool get isEmpty => _chats.isEmpty;
+  /// Whether the server's list was read.
+  bool loaded = false;
 
   ChatSummary? operator [](String? id) => _chats[id];
 
   void replaceAll(Iterable<ChatSummary> chats) {
     _chats.clear();
     put(chats);
+    loaded = true;
   }
 
   void put(Iterable<ChatSummary> chats) {
@@ -93,15 +100,18 @@ class ChatList {
 
   void remove(String id) => _chats.remove(id);
 
-  void clear() => _chats.clear();
+  void clear() {
+    _chats.clear();
+    loaded = false;
+  }
 
-  ChatSummary? mainOf(String agentId) => _chats.values
-      .where((chat) => chat.main && chat.agentId == agentId)
-      .firstOrNull;
+  /// An agent's chats in the app, the most recently active first.
+  List<ChatSummary> of(String agentId) =>
+      _byActivity((chat) => chat.inApp && chat.agentId == agentId);
 
-  /// An agent's further chats, the most recently active first.
-  List<ChatSummary> furtherOf(String agentId) =>
-      _byActivity((chat) => !chat.main && chat.agentId == agentId);
+  /// An agent's chats on messengers, the most recently active first.
+  List<ChatSummary> onMessengers(String agentId) =>
+      _byActivity((chat) => !chat.inApp && chat.agentId == agentId);
 
   /// Chats of any agent that wait for the user.
   List<ChatSummary> get waiting => _byActivity((chat) => chat.state.waitsForUser);

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} kvar",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} vänster {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dagar",
   "n365Days": "365 dagar",
   "n4HourLimitTokens": "4-timmarsgräns (tokens)",
-  "n4HourUsage": "4 timmars användning",
   "n4hLimitArg1": "4h gräns {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 dagars användning",
   "n7Days": "7 dagar",
   "n90Days": "90 dagar",
   "name": "Namn",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Lägg till villkor",
   "routineComparison": "Jämförelse",
   "routineQuotedArg1": "”{arg1}”",
-  "mainChat": "Huvudchatt",
   "chats": "Chattar",
   "chatsWaitingForYou": "Väntar på dig",
   "chatRunning": "Arbetar",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Ta bort {title}?",
   "deleteChatBody": "Chatten och dess meddelanden tas bort och pågående arbete stoppas. Det agenten minns från den finns kvar, liksom körningsloggen.",
   "chatAsksYou": "{title} har en fråga till dig",
+  "chatOnPlatform": "Den här chatten är på {platform}. Svara där.",
   "chatsWaiting": "{count, plural, one{1 chatt väntar på dig} other{{count} chattar väntar på dig}}",
   "approvalFromChat": "Från chatten ”{title}”",
   "settingsScopeTeamHint": "Delas med ditt team",

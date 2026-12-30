@@ -1214,11 +1214,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 jäljellä';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 vasen $arg2';
   }
@@ -4648,15 +4643,9 @@ class AppL10nFi extends AppL10n {
   String get n4HourLimitTokens => '4 tunnin raja (tokenit)';
 
   @override
-  String get n4HourUsage => '4 tunnin käyttö';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4 tunnin raja $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 päivän käyttö';
 
   @override
   String get n7Days => '7 päivää';
@@ -14462,9 +14451,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Pääkeskustelu';
-
-  @override
   String get chats => 'Keskustelut';
 
   @override
@@ -14554,6 +14540,11 @@ class AppL10nFi extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return 'Keskustelussa $title on sinulle kysymys';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Tämä keskustelu käydään palvelussa $platform. Vastaa siellä.';
   }
 
   @override

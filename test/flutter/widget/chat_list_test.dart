@@ -62,7 +62,7 @@ Future<void> _settle(WidgetTester tester) async {
 void main() {
   ChatBackend backend() => ChatBackend()
     ..chats.addAll(<Map<String, dynamic>>[
-      chatJson('main', main: true),
+      chatJson('home', title: 'Home', updatedAt: '2026-12-30 13:00:00'),
       chatJson('trip', title: 'Trip to Rome', updatedAt: '2026-12-30 12:00:00'),
       chatJson('tax', title: 'Tax return', updatedAt: '2026-12-30 11:00:00'),
     ]);
@@ -71,7 +71,7 @@ void main() {
     final controller = await _pump(tester, backend(), _desktop);
 
     double top(Finder finder) => tester.getTopLeft(finder.first).dy;
-    expect(top(_row('main')), lessThan(top(_row('trip'))));
+    expect(top(_row('home')), lessThan(top(_row('trip'))));
     expect(top(_row('trip')), lessThan(top(_row('tax'))));
     expect(
       top(_row('tax')),
@@ -87,27 +87,55 @@ void main() {
     expect(controller.openChatSummary?.id, 'trip');
   });
 
-  testWidgets('the usage bar is in the main chat only', (tester) async {
+  testWidgets('chats on messengers are read here and answered there', (
+    tester,
+  ) async {
     final server = backend()
-      ..history[''] = <Map<String, dynamic>>[messageJson('user', 'Hello')]
-      ..history['trip'] = <Map<String, dynamic>>[messageJson('user', 'Hi')];
-    final controller = await _pump(tester, server, _desktop);
-    controller.usageAndLimits = AccountUsageAndLimits.fromJson(
-      <String, dynamic>{
-        'limits': <String, dynamic>{'fourHour': 1000, 'weekly': 5000},
-      },
+      ..chats.add(chatJson('tg', platform: 'telegram', title: 'Family'))
+      ..history['tg'] = <Map<String, dynamic>>[
+        messageJson('user', 'Dinner?')..['platform'] = 'telegram',
+        messageJson('assistant', 'At seven.', id: 2)..['platform'] = 'telegram',
+      ];
+    await _pump(tester, server, _desktop);
+    final composer = find.descendant(
+      of: find.byType(ChatPanel),
+      matching: find.byType(EditableText),
     );
-    await tester.tap(find.text('New chat').first);
+    expect(composer, findsOneWidget);
+    expect(_row('tg'), findsNothing);
+
+    await tester.tap(find.text('Messaging').first);
     await _settle(tester);
-    expect(find.text('4-hour usage'), findsNothing);
-    await tester.tap(_row('trip'));
+    await tester.tap(_row('tg'));
     await _settle(tester);
-    expect(find.text('Hi'), findsOneWidget);
-    expect(find.text('4-hour usage'), findsNothing);
-    await tester.tap(_row('main'));
+    expect(find.text('Dinner?'), findsOneWidget);
+    expect(find.text('This chat is on Telegram. Reply there.'), findsOneWidget);
+    // Nobody needs to be told with every message.
+    expect(find.text('TELEGRAM'), findsNothing);
+    expect(composer, findsNothing);
+    expect(find.byTooltip('Call agent'), findsNothing);
+    final menu = find.byIcon(Icons.more_horiz_rounded);
+    expect(find.descendant(of: _row('tg'), matching: menu), findsNothing);
+    expect(
+      find.descendant(of: find.byType(ChatPanel), matching: menu),
+      findsNothing,
+    );
+
+    await tester.tap(_row('home'));
     await _settle(tester);
-    expect(find.text('Hello'), findsOneWidget);
-    expect(find.text('4-hour usage'), findsOneWidget);
+    expect(composer, findsOneWidget);
+  });
+
+  testWidgets('every chat can be called from', (tester) async {
+    final controller = await _pump(tester, backend(), _desktop);
+    for (final open in <Future<void> Function()>[
+      () => controller.openChatById('trip'),
+      controller.openNewChat,
+    ]) {
+      await open();
+      await _settle(tester);
+      expect(find.byIcon(Icons.call_rounded), findsOneWidget);
+    }
   });
 
   testWidgets('a draft stays with its chat', (tester) async {
@@ -124,7 +152,7 @@ void main() {
     expect(typed(), isEmpty);
     await tester.enterText(composer, 'about Rome');
 
-    await tester.tap(_row('main'));
+    await tester.tap(_row('home'));
     await _settle(tester);
     expect(typed(), 'half a thought');
     await tester.tap(_row('trip'));
@@ -136,7 +164,7 @@ void main() {
     tester,
   ) async {
     final server = backend();
-    for (final id in <String>['', 'trip']) {
+    for (final id in <String>['home', 'trip']) {
       server.history[id] = <Map<String, dynamic>>[
         for (var i = 1; i < 50; i++)
           messageJson(i.isOdd ? 'user' : 'assistant', 'Line $i of $id', id: i),
@@ -178,7 +206,7 @@ void main() {
     void send(String event, String content) =>
         server.send(event, <String, dynamic>{
           'runId': 'r1',
-          'conversationId': 'main',
+          'conversationId': 'home',
           'agentId': 'neo',
           'triggerSource': 'web',
           'content': content,
@@ -192,7 +220,7 @@ void main() {
     await _settle(tester);
     expect(find.textContaining('Looking', findRichText: true), findsNothing);
 
-    await tester.tap(_row('main'));
+    await tester.tap(_row('home'));
     await _settle(tester);
     expect(
       find.textContaining('Looking at the numbers', findRichText: true),
@@ -208,7 +236,7 @@ void main() {
     final semantics = tester.ensureSemantics();
     final server = backend()
       ..chats.addAll(<Map<String, dynamic>>[
-        chatJson('ada-main', agentId: 'ada', main: true, state: 'question'),
+        chatJson('ada-home', agentId: 'ada', title: 'Home', state: 'question'),
         chatJson('run', title: 'Report', state: 'running'),
         chatJson('news', title: 'Garden', unread: true),
       ]);
@@ -216,20 +244,20 @@ void main() {
 
     expect(find.text('Waiting for you'), findsOneWidget);
     expect(
-      find.bySemanticsLabel('Main chat · Ada, Has a question for you'),
+      find.bySemanticsLabel('Home · Ada, Has a question for you'),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel('Report, Working'), findsOneWidget);
     expect(find.bySemanticsLabel('Garden, New reply'), findsOneWidget);
 
-    await tester.tap(_row('ada-main'));
+    await tester.tap(_row('ada-home'));
     await _settle(tester);
     expect(controller.selectedAgentId, 'ada');
     expect(find.text('Waiting for you'), findsNothing);
     semantics.dispose();
   });
 
-  testWidgets('only a further chat can be deleted', (tester) async {
+  testWidgets('every chat can be deleted', (tester) async {
     final server = backend();
     final controller = await _pump(tester, server, _desktop);
     Future<void> openMenu(String id) async {
@@ -241,12 +269,6 @@ void main() {
       );
       await _settle(tester);
     }
-
-    await openMenu('main');
-    expect(find.text('Rename'), findsOneWidget);
-    expect(find.text('Delete'), findsNothing);
-    await tester.tapAt(const Offset(900, 300));
-    await _settle(tester);
 
     await openMenu('trip');
     await tester.tap(find.text('Delete'));
@@ -309,7 +331,7 @@ void main() {
     final server = ServerEvents(controller);
     final run = <String, dynamic>{
       'runId': 'r1',
-      'conversationId': 'main',
+      'conversationId': 'home',
       'agentId': 'neo',
       'triggerSource': 'web',
     };
@@ -334,7 +356,7 @@ void main() {
     final controller = await _pump(tester, backend(), _desktop);
     ServerEvents(controller).send('run:complete', <String, dynamic>{
       'runId': 'r1',
-      'conversationId': 'main',
+      'conversationId': 'home',
       'content': 'Which table?',
       'a2ui': jsonDecode(_question),
     });
@@ -350,7 +372,9 @@ void main() {
     tester,
   ) async {
     final server = ChatBackend()
-      ..chats.add(chatJson('main', main: true))
+      ..chats.add(
+        chatJson('home', title: 'Home', updatedAt: '2026-12-30 11:00:00'),
+      )
       ..chats.addAll(<Map<String, dynamic>>[
         for (var i = 10; i < 50; i++)
           chatJson('c$i', title: 'Chat $i', updatedAt: '2026-12-30 10:00:$i'),
@@ -362,7 +386,7 @@ void main() {
 
     await tester.dragUntilVisible(
       _row('c10'),
-      find.ancestor(of: _row('main'), matching: find.byType(ListView)),
+      find.ancestor(of: _row('home'), matching: find.byType(ListView)),
       const Offset(0, -300),
     );
     await _settle(tester);

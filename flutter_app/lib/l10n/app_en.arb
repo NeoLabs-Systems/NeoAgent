@@ -1212,14 +1212,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} left",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} left {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3449,7 +3441,6 @@
   "n30Days": "30 days",
   "n365Days": "365 days",
   "n4HourLimitTokens": "4-hour limit (tokens)",
-  "n4HourUsage": "4-hour usage",
   "n4hLimitArg1": "4h limit {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3458,7 +3449,6 @@
       }
     }
   },
-  "n7DayUsage": "7-day usage",
   "n7Days": "7 days",
   "n90Days": "90 days",
   "name": "Name",
@@ -8927,7 +8917,6 @@
   "routineComparison": "Comparison",
   "routineQuotedArg1": "“{arg1}”",
   "@routineQuotedArg1": {"placeholders": {"arg1": {"type": "Object?"}}},
-  "mainChat": "Main chat",
   "chats": "Chats",
   "chatsWaitingForYou": "Waiting for you",
   "chatRunning": "Working",
@@ -8959,6 +8948,8 @@
   "deleteChatBody": "The chat and its messages are deleted, and work in it stops. What the agent remembers from it stays, and so does its run log.",
   "chatAsksYou": "{title} has a question for you",
   "@chatAsksYou": {"placeholders": {"title": {"type": "String"}}},
+  "chatOnPlatform": "This chat is on {platform}. Reply there.",
+  "@chatOnPlatform": {"placeholders": {"platform": {"type": "String"}}},
   "chatsWaiting": "{count, plural, one{1 chat is waiting for you} other{{count} chats are waiting for you}}",
   "@chatsWaiting": {"placeholders": {"count": {"type": "int"}}},
   "approvalFromChat": "From the chat “{title}”",

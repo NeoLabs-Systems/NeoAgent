@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} наляво",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} остави {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 дни",
   "n365Days": "365 дни",
   "n4HourLimitTokens": "4-часов лимит (токени)",
-  "n4HourUsage": "4-часово използване",
   "n4hLimitArg1": "4 часа лимит {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-дневна употреба",
   "n7Days": "7 дни",
   "n90Days": "90 дни",
   "name": "Име",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Добавяне на условие",
   "routineComparison": "Сравнение",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Основен чат",
   "chats": "Чатове",
   "chatsWaitingForYou": "Чака ви",
   "chatRunning": "Работи",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Изтриване на {title}?",
   "deleteChatBody": "Чатът и съобщенията му се изтриват, а текущата работа спира. Запомненото от агента остава, както и дневникът на изпълненията.",
   "chatAsksYou": "{title} има въпрос към вас",
+  "chatOnPlatform": "Този чат е в {platform}. Отговорете там.",
   "chatsWaiting": "{count, plural, one{1 чат ви чака} other{{count} чата ви чакат}}",
   "approvalFromChat": "От чата „{title}“",
   "settingsScopeTeamHint": "Споделено с вашия екип",

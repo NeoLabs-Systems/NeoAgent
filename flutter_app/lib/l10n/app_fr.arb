@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} gauche",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} gauche {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 jours",
   "n365Days": "365 jours",
   "n4HourLimitTokens": "Limite de 4 heures (jetons)",
-  "n4HourUsage": "Utilisation de 4 heures",
   "n4hLimitArg1": "Limite 4h {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "Utilisation sur 7 jours",
   "n7Days": "7 jours",
   "n90Days": "90 jours",
   "name": "Nom",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Ajouter une condition",
   "routineComparison": "Comparaison",
   "routineQuotedArg1": "« {arg1} »",
-  "mainChat": "Discussion principale",
   "chats": "Discussions",
   "chatsWaitingForYou": "En attente de votre réponse",
   "chatRunning": "En cours",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Supprimer {title} ?",
   "deleteChatBody": "La discussion et ses messages sont supprimés, et le travail en cours s’arrête. Ce que l’agent en a retenu est conservé, tout comme le journal d’exécution.",
   "chatAsksYou": "{title} a une question pour vous",
+  "chatOnPlatform": "Cette discussion a lieu sur {platform}. Répondez là-bas.",
   "chatsWaiting": "{count, plural, one{1 discussion vous attend} other{{count} discussions vous attendent}}",
   "approvalFromChat": "De la discussion « {title} »",
   "settingsScopeTeamHint": "Partagé avec votre équipe",

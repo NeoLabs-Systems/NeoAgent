@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} pa kreisi",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} pa kreisi {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dienas",
   "n365Days": "365 dienas",
   "n4HourLimitTokens": "4 stundu ierobežojums (žetoni)",
-  "n4HourUsage": "4 stundu lietošana",
   "n4hLimitArg1": "4h ierobežojums {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 dienu lietošana",
   "n7Days": "7 dienas",
   "n90Days": "90 dienas",
   "name": "Vārds",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Pievienot nosacījumu",
   "routineComparison": "Salīdzinājums",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Galvenā tērzēšana",
   "chats": "Tērzēšanas",
   "chatsWaitingForYou": "Gaida jūs",
   "chatRunning": "Strādā",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Vai dzēst {title}?",
   "deleteChatBody": "Tērzēšana un tās ziņojumi tiek dzēsti, un iesāktais darbs apstājas. Tas, ko aģents atceras, paliek, tāpat kā izpildes žurnāls.",
   "chatAsksYou": "{title}: ir jautājums jums",
+  "chatOnPlatform": "Šī tērzēšana notiek platformā {platform}. Atbildiet tur.",
   "chatsWaiting": "{count, plural, zero{{count} tērzēšanu gaida jūs} one{{count} tērzēšana gaida jūs} other{{count} tērzēšanas gaida jūs}}",
   "approvalFromChat": "No tērzēšanas “{title}”",
   "settingsScopeTeamHint": "Kopīgots ar jūsu komandu",

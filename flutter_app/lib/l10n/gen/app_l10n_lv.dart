@@ -1217,11 +1217,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 pa kreisi';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 pa kreisi $arg2';
   }
@@ -4647,15 +4642,9 @@ class AppL10nLv extends AppL10n {
   String get n4HourLimitTokens => '4 stundu ierobežojums (žetoni)';
 
   @override
-  String get n4HourUsage => '4 stundu lietošana';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4h ierobežojums $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 dienu lietošana';
 
   @override
   String get n7Days => '7 dienas';
@@ -14464,9 +14453,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Galvenā tērzēšana';
-
-  @override
   String get chats => 'Tērzēšanas';
 
   @override
@@ -14555,6 +14541,11 @@ class AppL10nLv extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: ir jautājums jums';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Šī tērzēšana notiek platformā $platform. Atbildiet tur.';
   }
 
   @override

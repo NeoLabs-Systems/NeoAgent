@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:neoagent_flutter/main.dart';
 import 'package:neoagent_flutter/src/backend_client.dart';
 import 'package:neoagent_flutter/src/health_bridge.dart';
+import 'package:neoagent_flutter/src/l10n/app_language.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 
 /// A task a chat sent, waiting for its answer.
@@ -25,7 +26,7 @@ class SentTask {
 class ChatBackend extends BackendClient {
   final List<Map<String, dynamic>> chats = <Map<String, dynamic>>[];
 
-  /// Messages by conversation; the main chat is asked for without one.
+  /// Messages by conversation.
   final Map<String, List<Map<String, dynamic>>> history =
       <String, List<Map<String, dynamic>>>{};
   final List<SentTask> sent = <SentTask>[];
@@ -98,7 +99,7 @@ class ChatBackend extends BackendClient {
     String? beforeSource,
     String? beforeId,
   }) async => <String, dynamic>{
-    'messages': history[conversationId ?? ''] ?? const <dynamic>[],
+    'messages': history[conversationId] ?? const <dynamic>[],
     'hasMore': false,
   };
 
@@ -119,16 +120,16 @@ class ChatBackend extends BackendClient {
 Map<String, dynamic> chatJson(
   String id, {
   String agentId = 'neo',
+  String platform = 'web',
   String title = '',
-  bool main = false,
   String state = 'idle',
   bool unread = false,
   String updatedAt = '2026-12-30 10:00:00',
 }) => <String, dynamic>{
   'id': id,
   'agentId': agentId,
+  'platform': platform,
   'title': title,
-  'main': main,
   'state': state,
   'unread': unread,
   'updatedAt': updatedAt,
@@ -140,7 +141,7 @@ Map<String, dynamic> canvasJson(
   required String title,
   int version = 1,
   String agentId = 'neo',
-  String conversationId = 'main',
+  String conversationId = 'home',
   List<String> runs = const <String>[],
 }) => <String, dynamic>{
   'id': id,
@@ -173,13 +174,22 @@ void mockChatPlugins() {
   }
 }
 
-/// A signed-in app with the agents Neo and Ada, showing Neo's main chat.
-Future<NeoAgentController> chatController(ChatBackend backend) async {
+/// A signed-in app with the agents Neo and Ada, showing Neo's most recently
+/// active chat, or with [remembers] the one the device's preferences name.
+Future<NeoAgentController> chatController(
+  ChatBackend backend, {
+  bool remembers = false,
+}) async {
   final controller = NeoAgentController(
     backendClient: backend,
     healthBridge: HealthBridge(),
   );
   addTearDown(controller.dispose);
+  if (remembers) {
+    // Choosing a language loads the preferences without a server.
+    await controller.setLanguage(AppLanguage.german);
+    await controller.setLanguage(AppLanguage.english);
+  }
   controller
     ..isBooting = false
     ..hasLoadedInitialData = true
@@ -199,6 +209,7 @@ Future<NeoAgentController> chatController(ChatBackend backend) async {
     ]
     ..selectedAgentId = 'neo';
   await controller.refreshChats();
+  await controller.openChatById(controller.openChat.id);
   return controller;
 }
 

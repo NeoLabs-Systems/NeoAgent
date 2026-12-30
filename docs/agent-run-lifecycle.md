@@ -115,7 +115,7 @@ After delivery, these run in the background and never change the run's outcome:
 
 ## Run tree
 
-A sub-agent's run and a delegation to another agent store the run that started them in `agent_runs.parent_run_id`, and all their events carry `parentRunId`. The app shows such a run under its parent, with its status, current step, elapsed time and tokens (`run:usage`, sent after each model turn), in the chat's steps and in the parent's Runs page. Child runs never take over the chat. Stopping a sub-agent there (`POST /api/agents/{runId}/abort` on the child) marks it cancelled, and its parent carries on without it.
+A sub-agent's run and a delegation to another agent store the run that started them in `agent_runs.parent_run_id`, and all their events carry `parentRunId`. The app shows such a run under its parent, with its status, current step, elapsed time and tokens (`run:usage`, sent after each model turn), in the chat's steps and in the parent's Runs page. Child runs never take over that chat; a delegated task also shows in the chat it has of its own. Stopping a sub-agent there (`POST /api/agents/{runId}/abort` on the child) marks it cancelled, and its parent carries on without it.
 
 ## Background work
 

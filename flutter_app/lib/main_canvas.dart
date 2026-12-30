@@ -35,7 +35,7 @@ extension NeoAgentCanvases on NeoAgentController {
   // ── Which canvas stands where ──
 
   /// The chat or room on the chat page.
-  String get _canvasPlace => activeRoomId ?? openChatSummary?.id ?? openChat.id;
+  String get _canvasPlace => activeRoomId ?? openChat.id;
 
   /// Where a canvas that just changed belongs. In a room every agent has a
   /// conversation of its own that the app does not know, so there it is the

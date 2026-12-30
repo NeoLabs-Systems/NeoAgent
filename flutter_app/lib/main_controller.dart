@@ -258,7 +258,9 @@ class NeoAgentController extends ChangeNotifier {
   /// The chats of all agents, with what each is doing.
   final ChatList chats = ChatList();
   final List<ChatSession> _sessions = <ChatSession>[];
-  ChatSession? _openChat;
+
+  /// The chat the user has open with each agent.
+  final Map<String, ChatSession> _openChats = <String, ChatSession>{};
   bool _openChatRestored = false;
   final Map<String, ChatView> _roomViews = <String, ChatView>{};
   final Set<String> _unreadRoomIds = <String>{};
@@ -2443,8 +2445,7 @@ class NeoAgentController extends ChangeNotifier {
     await _prefs?.setString(_selectedAgentPrefsKey, normalized);
   }
 
-  /// Shows an agent: its main chat, or the one of its [chat]s that is given.
-  Future<void> switchAgent(String id, {ChatSession? chat}) async {
+  Future<void> switchAgent(String id) async {
     final leavingRoom = activeRoomId != null;
     _leaveRoom();
     if (selectedAgentId == id) {
@@ -2452,7 +2453,6 @@ class NeoAgentController extends ChangeNotifier {
       return;
     }
     selectedAgentId = id;
-    _openChat = chat ?? mainChatOf(id);
     errorMessage = openChat.error;
     openChat.error = null;
     _persistOpenChat();
@@ -3111,7 +3111,7 @@ class NeoAgentController extends ChangeNotifier {
       _restoreOpenChat();
       // Whatever happened in the other chats meanwhile is read when they open.
       for (final chat in _sessions) {
-        chat.loaded = chat.isNew;
+        chat.outdate();
       }
       final chatFuture = _loadChat(openChat);
       final modelsFuture = _softRefreshLoad<Map<String, dynamic>>(
@@ -3167,11 +3167,6 @@ class NeoAgentController extends ChangeNotifier {
       final tokenFuture = _softRefreshLoad<Map<String, dynamic>>(
         'token_usage',
         _backendClient.fetchTokenUsageSummary(backendUrl, agentId: agentId),
-        const <String, dynamic>{},
-      );
-      final rateLimitFuture = _softRefreshLoad<Map<String, dynamic>>(
-        'rate_limits',
-        _backendClient.fetchAccountUsage(backendUrl),
         const <String, dynamic>{},
       );
       final messagingFuture = _softRefreshLoad<Map<String, dynamic>>(
@@ -3277,7 +3272,6 @@ class NeoAgentController extends ChangeNotifier {
       final versionResponse = await versionFuture;
       final setupStatusResponse = await setupStatusFuture;
       final tokenResponse = await tokenFuture;
-      final rateLimitResponse = await rateLimitFuture;
       final messagingResponse = await messagingFuture;
       _applySharedMessagingOptions(await sharedMessagingFuture);
       final messagingMessagesResponse = await messagingMessagesFuture;
@@ -3334,7 +3328,6 @@ class NeoAgentController extends ChangeNotifier {
       _applySetupProgress(setupStatusResponse);
       backendHealthStatus = healthResponse;
       tokenUsage = TokenUsageSnapshot.fromJson(tokenResponse);
-      usageAndLimits = AccountUsageAndLimits.fromJson(rateLimitResponse);
       _applyMessagingStatusesSnapshot(messagingResponse, qrRevision);
       messagingMessages = _decodeModelList(
         'messaging_messages',
@@ -5202,6 +5195,8 @@ class NeoAgentController extends ChangeNotifier {
     if (!ready || _socket == null) {
       throw StateError(appStrings.liveVoiceConnectionIsNotAvailable);
     }
+    final resumed = voiceAssistantLiveState.sessionId.trim();
+    final chatId = resumed.isEmpty ? await _chatForCall() : null;
     final completer = Completer<void>();
     _liveVoiceSessionOpenCompleter = completer;
     await _startLiveVoiceTelecomRouting();
@@ -5212,8 +5207,8 @@ class NeoAgentController extends ChangeNotifier {
     notifyListeners();
     _socket!.emit('voice:session_open', <String, dynamic>{
       'agentId': _scopedAgentId,
-      if (voiceAssistantLiveState.sessionId.trim().isNotEmpty)
-        'sessionId': voiceAssistantLiveState.sessionId.trim(),
+      if (resumed.isNotEmpty) 'sessionId': resumed,
+      'conversationId': ?chatId,
     });
     try {
       await completer.future.timeout(
@@ -5705,9 +5700,9 @@ class NeoAgentController extends ChangeNotifier {
           : timeline,
     );
     if (isFinal) {
-      mainChatOf(
-        selectedAgentId ?? '',
-      ).append(content, role: role, platform: 'voice_live');
+      chatOfConversation(
+        voiceAssistantLiveState.chatId,
+      )?.append(content, role: role, platform: 'voice_live');
     }
   }
 
@@ -6035,16 +6030,6 @@ class NeoAgentController extends ChangeNotifier {
       isLoadingAccountSettings = false;
       notifyListeners();
     }
-  }
-
-  Future<void> refreshRateLimitUsage() async {
-    if (!isAuthenticated) return;
-    try {
-      usageAndLimits = AccountUsageAndLimits.fromJson(
-        await _backendClient.fetchAccountUsage(backendUrl),
-      );
-      notifyListeners();
-    } catch (_) {}
   }
 
   // ── Delegated access (managed / managing accounts) ───────────────────────
@@ -8195,6 +8180,7 @@ class NeoAgentController extends ChangeNotifier {
     }
     _pendingChatDraft = normalized;
     _pendingSharedChatAttachments = const <SharedChatAttachment>[];
+    _leaveMessengerChat();
     if (!_isMobilePlatform) {
       setSelectedSection(AppSection.chat);
     } else {
@@ -8220,6 +8206,7 @@ class NeoAgentController extends ChangeNotifier {
 
     _pendingChatDraft = combined;
     _pendingSharedChatAttachments = attachments;
+    _leaveMessengerChat();
     setSelectedSection(AppSection.chat);
   }
 
@@ -9293,12 +9280,6 @@ class NeoAgentController extends ChangeNotifier {
         MessagingMessage.fromSocket(payload, outgoing: true),
         ...messagingMessages,
       ];
-      mainChatOf(selectedAgentId ?? '').append(
-        payload['content']?.toString() ?? '',
-        role: 'assistant',
-        platform:
-            payload['platform']?.toString().ifEmpty('webchat') ?? 'webchat',
-      );
       notifyListeners();
     });
     socket.on('messaging:message', (dynamic data) {
@@ -9312,12 +9293,6 @@ class NeoAgentController extends ChangeNotifier {
         MessagingMessage.fromSocket(payload, outgoing: false),
         ...messagingMessages,
       ];
-      mainChatOf(selectedAgentId ?? '').append(
-        payload['content']?.toString() ?? '',
-        role: 'user',
-        platform:
-            payload['platform']?.toString().ifEmpty('webchat') ?? 'webchat',
-      );
       notifyListeners();
     });
     socket.on('messaging:blocked_sender', (dynamic data) {
@@ -9392,6 +9367,12 @@ class NeoAgentController extends ChangeNotifier {
           unawaited(_persistSelectedAgentId(acceptedCall.agentId));
         }
         _clearIncomingAgentCall(acceptedCallId, sessionStarted: true);
+        // After the call the user is back in the chat it was held in.
+        if (chatOfConversation(payload['conversationId']?.toString())
+            case final chat?) {
+          _openChats[chat.agentId] = chat;
+        }
+        unawaited(_loadChat(openChat));
         setSelectedSection(AppSection.voiceAssistant);
         // The server opened this session, so ensureLiveVoiceSession, which
         // starts call routing for calls the owner places, never ran.
@@ -9403,6 +9384,7 @@ class NeoAgentController extends ChangeNotifier {
       _liveVoiceHearingSpeech = false;
       voiceAssistantLiveState = voiceAssistantLiveState.copyWith(
         sessionId: payload['sessionId']?.toString() ?? '',
+        chatId: payload['conversationId']?.toString() ?? '',
         inputMode:
             payload['inputMode']?.toString().ifEmpty('hands_free') ??
             'hands_free',

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "Zostáva {arg1}",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} vľavo {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dní",
   "n365Days": "365 dní",
   "n4HourLimitTokens": "4-hodinový limit (tokeny)",
-  "n4HourUsage": "4-hodinové použitie",
   "n4hLimitArg1": "4h limit {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-dňové používanie",
   "n7Days": "7 dní",
   "n90Days": "90 dní",
   "name": "Meno",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Pridať podmienku",
   "routineComparison": "Porovnanie",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Hlavný chat",
   "chats": "Chaty",
   "chatsWaitingForYou": "Čaká na vás",
   "chatRunning": "Pracuje",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Odstrániť {title}?",
   "deleteChatBody": "Chat a jeho správy sa odstránia a prebiehajúca práca sa zastaví. Čo si z neho agent zapamätal, zostane, rovnako ako záznam behov.",
   "chatAsksYou": "{title} má na vás otázku",
+  "chatOnPlatform": "Tento chat prebieha cez {platform}. Odpovedzte tam.",
   "chatsWaiting": "{count, plural, one{1 chat na vás čaká} few{{count} chaty na vás čakajú} other{{count} chatov na vás čaká}}",
   "approvalFromChat": "Z chatu „{title}“",
   "settingsScopeTeamHint": "Zdieľané s vaším tímom",

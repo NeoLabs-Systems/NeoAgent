@@ -21,7 +21,7 @@ extension NeoAgentBackgroundWork on NeoAgentController {
         if (chat.agentId == (selectedAgentId ?? ''))
           for (final work in chat.background.values)
             if (!ids.contains(work.runId))
-              work.summary(conversationId: summaryOf(chat)?.id ?? ''),
+              work.summary(conversationId: chat.id),
     ]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
   }
 

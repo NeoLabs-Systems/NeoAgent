@@ -1218,11 +1218,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 наляво';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 остави $arg2';
   }
@@ -4655,15 +4650,9 @@ class AppL10nBg extends AppL10n {
   String get n4HourLimitTokens => '4-часов лимит (токени)';
 
   @override
-  String get n4HourUsage => '4-часово използване';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4 часа лимит $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7-дневна употреба';
 
   @override
   String get n7Days => '7 дни';
@@ -14497,9 +14486,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Основен чат';
-
-  @override
   String get chats => 'Чатове';
 
   @override
@@ -14589,6 +14575,11 @@ class AppL10nBg extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title има въпрос към вас';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Този чат е в $platform. Отговорете там.';
   }
 
   @override

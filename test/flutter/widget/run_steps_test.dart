@@ -6,7 +6,7 @@ import '../support/chat_backend.dart';
 
 const Map<String, dynamic> _run = <String, dynamic>{
   'runId': 'r1',
-  'conversationId': 'main',
+  'conversationId': 'home',
   'agentId': 'neo',
   'triggerSource': 'web',
 };
@@ -49,7 +49,7 @@ class _Chat {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     mockChatPlugins();
-    final backend = _Backend()..chats.add(chatJson('main', main: true));
+    final backend = _Backend()..chats.add(chatJson('home', title: 'Home'));
     final controller = await chatController(backend);
     await tester.pumpWidget(
       MaterialApp(

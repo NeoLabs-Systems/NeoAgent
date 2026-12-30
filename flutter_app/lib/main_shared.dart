@@ -1065,9 +1065,13 @@ class _ChatBubble extends StatelessWidget {
     this.canvases = const <CanvasSummary>[],
     this.steps,
     this.footer,
+    this.showPlatform = true,
   });
 
   final ChatEntry entry;
+
+  /// Off where every message is from the same messenger.
+  final bool showPlatform;
   final NeoAgentController? liveController;
 
   /// What the agent built for this message, or is building.
@@ -1204,7 +1208,7 @@ class _ChatBubble extends StatelessWidget {
                     if (roomSpeaker != null) _RoomSpeakerName(roomSpeaker),
                     if (!isUser && entry.agentTask != null)
                       _AgentTaskHeader(task: entry.agentTask!),
-                    if (!isUser && entry.platformTag != null)
+                    if (!isUser && showPlatform && entry.platformTag != null)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: _StatusPill(

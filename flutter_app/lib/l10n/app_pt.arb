@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} esquerda",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} saiu de {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dias",
   "n365Days": "365 dias",
   "n4HourLimitTokens": "Limite de 4 horas (tokens)",
-  "n4HourUsage": "Uso de 4 horas",
   "n4hLimitArg1": "Limite de 4h {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "Uso de 7 dias",
   "n7Days": "7 dias",
   "n90Days": "90 dias",
   "name": "Nome",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Adicionar condição",
   "routineComparison": "Comparação",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Chat principal",
   "chats": "Chats",
   "chatsWaitingForYou": "À espera da sua resposta",
   "chatRunning": "A trabalhar",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Eliminar {title}?",
   "deleteChatBody": "O chat e as suas mensagens são eliminados e o trabalho em curso para. O que o agente memorizou mantém-se, tal como o registo de execuções.",
   "chatAsksYou": "{title} tem uma pergunta para si",
+  "chatOnPlatform": "Este chat decorre em {platform}. Responda lá.",
   "chatsWaiting": "{count, plural, one{1 chat está à sua espera} other{{count} chats estão à sua espera}}",
   "approvalFromChat": "Do chat “{title}”",
   "settingsScopeTeamHint": "Partilhado com a sua equipa",

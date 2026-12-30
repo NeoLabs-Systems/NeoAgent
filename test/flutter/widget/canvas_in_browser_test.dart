@@ -25,7 +25,7 @@ void main() {
         return true;
       },
     );
-    final backend = ChatBackend()..chats.add(chatJson('main', main: true));
+    final backend = ChatBackend()..chats.add(chatJson('home', title: 'Home'));
     final controller = await chatController(backend)
       ..backendUrl = 'https://neo.example';
     await tester.pumpWidget(

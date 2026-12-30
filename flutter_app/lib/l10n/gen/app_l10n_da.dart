@@ -1214,11 +1214,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 venstre';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 venstre $arg2';
   }
@@ -4633,15 +4628,9 @@ class AppL10nDa extends AppL10n {
   String get n4HourLimitTokens => '4-timers grænse (tokens)';
 
   @override
-  String get n4HourUsage => '4-timers brug';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4 timers grænse $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 dages brug';
 
   @override
   String get n7Days => '7 dage';
@@ -14433,9 +14422,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Hovedchat';
-
-  @override
   String get chats => 'Chats';
 
   @override
@@ -14525,6 +14511,11 @@ class AppL10nDa extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title har et spørgsmål til dig';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Denne chat er på $platform. Svar der.';
   }
 
   @override

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} liko",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} kairėje {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dienų",
   "n365Days": "365 dienos",
   "n4HourLimitTokens": "4 valandų limitas (žetonai)",
-  "n4HourUsage": "4 valandų naudojimas",
   "n4hLimitArg1": "4h riba {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 dienų naudojimas",
   "n7Days": "7 dienos",
   "n90Days": "90 dienų",
   "name": "Vardas",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Pridėti sąlygą",
   "routineComparison": "Palyginimas",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Pagrindinis pokalbis",
   "chats": "Pokalbiai",
   "chatsWaitingForYou": "Laukia jūsų",
   "chatRunning": "Dirba",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Ištrinti {title}?",
   "deleteChatBody": "Pokalbis ir jo žinutės ištrinami, o vykdomas darbas sustoja. Tai, ką agentas įsiminė, lieka, kaip ir vykdymo žurnalas.",
   "chatAsksYou": "{title}: yra klausimas jums",
+  "chatOnPlatform": "Šis pokalbis vyksta platformoje {platform}. Atsakykite ten.",
   "chatsWaiting": "{count, plural, one{{count} pokalbis laukia jūsų} few{{count} pokalbiai laukia jūsų} other{{count} pokalbių laukia jūsų}}",
   "approvalFromChat": "Iš pokalbio „{title}“",
   "settingsScopeTeamHint": "Bendrinama su jūsų komanda",

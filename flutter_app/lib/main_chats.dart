@@ -2,9 +2,10 @@ part of 'main.dart';
 
 // ─── Chats ─────────────────────────────────────────────────────────────────
 //
-// An agent has a main chat and any number of further ones. The controller
-// holds every chat it has met as a [ChatSession] and shows one of them, or a
-// room. The list with its live state comes from the server.
+// An agent has any number of chats, none of them special. The controller holds
+// every chat it has met as a [ChatSession] and shows one of them, or a room.
+// The list with its live state comes from the server. It also has the agent's
+// chats on messengers, which are read here and answered there.
 
 extension NeoAgentChats on NeoAgentController {
   static const String _openChatPrefsKey = 'ui.openChatId';
@@ -12,53 +13,58 @@ extension NeoAgentChats on NeoAgentController {
 
   // ── Which chat is which ──
 
-  /// The chat on screen, or the one behind the open room.
+  /// The chat on screen, or the one behind the open room: the one the user
+  /// had open with this agent, else the most recently active one, else a new
+  /// one.
   ChatSession get openChat {
     final agentId = selectedAgentId ?? '';
-    final open = _openChat;
-    if (open != null && open.agentId == agentId) return open;
-    return _openChat = mainChatOf(agentId);
+    return _openChats[agentId] ??=
+        chatOfConversation(chats.of(agentId).firstOrNull?.id) ??
+        _newChat(agentId);
   }
 
-  ChatSummary? get openChatSummary => summaryOf(openChat);
+  ChatSummary? get openChatSummary => chats[openChat.id];
 
-  ChatSummary? summaryOf(ChatSession chat) =>
-      chat.main ? chats.mainOf(chat.agentId) : chats[chat.id];
-
-  ChatSession mainChatOf(String agentId) {
-    for (final chat in _sessions) {
-      if (chat.main && (chat.agentId == agentId || chat.agentId.isEmpty)) {
-        // The first one was made before the agents were known.
-        return chat..agentId = agentId;
-      }
-    }
-    final chat = ChatSession(agentId: agentId, main: true);
-    _sessions.add(chat);
-    return chat;
+  /// The open chat when it is on a messenger, so it can only be read here.
+  ChatSummary? get openMessengerChat {
+    final chat = activeRoomId == null ? openChatSummary : null;
+    return chat == null || chat.inApp ? null : chat;
   }
 
   /// The chat that shows a conversation, or null for one no chat shows: a
-  /// messenger's, a room's, a routine's.
+  /// room's, a routine's.
   ChatSession? chatOfConversation(String? id) {
-    if (id == null || id.isEmpty || chats.isEmpty) {
-      return mainChatOf(selectedAgentId ?? '');
-    }
+    if (id == null || id.isEmpty) return null;
     for (final chat in _sessions) {
       if (chat.id == id) return chat;
     }
     final summary = chats[id];
     if (summary == null) return null;
-    if (summary.main) return mainChatOf(summary.agentId);
-    final chat = ChatSession(agentId: summary.agentId, id: id, main: false);
+    final chat = ChatSession(agentId: summary.agentId, id: id);
     _sessions.add(chat);
     return chat;
   }
 
-  /// What a chat is called. The main chat's name says which one it is.
+  /// The agent's chat that is still empty.
+  ChatSession _newChat(String agentId) {
+    for (final chat in _sessions) {
+      if (chat.isNew && (chat.agentId == agentId || chat.agentId.isEmpty)) {
+        // The first one was made before the agents were known.
+        return chat..agentId = agentId;
+      }
+    }
+    final chat = ChatSession(agentId: agentId);
+    _sessions.add(chat);
+    return chat;
+  }
+
+  /// What a chat is called.
   String chatTitle(ChatSummary? chat) {
     if (chat == null) return appStrings.newChat;
     return chat.title.ifEmpty(
-      chat.main ? appStrings.mainChat : appStrings.newChat,
+      chat.inApp
+          ? appStrings.newChat
+          : _taskDeliveryPlatformLabel(chat.platform),
     );
   }
 
@@ -82,8 +88,7 @@ extension NeoAgentChats on NeoAgentController {
   bool isChatUnread(ChatSummary chat) =>
       chat.unread ||
       _sessions.any(
-        (session) =>
-            session.error != null && summaryOf(session)?.id == chat.id,
+        (session) => session.error != null && session.id == chat.id,
       );
 
   /// Identifies what the chat page shows; every chat and room has a page of
@@ -135,24 +140,37 @@ extension NeoAgentChats on NeoAgentController {
     chats.replaceAll(
       _decodeModelList('chats', response['chats'], ChatSummary.fromJson),
     );
+    _restoreOpenChat();
     _followRuns();
   }
 
   void _applyChatChanges(Map<String, dynamic> payload) {
-    chats.put(
-      _decodeModelList('chats', payload['chats'], ChatSummary.fromJson),
+    final changed = _decodeModelList(
+      'chats',
+      payload['chats'],
+      ChatSummary.fromJson,
     );
+    chats.put(changed);
+    // What is written on a messenger is known from here only.
+    final onMessengers = <String>{
+      for (final chat in changed)
+        if (!chat.inApp) chat.id,
+    };
+    for (final chat in _sessions) {
+      if (onMessengers.contains(chat.id)) chat.outdate();
+    }
     for (final id in _jsonList(payload['deleted'])) {
       _forgetChat(id.toString());
     }
     _followRuns();
     markOpenChatRead();
     _notify();
+    unawaited(_loadChat(openChat));
   }
 
   void _forgetChat(String id) {
     chats.remove(id);
-    if (_openChat?.id == id) _openChat = null;
+    _openChats.removeWhere((_, chat) => chat.id == id);
     _sessions.removeWhere((chat) => chat.id == id);
     _persistOpenChat();
   }
@@ -160,7 +178,7 @@ extension NeoAgentChats on NeoAgentController {
   void _clearChats() {
     chats.clear();
     _sessions.clear();
-    _openChat = null;
+    _openChats.clear();
     _openChatRestored = false;
     _roomViews.clear();
     _unreadRoomIds.clear();
@@ -171,7 +189,7 @@ extension NeoAgentChats on NeoAgentController {
   }
 
   void _persistOpenChat() {
-    final id = _openChat?.id ?? '';
+    final id = openChat.id;
     unawaited(
       id.isEmpty
           ? _prefs?.remove(_openChatPrefsKey)
@@ -179,13 +197,24 @@ extension NeoAgentChats on NeoAgentController {
     );
   }
 
-  /// Opens the chat that was open when the app was last closed.
+  /// Opens the chat that was open when the app was last closed, once the
+  /// chats are known. One the user began meanwhile stays.
   void _restoreOpenChat() {
-    if (_openChatRestored) return;
+    final agentId = selectedAgentId ?? '';
+    if (_openChatRestored || !chats.loaded || agentId.isEmpty) return;
     _openChatRestored = true;
-    final summary = chats[_prefs?.getString(_openChatPrefsKey)];
-    if (summary == null || summary.agentId != selectedAgentId) return;
-    _openChat = chatOfConversation(summary.id);
+    if (!(_openChats[agentId]?.isUntouched ?? true)) return;
+    _openChats.remove(agentId);
+    final last = chats[_prefs?.getString(_openChatPrefsKey)];
+    if (last == null || !last.inApp || last.agentId != agentId) return;
+    _openChats[agentId] = chatOfConversation(last.id)!;
+  }
+
+  /// Leaves a messenger's chat for one that can be written to here.
+  void _leaveMessengerChat() {
+    if (openMessengerChat == null) return;
+    final agentId = selectedAgentId ?? '';
+    _openChats[agentId] = _newChat(agentId);
   }
 
   // ── Opening and changing ──
@@ -197,35 +226,23 @@ extension NeoAgentChats on NeoAgentController {
 
   /// Opens an empty chat with the selected agent. The server hears of it with
   /// its first message, so one that is left empty leaves nothing behind.
-  Future<void> openNewChat() {
-    final agentId = selectedAgentId ?? '';
-    var chat = _sessions
-        .where((chat) => chat.isNew && chat.agentId == agentId)
-        .firstOrNull;
-    if (chat == null) {
-      chat = ChatSession(agentId: agentId, main: false)..loaded = true;
-      _sessions.add(chat);
-    }
-    return _showChat(chat);
-  }
-
-  Future<void> showMainChat() => _showChat(mainChatOf(selectedAgentId ?? ''));
+  Future<void> openNewChat() => _showChat(_newChat(selectedAgentId ?? ''));
 
   Future<void> _showChat(ChatSession chat) async {
     if (selectedSection != AppSection.chat) {
       setSelectedSection(AppSection.chat);
     }
+    _openChats[chat.agentId] = chat;
     if (chat.agentId != (selectedAgentId ?? '')) {
-      return switchAgent(chat.agentId, chat: chat);
+      return switchAgent(chat.agentId);
     }
     _leaveRoom();
-    _openChat = chat;
     errorMessage = chat.error;
     chat.error = null;
     _persistOpenChat();
     markOpenChatRead();
     _notify();
-    if (!chat.loaded) await _loadChat(chat);
+    await _loadChat(chat);
   }
 
   /// Tells the server the user has seen the open chat, when they have.
@@ -260,15 +277,18 @@ extension NeoAgentChats on NeoAgentController {
     await _backendClient.deleteMap(backendUrl, _chatPath(id));
     _forgetChat(id);
     _notify();
-    if (!openChat.loaded) await _loadChat(openChat);
+    await _loadChat(openChat);
   }
 
   static String _chatPath(String id) => '/api/chats/${Uri.encodeComponent(id)}';
 
   // ── Transcript ──
 
-  /// The open chat has not been read from the server yet.
-  bool get isLoadingChat => openChat.loading && !openChat.loaded;
+  /// The open chat has not been read from the server yet, or it is not known
+  /// yet which one that is.
+  bool get isLoadingChat =>
+      openChat.loading && !openChat.loaded ||
+      isRefreshing && !_openChatRestored;
 
   Future<Map<String, dynamic>> _fetchHistory(
     ChatSession chat, {
@@ -291,7 +311,7 @@ extension NeoAgentChats on NeoAgentController {
   }
 
   Future<void> _loadChat(ChatSession chat) async {
-    if (chat.isNew || chat.loading) return;
+    if (chat.loaded || chat.loading) return;
     chat.loading = true;
     _notify();
     try {
@@ -376,6 +396,7 @@ extension NeoAgentChats on NeoAgentController {
     if (activeRoomId case final roomId?) {
       return _postRoomMessage(roomId, task.trim());
     }
+    _leaveMessengerChat();
     final chat = openChat;
     final trimmed = task.trim();
     final attachments = sharedAttachments
@@ -441,7 +462,6 @@ extension NeoAgentChats on NeoAgentController {
         )
         ..run = null;
       await refreshRunsOnly();
-      await refreshRateLimitUsage();
     } catch (error) {
       chat.run = null;
       if (error is BackendException &&
@@ -452,9 +472,6 @@ extension NeoAgentChats on NeoAgentController {
       final friendlyError = _friendlyErrorMessage(error);
       chat.append(friendlyError, role: 'assistant', platform: 'flutter');
       _reportChatError(chat, friendlyError);
-      if (error is BackendException && error.statusCode == 429) {
-        await refreshRateLimitUsage();
-      }
     } finally {
       // Run events end a send over the socket. Nothing else ends one over HTTP,
       // even when the socket came back meanwhile.
@@ -463,6 +480,15 @@ extension NeoAgentChats on NeoAgentController {
         _notify();
       }
     }
+  }
+
+  /// The chat a call is started from. Null leaves the choice to the server:
+  /// the chats are not known yet, or the open one is on a messenger.
+  Future<String?> _chatForCall() async {
+    final chat = openChat;
+    if (!_openChatRestored || !(chats[chat.id]?.inApp ?? true)) return null;
+    if (chat.isNew) await (chat.creation ??= _createChat(chat));
+    return chat.id;
   }
 
   Future<void> _createChat(ChatSession chat) async {

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} w lewo",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} opuścił {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dni",
   "n365Days": "365 dni",
   "n4HourLimitTokens": "Limit 4-godzinny (tokeny)",
-  "n4HourUsage": "4-godzinne użytkowanie",
   "n4hLimitArg1": "Limit 4h {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-dniowe użytkowanie",
   "n7Days": "7 dni",
   "n90Days": "90 dni",
   "name": "Imię",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Dodaj warunek",
   "routineComparison": "Porównanie",
   "routineQuotedArg1": "„{arg1}”",
-  "mainChat": "Czat główny",
   "chats": "Czaty",
   "chatsWaitingForYou": "Czeka na Ciebie",
   "chatRunning": "Pracuje",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Usunąć {title}?",
   "deleteChatBody": "Czat i jego wiadomości zostaną usunięte, a trwająca praca się zatrzyma. To, co agent z niego zapamiętał, zostaje, podobnie jak dziennik uruchomień.",
   "chatAsksYou": "{title} ma do Ciebie pytanie",
+  "chatOnPlatform": "Ten czat odbywa się na platformie {platform}. Odpowiedz tam.",
   "chatsWaiting": "{count, plural, one{1 czat czeka na Ciebie} few{{count} czaty czekają na Ciebie} many{{count} czatów czeka na Ciebie} other{{count} czatu czeka na Ciebie}}",
   "approvalFromChat": "Z czatu „{title}”",
   "settingsScopeTeamHint": "Udostępniane Twojemu zespołowi",

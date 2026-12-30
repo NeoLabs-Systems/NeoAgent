@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} izquierda",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} izquierda {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dias",
   "n365Days": "365 días",
   "n4HourLimitTokens": "Límite de 4 horas (tokens)",
-  "n4HourUsage": "uso de 4 horas",
   "n4hLimitArg1": "Límite de 4 horas {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "uso de 7 días",
   "n7Days": "7 dias",
   "n90Days": "90 dias",
   "name": "Nombre",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Añadir condición",
   "routineComparison": "Comparación",
   "routineQuotedArg1": "«{arg1}»",
-  "mainChat": "Chat principal",
   "chats": "Chats",
   "chatsWaitingForYou": "Esperando su respuesta",
   "chatRunning": "Trabajando",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "¿Eliminar {title}?",
   "deleteChatBody": "Se eliminan el chat y sus mensajes, y el trabajo en curso se detiene. Lo que el agente recuerda de él se conserva, igual que el registro de ejecuciones.",
   "chatAsksYou": "{title} tiene una pregunta para usted",
+  "chatOnPlatform": "Este chat está en {platform}. Responda allí.",
   "chatsWaiting": "{count, plural, one{1 chat le espera} other{{count} chats le esperan}}",
   "approvalFromChat": "Del chat «{title}»",
   "settingsScopeTeamHint": "Compartido con tu equipo",

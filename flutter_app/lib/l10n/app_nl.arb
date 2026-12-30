@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} links",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} links {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dagen",
   "n365Days": "365 dagen",
   "n4HourLimitTokens": "Limiet van 4 uur (tokens)",
-  "n4HourUsage": "4 uur gebruik",
   "n4hLimitArg1": "4u-limiet {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 dagen gebruik",
   "n7Days": "7 dagen",
   "n90Days": "90 dagen",
   "name": "Naam",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Voorwaarde toevoegen",
   "routineComparison": "Vergelijking",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Hoofdchat",
   "chats": "Chats",
   "chatsWaitingForYou": "Wacht op u",
   "chatRunning": "Bezig",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "{title} verwijderen?",
   "deleteChatBody": "De chat en de berichten worden verwijderd en lopend werk stopt. Wat de agent ervan heeft onthouden blijft bewaard, net als het uitvoeringslogboek.",
   "chatAsksYou": "{title} heeft een vraag voor u",
+  "chatOnPlatform": "Deze chat loopt via {platform}. Antwoord daar.",
   "chatsWaiting": "{count, plural, one{1 chat wacht op u} other{{count} chats wachten op u}}",
   "approvalFromChat": "Uit de chat “{title}”",
   "settingsScopeTeamHint": "Gedeeld met je team",

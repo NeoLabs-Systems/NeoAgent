@@ -1217,11 +1217,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 maradt';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 bal $arg2';
   }
@@ -4665,15 +4660,9 @@ class AppL10nHu extends AppL10n {
   String get n4HourLimitTokens => '4 órás limit (token)';
 
   @override
-  String get n4HourUsage => '4 órás használat';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4 órás határ $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 napos használat';
 
   @override
   String get n7Days => '7 nap';
@@ -14507,9 +14496,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Fő csevegés';
-
-  @override
   String get chats => 'Csevegések';
 
   @override
@@ -14598,6 +14584,11 @@ class AppL10nHu extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: kérdése van Önhöz';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Ez a csevegés itt zajlik: $platform. Ott válaszoljon.';
   }
 
   @override

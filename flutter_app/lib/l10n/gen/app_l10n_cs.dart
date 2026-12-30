@@ -1217,11 +1217,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 vlevo';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 vlevo $arg2';
   }
@@ -4643,15 +4638,9 @@ class AppL10nCs extends AppL10n {
   String get n4HourLimitTokens => '4hodinový limit (tokeny)';
 
   @override
-  String get n4HourUsage => '4hodinové použití';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4h limit $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7denní používání';
 
   @override
   String get n7Days => '7 dní';
@@ -14465,9 +14454,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Hlavní chat';
-
-  @override
   String get chats => 'Chaty';
 
   @override
@@ -14556,6 +14542,11 @@ class AppL10nCs extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title má na vás otázku';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Tento chat probíhá přes $platform. Odpovězte tam.';
   }
 
   @override

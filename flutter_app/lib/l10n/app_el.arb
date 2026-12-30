@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} αριστερά",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} αριστερά {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 ημέρες",
   "n365Days": "365 ημέρες",
   "n4HourLimitTokens": "Όριο 4 ωρών (κουπόνια)",
-  "n4HourUsage": "4ωρη χρήση",
   "n4hLimitArg1": "Όριο 4 ωρών {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7ήμερη χρήση",
   "n7Days": "7 ημέρες",
   "n90Days": "90 ημέρες",
   "name": "Όνομα",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Προσθήκη συνθήκης",
   "routineComparison": "Σύγκριση",
   "routineQuotedArg1": "«{arg1}»",
-  "mainChat": "Κύρια συνομιλία",
   "chats": "Συνομιλίες",
   "chatsWaitingForYou": "Σας περιμένει",
   "chatRunning": "Εργάζεται",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Διαγραφή: {title};",
   "deleteChatBody": "Η συνομιλία και τα μηνύματά της διαγράφονται και η εργασία σε εξέλιξη σταματά. Όσα θυμάται ο πράκτορας παραμένουν, όπως και το αρχείο εκτελέσεων.",
   "chatAsksYou": "{title}: υπάρχει μια ερώτηση για εσάς",
+  "chatOnPlatform": "Αυτή η συνομιλία γίνεται στο {platform}. Απαντήστε εκεί.",
   "chatsWaiting": "{count, plural, one{1 συνομιλία σας περιμένει} other{{count} συνομιλίες σας περιμένουν}}",
   "approvalFromChat": "Από τη συνομιλία «{title}»",
   "settingsScopeTeamHint": "Κοινοποιείται στην ομάδα σας",

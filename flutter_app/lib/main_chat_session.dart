@@ -16,25 +16,32 @@ class ChatView {
 /// One chat as the app holds it: its transcript and the runs going in it. A
 /// chat keeps receiving while another one is open.
 class ChatSession {
-  ChatSession({required this.agentId, this.id = '', required this.main})
-    : key = 'chat-${_created++}';
+  ChatSession({required this.agentId, this.id = ''})
+    : key = 'chat-${_created++}',
+      loaded = id.isEmpty;
 
   static int _created = 0;
 
   /// Stays the same when a new chat gets its [id], so its view is kept.
   final String key;
 
-  /// Empty for the main chat, which the server finds by its agent, and for a
-  /// new chat until its first message.
+  /// Empty for a new chat until its first message.
   String id;
   String agentId;
-  final bool main;
   final ChatView view = ChatView();
 
   /// Set while the server makes the chat for its first message.
   Future<void>? creation;
 
-  bool get isNew => !main && id.isEmpty;
+  bool get isNew => id.isEmpty;
+
+  /// A new chat the user has not begun anything in.
+  bool get isUntouched =>
+      isNew &&
+      !sending &&
+      messages.isEmpty &&
+      view.composer.text.isEmpty &&
+      view.attachments.isEmpty;
 
   List<ChatEntry> _messages = const <ChatEntry>[];
   List<ChatEntry> get messages => _messages;
@@ -48,7 +55,7 @@ class ChatSession {
   int revision = 0;
 
   /// Whether [messages] is what the server has.
-  bool loaded = false;
+  bool loaded;
   bool loading = false;
   bool hasMore = false;
   bool isLoadingOlder = false;
@@ -201,6 +208,13 @@ class ChatSession {
   void clear() {
     messages = const <ChatEntry>[];
     resetPaging();
+  }
+
+  /// The server has more than [messages]; a history being read is outdated,
+  /// too.
+  void outdate() {
+    loaded = isNew;
+    revision++;
   }
 
   void resetPaging() {

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} a plecat",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} a părăsit {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 de zile",
   "n365Days": "365 de zile",
   "n4HourLimitTokens": "Limită de 4 ore (jetoane)",
-  "n4HourUsage": "4 ore de utilizare",
   "n4hLimitArg1": "Limită de 4 ore {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 zile de utilizare",
   "n7Days": "7 zile",
   "n90Days": "90 de zile",
   "name": "Nume",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Adaugă o condiție",
   "routineComparison": "Comparație",
   "routineQuotedArg1": "„{arg1}”",
-  "mainChat": "Chat principal",
   "chats": "Chaturi",
   "chatsWaitingForYou": "Vă așteaptă",
   "chatRunning": "Lucrează",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Ștergeți {title}?",
   "deleteChatBody": "Chatul și mesajele lui se șterg, iar lucrul în desfășurare se oprește. Ce a reținut agentul rămâne, la fel și jurnalul rulărilor.",
   "chatAsksYou": "{title} are o întrebare pentru dvs.",
+  "chatOnPlatform": "Acest chat este pe {platform}. Răspundeți acolo.",
   "chatsWaiting": "{count, plural, one{1 chat vă așteaptă} few{{count} chaturi vă așteaptă} other{{count} de chaturi vă așteaptă}}",
   "approvalFromChat": "Din chatul „{title}”",
   "settingsScopeTeamHint": "Partajat cu echipa ta",

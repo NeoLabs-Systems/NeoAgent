@@ -1972,12 +1972,6 @@ abstract class AppL10n {
   /// **'{arg1} key removed.'**
   String arg1KeyRemoved(Object? arg1);
 
-  /// No description provided for @arg1Left.
-  ///
-  /// In en, this message translates to:
-  /// **'{arg1} left'**
-  String arg1Left(Object? arg1);
-
   /// No description provided for @arg1LeftArg2.
   ///
   /// In en, this message translates to:
@@ -7684,23 +7678,11 @@ abstract class AppL10n {
   /// **'4-hour limit (tokens)'**
   String get n4HourLimitTokens;
 
-  /// No description provided for @n4HourUsage.
-  ///
-  /// In en, this message translates to:
-  /// **'4-hour usage'**
-  String get n4HourUsage;
-
   /// No description provided for @n4hLimitArg1.
   ///
   /// In en, this message translates to:
   /// **'4h limit {arg1}'**
   String n4hLimitArg1(Object? arg1);
-
-  /// No description provided for @n7DayUsage.
-  ///
-  /// In en, this message translates to:
-  /// **'7-day usage'**
-  String get n7DayUsage;
 
   /// No description provided for @n7Days.
   ///
@@ -23860,12 +23842,6 @@ abstract class AppL10n {
   /// **'“{arg1}”'**
   String routineQuotedArg1(Object? arg1);
 
-  /// No description provided for @mainChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Main chat'**
-  String get mainChat;
-
   /// No description provided for @chats.
   ///
   /// In en, this message translates to:
@@ -24021,6 +23997,12 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'{title} has a question for you'**
   String chatAsksYou(String title);
+
+  /// No description provided for @chatOnPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'This chat is on {platform}. Reply there.'**
+  String chatOnPlatform(String platform);
 
   /// No description provided for @chatsWaiting.
   ///

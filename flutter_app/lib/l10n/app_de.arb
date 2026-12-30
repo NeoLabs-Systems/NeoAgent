@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} übrig",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} hat {arg2} verlassen",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 Tage",
   "n365Days": "365 Tage",
   "n4HourLimitTokens": "4-Stunden-Limit (Tokens)",
-  "n4HourUsage": "4-Stunden-Nutzung",
   "n4hLimitArg1": "4-Std.-Limit {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-Tage-Nutzung",
   "n7Days": "7 Tage",
   "n90Days": "90 Tage",
   "name": "Name",
@@ -8041,7 +8031,6 @@
   "routineAddCondition": "Bedingung hinzufügen",
   "routineComparison": "Vergleich",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Hauptchat",
   "chats": "Chats",
   "chatsWaitingForYou": "Wartet auf Sie",
   "chatRunning": "Arbeitet",
@@ -8068,6 +8057,7 @@
   "deleteChatTitle": "{title} löschen?",
   "deleteChatBody": "Der Chat und seine Nachrichten werden gelöscht, laufende Arbeit darin endet. Was der Agent sich daraus gemerkt hat, bleibt, ebenso das Laufprotokoll.",
   "chatAsksYou": "{title} hat eine Frage an Sie",
+  "chatOnPlatform": "Dieser Chat läuft über {platform}. Antworten Sie dort.",
   "chatsWaiting": "{count, plural, one{1 Chat wartet auf Sie} other{{count} Chats warten auf Sie}}",
   "approvalFromChat": "Aus dem Chat „{title}“",
   "settingsScopeTeamHint": "Mit Ihrem Team geteilt",

@@ -1216,11 +1216,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 liko';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 kairėje $arg2';
   }
@@ -4652,15 +4647,9 @@ class AppL10nLt extends AppL10n {
   String get n4HourLimitTokens => '4 valandų limitas (žetonai)';
 
   @override
-  String get n4HourUsage => '4 valandų naudojimas';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4h riba $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7 dienų naudojimas';
 
   @override
   String get n7Days => '7 dienos';
@@ -14498,9 +14487,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Pagrindinis pokalbis';
-
-  @override
   String get chats => 'Pokalbiai';
 
   @override
@@ -14589,6 +14575,11 @@ class AppL10nLt extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: yra klausimas jums';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Šis pokalbis vyksta platformoje $platform. Atsakykite ten.';
   }
 
   @override

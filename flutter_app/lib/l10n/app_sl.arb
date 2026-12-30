@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} levo",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} levo {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dni",
   "n365Days": "365 dni",
   "n4HourLimitTokens": "4-urna omejitev (žetoni)",
-  "n4HourUsage": "4-urna uporaba",
   "n4hLimitArg1": "4-urna omejitev {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-dnevna uporaba",
   "n7Days": "7 dni",
   "n90Days": "90 dni",
   "name": "Ime",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Dodaj pogoj",
   "routineComparison": "Primerjava",
   "routineQuotedArg1": "»{arg1}«",
-  "mainChat": "Glavni klepet",
   "chats": "Klepeti",
   "chatsWaitingForYou": "Čaka na vas",
   "chatRunning": "Dela",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Izbrisati {title}?",
   "deleteChatBody": "Klepet in njegova sporočila se izbrišejo, delo v njem pa se ustavi. Kar si je agent zapomnil, ostane, prav tako dnevnik zagonov.",
   "chatAsksYou": "{title} ima vprašanje za vas",
+  "chatOnPlatform": "Ta klepet poteka prek platforme {platform}. Odgovorite tam.",
   "chatsWaiting": "{count, plural, one{{count} klepet čaka na vas} two{{count} klepeta čakata na vas} few{{count} klepeti čakajo na vas} other{{count} klepetov čaka na vas}}",
   "approvalFromChat": "Iz klepeta »{title}«",
   "settingsScopeTeamHint": "V skupni rabi z vašo ekipo",

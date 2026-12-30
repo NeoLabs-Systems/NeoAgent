@@ -147,7 +147,7 @@ extension NeoAgentChatEvents on NeoAgentController {
     on('run:assistant_interim', (payload) {
       final runId = _runIdOf(payload);
       if (_voiceRunIds.contains(runId)) return;
-      final chat = chatOfConversation(payload['conversationId']?.toString());
+      final chat = _chatOfRun(payload);
       if (chat == null) return;
       final content = payload['content']?.toString() ?? '';
       chat
@@ -182,6 +182,13 @@ extension NeoAgentChatEvents on NeoAgentController {
   static String _runIdOf(Map<String, dynamic> payload) =>
       payload['runId']?.toString() ?? '';
 
+  /// The chat a run works in, or null for one that works elsewhere: a
+  /// sub-agent, a room's turn, or a run that answers on a messenger.
+  ChatSession? _chatOfRun(Map<String, dynamic> payload) {
+    final id = payload['conversationId']?.toString();
+    return chats[id]?.inApp ?? false ? chatOfConversation(id) : null;
+  }
+
   /// Runs that do not answer in a chat: routines, messaging, group rooms, and
   /// work other agents (A2A) or an editor (ACP) sent.
   static bool _answersElsewhere(String triggerSource) =>
@@ -201,23 +208,18 @@ extension NeoAgentChatEvents on NeoAgentController {
     final runId = _runIdOf(payload);
     if (runId.isEmpty ||
         _voiceRunIds.contains(runId) ||
-        _runsElsewhere.contains(runId) ||
-        _isChildRun(payload)) {
+        _runsElsewhere.contains(runId)) {
       return null;
     }
-    final chat = chatOfConversation(payload['conversationId']?.toString());
+    final chat = _chatOfRun(payload);
     if (chat == null) return null;
     if (payload['background'] == true) return chat.moveToBackground(runId);
     final known = chat.activityOf(runId);
     if (known != null) return known;
     final awaited =
-        chat.run?.isPending ?? summaryOf(chat)?.state == ChatState.running;
+        chat.run?.isPending ?? chats[chat.id]?.state == ChatState.running;
     return awaited ? chat.takeUpRun(runId) : null;
   }
-
-  /// A run another run started lives in its parent's run tree.
-  static bool _isChildRun(Map<String, dynamic> payload) =>
-      (payload['parentRunId']?.toString() ?? '').isNotEmpty;
 
   void _onRunStart(Map<String, dynamic> payload) {
     final triggerSource = payload['triggerSource']?.toString() ?? '';
@@ -226,15 +228,13 @@ extension NeoAgentChatEvents on NeoAgentController {
       _voiceRunIds.add(runId);
       return;
     }
-    if (_answersElsewhere(triggerSource) || _isChildRun(payload)) {
-      _runsElsewhere.add(runId);
+    final elsewhere = _answersElsewhere(triggerSource);
+    if (elsewhere) _runsElsewhere.add(runId);
+    final chat = _chatOfRun(payload);
+    if (elsewhere || chat == null) {
       unawaited(refreshRunsOnly());
       return;
     }
-    final agentId = (payload['agentId'] ?? payload['agent_id'])?.toString();
-    final chat =
-        chatOfConversation(payload['conversationId']?.toString()) ??
-        mainChatOf((agentId ?? '').ifEmpty(selectedAgentId ?? ''));
     chat
       ..failedRunId = null
       ..error = null
@@ -256,9 +256,7 @@ extension NeoAgentChatEvents on NeoAgentController {
     // the run list.
     unawaited(refreshRunsOnly());
     if (_voiceRunIds.contains(runId) || _runsElsewhere.contains(runId)) return;
-    chatOfConversation(
-      payload['conversationId']?.toString(),
-    )?.moveToBackground(runId);
+    _chatOfRun(payload)?.moveToBackground(runId);
     _notify();
   }
 
@@ -267,7 +265,7 @@ extension NeoAgentChatEvents on NeoAgentController {
   void _followRuns() {
     for (final run in recentRuns) {
       final summary = chats[run.conversationId];
-      if (summary == null || !run.ranInBackground) continue;
+      if (summary == null || !summary.inApp || !run.ranInBackground) continue;
       final chat = chatOfConversation(summary.id)!;
       if (run.isActive) {
         chat.moveToBackground(run.id)
@@ -278,7 +276,7 @@ extension NeoAgentChatEvents on NeoAgentController {
       }
     }
     for (final chat in _sessions) {
-      final state = summaryOf(chat)?.state;
+      final state = chats[chat.id]?.state;
       final free = state == ChatState.idle || state == ChatState.background;
       if (free && !(chat.run?.isPending ?? true)) chat.loseSight();
       if (state == ChatState.idle) chat.background.clear();
@@ -352,7 +350,7 @@ extension NeoAgentChatEvents on NeoAgentController {
   void _onRunComplete(Map<String, dynamic> payload) {
     final runId = _runIdOf(payload);
     final content = payload['content']?.toString() ?? '';
-    final chat = chatOfConversation(payload['conversationId']?.toString());
+    final chat = _chatOfRun(payload);
     if (_voiceRunIds.remove(runId)) {
       // A hand-off that finished after the call ended arrives as a chat
       // delivery instead of speech.
@@ -360,14 +358,12 @@ extension NeoAgentChatEvents on NeoAgentController {
           payload['outboxId'] != null) {
         chat?.append(content, role: 'assistant', platform: 'voice_live');
       }
-      unawaited(refreshRateLimitUsage());
       _notify();
       return;
     }
-    final elsewhere = _runsElsewhere.remove(runId);
-    final unwatched =
-        elsewhere || (chat?.background.containsKey(runId) ?? false);
-    if (chat != null && !elsewhere) {
+    final elsewhere = _runsElsewhere.remove(runId) || chat == null;
+    final unwatched = elsewhere || chat.background.containsKey(runId);
+    if (!elsewhere) {
       if (chat.activityOf(runId) case final run?) _noteGeneration(run, payload);
       final surface = payload['a2ui'];
       chat
@@ -384,7 +380,6 @@ extension NeoAgentChatEvents on NeoAgentController {
     }
     unawaited(refreshRunsOnly());
     if (unwatched) _refreshMemoryAfterRun();
-    unawaited(refreshRateLimitUsage());
     _notify();
   }
 
@@ -400,11 +395,12 @@ extension NeoAgentChatEvents on NeoAgentController {
     clearPendingApprovalForRun(runId);
     if (_voiceRunIds.remove(runId)) return;
     unawaited(refreshRunsOnly());
-    if (_runsElsewhere.remove(runId)) {
+    final chat = _chatOfRun(payload);
+    if (_runsElsewhere.remove(runId) || chat == null) {
       _refreshMemoryAfterRun();
     } else {
-      chatOfConversation(payload['conversationId']?.toString())
-        ?..appendEnd(runId, appStrings.runStopped)
+      chat
+        ..appendEnd(runId, appStrings.runStopped)
         ..end(runId, phase);
     }
     _notify();
@@ -414,7 +410,7 @@ extension NeoAgentChatEvents on NeoAgentController {
     final runId = _runIdOf(payload);
     if (_voiceRunIds.remove(runId)) return;
     unawaited(refreshRunsOnly());
-    final chat = chatOfConversation(payload['conversationId']?.toString());
+    final chat = _chatOfRun(payload);
     if (_runsElsewhere.remove(runId) || chat == null) {
       _notify();
       return;
@@ -444,19 +440,11 @@ extension NeoAgentChatEvents on NeoAgentController {
         ),
       ),
     );
-    if (limited) unawaited(refreshRateLimitUsage());
     _notify();
   }
 
   void _onChatCleared(Map<String, dynamic> payload) {
-    final id = payload['conversationId']?.toString() ?? '';
-    if (id.isNotEmpty) {
-      chatOfConversation(id)?.clear();
-    } else {
-      // A messenger chat began anew; its messages show in the main chat.
-      final main = mainChatOf(selectedAgentId ?? '')..loaded = false;
-      if (identical(main, openChat)) unawaited(_loadChat(main));
-    }
+    chatOfConversation(payload['conversationId']?.toString())?.clear();
     _notify();
   }
 

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} lijevo",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} lijevo {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dana",
   "n365Days": "365 dana",
   "n4HourLimitTokens": "4-satno ograničenje (žetoni)",
-  "n4HourUsage": "Korištenje 4 sata",
   "n4hLimitArg1": "Ograničenje od 4 sata {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "Korištenje 7 dana",
   "n7Days": "7 dana",
   "n90Days": "90 dana",
   "name": "Ime",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Dodaj uvjet",
   "routineComparison": "Usporedba",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Glavni razgovor",
   "chats": "Razgovori",
   "chatsWaitingForYou": "Čeka vas",
   "chatRunning": "Radi",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Izbrisati {title}?",
   "deleteChatBody": "Razgovor i njegove poruke se brišu, a rad u tijeku se zaustavlja. Ono što je agent zapamtio ostaje, kao i zapisnik pokretanja.",
   "chatAsksYou": "{title} ima pitanje za vas",
+  "chatOnPlatform": "Ovaj razgovor vodi se na platformi {platform}. Odgovorite ondje.",
   "chatsWaiting": "{count, plural, one{{count} razgovor vas čeka} few{{count} razgovora vas čekaju} other{{count} razgovora vas čeka}}",
   "approvalFromChat": "Iz razgovora „{title}”",
   "settingsScopeTeamHint": "Dijeljeno s vašim timom",

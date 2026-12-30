@@ -350,7 +350,7 @@ func TestScenarioMatchesNode(t *testing.T) {
 		})
 	}
 	if !slices.Equal(conversations.app, []string{"current-chat"}) {
-		t.Errorf("app chats cleared: %v, want the main one", conversations.app)
+		t.Errorf("app chats cleared: %v, want the current one", conversations.app)
 	}
 }
 

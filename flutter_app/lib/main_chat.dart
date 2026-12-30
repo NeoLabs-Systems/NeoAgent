@@ -244,6 +244,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   }
 
   void _consumeQueuedDraft() {
+    // Leaving a messenger's chat, the draft is for the page that follows.
+    if (!identical(_view, widget.controller.openChatView)) return;
     final draft = widget.controller.peekPendingChatDraft();
     final attachments = widget.controller.peekPendingSharedChatAttachments();
     if (!mounted || (draft == null && attachments.isEmpty)) return;
@@ -702,6 +704,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   Widget build(BuildContext context) {
     final controller = widget.controller;
     final room = controller.activeRoom;
+    final messenger = controller.openMessengerChat;
     final messages = controller.visibleChatMessages;
     _maybeFollowChatContent(messages, controller);
     // The newest assistant reply carries the live face; while the typing
@@ -729,14 +732,6 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
             ),
           ),
         ),
-      ],
-      // The main chat has it once something is in it, further chats never do.
-      if (controller.usageAndLimits case final usage?
-          when usage.hasLimits &&
-              messages.isNotEmpty &&
-              (room != null || controller.openChat.main)) ...<Widget>[
-        _RateLimitStatusCard(usage: usage),
-        const SizedBox(height: 16),
       ],
       if (controller.errorMessage != null) ...<Widget>[
         _InlineError(
@@ -766,7 +761,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           padding: EdgeInsets.only(top: 48),
           child: Center(child: CircularProgressIndicator()),
         )
-      else if (messages.isEmpty)
+      else if (messages.isEmpty && messenger == null)
         Padding(
           padding: const EdgeInsets.only(top: 24, bottom: 8),
           child: Column(
@@ -830,6 +825,7 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
             child: _ChatBubble(
               entry: entry,
               onAnswerSurface: controller.answerSurface,
+              showPlatform: messenger == null,
               liveController: identical(entry, liveAvatarEntry)
                   ? controller
                   : null,
@@ -967,170 +963,172 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                     ),
                   if (!_hasSidebar(context))
                     _WaitingChatStrip(controller: controller),
-                  _ComposerSuggestions(
-                    composer: _composerController,
-                    commands: _chatCommands,
-                    room: room,
-                  ),
-                  if (_pendingSharedAttachments.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: _SharedAttachmentTray(
-                        attachments: _pendingSharedAttachments,
-                        onRemoveAt: (index) {
-                          setState(() {
-                            _pendingSharedAttachments =
-                                _pendingSharedAttachments
-                                    .asMap()
-                                    .entries
-                                    .where((entry) => entry.key != index)
-                                    .map((entry) => entry.value)
-                                    .toList(growable: false);
-                          });
-                          if (_stickToBottom) {
-                            _scheduleScrollToBottom();
-                          }
-                          if (_pendingSharedAttachments.isEmpty) {
-                            _clearSharedPayload();
-                          }
-                        },
-                        onClear: _clearSharedPayload,
-                      ),
+                  if (messenger != null)
+                    _MessengerChatNote(platform: messenger.platform)
+                  else ...<Widget>[
+                    _ComposerSuggestions(
+                      composer: _composerController,
+                      commands: _chatCommands,
+                      room: room,
                     ),
-                  if (controller.addressedRun case final run? when room == null)
-                    _AddressedRunStrip(
-                      run: run,
-                      onClear: () => controller.addressRun(null),
-                    ),
-                  Container(
-                    padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-                    decoration: BoxDecoration(
-                      color: _bgCard,
-                      borderRadius: BorderRadius.circular(21),
-                      border: Border.all(color: _borderLight),
-                      boxShadow: <BoxShadow>[
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 18,
-                          offset: const Offset(0, 6),
+                    if (_pendingSharedAttachments.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: _SharedAttachmentTray(
+                          attachments: _pendingSharedAttachments,
+                          onRemoveAt: (index) {
+                            setState(() {
+                              _pendingSharedAttachments =
+                                  _pendingSharedAttachments
+                                      .asMap()
+                                      .entries
+                                      .where((entry) => entry.key != index)
+                                      .map((entry) => entry.value)
+                                      .toList(growable: false);
+                            });
+                            if (_stickToBottom) {
+                              _scheduleScrollToBottom();
+                            }
+                            if (_pendingSharedAttachments.isEmpty) {
+                              _clearSharedPayload();
+                            }
+                          },
+                          onClear: _clearSharedPayload,
                         ),
-                      ],
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: <Widget>[
-                        // A room takes text only: its members answer in
-                        // turn, with no live run to attach to or call.
-                        if (room == null) ...<Widget>[
-                          _ChatComposerIconButton(
-                            tooltip: appStrings.attachFiles,
-                            icon: Icons.attach_file_rounded,
-                            onPressed: _attachFiles,
+                      ),
+                    if (controller.addressedRun case final run?
+                        when room == null)
+                      _AddressedRunStrip(
+                        run: run,
+                        onClear: () => controller.addressRun(null),
+                      ),
+                    Container(
+                      padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
+                      decoration: BoxDecoration(
+                        color: _bgCard,
+                        borderRadius: BorderRadius.circular(21),
+                        border: Border.all(color: _borderLight),
+                        boxShadow: <BoxShadow>[
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.08),
+                            blurRadius: 18,
+                            offset: const Offset(0, 6),
                           ),
-                          const SizedBox(width: 8),
-                        ] else
-                          const SizedBox(width: 8),
-                        Expanded(
-                          child: ComposerSendShortcuts(
-                            sendKey: controller.composerSendKey,
-                            controller: _composerController,
-                            onSend: _isSendingChatMessage
-                                ? null
-                                : sendComposerMessage,
-                            child: TextField(
+                        ],
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: <Widget>[
+                          // A room takes text only: its members answer in
+                          // turn, with no live run to attach to or call.
+                          if (room == null) ...<Widget>[
+                            _ChatComposerIconButton(
+                              tooltip: appStrings.attachFiles,
+                              icon: Icons.attach_file_rounded,
+                              onPressed: _attachFiles,
+                            ),
+                            const SizedBox(width: 8),
+                          ] else
+                            const SizedBox(width: 8),
+                          Expanded(
+                            child: ComposerSendShortcuts(
+                              sendKey: controller.composerSendKey,
                               controller: _composerController,
-                              focusNode: _composerFocus,
-                              // A new chat is there to be typed into; on a
-                              // phone the keyboard waits for a tap.
-                              autofocus:
-                                  room == null &&
-                                  controller.openChat.isNew &&
-                                  _hasSidebar(context),
-                              minLines: 1,
-                              maxLines: 6,
-                              keyboardType: TextInputType.multiline,
-                              textInputAction: TextInputAction.newline,
-                              decoration: InputDecoration(
-                                hintText: controller.chatComposerHint,
-                                isDense: true,
-                                filled: false,
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(
-                                  vertical: 10,
+                              onSend: _isSendingChatMessage
+                                  ? null
+                                  : sendComposerMessage,
+                              child: TextField(
+                                controller: _composerController,
+                                focusNode: _composerFocus,
+                                // A new chat is there to be typed into; on a
+                                // phone the keyboard waits for a tap.
+                                autofocus:
+                                    room == null &&
+                                    controller.openChat.isNew &&
+                                    _hasSidebar(context),
+                                minLines: 1,
+                                maxLines: 6,
+                                keyboardType: TextInputType.multiline,
+                                textInputAction: TextInputAction.newline,
+                                decoration: InputDecoration(
+                                  hintText: controller.chatComposerHint,
+                                  isDense: true,
+                                  filled: false,
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    vertical: 10,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                        const SizedBox(width: 8),
-                        // Empty, the composer offers dictation and a call;
-                        // with something to send, both give way to Send.
-                        ValueListenableBuilder<TextEditingValue>(
-                          valueListenable: _composerController,
-                          builder: (context, value, _) {
-                            final voice =
-                                _isDictating ||
-                                _isTranscribing ||
-                                (value.text.trim().isEmpty &&
-                                    _pendingSharedAttachments.isEmpty);
-                            return AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 160),
-                              transitionBuilder: (child, animation) =>
-                                  ScaleTransition(
-                                    scale: animation,
-                                    child: child,
-                                  ),
-                              child: voice
-                                  ? Row(
-                                      key: const ValueKey<String>('voice'),
-                                      mainAxisSize: MainAxisSize.min,
-                                      children: <Widget>[
-                                        _buildDictationButton(context),
-                                        // Calls are part of the main chat.
-                                        if (room == null &&
-                                            controller
-                                                .openChat
-                                                .main) ...<Widget>[
-                                          const SizedBox(width: 6),
-                                          _ChatComposerIconButton(
-                                            tooltip: appStrings.callAgent,
-                                            icon: Icons.call_rounded,
-                                            color: Colors.white,
-                                            backgroundColor: _success,
-                                            onPressed: () =>
-                                                controller.setSelectedSection(
-                                                  AppSection.voiceAssistant,
-                                                ),
-                                          ),
-                                        ],
-                                      ],
-                                    )
-                                  : _ChatComposerIconButton(
-                                      key: const ValueKey<String>('send'),
-                                      tooltip: appStrings.send2,
-                                      icon:
-                                          controller.hasLiveRun && room == null
-                                          ? Icons.alt_route_rounded
-                                          : Icons.north_east_rounded,
-                                      color: Colors.white,
-                                      backgroundColor: _accent,
-                                      onPressed: _isSendingChatMessage
-                                          ? null
-                                          : sendComposerMessage,
+                          const SizedBox(width: 8),
+                          // Empty, the composer offers dictation and a call;
+                          // with something to send, both give way to Send.
+                          ValueListenableBuilder<TextEditingValue>(
+                            valueListenable: _composerController,
+                            builder: (context, value, _) {
+                              final voice =
+                                  _isDictating ||
+                                  _isTranscribing ||
+                                  (value.text.trim().isEmpty &&
+                                      _pendingSharedAttachments.isEmpty);
+                              return AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 160),
+                                transitionBuilder: (child, animation) =>
+                                    ScaleTransition(
+                                      scale: animation,
+                                      child: child,
                                     ),
-                            );
-                          },
-                        ),
-                      ],
+                                child: voice
+                                    ? Row(
+                                        key: const ValueKey<String>('voice'),
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: <Widget>[
+                                          _buildDictationButton(context),
+                                          if (room == null) ...<Widget>[
+                                            const SizedBox(width: 6),
+                                            _ChatComposerIconButton(
+                                              tooltip: appStrings.callAgent,
+                                              icon: Icons.call_rounded,
+                                              color: Colors.white,
+                                              backgroundColor: _success,
+                                              onPressed: () =>
+                                                  controller.setSelectedSection(
+                                                    AppSection.voiceAssistant,
+                                                  ),
+                                            ),
+                                          ],
+                                        ],
+                                      )
+                                    : _ChatComposerIconButton(
+                                        key: const ValueKey<String>('send'),
+                                        tooltip: appStrings.send2,
+                                        icon:
+                                            controller.hasLiveRun &&
+                                                room == null
+                                            ? Icons.alt_route_rounded
+                                            : Icons.north_east_rounded,
+                                        color: Colors.white,
+                                        backgroundColor: _accent,
+                                        onPressed: _isSendingChatMessage
+                                            ? null
+                                            : sendComposerMessage,
+                                      ),
+                              );
+                            },
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 10),
-                  _ComposerFooter(
-                    controller: controller,
-                    onPickModel: _openModelPicker,
-                  ),
+                    const SizedBox(height: 10),
+                    _ComposerFooter(
+                      controller: controller,
+                      onPickModel: _openModelPicker,
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -1141,129 +1139,32 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
   }
 }
 
-class _RateLimitStatusCard extends StatelessWidget {
-  const _RateLimitStatusCard({required this.usage});
+/// In place of the message field in a chat that is held on a messenger.
+class _MessengerChatNote extends StatelessWidget {
+  const _MessengerChatNote({required this.platform});
 
-  final AccountUsageAndLimits usage;
-
-  Widget _buildWindow({
-    required String label,
-    required int usageAmount,
-    required int? limit,
-    required int remaining,
-    required bool reached,
-    required DateTime? recoversAt,
-    required DateTime? fullResetAt,
-  }) {
-    if (limit == null || limit <= 0) return const SizedBox.shrink();
-    final progress = (usageAmount / limit).clamp(0.0, 1.0);
-    final color = reached
-        ? _danger
-        : progress >= 0.8
-        ? _warning
-        : _accent;
-    final resetLabel = _usageWindowResetLabel(
-      reached: reached,
-      recoversAt: recoversAt,
-      fullResetAt: fullResetAt,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Row(
-          children: <Widget>[
-            Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
-            const Spacer(),
-            Text(
-              reached
-                  ? 'Limit reached'
-                  : appStrings.arg1Left(_formatTokenCount(remaining)),
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(999),
-          child: LinearProgressIndicator(
-            minHeight: 7,
-            value: progress,
-            backgroundColor: _border,
-            valueColor: AlwaysStoppedAnimation<Color>(color),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(
-          '${appStrings.arg1Arg2Tokens3(_formatTokenCount(usageAmount), _formatTokenCount(limit))}${resetLabel == null ? '' : ' · $resetLabel'}',
-          style: TextStyle(color: _textMuted, fontSize: 11),
-        ),
-      ],
-    );
-  }
+  final String platform;
 
   @override
   Widget build(BuildContext context) {
-    final windows = <Widget>[
-      _buildWindow(
-        label: appStrings.n4HourUsage,
-        usageAmount: usage.fourHourUsage,
-        limit: usage.fourHourLimit,
-        remaining: usage.fourHourRemaining,
-        reached: usage.fourHourReached,
-        recoversAt: usage.fourHourRecoversAt,
-        fullResetAt: usage.fourHourFullResetAt,
-      ),
-      _buildWindow(
-        label: appStrings.n7DayUsage,
-        usageAmount: usage.weeklyUsage,
-        limit: usage.weeklyLimit,
-        remaining: usage.weeklyRemaining,
-        reached: usage.weeklyReached,
-        recoversAt: usage.weeklyRecoversAt,
-        fullResetAt: usage.weeklyFullResetAt,
-      ),
-    ];
-    return NeoFestiveSurface(
-      cornerInset: 16,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: usage.isReached
-              ? _danger.withValues(alpha: 0.08)
-              : _bgSecondary,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: usage.isReached
-                ? _danger.withValues(alpha: 0.55)
-                : _borderLight,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: <Widget>[
+          Icon(
+            _taskDeliveryPlatformIcon(platform),
+            size: 18,
+            color: _textMuted,
           ),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            if (constraints.maxWidth < 620) {
-              return Column(
-                children: <Widget>[
-                  windows.first,
-                  const SizedBox(height: 14),
-                  windows.last,
-                ],
-              );
-            }
-            return Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Expanded(child: windows.first),
-                const SizedBox(width: 24),
-                Expanded(child: windows.last),
-              ],
-            );
-          },
-        ),
+          const SizedBox(width: 10),
+          Flexible(
+            child: Text(
+              appStrings.chatOnPlatform(_taskDeliveryPlatformLabel(platform)),
+              style: TextStyle(color: _textSecondary, fontSize: 13),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1325,7 +1226,7 @@ class _ChatTopBar extends StatelessWidget {
               ),
             ),
             _CanvasMenuButton(controller: controller),
-            if (controller.openChatSummary case final chat?)
+            if (controller.openChatSummary case final chat? when chat.inApp)
               _ChatMenuButton(controller: controller, chat: chat, size: 40),
             const SizedBox(width: 8),
             _ApprovalModeChip(controller: controller),

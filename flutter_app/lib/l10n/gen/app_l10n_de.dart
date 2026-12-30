@@ -1225,11 +1225,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 übrig';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 hat $arg2 verlassen';
   }
@@ -4680,15 +4675,9 @@ class AppL10nDe extends AppL10n {
   String get n4HourLimitTokens => '4-Stunden-Limit (Tokens)';
 
   @override
-  String get n4HourUsage => '4-Stunden-Nutzung';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4-Std.-Limit $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7-Tage-Nutzung';
 
   @override
   String get n7Days => '7 Tage';
@@ -14560,9 +14549,6 @@ class AppL10nDe extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Hauptchat';
-
-  @override
   String get chats => 'Chats';
 
   @override
@@ -14651,6 +14637,11 @@ class AppL10nDe extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title hat eine Frage an Sie';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Dieser Chat läuft über $platform. Antworten Sie dort.';
   }
 
   @override

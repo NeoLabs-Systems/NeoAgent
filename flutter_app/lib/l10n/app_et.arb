@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} jäänud",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} vasak {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 päeva",
   "n365Days": "365 päeva",
   "n4HourLimitTokens": "4-tunnine limiit (märgid)",
-  "n4HourUsage": "4-tunnine kasutus",
   "n4hLimitArg1": "4h piirang {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7-päevane kasutus",
   "n7Days": "7 päeva",
   "n90Days": "90 päeva",
   "name": "Nimi",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Lisa tingimus",
   "routineComparison": "Võrdlus",
   "routineQuotedArg1": "„{arg1}“",
-  "mainChat": "Põhivestlus",
   "chats": "Vestlused",
   "chatsWaitingForYou": "Ootab teid",
   "chatRunning": "Töötab",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Kas kustutada {title}?",
   "deleteChatBody": "Vestlus ja selle sõnumid kustutatakse ning pooleliolev töö peatub. See, mida agent mäletab, jääb alles, samuti käivituste logi.",
   "chatAsksYou": "{title}: teile on küsimus",
+  "chatOnPlatform": "See vestlus toimub platvormil {platform}. Vastake seal.",
   "chatsWaiting": "{count, plural, one{1 vestlus ootab teid} other{{count} vestlust ootab teid}}",
   "approvalFromChat": "Vestlusest „{title}“",
   "settingsScopeTeamHint": "Jagatud sinu meeskonnaga",

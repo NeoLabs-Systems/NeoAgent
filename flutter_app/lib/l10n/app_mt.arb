@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} telaq",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} ħalla {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 jum",
   "n365Days": "365 jum",
   "n4HourLimitTokens": "Limitu ta' 4 sigħat (tokens)",
-  "n4HourUsage": "Użu ta '4 sigħat",
   "n4hLimitArg1": "4h limitu {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "Użu ta '7 ijiem",
   "n7Days": "7 ijiem",
   "n90Days": "90 jum",
   "name": "Isem",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Żid kundizzjoni",
   "routineComparison": "Tqabbil",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Chat ewlenija",
   "chats": "Chats",
   "chatsWaitingForYou": "Qed tistenniek",
   "chatRunning": "Qed taħdem",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Tħassar {title}?",
   "deleteChatBody": "Iċ-chat u l-messaġġi tagħha jitħassru, u x-xogħol li għaddej jieqaf. Dak li jiftakar l-aġent jibqa’, u anke r-reġistru tal-eżekuzzjonijiet.",
   "chatAsksYou": "{title}: hemm mistoqsija għalik",
+  "chatOnPlatform": "Din iċ-chat tinsab fuq {platform}. Irrispondi hemm.",
   "chatsWaiting": "{count, plural, one{Chat waħda qed tistenniek} other{{count} chats qed jistennewk}}",
   "approvalFromChat": "Miċ-chat “{title}”",
   "settingsScopeTeamHint": "Maqsum mat-tim tiegħek",

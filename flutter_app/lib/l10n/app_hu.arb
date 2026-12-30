@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} maradt",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} bal {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 nap",
   "n365Days": "365 nap",
   "n4HourLimitTokens": "4 órás limit (token)",
-  "n4HourUsage": "4 órás használat",
   "n4hLimitArg1": "4 órás határ {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 napos használat",
   "n7Days": "7 nap",
   "n90Days": "90 nap",
   "name": "Név",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Feltétel hozzáadása",
   "routineComparison": "Összehasonlítás",
   "routineQuotedArg1": "„{arg1}”",
-  "mainChat": "Fő csevegés",
   "chats": "Csevegések",
   "chatsWaitingForYou": "Önre vár",
   "chatRunning": "Dolgozik",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Törli ezt: {title}?",
   "deleteChatBody": "A csevegés és üzenetei törlődnek, a folyamatban lévő munka leáll. Amit az ügynök megjegyzett belőle, megmarad, ahogy a futási napló is.",
   "chatAsksYou": "{title}: kérdése van Önhöz",
+  "chatOnPlatform": "Ez a csevegés itt zajlik: {platform}. Ott válaszoljon.",
   "chatsWaiting": "{count, plural, one{1 csevegés vár Önre} other{{count} csevegés vár Önre}}",
   "approvalFromChat": "Ebből a csevegésből: „{title}”",
   "settingsScopeTeamHint": "Megosztva a csapatoddal",

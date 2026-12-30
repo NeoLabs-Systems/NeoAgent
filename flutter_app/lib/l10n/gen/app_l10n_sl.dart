@@ -1213,11 +1213,6 @@ class AppL10nSl extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 levo';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 levo $arg2';
   }
@@ -4653,15 +4648,9 @@ class AppL10nSl extends AppL10n {
   String get n4HourLimitTokens => '4-urna omejitev (žetoni)';
 
   @override
-  String get n4HourUsage => '4-urna uporaba';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4-urna omejitev $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7-dnevna uporaba';
 
   @override
   String get n7Days => '7 dni';
@@ -14496,9 +14485,6 @@ class AppL10nSl extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Glavni klepet';
-
-  @override
   String get chats => 'Klepeti';
 
   @override
@@ -14587,6 +14573,11 @@ class AppL10nSl extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title ima vprašanje za vas';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Ta klepet poteka prek platforme $platform. Odgovorite tam.';
   }
 
   @override

@@ -1214,11 +1214,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 jäänud';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 vasak $arg2';
   }
@@ -4649,15 +4644,9 @@ class AppL10nEt extends AppL10n {
   String get n4HourLimitTokens => '4-tunnine limiit (märgid)';
 
   @override
-  String get n4HourUsage => '4-tunnine kasutus';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4h piirang $arg1';
   }
-
-  @override
-  String get n7DayUsage => '7-päevane kasutus';
 
   @override
   String get n7Days => '7 päeva';
@@ -14439,9 +14428,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Põhivestlus';
-
-  @override
   String get chats => 'Vestlused';
 
   @override
@@ -14531,6 +14517,11 @@ class AppL10nEt extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: teile on küsimus';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'See vestlus toimub platvormil $platform. Vastake seal.';
   }
 
   @override

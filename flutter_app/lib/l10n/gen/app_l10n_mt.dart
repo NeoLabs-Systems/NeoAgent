@@ -1214,11 +1214,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 telaq';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return '$arg1 ħalla $arg2';
   }
@@ -4655,15 +4650,9 @@ class AppL10nMt extends AppL10n {
   String get n4HourLimitTokens => 'Limitu ta\' 4 sigħat (tokens)';
 
   @override
-  String get n4HourUsage => 'Użu ta \'4 sigħat';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return '4h limitu $arg1';
   }
-
-  @override
-  String get n7DayUsage => 'Użu ta \'7 ijiem';
 
   @override
   String get n7Days => '7 ijiem';
@@ -14514,9 +14503,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Chat ewlenija';
-
-  @override
   String get chats => 'Chats';
 
   @override
@@ -14605,6 +14591,11 @@ class AppL10nMt extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: hemm mistoqsija għalik';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Din iċ-chat tinsab fuq $platform. Irrispondi hemm.';
   }
 
   @override

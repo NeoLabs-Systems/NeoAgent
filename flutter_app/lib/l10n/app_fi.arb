@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} jäljellä",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} vasen {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 päivää",
   "n365Days": "365 päivää",
   "n4HourLimitTokens": "4 tunnin raja (tokenit)",
-  "n4HourUsage": "4 tunnin käyttö",
   "n4hLimitArg1": "4 tunnin raja {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 päivän käyttö",
   "n7Days": "7 päivää",
   "n90Days": "90 päivää",
   "name": "Nimi",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Lisää ehto",
   "routineComparison": "Vertailu",
   "routineQuotedArg1": "”{arg1}”",
-  "mainChat": "Pääkeskustelu",
   "chats": "Keskustelut",
   "chatsWaitingForYou": "Odottaa sinua",
   "chatRunning": "Työskentelee",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Poistetaanko {title}?",
   "deleteChatBody": "Keskustelu ja sen viestit poistetaan, ja käynnissä oleva työ pysähtyy. Se, mitä agentti siitä muistaa, säilyy, samoin suoritusloki.",
   "chatAsksYou": "Keskustelussa {title} on sinulle kysymys",
+  "chatOnPlatform": "Tämä keskustelu käydään palvelussa {platform}. Vastaa siellä.",
   "chatsWaiting": "{count, plural, one{1 keskustelu odottaa sinua} other{{count} keskustelua odottaa sinua}}",
   "approvalFromChat": "Keskustelusta ”{title}”",
   "settingsScopeTeamHint": "Jaettu tiimisi kanssa",

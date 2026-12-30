@@ -6,7 +6,7 @@ import '../support/chat_backend.dart';
 
 const Map<String, dynamic> _run = <String, dynamic>{
   'runId': 'r1',
-  'conversationId': 'main',
+  'conversationId': 'home',
   'agentId': 'neo',
   'triggerSource': 'web',
   'title': 'Letter opener',
@@ -40,7 +40,7 @@ class _Chat {
     mockChatPlugins();
     final backend = _Backend()
       ..chats.addAll(<Map<String, dynamic>>[
-        chatJson('main', main: true),
+        chatJson('home', title: 'Home'),
         chatJson('trip', title: 'Trip'),
       ]);
     final controller = await chatController(backend);
@@ -147,10 +147,10 @@ void main() {
       expect(find.text('Working in the background'), findsNothing);
 
       await chat.tap(button);
-      expect(find.text('Canvas edit · Main chat'), findsOneWidget);
+      expect(find.text('Canvas edit · Home'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await chat.tap(find.text('Letter opener'));
-      expect(chat.controller.openChat.main, isTrue);
+      expect(chat.controller.openChat.id, 'home');
       expect(find.text('Working in the background'), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.macOS));
   }

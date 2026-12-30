@@ -3,7 +3,8 @@ part of 'main.dart';
 // ─── The list of chats ─────────────────────────────────────────────────────
 //
 // It sits over the menu in the sidebar, and in a drawer where there is none.
-// Rooms are in it, too: for the user a room is a chat with several agents.
+// Rooms are in it, too: for the user a room is a chat with several agents. The
+// agent's chats on messengers are folded away at its end.
 
 /// An entry of the list: a chat or a room.
 sealed class _ChatListEntry {
@@ -54,9 +55,12 @@ class _ChatListView extends StatelessWidget {
     final waiting = controller.chatsWaitingElsewhere;
     bool listed(ChatSummary chat) =>
         !waiting.any((other) => other.id == chat.id);
-    final main = controller.chats.mainOf(agentId);
+    final messengers = controller.chats
+        .onMessengers(agentId)
+        .where(listed)
+        .toList();
     final entries = <_ChatListEntry>[
-      for (final chat in controller.chats.furtherOf(agentId))
+      for (final chat in controller.chats.of(agentId))
         if (listed(chat)) _ChatEntryOf(chat),
       for (final room in controller.rooms) _RoomEntryOf(room),
     ]..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
@@ -96,27 +100,22 @@ class _ChatListView extends StatelessWidget {
                   icon: const Icon(Icons.group_add_outlined),
                 ),
         ),
-        if (main == null || listed(main))
-          main == null
-              ? _ChatRow(
-                  label: appStrings.mainChat,
-                  leading: _ChatStateIcon(main: true, active: _mainIsOpen),
-                  active: _mainIsOpen,
-                  touch: touch,
-                  onTap: () => _open(() => controller.showMainChat()),
-                )
-              : _chatRow(main),
         for (final entry in entries)
           switch (entry) {
             _ChatEntryOf(:final chat) => _chatRow(chat),
             _RoomEntryOf(:final room) => _roomRow(context, room),
           },
+        if (messengers.isNotEmpty)
+          _FoldedChats(
+            label: appStrings.messaging,
+            holdsOpenChat: messengers.any(
+              (chat) => _isOpen(_ChatEntryOf(chat)),
+            ),
+            children: messengers.map(_chatRow).toList(),
+          ),
       ],
     );
   }
-
-  bool get _mainIsOpen =>
-      controller.chatOnScreen && controller.openChat.main;
 
   bool _isOpen(_ChatListEntry entry) => switch (entry) {
     _ChatEntryOf(:final chat) =>
@@ -135,17 +134,21 @@ class _ChatListView extends StatelessWidget {
       leading: _ChatStateIcon(
         state: chat.state,
         unread: unread,
-        main: chat.main,
+        idle: chat.inApp
+            ? Icons.chat_bubble_outline
+            : _taskDeliveryPlatformIcon(chat.platform),
         active: active,
       ),
       emphasized: unread || chat.state.waitsForUser,
       active: active,
       touch: touch,
-      menu: _ChatMenuButton(
-        controller: controller,
-        chat: chat,
-        size: touch ? 44 : 28,
-      ),
+      menu: chat.inApp
+          ? _ChatMenuButton(
+              controller: controller,
+              chat: chat,
+              size: touch ? 44 : 28,
+            )
+          : null,
       onTap: () => _open(() => controller.openChatById(chat.id)),
     );
   }
@@ -163,7 +166,7 @@ class _ChatListView extends StatelessWidget {
       leading: _ChatStateIcon(
         state: state,
         unread: unread,
-        room: true,
+        idle: Icons.forum_outlined,
         active: active,
       ),
       emphasized: unread,
@@ -195,15 +198,15 @@ class _ChatStateIcon extends StatelessWidget {
   const _ChatStateIcon({
     this.state = ChatState.idle,
     this.unread = false,
-    this.main = false,
-    this.room = false,
+    required this.idle,
     required this.active,
   });
 
   final ChatState state;
   final bool unread;
-  final bool main;
-  final bool room;
+
+  /// Shown while there is nothing to say: what kind of chat it is.
+  final IconData idle;
   final bool active;
 
   @override
@@ -214,14 +217,7 @@ class _ChatStateIcon extends StatelessWidget {
       ChatState.running => (null, _accent),
       ChatState.background => (Icons.autorenew_rounded, _accent),
       ChatState.idle when unread => (Icons.mark_chat_unread_rounded, _accent),
-      ChatState.idle => (
-        room
-            ? Icons.forum_outlined
-            : main
-            ? Icons.push_pin_outlined
-            : Icons.chat_bubble_outline,
-        active ? _accent : _textMuted,
-      ),
+      ChatState.idle => (idle, active ? _accent : _textMuted),
     };
     if (icon != null) return Icon(icon, size: 18, color: color);
     if (MediaQuery.disableAnimationsOf(context)) {
@@ -273,6 +269,62 @@ class _ChatListHeading extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Chats under a heading that opens and closes. It opens by itself for the chat
+/// on screen.
+class _FoldedChats extends StatefulWidget {
+  const _FoldedChats({
+    required this.label,
+    required this.holdsOpenChat,
+    required this.children,
+  });
+
+  final String label;
+  final bool holdsOpenChat;
+  final List<Widget> children;
+
+  @override
+  State<_FoldedChats> createState() => _FoldedChatsState();
+}
+
+class _FoldedChatsState extends State<_FoldedChats> {
+  late bool _open = widget.holdsOpenChat;
+
+  @override
+  void didUpdateWidget(covariant _FoldedChats oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.holdsOpenChat && !oldWidget.holdsOpenChat) _open = true;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Semantics(
+          button: true,
+          expanded: _open,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => setState(() => _open = !_open),
+            child: _ChatListHeading(
+              widget.label,
+              action: Padding(
+                padding: const EdgeInsets.only(right: 9),
+                child: Icon(
+                  _open ? Icons.expand_less_rounded : Icons.expand_more_rounded,
+                  size: 18,
+                  color: _textMuted,
+                ),
+              ),
+            ),
+          ),
+        ),
+        if (_open) ...widget.children,
+      ],
     );
   }
 }
@@ -439,8 +491,7 @@ class _ChatRowMenuButton extends StatelessWidget {
   }
 }
 
-/// What can be done with a chat: name it, or delete it unless it is the main
-/// one.
+/// What can be done with a chat: name it, or delete it.
 class _ChatMenuButton extends StatelessWidget {
   const _ChatMenuButton({
     required this.controller,
@@ -461,16 +512,15 @@ class _ChatMenuButton extends StatelessWidget {
           onPressed: () => _renameChat(context, controller, chat),
           child: Text(appStrings.rename),
         ),
-        if (!chat.main)
-          MenuItemButton(
-            leadingIcon: Icon(
-              Icons.delete_outline_rounded,
-              size: 18,
-              color: _danger,
-            ),
-            onPressed: () => _deleteChat(context, controller, chat),
-            child: Text(appStrings.delete, style: TextStyle(color: _danger)),
+        MenuItemButton(
+          leadingIcon: Icon(
+            Icons.delete_outline_rounded,
+            size: 18,
+            color: _danger,
           ),
+          onPressed: () => _deleteChat(context, controller, chat),
+          child: Text(appStrings.delete, style: TextStyle(color: _danger)),
+        ),
       ],
       builder: (context, menu, _) => _ChatRowMenuButton(
         tooltip: appStrings.chatOptions,
@@ -635,10 +685,7 @@ class _ChatDrawerButton extends StatelessWidget {
     final news =
         waiting == 0 &&
         controller.chats
-            .furtherOf(controller.selectedAgentId ?? '')
-            .followedBy(<ChatSummary>[
-              ?controller.chats.mainOf(controller.selectedAgentId ?? ''),
-            ])
+            .of(controller.selectedAgentId ?? '')
             .any(
               (chat) =>
                   chat.id != controller.openChatSummary?.id &&

@@ -1220,11 +1220,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1Left(Object? arg1) {
-    return '$arg1 fágtha';
-  }
-
-  @override
   String arg1LeftArg2(Object? arg1, Object? arg2) {
     return 'D\'fhág $arg1 $arg2';
   }
@@ -4669,15 +4664,9 @@ class AppL10nGa extends AppL10n {
   String get n4HourLimitTokens => 'Teorainn 4 huaire (comharthaí)';
 
   @override
-  String get n4HourUsage => 'Úsáid 4 uair an chloig';
-
-  @override
   String n4hLimitArg1(Object? arg1) {
     return 'Teorainn 4h $arg1';
   }
-
-  @override
-  String get n7DayUsage => 'Úsáid 7 lá';
 
   @override
   String get n7Days => '7 lá';
@@ -14539,9 +14528,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String get mainChat => 'Príomhchomhrá';
-
-  @override
   String get chats => 'Comhráite';
 
   @override
@@ -14631,6 +14617,11 @@ class AppL10nGa extends AppL10n {
   @override
   String chatAsksYou(String title) {
     return '$title: tá ceist ann duit';
+  }
+
+  @override
+  String chatOnPlatform(String platform) {
+    return 'Tá an comhrá seo ar $platform. Freagair ansin é.';
   }
 
   @override

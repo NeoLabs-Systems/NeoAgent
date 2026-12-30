@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} venstre",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "{arg1} venstre {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 dage",
   "n365Days": "365 dage",
   "n4HourLimitTokens": "4-timers grænse (tokens)",
-  "n4HourUsage": "4-timers brug",
   "n4hLimitArg1": "4 timers grænse {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "7 dages brug",
   "n7Days": "7 dage",
   "n90Days": "90 dage",
   "name": "Navn",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Tilføj betingelse",
   "routineComparison": "Sammenligning",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Hovedchat",
   "chats": "Chats",
   "chatsWaitingForYou": "Venter på dig",
   "chatRunning": "Arbejder",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Slet {title}?",
   "deleteChatBody": "Chatten og dens beskeder slettes, og igangværende arbejde stopper. Det, agenten husker fra den, bevares, og det samme gør kørselsloggen.",
   "chatAsksYou": "{title} har et spørgsmål til dig",
+  "chatOnPlatform": "Denne chat er på {platform}. Svar der.",
   "chatsWaiting": "{count, plural, one{1 chat venter på dig} other{{count} chats venter på dig}}",
   "approvalFromChat": "Fra chatten “{title}”",
   "settingsScopeTeamHint": "Delt med dit team",

@@ -1208,14 +1208,6 @@
       }
     }
   },
-  "arg1Left": "{arg1} fágtha",
-  "@arg1Left": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1LeftArg2": "D'fhág {arg1} {arg2}",
   "@arg1LeftArg2": {
     "placeholders": {
@@ -3445,7 +3437,6 @@
   "n30Days": "30 lá",
   "n365Days": "365 lá",
   "n4HourLimitTokens": "Teorainn 4 huaire (comharthaí)",
-  "n4HourUsage": "Úsáid 4 uair an chloig",
   "n4hLimitArg1": "Teorainn 4h {arg1}",
   "@n4hLimitArg1": {
     "placeholders": {
@@ -3454,7 +3445,6 @@
       }
     }
   },
-  "n7DayUsage": "Úsáid 7 lá",
   "n7Days": "7 lá",
   "n90Days": "90 lá",
   "name": "Ainm",
@@ -8002,7 +7992,6 @@
   "routineAddCondition": "Cuir coinníoll leis",
   "routineComparison": "Comparáid",
   "routineQuotedArg1": "“{arg1}”",
-  "mainChat": "Príomhchomhrá",
   "chats": "Comhráite",
   "chatsWaitingForYou": "Ag fanacht leat",
   "chatRunning": "Ag obair",
@@ -8029,6 +8018,7 @@
   "deleteChatTitle": "Scrios {title}?",
   "deleteChatBody": "Scriostar an comhrá agus a theachtaireachtaí, agus stopann an obair atá ar siúl. Fanann a bhfuil i gcuimhne an ghníomhaire, agus loga na rití freisin.",
   "chatAsksYou": "{title}: tá ceist ann duit",
+  "chatOnPlatform": "Tá an comhrá seo ar {platform}. Freagair ansin é.",
   "chatsWaiting": "{count, plural, one{Tá {count} chomhrá ag fanacht leat} other{Tá {count} comhrá ag fanacht leat}}",
   "approvalFromChat": "Ón gcomhrá “{title}”",
   "settingsScopeTeamHint": "Roinnte le d'fhoireann",

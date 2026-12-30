@@ -1739,6 +1739,7 @@ class VoiceCallTask {
 class VoiceAssistantLiveState {
   VoiceAssistantLiveState({
     this.sessionId = '',
+    this.chatId = '',
     this.inputMode = 'hands_free',
     this.inputSampleRate = 24000,
     this.outputSampleRate = 24000,
@@ -1753,6 +1754,9 @@ class VoiceAssistantLiveState {
   }) : timeline = timeline ?? const <VoiceTimelineItem>[];
 
   final String sessionId;
+
+  /// The chat the call is held in.
+  final String chatId;
   final String inputMode;
   final int inputSampleRate;
   final int outputSampleRate;
@@ -1814,6 +1818,7 @@ class VoiceAssistantLiveState {
 
   VoiceAssistantLiveState copyWith({
     String? sessionId,
+    String? chatId,
     String? inputMode,
     int? inputSampleRate,
     int? outputSampleRate,
@@ -1829,6 +1834,7 @@ class VoiceAssistantLiveState {
   }) {
     return VoiceAssistantLiveState(
       sessionId: sessionId ?? this.sessionId,
+      chatId: chatId ?? this.chatId,
       inputMode: inputMode ?? this.inputMode,
       inputSampleRate: inputSampleRate ?? this.inputSampleRate,
       outputSampleRate: outputSampleRate ?? this.outputSampleRate,
@@ -4903,9 +4909,6 @@ class AccountUsageAndLimits {
   final DateTime? weeklyFullResetAt;
   final bool fourHourIsCustom;
   final bool weeklyIsCustom;
-
-  bool get hasLimits => fourHourLimit != null || weeklyLimit != null;
-  bool get isReached => fourHourReached || weeklyReached;
 }
 
 // ── Delegated access (who manages whom) ─────────────────────────────────────
