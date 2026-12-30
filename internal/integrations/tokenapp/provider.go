@@ -18,10 +18,28 @@ import (
 
 type Get func(ctx context.Context, path string, query url.Values, dest any) error
 
+// Request is the call an adapter uses when GET is not enough, such as Linear's
+// GraphQL endpoint. Payload, when not nil, is sent as the JSON request body.
+type Request func(ctx context.Context, method, path string, query url.Values, payload any, dest any) error
+
 type Adapter struct {
-	BaseURL  string
+	BaseURL string
+	// BaseURLFor derives the API base from the stored setup fields (a site or
+	// subdomain); it replaces BaseURL when set.
+	BaseURLFor func(creds map[string]string) (string, error)
+	// Headers returns the authentication headers for the stored setup fields.
+	// Without it the token is sent as "Authorization: Bearer <token>".
+	Headers func(creds map[string]string) map[string]string
+	// Fields are the further required setup fields kept beside the token.
+	Fields []string
+	// Identify returns the account identifier of the stored token, and refuses
+	// a token that cannot read what the tools need.
 	Identify func(context.Context, Get) (string, error)
 	Execute  func(context.Context, Get, string, map[string]any) (any, error)
+	// IdentifyRequest and ExecuteRequest replace Identify and Execute for
+	// adapters that need Request.
+	IdentifyRequest func(context.Context, Request) (string, error)
+	ExecuteRequest  func(context.Context, Request, string, map[string]any) (any, error)
 }
 
 type Provider struct {
@@ -38,31 +56,77 @@ func New(svc *integrations.Services, spec []byte, adapter Adapter) *Provider {
 			return integrations.Env{Configured: true, Missing: []string{}, SetupMode: "user"}
 		},
 		Test: func(ctx context.Context, tc *integrations.ToolContext) error {
-			_, err := adapter.Identify(ctx, p.get(tc.Credentials.String("token")))
+			_, err := p.identify(ctx, p.creds(tc.Credentials))
 			return err
 		},
 		Execute: func(ctx context.Context, name string, args map[string]any, tc *integrations.ToolContext) (any, error) {
-			return adapter.Execute(ctx, p.get(tc.Credentials.String("token")), name, args)
+			return p.execute(ctx, p.creds(tc.Credentials), name, args)
 		},
 	})
 	return p
 }
 
-func (p *Provider) get(token string) Get {
+// creds reads the setup fields kept with the connection.
+func (p *Provider) creds(c oauthclient.Credentials) map[string]string {
+	creds := map[string]string{"token": c.String("token")}
+	for _, name := range p.adapter.Fields {
+		creds[name] = c.String(name)
+	}
+	return creds
+}
+
+func (p *Provider) identify(ctx context.Context, creds map[string]string) (string, error) {
+	if p.adapter.IdentifyRequest != nil {
+		return p.adapter.IdentifyRequest(ctx, p.request(creds))
+	}
+	return p.adapter.Identify(ctx, p.get(creds))
+}
+
+func (p *Provider) execute(ctx context.Context, creds map[string]string, name string, args map[string]any) (any, error) {
+	if p.adapter.ExecuteRequest != nil {
+		return p.adapter.ExecuteRequest(ctx, p.request(creds), name, args)
+	}
+	return p.adapter.Execute(ctx, p.get(creds), name, args)
+}
+
+func (p *Provider) get(creds map[string]string) Get {
+	request := p.request(creds)
 	return func(ctx context.Context, path string, query url.Values, dest any) error {
+		return request(ctx, http.MethodGet, path, query, nil, dest)
+	}
+}
+
+func (p *Provider) request(creds map[string]string) Request {
+	return func(ctx context.Context, method, path string, query url.Values, payload any, dest any) error {
+		token := creds["token"]
 		if token == "" {
-			return errors.New("No token is connected. Reconnect this integration.")
+			return errors.New("No token is kept. Reconnect this integration.")
 		}
-		target, err := oauthclient.PinnedURL(p.adapter.BaseURL, path, query)
+		base := p.adapter.BaseURL
+		if p.adapter.BaseURLFor != nil {
+			var err error
+			if base, err = p.adapter.BaseURLFor(creds); err != nil {
+				return err
+			}
+		}
+		target, err := oauthclient.PinnedURL(base, path, query)
 		if err != nil {
 			return errors.New("Invalid integration route.")
+		}
+		header := map[string]string{"Authorization": "Bearer " + token}
+		if p.adapter.Headers != nil {
+			header = p.adapter.Headers(creds)
 		}
 		client := p.svc.Client(p.spec.Label)
 		// Tokens must never travel to a redirect destination, including subdomains.
 		h := *client.HTTP
 		h.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 		client.HTTP = &h
-		resp, err := client.Do(ctx, oauthclient.Request{URL: target, Header: map[string]string{"Authorization": "Bearer " + token}, MaxBytes: 1 << 20, Timeout: 15 * time.Second})
+		req := oauthclient.Request{Method: method, URL: target, Header: header, MaxBytes: 1 << 20, Timeout: 15 * time.Second}
+		if payload != nil {
+			req.JSON = payload
+		}
+		resp, err := client.Do(ctx, req)
 		if err != nil {
 			if ctx.Err() != nil {
 				return ctx.Err()
@@ -111,23 +175,35 @@ func (p *Provider) SetupConfig(ctx context.Context, s integrations.Scope) (any, 
 	return map[string]any{"accountCount": len(rows)}, nil
 }
 
+// fieldName is how a setup field is called in an error message.
+func fieldName(name string) string {
+	if name == "token" {
+		return "personal access token"
+	}
+	return strings.ReplaceAll(name, "_", " ")
+}
+
 func (p *Provider) SaveSetup(ctx context.Context, s integrations.Scope, c map[string]any) (any, error) {
-	token, _ := c["token"].(string)
-	token = strings.TrimSpace(token)
 	if s.UserID <= 0 || s.AgentID == "" {
 		return nil, errors.New("An agent is required.")
 	}
-	if token == "" || len(token) > 4096 || strings.ContainsAny(token, "\r\n\t ") {
-		return nil, errors.New("Enter a valid personal access token.")
+	creds := map[string]string{}
+	for _, name := range append([]string{"token"}, p.adapter.Fields...) {
+		value, _ := c[name].(string)
+		value = strings.TrimSpace(value)
+		if value == "" || len(value) > 4096 || strings.ContainsAny(value, "\r\n\t ") {
+			return nil, fmt.Errorf("Enter a valid %s.", fieldName(name))
+		}
+		creds[name] = value
 	}
-	account, err := p.adapter.Identify(ctx, p.get(token))
+	account, err := p.identify(ctx, creds)
 	if err != nil {
 		return nil, err
 	}
 	if account == "" {
 		return nil, fmt.Errorf("%s did not return an account identifier.", p.spec.Label)
 	}
-	raw, err := json.Marshal(map[string]string{"token": token})
+	raw, err := json.Marshal(creds)
 	if err != nil {
 		return nil, err
 	}

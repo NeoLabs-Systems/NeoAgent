@@ -1,0 +1,95 @@
+{
+  "key": "linear",
+  "label": "Linear",
+  "description": "Read issues and teams in a Linear workspace with a personal API key.",
+  "icon": "linear",
+  "apps": [
+    {
+      "id": "linear",
+      "label": "Linear",
+      "description": "Read issues and teams in a Linear workspace with a personal API key."
+    }
+  ],
+  "connectPrompt": "Create a personal API key in Linear under Settings, Security and access. The key only reads issues and teams.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://linear.app/settings/account/security",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "API key",
+      "hint": "lin_api_...",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "linear",
+      "name": "linear_list_teams",
+      "access": "read",
+      "description": "List the teams of the workspace with their keys.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "linear",
+      "name": "linear_list_issues",
+      "access": "read",
+      "description": "List up to 20 issues, newest first, optionally for one team.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "team_key": {
+            "type": "string",
+            "description": "Team key from linear_list_teams, for example ENG."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Issues to return, default 20."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "linear",
+      "name": "linear_get_issue",
+      "access": "read",
+      "description": "Read one issue by its identifier such as ENG-123.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Issue identifier, for example ENG-123."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

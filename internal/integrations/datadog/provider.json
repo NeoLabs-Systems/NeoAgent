@@ -1,0 +1,87 @@
+{
+  "key": "datadog",
+  "label": "Datadog",
+  "description": "Read monitors, dashboards and incidents with an API key and application key.",
+  "icon": "datadog",
+  "apps": [
+    {
+      "id": "datadog",
+      "label": "Datadog",
+      "description": "Read monitors, dashboards and incidents with an API key and application key."
+    }
+  ],
+  "connectPrompt": "Create an API key and an application key in Datadog under Organization Settings, Access. Give the application key read access to monitors, dashboards and incidents, and enter the Datadog site host such as datadoghq.com or datadoghq.eu.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://app.datadoghq.com/organization-settings/api-keys",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "API key",
+      "secret": true
+    },
+    {
+      "key": "app_key",
+      "label": "Application key",
+      "secret": true
+    },
+    {
+      "key": "site",
+      "label": "Datadog site",
+      "hint": "datadoghq.com or datadoghq.eu"
+    }
+  ],
+  "tools": [
+    {
+      "appId": "datadog",
+      "name": "datadog_list_monitors",
+      "access": "read",
+      "description": "List monitors with name, type and current state.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "datadog",
+      "name": "datadog_list_dashboards",
+      "access": "read",
+      "description": "List dashboards with title, link and last modification.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "datadog",
+      "name": "datadog_list_incidents",
+      "access": "read",
+      "description": "List recent incidents with title, state and severity.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

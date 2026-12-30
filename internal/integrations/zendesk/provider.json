@@ -1,0 +1,102 @@
+{
+  "key": "zendesk",
+  "label": "Zendesk",
+  "description": "Read tickets and search the help desk of a Zendesk subdomain.",
+  "icon": "zendesk",
+  "apps": [
+    {
+      "id": "zendesk",
+      "label": "Zendesk",
+      "description": "Read tickets and search the help desk of a Zendesk subdomain."
+    }
+  ],
+  "connectPrompt": "Create an API token in the Zendesk Admin Center under Apps and integrations, APIs, then enter the token, the email of an agent account and your subdomain, the part before .zendesk.com.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://support.zendesk.com/hc/en-us/articles/4408889192858",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "API token",
+      "secret": true
+    },
+    {
+      "key": "email",
+      "label": "Agent email",
+      "hint": "the email you sign in to Zendesk with"
+    },
+    {
+      "key": "subdomain",
+      "label": "Subdomain",
+      "hint": "acme for acme.zendesk.com"
+    }
+  ],
+  "tools": [
+    {
+      "appId": "zendesk",
+      "name": "zendesk_list_tickets",
+      "access": "read",
+      "description": "List up to 20 tickets, most recently updated first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "zendesk",
+      "name": "zendesk_get_ticket",
+      "access": "read",
+      "description": "Read one ticket by its ID, including subject, status and priority.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "ticket_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Ticket ID from zendesk_list_tickets."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "ticket_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "zendesk",
+      "name": "zendesk_search",
+      "access": "read",
+      "description": "Search tickets, users or organizations with Zendesk search syntax.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query, for example type:ticket status:open order:updated_at."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

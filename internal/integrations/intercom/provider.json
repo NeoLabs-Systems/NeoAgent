@@ -1,0 +1,91 @@
+{
+  "key": "intercom",
+  "label": "Intercom",
+  "description": "Read conversations and contacts from an Intercom workspace.",
+  "icon": "intercom",
+  "apps": [
+    {
+      "id": "intercom",
+      "label": "Intercom",
+      "description": "Read conversations and contacts from an Intercom workspace."
+    }
+  ],
+  "connectPrompt": "Create a private app or access token in the Intercom Developer Hub with read scope for conversations and contacts.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://developers.intercom.com/",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Access token",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "intercom",
+      "name": "intercom_list_conversations",
+      "access": "read",
+      "description": "List up to 20 conversations with state and update time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "intercom",
+      "name": "intercom_get_conversation",
+      "access": "read",
+      "description": "Read one conversation by its ID, including state and source.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "conversation_id": {
+            "type": "string",
+            "description": "Conversation ID from intercom_list_conversations."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "conversation_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "intercom",
+      "name": "intercom_get_contact",
+      "access": "read",
+      "description": "Read one contact by its ID, including email and last seen time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "contact_id": {
+            "type": "string",
+            "description": "Contact ID from an Intercom conversation."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "contact_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

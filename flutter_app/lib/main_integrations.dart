@@ -757,7 +757,18 @@ void _openOfficialIntegrationSetupDialog(
 ) {
   switch (providerId) {
     case 'airtable':
+    case 'atlassian':
+    case 'cloudflare':
+    case 'datadog':
     case 'gitlab':
+    case 'hubspot':
+    case 'intercom':
+    case 'linear':
+    case 'sentry':
+    case 'stripe':
+    case 'supabase':
+    case 'vercel':
+    case 'zendesk':
       _showReadOnlyTokenSetup(context, controller, providerId);
       return;
     case 'bitwarden':
@@ -882,26 +893,44 @@ Future<void> _showReadOnlyTokenSetup(
   final authCycle = controller._authCycle;
   final backendUrl = controller.backendUrl;
   final agentId = controller.selectedAgentId;
-  final token = await showDialog<String>(
-    context: context,
-    builder: (_) => _ToolsTextPrompt(
-      title: appStrings.mcpConnectApp(item.label),
-      badge: _ToolLetterBadge(name: item.label, size: 38),
-      submitLabel: appStrings.saveConnect,
-      intro: item.connectPrompt,
-      labelText: appStrings.accessToken,
-      obscure: true,
-      extraAction: TextButton(
-        onPressed: () => _openExternalLink(
-          providerId == 'airtable'
-              ? 'https://airtable.com/create/tokens'
-              : 'https://gitlab.com/-/user_settings/personal_access_tokens',
-        ),
-        child: Text(appStrings.mcpWhereToGetToken),
+  final tokenUrl = item.tokenUrl;
+  final fields = item.setupFields;
+  final extraAction = tokenUrl == null || tokenUrl.isEmpty
+      ? null
+      : TextButton(
+          onPressed: () => _openExternalLink(tokenUrl),
+          child: Text(appStrings.mcpWhereToGetToken),
+        );
+  final Map<String, String>? config;
+  if (fields.length > 1) {
+    config = await showDialog<Map<String, String>>(
+      context: context,
+      builder: (_) => _ToolsFieldsPrompt(
+        title: appStrings.mcpConnectApp(item.label),
+        badge: _ToolLetterBadge(name: item.label, size: 38),
+        submitLabel: appStrings.saveConnect,
+        intro: item.connectPrompt,
+        fields: fields,
+        extraAction: extraAction,
       ),
-    ),
-  );
-  if (token == null ||
+    );
+  } else {
+    final token = await showDialog<String>(
+      context: context,
+      builder: (_) => _ToolsTextPrompt(
+        title: appStrings.mcpConnectApp(item.label),
+        badge: _ToolLetterBadge(name: item.label, size: 38),
+        submitLabel: appStrings.saveConnect,
+        intro: item.connectPrompt,
+        labelText: fields.isEmpty ? appStrings.accessToken : fields.first.label,
+        obscure: fields.isEmpty || fields.first.secret,
+        extraAction: extraAction,
+      ),
+    );
+    final key = fields.isEmpty ? 'token' : fields.first.key;
+    config = token == null ? null : <String, String>{key: token};
+  }
+  if (config == null ||
       !context.mounted ||
       authCycle != controller._authCycle ||
       backendUrl != controller.backendUrl ||
@@ -909,10 +938,7 @@ Future<void> _showReadOnlyTokenSetup(
     return;
   }
   try {
-    await controller.saveOfficialIntegrationConfig(
-      providerId,
-      config: <String, dynamic>{'token': token},
-    );
+    await controller.saveOfficialIntegrationConfig(providerId, config: config);
   } catch (error) {
     if (context.mounted) _showControllerError(context, controller, error);
   }

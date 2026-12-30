@@ -1,0 +1,90 @@
+{
+  "key": "hubspot",
+  "label": "HubSpot",
+  "description": "Read contacts, companies and deals from a HubSpot private app token.",
+  "icon": "hubspot",
+  "apps": [
+    {
+      "id": "hubspot",
+      "label": "HubSpot",
+      "description": "Read contacts, companies and deals from a HubSpot private app token."
+    }
+  ],
+  "connectPrompt": "Create a private app in HubSpot under Settings, Integrations with read scope for crm.objects.contacts, crm.objects.companies and crm.objects.deals.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://app.hubspot.com/private-apps",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Private app access token",
+      "hint": "pat-...",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "hubspot",
+      "name": "hubspot_list_contacts",
+      "access": "read",
+      "description": "List up to 20 contacts with email, name, company and lifecycle stage.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "Paging cursor from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "hubspot",
+      "name": "hubspot_list_companies",
+      "access": "read",
+      "description": "List up to 20 companies with name, domain and industry.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "Paging cursor from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "hubspot",
+      "name": "hubspot_list_deals",
+      "access": "read",
+      "description": "List up to 20 deals with name, stage, amount and close date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "after": {
+            "type": "string",
+            "description": "Paging cursor from the previous page."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

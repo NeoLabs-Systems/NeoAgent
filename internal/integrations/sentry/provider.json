@@ -1,0 +1,105 @@
+{
+  "key": "sentry",
+  "label": "Sentry",
+  "description": "Read projects and unresolved issues from a Sentry organization.",
+  "icon": "sentry",
+  "apps": [
+    {
+      "id": "sentry",
+      "label": "Sentry",
+      "description": "Read projects and unresolved issues from a Sentry organization."
+    }
+  ],
+  "connectPrompt": "Create an internal integration or auth token in Sentry with read access to projects and issues. Enter the Sentry host of your region: sentry.io for US, de.sentry.io for EU.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://sentry.io/settings/account/api/auth-tokens/",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Auth token",
+      "hint": "sntrys_...",
+      "secret": true
+    },
+    {
+      "key": "site",
+      "label": "Sentry host",
+      "hint": "sentry.io or de.sentry.io"
+    }
+  ],
+  "tools": [
+    {
+      "appId": "sentry",
+      "name": "sentry_list_organizations",
+      "access": "read",
+      "description": "List the organizations the token can read, with their slugs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "sentry",
+      "name": "sentry_list_projects",
+      "access": "read",
+      "description": "List the projects of an organization with their slugs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "Organization slug from sentry_list_organizations."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "organization"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "sentry",
+      "name": "sentry_list_issues",
+      "access": "read",
+      "description": "List up to 20 unresolved issues, optionally narrowed to one project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "organization": {
+            "type": "string",
+            "description": "Organization slug from sentry_list_organizations."
+          },
+          "project": {
+            "type": "string",
+            "description": "Optional project slug from sentry_list_projects."
+          },
+          "query": {
+            "type": "string",
+            "description": "Optional Sentry search, for example is:unresolved level:error."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "organization"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

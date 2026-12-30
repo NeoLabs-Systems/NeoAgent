@@ -1,7 +1,16 @@
 /// The native directory and remote catalogs use the same translated category IDs.
 String integrationCategoryOf(String id) => switch (id) {
   _ when id.startsWith('custom_') => 'custom',
-  'github' || 'gitlab' || 'tailscale' => 'engineering',
+  'github' ||
+  'gitlab' ||
+  'tailscale' ||
+  'linear' ||
+  'atlassian' ||
+  'sentry' ||
+  'datadog' ||
+  'cloudflare' ||
+  'vercel' ||
+  'supabase' => 'engineering',
   'airtable' || 'neocloud' || 'neorecall' || 'nextcloud' => 'data',
   'figma' => 'design',
   'home_assistant' || 'phone' => 'automation',
@@ -11,6 +20,10 @@ String integrationCategoryOf(String id) => switch (id) {
   'slack' ||
   'trello' ||
   'email' ||
+  'stripe' ||
+  'hubspot' ||
+  'zendesk' ||
+  'intercom' ||
   'whatsapp_personal' => 'productivity',
   _ => 'tools',
 };

@@ -142,10 +142,17 @@ func specSnapshot(spec Spec, tools Toolset, rows []Connection, env Env) Snapshot
 	if method == "" {
 		method = "oauth"
 	}
+	extra := map[string]any{"connectPrompt": spec.ConnectPrompt, "supportsMultipleAccounts": multiple, "connectionMethod": method}
+	if spec.TokenURL != "" {
+		extra["tokenUrl"] = spec.TokenURL
+	}
+	if len(spec.SetupFields) > 0 {
+		extra["setupFields"] = spec.SetupFields
+	}
 	return Snapshot{
 		ID: spec.Key, Label: spec.Label, Description: spec.Description, Icon: spec.Icon,
 		Apps: apps, Env: env, Connection: conn, AvailableToolCount: count,
-		Extra: map[string]any{"connectPrompt": spec.ConnectPrompt, "supportsMultipleAccounts": multiple, "connectionMethod": method},
+		Extra: extra,
 	}
 }
 

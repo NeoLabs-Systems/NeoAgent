@@ -13,6 +13,7 @@
   "connectPrompt": "Create a personal access token with schema.bases:read and data.records:read. Grant access only to the bases this agent needs.",
   "supportsMultipleAccounts": true,
   "connectionMethod": "user_config",
+  "tokenUrl": "https://airtable.com/create/tokens",
   "tools": [
     {
       "appId": "airtable",

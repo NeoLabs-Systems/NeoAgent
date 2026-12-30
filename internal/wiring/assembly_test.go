@@ -171,6 +171,13 @@ var restState = []string{
 	// Not every entry of the table has the capability.
 	"ai/tools.Definition.Integration", "integrations.AccountHooks.Decorate", "integrations.AccountHooks.Disconnect",
 	"integrations.AccountHooks.Summarize", "integrations.AccountHooks.Test", "integrations.OAuthHooks.Disconnect",
+	// Optional pieces of a token provider adapter: a fixed base URL or one
+	// derived from the setup fields, Bearer auth or own headers, GET only or
+	// also POST.
+	"integrations/tokenapp.Adapter.BaseURLFor", "integrations/tokenapp.Adapter.Headers",
+	"integrations/tokenapp.Adapter.Identify",
+	"integrations/tokenapp.Adapter.Execute", "integrations/tokenapp.Adapter.IdentifyRequest",
+	"integrations/tokenapp.Adapter.ExecuteRequest",
 	"integrations.OAuthHooks.FilterTools", "integrations.OAuthHooks.Sweep", "integrations/companion.Product.FilterTools",
 	"tasks.Adapter.Event", "tasks.Adapter.Poll", "tasks.Adapter.ReplyTarget", "tasks.Poll.FetchRows", "tasks.Poll.FetchWeb", "tasks.Poll.InitialCheckpoint",
 	"tasks.Poll.IntervalMinutes", "tasks.Poll.Sample", "tasks.Poll.State", "tasks.Poll.Enrich",

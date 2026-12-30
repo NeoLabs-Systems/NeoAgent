@@ -1,0 +1,108 @@
+{
+  "key": "cloudflare",
+  "label": "Cloudflare",
+  "description": "Read zones, DNS records, accounts and Workers scripts with a scoped API token.",
+  "icon": "cloudflare",
+  "apps": [
+    {
+      "id": "cloudflare",
+      "label": "Cloudflare",
+      "description": "Read zones, DNS records, accounts and Workers scripts with a scoped API token."
+    }
+  ],
+  "connectPrompt": "Create an API token in the Cloudflare dashboard with Zone Read, DNS Read and Workers Scripts Read for the zones this agent needs.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://dash.cloudflare.com/profile/api-tokens",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "API token",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "cloudflare",
+      "name": "cloudflare_list_accounts",
+      "access": "read",
+      "description": "List the accounts of the token with their IDs.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "cloudflare",
+      "name": "cloudflare_list_zones",
+      "access": "read",
+      "description": "List up to 20 zones with status and plan.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "cloudflare",
+      "name": "cloudflare_list_dns_records",
+      "access": "read",
+      "description": "List up to 20 DNS records of a zone.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "zone_id": {
+            "type": "string",
+            "description": "Zone ID from cloudflare_list_zones."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "zone_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "cloudflare",
+      "name": "cloudflare_list_workers",
+      "access": "read",
+      "description": "List the Workers scripts of an account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "account_id": {
+            "type": "string",
+            "description": "Account ID from cloudflare_list_accounts."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "account_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

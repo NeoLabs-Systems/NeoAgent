@@ -13,17 +13,28 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/credentials/credentialsapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/airtable"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/atlassian"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/bitwarden"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/cloudflare"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/datadog"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/email"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/gitlab"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/hashicorpvault"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/hubspot"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/intercom"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/keepass"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/linear"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/news"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/nextcloud"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/onepassword"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/sentry"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/stripe"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/supabase"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/trello"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/vaultkit"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/vercel"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations/weather"
+	"github.com/NeoLabs-Systems/neoagent/internal/integrations/zendesk"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/ssrf"
@@ -64,7 +75,18 @@ func addIntegrationsBatch1(providers *[]integrations.Provider, svc *integrations
 	}
 	*providers = append(*providers,
 		airtable.New(svc),
+		atlassian.New(svc),
+		cloudflare.New(svc),
+		datadog.New(svc),
 		gitlab.New(svc),
+		hubspot.New(svc),
+		intercom.New(svc),
+		linear.New(svc),
+		sentry.New(svc),
+		stripe.New(svc),
+		supabase.New(svc),
+		vercel.New(svc),
+		zendesk.New(svc),
 		email.New(svc),
 		news.New(svc),
 		nextcloud.New(svc),

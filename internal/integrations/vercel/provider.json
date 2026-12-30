@@ -1,0 +1,89 @@
+{
+  "key": "vercel",
+  "label": "Vercel",
+  "description": "Read projects, deployments and their state from a Vercel account.",
+  "icon": "vercel",
+  "apps": [
+    {
+      "id": "vercel",
+      "label": "Vercel",
+      "description": "Read projects, deployments and their state from a Vercel account."
+    }
+  ],
+  "connectPrompt": "Create a Vercel access token under Account Settings, Tokens. Read scope is enough; limit it to the team that owns the projects.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://vercel.com/account/tokens",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Access token",
+      "hint": "vercel_...",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "vercel",
+      "name": "vercel_list_projects",
+      "access": "read",
+      "description": "List up to 20 projects with framework and repository.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "vercel",
+      "name": "vercel_list_deployments",
+      "access": "read",
+      "description": "List the 20 most recent deployments, optionally for one project.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "Project ID from vercel_list_projects."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "vercel",
+      "name": "vercel_get_deployment",
+      "access": "read",
+      "description": "Read one deployment by its ID, including state and build time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "deployment_id": {
+            "type": "string",
+            "description": "Deployment ID from vercel_list_deployments."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "deployment_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

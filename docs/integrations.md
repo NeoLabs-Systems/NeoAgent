@@ -21,7 +21,18 @@ Connect accounts under **Tools › Integrations**; each agent keeps its own conn
 | Microsoft 365 | Outlook, Calendar, OneDrive, Teams | [OAuth app](#oauth-apps) |
 | GitHub | Repositories, issues, pull requests, files, branches, workflows; **Mentions** channel | [OAuth app](#oauth-apps) |
 | GitLab.com | Read member projects and open issues; inspect individual issue details | [Read-only token](read-only-app-integrations.md) |
+| Linear | Read teams, issues and issue details | [Read-only token](read-only-app-integrations.md) |
+| Atlassian | Search Jira issues and Confluence pages; read issue and page details | [Read-only token](read-only-app-integrations.md) |
+| Sentry | Read organizations, projects and unresolved issues | [Read-only token](read-only-app-integrations.md) |
+| Datadog | Read monitors, dashboards and incidents | [Read-only token](read-only-app-integrations.md) |
+| Cloudflare | Read accounts, zones, DNS records and Workers scripts | [Read-only token](read-only-app-integrations.md) |
+| Vercel | Read projects, deployments and deployment details | [Read-only token](read-only-app-integrations.md) |
+| Supabase | Read organizations, projects and Edge Functions | [Read-only token](read-only-app-integrations.md) |
 | Airtable | Read permitted bases, table names and record pages | [Scoped personal access token](read-only-app-integrations.md) |
+| Stripe | Read customers, subscriptions and invoices | [Read-only token](read-only-app-integrations.md) |
+| HubSpot | Read contacts, companies and deals | [Read-only token](read-only-app-integrations.md) |
+| Zendesk | Read tickets and search the help desk | [Read-only token](read-only-app-integrations.md) |
+| Intercom | Read conversations and contacts | [Read-only token](read-only-app-integrations.md) |
 | Notion | Pages, databases, blocks, search | [OAuth app](#oauth-apps) |
 | Slack | Conversations, history, search, messages | [OAuth app](#oauth-apps) |
 | Figma | Files, nodes, rendered images, comments | [OAuth app](#oauth-apps) |

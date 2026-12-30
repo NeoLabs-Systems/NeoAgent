@@ -3605,6 +3605,39 @@ class OfficialIntegrationAccountItem {
   }
 }
 
+/// One credential input of a token provider's setup dialog.
+class OfficialIntegrationSetupField {
+  const OfficialIntegrationSetupField({
+    required this.key,
+    required this.label,
+    this.hint,
+    this.secret = false,
+  });
+
+  factory OfficialIntegrationSetupField.fromJson(Map<dynamic, dynamic> json) {
+    return OfficialIntegrationSetupField(
+      key: json['key']?.toString() ?? '',
+      label: json['label']?.toString() ?? '',
+      hint: json['hint']?.toString(),
+      secret: json['secret'] == true,
+    );
+  }
+
+  static List<OfficialIntegrationSetupField> list(Object? raw) {
+    if (raw is! List) return const <OfficialIntegrationSetupField>[];
+    return raw
+        .whereType<Map<dynamic, dynamic>>()
+        .map(OfficialIntegrationSetupField.fromJson)
+        .where((field) => field.key.isNotEmpty && field.label.isNotEmpty)
+        .toList();
+  }
+
+  final String key;
+  final String label;
+  final String? hint;
+  final bool secret;
+}
+
 class OfficialIntegrationItem {
   const OfficialIntegrationItem({
     required this.id,
@@ -3618,6 +3651,8 @@ class OfficialIntegrationItem {
     this.connectPrompt,
     this.supportsMultipleAccounts = true,
     this.connectionMethod = 'oauth',
+    this.tokenUrl,
+    this.setupFields = const <OfficialIntegrationSetupField>[],
     this.memoryCoverage = const OfficialIntegrationMemoryCoverage(),
     this.signInCoversAllApps = false,
     this.custom = false,
@@ -3647,6 +3682,8 @@ class OfficialIntegrationItem {
       connectPrompt: json['connectPrompt']?.toString(),
       supportsMultipleAccounts: json['supportsMultipleAccounts'] != false,
       connectionMethod: json['connectionMethod']?.toString() ?? 'oauth',
+      tokenUrl: json['tokenUrl']?.toString(),
+      setupFields: OfficialIntegrationSetupField.list(json['setupFields']),
       memoryCoverage: OfficialIntegrationMemoryCoverage.fromJson(
         _jsonMap(json['memoryCoverage']),
       ),
@@ -3669,6 +3706,13 @@ class OfficialIntegrationItem {
   final String? connectPrompt;
   final bool supportsMultipleAccounts;
   final String connectionMethod;
+
+  /// Where the person creates the token of a token provider.
+  final String? tokenUrl;
+
+  /// The credential inputs of a token provider's setup dialog, token first.
+  /// Empty means the dialog asks for the access token alone.
+  final List<OfficialIntegrationSetupField> setupFields;
   final OfficialIntegrationMemoryCoverage memoryCoverage;
 
   /// One sign-in connects every app it was granted (Google Workspace), so

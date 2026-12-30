@@ -557,3 +557,90 @@ class _ToolsTextPromptState extends State<_ToolsTextPrompt> {
     );
   }
 }
+
+/// Asks for several credential lines at once, for a token provider whose
+/// setup needs more than the token (site, email, second key).
+class _ToolsFieldsPrompt extends StatefulWidget {
+  const _ToolsFieldsPrompt({
+    required this.title,
+    required this.badge,
+    required this.submitLabel,
+    required this.fields,
+    this.intro,
+    this.extraAction,
+  });
+
+  final String title;
+  final Widget badge;
+  final String submitLabel;
+  final List<OfficialIntegrationSetupField> fields;
+  final String? intro;
+  final Widget? extraAction;
+
+  @override
+  State<_ToolsFieldsPrompt> createState() => _ToolsFieldsPromptState();
+}
+
+class _ToolsFieldsPromptState extends State<_ToolsFieldsPrompt> {
+  late final List<TextEditingController> _text = widget.fields
+      .map((_) => TextEditingController())
+      .toList();
+
+  @override
+  void initState() {
+    super.initState();
+    for (final field in _text) {
+      field.addListener(() => setState(() {}));
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final field in _text) {
+      field.dispose();
+    }
+    super.dispose();
+  }
+
+  bool get _complete => _text.every((field) => field.text.trim().isNotEmpty);
+
+  void _submit() {
+    if (!_complete) return;
+    Navigator.of(context).pop(<String, String>{
+      for (var i = 0; i < widget.fields.length; i++)
+        widget.fields[i].key: _text[i].text.trim(),
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _IntegrationDialog(
+      title: widget.title,
+      badge: widget.badge,
+      onClose: () => Navigator.of(context).pop(),
+      actions: <Widget>[
+        ?widget.extraAction,
+        FilledButton(
+          onPressed: _complete ? _submit : null,
+          child: Text(widget.submitLabel),
+        ),
+      ],
+      body: <Widget>[
+        if (widget.intro != null) _IntegrationHint(widget.intro!),
+        for (var i = 0; i < widget.fields.length; i++)
+          TextField(
+            controller: _text[i],
+            autofocus: i == 0,
+            obscureText: widget.fields[i].secret,
+            autocorrect: !widget.fields[i].secret,
+            enableSuggestions: !widget.fields[i].secret,
+            onSubmitted: (_) => _submit(),
+            decoration: InputDecoration(
+              hintText: widget.fields[i].hint,
+              labelText: widget.fields[i].label,
+            ),
+          ),
+      ],
+    );
+  }
+}

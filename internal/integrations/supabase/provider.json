@@ -1,0 +1,109 @@
+{
+  "key": "supabase",
+  "label": "Supabase",
+  "description": "Read projects, organizations and Edge Functions of a Supabase account.",
+  "icon": "supabase",
+  "apps": [
+    {
+      "id": "supabase",
+      "label": "Supabase",
+      "description": "Read projects, organizations and Edge Functions of a Supabase account."
+    }
+  ],
+  "connectPrompt": "Create a personal access token in Supabase under Account Settings, Access Tokens. It reads projects and organizations through the management API.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://supabase.com/dashboard/account/tokens",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Access token",
+      "hint": "sbp_...",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "supabase",
+      "name": "supabase_list_organizations",
+      "access": "read",
+      "description": "List the organizations of the account.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "supabase",
+      "name": "supabase_list_projects",
+      "access": "read",
+      "description": "List projects with region, status and creation date.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "supabase",
+      "name": "supabase_get_project",
+      "access": "read",
+      "description": "Read one project by its reference.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_ref": {
+            "type": "string",
+            "description": "Project reference, the 20 letter ID from supabase_list_projects."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "project_ref"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "supabase",
+      "name": "supabase_list_edge_functions",
+      "access": "read",
+      "description": "List the Edge Functions of a project with status and update time.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "project_ref": {
+            "type": "string",
+            "description": "Project reference, the 20 letter ID from supabase_list_projects."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "project_ref"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

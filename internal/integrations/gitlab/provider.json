@@ -13,6 +13,7 @@
   "connectPrompt": "Create an expiring GitLab.com token with read_api only. Prefer a project-scoped token if the agent only needs one project.",
   "supportsMultipleAccounts": true,
   "connectionMethod": "user_config",
+  "tokenUrl": "https://gitlab.com/-/user_settings/personal_access_tokens",
   "tools": [
     {
       "appId": "gitlab",

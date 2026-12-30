@@ -1,0 +1,93 @@
+{
+  "key": "stripe",
+  "label": "Stripe",
+  "description": "Read customers, subscriptions and invoices with a restricted read-only key.",
+  "icon": "stripe",
+  "apps": [
+    {
+      "id": "stripe",
+      "label": "Stripe",
+      "description": "Read customers, subscriptions and invoices with a restricted read-only key."
+    }
+  ],
+  "connectPrompt": "Create a restricted API key in Stripe under Developers, API keys with read access to Customers, Subscriptions, Invoices and Account. Read-only keys cannot move money.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://dashboard.stripe.com/apikeys",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "Restricted key",
+      "hint": "rk_live_... or rk_test_...",
+      "secret": true
+    }
+  ],
+  "tools": [
+    {
+      "appId": "stripe",
+      "name": "stripe_list_customers",
+      "access": "read",
+      "description": "List up to 20 customers, newest first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "stripe",
+      "name": "stripe_list_subscriptions",
+      "access": "read",
+      "description": "List up to 20 subscriptions, newest first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "trialing",
+              "past_due",
+              "unpaid",
+              "canceled",
+              "incomplete",
+              "incomplete_expired",
+              "paused",
+              "all"
+            ],
+            "description": "Subscription status filter, default all."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "stripe",
+      "name": "stripe_list_invoices",
+      "access": "read",
+      "description": "List up to 20 invoices, newest first.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

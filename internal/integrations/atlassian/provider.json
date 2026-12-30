@@ -1,0 +1,135 @@
+{
+  "key": "atlassian",
+  "label": "Atlassian",
+  "description": "Search Jira issues and Confluence pages on an Atlassian site with an API token.",
+  "icon": "atlassian",
+  "apps": [
+    {
+      "id": "atlassian",
+      "label": "Atlassian",
+      "description": "Search Jira issues and Confluence pages on an Atlassian site with an API token."
+    }
+  ],
+  "connectPrompt": "Create an API token at id.atlassian.com, then enter your Atlassian account email and your site subdomain, the part before .atlassian.net. The token can only read what your account may read.",
+  "supportsMultipleAccounts": true,
+  "connectionMethod": "user_config",
+  "tokenUrl": "https://id.atlassian.com/manage-profile/security/api-tokens",
+  "setupFields": [
+    {
+      "key": "token",
+      "label": "API token",
+      "secret": true
+    },
+    {
+      "key": "email",
+      "label": "Account email",
+      "hint": "the email you sign in to Atlassian with"
+    },
+    {
+      "key": "site",
+      "label": "Site",
+      "hint": "acme for acme.atlassian.net"
+    }
+  ],
+  "tools": [
+    {
+      "appId": "atlassian",
+      "name": "atlassian_jira_search",
+      "access": "read",
+      "description": "Search Jira issues with JQL and return up to 20 with status, assignee and priority.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "jql": {
+            "type": "string",
+            "description": "JQL query, for example project = ABC AND statusCategory != Done ORDER BY updated DESC."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Issues to return, default 20."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "atlassian",
+      "name": "atlassian_jira_get_issue",
+      "access": "read",
+      "description": "Read one Jira issue by its key, including description and status.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Issue key, for example ABC-123."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "issue_key"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "atlassian",
+      "name": "atlassian_confluence_search",
+      "access": "read",
+      "description": "Search Confluence pages by text and return up to 20 with title, space and link.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Words to search for in page titles and content."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "appId": "atlassian",
+      "name": "atlassian_confluence_get_page",
+      "access": "read",
+      "description": "Read one Confluence page by its ID, including the storage format body.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "page_id": {
+            "type": "string",
+            "description": "Page ID from atlassian_confluence_search."
+          },
+          "connection_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional NeoAgent connection ID. Required when more than one account is connected."
+          }
+        },
+        "required": [
+          "page_id"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
