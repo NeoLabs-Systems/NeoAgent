@@ -14,6 +14,8 @@ import (
 	"golang.org/x/image/font/gofont/gomedium"
 	"golang.org/x/image/font/opentype"
 	"golang.org/x/image/math/fixed"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/parallel"
 )
 
 // Shot is one view of some bodies.
@@ -34,11 +36,9 @@ func (s Shot) Draw(width, height int) *image.NRGBA {
 		frame = s.Bodies
 	}
 	v := aim(frame, s.Camera, width, height)
-	for i, b := range s.Bodies {
-		v.fill(b, int16(i+1), s.Camera, s.Cut)
-	}
+	v.see(s.Bodies, s.Camera, s.Cut)
 	if s.Ground {
-		v.ground(s.Bodies, s.Camera)
+		v.ground(s.Bodies, s.Camera, [2]float64{0.35, 0.2})
 	}
 	return v.shade(s.Bodies, s.Camera)
 }
@@ -51,7 +51,7 @@ func Tiles(shots []Shot) *image.NRGBA {
 	lines := (len(shots) + Columns - 1) / Columns
 	out := image.NewNRGBA(image.Rect(0, 0, min(Columns, len(shots))*TileWidth, lines*TileHeight))
 	draw.Draw(out, out.Bounds(), image.NewUniform(paper), image.Point{}, draw.Src)
-	var wait sync.WaitGroup
+	var wait parallel.Group
 	for i, s := range shots {
 		wait.Go(func() {
 			tile := s.Draw(TileWidth, TileHeight)
@@ -81,13 +81,17 @@ func Extent(bodies []Body) (lo, hi Vec) {
 	return lo, hi
 }
 
-var face = sync.OnceValues(func() (font.Face, error) {
+// Face is the typeface of pictures at a size in pixels. It is not safe for concurrent
+// use.
+func Face(size float64) (font.Face, error) {
 	parsed, err := opentype.Parse(gomedium.TTF)
 	if err != nil {
 		return nil, err
 	}
-	return opentype.NewFace(parsed, &opentype.FaceOptions{Size: 15, DPI: 72, Hinting: font.HintingFull})
-})
+	return opentype.NewFace(parsed, &opentype.FaceOptions{Size: size, DPI: 72, Hinting: font.HintingFull})
+}
+
+var face = sync.OnceValues(func() (font.Face, error) { return Face(15) })
 
 // writing guards the face, which is not safe for concurrent use.
 var writing sync.Mutex

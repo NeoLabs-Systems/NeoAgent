@@ -26,7 +26,8 @@ type Language struct {
 	// Main is the name of the author's file.
 	Main string
 	// Words is a folder with the files that define the words, Order the order they
-	// load in. The last one leaves internal.finish, which answers with a report.
+	// load in; none is called like Main. The last one leaves internal.finish, which
+	// answers with a report.
 	Words fs.FS
 	Order []string
 	// Guide explains a word in a line that starts with "- `word(".

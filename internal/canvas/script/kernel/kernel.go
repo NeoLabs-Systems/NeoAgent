@@ -19,10 +19,12 @@ import (
 	"github.com/tetratelabs/wazero"
 	"github.com/tetratelabs/wazero/api"
 	wasi "github.com/tetratelabs/wazero/imports/wasi_snapshot_preview1"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/wasm"
 )
 
 //go:embed kernel.wasm
-var wasm []byte
+var program []byte
 
 const (
 	memoryPages = 768 << 20 >> 16
@@ -72,6 +74,7 @@ func New() *Kernel {
 }
 
 func compile(ctx context.Context) (engine, error) {
+	wasm.Ready()
 	rt := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfig().
 		WithMemoryLimitPages(memoryPages).WithCloseOnContextDone(true))
 	if _, err := wasi.Instantiate(ctx, rt); err != nil {
@@ -81,7 +84,7 @@ func compile(ctx context.Context) (engine, error) {
 		WithFunc(textOutline).Export("text_outline").Instantiate(ctx); err != nil {
 		return engine{}, err
 	}
-	module, err := rt.CompileModule(ctx, wasm)
+	module, err := rt.CompileModule(ctx, program)
 	return engine{rt, module}, err
 }
 

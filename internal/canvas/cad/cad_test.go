@@ -131,6 +131,7 @@ func TestMistakesSayWhereAndHow(t *testing.T) {
 // and that the next one runs again.
 func TestRunawayModelsAreStopped(t *testing.T) {
 	t.Parallel()
+	build(t, `part("p", box(1, 1, 1))`) // starting the kernel takes time of its own
 	ctx, cancel := context.WithTimeout(t.Context(), 1500*time.Millisecond)
 	defer cancel()
 	began := time.Now()

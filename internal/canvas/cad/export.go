@@ -5,15 +5,14 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/csv"
-	"encoding/json"
 	"encoding/xml"
 	"fmt"
 	"io"
-	"maps"
 	"math"
 	"strconv"
 	"strings"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/gltf"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 )
 
@@ -117,98 +116,45 @@ func partsList(parts []part) ([]byte, error) {
 	return out.Bytes(), err
 }
 
-// glb writes the model as binary glTF for viewers and game engines, which count
-// in metres and look along another axis.
+// plastic is how printed parts look in other programs.
+var plastic = render.Finish{Gloss: 0.4}
+
+// glb writes the model with its motion for other 3D programs.
 func glb(m model) ([]byte, error) {
-	type object = map[string]any
-	var data []byte
-	var views, accessors, meshes, materials, nodes, samplers, channels []object
-	// store adds floats of a type and returns the number they are known by.
-	store := func(from, count int, kind string, more object) int {
-		views = append(views, object{"buffer": 0, "byteOffset": from, "byteLength": len(data) - from})
-		one := object{"bufferView": len(views) - 1, "componentType": 5126, "count": count, "type": kind}
-		maps.Copy(one, more)
-		accessors = append(accessors, one)
-		return len(accessors) - 1
-	}
+	f := gltf.New()
+	var samplers, channels []gltf.Object
 	times := 0
 	if m.motion != nil {
-		for i := range m.motion.Frames + 1 {
-			data = appendFloat(data, m.motion.Seconds*float64(i)/float64(m.motion.Frames))
+		moments := make([]float64, m.motion.Frames+1)
+		for i := range moments {
+			moments[i] = m.motion.Seconds * float64(i) / float64(m.motion.Frames)
 		}
-		times = store(0, m.motion.Frames+1, "SCALAR", object{"min": []float64{0}, "max": []float32{float32(m.motion.Seconds)}})
+		times = f.Floats("SCALAR", moments)
 	}
-	bodies := assembled(m.parts)
-	children := make([]int, len(bodies))
-	for i, b := range bodies {
+	for i, b := range assembled(m.parts) {
 		// A part that moves is written around its pivot, and its node puts it there.
 		pivot, poses := m.parts[i].Pivot, m.parts[i].Poses
-		b = b.Moved(pivot.Scale(-1))
-		lo, hi := b.Bounds()
-		start := len(data)
-		for k := range b.Triangles {
-			data = appendVec(data, b.Corner(k))
+		node := f.Place(b.Name, pivot, f.Surface(b.Moved(pivot.Scale(-1)), f.Plain(b.Color, plastic), nil))
+		if poses == nil {
+			continue
 		}
-		position := store(start, len(b.Triangles), "VEC3", object{"min": float32s(lo), "max": float32s(hi)})
-		start = len(data)
-		for _, n := range b.Normals() {
-			data = appendVec(data, n)
-		}
-		normal := store(start, len(b.Triangles), "VEC3", nil)
-		animate := func(path, kind string) {
-			samplers = append(samplers, object{"input": times, "output": store(start, len(poses), kind, nil)})
-			channels = append(channels, object{"sampler": len(samplers) - 1, "target": object{"node": i, "path": path}})
-		}
-		if poses != nil {
-			start = len(data)
-			for _, p := range poses {
-				data = appendVec(data, pivot.Add(render.Vec{float64(p[0]), float64(p[1]), float64(p[2])}))
+		var places, turns []float64
+		for _, p := range poses {
+			at := pivot.Add(render.Vec{float64(p[0]), float64(p[1]), float64(p[2])})
+			places = append(places, at[:]...)
+			for _, v := range p[3:] {
+				turns = append(turns, float64(v))
 			}
-			animate("translation", "VEC3")
-			start = len(data)
-			for _, p := range poses {
-				for _, v := range p[3:] {
-					data = appendFloat(data, float64(v))
-				}
-			}
-			animate("rotation", "VEC4")
 		}
-		c := render.ParseColor(b.Color)
-		materials = append(materials, object{"name": b.Name, "pbrMetallicRoughness": object{
-			"baseColorFactor": []float64{c[0], c[1], c[2], 1}, "metallicFactor": 0, "roughnessFactor": 0.6,
-		}})
-		meshes = append(meshes, object{"name": b.Name, "primitives": []object{{
-			"attributes": object{"POSITION": position, "NORMAL": normal}, "material": i,
-		}}})
-		nodes = append(nodes, object{"name": b.Name, "mesh": i, "translation": pivot})
-		children[i] = i
-	}
-	nodes = append(nodes, object{
-		"name": "model", "children": children, "scale": []float64{0.001, 0.001, 0.001},
-		"rotation": []float64{-math.Sqrt2 / 2, 0, 0, math.Sqrt2 / 2},
-	})
-	scene := object{
-		"asset": object{"version": "2.0", "generator": "NeoAgent"}, "scene": 0,
-		"scenes": []object{{"nodes": []int{len(bodies)}}}, "nodes": nodes, "meshes": meshes, "materials": materials,
-		"accessors": accessors, "bufferViews": views, "buffers": []object{{"byteLength": len(data)}},
+		animate := func(path string, values int) {
+			samplers = append(samplers, gltf.Object{"input": times, "output": values})
+			channels = append(channels, gltf.Object{"sampler": len(samplers) - 1, "target": gltf.Object{"node": node, "path": path}})
+		}
+		animate("translation", f.Floats("VEC3", places))
+		animate("rotation", f.Floats("VEC4", turns))
 	}
 	if len(channels) > 0 {
-		scene["animations"] = []object{{"name": "motion", "samplers": samplers, "channels": channels}}
+		f.Add("animations", gltf.Object{"name": "motion", "samplers": samplers, "channels": channels})
 	}
-	head, err := json.Marshal(scene)
-	if err != nil {
-		return nil, err
-	}
-	for len(head)%4 != 0 {
-		head = append(head, ' ')
-	}
-	out := []byte("glTF")
-	for _, n := range []int{2, 28 + len(head) + len(data), len(head)} {
-		out = binary.LittleEndian.AppendUint32(out, uint32(n))
-	}
-	out = append(append(out, "JSON"...), head...)
-	out = binary.LittleEndian.AppendUint32(out, uint32(len(data)))
-	return append(append(out, "BIN\x00"...), data...), nil
+	return f.Bytes()
 }
-
-func float32s(v render.Vec) []float32 { return []float32{float32(v[0]), float32(v[1]), float32(v[2])} }

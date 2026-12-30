@@ -31,6 +31,9 @@ type Body struct {
 	Name, Color string
 	Points      []Vec
 	Triangles   []uint32
+	// Finish and Paint are what a photo shows besides the color.
+	Finish Finish
+	Paint  Paint
 }
 
 // Corner is a corner of a triangle, counted over all triangles.
