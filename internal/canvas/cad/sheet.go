@@ -38,15 +38,16 @@ func (m *moments) UnmarshalJSON(raw []byte) error {
 	return json.Unmarshal(raw, (*[]float64)(m))
 }
 
-// overview shows the model from several sides and cut open.
+// overview shows the model from several sides and cut open. Props are in the first
+// two pictures: they hide what is behind them, and are not what is measured.
 func overview(parts []part) *image.NRGBA {
-	bodies := assembled(parts)
+	used, bodies := assembled(parts), assembled(without(parts, isProp))
 	lo, hi := render.Extent(bodies)
 	middle := lo.Add(hi).Scale(0.5)
 	size := func(axis int) string { return render.Number(hi[axis] - lo[axis]) }
 	out := render.Tiles([]render.Shot{
-		{Bodies: bodies, Camera: render.Cameras["iso"], Label: "from the front right"},
-		{Bodies: bodies, Camera: render.Cameras["iso-back"], Label: "from the back left"},
+		{Bodies: used, Camera: render.Cameras["iso"], Label: "from the front right"},
+		{Bodies: used, Camera: render.Cameras["iso-back"], Label: "from the back left"},
 		{Bodies: bodies, Camera: render.Cameras["iso-below"], Label: "from below"},
 		{Bodies: bodies, Camera: render.Cameras["front"], Label: "front, x " + size(0) + " by z " + size(2)},
 		{Bodies: bodies, Camera: render.Cameras["top"], Label: "top, x " + size(0) + " by y " + size(1)},
@@ -81,7 +82,7 @@ func (m model) single(shown []part, req viewRequest) (*image.NRGBA, error) {
 	}
 	s := render.Shot{Bodies: assembled(shown), Camera: cam, Label: "from " + req.From}
 	if req.Printed {
-		shown = slices.DeleteFunc(slices.Clone(shown), func(p part) bool { return p.Bought })
+		shown = without(shown, notPrinted)
 		if len(shown) == 0 {
 			return nil, errors.New("none of these parts is printed")
 		}

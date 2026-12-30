@@ -2,7 +2,7 @@
 const words = {
   en: {
     close: "Close", minimize: "Minimize", versions: "Versions", save: "Save as file", controls: "Controls", hints: "{n} hints", "one hint": "1 hint", reset: "Back to defaults",
-    rename: "Rename", emptyTitle: "Something is being made here", emptyText: "It appears as soon as the first version is ready.",
+    rename: "Rename", emptyTitle: "Something is being made here", emptyText: "It appears as soon as there is something to see.", making: "Still being made", nothingTitle: "There is nothing here yet", nothingText: "The work ended before there was something to keep. Ask for it again in the chat.",
     byAgent: "Agent", byUser: "You", broken: "does not build", newest: "Newest", restore: "Restore", back: "Back to newest",
     viewing: "Version {n}", adjusted: "Adjusted by hand", behind: "The newest change does not work yet", whole: "Everything", onePart: "One part", restored: "Version {n} is back",
     gone: "Open this canvas again from the app.", offline: "No connection. Trying again …", failed: "That did not work.",
@@ -10,7 +10,7 @@ const words = {
   },
   de: {
     close: "Schließen", minimize: "Minimieren", versions: "Versionen", save: "Als Datei sichern", controls: "Regler", hints: "{n} Hinweise", "one hint": "1 Hinweis", reset: "Auf Standard zurück",
-    rename: "Umbenennen", emptyTitle: "Hier entsteht gerade etwas", emptyText: "Es erscheint, sobald die erste Version fertig ist.",
+    rename: "Umbenennen", emptyTitle: "Hier entsteht gerade etwas", emptyText: "Es erscheint, sobald es etwas zu sehen gibt.", making: "Entsteht noch", nothingTitle: "Hier ist noch nichts", nothingText: "Die Arbeit endete, bevor es etwas zu behalten gab. Frag im Chat noch einmal danach.",
     byAgent: "Agent", byUser: "Du", broken: "lässt sich nicht bauen", newest: "Neueste", restore: "Wiederherstellen", back: "Zur neuesten",
     viewing: "Version {n}", adjusted: "Von Hand angepasst", behind: "Die neueste Änderung funktioniert noch nicht", whole: "Alles", onePart: "Ein Teil", restored: "Version {n} ist wieder da",
     gone: "Öffne diese Fläche in der App noch einmal.", offline: "Keine Verbindung. Neuer Versuch …", failed: "Das hat nicht geklappt.",

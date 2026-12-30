@@ -22,6 +22,13 @@ type ToolBackend interface {
 	Execute(ctx context.Context, s *Session, call Call, stepID string) (any, error)
 }
 
+// CallWatcher is a ToolBackend that shows what a call will do while the model still
+// writes it. Writing hears of the call now and then, with its arguments as far as
+// they are, and must not keep the model waiting. Nothing says that the call comes.
+type CallWatcher interface {
+	Writing(ctx context.Context, s *Session, call llm.ToolCall)
+}
+
 // Gate is the policy gate. Permission lives here and not in the model: the model
 // may propose a call, but nothing it read can raise what the call is allowed to
 // do. Hiding a tool from the model is not a limit, since a model can name any

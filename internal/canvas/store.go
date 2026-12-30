@@ -106,6 +106,10 @@ func (s *Store) list(ctx context.Context, userID int64, f Filter) ([]Canvas, err
 		return nil, err
 	}
 	defer rows.Close()
+	return scanCanvases(rows)
+}
+
+func scanCanvases(rows *sql.Rows) ([]Canvas, error) {
 	out := []Canvas{}
 	for rows.Next() {
 		c, err := scanCanvas(rows)
@@ -115,6 +119,16 @@ func (s *Store) list(ctx context.Context, userID int64, f Filter) ([]Canvas, err
 		out = append(out, c)
 	}
 	return out, rows.Err()
+}
+
+// ofRun lists the canvases that were worked on in a run.
+func (s *Store) ofRun(ctx context.Context, userID int64, runID string) ([]Canvas, error) {
+	rows, err := s.DB.R.QueryContext(ctx, selectCanvas+`WHERE user_id = ? AND id IN (SELECT canvas_id FROM canvas_runs WHERE run_id = ?)`, userID, runID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	return scanCanvases(rows)
 }
 
 func (s *Store) rename(ctx context.Context, id, title string) error {

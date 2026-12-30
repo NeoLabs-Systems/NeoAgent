@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -124,7 +125,7 @@ func glb(m model) ([]byte, error) {
 	f := gltf.New()
 	var samplers, channels []gltf.Object
 	times := 0
-	if m.motion != nil {
+	if slices.ContainsFunc(m.parts, func(p part) bool { return p.Poses != nil }) {
 		moments := make([]float64, m.motion.Frames+1)
 		for i := range moments {
 			moments[i] = m.motion.Seconds * float64(i) / float64(m.motion.Frames)

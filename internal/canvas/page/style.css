@@ -41,7 +41,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* The stage and what lies on it. */
 main { flex: 1; min-height: 0; display: flex; }
-#stage { flex: 1; min-width: 0; min-height: 0; position: relative; background: var(--well); overflow: hidden; }
+#view { flex: 1; min-width: 0; min-height: 0; position: relative; }
+#stage { position: absolute; inset: 0; background: var(--well); overflow: hidden; }
 .empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-1); text-align: center; padding: var(--space-4); color: var(--ink-3); }
 .empty b { color: var(--ink); font-size: 16px; font-weight: 700; }
 .empty p { margin: 0; max-width: 34ch; }
@@ -55,6 +56,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .chip[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
 .chip .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--dot); }
 .chip.warn { color: var(--warning); }
+.chip.prop { border-style: dashed; }
 .card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--round-2); box-shadow: 0 8px 28px var(--shadow); padding: var(--space-2) var(--space-3); max-width: min(360px, 100%); }
 .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
 .card p { margin: 0; color: var(--ink-2); font-size: 13px; }
@@ -65,6 +67,12 @@ main { flex: 1; min-height: 0; display: flex; }
 .banner .button { padding: 5px 12px; border-radius: 999px; }
 .working { position: absolute; inset: 0 0 auto; height: 2px; overflow: hidden; z-index: 4; }
 .working::after { content: ""; position: absolute; inset: 0; width: 35%; background: var(--accent); animation: slide 1s ease-in-out infinite; }
+/* What an agent is still at work on is only hinted at. */
+#stage > * { transition: filter .7s ease-out, opacity .3s; }
+#stage.making > :not(.empty, .working) { filter: blur(clamp(9px, 2vmin, 18px)) saturate(.8); }
+#stage.making :is(.tools, .tray, .segments, .card) { opacity: 0; }
+.sign { position: absolute; bottom: var(--space-3); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--raised); color: var(--ink-2); box-shadow: 0 4px 16px var(--shadow); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.sign .pulse { width: 12px; height: 12px; margin: 0; border-radius: 4px; }
 @keyframes slide { from { left: -35%; } to { left: 100%; } }
 
 /* The controls: beside the stage when there is room, below it when not. */

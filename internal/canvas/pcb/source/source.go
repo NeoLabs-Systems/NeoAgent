@@ -4,6 +4,7 @@ package source
 import (
 	"context"
 	"embed"
+	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -153,7 +154,11 @@ func (r *Reader) Read(ctx context.Context, src canvas.Source) (*Board, error) {
 		return nil, err
 	}
 	b := &builder{Design: &board.Design{Edges: map[int]board.Edge{}, Fixed: map[int]board.Place{}}, files: src.Files}
-	b.build(&said)
+	if src.Draft {
+		b.sketch(&said)
+	} else {
+		b.build(&said)
+	}
 	if b.err != nil {
 		lines := strings.Split(src.Files[Main], "\n")
 		wrong := &canvas.SourceError{Message: b.err.Error(), Where: r.script.Where(b.line)}
@@ -181,8 +186,7 @@ func (b *builder) fail(line int, err error) {
 
 func (b *builder) build(said *report) {
 	d := b.Design
-	d.Name, d.Version, d.Color = said.Board.Name, said.Board.Version, said.Board.Color
-	d.Width, d.Height, d.Corner, d.Ambient = said.Board.W, said.Board.H, said.Board.Corner, said.Board.Ambient
+	b.board(said)
 	for _, side := range []float64{d.Width, d.Height} {
 		if side > 0 && 2*d.Corner > side {
 			b.fail(0, fmt.Errorf("a corner radius of %v mm does not fit a side of %v mm", d.Corner, side))
@@ -194,14 +198,7 @@ func (b *builder) build(said *report) {
 			return // what follows would only complain about the missing component
 		}
 	}
-	if len(d.Comps) == 0 {
-		b.fail(0, fmt.Errorf("the board has no components"))
-	}
-	for _, n := range said.Nets {
-		for _, name := range n.Pins {
-			b.fail(n.Line, d.Connect(n.Net, b.pins(n.Line, name)...))
-		}
-	}
+	b.nets(said)
 	for _, s := range said.Supplies {
 		d.Supplies = append(d.Supplies, board.Supply{Net: b.net(s.Line, s.Net), Min: s.Min, Nom: s.Nom, Max: s.Max, Amps: s.Amps, Why: s.Why})
 	}
@@ -227,6 +224,41 @@ func (b *builder) build(said *report) {
 	}
 }
 
+// sketch takes over what a board that is still being described says already: which
+// components there are, how they are connected, and which have a place of their own.
+func (b *builder) sketch(said *report) {
+	b.board(said)
+	for _, c := range said.Comps {
+		_ = b.component(c) // its record may be written later
+	}
+	b.nets(said)
+	b.places(said)
+	delete(b.Edges, -1) // those of components that are not there yet
+	delete(b.Fixed, -1)
+	if b.err = nil; len(b.Comps) == 0 {
+		b.err = errEmpty
+	}
+}
+
+var errEmpty = errors.New("the board has no components")
+
+func (b *builder) board(said *report) {
+	d := b.Design
+	d.Name, d.Version, d.Color = said.Board.Name, said.Board.Version, said.Board.Color
+	d.Width, d.Height, d.Corner, d.Ambient = said.Board.W, said.Board.H, said.Board.Corner, said.Board.Ambient
+}
+
+func (b *builder) nets(said *report) {
+	if len(b.Comps) == 0 {
+		b.fail(0, errEmpty)
+	}
+	for _, n := range said.Nets {
+		for _, name := range n.Pins {
+			b.fail(n.Line, b.Connect(n.Net, b.pins(n.Line, name)...))
+		}
+	}
+}
+
 // wishes takes over where things should stand.
 func (b *builder) wishes(said *report) {
 	d := b.Design
@@ -244,6 +276,11 @@ func (b *builder) wishes(said *report) {
 		}
 		d.Between = append(d.Between, board.Between{Slot: b.comp(s.Line, s.Ref), A: b.comp(s.Line, s.A), B: b.comp(s.Line, s.B)})
 	}
+	b.places(said)
+}
+
+func (b *builder) places(said *report) {
+	d := b.Design
 	for _, e := range said.Edges {
 		along := -1.0
 		if e.At != nil {

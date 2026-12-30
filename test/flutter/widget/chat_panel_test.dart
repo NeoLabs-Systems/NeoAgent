@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:neoagent_flutter/main.dart';
@@ -27,6 +28,43 @@ NeoAgentController _buildController() {
     ),
   ];
   return controller;
+}
+
+/// Shows a chat of 40 messages, which starts at its end.
+Future<ScrollPosition> _pumpLongChat(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(900, 900);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  final controller = _buildController();
+  addTearDown(controller.dispose);
+  controller.chatMessages = <ChatEntry>[
+    for (var i = 0; i < 40; i++)
+      ChatEntry(
+        id: 'msg-$i',
+        role: i.isEven ? 'user' : 'assistant',
+        content: 'Message $i with enough text to take up a full line.',
+        platform: 'web',
+        createdAt: DateTime.utc(2026, 8, 9, 10, i),
+      ),
+  ];
+  await tester.pumpWidget(
+    MaterialApp(
+      home: Scaffold(
+        body: ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => ChatPanel(controller: controller),
+        ),
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  final position = tester
+      .state<ScrollableState>(find.byType(Scrollable).first)
+      .position;
+  expect(position.pixels, closeTo(position.maxScrollExtent, 1));
+  return position;
 }
 
 void main() {
@@ -116,9 +154,8 @@ void main() {
     controller.notifyListeners();
     await tester.pumpAndSettle();
 
-    ScrollPosition position() => tester
-        .state<ScrollableState>(find.byType(Scrollable).first)
-        .position;
+    ScrollPosition position() =>
+        tester.state<ScrollableState>(find.byType(Scrollable).first).position;
     expect(position().pixels, closeTo(position().maxScrollExtent, 1));
     expect(
       find.textContaining('Late message 29', findRichText: true),
@@ -138,47 +175,54 @@ void main() {
   testWidgets('a light drag from the bottom is not pulled back', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(900, 900);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
-    final controller = _buildController();
-    addTearDown(controller.dispose);
-    controller.chatMessages = <ChatEntry>[
-      for (var i = 0; i < 40; i++)
-        ChatEntry(
-          id: 'msg-$i',
-          role: i.isEven ? 'user' : 'assistant',
-          content: 'Message $i with enough text to take up a full line.',
-          platform: 'web',
-          createdAt: DateTime.utc(2026, 8, 9, 10, i),
-        ),
-    ];
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: ListenableBuilder(
-            listenable: controller,
-            builder: (context, _) => ChatPanel(controller: controller),
-          ),
-        ),
-      ),
-    );
-    await tester.pumpAndSettle();
-
-    ScrollPosition position() => tester
-        .state<ScrollableState>(find.byType(Scrollable).first)
-        .position;
-    expect(position().pixels, closeTo(position().maxScrollExtent, 1));
+    final position = await _pumpLongChat(tester);
 
     // Stay inside the old 120px near-bottom band. Auto-follow used to jump
     // the thread back to the end on the next metrics pass.
     await tester.drag(find.byType(Scrollable).first, const Offset(0, 80));
     await tester.pumpAndSettle();
 
-    expect(position().pixels, lessThan(position().maxScrollExtent - 40));
+    expect(position.pixels, lessThan(position.maxScrollExtent - 40));
     expect(find.byTooltip('Scroll to bottom'), findsOneWidget);
+  });
+
+  testWidgets('the smallest scroll up counts, and the end is found again', (
+    tester,
+  ) async {
+    final position = await _pumpLongChat(tester);
+    final pointer = TestPointer(1, PointerDeviceKind.trackpad)
+      ..hover(tester.getCenter(find.byType(Scrollable).first));
+
+    for (var step = 1; step <= 5; step++) {
+      await tester.sendEventToBinding(pointer.scroll(const Offset(0, -2)));
+      await tester.pumpAndSettle();
+      expect(position.pixels, closeTo(position.maxScrollExtent - 2 * step, .1));
+    }
+    expect(find.byTooltip('Scroll to bottom'), findsOneWidget);
+
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, 20)));
+    await tester.pumpAndSettle();
+    expect(position.pixels, position.maxScrollExtent);
+    expect(find.byTooltip('Scroll to bottom'), findsNothing);
+  });
+
+  testWidgets('the notches of a wheel glide and add up', (tester) async {
+    final position = await _pumpLongChat(tester);
+    final pointer = TestPointer(1, PointerDeviceKind.mouse)
+      ..hover(tester.getCenter(find.byType(Scrollable).first));
+
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, -100)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 30));
+    final moved = position.maxScrollExtent - position.pixels;
+    expect(moved, inExclusiveRange(1, 100));
+    await tester.sendEventToBinding(pointer.scroll(const Offset(0, -100)));
+    await tester.pumpAndSettle();
+    expect(position.pixels, closeTo(position.maxScrollExtent - 200, .1));
+
+    await tester.tap(find.byTooltip('Scroll to bottom'));
+    await tester.pumpAndSettle();
+    expect(position.pixels, position.maxScrollExtent);
+    expect(find.byTooltip('Scroll to bottom'), findsNothing);
   });
 }

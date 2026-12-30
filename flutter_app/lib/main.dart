@@ -140,6 +140,7 @@ import 'src/auth/auth_provider_icon.dart';
 import 'src/security/password_strength.dart';
 import 'src/setup_diagnostics_service.dart';
 import 'src/signup_keys.dart';
+import 'src/smooth_scroll.dart';
 import 'src/agent_import_service.dart';
 import 'src/telecom_bridge.dart';
 import 'src/text_file_saver.dart';

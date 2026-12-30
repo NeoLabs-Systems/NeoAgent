@@ -24,7 +24,7 @@ var guide string
 
 var language = script.Language{
 	Main: mainFile, Guide: guide, Words: words,
-	Order: []string{"lib/shapes.js", "lib/placing.js", "lib/solids.js", "lib/motion.js", "lib/printing.js", "lib/parts.js", "lib/hardware.js", "lib/bought.js"},
+	Order: []string{"lib/shapes.js", "lib/placing.js", "lib/solids.js", "lib/motion.js", "lib/printing.js", "lib/parts.js", "lib/draft.js", "lib/hardware.js", "lib/bought.js"},
 	Slow:  "Look for an endless loop, very fine detail in field, bend or hollow, or thousands of cuts one by one: pass many tools to a single cut.",
 }
 
@@ -69,6 +69,7 @@ type measures struct {
 	Group    string     `json:"group,omitempty"`
 	Count    int        `json:"count,omitempty"`
 	Bought   bool       `json:"bought,omitempty"`
+	Prop     bool       `json:"prop,omitempty"` // only shows the use, and is in no 3D file
 	Size     [3]float64 `json:"size"`
 	Min      [3]float64 `json:"min"`
 	Max      [3]float64 `json:"max"`

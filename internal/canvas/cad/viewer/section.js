@@ -38,7 +38,7 @@ export class Section {
     this.counts = [];
     this.group.clear();
     if (!this.axis) return;
-    const side = 2 * bounds.getSize(new Vector3()).length();
+    const side = 4 * bounds.getSize(new Vector3()).length();
     parts.forEach((part, i) => {
       if (!part.visible) return;
       for (const [faces, op] of [[BackSide, IncrementWrapStencilOp], [FrontSide, DecrementWrapStencilOp]]) {

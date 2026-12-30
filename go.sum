@@ -13,6 +13,8 @@ github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAw
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261227223815-450cf0d5cdda h1:/vN7otOP1WqdHyLi6MeZ9d+x7mghPlNtFkOYHLgB1OU=
 github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261227223815-450cf0d5cdda/go.mod h1:zLUo6rSOvkCF6/QPkW/++xqtwsSqhZkTRqUKxbC7/54=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261230151847-bef55a1e8bb8 h1:kJkKA/G/5hSRUq4D4YM9CqPkTr/C2i6B6g45OJP4JyU=
+github.com/NeoLabs-Systems/neolabs-go v0.3.5-0.20261230151847-bef55a1e8bb8/go.mod h1:zLUo6rSOvkCF6/QPkW/++xqtwsSqhZkTRqUKxbC7/54=
 github.com/agnivade/levenshtein v1.2.1 h1:EHBY3UOn1gwdy/VbFwgo4cxecRznFk7fKWN1KOX7eoM=
 github.com/agnivade/levenshtein v1.2.1/go.mod h1:QVVI16kDrtSuwcpd0p1+xMC6Z/VfhtCyDIjcwga4/DU=
 github.com/ajstarks/svgo v0.0.0-20180226025133-644b8db467af h1:wVe6/Ea46ZMeNkQjjBW6xcqyQA/j5e0D6GytH95g0gQ=

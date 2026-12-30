@@ -24,6 +24,8 @@ type Caller struct {
 	Owner
 	// RunID is the run whose answer the user reads.
 	RunID string
+	// HelperID is the helper of that run that makes the call, if one does.
+	HelperID string
 	// Chat is true when the user reads along in a messenger, which shows no
 	// canvas.
 	Chat bool
@@ -88,7 +90,7 @@ func (t *AgentTools) Open(ctx context.Context, caller Caller, req OpenRequest) (
 	if err != nil {
 		return nil, err
 	}
-	if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
+	if _, err := t.begin(ctx, caller, c.ID); err != nil {
 		return nil, err
 	}
 	info := module.Info()
@@ -152,16 +154,39 @@ func (t *AgentTools) Read(ctx context.Context, caller Caller, req ReadRequest) (
 	return answer, err
 }
 
+// begin finds a canvas to work on. The user sees from the start that it is worked on.
+func (t *AgentTools) begin(ctx context.Context, caller Caller, id string) (Canvas, error) {
+	c, err := t.Service.cfg.Store.get(ctx, caller.UserID, id)
+	if err != nil {
+		return c, err
+	}
+	t.Service.takeUp(id, caller.RunID, caller.HelperID)
+	return c, t.Service.WorkedOn(ctx, c, caller.RunID)
+}
+
+// Draft takes the change of a canvas_edit that the agent is still writing. As long as it
+// has not said which canvas it means, that is the only one of its run.
+func (t *AgentTools) Draft(ctx context.Context, caller Caller, id string, change Change) {
+	if id == "" {
+		if all, err := t.Service.cfg.Store.ofRun(ctx, caller.UserID, caller.RunID); err == nil && len(all) == 1 {
+			id = all[0].ID
+		}
+	}
+	if c, err := t.begin(ctx, caller, id); err == nil {
+		t.Service.Draft(c, change)
+	}
+}
+
+// RunEnded says that nothing more comes from a run.
+func (t *AgentTools) RunEnded(runID string) { t.Service.RunEnded(runID) }
+
 // Edit answers canvas_edit.
 func (t *AgentTools) Edit(ctx context.Context, caller Caller, id string, change Change) (*Answer, error) {
-	c, err := t.Service.cfg.Store.get(ctx, caller.UserID, id)
+	c, err := t.begin(ctx, caller, id)
 	if err != nil {
 		return nil, err
 	}
-	// Before the build, which can take a while: the user sees it from the start.
-	if err := t.Service.WorkedOn(ctx, c, caller.RunID); err != nil {
-		return nil, err
-	}
+	t.Service.settle(id, false)
 	byUser, err := t.byUser(ctx, c)
 	if err != nil {
 		return nil, err

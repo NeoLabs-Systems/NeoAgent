@@ -25,8 +25,8 @@ func canvasModules(owned canvasFiles, computers *runtime.Manager) []canvas.Modul
 	return []canvas.Module{cad.New(scripts), pcb.New(scripts, owned), design.New(owned, drawPage(computers))}
 }
 
-func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), modules []canvas.Module) *canvas.Service {
-	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Emit: emit, Modules: modules})
+func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), link *engineLink, modules []canvas.Module) *canvas.Service {
+	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Emit: emit, Working: link.going, Modules: modules})
 }
 
 // drawPage draws designs in the browser of the user's computer.

@@ -25,6 +25,11 @@ const beside = query.get("embedded") === "beside"; // of the chat, which can hav
 
 let state; // what the server last told
 let viewer, viewing = 0; // the version the user went back to, 0 for the newest
+let shown; // the key of the build on the stage
+
+// unfinished says that an agent is still at work on what is on the stage. Until it is
+// done there is only an impression of it, and nothing to do with it.
+const unfinished = () => Boolean(state.making) && !viewing;
 
 // tell passes something to the app around the page.
 function tell(message) {
@@ -64,6 +69,23 @@ async function load() {
   await render(next);
 }
 
+// refresh loads what is new. What changes meanwhile is loaded after that, once.
+let loading = false, outdated = false;
+
+async function refresh() {
+  outdated = true;
+  if (loading) return;
+  loading = true;
+  try {
+    while (outdated && !viewing) {
+      outdated = false;
+      await load();
+    }
+  } finally {
+    loading = false;
+  }
+}
+
 async function render(next) {
   state = next;
   document.title = state.canvas.title;
@@ -71,19 +93,30 @@ async function render(next) {
   drawBanner();
   const { build } = state;
   empty.hidden = Boolean(build);
-  firstVersion.hidden = false;
-  if (!build) return;
-  viewer ??= await mountViewer(state.canvas.kind);
-  drawControls(build.controls ?? []);
-  await display(build);
+  empty.replaceChildren(...(unfinished() ? coming(t("emptyText")) : [el("b", {}, t("nothingTitle")), el("p", {}, t("nothingText"))]));
+  drawControls(build?.controls ?? []);
+  if (unfinished()) veil(true);
+  if (build) {
+    viewer ??= await mountViewer(state.canvas.kind);
+    if (build.key !== shown) await display(build);
+  }
+  veil(unfinished());
+}
+
+function veil(on) {
+  stage.classList.toggle("making", on);
+  stage.inert = on;
+  sign.hidden = !on || !state.build;
 }
 
 // display puts a build on the stage.
 async function display(build) {
   try {
+    shown = build.key;
     await viewer.show(build);
   } catch {
-    say(t("failed"));
+    shown = undefined;
+    if (!unfinished()) say(t("failed")); // the next draft is on its way
   }
 }
 
@@ -121,7 +154,7 @@ function drawBar() {
   if (document.activeElement !== title) title.textContent = state.canvas.title;
   versionsButton.hidden = !state.versions?.length;
   versionsButton.lastChild.textContent = `v${state.version.version}`;
-  saveButton.hidden = !state.build;
+  saveButton.hidden = !state.build || unfinished();
 }
 
 function versionList() {
@@ -138,9 +171,10 @@ function visit(version) {
   busy(load);
 }
 
-// formatList offers the whole and, when there are few, every part beside it.
+// formatList offers the whole and, when there are few, every part beside it. A prop is
+// only there to look at.
 function formatList() {
-  const parts = state.build.scene?.parts ?? [], byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
+  const parts = (state.build.scene?.parts ?? []).filter((p) => !p.prop), byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
   const file = (format, part) => `export/${format}?version=${state.version.version}${part ? `&part=${encodeURIComponent(part)}` : ""}`;
   const one = (p) => byPart.map((e) => formatButton(e.label, p.name, file(e.format, p.name)));
   const whole = state.exports.map((e) => formatButton(e.label, byPart.includes(e) ? t("whole") : "", file(e.format)));
@@ -171,15 +205,15 @@ const banner = el("div", { className: "banner", hidden: true });
 const hints = el("button", { type: "button", className: "chip warn", hidden: true, onclick: () => menu(hints, hintList()) });
 
 function drawBanner() {
-  const newest = state.versions?.[0], shown = state.version.version;
+  const newest = state.versions?.[0], { version } = state.version;
   if (viewing && newest) {
-    banner.replaceChildren(el("span", {}, t("viewing", { n: shown })),
+    banner.replaceChildren(el("span", {}, t("viewing", { n: version })),
       el("button", { type: "button", className: "button quiet", onclick: () => visit(0) }, t("back")),
-      el("button", { type: "button", className: "button", onclick: () => restore(shown) }, t("restore")));
+      el("button", { type: "button", className: "button", onclick: () => restore(version) }, t("restore")));
   } else if (newest?.problem) {
     banner.replaceChildren(el("span", { title: newest.problem }, t("behind")), el("span"));
   }
-  banner.hidden = !(viewing || newest?.problem);
+  banner.hidden = !(viewing || newest?.problem) || unfinished();
   const found = state.build?.findings ?? [];
   hints.hidden = !found.length;
   hints.replaceChildren(icon("hint"), found.length === 1 ? t("one hint") : t("hints", { n: found.length }));
@@ -203,16 +237,17 @@ let wanted, trying = false, panelWanted = true;
 
 // set changes what is on the stage, also when that is not the newest version.
 function set(change) {
-  const shown = state.version.version;
-  const from = shown === state.versions[0].version ? {} : { restore: shown };
+  const { version } = state.version;
+  const from = version === state.versions[0].version ? {} : { restore: version };
   viewing = 0;
   return busy(async () => render(await call("change", { ...from, ...change })));
 }
 
 function drawControls(list) {
-  controlsButton.hidden = !list.length;
-  if (list.length) controls.show(list);
-  panel.hidden = !list.length || !panelWanted;
+  const none = !list.length || unfinished();
+  controlsButton.hidden = none;
+  if (!none) controls.show(list);
+  panel.hidden = none || !panelWanted;
 }
 
 function showControls(on) {
@@ -239,8 +274,8 @@ let lost = false;
 
 function listen() {
   const events = new EventSource("events");
-  events.onopen = () => { if (lost) load().catch(() => {}); lost = false; };
-  events.onmessage = () => { if (!viewing) load().catch(() => {}); };
+  events.onopen = () => { if (lost) refresh().catch(() => {}); lost = false; };
+  events.onmessage = () => { refresh().catch(() => {}); };
   events.onerror = () => {
     if (!lost) say(t("offline"));
     lost = true;
@@ -253,10 +288,12 @@ function reconnect() {
   load().then(listen, (error) => { if (error.status !== 401 && error.status !== 404) setTimeout(reconnect, 3000); });
 }
 
-const firstVersion = el("p", { hidden: true }, t("emptyText")); // hidden until it is known that there is none
-const empty = el("div", { className: "empty", hidden: true }, el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), firstVersion);
+const coming = (text = "") => [el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, text)];
+const empty = el("div", { className: "empty", hidden: true }, coming()); // until it is known what there is
 const tray = el("div", { className: "tray" }, hints);
+const sign = el("div", { className: "sign", hidden: true }, el("div", { className: "pulse" }), t("making"));
 stage.append(empty, banner, working, tray);
+stage.after(sign);
 
 waiting(load).then(listen, (error) => {
   empty.replaceChildren(el("b", {}, error.status === 401 || error.status === 404 ? t("gone") : error.message));

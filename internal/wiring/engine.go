@@ -80,6 +80,16 @@ func (l *engineLink) get() *agent.Engine {
 	return l.e
 }
 
+// going says whether a run is not over yet.
+func (l *engineLink) going(runID string) bool {
+	e := l.get()
+	if e == nil {
+		return false
+	}
+	_, ok := e.RunInfo(runID)
+	return ok
+}
+
 var errEngineNotReady = errors.New("The agent engine is starting.")
 
 // ── Settings and models ─────────────────────────────────────────────────────

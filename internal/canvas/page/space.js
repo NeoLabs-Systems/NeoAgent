@@ -86,10 +86,10 @@ export class Space {
     return [iconButton("fit", t("fit"), () => this.bounds && this.fit()), look];
   }
 
-  // settle measures what now stands on the stage. The camera only moves when
-  // that has another size than before.
-  settle() {
-    this.bounds = new Box3().setFromObject(this.model);
+  // settle takes the space that is now in use on the stage. The camera only moves
+  // when that has another size than before.
+  settle(bounds = new Box3().setFromObject(this.model)) {
+    this.bounds = bounds;
     const size = this.bounds.getSize(new Vector3()).length() || 1;
     if (!this.size || size > 1.35 * this.size || size < 0.7 * this.size) this.fit(size);
     this.drawFloor(size);

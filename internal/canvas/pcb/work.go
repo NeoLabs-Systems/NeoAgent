@@ -59,6 +59,17 @@ func (m *Module) make(ctx context.Context, w *work) error {
 	return nil
 }
 
+// sketch shows the components of a board that is still being described.
+func (m *Module) sketch(ctx context.Context, src canvas.Source) (*canvas.Result, error) {
+	b, err := m.source.Read(ctx, src)
+	if err != nil {
+		return nil, err
+	}
+	l := layout.Sketch(b.Design)
+	scene, assets, err := look.Scene(look.Board{Design: b.Design, Layout: l, Ink: ink.Draw(b.Design, l), Reports: []*verdict.Report{}}, []situations.Curve{})
+	return &canvas.Result{Controls: b.Controls, Scene: scene, Assets: assets}, err
+}
+
 // layouts remembers the last ones. They are what takes time, and most changes to a
 // source, such as a quote or a reason, leave them as they are.
 type layouts struct {

@@ -283,3 +283,24 @@ func TestTheGuideIsTrue(t *testing.T) {
 		t.Error(err)
 	}
 }
+
+// TestDraftsShowThePageSoFar cuts a page off anywhere.
+func TestDraftsShowThePageSoFar(t *testing.T) {
+	t.Parallel()
+	whole := `<title>Card</title><meta name="artboard" content="400x300"><style>h1{color:red}</style><h1 class="big">Hello</h1><img src="logo.png"><p>World`
+	shown := func(page string) string {
+		r, err := New(shelf{}, nil).Build(t.Context(), canvas.Source{Files: canvas.Files{"index.html": page}, Draft: true})
+		if err != nil {
+			return ""
+		}
+		return asset(r, "index.html")
+	}
+	for i := range whole {
+		if page := shown(whole[:i]); strings.Contains(page, `class="bi<`) || strings.HasSuffix(page, `<h1 class`) {
+			t.Errorf("half a tag is shown of %q: %s", whole[:i], page)
+		}
+	}
+	if page := shown(whole[:strings.Index(whole, "lo</h1>")]); !strings.Contains(page, "Hel") {
+		t.Errorf("the text that is there is missing: %s", page)
+	}
+}

@@ -32,7 +32,7 @@ func newBuilds() *builds { return &builds{byKey: map[string]*list.Element{}, rec
 
 // buildKey is a digest of a source.
 func buildKey(src Source) (string, error) {
-	raw, err := json.Marshal([]any{src.Files, src.Values})
+	raw, err := json.Marshal([]any{src.Files, src.Values, src.Draft})
 	if err != nil {
 		return "", err
 	}
