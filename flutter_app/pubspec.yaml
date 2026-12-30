@@ -54,6 +54,7 @@ dependencies:
   web: ^1.1.1
   webview_flutter: ^4.14.1
   flutter_markdown_plus: ^1.1.0
+  markdown: ^7.4.0
 
 dependency_overrides:
   flutter_secure_storage_linux:

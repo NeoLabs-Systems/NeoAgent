@@ -1091,10 +1091,18 @@ class _ChatBubble extends StatelessWidget {
 
   Widget _messageMarkdown(BuildContext context, bool isUser) {
     final theme = Theme.of(context);
+    final code = theme.textTheme.bodyMedium?.copyWith(
+      fontFamily: GoogleFonts.geistMono().fontFamily,
+      backgroundColor: _bgPrimary,
+      color: isUser ? Colors.white : _textPrimary,
+    );
     return MarkdownBody(
       data: entry.content,
       selectable: false,
       imageBuilder: _markdownImageLink,
+      builders: <String, MarkdownElementBuilder>{
+        'pre': _CodeBlockBuilder(code),
+      },
       onTapLink: linkController == null
           ? null
           : (_, href, _) {
@@ -1108,11 +1116,7 @@ class _ChatBubble extends StatelessWidget {
           fontSize: 14.5,
           height: 1.62,
         ),
-        code: theme.textTheme.bodyMedium?.copyWith(
-          fontFamily: GoogleFonts.geistMono().fontFamily,
-          backgroundColor: _bgPrimary,
-          color: isUser ? Colors.white : _textPrimary,
-        ),
+        code: code,
         blockquoteDecoration: BoxDecoration(
           borderRadius: BorderRadius.circular(14),
           color: const Color(0x22000000),

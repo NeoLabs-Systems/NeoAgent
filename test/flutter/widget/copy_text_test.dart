@@ -65,6 +65,37 @@ void main() {
     expect(find.byTooltip('Copy'), findsNWidgets(2));
   });
 
+  testWidgets('a code block is copied without the text around it', (
+    tester,
+  ) async {
+    final copied = _clipboard(tester);
+    final controller = NeoAgentController(
+      backendClient: BackendClient(),
+      healthBridge: HealthBridge(),
+    );
+    addTearDown(controller.dispose);
+    controller.chatMessages = <ChatEntry>[
+      ChatEntry(
+        id: 'answer',
+        role: 'assistant',
+        content: 'Run:\n\n```sh\nneoagent status\nneoagent logs\n```\n\nDone?',
+        platform: 'web',
+        createdAt: DateTime.utc(2026, 8, 9, 10),
+      ),
+    ];
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: ChatPanel(controller: controller)),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byTooltip('Copy'), findsNWidgets(2));
+    await tester.tap(find.byTooltip('Copy').first);
+    await tester.pump(const Duration(seconds: 3));
+    expect(copied, <String>['neoagent status\nneoagent logs']);
+  });
+
   testWidgets('text marked by touch in a browser can be copied', (
     tester,
   ) async {
