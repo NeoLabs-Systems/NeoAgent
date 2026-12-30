@@ -1,6 +1,6 @@
 // Bodies: centred on x and y, standing on z = 0, unless they are moved.
 (({ kernel, internal }) => {
-  const { Shape, facets, number, size, describe, polygon, circle, rect } = internal;
+  const { Shape, facets, number, size, describe, circle, rect } = internal;
 
   // made wraps a surface that is new, and remembers the line that made it, so
   // that a face the user clicks leads back to the source.
@@ -42,9 +42,6 @@
     }
 
     transform(matrix) { return new Solid(kernel.transform(this.handle, matrix)); }
-    move(x = 0, y = 0, z = 0) {
-      return this.transform([1, 0, 0, 0, 1, 0, 0, 0, 1, number(x, "x"), number(y, "y"), number(z, "z")]);
-    }
     scale(x, y = x, z = x) {
       return this.transform([number(x, "scale"), 0, 0, 0, number(y, "scale"), 0, 0, 0, number(z, "scale"), 0, 0, 0]);
     }
@@ -52,16 +49,6 @@
       const i = "xyz".indexOf(axis);
       if (i < 0 || String(axis).length !== 1) throw new RangeError(`mirror takes "x", "y" or "z", got ${describe(axis)}`);
       return this.scale(...[0, 1, 2].map((k) => (k === i ? -1 : 1)));
-    }
-    // rotate turns around x, then y, then z, through the origin.
-    rotate(x = 0, y = 0, z = 0) {
-      const [a, b, c] = [x, y, z].map((d) => number(d, "rotate") * Math.PI / 180);
-      const [ca, sa, cb, sb, cc, sc] = [Math.cos(a), Math.sin(a), Math.cos(b), Math.sin(b), Math.cos(c), Math.sin(c)];
-      return this.transform([
-        cb * cc, cb * sc, -sb,
-        sa * sb * cc - ca * sc, sa * sb * sc + ca * cc, sa * cb,
-        ca * sb * cc + sa * sc, ca * sb * sc - sa * cc, ca * cb,
-        0, 0, 0]);
     }
     // drop sets the body down on z = 0.
     drop() { return this.move(0, 0, -this.bounds.min[2]); }
@@ -129,6 +116,8 @@
     }
   }
 
+  Object.assign(Solid.prototype, internal.placing);
+
   // An edge treatment as levels from the end face inwards: how high above the
   // face, and how far the outline is drawn in there.
   function edge(option, what) {
@@ -144,10 +133,9 @@
 
   // drawIn says for every corner of an outline which way it moves when the
   // outline is drawn in by 1, and how much of that the outline can take.
-  function drawIn(shape) {
-    const ways = new Map();
+  function drawIn(rings) {
     let most = Infinity;
-    for (const ring of shape.rings) {
+    const ways = rings.flatMap((ring) => {
       const n = ring.length;
       const normals = ring.map((p, i) => {
         const q = ring[(i + 1) % n], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy);
@@ -157,21 +145,36 @@
         const a = normals[(i + n - 1) % n], b = normals[i], k = 1 / Math.max(1e-6, 1 + a[0] * b[0] + a[1] * b[1]);
         return [(a[0] + b[0]) * k, (a[1] + b[1]) * k];
       });
-      ring.forEach((p, i) => {
-        const [nx, ny, length] = normals[i], a = moves[i], b = moves[(i + 1) % n];
-        const shrink = -((b[0] - a[0]) * ny - (b[1] - a[1]) * nx);
+      normals.forEach(([nx, ny, length], i) => {
+        const a = moves[i], b = moves[(i + 1) % n], shrink = -((b[0] - a[0]) * ny - (b[1] - a[1]) * nx);
         if (shrink > 1e-9) most = Math.min(most, length / shrink);
-        ways.set(`${p[0]},${p[1]}`, a);
       });
-    }
+      return moves;
+    });
     return { ways, most };
   }
 
-  // rebuild extrudes an outline with a number of levels and lets place put
-  // every point of every level where it belongs.
-  function rebuild(what, shape, levels, place) {
-    const raw = kernel.extrude(shape.handle, levels - 1, levels - 2, 0, 1, 1);
-    return made(kernel.warp(raw, (x, y, z) => place(x, y, Math.round(z))), what);
+  // rebuild makes a body from an outline that place puts somewhere at every
+  // level: place takes a point, the level and the number of the point. flat is
+  // the outline of an end the way it lies in its own plane, which is what has to
+  // be divided into triangles: those of another outline could fold over.
+  function rebuild(what, rings, levels, place, flat = place) {
+    const count = rings.flat().length, points = [], triangles = [];
+    const at = (put, i) => { let k = 0; return rings.map((ring) => ring.map(([x, y]) => put(x, y, i, k++))); };
+    for (let i = 0; i < levels; i++) points.push(at(place, i).flat(2));
+    for (let i = 0; i < levels - 1; i++) {
+      let first = i * count;
+      for (const { length } of rings) {
+        for (let k = 0; k < length; k++) {
+          const a = first + k, b = first + (k + 1) % length;
+          triangles.push(a, b, b + count, a, b + count, a + count);
+        }
+        first += length;
+      }
+    }
+    const end = (i) => kernel.fill(at(flat, i).map((ring) => ring.flatMap(([x, y]) => [x, y])));
+    triangles.push(...end(0).reverse(), ...end(levels - 1).map((k) => k + (levels - 1) * count));
+    return made(kernel.mesh(points.flat(), triangles), what);
   }
 
   // turn is how many degrees of twist one layer takes.
@@ -185,15 +188,15 @@
     if (twist || taper !== 1) throw new RangeError("twist and taper do not go together with rounded or chamfered edges");
     const above = upper.at(-1)[0], below = lower.at(-1)[0];
     if (above + below > h) throw new RangeError(`the edges need ${above + below} of height, but the body is ${h} high`);
-    const { ways, most } = drawIn(this), deepest = Math.max(upper[0][1], lower[0][1]);
+    const rings = this.rings, { ways, most } = drawIn(rings), deepest = Math.max(upper[0][1], lower[0][1]);
     if (deepest > most * 1.0001) {
       throw new RangeError(`an edge of ${deepest} does not fit this outline: its tightest spot takes ${Math.floor(most * 100) / 100} at most`);
     }
     const levels = [...lower, ...upper.map(([z, inset]) => [h - z, inset]).reverse()]
       .filter(([z], i, all) => i === 0 || z - all[i - 1][0] > 1e-6);
-    return rebuild("extrude", this, levels.length, (x, y, i) => {
-      const [z, inset] = levels[i], way = ways.get(`${x},${y}`), by = Math.min(inset, most * 0.999);
-      return [x + way[0] * by, y + way[1] * by, z];
+    return rebuild("extrude", rings, levels.length, (x, y, i, k) => {
+      const [z, inset] = levels[i], by = Math.min(inset, most * 0.999);
+      return [x + ways[k][0] * by, y + ways[k][1] * by, z];
     });
   };
 
@@ -226,10 +229,10 @@
       up = sub(up, times(next, dot(up, next)));
       return frame;
     });
-    return rebuild("sweep", this, points.length, (x, y, i) => {
+    return rebuild("sweep", this.rings, points.length, (x, y, i) => {
       const f = frames[i], off = add(times(f.right, x), times(f.up, y));
       return add(f.p, sub(off, times(f.along, dot(off, f.plane) / dot(f.along, f.plane))));
-    });
+    }, (x, y) => [x, y]);
   };
 
   // loft joins outlines at different heights: loft([[shape, z], ...]).
@@ -259,13 +262,9 @@
       return hits[0];
     };
     const radii = rings.map((r, i) => angles.map((a) => reach(r, a, i)));
-    const unitRing = polygon(angles.map((a) => [Math.cos(a), Math.sin(a)]));
-    return rebuild("loft", unitRing, sections.length, (x, y, i) => {
-      const angle = wrap(Math.atan2(y, x));
-      let k = angles.findIndex((a) => Math.abs(a - angle) < 5e-4);
-      if (k < 0) k = 0;
-      const r = radii[i][k], { center } = rings[i];
-      return [center[0] + r * Math.cos(angles[k]), center[1] + r * Math.sin(angles[k]), sections[i][1]];
+    return rebuild("loft", [angles.map((a) => [Math.cos(a), Math.sin(a)])], sections.length, (x, y, i, k) => {
+      const { center } = rings[i], r = radii[i][k];
+      return [center[0] + r * x, center[1] + r * y, sections[i][1]];
     });
   }
 

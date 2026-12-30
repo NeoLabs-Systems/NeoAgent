@@ -118,17 +118,19 @@ function visit(version) {
   busy(load);
 }
 
+// formatList offers the whole and, when there are few, every part beside it.
 function formatList() {
-  const parts = state.build.scene?.parts ?? [];
+  const parts = state.build.scene?.parts ?? [], byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
   const file = (format, part) => `export/${format}?version=${state.version.version}${part ? `&part=${encodeURIComponent(part)}` : ""}`;
-  return state.exports.flatMap((e) => [
-    formatButton(e.label, parts.length > 1 && e.byPart ? t("whole") : "", file(e.format)),
-    ...(e.byPart && parts.length > 1 ? parts.map((p) => formatButton(e.label, p.name, file(e.format, p.name))) : []),
-  ]);
+  const one = (p) => byPart.map((e) => formatButton(e.label, p.name, file(e.format, p.name)));
+  const whole = state.exports.map((e) => formatButton(e.label, byPart.includes(e) ? t("whole") : "", file(e.format)));
+  if (parts.length * byPart.length <= 8) return [...whole, ...parts.flatMap(one)];
+  const pick = (p) => el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); menu(saveButton, one(p)); } }, el("span", {}, p.name));
+  return [...whole, el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); menu(saveButton, parts.map(pick)); } }, el("span", {}, t("onePart")), el("small", {}, "›"))];
 }
 
 function formatButton(label, what, path) {
-  return el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); save(path); } }, el("span", {}, label), el("small", {}, what));
+  return el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); save(path); } }, el("span", {}, t(label)), el("small", {}, what));
 }
 
 // save fetches first, so that a failure can be told instead of saved.

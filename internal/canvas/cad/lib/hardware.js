@@ -1,6 +1,6 @@
 // Everyday hardware: metric screws, nuts, inserts, threads and gears.
 (({ internal }) => {
-  const { Shape, size, describe, facets, box, circle, cylinder, ngon, polygon, union } = internal;
+  const { size, number, describe, facets, box, circle, cylinder, ngon, polygon, union } = internal;
 
   // Millimetres. clear: free hole; head and deep: cap screw (ISO 4762); flat:
   // countersunk head (ISO 10642); nut: across flats and height (ISO 4032);
@@ -91,7 +91,14 @@
     return bore ? body.cut(cylinder(bore, width + 2).move(0, 0, -1)) : body;
   }
 
-  Object.assign(globalThis, { hole, screwHole, insertHole, thread, gear });
-  // From here on a script reaches the kernel only through the words above.
-  delete globalThis.kernel;
+  // meshing is how far a gear has to be turned so that its teeth fit into those
+  // of another one, which is turned by turned; toward is the direction from that
+  // one to the gear, both in degrees and seen from the same side.
+  function meshing(from, to, toward = 0, turned = 0) {
+    const a = size(from, "gear teeth"), b = size(to, "gear teeth");
+    return number(toward, "direction") * (1 + a / b) + 180 + 180 / b - number(turned, "turned") * a / b;
+  }
+
+  Object.assign(internal, { metric });
+  Object.assign(globalThis, { hole, screwHole, insertHole, thread, gear, meshing });
 })(globalThis);

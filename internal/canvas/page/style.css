@@ -59,6 +59,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
 .card p { margin: 0; color: var(--ink-2); font-size: 13px; }
 .card .row { display: flex; gap: 4px; margin-top: var(--space-1); }
+.card.motion { display: flex; align-items: center; gap: var(--space-1); width: min(300px, 100%); padding: 3px var(--space-3) 3px 5px; }
 .banner { position: absolute; top: var(--space-2); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: var(--space-1); padding: 4px 4px 4px 14px; background: var(--raised); border: 1px solid var(--line-2); border-radius: 999px; box-shadow: 0 4px 16px var(--shadow); font-size: 13px; z-index: 3; white-space: nowrap; max-width: calc(100% - 132px); }
 .banner span { overflow: hidden; text-overflow: ellipsis; }
 .banner .button { padding: 5px 12px; border-radius: 999px; }
@@ -99,6 +100,8 @@ input[type="color"] { width: 40px; height: 28px; padding: 2px; border: 1px solid
 .menu button:hover, .menu button[aria-current="true"] { background: var(--wash); }
 .menu small { color: var(--ink-3); font-size: 12px; }
 .menu small.bad { color: var(--danger); }
+.menu .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px; }
+.menu .chip { display: inline-flex; width: auto; padding: 4px 12px; border: 1px solid var(--line-2); border-radius: 999px; }
 .menu .says { padding: 8px 10px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
 .menu .says + .says { border-top: 1px solid var(--line); }
 .menu .says small { display: block; }

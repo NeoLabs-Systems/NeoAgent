@@ -17,6 +17,7 @@
 
 #include "manifold/cross_section.h"
 #include "manifold/manifold.h"
+#include "manifold/polygon.h"
 #include "quickjs.h"
 
 using manifold::CircularQuality;
@@ -235,6 +236,13 @@ NATIVE(shapeInfo) {
 NATIVE(shapeRings) {
   SHAPE(s, a[0]);
   return rings(ctx, s->ToPolygons());
+}
+
+// fill divides the inside of outlines into triangles, as numbers of their points.
+NATIVE(fill) {
+  std::vector<double> out;
+  for (const manifold::ivec3& t : manifold::Triangulate(contours(ctx, a[0]))) out.insert(out.end(), {double(t[0]), double(t[1]), double(t[2])});
+  return array(ctx, out);
 }
 
 // ---- solids ----------------------------------------------------------------
@@ -589,6 +597,7 @@ const JSCFunctionListEntry functions[] = {
     JS_CFUNC_DEF("shapeTransform", 2, shapeTransform),
     JS_CFUNC_DEF("shapeInfo", 1, shapeInfo),
     JS_CFUNC_DEF("shapeRings", 1, shapeRings),
+    JS_CFUNC_DEF("fill", 1, fill),
     JS_CFUNC_DEF("cube", 3, cube),
     JS_CFUNC_DEF("cylinder", 4, cylinder),
     JS_CFUNC_DEF("sphere", 2, sphere),

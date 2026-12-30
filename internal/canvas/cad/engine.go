@@ -18,7 +18,7 @@ import (
 const mainFile = "model.js"
 
 // The language of the scripts, in the order its files load.
-var libraryFiles = []string{"start.js", "shapes.js", "solids.js", "parts.js", "hardware.js"}
+var libraryFiles = []string{"start.js", "shapes.js", "placing.js", "solids.js", "motion.js", "parts.js", "hardware.js", "bought.js"}
 
 //go:embed lib/*.js
 var library embed.FS
@@ -31,8 +31,18 @@ type report struct {
 	Controls []canvas.Control `json:"controls"`
 	Parts    []part           `json:"parts"`
 	Pairs    []pair           `json:"pairs"`
+	Motion   *motion          `json:"motion"`
 	Checks   []check          `json:"checks"`
 	Notes    []note           `json:"notes"`
+}
+
+// motion is how the moving parts are played: t runs from 0 to until in seconds,
+// and every one of them has a pose for each frame and one for the end.
+type motion struct {
+	Until   float64 `json:"until"`
+	Seconds float64 `json:"seconds"`
+	Frames  int     `json:"frames"`
+	Checked int     `json:"checked"` // moments looked at for clashes
 }
 
 type part struct {
@@ -41,21 +51,30 @@ type part struct {
 	Line    int        `json:"line"`
 	Print   [3]float64 `json:"print"`
 	Origins []origin   `json:"origins"`
+	Pivot   vec        `json:"pivot,omitzero"`
+	Poses   []pose     `json:"poses,omitempty"`
+	// Mesh and Single say which meshes are all pieces and one piece of it.
+	Mesh   int `json:"mesh"`
+	Single int `json:"single"`
 
-	mesh kernel.Mesh
+	mesh, single kernel.Mesh
 }
 
-// measures are what is known about a part, in millimetres.
+// measures are what is known about a part, in millimetres. Size, volume and
+// area are those of one piece, min and max those of all.
 type measures struct {
 	Name     string     `json:"name"`
+	Group    string     `json:"group,omitempty"`
+	Count    int        `json:"count,omitempty"`
+	Bought   bool       `json:"bought,omitempty"`
 	Size     [3]float64 `json:"size"`
 	Min      [3]float64 `json:"min"`
 	Max      [3]float64 `json:"max"`
 	Volume   float64    `json:"volume"`
 	Area     float64    `json:"area"`
-	Pieces   int        `json:"pieces"`
-	Contact  float64    `json:"bedContact"`
-	Overhang float64    `json:"overhangArea"`
+	Pieces   int        `json:"pieces,omitempty"`
+	Contact  *float64   `json:"bedContact,omitempty"`
+	Overhang *float64   `json:"overhangArea,omitempty"`
 }
 
 // origin says which line made the triangles from a number on.
@@ -115,11 +134,12 @@ func (m *Module) run(ctx context.Context, src canvas.Source) (*report, error) {
 	if err := json.Unmarshal([]byte(answer), &r); err != nil {
 		return nil, fmt.Errorf("the model's report is unreadable: %w", err)
 	}
-	if len(meshes) != len(r.Parts) {
-		return nil, errors.New("the model's report does not match its meshes")
-	}
 	for i := range r.Parts {
-		r.Parts[i].mesh = meshes[i]
+		p := &r.Parts[i]
+		if p.Mesh < 0 || p.Single < p.Mesh || p.Single >= len(meshes) || (p.Poses != nil && (r.Motion == nil || len(p.Poses) != r.Motion.Frames+1)) {
+			return nil, errors.New("the model's report does not match its meshes")
+		}
+		p.mesh, p.single = meshes[p.Mesh], meshes[p.Single]
 	}
 	return &r, nil
 }

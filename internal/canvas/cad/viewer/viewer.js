@@ -6,9 +6,11 @@ import {
 } from "./vendor/three.module.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import { Mesh } from "./mesh.js";
+import { Motion } from "./motion.js";
 import { Section } from "./section.js";
 export { words } from "./words.js";
 
+const crowd = 10; // parts and groups that still fit on the stage as chips
 const looks = { angled: [0.62, -1, 0.62], front: [0, -1, 0], back: [0, 1, 0], left: [-1, 0, 0], right: [1, 0, 0], top: [0, -1e-4, 1], bottom: [0, -1e-4, -1] };
 
 const icons = {
@@ -74,17 +76,22 @@ class Viewer {
   // show loads a build. When another one is asked for meanwhile, that one wins.
   async show(build) {
     const turn = ++this.turn;
-    const parts = await Promise.all(build.scene.parts.map(async (part) => {
-      const response = await fetch(this.host.asset(build, part.asset));
-      return response.ok && { ...part, mesh: new Mesh(await response.arrayBuffer()) };
-    }));
-    if (turn !== this.turn || parts.some((p) => !p)) return;
+    const load = async (name) => {
+      const response = await fetch(this.host.asset(build, name));
+      if (!response.ok) throw new Error(`${response.status}`);
+      return response.arrayBuffer();
+    };
+    const parts = await Promise.all(build.scene.parts.map(async (part) => ({
+      ...part, mesh: new Mesh(await load(part.asset)), path: part.path && new Float32Array(await load(part.path)),
+    }))).catch(() => undefined);
+    if (turn !== this.turn || !parts) return;
     this.clear();
     this.parts = parts.map((part) => this.addPart(part));
     this.bounds = new Box3().setFromObject(this.model);
     const size = this.bounds.getSize(new Vector3()).length() || 1;
     if (!this.size || size > 1.35 * this.size || size < 0.7 * this.size) this.fit(size);
     this.drawFloor(size);
+    this.motion.show(build.scene.motion, this.parts);
     this.refresh();
     this.drawChips();
   }
@@ -95,8 +102,9 @@ class Viewer {
     }));
     surface.castShadow = surface.receiveShadow = true;
     const lines = new LineSegments(part.mesh.outline(), new LineBasicMaterial({ color: 0x1c2117, transparent: true, opacity: 0.42 }));
-    this.model.add(surface, lines);
-    return { ...part, surface, lines, get visible() { return surface.visible; } };
+    const node = new Group().add(surface, lines);
+    this.model.add(node);
+    return { ...part, node, surface, lines, get visible() { return node.visible; } };
   }
 
   clear() {
@@ -114,7 +122,7 @@ class Viewer {
   // refresh applies what is hidden and where the model is cut.
   refresh() {
     for (const p of this.parts) {
-      p.surface.visible = p.lines.visible = !this.hidden.has(p.name);
+      p.node.visible = !this.hidden.has(p.name);
       p.surface.material.clippingPlanes = p.lines.material.clippingPlanes = this.section.planes;
       p.surface.material.clipShadows = true;
     }
@@ -199,25 +207,42 @@ class Viewer {
     this.info = el("div", { className: "card", hidden: true });
     this.slider = el("div", { className: "card", hidden: true });
     this.chips = el("div", { style: "display:contents" });
-    this.host.tray.prepend(this.info, this.slider, this.chips);
+    this.motion = new Motion(this.host, { started: () => { this.select(); this.measure(); }, moved: () => this.draw() });
+    this.host.tray.prepend(this.info, this.motion.card, this.slider, this.chips);
     this.label = el("div", { className: "chip", hidden: true, style: "position:absolute;translate:-50% -50%;pointer-events:none" });
     this.stage.append(this.label);
   }
 
+  // drawChips lists what can be hidden: groups, and parts that are in none.
   drawChips() {
-    const { el } = this.host;
-    this.chips.replaceChildren(...(this.parts.length < 2 ? [] : this.parts.map((p) => {
-      const chip = el("button", {
-        type: "button", className: "chip", "aria-pressed": String(p.visible), onclick: () => {
-          if (!this.hidden.delete(p.name)) this.hidden.add(p.name);
-          this.select();
-          this.refresh();
-          chip.setAttribute("aria-pressed", String(p.visible));
-        },
-      }, el("span", { className: "dot" }), p.name);
-      chip.style.setProperty("--dot", p.color);
-      return chip;
-    })));
+    const { t, el, menu } = this.host, entries = new Map();
+    for (const p of this.parts) {
+      const key = p.group ? `group ${p.group}` : `part ${p.name}`;
+      if (!entries.has(key)) entries.set(key, { name: p.group || p.name, parts: [] });
+      entries.get(key).parts.push(p);
+    }
+    const chips = [...entries.values()].map((entry) => this.chip(entry));
+    if (chips.length > crowd) {
+      const all = el("button", { type: "button", className: "chip", onclick: () => menu(all, el("div", { className: "chips" }, chips)) }, t("parts", { count: chips.length }));
+      this.chips.replaceChildren(all);
+    } else {
+      this.chips.replaceChildren(...(chips.length < 2 ? [] : chips));
+    }
+  }
+
+  chip({ name, parts }) {
+    const { el } = this.host, seen = () => String(parts.some((p) => p.visible));
+    const chip = el("button", {
+      type: "button", className: "chip", "aria-pressed": seen(), onclick: () => {
+        const hide = parts.some((p) => p.visible);
+        for (const p of parts) hide ? this.hidden.add(p.name) : this.hidden.delete(p.name);
+        this.select();
+        this.refresh();
+        chip.setAttribute("aria-pressed", seen());
+      },
+    }, el("span", { className: "dot" }), name);
+    chip.style.setProperty("--dot", (parts.find((p) => !p.bought) ?? parts[0]).color);
+    return chip;
   }
 
   cutOpen(axis) {
@@ -255,8 +280,8 @@ class Viewer {
     canvas.addEventListener("pointerup", (e) => {
       if (!from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 5) return;
       const hit = this.hit(e);
-      if (this.ruler) this.measure(hit && this.snap(hit, e));
-      else this.select(hit);
+      if (!this.ruler) this.select(hit);
+      else if (hit) this.measure(this.snap(hit, e));
     });
     canvas.addEventListener("dblclick", () => this.bounds && this.fit());
     addEventListener("keydown", (e) => {
@@ -292,7 +317,7 @@ class Viewer {
     face.forEach((f, i) => corners.set(part.surface.geometry.attributes.position.array.subarray(9 * f, 9 * f + 9), 9 * i));
     this.face = new Drawn(new BufferGeometry().setAttribute("position", new BufferAttribute(corners, 3)),
       new MeshBasicMaterial({ color: this.accent, transparent: true, opacity: 0.6, side: DoubleSide, clippingPlanes: this.section.planes }));
-    this.scene.add(this.face);
+    part.node.add(this.face);
 
     const is = part.mesh.describe(face), mm = (v) => `${this.number(v)} mm`;
     const says = [
@@ -300,10 +325,17 @@ class Viewer {
       is.kind === "round" && `${t("diameter")} ${mm(is.diameter)}, ${t("length")} ${mm(is.length)}`,
       is.kind === "free" && `${t("area")} ${this.number(is.area)} mm²`,
     ].filter(Boolean)[0];
-    this.info.replaceChildren(el("h2", {}, part.name), el("p", {}, says), origin && el("p", {}, t("madeBy", origin)),
-      this.host.mention && origin && el("div", { className: "row" }, el("button", {
-        type: "button", className: "button", onclick: () => this.host.mention(t("about", { part: part.name, ...origin })),
-      }, t("ask"))) || "");
+    const stock = [part.count > 1 && t("pieces", part), part.bought && t("bought")].filter(Boolean).join(", ");
+    this.info.replaceChildren(...[
+      el("h2", {}, part.name), stock && el("p", {}, stock), el("p", {}, says), origin && el("p", {}, t("madeBy", origin)),
+      el("div", { className: "row" },
+        this.host.mention && origin && el("button", {
+          type: "button", className: "button", onclick: () => this.host.mention(t("about", { part: part.name, ...origin })),
+        }, t("ask")),
+        this.parts.length > 1 && el("button", {
+          type: "button", className: "button quiet", onclick: () => { this.hidden.add(part.name); this.select(); this.refresh(); this.drawChips(); },
+        }, t("hide"))),
+    ].filter(Boolean));
   }
 
   // The ruler: two taps give a distance.
@@ -320,7 +352,7 @@ class Viewer {
   snap({ point, triangle, part }, event) {
     const box = this.renderer.domElement.getBoundingClientRect();
     const near = [0, 1, 2].map((k) => {
-      const corner = part.mesh.corner(3 * triangle + k), seen = corner.clone().project(this.camera);
+      const corner = part.node.localToWorld(part.mesh.corner(3 * triangle + k)), seen = corner.clone().project(this.camera);
       return { corner, far: Math.hypot(((seen.x + 1) / 2) * box.width + box.left - event.clientX, ((1 - seen.y) / 2) * box.height + box.top - event.clientY) };
     }).sort((a, b) => a.far - b.far)[0];
     return near.far < 14 ? near.corner : point.clone();
@@ -333,10 +365,11 @@ class Viewer {
     this.ends = point ? [...(this.ends?.length === 1 ? this.ends : []), point] : [];
     this.draw();
     if (!this.ends.length) return;
-    const line = new BufferGeometry().setFromPoints(this.ends);
-    this.marks.add(new Points(line, new PointsMaterial({ color: this.accent, size: 9, sizeAttenuation: false, depthTest: false })));
+    const line = new BufferGeometry().setFromPoints(this.ends), look = { color: this.accent, depthTest: false, transparent: true };
+    this.marks.add(new Points(line, new PointsMaterial({ ...look, size: 9, sizeAttenuation: false })));
+    if (this.ends.length === 2) this.marks.add(new LineSegments(line, new LineBasicMaterial(look)));
+    for (const o of this.marks.children) o.renderOrder = 1e4; // over everything else
     if (this.ends.length < 2) return;
-    this.marks.add(new LineSegments(line, new LineBasicMaterial({ color: this.accent, depthTest: false })));
     const [a, b] = this.ends, d = b.clone().sub(a);
     this.label.textContent = `${this.number(d.length())} mm`;
     this.label.hidden = false;

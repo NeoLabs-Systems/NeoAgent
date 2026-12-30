@@ -23,6 +23,7 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 - State what matters with `expect`: fits, clearances, hole distances. Say it is done once the current version is built, its expectations hold and you have read its measurements.
 - Findings are observations, not orders. Leave one alone when it is meant to be so.
 - Printing: walls from 1.2 mm, 0.2 mm play for a push fit and 0.3 to 0.4 mm for parts that move, no overhang past 45 degrees without support, a chamfer rather than a round at the bottom edge. Use `print` to say how a part lies on the bed.
+- Machines: build around bought parts with `print: false`, give repeated pieces as a list, and put parts that belong together in a `group`. Get one module right, then repeat it. Let what turns or slides move, and look at a few moments of it.
 - Not everything here is a round-edged box. Take the shape from what the part does, and from what it touches.
 
 ## Controls
@@ -64,6 +65,7 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 - `.cut(...tools)` — removes tools from this one.
 - `.and(...bodies)` — keeps what they share.
 - `.move(x, y, z)`, `.rotate(x, y, z)`, `.scale(x, y, z)`, `.mirror("x")` — around the origin.
+- `.turn(axis, degrees, [x, y, z])` — turns around a line through that point; axis is "x", "y", "z" or a direction [x, y, z].
 - `.onto(other, side, { x, y, sink })` — sets this body on the top, bottom, front, back, left or right of another.
 - `.drop()` — sets it down on z = 0.
 - `.hollow(wall, { open })` — leaves a wall; open is the side without one, false for none.
@@ -81,14 +83,27 @@ Sizes are "M2", "M2.5", "M3", "M4", "M5", "M6", "M8", "M10". The holes are tools
 - `insertHole(size)` — a hole for a heat-set insert.
 - `thread(size, length, { inside, pitch, play })` — a real thread; inside is the tool for a nut.
 - `gear({ teeth, module, width, bore, helix })` — a spur gear; two run at a distance of module * (teethA + teethB) / 2.
+- `meshing(teethA, teethB, toward, turned)` — the degrees to `.rotate(0, 0, ...)` gear B so that its teeth fit into those of A; toward is the direction from A to B in degrees, turned how far A itself is rotated.
+
+## Bought parts
+
+True outside sizes, to build around. Pass them to `part` with `print: false`.
+
+- `screw(size, length, { head })` — fits the screwHole of the same size and head at the same place; without head it stands on the face.
+- `nut(size)` — a hexagon nut.
+- `bearing(name)` — a ball bearing: "623", "624", "625", "626", "608", "688", "6900", "6000" to "6004".
+- `profile(name, length)` — an upright T-slot profile: "2020", "2040", "3030", "3060", "4040", "4080"; the long side is along y.
+- `stepper(name, { length })` — a motor, "NEMA11", "NEMA14", "NEMA17" or "NEMA23": its flange at z = 0, the shaft up, the body below.
 
 ## Finishing
 
-- `part(name, body, { color, print })` — names a finished body; there must be at least one. Place parts where they sit in use, not side by side. print turns a part, as [x, y, z] degrees, the way it lies on the printer.
+- `part(name, body, { color, print, group, motion })` — names a finished body; there must be at least one. Place parts where they sit in use, not side by side. A list of bodies is several pieces of the same thing. print turns a part, as [x, y, z] degrees, the way it lies on the printer, or is false for one that is bought. group is a name to show and hide it by.
+- motion moves a part while t runs from 0 to 1: `(p, t) => p.turn("z", 360 * t, [x, y, z])`, with `.move`, `.rotate` and `.turn`. Parts that share a motion move as one. What runs into each other on the way is found.
+- `cycle({ until, seconds })` — how far t runs, and how long that takes when it is played. End where it began, so that it runs round.
 - `expect(what, actual, wanted, { within })` — reports whether something came out as intended. Without wanted, actual must be true.
 - `.along(axis, { x, y, z })` — what a line through that point meets: `{ solid: [lengths], free: [lengths] }`.
 - `.bounds` — `{ min, max, size, center }`, each [x, y, z]. `.volume` — in mm³.
 
 ## Looking closer
 
-Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead: `{ "from": "front" }` (front, back, left, right, top, bottom, iso, iso-back, iso-below), with `"section": { "axis": "x", "at": 0 }` to cut it open, `"only": ["lid"]` for some of the parts, or `"printed": true` for how they lie on the bed.
+Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead: `{ "from": "front" }` (front, back, left, right, top, bottom, iso, iso-back, iso-below), with `"section": { "axis": "x", "at": 0 }` to cut it open, `"only": ["lid"]` for some of the parts or groups, `"printed": true` for how they lie on the bed, or `"at": [0, 0.25, 0.5]` for up to six moments of the motion. Of a large model you get the groups; `only` also tells the measurements of what it shows.

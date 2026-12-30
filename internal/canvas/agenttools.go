@@ -222,6 +222,9 @@ func (t *AgentTools) describe(ctx context.Context, state *State, view json.RawMe
 		return nil, err
 	}
 	answer.Findings = append(answer.Findings, picture.Findings...)
+	if picture.Facts != nil {
+		answer.Facts = picture.Facts
+	}
 	answer.Picture, err = t.Keep(ctx, c.UserID, File{Name: slug(c.Title) + ".png", ContentType: "image/png", Content: picture.PNG})
 	return answer, err
 }

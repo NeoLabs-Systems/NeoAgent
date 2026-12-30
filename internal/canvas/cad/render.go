@@ -61,8 +61,8 @@ func (v *view) place(p vec, cam camera) vec {
 	}
 }
 
-// look finds what the camera sees of the bodies.
-func look(bodies []body, cam camera, cut *section, width, height int) *view {
+// aim points the camera so that all of the bodies fit into the picture.
+func aim(bodies []body, cam camera, width, height int) *view {
 	width, height = width*supersample, height*supersample
 	v := &view{width: width, height: height, pixels: make([]pixel, width*height)}
 	for i := range v.pixels {
@@ -78,9 +78,6 @@ func look(bodies []body, cam camera, cut *section, width, height int) *view {
 	const margin = 0.8
 	v.scale = margin * min(float64(width)/max(hi[0]-lo[0], 1e-6), float64(height)/max(hi[1]-lo[1], 1e-6))
 	v.midX, v.midY = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2
-	for i, b := range bodies {
-		v.fill(b, int16(i+1), cam, cut)
-	}
 	return v
 }
 

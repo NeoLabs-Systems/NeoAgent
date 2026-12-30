@@ -99,6 +99,8 @@ type Result struct {
 type Picture struct {
 	PNG      []byte
 	Findings []Finding
+	// Facts replace those of the result when a view asked for a closer look.
+	Facts any
 }
 
 // Finding is something about a result that the author may want to change.

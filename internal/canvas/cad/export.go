@@ -4,10 +4,12 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/binary"
+	"encoding/csv"
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
 	"io"
+	"maps"
 	"math"
 	"strconv"
 	"strings"
@@ -36,9 +38,13 @@ func stl(bodies []body) []byte {
 
 func appendVec(out []byte, v vec) []byte {
 	for _, c := range v {
-		out = binary.LittleEndian.AppendUint32(out, math.Float32bits(float32(c)))
+		out = appendFloat(out, c)
 	}
 	return out
+}
+
+func appendFloat(out []byte, v float64) []byte {
+	return binary.LittleEndian.AppendUint32(out, math.Float32bits(float32(v)))
 }
 
 // threeMF writes the bodies as a 3MF package: named, colored and in millimetres.
@@ -93,46 +99,101 @@ func escape(s string) string {
 	return out.String()
 }
 
-// glb writes the bodies as binary glTF for viewers and game engines, which
-// count in metres and look along another axis.
-func glb(bodies []body) ([]byte, error) {
+// partsList is a table of what has to be printed and bought.
+func partsList(parts []part) ([]byte, error) {
+	var out bytes.Buffer
+	table := csv.NewWriter(&out)
+	rows := [][]string{{"part", "group", "count", "made", "x mm", "y mm", "z mm", "volume cm3"}}
+	for _, p := range parts {
+		made := "printed"
+		if p.Bought {
+			made = "bought"
+		}
+		rows = append(rows, []string{p.Name, p.Group, strconv.Itoa(max(1, p.Count)), made, number(p.Size[0]), number(p.Size[1]), number(p.Size[2]), number(p.Volume / 1000)})
+	}
+	err := table.WriteAll(rows)
+	return out.Bytes(), err
+}
+
+// glb writes the model as binary glTF for viewers and game engines, which count
+// in metres and look along another axis.
+func glb(m model) ([]byte, error) {
 	type object = map[string]any
 	var data []byte
-	var views, accessors, meshes, materials, nodes []object
+	var views, accessors, meshes, materials, nodes, samplers, channels []object
+	// store adds floats of a type and returns the number they are known by.
+	store := func(from, count int, kind string, more object) int {
+		views = append(views, object{"buffer": 0, "byteOffset": from, "byteLength": len(data) - from})
+		one := object{"bufferView": len(views) - 1, "componentType": 5126, "count": count, "type": kind}
+		maps.Copy(one, more)
+		accessors = append(accessors, one)
+		return len(accessors) - 1
+	}
+	times := 0
+	if m.motion != nil {
+		for i := range m.motion.Frames + 1 {
+			data = appendFloat(data, m.motion.Seconds*float64(i)/float64(m.motion.Frames))
+		}
+		times = store(0, m.motion.Frames+1, "SCALAR", object{"min": []float64{0}, "max": []float32{float32(m.motion.Seconds)}})
+	}
+	bodies := assembled(m.parts)
 	children := make([]int, len(bodies))
 	for i, b := range bodies {
+		// A part that moves is written around its pivot, and its node puts it there.
+		pivot, poses := m.parts[i].Pivot, m.parts[i].Poses
+		b = b.moved(pivot.scale(-1))
 		lo, hi := b.bounds()
-		count, start := len(b.triangles), len(data)
+		start := len(data)
 		for k := range b.triangles {
 			data = appendVec(data, b.corner(k))
 		}
+		position := store(start, len(b.triangles), "VEC3", object{"min": float32s(lo), "max": float32s(hi)})
+		start = len(data)
 		for _, n := range b.normals() {
 			data = appendVec(data, n)
 		}
-		views = append(views, object{"buffer": 0, "byteOffset": start, "byteLength": 12 * count},
-			object{"buffer": 0, "byteOffset": start + 12*count, "byteLength": 12 * count})
-		accessors = append(accessors,
-			object{"bufferView": 2 * i, "componentType": 5126, "count": count, "type": "VEC3", "min": float32s(lo), "max": float32s(hi)},
-			object{"bufferView": 2*i + 1, "componentType": 5126, "count": count, "type": "VEC3"})
+		normal := store(start, len(b.triangles), "VEC3", nil)
+		animate := func(path, kind string) {
+			samplers = append(samplers, object{"input": times, "output": store(start, len(poses), kind, nil)})
+			channels = append(channels, object{"sampler": len(samplers) - 1, "target": object{"node": i, "path": path}})
+		}
+		if poses != nil {
+			start = len(data)
+			for _, p := range poses {
+				data = appendVec(data, pivot.add(vec{float64(p[0]), float64(p[1]), float64(p[2])}))
+			}
+			animate("translation", "VEC3")
+			start = len(data)
+			for _, p := range poses {
+				for _, v := range p[3:] {
+					data = appendFloat(data, float64(v))
+				}
+			}
+			animate("rotation", "VEC4")
+		}
 		c := parseColor(b.color)
 		materials = append(materials, object{"name": b.name, "pbrMetallicRoughness": object{
 			"baseColorFactor": []float64{c[0], c[1], c[2], 1}, "metallicFactor": 0, "roughnessFactor": 0.6,
 		}})
 		meshes = append(meshes, object{"name": b.name, "primitives": []object{{
-			"attributes": object{"POSITION": 2 * i, "NORMAL": 2*i + 1}, "material": i,
+			"attributes": object{"POSITION": position, "NORMAL": normal}, "material": i,
 		}}})
-		nodes = append(nodes, object{"name": b.name, "mesh": i})
+		nodes = append(nodes, object{"name": b.name, "mesh": i, "translation": pivot})
 		children[i] = i
 	}
 	nodes = append(nodes, object{
 		"name": "model", "children": children, "scale": []float64{0.001, 0.001, 0.001},
 		"rotation": []float64{-math.Sqrt2 / 2, 0, 0, math.Sqrt2 / 2},
 	})
-	head, err := json.Marshal(object{
+	scene := object{
 		"asset": object{"version": "2.0", "generator": "NeoAgent"}, "scene": 0,
 		"scenes": []object{{"nodes": []int{len(bodies)}}}, "nodes": nodes, "meshes": meshes, "materials": materials,
 		"accessors": accessors, "bufferViews": views, "buffers": []object{{"byteLength": len(data)}},
-	})
+	}
+	if len(channels) > 0 {
+		scene["animations"] = []object{{"name": "motion", "samplers": samplers, "channels": channels}}
+	}
+	head, err := json.Marshal(scene)
 	if err != nil {
 		return nil, err
 	}

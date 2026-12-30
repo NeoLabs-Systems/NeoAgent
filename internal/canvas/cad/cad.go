@@ -34,22 +34,39 @@ func (m *Module) Info() canvas.Info {
 			{Format: "3mf", Label: "3MF", ContentType: "model/3mf", ByPart: true},
 			{Format: "glb", Label: "GLB", ContentType: "model/gltf-binary"},
 			{Format: "png", Label: "PNG", ContentType: "image/png"},
+			{Format: "csv", Label: "Parts list", ContentType: "text/csv"},
 		},
 	}
 }
 
-// facts are what the agent learns about a built model.
+// facts are what the agent learns about a built model. Of a large one it learns
+// the groups first, and the parts of those it looks at.
 type facts struct {
 	Unit         string     `json:"unit"`
-	Parts        []measures `json:"parts"`
+	Parts        []measures `json:"parts,omitempty"`
+	Groups       []group    `json:"groups,omitempty"`
 	Pairs        []pair     `json:"pairs,omitempty"`
+	Motion       *motion    `json:"motion,omitempty"`
 	Expectations []check    `json:"expectations,omitempty"`
 }
+
+// group is some of the parts of a large model.
+type group struct {
+	Name  string   `json:"group"`
+	Parts []string `json:"parts"`
+	Min   vec      `json:"min"`
+	Max   vec      `json:"max"`
+}
+
+// manyParts is from where on parts are told by group.
+const manyParts = 16
 
 // scenePart is a part as the viewer gets it.
 type scenePart struct {
 	part
 	Asset string `json:"asset"`
+	// Path holds the poses of a part that moves.
+	Path string `json:"path,omitempty"`
 }
 
 // Build runs the model.
@@ -58,21 +75,65 @@ func (m *Module) Build(ctx context.Context, src canvas.Source) (*canvas.Result, 
 	if err != nil {
 		return nil, err
 	}
-	known := facts{Unit: "mm", Parts: make([]measures, len(r.Parts)), Pairs: r.Pairs, Expectations: r.Checks}
+	known := facts{Unit: "mm", Pairs: r.Pairs, Motion: r.Motion, Expectations: r.Checks}
+	if len(r.Parts) > manyParts {
+		known.Groups = groups(r.Parts)
+	} else {
+		known.Parts = measuresOf(r.Parts)
+	}
 	scene, assets := make([]scenePart, len(r.Parts)), make(map[string]canvas.Asset, len(r.Parts))
+	keep := func(name string, content []byte) string {
+		assets[name] = canvas.Asset{ContentType: "application/octet-stream", Content: content}
+		return name
+	}
 	for i, p := range r.Parts {
-		name := "part-" + strconv.Itoa(i) + ".mesh"
-		known.Parts[i], scene[i] = p.measures, scenePart{part: p, Asset: name}
-		assets[name] = canvas.Asset{ContentType: "application/octet-stream", Content: meshAsset(p.mesh)}
+		scene[i] = scenePart{part: p, Asset: keep("part-"+strconv.Itoa(i)+".mesh", meshAsset(p.mesh))}
+		if p.Poses != nil {
+			scene[i].Poses, scene[i].Path = nil, keep("part-"+strconv.Itoa(i)+".path", pathAsset(p.Poses))
+		}
 	}
 	return &canvas.Result{
 		Controls: r.Controls,
 		Facts:    known,
 		Findings: findings(r),
-		Scene:    map[string]any{"parts": scene, "expectations": r.Checks},
+		Scene:    map[string]any{"parts": scene, "motion": r.Motion, "expectations": r.Checks},
 		Assets:   assets,
-		Kept:     r.Parts,
+		Kept:     model{parts: r.Parts, motion: r.Motion},
 	}, nil
+}
+
+// model is what pictures and files are made from.
+type model struct {
+	parts  []part
+	motion *motion
+}
+
+func measuresOf(parts []part) []measures {
+	out := make([]measures, len(parts))
+	for i, p := range parts {
+		out[i] = p.measures
+	}
+	return out
+}
+
+func groups(parts []part) []group {
+	var out []group
+	for _, p := range parts {
+		at := slices.IndexFunc(out, func(g group) bool { return g.Name == p.Group })
+		if at < 0 {
+			at = len(out)
+			out = append(out, group{Name: p.Group, Min: p.Min, Max: p.Max})
+		}
+		g, name := &out[at], p.Name
+		if p.Count > 1 {
+			name += " x" + strconv.Itoa(p.Count)
+		}
+		g.Parts = append(g.Parts, name)
+		for k := range 3 {
+			g.Min[k], g.Max[k] = min(g.Min[k], p.Min[k]), max(g.Max[k], p.Max[k])
+		}
+	}
+	return out
 }
 
 func findings(r *report) []canvas.Finding {
@@ -105,14 +166,14 @@ func where(line int) string {
 
 // Picture draws the model.
 func (m *Module) Picture(_ context.Context, _ canvas.Source, built *canvas.Result, view json.RawMessage) (*canvas.Picture, error) {
-	img, err := picture(built.Kept.([]part), view)
-	return &canvas.Picture{PNG: img}, err
+	return picture(built.Kept.(model), view)
 }
 
-// Export writes the model as a file. For printers the parts lie on the bed, for
-// everything else they stay together.
+// Export writes the model as a file. For printers the parts lie on the bed and
+// bought ones are left out, for everything else they stay together.
 func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result, req canvas.ExportRequest) ([]byte, error) {
-	parts := built.Kept.([]part)
+	whole := built.Kept.(model)
+	parts := whole.parts
 	if req.Part != "" {
 		at := slices.IndexFunc(parts, func(p part) bool { return p.Name == req.Part })
 		if at < 0 {
@@ -121,14 +182,23 @@ func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result
 		parts = parts[at : at+1]
 	}
 	switch req.Format {
-	case "stl":
-		return stl(plate(parts)), nil
-	case "3mf":
+	case "stl", "3mf":
+		if req.Part == "" {
+			parts = slices.DeleteFunc(slices.Clone(parts), func(p part) bool { return p.Bought })
+		}
+		if len(parts) == 0 {
+			return nil, &canvas.SourceError{Message: "there is nothing to print: every part is a bought one"}
+		}
+		if req.Format == "stl" {
+			return stl(plate(parts)), nil
+		}
 		return threeMF(plate(parts))
 	case "glb":
-		return glb(assembled(parts))
+		return glb(whole)
 	case "png":
 		return encodePNG(portrait(parts))
+	case "csv":
+		return partsList(parts)
 	}
 	return nil, &canvas.SourceError{Message: "a 3D part cannot be saved as " + req.Format}
 }

@@ -35,11 +35,11 @@ type body struct {
 	triangles   []uint32
 }
 
-func newBody(p part) body {
-	b := body{name: p.Name, color: p.Color, triangles: p.mesh.Triangles, points: make([]vec, len(p.mesh.Positions)/3)}
+func newBody(p part, m kernel.Mesh) body {
+	b := body{name: p.Name, color: p.Color, triangles: m.Triangles, points: make([]vec, len(m.Positions)/3)}
 	for i := range b.points {
 		for k := range 3 {
-			b.points[i][k] = float64(p.mesh.Positions[3*i+k])
+			b.points[i][k] = float64(m.Positions[3*i+k])
 		}
 	}
 	return b
@@ -87,16 +87,19 @@ func (b body) rotated(degrees [3]float64) body {
 // plateGap is the space between two parts on the print bed.
 const plateGap = 6
 
-// plate lays the parts on the print bed the way each should be printed, in rows
-// that together come out about square.
+// plate lays every piece of the parts on the print bed the way it should be
+// printed, in rows that together come out about square.
 func plate(parts []part) []body {
-	bodies := make([]body, len(parts))
+	var bodies []body
 	var area float64
-	for i, p := range parts {
-		b := newBody(p).rotated(p.Print)
+	for _, p := range parts {
+		b := newBody(p, p.single).rotated(p.Print)
 		lo, hi := b.bounds()
-		bodies[i] = b.moved(vec{-lo[0], -lo[1], -lo[2]})
-		area += (hi[0] - lo[0] + plateGap) * (hi[1] - lo[1] + plateGap)
+		b = b.moved(vec{-lo[0], -lo[1], -lo[2]})
+		for range max(1, p.Count) {
+			bodies = append(bodies, b)
+			area += (hi[0] - lo[0] + plateGap) * (hi[1] - lo[1] + plateGap)
+		}
 	}
 	if len(bodies) == 1 {
 		_, hi := bodies[0].bounds()
@@ -124,9 +127,47 @@ func plate(parts []part) []body {
 func assembled(parts []part) []body {
 	bodies := make([]body, len(parts))
 	for i, p := range parts {
-		bodies[i] = newBody(p)
+		bodies[i] = newBody(p, p.mesh)
 	}
 	return bodies
+}
+
+// pose is where a part is while it moves, compared to where the model puts it:
+// how far its pivot is shifted, and a turn around it as a quaternion.
+type pose [7]float32
+
+// poseAt is the pose at a share of the cycle, between two frames.
+func poseAt(poses []pose, share float64) pose {
+	at := share * float64(len(poses)-1)
+	i := min(int(at), len(poses)-2)
+	from, to, part := poses[i], poses[i+1], at-float64(i)
+	alike := 0.0
+	for k := 3; k < 7; k++ {
+		alike += float64(from[k]) * float64(to[k])
+	}
+	first, second := 1-part, part
+	if angle := math.Acos(min(1, alike)); angle > 1e-4 {
+		first, second = math.Sin(first*angle)/math.Sin(angle), math.Sin(second*angle)/math.Sin(angle)
+	}
+	var out pose
+	for k := range 3 {
+		out[k] = from[k] + (to[k]-from[k])*float32(part)
+	}
+	for k := 3; k < 7; k++ {
+		out[k] = from[k]*float32(first) + to[k]*float32(second)
+	}
+	return out
+}
+
+func (b body) posed(pivot vec, p pose) body {
+	shift, w, turn := vec{float64(p[0]), float64(p[1]), float64(p[2])}, float64(p[6]), vec{float64(p[3]), float64(p[4]), float64(p[5])}
+	points := make([]vec, len(b.points))
+	for i, v := range b.points {
+		side := turn.cross(v.sub(pivot)).scale(2)
+		points[i] = v.add(side.scale(w)).add(turn.cross(side)).add(shift)
+	}
+	b.points = points
+	return b
 }
 
 // crease is the angle from which an edge looks like an edge.
@@ -184,6 +225,17 @@ func meshAsset(m kernel.Mesh) []byte {
 	}
 	for _, i := range m.Triangles {
 		out = binary.LittleEndian.AppendUint32(out, i)
+	}
+	return out
+}
+
+// pathAsset is the poses of a part the way the viewer reads them.
+func pathAsset(poses []pose) []byte {
+	out := make([]byte, 0, 28*len(poses))
+	for _, p := range poses {
+		for _, v := range p {
+			out = binary.LittleEndian.AppendUint32(out, math.Float32bits(v))
+		}
 	}
 	return out
 }
