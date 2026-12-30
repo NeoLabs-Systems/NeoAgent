@@ -304,6 +304,9 @@ func (s *Session) callModel(ctx context.Context) (modelTurn, error) {
 	messages := s.readableMessages(SanitizeConversationMessages(s.Messages))
 	opt := llm.Options{Model: s.Model.Model, MaxTokens: s.Options.MaxTokens, ReasoningEffort: s.Options.ReasoningEffort}
 	var streamed strings.Builder
+	iteration := s.Iterations
+	live := &liveText{show: func(text string) { s.Env.Journal.Stream(text, iteration) }}
+	defer live.flush()
 	var final *llm.Event
 	for event, err := range s.Model.Provider.Stream(callCtx, messages, s.llmTools(), opt) {
 		if err != nil {
@@ -315,7 +318,7 @@ func (s *Session) callModel(ctx context.Context) (modelTurn, error) {
 		switch event.Type {
 		case llm.EventContent:
 			streamed.WriteString(event.Content)
-			s.Env.Journal.Stream(streamed.String(), s.Iterations)
+			live.update(streamed.String())
 		case llm.EventToolCalls, llm.EventDone:
 			e := event
 			final = &e
