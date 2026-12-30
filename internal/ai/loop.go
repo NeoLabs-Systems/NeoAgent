@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
@@ -134,9 +133,8 @@ type Session struct {
 	codingGuidanceSent bool
 	// refusedImages are the models that turned down a request with tool images.
 	refusedImages map[string]bool
-	// nested guards what calls made from inside a call share (CallTool).
-	nested    sync.Mutex
-	nestedSeq int
+	// nestedCalls counts the calls made from inside another call (CallTools).
+	nestedCalls int
 }
 
 // TurnContexts is implemented by Controls whose pause ends the turn in flight

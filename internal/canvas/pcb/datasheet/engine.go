@@ -1,6 +1,7 @@
 package datasheet
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -84,17 +85,19 @@ func (e *engine) open(ctx context.Context, pdf []byte, use func(pdfium.Pdfium, r
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	limited, cancel := context.WithTimeout(ctx, timeLimit)
-	defer cancel()
 	pool, err := e.acquire()
 	if err != nil {
 		return err
 	}
 	defer e.release()
-	reader, err := pool.GetInstanceWithContext(limited)
+	reader, err := pool.GetInstanceWithContext(ctx)
 	if err != nil {
-		return ended(ctx, limited, fmt.Errorf("the PDF reader does not start: %w", err))
+		return cmp.Or(ctx.Err(), fmt.Errorf("the PDF reader does not start: %w", err))
 	}
+	// The time is that of the document: a slow machine needs a while to start the reader,
+	// and others may be read before it.
+	limited, cancel := context.WithTimeout(ctx, timeLimit)
+	defer cancel()
 	killed := make(chan struct{})
 	stop := context.AfterFunc(limited, func() {
 		defer close(killed)

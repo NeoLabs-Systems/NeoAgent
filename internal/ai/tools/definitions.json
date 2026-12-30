@@ -176,11 +176,11 @@
     "properties": {
      "code": {
       "type": "string",
-      "description": "The Python script. Tool arguments are keywords, named as in the tool's parameters."
+      "description": "The Python script. Tool arguments are keywords, named as in the tool's parameters. Reads called from threads (ThreadPoolExecutor) run in parallel."
      },
      "timeout_seconds": {
       "type": "number",
-      "description": "Stop the script after this long. Default 300, at most 1200."
+      "description": "Stop the script after this long, not counting the tool calls it waits for. Default 300; at most 1200, with them."
      }
     },
     "required": [

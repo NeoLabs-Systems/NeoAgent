@@ -288,7 +288,7 @@ func TestParseSource(t *testing.T) {
 		"https://github.com/acme/pack/tree/v2/skills/pdf":      "https://github.com/acme/pack/tree/v2/skills/pdf",
 		"https://gitlab.com/group/sub/repo/-/tree/main/skills": "https://gitlab.com/group/sub/repo/-/tree/main/skills",
 		"https://codeberg.org/me/skills/src/branch/main":       "https://codeberg.org/me/skills/src/branch/main",
-		"builtin:via":                       "builtin:via",
+		"builtin:pack":                      "builtin:pack",
 		"skills.sh:acme/skills/pdf":         "skills.sh:acme/skills/pdf",
 		"https://skills.sh/acme/skills/pdf": "skills.sh:acme/skills/pdf",
 	} {
