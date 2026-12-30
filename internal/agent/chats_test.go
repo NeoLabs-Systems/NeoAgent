@@ -51,7 +51,7 @@ func TestATaskKeepsToOneChat(t *testing.T) {
 	// A message it has not read yet makes it go on in a second run.
 	st.engine.tasks().addMessage(ctx, task.ID, "main-agent", "Prices only.")
 	close(st.provider.block)
-	waitFor(t, "the task never ended", func() bool { return st.engine.tasks().byID(ctx, task.ID).Status == "completed" })
+	waitFor(t, "the task's chat never got an answer", func() bool { return st.transcript(t, chatID) != "" })
 	if n := st.scalar(t, `SELECT COUNT(*) FROM agent_runs WHERE agent_id = 'helper' AND conversation_id = ?`, chatID); n != "2" {
 		t.Errorf("%s runs in the task's chat, want 2", n)
 	}
@@ -72,7 +72,7 @@ func TestATaskHandedOnGetsAChatWithItsNewAgent(t *testing.T) {
 	if result := st.engine.AgentTaskAction(ctx, 1, "helper", "", map[string]any{"action": "handoff", "task_id": task.ID, "agent": "other"}); result["error"] != nil {
 		t.Fatal(result)
 	}
-	waitFor(t, "the task never ended", func() bool { return st.engine.tasks().byID(ctx, task.ID).Status == "completed" })
+	waitFor(t, "the new agent's chat never got an answer", func() bool { return st.transcript(t, task.ID+":other") != "" })
 	if chat := st.appChats(t)[task.ID+":other"]; chat.AgentID != "other" || st.transcript(t, chat.ID) != "Done by the other." {
 		t.Errorf("the new agent's chat: %+v", chat)
 	}

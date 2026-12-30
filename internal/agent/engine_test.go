@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"iter"
+	"log/slog"
 	"maps"
 	"path/filepath"
 	"strings"
@@ -242,7 +243,7 @@ func newStack(t *testing.T, turns ...llm.Event) *stack {
 		DB: db, Emitter: events, Settings: fakeSettings{}, Models: fakeModels{provider}, Tools: fakeTools{registry},
 		Agents: agentscope.Resolver{DB: db}, Prompts: &ai.SystemPrompts{Sources: sources},
 		Failures: &aimodels.Failures{Store: &aimodels.HealthStore{DB: db}, Cooldowns: aimodels.DefaultCooldowns()},
-		Backend:  backend, Getenv: func(string) string { return "" }, OpenChat: (&chats.Service{DB: db}).OpenForWork,
+		Backend:  backend, Getenv: func(string) string { return "" }, OpenChat: (&chats.Service{DB: db, Log: slog.Default()}).OpenForWork,
 	})
 	t.Cleanup(func() { engine.Shutdown("test over", time.Second) })
 	return &stack{db: db, engine: engine, provider: provider, events: events, backend: backend}
