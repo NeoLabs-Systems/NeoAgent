@@ -20,7 +20,7 @@ description: The five stages of a durable agent run, from context resolution to 
 | Subagent, delegation | `spawnSubagent()`, `delegateToAgent()` | `agent`, `agent_delegation` |
 
 - **One path.** All callers reach `DurableRunRuntime.run()` in `services/ai/runtime/run_orchestrator.js`.
-- **Steering first.** A Socket.IO chat message sent while a run is active joins that run instead of starting a new one. An event the agent asked to be [woken by](automation-architecture.md#execution-and-delivery) does the same.
+- **Steering first.** A Socket.IO chat message sent while a run is active in the same chat joins that run instead of starting a new one. `options.conversationId` names the chat; without it the message goes to the agent's main chat. An event the agent asked to be [woken by](automation-architecture.md#execution-and-delivery) does the same.
 - **`neoagent exec` on an isolated computer.** The guest workspace is set aside, the directory is copied in (without `node_modules`, `__pycache__` and `.neobench`), changes and deletions are copied back (`.git` is never written back), and the workspace is restored. A file changed on both sides stays as it is on the server, and the run's files are kept on the computer.
 
 ## 1. Accept
@@ -108,7 +108,7 @@ After delivery, these run in the background and never change the run's outcome:
 
 - **Thread state.** `refreshConversationState()` updates the thread summary, open commitments and questions.
 - **Unfinished work.** A task ledger with steps not done or blockers is kept on the conversation (`conversations.task_ledger_json`), and the next run there starts from it. A routine's wake-ups share one conversation, so a plan spread over many runs stays one plan. The model clears it with `task_ledger` `finished`, or by finishing every step. Sub-agents and delegated runs neither read nor keep it.
-- **Starting over.** `/new` (or `/clear`) empties the chat's conversation: its messages, summary, thread state and unfinished work. The conversation itself stays, so background commands, agent tasks and routines started before still report back to it.
+- **Starting over.** `/new` (or `/clear`) empties the conversation of the chat it is sent in, and no other: its messages, summary, thread state and unfinished work. The conversation itself stays, so background commands, agent tasks and routines started before still report back to it.
 - **Memory.** The same call extracts memory candidates; `consolidateMemoryCandidates()` stores them and invalidates the prompt cache.
 - **Skills.** `skillLearningService.enqueueCompletedRun()` queues the run for skill learning.
 - **Cleanup.** The lease is released, unfinished subagents are cancelled, and the workspace checkpoint is dropped if the run completed. A failed run keeps its checkpoint.

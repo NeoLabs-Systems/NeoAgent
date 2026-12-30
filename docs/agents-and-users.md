@@ -44,19 +44,42 @@ Agents pass work to each other in the background. You keep talking to one agent;
 - **Agent tasks** go to one of your lasting agents. The asking agent is not blocked: the other agent works in its own run and the answer comes back when it is done, also after a restart.
 - **Delegate or hand over.** When an agent *delegates*, it stays responsible and builds on the result. When it *hands over*, the other agent owns the request from then on and its result is passed on to you.
 - **Questions.** The working agent can ask the one that asked; the task waits for the answer.
-- **Own chat.** The result also lands in the working agent's chat, so you can carry on with it there.
+- **Own chat.** The result also lands in the working agent's main chat, so you can carry on with it there.
 - **Overview.** **Settings › Agents › Work between agents** lists open and finished work, who asked whom, and the result. **Stop** cancels open work.
 - **Who may pass work.** **Can pass work to other agents** is on for the main agent by default; **Other agents can give it work** is on for every other agent. **Only to the agents I pick** limits the targets.
 - **Limits.** One run starts at most 3 agent tasks, work goes at most three agents deep and never back to an agent already on it, and at most 2 agent tasks run at once per account.
 - **No full history.** The other agent gets the task, the context the asking agent chose, and the expected result, never the whole conversation or memory. What one agent reports is not taken as verified fact by another.
 
+### Several chats with one agent
+
+Every agent has a **main chat**. **New chat** in the sidebar opens a further one, so an agent can work on several things at once without mixing them up. On a phone the chats are in the drawer behind the chat button at the top left.
+
+- **At the same time.** Runs in different chats work in parallel. Steering, **Stop**, `/stop` and `/new` act only on the chat they are used in.
+- **At a glance.** A chat's icon shows that the agent is working, asks something, needs an approval or has a new reply. Chats that need you, of any agent, are listed first under **Waiting for you**.
+- **Apart and shared.** An agent never reads the transcript of another chat, only what it [remembers](memory.md) and a short summary of recent conversations. Memory, settings, permissions, background tasks and the computer are shared by all chats of an agent.
+- **Name.** The first message names a chat. **Rename** in its menu changes that for good.
+- **Delete.** Deletes the chat with its messages and stops its run. What the agent remembers and the run log stay. The main chat cannot be deleted; `/new` empties it.
+- **Main chat only.** Voice calls, the CLI, results of agent tasks and older apps use the main chat.
+- **One screen.** The browser, the desktop and the phone can each be driven by one run at a time. A second run is told that it is in use and goes on without it; a screen is free again when the run ends or has not used it for two minutes. Files have no such guard: when two chats change the same file, the last change wins.
+
+Further chats exist only in the app. In a messenger every chat is already a conversation of its own, and `/new` starts it over:
+
+| Channel | One conversation per |
+|---|---|
+| Discord | Channel, thread or direct message |
+| Slack | Channel or direct message; its threads share it |
+| Telegram | Direct message or group; the topics of a forum group share it |
+| WhatsApp and other messengers | Direct chat or group |
+| Email | Sender address |
+| GitHub | Issue or pull request; review threads are separate |
+
 ### Group rooms
 
-A room is one chat with several of your agents. Open the agent switcher, choose **New room**, and pick at least two agents; the room then opens in the chat like an agent does.
+A room is one chat with several of your agents and is listed with the other chats. Next to **Chats** in the sidebar, choose **New room** and pick at least two agents.
 
 - **Who answers.** Mention agents with `@handle` (the composer suggests them as you type `@`); they answer in the order mentioned. Without a mention, the agent that spoke last answers.
 - **Handing over.** An agent can mention another member in its reply, and that member answers next. After one message from you, agents hand over at most 4 times.
-- **What each reads.** Every agent reads the room since it last spoke, with who said what, and keeps its own memory and a conversation of its own for the room. Its own chat stays separate.
+- **What each reads.** Every agent reads the room since it last spoke, with who said what, and keeps its own memory and a conversation of its own for the room. Its own chats stay separate.
 - **Trust.** A turn acts for you while it reads only your messages. Once it reads another agent's reply, which may carry outside content, it starts tainted (see [Run trust](security-boundaries.md#run-trust)).
 - **Stop.** **Stop** in the room's top bar ends the reply in progress and drops the turns queued after it. **Edit room** renames it, changes its agents or deletes it; the agents and their own chats stay.
 
