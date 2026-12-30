@@ -20,7 +20,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
@@ -187,14 +187,7 @@ func newStack(t *testing.T, seed ...string) *stack {
 	t.Helper()
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	for _, statement := range seed {
 		if _, err := db.W.Exec(statement); err != nil {
 			t.Fatalf("seed %q: %v", statement, err)

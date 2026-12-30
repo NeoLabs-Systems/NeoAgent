@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/taskwebhooks"
@@ -44,14 +44,7 @@ type fixture struct {
 func newFixture(t *testing.T) *fixture {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, t.TempDir()+"/hooks.db", dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, t.TempDir()+"/hooks.db")
 	for _, statement := range []string{
 		`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x')`,
 		`INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('main', 1, 'main', 'Main', 1)`,

@@ -22,7 +22,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/cloudsec"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -46,15 +46,7 @@ type stack struct {
 // schema. A request is signed in as the account named by X-Test-User.
 func newStack(t *testing.T, mutate func(*settings.Config)) *stack {
 	t.Helper()
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	// The scenario was recorded with SESSION_SECRET=x as the key material.
 	box, err := secretbox.New(config.SecretPrefix, "x")
 	if err != nil {

@@ -12,10 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 )
 
 // echoRuns answers every job with its text, in two growing steps.
@@ -54,15 +52,7 @@ func (e *echoRuns) Cancel(userID int64, taskID string) bool {
 
 func newStore(t *testing.T, client *http.Client) *Store {
 	t.Helper()
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "a2a.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "a2a.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x');
 		INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('main', 1, 'main', 'Main', 1)`); err != nil {
 		t.Fatal(err)

@@ -17,7 +17,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/installscan"
 	"github.com/NeoLabs-Systems/neoagent/internal/mcpserver"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/skills"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
@@ -71,14 +71,7 @@ type env struct {
 func newEnv(t *testing.T) *env {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "n.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "n.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'a', 'x')`); err != nil {
 		t.Fatal(err)
 	}

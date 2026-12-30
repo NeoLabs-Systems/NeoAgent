@@ -1,7 +1,6 @@
 package mobilesync_test
 
 import (
-	"context"
 	"database/sql"
 	"io"
 	"log/slog"
@@ -14,7 +13,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/mobilesync"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/replay"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -40,15 +39,7 @@ type stack struct {
 
 func newStack(t *testing.T) *stack {
 	t.Helper()
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	// The scenario was recorded with SESSION_SECRET=x as the key material.
 	box, err := secretbox.New(config.SecretPrefix, "x")
 	if err != nil {

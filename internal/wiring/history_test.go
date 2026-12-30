@@ -8,23 +8,14 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 )
 
 func TestWebHistoryContextAndCompletedReply(t *testing.T) {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "history.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "history.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id,username,email,password) VALUES (1,'user','u@example.com','hash')`); err != nil {
 		t.Fatal(err)
 	}
@@ -62,15 +53,8 @@ func TestWebHistoryContextAndCompletedReply(t *testing.T) {
 
 func TestCatalogVisibilityUsesModelGrants(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "visibility.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.W.Exec(`INSERT INTO users(id,username,email,password,allowed_models) VALUES(1,'user','u@example.com','hash','["openai::a"]')`); err != nil {
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "visibility.db"))
+	if _, err := db.W.Exec(`INSERT INTO users(id,username,email,password,allowed_models) VALUES(1,'user','u@example.com','hash','["openai::a"]')`); err != nil {
 		t.Fatal(err)
 	}
 	t.Setenv("NEOAGENT_DISABLED_MODELS", "openai::a,b")
@@ -87,16 +71,8 @@ func TestCatalogVisibilityUsesModelGrants(t *testing.T) {
 }
 
 func TestNonAdminRunErrorsAreRedacted(t *testing.T) {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "access.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.W.Exec(`INSERT INTO users(id,username,email,password,is_admin) VALUES(1,'admin','a@example.com','hash',1),(2,'user','u@example.com','hash',0)`); err != nil {
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "access.db"))
+	if _, err := db.W.Exec(`INSERT INTO users(id,username,email,password,is_admin) VALUES(1,'admin','a@example.com','hash',1),(2,'user','u@example.com','hash',0)`); err != nil {
 		t.Fatal(err)
 	}
 	s := &socketServices{users: &accounts.Repo{DB: db}}
@@ -116,14 +92,7 @@ func TestNonAdminRunErrorsAreRedacted(t *testing.T) {
 
 func TestRunEventsReadStoredPayloadsInSequence(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "events.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "events.db"))
 	if _, err := db.W.Exec(`INSERT INTO users(id,username,email,password) VALUES(1,'user','u@example.com','hash')`); err != nil {
 		t.Fatal(err)
 	}

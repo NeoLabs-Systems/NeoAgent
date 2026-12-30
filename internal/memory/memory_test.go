@@ -8,22 +8,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
 
 func newTestMemory(t *testing.T) (*Manager, *API, *http.ServeMux) {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, t.TempDir()+"/memory.db", dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, t.TempDir()+"/memory.db")
 	if _, err := db.W.ExecContext(ctx, `INSERT INTO users (id, username, email, password) VALUES (1, 'alice', 'alice@example.com', 'hash')`); err != nil {
 		t.Fatal(err)
 	}

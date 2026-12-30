@@ -19,7 +19,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agentscope"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 // fakeRuns works in the conversations it is told to.
@@ -58,14 +58,7 @@ type fixture struct {
 func newFixture(t *testing.T) fixture {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "chats.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "chats.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x'), (2, 'bob', 'x');
 		INSERT INTO agents (id, user_id, slug, display_name, is_default) VALUES ('a1', 1, 'main', 'Main', 1), ('a2', 1, 'research', 'Research', 0), ('b1', 2, 'main', 'Main', 1)`); err != nil {
 		t.Fatal(err)

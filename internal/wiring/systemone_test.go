@@ -11,9 +11,8 @@ import (
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/systemone"
 	"github.com/NeoLabs-Systems/neoagent/internal/neorouterapi"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
 
@@ -41,21 +40,14 @@ func TestSystemOneUsesOperatorNeoRouter(t *testing.T) {
 	t.Setenv("NEOROUTER_BASE_URL", server.URL)
 	t.Setenv("NEOROUTER_API_KEY", "key")
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "db"), dbx.Options{})
-	if err != nil {
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "db"))
+	if _, err := db.W.Exec(`INSERT INTO users(id,username,email,password) VALUES(1,'user','u@example.com','hash')`); err != nil {
 		t.Fatal(err)
 	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
+	if _, err := db.W.Exec(`INSERT INTO agents(id,user_id,slug,display_name,is_default) VALUES('main',1,'main','Main',1)`); err != nil {
 		t.Fatal(err)
 	}
-	if _, err = db.W.Exec(`INSERT INTO users(id,username,email,password) VALUES(1,'user','u@example.com','hash')`); err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.W.Exec(`INSERT INTO agents(id,user_id,slug,display_name,is_default) VALUES('main',1,'main','Main',1)`); err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.W.Exec(`INSERT INTO agent_settings(user_id,agent_id,key,value) VALUES(1,'main','system_one_model','"auto"')`); err != nil {
+	if _, err := db.W.Exec(`INSERT INTO agent_settings(user_id,agent_id,key,value) VALUES(1,'main','system_one_model','"auto"')`); err != nil {
 		t.Fatal(err)
 	}
 	box, err := secretbox.New("enc:v1:", "test-key")

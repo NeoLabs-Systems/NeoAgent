@@ -14,8 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 type vectors struct {
@@ -135,14 +134,7 @@ func asJSON(v any) string {
 func TestShareToolAndProxyMatchNode(t *testing.T) {
 	v := load(t)
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	for _, q := range []string{
 		"INSERT INTO users (id, username, password) VALUES (1, 'Neo', 'x'), (2, 'api', 'x'), (3, 'off', 'x')",
 		"INSERT INTO user_settings (user_id, key, value) VALUES (3, 'web_sharing_enabled', 'false')",

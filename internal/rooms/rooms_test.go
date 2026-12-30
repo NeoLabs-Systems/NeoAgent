@@ -8,9 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 // scriptRunner answers each turn with the agent's next scripted reply and
@@ -63,14 +61,7 @@ type fixture struct {
 func setup(t *testing.T, replies map[string][]string) fixture {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "rooms.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "rooms.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x'), (2, 'other', 'x');
 		INSERT INTO agents (id, user_id, slug, display_name) VALUES ('a', 1, 'ada', 'Ada'), ('b', 1, 'bob', 'Bob'), ('c', 1, 'cy', 'Cy'), ('x', 2, 'xena', 'Xena')`); err != nil {
 		t.Fatal(err)
@@ -81,6 +72,7 @@ func setup(t *testing.T, replies map[string][]string) fixture {
 			f.idle <- struct{}{}
 		}
 	}}
+	var err error
 	if f.room, err = f.router.Store.Create(ctx, 1, "", []string{"a", "b", "c"}); err != nil {
 		t.Fatal(err)
 	}

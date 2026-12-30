@@ -6,22 +6,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
 
 func newStore(t *testing.T) *Store {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	box, _ := secretbox.New("enc:v1:", "test-secret")
 	return &Store{DB: db, Box: box}
 }

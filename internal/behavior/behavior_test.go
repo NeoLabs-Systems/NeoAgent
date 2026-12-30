@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -88,15 +88,7 @@ func canonical(t *testing.T, v any) string {
 }
 
 func testDB(t *testing.T) *dbx.DB {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "t.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "t.db"))
 	for _, q := range []string{`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x')`,
 		`INSERT INTO agents (id, user_id, slug, display_name) VALUES ('a1', 1, 'helper', 'Helper')`} {
 		if _, err := db.W.Exec(q); err != nil {

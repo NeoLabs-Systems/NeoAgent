@@ -5,25 +5,17 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 // The GitHub chat platform reads its token and polling cursors through these
 // adapters; with none wired, restoring a GitHub connection crashed the server.
 func TestGitHubMentionsTokenAndCursors(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "github.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "github.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id,username,email,password) VALUES (1,'user','u@example.com','hash')`); err != nil {
 		t.Fatal(err)
 	}

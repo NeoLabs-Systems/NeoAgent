@@ -8,8 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 type sharedAdapter struct {
@@ -46,14 +45,7 @@ func TestSharedRouteMatchesNode(t *testing.T) {
 		t.Fatal(err)
 	}
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	for _, q := range []string{
 		"INSERT INTO users (id, username, password) VALUES (1, 'u', 'x'), (2, 'v', 'x'), (3, 'w', 'x')",
 		"INSERT INTO agents (id, user_id, slug, display_name) VALUES ('a1', 1, 'main', 'M'), ('a2', 2, 'main', 'M'), ('a3', 3, 'main', 'M'), ('a3b', 3, 'b', 'B')",

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
@@ -229,14 +229,7 @@ func newRig(t *testing.T, want applyScenario, preset bool) *rig {
 	t.Helper()
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'admin', 'x')`); err != nil {
 		t.Fatal(err)
 	}

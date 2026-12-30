@@ -10,21 +10,13 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
 func TestCommandRouterReachesItsDomains(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "commands.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "commands.db"))
 	for _, q := range []string{`INSERT INTO users(id,username,password) VALUES(1,'owner','x')`,
 		`INSERT INTO agents(id,user_id,slug,display_name,is_default) VALUES('a1',1,'main','Main',1)`,
 		`INSERT INTO user_settings(user_id,key,value) VALUES(1,'ui_language','"de"')`,

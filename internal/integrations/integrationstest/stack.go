@@ -17,7 +17,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
 	"github.com/NeoLabs-Systems/neoagent/internal/integrations"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
@@ -47,15 +47,7 @@ type Stack struct {
 // and 2 (bob) exist.
 func New(t *testing.T, makeProviders func(*integrations.Services) []integrations.Provider, hooks integrations.Hooks) *Stack {
 	t.Helper()
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	box, err := secretbox.New(config.SecretPrefix, "x")
 	if err != nil {
 		t.Fatal(err)

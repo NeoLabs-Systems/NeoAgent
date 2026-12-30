@@ -10,8 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 type offlinePlatform struct {
@@ -114,14 +113,7 @@ func TestRecoveryMatchesNode(t *testing.T) {
 	}
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	for _, q := range vectors.Setup {
 		if _, err := db.W.Exec(q); err != nil {
 			t.Fatal(err)

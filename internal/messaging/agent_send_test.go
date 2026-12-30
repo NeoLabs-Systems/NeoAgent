@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -51,15 +51,7 @@ func (e *emitted) EmitToUser(_ int64, event string, _ any) { e.events = append(e
 
 func agentToolsManager(t *testing.T, p *toolPlatform) (*Manager, *dbx.DB, *emitted) {
 	t.Helper()
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	for _, q := range []string{
 		"INSERT INTO users (id, username, password) VALUES (1, 'u', 'x')",
 		"INSERT INTO agents (id, user_id, slug, display_name) VALUES ('main', 1, 'main', 'Main')",

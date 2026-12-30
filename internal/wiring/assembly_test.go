@@ -16,7 +16,6 @@ import (
 	"testing"
 	"unsafe"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 
@@ -24,7 +23,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/telemetry"
 )
@@ -51,14 +50,7 @@ func assemble(t *testing.T) *App {
 		t.Fatal(err)
 	}
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(cfg.Paths.DataDir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(cfg.Paths.DataDir, "neoagent.db"))
 	store, err := sessionx.NewStore(ctx, db.W)
 	if err != nil {
 		t.Fatal(err)

@@ -5,10 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 )
 
 type eventLog struct{ events []string }
@@ -21,14 +19,7 @@ func (e *eventLog) EmitToUser(_ int64, event string, _ any) { e.events = append(
 func TestConnectionRowsFollowNode(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'neo', 'x')`); err != nil {
 		t.Fatal(err)
 	}

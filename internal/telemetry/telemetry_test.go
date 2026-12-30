@@ -14,10 +14,9 @@ import (
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging/httpplatforms"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/settings"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 	sdk "github.com/NeoLabs-Systems/neolabs-go/telemetry"
 	"github.com/NeoLabs-Systems/neolabs-go/telemetry/manifest"
@@ -214,14 +213,7 @@ func TestRunMapping(t *testing.T) {
 // The snapshots read the real schema and only send declared values.
 func TestSnapshotsOnRealSchema(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	m := parsed(t)
 	check := func(event string, props sdk.Props, ok bool) {
 		t.Helper()

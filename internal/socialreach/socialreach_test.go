@@ -17,7 +17,7 @@ import (
 	"testing"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/config"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/socialvideo"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -146,15 +146,7 @@ func newWorld(t *testing.T) *world {
 	if err := json.Unmarshal(raw, &w.s); err != nil {
 		t.Fatal(err)
 	}
-	ctx := context.Background()
-	w.db, err = dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { w.db.Close() })
-	if err := schema.Ensure(ctx, w.db.W); err != nil {
-		t.Fatal(err)
-	}
+	w.db = schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	if _, err := w.db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x'), (2, 'bob', 'x')`); err != nil {
 		t.Fatal(err)
 	}

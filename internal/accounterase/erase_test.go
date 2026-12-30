@@ -18,7 +18,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/accounts"
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/account"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/lockout"
@@ -61,14 +61,7 @@ func newEnv(t *testing.T, seed []string) *env {
 	t.Helper()
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	for _, s := range seed {
 		if _, err := db.W.Exec(s); err != nil {
 			t.Fatalf("seed %q: %v", s, err)

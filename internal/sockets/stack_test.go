@@ -17,7 +17,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
@@ -375,14 +375,7 @@ func newStack(t *testing.T, opts ...func(*stackOpts)) *stack {
 	}
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	for id := 1; id <= 3; id++ {
 		if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (?, ?, 'x')`, id, "user"+strconv.Itoa(id)); err != nil {
 			t.Fatal(err)

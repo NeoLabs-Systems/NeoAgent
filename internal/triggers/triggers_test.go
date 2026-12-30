@@ -11,7 +11,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/replay"
 	"github.com/NeoLabs-Systems/neoagent/internal/triggers"
@@ -75,15 +75,7 @@ func TestReplaysNodeConversation(t *testing.T) {
 	raw := replay.Raw(t, "testdata/scenario.json")
 	replay.Unmarshal(t, raw, &recorded)
 
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "neoagent.db"))
 	tasks := &fakeTasks{db: db}
 	api := triggers.New(triggers.Config{
 		DB: db, Tasks: tasks, Log: slog.New(slog.NewTextHandler(io.Discard, nil)),

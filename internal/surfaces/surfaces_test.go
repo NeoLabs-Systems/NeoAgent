@@ -11,8 +11,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/a2ui"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 type fakeMessenger struct {
@@ -54,15 +53,7 @@ func (f *fakeEmitter) EmitToUser(_ int64, event string, payload any) {
 }
 
 func newService(t *testing.T) (*Service, *fakeMessenger, *fakeEmitter) {
-	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "t.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "t.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x')`); err != nil {
 		t.Fatal(err)
 	}

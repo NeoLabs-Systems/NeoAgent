@@ -10,10 +10,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 )
 
 type harness struct {
@@ -25,14 +24,7 @@ type harness struct {
 func newHarness(t *testing.T) (*harness, *dbx.DB) {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "test.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "test.db"))
 	for _, name := range []string{"ana", "ben", "cai"} {
 		if _, err := db.W.Exec(`INSERT INTO users (username, password) VALUES (?, 'x')`, name); err != nil {
 			t.Fatal(err)

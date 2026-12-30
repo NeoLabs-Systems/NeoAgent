@@ -5,21 +5,13 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 )
 
 func TestImportMainDoesNotReplaceChosenDefault(t *testing.T) {
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "import.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
-	if _, err = db.W.Exec(`INSERT INTO users (id,username,password) VALUES(1,'owner','x');
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "import.db"))
+	if _, err := db.W.Exec(`INSERT INTO users (id,username,password) VALUES(1,'owner','x');
 		INSERT INTO agents(id,user_id,slug,display_name,is_default) VALUES('work',1,'work','Work',1)`); err != nil {
 		t.Fatal(err)
 	}

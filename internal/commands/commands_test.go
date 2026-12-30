@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
@@ -234,14 +234,7 @@ func TestScenarioMatchesNode(t *testing.T) {
 		}
 	}
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, filepath.Join(t.TempDir(), "n.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "n.db"))
 	for _, q := range []string{
 		`INSERT INTO users (id, username, password) VALUES (1, 'alice', 'x'), (2, 'bob', 'x')`,
 	} {
@@ -424,9 +417,7 @@ func (*failingEngine) Reply(context.Context, int64, string, string, string) (str
 
 func TestClearFallsBackWhenTheModelFails(t *testing.T) {
 	ctx := context.Background()
-	db, _ := dbx.Open(ctx, filepath.Join(t.TempDir(), "n.db"), dbx.Options{})
-	defer db.Close()
-	schema.Ensure(ctx, db.W)
+	db := schematest.Open(t, filepath.Join(t.TempDir(), "n.db"))
 	router := New(Config{DB: db, Agents: fakeAgents{"a"}, Messages: fakeMessages{}, Engine: &failingEngine{}, Conversations: &fakeConversations{}})
 	got, err := router.Dispatch(ctx, "/clear", Context{UserID: 1, Source: "web"})
 	if err != nil || got.Content != "Context cleared. Fresh start." || got.Error != "model down" {

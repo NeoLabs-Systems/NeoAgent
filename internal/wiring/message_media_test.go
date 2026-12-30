@@ -15,9 +15,8 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
 )
 
@@ -54,14 +53,7 @@ func newMediaFixture(t *testing.T) *mediaFixture {
 	t.Helper()
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	if _, err := db.W.Exec(`INSERT INTO users (id,username,email,password) VALUES (1,'user','u@example.com','hash'), (2,'other','o@example.com','hash');
 		INSERT INTO agents (id,user_id,slug,display_name,is_default) VALUES ('main',1,'main','Main',1), ('other-main',2,'main','Main',1)`); err != nil {
 		t.Fatal(err)

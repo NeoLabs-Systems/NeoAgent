@@ -6,10 +6,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/NeoLabs-Systems/neolabs-go/dbx"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
 )
 
 // TestPlatformEventsReachTriggersAndAccessScreen checks what a connection's
@@ -18,14 +16,7 @@ import (
 func TestPlatformEventsReachTriggersAndAccessScreen(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	db, err := dbx.Open(ctx, filepath.Join(dir, "neoagent.db"), dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer db.Close()
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
+	db := schematest.Open(t, filepath.Join(dir, "neoagent.db"))
 	for _, q := range []string{
 		`INSERT INTO users (id, username, password) VALUES (1, 'neo', 'x')`,
 		`INSERT INTO agents (id, user_id, slug, display_name) VALUES ('a1', 1, 'main', 'Main')`,

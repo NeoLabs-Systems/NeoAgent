@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/schema"
+	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neoagent/internal/tasks/jsv"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/secretbox"
@@ -59,15 +59,8 @@ func (e *stubEngine) RunTask(_ context.Context, req RunRequest) (RunResult, erro
 func newTestRuntime(t *testing.T, eng Engine) (*Runtime, *dbx.DB, *stubEmitter) {
 	t.Helper()
 	ctx := context.Background()
-	db, err := dbx.Open(ctx, t.TempDir()+"/tasks.db", dbx.Options{})
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	if err := schema.Ensure(ctx, db.W); err != nil {
-		t.Fatal(err)
-	}
-	_, err = db.W.ExecContext(ctx, `INSERT INTO users (id, username, email, password) VALUES (1, 'alice', 'alice@example.com', 'hash')`)
+	db := schematest.Open(t, t.TempDir()+"/tasks.db")
+	_, err := db.W.ExecContext(ctx, `INSERT INTO users (id, username, email, password) VALUES (1, 'alice', 'alice@example.com', 'hash')`)
 	if err != nil {
 		t.Fatal(err)
 	}
