@@ -197,6 +197,16 @@ Configure channels for the selected agent under **Settings › Messaging**. If y
 
 The agent can attach a file from its workspace or an artifact over WhatsApp, Telegram, Discord and email. Images arrive as images and everything else as a file; Telegram takes an image over 10 MB or a very long one (such as a full-page screenshot) as a file, and sends a text that is too long for a caption as a second message. WhatsApp audio has no caption, so its text also follows as a second message. Every other channel is text only: it refuses the whole message, so the agent knows nothing arrived and can say where the file is instead. A routine whose attachment can no longer be sent still delivers its text.
 
+### Threads and topics
+
+A Slack thread and a Telegram forum topic are each a conversation of their own, like a Discord thread: own history, own queue, own `/new`. Everything the agent sends, including questions with buttons, stays in the thread or topic it was asked in.
+
+- **Outside a thread** nothing changes. A message in the Slack channel itself, in Telegram's **General** topic or in a group without topics belongs to the channel or group. Answering a message in such a Telegram group does not open a new conversation.
+- **Slack direct messages** follow the same rule: a thread in one is its own conversation.
+- **Rules are the channel's.** Who can message, tagging and other settings of a channel or group hold in all its threads.
+- **What the thread is about.** In a Slack thread the agent reads the opening message and the latest replies. The Slack app needs `channels:history` for that, plus `groups:history` for private channels and `im:history` for direct messages; without them it still answers, but only knows what was written to it.
+- **Routines** created in a thread report there. Existing targets keep pointing at the channel or group.
+
 ### Who can message
 
 Each channel has a **Who can message** dialog with two settings.
