@@ -3,6 +3,9 @@ package discord
 import (
 	"context"
 	"fmt"
+	"mime"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/messaging"
@@ -78,6 +81,22 @@ func (p *Platform) dmChannel(s *discordgo.Session, userID string) (string, error
 
 // SendMessage sends text to a DM ("dm_<userId>") or a channel.
 func (p *Platform) SendMessage(_ context.Context, to, content string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	return p.post(to, &discordgo.MessageSend{Content: content})
+}
+
+// SendFile uploads a file with the text; Discord shows images inline.
+func (p *Platform) SendFile(_ context.Context, to, content, file string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	f, err := os.Open(file)
+	if err != nil {
+		return messaging.SendResult{}, err
+	}
+	defer f.Close()
+	return p.post(to, &discordgo.MessageSend{Content: content, Files: []*discordgo.File{{
+		Name: filepath.Base(file), ContentType: mime.TypeByExtension(filepath.Ext(file)), Reader: f,
+	}}})
+}
+
+func (p *Platform) post(to string, message *discordgo.MessageSend) (messaging.SendResult, error) {
 	s, err := p.connected()
 	if err != nil {
 		return messaging.SendResult{}, err
@@ -86,7 +105,7 @@ func (p *Platform) SendMessage(_ context.Context, to, content string, _ messagin
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	sent, err := s.ChannelMessageSendComplex(channelID, &discordgo.MessageSend{Content: content})
+	sent, err := s.ChannelMessageSendComplex(channelID, message)
 	if err != nil {
 		return messaging.SendResult{}, err
 	}

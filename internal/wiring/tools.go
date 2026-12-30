@@ -559,6 +559,10 @@ func (t toolMessaging) persistConversation(ctx context.Context, userID int64, ag
 	return err
 }
 
+func (t toolMessaging) CheckAttachment(ctx context.Context, userID int64, agentID, platform, mediaRef string) error {
+	return t.m.CheckAttachment(ctx, userID, agentID, platform, mediaRef)
+}
+
 func (t toolMessaging) OwnerDestination(userID int64, agentID, platform string) string {
 	return t.m.OwnerDestination(context.Background(), userID, agentID, platform)
 }

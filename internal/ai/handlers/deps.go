@@ -184,6 +184,9 @@ type MemorySave struct {
 type Messaging interface {
 	// Send sends a message and returns {success, result:{messageId}, error, reason, suppressed}.
 	Send(ctx context.Context, userID int64, agentID, platform, to, content, mediaPath, runID string, persistConversation bool) (dyn.Map, error)
+	// CheckAttachment reports why a file could not go out on the platform, for
+	// a message that is held and sent later.
+	CheckAttachment(ctx context.Context, userID int64, agentID, platform, mediaPath string) error
 	OwnerDestination(userID int64, agentID, platform string) string
 	SupportsReactions(userID int64, agentID, platform string) bool
 	SendReaction(ctx context.Context, userID int64, agentID, platform, chatID, messageID, emoji, runID string) error

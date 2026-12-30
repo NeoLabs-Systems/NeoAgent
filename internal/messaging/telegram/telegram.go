@@ -510,17 +510,31 @@ func (p *Platform) connected() (*bot.Bot, error) {
 	return b, nil
 }
 
-// SendMessage sends plain text; the manager already split it to the limit.
-func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messaging.SendOptions) (messaging.SendResult, error) {
+// sender is the bot while it can send; a reconnecting one still may.
+func (p *Platform) sender() (*bot.Bot, error) {
 	b := p.client()
 	if s := p.Status(); b == nil || s == messaging.StatusDisconnected || s == messaging.StatusError {
-		return messaging.SendResult{}, errNotConnected
+		return nil, errNotConnected
+	}
+	return b, nil
+}
+
+// SendMessage sends plain text; the manager already split it to the limit.
+func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	b, err := p.sender()
+	if err != nil {
+		return messaging.SendResult{}, err
 	}
 	chatID := apiChatID(to)
 	sent, err := b.SendMessage(ctx, &bot.SendMessageParams{ChatID: chatID, Text: content})
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
+	return p.delivered(chatID, content, sent), nil
+}
+
+// delivered records what the bot sent as channel context.
+func (p *Platform) delivered(chatID, content string, sent *models.Message) messaging.SendResult {
 	if me := p.botUser(); me != nil {
 		p.context.add(chatID, messaging.ContextEntry{Author: "[bot] " + me.Username, Content: content, Mine: true})
 	}
@@ -528,7 +542,7 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messag
 	if sent != nil && sent.ID != 0 {
 		result.MessageID = strconv.Itoa(sent.ID)
 	}
-	return result, nil
+	return result
 }
 
 // SendReaction sets the bot's reaction on a message.

@@ -20,7 +20,16 @@ const maxSubject = 78
 // SendMessage writes to an address in the thread its last mail started.
 // Only someone allowed to message the agent can be written to; on the shared
 // mailbox the route has already pinned the address to the person it serves.
-func (p *Platform) SendMessage(ctx context.Context, to, content string, opts messaging.SendOptions) (messaging.SendResult, error) {
+func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	return p.send(ctx, to, content, "")
+}
+
+// SendFile is SendMessage with the file attached to the mail.
+func (p *Platform) SendFile(ctx context.Context, to, content, file string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	return p.send(ctx, to, content, file)
+}
+
+func (p *Platform) send(ctx context.Context, to, content, mediaPath string) (messaging.SendResult, error) {
 	to = normalize(to)
 	if !mailbox.ValidEmail(to) {
 		return messaging.SendResult{Success: false, Error: "not an email address", Reason: "invalid_recipient"}, nil
@@ -37,16 +46,16 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, opts mes
 	} else {
 		draft.Subject = subjectOf(content)
 	}
-	if opts.MediaPath != "" {
-		file, err := os.ReadFile(opts.MediaPath)
+	if mediaPath != "" {
+		file, err := os.ReadFile(mediaPath)
 		if err != nil {
 			return messaging.SendResult{}, err
 		}
-		kind := mime.TypeByExtension(filepath.Ext(opts.MediaPath))
+		kind := mime.TypeByExtension(filepath.Ext(mediaPath))
 		if kind == "" {
 			kind = "application/octet-stream"
 		}
-		draft.Attachments = []mailbox.Attachment{{Filename: filepath.Base(opts.MediaPath), ContentType: kind, Content: file}}
+		draft.Attachments = []mailbox.Attachment{{Filename: filepath.Base(mediaPath), ContentType: kind, Content: file}}
 	}
 	raw, messageID, err := mailbox.Compose(draft)
 	if err != nil {

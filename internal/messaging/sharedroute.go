@@ -211,15 +211,48 @@ func (p *SharedRoutePlatform) AuthInfo() map[string]any {
 func (p *SharedRoutePlatform) SetAccessPolicy(a AccessPolicy) { p.policy = a }
 func (p *SharedRoutePlatform) AccessPolicy() AccessPolicy     { return p.policy }
 
-func (p *SharedRoutePlatform) SendMessage(ctx context.Context, to, content string, opts SendOptions) (SendResult, error) {
+// admit is deliveryTarget for a message, which also counts against the rate
+// limit.
+func (p *SharedRoutePlatform) admit(ctx context.Context, to string) (Platform, string, error) {
 	adapter, chatID, err := p.deliveryTarget(ctx, to)
+	if err != nil {
+		return nil, "", err
+	}
+	if !p.limiter.take() {
+		return nil, "", &CodedError{Msg: fmt.Sprintf("Too many messages through the shared %s account; try again in a minute.", p.platform), Code: "SHARED_RATE_LIMITED"}
+	}
+	return adapter, chatID, nil
+}
+
+func (p *SharedRoutePlatform) SendMessage(ctx context.Context, to, content string, opts SendOptions) (SendResult, error) {
+	adapter, chatID, err := p.admit(ctx, to)
 	if err != nil {
 		return SendResult{}, err
 	}
-	if !p.limiter.take() {
-		return SendResult{}, &CodedError{Msg: fmt.Sprintf("Too many messages through the shared %s account; try again in a minute.", p.platform), Code: "SHARED_RATE_LIMITED"}
-	}
 	return adapter.SendMessage(ctx, chatID, content, opts)
+}
+
+// files follows the shared account. One that is not running is left to fail
+// as not connected when the file is sent.
+func (p *SharedRoutePlatform) files() FileSender {
+	if adapter := p.running(); adapter != nil && fileSender(adapter) == nil {
+		return nil
+	}
+	return sharedFiles{p}
+}
+
+type sharedFiles struct{ route *SharedRoutePlatform }
+
+func (f sharedFiles) SendFile(ctx context.Context, to, content, file string, opts SendOptions) (SendResult, error) {
+	adapter, chatID, err := f.route.admit(ctx, to)
+	if err != nil {
+		return SendResult{}, err
+	}
+	sender := fileSender(adapter)
+	if sender == nil {
+		return SendResult{}, noFilesError(f.route.platform)
+	}
+	return sender.SendFile(ctx, chatID, content, file, opts)
 }
 
 func (p *SharedRoutePlatform) ConversationChatIDs(ctx context.Context, chatID string) ([]string, error) {

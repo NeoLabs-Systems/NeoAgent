@@ -378,6 +378,12 @@ func (a *taskMessagingAdapter) CheckInContext(ctx context.Context, userID int64,
 func (a *taskMessagingAdapter) FormatOutgoing(platform, content string) string {
 	return messaging.NormalizeOutgoingMessage(platform, content, false)
 }
+func (a *taskMessagingAdapter) CheckAttachment(ctx context.Context, userID int64, agentID string, target tasks.Target, mediaRef string) error {
+	if a.mgr == nil {
+		return nil
+	}
+	return a.mgr.CheckAttachment(ctx, userID, agentID, target.Platform, mediaRef)
+}
 func (a *taskMessagingAdapter) Send(ctx context.Context, req tasks.SendRequest) (any, error) {
 	if a.mgr == nil {
 		return nil, nil

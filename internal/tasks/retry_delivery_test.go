@@ -16,6 +16,12 @@ func (f engineFunc) RunTask(_ context.Context, req RunRequest) (RunResult, error
 type recordingMessaging struct {
 	Messaging
 	sent []SendRequest
+	// refuses is why no attachment can go out.
+	refuses error
+}
+
+func (m *recordingMessaging) CheckAttachment(context.Context, int64, string, Target, string) error {
+	return m.refuses
 }
 
 func (*recordingMessaging) IsRefusedSharedRecipient(int64, string, Target) bool { return false }
@@ -63,5 +69,33 @@ func TestRetriedTaskDoesNotSendTheFailedAttemptsAttachment(t *testing.T) {
 	}
 	if got := messaging.sent[0]; got.Message != "Final report" || got.MediaPath != "" {
 		t.Fatalf("sent %q with attachment %q, want only the second attempt's answer", got.Message, got.MediaPath)
+	}
+}
+
+func TestResultGoesOutWhenItsAttachmentCannot(t *testing.T) {
+	rt, _, _ := newTestRuntime(t, engineFunc(func(req RunRequest) (RunResult, error) {
+		req.Delivery.Staged = &StagedMessage{Platform: "telegram", Content: "Draft", MediaPath: "chart.png"}
+		return RunResult{RunID: "run-1", Result: jsv.NewObject().Set("content", "Final report")}, nil
+	}))
+	messaging := &recordingMessaging{refuses: errors.New("Message attachment does not exist.")}
+	rt.cfg.Messaging = messaging
+	ctx := context.Background()
+	created, err := rt.CreateTask(ctx, 1, "main", jsv.NewObject().
+		Set("name", "Report").
+		Set("triggerType", "schedule").
+		Set("triggerConfig", jsv.NewObject().Set("cronExpression", "0 9 * * *")).
+		Set("taskType", "agent_prompt").
+		Set("taskConfig", jsv.NewObject().Set("prompt", "Write the report").Set("notifyPlatform", "telegram").Set("notifyTo", "42")).
+		Set("enabled", true))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := rt.RunTaskNow(ctx, int64(jsv.Number(created.Val("id"))), 1); err != nil {
+		t.Fatal(err)
+	}
+	rt.Wait()
+
+	if len(messaging.sent) != 1 || messaging.sent[0].Message != "Final report" || messaging.sent[0].MediaPath != "" {
+		t.Fatalf("sent %+v", messaging.sent)
 	}
 }

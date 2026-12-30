@@ -766,7 +766,7 @@ func TestAttachmentKinds(t *testing.T) {
 		if err := os.WriteFile(path, []byte("data"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		if _, err := r.p.SendMessage(context.Background(), "4912", caption, messaging.SendOptions{MediaPath: path}); err != nil {
+		if _, err := r.p.SendFile(context.Background(), "4912", caption, path, messaging.SendOptions{}); err != nil {
 			t.Fatal(err)
 		}
 		return r.cl.sent[len(r.cl.sent)-1].msg
@@ -790,7 +790,7 @@ func TestAttachmentKinds(t *testing.T) {
 	if err := os.WriteFile(wavAsMP3, []byte("RIFF\x24\x00\x00\x00WAVEfmt "), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := r.p.SendMessage(context.Background(), "4912", "", messaging.SendOptions{MediaPath: wavAsMP3}); err != nil {
+	if _, err := r.p.SendFile(context.Background(), "4912", "", wavAsMP3, messaging.SendOptions{}); err != nil {
 		t.Fatal(err)
 	}
 	if m := r.cl.sent[len(r.cl.sent)-1].msg; m.GetDocumentMessage().GetMimetype() != "audio/wav" {

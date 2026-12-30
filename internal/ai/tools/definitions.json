@@ -2197,7 +2197,7 @@
    "whenNotToUse": [
     "replying in the current chat: your final reply already reaches the user"
    ],
-   "description": "Send a message to another chat or person, or share a file, on a connected messaging platform. Your final reply in this chat is delivered for you. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp (text/media), Discord, Telegram, Slack, Google Chat, Microsoft Teams, Matrix, Signal, iMessage/BlueBubbles, IRC, Feishu, LINE, Mattermost, Nextcloud Talk, Nostr, Synology Chat, Tlon, Twitch, Zalo, WeChat, WebChat, and configurable webhook bridges. Use one plain chat-style reply unless intentional bubble breaks improve it. The runtime adapts final formatting for the destination platform. For WhatsApp, media attachments still use media_path. For WhatsApp: use media_path to attach files. Use content \"[NO RESPONSE]\" only when the user explicitly asked for silence/no reply, or when a background task intentionally decides no user-visible update is needed with purpose=\"no_response\". For background task or schedule runs, set purpose to final_result, blocker, or no_response.",
+   "description": "Send a message to another chat or person, or share a file, on a connected messaging platform. Your final reply in this chat is delivered for you. When the inbound message is a group or shared-space chat, reply in that same chat — do not switch the reply to the sender's DM. Supports WhatsApp, Discord, Telegram, Slack, Google Chat, Microsoft Teams, Matrix, Signal, iMessage/BlueBubbles, IRC, Feishu, LINE, Mattermost, Nextcloud Talk, Nostr, Synology Chat, Tlon, Twitch, Zalo, WeChat, WebChat, and configurable webhook bridges. Use one plain chat-style reply unless intentional bubble breaks improve it. The runtime adapts final formatting for the destination platform. Files (media_path) go out over WhatsApp, Telegram, Discord and email; a platform that cannot send files refuses the whole message. Use content \"[NO RESPONSE]\" only when the user explicitly asked for silence/no reply, or when a background task intentionally decides no user-visible update is needed with purpose=\"no_response\". For background task or schedule runs, set purpose to final_result, blocker, or no_response.",
    "fileArgs": [
     "media_path"
    ],
@@ -2218,7 +2218,7 @@
      },
      "media_path": {
       "type": "string",
-      "description": "WhatsApp only: a file in your workspace (as you would give it to read_file) or an owned artifact URL. Leave empty for text-only."
+      "description": "A file to attach: one in your workspace (as you would give it to read_file) or an owned artifact URL. Leave empty for text-only."
      },
      "purpose": {
       "type": "string",
@@ -4605,7 +4605,7 @@
     "generate",
     "picture"
    ],
-   "description": "Generate an image from a description. Saves the image locally and returns the file path — send it via send_message with media_path to share it on WhatsApp, Discord, etc.",
+   "description": "Generate an image from a description. Saves the image locally and returns the file path — send it via send_message with media_path to share it in a chat that takes files.",
    "parameters": {
     "type": "object",
     "properties": {

@@ -372,13 +372,16 @@ func (m *Manager) SendMessage(ctx context.Context, userID int64, agentID, platfo
 	if mc == nil || mc.platform == nil {
 		return SendResult{}, fmt.Errorf("%s is not connected", platform)
 	}
-	mediaPath, err := m.resolveMedia(ctx, userID, mediaReference)
+	file, err := m.attach(ctx, mc.platform, platform, userID, mediaReference)
 	if err != nil {
 		return SendResult{}, err
 	}
 	formatted := NormalizeOutgoingMessage(platform, content, false)
 	formatted, _ = FormatForChannel(platform, formatted, m.log)
-	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{MediaPath: mediaPath})
+	if file != nil {
+		return file.sender.SendFile(ctx, to, formatted, file.file, SendOptions{})
+	}
+	return mc.platform.SendMessage(ctx, to, formatted, SendOptions{})
 }
 
 // GetAllStatuses returns the agent's configured platforms and its shared

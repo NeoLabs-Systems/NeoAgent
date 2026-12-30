@@ -38,6 +38,9 @@ func (*sentMessages) PlatformConnected(int64, string, string) bool { return true
 func (*sentMessages) CheckInContext(context.Context, int64, string, Target) (ChatContext, error) {
 	return ChatContext{}, nil
 }
+func (*sentMessages) CheckAttachment(context.Context, int64, string, Target, string) error {
+	return nil
+}
 func (*sentMessages) FormatOutgoing(_, content string) string { return content }
 func (m *sentMessages) Send(_ context.Context, req SendRequest) (any, error) {
 	m.mu.Lock()

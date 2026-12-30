@@ -32,8 +32,11 @@ func (c *mediaChat) Disconnect(context.Context) error       { return nil }
 func (c *mediaChat) Status() string                         { return messaging.StatusConnected }
 func (c *mediaChat) AuthInfo() map[string]any               { return nil }
 func (c *mediaChat) SetAccessPolicy(messaging.AccessPolicy) {}
-func (c *mediaChat) SendMessage(_ context.Context, _, _ string, opts messaging.SendOptions) (messaging.SendResult, error) {
-	c.media = append(c.media, opts.MediaPath)
+func (c *mediaChat) SendMessage(ctx context.Context, to, content string, opts messaging.SendOptions) (messaging.SendResult, error) {
+	return c.SendFile(ctx, to, content, "", opts)
+}
+func (c *mediaChat) SendFile(_ context.Context, _, _, file string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	c.media = append(c.media, file)
 	return messaging.SendResult{Success: true, MessageID: "m1"}, nil
 }
 

@@ -193,6 +193,10 @@ Configure channels for the selected agent under **Settings › Messaging**. If y
 - **25 platforms.** No SMS or phone telephony channel.
 - **Webhook path.** `POST PUBLIC_URL/api/messaging/webhook/<platform>`, checked against the channel's secret or signature.
 
+### Sending files
+
+The agent can attach a file from its workspace or an artifact over WhatsApp, Telegram, Discord and email. Images arrive as images and everything else as a file; Telegram takes an image over 10 MB or a very long one (such as a full-page screenshot) as a file, and sends a text that is too long for a caption as a second message. Every other channel is text only: it refuses the whole message, so the agent knows nothing arrived and can say where the file is instead. A routine whose attachment can no longer be sent still delivers its text.
+
 ### Who can message
 
 Each channel has a **Who can message** dialog with two settings.

@@ -48,6 +48,14 @@ type Platform interface {
 // Optional capabilities. The manager asks with a type assertion, as Node
 // checked for the method.
 type (
+	// FileSender delivers a file with a text. A platform without it takes no
+	// attachments: the manager refuses the whole send before anything goes
+	// out. file is already resolved to one the platform may read, and content
+	// may be empty. A send that delivered only part of it returns an ambiguous
+	// *SendError.
+	FileSender interface {
+		SendFile(ctx context.Context, to, content, file string, opts SendOptions) (SendResult, error)
+	}
 	// Logouter drops the stored login (WhatsApp) as well as the connection.
 	Logouter interface {
 		Logout(ctx context.Context) error
@@ -102,10 +110,8 @@ type WebhookResult struct {
 	Body    any
 }
 
-// SendOptions are the per-send extras. MediaPath is already resolved to a
-// file the platform may read.
+// SendOptions are the per-send extras.
 type SendOptions struct {
-	MediaPath string
 	// ThreadID and ReplyTo carry reply targeting where the platform has it.
 	ThreadID string
 	ReplyTo  string

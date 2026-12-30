@@ -920,8 +920,17 @@ func (p *Platform) withAgentLabel(content string) string {
 	return content
 }
 
-// SendMessage delivers text, or an attachment with the text as its caption.
-func (p *Platform) SendMessage(ctx context.Context, to, content string, opts messaging.SendOptions) (messaging.SendResult, error) {
+// SendMessage delivers text.
+func (p *Platform) SendMessage(ctx context.Context, to, content string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	return p.send(ctx, to, content, "")
+}
+
+// SendFile delivers an attachment with the text as its caption.
+func (p *Platform) SendFile(ctx context.Context, to, content, file string, _ messaging.SendOptions) (messaging.SendResult, error) {
+	return p.send(ctx, to, content, file)
+}
+
+func (p *Platform) send(ctx context.Context, to, content, mediaPath string) (messaging.SendResult, error) {
 	cl, err := p.connected()
 	if err != nil {
 		return messaging.SendResult{}, err
@@ -930,7 +939,7 @@ func (p *Platform) SendMessage(ctx context.Context, to, content string, opts mes
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
-	msg, err := p.outboundMessage(ctx, cl, p.withAgentLabel(content), opts.MediaPath)
+	msg, err := p.outboundMessage(ctx, cl, p.withAgentLabel(content), mediaPath)
 	if err != nil {
 		return messaging.SendResult{}, err
 	}
