@@ -193,7 +193,8 @@ func (s *Service) Create(ctx context.Context, userID int64, agentID, title strin
 		VALUES (?, ?, ?, 'web', ?, ?, ?, 0)`, id, userID, agentID, id, title, title != ""); err != nil {
 		return Chat{}, err
 	}
-	s.Refresh(userID)
+	// At once, so every app knows the chat before its first run starts.
+	s.publish(userID)
 	return s.Chat(ctx, userID, id)
 }
 
