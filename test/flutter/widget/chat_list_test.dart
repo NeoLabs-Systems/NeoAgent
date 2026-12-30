@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:neoagent_flutter/main.dart';
@@ -30,6 +33,23 @@ Future<NeoAgentController> _pump(
   return controller;
 }
 
+/// As the server sends one: one choice of two, and a button.
+const String _question = '''
+{"version": "1.0", "createSurface": {"surfaceId": "s1",
+ "catalogId": "https://a2ui.org/specification/v1_0/catalogs/basic/catalog.json",
+ "components": [
+  {"id": "root", "component": "Column", "children": ["q", "pick", "send"]},
+  {"id": "q", "component": "Text", "text": "Which table?"},
+  {"id": "pick", "component": "ChoicePicker", "value": {"@path": "/table"},
+   "options": [{"label": "Window", "value": "window"},
+               {"label": "Bar", "value": "bar"}]},
+  {"id": "send", "component": "Button", "variant": "primary",
+   "child": "sendLabel", "action": {"event": {"name": "answer",
+   "context": {"table": {"@path": "/table"}}}}},
+  {"id": "sendLabel", "component": "Text", "text": "Book"}],
+ "dataModel": {"table": ["window"]}}}
+''';
+
 Finder _row(String id) => find.byKey(ValueKey<String>('chat-row-$id'));
 
 Future<void> _settle(WidgetTester tester) async {
@@ -58,8 +78,12 @@ void main() {
       lessThan(top(find.text(SidebarGroup.automation.label))),
     );
 
+    // The rows lead back to the chat from any other page.
+    controller.setSelectedSection(AppSection.devices);
+    await _settle(tester);
     await tester.tap(_row('trip'));
     await _settle(tester);
+    expect(controller.selectedSection, AppSection.chat);
     expect(controller.openChatSummary?.id, 'trip');
   });
 
@@ -270,6 +294,50 @@ void main() {
     await _settle(tester);
     expect(find.byType(Drawer), findsNothing);
     expect(controller.openChatSummary?.id, 'trip');
+  });
+
+  testWidgets('the composer fits a phone while a run works', (tester) async {
+    // A browser on a computer, made as narrow as a phone.
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    final controller = await _pump(tester, backend(), const Size(360, 780));
+    final server = ServerEvents(controller);
+    final run = <String, dynamic>{
+      'runId': 'r1',
+      'conversationId': 'main',
+      'agentId': 'neo',
+      'triggerSource': 'web',
+    };
+    server
+      ..send('run:start', run)
+      ..send('run:usage', <String, dynamic>{
+        ...run,
+        'generation': <String, dynamic>{
+          'tokensPerSecond': 133.3,
+          'cacheHitRate': 0.9,
+        },
+      });
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
+    server.send('run:complete', <String, dynamic>{...run, 'content': 'Done.'});
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
+    debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('a question can be answered by picking a choice', (tester) async {
+    final controller = await _pump(tester, backend(), _desktop);
+    ServerEvents(controller).send('run:complete', <String, dynamic>{
+      'runId': 'r1',
+      'conversationId': 'main',
+      'content': 'Which table?',
+      'a2ui': jsonDecode(_question),
+    });
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.text('Window'), findsOneWidget);
+    await tester.tap(find.text('Bar'));
+    await _settle(tester);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('many chats scroll and leave the menu in its place', (

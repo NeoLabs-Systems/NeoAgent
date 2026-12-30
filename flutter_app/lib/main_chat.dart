@@ -22,7 +22,10 @@ List<_ChatStarter> _promptStarters({required bool hasRuns}) => <_ChatStarter>[
 ];
 
 /// The send shortcut hint under the composer, on platforms with a keyboard.
-String? _composerSendHint(ComposerSendKey key) {
+///
+/// A narrow window has no room for it next to the model and the effort.
+String? _composerSendHint(BuildContext context, ComposerSendKey key) {
+  if (MediaQuery.sizeOf(context).width < 700) return null;
   final platform = defaultTargetPlatform;
   if (!ComposerSendKey.appliesTo(platform)) return null;
   final send = appStrings.chatSendHintArg1(key.label(platform));
@@ -1124,7 +1127,9 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                         ),
                       ),
                       if (controller.chatGeneration case final stats?
-                          when room == null) ...<Widget>[
+                          when room == null &&
+                              MediaQuery.sizeOf(context).width >=
+                                  700) ...<Widget>[
                         const SizedBox(width: 12),
                         Tooltip(
                           message: appStrings.chatGenerationStatsTooltip,
@@ -1137,7 +1142,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                           ),
                         ),
                       ],
-                      if (_composerSendHint(controller.composerSendKey) case final hint?) ...<Widget>[
+                      if (_composerSendHint(context, controller.composerSendKey)
+                          case final hint?) ...<Widget>[
                         const SizedBox(width: 12),
                         Text(
                           hint,
