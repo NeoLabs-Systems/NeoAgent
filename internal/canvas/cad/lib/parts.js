@@ -2,9 +2,6 @@
 (({ kernel, internal }) => {
   const { Shape, Solid, solids, number, describe, union } = internal;
   const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"], METAL = "#a7abb0";
-  const THIN = 0.8; // two lines of a 0.4 mm nozzle
-  const STEEP = 0.72; // just past 45 degrees
-  const BED = 256;
   const FEW = 12; // parts up to which the gaps between all of them are told
   const MANY = 8; // findings of one kind that are told one by one
   internal.CONTACT = 0.02; // parts less deep in each other than this only touch
@@ -110,18 +107,12 @@
     const [volume, area] = kernel.info(first.handle);
     const known = { count, bought, size: place(first.bounds.size), min: place(box.min), max: place(box.max), volume: round(volume), area: round(area) };
     if (bought) return known;
-    const pieces = first.pieces, lying = first.rotate(...print).drop();
-    const [thin, tx, ty, tz, overhang, ox, oy, oz, bed] = kernel.skin(lying.handle, THIN, STEEP, 0);
-    const say = (kind, text) => notes.set(`${kind}:${name}`, { kind, text, part: name, line, count: 1 });
+    const pieces = first.pieces, say = (kind, text) => notes.set(`${kind}:${name}`, { kind, text: `"${name}" ${text}`, line, count: 1 });
     if (pieces.length > 1) {
       const loose = pieces.map((p) => p.bounds).slice(0, 4).map((b) => `${place(b.size).join(" x ")} at (${place(b.center).join(", ")})`);
-      say("loose-pieces", `"${name}" is ${pieces.length} separate pieces that do not touch: ${loose.join("; ")}`);
+      say("loose-pieces", `is ${pieces.length} separate pieces that do not touch: ${loose.join("; ")}`);
     }
-    if (thin < THIN) say("thin-wall", `"${name}" is only ${round(thin)} mm thick at (${place([tx, ty, tz]).join(", ")}) as printed`);
-    if (overhang > 20) say("overhang", `"${name}" has ${Math.round(overhang)} mm² hanging over by more than 45 degrees as printed, most of it at (${place([ox, oy, oz]).join(", ")})`);
-    if (bed < 10) say("no-footing", `"${name}" touches the print bed with only ${round(bed)} mm²`);
-    if (lying.bounds.size.some((v) => v > BED)) say("too-big", `"${name}" is larger than a common ${BED} mm printer`);
-    return { ...known, pieces: pieces.length, bedContact: round(bed), overhangArea: round(overhang) };
+    return { ...known, pieces: pieces.length, ...internal.printing(first.rotate(...print).drop(), say) };
   }
 
   // worstFirst tells the deepest of many findings and counts the rest.

@@ -302,3 +302,38 @@ func TestViewerIsThere(t *testing.T) {
 		}
 	}
 }
+
+// TestPrintingTroubleDependsOnThePrinter has parts that one printer can make
+// and another cannot.
+func TestPrintingTroubleDependsOnThePrinter(t *testing.T) {
+	t.Parallel()
+	const roof = `part("it", box(20, 20, 20).add(hull(box(20, 20, 1).move(0, 0, 10), box(40, 20, 1).move(0, 0, 16))))` // leans by 59 degrees
+	for name, c := range map[string]struct{ code, want string }{
+		"two lines":            {`part("it", box(0.9, 30, 10))`, ""},
+		"one line":             {`part("it", box(0.45, 30, 10))`, ""},
+		"between the two":      {`part("it", box(0.65, 30, 10))`, "thin-wall"},
+		"less than a line":     {`part("it", box(0.3, 60, 10))`, "thin-wall"},
+		"fine nozzle":          {`printer({ nozzle: 0.25 }); part("it", box(0.65, 30, 10))`, ""},
+		"coarse nozzle":        {`printer({ nozzle: 0.8 }); part("it", box(1.2, 30, 10))`, "thin-wall"},
+		"leaning far":          {roof, "overhang"},
+		"leaning, well cooled": {`printer({ overhang: 65 }); ` + roof, ""},
+		"long":                 {`part("it", box(250, 200, 5))`, ""},
+		"too long for it":      {`printer({ bed: [180, 180, 180] }); part("it", box(250, 100, 5))`, "too-big"},
+		"across the bed":       {`printer({ bed: [250, 210, 220] }); part("it", box(200, 240, 5))`, ""},
+		"bought":               {`part("it", box(0.3, 30, 10), { print: false })`, ""},
+	} {
+		var kinds []string
+		for _, f := range build(t, c.code).Findings {
+			kinds = append(kinds, f.Kind)
+		}
+		if got := strings.Join(kinds, " "); got != c.want {
+			t.Errorf("%s: found %q, want %q", name, got, c.want)
+		}
+	}
+	for _, wrong := range []string{`{ nozzle: 4 }`, `{ overhang: 90 }`, `{ bed: 220 }`} {
+		_, err := module.Build(t.Context(), source(`printer(`+wrong+`); part("it", box(9, 9, 9))`))
+		if source := (*canvas.SourceError)(nil); !errors.As(err, &source) {
+			t.Errorf("printer(%s): %v, want a mistake in the source", wrong, err)
+		}
+	}
+}

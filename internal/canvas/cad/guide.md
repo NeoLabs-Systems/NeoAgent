@@ -22,7 +22,6 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 - Let bodies that belong together overlap by a little; bodies that only touch stay separate pieces. Let tools for `cut` stick out of the surface.
 - State what matters with `expect`: fits, clearances, hole distances. Say it is done once the current version is built, its expectations hold and you have read its measurements.
 - Findings are observations, not orders. Leave one alone when it is meant to be so.
-- Printing: walls from 1.2 mm, 0.2 mm play for a push fit and 0.3 to 0.4 mm for parts that move, no overhang past 45 degrees without support, a chamfer rather than a round at the bottom edge. Use `print` to say how a part lies on the bed.
 - Machines: build around bought parts with `print: false`, give repeated pieces as a list, and put parts that belong together in a `group`. Get one module right, then repeat it. Let what turns or slides move, and look at a few moments of it.
 - Not everything here is a round-edged box. Take the shape from what the part does, and from what it touches.
 
@@ -103,6 +102,19 @@ True outside sizes, to build around. Pass them to `part` with `print: false`.
 - `expect(what, actual, wanted, { within })` — reports whether something came out as intended. Without wanted, actual must be true.
 - `.along(axis, { x, y, z })` — what a line through that point meets: `{ solid: [lengths], free: [lengths] }`.
 - `.bounds` — `{ min, max, size, center }`, each [x, y, z]. `.volume` — in mm³.
+
+## Printing
+
+Most parts come out of a printer that lays plastic in lines, layer on layer. Decide how each part lies on the bed before you shape it, and say so with `print`.
+
+- `printer({ nozzle, overhang, bed })` — what the user prints on, where you know it: the nozzle's diameter, how far from upright a face may lean without support, in degrees, and the space as [width, depth, height]. Without it 0.4, 45 and [256, 256, 256]. Printers with strong cooling manage 60 to 75 degrees, a finer nozzle less than a coarse one. Walls, overhangs and sizes are checked against it.
+- Layers come apart more easily than lines tear: let the load run along the layers, not pull them from each other.
+- The face on the bed comes out smooth, one that rested on support rough. Put the rough one and any seam where nobody looks.
+- Do without support where you can: lean faces instead of letting them stick out, keep openings short enough to be bridged from side to side, turn the part, or split it with `.keep` and join it with pegs. A short bridge is counted as overhang, but prints well.
+- Walls are one line thick, or two and more: 0.45 mm or from 0.9 mm with a 0.4 mm nozzle, nothing in between. What is handled needs 1.2 mm or more. This goes for raised letters and ribs, too.
+- Parts that move in each other or are pushed together need play; start with 0.3 mm. The right value depends on printer, material and size, so make it a `param`, and for a big part offer a small piece to try the fit with.
+- At the bottom edge a chamfer prints clean and a round does not. The first layer spreads by about 0.2 mm, so chamfer what has to fit there, and edges that are pushed into something.
+- For outdoors, heat or load the user needs PETG, ASA or PC instead of PLA. They show fine detail less well: keep such parts plain.
 
 ## Looking closer
 

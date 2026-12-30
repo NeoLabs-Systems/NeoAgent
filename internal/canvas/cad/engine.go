@@ -18,7 +18,7 @@ import (
 const mainFile = "model.js"
 
 // The language of the scripts, in the order its files load.
-var libraryFiles = []string{"start.js", "shapes.js", "placing.js", "solids.js", "motion.js", "parts.js", "hardware.js", "bought.js"}
+var libraryFiles = []string{"start.js", "shapes.js", "placing.js", "solids.js", "motion.js", "printing.js", "parts.js", "hardware.js", "bought.js"}
 
 //go:embed lib/*.js
 var library embed.FS
