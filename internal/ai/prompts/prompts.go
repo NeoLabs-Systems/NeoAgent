@@ -68,7 +68,6 @@ type stableEntry struct {
 // a change in what follows them cannot invalidate the provider's prompt cache.
 var stableFragments = []stableEntry{
 	{file: "base/behavior.md"},
-	{file: "base/language.md"},
 	{file: "base/tools.md"},
 	{file: "base/quick_actions.md"},
 	{file: "base/external_actions.md"},
@@ -112,10 +111,6 @@ func SelectStable(ctx Context) []Fragment {
 	}
 	return out
 }
-
-// Language is the rule for which language to speak, for a live call, which has
-// none of the stable fragments.
-func Language() string { return Render("base/language.md", nil) }
 
 // Medium is how the persona reaches people.
 type Medium string

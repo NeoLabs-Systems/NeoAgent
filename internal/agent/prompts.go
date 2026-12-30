@@ -66,7 +66,7 @@ func (p *PromptSources) Behavior(ctx context.Context, userID int64, c ai.PromptC
 		if voice {
 			out.Persona = prompts.Spoken
 		}
-		for _, d := range p.personaContext(ctx, userID, c, audience, voice) {
+		for _, d := range p.personaContext(ctx, userID, c, audience) {
 			entries = append(entries, promptEntry{80, "dynamic", d})
 		}
 	}
@@ -264,7 +264,22 @@ func formatStyleNotes(notes []string) string {
 	return strings.Join(lines, "\n")
 }
 
-func (p *PromptSources) personaContext(ctx context.Context, userID int64, c ai.PromptContext, audience string, voice bool) []string {
+// speakingPreferences is how the owner asked to be talked to, for every prompt
+// whose words reach them.
+func (p *PromptSources) speakingPreferences(ctx context.Context, userID int64, agentID string) string {
+	preferences, err := p.Memory.SpeakingPreferences(ctx, userID, agentID)
+	if err != nil || len(preferences) == 0 {
+		return ""
+	}
+	lines := []string{"## Owner's standing speaking preferences",
+		"How the owner asked you to talk to them, in their own words. The current request takes priority, and what you write for someone else follows that reader."}
+	for _, preference := range preferences {
+		lines = append(lines, "- "+preference.Text)
+	}
+	return strings.Join(lines, "\n")
+}
+
+func (p *PromptSources) personaContext(ctx context.Context, userID int64, c ai.PromptContext, audience string) []string {
 	var dynamic []string
 	if p.Memory == nil {
 		return nil
@@ -305,21 +320,8 @@ func (p *PromptSources) personaContext(ctx context.Context, userID int64, c ai.P
 	if block := formatStyleNotes(notes); block != "" {
 		dynamic = append(dynamic, block)
 	}
-	if !voice && !shared && !c.PublicAudience && !c.OmitSpeakingPreferences {
-		if preferences, err := p.Memory.SpeakingPreferences(ctx, userID, c.AgentID); err == nil && len(preferences) > 0 {
-			var lines []string
-			for _, preference := range preferences {
-				// The language goes to every run, with the rule for it.
-				if !preference.IsLanguage() {
-					lines = append(lines, "- "+preference.Text)
-				}
-			}
-			if len(lines) > 0 {
-				dynamic = append(dynamic, "## Owner's standing speaking preferences\n"+
-					"Use these owner-authored preferences for how you talk. The current request takes priority.\n"+
-					strings.Join(lines, "\n"))
-			}
-		}
+	if !shared && !c.PublicAudience {
+		dynamic = append(dynamic, nonEmpty(p.speakingPreferences(ctx, userID, c.AgentID))...)
 	}
 	shownIdentity := jsx.NewObj()
 	if identity != nil {

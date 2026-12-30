@@ -12,6 +12,7 @@ import (
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
+	"github.com/NeoLabs-Systems/neoagent/internal/memory/jsx"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
@@ -107,6 +108,95 @@ func TestOwnerCorrectionsAndCallbacksReachLaterRuns(t *testing.T) {
 	prompt = run("Büro-Kryptid?", Options{ConversationID: "shared", Audience: "shared", MemoryAudience: "shared", SkipGlobalRecall: true})
 	if strings.Contains(prompt, episode) || strings.Contains(prompt, nextPreference) {
 		t.Fatal("private context reached a shared conversation")
+	}
+}
+
+// How the owner wants to be talked to is about them, not about the agent they
+// said it to or the way an answer reaches them.
+func TestSpeakingPreferencesReachWhateverTheOwnerReads(t *testing.T) {
+	ctx := context.Background()
+	st := newStack(t)
+	mm, err := memory.New(ctx, memory.Config{DB: st.db})
+	if err != nil {
+		t.Fatal(err)
+	}
+	sources := &PromptSources{DB: st.db, Memory: mm}
+	st.engine.deps.Memory, st.engine.deps.Prompts = mm, &ai.SystemPrompts{Sources: sources}
+	if _, err := st.db.W.Exec(`INSERT INTO agents (id, user_id, slug, display_name) VALUES ('helper', 1, 'helper', 'Helper')`); err != nil {
+		t.Fatal(err)
+	}
+	tell := func(agentID, topic, text string) {
+		t.Helper()
+		cue, ok := memory.OwnerConversationCue(memory.Candidate{Category: "assistant_self", Predicate: topic, Evidence: text, Confidence: 0.9}, text)
+		if !ok {
+			t.Fatalf("%q was not kept", text)
+		}
+		if _, err := mm.ConsolidateMemoryCandidates(ctx, 1, []memory.Candidate{cue}, memory.ConsolidateOptions{AgentID: agentID,
+			Metadata: jsx.O("trustLevel", "user_stated", "verification", memory.OwnerVerification(cue.Memory), "conversationCue", true)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	const language, long, short, private = "Always talk to me in German.", "Give me long answers.", "Keep answers short.", "Call me captain."
+	tell("main-agent", "language", language)
+	tell("main-agent", "answer length", long)
+	tell("helper", "answer_length", short)
+	tell("helper", "nickname", private)
+
+	systemOf := func(agentID string, o Options) string {
+		t.Helper()
+		st.provider.turns = append(st.provider.turns, llm.Event{Content: "ok"})
+		before := len(st.provider.seen)
+		o.AgentID = agentID
+		if _, err := st.engine.Run(ctx, 1, "Check the inbox", o); err != nil {
+			t.Fatal(err)
+		}
+		var system []string
+		for _, m := range st.provider.seen[before] {
+			if m.Role == "system" {
+				system = append(system, dyn.Str(m.Content))
+			}
+		}
+		return strings.Join(system, "\n")
+	}
+	call := func(agentID string) string {
+		sections, err := sources.VoicePersonaSections(ctx, 1, agentID, "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return strings.Join(sections, "\n")
+	}
+	routine := Options{TaskID: 1, TriggerType: "schedule", TriggerSource: "schedule"}
+	delivered := routine
+	delivered.Delivery = &Delivery{NotifyTarget: &NotifyTarget{Platform: "telegram", To: "1"}}
+	for _, agent := range []struct {
+		id          string
+		has, hasNot []string
+	}{
+		{"main-agent", []string{language, long}, []string{short, private}},
+		{"helper", []string{language, short, private}, []string{long}},
+	} {
+		for name, prompt := range map[string]string{
+			"a chat":                 systemOf(agent.id, Options{}),
+			"a routine":              systemOf(agent.id, routine),
+			"a routine to Telegram":  systemOf(agent.id, delivered),
+			"another agent's task":   systemOf(agent.id, Options{TriggerSource: "agent_delegation"}),
+			"work from a voice call": systemOf(agent.id, Options{TriggerSource: "voice_live"}),
+			"a voice call":           call(agent.id),
+		} {
+			for _, want := range agent.has {
+				if !strings.Contains(prompt, "\n- "+want) {
+					t.Errorf("%s of %s misses %q", name, agent.id, want)
+				}
+			}
+			for _, not := range agent.hasNot {
+				if strings.Contains(prompt, not) {
+					t.Errorf("%s of %s has %q", name, agent.id, not)
+				}
+			}
+		}
+		if prompt := systemOf(agent.id, Options{Audience: "shared", MemoryAudience: "shared"}); strings.Contains(prompt, language) {
+			t.Errorf("a shared chat of %s got the owner's preferences", agent.id)
+		}
 	}
 }
 

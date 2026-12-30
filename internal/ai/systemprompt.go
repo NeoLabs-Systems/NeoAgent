@@ -114,9 +114,8 @@ type PromptContext struct {
 	// IncludeRuntimeDetails adds host details; public audiences never get them.
 	IncludeRuntimeDetails bool
 	// PublicAudience: a public thread gets neither the owner's timezone nor host details.
-	PublicAudience          bool
-	MessagingOutput         bool
-	OmitSpeakingPreferences bool
+	PublicAudience  bool
+	MessagingOutput bool
 }
 
 // BehaviorPrompt is the agent's own instructions, split into the cacheable and
@@ -270,7 +269,7 @@ func (p *SystemPrompts) Sections(ctx context.Context, userID int64, c PromptCont
 		userKey(userID), promptKeyPart(c.AgentID, "main"), triggerSource,
 		promptKeyPart(c.MemoryAudience, "owner"), promptKeyPart(c.Source, "none"), promptKeyPart(c.ChatID, "none"),
 		promptKeyPart(c.LatencyProfile, "default"), promptKeyPart(c.DeviceTarget, "none"), promptKeyPart(c.WorkspaceRoot, "default"),
-		strconv.FormatBool(c.PublicAudience), strconv.FormatBool(c.MessagingOutput), strconv.FormatBool(c.OmitSpeakingPreferences),
+		strconv.FormatBool(c.PublicAudience), strconv.FormatBool(c.MessagingOutput),
 	}, ":")
 	now := p.now()
 	extra := c.AdditionalContext != "" || c.IncludeRuntimeDetails

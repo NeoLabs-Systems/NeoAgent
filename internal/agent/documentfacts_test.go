@@ -48,10 +48,10 @@ func TestDocumentFactsMatchNode(t *testing.T) {
 		t.Fatalf("batches %v want %v", batches, v.Batches)
 	}
 	now := time.Date(2026, 11, 25, 10, 0, 0, 0, time.UTC)
-	if got := buildDocumentFactsPrompt(memory.Owner{Name: "Ada", Email: "ada@example.com"}, units[:2], []string{"User lives in Berlin."}, "", now); got != v.Prompt {
+	if got := buildDocumentFactsPrompt(memory.Owner{Name: "Ada", Email: "ada@example.com"}, units[:2], []string{"User lives in Berlin."}, now); got != v.Prompt {
 		t.Errorf("prompt differs:\n%s\n---\n%s", got, v.Prompt)
 	}
-	if got := buildDocumentFactsPrompt(memory.Owner{}, units[1:2], nil, "", now); got != v.PromptEmpty {
+	if got := buildDocumentFactsPrompt(memory.Owner{}, units[1:2], nil, now); got != v.PromptEmpty {
 		t.Errorf("empty prompt differs:\n%s\n---\n%s", got, v.PromptEmpty)
 	}
 	facts := normalizeDocumentFacts(toJSX(v.Raw), units)

@@ -22,57 +22,27 @@ type SpeakingPreference struct {
 // SpeakingPreferences reads active, owner-authored notes from the same
 // versioned fact store as other memories. Archived or superseded notes stop
 // shaping replies without having to reconcile a second copy of the profile.
+// What the owner told their default agent holds for the others too, except on
+// the topics where they told an agent something else.
 func (m *Manager) SpeakingPreferences(ctx context.Context, userID int64, agentID string) ([]SpeakingPreference, error) {
 	scoped, err := m.agentID(ctx, userID, agentID)
 	if err != nil {
 		return nil, err
 	}
-	preferences, err := m.speakingPreferences(ctx, userID, scoped)
-	return preferences[:min(len(preferences), 12)], err
-}
-
-// IsLanguage says whether a preference is about the language to speak.
-func (p SpeakingPreference) IsLanguage() bool {
-	return strings.Contains(preferenceTopicSeparators.Replace(strings.ToLower(p.Topic)), "language")
-}
-
-// LanguagePreference is what the owner said about the language to use with
-// them, in their words, or "". It is about the person rather than the agent, so
-// what they told one agent holds for the others until they tell those otherwise.
-func (m *Manager) LanguagePreference(ctx context.Context, userID int64, agentID string) (string, error) {
-	scoped, err := m.agentID(ctx, userID, agentID)
+	fallback, err := m.agentID(ctx, userID, "")
 	if err != nil {
-		return "", err
+		return nil, err
 	}
-	for _, scope := range []string{scoped, anyAgent} {
-		preferences, err := m.speakingPreferences(ctx, userID, scope)
-		if err != nil {
-			return "", err
-		}
-		for _, p := range preferences {
-			if p.IsLanguage() {
-				return p.Text, nil
-			}
-		}
-	}
-	return "", nil
-}
-
-// anyAgent stands for all agents of a user.
-const anyAgent = ""
-
-// speakingPreferences are the newest first, one for each topic.
-func (m *Manager) speakingPreferences(ctx context.Context, userID int64, scoped string) ([]SpeakingPreference, error) {
 	rows, err := m.db.R.QueryContext(ctx, `SELECT f.predicate, m.content, m.metadata_json,
 		COALESCE(CAST(json_extract(CASE WHEN json_valid(m.metadata_json) THEN m.metadata_json ELSE '{}' END, '$.ownerMessageId') AS INTEGER), 0) AS message_id
 		FROM memory_facts f JOIN memories m ON m.id = f.memory_id
-		WHERE m.user_id = ? AND (? = '' OR m.agent_id = ?) AND m.archived = 0
+		WHERE m.user_id = ? AND m.agent_id IN (?, ?) AND m.archived = 0
 		  AND m.category = 'assistant_self' AND m.scope_type = 'agent' AND m.scope_id = m.agent_id
 		  AND f.subject = ? AND f.status = 'active'
 		  AND (f.valid_from IS NULL OR datetime(f.valid_from) <= datetime(?))
 		  AND (f.valid_to IS NULL OR datetime(f.valid_to) > datetime(?))
-		ORDER BY message_id DESC, m.rowid DESC`,
-		userID, scoped, scoped, SpeakingPreferenceSubject, m.nowISO(), m.nowISO())
+		ORDER BY m.agent_id = ? DESC, message_id DESC, m.rowid DESC`,
+		userID, scoped, fallback, SpeakingPreferenceSubject, m.nowISO(), m.nowISO(), scoped)
 	if err != nil {
 		return nil, err
 	}
@@ -93,6 +63,9 @@ func (m *Manager) speakingPreferences(ctx context.Context, userID int64, scoped 
 		if !seen[key] {
 			out = append(out, p)
 			seen[key] = true
+		}
+		if len(out) == 12 {
+			break
 		}
 	}
 	return out, rows.Err()

@@ -17,8 +17,7 @@ import (
 // and what it knows about the owner (buildVoicePersonaSections).
 func (p *PromptSources) VoicePersonaSections(ctx context.Context, userID int64, agentID, query string) ([]string, error) {
 	persona, _ := prompts.Persona(prompts.Spoken, p.ownerName(ctx, userID))
-	language := strings.Join(nonEmpty(prompts.Language(), ownerLanguage(ctx, p.DB, p.Memory, userID, agentID)), "\n")
-	sections := []string{persona, language}
+	sections := []string{persona}
 	var additions []string
 	if agentID != "" {
 		var instructions sql.NullString
@@ -35,6 +34,9 @@ func (p *PromptSources) VoicePersonaSections(ctx context.Context, userID int64, 
 	}
 	if len(additions) > 0 {
 		sections = append(sections, strings.Join(append([]string{"## from the owner (adds to how you talk; it doesn't replace it)"}, additions...), "\n"))
+	}
+	if p.Memory != nil {
+		sections = append(sections, nonEmpty(p.speakingPreferences(ctx, userID, agentID))...)
 	}
 	memorySections, err := p.voiceMemory(ctx, userID, agentID, query)
 	if err != nil {

@@ -4458,7 +4458,7 @@
    "messages": [
     {
      "role": "system",
-     "content": "Compress older conversation turns into one dense factual context block. Preserve user intent, constraints, corrections, decisions, promised or completed actions, tool outcomes and errors, unresolved blockers, identifiers, dates, file paths, and evidence references. Do not invent facts, repeat tool narration, or include greetings and filler.\nKeep explicit speaking preferences and brief references the user adopted when they may matter later in the thread. Preserve what the reference meant and who said it. Write in the language the user writes in."
+     "content": "Compress older conversation turns into one dense factual context block. Preserve user intent, constraints, corrections, decisions, promised or completed actions, tool outcomes and errors, unresolved blockers, identifiers, dates, file paths, and evidence references. Do not invent facts, repeat tool narration, or include greetings and filler.\nKeep explicit speaking preferences and brief references the user adopted when they may matter later in the thread. Preserve what the reference meant and who said it."
     },
     {
      "role": "user",
@@ -4472,7 +4472,7 @@
    "messages": [
     {
      "role": "system",
-     "content": "Compress older conversation turns into one dense factual context block. Preserve user intent, constraints, corrections, decisions, promised or completed actions, tool outcomes and errors, unresolved blockers, identifiers, dates, file paths, and evidence references. Do not invent facts, repeat tool narration, or include greetings and filler.\nKeep explicit speaking preferences and brief references the user adopted when they may matter later in the thread. Preserve what the reference meant and who said it. Write in the language the user writes in."
+     "content": "Compress older conversation turns into one dense factual context block. Preserve user intent, constraints, corrections, decisions, promised or completed actions, tool outcomes and errors, unresolved blockers, identifiers, dates, file paths, and evidence references. Do not invent facts, repeat tool narration, or include greetings and filler.\nKeep explicit speaking preferences and brief references the user adopted when they may matter later in the thread. Preserve what the reference meant and who said it."
     },
     {
      "role": "user",
@@ -7361,7 +7361,7 @@
    "prompt": [
     {
      "role": "system",
-     "content": "Compress conversation context. Preserve user goals, constraints, preferences, decisions, promised follow-ups, recurring schedules, important facts, tool outcomes, unresolved issues, and any user-stated communication preferences. Keep concrete details (names, dates, times, statuses) and avoid vague wording. Write in the language the user writes in. Output plain text only."
+     "content": "Compress conversation context. Preserve user goals, constraints, preferences, decisions, promised follow-ups, recurring schedules, important facts, tool outcomes, unresolved issues, and any user-stated communication preferences. Keep concrete details (names, dates, times, statuses) and avoid vague wording. Output plain text only."
     },
     {
      "role": "user",

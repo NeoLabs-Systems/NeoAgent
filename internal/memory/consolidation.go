@@ -139,7 +139,7 @@ func ConsolidationInstructions(currentDateTime string) string {
 		"Also extract durable memory candidates from the thread.",
 		"Current date/time: " + currentDateTime + ". Resolve relative dates against this value.",
 		"A memory candidate must be an atomic fact that will improve a future conversation.",
-		fmt.Sprintf("Write each memory as one self-contained sentence of at most %d characters.", MaxMemoryChars),
+		fmt.Sprintf("Write each memory as one self-contained sentence of at most %d characters, in the language the user writes in.", MaxMemoryChars),
 		"Only store what the user said or what a tool result showed. Never store something only the assistant said: its guesses, suggestions, questions, plans, and summaries are not facts, even when the user did not object.",
 		"Set evidence to the exact words from the thread that state the fact, copied unchanged and untranslated. Evidence is checked against the thread; a fact only the assistant stated is discarded.",
 		"Exclude secrets, credentials, private tokens, raw tool output, routine task narration, and facts useful only inside this thread.",

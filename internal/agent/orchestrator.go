@@ -615,12 +615,11 @@ func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, request string) 
 	if messagingOutput {
 		source, chatID = r.Delivery.NotifyTarget.Platform, r.Delivery.NotifyTarget.To
 	}
-	omitSpeakingPreferences := (messagingOutput && !o.CheckInHere) || (o.Context.Social != nil && o.Context.Social.IsGroup)
 	sections, err := e.deps.Prompts.Sections(ctx, r.UserID, ai.PromptContext{
 		AgentID: r.AgentID, TriggerSource: r.TriggerSource, MemoryAudience: audience, Source: source, ChatID: chatID,
 		LatencyProfile: o.LatencyProfile, DeviceTarget: r.DeviceTarget, WorkspaceRoot: r.WorkspaceRoot,
 		AdditionalContext: o.Context.AdditionalContext, IncludeRuntimeDetails: o.Context.IncludeRuntimeDetails, PublicAudience: r.Public != nil,
-		MessagingOutput: messagingOutput, OmitSpeakingPreferences: omitSpeakingPreferences,
+		MessagingOutput: messagingOutput,
 	})
 	if err != nil {
 		return ai.PromptSections{}, err
@@ -632,10 +631,6 @@ func (e *Engine) buildSystemPrompt(ctx context.Context, r *Run, request string) 
 		if timeline := e.deps.Extras.Timeline(ctx, r.UserID, r.AgentID, request); timeline != "" {
 			sections.Current = strings.Join(nonEmpty(sections.Current, timeline), "\n\n")
 		}
-	}
-	group := o.Context.Social != nil && o.Context.Social.IsGroup
-	if r.Public == nil && audience != "shared" && !group {
-		sections.Current = strings.Join(nonEmpty(sections.Current, ownerLanguage(ctx, e.deps.DB, e.deps.Memory, r.UserID, r.AgentID)), "\n\n")
 	}
 	if r.Public != nil && r.Public.PromptGuide != "" {
 		sections.Dynamic = strings.Join(nonEmpty(sections.Dynamic, r.Public.PromptGuide), "\n\n")
