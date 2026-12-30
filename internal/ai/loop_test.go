@@ -109,8 +109,7 @@ func (noControls) Checkpoint(context.Context, string) string { return "" }
 func (noControls) Interrupt(string)                          {}
 func (noControls) ApplySteering(*Session)                    {}
 func (noControls) OpenSteeringIntake(bool)                   {}
-func (c noControls) HasPendingSteering() bool                { return c.pendingSteering }
-func (noControls) AwaitBackgroundWork(context.Context) bool  { return false }
+func (c noControls) Settle(context.Context) bool             { return !c.pendingSteering }
 
 type fakeModels struct {
 	failed   []string

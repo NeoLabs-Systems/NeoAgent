@@ -17,7 +17,7 @@ func TestShownProgressReachesTheNextTurnOnce(t *testing.T) {
 	s := &ai.Session{}
 
 	r.noteShownUpdate("nothing solid found yet on the price")
-	if c.HasPendingSteering() {
+	if r.hasSteering() {
 		t.Fatal("a shown update must not count as pending steering")
 	}
 	c.ApplySteering(s)

@@ -563,25 +563,26 @@ func (c *runControls) OpenSteeringIntake(open bool) {
 	c.r.mu.Unlock()
 }
 
-// HasPendingSteering covers follow-ups and harness notes alike: either one
-// arriving while the model answers is read before the run ends.
-func (c *runControls) HasPendingSteering() bool {
+// Settle keeps a run that answered while its sub-agents still work open until
+// one of them reports back. Whether something waits and the end of the intake
+// are one step: a follow-up is either read by this run or starts its own.
+func (c *runControls) Settle(ctx context.Context) bool {
+	for !c.r.hasSteering() && c.e.awaitSubagents(ctx, c.r.ID) && ctx.Err() == nil {
+	}
 	c.r.mu.Lock()
 	defer c.r.mu.Unlock()
-	return len(c.r.steering) > 0 || len(c.r.systemSteering) > 0
+	c.r.steeringClosed = !c.r.steeringWaits()
+	return c.r.steeringClosed
 }
 
-// AwaitBackgroundWork keeps a run that answered while its sub-agents still
-// work open until one of them reports back.
-func (c *runControls) AwaitBackgroundWork(ctx context.Context) bool {
-	for {
-		if c.HasPendingSteering() {
-			return true
-		}
-		if !c.e.awaitSubagents(ctx, c.r.ID) || ctx.Err() != nil {
-			return c.HasPendingSteering()
-		}
-	}
+// steeringWaits covers follow-ups and harness notes alike: either one arriving
+// while the model answers is read before the run ends. The caller holds mu.
+func (r *Run) steeringWaits() bool { return len(r.steering) > 0 || len(r.systemSteering) > 0 }
+
+func (r *Run) hasSteering() bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	return r.steeringWaits()
 }
 
 // TurnContext is the context of the turn in flight: a pause ends it while the

@@ -60,12 +60,10 @@ type Controls interface {
 	ApplySteering(s *Session)
 	// OpenSteeringIntake says whether follow-ups may still be steered in.
 	OpenSteeringIntake(open bool)
-	// HasPendingSteering says follow-ups or harness notes wait to be read.
-	HasPendingSteering() bool
-	// AwaitBackgroundWork blocks while the run's own background work (its
-	// sub-agents) is still going, until news of it is queued; false means
-	// nothing was pending.
-	AwaitBackgroundWork(ctx context.Context) bool
+	// Settle waits for the run's own background work (its sub-agents) and closes
+	// the intake for good. False means the run cannot end yet: follow-ups,
+	// harness notes or news of that work wait to be read.
+	Settle(ctx context.Context) bool
 }
 
 // Models decides what a provider failure means for the run's model.
@@ -700,10 +698,9 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			// Follow-ups that arrived while the model wrote this, and the results
 			// of work it started in the background, are read before anything is
 			// delivered.
-			if env.Controls.HasPendingSteering() || env.Controls.AwaitBackgroundWork(turnCtx) {
+			if !env.Controls.Settle(turnCtx) {
 				continue
 			}
-			env.Controls.OpenSteeringIntake(false)
 			return LoopResult{Type: "answer", Content: answer}, nil
 		}
 
@@ -717,8 +714,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 		if env.AfterToolTurn != nil {
 			env.AfterToolTurn(ctx, s, decision, turn)
 		}
-		if turn.TerminalAnswer != nil && !env.Controls.HasPendingSteering() && !env.Controls.AwaitBackgroundWork(turnCtx) {
-			env.Controls.OpenSteeringIntake(false)
+		if turn.TerminalAnswer != nil && env.Controls.Settle(turnCtx) {
 			return LoopResult{Type: "answer", Content: *turn.TerminalAnswer}, nil
 		}
 	}
