@@ -60,6 +60,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("DELETE /api/agent-profiles/{id}", a.requireAuth(a.handleArchiveProfile))
 
 	mux.HandleFunc("GET /api/agents", a.requireAuth(a.handleListRuns))
+	mux.HandleFunc("GET /api/agents/mood", a.requireAuth(a.handleMood))
 	mux.HandleFunc("GET /api/agents/capture-next", a.requireAuth(a.handleGetCaptureNext))
 	mux.HandleFunc("POST /api/agents/capture-next", a.requireAuth(a.handlePostCaptureNext))
 }

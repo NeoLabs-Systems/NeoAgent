@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		01B379ACD818F5ECD4EF26A9 /* CallWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5168906207863955DCE47C2E /* CallWidget.swift */; };
 		04E8143C4840752E6C9E712F /* HomeWidgetStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBA132588EC6B1DD0A9E54BB /* HomeWidgetStore.swift */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		2BCCBBDD487A643262C775F0 /* BackendHttp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D621347EB48870CB4BA6C22 /* BackendHttp.swift */; };
@@ -29,6 +30,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		BDF5824A343DBEBE1B5DB62D /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EC562E614969111217F6379B /* Pods_Runner.framework */; };
 		C5DF2A74794F28A3D875F6BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B8518740BE280F40EF1B8983 /* Assets.xcassets */; };
+		DE4E134CED5EDAC5FE9D6446 /* MascotTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CF2AB15BE0B718C4E3EE4EC /* MascotTimeline.swift */; };
 		E929B17D61F232A6F27692D7 /* CallKitBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B94DDCC50971CAB9F26191F /* CallKitBridge.swift */; };
 /* End PBXBuildFile section */
 
@@ -84,7 +86,9 @@
 		331C807B294A618700263BE5 /* RunnerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunnerTests.swift; sourceTree = "<group>"; };
 		331C8081294A63A400263BE5 /* RunnerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RunnerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = AppFrameworkInfo.plist; path = Flutter/AppFrameworkInfo.plist; sourceTree = "<group>"; };
+		3CF2AB15BE0B718C4E3EE4EC /* MascotTimeline.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MascotTimeline.swift; sourceTree = "<group>"; };
 		3D621347EB48870CB4BA6C22 /* BackendHttp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BackendHttp.swift; sourceTree = "<group>"; };
+		5168906207863955DCE47C2E /* CallWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CallWidget.swift; sourceTree = "<group>"; };
 		5A303E020B2A5E49F21E0D35 /* Pods-Runner.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Runner.debug.xcconfig"; path = "Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"; sourceTree = "<group>"; };
 		6B94DDCC50971CAB9F26191F /* CallKitBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CallKitBridge.swift; sourceTree = "<group>"; };
 		6DB19FF2754007891C7DDD53 /* DeviceSyncBridge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceSyncBridge.swift; sourceTree = "<group>"; };
@@ -144,10 +148,30 @@
 		1CB2488460357CAEAE077E7B /* NeoAgentWidgets */ = {
 			isa = PBXGroup;
 			children = (
-				9542FF95B1436AC41445193F /* NeoAgentWidgets.swift */,
-				B8518740BE280F40EF1B8983 /* Assets.xcassets */,
 				7887107675042AF5A3AFCA00 /* Info.plist */,
 				DD50872E403D4624D1F9A166 /* NeoAgentWidgets.entitlements */,
+			);
+			name = NeoAgentWidgets;
+			path = NeoAgentWidgets;
+			sourceTree = "<group>";
+		};
+		1DF9E92BD6856DDAFB43DE3C /* HomeWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				EBA132588EC6B1DD0A9E54BB /* HomeWidgetStore.swift */,
+				3146510B8ADC073A4625FFF3 /* HomeWidgetsBridge.swift */,
+			);
+			name = HomeWidgets;
+			path = HomeWidgets;
+			sourceTree = "<group>";
+		};
+		24605D47DDFECC8C4EADC493 /* NeoAgentWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				9542FF95B1436AC41445193F /* NeoAgentWidgets.swift */,
+				B8518740BE280F40EF1B8983 /* Assets.xcassets */,
+				5168906207863955DCE47C2E /* CallWidget.swift */,
+				3CF2AB15BE0B718C4E3EE4EC /* MascotTimeline.swift */,
 			);
 			name = NeoAgentWidgets;
 			path = NeoAgentWidgets;
@@ -175,14 +199,15 @@
 			path = RunnerTests;
 			sourceTree = "<group>";
 		};
-		929E0C62801F55783F4ADCA1 /* Shared */ = {
+		929E0C62801F55783F4ADCA1 /* Apple */ = {
 			isa = PBXGroup;
 			children = (
-				EBA132588EC6B1DD0A9E54BB /* HomeWidgetStore.swift */,
 				3D621347EB48870CB4BA6C22 /* BackendHttp.swift */,
+				1DF9E92BD6856DDAFB43DE3C /* HomeWidgets */,
+				24605D47DDFECC8C4EADC493 /* NeoAgentWidgets */,
 			);
-			name = Shared;
-			path = Shared;
+			name = Apple;
+			path = ../apple;
 			sourceTree = "<group>";
 		};
 		9740EEB11CF90186004384FC /* Flutter */ = {
@@ -205,7 +230,7 @@
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				2C4D99339F796705F4FEF9D4 /* Pods */,
 				EE2ABA01BAD1911982386B3A /* Frameworks */,
-				929E0C62801F55783F4ADCA1 /* Shared */,
+				929E0C62801F55783F4ADCA1 /* Apple */,
 				1CB2488460357CAEAE077E7B /* NeoAgentWidgets */,
 			);
 			sourceTree = "<group>";
@@ -235,7 +260,6 @@
 				6B94DDCC50971CAB9F26191F /* CallKitBridge.swift */,
 				DE16744113BBF72178C00962 /* HealthKitGateway.swift */,
 				9EB15DDD63652F7F8CDEC273 /* HealthKitBridge.swift */,
-				3146510B8ADC073A4625FFF3 /* HomeWidgetsBridge.swift */,
 				D655910DB1CB06344ECE3201 /* Runner.entitlements */,
 				2AC6FE5D5D8A5BF140B429F5 /* DeviceDataGateway.swift */,
 				6DB19FF2754007891C7DDD53 /* DeviceSyncBridge.swift */,
@@ -513,6 +537,8 @@
 				2D5843CCCB9A503D2FD665D6 /* NeoAgentWidgets.swift in Sources */,
 				7A41FCF3716E61E2A2508B3C /* HomeWidgetStore.swift in Sources */,
 				2BCCBBDD487A643262C775F0 /* BackendHttp.swift in Sources */,
+				01B379ACD818F5ECD4EF26A9 /* CallWidget.swift in Sources */,
+				DE4E134CED5EDAC5FE9D6446 /* MascotTimeline.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

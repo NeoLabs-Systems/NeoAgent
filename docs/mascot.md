@@ -12,7 +12,7 @@
 - **Typing bubble.** Thinking while a reply is on its way.
 - **Voice call screen.** Live during the call, Done on the recap.
 - **Onboarding.** Each step sets its own mood.
-- **Android home-screen widgets.** The status and call widgets.
+- **Android home screen.** The **Call NeoAgent** widget.
 - **Landing page.** In the nav, in the hero, working through the example job, and at the end of the page. On the status page it shows how the server is doing.
 - **Wearable.** The home screen and the status screens.
 

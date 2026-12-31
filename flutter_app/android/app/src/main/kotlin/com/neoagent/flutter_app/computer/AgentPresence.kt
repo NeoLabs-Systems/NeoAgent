@@ -49,7 +49,7 @@ internal class AgentPresence(private val service: AccessibilityService) {
     }
 
     private fun show() {
-        val accent = service.getColor(R.color.neoagent_widget_accent)
+        val accent = service.getColor(R.color.neoagent_accent)
         val density = service.resources.displayMetrics.density
         val edgeView = View(service).apply {
             background = GradientDrawable().apply {
@@ -90,7 +90,7 @@ internal class AgentPresence(private val service: AccessibilityService) {
             setPadding(pad / 2, 0, pad, 0)
             background = GradientDrawable().apply {
                 cornerRadius = 100 * density
-                setColor(service.getColor(R.color.neoagent_widget_surface_top))
+                setColor(service.getColor(R.color.neoagent_surface))
                 setStroke((1 * density).toInt(), accent)
             }
             contentDescription = service.getString(R.string.neoagent_computer_presence)

@@ -33,6 +33,7 @@ import android.telecom.DisconnectCause
 import android.content.Context
 import com.neoagent.flutter_app.telecom.NeoAgentConnectionService
 import com.neoagent.flutter_app.voice.VoicePcmPlayer
+import com.neoagent.flutter_app.widgets.CallWidgetProvider
 import com.neoagent.flutter_app.widgets.HomeWidgets
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.embedding.engine.FlutterEngineCache
@@ -687,7 +688,7 @@ class MainActivity : FlutterFragmentActivity() {
         if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) {
             return
         }
-        if (HomeWidgets.isStartCall(this, intent)) {
+        if (CallWidgetProvider.isStartCall(this, intent)) {
             pendingLaunchPayload = mapOf("action" to "start_call")
             emitPendingAppLaunchIntent()
             return

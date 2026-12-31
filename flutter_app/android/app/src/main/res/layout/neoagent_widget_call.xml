@@ -6,12 +6,12 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:contentDescription="@string/neoagent_widget_talk"
-    android:padding="@dimen/neoagent_widget_avatar_inset">
+    android:padding="@dimen/neoagent_widget_mascot_inset">
 
     <FrameLayout
-        android:id="@+id/neoagent_widget_avatar"
-        android:layout_width="@dimen/neoagent_widget_avatar_size"
-        android:layout_height="@dimen/neoagent_widget_avatar_size"
+        android:id="@+id/neoagent_widget_mascot"
+        android:layout_width="@dimen/neoagent_widget_mascot_size"
+        android:layout_height="@dimen/neoagent_widget_mascot_size"
         android:layout_gravity="center">
 
         <FrameLayout
@@ -27,7 +27,7 @@
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:layout_gravity="bottom|end"
-            android:background="@drawable/neoagent_widget_accent_circle"
+            android:background="@drawable/neoagent_accent_circle"
             android:importantForAccessibility="no"
             android:padding="5dp"
             android:src="@drawable/ic_neoagent_widget_call" />

@@ -57,7 +57,7 @@ Kotlin lives in `android/app/src/main/kotlin/com/neoagent/flutter_app/`.
 |---|---|---|
 | Agent calls | `telecom/NeoAgentConnectionService.kt`, `call/CallBridge.kt` (channel `neoagent/telecom`) | `lib/src/call/call_bridge.dart`, `lib/src/telecom_bridge.dart` |
 | Health Connect | `health/HealthSyncWorker.kt` posts to `/api/mobile/health/sync` | `lib/src/health_bridge.dart` |
-| Home widgets | `widgets/StatusWidgetProvider.kt`, `widgets/CallWidgetProvider.kt` | `lib/src/home_widget_bridge.dart` |
+| Home widgets | `widgets/` (channel `neoagent/home_widgets`), see [Home-screen widgets](#home-screen-widgets) | `lib/src/home_widgets/` |
 | Launcher | Channels `neoagent/launcher_device`, `neoagent/launcher_buttons` | `lib/src/android_launcher_bridge.dart` |
 | Live voice audio | `voice/VoicePcmPlayer.kt` (channel `neoagent/voice_audio`) | `lib/src/live_voice_player.dart` |
 | Notifications | `notification_listener_service` plugin | `lib/features/notifications/` posts to `/api/triggers/notification` |
@@ -65,6 +65,26 @@ Kotlin lives in `android/app/src/main/kotlin/com/neoagent/flutter_app/`.
 
 - **Background work.** Health sync and widget refresh run in WorkManager jobs and call the server natively while the app is closed.
 - **Calls.** `call_user` emits `voice:incoming_call`; Android rings through the Telecom `ConnectionService`, and accepting opens a live voice session.
+
+## Home-screen widgets
+
+Widgets run without Flutter, so each platform draws its own. What they show comes from one place:
+
+| Piece | Where | Does |
+|---|---|---|
+| Mood | `GET /api/agents/mood` | Answers `{"mood":"working","refreshSeconds":60}`: the mascot's mood for the agent and when to ask again |
+| App | `lib/src/home_widgets/` | Publishes the mood on screen, whether the app is live, and the sign-in |
+| Faces | `tool/render_widget_faces.dart` | Renders the mascot's faces for every platform from the Dart frames |
+| Android | `widgets/` in the Kotlin sources | `HomeWidgetProvider` keeps a widget current and resized; a subclass only draws |
+| iOS | `flutter_app/apple/` | WidgetKit extension and its bridge to the app. Nothing in it is specific to iOS, so a macOS target can use the same files |
+
+While the app is live, its word stands. Once it leaves the screen or is closed, the widgets ask the server.
+
+**Add a widget:**
+
+- **Android.** Subclass `HomeWidgetProvider`, then declare it as a receiver in `AndroidManifest.xml` with its `appwidget-provider` XML. Everything else finds it from there.
+- **Apple.** Add a `Widget` with `MascotTimeline` as its provider to `NeoAgentWidgets.swift`.
+- **Keep the names.** A placed widget is tied to its Android class name and its WidgetKit `kind`; renaming either removes it from people's home screens.
 
 ## Cloud computer display
 
@@ -106,7 +126,7 @@ The live mascot ([user guide](mascot.md)) is a 9×9 dot-matrix face drawn from o
 | `lib/src/mascot/mascot_mood.dart` | `MascotMood` and `MascotMoodStabilizer` (dwell times, one-shot done and blocked) |
 | `lib/src/mascot/neo_mascot.dart` | `NeoMascot` widget: frames step on timers, only cross-fades use the ticker |
 | `lib/main_mascot.dart` | Maps controller state to a mood and drives `_LiveMascot` |
-| `tool/render_widget_faces.dart` | Renders the Android home-widget faces from the Dart frames |
+| `tool/render_widget_faces.dart` | Renders the home-screen widget faces from the Dart frames |
 
 :::warning Frame tables are duplicated
 `landing/js/mascot.js` (landing page) and `firmware/neoagent_wearable_esp32s3_amoled/components/mascot/mascot_frames.c` (wearable) copy the Dart frames, so change all three together.

@@ -103,7 +103,7 @@ The agent keeps using this computer while NeoAgent waits in the menu bar (macOS)
 - **No iOS app yet.** There is no browser extension.
 - **Voice assistant.** Live spoken calls through OpenAI GPT-Live or Google Gemini Live, hands-free or hold-to-talk.
 - **Phone triggers.** **Location triggers** and **Notification triggers** (Android only) feed [automation](automation.md).
-- **Widgets.** **NeoAgent status** and **Call NeoAgent** for the Android home screen.
+- **Widget.** **Call NeoAgent** for the Android home screen starts a voice call with one tap. Its face shows what your agent is doing.
 
 ### When the agent calls you
 

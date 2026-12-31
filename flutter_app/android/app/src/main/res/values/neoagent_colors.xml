@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Colors of what Android draws for the app, taken from lightPalette in lib/src/theme/palette.dart. -->
+<resources>
+    <color name="neoagent_surface">#FFFDFCF8</color>
+    <color name="neoagent_accent">#FFB07D2B</color>
+    <color name="neoagent_accent_hover">#FFC8943F</color>
+    <color name="neoagent_on_accent">#FFFDFCF8</color>
+</resources>

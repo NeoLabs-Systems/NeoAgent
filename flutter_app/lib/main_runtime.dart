@@ -20,7 +20,7 @@ class _NeoAgentAppState extends State<NeoAgentApp>
   late final NeoWebUpdateMonitor _webUpdateMonitor;
   final AppLaunchBridge _appLaunchBridge = AppLaunchBridge();
   StreamSubscription<AppLaunchRequest>? _appLaunchSubscription;
-  _HomeWidgetSync? _homeWidgetSync;
+  HomeWidgetSync? _homeWidgetSync;
   GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
   String? _navigatorScopeSignature;
   Brightness? _paintedBrightness;
@@ -60,7 +60,17 @@ class _NeoAgentAppState extends State<NeoAgentApp>
       _handleAppLaunchRequest,
     );
     if (HomeWidgetBridge.isSupported) {
-      _homeWidgetSync = _HomeWidgetSync(_controller);
+      _homeWidgetSync = HomeWidgetSync(
+        source: _controller,
+        mood: () => _controller._mascotReading,
+        session: () => (
+          backendUrl: _controller.backendUrl,
+          cookie: _controller.isAuthenticated
+              ? _controller.sessionCookie ?? ''
+              : '',
+          agentId: _controller.selectedAgentId ?? '',
+        ),
+      );
     }
     if (_supportsDesktopShell) {
       _controller.appUpdater.quit = _quitDesktopShell;

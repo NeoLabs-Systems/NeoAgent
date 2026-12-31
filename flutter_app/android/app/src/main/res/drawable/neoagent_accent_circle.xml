@@ -2,6 +2,6 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
     <gradient
         android:angle="270"
-        android:endColor="@color/neoagent_widget_accent"
-        android:startColor="@color/neoagent_widget_accent_hover" />
+        android:endColor="@color/neoagent_accent"
+        android:startColor="@color/neoagent_accent_hover" />
 </shape>
